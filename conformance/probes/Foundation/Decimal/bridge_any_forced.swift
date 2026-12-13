@@ -3,10 +3,8 @@
 import Foundation
 import ProbeKit
 
-private let posix = Locale(identifier: "en_US_POSIX")
-
 func probe_Foundation_Decimal_bridge_any_forced(_ r: Recorder) {
-    let object: Any = NSDecimalNumber(string: "-4.25", locale: posix)
+    let object: Any = NSDecimalNumber(string: "-425e-2")
     let value = object as! Decimal
     r.record("value", value.description)
     let boxed: Any = Decimal(8)

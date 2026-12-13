@@ -3,9 +3,7 @@
 import Foundation
 import ProbeKit
 
-private let posix = Locale(identifier: "en_US_POSIX")
-
 func probe_Foundation_Decimal_bridge_array_cast(_ r: Recorder) {
-    let objects: [Any] = [NSDecimalNumber(string: "1", locale: posix), NSDecimalNumber(string: "2.5", locale: posix)]
+    let objects: [Any] = [NSDecimalNumber(string: "1"), NSDecimalNumber(string: "25e-1")]
     r.record("values", (objects as? [Decimal])?.map { $0.description })
 }

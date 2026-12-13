@@ -9,8 +9,16 @@ func probe_Foundation_Decimal_codable_decode_wrong_type(_ r: Recorder) {
         do {
             let v = try PropertyListDecoder().decode([Decimal].self, from: Data(xml.utf8))
             r.record(key, v.map { $0.description })
+        } catch DecodingError.typeMismatch {
+            r.record(key, "typeMismatch")
+        } catch DecodingError.keyNotFound {
+            r.record(key, "keyNotFound")
+        } catch DecodingError.valueNotFound {
+            r.record(key, "valueNotFound")
+        } catch DecodingError.dataCorrupted {
+            r.record(key, "dataCorrupted")
         } catch {
-            r.record(key, String(describing: error).hasPrefix("typeMismatch") ? "typeMismatch" : "other")
+            r.record(key, "other")
         }
     }
     attempt("string", "<string>1.5</string>")

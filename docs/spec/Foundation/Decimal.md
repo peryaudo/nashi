@@ -29,6 +29,7 @@ words; pages are cited by URL and not quoted. The pinned oracle is iOS 26.2
 | D-fn | https://developer.apple.com/documentation/foundation/nsdecimaladd(_:_:_:_:) , `nsdecimalsubtract(_:_:_:_:)`, `nsdecimalmultiply(_:_:_:_:)`, `nsdecimaldivide(_:_:_:_:)`, `nsdecimalpower(_:_:_:_:)`, `nsdecimalmultiplybypowerof10(_:_:_:_:)`, `nsdecimalround(_:_:_:_:)`, `nsdecimalnormalize(_:_:_:)`, `nsdecimalcompact(_:)`, `nsdecimalcopy(_:_:)`, `nsdecimalcompare(_:_:)`, `nsdecimalstring(_:_:)` under https://developer.apple.com/documentation/foundation/ |
 | D-pow | https://developer.apple.com/documentation/foundation/pow(_:_:) |
 | D-size | https://developer.apple.com/documentation/foundation/nsdecimalmaxsize , https://developer.apple.com/documentation/foundation/nsdecimalnoscale |
+| D-key | https://developer.apple.com/documentation/foundation/nslocale/key , https://developer.apple.com/documentation/foundation/nslocale/key/decimalseparator |
 | D-swift | requirement pages under https://developer.apple.com/documentation/swift/ (`customstringconvertible/description`, `hashable/hash(into:)`, `equatable/==(_:_:)`, `comparable/<(_:_:)`, `encodable/encode(to:)`, `decodable/init(from:)`) |
 | OSS | swift-foundation at the vendored commit (ADR-0041), https://github.com/swiftlang/swift-foundation/blob/5fa10afe2b806f979c8a888e8bdeef0b321bf33c/Sources/FoundationEssentials/Decimal/ (`Decimal.swift`, `Decimal+Conformances.swift`, `Decimal+Math.swift`, `Decimal+Compatibility.swift`); in the repository under `ThirdParty/swift-foundation` |
 
@@ -55,6 +56,8 @@ The pages were read in their JSON form (`https://developer.apple.com/tutorials/d
 - The bridge: D-type names `NSDecimalNumber` as the reference type ("Using reference types");
   the four `_ObjectiveCBridgeable` requirements are recorded as OSS declares them for Apple's
   framework build (`Decimal+Compatibility.swift`, the `FOUNDATION_FRAMEWORK` branch).
+- `NSLocale.Key` and its `decimalSeparator` (D-key), the dictionary key `NSDecimalString`
+  reads; `NSLocale` itself keeps its entries.
 - Not here: `NSDecimalNumber` itself and `NSDecimalNumberHandler` and the protocol
   `NSDecimalNumberBehaviors`, which keep the entries they have (ADR-0142); the format styles
   (`formatted()`, `formatted(_:)`, `Decimal.FormatStyle`, `Decimal.ParseStrategy`, the three
@@ -343,20 +346,15 @@ Probe identifiers below are relative to `Foundation/Decimal`.
 - The extreme negative power `pow(Decimal(1), Int.min)` and the same power
   with base −1 would settle the result at the minimum representable exponent argument.
 
-## Target coverage findings
+## Construction and matching in the probes
 
-- The six bridge probes using `NSDecimalNumber.init(string:locale:)` or
-  `NSDecimalNumber.init(mantissa:exponent:isNegative:)` need those initializers
-  covered by the class area, or equivalent construction using a covered entry
-  point. The class and handler inventory entries are outside this item.
-- `nsdecimalstring_dictionary_locale_key` needs inventory coverage for
-  `NSLocale.Key.decimalSeparator`. The legacy string dictionary key and the
-  Locale and NSLocale paths have their own probes.
-- `codable_decode_wrong_type` classifies errors by a formatted string prefix.
-  The target throws `DecodingError.typeMismatch` for strings and reals, but
-  its description begins with `DecodingError.typeMismatch`. The empty
-  dictionary throws `DecodingError.keyNotFound`. The typed error cases can
-  express the same assertion across platforms.
+- The bridge probes make their `NSDecimalNumber`s with `init(string:)`, `init(value:)`,
+  `notANumber` or the bridge itself. The strings hold digits, a sign and an exponent only, so
+  no locale's separator takes part.
+- `codable_decode_wrong_type` matches the cases of `DecodingError` and records the case name,
+  not a description, whose text differs between platforms.
+- `nsdecimalstring_dictionary_both_keys` and `nsdecimalstring_dictionary_locale_key_lengths`
+  ask which separator key wins and what an empty or two-character separator gives (U5).
 
 ## Ended the process
 

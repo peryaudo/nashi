@@ -13,7 +13,7 @@ func probe_Foundation_Decimal_h_bridge_values(_ r: Recorder) {
     r.record("back", (n as Decimal).description)
     let fromInt = (NSNumber(value: 12) as Any) as? Decimal
     r.record("from_int_number", text(fromInt))
-    let object: Any = NSDecimalNumber(string: "1e20", locale: posix)
+    let object: Any = NSDecimalNumber(string: "1e20")
     r.record("forced", (object as! Decimal).description)
-    r.record("hashable_equal", AnyHashable(dec("2.5")) == AnyHashable(NSDecimalNumber(string: "2.5", locale: posix)))
+    r.record("hashable_equal", AnyHashable(dec("2.5")) == AnyHashable(NSDecimalNumber(string: "25e-1")))
 }
