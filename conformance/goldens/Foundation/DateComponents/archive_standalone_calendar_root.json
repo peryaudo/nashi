@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/archive_standalone_calendar_root",
+  "records": [
+    {
+      "key": "secure",
+      "kind": "value",
+      "value": "gregorian"
+    },
+    {
+      "key": "nonsecure",
+      "kind": "value",
+      "value": "gregorian"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b49bf52c7b109fb1774e3d296101f0c6bb93036cc1fadbf974702e9b62fb43b6"
+}

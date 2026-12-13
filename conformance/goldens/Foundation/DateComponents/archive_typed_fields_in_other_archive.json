@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/DateComponents/archive_typed_fields_in_other_archive",
+  "records": [
+    {
+      "key": "secureCalendar",
+      "kind": "value",
+      "value": "buddhist"
+    },
+    {
+      "key": "secureLocale",
+      "kind": "value",
+      "value": "fr_FR"
+    },
+    {
+      "key": "secureZone",
+      "kind": "value",
+      "value": "Europe/Paris"
+    },
+    {
+      "key": "looseCalendar",
+      "kind": "value",
+      "value": "buddhist"
+    },
+    {
+      "key": "looseLocale",
+      "kind": "value",
+      "value": "fr_FR"
+    },
+    {
+      "key": "looseZone",
+      "kind": "value",
+      "value": "Europe/Paris"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59632347f89e5c902e754af10bb9a318dc6c8cda9b4790ea5c29b4f1c475238d"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/archive_standalone_locale_root",
+  "records": [
+    {
+      "key": "secure",
+      "kind": "value",
+      "value": "ja_JP"
+    },
+    {
+      "key": "nonsecure",
+      "kind": "value",
+      "value": "ja_JP"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab05226f7b20fdd274c9a99098d0ca2ce5a96f8d128c0265e1f1bb8a03d08402"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/archive_standalone_timezone_root",
+  "records": [
+    {
+      "key": "secure",
+      "kind": "value",
+      "value": "Asia/Tokyo 32400"
+    },
+    {
+      "key": "nonsecure",
+      "kind": "value",
+      "value": "Asia/Tokyo 32400"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cda37692cd7ca36f9f95980d7c54ec4e6b5502f181d460d0db8321171dbc00a"
+}
