@@ -1,0 +1,128 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Foundation/NSLog
+
+Spec memo of Foundation's two logging functions `NSLog(_:_:)` and `NSLogv(_:_:)` (PROMPT.md §7.6
+step 2; queued by ADR-0142 Decision 2). Every statement is an own-words summary of the cited page;
+nothing is quoted. "Unspecified: confirm with a probe" marks what the pages leave open; each item
+is numbered (U1, U2, ...) and names the inputs and the answers a probe must tell apart. "Oracle
+results" records only what a cited golden holds; "Not probed" lists what remains.
+
+## Sources
+
+Fetched 2026-12-13, one page at a time, more than one second apart, read as the page data the
+documentation site renders (`https://developer.apple.com/tutorials/data/documentation/<path>.json`
+for the page `https://developer.apple.com/documentation/<path>`).
+
+| Tag | Page |
+|---|---|
+| [Log] | https://developer.apple.com/documentation/foundation/nslog(_:_:) |
+| [Logv] | https://developer.apple.com/documentation/foundation/nslogv(_:_:) |
+| [fmtSpec] | https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Strings/Articles/formatSpecifiers.html (not fetched again; summarized in `docs/spec/Foundation/String.md`, "Format initializers") |
+| [TI] | `docs/spec/Foundation/TypeIndex.md` and its public goldens `Foundation/TypeIndex/compile_NSLog`, `Foundation/TypeIndex/compile_NSLogv` |
+
+## Scope
+
+- In: the two entries of `api-docs/Foundation.json` of kind `function` named `NSLog(_:_:)` and
+  `NSLogv(_:_:)`, moved here from `Foundation/TypeIndex`. Their compile probes are to be named
+  `Foundation/NSLog/compile_func_NSLog` and `Foundation/NSLog/compile_func_NSLogv` (the names the
+  entries carry).
+- Out: `NSLogPageSize()` (a memory-page function whose name only begins with `NSLog`; it stays in
+  `Foundation/TypeIndex`); the unified logging system (`os_log`, `Logger`), which is another
+  module; the format machinery itself, which `Foundation/String` specifies for
+  `String(format:)`.
+
+## Declarations
+
+- [Log] `func NSLog(_ format: String, _ args: any CVarArg...)`. Available iOS 8.0, iPadOS 8.0,
+  Mac Catalyst 8.0, macOS 10.10, tvOS 9.0, visionOS 1.0, watchOS 2.0; not deprecated. Both
+  functions are grouped under "Diagnostics and Debugging".
+- [Logv] `func NSLogv(_ format: String, _ args: CVaListPointer)`. Available iOS 2.0, iPadOS 2.0,
+  Mac Catalyst 13.0, macOS 10.0, tvOS 9.0, visionOS 1.0, watchOS 2.0; not deprecated.
+- Neither returns a value and neither throws.
+
+## Documented behavior
+
+- [Log], [Logv] Each sends an error-level message to the system's log facility. [Log] says
+  nothing beyond that one line; [Logv] carries the discussion, and `NSLog` is the variadic form
+  of it (the page of `NSLogv` recommends `NSLog` for normal use).
+- [Logv] The message is the format filled from the arguments by the same rules as `NSString`
+  formatting ([fmtSpec]): the specifiers are not exactly C's `printf` ones (`%@` takes an object).
+- [Logv] What is logged is the filled-in text preceded by a time stamp and the process id. A
+  line break is appended unless the format already ends with one.
+- [Logv] Besides the system log, the message also goes to the standard error descriptor when that
+  descriptor is a terminal or has been redirected from its default destination. Sending it
+  anywhere else needs a logging facility of one's own.
+- [Logv] Calls are serialized within the process: one thread logs at a time and each write is
+  complete before the next one starts. They are not serialized with the C standard I/O library,
+  and they do not affect it: in particular nothing buffered there is flushed.
+- [Logv] A caller of `NSLogv` must build the argument list itself (in C with `va_start`, ended with
+  `va_end`). In Swift that list is a `CVaListPointer`, as `withVaList(_:_:)` gives one.
+
+## What a probe can read
+
+The line itself is not a stable datum: its time stamp and process id differ from run to run, and
+the goal of this item forbids recording it. What a probe can read through public API is:
+
+- that the call returns (the probe records a value after it);
+- the effect on the arguments: how often the object behind `%@` is asked for its description;
+- the probe's own state around the call (values written to stdout buffers, other threads).
+
+## Unspecified: confirm with a probe
+
+- U1. Return for each kind of format argument. For each call below the probe records `true`
+  after the call; the answers to tell apart are "returns" or "the process ends" (which leaves no
+  golden; a run that ends is recorded under "Not probed" with its inputs, never with its message):
+  `NSLog("plain")`, `NSLog("")`, `NSLog("ends with newline\n")`, `NSLog("two\nlines")`,
+  `NSLog("%d", Int32(-7))`, `NSLog("%ld", Int.max)`, `NSLog("%u", UInt32.max)`,
+  `NSLog("%x %X %o", 255, 255, 8)`, `NSLog("%f %e %g", 1.5, 1.5, 1.5)`,
+  `NSLog("%@", "swift string")`, `NSLog("%@", NSString(string: "ns"))`,
+  `NSLog("%@", NSNumber(value: 3))`, `NSLog("%@", [1, 2] as NSArray)`, `NSLog("%c", CChar(65))`,
+  `NSLog("%%")`, `NSLog("%2$@ %1$@", "a", "b")`, `NSLog("non-ASCII é 日本 😀")`,
+  a format of 10,000 characters, and `NSLog` with 20 `%d` arguments.
+- U2. `NSLogv` through `withVaList`: `withVaList([Int32(42)]) { NSLogv("%d", $0) }`, the same with
+  `[]` and format `"no args"`, and with `["x" as NSString]` and format `"%@"`; record `true` after
+  each and the value `withVaList` returns when the closure returns a sentinel after the call
+  (e.g. `7`).
+- U3. Description calls. An `NSObject` subclass whose `description` override counts its calls,
+  passed once to `NSLog("%@", obj)`: record the count after the call (0, 1 or more). The same
+  object passed twice (`NSLog("%@ %@", obj, obj)`) and once through `NSLogv`: record each count.
+  A second subclass that also overrides `description(withLocale:)` (if visible) records which of
+  the two counters moves.
+- U4. Concurrency. Eight threads (`DispatchQueue.concurrentPerform(iterations: 8)`) each call
+  `NSLog("%d", i)` 50 times; record that all 400 calls returned (a counter guarded by a lock reads
+  400 after the block).
+- U5. Main-thread requirement: a call from a background `Thread` and from a `DispatchQueue.global()`
+  task, waited on with a semaphore; record `true` from each (returns or not).
+- U6. Standard I/O untouched: after `print("x", terminator: "")` into a stdout that `setvbuf`
+  made fully buffered, call `NSLog("y")`; the probe can read only whether its own subsequent
+  `fflush(stdout)` returns 0. Whether the documented "no flush" holds is visible only in the log,
+  so this item records only the return of `fflush` (0 or EOF).
+
+## Oracle results
+
+- [TI] With `import Foundation`, a probe that forms the function reference `NSLog(_:_:)` builds
+  and runs (`Foundation/TypeIndex/compile_NSLog`, `compiled` = true), and so does one that forms
+  `NSLogv(_:_:)` (`Foundation/TypeIndex/compile_NSLogv`, `compiled` = true). No golden of this area
+  exists yet.
+
+## Not probed
+
+- Every item U1–U6: no golden of this area records it; the inputs are listed under each item.
+- A format whose specifiers ask for more arguments than are given, or for an argument of another
+  type (`NSLog("%@", 5)`, `NSLog("%s", "swift")`, `NSLog("100%")`): C variadic rules make these
+  undefined, so a probe may end the process. If one is probed it is bounded by the cases of U1 that
+  return, and only "returned" or "the process ended" is recorded.
+- The text of the line, its time stamp format, its process-id format, and whether it reaches the
+  simulator's standard error: not readable through public API in a probe, and excluded by the
+  goal. Nashi's choice below is not an oracle answer.
+
+## What Nashi does
+
+- Nashi declares both functions in the module Foundation
+  (`Sources/Foundation/NSLog/NSLog.swift`). The goal of the item fixes the output: the formatted
+  line goes to standard error. Following [Logv], the line is a prefix (time stamp and process id)
+  followed by the text filled in by the same rules as `String(format:)`, with a line break added
+  unless the text ends with one; a write is one call so that concurrent calls do not interleave,
+  and nothing is done to C's buffered standard I/O. The exact prefix is Nashi's own, since no
+  golden records it.
+- `NSLog` forwards to `NSLogv` (or to the same formatting) so that both give the same text.

@@ -59698,8 +59698,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nslogv(_:_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSLogv"
+      "area": "Foundation/NSLog",
+      "compileProbe": "Foundation/NSLog/compile_func_NSLogv"
     },
     {
       "name": "NSLog(_:_:)",
@@ -59716,8 +59716,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nslog(_:_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSLog"
+      "area": "Foundation/NSLog",
+      "compileProbe": "Foundation/NSLog/compile_func_NSLog"
     },
     {
       "name": "NSAppleScript",
