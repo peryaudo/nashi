@@ -258,9 +258,102 @@ public struct IndexPath : Equatable, Hashable, MutableCollection, RandomAccessCo
                 }
             }
             set {
-                var indexes = allValues
-                indexes.replaceSubrange(range, with: newValue.allValues)
-                self = Storage(indexes)
+                switch self {
+                case .empty:
+                    precondition(range.lowerBound == 0 && range.upperBound == 0, "Range \(range) is out of bounds of count 0")
+                    self = newValue
+                case .single(let index):
+                    switch (range.lowerBound, range.upperBound, newValue) {
+                    case (0, 0, .empty),
+                         (1, 1, .empty):
+                        break
+                    case (0, 0, .single(let other)):
+                        self = .pair(other, index)
+                    case (0, 0, .pair(let first, let second)):
+                        self = .array([first, second, index])
+                    case (0, 0, .array(let other)):
+                        self = .array(other + [index])
+                    case (0, 1, .empty),
+                         (0, 1, .single),
+                         (0, 1, .pair),
+                         (0, 1, .array):
+                        self = newValue
+                    case (1, 1, .single(let other)):
+                        self = .pair(index, other)
+                    case (1, 1, .pair(let first, let second)):
+                        self = .array([index, first, second])
+                    case (1, 1, .array(let other)):
+                        self = .array([index] + other)
+                    default:
+                        fatalError("Range \(range) is out of bounds of count 1")
+                    }
+                case .pair(let first, let second):
+                    switch (range.lowerBound, range.upperBound) {
+                    case (0, 0):
+                        switch newValue {
+                        case .empty:
+                            break
+                        case .single(let other):
+                            self = .array([other, first, second])
+                        case .pair(let otherFirst, let otherSecond):
+                            self = .array([otherFirst, otherSecond, first, second])
+                        case .array(let other):
+                            self = .array(other + [first, second])
+                        }
+                    case (0, 1):
+                        switch newValue {
+                        case .empty:
+                            self = .single(second)
+                        case .single(let other):
+                            self = .pair(other, second)
+                        case .pair(let otherFirst, let otherSecond):
+                            self = .array([otherFirst, otherSecond, second])
+                        case .array(let other):
+                            self = .array(other + [second])
+                        }
+                    case (0, 2):
+                        self = newValue
+                    case (1, 2):
+                        switch newValue {
+                        case .empty:
+                            self = .single(first)
+                        case .single(let other):
+                            self = .pair(first, other)
+                        case .pair(let otherFirst, let otherSecond):
+                            self = .array([first, otherFirst, otherSecond])
+                        case .array(let other):
+                            self = .array([first] + other)
+                        }
+                    case (2, 2):
+                        switch newValue {
+                        case .empty:
+                            break
+                        case .single(let other):
+                            self = .array([first, second, other])
+                        case .pair(let otherFirst, let otherSecond):
+                            self = .array([first, second, otherFirst, otherSecond])
+                        case .array(let other):
+                            self = .array([first, second] + other)
+                        }
+                    default:
+                        fatalError("Range \(range) is out of bounds of count 2")
+                    }
+                case .array(let indexes):
+                    var newIndexes = indexes
+                    newIndexes.removeSubrange(range)
+                    switch newValue {
+                    case .empty:
+                        break
+                    case .single(let index):
+                        newIndexes.insert(index, at: range.lowerBound)
+                    case .pair(let first, let second):
+                        newIndexes.insert(first, at: range.lowerBound)
+                        newIndexes.insert(second, at: range.lowerBound + 1)
+                    case .array(let other):
+                        newIndexes.insert(contentsOf: other, at: range.lowerBound)
+                    }
+                    self = Storage(newIndexes)
+                }
             }
         }
 

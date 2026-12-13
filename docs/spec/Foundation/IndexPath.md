@@ -386,6 +386,9 @@ Each item names the inputs whose answers settle it. Paths are written as their i
   Probes `bridge_to_ns_values`, `bridge_any_casts`, `bridge_any_hashable`, and
   `bridge_arrays`.
 
+- U39. The archive that omits `NSIndexPathLength` fails to decode with
+  `NSCocoaErrorDomain` code 4864. Probe `ns_decode_missing_value`.
+
 ## Probes
 
 Public behavior and compilation probes are in `conformance/probes/Foundation/IndexPath/`.
@@ -393,7 +396,8 @@ Public behavior and compilation probes are in `conformance/probes/Foundation/Ind
 ## Implementation notes
 
 - `IndexPath` uses the vendored swift-foundation implementation. Range replacement preserves
-  both sides of the selected range across all four storage forms (D5, U8, and C9).
+  both sides of the selected range in the three-node oracle sample (U8). The setter
+  retains the vendored behavior for the unprobed two-node cases (C9).
 - `NSIndexPath` owns an immutable copy of its indexes. Its comparison uses the unsigned bit
   representation of each index to match U20. The open comparison method uses Objective-C
   dispatch with the vendored `ComparisonResult` enum so base-typed calls reach subclass
@@ -410,7 +414,7 @@ Public behavior and compilation probes are in `conformance/probes/Foundation/Ind
   secure coding (U29).
 - The required decoder initializer is designated and initializes its own storage.
 - Keyed coding uses unsigned base-128 groups of the index bit patterns for the multi-index
-  payload, as inferred from U27. Decoding bounds the count by the payload length and rejects
-  incomplete, overflowing, or excess data. It also reads Nashi's earlier `NS.indexes`
-  representation. The inherited keyed decoder rejects subclasses with a corrupt-coder error
+  payload, as inferred from U27. Decoding requires `NSIndexPathLength`, bounds the count
+  by the payload length for multi-index paths, and rejects incomplete, overflowing, or
+  excess data. The inherited keyed decoder rejects subclasses with a corrupt-coder error
   to match U29. Subclass encoders still use the class name of the running binary.

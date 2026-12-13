@@ -47,17 +47,7 @@ internal func decodeIndexPath(
 }
 
 private func decodePath(with coder: NSCoder) -> IndexPath? {
-    // Read archives written by Nashi before it adopted the oracle layout.
-    if !coder.containsValue(forKey: "NSIndexPathLength") {
-        guard let data = coder.decodeObject(of: NSData.self, forKey: "NS.indexes"),
-              data.length.isMultiple(of: MemoryLayout<Int64>.size) else { return nil }
-        let bytes = UnsafeRawBufferPointer(start: data.bytes, count: data.length)
-        let indexes = stride(from: 0, to: bytes.count, by: MemoryLayout<Int64>.size).lazy.map { offset in
-            Int(Int64(littleEndian: bytes.loadUnaligned(fromByteOffset: offset, as: Int64.self)))
-        }
-        return IndexPath(indexes: indexes)
-    }
-
+    guard coder.containsValue(forKey: "NSIndexPathLength") else { return nil }
     let count = coder.decodeInteger(forKey: "NSIndexPathLength")
     guard coder.error == nil, count >= 0 else { return nil }
     switch count {
