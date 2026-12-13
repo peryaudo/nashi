@@ -300,9 +300,10 @@ golden of that text; each is repaired under its id.
   compile check for `random(using:)`. The latest rerun, `uuid-conform` via
   `harness/long-run`, reported `state=exited` and `exit=killed` after starting
   `tools/conform --filter Foundation/UUID`. The judge printed no verdict for that run.
-  The metadata audit confirmed the struct's area and probe link, the single target-area entry,
-  and that each of the 47 current documentation entries links to a public compile probe
-  whose golden names that probe and matches its source hash.
+  The metadata audit found one struct entry in this area, one target-area listing, and
+  49 Apple documentation URLs among the 55 area entries. The 47 current documentation entries
+  link to 47 distinct public compile probes. Each golden names its probe, matches its Swift
+  source hash, and records `compiles: true`.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
   not declare the method (K5), so the probe names it on Darwin only under `compiler(>=6.3)`: its
   golden of Xcode 26.3 attests nothing about the signature, which rests on D-random and OSS until
