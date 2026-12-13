@@ -279,23 +279,14 @@ The simulator evidence for the pairing differs from row to row.
 | `_NSConcreteMallocBlock` | `__NSMallocBlock__` | `n1_name_nocapture`, `n2_name_capture`, `n3_name_copy_capture` | `allocated` in `n12_heap_storage_capture` and `n12_heap_storage_nocapture` |
 | `_NSConcreteGlobalBlock` | `__NSGlobalBlock__` | `n9_global_class_lookup` | `chain` in `n13_chain_dispatch_destructor_free` and `n13_chain_dispatch_destructor_munmap`, literals of this area by D4 and D9 |
 
-N9 shows that classes of the stack and global names exist under `NSBlock`. It
-does not show which blocks have them. N13 asks that of a literal of the global
-area, so the global row rests on the goldens of its two chain probes. For the
-stack row there is no such observation. See
-[Pairing of the stack name](#pairing-of-the-stack-name).
-
-Registration uses `NSBlock` as the immediate superclass for all three,
-following the superclass chains above. D4 and D6 identify the storage
-areas by their roles in construction and copying. The simulator records
-the heap name on Swift objects, including the file-scope Swift literal
-before copying in `n8_filescope_literal`. N9 confirms the registered stack
-and global names and ancestry by class lookup. Giving the stack name to the
-stack area is Nashi's inference from the name. The global name goes to the
-global area, the pairing N13 asks the simulator about. The Linux BlockLiterals test below checks
-which registered classes the original Objective-C literals and their copies use. The
-native runtime checks also compare each class address with its storage area. They
-verify that Linux does what the table says, not that the simulator does.
+The ELF runtime registers all three classes directly under `NSBlock`, matching
+the chains in N1–N5, N9 and N13. The two N12 probes record heap allocation for
+Swift blocks with and without captures. The N13 chain probes identify the global
+class on two file-scope Dispatch literals (D4 and D9). Nashi assigns the stack
+class to the stack area based on its registered name and the storage role
+described in D4 and D6. Direct simulator coverage for this assignment is listed
+under [Pairing of the stack name](#pairing-of-the-stack-name). The Linux checks
+below verify the assignments on the Nashi target.
 
 `make conform FILTER=Foundation/BlockClasses` judged the Nashi target
 and reported `Foundation/BlockClasses: public 34/34 PASS` through N13.

@@ -264,8 +264,8 @@ clang -target aarch64-nashi-linux-gnu -fuse-ld=lld a.o <dir>/lib/objcrt.o -L <di
 **Block class names (closed).** The ELF port registers the stack, heap and global storage areas
 as `__NSStackBlock__`, `__NSMallocBlock__` and `__NSGlobalBlock__`, respectively.
 Each inherits directly from `NSBlock`, which inherits from `NSObject`. The simulator
-records `__NSMallocBlock__` and its chain for noncapturing, capturing and copied
-capturing Swift blocks (N1–N3). The stack and global chains come from
+records `__NSMallocBlock__` and its chain for noncapturing and capturing Swift
+blocks and for copies of both (N1–N4). The stack and global chains come from
 `n9_stack_class_lookup` and `n9_global_class_lookup`. See the
 [spec memo](../../../docs/spec/Foundation/BlockClasses.md#observed).
 N10 records the heap name before and after copying local and file-scope Swift
