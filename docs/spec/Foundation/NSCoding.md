@@ -1009,8 +1009,9 @@ Each through `archivedData(withRootObject:requiringSecureCoding: true)` and
 
   The inner reads and the one-call readers record the localized description “The data
   couldn’t be read because it isn’t in the correct format.” Their debug descriptions
-  identify the unexpected node class under the key in the table and list `NSString` and
-  the outer collection class (`NSArray` or `NSDictionary`) as allowed. The probes replace
+  identify the unexpected node class under the key in the table. In the recorded text,
+  the allowed classes appear as `NSString` then `NSArray` for array elements (b,i) and
+  `NSDictionary` then `NSString` for dictionary keys (d,m) and values (f,k). The probes replace
   the module name and hexadecimal addresses with `<module>` and `0x?` and remove bracketed
   paths. For the outer throw the holder probes record only the domain and code.
 
@@ -1208,13 +1209,15 @@ its own the name of each overridden method called and the type code it receives 
   Observed in `x7_allowed_classes`, `x7_error`, `x7_failure_policy`, `x7_requires_secure`,
   `x7_system_version`. The version is 1000. Security is off, the policy is raiseException and
   allowed classes and error are nil.
-- X8. In `x8_version_archiver` (after one keyed encode) and `x8_version_unarchiver` (a
-  freshly opened reader), `version(forClassName:)` gives 1 for `"NSString"` and `NSNotFound`
+- X8. The keyed coder probes call `version(forClassName:)` through an `NSCoder` reference.
+  In `x8_version_archiver` (after one keyed encode) and `x8_version_unarchiver` (before
+  decoding the root), the method gives 1 for `"NSString"` and `NSNotFound`
   (9223372036854775807) for `"probe.NoSuchClass"`. In `x8_version_coder_short` the probe's
   override supplies 3 and `NSNotFound` respectively. Its inherited `systemVersion` is 1000.
   Calling the inherited `version(forClassName:)` ended the process (see below).
   In `x8_version_archiver_classes` and `x8_version_unarchiver_classes`, both keyed coders
   return 1 for `NSString` and 0 for each of `NSArray`, `NSNumber`, `NSDictionary` and `NSData`.
+  Thus a known class can have version 0. The unknown name above gives a distinct result.
 
 ### G: what every class inherits from NSObject
 
@@ -1294,8 +1297,9 @@ The archive probes read the property list with `PropertyListSerialization` (see
   | Notification | `NS.name` NSString | `NS.object` nil | `NS.userinfo` NSDictionary |
   | Measurement | `NS.value` Double 1.5 | `NS.unit` other | — |
 
-  The call log and archive fields differ for strings and collections. The strings send
-  `NS.bytes`, while Y10 shows a leaf and an inline `NS.string`. The collections send
+  Both immutable strings send `NS.bytes` to the recording coder and appear as string
+  leaves in Y10. The mutable string also sends `NS.bytes`, but its archive stores
+  `NS.string` inline in an object dictionary. The collections send
   each key and value separately under indexed names. In Y10 the array has one
   `NS.objects` array and the dictionary has parallel `NS.keys` and `NS.objects` arrays.
 - Y10b. `encodeEncodable(_:forKey:)` of an `Int` succeeds. In `y10b_archive_scalar` and
@@ -1330,9 +1334,10 @@ The archive probes read the property list with `PropertyListSerialization` (see
     throwing. The initializer ran only once across both calls. The probe records the
     errors caught by the caller and leaves the unarchiver's `error` property unobserved.
   - (e) The probes edit a binary archive of `"abc"`, serialize again and call
-    `unarchivedObject(ofClass: NSString.self, from:)`. Both conditional edits below
-    report `edit_applied` true after reading back the changed entry before serialization.
-    The error records include the domain, code and localized description.
+    `unarchivedObject(ofClass: NSString.self, from:)`. The edits to `$objects[0]` and
+    `$top.root` both report `edit_applied` true after reading back the changed entry
+    before serialization. The error records include the domain, code and localized
+    description. These probes omit the debug description.
     - `y12_e_objects_replaced` puts `"x"` in place of `$objects`. The read throws
       `NSCocoaErrorDomain` 4864 with the same localized description as S10.
     - `y12_e_null_replaced` sets `$objects[0]` to `"y"`. The read returns `"abc"` without
@@ -1460,8 +1465,8 @@ inputs; the probes named take the place of the one that ended.
   Bounded by `x8_version_coder_short` (a subclass overriding the method) and the
   `x8_version_archiver` and `x8_version_unarchiver` probes.
 - Y15. An empty `NSNumber` subclass constructed through the inherited `init(value:)` for
-  an integer ended the process (discard records `43b4ce875` for `y15_number_decode` and
-  `ec286f150` for `y15_number_archive`). Construction requires a concrete initializer.
+  an integer ended the process (discard records `bb4133d4a` for `y15_number_decode` and
+  `b4e2ad533` for `y15_number_archive`). Construction requires a concrete initializer.
   The ordinary numbers in R4 bound the case. This observation gives no precondition on
   the archiver or reader.
 - F8. `NSKeyedUnarchiver()` (the deprecated `init()`), before any property was read.
