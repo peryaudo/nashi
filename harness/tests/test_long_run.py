@@ -542,6 +542,8 @@ assert "--output-schema" in args and "--json" in args
 assert "NASHI_ITEM" not in os.environ
 assert os.environ["NASHI_ROLE"] == "implementer"
 assert Path(os.environ["NASHI_LONG_RUN_SOCKET"]).is_socket()
+assert "shell_environment_policy.set.NASHI_LONG_RUN_SOCKET=" + json.dumps(os.environ["NASHI_LONG_RUN_SOCKET"]) in args
+assert 'approval_policy="never"' in args
 cwd = Path.cwd()
 assert cwd == Path(args[args.index("-C") + 1])
 assert cwd.parent == root / ".harness" and (cwd / ".git").is_dir()
@@ -559,6 +561,11 @@ if case == "undetermined":
     sys.exit(1)
 if case == "launch-error":
     sys.exit("unexpected argument: --invalid")
+if case == "unmatched-command":
+    event("item.completed", item=dict(id="item_0", type="command_execution",
+          command="harness/long-run start codex-session-check true",
+          aggregated_output="harness/long-run: No such file or directory", exit_code=127))
+    sys.exit(0)
 if case in ("deadline", "leftovers"):
     print("stdout before deadline", flush=True)
     print("stderr before deadline", file=sys.stderr, flush=True)
@@ -685,6 +692,7 @@ class CodexSessionCheckTest(unittest.TestCase):
                 ("works", 0, "works", "agreed with the run's exit status"),
                 ("fails", 1, "fails", "test sandbox lost the worker"),
                 ("launch-error", 1, "fails", "unexpected argument: --invalid"),
+                ("unmatched-command", 1, "fails", "unmatched command (exit 127): harness/long-run start"),
                 ("undetermined", 75, "undetermined", "usage limit reached"),
                 ("no-wait", 1, "fails", "No successful start and later completed wait"),
                 ("missing-file", 1, "fails", "missing or invalid long-run exit file")):
@@ -693,7 +701,7 @@ class CodexSessionCheckTest(unittest.TestCase):
                 self.assertEqual((actual_code, answer["status"]), (code, status), answer)
                 self.assertEqual(set(answer), {"status", "reason"})
                 self.assertIn(reason, answer["reason"])
-        self.assertEqual(self.sessions.read_text().splitlines(), ["session"] * 6)
+        self.assertEqual(self.sessions.read_text().splitlines(), ["session"] * 7)
         self.assertEqual(list((self.repo / ".harness").iterdir()), [])
 
     def test_sandbox_preflight_requires_the_detached_run_to_survive(self):

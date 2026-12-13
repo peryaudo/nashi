@@ -181,7 +181,7 @@ def claude_command(role, front, schema, session=None):
     return command
 
 
-def codex_command(role, front, schema_file, answer_file, session=None, *, cwd=ROOT):
+def codex_command(role, front, schema_file, answer_file, session=None, *, cwd=ROOT, listener=None):
     hook = 'hooks.PreToolUse=[{matcher="*",hooks=[{type="command",command=%s,timeout=60}]}]' % json.dumps(
         "python3 " + json.dumps(CODEX_HOOK))
     command = ["codex", "exec", "-C", cwd]
@@ -194,8 +194,11 @@ def codex_command(role, front, schema_file, answer_file, session=None, *, cwd=RO
         command += ["resume"]
     command += ["-m", front["model"], "--json", "-o", answer_file,
                 "--dangerously-bypass-hook-trust", "-c", hook]
+    if listener is not None:
+        # The tool shell can have a different environment from the Codex process.
+        command += ["-c", f"shell_environment_policy.set.{SOCKET_ENV}={json.dumps(listener.getsockname())}"]
     if sandbox:
-        command += ["-c", "sandbox_workspace_write.network_access=true"]
+        command += ["-c", 'approval_policy="never"', "-c", "sandbox_workspace_write.network_access=true"]
     else:
         command += ["--dangerously-bypass-approvals-and-sandbox"]
     if front.get("effort"):
@@ -386,6 +389,9 @@ def serve_long_run(listener, role, deadline, sandboxed, scratch=None, diagnostic
                                     sandboxed, scratch, diagnostics)
         except (OSError, ValueError, RecursionError, subprocess.SubprocessError, ContinuationFailed) as error:
             result = (1, "", f"long-run: {error}\n")
+        if diagnostics is not None:
+            status, stdout, stderr = result
+            diagnostics.requests.append(f"supervisor start reply (exit {status}): {(stderr or stdout).strip()}")
         try:
             connection.sendall(json.dumps(result).encode())
         except (BrokenPipeError, ConnectionResetError):
@@ -663,7 +669,7 @@ def run_codex(role, front, body, schema, task, cleanup, deadline):
         prompt = codex_task(role, body, task)
         for turn in range(MAX_CONTINUATIONS + 1):
             answer_file = os.path.join(tmp, f"answer-{turn}")
-            command = codex_command(role, front, schema_file, answer_file, session)
+            command = codex_command(role, front, schema_file, answer_file, session, listener=listener)
             done, results, waited = run_session(command, prompt, role, cleanup, deadline, listener)
             answer, reason, record = codex_answer(done, answer_file, schema)
             if session:
@@ -718,7 +724,7 @@ def check_long_run_evidence(done, scratch, script):
     """Read Codex command_execution events and the long-run files. Ignore the answer."""
     started = waited = False
     seen = set()
-    outputs, errors, invalid = [], [], []
+    outputs, errors, invalid, other_tools = [], [], [], []
     for line in done.stdout.splitlines():
         try:
             event = parse_json(line)
@@ -736,6 +742,10 @@ def check_long_run_evidence(done, scratch, script):
         if not isinstance(item, dict) or not isinstance(item.get("type"), str):
             raise ValueError("invalid Codex item")
         if item["type"] != "command_execution":
+            if item["type"] == "agent_message" and isinstance(item.get("text"), str):
+                other_tools.append(f"Codex message: {item['text'][:500]}")
+            elif item["type"] != "reasoning":
+                other_tools.append(f"Codex item: {item['type']}")
             continue
         ident, command, output, code = (item.get(key) for key in ("id", "command", "aggregated_output", "exit_code"))
         if not all(isinstance(value, str) for value in (ident, command, output)) or not ident or ident in seen:
@@ -743,6 +753,7 @@ def check_long_run_evidence(done, scratch, script):
         seen.add(ident)
         words = check_command(command)
         if len(words) < 3 or words[0] != str(script) or words[2] != CHECK_NAME:
+            other_tools.append(f"unmatched command (exit {code}): {command[:500]}\n{output.strip()[:500]}")
             continue
         outputs.append(f"{words[1]} (exit {code}): {output.strip() or '(no output)'}")
         if type(code) is not int or code != 0:
@@ -757,14 +768,15 @@ def check_long_run_evidence(done, scratch, script):
     service = "\n".join([*errors, done.stderr, *plain]).strip()
     if not waited and (LIMIT.search(service) or CHECK_EXTERNAL.search(service)):
         return "undetermined", service[-1000:]
+    detail = "\n".join(filter(None, ("\n".join(outputs)[-2000:],
+                                     "\n".join(other_tools)[-2000:], service[-1000:])))
     if done.returncode:
-        detail = "\n".join([*outputs, service]).strip() or done.stdout.strip()
-        return "fails", f"Codex exited {done.returncode}" + (f"\n{detail[-2000:]}" if detail else "")
+        detail = detail or done.stdout.strip()[-2000:]
+        return "fails", f"Codex exited {done.returncode}" + (f"\n{detail}" if detail else "")
     if invalid or not done.stdout.strip():
         return "fails", "Codex did not emit a readable event stream"
 
     if not waited:
-        detail = ("\n".join(outputs) or service)[-2000:]
         return "fails", "No successful start and later completed wait in Codex tool output" + (f"\n{detail}" if detail else "")
 
     run = scratch / ".harness" / "long-run" / CHECK_NAME
@@ -796,11 +808,12 @@ class LongRunDiagnostics(ExitStack):
     def __init__(self):
         super().__init__()
         self.launches = []
+        self.requests = []
 
     def describe(self):
         if not self.launches:
-            return "supervisor recorded no worker launch"
-        lines = []
+            return "\n".join([*self.requests, "supervisor recorded no worker launch"])
+        lines = list(self.requests)
         for child, log in self.launches:
             code = child.returncode
             outcome = f"signal {-code}" if code is not None and code < 0 else f"exit {code}"
@@ -821,6 +834,7 @@ def run_long_run_check(scratch):
     wait = shlex.join([str(script), "wait", CHECK_NAME, "5"])
     task = codex_task(role, "Your only assignment is the fixed check below. It has no item branch or commit.",
                       f"Use separate shell tool calls, each with working directory {scratch}.\n"
+                      "Use the default tool permissions. The supervisor handles the detached run.\n"
                       f"First run exactly this command:\n{start}\n"
                       f"Then run exactly this command in a later tool call:\n{wait}\n"
                       "Repeat the wait in later calls while it prints state=running. "
@@ -829,7 +843,8 @@ def run_long_run_check(scratch):
     subprocess.run(["git", "init", "-q"], cwd=scratch, check=True, timeout=10, capture_output=True, text=True)
     with (codex_files(WORK) as (tmp, listener, schema_file),
           LongRunDiagnostics() as diagnostics):
-        command = codex_command(role, front, schema_file, os.path.join(tmp, "answer-0"), cwd=scratch)
+        command = codex_command(role, front, schema_file, os.path.join(tmp, "answer-0"), cwd=scratch,
+                                listener=listener)
         cleanup = {}
         try:
             done, _, _ = run_session(command, task, role, cleanup, time.monotonic() + min(STEP_CAP_S, 200),

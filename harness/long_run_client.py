@@ -17,7 +17,11 @@ def main():
         raise ValueError("start request is too large")
     with socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as conn:
         conn.settimeout(25)
-        conn.connect(os.environ[SOCKET_ENV])
+        path = os.environ[SOCKET_ENV]
+        try:
+            conn.connect(path)
+        except OSError as error:
+            raise OSError(f"connecting to {path}: {error.strerror}") from error
         conn.sendall(request)
         status, stdout, stderr = json.loads(conn.recv(MAX_REQUEST))
     sys.stdout.write(stdout)
