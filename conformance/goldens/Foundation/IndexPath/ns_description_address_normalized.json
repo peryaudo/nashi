@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexPath/ns_description_address_normalized",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": ["<NSIndexPath: <addr>> {length = 0, path = }", "<NSIndexPath: <addr>> {length = 1, path = 0}", "<NSIndexPath: <addr>> {length = 2, path = 1 - 2}", "<NSIndexPath: <addr>> {length = 3, path = 1 - 2 - 3}"]
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": ["<NSIndexPath: <addr>> {length = 0, path = }", "<NSIndexPath: <addr>> {length = 1, path = 0}", "<NSIndexPath: <addr>> {length = 2, path = 1 - 2}", "<NSIndexPath: <addr>> {length = 3, path = 1 - 2 - 3}"]
+    },
+    {
+      "key": "hasAddress",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bf5460040fecc976438574aa0f72c255508be7e5697c6e06106aad08f2c87e5"
+}

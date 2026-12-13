@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/IndexPath/ns_description_bridged_vs_constructed",
+  "records": [
+    {
+      "key": "bridged",
+      "kind": "value",
+      "value": ["<NSIndexPath: <addr>> {length = 0, path = }", "<NSIndexPath: <addr>> {length = 1, path = 0}", "<NSIndexPath: <addr>> {length = 2, path = 1 - 2}", "<NSIndexPath: <addr>> {length = 3, path = 1 - 2 - 3}"]
+    },
+    {
+      "key": "constructed",
+      "kind": "value",
+      "value": ["<NSIndexPath: <addr>> {length = 0, path = }", "<NSIndexPath: <addr>> {length = 1, path = 0}", "<NSIndexPath: <addr>> {length = 2, path = 1 - 2}", "<NSIndexPath: <addr>> {length = 3, path = 1 - 2 - 3}"]
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "bridgedDebug",
+      "kind": "value",
+      "value": ["<NSIndexPath: <addr>> {length = 0, path = }", "<NSIndexPath: <addr>> {length = 1, path = 0}", "<NSIndexPath: <addr>> {length = 2, path = 1 - 2}", "<NSIndexPath: <addr>> {length = 3, path = 1 - 2 - 3}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f76205b6fc515b9a1422d0953eb0d37c594937861cbd9ff2968e952f8ff9bbbd"
+}
