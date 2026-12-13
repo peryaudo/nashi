@@ -1,0 +1,108 @@
+{
+  "probe": "Foundation/String/range_regex_anchored_width_substring",
+  "records": [
+    {
+      "key": "nil without asciiPatternFullwidth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil without fullwidthPatternAscii",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil without sameFullwidth",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "nil without sameAscii",
+      "kind": "value",
+      "value": [8, 11]
+    },
+    {
+      "key": "nil without startBeforeMatch",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil width asciiPatternFullwidth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil width fullwidthPatternAscii",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil width sameFullwidth",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "nil width sameAscii",
+      "kind": "value",
+      "value": [8, 11]
+    },
+    {
+      "key": "nil width startBeforeMatch",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US without asciiPatternFullwidth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US without fullwidthPatternAscii",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US without sameFullwidth",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "en_US without sameAscii",
+      "kind": "value",
+      "value": [8, 11]
+    },
+    {
+      "key": "en_US without startBeforeMatch",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US width asciiPatternFullwidth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US width fullwidthPatternAscii",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US width sameFullwidth",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "en_US width sameAscii",
+      "kind": "value",
+      "value": [8, 11]
+    },
+    {
+      "key": "en_US width startBeforeMatch",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78eedefea20853fc268383451c0a4bd5f00d8f831921305d592b923b3c479e8f"
+}

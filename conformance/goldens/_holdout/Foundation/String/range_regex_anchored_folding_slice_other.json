@@ -1,0 +1,248 @@
+{
+  "probe": "Foundation/String/range_regex_anchored_folding_slice_other",
+  "records": [
+    {
+      "key": "nil without plainPatternAccented",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil without accentedPatternPlain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil without asciiDigitsFullwidth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil without fullwidthDigitsAscii",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil without sameAccent",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "nil without startBeforeMatch",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil diacritic plainPatternAccented",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil diacritic accentedPatternPlain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil diacritic asciiDigitsFullwidth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil diacritic fullwidthDigitsAscii",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil diacritic sameAccent",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "nil diacritic startBeforeMatch",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil width plainPatternAccented",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil width accentedPatternPlain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil width asciiDigitsFullwidth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil width fullwidthDigitsAscii",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil width sameAccent",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "nil width startBeforeMatch",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil both plainPatternAccented",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil both accentedPatternPlain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil both asciiDigitsFullwidth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil both fullwidthDigitsAscii",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil both sameAccent",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "nil both startBeforeMatch",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR without plainPatternAccented",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR without accentedPatternPlain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR without asciiDigitsFullwidth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR without fullwidthDigitsAscii",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR without sameAccent",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "fr_FR without startBeforeMatch",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR diacritic plainPatternAccented",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR diacritic accentedPatternPlain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR diacritic asciiDigitsFullwidth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR diacritic fullwidthDigitsAscii",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR diacritic sameAccent",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "fr_FR diacritic startBeforeMatch",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR width plainPatternAccented",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR width accentedPatternPlain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR width asciiDigitsFullwidth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR width fullwidthDigitsAscii",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR width sameAccent",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "fr_FR width startBeforeMatch",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR both plainPatternAccented",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR both accentedPatternPlain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR both asciiDigitsFullwidth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR both fullwidthDigitsAscii",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR both sameAccent",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "fr_FR both startBeforeMatch",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdcbb43c0aa0601fdd6fe98894ab4da2d5217467f91abf04ae08483abd7bc21f"
+}

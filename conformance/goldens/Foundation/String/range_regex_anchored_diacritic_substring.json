@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/String/range_regex_anchored_diacritic_substring",
+  "records": [
+    {
+      "key": "nil without plainPatternPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil without plainPatternDecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil without accentedPatternPlain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil without sameAccent",
+      "kind": "value",
+      "value": [4, 8]
+    },
+    {
+      "key": "nil without samePlain",
+      "kind": "value",
+      "value": [9, 13]
+    },
+    {
+      "key": "nil without startBeforeMatch",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil diacritic plainPatternPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil diacritic plainPatternDecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil diacritic accentedPatternPlain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil diacritic sameAccent",
+      "kind": "value",
+      "value": [4, 8]
+    },
+    {
+      "key": "nil diacritic samePlain",
+      "kind": "value",
+      "value": [9, 13]
+    },
+    {
+      "key": "nil diacritic startBeforeMatch",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US without plainPatternPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US without plainPatternDecomposed",
+      "kind": "value",
+      "value": [14, 18]
+    },
+    {
+      "key": "en_US without accentedPatternPlain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US without sameAccent",
+      "kind": "value",
+      "value": [4, 8]
+    },
+    {
+      "key": "en_US without samePlain",
+      "kind": "value",
+      "value": [9, 13]
+    },
+    {
+      "key": "en_US without startBeforeMatch",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US diacritic plainPatternPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US diacritic plainPatternDecomposed",
+      "kind": "value",
+      "value": [14, 18]
+    },
+    {
+      "key": "en_US diacritic accentedPatternPlain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US diacritic sameAccent",
+      "kind": "value",
+      "value": [4, 8]
+    },
+    {
+      "key": "en_US diacritic samePlain",
+      "kind": "value",
+      "value": [9, 13]
+    },
+    {
+      "key": "en_US diacritic startBeforeMatch",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26cfcab2b78f7dbf2508c33342b1b7712cf270a6c7d7f85df79dcd6791483e8f"
+}
