@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/k12_temporary_directory_url_equal",
+  "records": [
+    {
+      "key": "url_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "path_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url_has_trailing_slash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "458440f4c08c074ef8c20c912cefbcd35358dc4a341cf08ed28243be8fb0bdf7"
+}

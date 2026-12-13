@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/k12_temporary_directory_slash",
+  "records": [
+    {
+      "key": "has_suffix_slash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "non_empty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00d0e582dee3eff4390734fc1bf19208d72abf2b45fb0b775a336bd722dc7e4b"
+}
