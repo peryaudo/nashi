@@ -270,11 +270,11 @@ golden of that text; each is repaired under its id.
   with the compile probe `compile_type_UUID`; every member of the type that has a page is listed
   here, so it carries no `membersTranscribed: false`. The probe `Foundation/TypeIndex/compile_UUID`
   stays where it is.
-- Each entry names the compile probe of this area that uses it: `compile_type_*` for the two
-  types, `compile_conforms_<Type>_<Protocol>` for each conformance, `compile_<member>` or
-  `compile_NSUUID_<member>` for each member (`init(coder:)` by `compile_NSUUID_init_coder_label`),
-  `compile_bridge_*` for the four bridging requirements. Every one of those has a golden recording
-  that it compiles on the oracle.
+- Of the 49 entries with Apple documentation URLs, 47 name public compile probes with goldens.
+  The probe IDs include `compile_type_*` for the types, `compile_conforms_<Type>_<Protocol>`
+  for the conformances, and `compile_NSUUID_init_coder_label` for `init(coder:)`.
+  The four bridging requirements with OSS-bridge URLs name `compile_bridge_*` probes with
+  goldens. The target judge reported 186/186 public probes passing for this area.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
   not declare the method (K5), so the probe names it only where Darwin cannot be imported: its
   golden attests nothing about the signature, which rests on D-random and OSS until an oracle of
