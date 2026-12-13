@@ -44,25 +44,10 @@ run covers the baseline probes, the later collection and value coding probes
 (Y16–Y19), and the six file archive probes (Y1), including `y1_file_invalid_root`
 and `y1_file_corrupt_member`. It also covers the secure coding flag
 transitions and setter preconditions in S11 and the WritingOptions raw-value
-probes described under Target dependencies. Subsequent verification attempts
-ended before a verdict. On kept branch revision `72611d10a`,
-both `make build` and `make conform FILTER=Foundation/NSCoding` reported
-`state=exited` and `exit=killed` after printing their underlying commands.
-The conformance attempt printed no probe count. A retry at kept branch
-revision `82fe481d4` also reported `exit=killed` after printing
-`tools/conform --filter Foundation/NSCoding`, with no probe count.
-Retries at kept branch revisions `47a206288`, `a364e8e8d`, `f8d5033b0` and
-`54114cac3` produced the same output and ended before a verdict. The retry at `d5b9ae9c6`
-reported `state=exited` and `exit=killed` with no command output or probe count.
-At `6be3b9d7c`, the retry again printed
-`tools/conform --filter Foundation/NSCoding` and reported `exit=killed`
-without a probe count. At `b49418496`, the retry printed the same command
-and reported `state=exited` and `exit=killed` without a probe count.
-The target judge retry at `d32a9bbf3` also printed
-`tools/conform --filter Foundation/NSCoding` and reported `state=exited`
-and `exit=killed` without a probe count. A retry at `82339c519` printed
-the same command and ended with `state=exited` and `exit=killed` before
-printing a probe count.
+probes described under Target dependencies. Subsequent verification attempts ended before a verdict. The build retry at
+`72611d10a` and the conformance retries through `10430bfce` reported
+`state=exited` and `exit=killed`. The latest attempt printed
+`tools/conform --filter Foundation/NSCoding` and produced no probe count.
 The oracle answers and remaining coverage gaps are recorded in
 [Unspecified](#unspecified-by-the-pages-and-answers-from-public-probes) and
 [Not probed](#not-probed).
