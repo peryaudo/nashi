@@ -871,9 +871,9 @@ the receiver for all three kinds (`q1_*` through `q7_*`).
   with none; two splits of one absolute text (`b/c` on `…/a/` against `c` on `…/a/b/`); the same
   string and equal bases made separately (S3 predicts: equal only when both the relative string
   and the base are equal).
-- Q4. Other arguments: `nil`; an `NSString` holding the same text; a `URL` of the same text
-  passed as `Any` (it arrives bridged or boxed: `true` or `false`); an `NSURLComponents` of the
-  same text; an `NSObject`.
+- Q4. A `URL` of the same text passed as `Any` compares equal (`q4_url_as_any`).
+  An `NSURLComponents` or an `NSString` made from that text compares unequal
+  (`q4_components`, `q4_nsstring`), as do nil and a plain object (`q4_nil`, `q4_nsobject`).
 - Q5. `hash`: equal for every pair of Q1; for each pair of Q2 and Q3 whether the two hashes are
   equal (S3 predicts equal hashes for the pairs of Q3 that share the relative string, equal or
   not); stable across two readings; `Set<NSURL>` of the pairs (its count); `NSURL` as a
@@ -970,10 +970,10 @@ Oracle answers for B1–B12:
   `isEqual` to the expected object.
 - B11. `Optional` and `nil`: `(nil as URL?) as NSURL?` is `nil`; `(u as URL?) as NSURL?` is the
   object; `NSURL(string: "http://exa mple.com") as URL?` follows C2.
-- B12. A subclass: a `final class` of the probe inheriting from `NSURL` with no members added,
-  made with `init(string:relativeTo:)` (D7: the designated initializer): `(s as URL) as NSURL
-  === s`, `is` the subclass after the round trip, the standard readings through `URL`. Whether
-  the subclass builds is found by building; if it does not, the item is recorded under K.
+- B12. In `b12_subclass` an empty final subclass compiles and inherits
+  `init(string:relativeTo:)` (D7). The bridged value keeps the relative text and a base,
+  resolves the path against that base and retains the query. Converting it back
+  gives the same subclass instance.
 
 ### X: together
 
@@ -1086,6 +1086,9 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 - N11. A recording coder could settle the exact keys by encoding a relative
   URL with a base. Nashi uses NS.base and NS.relative. The round trip in
   Foundation/NSCoding `r9_url_relative` establishes the retained base and text.
+  To check initializer inheritance beyond B12, pass a keyed reader of those
+  fields to an empty subclass's `init(coder:)` and bridge the result. Nashi
+  initializes the subclass with the same URL storage as the base class.
 - N12. Try malformed authority bytes such as `http://[` in the data initializer
   to distinguish a repaired path from a rejected representation. Read the
   relative string and bytes as well as the absolute string. Nashi treats text

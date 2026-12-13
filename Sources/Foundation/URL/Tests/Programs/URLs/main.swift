@@ -208,6 +208,18 @@ check(restored?.relativeString == onFirst.relativeString, "archiving keeps the r
 check(restored?.baseURL == onFirst.baseURL, "archiving keeps the base")
 check(restored?.absoluteString == onFirst.absoluteString, "archiving keeps the resolved text")
 
+// NSURL.md B12, P8, N11. Exercise the inherited required initializer directly.
+let writer = NSKeyedArchiver(requiringSecureCoding: true)
+let withPort = DerivedURL(string: "image", relativeTo: url("https://host.example:8123/assets/"))!
+withPort.encode(with: writer)
+let reader = try NSKeyedUnarchiver(forReadingFrom: writer.encodedData)
+let decoded = DerivedURL(coder: reader)!
+reader.finishDecoding()
+check(decoded.relativeString == withPort.relativeString && decoded.baseURL == withPort.baseURL,
+      "the inherited coder initializer restores the relative URL and its base")
+check(decoded.port?.intValue == 8123 && decoded.port === decoded.port, "the decoded URL retains its inherited port")
+check((decoded as URL) as NSURL === decoded, "bridging preserves the decoded subclass instance")
+
 // NSURL.md G2-G3. An escaped percent sign does not introduce another escape.
 let literal = NSURL(fileURLWithPath: "/folder/%00", isDirectory: false)
 check(String(cString: literal.fileSystemRepresentation) == "/folder/%00", "literal percent followed by zeros")

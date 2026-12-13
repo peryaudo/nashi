@@ -9,16 +9,25 @@ public let NSURLFileScheme = "file"
 
 @objc(NSURL)
 open class NSURL: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
-    private let value: URL
-    private let storedPort: NSNumber?
-    private let invalidPath: Bool
-    private let originalBytes: Data?
+    private struct Storage {
+        let value: URL
+        let port: NSNumber?
+        let invalidPath: Bool
+        let originalBytes: Data?
+
+        init(_ value: URL, invalidPath: Bool = false, originalBytes: Data? = nil) {
+            self.value = value
+            port = value.referencePort.map { NSNumber(value: $0) }
+            self.invalidPath = invalidPath
+            self.originalBytes = originalBytes
+        }
+    }
+
+    private let storage: Storage
+    private var value: URL { storage.value }
 
     internal init(value: URL, invalidPath: Bool = false, originalBytes: Data? = nil) {
-        self.value = value
-        self.invalidPath = invalidPath
-        self.originalBytes = originalBytes
-        storedPort = value.referencePort.map { NSNumber(value: $0) }
+        storage = Storage(value, invalidPath: invalidPath, originalBytes: originalBytes)
         super.init()
     }
 
@@ -40,10 +49,7 @@ open class NSURL: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
 
     public init?(string URLString: String, relativeTo baseURL: URL?) {
         guard let url = URL(referenceString: URLString, base: baseURL) else { return nil }
-        value = url
-        storedPort = url.referencePort.map { NSNumber(value: $0) }
-        invalidPath = false
-        originalBytes = nil
+        storage = Storage(url)
         super.init()
     }
 
@@ -125,12 +131,12 @@ open class NSURL: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         NSURL(dataRepresentation: data, relativeTo: baseURL).absoluteURL!
     }
 
-    open var dataRepresentation: Data { originalBytes ?? Data(relativeString.utf8) }
+    open var dataRepresentation: Data { storage.originalBytes ?? Data(relativeString.utf8) }
 
     // P1-P12. Resolve using the reference type's rules before decoding path characters.
     open var relativeString: String { value.relativeString }
     open var baseURL: URL? { value.baseURL }
-    open var absoluteString: String? { invalidPath ? nil : value.referenceAbsoluteString }
+    open var absoluteString: String? { storage.invalidPath ? nil : value.referenceAbsoluteString }
     open var absoluteURL: URL? {
         guard let absoluteString else { return nil }
         if baseURL == nil { return bridgedValue }
@@ -141,7 +147,7 @@ open class NSURL: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     open var user: String? { value.user }
     open var password: String? { value.password }
     open var host: String? { value.host }
-    open var port: NSNumber? { storedPort }
+    open var port: NSNumber? { storage.port }
     open var query: String? { value.query }
     open var fragment: String? { value.fragment }
     open var resourceSpecifier: String? { value.referenceSpecifier }
@@ -163,14 +169,14 @@ open class NSURL: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     // G1-G4. Keep escaped slashes in the file system representation, stopping at
     // an embedded NUL or the last available byte even on failure.
     open var fileSystemRepresentation: UnsafePointer<CChar> {
-        guard !invalidPath, let text = value.referenceFileSystemString else {
+        guard !storage.invalidPath, let text = value.referenceFileSystemString else {
             preconditionFailure("The URL has no file system representation")
         }
         return (text as NSString).utf8String!
     }
 
     open func getFileSystemRepresentation(_ buffer: UnsafeMutablePointer<CChar>, maxLength maxBufferLength: Int) -> Bool {
-        !invalidPath && value.writeReferencePath(buffer, capacity: maxBufferLength)
+        !storage.invalidPath && value.writeReferencePath(buffer, capacity: maxBufferLength)
     }
 
     // A1-A9. Edit the escaped relative path in place between the authority and query.
@@ -233,10 +239,14 @@ open class NSURL: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     // docs/spec/Foundation/NSCoding.md K5, R9.
     open class var supportsSecureCoding: Bool { true }
 
-    public required convenience init?(coder: NSCoder) {
+    // B12. Subclasses outside Foundation cannot inherit the internal value initializer.
+    public required init?(coder: NSCoder) {
         let base = coder.decodeObject(of: NSURL.self, forKey: "NS.base")
-        guard let text = coder.decodeObject(of: NSString.self, forKey: "NS.relative"), coder.error == nil else { return nil }
-        self.init(string: text as String, relativeTo: base?.bridgedValue)
+        guard let text = coder.decodeObject(of: NSString.self, forKey: "NS.relative"),
+              coder.error == nil,
+              let url = URL(referenceString: text as String, base: base?.bridgedValue) else { return nil }
+        storage = Storage(url)
+        super.init()
     }
 
     open func encode(with coder: NSCoder) {
