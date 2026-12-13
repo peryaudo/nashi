@@ -160,10 +160,13 @@ extension String {
             return "(null)"
         }
         let object = Unmanaged<AnyObject>.fromOpaque(reference).takeUnretainedValue()
-        if let locale, let number = object as? NSNumber {
-            return number.description(withLocale: locale)
-        }
-        if let object = object as? NSObject {
+        if let object = object as? NSObjectProtocol {
+            let selector = Selector("descriptionWithLocale:")
+            if let locale, object.responds(to: selector),
+               let description = object.perform(selector, with: NSLocale(localeIdentifier: locale.identifier))?
+                   .takeUnretainedValue() as? NSString {
+                return description as String
+            }
             return object.description
         }
         return String(describing: object)

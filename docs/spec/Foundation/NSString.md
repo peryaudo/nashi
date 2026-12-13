@@ -2366,7 +2366,8 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   `"abcdef"`, `NSRange(t.index(t.startIndex, offsetBy: 5)..<t.endIndex, in: s)`, and
   `NSRange(s.startIndex...s.endIndex, in: s)`.
 - N31. `localizedStringWithFormat(_:_:)` with any directive the locale changes (`%f`, `%d`,
-  `%ld`, `%@` of an `NSNumber` or a `Date`): the probe would depend on the current locale,
+  `%ld`, `%@` of an `NSNumber`, a `Date`, or an `NSArray` containing `NSNumber(value: 1.5)`):
+  the probe would depend on the current locale,
   which PROMPT.md §7.1 forbids, and the method takes no locale. What it gives under a locale
   the run sets (`nashi set locale fr_FR`, then `"%.1f"` with 1.5: `"1,5"` by D79, or `"1.5"`)
   is for an area whose probes may set the locale of the run.
