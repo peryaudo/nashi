@@ -139,6 +139,11 @@ test independently of their registered names.
 
 ### Other observations
 
+`n8_chain_global_function` makes a block from a global function reference, the closest
+Swift input to a literal without captures, and records its chain, its copy's chain and
+whether the copy is the same object. It tests the Swift conversion only and does not
+replace the Objective-C observation below.
+
 `n7_arg_block_name` gives the same name for a block of type
 `@convention(block) (Int) -> Int` and records 3 for the call with 2.
 `compile_type_block_convention` confirms that conversion and class lookup compile.
@@ -159,7 +164,9 @@ It cannot establish their simulator names or chains. The ELF README therefore le
 `StackBlockClassName` and `GlobalBlockClassName` open. The port still uses their area
 names and makes both direct subclasses of `NSBlock`.
 
-To settle both cases, observe these Objective-C literals on the simulator (D2, D4, D6).
+A probe cannot settle this today: the oracle accepts Swift sources only and no public Swift
+API hands out an uncopied Objective-C literal. The question stays open until the oracle can
+build an Objective-C unit; no probe is faked for it. To settle both cases, observe these Objective-C literals on the simulator (D2, D4, D6).
 
 | Literal | When to inspect | Copy identity check |
 |---|---|---|
