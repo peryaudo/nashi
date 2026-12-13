@@ -1161,3 +1161,8 @@ matched main in key order and values, and the area was listed once in
 The rerun at `5be7d5a81` also ended with `state=exited` and `exit=killed`.
 The only output was `tools/conform --filter Foundation/FileManager`.
 The judge printed no verdict for the current suite.
+
+At `01a8dc848`, `harness/long-run wait filemanager-conform` again reported
+`state=exited` and `exit=killed` for `make conform FILTER=Foundation/FileManager`.
+The judge printed only its invocation and returned no verdict. The area is
+listed in `conformance/TARGET_AREAS.txt`.
