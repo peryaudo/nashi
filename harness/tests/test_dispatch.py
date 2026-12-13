@@ -250,6 +250,12 @@ class Scratch(ScratchDirectory):
         except OSError:
             return []
 
+    def assert_retry(self, first, retry, cause):
+        suffix = "\nITEM: " + ITEM
+        self.assertTrue(first["task"].endswith(suffix))
+        notice = f"\nThe previous session gave no valid answer ({cause})."
+        self.assertEqual(retry, dict(first, task=first["task"].removesuffix(suffix) + notice + suffix))
+
     def assert_owners(self):
         owners = {"spec-author": "Spec and probes", "probe-author": "Spec and probes",
                   "implementer": "Work", "reviewer": "Review"}
@@ -445,10 +451,6 @@ class RunFlowTest(Scratch):
         self.scenario({"implementer": {"write": "conformance/probes/Foundation/Demo/p.swift"}})
         self.assertEqual(self.flow("fix", args)["status"], "stuck")
 
-    def assert_retry(self, first, retry, cause):
-        self.assertEqual(retry, dict(first, task=f"The previous session gave no valid answer ({cause}).\n" + first["task"]))
-        self.assertTrue(retry["task"].endswith("\nITEM: " + ITEM))
-
     def test_missing_answer_keeps_the_commit_and_retries_before_review_and_landing(self):
         self.scenario({"implementer": {"turns": [{"output": ""}]}})
         result = self.flow("fix", ARGS)
@@ -574,8 +576,8 @@ else:
                          ("stuck", "the implementer gave no answer twice (first: missing or invalid summary, "
                           "second: invalid cappedCommand)"))
         tasks = [json.loads(line) for line in (root / ".git/tasks").read_text().splitlines()]
-        retry = "The previous session gave no valid answer (missing or invalid summary).\n" + tasks[0]
-        self.assertEqual(tasks, [tasks[0], tasks[0], retry, retry])
+        self.assertEqual(tasks, [tasks[0], tasks[0], tasks[2], tasks[2]])
+        self.assert_retry(dict(task=tasks[0]), dict(task=tasks[2]), "missing or invalid summary")
         log = (root / "harness/state/runs/Foundation_Demo/log").read_text()
         self.assertEqual(log.count(" waited on a limit\n"), 2)
 
@@ -909,7 +911,7 @@ sys.exit(3)
         self.assert_stopped_before_review(result)
         self.assertEqual([c["role"] for c in self.calls()], ["implementer"] * 3)
         self.assertIn("exit 13\nbroken\n", self.calls()[1]["task"])
-        self.assertEqual(self.calls()[2]["task"].split("\n", 1)[1], self.calls()[1]["task"])
+        self.assert_retry(*self.calls()[1:], "exit 1: stand-in: implementer fails")
         self.assertEqual(result["reason"], "the implementer gave no answer twice (first: exit 1: stand-in: implementer fails, "
                          "second: exit 1: stand-in: implementer fails)")
 
@@ -2988,6 +2990,33 @@ exit 2
                 ran = self.run_it(role, "--schema", '{"type":"object"}', stdin="Work.", env=env)
                 self.assertEqual((ran.returncode, ran.stdout, ran.stderr),
                                  (1, "", f"agent-run: {role} gave no answer: {reason}\n"))
+
+    def test_answer_text_and_token_counts_cannot_turn_a_failed_answer_into_a_limit_wait(self):
+        write(Path(self.root, "claude"), """#!/bin/sh
+echo '{"structured_output":{"summary":"quota","summary":"s"}}'
+""", 0o755)
+        write(Path(self.root, "codex"), """#!/bin/sh
+echo '{"type":"turn.completed","usage":{"input_tokens":503}}'
+""", 0o755)
+        env = {"PATH": self.root + os.pathsep + os.environ["PATH"], "NASHI_LIMIT_TRIES": "1", "NASHI_LIMIT_WAIT_S": "0"}
+        for role, reason in (("reviewer", "exit 0 without a result"), ("implementer", "exit 0 without an answer")):
+            with self.subTest(role=role):
+                ran = self.run_it(role, "--schema", '{"type":"object"}', stdin="Work.", env=env)
+                self.assertEqual((ran.returncode, ran.stdout, ran.stderr),
+                                 (1, "", f"agent-run: {role} gave no answer: {reason}\n"))
+
+    def test_codex_overload_events_and_usage_limit_diagnostics_still_wait(self):
+        env = {"PATH": self.root + os.pathsep + os.environ["PATH"], "NASHI_LIMIT_TRIES": "1", "NASHI_LIMIT_WAIT_S": "0"}
+        for message, stream in (('{"type":"error","message":"overloaded"}', "stdout"), ("usage limit", "stderr")):
+            with self.subTest(stream=stream):
+                write(Path(self.root, "codex"), f"""#!/bin/sh
+echo '{message}' {'>&2' if stream == 'stderr' else ''}
+exit 1
+""", 0o755)
+                ran = self.run_it("implementer", stdin="Work.", env=env)
+                detail = json.dumps(json.loads(message)) if stream == "stdout" else message
+                self.assertEqual((ran.returncode, ran.stdout, ran.stderr),
+                                 (75, "", f"agent-run: implementer waits on a limit (try 1): exit 1: {detail}\n"))
 
     def test_a_claude_role_is_a_session_of_its_definition_that_starts_no_agent(self):
         shown = self.command("reviewer", "--schema", '{"type": "object"}')

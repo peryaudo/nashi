@@ -168,9 +168,10 @@ def child_env(role):
     return env
 
 
-def unreadable(reason, text, record):
-    # Recognize limit notices without forwarding any answer text to the flow.
-    limit = LIMIT.search(text[-400:])
+def unreadable(reason, text, record, stderr=""):
+    # A plain service notice can replace the answer. Never mine broken JSON for limit keywords.
+    diagnostic = stderr or ("" if text.lstrip().startswith(("{", "[")) else text)
+    limit = LIMIT.search(diagnostic[-400:])
     return None, reason + (": " + limit[0] if limit else ""), record
 
 
@@ -183,7 +184,7 @@ def run_claude(role, front, schema, task):
         if not isinstance(out, dict):
             raise ValueError
     except (ValueError, IndexError, RecursionError):
-        return unreadable("exit %d without a result" % done.returncode, done.stderr or done.stdout, {})
+        return unreadable("exit %d without a result" % done.returncode, done.stdout, {}, done.stderr)
     record = {"session": out.get("session_id"), "cost_usd": out.get("total_cost_usd"), "turns": out.get("num_turns")}
     if done.returncode != 0 or out.get("is_error"):
         return None, "%s (api status %s): %s" % (out.get("subtype"), out.get("api_error_status"), str(out.get("result"))[-400:]), record
@@ -207,11 +208,14 @@ def run_codex(role, front, body, schema, task):
                 json.dump(strict(schema), f)
         done = subprocess.run(codex_command(role, front, schema_file, answer_file), input=codex_task(role, body, task),
                               capture_output=True, text=True, cwd=ROOT, env=child_env(role), timeout=STEP_CAP_S)
-        record, errors = {}, []
+        record, errors, diagnostic = {}, [], ""
         for line in done.stdout.splitlines():
             try:
                 event = json.loads(line)
-            except ValueError:
+            except (ValueError, RecursionError):
+                diagnostic = line
+                continue
+            if not isinstance(event, dict):
                 continue
             if event.get("type") == "thread.started":
                 record["session"] = event.get("thread_id")
@@ -225,7 +229,10 @@ def run_codex(role, front, body, schema, task):
         except OSError:
             text = ""
         if done.returncode != 0 or errors or not text.strip():
-            return None, "exit %d: %s" % (done.returncode, " ".join(errors) or (done.stderr or done.stdout).strip()[-400:]), record
+            detail = " ".join(errors) or done.stderr.strip()[-400:]
+            if detail:
+                return None, "exit %d: %s" % (done.returncode, detail), record
+            return unreadable("exit %d without an answer" % done.returncode, diagnostic, record)
         if schema is not None:
             try:
                 return parse_json(text), "", record

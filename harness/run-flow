@@ -149,7 +149,8 @@ class Driver:
             if first is not None:
                 raise Stuck(f"the {role} gave no answer twice (first: {first}, second: {reason})")
             first = reason
-            task = f"The previous session gave no valid answer ({reason}).\n{task}"
+            body, newline, item_line = task.rpartition("\n")
+            task = f"{body}{newline}The previous session gave no valid answer ({reason}).\n{item_line}"
 
     def session(self, argv, task):
         try:

@@ -14,7 +14,8 @@ a usage limit or service overload and the runner has already waited.
 The driver repeats the same invocation and task on 75.
 
 For a missing or invalid answer the driver gives that step one fresh
-session, prefixing the task with a sentence identifying the failure.
+session, adding a sentence identifying the failure just before the
+final `ITEM:` line.
 It keeps the worktree and checks protected paths after each implementer
 session. A protected change stops the run immediately. Two answer
 failures at one step end the run stuck with the role and both causes.
