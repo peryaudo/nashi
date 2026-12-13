@@ -395,6 +395,8 @@ Only what the cited goldens record (R70); everything else is open above.
   `GMT+8.30` becomes `GMT+0830`, and `GMT+1801` fails. The seconds initializer
   retains its exact offset, rounds the identifier and abbreviation to minutes, and
   accepts ±64800 inclusively. The abbreviation initializer has the GMT-form fallback.
+  This extends D3: `GMT+9` and `UTC+0530` resolve to `GMT+0900` and `GMT+0530`
+  (`init_abbreviation_gmt_forms`).
   The reference initializer ignores supplied data. See `init_identifier_aliases`,
   `init_identifier_unknown_names`, `gmt_form_zero`, `gmt_form_minutes`, `gmt_form_limits`,
   `init_seconds_rounding`, `init_seconds_limits`, `init_abbreviation_gmt_forms`,
@@ -413,7 +415,9 @@ Only what the cited goldens record (R70); everything else is open above.
   The reference uses the latter result for both names (`nstz_names_zero_zones`).
   With nil locale the named zones use root-style names (`names_root_and_nil_locale`,
   `nstz_names_nil_locale`). The reference and value identifier lists agree
-  (`nstz_known_names_match`).
+  (`nstz_known_names_match`). The list excludes `US/Eastern` and `Asia/Kolkata`
+  (`known_identifiers_membership`), even though the identifier initializer accepts both
+  (`init_identifier_aliases`). This limits the coverage described by D6.
 - U14–U16. The abbreviation dictionary has 51 default entries. Assignment replaces it
   and both types share the replacement (`abbreviation_dictionary_whole`,
   `abbreviation_dictionary_set`, `abbreviation_dictionary_set_through_class`). The data
@@ -482,8 +486,9 @@ Only what the cited goldens record (R70); everything else is open above.
   (PROMPT.md §2.3 item 3), and removing the out-of-range input would assert less.
   Nor does quarantine apply: each golden exists because three oracle runs agreed
   (PROMPT.md §7.2), and the crash is Nashi's on the target, not the oracle's.
-  `make conform FILTER=Foundation/TimeZone` reported 202/205 public probes passing.
-  Those three probes were the only failures: the target host ended with signal 4 in each case.
+  The verification run of `make conform FILTER=Foundation/TimeZone` reported
+  `Foundation/TimeZone: public 202/205 PASS (3 FAIL)`. The target host ended with
+  signal 4 in all three out-of-range reference initializer probes.
   They have no entries in `PASSING.txt`.
 - Nashi declares `NSTimeZone.NameStyle` as an alias of the vendored enum, so both names
   reach the same type. It uses a raw-value representation to preserve unknown cases.
