@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_static_NSLocale_Key_decimalSeparator",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ef96833ddb8e3f9d4abe61ca3f7a073b2988b713a52fc60ed8c3457f9ba6181"
+}

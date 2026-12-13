@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalstring_dictionary_locale_key_lengths",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": "-05"
+    },
+    {
+      "key": "two",
+      "kind": "value",
+      "value": "-0><5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0fdd8ccd068efdc0db63ab4e39721fe25d84492c3ed94e98ccafa2344664886"
+}

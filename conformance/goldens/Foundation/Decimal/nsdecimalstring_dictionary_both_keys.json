@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalstring_dictionary_both_keys",
+  "records": [
+    {
+      "key": "both",
+      "kind": "value",
+      "value": "3~75"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2cbbb6bbc2e9e55627e4cd80beb9c731658995bb95681de455ef9f7a44954a9a"
+}

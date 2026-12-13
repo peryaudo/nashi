@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/h_nsdecimal_string_locale_key",
+  "records": [
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "902|004"
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": "902;004"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7f6408df452b20477536e84e44658daaaed05712c52e21c4d202c56ad7aaf36"
+}
