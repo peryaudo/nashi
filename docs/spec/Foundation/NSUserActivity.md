@@ -81,6 +81,10 @@ With the probes of U-E5, U-E6 and U-G4 included, the target judge reported 202 o
 `c3_info_types_absent` records `absent: true`. On the Nashi target the probe fails to compile
 with `cannot find 'Bundle' in scope` at `Bundle.main.object(forInfoDictionaryKey:)`.
 That lookup belongs to the queued area `Foundation/Bundle`.
+The probe stays as it is: it has a golden and did not crash or time out, so it is neither
+rewritten around the missing API (PROMPT.md §2.3.3) nor discarded, and it has no line in
+`PASSING.txt` to protect. It can pass once `Foundation/Bundle` provides the lookup; no oracle
+request is needed for that.
 
 ### Not in this area
 
