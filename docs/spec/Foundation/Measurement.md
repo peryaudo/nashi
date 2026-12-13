@@ -972,16 +972,18 @@ For each class three probes, with every unit of the class in one probe; doubles 
   `NSCocoaErrorDomain` 4865. Assigning the original numeric value still changes the outcome
   (`unit_coder_reread_specifier_only`). The golden records the field's numeric value and keys.
 
+- U10 The meters archive stores `NS.specifier` as a two-byte binary plist integer.
+  Replacing the field with the real 1280 yields `NSCocoaErrorDomain` 4865. Integer values
+  0, 1280, 1536 and 9999 all decode as separate meters-shaped objects and re-encode
+  the supplied integer. U7 and U9's failed rewrites do not establish a restriction on the
+  integer value (`unit_coder_reread_specifier_type`).
+
 ### Not probed (unit members)
 
 - The finite `NSMeasurement` hash beyond the pairs in N5. The implementation hashes finite
   magnitudes and puts nonfinite amounts in the zero bucket. Opposite signed fractions,
   subnormal amounts, and the largest finite values would test whether those rules extend
   across the finite range.
-- Whether the binary plist scalar type of `NS.specifier` explains the failure in U9. The
-  public probe `unit_coder_reread_specifier_type` reads the type and width of the field from
-  the archive bytes, then reads the archive rewritten with 1280 as an integer and as a real,
-  and with 0, 1536 and 9999 as integers. It has no golden yet, so the question is open.
 
 A process that ends gets no golden (PROMPT.md §7.2):
 - `Dimension.baseUnit()` called on `Dimension` itself, and the two methods of `UnitConverter`
