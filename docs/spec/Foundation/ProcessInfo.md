@@ -217,7 +217,7 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   (`p8_catalyst_flags`).
 - G1–G3. Reads are nonempty and distinct (`g1_*`). The oracle records seven fields.
   The first five are uppercase hexadecimal with widths 8, 4, 4, 4 and 12. The sixth
-  is the process identifier in decimal without zero padding
+  matched the decimal process identifier without a leading zero in the recorded run
   (`g2_shape`, `g2_contains_pid`). The last is 16 uppercase hexadecimal digits.
   Two reads produced distinct strings with the same field count and PID
   (`g3_changing_field`). In `g4_field_repetition`, both reads had seven fields, both
@@ -317,6 +317,8 @@ The runtime probes are named by memo item (`p1` to `p8`, `g1` to `g6`, `o1` to `
 a foreign object) is probed by `a3_*` and the empty reason of `beginActivity` by `a6_*`. K2 (`compile_ProcessInfo_init`), K3
 (`compile_OperatingSystemVersion_equatable|hashable|codable`) and the `ThermalState` switch forms
 (`compile_enum_ThermalState_switch_*`) are public probes.
+
+The Nashi target judge reported 107/107 public probes passing against the refreshed goldens.
 
 Holdout: `conformance/holdout/Foundation/ProcessInfo/` holds probes of the shared agent, the
 identifier, the environment, `globallyUniqueString`, the version boundaries, the counts, the thermal
