@@ -51,6 +51,16 @@ enum NSDateFormatterBehavior : NSUInteger {
     NSDateFormatterBehavior10_4 __attribute__((swift_name("behavior10_4"))) = 1040,
 };
 
+// The open enum also represents unnamed raw values (Foundation/Locale memo).
+typedef enum __attribute__((enum_extensibility(open), swift_private)) NSLocaleLanguageDirection : NSUInteger NSLocaleLanguageDirection;
+enum NSLocaleLanguageDirection : NSUInteger {
+    NSLocaleLanguageDirectionUnknown __attribute__((swift_name("unknown"))) = 0,
+    NSLocaleLanguageDirectionLeftToRight __attribute__((swift_name("leftToRight"))) = 1,
+    NSLocaleLanguageDirectionRightToLeft __attribute__((swift_name("rightToLeft"))) = 2,
+    NSLocaleLanguageDirectionTopToBottom __attribute__((swift_name("topToBottom"))) = 3,
+    NSLocaleLanguageDirectionBottomToTop __attribute__((swift_name("bottomToTop"))) = 4,
+};
+
 typedef struct _NSRange {
     NSUInteger location;
     NSUInteger length;

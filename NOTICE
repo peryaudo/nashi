@@ -108,7 +108,10 @@ THIRD_PARTY_NOTICES.md:
   Sources/CoreFoundation/CFBasicHash.c, for the
   sizes and capacities of the hash table of NSDictionary and the set
   classes and how it grows, shrinks and is made again (CFBasicHash.m of
-  the same directory); Sources/CoreFoundation/CFDateFormatter.c, for the
+  the same directory); Sources/CoreFoundation/CFLocaleIdentifier.c, for
+  the legacy locale and language identifier canonicalizers
+  (ThirdParty/swift-corelibs-foundation/Sources/FoundationEssentials/
+  CFLocaleIdentifier.c); Sources/CoreFoundation/CFDateFormatter.c, for the
   date pattern of the options of ISO8601DateFormatter and how its ICU
   date format is set up, formats and parses (ISO8601Pattern.swift and
   ICUDateFormat.swift of the same directory), and for how the ICU date

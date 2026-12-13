@@ -452,15 +452,16 @@ def tree_files(top, suffix=""):
 
 def derived_sources(third_party):
     """The sources of the directories of DERIVED_DIRECTORIES, and those of swift-foundation for
-    Foundation, by the module of DERIVED_MODULES they are compiled into. Anything else below the
-    Sources/ of one is an error: it would be left out unseen."""
+    Foundation, by the module of DERIVED_MODULES they are compiled into. FoundationEssentials
+    also takes C sources. Reject any source that the module would leave out."""
     found = {module: [] for module in DERIVED_MODULES}
+    extensions = {"Foundation": (".swift", ".m"), "FoundationEssentials": (".swift", ".c")}
     listed = [(os.path.join(third_party, name, "Sources"), None) for name in DERIVED_DIRECTORIES]
     for top, only in listed + [(os.path.join(third_party, "swift-foundation", "Sources"), "Foundation")]:
         for relative in tree_files(top) if only is None else [os.path.join(only, name) for name in tree_files(os.path.join(top, only))]:
             module = relative.split(os.sep)[0]
-            if module not in found or not relative.endswith((".swift", ".m") if module == "Foundation" else ".swift"):
-                raise Failed("%s is no *.swift file below the directory of a module (%s), nor a *.m file below that of Foundation"
+            if module not in found or not relative.endswith(extensions.get(module, (".swift",))):
+                raise Failed("%s has an unsupported source extension for its module (%s)"
                              % (os.path.join(top, relative), ", ".join(DERIVED_MODULES)))
             found[module].append(os.path.join(top, relative))
     return found
@@ -550,6 +551,13 @@ def value_type_steps(third_party, foundation_sources, derived, work, swiftc, cla
         shim_objects.append(target)
     if not shim_objects:
         raise Failed("%s holds no *.c file" % shims)
+    for source in derived["FoundationEssentials"]:
+        if source.endswith(".c"):
+            target = os.path.join(objects, "derived", os.path.relpath(source, third_party) + ".o")
+            os.makedirs(os.path.dirname(target), exist_ok=True)
+            first.append([clang, "-target", triple, "-fPIC", "-O2", "-D_GNU_SOURCE",
+                          "-I", include, "-c", source, "-o", target])
+            shim_objects.append(target)
     stages = [first]
 
     def module(stage, name, sources, options, linked):
@@ -587,6 +595,8 @@ def value_type_steps(third_party, foundation_sources, derived, work, swiftc, cla
         options = ["-package-name", "SwiftFoundation", "-Xcc", "-D_GNU_SOURCE", "-Xcc", "-fno-omit-frame-pointer",
                    "-Xfrontend", "-disable-availability-checking"]
         options += FOUNDATION_OPTIONS.get(name, [])
+        if name == "FoundationEssentials":
+            options += ["-D", "NASHI_LEGACY_LOCALE", "-Xcc", "-DNASHI_LEGACY_LOCALE"]
         for feature in FOUNDATION_FEATURES[name]:
             options += ["-enable-experimental-feature", feature]
         for feature in FOUNDATION_UPCOMING:
@@ -595,7 +605,7 @@ def value_type_steps(third_party, foundation_sources, derived, work, swiftc, cla
         stages.append([])
         sources = [os.path.join(directory, source) for source in tree_files(directory, ".swift")]
         sources += regular_files(os.path.join(foundation_sources, *NASHI_VALUE_TYPE_SOURCES[name]), ".swift") if name in NASHI_VALUE_TYPE_SOURCES else []
-        sources += derived[name]
+        sources += [source for source in derived[name] if source.endswith(".swift")]
         module(stages[-1], name, sources, options + previews, linked)
     return stages
 

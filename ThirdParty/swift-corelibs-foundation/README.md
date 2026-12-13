@@ -121,6 +121,11 @@ Of the row CFPropertyList, the codec of property lists:
   (`__CFStringEncodingGetFromICUName`). These resolve an XML declaration's encoding, looking up
   aliases with the ICU library of the pinned Swift toolchain (ADR-0041).
 
+* `FoundationEssentials/CFLocaleIdentifier.c`: the two legacy identifier
+  canonicalizers and their complete lookup tables, from
+  `Sources/CoreFoundation/CFLocaleIdentifier.c`. Nashi replaced the CFString
+  interface with a C string interface and builds the file into FoundationEssentials.
+
 ## What is Nashi's own
 
 In `Sources/Foundation/String/`, what the Swift files here use: `StringComparison.swift` (the code

@@ -142,8 +142,4 @@ extension Locale {
 dynamic package func _localeHasDefaultScript(_ identifier: String) -> Bool {
     false
 }
-
-dynamic package func _localeCanonicalLanguageSubtag(_ identifier: String) -> String {
-    identifier
-}
 #endif

@@ -10,6 +10,11 @@
 //
 //===----------------------------------------------------------------------===//
 
+#if NASHI_LEGACY_LOCALE
+public import _NashiFormatterTypes
+internal import _FoundationCShims
+#endif
+
 /// Information about linguistic, cultural, and technological conventions for use in formatting data for presentation.
 ///
 /// `Locale` encapsulates information about linguistic, cultural, and technological conventions and standards. Examples of information encapsulated by a locale include the symbol used for the decimal separator in numbers and the formatting conventions for dates and times.
@@ -51,28 +56,24 @@ public struct Locale : Hashable, Equatable, Sendable {
 #if FOUNDATION_FRAMEWORK
     /// An alias for the standard set of language directions.
     public typealias LanguageDirection = NSLocale.LanguageDirection
+#elseif NASHI_LEGACY_LOCALE
+    public typealias LanguageDirection = __NSLocaleLanguageDirection
 #else
-    public struct LanguageDirection: RawRepresentable, Hashable, Sendable, CustomDebugStringConvertible {
-        public let rawValue: UInt
+    public enum LanguageDirection : UInt, Sendable {
+        /// The direction of the language is unknown.
+        case unknown
 
-        public init?(rawValue: UInt) {
-            self.init(rawValue)
-        }
+        /// The language direction is from left to right.
+        case leftToRight
 
-        private init(_ rawValue: UInt) {
-            self.rawValue = rawValue
-        }
+        /// The language direction is from right to left.
+        case rightToLeft
 
-        public static let unknown = Self(0)
-        public static let leftToRight = Self(1)
-        public static let rightToLeft = Self(2)
-        public static let topToBottom = Self(3)
-        public static let bottomToTop = Self(4)
+        /// The language direction is from top to bottom.
+        case topToBottom
 
-        @_spi(SwiftCorelibsFoundation)
-        public var debugDescription: String {
-            "NSLocaleLanguageDirection(rawValue: \(rawValue))"
-        }
+        /// The language direction is from bottom to top.
+        case bottomToTop
     }
 #endif
 
@@ -864,8 +865,10 @@ public struct Locale : Hashable, Equatable, Sendable {
         } else {
             return ""
         }
+#elseif NASHI_LEGACY_LOCALE
+        return legacyCanonicalIdentifier(string, languageForm: false)
 #else
-        return normalizeIdentifierCase(string, languageForm: false)
+        return string
 #endif // FOUNDATION_FRAMEWORK
     }
 
@@ -877,106 +880,20 @@ public struct Locale : Hashable, Equatable, Sendable {
         } else {
             return ""
         }
+#elseif NASHI_LEGACY_LOCALE
+        return legacyCanonicalIdentifier(string, languageForm: true)
 #else
-        return normalizeIdentifierCase(string, languageForm: true)
+        return string
 #endif // FOUNDATION_FRAMEWORK
     }
 
-#if !FOUNDATION_FRAMEWORK
-    // The legacy canonical identifiers keep their separators and keyword suffix.
-    private static func normalizeIdentifierCase(_ identifier: String, languageForm: Bool) -> String {
-        let suffixStart = identifier.firstIndex(where: { $0 == "@" || $0 == "." }) ?? identifier.endIndex
-        let base = identifier[..<suffixStart]
-        var language = ""
-        var canonicalLanguage = ""
-        var subtags = ""
-        var start = base.startIndex
-        var separator: Character?
-        var hasScript = false
-        var hasRegion = false
-
-        while true {
-            let end = base[start...].firstIndex(where: { $0 == "-" || $0 == "_" }) ?? base.endIndex
-            let subtag = base[start..<end]
-            if let separator {
-                let isScript = subtag.utf8.count == 4 && subtag.utf8.allSatisfy {
-                    (65...90).contains($0) || (97...122).contains($0)
-                }
-                let isRegion = subtag.utf8.count == 2 || (subtag.utf8.count == 3 && subtag.utf8.allSatisfy {
-                    (48...57).contains($0)
-                })
-                let delimiter = languageForm ? "-" : separator
-                if !hasScript && isScript {
-                    let script = Script(String(subtag))
-                    let region = legacyRegion(in: base[end...])
-                    if language == "sh", let region, ["RS", "CS", "YU"].contains(region) {
-                        canonicalLanguage = "sr"
-                    }
-                    if language == "no", separator == "-" {
-                        canonicalLanguage = language
-                    }
-                    let usesLegacySeparators = separator == "_" && end < base.endIndex && base[end] == "_"
-                    let elidesDefaultScript = region != nil &&
-                        (usesLegacySeparators || canonicalLanguage == "id" || language == "tl" ||
-                         language == "mo" || (language == "sh" && canonicalLanguage == "sr"))
-                    // Chinese locale identifiers use a regional default. Language identifiers keep the script.
-                    let scriptRegion = canonicalLanguage == "zh" && !languageForm ? region : nil
-                    let scriptComponents = Language.Components(
-                        languageCode: LanguageCode(language == "mo" ? "ro" : canonicalLanguage), script: script,
-                        region: scriptRegion.map { Region($0) }
-                    )
-                    let keepsExplicitScript = language == "jw" || (canonicalLanguage == "zh" && languageForm)
-                    if !elidesDefaultScript || keepsExplicitScript || !_localeHasDefaultScript(scriptComponents.identifier) {
-                        subtags += "-" + script._normalizedIdentifier
-                    }
-                    hasScript = true
-                } else if !hasRegion && isRegion {
-                    var region = subtag.uppercased()
-                    if language == "sh", ["RS", "CS", "YU"].contains(region) {
-                        canonicalLanguage = "sr"
-                        region = "RS"
-                    }
-                    if languageForm && language == "cmn" && separator == "_" && !hasScript,
-                       region == "CN" || region == "TW" {
-                        subtags += region == "CN" ? "-Hans" : "-Hant"
-                    } else {
-                        subtags.append(delimiter)
-                        subtags += region
-                    }
-                    hasRegion = true
-                } else if separator == "_" && (hasRegion || subtag.isEmpty) {
-                    if !languageForm || subtag.utf8.count >= 4 {
-                        subtags.append(delimiter)
-                        subtags += subtag.uppercased()
-                    }
-                } else {
-                    subtags += "-"
-                    subtags += subtag.lowercased()
-                }
-            } else {
-                language = subtag.lowercased()
-                switch language {
-                case "sh", "mo":
-                    canonicalLanguage = language
-                case "cmn":
-                    canonicalLanguage = "zh"
-                default:
-                    canonicalLanguage = _localeCanonicalLanguageSubtag(language)
-                }
-            }
-
-            guard end < base.endIndex else { break }
-            separator = base[end]
-            start = base.index(after: end)
+#if NASHI_LEGACY_LOCALE
+    private static func legacyCanonicalIdentifier(_ identifier: String, languageForm: Bool) -> String {
+        guard identifier.utf8.allSatisfy({ $0 > 0 && $0 < 128 }) else { return "" }
+        return withUnsafeTemporaryAllocation(of: CChar.self, capacity: nashiLocaleIdentifierCapacity()) { output in
+            nashiCanonicalLocaleIdentifier(identifier, languageForm, output.baseAddress!, output.count)
+            return String(cString: output.baseAddress!)
         }
-
-        return canonicalLanguage + subtags + identifier[suffixStart...]
-    }
-
-    private static func legacyRegion(in suffix: Substring) -> String? {
-        let region = suffix.dropFirst().prefix { $0 != "-" && $0 != "_" }
-        let isNumericRegion = region.utf8.count == 3 && region.utf8.allSatisfy { (48...57).contains($0) }
-        return region.utf8.count == 2 || isNumericRegion ? region.uppercased() : nil
     }
 #endif
 

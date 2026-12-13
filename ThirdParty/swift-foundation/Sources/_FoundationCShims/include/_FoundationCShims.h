@@ -30,4 +30,12 @@
 #include "sandbox_shims.h"
 #endif
 
+#if defined(NASHI_LEGACY_LOCALE)
+#include <stdbool.h>
+#include <stddef.h>
+size_t nashiLocaleIdentifierCapacity(void);
+void nashiCanonicalLocaleIdentifier(const char *identifier, bool languageForm,
+                                    char *output, size_t outputCapacity);
+#endif
+
 #endif /* _CShims_h */

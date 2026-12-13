@@ -413,7 +413,7 @@ them (R68). Most inputs come from a rule (every two- and three-letter language s
 with scripts, regions and separators); the legacy names and multi-letter tags are those of the
 tables in Apple's open-source
 [`CFLocaleIdentifier.c`](https://github.com/swiftlang/swift-corelibs-foundation/blob/main/Sources/CoreFoundation/CFLocaleIdentifier.c),
-which choose inputs only and state nothing about the answers. Regions are the codes of
+which also supplies the complete legacy canonicalization tables and algorithm used by the target. Regions are the codes of
 `iso_region_codes` plus retired and numeric ones. A canonicalizer sweep records
 `input>identifier|languageIdentifier` for each input that `Locale.canonicalIdentifier(from:)`
 does not return as given, or that `canonicalLanguageIdentifier(from:)` does not return as given
@@ -451,8 +451,7 @@ All probe names in this section are under `Foundation/Locale`.
   `he_IL` / `he-IL` for `iw_IL` and `nb_NO` / `nb-NO` for `no_NO`.
   `canonical_aliases_and_scripts` also records `nb` for bare `no`, `he` for bare
   `iw`, `nb_SE` / `nb-SE` for `no_SE`, `he_US` / `he-US` for `iw_US`,
-  and `nb_NO_NY` / `nb-NO` for `no_NO_NY`. The target resolves legacy language
-  subtags through ICU and applies the observed Bokmål preference to Norwegian.
+  and `nb_NO_NY` / `nb-NO` for `no_NO_NY`. The CoreFoundation prefix table includes the alias from Norwegian to Bokmål.
   The probe records `en_GB` / `en-GB`
   and `sr_RS` / `sr-RS` for `en_Latn_GB` and `sr_Cyrl_RS`, respectively.
   Its language-components initializer records `en_GB`, `sr_RS`, `he_US`, and
@@ -569,9 +568,8 @@ All probe names in this section are under `Foundation/Locale`.
   for traditional Chinese in either separator form, with a nil script code
   in the underscore form and `Hant` in the hyphen form. Both forms of simplified
   Chinese in Hong Kong yield `zh-Hans-HK` and `Hans`. Both forms of Uzbek in
-  Afghanistan yield `uz-Arab-AF` and `Arab`. For Chinese, NSLocale uses the
-  explicitly supplied script when checking whether the region makes it
-  redundant in the language identifier.
+  Afghanistan yield `uz-Arab-AF` and `Arab`. The stored locale identifier supplies `scriptCode`. The language
+  identifier also removes regional defaults after assembling the parsed subtags in locale form.
 
 - U32. `canonical_sh_regions_and_scripts` records Serbian for RS and the older CS
   and YU codes, with region RS in the result. It retains `sh` in ME, XK, US and
@@ -611,6 +609,24 @@ All probe names in this section are under `Foundation/Locale`.
   records `mo-RO` as the locale identifier, `ro-RO` as the language identifier,
   and `mo` as the language code.
 
+- U39–U41. The two- and three-letter sweeps record the prefix replacements and
+  preserved spellings. `canonical_sweep_legacy_names` records `Afrikaans` mapping to
+  `af` but `AFRIKAANS` mapping to `afrikaans`. `canonical_sweep_alias_forms` and
+  `canonical_sweep_alias_suffixes` record prefix and whole-identifier replacements
+  with scripts, regions, variants and keywords. `canonical_sweep_alias_regions`
+  records Croatian for `sh-HR` and Serbian for `sh-CS` and `sh-YU`, with region
+  RS in the latter two results. The target uses the full CoreFoundation lookup
+  tables for whole names, prefixes and region-dependent substitutions.
+- U42–U43. `canonical_sweep_script_regions_1` records `zh_Hans_CN` yielding
+  `zh_CN` and `zh-Hans-CN`. `nslocale_sweep_script_regions_1` records
+  `zh-CN` as the language identifier of both `zh_Hans_CN` and `zh-Hans-CN`,
+  with script codes nil and `Hans`, respectively. `nslocale_sweep_scripts_a_i`
+  records `ab` and nil from `ab_Cyrl`. `nslocale_sweep_scripts_j_r` records
+  `jv-Latn-US` and `Latn` from `jw_Latn_US`. The target reads the script
+  from the stored identifier. For the language identifier it rebuilds the language
+  components, applies the legacy locale defaults, and converts the result to BCP 47
+  with ICU.
+
 - `CharacterSet.contains(_:)` is already in `api-docs/Foundation.json`; the implementation is not a probe matter.
 
 ## Not probed
@@ -619,6 +635,11 @@ All probe names in this section are under `Foundation/Locale`.
   table of U40 lists, three-letter languages outside `iso_language_codes` and that source file in
   the `NSLocale` sweeps, scripts outside the sweeps' lists, and combinations of variants and
   keywords other than U40's.
+- The legacy canonicalizers' input limits follow the CoreFoundation ASCII
+  buffer. A string containing an embedded NUL, a non-ASCII locale name, and
+  ASCII identifiers at 155 and 156 bytes would settle those boundaries.
+- The exhaustive switch diagnostic for the five direction cases in Swift 5 and
+  Swift 6 language modes, and interpolation of unnamed raw values outside 5 and 6.
 - The exact order either available-identifier API returns, and how it differs between launches:
   a probe runs in one launch, and a returned order is not a repeatable value (R20). U29 asks
   only what one launch can settle.
@@ -657,5 +678,6 @@ whole of `Locale_ObjC.swift`. Nashi supplies the reference bridge and reference 
   declared as computed type properties (the pages declare them as constants; reading them is the
   same in source).
 - `NSLocale.LanguageDirection` aliases the target's `Locale.LanguageDirection`,
-  so both names denote one type as [dir] states. The target uses a raw-value
-  wrapper to preserve unnamed values as observed by `nslocale_language_direction_values`.
+  so both names denote one type as [dir] states. The target imports an open C enum so switches see the five named cases and
+  the raw-value initializer can represent 5 and 6 as recorded by
+  `nslocale_language_direction_values`.

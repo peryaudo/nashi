@@ -116,35 +116,8 @@ extension NSLocale {
 
     // Information about the locale.
     public var localeIdentifier: String { locale.identifier }
-    private func keepsExplicitLanguageScript(_ languageCode: Locale.LanguageCode?) -> Bool {
-        languageCode == Locale.LanguageCode("no") || languageCode == Locale.LanguageCode("jv")
-    }
-
-    private var languageIdentifierComponents: Locale.Language.Components {
-        var components = Locale.Language.Components(
-            identifier: Self.canonicalLanguageIdentifier(from: identifierForLanguageComponents)
-        )
-        guard components.region != nil, !keepsExplicitLanguageScript(components.languageCode) else {
-            return components
-        }
-        // Chinese also uses the region to determine whether the script is redundant.
-        if components.languageCode == Locale.LanguageCode("zh") {
-            if components.script == nil {
-                components.script = Locale.Language.Components(identifier: identifierForLanguageComponents).script
-            }
-            return components.omittingDefaultScript
-        }
-        var languageOnly = components
-        languageOnly.region = nil
-        components.script = languageOnly.omittingDefaultScript.script
-        return components
-    }
-
     public var languageIdentifier: String {
-        let components = languageIdentifierComponents
-        if keepsExplicitLanguageScript(components.languageCode) {
-            return components._identifier.replacingOccurrences(of: "_", with: "-")
-        }
+        let components = Locale.Language.Components(identifier: localeIdentifier)
         return Locale.identifier(.bcp47, from: components._identifier)
     }
     @available(iOS, deprecated: 27.3)
@@ -152,8 +125,7 @@ extension NSLocale {
     public var regionCode: String? { locale.region?.identifier }
     public var languageCode: String { locale.language.languageCode?.identifier ?? "" }
     public var scriptCode: String? {
-        let canonical = Locale.Language.Components(identifier: localeIdentifier)
-        return (canonical.script ?? languageIdentifierComponents.script)?.identifier
+        Locale.Language.Components(identifier: localeIdentifier).script?.identifier
     }
     public var variantCode: String? { locale.variant?.identifier }
     public var exemplarCharacterSet: CharacterSet { locale.exemplarCharacterSet ?? CharacterSet() }

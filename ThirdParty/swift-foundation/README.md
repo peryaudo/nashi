@@ -873,3 +873,15 @@ and the observed Tagalog and Moldavian forms in the legacy canonicalizers
 (Foundation/Locale memo, U37).
 
 File changed: `Sources/FoundationEssentials/Locale/Locale.swift`.
+
+### `locale-corefoundation-canonicalizers-and-open-direction`
+
+Use the adapted CoreFoundation legacy canonicalizers for both identifier conversions.
+Import the open language direction enum from the same system module as the formatter enums.
+The language-components initializer still uses the ICU default-script lookup.
+
+Files changed: `Sources/FoundationEssentials/Locale/Locale.swift`,
+`Sources/FoundationEssentials/Locale/Locale+Language.swift`,
+`Sources/FoundationInternationalization/Locale/Locale+Components_ICU.swift`,
+`Sources/_FoundationCShims/include/NashiFormatterTypes.h`, and
+`Sources/_FoundationCShims/include/_FoundationCShims.h`.
