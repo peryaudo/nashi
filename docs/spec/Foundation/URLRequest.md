@@ -302,15 +302,21 @@ The overlay's storage and forwarding details are historical implementation detai
   (`coding_stream_dropped_secure`). Secure decoding of the plain archive produces no
   request through `try?` (`coding_stream_dropped_plain`), consistent with U32.
 
-## Not probed
+## Body-stream questions awaiting goldens
 
-- Assign a nil stream to a data-backed request, or a nil body to a stream-backed request,
-  to distinguish clearing the other property on nil assignments from keeping it. The
-  target applies mutual exclusion on every assignment.
-- Compare stream identity before and after copy and bridging. The target retains the
-  reference. Compare and hash requests differing only in stream presence.
-- Inspect archive fields for a request with only a stream set in both coding modes
-  to determine whether the assignment adds an HTTP section.
+- Whether assigning nil to one of `httpBody` and `httpBodyStream` clears the other:
+  `body_nil_assign_over_stream_struct`, `body_nil_assign_over_stream_mut`,
+  `body_stream_nil_assign_over_body_struct`, `body_stream_nil_assign_over_body_mut`.
+  The target applies mutual exclusion on every assignment.
+- Whether the assigned stream instance survives assignment, copying and bridging:
+  `body_stream_identity_ns_copy`, `body_stream_identity_bridge`. The target retains the reference.
+- Whether comparison and hashing ignore the stream, or see its presence or identity:
+  `eq_differs_only_httpBodyStream`, `eq_body_streams_two_instances`,
+  `eq_body_streams_same_instance`.
+- Whether a stream assignment alone adds an HTTP section to the archive:
+  `coding_archive_fields_body_stream`.
+
+## Not probed
 
 - Cross-decode simulator and target archives for mutable and immutable requests
   in both coding modes to verify wire compatibility.
