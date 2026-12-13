@@ -516,13 +516,15 @@ area (`conformance/probes/Foundation/Measurement/<name>.swift`); the holdout twi
 behavior groups, not the compile probes of the table below, with other units and amounts.
 
 The backlog's count of 70 includes the documented `UnitConverterLinear : Sendable`
-conformance. The oracle compiler rejects a positive conformance check (see "Conformances"),
-which prevents recording a golden for such a check. The 69 supported symbols each have a
-cataloged compile probe with a golden. The public behavior goldens for the documented
-conformance are `unitconverterlinear_sendable_overload` (the selected fallback overload),
-`unitconverterlinear_sendable_convert`, `unitconverterlinear_sendable_task` and
-`unitconverterlinear_sendable_two_tasks` (a converter used in a detached task). A holdout twin
-asks the overload question again of values instead of metatypes.
+conformance. It has no positive compile probe and is owed none: the oracle compiler rejects the
+check (see "Conformances"), and a golden records only what the simulator build accepts. No probe
+relaxes concurrency checking to get the check through, because acceptance under relaxed checking
+would not show that the conformance exists. `api-docs` therefore has no entry for it. The 69
+supported symbols each have a cataloged compile probe with a golden. The public behavior goldens
+about the documented conformance are `unitconverterlinear_sendable_overload` (the fallback
+overload is selected for both converter classes), `unitconverterlinear_sendable_convert`,
+`unitconverterlinear_sendable_task` and `unitconverterlinear_sendable_two_tasks` (a converter
+used in a detached task). The overload question also has a holdout counterpart.
 
 ### Sources of this section
 Fetched 2026-12-13 from developer.apple.com, one page at a time, more than one second apart.
