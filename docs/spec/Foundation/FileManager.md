@@ -1356,3 +1356,11 @@ with status 2. The eight newly recorded probes passed. Every trap still named
 `URLResourceValues.isPackage`. The shared compile-failure record lock could
 not be opened. Both TypeIndex entries matched main in key order and values,
 and the target area was listed once.
+
+The rerun at `d286c174e` confirmed `Foundation/FileManager: public 318/332
+PASS (14 TRAP)` and exited with status 2. The suffix-enumeration and
+metadata cases (including the root and nested package case), the package
+skip and post-order cases, and the resource-value cases all trapped at
+`URLResourceValues.isPackage`. The judge also reported that it could not
+open the shared compile-failure record lock. The two TypeIndex entries
+matched main in key order and values, and the target area was listed once.
