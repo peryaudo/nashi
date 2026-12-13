@@ -235,11 +235,10 @@ static bool findBlocksRuntime(const Scopes &scopes, BlocksRuntime &found)
 * Making the areas of a Blocks runtime classes.
 **********************************************************************/
 
-// Foundation/BlockClasses observed the heap class directly below NSBlock.
-// The stack and global classes still use the names of their storage areas.
-static const char * const StackBlockClassName = "_NSConcreteStackBlock";
+// Foundation/BlockClasses N1–N5, N8 and N9 record these names directly below NSBlock.
+static const char * const StackBlockClassName = "__NSStackBlock__";
 static const char * const MallocBlockClassName = "__NSMallocBlock__";
-static const char * const GlobalBlockClassName = "_NSConcreteGlobalBlock";
+static const char * const GlobalBlockClassName = "__NSGlobalBlock__";
 
 static void makeBlockClass(Class base, void *area, const char *areaName,
                            void *metaArea, const char *name, bool heap)

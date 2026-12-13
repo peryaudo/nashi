@@ -261,23 +261,14 @@ clang -target aarch64-nashi-linux-gnu -fuse-ld=lld a.o <dir>/lib/objcrt.o -L <di
       <toolchain>/lib/swift/linux/libBlocksRuntime.so
 ```
 
-**Block class names (2026-12-13).** The port registers `_NSConcreteMallocBlock`
-as `__NSMallocBlock__` directly under `NSBlock`. The storage symbol stays unchanged.
-The simulator gives `__NSMallocBlock__` → `NSBlock` → `NSObject` for the Swift blocks
-with and without captures, their copies and the non-escaping case (N1–N5 in the
-[spec memo](../../../docs/spec/Foundation/BlockClasses.md#observed)). Both walks
-in N8 see that same chain after copying a block made from a Swift global function.
+**Block class names.** The ELF port registers the stack, heap and global storage areas
+as `__NSStackBlock__`, `__NSMallocBlock__` and `__NSGlobalBlock__`, respectively.
+Each inherits directly from `NSBlock`, which inherits from `NSObject`. The simulator
+records the heap chain on Swift block objects (N1–N5 and N8) and the stack, global
+and base class chains by name lookup (N9 in the
+[spec memo](../../../docs/spec/Foundation/BlockClasses.md#observed)).
+The storage symbols retain their `_NSConcrete…Block` names.
 
-Open:
-
-- **Stack and global blocks.** The port uses `_NSConcreteStackBlock` and
-  `_NSConcreteGlobalBlock` as class names and assumes direct inheritance from
-  `NSBlock` for both. [BlockLiterals](../../../docs/spec/Foundation/BlockClasses.md#objective-c-literals-and-copies)
-  checks the Linux behavior. The N9 probes all looked up `"x"` and recorded
-  no class. The public probe builds need to compile and link an Objective-C
-  helper so the simulator can record the
-  [original class chains](../../../docs/spec/Foundation/BlockClasses.md#stack-and-global-classes)
-  of a stack literal with a capture and a file-scope literal before any copy.
 - **The other areas** (`_NSConcreteAutoBlock`, `_NSConcreteFinalizingBlock`,
   `_NSConcreteWeakBlockVariable`) are for garbage collection, which the Blocks runtime never
   turns on here; they stay empty.
