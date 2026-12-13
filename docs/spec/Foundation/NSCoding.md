@@ -2157,6 +2157,12 @@ records, and `NSGetSizeAndAlignment` used by the Y18 recorders. The class declar
 of `NumberFormatter` supplies the type used in K5. Its formatting behavior
 remains with the NumberFormatter area.
 
+The `j_writing_options_` probes observe
+[`WritingOptions.rawValue`](https://developer.apple.com/documentation/foundation/jsonserialization/writingoptions/rawvalue-swift.property)
+and [`init(rawValue:)`](https://developer.apple.com/documentation/foundation/jsonserialization/writingoptions/init(rawvalue:)):
+the number behind `sortedKeys`, the empty value, a bit that no constant names,
+and key sorting by options rebuilt from a raw value.
+
 Eight Y10 probes use [Measurement](Measurement.md) properties
 `UnitAngle.degrees`,
 `UnitArea.squareMeters`, `UnitEnergy.joules`, `UnitFrequency.hertz`,
