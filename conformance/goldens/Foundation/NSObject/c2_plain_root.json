@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSObject/c2_plain_root",
+  "records": [
+    {
+      "key": "kind_of_plain",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "member_of_plain",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "261a41993ffa8327601bc3f98cb21abd732b2b8140ffa33c6e6f7278721b666c"
+}

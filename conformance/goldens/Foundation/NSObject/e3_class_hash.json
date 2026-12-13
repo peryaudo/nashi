@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSObject/e3_class_hash",
+  "records": [
+    {
+      "key": "class_hash_is_address",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sub_hash_equals_nsobject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "class_hash_stable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06a67efc4e049fcdbb5135c7ca94c64eb4e49a0015c3ba80817999e0d3449d83"
+}

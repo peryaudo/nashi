@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSObject/s5_class_description",
+  "records": [
+    {
+      "key": "nsobject_description",
+      "kind": "value",
+      "value": "NSObject"
+    },
+    {
+      "key": "nsobject_debug",
+      "kind": "value",
+      "value": "NSObject"
+    },
+    {
+      "key": "sub_description_is_class_name",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sub_debug_is_description",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4330212a62da747ffbf7694bc8718c2bd12614f7292cd849a49ee849d904aa1"
+}

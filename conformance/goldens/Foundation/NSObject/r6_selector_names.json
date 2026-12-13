@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSObject/r6_selector_names",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": "isEqual:"
+    },
+    {
+      "key": "greet",
+      "kind": "value",
+      "value": "greet"
+    },
+    {
+      "key": "greet_with",
+      "kind": "value",
+      "value": "greet:with:"
+    },
+    {
+      "key": "custom",
+      "kind": "value",
+      "value": "customName:"
+    },
+    {
+      "key": "getter",
+      "kind": "value",
+      "value": "prop"
+    },
+    {
+      "key": "setter",
+      "kind": "value",
+      "value": "setProp:"
+    },
+    {
+      "key": "two_args",
+      "kind": "value",
+      "value": "a:b:"
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08b6330cda0d2618868f82cc8652503437a4527511ccecb2e60ab872c4762e2c"
+}

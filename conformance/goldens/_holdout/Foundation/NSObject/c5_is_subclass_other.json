@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSObject/c5_is_subclass_other",
+  "records": [
+    {
+      "key": "mstring_of_nsstring",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsstring_of_mstring",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsnumber_of_nsvalue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsstring_of_nsstring",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b958dd87d529d1f5f18591d3c683283f5a63a2759fe033199c9fbcf8469c6da1"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSObject/r10_class_from_string_other",
+  "records": [
+    {
+      "key": "nsmutablestring",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsnumber",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sub_round_trip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "named",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "trailing_space",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "swift_name_of_named",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf6874187bba52c5eea805413d6cc857cb70bd3d9169cf784cb7e798f3c61872"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSObject/compile_func_NSSelectorFromString_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bcd5611b3808ade9274d01d7dd8e8a51d26bae11632f2dee85a239c8679d22b"
+}

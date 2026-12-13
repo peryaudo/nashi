@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSObject/r3_instances_respond",
+  "records": [
+    {
+      "key": "sub_greet",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsobject_greet",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsobject_description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsobject_new",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsobject_alloc",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sub_description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil_selector",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df6402cd8b15393fbc03eb89608ed91d41cc7e47a61a167c660c852990a7de35"
+}

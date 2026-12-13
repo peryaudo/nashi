@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSObject/p3_perform_with_with",
+  "records": [
+    {
+      "key": "second",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "not_first",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dedd6cbb2fb795080e5b7c85a60e1f8a53d90ccab338ac9d8096cc997a1d909d"
+}

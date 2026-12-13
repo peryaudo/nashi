@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSObject/y1_copy_calls_copy_with_other",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "copy_n",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "original_n",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a146591b8387b0ab11375f9f4540a7f245ae58a1fdd3129a1edb04142e4495f"
+}

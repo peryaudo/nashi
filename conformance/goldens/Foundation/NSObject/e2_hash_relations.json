@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSObject/e2_hash_relations",
+  "records": [
+    {
+      "key": "hash_is_address",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashValue_is_hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hash_equal_for_two",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hash_into_is_combine_of_hash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d541b9472665aca2c58256dcc0441b6c0dd3f36018e4454b74e62eaba21a3d9e"
+}

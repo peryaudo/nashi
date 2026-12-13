@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSObject/e4_point_override",
+  "records": [
+    {
+      "key": "p1_eq_p2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "p1_eq_p3",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hashValue_is_hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hash_value",
+      "kind": "value",
+      "value": 33
+    },
+    {
+      "key": "set_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "dict_lookup",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "as_nsobject",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e045a460a972f84ad13fa913dc447b47aa22688e292a2403d32f2f340612d72"
+}

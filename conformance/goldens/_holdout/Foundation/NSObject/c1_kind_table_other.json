@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSObject/c1_kind_table_other",
+  "records": [
+    {
+      "key": "mstring_nsstring",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mstring_nsmutablestring",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mstring_nsnumber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mstring_member_nsstring",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mstring_member_nsmutablestring",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "object_member_nsobject",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c3940e4bf6a682075eda22b22dc29c137c70e92dbf3fe05a96cad63dfd5a099"
+}

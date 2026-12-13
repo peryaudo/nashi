@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSObject/p5_perform_make",
+  "records": [
+    {
+      "key": "made",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_not_receiver",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36c8c353a6a463c9d64c84160c18fcbeb1298ff8662b4963cbd8818fbfbc8012"
+}

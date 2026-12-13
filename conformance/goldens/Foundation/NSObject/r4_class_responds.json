@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSObject/r4_class_responds",
+  "records": [
+    {
+      "key": "cast_succeeds",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "new",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alloc",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "greet",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "classHello",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcc7e91051e95b18e84894084f89352e4bc671965c79b3f6068809cdf13591f0"
+}

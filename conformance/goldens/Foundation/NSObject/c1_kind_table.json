@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/NSObject/c1_kind_table",
+  "records": [
+    {
+      "key": "NSObject_NSObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "NSObject_Sub",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "NSObject_SubSub",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "NSObject_Sibling",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Sub_NSObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Sub_Sub",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Sub_SubSub",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Sub_Sibling",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "SubSub_NSObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "SubSub_Sub",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "SubSub_SubSub",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "SubSub_Sibling",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7deedef8822f04100b8a98921f142884e18540021178ea4ce0ef624b01a11923"
+}

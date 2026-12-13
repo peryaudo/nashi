@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSObject/compile_NSObjectProtocol_isProxy",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1f43b75ac667bc896d54885213cfbc2d4c6bc6863fa098f5d084b375035a871"
+}

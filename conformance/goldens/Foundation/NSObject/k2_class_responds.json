@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSObject/k2_class_responds",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08c210e469964e9202d0c87db9d39b0be329c7a282183804a3e85012d42100d7"
+}

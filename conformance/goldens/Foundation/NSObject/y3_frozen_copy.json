@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSObject/y3_frozen_copy",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "563e1af0ef9745d7b52f46f20c7408e6800329f503b246f5c859501c13c4d3f3"
+}

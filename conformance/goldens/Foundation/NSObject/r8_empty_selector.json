@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSObject/r8_empty_selector",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44d0e1bb2b8a3aa48b9a8b6651250e16f8573c19ac88b8d6ba44815b865f0f07"
+}

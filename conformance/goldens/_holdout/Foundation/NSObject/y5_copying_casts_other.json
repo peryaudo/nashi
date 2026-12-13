@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSObject/y5_copying_casts_other",
+  "records": [
+    {
+      "key": "both_nscopying",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "both_nsmutablecopying",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "both_conforms_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsobject_nsmutablecopying",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07e0c1543b55a83b1a2361dc742a0c89725369387a3a888eda741cd8a39228e8"
+}

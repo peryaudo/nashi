@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSObject/p1_perform_description_other",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "named"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "607afefff564e0b92cc2f4e997b4c9dfad740f76e444f8c18acbe05131a5aa46"
+}

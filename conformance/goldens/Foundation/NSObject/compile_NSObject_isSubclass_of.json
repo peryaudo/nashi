@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSObject/compile_NSObject_isSubclass_of",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96c6c8d55e542edde3045f8cd38f8decb2f0d5cbe24495b35a32549c00bf9c4b"
+}

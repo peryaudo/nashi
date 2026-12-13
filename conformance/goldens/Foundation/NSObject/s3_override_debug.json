@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSObject/s3_override_debug",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "<_TtC10OracleHostP33_171867AD424DFE4842FA5908740CFC719DebugOnly: 0xADDR>"
+    },
+    {
+      "key": "debug",
+      "kind": "value",
+      "value": "G"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5db78bd9aae0e20c9d5f58cfe18cc635884b864de3c1ee2dd2d5cbe4aaa0004c"
+}

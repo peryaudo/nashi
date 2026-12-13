@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSObject/r5_conforms_other",
+  "records": [
+    {
+      "key": "impl_derived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "impl_base",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "impl_nscopying",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "string_nscopying",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mstring_nsmutablecopying",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string_nsmutablecopying",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "class_nsstring_nscopying",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6333dddb39af9d13b33664c0c1d9273fbaf88402dfd9cb5b50c031d82010582"
+}

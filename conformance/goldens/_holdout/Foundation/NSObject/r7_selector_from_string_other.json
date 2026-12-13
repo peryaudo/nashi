@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSObject/r7_selector_from_string_other",
+  "records": [
+    {
+      "key": "isEqual_selector",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "never_seen_twice",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "case_matters",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "round_trip_a",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "round_trip_a:b:c:",
+      "kind": "value",
+      "value": "a:b:c:"
+    },
+    {
+      "key": "round_trip_:",
+      "kind": "value",
+      "value": ":"
+    },
+    {
+      "key": "round_trip_with space:",
+      "kind": "value",
+      "value": "with space:"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dbd13f45ed62c5c52a2ecd3bc512e89ad5e51d1d7f8d4c0d1fe05af43a5a632b"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSObject/p3_nil_argument",
+  "records": [
+    {
+      "key": "nil_arg",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "object_arg",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e37d08bfac65f2555acc30063e0646a9aa4c903b80f28cc14e23896034ca28d1"
+}

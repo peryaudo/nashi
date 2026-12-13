@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSObject/s3_override_description",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "D"
+    },
+    {
+      "key": "debug",
+      "kind": "value",
+      "value": "D"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab9b1bce8cb14ace46b97e4a673d73d7aec40ea76633c1f76bd8c91974b1d6ad"
+}

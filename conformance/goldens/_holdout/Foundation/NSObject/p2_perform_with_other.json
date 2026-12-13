@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSObject/p2_perform_with_other",
+  "records": [
+    {
+      "key": "same_number",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "array_count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a16a2000f6b6de514a0737eb171900f2ee9db571048a06ca08a27a948408f7ce"
+}

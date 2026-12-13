@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSObject/r1_responds_nsobject",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual_colon",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual_no_colon",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyWithZone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noSuchMethod",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nil_selector",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a85e8cb529ddba451a893c89c98141819c40413c89b7d628ed3af7fd6d4c31f6"
+}

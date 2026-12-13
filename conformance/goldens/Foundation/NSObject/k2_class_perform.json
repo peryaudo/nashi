@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSObject/k2_class_perform",
+  "records": [
+    {
+      "key": "made_is_sub",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8f99aec334d07aed9bf3040b952fe98f098327b59a59ee558d7b4de4e5ee8b5"
+}

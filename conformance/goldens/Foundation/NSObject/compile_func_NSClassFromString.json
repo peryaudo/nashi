@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSObject/compile_func_NSClassFromString",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35ffb5ca82968d0b0c2c289aa3850b43463de91edec536a0f51517bbf5e05809"
+}

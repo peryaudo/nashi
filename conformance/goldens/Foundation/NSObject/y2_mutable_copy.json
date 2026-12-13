@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSObject/y2_mutable_copy",
+  "records": [
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_mcopier",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "n",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "zone_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05418af354ddafa8d30572234aac4845125f426b16d534c297aa28a8ce8e3678"
+}

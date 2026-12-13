@@ -1,0 +1,73 @@
+{
+  "probe": "Foundation/NSObject/r10_class_from_string",
+  "records": [
+    {
+      "key": "nsobject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsstring",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unknown",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "leading_space",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "lowercase",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sub_by_class_name",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sub_unqualified",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "named",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nested_round_trip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "generic_round_trip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "swift_string",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "plain_reflecting",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de76c4964c2fa3cc149b12ae39d37699940968ab15bfcafb397d99cdcc65518e"
+}

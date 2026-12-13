@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/NSObject/s4_string_conversions",
+  "records": [
+    {
+      "key": "plain_describing_is_description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain_reflecting_is_debug",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain_interpolation_is_description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "desc_describing",
+      "kind": "value",
+      "value": "D"
+    },
+    {
+      "key": "desc_reflecting",
+      "kind": "value",
+      "value": "D"
+    },
+    {
+      "key": "desc_interpolation",
+      "kind": "value",
+      "value": "D"
+    },
+    {
+      "key": "debug_describing",
+      "kind": "value",
+      "value": "<_TtC10OracleHostP33_E3F8CC7919CC0FF190C4176776AE1F7C9DebugOnly: 0xADDR>"
+    },
+    {
+      "key": "debug_reflecting",
+      "kind": "value",
+      "value": "G"
+    },
+    {
+      "key": "debug_interpolation",
+      "kind": "value",
+      "value": "<_TtC10OracleHostP33_E3F8CC7919CC0FF190C4176776AE1F7C9DebugOnly: 0xADDR>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "996bbe08c3dfb151b9229efd0a21e4be927a78544aa9e46b81d3fb06b002200d"
+}

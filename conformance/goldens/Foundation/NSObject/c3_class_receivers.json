@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSObject/c3_class_receivers",
+  "records": [
+    {
+      "key": "cast_succeeds",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kind_nsobject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kind_sub",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "member_sub",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "member_nsobject",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7df04e8b771428c5129967aa20ce48175b322b52ffbdb4a171e7f0bed3013708"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSObject/e1_identity_basic_other",
+  "records": [
+    {
+      "key": "a_eq_a",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a_eq_b",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "a_eq_plain",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "a_eq_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "a_eq_number",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "op_eq_self",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "op_ne_other",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5f768ee8bddaad5f6d0b890568a5c3992115eef3c384a02f475c57763e8ee75"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSObject/r9_class_names_other",
+  "records": [
+    {
+      "key": "named",
+      "kind": "value",
+      "value": "NamedSubR9Other"
+    },
+    {
+      "key": "sub_is_reflecting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsnumber",
+      "kind": "value",
+      "value": "NSNumber"
+    },
+    {
+      "key": "nsdata",
+      "kind": "value",
+      "value": "NSData"
+    },
+    {
+      "key": "nserror",
+      "kind": "value",
+      "value": "NSError"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "febb9e061c868b09133530cb9c85f16f66873c61f36278845f06fcf63e8c5036"
+}

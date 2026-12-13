@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSObject/e5_equal_only_override",
+  "records": [
+    {
+      "key": "op_eq",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual_plain",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hash_differs",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04fa7f93ce3145dfd52ffe46cd3c36e0ba0f57e937d910b21c5096b3293612d3"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSObject/k2_class_is_equal",
+  "records": [
+    {
+      "key": "self_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c0d68e630d1a5d8d7068923397e250c9a88d6d0443033b25ee5c8975c8713df"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSObject/c5_is_subclass",
+  "records": [
+    {
+      "key": "nsobject_of_nsobject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sub_of_nsobject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subsub_of_sub",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsobject_of_sub",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sub_of_sibling",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sub_of_plain",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56d8ad722b1935fa124aca09c8b70d3f4505be921cf0fe56c75e5965f069bdfe"
+}

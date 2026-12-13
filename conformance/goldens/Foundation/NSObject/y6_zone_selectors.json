@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSObject/y6_zone_selectors",
+  "records": [
+    {
+      "key": "copyWithZone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutableCopyWithZone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "class_copyWithZone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "class_mutableCopyWithZone",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f74c829368715f52276d67a940fba59673a6645421a5a0b0172aba0d65d696b"
+}

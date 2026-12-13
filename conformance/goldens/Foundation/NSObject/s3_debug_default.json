@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSObject/s3_debug_default",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "debug_masked",
+      "kind": "value",
+      "value": "<NSObject: 0xADDR>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88390f476164de62a2bab03d71bc52401dea9ac6214251ee399c780f025adf5a"
+}

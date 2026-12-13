@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSObject/e4_point_override_other",
+  "records": [
+    {
+      "key": "p_eq_q",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "p_eq_s",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "same_hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "set_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "dict_lookup",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dict_lookup_other",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f89a3b748f8511d6d1b9d0283e00657708a0ebd09e838fb4ea7e65f8e0cb763"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSObject/c4_superclass",
+  "records": [
+    {
+      "key": "nsobject_instance_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sub_instance",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subsub_instance",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsobject_class_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subsub_class",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1e668809bf7683ae9d56f2e33e909201c2118863c797cec5a501efce3ce7fe1"
+}

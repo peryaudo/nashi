@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSObject/compile_protocol_NSMutableCopying",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6097a403efe6d078eb03f57aa8e4d22a7c4725e404b599447cbd984f1d0ddd08"
+}

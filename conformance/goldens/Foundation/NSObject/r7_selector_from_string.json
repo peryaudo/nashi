@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/NSObject/r7_selector_from_string",
+  "records": [
+    {
+      "key": "foo_eq_selector",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "greet_eq_hash_selector",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "round_trip_setHeight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "round_trip_setHeight:",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "round_trip_x:y:",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "round_trip_a b",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "round_trip_émoji:",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "round_trip_日本",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "colon_matters",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6595dc4953cdf88b661812b567a711f56c9e122e02ed512e664fd16c7d55b7d"
+}

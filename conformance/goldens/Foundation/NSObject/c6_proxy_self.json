@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSObject/c6_proxy_self",
+  "records": [
+    {
+      "key": "nsobject_proxy",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sub_proxy",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "self_nsobject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "self_sub",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5afffde73669b31dc14fe84d0f521a2ed687d078235adae15fa8c9cf25ffeb5e"
+}

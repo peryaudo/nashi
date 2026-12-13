@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSObject/s2_sub_description_other",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "base_name",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9d13bc4b055b2b4514c28403970cae08ff9b4da58aa42da5a179e0a228c0007"
+}

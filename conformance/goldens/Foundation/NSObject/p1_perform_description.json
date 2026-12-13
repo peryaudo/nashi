@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSObject/p1_perform_description",
+  "records": [
+    {
+      "key": "is_description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "not_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b059b1649d188bdc01a1d5d26b223bad678cf318bd6cec9ede7856327db87960"
+}

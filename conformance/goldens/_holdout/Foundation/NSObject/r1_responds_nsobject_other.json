@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSObject/r1_responds_nsobject_other",
+  "records": [
+    {
+      "key": "isKindOfClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "performSelector",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutableCopy",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "init",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty_name_like",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hash_colon",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "superclass",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "191ac60963da08a4c6ce26bcc9544ab3a3e577ef8c437df32183fbe0383939ac"
+}

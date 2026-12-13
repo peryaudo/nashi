@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSObject/p6_class_perform",
+  "records": [
+    {
+      "key": "made_is_sub",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4a76c59bbcbda9fa20e483fdb120d7c6522b7b23e934658d667902e6484bf93"
+}

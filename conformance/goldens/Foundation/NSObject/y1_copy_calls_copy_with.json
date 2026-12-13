@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSObject/y1_copy_calls_copy_with",
+  "records": [
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_copier",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "n",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "zone_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c6892b77c27bb60a982ba57dd27af80d517d692853cef5c9ab5cfbfe47e5949"
+}

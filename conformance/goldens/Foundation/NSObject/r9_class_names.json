@@ -1,0 +1,73 @@
+{
+  "probe": "Foundation/NSObject/r9_class_names",
+  "records": [
+    {
+      "key": "nsobject",
+      "kind": "value",
+      "value": "NSObject"
+    },
+    {
+      "key": "sub_is_reflecting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sub_has_module",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sub_ends_with_name",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sub_mangled_prefix",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "named",
+      "kind": "value",
+      "value": "NamedSubR9"
+    },
+    {
+      "key": "nested_is_reflecting",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nested_mangled_prefix",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "generic_is_reflecting",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "generic_mangled_prefix",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsstring",
+      "kind": "value",
+      "value": "NSString"
+    },
+    {
+      "key": "nsmutablestring",
+      "kind": "value",
+      "value": "NSMutableString"
+    },
+    {
+      "key": "literal_concrete_is_nsstring",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2bd515d9308923a5bcfb3ecc98fe639171892538d573e81ce63e47517e7d8ed"
+}

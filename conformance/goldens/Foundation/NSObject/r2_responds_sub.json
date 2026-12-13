@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSObject/r2_responds_sub",
+  "records": [
+    {
+      "key": "greet",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "prop_getter",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "prop_setter",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hidden_getter",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "greet_wrong_arity",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e70e31d05063865221d94bdfeecacd46cbb9fd28617c90ccd024dd35b6d0d5b"
+}

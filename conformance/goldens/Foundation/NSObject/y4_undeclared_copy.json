@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSObject/y4_undeclared_copy",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_nscopying",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "responds_copyWithZone",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5911d3292526b360a071ff278461f5b42ebff2df552908e1f1b06be1d51dde4"
+}

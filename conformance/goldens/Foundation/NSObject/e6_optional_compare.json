@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSObject/e6_optional_compare",
+  "records": [
+    {
+      "key": "some_eq_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "some_eq_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "some_eq_other",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "none_eq_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "none_eq_some",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfeaa44c024d2053d4052389cf41dd7e66d4e48ff47555c7cd6a75cfb51c75ba"
+}

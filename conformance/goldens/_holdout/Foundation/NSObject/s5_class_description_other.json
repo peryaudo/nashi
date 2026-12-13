@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSObject/s5_class_description_other",
+  "records": [
+    {
+      "key": "nsstring",
+      "kind": "value",
+      "value": "NSString"
+    },
+    {
+      "key": "nsnumber_debug",
+      "kind": "value",
+      "value": "NSNumber"
+    },
+    {
+      "key": "nsstring_is_class_name",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c83028cc52d6b1df6199513bb8bc9c8a0c03c1c38052eb111c8c3862480fec8a"
+}

@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/NSObject/r5_conforms",
+  "records": [
+    {
+      "key": "sub_p",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sub_q",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subsub_p",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "other_p",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsobject_nsobjectprotocol",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsobject_nscopying",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "other_lonely",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "class_sub_p",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "class_sub_q",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "class_subsub_p",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "class_other_p",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ead2b682bb3226b4ab41c34282d16b8a52304cd5bb020e43c9f8eea7898116c"
+}

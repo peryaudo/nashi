@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSObject/p4_perform_side_effect",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f56c5bc9ba390b15446fc28ddeac61aaebe3a3232ddaad880e79af69e3281a01"
+}
