@@ -6,8 +6,8 @@ import ProbeKit
 func probe_Foundation_PropertyList_compile_NSErrorPointer(_ r: Recorder) {
     let p: NSErrorPointer = nil
     _ = p
+    func take(_ q: NSErrorPointer) {}
     var e: NSError? = nil
-    let q: NSErrorPointer = &e
-    _ = q
+    take(&e)
     r.record("compiled", true)
 }
