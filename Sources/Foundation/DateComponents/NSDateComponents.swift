@@ -38,8 +38,8 @@ open class NSDateComponents: NSObject, NSCopying, NSSecureCoding {
         if coder.containsValue(forKey: "NS.leapMonth") {
             components.isLeapMonth = coder.decodeInteger(forKey: "NS.leapMonth") != 0
         }
-        if coder.containsValue(forKey: "NS.repeatedDay") {
-            components.isRepeatedDay = coder.decodeBool(forKey: "NS.repeatedDay")
+        if coder.containsValue(forKey: "NS.repeatedDay"), coder.decodeBool(forKey: "NS.repeatedDay") {
+            components.isRepeatedDay = true
         }
         do {
             if coder.containsValue(forKey: "NS.calendar") {

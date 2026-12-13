@@ -306,8 +306,12 @@ Probe names below are relative to Foundation/DateComponents.
   and tracked as a separate Foundation area. Decoding the encoded bytes with
   `JSONDecoder` into `[String: Int]` would exercise the same key and value assertions.
 - U12. `archive_xml_of_year_month_day` records NS.year, NS.month and NS.day as integers,
-  NS.leapMonth as integer zero and NS.repeatedDay as a plist boolean. The secure round-trip
-  probes record preservation of the sampled fields, flags, calendar identifier and zone.
+  NS.leapMonth as integer zero and NS.repeatedDay as a plist boolean.
+  `archive_round_trip_fields` records equality to the original object with an unset
+  repeated-day flag. The decoder leaves the flag unset for an archived false value
+  because the archive records unset as false and class equality distinguishes them
+  (`repeated_day_unset_vs_false_equality`). The secure round-trip probes also record
+  preservation of the sampled fields, flags, calendar identifier and zone.
   `copy_is_distinct_and_independent` and `copy_keeps_calendar_and_flags` record distinct
   objects and preservation of the sampled values.
   `archive_xml_nested_zone_only` and `archive_xml_nested_calendar_and_zone` record
@@ -345,7 +349,8 @@ Probe names below are relative to Foundation/DateComponents.
   -1, 0, 1 and Int.max through the leap-month and repeated-day units and read the properties
   and bridged flags. Also try unsupported raw units with one and several bits set.
 - Inspect bridged flags before and after decoding an archive with absent and false flag
-  keys. Inspect an archive with all fifteen numeric fields populated to settle the
+  keys, and round-trip a class instance with an explicitly false repeated-day flag to
+  check equality. Inspect an archive with all fifteen numeric fields populated to settle the
   keys for fields absent from the existing XML samples.
 - Archive a nonzero fixed-offset time zone and an autoupdating zone to determine the
   keyed name and data. Decode a named zone whose supplied TZif data differs from
