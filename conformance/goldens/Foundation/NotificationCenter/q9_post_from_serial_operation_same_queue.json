@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/q9_post_from_serial_operation_same_queue",
+  "records": [
+    {
+      "key": "records",
+      "kind": "value",
+      "value": ["before", "block", "after"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "027146f13da79e80ea198faa37e8652d43671af4b209125ab6568a80414b7d3b"
+}

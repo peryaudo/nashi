@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/p17_sender_string_long_literal_lifetime",
+  "records": [
+    {
+      "key": "calls_literal_literal_built",
+      "kind": "value",
+      "value": [1, 1, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63254141e6236b4ee3fe325afd61f6da8fa81df82417d097593a743115f873e5"
+}

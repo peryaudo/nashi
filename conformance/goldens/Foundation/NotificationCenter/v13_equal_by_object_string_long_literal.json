@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NotificationCenter/v13_equal_by_object_string_long_literal",
+  "records": [
+    {
+      "key": "same_literal_twice",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "literal_vs_built",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ns_same_literal_twice",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ns_literal_vs_built",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4dfe774f94c5fb4557c6ebb4520015a2fc05bb5cdcf9859bacbb4ca7b58ab3bf"
+}
