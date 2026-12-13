@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/characterSet_contains_high_urlFragmentAllowed",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ea776d8193256579a921b2669a2af5d3daf525dd5dc77523aae3943b3b34091"
+}
