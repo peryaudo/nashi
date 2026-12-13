@@ -772,13 +772,11 @@ Creation-date readback without read permission
   probe source cannot declare a type: both forms of B24 are `Info.plist` entries of the app
   [D-pkg, D-uttype]. Settled by: a paired oracle app build that compares a directory with the same
   novel extension with and without the declaration, which needs a change of the oracle host that
-  this area's probes cannot make. Checked again on 2026-12-13: the host's app bundle
-  (`bundle` in `oracle/OracleHost/run.py`) still writes a fixed `Info.plist` with neither
-  `CFBundleDocumentTypes` nor an exported or imported type declaration. That change and the
-  search for a type-declaration source above are the two open inputs for package
-  classification; no probe was added, repaired or discarded for them. When the two review
-  findings came back once more, `main`'s copy of the host script declared no type either, so
-  both stay open.
+  this area's probes cannot make. As of 2026-12-13 the host's app bundle
+  (`bundle` in `oracle/OracleHost/run.py`, on this branch and on `main`) writes a fixed
+  `Info.plist` with neither `CFBundleDocumentTypes` nor an exported or imported type
+  declaration. That change and the search for a type-declaration source above are the two
+  open inputs for package classification.
 
 ## Probes
 
