@@ -14,13 +14,14 @@
     {
       "key": "count",
       "kind": "value",
-      "value": 4
+      "value": 5
     },
     {
       "key": "ranges",
       "kind": "value",
       "value": [
         [2, 3],
+        [30, 1],
         [50, 1]
       ]
     },
@@ -42,5 +43,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "68c755d7969822f8519d9e3a8219ef912a632f626fe99ec0b44d5cbeced7580a"
+  "source_sha256": "29460e0b6189fabc0e18ea403adf8b63b7f916eed86f9ec87d0f69e8546b1160"
 }

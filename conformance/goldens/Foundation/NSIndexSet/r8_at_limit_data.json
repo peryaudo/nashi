@@ -1,0 +1,46 @@
+{
+  "probe": "Foundation/NSIndexSet/r8_at_limit_data",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [2, 1],
+        [9223372036854775806, 1]
+      ]
+    },
+    {
+      "key": "requests",
+      "kind": "value",
+      "value": ["Int NSRangeCount", "contains NSRangeData", "object NSRangeData"]
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92b73eb2c46558a8d347475263a4d13ca2571e3d09beed42753cb396109fc451"
+}
