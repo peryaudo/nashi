@@ -45,10 +45,11 @@ The probes of this area use these members, and they need no new declaration.
 
 ### What the area changes
 
-The separate objc4 library registers `_NSConcreteMallocBlock` as `__NSMallocBlock__`
-(N3, D6), `_NSConcreteStackBlock` as `__NSStackBlock__` (N9, D4), and
-`_NSConcreteGlobalBlock` as `__NSGlobalBlock__` (N9, D4). The storage symbols
-stay unchanged. On the target, `NSStringFromClass`
+The separate objc4 library pairs the storage symbols from D4 and D6 with
+the names and superclass recorded by the public probes. N1–N3 record the
+heap name on Swift block objects. N9 finds the stack and global classes by
+name. The registration table under [On the target](#on-the-target) gives
+the symbol and probe for each class. On the target, `NSStringFromClass`
 reads the registered name with `class_getName` (`Sources/Foundation/Root/Description.swift`).
 `Sources/ObjCRuntime/build-frameworks` builds the worktree's library and supplies it
 in the Swift resource directory so clients load that version of the runtime.
