@@ -217,7 +217,7 @@ longer than needed for an asynchronous block (`performExpiringActivity`), and bo
   The first five are uppercase hexadecimal with widths 8, 4, 4, 4 and 12. The sixth
   is the process identifier in decimal without zero padding
   (`g2_shape`, `g2_contains_pid`). The last is 16 uppercase hexadecimal digits.
-  In the recorded pair, all fields except the sixth changed (`g3_changing_field`).
+  Individual fields of two reads may repeat; only the whole string is unique, and the sixth field (the PID) is the same in both (`g3_changing_field`).
   The hostname was absent (`g2_contains_host`), contrary to the documentation. The
   target uses a fresh UUID, the unpadded decimal PID,
   and a process-local counter.
