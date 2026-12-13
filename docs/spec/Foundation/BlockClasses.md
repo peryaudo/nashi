@@ -146,12 +146,17 @@ block (D6).
 
 ### N9. Class lookup
 
-The current `n9_stack_class_lookup`, `n9_global_class_lookup` and
-`n9_nsblock_class_lookup` sources each pass `"x"` to `NSClassFromString`.
-All three simulator goldens record `registered = false` and omit the
-conditional chain. These results leave lookup of the intended class names
-unmeasured. The stack and global names and chains still require the literal
-observations described below.
+`n9_stack_class_lookup`, `n9_global_class_lookup` and `n9_nsblock_class_lookup`
+pass `"__NSStackBlock__"`, `"__NSGlobalBlock__"` and `"NSBlock"` to
+`NSClassFromString`. Each records whether the class is registered and, if so,
+its complete superclass chain. Their earlier goldens came from the placeholder
+name `"x"` and are stale; the three probes go to the oracle again.
+
+Observing a capturing Objective-C stack literal and a file-scope captureless
+literal before copying would need Objective-C helper sources in a probe build.
+Probe sources here are Swift only, and Swift-made blocks are already heap
+blocks, so these two observations are not possible in the probes. The name
+lookups above are the available measurement of the stack and global classes.
 
 ## On the target
 

@@ -17,7 +17,7 @@ private func chainNames(_ start: AnyClass) -> [String] {
 }
 
 func probe_Foundation_BlockClasses_n9_nsblock_class_lookup(_ r: Recorder) {
-    let k: AnyClass? = NSClassFromString("x")
+    let k: AnyClass? = NSClassFromString("NSBlock")
     r.record("registered", k != nil)
     if let k = k { r.record("chain", chainNames(k)) }
 }
