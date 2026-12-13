@@ -446,3 +446,6 @@ recorded before the probes set and restored the umask and normalized sibling ord
 current goldens include those probe repairs and the corrected path enumerator symlink setup.
 The target judge reported `Foundation/FileManager: public 244/244 PASS` against the
 refreshed goldens.
+After the AppleDouble path-enumeration and package-descendant probes were added,
+the target build completed with zero errors and the judge reported
+`Foundation/FileManager: public 246/246 PASS`.
