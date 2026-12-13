@@ -824,9 +824,7 @@ resolves to there:
     `.../stringtransform/tonumericname` does not exist, so Nashi does not declare it.
   - on `CharacterSet`: `urlQueryAllowed`, `urlPathAllowed`, `urlUserAllowed`,
     `urlPasswordAllowed`, `urlHostAllowed`, `urlFragmentAllowed`, `alphanumerics`, `newlines`
-    (static), `inverted` and `contains(_:)` (iOS 8.0). Declared by the spec author on
-    2026-12-13 with a body of `nashiUnimplemented`, for the two public probes that name it
-    (`trimming_punctuation_other`, `compile_members_on_substring_other`):
+    (static), `inverted` and `contains(_:)` (iOS 8.0).
     `punctuationCharacters` (static, iOS 8.0; page
     `https://developer.apple.com/documentation/foundation/characterset/punctuationcharacters`,
     fetched 2026-12-13 in its JSON form, since the HTML rendering came back empty), which the
@@ -1316,13 +1314,13 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   `-` go, as do U+2018, U+2019 and U+201C (categories Pi and Pf). An input made only of
   full stops leaves the empty string. `$` (category Sc) stays, so currency symbols are not
   members. This fits the documented P* and adds no member beyond it.
-  Unspecified: confirm with a probe. (a) Whether membership is exactly P* for every BMP and
+  Not probed: (a) Whether membership is exactly P* for every BMP and
   supplementary scalar, or departs from it at some scalars the way `alphanumerics` does (Y5). A
   probe recording `contains(_:)` for every scalar, one plane per probe, separates "exactly P*
   of the target's Unicode version" from "P* with listed exceptions". (b) Whether symbol
   categories next to punctuation (Sm `+`, Sk `^`, Sc `$`, So U+00A9) and the ASCII
   characters `#`, `%`, `&`, `*`, `@`, `\`, `_` (all Po or Pc) are members. A probe over all
-  of ASCII, in the form of `characterSet_contains_ascii_<set>` (Y4), settles both.
+  of ASCII, in the form of `characterSet_contains_ascii_<set>` (Y4), settles the ASCII cases.
 
 Not probed (target declarations): `letters.contains(_:)` for the two Tangut ranges
 in Y5 (Nashi uses the documented letter category there). For X16, check the same

@@ -9,6 +9,7 @@ public struct CharacterSet: Sendable {
     private indirect enum Members: Sendable {
         case scalars(Set<UInt32>)
         case whitespaces, whitespacesAndNewlines, decimalDigits, letters, alphanumerics, newlines
+        case punctuation
         case url(URLComponent)
         case inverted(Members)
 
@@ -28,6 +29,14 @@ public struct CharacterSet: Sendable {
                 return isAlphanumeric(scalar)
             case .newlines:
                 return isNewlineScalar(scalar)
+            case .punctuation:
+                switch assignedScalar(scalar)?.properties.generalCategory {
+                case .connectorPunctuation, .dashPunctuation, .openPunctuation, .closePunctuation,
+                     .initialPunctuation, .finalPunctuation, .otherPunctuation:
+                    return true
+                default:
+                    return false
+                }
             case .url(let component):
                 return component.contains(scalar)
             case .inverted(let members):
@@ -62,9 +71,8 @@ public struct CharacterSet: Sendable {
 
     public static var newlines: CharacterSet { CharacterSet(.newlines) }
 
-    public static var punctuationCharacters: CharacterSet {
-        nashiUnimplemented("CharacterSet.punctuationCharacters")
-    }
+    // https://developer.apple.com/documentation/foundation/characterset/punctuationcharacters
+    public static var punctuationCharacters: CharacterSet { CharacterSet(.punctuation) }
 
     public static var urlQueryAllowed: CharacterSet { CharacterSet(.url(.query)) }
 
