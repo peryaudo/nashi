@@ -417,18 +417,10 @@ process ended. Patterns that may backtrack heavily run on bounded input under
 
 ### R8–R9: archive boundaries
 
-- R8. Up to which value equal range components of a result's archive refer to one object. [The
-  oracle run showed reuse for small values and none for `1 << 56` and `NSNotFound`.] Nashi limits
-  reuse to values representable as signed 32-bit integers. `r8_archive_component_sharing` counts
-  the archive objects holding each of 2^k−1, 2^k and 2^k+1 (k from 0 to 61), each carried four
-  times by one result: 1 is shared, 4 is separate. A change between two powers would need a
-  finer probe. `r8_archive_negative_components` records the archive of repeated locations below
-  zero (`NSRange` components are signed in Swift): their spelling and whether they are shared.
-- R9. Which class the archive names for a result of each number of ranges. Nashi uses the
-  extended class for every count above three. `r9_archive_class_by_count` records the name for
-  factory-made results of 1 to 40 ranges and of counts around 64, 128, 256 and at 1000, and the
-  class chain of each name; `r9_archive_class_of_matches` records it for matched results of up
-  to 64 capture groups.
+- R8. Where does sharing of equal boxed range components end, and how are negative
+  Swift components represented in the archive?
+- R9. Which archive class and superclass chain does each range count produce for factory
+  results and matches?
 
 ## Answers of the oracle run
 
@@ -588,6 +580,17 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   The four-range result names `NSExtendedRegularExpressionCheckingResult`
   (`r6_result_archive_xml_present`, `r6_result_archive_xml_two_results`,
   `r6_result_archive_xml_absent`, `r6_result_archive_xml_two_absent`).
+- R8. `r8_archive_component_sharing` records one shared object for equal components at
+  the sampled nonnegative values below 2^55, including 2^55 − 1. It records four
+  distinct objects at 2^55, 2^55 + 1, and the larger sampled values.
+  `r8_archive_negative_components` records a signed scalar whole-match location of
+  −1 and unsigned 64-bit representations of the negative boxed locations. Each repeated
+  negative location has a separate object reference, while zero lengths share a reference.
+- R9. `r9_archive_class_by_count` records the simple class for one through three ranges,
+  the extended class for four through seven, and the complex class at every sampled
+  count from eight through 1000. All three classes archive with the same superclass
+  chain, `NSRegularExpressionCheckingResult`, `NSTextCheckingResult`, `NSObject`.
+  `r9_archive_class_of_matches` confirms the same transitions for matched results.
 - K1. A bare expression has zero option bits and finds zero matches on `"abc"`.
   The first-match probe records the absent range (`k1_no_argument_regex_options`,
   `k1_no_argument_regex_count`, `k1_no_argument_regex_first`). A bare result reports one

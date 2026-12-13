@@ -30,7 +30,7 @@ open class NSKeyedArchiver: NSCoder {
     private var objects: [AnyObject] = ["$null" as NSString]
     private var identities: [ObjectIdentifier: KeyedArchiverUID] = [:]
     private var held: [AnyObject] = []
-    private var rangeComponentNumbers: [Int: NSNumber] = [:]
+    private var rangeComponentNumbers: [UInt: NSNumber] = [:]
     private var pending: [ObjectIdentifier: [(EncodingScope, NSString, KeyedArchiverUID)]] = [:]
     private var classReferences: [ObjectIdentifier: KeyedArchiverUID] = [:]
     private var destination: NSMutableData?
@@ -203,9 +203,9 @@ open class NSKeyedArchiver: NSCoder {
         }
     }
 
-    // NSRegularExpression.md R6. Small boxed range components share an object reference.
-    internal func encodeRangeComponent(_ value: Int, forKey key: String) {
-        guard Int32(exactly: value) != nil else {
+    // NSRegularExpression.md R8. Boxed unsigned range components below 2^55 share a reference.
+    internal func encodeRangeComponent(_ value: UInt, forKey key: String) {
+        guard UInt64(value) < (1 << 55) else {
             encode(NSNumber(value: value), forKey: key)
             return
         }

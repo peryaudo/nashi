@@ -47,12 +47,14 @@ open class NSValue: NSObject, NSCopying, NSSecureCoding {
         if coder.allowsKeyedCoding && String(cString: encoding) == NSValue.rangeEncoding {
             let range = rangeValue
             coder.encode(4, forKey: "NS.special")
+            let length = UInt(bitPattern: range.length)
+            let location = UInt(bitPattern: range.location)
             if let archive = coder as? NSKeyedArchiver {
-                archive.encodeRangeComponent(range.length, forKey: "NS.rangeval.length")
-                archive.encodeRangeComponent(range.location, forKey: "NS.rangeval.location")
+                archive.encodeRangeComponent(length, forKey: "NS.rangeval.length")
+                archive.encodeRangeComponent(location, forKey: "NS.rangeval.location")
             } else {
-                coder.encode(NSNumber(value: range.length), forKey: "NS.rangeval.length")
-                coder.encode(NSNumber(value: range.location), forKey: "NS.rangeval.location")
+                coder.encode(NSNumber(value: length), forKey: "NS.rangeval.length")
+                coder.encode(NSNumber(value: location), forKey: "NS.rangeval.location")
             }
             return
         }

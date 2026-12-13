@@ -132,12 +132,19 @@ private final class SimpleRegexResult: RegexCheckingResult {}
 @objc(NSExtendedRegularExpressionCheckingResult)
 private final class ExtendedRegexResult: RegexCheckingResult {}
 
+@objc(NSComplexRegularExpressionCheckingResult)
+private final class ComplexRegexResult: RegexCheckingResult {}
+
 internal func regexResult(_ ranges: [NSRange], _ expression: NSRegularExpression) -> NSTextCheckingResult {
-    // NSRegularExpression.md R6. The first extended result observed has four ranges.
-    if ranges.count <= 3 {
+    // NSRegularExpression.md R9 records the class transitions at four and eight ranges.
+    switch ranges.count {
+    case ...3:
         return SimpleRegexResult(ranges: ranges, expression: expression)
+    case ...7:
+        return ExtendedRegexResult(ranges: ranges, expression: expression)
+    default:
+        return ComplexRegexResult(ranges: ranges, expression: expression)
     }
-    return ExtendedRegexResult(ranges: ranges, expression: expression)
 }
 
 extension NSTextCheckingResult {
