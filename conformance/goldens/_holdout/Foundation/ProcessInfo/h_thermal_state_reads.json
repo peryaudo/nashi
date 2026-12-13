@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/h_thermal_state_reads",
+  "records": [
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0fc3e8f5eee93349c2fa0e880081af79a2e5a1f3b0dd0bd9a335f5fb87805a7"
+}

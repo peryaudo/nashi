@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/a4_perform_nested",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["first_begin", "second", "first_end", "returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30d19e932421239e264cd5f729835810d424bb2ee9a68880a39d76b4a18d3bd9"
+}

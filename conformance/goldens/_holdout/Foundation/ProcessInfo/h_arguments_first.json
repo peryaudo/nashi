@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/h_arguments_first",
+  "records": [
+    {
+      "key": "first_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5cbb20c904cc9da398dff695841b4969481eb0a577c63b73a7ad8bbaa51e9ab"
+}

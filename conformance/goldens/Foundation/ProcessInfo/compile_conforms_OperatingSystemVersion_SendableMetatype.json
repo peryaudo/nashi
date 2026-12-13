@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_conforms_OperatingSystemVersion_SendableMetatype",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "047e542cea6a43c88b033e75a02b381bffbf2375833ab163b0d94305ca307711"
+}

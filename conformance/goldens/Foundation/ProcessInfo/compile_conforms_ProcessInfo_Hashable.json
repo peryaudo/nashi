@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_conforms_ProcessInfo_Hashable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1bb6fc47b1f6b6a34a2465732a24af335fc6e0a5a8f2444ed2b2949a522d21e"
+}

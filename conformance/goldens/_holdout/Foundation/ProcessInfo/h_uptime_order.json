@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/h_uptime_order",
+  "records": [
+    {
+      "key": "ordered",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3941cd160edd7ec5db7eecd82e836ced3c2fa4378815bbc88e5df911e0454ce0"
+}

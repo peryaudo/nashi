@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/o2_os_version_string_components",
+  "records": [
+    {
+      "key": "has_components",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "885ea6a220d98ae502ddc2d1d2876b70ba12655890493537564ff69412856bb7"
+}

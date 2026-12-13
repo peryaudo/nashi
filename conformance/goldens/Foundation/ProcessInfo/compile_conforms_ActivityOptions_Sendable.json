@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_conforms_ActivityOptions_Sendable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f8c4fd3037d03dc8b63bec8f18f15b9dd3646a29be5e056e0e93040a2b730f6"
+}

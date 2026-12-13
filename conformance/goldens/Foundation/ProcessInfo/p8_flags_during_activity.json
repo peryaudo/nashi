@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/p8_flags_during_activity",
+  "records": [
+    {
+      "key": "flags",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f251a60794e4f0dd74331e833ca7965306b9077b7c9d9e923909c0cb6685e6af"
+}

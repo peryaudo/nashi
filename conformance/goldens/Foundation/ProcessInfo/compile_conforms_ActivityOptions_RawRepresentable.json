@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_conforms_ActivityOptions_RawRepresentable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6bca77bb61c99eff1159655fd126330aa151cd5e8daa7f84b01cd07ddf2aaecb"
+}

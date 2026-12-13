@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/a2_begin_each_option",
+  "records": [
+    {
+      "key": "ended",
+      "kind": "value",
+      "value": 11
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83062f9e53891145f6acf340dfb17c515d71418e27d1b33d9eacc3eef2d9f394"
+}

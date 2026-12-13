@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/o6_hostname_after_rename",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_new_name",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b9ffea37c4bbc5aaef5976c3ef0fe37f0de217fdd015747e519d1df0aff9bca"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/m2_memory_across_reads",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d299fe49ca67b019d538efe7a34c4359d4af2835479eb7308a65c8151912f20"
+}

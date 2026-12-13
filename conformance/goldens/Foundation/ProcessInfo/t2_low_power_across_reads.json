@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/t2_low_power_across_reads",
+  "records": [
+    {
+      "key": "reads",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec4808c22f2cc432fb3e52aad2b2f8dfe5a1ebe929fd2bd5c4b705322d860432"
+}

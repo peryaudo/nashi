@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/h_flags_stable",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a7c18fbe9aff74d149597ff18146e7917c3fda64f5f6efb653d74fa6378004f"
+}

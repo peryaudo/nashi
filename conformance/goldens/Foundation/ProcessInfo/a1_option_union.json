@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/ProcessInfo/a1_option_union",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "1095233437695"
+    },
+    {
+      "key": "has_first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "has_second",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "has_other",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abd7ec03c226c0f8d7fdf55716ea0fa83488ddf57e0e932e364a31a0eb79bea1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/t3_notification_names_separate",
+  "records": [
+    {
+      "key": "after_thermal",
+      "kind": "value",
+      "value": [1, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25f6f3f98f4ad4cfe4a95f219b87b1b2630eab781879f35cee546098e2daa6f2"
+}

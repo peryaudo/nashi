@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/h_version_string_parts",
+  "records": [
+    {
+      "key": "has_major",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c563dac52458fc8c5e36cfcd9961791c4e0fb37bb57a5a0be03d0087ea6a10ec"
+}

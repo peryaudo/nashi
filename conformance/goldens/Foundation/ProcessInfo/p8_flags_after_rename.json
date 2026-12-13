@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/p8_flags_after_rename",
+  "records": [
+    {
+      "key": "flags",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e33339e74e52fec4eba3d2ed4e0b2433a2dfe3861439154eafac8ee361312b6"
+}

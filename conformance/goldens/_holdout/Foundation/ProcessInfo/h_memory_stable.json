@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/h_memory_stable",
+  "records": [
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c95dd605b451e136cf6578450faea35768b05cdd21ae4bc7c8e77ec89d98205b"
+}

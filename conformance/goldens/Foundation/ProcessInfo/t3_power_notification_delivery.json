@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/t3_power_notification_delivery",
+  "records": [
+    {
+      "key": "received",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f09d9e0460593367b111ad414cce76f54e7b38518697a00784b7298dd479221"
+}

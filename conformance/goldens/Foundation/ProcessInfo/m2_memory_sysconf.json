@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/m2_memory_sysconf",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e231344ee2dc0bd8597ae6fcd36436213e5855e5e3cfdd2e23a6b2c0108caf1e"
+}

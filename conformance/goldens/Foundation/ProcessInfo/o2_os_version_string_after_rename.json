@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/o2_os_version_string_after_rename",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d74e5ae82dca870f3e7811a31c6b8c8d4516c1c6df21293afd15779c25a84f31"
+}

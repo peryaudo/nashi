@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/t3_thermal_notification_delivery",
+  "records": [
+    {
+      "key": "received",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c568a482cc24e59c9467d4c4f806a53a1889f726a9e3f8b94536d5d2e35e577"
+}

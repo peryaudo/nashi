@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/m1_counts_across_reads",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "090eab9ec4990ecae2a79c3a32203e10dff06b3c5440442c01fd67300886a8bb"
+}

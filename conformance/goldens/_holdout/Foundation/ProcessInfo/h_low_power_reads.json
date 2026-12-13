@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/h_low_power_reads",
+  "records": [
+    {
+      "key": "reads",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c49addf9a983c10bac84378a43fd685e358a47e9972c910855527a9769f42ff0"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/h_begin_combined_options",
+  "records": [
+    {
+      "key": "ended",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88a63bfe7cdaa6812434a6a8e96fd00628fbd80509a64c52645bb66f34d4988f"
+}

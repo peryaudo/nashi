@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/h_notification_twice",
+  "records": [
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["NSProcessInfoPowerStateDidChangeNotification", "NSProcessInfoThermalStateDidChangeNotification", "NSProcessInfoThermalStateDidChangeNotification", "NSProcessInfoPowerStateDidChangeNotification"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "961b2358bfa08ce95bfab3bfee3245a6e5ac82a94b413d722796307b5ba0f38b"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/t1_thermal_state_round_trip",
+  "records": [
+    {
+      "key": "round_trip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f9c48b1aa3e40a1af6caac116cc925212c0fa7a27b77db900763012b6aece6f"
+}
