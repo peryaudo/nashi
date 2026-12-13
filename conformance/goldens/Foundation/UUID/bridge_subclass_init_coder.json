@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/UUID/bridge_subclass_init_coder",
+  "records": [
+    {
+      "key": "made",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isSub",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c767044a4ec61414ec0f103332271666cd3414a8aba68ea7dcd5fa65fd9cb47d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/ns_init_coder_missing_bytes",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a39d51b5b8d3957ae207bb8ad2d6440eed0cedf632d9c989dacbd4a6047338c"
+}
