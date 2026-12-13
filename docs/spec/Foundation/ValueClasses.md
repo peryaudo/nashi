@@ -1252,11 +1252,9 @@ above. Conformances are with the member that shows them.
 
 Each case is left unobserved on purpose; the inputs that would settle it are named.
 
-- R2. To distinguish the coder primitives, encode and decode empty data
-  and [7, 0, 255] using a recording coder with and without keys. Nashi
-  uses the byte methods for `NS.data` and the sequential data methods
-  without keys. A missing payload returns nil. Try a missing `NS.data`
-  key alongside the empty payload.
+- R2 (public `r2_coder_*`) records what NSData and NSMutableData send to a recording coder with
+  and without keys (encode `[7, 0, 255]` and empty), the decode requests and result for the
+  same payloads, a missing `NS.data` key and a nil `decodeData()`, with the error state.
 - N1. The exceptions the pages document: a range not inside the bytes in `getBytes(_:range:)`,
   `subdata(with:)` and the search range of `range(of:options:in:)` (D10, D12, D13); a range
   whose location lies beyond the length in `replaceBytes(in:withBytes:)` and

@@ -666,19 +666,15 @@ Objective-C type and value. The keyed decoder logs requests and calls to
   -1), check the ranges before archiving, then decode and call `add(2)`.
   To check the packed form, record the keyed encoding of a set enumerating
   (-3, 1) and (128, 1). Nashi packs locations by bit pattern.
-- R5 records the encoder for small fields. Nashi reads the same unsigned
-  32-bit fields in order and stops on a decoder error. It writes the low
-  32 bits for wider values. Try an unkeyed round trip for a singleton at
-  `UInt32.max + 1` and a decoder with a count and a location but no length.
-- R8 records a negative length only at (5, -1). Nashi uses the one-word
-  rule from [IndexSet](IndexSet.md) when the signed end is in 0...64 and
-  reports corrupt data for other negative lengths. Try (12, -4), (0, -1)
-  and (66, -1) in both integer and packed records. For a nonnegative
-  length, decoding keeps the stored location, including negative values.
-- R10 observes insertion into an empty set. Nashi applies the same
-  one-word rule as `IndexSet.insert(integersIn:)` when the existing indexes
-  fit in 0..<64 and the new range ends in 0...64. Try adding (-6, 9)
-  first to {8} and then to {70}. The initializer is separate (C3).
+- R5 (public `r5_unkeyed_decode_*`, `r5_unkeyed_wide_*`) records the unkeyed decode through a
+  sequential recording coder (requests, set, error after the first and third value) and the
+  unkeyed encoding of an index and of a length of 2^32 or more. A decoder with a count and a
+  location but no length remains unobserved.
+- R8 (public `r8_negative_length_*`) records a negative length in integer and packed form at
+  (5, -1), (0, -1), (66, -1) and (12, -4); the holdout twins use other inputs. For a
+  nonnegative length, decoding keeps the stored location, including negative values.
+- R10 (public `r10_negative_add_to_low`, `r10_negative_add_to_high`) adds (-6, 9) to {8} and to
+  {70}, beside the insertion into an empty set. The initializer is separate (C3).
 - R11 adds an existing index. To observe a change after the same round trip
   with nonnegative inputs, add 5 to the decoded (2, 3), (10, 1) and enumerate
   the ranges again. R10 already shows insertion of a separate range.
