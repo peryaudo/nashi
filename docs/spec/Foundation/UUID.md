@@ -305,8 +305,9 @@ golden of that text; each is repaired under its id.
   `Foundation/UUID: public 186/186 PASS` against the Nashi target, including the Linux compile
   check for `random(using:)`. Reruns at `9a7ac451c` and `b93294c51` ended before a judge verdict.
   The long-run harness printed `state=exited` and `exit=killed` after
-  `tools/conform --filter Foundation/UUID` on both reruns and again at `1f8a33119` and
-  `25fe8aaa9`. The latest attempt produced no judge verdict. At `25fe8aaa9`, all 47 linked
+  `tools/conform --filter Foundation/UUID` on both reruns and again at `1f8a33119`,
+  `25fe8aaa9`, and `f54479add`. The latest attempt produced no judge verdict.
+  At `25fe8aaa9`, all 47 linked
   public compile probes had goldens with matching probe IDs and source hashes and a single
   `compiles: true` record. The API index, public probe sources, goldens, target area list,
   Nashi UUID sources, and vendored swift-foundation match the passing revision.
