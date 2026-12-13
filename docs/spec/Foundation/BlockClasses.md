@@ -90,12 +90,13 @@ to `AnyObject` and class lookup compile for a parameterless block.
 
 ## Unspecified by the sources
 
-The sources leave open which class Swift exposes and whether it inherits directly
-from `NSBlock`. The N1–N5 chain probes and `n8_chain_global_function` all show
-`__NSMallocBlock__` directly below `NSBlock`. The N3 and N4 identity probes and
-`n8_chain_global_function` all record the same object after copying. This is consistent
-with D6 for a heap block. Identity alone cannot distinguish a heap block from a
-global one.
+The N1–N5 chain probes and `n8_chain_global_function` resolve the Swift class
+and its immediate superclass as `__NSMallocBlock__` and `NSBlock`. For the
+capturing case, `n3_identity_copy_capture` records `same = true`. A stack block
+would have produced a distinct copy (D6). For the noncapturing case,
+`n4_identity_copy_nocapture` also records `same = true`. Both global and heap
+blocks can give that result (D6), so the name in `n1_chain_nocapture` is
+essential to identifying the observed class.
 
 ## Boundaries and interactions
 
@@ -208,15 +209,18 @@ observations of the names and chains for these inputs (D2, D4, D6).
 | `StackBlockClassName` | A literal capturing a local variable, in its defining scope before any copy | N2 and N5 already see the heap class, even inside `withoutActuallyEscaping` in N5. N3 records a same-object copy, whereas copying a stack block creates a distinct heap object. |
 | `GlobalBlockClassName` | A file-scope literal without captures, before conversion to a Swift closure | N1 sees the heap class without calling `copy()`. N8 walks only after copying a Swift function converted to a block. A same-object copy is possible for both heap and global storage. |
 
-For each literal, record the name with `NSStringFromClass` and walk the superclass
-chain through the root **before** calling `copy`. Repeat on the copy and compare
-object identity. Keep both walks inside the defining scope so that returning a
-block to Swift cannot change the storage before inspection.
-
 The oracle stages Swift probes and builds with `swiftc` (`oracle/OracleHost/run.py`,
-`staged` and `build_host`). It has no step to compile an Objective-C helper without
-ARC. Such a helper could perform these walks and return just the strings and
-identity results to Swift. See also `docs/known-gaps.md`.
+`staged` and `build_host`). Observing these literals requires support for compiling
+an Objective-C helper without ARC in both the simulator and target probe builds.
+
+For each literal, the helper can pass `[literal class]` to a Swift callback
+**before** sending `copy`. The callback takes an `AnyClass` and performs the
+same `NSStringFromClass` and `superclass()` walk as N1. Repeat with the copy's
+class and report pointer equality as a Boolean from the helper. Only classes
+and the Boolean cross into Swift, so a conversion of the block cannot affect
+the observation. A distinct copy of the capturing literal checks that the
+first walk caught it on the stack (D6). For the file-scope case the literal's
+declaration establishes global storage (D4).
 
 ### Other areas
 
