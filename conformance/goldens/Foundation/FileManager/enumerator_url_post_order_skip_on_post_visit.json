@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_post_order_skip_on_post_visit",
+  "records": [
+    {
+      "key": "sequence",
+      "kind": "value",
+      "value": ["a", "b", "c", "f.txt", "c", "b", "a"]
+    },
+    {
+      "key": "postOrder",
+      "kind": "value",
+      "value": [false, false, false, false, true, true, true]
+    },
+    {
+      "key": "levels",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 3, 2, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c6eb0cc814ac8b38f56aa62f26056469cdbe3c277f3108504cc576356304b89"
+}

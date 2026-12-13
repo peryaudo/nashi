@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_post_order_package_skip",
+  "records": [
+    {
+      "key": "sequence",
+      "kind": "value",
+      "value": ["d", "p.app", "p.app", "d"]
+    },
+    {
+      "key": "postOrder",
+      "kind": "value",
+      "value": [false, false, true, true]
+    },
+    {
+      "key": "levels",
+      "kind": "value",
+      "value": [1, 2, 2, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "245eea450c095c26af97e87d5be21a545aed6f2a4db574e78113b890fc549407"
+}

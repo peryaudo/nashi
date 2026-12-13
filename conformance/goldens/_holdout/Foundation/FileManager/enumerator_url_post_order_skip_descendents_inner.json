@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_post_order_skip_descendents_inner",
+  "records": [
+    {
+      "key": "sequence",
+      "kind": "value",
+      "value": ["k", "l", "m", "m", "l", "k"]
+    },
+    {
+      "key": "postOrder",
+      "kind": "value",
+      "value": [false, false, false, true, true, true]
+    },
+    {
+      "key": "levels",
+      "kind": "value",
+      "value": [1, 2, 3, 3, 2, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e04a4e2e55bee3b6f42796d2f9d72776f866af34969bf273dd4499cd1d4dea0"
+}

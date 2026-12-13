@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_post_order_skip_descendants",
+  "records": [
+    {
+      "key": "skipLevel1",
+      "kind": "value",
+      "value": {
+        "levels": [1, 1],
+        "postOrder": [false, true],
+        "sequence": ["a", "a"]
+      }
+    },
+    {
+      "key": "skipLevel2",
+      "kind": "value",
+      "value": {
+        "levels": [1, 2, 2, 1],
+        "postOrder": [false, false, true, true],
+        "sequence": ["a", "b", "b", "a"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3937bbe512fda41528ac5fbbf76cb7c836f1ffd299e440a6583433b1282af6c"
+}
