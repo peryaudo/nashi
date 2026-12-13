@@ -34,5 +34,10 @@ internal func decodePropertyListText(_ bytes: UnsafeRawBufferPointer, _ name: St
         guard status.rawValue <= 0 || status == U_BUFFER_OVERFLOW_ERROR else { return nil }
         result.append(contentsOf: buffer.prefix(written))
     } while source != end || status == U_BUFFER_OVERFLOW_ERROR
+    // The CF Windows Latin-1 converter rejects unassigned bytes. ICU maps
+    // them to the corresponding C1 controls even in strict mode (N16).
+    if name == "windows-1252", result.contains(where: { (0x80...0x9F).contains($0) }) {
+        return nil
+    }
     return result
 }

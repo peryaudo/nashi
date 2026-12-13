@@ -60,6 +60,22 @@ internal struct BinaryPropertyListWriter {
         case address(ObjectIdentifier)
         case pointer(PointerHeldValue)
         case boolean(Bool)
+        case floatConstant(UInt32)
+        case doubleConstant(UInt64)
+
+        // CFNumberCreate shares positive zero and one per floating type, and
+        // uses double constants for infinities and NaN (PropertyList.md N18).
+        static func constant(_ number: NSNumber) -> Identity? {
+            guard type(of: number) == NSNumber.self else { return nil }
+            switch number.contents {
+            case .float(let value) where value.bitPattern == 0 || value == 1:
+                return .floatConstant(value.bitPattern)
+            case .double(let value) where value.bitPattern == 0 || value == 1 || !value.isFinite:
+                return .doubleConstant(value.isNaN ? Double.nan.bitPattern : value.bitPattern)
+            default:
+                return nil
+            }
+        }
     }
 
     private struct Entry {
@@ -90,6 +106,8 @@ internal struct BinaryPropertyListWriter {
         let identity: Identity
         if case .boolean(let value) = kind {
             identity = .boolean(value)
+        } else if case .number(let number) = kind, let constant = Identity.constant(number) {
+            identity = constant
         } else {
             identity = PointerHeldValue(object).map(Identity.pointer) ?? .address(ObjectIdentifier(object))
         }
@@ -177,7 +195,7 @@ internal struct BinaryPropertyListWriter {
             append(UInt64(value.bitPattern), size: 4)
         case .double(let value):
             bytes.append(Marker.real | 3)
-            append(value.bitPattern, size: 8)
+            append(value.isNaN ? Double.nan.bitPattern : value.bitPattern, size: 8)
         case .integer(let value):
             append(integer: UInt64(bitPattern: value))
         case .unsigned(let value):

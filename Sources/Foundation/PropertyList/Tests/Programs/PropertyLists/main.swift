@@ -168,6 +168,11 @@ func shared(_ times: Int) -> NSArray {
 expect(validity(shared(385)), [true, true, true], "a container 385 times")
 expect(validity(shared(386)), [false, false, true], "a container 386 times")
 expect(validity(NSArray(array: Array(repeating: NSArray(), count: 1000))), [true, true, true], "an empty container any number of times")
+let sharedLevel = (1..<12).reduce(NSArray(object: "leaf")) { inner, _ in
+    NSArray(array: [inner, inner, inner])
+}
+expect(validity(sharedLevel), [false, false, true], "v7_shared_twelve_levels")
+expect(validity(NSArray(array: [sharedLevel, sharedLevel, NSNull()])), [false, false, false], "invalid sibling after a shared subtree")
 
 // MARK: Writing XML
 
@@ -241,6 +246,22 @@ expect(binary(Float(1.5)), "62706c6973743030223fc0000008000000000000010100000000
 expect(binary(-1), "62706c697374303013ffffffffffffffff080000000000000101000000000000000100000000000000000000000000000011", "b3_number_minus1")
 expect(binary("é"), "62706c69737430306100e908000000000000010100000000000000010000000000000000000000000000000b", "b2_string_e_acute")
 expect(binary(nested(2000))?.count, 2 * 10044, "b9_nesting_2000")
+
+// B3, B6, N18. Compare the entire binary list, including the object references and trailer.
+for (pair, objects) in [
+    ([0.0, 0.0], ["a20101", "230000000000000000"]),
+    ([1.0, 1.0], ["a20101", "233ff0000000000000"]),
+    ([Float(0), Float(0)], ["a20101", "2200000000"]),
+    ([Float(1), Float(1)], ["a20101", "223f800000"]),
+    ([Float(1), Double(1)], ["a20102", "223f800000", "233ff0000000000000"]),
+    ([-0.0, -0.0], ["a20102", "238000000000000000", "238000000000000000"]),
+    ([Double.infinity, Float.infinity], ["a20101", "237ff0000000000000"]),
+    ([-Double.infinity, -Double.infinity], ["a20101", "23fff0000000000000"]),
+    ([-Double.nan, Double(bitPattern: 0x7FF8000000000001)], ["a20101", "237ff8000000000000"]),
+    ([NSDecimalNumber(string: "1"), NSDecimalNumber(string: "1")], ["a20102", "233ff0000000000000", "233ff0000000000000"]),
+] as [([Any], [String])] {
+    expect(binary(pair), hex(list(objects)), "binary references for \(pair)")
+}
 
 // MARK: Errors of writing
 
@@ -485,7 +506,9 @@ for prefix in ["", "a"] {
     let document = encodedDocument("Shift_JIS", Array(prefix.utf8) + multibyte)
     expect(read(document) as? String, prefix + String(repeating: "あ", count: 2500), "split multibyte text")
 }
-for (name, byte) in [("Shift_JIS", 0x82), ("ISO-8859-3", 0xA5), ("ISO-8859-12", 0xA1)] as [(String, UInt8)] {
+for (name, byte) in [("Shift_JIS", 0x82), ("ISO-8859-3", 0xA5), ("ISO-8859-12", 0xA1),
+                     ("windows-1252", 0x81), ("cp1252", 0x8D), ("windows-1252", 0x8F),
+                     ("windows-1252", 0x90), ("windows-1252", 0x9D)] as [(String, UInt8)] {
     var format = Format.binary
     let error = thrown { try Serialization.propertyList(from: encodedDocument(name, [byte]), format: &format) }
     expect(error?.domain, NSCocoaErrorDomain, "invalid \(name) domain")
@@ -501,6 +524,15 @@ expect(read(declared("cp65001", "é", .utf8)) as? String, "é", "a code page")
 expect(read(declared("utf8", "é", .utf8)) as? String, "é", "a name without its hyphen")
 expect(read(Data([0xEF, 0xBB, 0xBF]) + declared("UTF-8", "é", .utf8)) as? String, "é", "a byte-order mark of UTF-8")
 expect(read(declared("UTF-16", "é", .utf16)) as? String, "é", "UTF-16 with a mark")
+// R8, O9, N17. A zero in the first pair selects native UTF-16 and consumes that pair.
+expect(read(" <string>ab</string>".data(using: .utf16LittleEndian)!) as? String, "ab", "unmarked native XML")
+expect(read(" (a,b)".data(using: .utf16LittleEndian)!) as? [String], ["a", "b"], "unmarked native OpenStep")
+expect(read(Data([0, 65, 66, 0])) as? String, "B", "zero first byte also consumes the first pair")
+expect(read(Data([32, 0, 65, 0, 66])) as? String, "A", "only whole native code units")
+expect(reason(of: thrown { try Serialization.propertyList(from: Data([32, 0, 65]), format: nil) }),
+       "Conversion of string failed. The string is empty.", "no whole native code units")
+expect(reason(of: thrown { try Serialization.propertyList(from: Data([32, 0, 255, 254, 65, 0]), format: nil) }),
+       "Unexpected character ï at line 1", "a second mark is content")
 expect(read(Data([0, 0, 0xFE, 0xFF]) + declared("UTF-32", "é", .utf32BigEndian)) as? String, "é", "UTF-32 with a mark")
 // The canonical table rejects zero after stripping x-mac-, and ICU has no x-mac-macintosh alias.
 for name in ["bogus", "ISO-8859-0", "ISO-8859-17", "ISO-8859-36411", "ISO-8859-9223372036854775807", "ISO-8859-9223372036854775808", "x-mac-macintosh", "x-mac-iso-8859-1", "UTF32LE"] {

@@ -873,6 +873,17 @@ the raw values recorded by the simulator.
 
 ### Oracle answers used in the listing item
 
+- V6, V7. `v6_array_contains_itself` and `v6_dictionary_cycle` reject cycles in
+  all three formats. `v7_shared_three_levels` succeeds in all three, while
+  `v7_shared_twelve_levels` succeeds only in binary. The binary validator can reuse
+  a completed check of a shared subtree after checking for a cycle.
+- B3, B6, R6. `b3_number_float_1_5` and `b3_number_real_1_5` write four and eight
+  bytes respectively after the marker. `b3_number_minus0` preserves the sign bit
+  and `b3_number_nan` writes the double bits 7ff8000000000000.
+  `b6_equal_reals` writes two objects for two 1.5 values. In
+  `r6_round_trip_non_finite_binary` both NaNs come back with a positive sign.
+- O9. `o9_utf16_big_endian` and `o9_utf16_little_endian` both read the marked
+  input as the array [`"a"`] and report OpenStep. See R8 for marked XML.
 - V3, V4, W3. `v3_root_nsurl`, `v4_nsurl_array_depth1`, `v4_nsurl_dictionary_depth1` and
   `v4_nsurl_depth3` reject the URL in all three formats. The write errors in
   `w3_root_nsurl_xml` and `w3_root_nsurl_binary` identify CFURL.
@@ -1003,7 +1014,26 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
   Try A4 A2 in EUC-JP too. The Linux reader rejected it. Nashi uses the pinned ICU
   converter for each recognized legacy name it can resolve, with strict conversion
   across input chunks. A recognized name without a converter such as x-nextstep
-  still reaches the unimplemented reader. These cases have no simulator result here.
+  still reaches the unimplemented reader. For windows-1252, testing bytes 80–FF
+  individually with the pinned Linux reader found conversion failures for 81,
+  8D, 8F, 90 and 9D. ICU decodes those five to C1 controls. Nashi rejects them
+  as the Linux reader does. Check that range with both windows-1252 and cp1252.
+  These cases have no simulator result here.
+- N17. Repeat R8 and O9 without a byte-order mark, with and without a leading
+  space, and with an odd trailing byte. The pinned Core Foundation reader [O-P]
+  on Linux consumes the first two bytes when either is zero and reads the remaining
+  whole units in native byte order. On little-endian hosts this reads UTF-16LE
+  ` <string>ab</string>` as `ab` and ` (a,b)` as two strings. Test 20 00 FF FE
+  41 00 too. The Linux reader treats the second pair as content. Nashi follows
+  that behavior pending a simulator result.
+- N18. Repeat B6 with pairs of positive zero, one, negative zero, infinity and
+  NaN, as Float, Double and mixed widths. Also try two separately constructed
+  decimal ones and a NaN with a payload. With the pinned
+  [CFNumber](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFNumber.c)
+  and binary writer [O-B] on Linux, positive zero and one share references
+  within each floating width. Negative zero and separately created decimals
+  remain distinct. Each infinity and the canonical positive NaN share a double
+  reference across widths. Nashi follows those results pending simulator coverage.
 
 ## Ended the process
 
@@ -1112,6 +1142,8 @@ The holdout column retains the earlier counts.
 - At `d04e53120`, the flow ran `make conform FILTER=Foundation/PropertyList` on the
   Nashi target and reported `Foundation/PropertyList: public 797/797 PASS`. This
   includes the S6 binary write failure and the five new direct stream probes.
+- After the legacy XML conversion change in `02caf06f8`, the flow again reported
+  `Foundation/PropertyList: public 797/797 PASS` on the Nashi target.
 
 ## For the implementer
 

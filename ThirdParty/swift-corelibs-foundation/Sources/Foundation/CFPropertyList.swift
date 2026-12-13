@@ -128,8 +128,12 @@ internal struct PropertyListValidator {
         if path.contains(identity) {
             throw InvalidPropertyList("property lists cannot contain recursive container references")
         }
-        if let times = met[identity]?.times, times > propertyListMaximumWidth {
-            throw InvalidPropertyList("Too many nested arrays or dictionaries please use kCFPropertyListBinaryFormat_v1_0 instead which supports references")
+        if let times = met[identity]?.times {
+            // Off the active path, this binary reference has already been validated.
+            if format == PropertyListFormatValue.binary { return }
+            if times > propertyListMaximumWidth {
+                throw InvalidPropertyList("Too many nested arrays or dictionaries please use kCFPropertyListBinaryFormat_v1_0 instead which supports references")
+            }
         }
         switch kind {
         case .array(let array):
@@ -153,10 +157,10 @@ internal struct PropertyListValidator {
         path.remove(identity)
     }
 
-    /// The binary format keeps a container met twice as one, so only the others count.
+    /// Keep a strong reference while an identity is in use.
     private mutating func enter(_ container: AnyObject, isEmpty: Bool) {
         path.insert(ObjectIdentifier(container))
-        if !isEmpty && format != PropertyListFormatValue.binary {
+        if !isEmpty {
             met[ObjectIdentifier(container), default: (container, 0)].times += 1
         }
     }
@@ -461,6 +465,7 @@ extension Int {
 /// bytes of a byte-order mark.
 private enum XMLEncoding {
     case utf8(skipping: Int)
+    case nativeUTF16
     case other(UInt, skipping: Int)
     case icu(String)
 
@@ -479,7 +484,7 @@ private enum XMLEncoding {
         } else if starts([0xFE, 0xFF]) {
             self = .other(String.Encoding.utf16BigEndian.rawValue, skipping: 2)
         } else if bytes.count > 2 && (bytes[0] == 0 || bytes[1] == 0) {
-            self = .other(String.Encoding.utf16.rawValue, skipping: 2)
+            self = .nativeUTF16
         } else {
             let name = try XMLEncoding.declaredName(bytes)
             switch name.map(NamedEncoding.init(name:)) ?? .implemented(.utf8) {
@@ -593,6 +598,12 @@ private struct PropertyListText {
             xml = bytes[skipped...]
             converted = nil
             return
+        case .nativeUTF16:
+            // CFPropertyList.c treats the first pair as a mark, then takes complete
+            // native code units without interpreting a second mark (PropertyList.md N17).
+            decoded = bytes.withUnsafeBytes { raw in
+                stride(from: 2, to: raw.count - 1, by: 2).map { raw.loadUnaligned(fromByteOffset: $0, as: UInt16.self) }
+            }
         case .other(let encoding, let skipped):
             let codec = StringEncoding(encoding, for: "PropertyListSerialization.propertyList(from:options:format:)")
             decoded = bytes.withUnsafeBytes { decodeText(UnsafeRawBufferPointer(rebasing: $0[skipped...]), codec) }
