@@ -28,16 +28,20 @@ limit or an overloaded service waits and is tried again with the same model, nev
 With NASHI_RUN_DIR set, one line per step is appended to its steps.jsonl: role, harness, model,
 session, seconds, cost. --print-command prints the command line as JSON and runs nothing.
 """
+import ctypes
 import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
 import time
+from pathlib import Path
 
 sys.dont_write_bytecode = True
+
 from flow_common import parse_json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -49,6 +53,7 @@ LIMIT = re.compile(r"usage limit|rate.?limit|limit reached|hit your limit|overlo
 LIMIT_WAIT_S = int(os.environ.get("NASHI_LIMIT_WAIT_S", "600"))
 LIMIT_TRIES = int(os.environ.get("NASHI_LIMIT_TRIES", "72"))  # twelve hours of ten-minute waits
 STEP_CAP_S = 6 * 3600
+DESCENDANT_GRACE_S = 2
 # What a sandboxed Codex session writes besides the root checkout: git's own directory (the
 # worktrees commit into it) and the caches of the build.
 CODEX_WRITABLE = [os.path.join(ROOT, ".git"), os.path.expanduser("~/.cache")]
@@ -175,10 +180,80 @@ def unreadable(reason, text, record, stderr=""):
     return None, reason + (": " + limit[0] if limit else ""), record
 
 
-def run_claude(role, front, schema, task):
+class SessionStopped(Exception):
+    pass
+
+
+def run_session(command, task, role, cleanup):
+    # Adopt even descendants that create their own process group (e.g. tool runners).
+    PR_SET_CHILD_SUBREAPER = 36
+    if ctypes.CDLL(None, use_errno=True).prctl(PR_SET_CHILD_SUBREAPER, 1, 0, 0, 0) == -1:
+        error = ctypes.get_errno()
+        raise OSError(error, os.strerror(error))
+
+    stopped = False
+
+    def stop(signum, frame):
+        nonlocal stopped
+        stopped = True
+
+    signals = (signal.SIGTERM, signal.SIGINT)
+    previous = {sig: signal.signal(sig, stop) for sig in signals}
+    try:
+        # Inherited output pipes would keep communicate() waiting after the leader exits.
+        with (tempfile.TemporaryFile(mode="w+", encoding="utf-8") as stdin,
+              tempfile.TemporaryFile(mode="w+", encoding="utf-8") as stdout,
+              tempfile.TemporaryFile(mode="w+", encoding="utf-8") as stderr):
+            stdin.write(task)
+            stdin.seek(0)
+            child = subprocess.Popen(command, stdin=stdin, stdout=stdout, stderr=stderr,
+                                     cwd=ROOT, env=child_env(role), start_new_session=True)
+            deadline = time.monotonic() + STEP_CAP_S
+            try:
+                while child.poll() is None and not stopped:
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise subprocess.TimeoutExpired(command, STEP_CAP_S)
+                    time.sleep(min(0.05, remaining))
+            finally:
+                if child.returncode is None:
+                    child.kill()
+                    child.wait()
+                    cleanup["terminated_session"] = True
+                reap_session(cleanup, lambda: stopped or time.monotonic() >= deadline)
+            if stopped:
+                raise SessionStopped
+            stdout.seek(0)
+            stderr.seek(0)
+            return subprocess.CompletedProcess(command, child.returncode,
+                                               stdout.read(), stderr.read())
+    finally:
+        for sig, handler in previous.items():
+            signal.signal(sig, handler)
+
+
+def reap_session(cleanup, stopping):
+    deadline = time.monotonic() + DESCENDANT_GRACE_S
+    children = Path("/proc/thread-self/children")
+    while True:
+        try:
+            pid, _ = os.waitpid(-1, os.WNOHANG)
+        except ChildProcessError:
+            return
+        if pid:
+            continue
+        if stopping() or time.monotonic() >= deadline:
+            # Unreaped children retain their PIDs. Killing a parent may adopt another
+            # generation, so repeat until waitpid confirms there are no children.
+            for pid in map(int, children.read_text().split()):
+                os.kill(pid, signal.SIGKILL)
+                cleanup["terminated_descendants"] = True
+        time.sleep(0.05)
+
+
+def run_claude(role, front, schema, task, cleanup):
     """(answer or None, reason, record) of one try."""
-    done = subprocess.run(claude_command(role, front, schema), input=task, capture_output=True, text=True,
-                          cwd=ROOT, env=child_env(role), timeout=STEP_CAP_S)
+    done = run_session(claude_command(role, front, schema), task, role, cleanup)
     try:
         out = parse_json(done.stdout.strip().splitlines()[-1])
         if not isinstance(out, dict):
@@ -199,15 +274,15 @@ def run_claude(role, front, schema, task):
     return out.get("result"), "", record
 
 
-def run_codex(role, front, body, schema, task):
+def run_codex(role, front, body, schema, task, cleanup):
     with tempfile.TemporaryDirectory(prefix="nashi-agent-") as tmp:
         answer_file, schema_file = os.path.join(tmp, "answer"), None
         if schema is not None:
             schema_file = os.path.join(tmp, "schema.json")
             with open(schema_file, "w") as f:
                 json.dump(strict(schema), f)
-        done = subprocess.run(codex_command(role, front, schema_file, answer_file), input=codex_task(role, body, task),
-                              capture_output=True, text=True, cwd=ROOT, env=child_env(role), timeout=STEP_CAP_S)
+        done = run_session(codex_command(role, front, schema_file, answer_file),
+                           codex_task(role, body, task), role, cleanup)
         record, errors, diagnostic = {}, [], ""
         for line in done.stdout.splitlines():
             try:
@@ -285,15 +360,23 @@ def main():
     reason = "not run"
     for attempt in range(1, LIMIT_TRIES + 1):
         started = time.time()
+        cleanup = {}
         try:
-            answer, reason, record = run_claude(role, front, schema, task) if harness == "claude" else run_codex(role, front, body, schema, task)
+            if harness == "claude":
+                answer, reason, record = run_claude(role, front, schema, task, cleanup)
+            else:
+                answer, reason, record = run_codex(role, front, body, schema, task, cleanup)
+        except SessionStopped:
+            note(role, front, cleanup, time.time() - started, False)
+            print("agent-run: the session was stopped by a signal", file=sys.stderr)
+            return 143
         except subprocess.TimeoutExpired:
             answer, reason, record = None, "the session ran past %d hours and was stopped" % (STEP_CAP_S // 3600), {}
         except OSError as error:
-            answer, reason, record = None, "the %s command could not be started (%s)" % (harness, error), {}
+            answer, reason, record = None, "the %s session could not be run (%s)" % (harness, error), {}
         if answer is None and not reason:
             reason = "missing or null answer"
-        note(role, front, record, time.time() - started, answer is not None)
+        note(role, front, dict(record, **cleanup), time.time() - started, answer is not None)
         if answer is not None:
             print(json.dumps(answer))
             return 0

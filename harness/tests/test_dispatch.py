@@ -535,6 +535,64 @@ class RunFlowTest(Scratch):
                 self.assertEqual(git(self.root, "show", "main:" + probe), "// probe\n")
                 subprocess.run(["harness/item", "abandon", ITEM], cwd=self.root, check=True)
 
+    def test_flow_checks_protected_paths_after_the_real_runner_drains(self):
+        root = Path(self.root)
+        shutil.copy2(Path(HARNESS, "agent-run"), root / "harness/agent-run")
+        for role in ("implementer", "reviewer"):
+            write(root / f".claude/agents/nashi-{role}.md", "---\nmodel: demo\n---\nWork.\n")
+        probe = "conformance/probes/Foundation/Demo/p.swift"
+        worktree = root / ".worktrees/Foundation_Demo"
+        write(root / "claude", f"""#!/usr/bin/env python3
+import json, os, subprocess, sys
+from pathlib import Path
+if os.environ["NASHI_ROLE"] == "implementer":
+    child = subprocess.Popen([sys.executable, "-c",
+        "import pathlib, time; time.sleep(10); pathlib.Path({str(worktree / probe)!r}).write_text('late')"],
+        start_new_session=True)
+    Path(".git/writer-pid").write_text(str(child.pid))
+    answer = {{"summary": "done"}}
+else:
+    answer = {{"findings": []}}
+print(json.dumps({{"structured_output": answer}}))
+""", 0o755)
+        with patch.dict(os.environ, PATH=self.root + os.pathsep + os.environ["PATH"]):
+            result = self.flow("fix", ARGS, timeout=15)
+        self.assertEqual(result["status"], "landed", result)
+        pid = (root / ".git/writer-pid").read_text()
+        self.assertFalse(Path("/proc", pid).exists(), pid)
+        steps = [json.loads(line) for line in
+                 (root / "harness/state/runs/Foundation_Demo/steps.jsonl").read_text().splitlines()]
+        self.assertEqual([(step["role"], step.get("terminated_descendants")) for step in steps],
+                         [("implementer", True), ("reviewer", None)])
+        self.assertEqual(git(self.root, "show", "main:" + probe), "// probe\n")
+
+    def test_flow_reports_interrupted_rebase_before_comparing_golden_blobs(self):
+        root = Path(self.root)
+        wt = root / ".worktrees/Foundation_Demo"
+        golden = "conformance/goldens/Foundation/Demo/p.json"
+        other = "Sources/conflict.txt"
+        for path, value in ((golden, "base"), (other, "base")):
+            write(root / path, value + "\n")
+        git(root, "add", "--", golden, other)
+        git(root, "commit", "-qm", "base")
+        git(root, "worktree", "add", "-qb", "item/Foundation_Demo", str(wt))
+        write(wt / other, "item\n")
+        git(wt, "commit", "-qm", "item conflict", "--", other)
+        write(wt / golden, "branch\n")
+        git(wt, "commit", "-qm", "branch golden", "--", golden)
+        write(root / other, "main\n")
+        git(root, "commit", "-qm", "main conflict", "--", other)
+        write(root / "harness/agent-run", f"""#!/bin/sh
+git -C '{wt}' rebase main >&2
+[ "$?" -eq 1 ] || exit 3
+echo '{{"summary":"rebase paused"}}'
+""", 0o755)
+        result = self.flow("fix", ARGS)
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", "the item worktree has a rebase in progress"))
+        self.assertEqual(git(wt, "show", "HEAD:" + golden), "base\n")
+        self.assertEqual(git(wt, "show", "item/Foundation_Demo:" + golden), "branch\n")
+
     def test_malformed_output_and_invalid_work_share_one_retry(self):
         for raw, issue in (('noise\n{"summary":"s"}\n', "the answer was not one JSON line"),
                            ('{"summary":"s"}\n\n', "the answer was not one JSON line"),
@@ -3178,6 +3236,32 @@ echo '{"result":"reviewed"}'
             self.assertEqual(json.loads(ran.stdout), "reviewed")
         step = json.loads(Path(self.root, "steps.jsonl").read_bytes())
         self.assertEqual((step["role"], step["item"], step["ok"]), ("reviewer", None, True))
+
+    def test_both_harnesses_reap_children_that_outlive_the_answer(self):
+        for program, role in (("claude", "reviewer"), ("codex", "implementer")):
+            with self.subTest(program=program):
+                root = Path(self.root)
+                write(root / program, """#!/usr/bin/env python3
+import json, os, subprocess, sys
+from pathlib import Path
+assert os.getpid() == os.getpgrp() == os.getsid(0)
+children = [
+    subprocess.Popen([sys.executable, "-c", "import time; time.sleep(15)"],
+                     start_new_session=detached).pid
+    for detached in (False, True)
+]
+Path("child-pids").write_text(json.dumps(children))
+if "-o" in sys.argv:
+    Path(sys.argv[sys.argv.index("-o") + 1]).write_text("done")
+else:
+    print(json.dumps({"result": "done"}))
+""", 0o755)
+                ran = self.run_it(role, stdin="Work.", env={"PATH": self.root + os.pathsep + os.environ["PATH"]})
+                self.assertEqual((ran.returncode, json.loads(ran.stdout)), (0, "done"), ran.stderr)
+                for pid in json.loads((root / "child-pids").read_text()):
+                    self.assertFalse(Path("/proc", str(pid)).exists(), pid)
+                step = json.loads((root / "steps.jsonl").read_text().splitlines()[-1])
+                self.assertIs(step["terminated_descendants"], True)
 
     def test_a_duplicate_key_cannot_disappear_when_the_runner_prints_the_answer(self):
         answer = '{"summary":"private text","summary":"s"}'
