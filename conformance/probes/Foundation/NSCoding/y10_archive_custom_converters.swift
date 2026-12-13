@@ -6,7 +6,10 @@ import ProbeKit
 final class NSCy10_Custom: Dimension, @unchecked Sendable {}
 
 private func describe(_ v: Any) -> Any {
-    if let s = v as? String { return s }
+    if let s = v as? String {
+        if s.hasSuffix(".NSCy10_Custom") { return "<module>.NSCy10_Custom" }
+        return s
+    }
     if let d = v as? Data { return ["data": [UInt8](d).map { Int($0) }] }
     if let d = v as? [String: Any] {
         var out: [String: Any] = [:]

@@ -109677,6 +109677,150 @@
       "url": "https://developer.apple.com/documentation/foundation/nscalendar/firstweekday",
       "area": "Foundation/NSCoding",
       "compileProbe": "Foundation/NSCoding/compile_NSCalendar_firstWeekday"
+    },
+    {
+      "name": "UnitAngle.degrees",
+      "kind": "property",
+      "declaration": "@NSCopying class var degrees: UnitAngle { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitangle/degrees",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_unitangle_degrees"
+    },
+    {
+      "name": "UnitArea.squareMeters",
+      "kind": "property",
+      "declaration": "@NSCopying class var squareMeters: UnitArea { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitarea/squaremeters",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_unitarea_squaremeters"
+    },
+    {
+      "name": "UnitEnergy.joules",
+      "kind": "property",
+      "declaration": "@NSCopying class var joules: UnitEnergy { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitenergy/joules",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_unitenergy_joules"
+    },
+    {
+      "name": "UnitFrequency.hertz",
+      "kind": "property",
+      "declaration": "@NSCopying class var hertz: UnitFrequency { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitfrequency/hertz",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_unitfrequency_hertz"
+    },
+    {
+      "name": "UnitPower.watts",
+      "kind": "property",
+      "declaration": "@NSCopying class var watts: UnitPower { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitpower/watts",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_unitpower_watts"
+    },
+    {
+      "name": "UnitPressure.newtonsPerMetersSquared",
+      "kind": "property",
+      "declaration": "@NSCopying class var newtonsPerMetersSquared: UnitPressure { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitpressure/newtonspermeterssquared",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_unitpressure_newtonspermeterssquared"
+    },
+    {
+      "name": "UnitSpeed.metersPerSecond",
+      "kind": "property",
+      "declaration": "@NSCopying class var metersPerSecond: UnitSpeed { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitspeed/meterspersecond",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_unitspeed_meterspersecond"
+    },
+    {
+      "name": "UnitVolume.liters",
+      "kind": "property",
+      "declaration": "@NSCopying class var liters: UnitVolume { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitvolume/liters",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_unitvolume_liters"
     }
   ]
 }

@@ -1300,9 +1300,11 @@ and in Y18 also `init(coder:)` ([Cg]).
 
   - `y10_archive_custom_converters` records two object tables. Both units have
     symbol `q`, constant 0 and specifier −1. Their coefficients are 1 and 4
-    respectively. Both class dictionaries name `OracleHost.NSCy10_Custom`
+    respectively. Both class dictionaries name the subclass
     in `$classname` and first in `$classes`. The module prefix belongs to
-    the application that declared the subclass (Y13).
+    the application that declared the subclass (Y13); the probe replaces any
+    `<module>.` prefix by the literal `<module>.` and keeps the class name and the
+    superclass chain.
 - Y10a. A `RecordingCoder` logs the calls from `encode(with:)` for the eight initial inputs
   and the non-ASCII string.
   The subclass overrides `allowsKeyedCoding` to `true`, and also overrides `encode(_ object: Any?,
@@ -1507,8 +1509,10 @@ by key or in sequence and replays them to `init(coder:)`. The calls below are in
   is `"a"`.
 - `y18_e_set_unkeyed_encode_only` and `y18_e_mutable_set_unkeyed_encode_only`
   each encode a set made from `["a"]` with no initializer call. Both log
-  `encodeValue I` then `encode(_:) NSTaggedPointerString`. The latter records
-  the dynamic type of the object. `y18_e_counted_set_unkeyed_encode_only`
+  `encodeValue I` then an `encode(_:)` entry. The probes now record only whether the
+  object is an `NSString` and its description, as `y18_set_unkeyed_short_array` does, so
+  the private runtime class no longer appears. The earlier goldens named the tagged-pointer
+  string class; the oracle rerun replaces them. `y18_e_counted_set_unkeyed_encode_only`
   uses `["a", "a"]` and logs those two calls followed by another `encodeValue I`.
   None of the three logs the bytes of the values. See Y18(d) under “Ended the
   process” for the separate initializer runs.
@@ -1883,7 +1887,11 @@ These cases lack direct observations. The inputs that would settle them are name
   Also compare a manually constructed `UnitLength` with the same symbol and
   coefficients as `meters` against the predefined unit and its decoded copy.
   The two custom dimensions do not establish a default for predefined units.
-  Nashi still lacks the specifier field.
+  Nashi still lacks the specifier field. The probes `y10_specifiers_length`,
+  `y10_specifiers_mass`, `y10_specifiers_duration` and `y10_specifiers_temperature`
+  ask the oracle for `[NS.specifier, NS.coefficient, NS.constant]` of exactly these
+  units, one record per unit; the answers are pending an oracle run, and until they
+  are committed no partial lookup table may be implemented (R68).
 - Y10a, Y10b. Replay the UTF-8 byte fields of empty and non-ASCII strings
   through a keyed recording reader. Nashi reads the same bytes it writes.
   Also record the object table for a Boolean, a floating-point scalar and
@@ -1958,6 +1966,7 @@ Eight Y10 probes need additional entries in `api-docs/Foundation.json`
 and corresponding declarations on the target. They use `UnitAngle.degrees`,
 `UnitArea.squareMeters`, `UnitEnergy.joules`, `UnitFrequency.hertz`,
 `UnitPower.watts`, `UnitPressure.newtonsPerMetersSquared`,
-`UnitSpeed.metersPerSecond` and `UnitVolume.liters`. The custom converter
-probe also compares a module-qualified name literally. The target stage
-module is `ProbeStage`, whereas the golden records `OracleHost`.
+`UnitSpeed.metersPerSecond` and `UnitVolume.liters`. The entries and compile
+probes (`compile_class_unit<name>`, `compile_unit<name>_<member>` under
+Foundation/Measurement) now exist. The custom converter probe no longer compares a
+module-qualified name literally, so the stage module name does not matter.
