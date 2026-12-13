@@ -87,6 +87,8 @@ open class NSUUID: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
               count == NSUUID.byteCount else { return nil }
         storage = NSUUID.value(at: bytes)
         super.init()
+        // X5 records that the inherited coder initializer returns nil for a subclass.
+        guard type(of: self) == NSUUID.self else { return nil }
         selectConcreteClass()
     }
 

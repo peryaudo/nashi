@@ -185,17 +185,24 @@ Nothing here is a statement about Apple's behavior.
   cross-type equality and key behavior. `bridge_same_object_twice` records equal objects
   with separate identities.
 - X5. `bridge_subclass` records nil from the inherited string initializer on a subclass
-  with no overrides.
+  with no overrides. `bridge_subclass_init_coder` records nil when an NSUUID archive
+  is decoded as a subclass using the inherited initializer. `bridge_subclass_init_bytes`
+  records a subclass instance with a 16-byte result. `bridge_subclass_override_getBytes`
+  records the bytes supplied by the override in the bridged Swift value.
+- `ns_init_coder_missing_bytes`, `ns_init_coder_short_bytes` and `ns_init_coder_long_bytes`
+  record no decoded object when an NSUUID archive omits the byte entry or stores a short
+  or long byte sequence. `ns_init_coder_nil_key` records no NSUUID for an NSString root.
+- `compile_NSUUID_init_uuidBytes_label`, `compile_NSUUID_init_uuidString_label` and
+  `compile_NSUUID_init_coder_label` compile the lower-case Swift initializer labels.
+  `compile_uuid_property_setter` reads `uuid` as a 16-byte tuple.
 
 ## Not probed
 
-- K3–K5. Call the capitalized initializer labels, assign to `uuid`, and compile
+- K3–K5. Call `NSUUID(UUIDBytes:)` or `NSUUID(UUIDString:)`, assign to `uuid`, and compile
   `random(using:)` with and without a guard. `compile_random_using` only exercises `UUID()`.
-- Try the inherited byte and coder initializers on a subclass. Bridge an instance with
-  an overridden `getBytes(_:)` to establish whether the bridge should read through it.
-- Directly decode an archive with a missing `NS.uuidbytes` key, or pass a non-keyed coder.
-  `ns_init_coder_nil_key` uses an archive of a different class. Nashi returns nil when the
-  keyed representation is unavailable.
+- Call `NSUUID(coder:)` with an `NSCoder` whose `allowsKeyedCoding` is false and observe
+  whether initialization fails or ends the process. `ns_init_coder_non_keyed` only observes
+  the coder's `allowsKeyedCoding`. Nashi returns nil for a non-keyed coder.
 
 - `random(using:)` at run time: the oracle (iOS 26.2) lacks it. Settled by a run on iOS 26.4 or
   later with a deterministic generator (for example one that returns a fixed sequence of
@@ -204,8 +211,6 @@ Nothing here is a statement about Apple's behavior.
 - The unconditional conversion of a nil `NSUUID` to `UUID` (OSS-bridge force-unwraps it): public
   code reaches it only through a cast of `nil`, which the Swift runtime handles before the
   bridge; settled, if at all, by `(nil as NSUUID?) as! UUID`, which may end the process.
-- Decoding a keyed archive whose UUID bytes have another length than 16: needs a crafted
-  archive with the keys C2 reveals; inputs: lengths 0, 15, 17.
 
 ## Declarations
 
