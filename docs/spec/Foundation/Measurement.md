@@ -1094,11 +1094,6 @@ centigrams and milliseconds. The tables and conversion probes record doubles as 
 
 ### Oracle answers to review questions
 
-- N4 Each measurement compares equal to itself. Distinct measurements compare unequal if
-  either amount is NaN, compare equal for either signed zero paired with either signed zero,
-  and compare equal for infinities of the same sign. All tested pairs have matching hashes,
-  both with one shared unit and with separate plain units of the same symbol
-  (`nsmeasurement_isequal_nonfinite_same_unit`, `nsmeasurement_isequal_nonfinite_plain_units`).
 - U7 A length archive written under the name `NSUnitLength` without `NS.specifier` decodes
   both the custom unit and the meters-shaped unit. Both retain the encoded symbol and
   coefficient, neither is the meters singleton, and both re-encode a specifier of 0.0
@@ -1143,8 +1138,10 @@ centigrams and milliseconds. The tables and conversion probes record doubles as 
 - N10 Every tested measurement compares equal to itself, including measurements of
   NaN and either infinity. Distinct measurements of the same signed infinity compare
   equal, and opposite infinities compare unequal. The tested pairs of distinct
-  measurements involving NaN compare unequal even when the NaN bits match.
-  Distinct measurements of either sign of zero compare equal.
+  measurements involving NaN compare unequal for identical bits, differing signs,
+  and differing payloads. Distinct measurements of either sign of zero compare equal.
+  Each tested pair of distinct measurements has matching hashes, including pairs
+  that compare unequal.
   Both goldens show these results with a shared meters unit and with separately
   created plain units of the same symbol, respectively
   (`nsmeasurement_isequal_nonfinite_same_unit`, `nsmeasurement_isequal_nonfinite_plain_units`).
