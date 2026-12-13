@@ -96,7 +96,7 @@ internal func keyOperator(_ collection: NSObject, _ key: NSString, _ path: NSStr
         guard collection is NSArray || (collection is NSSet && op == .distinctUnionOfObjectsKeyValueOperator) else {
             nashiUnimplemented("NSObject.value(forKeyPath:)")
         }
-        // O14, O23. Both object unions omit nil leaves despite O7.
+        // O23 omits nil. Apply the same rule to O14, which records only type and count.
         let values = members.compactMap(project)
         if op == .unionOfObjectsKeyValueOperator { return NSArray(array: values) }
         let unique = NSSet(array: values)

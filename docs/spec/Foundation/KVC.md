@@ -157,7 +157,7 @@ the constants. See the oracle answers below for the cases exercised.
 
 ### The setter: `setValue(_:forKey:)` [sK] [G-search] [G-types]
 
-- T1. The setter calls the first of `set<Key>:` and `_set<Key>` that exists.
+- T1. The setter calls the first of `set<Key>:` and `_set<Key>:` that exists.
 - T2. Otherwise, if `accessInstanceVariablesDirectly` is true, it writes the first instance
   variable found in the order `_<key>`, `_is<Key>`, `<key>`, `is<Key>`. The variable then
   holds a strong reference to the value.
@@ -265,16 +265,17 @@ Probe names below are relative to `Foundation/KVC`.
 - C1. In `c1_operator_raw_values`, the raw strings are `avg`, `count`, `distinctUnionOfArrays`,
   `distinctUnionOfObjects`, `distinctUnionOfSets`, `max`, `min`, `sum`, `unionOfArrays`,
   `unionOfObjects`, `unionOfSets`. None carries the leading @. `c1_operator_init` round-trips
-  sum and preserves an unknown string. `c1_operator_hash` finds equal hashes for equal values
-  and two distinct set members.
+  sum, preserves the unknown string "nonsense" and finds sum unequal to count.
+  `c1_operator_hash` finds equal hashes for equal values and two distinct set members.
 - C2. `c2_undefined_key_exception` gives `NSUnknownKeyException` as the raw string.
   C3. `c3_validation_error` gives 1024.
 
 ### Getters
 
 - G8. `g1_int`, `g2_double`, `g3_bool` and `g7_objc_types` show NSNumber with encodings
-  `q`, `d`, `c` for Int, Double and Bool respectively. The integer 7 also casts to Double,
-  and true gives integer 1. `g4_string` reads "x" as String and passes the NSString test.
+  `q`, `d`, `c` for Int, Double and Bool respectively. The integer 7 also casts to Double.
+  `g2_double` reads back 1.5 and true gives integer 1 in `g3_bool`.
+  `g4_string` reads "x" as String and passes the NSString test.
   In `g5_nil_optional` the unset optional returns nil, fails the NSNull test and reads
   "set" after assignment.
 - G8 (structure). In `g6_rect`, reading the property `r` initialized to
@@ -282,7 +283,8 @@ Probe names below are relative to `Foundation/KVC`.
   test and fails the NSNumber test. For that same range, `g6_range_fields` records
   `objCType` as `{_NSRange=QQ}` and reads location 1 and length 3 from `rangeValue`.
 - G9. `g9_accessor_order` returns 1, 2, 3, 4 as each earlier method is removed from
-  `getK`, `k`, `isK`, `_k`, confirming G1. G10. `g10_get_prefix` finds `getK` for `k` and
+  `getK`, `k`, `isK`, `_k`, confirming G1.
+- G10. With only `getK` available, `g10_get_prefix` returns 11 for `k`.
   `g10_uppercase_key` returns "u" for the key and property spelled `URL`.
 - G12. In `g12_nsobject_keys`, description casts to String, hash as an NSNumber has the
   receiver's hash as its intValue, self preserves identity and isProxy gives false.
@@ -335,8 +337,10 @@ Probe names below are relative to `Foundation/KVC`.
   the original order open.
 - O14. Despite O7, `o14_union_nil` returns an array of count 2 for "a", nil, "c".
   Its contents were not recorded.
-- O15. `o15_union_arrays` flattens to "a", "b", "b", "c". `o15_distinct_union_arrays` gives
-  an array and `o15_distinct_union_sets` a set, both with sorted strings "a", "b", "c".
+- O15. `o15_union_arrays` returns an NSArray with strings "a", "b", "b", "c" in that
+  order. `o15_distinct_union_arrays` passes the NSArray test. `o15_distinct_union_sets`
+  passes the NSSet test and fails the NSArray test. Both distinct probes sort the
+  strings before recording "a", "b", "c".
   In `o15_union_sets_array` and `o15_union_sets_orderedset` the receiver is an **NSArray**
   of two sets in both cases. For `@unionOfSets.name` both record an NSArray, a negative
   NSSet test and sorted strings "a", "b", "b", "c". The duplicate across sets survives.
@@ -356,9 +360,10 @@ Probe names below are relative to `Foundation/KVC`.
 
 ### Validation and mutable proxies
 
-- V1. `v1_no_validator` keeps the same object without throwing. V2. `v2_replace` gets
-  "fixed" and `v2_throws` catches domain "d", code 7. V3. `v3_key_path` logs the inner
-  validator once and reads "inner".
+- V1. `v1_no_validator` keeps the same object without throwing.
+- V2. In `v2_replace`, validation changes "orig" to "fixed" without throwing.
+  `v2_throws` catches an error with domain "d" and code 7.
+- V3. `v3_key_path` logs the inner validator once and reads "inner".
 - M1. `m1_array_proxy` grows from one to two and the property becomes ["a", "x"].
   M2. `m2_indexed_methods` logs one insertion and the store becomes [1, 7].
   M3. In both `m3_set_proxy` and `m3_ordered_set_proxy` the count grows from one to
@@ -418,6 +423,8 @@ Earlier areas’ goldens send keys to the root class's getter:
 - D5. Log both setters for a two-key batch and compare their order with the input
   dictionary's enumeration order, which Nashi uses. Repeat with an empty dictionary
   to check that neither setter runs.
+- S1. Repeat `s1_setter_order` with only `_setK:` available. Nashi calls it per T1.
+  The two-setter test establishes which method wins when both exist.
 - S3. Compare `@objc` Bool and Int8 setters with strings "YES" and "42" and the number
   256. On the x86_64 Nashi target both setters have argument encoding `c`. For strings
   the implementation uses `boolValue` for that encoding per T4 and S3. For numbers it
