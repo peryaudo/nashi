@@ -77,10 +77,13 @@ The conformances come from `NSObject`. The delegate is weak and its three Object
 requirements are optional. The deprecated zero-argument initializer remains an unimplemented
 declaration until the target has main-bundle metadata lookup.
 
-With the probes of U-E5, U-E6 and U-G4 included, the target judge reported 202 of 203 public probes passing. The oracle golden for
-`c3_info_types_absent` records `absent: true`. On the Nashi target the probe fails to compile
+The target judge reported `public 202/203 PASS (1 FAIL)`. The oracle golden for
+`c3_info_types_absent` records `absent: true`. The target judge reports `build_error`
 with `cannot find 'Bundle' in scope` at `Bundle.main.object(forInfoDictionaryKey:)`.
-That lookup belongs to the queued area `Foundation/Bundle`.
+The probe checks the app bundle used for the deprecated initializer's precondition.
+The API inventory lists `Bundle` under `Foundation/TypeIndex` with its members pending
+transcription. The queued `Foundation/Bundle` area covers both `main` and
+`object(forInfoDictionaryKey:)`.
 The probe stays as it is: it has a golden and did not crash or time out, so it is neither
 rewritten around the missing API (PROMPT.md §2.3.3) nor discarded, and it has no line in
 `PASSING.txt` to protect. It can pass once `Foundation/Bundle` provides the lookup; no oracle
