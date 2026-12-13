@@ -382,13 +382,18 @@ app's `Info.plist` has no `NSUserActivityTypes` array.
   an empty set (`i7_required_*`). See "Ended the process" for unsupported direct values.
 - U-L1–L4: The tested lifecycle sequences return. Invalidation preserves the
   tested properties and permits further edits. Becoming current after invalidation produces
-  no callback in the tested sequence. Each tested change of current activity produces a
-  callback, including the first activity's return (`l1_*`, `l2_*`, `l3_*`, `l4_*`).
+  no callback in the tested sequence (`l1_*`, `l2_*`, `l3_become_after_invalidate_delegate`).
+  When A then B become current before the spin, both receive one `willSave`
+  (`l4_two_activities`, `l4_two_activities_needs_save`). When A becomes current
+  again before the spin, A receives two calls and B receives one (`l4_first_current_again`).
 - U-G1–G3: The tested activations deliver one will-save call, including without
-  an explicit dirty assignment, with Handoff disabled, after resignation and with streams
-  enabled. A never-current activity receives no call (`g1_*`). The observed callback
-  runs off the main thread (`g2_call_thread`). A delegate with no optional members
-  is accepted and the save clears the flag (`g3_silent_delegate`).
+  an explicit dirty assignment, with Handoff disabled, and with streams enabled (`g1_*`).
+  A never-current activity receives no call (`g1_needs_save_not_current`). Activating,
+  resigning, and setting `needsSave = true` before the spin delivers one call on that
+  activity (`g1_needs_save_resigned`). Resignation alone before the spin also delivers
+  one call (`e6_pending_save_resign`). The observed callback runs off the main thread
+  (`g2_call_thread`). A delegate with no optional members is accepted and the save
+  clears the flag (`g3_silent_delegate`).
 - U-G4: After a save clears the flag, becoming current again after resigning or after
   another activity takes over produces a second will-save callback and ends with the
   flag false (`g4_current_again_after_resign`, `g4_current_again_after_other`).
@@ -405,6 +410,9 @@ app's `Info.plist` has no `NSUserActivityTypes` array.
   to check the explicit empty type when the key is present.
 - Read `needsSave` immediately after a clean activity becomes current again, before
   spinning the run loop. Nashi keeps the flag unchanged while queuing the save.
+- After an activation's save has completed and the activity has resigned, set
+  `needsSave = true` and spin again to see whether another callback arrives. Nashi
+  queues saves from this setter only while the activity is current.
 
 - Handoff, Spotlight indexing, Siri suggestions, scene selection by `targetContentIdentifier`,
   expiry by the system, `userActivityWasContinued(_:)` and the continuation streams: each needs a
