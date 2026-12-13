@@ -2225,21 +2225,22 @@ coverage that no API listing entry names: `compile_class_JSONSerialization` and
 compile probe; their `compile_class_unit*` probes and goldens under
 Foundation/Measurement are kept the same way, and no listing entry names them.
 
-In the branch's own file the ten sit at other positions, and in another order
-among themselves, than in main's. They are not moved: `tools/api-docs-merge`
-treats a commit that moves entries its parent holds as a conflict when the file
-it is replayed onto does not already hold them in that order. Run at main
-`1c77c4d8f` on a copy of the branch's file with the ten alone moved to main's
-relative order, the driver reported that conflict.
+Commit `bf39ba56c` moved entries so that in the branch's own file the ten follow
+main's order among themselves; it changed no entry's content.
+`tools/api-docs-merge` treats a commit that moves entries its parent holds as a
+conflict when the file it is replayed onto does not hold them in that order, and
+a rebase onto main stops on that commit with that conflict. The landing rebase
+should skip it (`git rebase --skip`): the move is its only change, and main's
+file already holds the ten in main's order.
 
-Rechecked at main `1c77c4d8f`, by rebasing the branch at `85d2d4ddc` in a
+Rechecked at main `5dcfb165c`, by rebasing the branch at `bf39ba56c` in a
 scratch clone with main's merge drivers. Conflicts in files outside
 `api-docs/` were resolved with the branch's side, unread, so this checks the
 listing only, not that the branch lands:
 
-- No conflict arose in `api-docs/Foundation.json`.
-- The result holds every entry of main unchanged and in main's order, so the
-  ten are as in main, in keys, values and order.
+- The only conflict in `api-docs/Foundation.json` arose at `bf39ba56c`.
+- With that commit skipped, the result holds every entry of main unchanged and
+  in main's order, so the ten are as in main, in keys, values and order.
 
 While the rebase replays the earlier commits, which added some of these names
 with other text, the driver takes main's entry because the branch's original tip
