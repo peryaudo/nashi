@@ -400,10 +400,17 @@ The overlay's storage and forwarding details are historical implementation detai
   by commas. The payload holds that same string as a single array element.
 - U43. `coding_archive_header_case_add_sixteen` appends to one field with each of the
   sixteen casings of `X-Key` in turn. After each of the sixth to sixteenth appends it
-  records the names and values in the public dictionary, the outer archive dictionary
-  and the decoded header payload in both coding modes. Its golden holds the result.
+  records the public dictionary, the outer archive dictionary and the decoded
+  header payload in both coding modes. Each view uses the spelling from the
+  latest append and holds the values in append order, joined by commas. The
+  payload wraps the joined value in a single-element array.
 
 ### Not probed
+
+- The archive spelling after appending to a field with a spelling already used
+  earlier in the same append sequence is unmeasured. Append using `X-Key`,
+  `x-key`, and `X-Key` again, then compare the public spelling with both archive
+  spellings.
 
 - No probe decodes bytes actually emitted by the other system, and none can
   under the current probe model. A probe runs on one system at a time. Simulator
