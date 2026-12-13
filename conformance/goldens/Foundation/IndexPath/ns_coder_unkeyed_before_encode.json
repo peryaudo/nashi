@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexPath/ns_coder_unkeyed_before_encode",
+  "records": [
+    {
+      "key": "allowsKeyedCoding",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0362651d2f813d7eade7398245f2bf10f0e3bd267b0cb5a69f2584725667e731"
+}

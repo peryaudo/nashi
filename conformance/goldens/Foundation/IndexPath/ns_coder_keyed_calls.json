@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/IndexPath/ns_coder_keyed_calls",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": ["integer NSIndexPathLength: 0"]
+    },
+    {
+      "key": "one",
+      "kind": "value",
+      "value": ["integer NSIndexPathLength: 1", "integer NSIndexPathValue: 5"]
+    },
+    {
+      "key": "two",
+      "kind": "value",
+      "value": ["integer NSIndexPathLength: 2", "object NSIndexPathData: data 01 02"]
+    },
+    {
+      "key": "large",
+      "kind": "value",
+      "value": ["integer NSIndexPathLength: 3", "object NSIndexPathData: data ff ff ff ff ff ff ff ff ff 01 80 40 03"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7289a40174819f4bb26ea366e0ea325d5b60c173292857c39199a8f10720e0ee"
+}

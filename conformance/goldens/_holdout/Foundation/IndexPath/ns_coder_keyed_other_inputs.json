@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexPath/ns_coder_keyed_other_inputs",
+  "records": [
+    {
+      "key": "single",
+      "kind": "value",
+      "value": ["integer NSIndexPathLength: 1", "integer NSIndexPathValue: 9000"]
+    },
+    {
+      "key": "four",
+      "kind": "value",
+      "value": ["integer NSIndexPathLength: 4", "object NSIndexPathData: data 04 00 bc 05 02"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "540829a5ca6aff29393f9309251c399d6eec906c8902dfb2cf0b8e7d4430804f"
+}

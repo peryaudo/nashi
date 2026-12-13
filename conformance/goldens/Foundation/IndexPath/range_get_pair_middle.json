@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexPath/range_get_pair_middle",
+  "records": [
+    {
+      "key": "read",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "receiver",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f31d70d82d17e943f43fd4f5614e2fb0019e7db8ffc4acb2bc06577a568b7d5"
+}

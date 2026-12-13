@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/IndexPath/range_set_short_other",
+  "records": [
+    {
+      "key": "single",
+      "kind": "value",
+      "value": [30, 20, 40]
+    },
+    {
+      "key": "tail",
+      "kind": "value",
+      "value": [40, 60, 70, 80]
+    },
+    {
+      "key": "all",
+      "kind": "value",
+      "value": [90]
+    },
+    {
+      "key": "read",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e7bc0de1c082c03ff73b2644e9909722b144402e8ee0cf2fc2dad900aecffb4"
+}
