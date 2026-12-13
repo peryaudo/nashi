@@ -538,6 +538,11 @@ Format initializers
   `format_locale_unsigned`, `format_locale_length_modifiers`; `%x`, `%X`, `%o`, `%c` and `%C`
   under a locale: `format_locale_hex_octal_character`.
 - `%s` with a width and a precision: `format_c_string`.
+- The decimal and grouping separators of Swiss French with Latin digits
+  (`fr_CH@numbers=latn`), recorded with their scalar values:
+  `format_locale_swiss_french_separators`.
+- What `%hhu`, `%hu` and `%u` give for a negative `Int32`, with `en_US` and with a nil locale:
+  `format_locale_unsigned_negative`.
 
 ## Not probed
 
@@ -557,13 +562,6 @@ documentation permits (PROMPT.md §3):
 - Floating-point specifiers in `init(format:_:)` and `init(format:arguments:)`: whether they
   read the current locale is exactly what the two pages disagree about, and the current locale
   is not an input a probe may use. All floating-point probes pass `locale:` explicitly.
-- Separators for Swiss French with Latin digits. Try `String(format: "%.2f", locale:
-  Locale(identifier: "fr_CH@numbers=latn"), 1234.5)` and record the separator scalars.
-  Nashi uses the separators supplied by ICU.
-- Unsigned narrowing for negative signed arguments with an explicit locale. Try
-  `String(format: "%hhu %hu %u", locale: Locale(identifier: "en_US"),
-  Int32(-1), Int32(-1), Int32(-1))`. Nashi uses the same unsigned narrowing with and
-  without a locale.
 - `addingPercentEncoding` returning `nil`: the page allows it, but no valid Swift string is
   known to cause it.
 - `enumerateSubstrings` with `localized`, and mutation of the string during enumeration.
