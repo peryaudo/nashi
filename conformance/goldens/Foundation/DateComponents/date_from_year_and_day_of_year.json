@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/date_from_year_and_day_of_year",
+  "records": [
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": 711417600.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5c2ae9545c60d3ac8f5aed7a72b3633f734f758ee206807c3a82a649bf38c15"
+}
