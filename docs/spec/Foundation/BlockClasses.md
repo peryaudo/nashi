@@ -146,8 +146,9 @@ block (D6).
 
 ## On the target
 
-`make conform FILTER=Foundation/BlockClasses` reported 17/17 public probes passing
-against the Nashi target. Separately, `harness/limited python3 -B toolchain/tests/test_objc4.py Blocks`
+`make conform FILTER=Foundation/BlockClasses` reported `Foundation/BlockClasses: public 17/17 PASS`
+against the Nashi target. This verifies the names and chains recorded by the Swift
+probes for heap blocks. Separately, `harness/limited python3 -B toolchain/tests/test_objc4.py Blocks`
 ran 12 native tests and reported `OK`.
 
 ### Objective-C literals and copies
@@ -213,10 +214,10 @@ runs only in framework tests. Using it for probes requires both probe builds
 to compile the helper with `-fblocks -fno-objc-arc` and import its declaration
 into Swift.
 
-The 17/17 public result covers the Swift observations above. To settle both
-remaining registrations, record oracle goldens for the two Objective-C inputs
-in the table. The name and immediate superclass in each original's chain
-determine its registration and whether the runtime needs an intermediate class.
+Both remaining registrations require public oracle goldens for the two Objective-C
+inputs in the table. Each original's chain determines its registered name and
+whether the runtime needs an intermediate class. The native checks establish how
+the ELF port behaves today and cannot settle either simulator registration.
 
 For each input, record the complete chain twice in each callback. Start one
 walk at the class obtained by Objective-C before the callback and the other at
