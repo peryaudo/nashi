@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/n12_data_space_bytes",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "a%20b%C3%A9"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "a%20b%C3%A9"
+    },
+    {
+      "key": "data",
+      "kind": "value",
+      "value": [97, 32, 98, 233]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cccd527a3157c2b9e164d72fef2d628d6fd52c22f2d68ad2ffe3fb017f9d9276"
+}

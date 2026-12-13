@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/n13_file_percent",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/100%25/a"
+    },
+    {
+      "key": "file_data",
+      "kind": "value",
+      "value": [102, 105, 108, 101, 58, 47, 47, 47, 110, 97, 115, 104, 105, 47, 49, 48, 48, 37, 47, 97]
+    },
+    {
+      "key": "string_data",
+      "kind": "value",
+      "value": [102, 105, 108, 101, 58, 47, 47, 47, 110, 97, 115, 104, 105, 47, 49, 48, 48, 37, 50, 53, 47, 97]
+    },
+    {
+      "key": "ns_file_data",
+      "kind": "value",
+      "value": [102, 105, 108, 101, 58, 47, 47, 47, 110, 97, 115, 104, 105, 47, 49, 48, 48, 37, 50, 53, 47, 97]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9cc0e8b9b0436f3c612319605dfc8ebd482abcb1b1baed73290105a8b7d74eb"
+}

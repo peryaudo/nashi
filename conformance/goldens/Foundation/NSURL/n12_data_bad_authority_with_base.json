@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/n12_data_bad_authority_with_base",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "http://["
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://["
+    },
+    {
+      "key": "data",
+      "kind": "value",
+      "value": [104, 116, 116, 112, 58, 47, 47, 91]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "841dcd3008b48c698de82e4b91b40893b1dd7538de90fc975789316d0b433fb9"
+}

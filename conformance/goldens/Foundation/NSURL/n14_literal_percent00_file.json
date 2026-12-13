@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/n14_literal_percent00_file",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a%2500"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/nashi/a%00"
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [47, 110, 97, 115, 104, 105, 47, 97, 37, 48, 48, 0, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57f589eafc2d803c863b4dc8f474e8aa8e70bbea63ddcf81edb62d2a4e1d4ee5"
+}

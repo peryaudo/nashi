@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/n12_data_bad_authority_port",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "http://host:port:99/"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://host:port:99/"
+    },
+    {
+      "key": "data",
+      "kind": "value",
+      "value": [104, 116, 116, 112, 58, 47, 47, 104, 111, 115, 116, 58, 112, 111, 114, 116, 58, 57, 57, 47]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6f201c0b02707c12a173ea47f7bcadabd674c2fc2b1fb1a1248f12cc514dd35"
+}

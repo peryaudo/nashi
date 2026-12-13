@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/n13_file_encoded_string",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a%2520b"
+    },
+    {
+      "key": "file_data",
+      "kind": "value",
+      "value": [102, 105, 108, 101, 58, 47, 47, 47, 110, 97, 115, 104, 105, 47, 97, 37, 50, 48, 98]
+    },
+    {
+      "key": "string_data",
+      "kind": "value",
+      "value": [102, 105, 108, 101, 58, 47, 47, 47, 110, 97, 115, 104, 105, 47, 97, 37, 50, 53, 50, 48, 98]
+    },
+    {
+      "key": "ns_file_data",
+      "kind": "value",
+      "value": [102, 105, 108, 101, 58, 47, 47, 47, 110, 97, 115, 104, 105, 47, 97, 37, 50, 53, 50, 48, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "747670fdd1c3569f0fa850062d1577e11c578ef2341a96ef8aa6ae6a3b3fe936"
+}

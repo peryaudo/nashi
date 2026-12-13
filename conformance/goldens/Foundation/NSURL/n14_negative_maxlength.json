@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/n14_negative_maxlength",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b92263f2cda70d56eb0109901fa4e63442a5acc4b8b40a8567a1f5b81c21056"
+}
