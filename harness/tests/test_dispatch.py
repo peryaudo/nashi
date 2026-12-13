@@ -3371,6 +3371,7 @@ echo '%s' > "$NASHI_RUN_DIR/result.json"
         self.assertEqual(first["status"], "requeued")
         self.assertIn(LINE, self.backlog().splitlines())
         self.wait_for(lambda e: e["event"] == "item-ended" and e["status"] == "stuck")
+        self.assertTrue(self.wait_for(lambda e: e["event"] == "planner-ended")["ok"])
         self.stop()
         events = self.events()
         self.assertEqual([(e["item"], e["result_item"]) for e in events if e["event"] == "result-mismatch"],
@@ -3380,7 +3381,13 @@ echo '%s' > "$NASHI_RUN_DIR/result.json"
         self.assertIn(LINE.replace("[ ]", "[!]") + " -- stuck: " + reason, self.backlog().splitlines())
         self.assertFalse(os.path.exists(os.path.join(self.root, ".worktrees/Foundation_Demo")))
         self.assertEqual(git(self.root, "branch", "--list", "item/Foundation_Demo").strip(), "item/Foundation_Demo")
-        self.assertFalse(os.path.exists(os.path.join(self.root, "harness/state/dispatch/inbox.jsonl")))
+        calls = self.calls()
+        self.assertEqual([call["role"] for call in calls], ["planner"])
+        notices = [json.loads(line) for line in calls[0]["task"].splitlines() if line.startswith("{")]
+        self.assertEqual([(notice["from"], notice["forPlanner"]) for notice in notices],
+                         [(ITEM, {"status": "stuck", "reason": reason})])
+        inbox = Path(self.root, "harness/state/dispatch/inbox.jsonl")
+        self.assertEqual(inbox.read_text(), "")
 
     def test_an_item_is_started_landed_and_its_line_deleted(self):
         self.start()
