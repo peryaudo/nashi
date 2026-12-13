@@ -535,11 +535,12 @@ assignments to Boolean properties.
   compiler and judge the Boolean and Int8 probes together. Changing the conversion
   for the shared `c` encoding would also change Int8 assignment, whose
   truncation is recorded by `s3_int8_number`.
-- Geometry setters. The six point, size and rectangle cases in
-  `s8_responder_to_*` and `s8_value_to_*` compiled on the simulator with
-  `import Foundation`. The target compiler reports that `CGPoint`, `CGSize`
-  and `CGRect` are out of scope, so these cases have yet to exercise KVC on
-  the target. Those declarations are outside the KVC API inventory. The M5
+- Geometry setters. `s8_responder_to_point`, `s8_responder_to_size`,
+  `s8_responder_to_rect`, `s8_value_to_point`, `s8_value_to_size` and
+  `s8_value_to_rect` compiled on the simulator with `import Foundation`.
+  The target compiler reports that `CGPoint`, `CGSize` and `CGRect` are out
+  of scope, so the judge has yet to observe either setter path on the target.
+  Those declarations are outside the KVC API inventory. The M5
   geometry work (PROMPT.md §9.1 and [the Foundation module boundary](CGFloat.md))
   must make the types available through `import Foundation` and usable in
   `@objc` accessors. The responder probes check the typed conversion message.
