@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/format_locale_swiss_french_separators",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1’234.50"
+    },
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [49, 8217, 50, 51, 52, 46, 53, 48]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5276a5a1bb9bf2e9c4d665ecded715d28e8758896480ae525eec7898ab32914c"
+}
