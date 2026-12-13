@@ -863,6 +863,11 @@ recorded as the hex of `bitPattern` wherever the last bit decides.
   inside a task (`unit_sendable_dimension_task`), and a converter converting inside one task and
   shared by two (`unitconverterlinear_sendable_convert`,
   `unitconverterlinear_sendable_two_tasks`).
+  The detached task returns the original plain unit with symbol `pts`. The custom dimension
+  returns symbol `hand` and converts to 1.016 m. Both concurrent reads of the predefined unit
+  return the same object as the main thread's read. The converter in the holder retains
+  identity and coefficient 2 in the single-task read, round-trips 7 in the conversion probe,
+  and yields 11 to base and 2 from base in the two-task probe.
 
 #### D: `Dimension`
 
@@ -1023,6 +1028,10 @@ pairwise probes exercise selected pairs. All three groups record doubles as bits
   ps, 1 s in ms; temperature −40 °C in °F, 0 °F in °C, 98.6 °F in °C, 0 °C in °F, 100 °C in °F
   (`units_length_pairwise`, `units_mass_pairwise`, `units_duration_pairwise`,
   `units_temperature_pairwise`).
+  The mass and duration goldens record 16 oz per pound and 60 min per hour. One carat in
+  milligrams is the double immediately above 200. One millisecond in microseconds and one
+  nanosecond in picoseconds each produce the double immediately above 1000
+  (`units_mass_pairwise`, `units_duration_pairwise`).
   The pairwise goldens record 5280 ft for 1 mi and the double immediately below 1000 nm
   for 1 µm (`units_length_pairwise`). They record Fahrenheit results with bit patterns
   `0xc0440000000001e2` for −40 °C and `0x406a7fffffffff40` for 100 °C
