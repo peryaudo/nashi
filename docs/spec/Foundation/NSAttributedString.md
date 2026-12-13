@@ -663,6 +663,10 @@ the original 321 probes, including the four compile probes that name `NSRangePoi
 After the oracle recorded ten more probes for U13, U14, U24, U26 and U29,
 `make conform FILTER=Foundation/NSAttributedString` reported
 `Foundation/NSAttributedString: public 331/331 PASS` against the Nashi target.
+With the eleven N1–N6 probes and `x4_add_negative_empty`, the same command
+reported `Foundation/NSAttributedString: public 343/343 PASS` against the Nashi
+target. This run includes the mutable substring of an immutable receiver (N1)
+and the subclass that supplies one-unit effective ranges (N6).
 
 ## A domain to be recorded whole
 
@@ -679,21 +683,21 @@ item (`u27`) means every probe whose name begins with it.
 | Symbols | Normal | Boundary | Interaction |
 |---|---|---|---|
 | `NSAttributedString` (the class), `:NSObjectProtocol` | `c4_immutable_class`, `c5_not_nsstring` | `c1_init_string_empty` | `u23`, `u25_copy_immutable_identity` |
-| `:CustomStringConvertible`, `:CustomDebugStringConvertible` | `u26_description_plain`, `u26_debug_description_plain` | `u26_description_empty` | `u26_description_two_stretches`, `u26_description_two_keys`, `u26_description_mutable` |
+| `:CustomStringConvertible`, `:CustomDebugStringConvertible` | `u26_description_plain`, `u26_debug_description_plain` | `u26_description_empty` | `u26_description_two_stretches`, `u26_description_two_keys`, `u26_description_mutable`, `n4` |
 | `init(string:)` | `c1_init_string_cells`, `c1_init_string_text` | `c1_init_string_empty`, `u1_length_surrogate_pair` | `u2_nil_empty_plain` |
 | `init(string:attributes:)` | `c2_init_attributes_cells`, `c2_init_attributes_longest` | `c2_init_attributes_one_char`, `u3` | `u2` |
 | `init(attributedString:)` | `c3_init_attributed_cells` | `c3_init_attributed_empty` | `c3_init_attributed_isequal`, `u4` |
 | `init(coder:)`, `:NSCoding`, `:NSSecureCoding`, `:CVarArg` (both classes) | compile probe only: archiving is out of scope and no page gives `CVarArg` a behavior for this class | | |
 | `string` | `s1_string_ignores_attributes` | `c1_init_string_empty` | `s1_string_after_change`, `u5`, `u35_string_follows_at_once` |
 | `length` | `s2_length_ascii` | `c1_init_string_empty`, `u1_length_combining` | `s2_length_after_append`, `u1_index_unit` |
-| `attributedSubstring(from:)` | `s3_substring_middle` | `s3_substring_empty_at_end`, `s3_substring_empty_inside`, `u1_substring_splits_pair` | `u6` |
+| `attributedSubstring(from:)` | `s3_substring_middle` | `s3_substring_empty_at_end`, `s3_substring_empty_inside`, `u1_substring_splits_pair`, `n1_substring_surrogate_split` | `u6`, `n1_substring_immutable_class` |
 | `attributes(at:effectiveRange:)` | `a1_attributes_two_names`, `a2_range_one_add` | `a1_attributes_last_index`, `a1_attributes_index0`, `x1_attributes_index5`, `x1_attributes_index0`, `x1_attributes_empty_index0` | `u9`, `u14`, `u37`, `u34_remove_effective_range` |
-| `attribute(_:at:effectiveRange:)` | `a4_attribute_present`, `a5_range_present` | `a4_attribute_absent_index`, `x1_attribute_index5` | `a6_walk_effective`, `u10_absent_effective_range` |
+| `attribute(_:at:effectiveRange:)` | `a4_attribute_present`, `a5_range_present` | `a4_attribute_absent_index`, `x1_attribute_index5` | `a6_walk_effective`, `u10_absent_effective_range`, `n2` |
 | `attributes(at:longestEffectiveRange:in:)` | `l1_longest_clipped`, `l1_longest_dictionary` | `l1_longest_last_index`, `u13`, `x2` | `l4_walk_longest`, `u12`, `u34_remove_joins_longest` |
-| `attribute(_:at:longestEffectiveRange:in:)` | `l2_attribute_longest_present` | `l2_attribute_longest_clipped`, `l2_attribute_longest_absent_start` | `u12`, `u10_absent_longest_range`, `u11` |
-| `enumerateAttribute(_:in:options:using:)` | `e2_attribute_values` | `u16_empty_string`, `u17_enumerate_beyond_empty` | `u15`, `u19_attribute_ignores_other_names`, `u20_cut_attribute`, `e3_reverse_attribute` |
+| `attribute(_:at:longestEffectiveRange:in:)` | `l2_attribute_longest_present` | `l2_attribute_longest_clipped`, `l2_attribute_longest_absent_start` | `u12`, `u10_absent_longest_range`, `u11`, `n6_subclass_effective_ranges` |
+| `enumerateAttribute(_:in:options:using:)` | `e2_attribute_values` | `u16_empty_string`, `u17_enumerate_beyond_empty` | `u15`, `u19_attribute_ignores_other_names`, `u20_cut_attribute`, `e3_reverse_attribute`, `n6_subclass_effective_ranges` |
 | `enumerateAttributes(in:options:using:)` | `e1_attributes_three_stretches` | `u16_empty_range_inside`, `u17_enumerate_whole`, `u17_enumerate_at_end_empty` | `e4_change_attributes_inside`, `u21`, `u18_reverse_stop_first` |
-| `isEqual(to:)`, `:Equatable`, `:Hashable` (both classes) | `q1_equal_same_content`, `u24_hash_equal_strings` | `q1_both_empty` | `u22`, `u23_double_equals`, `u24_hash_with_without_attribute` |
+| `isEqual(to:)`, `:Equatable`, `:Hashable` (both classes) | `q1_equal_same_content`, `u24_hash_equal_strings` | `q1_both_empty`, `n3` | `u22`, `u23_double_equals`, `u24_hash_with_without_attribute`, `n5` |
 | `:NSCopying`, `:NSMutableCopying` (both classes) | `u25_mutable_copy_class`, `u25_copy_mutable_class` | `u3_empty_with_attributes_mutable_copy` | `u25_copy_mutable_independent`, `u25_mutable_copy_independent` |
 | `Key`, `init(_:)`, `init(rawValue:)`, `rawValue`, `:Equatable`, `:Hashable`, `:RawRepresentable` | `k1` | `k2_raw_value_unicode`, `u38_empty_key`, `u38_normalization`, `u38_case` | `u38_init_vs_rawvalue_equal`, `u41`, `u40`, `u39` |
 | `Key:Sendable`, `Key:SendableMetatype`, the same two of `EnumerationOptions`, `EnumerationOptions:BitwiseCopyable`, `NSMutableAttributedString:SendableMetatype` | compile probe only: no behavior beyond the conformance | | |
@@ -704,7 +708,7 @@ item (`u27`) means every probe whose name begins with it.
 | `replaceCharacters(in:with:)` (an `NSAttributedString`) | `m7_replace_attributed` | `m7_replace_attributed_empty_range` | `u28_replace_plain_inside` |
 | `deleteCharacters(in:)` | `m6_delete_middle`, `m6_delete_first` | `m6_delete_all`, `x4_delete_at_end_empty` | `u21_delete_handed_range`, `u21_delete_handed_string` |
 | `setAttributes(_:range:)` | `m3_set_replaces`, `m3_set_whole` | `m3_set_empty_dictionary`, `u31`, `u32_set_empty_range_inside`, `u32_set_empty_range_at_end` | `u22_history_set_vs_add`, `u41_attributes_one_entry`, `x4_whole_range_returns` |
-| `addAttribute(_:value:range:)` | `m4_add_one`, `m4_add_whole` | `u32_add_empty_range_inside`, `u32_add_empty_range_at_end`, `x4_add_beyond_empty` | `u33_add_overwrites`, `u33_add_keeps_other`, `u7`, `u11` |
+| `addAttribute(_:value:range:)` | `m4_add_one`, `m4_add_whole` | `u32_add_empty_range_inside`, `u32_add_empty_range_at_end`, `x4_add_beyond_empty`, `x4_add_negative_empty` | `u33_add_overwrites`, `u33_add_keeps_other`, `u7`, `u11`, `n2` |
 | `addAttributes(_:range:)` | `m4_add_dictionary` | `u33_add_empty_dictionary`, `u32_add_dictionary_empty_range`, `u32_add_dictionary_empty_range_at_end` | `e4_change_attributes_inside` (through `addAttribute`), `u33` |
 | `removeAttribute(_:range:)` | `m5_remove_middle`, `m5_remove_keeps_others` | `u32_remove_empty_range_inside`, `u32_remove_empty_range_at_end`, `u34_remove_absent_name` | `u34_remove_joins_longest`, `u25_mutable_copy_independent` |
 | `append(_:)` | `m8_append` | `u28_append_empty` | `u29_append_self`, `m8_append_longest_join`, `u28_append_plain` |
