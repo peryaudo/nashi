@@ -86,7 +86,7 @@ private func encodeRequestArchive(_ state: RequestState, isMutable: Bool, with c
         }
     }
     let requestMarker = state.archivedRequestMarker ?? isMutable
-    let baseFlag = requestMarker || (state.archivedBaseFlag ?? false)
+    let baseFlag = requestMarker || state.archivedBaseFlag
     var flags = baseFlag ? RequestArchiveFlag.base : 0
     if !state.httpShouldHandleCookies { flags |= RequestArchiveFlag.cookiesDisabled }
     if !state.allowsCellularAccess { flags |= RequestArchiveFlag.cellularDisabled }

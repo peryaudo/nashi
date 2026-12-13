@@ -482,21 +482,26 @@ The overlay's storage and forwarding details are historical implementation detai
   cleared bit. When the marker is false, re-encoding keeps a set bit 2. The
   fresh immutable case in U47 records both fields clear.
 
-  Six further public probes ask how the two fields propagate past a direct
-  decode. Their answers are not yet stated here; take them from their goldens.
-  Four store a cleared marker with bit 2 set, a cleared marker with bit 2
-  clear, or a set marker with bit 2 clear, decode, and encode the result after
-  one operation: `mutableCopy()` on the decoded immutable request
-  (`coding_coder_keyed_state_mutable_copy`), bridging it through `URLRequest`
-  and back (`coding_coder_keyed_state_bridge`), setting the timeout on a
-  decoded mutable request (`coding_coder_keyed_state_setter_mutable`) and
-  setting the timeout on the bridged struct
-  (`coding_coder_keyed_state_setter_struct`). Two encode a fresh immutable
-  request before and after bridging through `URLRequest` and back
-  (`coding_coder_keyed_state_fresh_bridge`) or `mutableCopy()`
-  (`coding_coder_keyed_state_fresh_mutable_copy`).
+- U52. Calling `mutableCopy()` on a decoded immutable request or bridging it
+  through `URLRequest` and back preserves the stored marker and sets bit 2
+  on re-encoding. Both results occur for each of the three stored pairs
+  (marker false with bit 2 set or clear, marker true with bit 2 clear) in
+  `coding_coder_keyed_state_mutable_copy` and `coding_coder_keyed_state_bridge`.
+  A fresh immutable request also retains a false marker and gains bit 2
+  after either operation (`coding_coder_keyed_state_fresh_mutable_copy` and
+  `coding_coder_keyed_state_fresh_bridge`).
+- U53. Setting the timeout on a decoded mutable request or on the bridged
+  struct preserves the marker and re-encodes flags 260 (bits 2 and 8) for
+  each of the three stored pairs from U52
+  (`coding_coder_keyed_state_setter_mutable` and
+  `coding_coder_keyed_state_setter_struct`).
 
 ### Not probed
+
+- The coding probes exercise the timeout setter on decoded state. Replaying
+  a cleared marker with bit 2 clear into a mutable request, setting only
+  another property such as `cachePolicy`, then re-encoding would show whether
+  that setter also sets bit 2.
 
 - The UID probes mask both addresses. The target uses the UID object address
   and a shared type address for the two positions.

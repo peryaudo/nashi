@@ -6,7 +6,7 @@ import FoundationEssentials
 // Defaults, header operations, and comparison follow the observations in URLRequest.md.
 internal struct RequestState: Sendable {
     var archivedRequestMarker: Bool?
-    var archivedBaseFlag: Bool?
+    var archivedBaseFlag = false
     var url: URL? = nil
     private(set) var hasExplicitCachePolicy = false
     private(set) var hasExplicitTimeout = false
@@ -14,7 +14,10 @@ internal struct RequestState: Sendable {
         didSet { hasExplicitCachePolicy = true }
     }
     var timeoutInterval: TimeInterval = 60 {
-        didSet { hasExplicitTimeout = true }
+        didSet {
+            hasExplicitTimeout = true
+            archivedBaseFlag = true
+        }
     }
     var mainDocumentURL: URL? = nil
     var networkServiceType: NSURLRequest.NetworkServiceType = .default

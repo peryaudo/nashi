@@ -177,9 +177,18 @@ internal func createRequestState(_ url: AnyObject?, _ policy: UInt, _ timeout: D
     RequestStorage(RequestState(url: url as? URL, cachePolicy: NSURLRequest.CachePolicy(rawValue: policy)!, timeoutInterval: timeout))
 }
 
+extension NSURLRequest {
+    internal var mutableRequestState: RequestState {
+        var state = requestState
+        state.archivedRequestMarker = state.archivedRequestMarker ?? (self is NSMutableURLRequest)
+        state.archivedBaseFlag = true
+        return state
+    }
+}
+
 @_cdecl("_NashiCopyRequestState")
 internal func copyRequestState(_ request: NSURLRequest) -> AnyObject {
-    RequestStorage(request.requestState)
+    RequestStorage(request.mutableRequestState)
 }
 
 @_cdecl("_NashiRequestMethod")

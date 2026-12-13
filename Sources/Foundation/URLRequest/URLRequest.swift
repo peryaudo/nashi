@@ -169,7 +169,7 @@ extension URLRequest: _ObjectiveCBridgeable {
     }
 
     public static func _forceBridgeFromObjectiveC(_ source: NSURLRequest, result: inout URLRequest?) {
-        result = URLRequest(state: source.requestState)
+        result = URLRequest(state: source.mutableRequestState)
     }
 
     public static func _conditionallyBridgeFromObjectiveC(_ source: NSURLRequest, result: inout URLRequest?) -> Bool {
@@ -178,6 +178,6 @@ extension URLRequest: _ObjectiveCBridgeable {
     }
 
     public static func _unconditionallyBridgeFromObjectiveC(_ source: NSURLRequest?) -> URLRequest {
-        URLRequest(state: source!.requestState)
+        URLRequest(state: source!.mutableRequestState)
     }
 }
