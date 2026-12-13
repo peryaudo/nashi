@@ -538,11 +538,20 @@ split the text
 - Whether, after the precomposed spelling has been searched, the decomposed class still
   matches the mark on a subject where nothing else can match, in either search order, with
   and without anchoring, in each case setting:
-  `range_regex_equivalent_class_icu_only_subject`.
+  `range_regex_equivalent_class_icu_only_subject`. Oracle answer: with either case setting,
+  the initial decomposed spelling matches the mark at 4..<5 in both modes. After searching
+  the precomposed spelling, both spellings give nil on the mark-only subject in both modes.
+  The precomposed spelling finds the following letter at 5..<6 on the control subject only
+  when unanchored. When the precomposed spelling is searched first, the subsequent
+  decomposed spelling also gives nil on the mark-only subject.
 - Whether the spellings show the same order dependence with an explicit locale when a range
   bound is inside a surrogate pair: `range_regex_explicit_locale_equivalent_class_split_surrogate`
   uses `en_US`, a lower bound on a trailing surrogate and an upper bound between surrogates,
-  in both orders and both case settings.
+  in both orders and both case settings. Oracle answer: with the split lower bound, the
+  decomposed spelling matches 5..<6 and the precomposed spelling matches 6..<7 unanchored.
+  Both give nil anchored. With the split upper bound, the decomposed spelling matches
+  4..<5 in both modes and the precomposed spelling matches 5..<6 unanchored and gives
+  nil anchored. These results are the same in both orders and case settings.
 
 `rangeOfCharacter(from:options:range:)` on a slice with split bounds
 - An empty range at the trailing surrogate of a supplementary scalar, with a set holding
