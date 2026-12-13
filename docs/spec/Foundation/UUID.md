@@ -294,10 +294,11 @@ golden of that text; each is repaired under its id.
   `compile_NSUUID_init_coder_label`. Two additional entries with Apple documentation URLs
   describe the unavailable capitalised initializers below. The four bridging requirements with OSS-bridge
   URLs name `compile_bridge_*` probes with goldens.
-- `Foundation/UUID` appears once in `conformance/TARGET_AREAS.txt`. The latest run of
+- `Foundation/UUID` appears once in `conformance/TARGET_AREAS.txt`. The last completed judge run of
   `make conform FILTER=Foundation/UUID`, through `harness/long-run`, exited 0 and reported
-  `Foundation/UUID: public 186/186 PASS` against the Nashi target. This includes the Linux
-  compile check for `random(using:)`, and says nothing about its Darwin signature.
+  `Foundation/UUID: public 186/186 PASS` against the Nashi target, including the Linux
+  compile check for `random(using:)`. Two subsequent attempts returned `exit=killed`
+  after printing `tools/conform --filter Foundation/UUID`. Neither printed a judge verdict.
   The 47 current Apple documentation entries were checked against their linked public
   sources and golden source hashes in the item worktree.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
