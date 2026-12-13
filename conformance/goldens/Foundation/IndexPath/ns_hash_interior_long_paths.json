@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/IndexPath/ns_hash_interior_long_paths",
+  "records": [
+    {
+      "key": "onePosition",
+      "kind": "value",
+      "value": [1287, 7, 7, 7, 7, 7, 343597383687]
+    },
+    {
+      "key": "largePosition",
+      "kind": "value",
+      "value": [25600007, 7, 7, 7, 7, 7, 6871947673600007]
+    },
+    {
+      "key": "negativePosition",
+      "kind": "value",
+      "value": [-249, 7, 7, 7, 7, 7, -68719476729]
+    },
+    {
+      "key": "length8Ones",
+      "kind": "value",
+      "value": 68719477000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7291055a99b1af68dc9412366d7833335a5933b4e2c7a103e4132e776fd4cd18"
+}

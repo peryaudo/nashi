@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/IndexPath/ns_hash_boundary_13_bit",
+  "records": [
+    {
+      "key": "single",
+      "kind": "value",
+      "value": [2096654, 2096910, 562949955518465, 563018674995457, 1125831191559937, 1125899911036929]
+    },
+    {
+      "key": "firstOfTwo",
+      "kind": "value",
+      "value": [2096662, 2096918, 2097154, 2097410, 4194050, 4194306]
+    },
+    {
+      "key": "lastOfTwo",
+      "kind": "value",
+      "value": [17175674902, 17177772054, 562949953421314, 563018672898050, 1125831187365890, 1125899906842626]
+    },
+    {
+      "key": "middleOfThree",
+      "kind": "value",
+      "value": [17175674910, 17177772062, 3, 3, 3, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35bc5cd38cf2849cf65590c372cf5fb30fd83a78bb42dbfc7fc60986f7513b53"
+}

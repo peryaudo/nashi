@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/IndexPath/ns_subclass_archive_secure_coding",
+  "records": [
+    {
+      "key": "plainSub.archived",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "plainSub.archiveErrorCode",
+      "kind": "value",
+      "value": 4866
+    },
+    {
+      "key": "overrideSub.archived",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "overrideSub.archiveErrorCode",
+      "kind": "value",
+      "value": 4866
+    },
+    {
+      "key": "overrideCoderInits",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43d1679053b9728ce84ecef87bc2ad298803d2fc3070d0c59f6bdfd90b7a89e3"
+}
