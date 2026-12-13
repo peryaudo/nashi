@@ -298,20 +298,16 @@ ordered list of calls seen.
 
 ## Ended the process
 
-Observed on the oracle host, an app whose `Info.plist` has no `NSUserActivityTypes` array
-(the exception of the initializers says so). Each call raised `NSInvalidArgumentException`. The inputs that do not
-end the process are in the goldens under `conformance/goldens/Foundation/NSUserActivity/`.
+Each call below ended the process on the oracle host. `c3_info_types_absent` reads whether that
+app's `Info.plist` has no `NSUserActivityTypes` array.
 
-| Call | Receiver and state | Inputs | Reason the exception gave | Precondition |
+| Call | Receiver and state | Inputs | Precondition | Bounding probes |
 |---|---|---|---|---|
-| `init(activityType:)` | none (initializer); host as above | `""` | no activity type given and no `NSUserActivityTypes` in `Info.plist` | in such an app the type must not be empty |
-| `init()` (deprecated) | none (initializer); host as above | none | the same | the app's `Info.plist` must list `NSUserActivityTypes` |
-| `userInfo` setter | new activity, type `com.example.view`, `userInfo` never set | `["o": NSObject()]`; `["p": Point(x: 4)]` (a Swift struct) | `userInfo` contained an invalid object type | each direct value is of a kind [UI] lists |
-| `addUserInfoEntries(from:)` | the same | `["o": NSObject(), "k": "v"]` | the same | the same |
-| `webpageURL` setter | new activity, type `com.example.view` | `myapp://x`, `file:///tmp/x`, `ftp://example.com/x`, `mailto:someone@example.com`, `example.com/x` (no scheme) | the URL's scheme is not allowed | the scheme is `http` or `https`, in any letter case |
-
-An `NSObject` inside an array value (`["list": [NSObject()]]`) did not end the process
-(`i5_user_info_nested_object`), so the check observed does not reach that element.
+| `init(activityType:)` | initializer, no receiver | `""` | without `NSUserActivityTypes` in `Info.plist`, the type is not empty | `c1_type_one_character`, `c1_type_single_space` |
+| `init()` (deprecated) | initializer, no receiver | none | the app's `Info.plist` lists `NSUserActivityTypes` | `c3_info_types_absent` |
+| `userInfo` setter | new activity, type `com.example.view`, `userInfo` never set | `["o": NSObject()]`; `["p": Point(x: 4)]` (a Swift struct) | each direct value is of a kind [UI] lists | `i5_user_info_nested_object`, `i5_invalid_value_unassigned`, `i1_user_info_scalar_kinds` |
+| `addUserInfoEntries(from:)` | the same | `["o": NSObject(), "k": "v"]` | the same | `i5_add_null_url_values` |
+| `webpageURL` setter | new activity, type `com.example.view` | `myapp://x`, `file:///tmp/x`, `ftp://example.com/x`, `mailto:someone@example.com`, `example.com/x` (no scheme) | the scheme is `http` or `https`, in any letter case | `w1_webpage_upper_http`, `w1_webpage_mixed_https`, `w1_webpage_http_opaque`, `w1_webpage_rejected_unassigned` |
 
 ## Oracle answers
 
