@@ -125,7 +125,8 @@ in the same way.
   `NSDictionary` (`write(to:)`, `init(contentsOf:)`; their areas), `NSKeyedArchiver`
   (`Foundation/NSCoding`), and the Core Foundation functions of the same purpose, which need
   another module.
-- Out: stream behavior beyond the property-list calls and the observations in S1–S15 and S17.
+- Out: stream behavior beyond the property-list calls and the observations in S1–S15,
+  S17 and the direct stream calls in T.
 - Deprecated: the two obsolete methods, since iOS 8.0 (their entries carry `deprecatedAt`).
 
 ## Documented behavior
@@ -765,13 +766,37 @@ the three formats, read with `[]`, `.mutableContainers`, `.mutableContainersAndL
 
 ### T. Direct stream calls
 
-Probes `t_*` call the stream members directly, with no serializer: `OutputStream.write(_:maxLength:)`
-into a buffer too short (partial or refused whole), into exactly the room left and one byte more,
-with length 0 and after close; `InputStream.read(_:maxLength:)` and `hasBytesAvailable` on empty,
-partly read, never opened and closed streams, with maxLength 0 and a negative one; the status
-after each `open` (also twice) and `close`; `property(forKey:)` for unset keys; and
-`InputStream(fileAtPath:)` of a missing path. Each records the count, status, error presence and
-buffer, so the open answers (partial write vs. POSIX refusal) come out differently.
+These calls bypass the serializer. The status numbers below are the raw values recorded
+by the simulator.
+
+- `t_write_partial_short_buffer` returns −1, sets an error and leaves status 7 and the
+  entire buffer unchanged. In `t_write_two_into_buffer_then_overflow` the first two
+  writes each return 2. The third returns −1 with an error, preserving those four bytes
+  and the unused byte.
+- `t_write_exact_room_then_one_more` writes all four bytes and leaves status 2. The next
+  write returns −1 with status 7 and an error. The buffer still holds the four bytes.
+  The probe reads `OutputStream.hasSpaceAvailable` **after the failure** and gets false.
+  This property lacks an inventory entry and a compile probe.
+- `t_write_zero_length` on an open memory stream returns 0 with status 5, no error and
+  zero bytes of data. `t_write_after_close` returns −1 with status 6, no error and zero
+  bytes of data.
+- `t_output_open_twice_and_status` records 0 initially, 2 after each open, a one-byte
+  write returning 1 and 6 after each close. `t_input_open_twice_and_status` also records
+  0, 2, 2, then a read of one byte leaving status 5 and a close leaving status 6.
+- `t_read_empty_stream` reports no bytes available even at status 2. Reading returns 0,
+  leaves the destination intact and changes the status to 5 without an error.
+  `t_read_partly` reads [1, 2], [3, 4], [5], then no bytes. The first two reads leave
+  status 2 with bytes available, the last two status 5 without bytes available.
+- `t_read_maxlength_zero` and `t_read_negative_length` (−1) both return 0 with status 2.
+  The next read returns 3 in each case. The zero-length probe also records an unchanged
+  destination and bytes available. The negative-length probe records no error.
+- `t_read_unopened` and `t_read_after_close` return −1 with no bytes available and
+  status 0 and 6 respectively. The latter also records no error.
+- `t_file_stream_missing_read` gets a non-nil stream at status 0. Opening it gives status
+  7 with an error. Reading returns −1 and no bytes are available.
+- `t_property_unset_keys` gets nil for a custom key on an open input and the memory key
+  on an open buffer output. The memory key gives a non-nil result on an unopened memory
+  output. The probe constructs the custom key with `Stream.PropertyKey.init(rawValue:)`.
 
 ### E. Errors
 
@@ -914,8 +939,7 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
   settle the fallback error. Nashi uses the same Cocoa write-stream error as for XML
   when the stream supplies no cause.
 - N11. S4 records the presence of an underlying error. Record its domain and code on the
-  XML write to compare it with S17's binary result. A second open and a zero-length read
-  also remain unobserved.
+  XML write to compare it with S17's binary result.
 - N12. Replace the final zero in `s18_decimal_string_40_digits_fraction` with 9 to
   distinguish rounding from truncation. Nashi uses swift-foundation's Decimal parser
   and description.
@@ -923,6 +947,12 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
   successful S1 write, compare the bytes returned by `property(forKey:)` for the
   static key and a key reconstructed from that string. Record whether the result
   is nil for a key constructed from an unrelated string and for the empty string.
+- N14. Record `hasSpaceAvailable` before opening, after opening, after a partial fill,
+  immediately after filling the buffer and after close. Repeat on a memory output.
+- N15. Try a zero-length write after a successful write on memory and fixed-buffer
+  outputs. Nashi applies the observed end status to both and keeps earlier bytes.
+  Read with `Int.min` after a partial read and try nonpositive lengths on an open
+  file input. Nashi treats all nonpositive read lengths alike on open inputs.
 
 ## Ended the process
 

@@ -299,6 +299,36 @@ for kind in [Format.xml, .binary] {
     check((mutable["bytes"] as? NSObject)?.classForKeyedArchiver == NSMutableData.self, "mutable data archive class")
 }
 
+// Direct reads with a nonpositive length leave the next byte available.
+do {
+    let input = InputStream(data: Data([4, 5]))
+    input.open()
+    var byte: UInt8 = 0
+    expect(input.read(&byte, maxLength: 1), 1, "initial byte count")
+    for length in [0, -1, Int.min] {
+        expect(input.read(&byte, maxLength: length), 0, "nonpositive read count")
+        expect(byte, 4, "unchanged destination")
+        expect(input.streamStatus, .open, "read status")
+        check(input.hasBytesAvailable && input.streamError == nil, "still readable")
+    }
+    expect(input.read(&byte, maxLength: 1), 1, "remaining byte count")
+    expect(byte, 5, "remaining byte")
+    expect(input.streamStatus, .atEnd, "finished input")
+    input.close()
+}
+
+// A zero-length write ends the memory stream and leaves its data intact.
+do {
+    let output = OutputStream(toMemory: ())
+    output.open()
+    expect(output.write([4], maxLength: 1), 1, "initial write")
+    expect(output.write([5], maxLength: 0), 0, "zero-length write")
+    expect(output.streamStatus, .atEnd, "finished output")
+    check(output.streamError == nil, "no error after zero-length write")
+    expect(output.property(forKey: .dataWrittenToMemoryStreamKey) as? Data, Data([4]), "retained data")
+    output.close()
+}
+
 // S4. A failed write leaves the fixed buffer untouched.
 var destination = [UInt8](repeating: 0, count: 16)
 destination.withUnsafeMutableBufferPointer { buffer in

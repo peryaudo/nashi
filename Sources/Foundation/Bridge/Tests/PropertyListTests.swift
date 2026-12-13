@@ -16,7 +16,7 @@ final class PropertyListTests: XCTestCase {
     /// What is a property list, the bytes of both formats that are written, the three formats that
     /// are read with their options, encodings and errors, the obsolete members, and damaged data.
     func testPropertyListsAnswerAsTheOracleDoes() throws {
-        try expectChecks(254, of: try FrameworkBuild.made().program("PropertyLists", in: propertyListPrograms))
+        try expectChecks(275, of: try FrameworkBuild.made().program("PropertyLists", in: propertyListPrograms))
     }
 
     func testOpenStepStreamWriteEndsTheProcess() throws {

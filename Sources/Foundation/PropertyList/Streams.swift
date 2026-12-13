@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Stream members used by PropertyListSerialization (PropertyList.md S1–S15, E4).
+// Stream members used by PropertyListSerialization (PropertyList.md S1–S15, S17, T, E4).
 // https://developer.apple.com/documentation/foundation/stream
 // https://developer.apple.com/documentation/foundation/inputstream
 // https://developer.apple.com/documentation/foundation/outputstream
@@ -94,8 +94,8 @@ open class InputStream: Stream {
 
     open func read(_ buffer: UnsafeMutablePointer<UInt8>, maxLength len: Int) -> Int {
         if state == .atEnd { return 0 }
-        guard state == .open, len >= 0 else { return -1 }
-        if len == 0 { return 0 }
+        guard state == .open else { return -1 }
+        if len <= 0 { return 0 }
         if descriptor >= 0 {
             var count: Int
             repeat {
@@ -130,6 +130,10 @@ open class OutputStream: Stream {
 
     open func write(_ bytes: UnsafePointer<UInt8>, maxLength len: Int) -> Int {
         guard state == .open, len >= 0 else { return -1 }
+        if len == 0 {
+            state = .atEnd
+            return 0
+        }
         if let buffer {
             guard len <= buffer.count else {
                 fail(ENOMEM)
