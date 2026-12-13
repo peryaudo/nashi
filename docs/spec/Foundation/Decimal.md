@@ -311,6 +311,20 @@ All of U1–U20 are open; no golden answers them. The inputs listed with each it
 it. A crash of `Decimal(Double.infinity)` or of a division by zero, if the oracle shows one, is
 recorded only as the process ending under that input, with the bounding probes of U3 and U4.
 
+## Ended the process
+
+Calls that ended the oracle host's process, so that the oracle kept no golden of them.
+
+E1. `init(_: Double)` of positive infinity.
+- Recorded call (oracle run of 2026-12-13; the probe `init_double_infinity` was discarded):
+  the initializer `Decimal.init(_: Double)` with the argument `Double.infinity`. It is an
+  initializer, so there is no receiver state; nothing preceded the call.
+- Precondition: the `Double` argument is infinite. Only positive infinity was observed; that
+  minus infinity is covered too rests on the vendored source's precondition on an infinite
+  argument (OSS, above), not on an observation.
+- Bounded by `init_double_greatest` (the greatest finite argument), `init_double_nan`, and the
+  probes `init_double_negative_greatest` and `init_double_signaling_nan`.
+
 ## Implementation notes
 
 - The vendored type lives under `ThirdParty/swift-foundation` (ADR-0041); where the goldens

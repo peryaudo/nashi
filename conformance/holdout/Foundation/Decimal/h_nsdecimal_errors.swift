@@ -7,8 +7,8 @@ private let posix = Locale(identifier: "en_US_POSIX")
 private func dec(_ s: String) -> Decimal { Decimal(string: s, locale: posix)! }
 
 func probe_Foundation_Decimal_h_nsdecimal_errors(_ r: Recorder) {
-    var a = dec("1e150")
-    var b = dec("1e150")
+    var a = dec("1e100")
+    var b = dec("1e100")
     var tiny = dec("1e-100")
     var zero = Decimal(0)
     var result = Decimal(9)
