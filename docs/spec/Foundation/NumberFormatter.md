@@ -791,8 +791,8 @@ The names below use the abbreviations in the public probe index above.
   or starting beyond it. For `fractionDigits_beyond_int32` it keeps the
   maximum of Int32.max + 1 without passing it to ICU. For
   `multiplier_nonfinite_parse` it divides "5" by positive infinity or
-  NaN and accepts only finite results. The missing records do not
-  establish whether any of these calls ended the process.
+  NaN and accepts only finite results. What the simulator did with these
+  inputs is in "Oracle runs that gave no value" below.
 - To distinguish decimal fallback from retaining the previous style,
   assign an unnamed style after percent. The target uses decimal.
   To check scaling outside the signed integer path, format a Double
@@ -805,3 +805,44 @@ The names below use the abbreviations in the public probe index above.
   For a root adopting only `NSCoding`, it rejects a secure archive request
   with Cocoa error 4866 (`Foundation/NSCoding/o9_plain_node_secure`).
   `coding_secure_coding_required` records only that the call threw.
+
+## Oracle runs that gave no value
+
+Oracle request 001797112611925-c9def8c5 ran the three probes below on the
+simulator and recorded no value for any of them, so no golden exists and
+nothing here is an oracle answer (R70). Each item names the inputs for
+which no value is recorded and the narrower questions that remain.
+
+- `fractionDigits_beyond_int32` (en_US, decimal style): the run did not
+  finish within the oracle's 10-second limit. Its steps were: set
+  `maximumFractionDigits` to Int32.max + 1, read it back, format 1.5 with
+  `string(from:)`, set `minimumFractionDigits` to 2 and read it back. No
+  value is recorded for any step, so it is not known which step took the
+  time. Unspecified: confirm with a probe that performs only the
+  assignment and the readback, with no formatting or parsing call after
+  it, whether the getter returns Int32.max + 1 unchanged, a clamped value
+  (Int32.max or another bound), or something else.
+- `getObjectValue_range_out_of_bounds` (en_US, decimal style, string
+  "123"): the process ended at the first call, `getObjectValue(_:for:range:)`
+  with the range {location 2, length 5}, which extends past the end of the
+  three-character string; the method did not throw a Swift error that the
+  probe could catch. Precondition as observed: a range whose end lies
+  beyond the string's length. The two other ranges of that probe
+  ({5, 0}, starting beyond the end, and {0, 9}) were never reached, and no
+  value is recorded for them. Out-of-bounds ranges are not asked again (a
+  probe that ends the process gets no golden). Unspecified: confirm with
+  probes whose ranges lie inside the string — the whole string, a leading
+  part such as {0, 2}, a trailing part such as {1, 2}, and an empty range
+  inside it — which number is returned, whether the call throws, and what
+  the range holds afterwards (unchanged, shrunk to the parsed part, or
+  otherwise).
+- `multiplier_nonfinite_parse` (en_US, decimal style): the run did not
+  finish within the oracle's 10-second limit. Its steps were: set the
+  multiplier to positive infinity, call `number(from: "5")`, set the
+  multiplier to NaN, call `number(from: "5")` again. No value is
+  recorded, so it is not known whether the first or the second parse
+  took the time. The readback of a non-finite multiplier without any
+  parse or format call is already recorded by the golden of
+  `multiplier_nonfinite`, and is not asked again. Unspecified (not
+  askable within the time limit): what `number(from:)` returns under an
+  infinite or NaN multiplier.
