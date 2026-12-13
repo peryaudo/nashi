@@ -344,6 +344,10 @@ explicitly; no probe depends on the default locale (PROMPT.md §7.1). The oracle
 - C6. A secure keyed archive of `Asia/Tokyo` with `NS.data` replaced by a string.
   The target validates the type of a present field. The decoded name and offset,
   or the error domain and code, would settle this case.
+- C7. The dynamic type returned by an `NSTimeZone` subclass that inherits
+  `init(forSecondsFromGMT:)`. The target uses the subclass metatype for a valid offset.
+  Constructing such a subclass with 3600 seconds and recording its dynamic type would
+  settle the case.
 
 ## Ended the process
 
@@ -475,6 +479,8 @@ Only what the cited goldens record (R70); everything else is open above.
 - U39. A secure archive with `NS.name` set to `Asia/Tokyo` and no `NS.data` key decodes
   as `Asia/Tokyo` with an offset of 32400 seconds on January 15, 2025
   (`unarchive_known_name_data_omitted`).
+- U40. The reference initializer returns a zero reference bit pattern for both `Int.min`
+  and `Int.min + 1` (`nstz_seconds_int_min`, `nstz_seconds_int_min_neighbor`).
 
 ## On the target
 
@@ -484,29 +490,10 @@ Only what the cited goldens record (R70); everything else is open above.
 - `NSTimeZone` delegates date-based queries to its Swift value. Its opaque data comes
   from the target zoneinfo files, and its secure coding preserves the local-zone
   archive representation.
-- The target's reference initializer traps on an out-of-range offset. U37 observes that the
-  simulator hands back a zero reference bit pattern through the nonfailable declaration.
-- No probe change closes that gap. The goldens of `nstz_seconds_above_limit`,
-  `nstz_seconds_below_limit` and `nstz_seconds_int_max` already hold the observed result, as the
-  boolean `missing`, reached through the declaration that
-  `compile_NSTimeZone_init_forSecondsFromGMT` asks for. So the declaration does not stop the
-  simulator from answering this way. On the target the initializer is native Swift and
-  must delegate to an initializer that produces an instance. The implementation currently
-  unwraps the failable value initializer at that boundary. Declaring the reference
-  initializer as `init!` would change its Swift result to an optional in contexts with
-  no expected type. Parity requires preserving the recorded nonfailable declaration and
-  reproducing the zero reference at the initializer boundary.
-  `api-docs` lists no other initializer or
-  factory of the class that takes an offset in seconds. The failable
-  `TimeZone(secondsFromGMT:)` answers nil for the same three inputs (`init_seconds_limits`,
-  `init_seconds_int_max`). The three probes stay: each has a golden, so none can be discarded
-  (PROMPT.md §2.3 item 3), and removing the out-of-range input would assert less.
-  Nor does quarantine apply: each golden exists because three oracle runs agreed
-  (PROMPT.md §7.2), and the crash is Nashi's on the target, not the oracle's.
-  The verification run of `make conform FILTER=Foundation/TimeZone` reported
-  `Foundation/TimeZone: public 202/205 PASS (3 FAIL)`. The target host ended with
-  signal 4 in all three out-of-range reference initializer probes.
-  They have no entries in `PASSING.txt`.
+- `NSTimeZone(forSecondsFromGMT:)` keeps the nonfailable Swift declaration. Its allocating
+  entry point returns a zero reference for offsets outside ±64800 seconds, including
+  `Int.min` (U37, U40). Valid offsets use the value initializer and the receiver's metatype.
+  `TimeZone(secondsFromGMT:)` has its own precondition for `Int.min` as recorded above.
 - Nashi declares `NSTimeZone.NameStyle` as an alias of the vendored enum, so both names
   reach the same type. It uses a raw-value representation to preserve unknown cases.
 - The target's default locale is `en_001`. For this default, time-zone abbreviations use

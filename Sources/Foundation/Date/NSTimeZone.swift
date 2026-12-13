@@ -99,8 +99,27 @@ open class NSTimeZone: NSObject, NSSecureCoding, NSCopying, @unchecked Sendable 
         self.init(zone)
     }
 
-    public convenience init(forSecondsFromGMT seconds: Int) {
-        self.init(TimeZone(secondsFromGMT: seconds)!)
+    @_silgen_name("_NashiNSTimeZoneInitForSecondsFromGMT")
+    public convenience init(forSecondsFromGMT seconds: Int)
+
+    // The imported nonfailable signature can return a zero reference (TimeZone memo, U37 and U40).
+    // Keep that representation at the initializer boundary.
+    @usableFromInline
+    @_silgen_name("_NashiNSTimeZoneInitForSecondsFromGMT")
+    internal static func initForSecondsFromGMT(_ seconds: Int) -> NSTimeZone {
+        guard seconds != .min, let value = TimeZone(secondsFromGMT: seconds) else {
+            return unsafeBitCast(nil as NSTimeZone?, to: NSTimeZone.self)
+        }
+        return allocateFixedOffsetZone(value)
+    }
+
+    // Use the convenience initializer's metatype so inheriting subclasses still allocate themselves.
+    @_silgen_name("_NashiNSTimeZoneAllocateFixedOffsetZone")
+    private static func allocateFixedOffsetZone(_ value: TimeZone) -> NSTimeZone
+
+    @_silgen_name("_NashiNSTimeZoneAllocateFixedOffsetZone")
+    private convenience init(fixedOffset value: TimeZone) {
+        self.init(value)
     }
 
     open class var knownTimeZoneNames: [String] {
