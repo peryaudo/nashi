@@ -437,6 +437,8 @@ Errors
   In `enumerator_url_package_suffixes_wide`, all 48 directories are yielded.
   The enumerator omits children under `.pages-tef`, `.rtfd`, `.dSYM`,
   `.imovielibrary`, and `.band`, and visits children under the other 43 suffixes.
+  `enumerator_url_package_suffixes_sweep` adds 48 further suffixes as another public sample of
+  the descent domain; the oracle result records which of them omit children.
   In `enumerator_url_package_metadata`, children of both `.app` directories are skipped,
   with or without `Contents/Info.plist`. Children of both suffixless directories, the `.txt`
   directory with that file, and both `.zzqpkg` directories are visited. The probe records
@@ -488,6 +490,9 @@ Errors
   document-type declarations. A paired app-build probe could settle the effect of a declaration
   on that suffix. It would still take a general rule or a complete authoritative source for
   the default suffix domain to implement package classification under R68.
+  No such rule or source exists in the documentation consulted, and a probe file cannot change
+  the app's declarations, so the suffix domain stays sampled by the public suffix probes (the
+  sweep probe widens the sample) and the paired app-build probe is not possible here.
 - AppleDouble filtering for symbolic links and other non-directory entries in URL enumeration.
   Compare `._`-prefixed links to files and directories, dangling links, and FIFOs against the
   regular-file and directory cases in `enumerator_url_appledouble`.
