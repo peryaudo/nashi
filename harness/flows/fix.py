@@ -36,6 +36,7 @@ AREA_OF_FILE = re.compile(
     r"(?:^|/)(?:conformance/(?:probes|holdout|goldens(?:/_holdout)?|regressions)/([A-Za-z0-9_][^/\s]*/[A-Za-z0-9_][^/\s]*)/"
     r"|docs/spec/([A-Za-z0-9_][^/\s]*/[A-Za-z0-9_][^/\s]*)\.md\Z)")
 MAX_FAILED_LANDINGS = 8
+MAX_LONG_RUN_FAILURES = 8
 LONG_RUN_PATHS = (
     "harness/long-run",
     "harness/long_run_client.py",
@@ -175,7 +176,7 @@ class Item:
         self.failed_landings = self.conflicts = 0
         self.last_dirty, self.dirty_warned = None, False
         self.long_run_commit = self.long_run_failure = None
-        self.long_run_repeats = 0
+        self.long_run_repeats = self.long_run_failures = 0
         self.oracle_paths = [oracle_path(args["initial"]["oracle"])] if args.get("initial") else []
 
     def finish(self, status, reason):
@@ -349,6 +350,11 @@ class Item:
                       f"Respect any hook refusal.\nCapped command: {compact(command)}\n{outcome}")
         return findings
 
+    def record_long_run_failure(self, detail):
+        self.long_run_failures += 1
+        if self.long_run_failures >= MAX_LONG_RUN_FAILURES:
+            self.stuck(f"Codex long-run check reached the limit of {MAX_LONG_RUN_FAILURES} failures.\n{detail}")
+
     def check_long_run(self, *, after_implementer=False):
         """ADR-0151 and harness/item-result.md. A pass applies to one commit."""
         if not self.steps.branch_changes(self.wt, LONG_RUN_PATHS):
@@ -365,8 +371,10 @@ class Item:
         if not status or status.get("exit") != 0 or not isinstance(status.get("output"), str):
             self.stuck("git status could not verify the Codex long-run paths are clean")
         if status["output"]:
-            return ("Commit or remove uncommitted changes to the Codex long-run paths before judging them.\n"
-                    + status["output"])
+            detail = ("Commit or remove uncommitted changes to the Codex long-run paths before judging them.\n"
+                      + status["output"])
+            self.record_long_run_failure(detail)
+            return detail
         if not after_implementer and self.long_run_commit == commit:
             return None
 
@@ -392,6 +400,7 @@ class Item:
         self.long_run_failure = reason
         if self.long_run_repeats == 3:
             self.stuck("Codex long-run check failed the same way three times in a row. " + detail)
+        self.record_long_run_failure(detail)
         return ("Fix the Codex long-run failure in the item worktree and commit.\n" + detail
                 + ("\n" + REPEAT if self.long_run_repeats == 2 else ""))
 

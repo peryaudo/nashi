@@ -91,6 +91,9 @@ one JSON line with string fields `status` and `reason`.
 - `undetermined` (exit 75) means an external cause such as a usage limit or a
   missing program prevented a verdict. The run ends `blocked`.
 
+Failed checks and dirty watched-path reports share a limit of eight per item
+run. The eighth ends the run `stuck` with the latest diagnostic.
+
 ## Missing results across runs
 
 A missing or mismatched result or an unknown status counts toward the

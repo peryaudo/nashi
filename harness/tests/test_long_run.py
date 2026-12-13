@@ -23,6 +23,7 @@ import time
 import unittest
 from contextlib import contextmanager
 from pathlib import Path
+from unittest.mock import patch
 
 from flow_steps import Steps
 
@@ -781,6 +782,35 @@ class CodexSessionCheckTest(unittest.TestCase):
         self.assertIn("M harness/long_run_client.py", prompts[1])
         self.assertIn("Commit or remove uncommitted changes to the Codex long-run paths", prompts[2])
         self.assertEqual(self.sessions.read_text().splitlines(), ["session"])
+
+    def test_flow_bounds_varying_check_failures_and_dirty_path_repairs_together(self):
+        attempts = iter(range(1, 9))
+        attempt = 0
+        dirty = " M harness/long_run_client.py"
+        original = CheckFlowSteps.command
+
+        def command(steps, directory, name):
+            nonlocal attempt
+            if name.startswith("git status --porcelain "):
+                attempt = next(attempts)
+                return dict(exit=0, output=dirty if attempt % 2 == 0 else "")
+            if name == "harness/agent-run --check-long-run":
+                reason = "wait (exit 0): state=running\n" * attempt + "exit=killed"
+                output = json.dumps(dict(status="fails", reason=reason))
+                return dict(exit=1, output=output, json=output, tail=output)
+            return original(steps, directory, name)
+
+        with patch.object(CheckFlowSteps, "command", command):
+            run = self.flow_case("fails")
+        self.assertEqual(run["result"]["status"], "stuck")
+        self.assertEqual(run["result"]["reason"],
+                         "Codex long-run check reached the limit of 8 failures.\n"
+                         "Commit or remove uncommitted changes to the Codex long-run paths before judging them.\n"
+                         + dirty)
+        events = run["events"]
+        self.assertEqual(sum(event["type"] == "nashi-implementer" for event in events), 8)
+        self.assertEqual(sum(event.get("command") == "harness/agent-run --check-long-run" for event in events), 4)
+        self.assert_no_review_or_land(run)
 
     def test_flow_blocks_on_undetermined(self):
         run = self.flow_case("undetermined")
