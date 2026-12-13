@@ -696,8 +696,9 @@ Objective-C type and value. The keyed decoder logs requests and calls to
 - R8. Only `r8_negative_length_data` exercises a packed negative length.
   Try two ranges with (12, -4), (66, -1) or (0, -1) first and (128, 1)
   second, each record separately. The three count-one data cases below never
-  read their bytes. For the integer form, try (65, -1) and (1, -1) to check
-  ends at 64 and 0. A negative location with a positive length, e.g. (-3, 5)
+  read their bytes. The integer forms (65, -1) and (1, -1), ends 64 and 0, are public
+  probes `r8_negative_length_end_64_single` and
+  `r8_negative_length_end_0_single`, each with a holdout twin. A negative location with a positive length, e.g. (-3, 5)
   as integer fields, would test whether decoding preserves the location as
   Nashi does. Nashi masks negative lengths with ends in 0...64 as in
   [IndexSet](IndexSet.md#negative-locations-and-lengths) and keeps the
