@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/URLRequest/coding_archive_header_case_add_five",
+  "records": [
+    {
+      "key": "publicKeys",
+      "kind": "value",
+      "value": ["X-kEy"]
+    },
+    {
+      "key": "publicValues",
+      "kind": "value",
+      "value": ["a,b,c,d,e"]
+    },
+    {
+      "key": "plain_outerKeys",
+      "kind": "value",
+      "value": ["X-kEy"]
+    },
+    {
+      "key": "plain_outerValues",
+      "kind": "value",
+      "value": ["a,b,c,d,e"]
+    },
+    {
+      "key": "plain_payloadKeys",
+      "kind": "value",
+      "value": ["X-kEy"]
+    },
+    {
+      "key": "plain_payloadValues",
+      "kind": "value",
+      "value": ["[a,b,c,d,e]"]
+    },
+    {
+      "key": "secure_outerKeys",
+      "kind": "value",
+      "value": ["X-kEy"]
+    },
+    {
+      "key": "secure_outerValues",
+      "kind": "value",
+      "value": ["a,b,c,d,e"]
+    },
+    {
+      "key": "secure_payloadKeys",
+      "kind": "value",
+      "value": ["X-kEy"]
+    },
+    {
+      "key": "secure_payloadValues",
+      "kind": "value",
+      "value": ["[a,b,c,d,e]"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0d1994a8112fd85e2f9ec1ca69088383439497cc7e7f157f7a296de8f149a6e"
+}
