@@ -1,0 +1,368 @@
+{
+  "probe": "Foundation/String/data_japanese_lossy_long_leading_mark_runs",
+  "records": [
+    {
+      "key": "four bare string scalarCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "four bare string shiftJIS",
+      "kind": "value",
+      "value": [63, 63]
+    },
+    {
+      "key": "four bare string japaneseEUC",
+      "kind": "value",
+      "value": [63, 63]
+    },
+    {
+      "key": "four bare fromBase scalarCount",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "four bare fromBase shiftJIS",
+      "kind": "value",
+      "value": [63]
+    },
+    {
+      "key": "four bare fromBase japaneseEUC",
+      "kind": "value",
+      "value": [63]
+    },
+    {
+      "key": "four bare afterStarter scalarCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "four bare afterStarter shiftJIS",
+      "kind": "value",
+      "value": [63, 63]
+    },
+    {
+      "key": "four bare afterStarter japaneseEUC",
+      "kind": "value",
+      "value": [63, 63]
+    },
+    {
+      "key": "four suffixed string scalarCount",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "four suffixed string shiftJIS",
+      "kind": "value",
+      "value": [63, 63, 97, 98]
+    },
+    {
+      "key": "four suffixed string japaneseEUC",
+      "kind": "value",
+      "value": [63, 63, 97, 98]
+    },
+    {
+      "key": "four suffixed fromBase scalarCount",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "four suffixed fromBase shiftJIS",
+      "kind": "value",
+      "value": [63, 97, 98]
+    },
+    {
+      "key": "four suffixed fromBase japaneseEUC",
+      "kind": "value",
+      "value": [63, 97, 98]
+    },
+    {
+      "key": "four suffixed afterStarter scalarCount",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "four suffixed afterStarter shiftJIS",
+      "kind": "value",
+      "value": [63, 63, 97, 98]
+    },
+    {
+      "key": "four suffixed afterStarter japaneseEUC",
+      "kind": "value",
+      "value": [63, 63, 97, 98]
+    },
+    {
+      "key": "fiveMixed bare string scalarCount",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "fiveMixed bare string shiftJIS",
+      "kind": "value",
+      "value": [63, 63]
+    },
+    {
+      "key": "fiveMixed bare string japaneseEUC",
+      "kind": "value",
+      "value": [63, 63]
+    },
+    {
+      "key": "fiveMixed bare fromBase scalarCount",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "fiveMixed bare fromBase shiftJIS",
+      "kind": "value",
+      "value": [63]
+    },
+    {
+      "key": "fiveMixed bare fromBase japaneseEUC",
+      "kind": "value",
+      "value": [63]
+    },
+    {
+      "key": "fiveMixed bare afterStarter scalarCount",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "fiveMixed bare afterStarter shiftJIS",
+      "kind": "value",
+      "value": [63, 63]
+    },
+    {
+      "key": "fiveMixed bare afterStarter japaneseEUC",
+      "kind": "value",
+      "value": [63, 63]
+    },
+    {
+      "key": "fiveMixed suffixed string scalarCount",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "fiveMixed suffixed string shiftJIS",
+      "kind": "value",
+      "value": [63, 63, 97, 98]
+    },
+    {
+      "key": "fiveMixed suffixed string japaneseEUC",
+      "kind": "value",
+      "value": [63, 63, 97, 98]
+    },
+    {
+      "key": "fiveMixed suffixed fromBase scalarCount",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "fiveMixed suffixed fromBase shiftJIS",
+      "kind": "value",
+      "value": [63, 97, 98]
+    },
+    {
+      "key": "fiveMixed suffixed fromBase japaneseEUC",
+      "kind": "value",
+      "value": [63, 97, 98]
+    },
+    {
+      "key": "fiveMixed suffixed afterStarter scalarCount",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "fiveMixed suffixed afterStarter shiftJIS",
+      "kind": "value",
+      "value": [63, 63, 97, 98]
+    },
+    {
+      "key": "fiveMixed suffixed afterStarter japaneseEUC",
+      "kind": "value",
+      "value": [63, 63, 97, 98]
+    },
+    {
+      "key": "seven bare string scalarCount",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "seven bare string shiftJIS",
+      "kind": "value",
+      "value": [63, 63]
+    },
+    {
+      "key": "seven bare string japaneseEUC",
+      "kind": "value",
+      "value": [63, 63]
+    },
+    {
+      "key": "seven bare fromBase scalarCount",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "seven bare fromBase shiftJIS",
+      "kind": "value",
+      "value": [63]
+    },
+    {
+      "key": "seven bare fromBase japaneseEUC",
+      "kind": "value",
+      "value": [63]
+    },
+    {
+      "key": "seven bare afterStarter scalarCount",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "seven bare afterStarter shiftJIS",
+      "kind": "value",
+      "value": [63, 63]
+    },
+    {
+      "key": "seven bare afterStarter japaneseEUC",
+      "kind": "value",
+      "value": [63, 63]
+    },
+    {
+      "key": "seven suffixed string scalarCount",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "seven suffixed string shiftJIS",
+      "kind": "value",
+      "value": [63, 63, 97, 98]
+    },
+    {
+      "key": "seven suffixed string japaneseEUC",
+      "kind": "value",
+      "value": [63, 63, 97, 98]
+    },
+    {
+      "key": "seven suffixed fromBase scalarCount",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "seven suffixed fromBase shiftJIS",
+      "kind": "value",
+      "value": [63, 97, 98]
+    },
+    {
+      "key": "seven suffixed fromBase japaneseEUC",
+      "kind": "value",
+      "value": [63, 97, 98]
+    },
+    {
+      "key": "seven suffixed afterStarter scalarCount",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "seven suffixed afterStarter shiftJIS",
+      "kind": "value",
+      "value": [63, 63, 97, 98]
+    },
+    {
+      "key": "seven suffixed afterStarter japaneseEUC",
+      "kind": "value",
+      "value": [63, 63, 97, 98]
+    },
+    {
+      "key": "twelve bare string scalarCount",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "twelve bare string shiftJIS",
+      "kind": "value",
+      "value": [63, 63]
+    },
+    {
+      "key": "twelve bare string japaneseEUC",
+      "kind": "value",
+      "value": [63, 63]
+    },
+    {
+      "key": "twelve bare fromBase scalarCount",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "twelve bare fromBase shiftJIS",
+      "kind": "value",
+      "value": [63]
+    },
+    {
+      "key": "twelve bare fromBase japaneseEUC",
+      "kind": "value",
+      "value": [63]
+    },
+    {
+      "key": "twelve bare afterStarter scalarCount",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "twelve bare afterStarter shiftJIS",
+      "kind": "value",
+      "value": [63, 63]
+    },
+    {
+      "key": "twelve bare afterStarter japaneseEUC",
+      "kind": "value",
+      "value": [63, 63]
+    },
+    {
+      "key": "twelve suffixed string scalarCount",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "twelve suffixed string shiftJIS",
+      "kind": "value",
+      "value": [63, 63, 97, 98]
+    },
+    {
+      "key": "twelve suffixed string japaneseEUC",
+      "kind": "value",
+      "value": [63, 63, 97, 98]
+    },
+    {
+      "key": "twelve suffixed fromBase scalarCount",
+      "kind": "value",
+      "value": 15
+    },
+    {
+      "key": "twelve suffixed fromBase shiftJIS",
+      "kind": "value",
+      "value": [63, 97, 98]
+    },
+    {
+      "key": "twelve suffixed fromBase japaneseEUC",
+      "kind": "value",
+      "value": [63, 97, 98]
+    },
+    {
+      "key": "twelve suffixed afterStarter scalarCount",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "twelve suffixed afterStarter shiftJIS",
+      "kind": "value",
+      "value": [63, 63, 97, 98]
+    },
+    {
+      "key": "twelve suffixed afterStarter japaneseEUC",
+      "kind": "value",
+      "value": [63, 63, 97, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a7a6879ccdb57657f158002d59667eaa79ae6766fac131b3fde7dbc1b7fcf8b"
+}

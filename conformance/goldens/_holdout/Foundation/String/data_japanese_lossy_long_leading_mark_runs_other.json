@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/String/data_japanese_lossy_long_leading_mark_runs_other",
+  "records": [
+    {
+      "key": "six string shiftJIS",
+      "kind": "value",
+      "value": [63, 63, 113, 51]
+    },
+    {
+      "key": "six string japaneseEUC",
+      "kind": "value",
+      "value": [63, 63, 113, 51]
+    },
+    {
+      "key": "six fromBase shiftJIS",
+      "kind": "value",
+      "value": [63, 113, 51]
+    },
+    {
+      "key": "six fromBase japaneseEUC",
+      "kind": "value",
+      "value": [63, 113, 51]
+    },
+    {
+      "key": "six afterStarter shiftJIS",
+      "kind": "value",
+      "value": [63, 63, 113, 51]
+    },
+    {
+      "key": "six afterStarter japaneseEUC",
+      "kind": "value",
+      "value": [63, 63, 113, 51]
+    },
+    {
+      "key": "nineMixed string shiftJIS",
+      "kind": "value",
+      "value": [63, 63, 113, 51]
+    },
+    {
+      "key": "nineMixed string japaneseEUC",
+      "kind": "value",
+      "value": [63, 63, 113, 51]
+    },
+    {
+      "key": "nineMixed fromBase shiftJIS",
+      "kind": "value",
+      "value": [63, 113, 51]
+    },
+    {
+      "key": "nineMixed fromBase japaneseEUC",
+      "kind": "value",
+      "value": [63, 113, 51]
+    },
+    {
+      "key": "nineMixed afterStarter shiftJIS",
+      "kind": "value",
+      "value": [63, 63, 113, 51]
+    },
+    {
+      "key": "nineMixed afterStarter japaneseEUC",
+      "kind": "value",
+      "value": [63, 63, 113, 51]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5e52f92b71a98415c6bc814736ce5484c8fe28bfd5fd8a97b84a7e5525c9ec4"
+}

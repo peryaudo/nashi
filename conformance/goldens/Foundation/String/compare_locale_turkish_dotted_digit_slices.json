@@ -1,0 +1,328 @@
+{
+  "probe": "Foundation/String/compare_locale_turkish_dotted_digit_slices",
+  "records": [
+    {
+      "key": "tr_TR formOnly forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR formOnly forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR formOnly unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR formOnly unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR widthOnly forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR widthOnly forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR widthOnly unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR widthOnly unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR decomposedLonger forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR decomposedLonger forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR decomposedLonger unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR decomposedLonger unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR decomposedShorter forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR decomposedShorter forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR decomposedShorter unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR decomposedShorter unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR lowerDecomposed forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR lowerDecomposed forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR lowerDecomposed unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR lowerDecomposed unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR dottedPlain forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR dottedPlain forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR dottedPlain unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR dottedPlain unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR dotlessControl forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR dotlessControl forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR dotlessControl unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR dotlessControl unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR twoRuns forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR twoRuns forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR twoRuns unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR twoRuns unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US formOnly forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US formOnly forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US formOnly unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US formOnly unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US widthOnly forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US widthOnly forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US widthOnly unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US widthOnly unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US decomposedLonger forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US decomposedLonger forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US decomposedLonger unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US decomposedLonger unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US decomposedShorter forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US decomposedShorter forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US decomposedShorter unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US decomposedShorter unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US lowerDecomposed forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US lowerDecomposed forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US lowerDecomposed unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US lowerDecomposed unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US dottedPlain forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US dottedPlain forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US dottedPlain unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US dottedPlain unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US dotlessControl forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US dotlessControl forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US dotlessControl unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US dotlessControl unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US twoRuns forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US twoRuns forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US twoRuns unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US twoRuns unforced BA",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4000e7f171c9f561bbafbb8d39b30d9131193bb23f66c380d06dac07962729f4"
+}

@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/String/range_regex_replacing_word_boundary_agreement_other",
+  "records": [
+    {
+      "key": "holds false before search",
+      "kind": "value",
+      "value": [3, 6]
+    },
+    {
+      "key": "holds false before replace",
+      "kind": "value",
+      "value": "[m{nop}]"
+    },
+    {
+      "key": "holds false notBefore search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "holds false notBefore replace",
+      "kind": "value",
+      "value": "[mnop]"
+    },
+    {
+      "key": "holds false after search",
+      "kind": "value",
+      "value": [3, 6]
+    },
+    {
+      "key": "holds false after replace",
+      "kind": "value",
+      "value": "[m{nop}]"
+    },
+    {
+      "key": "holds true before search",
+      "kind": "value",
+      "value": [3, 6]
+    },
+    {
+      "key": "holds true before replace",
+      "kind": "value",
+      "value": "[m{nop}]"
+    },
+    {
+      "key": "holds true notBefore search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "holds true notBefore replace",
+      "kind": "value",
+      "value": "[mnop]"
+    },
+    {
+      "key": "holds true after search",
+      "kind": "value",
+      "value": [3, 6]
+    },
+    {
+      "key": "holds true after replace",
+      "kind": "value",
+      "value": "[m{nop}]"
+    },
+    {
+      "key": "equals false before search",
+      "kind": "value",
+      "value": [3, 6]
+    },
+    {
+      "key": "equals false before replace",
+      "kind": "value",
+      "value": "{nop}"
+    },
+    {
+      "key": "equals false notBefore search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "equals false notBefore replace",
+      "kind": "value",
+      "value": "nop"
+    },
+    {
+      "key": "equals false after search",
+      "kind": "value",
+      "value": [3, 6]
+    },
+    {
+      "key": "equals false after replace",
+      "kind": "value",
+      "value": "{nop}"
+    },
+    {
+      "key": "equals true before search",
+      "kind": "value",
+      "value": [3, 6]
+    },
+    {
+      "key": "equals true before replace",
+      "kind": "value",
+      "value": "{nop}"
+    },
+    {
+      "key": "equals true notBefore search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "equals true notBefore replace",
+      "kind": "value",
+      "value": "nop"
+    },
+    {
+      "key": "equals true after search",
+      "kind": "value",
+      "value": [3, 6]
+    },
+    {
+      "key": "equals true after replace",
+      "kind": "value",
+      "value": "{nop}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "169697c8b17ab011b973714fd9a57cda67251e1336ea97c91d7ce6921496ac87"
+}

@@ -1,0 +1,968 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_surrogate_start_extended_grapheme_end",
+  "records": [
+    {
+      "key": "markZwjMark to5 pair forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "markZwjMark to5 pair anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "markZwjMark to5 pair backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "markZwjMark to5 pair anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "markZwjMark to5 pairAndStarter forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "markZwjMark to5 pairAndStarter anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "markZwjMark to5 pairAndStarter backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "markZwjMark to5 pairAndStarter anchoredBackwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "markZwjMark to5 notPair forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "markZwjMark to5 notPair anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "markZwjMark to5 notPair backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "markZwjMark to5 notPair anchoredBackwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "markZwjMark to5 notPairOrStarter forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "markZwjMark to5 notPairOrStarter anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "markZwjMark to5 notPairOrStarter backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "markZwjMark to5 notPairOrStarter anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "markZwjMark to6 pair forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "markZwjMark to6 pair anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "markZwjMark to6 pair backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "markZwjMark to6 pair anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "markZwjMark to6 pairAndStarter forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "markZwjMark to6 pairAndStarter anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "markZwjMark to6 pairAndStarter backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "markZwjMark to6 pairAndStarter anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "markZwjMark to6 notPair forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "markZwjMark to6 notPair anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "markZwjMark to6 notPair backwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "markZwjMark to6 notPair anchoredBackwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "markZwjMark to6 notPairOrStarter forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "markZwjMark to6 notPairOrStarter anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "markZwjMark to6 notPairOrStarter backwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "markZwjMark to6 notPairOrStarter anchoredBackwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "markZwjMark to7 pair forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "markZwjMark to7 pair anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "markZwjMark to7 pair backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "markZwjMark to7 pair anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "markZwjMark to7 pairAndStarter forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "markZwjMark to7 pairAndStarter anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "markZwjMark to7 pairAndStarter backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "markZwjMark to7 pairAndStarter anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "markZwjMark to7 notPair forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "markZwjMark to7 notPair anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "markZwjMark to7 notPair backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "markZwjMark to7 notPair anchoredBackwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "markZwjMark to7 notPairOrStarter forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "markZwjMark to7 notPairOrStarter anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "markZwjMark to7 notPairOrStarter backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "markZwjMark to7 notPairOrStarter anchoredBackwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "zwjMark to5 pair forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to5 pair anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to5 pair backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to5 pair anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to5 pairAndStarter forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "zwjMark to5 pairAndStarter anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to5 pairAndStarter backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "zwjMark to5 pairAndStarter anchoredBackwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "zwjMark to5 notPair forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "zwjMark to5 notPair anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to5 notPair backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "zwjMark to5 notPair anchoredBackwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "zwjMark to5 notPairOrStarter forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to5 notPairOrStarter anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to5 notPairOrStarter backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to5 notPairOrStarter anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to6 pair forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to6 pair anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to6 pair backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to6 pair anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to6 pairAndStarter forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "zwjMark to6 pairAndStarter anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to6 pairAndStarter backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "zwjMark to6 pairAndStarter anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to6 notPair forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "zwjMark to6 notPair anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to6 notPair backwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "zwjMark to6 notPair anchoredBackwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "zwjMark to6 notPairOrStarter forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to6 notPairOrStarter anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to6 notPairOrStarter backwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "zwjMark to6 notPairOrStarter anchoredBackwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "modifierMark to5 pair forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "modifierMark to5 pair anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "modifierMark to5 pair backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "modifierMark to5 pair anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifierMark to5 pairAndStarter forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "modifierMark to5 pairAndStarter anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifierMark to5 pairAndStarter backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "modifierMark to5 pairAndStarter anchoredBackwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "modifierMark to5 notPair forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "modifierMark to5 notPair anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifierMark to5 notPair backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "modifierMark to5 notPair anchoredBackwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "modifierMark to5 notPairOrStarter forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "modifierMark to5 notPairOrStarter anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "modifierMark to5 notPairOrStarter backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "modifierMark to5 notPairOrStarter anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifierMark to7 pair forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "modifierMark to7 pair anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "modifierMark to7 pair backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "modifierMark to7 pair anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifierMark to7 pairAndStarter forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "modifierMark to7 pairAndStarter anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifierMark to7 pairAndStarter backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "modifierMark to7 pairAndStarter anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifierMark to7 notPair forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "modifierMark to7 notPair anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifierMark to7 notPair backwards",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "modifierMark to7 notPair anchoredBackwards",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "modifierMark to7 notPairOrStarter forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "modifierMark to7 notPairOrStarter anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "modifierMark to7 notPairOrStarter backwards",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "modifierMark to7 notPairOrStarter anchoredBackwards",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "markModifier to5 pair forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "markModifier to5 pair anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "markModifier to5 pair backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "markModifier to5 pair anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "markModifier to5 pairAndStarter forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "markModifier to5 pairAndStarter anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "markModifier to5 pairAndStarter backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "markModifier to5 pairAndStarter anchoredBackwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "markModifier to5 notPair forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "markModifier to5 notPair anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "markModifier to5 notPair backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "markModifier to5 notPair anchoredBackwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "markModifier to5 notPairOrStarter forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "markModifier to5 notPairOrStarter anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "markModifier to5 notPairOrStarter backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "markModifier to5 notPairOrStarter anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "markModifier to6 pair forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "markModifier to6 pair anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "markModifier to6 pair backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "markModifier to6 pair anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "markModifier to6 pairAndStarter forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "markModifier to6 pairAndStarter anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "markModifier to6 pairAndStarter backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "markModifier to6 pairAndStarter anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "markModifier to6 notPair forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "markModifier to6 notPair anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "markModifier to6 notPair backwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "markModifier to6 notPair anchoredBackwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "markModifier to6 notPairOrStarter forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "markModifier to6 notPairOrStarter anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "markModifier to6 notPairOrStarter backwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "markModifier to6 notPairOrStarter anchoredBackwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "selectorZwjEmoji to5 pair forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "selectorZwjEmoji to5 pair anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "selectorZwjEmoji to5 pair backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "selectorZwjEmoji to5 pair anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selectorZwjEmoji to5 pairAndStarter forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "selectorZwjEmoji to5 pairAndStarter anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selectorZwjEmoji to5 pairAndStarter backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "selectorZwjEmoji to5 pairAndStarter anchoredBackwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "selectorZwjEmoji to5 notPair forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "selectorZwjEmoji to5 notPair anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selectorZwjEmoji to5 notPair backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "selectorZwjEmoji to5 notPair anchoredBackwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "selectorZwjEmoji to5 notPairOrStarter forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "selectorZwjEmoji to5 notPairOrStarter anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "selectorZwjEmoji to5 notPairOrStarter backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "selectorZwjEmoji to5 notPairOrStarter anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selectorZwjEmoji to6 pair forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "selectorZwjEmoji to6 pair anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "selectorZwjEmoji to6 pair backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "selectorZwjEmoji to6 pair anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selectorZwjEmoji to6 pairAndStarter forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "selectorZwjEmoji to6 pairAndStarter anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selectorZwjEmoji to6 pairAndStarter backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "selectorZwjEmoji to6 pairAndStarter anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selectorZwjEmoji to6 notPair forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "selectorZwjEmoji to6 notPair anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selectorZwjEmoji to6 notPair backwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "selectorZwjEmoji to6 notPair anchoredBackwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "selectorZwjEmoji to6 notPairOrStarter forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "selectorZwjEmoji to6 notPairOrStarter anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "selectorZwjEmoji to6 notPairOrStarter backwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "selectorZwjEmoji to6 notPairOrStarter anchoredBackwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "selectorZwjEmoji to7 pair forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "selectorZwjEmoji to7 pair anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "selectorZwjEmoji to7 pair backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "selectorZwjEmoji to7 pair anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selectorZwjEmoji to7 pairAndStarter forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "selectorZwjEmoji to7 pairAndStarter anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selectorZwjEmoji to7 pairAndStarter backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "selectorZwjEmoji to7 pairAndStarter anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selectorZwjEmoji to7 notPair forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "selectorZwjEmoji to7 notPair anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selectorZwjEmoji to7 notPair backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "selectorZwjEmoji to7 notPair anchoredBackwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "selectorZwjEmoji to7 notPairOrStarter forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "selectorZwjEmoji to7 notPairOrStarter anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "selectorZwjEmoji to7 notPairOrStarter backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "selectorZwjEmoji to7 notPairOrStarter anchoredBackwards",
+      "kind": "value",
+      "value": [6, 7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb22f72ae4fe6095617383fdebbe67c89d84aca3a14ddf3e2632d51a396c1862"
+}

@@ -1,0 +1,248 @@
+{
+  "probe": "Foundation/String/range_regex_replacing_word_boundary_agreement",
+  "records": [
+    {
+      "key": "string unanchored boundaryBefore search",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "string unanchored boundaryBefore replace",
+      "kind": "value",
+      "value": "qq-a<bc>d-zz"
+    },
+    {
+      "key": "string unanchored noBoundaryBefore search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "string unanchored noBoundaryBefore replace",
+      "kind": "value",
+      "value": "qq-abcd-zz"
+    },
+    {
+      "key": "string unanchored boundaryAfter search",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "string unanchored boundaryAfter replace",
+      "kind": "value",
+      "value": "qq-a<bc>d-zz"
+    },
+    {
+      "key": "string unanchored noBoundaryAfter search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "string unanchored noBoundaryAfter replace",
+      "kind": "value",
+      "value": "qq-abcd-zz"
+    },
+    {
+      "key": "string anchored boundaryBefore search",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "string anchored boundaryBefore replace",
+      "kind": "value",
+      "value": "qq-a<bc>d-zz"
+    },
+    {
+      "key": "string anchored noBoundaryBefore search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "string anchored noBoundaryBefore replace",
+      "kind": "value",
+      "value": "qq-abcd-zz"
+    },
+    {
+      "key": "string anchored boundaryAfter search",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "string anchored boundaryAfter replace",
+      "kind": "value",
+      "value": "qq-a<bc>d-zz"
+    },
+    {
+      "key": "string anchored noBoundaryAfter search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "string anchored noBoundaryAfter replace",
+      "kind": "value",
+      "value": "qq-abcd-zz"
+    },
+    {
+      "key": "sliceHoldsContext unanchored boundaryBefore search",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "sliceHoldsContext unanchored boundaryBefore replace",
+      "kind": "value",
+      "value": "-a<bc>d-"
+    },
+    {
+      "key": "sliceHoldsContext unanchored noBoundaryBefore search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sliceHoldsContext unanchored noBoundaryBefore replace",
+      "kind": "value",
+      "value": "-abcd-"
+    },
+    {
+      "key": "sliceHoldsContext unanchored boundaryAfter search",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "sliceHoldsContext unanchored boundaryAfter replace",
+      "kind": "value",
+      "value": "-a<bc>d-"
+    },
+    {
+      "key": "sliceHoldsContext unanchored noBoundaryAfter search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sliceHoldsContext unanchored noBoundaryAfter replace",
+      "kind": "value",
+      "value": "-abcd-"
+    },
+    {
+      "key": "sliceHoldsContext anchored boundaryBefore search",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "sliceHoldsContext anchored boundaryBefore replace",
+      "kind": "value",
+      "value": "-a<bc>d-"
+    },
+    {
+      "key": "sliceHoldsContext anchored noBoundaryBefore search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sliceHoldsContext anchored noBoundaryBefore replace",
+      "kind": "value",
+      "value": "-abcd-"
+    },
+    {
+      "key": "sliceHoldsContext anchored boundaryAfter search",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "sliceHoldsContext anchored boundaryAfter replace",
+      "kind": "value",
+      "value": "-a<bc>d-"
+    },
+    {
+      "key": "sliceHoldsContext anchored noBoundaryAfter search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sliceHoldsContext anchored noBoundaryAfter replace",
+      "kind": "value",
+      "value": "-abcd-"
+    },
+    {
+      "key": "sliceEqualsRange unanchored boundaryBefore search",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "sliceEqualsRange unanchored boundaryBefore replace",
+      "kind": "value",
+      "value": "<bc>"
+    },
+    {
+      "key": "sliceEqualsRange unanchored noBoundaryBefore search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sliceEqualsRange unanchored noBoundaryBefore replace",
+      "kind": "value",
+      "value": "bc"
+    },
+    {
+      "key": "sliceEqualsRange unanchored boundaryAfter search",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "sliceEqualsRange unanchored boundaryAfter replace",
+      "kind": "value",
+      "value": "<bc>"
+    },
+    {
+      "key": "sliceEqualsRange unanchored noBoundaryAfter search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sliceEqualsRange unanchored noBoundaryAfter replace",
+      "kind": "value",
+      "value": "bc"
+    },
+    {
+      "key": "sliceEqualsRange anchored boundaryBefore search",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "sliceEqualsRange anchored boundaryBefore replace",
+      "kind": "value",
+      "value": "<bc>"
+    },
+    {
+      "key": "sliceEqualsRange anchored noBoundaryBefore search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sliceEqualsRange anchored noBoundaryBefore replace",
+      "kind": "value",
+      "value": "bc"
+    },
+    {
+      "key": "sliceEqualsRange anchored boundaryAfter search",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "sliceEqualsRange anchored boundaryAfter replace",
+      "kind": "value",
+      "value": "<bc>"
+    },
+    {
+      "key": "sliceEqualsRange anchored noBoundaryAfter search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sliceEqualsRange anchored noBoundaryAfter replace",
+      "kind": "value",
+      "value": "bc"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92e242d7a057c6e93e6df7c7d6a38bca1cb323f37d924b56566df7267fd2b96b"
+}
