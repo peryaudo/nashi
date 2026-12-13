@@ -75,15 +75,15 @@ extension NSLocale {
 
     // Known identifiers and codes.
     public class var availableLocaleIdentifiers: [String] { Locale.availableIdentifiers }
-    public class var isoCountryCodes: [String] { Locale.isoRegionCodes }
-    public class var isoLanguageCodes: [String] { Locale.isoLanguageCodes }
-    public class var isoCurrencyCodes: [String] { Locale.isoCurrencyCodes }
+    public class var isoCountryCodes: [String] { Locale._legacyISORegionCodes }
+    public class var isoLanguageCodes: [String] { Locale.LanguageCode.isoLanguageCodes.map(\.identifier) }
+    public class var isoCurrencyCodes: [String] { Locale.Currency.isoCurrencies.map(\.identifier) }
     public class var commonISOCurrencyCodes: [String] { Locale.commonISOCurrencyCodes }
     public class var preferredLanguages: [String] { Locale.preferredLanguages }
 
     // Converting between identifiers.
     public class func canonicalLocaleIdentifier(from string: String) -> String {
-        Locale.canonicalIdentifier(from: string)
+        Locale._canonicalLocaleIdentifier(from: string)
     }
 
     public class func canonicalLanguageIdentifier(from string: String) -> String {
@@ -91,7 +91,7 @@ extension NSLocale {
     }
 
     public class func components(fromLocaleIdentifier string: String) -> [String: String] {
-        Locale.components(fromIdentifier: string)
+        Locale._legacyComponents(fromIdentifier: string)
     }
 
     public class func localeIdentifier(fromComponents dict: [String: String]) -> String {
@@ -107,11 +107,11 @@ extension NSLocale {
     }
 
     public class func characterDirection(forLanguage isoLangCode: String) -> NSLocale.LanguageDirection {
-        Locale.characterDirection(forLanguage: isoLangCode)
+        Locale.Language(identifier: isoLangCode).characterDirection
     }
 
     public class func lineDirection(forLanguage isoLangCode: String) -> NSLocale.LanguageDirection {
-        Locale.lineDirection(forLanguage: isoLangCode)
+        Locale.Language(identifier: isoLangCode).lineLayoutDirection
     }
 
     // Information about the locale.
@@ -120,17 +120,17 @@ extension NSLocale {
     @available(iOS, deprecated: 27.3)
     public var countryCode: String? { regionCode }
     public var regionCode: String? { locale.region?.identifier }
-    public var languageCode: String { locale.languageCode ?? "" }
-    public var scriptCode: String? { locale.scriptCode }
-    public var variantCode: String? { locale.variantCode }
+    public var languageCode: String { locale.language.languageCode?.identifier ?? "" }
+    public var scriptCode: String? { locale.language.script?.identifier }
+    public var variantCode: String? { locale.variant?.identifier }
     public var exemplarCharacterSet: CharacterSet { locale.exemplarCharacterSet ?? CharacterSet() }
     public var calendarIdentifier: String { locale.calendar.identifier._cfCalendarIdentifier }
-    public var collationIdentifier: String? { locale.collationIdentifier }
+    public var collationIdentifier: String? { locale.collation.identifier }
     public var collatorIdentifier: String { locale.collatorIdentifier ?? locale.identifier }
-    public var usesMetricSystem: Bool { locale.usesMetricSystem }
+    public var usesMetricSystem: Bool { locale.measurementSystem != .us }
     public var decimalSeparator: String { locale.decimalSeparator ?? "" }
     public var groupingSeparator: String { locale.groupingSeparator ?? "" }
-    public var currencyCode: String? { locale.currencyCode }
+    public var currencyCode: String? { locale.currency?.identifier }
     public var currencySymbol: String { locale.currencySymbol ?? "" }
     public var quotationBeginDelimiter: String { locale.quotationBeginDelimiter ?? "" }
     public var quotationEndDelimiter: String { locale.quotationEndDelimiter ?? "" }
@@ -142,12 +142,12 @@ extension NSLocale {
         switch key {
         case .identifier: return localeIdentifier
         case .languageCode: return languageCode
-        case .countryCode: return countryCode
+        case .countryCode: return regionCode
         case .scriptCode: return scriptCode
         case .variantCode: return variantCode
         case .exemplarCharacterSet: return exemplarCharacterSet
         case .calendar: return locale.calendar
-        case .collationIdentifier: return collationIdentifier ?? locale.collation.identifier
+        case .collationIdentifier: return collationIdentifier
         case .usesMetricSystem: return usesMetricSystem
         case .decimalSeparator: return decimalSeparator
         case .groupingSeparator: return groupingSeparator

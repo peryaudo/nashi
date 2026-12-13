@@ -41,11 +41,11 @@ extension Locale {
 
     @available(iOS, deprecated: 16.0)
     public static var isoRegionCodes: [String] {
-        legacyISORegionCodes
+        _legacyISORegionCodes
     }
 
     // Complete list from the public iso_region_codes golden (Locale memo, U17).
-    private static let legacyISORegionCodes = """
+    internal static let _legacyISORegionCodes = """
         AC AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN
         BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CP CQ CR CU CV CW CX CY
         CZ DE DG DJ DK DM DO DZ EA EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH
@@ -64,6 +64,10 @@ extension Locale {
 
     @available(iOS, deprecated: 16.0)
     public static func components(fromIdentifier string: String) -> [String: String] {
+        _legacyComponents(fromIdentifier: string)
+    }
+
+    internal static func _legacyComponents(fromIdentifier string: String) -> [String: String] {
         let locale = Locale(identifier: string)
         var components: [String: String] = [:]
         components[NSLocale.Key.languageCode.rawValue] = locale.languageCode

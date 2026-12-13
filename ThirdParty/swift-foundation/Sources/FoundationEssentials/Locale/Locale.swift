@@ -841,15 +841,12 @@ public struct Locale : Hashable, Equatable, Sendable {
     @available(tvOS, deprecated: 16, renamed: "identifier(_:from:)")
     @available(watchOS, deprecated: 9, renamed: "identifier(_:from:)")
     public static func canonicalIdentifier(from string: String) -> String {
-#if FOUNDATION_FRAMEWORK
         return _canonicalLocaleIdentifier(from: string)
-#else
-        return normalizeIdentifierCase(string, languageForm: false)
-#endif // FOUNDATION_FRAMEWORK
     }
 
     /// Same as `canonicalIdentifier` but not deprecated, for internal usage. Also, it handles a nil result (e.g. non-ASCII identifier input) correctly.
-    package static func _canonicalLocaleIdentifier(from string: String) -> String {
+    @_spi(SwiftCorelibsFoundation)
+    public static func _canonicalLocaleIdentifier(from string: String) -> String {
 #if FOUNDATION_FRAMEWORK
         if let id = CFLocaleCreateCanonicalLocaleIdentifierFromString(kCFAllocatorSystemDefault, string as CFString) {
             return id.rawValue as String

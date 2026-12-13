@@ -378,7 +378,8 @@ All probe names in this section are under `Foundation/Locale`.
 - U1, U3. `identifier_of_strings` and `canonical_identifier_from` record `EN_us` as
   `en_US`, `en-US` unchanged, and `en_POSIX` as `en-posix`. The legacy language
   conversion uses hyphens, including `en-US-POSIX`, and preserves the keyword suffix in
-  `canonical_language_identifier_from`.
+  `canonical_language_identifier_from`. `nslocale_canonical_identifiers` records
+  the legacy conversions through the reference API too.
 - U4. `components_from_identifier` records the `kCFLocale` keys for language, region, script
   and variant, and legacy names such as `calendar` and `currency` for keywords.
 - U5. `nslocale_windows_locale_code` records 0 for an empty or unknown identifier.

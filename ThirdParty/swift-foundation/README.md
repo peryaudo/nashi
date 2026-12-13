@@ -785,3 +785,10 @@ Files changed: `Sources/FoundationEssentials/Calendar/Calendar.swift`,
 `Sources/FoundationEssentials/Locale/Locale.swift`, `Locale_Cache.swift`, and
 `Sources/FoundationInternationalization/Locale/Locale+Components_ICU.swift`.
 See the Foundation/Locale memo, U1, U3, U6, U17 and U24.
+
+### `locale-canonical-identifier-bridge`
+
+Share the legacy locale identifier conversion with Nashi's NSLocale through the
+Foundation implementation SPI (Foundation/Locale memo, U3).
+
+Files changed: `Sources/FoundationEssentials/Locale/Locale.swift`.
