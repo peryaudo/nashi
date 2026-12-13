@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/m4_unknown_key_ordered_set_proxy_setter_only_create",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log_after_create",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "012a730081149685b6abbf97310d4e124579cc0f84a16532ef1cd5d4abc9c2fd"
+}
