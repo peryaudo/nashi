@@ -472,18 +472,23 @@ Earlier areas’ goldens send keys to the root class's getter:
 
 ## Not probed
 
-- S3. Assign NSNumber values containing NaN, positive and negative infinity, signed
-  zero, and finite magnitudes below one or beyond Int64 to a computed Swift Bool.
-  The target delegates these inputs to NSNumber's `boolValue`. Also try a Bool
-  setter inherited from a superclass and a subclass override of that setter.
+- S3. Added, awaiting the oracle: NSNumber NaN, both infinities, negative zero, fractions
+  (0.5, 1e-300, -0.5) and magnitudes beyond Int64 assigned to a computed Swift Bool
+  (`s3_bool_computed_number_nan`, `_infinity`, `_negative_zero`, `_fraction`,
+  `_beyond_int64`), plus a Bool setter inherited from a superclass
+  (`s3_bool_inherited_setter`) and one overridden in a subclass (`s3_bool_override_setter`).
+  The target delegates these inputs to NSNumber's `boolValue`.
 - U4. Follow a missing key with `.length` when the override returns a string. B3 predicts
   the string's length.
 - O13, O14, O23. Check distinct order with collisions and repeated runs. The array uses
   NSSet enumeration. Check actual contents after a nil leaf in the ordinary object union
   (assumed omitted as in O23), and nil in nested unions (O7).
 - O2. Test `@sum` with no right path on an empty and a nonempty array.
-- O11. Test both operators with signed magnitudes around the minimum nonzero decimal
-  magnitude, and with an underflowing member alongside a representable nonzero member.
+- O11. Added, awaiting the oracle: `@sum` over single 1e-100, 1e-128, 1e-140 and 1e-200
+  (`o11_sum_small_e100`, `_e128`, `_e140`, `_e200`) to locate the underflow boundary;
+  `o11_sum_mixed_underflow` and `o11_sum_mixed_underflow_negative` for an underflowing member
+  beside a representable one; `o11_avg_small_e100` for `@avg` just short of the underflow
+  that ended the process. `@avg` with an underflowing member is not probed (see Ended the process).
 - G12 with `superclass`; bulk accessors alone; identity of proxies across mutations.
 - M5 with an empty set and ordered set at `inner.tags`.
 
