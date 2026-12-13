@@ -422,6 +422,14 @@ process ended. Patterns that may backtrack heavily run on bounded input under
 - R9. Which archive class and superclass chain does each range count produce for factory
   results and matches?
 
+### R10: coding and named ranges of an abstract result
+
+- R10. On a fresh `NSTextCheckingResult()`, each in its own probe: whether `encode(with:)` on a
+  keyed archiver returns, and then what the archive holds (`r10_bare_result_encode` records the
+  whole XML form: no keys, the keys of a concrete result or others), and whether
+  `range(withName: "group")` answers a range (`{NSNotFound, 0}` or another) or raises
+  (`r10_bare_result_range_withName`). A call that raises ends the process (R64).
+
 ## Answers of the oracle run
 
 Probe IDs below refer to the public goldens in
@@ -610,10 +618,6 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   (`m4_anchored_reporting_partial`).
 
 ## Not probed
-
-- Abstract result coding and named ranges: call `encode(with:)` with a keyed archiver and
-  `range(withName: "group")` in separate probes on fresh `NSTextCheckingResult()` instances.
-  Record any exception, or the archive contents or returned range if the call completes.
 
 - Thread safety and long matches: `reportProgress` frequency and `internalError` need inputs
   whose cost cannot be bounded on the oracle; they stay unspecified. What would settle the flag:
