@@ -5,6 +5,8 @@
 entry blocks is byte for byte main's (keys, order and values), and no listing
 entry names the compile probes kept for them (see
 [Target dependencies](#target-dependencies)).
+The merge base `5fbbee64e` holds none of the ten, so `git diff main...HEAD` shows
+them as added; compare the two files' entries to check them.
 A trial merge (`git merge-tree`) reports no conflict in
 `api-docs/Foundation.json`. It does report conflicts in this memo and in other
 files, so it does not show that the branch lands.
