@@ -13,6 +13,7 @@
 #if !FOUNDATION_FRAMEWORK
 
 import ObjectiveC
+internal import Synchronization
 
     /// Values representing a file's type attribute.
     ///
@@ -242,7 +243,16 @@ open class FileManager : NSObject, @unchecked Sendable {
         _default
     }
 
-    open weak var delegate: (any FileManagerDelegate)?
+    private struct DelegateState {
+        weak var delegate: (any FileManagerDelegate)?
+    }
+
+    private let delegateLock = Mutex(DelegateState())
+
+    open weak var delegate: (any FileManagerDelegate)? {
+        get { delegateLock.withLock { $0.delegate } }
+        set { delegateLock.withLock { $0.delegate = newValue } }
+    }
 
     public override init() {
         _impl = _FileManagerImpl()

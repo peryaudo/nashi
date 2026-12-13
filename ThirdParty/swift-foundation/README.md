@@ -853,3 +853,10 @@ Expose the fixed unsigned-integer layout of the bitwise-copyable directory
 enumeration options to modules built with library evolution.
 
 Files changed: `Sources/FoundationEssentials/FileManager/SwiftFileManager.swift`.
+
+### `file-manager-delegate-lock`
+
+Guard weak delegate storage with a mutex. Accessors release the mutex before
+callers can invoke delegate methods, allowing delegate callbacks to reenter FileManager.
+
+Files changed: `Sources/FoundationEssentials/FileManager/SwiftFileManager.swift`.

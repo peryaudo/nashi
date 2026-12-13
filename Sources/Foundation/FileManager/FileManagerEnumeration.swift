@@ -2,6 +2,7 @@
 
 import FoundationEssentials
 import Glibc
+internal import NashiRuntime
 import ObjectiveC
 
 extension FileManager {
@@ -64,7 +65,9 @@ extension FileManager {
             let url = root.appending(path: current.path, directoryHint: current.hint)
             shouldDescend = current.hint == .isDirectory && !current.postOrder
                 && !options.contains(.skipsSubdirectoryDescendants)
-                && !(options.contains(.skipsPackageDescendants) && Self.hasPackageExtension(url))
+            if shouldDescend && options.contains(.skipsPackageDescendants) {
+                nashiUnimplemented("FileManager.DirectoryEnumerationOptions.skipsPackageDescendants")
+            }
             guard returnsURLs else { return current.path }
             if options.contains(.producesRelativePathURLs) {
                 return URL(filePath: current.path, directoryHint: current.hint, relativeTo: root)
@@ -72,17 +75,10 @@ extension FileManager {
             return url
         }
 
-        private static func hasPackageExtension(_ url: URL) -> Bool {
-            switch url.pathExtension.lowercased() {
-            case "app", "appex", "bundle", "plugin", "rtfd": return true
-            default: return false
-            }
-        }
-
         private func appendChildren(of path: String, at depth: Int, root: URL) {
             let directory = path.isEmpty ? root : root.appending(path: path, directoryHint: .isDirectory)
             do {
-                let entries = try manager.directoryEntries(at: directory, options: options, skipsAppleDoubleFiles: returnsURLs)
+                let entries = try manager.directoryEntries(at: directory, options: options, shallowURLListing: false, enumeratingURLs: returnsURLs)
                 pending.append(contentsOf: entries.reversed().map { entry in
                     Entry(path: path.isEmpty ? entry.name : path + "/" + entry.name, depth: depth, hint: entry.hint)
                 })
@@ -93,12 +89,12 @@ extension FileManager {
     }
 
     public func contentsOfDirectory(at url: URL, includingPropertiesForKeys keys: [URLResourceKey]?, options mask: DirectoryEnumerationOptions = DirectoryEnumerationOptions(rawValue: 0)) throws -> [URL] {
-        try directoryEntries(at: url, options: mask, skipsAppleDoubleFiles: true).map { entry in
+        try directoryEntries(at: url, options: mask, shallowURLListing: true).map { entry in
             url.appending(component: entry.name, directoryHint: entry.hint)
         }
     }
 
-    private func directoryEntries(at url: URL, options: DirectoryEnumerationOptions, skipsAppleDoubleFiles: Bool) throws -> [(name: String, hint: URL.DirectoryHint)] {
+    private func directoryEntries(at url: URL, options: DirectoryEnumerationOptions, shallowURLListing: Bool, enumeratingURLs: Bool = false) throws -> [(name: String, hint: URL.DirectoryHint)] {
         guard url.isFileURL else {
             throw CocoaError(.fileReadUnsupportedScheme, userInfo: [NSURLErrorKey: url])
         }
@@ -112,11 +108,12 @@ extension FileManager {
             throw NSError(domain: NSCocoaErrorDomain, code: (error as NSError).code, userInfo: info)
         }
         return names.compactMap { name in
-            if skipsAppleDoubleFiles && name.hasPrefix("._") { return nil }
+            if shallowURLListing && name.hasPrefix("._") { return nil }
             if options.contains(.skipsHiddenFiles) && name.hasPrefix(".") { return nil }
             let path = url.appending(component: name).path
             var metadata = stat()
             let directory = lstat(path, &metadata) == 0 && metadata.st_mode & S_IFMT == S_IFDIR
+            if enumeratingURLs && !directory && name.hasPrefix("._") { return nil }
             return (name, directory ? .isDirectory : .notDirectory)
         }
     }
