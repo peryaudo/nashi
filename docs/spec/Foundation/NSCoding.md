@@ -2208,7 +2208,12 @@ five commits of `api-docs/Foundation.json` were rebased onto main `eda61e1a1`
 in a scratch repository holding only that file, with main's
 `tools/api-docs-merge` as the merge driver. The rebase succeeded, and its
 result holds every entry of main unchanged and in main's order, followed by the
-entries only the branch has. No entry is moved on the branch.
+entries only the branch has. No entry is moved on the branch: with a further
+commit that put the ten into main's relative order, the same scratch rebase onto
+main `13b4daa42` stopped on a conflict (the driver reports entries moved by the
+commit that the rebased file does not hold in that order), so such a commit
+would stop the landing. Without it that rebase succeeds, the result begins with
+main's entries unchanged, and the ten are main's in content and order.
 
 The same holds against main `13b4daa42`: `tools/api-docs-merge`, run on copies
 of the three files (merge base, main, branch), reports no conflict. Its result
