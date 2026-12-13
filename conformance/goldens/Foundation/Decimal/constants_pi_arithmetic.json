@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/constants_pi_arithmetic",
+  "records": [
+    {
+      "key": "twice",
+      "kind": "value",
+      "value": "6.2831853071795864769252867665590057683"
+    },
+    {
+      "key": "square",
+      "kind": "value",
+      "value": "9.8696044010893586188344909998761511352"
+    },
+    {
+      "key": "above_double",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee6c336f39e93bbbe8bacf4261e15889978c12066476fc9065d59a9386567f07"
+}

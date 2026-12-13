@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalround_scale_beyond_digits",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "1.25"
+    },
+    {
+      "key": "exponent",
+      "kind": "value",
+      "value": -2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8498d614ae3cff1a4f9b0ee5a470a0eb3c972c26c1ea96254720893b8961169"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_property_isNormal",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59026956f1a4eecaba2846e4af8a906561a8ea82733de1769975cbfeca79d93c"
+}

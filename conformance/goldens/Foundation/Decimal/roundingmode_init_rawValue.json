@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Decimal/roundingmode_init_rawValue",
+  "records": [
+    {
+      "key": "raw0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "raw1",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "raw2",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "raw3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "raw4",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "raw5",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "raw6",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "max",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ac3c6b0198133a1c3524cc020c37254424994eeffa1c87747b42ffb51bba23d"
+}

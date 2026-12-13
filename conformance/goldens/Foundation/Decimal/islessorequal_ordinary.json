@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/islessorequal_ordinary",
+  "records": [
+    {
+      "key": "less",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "greater",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "772a3b4adb7c3396b6d273e3d4b977065be60b921c6f2af780ad0035381a9b60"
+}

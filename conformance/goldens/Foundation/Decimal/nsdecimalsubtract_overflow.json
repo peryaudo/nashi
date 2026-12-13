@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalsubtract_overflow",
+  "records": [
+    {
+      "key": "plain_error",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "plain_result",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "down_error",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "down_result",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "up_error",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "up_result",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "bankers_error",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "bankers_result",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "185933b1fb421be211d3fc656565f7318cc49a19ed163ad6c2c167339c2dd25e"
+}

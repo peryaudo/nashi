@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/operator_multiply_underflow",
+  "records": [
+    {
+      "key": "isNaN",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isZero",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "100"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d293a702dfd06f3c4c85a09db532ed8b990c0a42ca13f5b47eb7831a93f1e86c"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalstring_nslocale",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "1,5"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "-1234567,25"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d16f5b39fa8c058e4f3084f9bde3e233b5dcf6150e3cd1505f10d784429b10d"
+}

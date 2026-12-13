@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/init_double_negative_zero",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "isSignMinus",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isZero",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97d10c0141567571a1da009212f57ced557bf8cd2b2312c567b479daa1e624bd"
+}

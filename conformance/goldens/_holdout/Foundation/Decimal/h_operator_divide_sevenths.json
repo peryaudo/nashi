@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/h_operator_divide_sevenths",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "0.14285714285714285714285714285714285714"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "8.3333333333333333333333333333333333333"
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": "-0.11111111111111111111111111111111111111"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64b04b88e9e6a807f847255364f8cc0eb207653561dc08727668c881b86ef56e"
+}

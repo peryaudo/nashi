@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/h_description_long",
+  "records": [
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": "-0.12345678901234567890123456789012345678"
+    },
+    {
+      "key": "integer",
+      "kind": "value",
+      "value": "99999999999999999999999999999999999999"
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69f0c96f3383ad6752bad3f683e1e0a21cbbe554b3f453fb4b6f379779db5a4d"
+}

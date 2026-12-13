@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/bridge_to_nsdecimalnumber",
+  "records": [
+    {
+      "key": "class",
+      "kind": "value",
+      "value": "NSDecimalNumber"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1.5"
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": 1.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee73817a62087d90d2fe08ed4ccb60266c829f0e92eb0c267703091351f1bf09"
+}

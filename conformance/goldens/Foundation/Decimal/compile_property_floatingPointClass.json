@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_property_floatingPointClass",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6028f7b83240e4e615a619bbc9b0420d750ff6539eebb9b5e23037d5cc635fca"
+}

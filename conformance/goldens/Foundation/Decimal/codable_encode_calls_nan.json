@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/codable_encode_calls_nan",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["keyed", "exponent/0 Int32 0", "length/1 UInt32 0", "isNegative/2 Bool true", "isCompact/3 Bool false", "mantissa/4 unkeyed", "element UInt16 0", "element UInt16 0", "element UInt16 0", "element UInt16 0", "element UInt16 0", "element UInt16 0", "element UInt16 0", "element UInt16 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75c9b7e54d704d2c94d398853be1532eeae411d821346472b0298d4706b010d4"
+}

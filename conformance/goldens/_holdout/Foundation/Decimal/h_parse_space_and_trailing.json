@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/Decimal/h_parse_space_and_trailing",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": "-7.5"
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": "7.5"
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": "8"
+    },
+    {
+      "key": "case3",
+      "kind": "value",
+      "value": "8"
+    },
+    {
+      "key": "case4",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "case5",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "case6",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f8cb165d14780662b923b5aa3cebf227fa8471367cfab03587c957b5c2fbbfc"
+}

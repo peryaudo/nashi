@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/description_nan_and_minus_zero",
+  "records": [
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "minus_zero",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76007d65d59d91f6755488614794530e7ff1ab57b889a5cfa896b96890a7c856"
+}

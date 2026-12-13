@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/bridge_from_nsdecimalnumber",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "2.5"
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee1d7069f9e32bf3f0e94b3d3e60bd73a7d996055707fa85315fa8e312cbbf0b"
+}

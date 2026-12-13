@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/bridge_any_forced",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "-4.25"
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": "8"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3acfcc495efd91f8a0debaa24e4bb6dffacfada38b0d8c0dea2996648364165e"
+}

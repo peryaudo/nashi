@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/h_description_negative_values",
+  "records": [
+    {
+      "key": "integer",
+      "kind": "value",
+      "value": "-4096"
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": "-0.00042"
+    },
+    {
+      "key": "scaled",
+      "kind": "value",
+      "value": "-800000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffaa59bf90a150885c93f992b10086d6d2fc0c874f32c0a075c12e37cd4d7979"
+}

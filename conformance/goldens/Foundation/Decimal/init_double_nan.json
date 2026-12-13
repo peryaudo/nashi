@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/init_double_nan",
+  "records": [
+    {
+      "key": "isNaN",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ce36bd8d03044c253626a123a57a62fce53704855cee396fcce7d0f6ec23892"
+}

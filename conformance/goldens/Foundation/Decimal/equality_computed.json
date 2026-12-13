@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/equality_computed",
+  "records": [
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "third",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "not_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7364f8ba0a30d6582730b7fe49c1ecdeccbeffd6f2691180048b7fc85f6cd513"
+}

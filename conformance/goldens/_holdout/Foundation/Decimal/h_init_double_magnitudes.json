@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Decimal/h_init_double_magnitudes",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": {
+        "description": "0.00000000000000000003500000000000000512",
+        "exponent": -38,
+        "isNaN": false,
+        "significand": "3500000000000000512"
+      }
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": {
+        "description": "602000000000000000000000",
+        "exponent": 21,
+        "isNaN": false,
+        "significand": "602"
+      }
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": {
+        "description": "100000000000000081920000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "exponent": 121,
+        "isNaN": false,
+        "significand": "10000000000000008192"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c741a92ee66c0faeb222b79c0ea073a9cb7c76ae96c746acf1d3db0eedffc0f"
+}

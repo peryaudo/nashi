@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/nsdecimal_constants",
+  "records": [
+    {
+      "key": "NSDecimalMaxSize",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "NSDecimalNoScale",
+      "kind": "value",
+      "value": 32767
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8a8c6aecc042f436154ffca6647133f5c6f42065698cf0e8cfb344e32dfb46c"
+}

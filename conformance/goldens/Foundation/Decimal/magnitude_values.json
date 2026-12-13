@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Decimal/magnitude_values",
+  "records": [
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": "1.5"
+    },
+    {
+      "key": "positive",
+      "kind": "value",
+      "value": "1.5"
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "least",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d6ef20085b8a840da81e4da4da491d6664e696d41ab1c32f04191386faaae0f"
+}

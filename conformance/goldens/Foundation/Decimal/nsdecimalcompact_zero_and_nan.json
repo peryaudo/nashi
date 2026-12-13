@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalcompact_zero_and_nan",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": {
+        "description": "0",
+        "exponent": 0,
+        "isNaN": false,
+        "significand": "0"
+      }
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": {
+        "description": "NaN",
+        "exponent": 0,
+        "isNaN": true,
+        "significand": "0"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef30daed30a918cca38f9e6502c7ba362c21ec29adb497a6023b4af64005230c"
+}

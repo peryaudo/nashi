@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/parse_long_fraction",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": "0.123456789012345678901234567890123456789"
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": "1.99999999999999999999999999999999999999"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b03c81c9b0bfb11f0a6e57cae4323113dbbe1de039b6226c65bfad37d7b3bc3"
+}

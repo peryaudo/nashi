@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Decimal/parse_trailing_text",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": "12"
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "case3",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "case4",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1647cb26d483c99c15f2159a07563fd749678aa49275c333a5bee774ed8cfd26"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/init_signof_zero_and_nan",
+  "records": [
+    {
+      "key": "sign_of_zero",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "magnitude_zero",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "sign_of_nan",
+      "kind": "value",
+      "value": "-3"
+    },
+    {
+      "key": "magnitude_nan",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "004dde55b6dd69613c51fd182314af15ecd623acf1b3b8964b14da80f57ea996"
+}

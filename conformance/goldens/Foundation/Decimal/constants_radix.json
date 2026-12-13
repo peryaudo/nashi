@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/constants_radix",
+  "records": [
+    {
+      "key": "radix",
+      "kind": "value",
+      "value": 10
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf05f20a603c09aaf78834c1ad1fa4339cfe0fdf5bd532a0662bcfe42ae84b45"
+}

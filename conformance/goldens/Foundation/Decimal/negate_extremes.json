@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/negate_extremes",
+  "records": [
+    {
+      "key": "is_least",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sign",
+      "kind": "value",
+      "value": "minus"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37e481d55dbe169521ad5456bed99382ec6e90fab24af3fb11f929145db5690a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/h_parse_many_digits",
+  "records": [
+    {
+      "key": "integer",
+      "kind": "value",
+      "value": "555555555555555555555555555555555555550000000"
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": "-0.000123456789012345678901234567890123456789"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7905a319b86e6a83738f77c330e06332989ad8a17de13594bce17f5b6d31718"
+}

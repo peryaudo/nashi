@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalmultiply_basic",
+  "records": [
+    {
+      "key": "plain_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "plain_result",
+      "kind": "value",
+      "value": "-0.5"
+    },
+    {
+      "key": "down_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "down_result",
+      "kind": "value",
+      "value": "-0.5"
+    },
+    {
+      "key": "up_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "up_result",
+      "kind": "value",
+      "value": "-0.5"
+    },
+    {
+      "key": "bankers_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bankers_result",
+      "kind": "value",
+      "value": "-0.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4a2b14ab6336eea3f4d5dec324fb03399ec897cd28779526af44eeadf6b3f56"
+}

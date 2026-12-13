@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/next_up_down_extremes",
+  "records": [
+    {
+      "key": "greatest_up",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "least_down",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "nan_up",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan_down",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "878036eac447adbb4726050b321a1768ad45a728c18e18d655815b1f321f208f"
+}

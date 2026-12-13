@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_conforms_CustomStringConvertible",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdceeadc98b8ac1ef00f73703ac29daa626b072bd6913b265951312f8460d76c"
+}

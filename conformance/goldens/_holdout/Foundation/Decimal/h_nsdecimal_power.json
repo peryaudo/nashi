@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Decimal/h_nsdecimal_power",
+  "records": [
+    {
+      "key": "case0_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "case0_result",
+      "kind": "value",
+      "value": "-128"
+    },
+    {
+      "key": "case1_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "case1_result",
+      "kind": "value",
+      "value": "1.331"
+    },
+    {
+      "key": "case2_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "case2_result",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "case3_error",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "case3_result",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e7d4fdc7b19c4138fb2c0ab5d9ba98d19c76d496cc1f356be9c26762f0b4f8b"
+}

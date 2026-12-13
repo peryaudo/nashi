@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_conforms_Sendable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b349118bec2957eb08f620350d2c55f030e903f3772d0a8b6ef8511e22430e61"
+}

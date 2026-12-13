@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalcompare_orders",
+  "records": [
+    {
+      "key": "less",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "greater",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fdc1ee92c43b886a334c1d778950efd2c6aa6b8a7942b54a58da7a93d91a8aa"
+}

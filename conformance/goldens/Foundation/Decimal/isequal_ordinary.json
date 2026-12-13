@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/isequal_ordinary",
+  "records": [
+    {
+      "key": "less",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "greater",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd47b243d473a62d8f82a5c14d4c656bf6286a38ad5566c5ef3e03a05ebe6dd8"
+}

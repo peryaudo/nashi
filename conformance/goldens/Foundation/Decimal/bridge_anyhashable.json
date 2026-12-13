@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/bridge_anyhashable",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "set_count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92aa7ff4fef2e2da91efc28d6fef9d2fbcecb672b7007e1e9728ff40086ba0c6"
+}

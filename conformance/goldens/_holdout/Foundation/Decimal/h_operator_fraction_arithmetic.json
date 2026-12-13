@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/h_operator_fraction_arithmetic",
+  "records": [
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": "20.01"
+    },
+    {
+      "key": "difference",
+      "kind": "value",
+      "value": "99.999"
+    },
+    {
+      "key": "product",
+      "kind": "value",
+      "value": "8"
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22f71b1bb04c2ac49ee7df394376770d3c6d3745a7dbc201dbd03405fd527a97"
+}

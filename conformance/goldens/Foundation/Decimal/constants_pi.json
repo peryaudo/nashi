@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/constants_pi",
+  "records": [
+    {
+      "key": "pi",
+      "kind": "value",
+      "value": {
+        "description": "3.14159265358979323846264338327950288419",
+        "exponent": -38,
+        "isNaN": false,
+        "significand": "314159265358979323846264338327950288419"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1dff912c4a0ffad48c9b323f1df30d008534f7a0aed2c09542e323a00e71ed38"
+}

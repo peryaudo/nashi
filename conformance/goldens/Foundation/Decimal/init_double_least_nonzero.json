@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/init_double_least_nonzero",
+  "records": [
+    {
+      "key": "least",
+      "kind": "value",
+      "value": {
+        "description": "NaN",
+        "exponent": 0,
+        "isNaN": true,
+        "significand": "0"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fe095a87176b175597b83ab63743d8b93ba88351b2dd0b36c6886ae065d66a1"
+}

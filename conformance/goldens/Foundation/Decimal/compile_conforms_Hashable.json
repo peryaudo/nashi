@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_conforms_Hashable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11074317ca8c15da85b2156da59104311887257b5c2aeafd4cb131c445560d48"
+}

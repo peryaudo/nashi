@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/bridge_array_forced",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["0.5", "-7000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "caf81e2759babf27381966f442c2e90d0502ece2916f53db0f587816ad7b65a9"
+}

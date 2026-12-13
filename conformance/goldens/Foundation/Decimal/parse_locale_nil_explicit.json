@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/parse_locale_nil_explicit",
+  "records": [
+    {
+      "key": "explicit",
+      "kind": "value",
+      "value": "3.25"
+    },
+    {
+      "key": "default",
+      "kind": "value",
+      "value": "3.25"
+    },
+    {
+      "key": "comma",
+      "kind": "value",
+      "value": "3"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf0b92cb82ee023ff91a3e357cda99d98e90c3ec1a4396dc495e0e0de200ae11"
+}

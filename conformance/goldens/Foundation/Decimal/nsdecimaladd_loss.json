@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Decimal/nsdecimaladd_loss",
+  "records": [
+    {
+      "key": "plain_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "plain_result",
+      "kind": "value",
+      "value": "100000000000000000000000000000000000005"
+    },
+    {
+      "key": "down_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "down_result",
+      "kind": "value",
+      "value": "100000000000000000000000000000000000005"
+    },
+    {
+      "key": "up_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "up_result",
+      "kind": "value",
+      "value": "100000000000000000000000000000000000005"
+    },
+    {
+      "key": "bankers_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bankers_result",
+      "kind": "value",
+      "value": "100000000000000000000000000000000000005"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fbc9bf44e44b9522b42699092adb5b82e2c4e12557dbecc590a84cfa5fb0b83"
+}

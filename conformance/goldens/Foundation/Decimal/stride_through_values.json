@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/stride_through_values",
+  "records": [
+    {
+      "key": "through",
+      "kind": "value",
+      "value": ["0", "0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "0.8", "0.9", "1"]
+    },
+    {
+      "key": "to",
+      "kind": "value",
+      "value": ["1", "0.75", "0.5", "0.25"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1dd6439d2dce1aa7a8cfb49d9688d32f986a5e8e267f91219d5ee7dda61c32e3"
+}

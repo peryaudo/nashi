@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_init_from",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16dd0911f4b8da9c8abe3e98d5212107ea89187c2c8c364ec37fc3f47ecc4ce6"
+}

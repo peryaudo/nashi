@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/init_int32_int64_values",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "1000000000"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "-9000000000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f387c4174fdb373a20b19ce61601e8f6e43f07afdd4a446f8dfee8ffccb33ddd"
+}

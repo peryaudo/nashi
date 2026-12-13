@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_static_pi",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "225c986a1e62544d2112f718c8546031e5049ca20324d4b236446298c38a853a"
+}

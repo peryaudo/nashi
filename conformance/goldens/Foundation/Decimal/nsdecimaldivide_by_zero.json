@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/nsdecimaldivide_by_zero",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "is_divide_by_zero",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "isNaN",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30715294077155b1ce027cc716139dea61fc85d602102003ced65fb68125f2ec"
+}

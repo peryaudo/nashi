@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/enum_type_names_calculationerror",
+  "records": [
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": "NSCalculationError"
+    },
+    {
+      "key": "nsdecimalnumber",
+      "kind": "value",
+      "value": "NSCalculationError"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea757eaceeb1e2ca298cc1bb4fb956776d714b522b29a0557652173561eb265f"
+}

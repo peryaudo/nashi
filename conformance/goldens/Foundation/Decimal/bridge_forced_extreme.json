@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/bridge_forced_extreme",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0a1ffafc9501e18df08f5ab27bdbf2b8b4dbf262a3fbaf39c486c369753b069"
+}

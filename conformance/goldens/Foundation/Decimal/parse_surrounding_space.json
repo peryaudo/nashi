@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Decimal/parse_surrounding_space",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": "12"
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": "12"
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": "12"
+    },
+    {
+      "key": "case3",
+      "kind": "value",
+      "value": "12"
+    },
+    {
+      "key": "case4",
+      "kind": "value",
+      "value": "1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "794d22dc65b7c0738b72c89ab4293d3a3c4617f238f651e9877c1f72215d95c5"
+}

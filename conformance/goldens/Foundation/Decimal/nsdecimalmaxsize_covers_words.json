@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalmaxsize_covers_words",
+  "records": [
+    {
+      "key": "bits_at_least_128",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "greatest",
+      "kind": "value",
+      "value": "3402823669209384634633746074317682114550000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "958a45ae521fc1df3f8d215f23cad028210e1d9091caea07fca48499de1aa2f3"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/init_exactly_int128",
+  "records": [
+    {
+      "key": "ten_to_38",
+      "kind": "value",
+      "value": "100000000000000000000000000000000000000"
+    },
+    {
+      "key": "max",
+      "kind": "value",
+      "value": "170141183460469231731687303715884105727"
+    },
+    {
+      "key": "min",
+      "kind": "value",
+      "value": "-170141183460469231731687303715884105728"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7bc39641407ad97fa284e015914835205e06fca272154539a4ebb5214d1d9eb1"
+}

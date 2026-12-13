@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalmaxsize_type",
+  "records": [
+    {
+      "key": "doubled",
+      "kind": "value",
+      "value": 16
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8827c20c9c48d06ea2be2e8e531b2897c36330b5190f46a825365dc93f7292c8"
+}

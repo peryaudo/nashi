@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_NSDecimalCompare",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88bf8d82314e2c69fa0c685d1dd35a26c2843ee8cbad6647274dec12cc7ce5f9"
+}

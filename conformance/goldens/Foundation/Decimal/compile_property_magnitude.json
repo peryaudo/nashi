@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_property_magnitude",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f736f1e6a48cec0a08b615e7c85befc0825dfb2f575735fc740c79df3442e5a0"
+}

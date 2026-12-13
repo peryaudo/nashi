@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/h_codable_init_from",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": ["1.31073"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab7854e9530d4132e506af2bb5a6498e5ab74598ae51a8dcdcaae01b8ed0ae7c"
+}

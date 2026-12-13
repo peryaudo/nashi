@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalstring_de_DE",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "1,5"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "-1234567,25"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "886717c32ce49f04c7e41718723c029ffbfda5c86a176e630b5e3eb63a885768"
+}

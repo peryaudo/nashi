@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/constants_quietnan_in_arithmetic",
+  "records": [
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "less",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "class",
+      "kind": "value",
+      "value": "quietNaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce928551ab1d5f7d5833c70df061638110c81c8b759aed671d593d7a80c990f8"
+}

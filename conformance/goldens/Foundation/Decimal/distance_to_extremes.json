@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/distance_to_extremes",
+  "records": [
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "overflow",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b144689c495f387214d79d410189b0cdd5d830c63d19b2a75f28281e854944f1"
+}

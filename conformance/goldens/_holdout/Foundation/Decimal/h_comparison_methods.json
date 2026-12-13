@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Decimal/h_comparison_methods",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [true, false, true, true]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": [false, true, true, true]
+    },
+    {
+      "key": "d",
+      "kind": "value",
+      "value": [false, true, true, false]
+    },
+    {
+      "key": "e",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c02d153ba633f062df200fdc09a9301cc4ae75ac74b775aa00ddd17fdc3b49e"
+}

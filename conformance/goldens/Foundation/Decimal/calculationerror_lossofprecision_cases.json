@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/calculationerror_lossofprecision_cases",
+  "records": [
+    {
+      "key": "add",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "multiply",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "power",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "normalize",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "929e50e13a99000cce9ab6bcc21ad2d1c399526dc53742bdd7f6084786a830a3"
+}

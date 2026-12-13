@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_property_isSignMinus",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83e2627b2e90d9ec8972a4fef45362e29b90c00f37c41c68ea7359f001c4277d"
+}

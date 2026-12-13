@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_case_RoundingMode_down",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "269a9c5cb81f888e9089e626901aeb97e01d5f477a093cf5bebdb7d1569d32bb"
+}

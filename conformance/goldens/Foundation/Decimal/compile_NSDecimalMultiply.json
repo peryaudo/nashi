@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_NSDecimalMultiply",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d9203a48570303fbec596c2c6c203b33e56967b36bc023af34d70c76d6e09a2"
+}

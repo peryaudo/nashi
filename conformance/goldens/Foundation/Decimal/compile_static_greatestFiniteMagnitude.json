@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_static_greatestFiniteMagnitude",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6d94bce45a53c41249ac9f2eca47637869d7215d1bcc2076033d4a79877c8e4"
+}

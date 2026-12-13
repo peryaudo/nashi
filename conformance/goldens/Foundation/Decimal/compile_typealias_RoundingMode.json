@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_typealias_RoundingMode",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7712754f04e94ba1ab1df45670342761fd14264f2b70e2f278cc03af7f440f3"
+}

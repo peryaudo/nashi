@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/hash_close_values",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hash_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "combine_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "set_count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5beb1154a9508133d171ba5e8689cb2c7db513fc4e05ef5857f98228a2f1b87"
+}

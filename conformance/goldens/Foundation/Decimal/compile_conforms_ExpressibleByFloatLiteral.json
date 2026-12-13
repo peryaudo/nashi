@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_conforms_ExpressibleByFloatLiteral",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c863454cf10c95d75f916964af3e54b77cd09bdeb575f433404854c056561d83"
+}

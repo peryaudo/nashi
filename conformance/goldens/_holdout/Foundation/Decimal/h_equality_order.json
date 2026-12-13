@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Decimal/h_equality_order",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "less",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["NaN", "-5", "0.5", "499", "500"]
+    },
+    {
+      "key": "nan_less_nan",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nan_equal_self",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb6033f62d98961b05a71152433b9dd58d5a308b092e0a08dc3acf628c6bdcf2"
+}

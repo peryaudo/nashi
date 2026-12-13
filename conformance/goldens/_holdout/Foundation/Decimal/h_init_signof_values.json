@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/h_init_signof_values",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "-400"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "0.03"
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": "-8"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e0dc8f58c4c3d9abf313f8887fd93129165835dff640add33fabe3bf159fc5f"
+}

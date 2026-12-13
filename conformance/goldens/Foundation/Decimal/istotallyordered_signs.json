@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/istotallyordered_signs",
+  "records": [
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zeros",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "far",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "near",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "660ef7d414b9d8de28734092056497b6ff6df9544f18268126a08501578299f7"
+}

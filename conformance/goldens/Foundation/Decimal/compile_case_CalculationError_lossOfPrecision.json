@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_case_CalculationError_lossOfPrecision",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0691d6baadfb18fb00c603c01818a969fd14337135516d6538b07081a6b2884"
+}

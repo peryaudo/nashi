@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/init_sign_fraction_significand",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "description": "150",
+        "exponent": 1,
+        "isNaN": false,
+        "significand": "15"
+      }
+    },
+    {
+      "key": "sign",
+      "kind": "value",
+      "value": "plus"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b776b6600226b59ef88f94354b87cb0a890db9387202b63e21e8c398aa3f3ac9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_conforms_Decodable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7844736f6fb0330cc6a80c3f85f18a3e5cc4fded2786081d5aeb0297caadc540"
+}

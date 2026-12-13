@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_hash_into",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38f8c20f000d713f92f9f51d3dc45c292134811b14d28d8ec14d71f2f78d1f8b"
+}

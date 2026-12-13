@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Decimal/init_uint_extremes",
+  "records": [
+    {
+      "key": "uint_max",
+      "kind": "value",
+      "value": "18446744073709551615"
+    },
+    {
+      "key": "uint8_max",
+      "kind": "value",
+      "value": "255"
+    },
+    {
+      "key": "uint16_max",
+      "kind": "value",
+      "value": "65535"
+    },
+    {
+      "key": "uint32_max",
+      "kind": "value",
+      "value": "4294967295"
+    },
+    {
+      "key": "uint64_max",
+      "kind": "value",
+      "value": "18446744073709551615"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2d8d99b2571782e08e553e4e910e3e0d011cf342f261a9758b3848885a7e3fb"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/parse_en_US_grouping",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": "1.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9af5ee3a7b7a540de1a6aaa76fdf1dbf64610190cf7af1b389d2a087ea0d0384"
+}

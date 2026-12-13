@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/h_description_interpolated_nan",
+  "records": [
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "long",
+      "kind": "value",
+      "value": "98765432109876543210.0123456789012345"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dbb3fa39722251fd59467e6cd4d3fdcb9d73b21fd3a0f8a4c8d28f6f75993655"
+}

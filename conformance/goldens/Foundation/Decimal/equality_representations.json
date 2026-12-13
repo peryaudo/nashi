@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/equality_representations",
+  "records": [
+    {
+      "key": "trailing_zeros",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "exponent_forms",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sign",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "close",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d68429451ef5e48ae8acdc6809449de96325ba92021b4a618d332394d135790f"
+}

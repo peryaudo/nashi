@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/bridge_round_trip",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": "-0.000125"
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": "98765432109876543210"
+    },
+    {
+      "key": "case3",
+      "kind": "value",
+      "value": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efa438f01b4f3d9f614247a5eb06e11d71d47ab071f3b442c1578422f8764cb2"
+}

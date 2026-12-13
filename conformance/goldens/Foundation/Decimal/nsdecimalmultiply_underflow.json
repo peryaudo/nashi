@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalmultiply_underflow",
+  "records": [
+    {
+      "key": "plain_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "plain_result",
+      "kind": "value",
+      "value": "100"
+    },
+    {
+      "key": "down_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "down_result",
+      "kind": "value",
+      "value": "100"
+    },
+    {
+      "key": "up_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "up_result",
+      "kind": "value",
+      "value": "100"
+    },
+    {
+      "key": "bankers_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bankers_result",
+      "kind": "value",
+      "value": "100"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23732012a24110a4123491d80535d67279cac172fb842973f26303408e3f34bd"
+}

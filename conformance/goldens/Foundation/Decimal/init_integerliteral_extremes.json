@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/init_integerliteral_extremes",
+  "records": [
+    {
+      "key": "min",
+      "kind": "value",
+      "value": "-9223372036854775808"
+    },
+    {
+      "key": "max",
+      "kind": "value",
+      "value": "9223372036854775807"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e91df46269172a95de02c748322bde7bd2701d4a2aaba10c0126e3d9b44f39f"
+}

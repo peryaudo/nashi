@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/init_double_123_456",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": {
+        "description": "123.45599999999997952",
+        "exponent": -17,
+        "isNaN": false,
+        "significand": "12345599999999997952"
+      }
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": {
+        "description": "-2.5",
+        "exponent": -1,
+        "isNaN": false,
+        "significand": "25"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5fc786e14296649cdf79a9702023480ced49f6bb6d4237ff7662e7f7326fe4c"
+}

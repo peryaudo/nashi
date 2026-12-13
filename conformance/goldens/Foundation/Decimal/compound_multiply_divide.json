@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/compound_multiply_divide",
+  "records": [
+    {
+      "key": "after_multiply",
+      "kind": "value",
+      "value": "4.5"
+    },
+    {
+      "key": "after_divide",
+      "kind": "value",
+      "value": "0.64285714285714285714285714285714285714"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7020f6a71cb72b1c42f3d74bf047cfad33283d8ecf7c38169183a38d75ace939"
+}

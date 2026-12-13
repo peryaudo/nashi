@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/nsdecimaladd_error_keeps_result",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "is_overflow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cf197c826559a8827eb02c65cfa32d56f74d5e28a00593e2b96aabe450acce1"
+}

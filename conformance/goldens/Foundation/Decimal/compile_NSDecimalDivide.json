@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_NSDecimalDivide",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc09a4f281cfe2a5ae855d88845ba306a51b0bf779f6509eb71da02028ac9800"
+}

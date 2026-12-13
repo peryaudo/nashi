@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/hash_equal_representations",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hash_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hash_into_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "609198c95b9f41751660261e8ddebc99e427da9494f4291b130e0ca5c8bb07b5"
+}

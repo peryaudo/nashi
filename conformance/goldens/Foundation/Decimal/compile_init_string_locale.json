@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_init_string_locale",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0f1edd4f3a84fd16500daa66c8dff210b77da0deb73ce24424cd5cd134ce0b6"
+}

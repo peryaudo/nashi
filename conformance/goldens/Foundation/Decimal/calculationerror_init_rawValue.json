@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Decimal/calculationerror_init_rawValue",
+  "records": [
+    {
+      "key": "raw0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "raw1",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "raw2",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "raw3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "raw4",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "raw5",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "raw6",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "raw7",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e54f2e00756cdbb065af9f83c7ace88617fd4537c2eb53b5b08c35304a1692c"
+}

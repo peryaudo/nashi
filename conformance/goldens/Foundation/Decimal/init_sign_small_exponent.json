@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/init_sign_small_exponent",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "description": "0",
+        "exponent": 0,
+        "isNaN": false,
+        "significand": "0"
+      }
+    },
+    {
+      "key": "sign",
+      "kind": "value",
+      "value": "plus"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "268d0f02aae25c6dd2a5cfdd13a6016f83f4118543bf95f17f2ee556a201f553"
+}

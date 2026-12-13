@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/init_sign_large_exponent",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "description": "NaN",
+        "exponent": 0,
+        "isNaN": true,
+        "significand": "0"
+      }
+    },
+    {
+      "key": "sign",
+      "kind": "value",
+      "value": "minus"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd7d420aa80a93c88c61f58d15562cca9f5e12a8dbff2de2ce51f1a9bdf7f3d9"
+}

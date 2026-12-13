@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalcompare_nan",
+  "records": [
+    {
+      "key": "nan_one",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "one_nan",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nan_nan",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d4884d8c6eee733edd4bde6809dc42707fd6db25d81188e29edc08752e31019"
+}

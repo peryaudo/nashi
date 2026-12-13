@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Decimal/classify_after_arithmetic",
+  "records": [
+    {
+      "key": "cancel_zero",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cancel_sign_minus",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cancel_class",
+      "kind": "value",
+      "value": "positiveZero"
+    },
+    {
+      "key": "negative_sign",
+      "kind": "value",
+      "value": "minus"
+    },
+    {
+      "key": "negative_normal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38db60ff9fa00c90c0ad9dc9479efde2eb80aaa28a1f516356ab32c354998959"
+}

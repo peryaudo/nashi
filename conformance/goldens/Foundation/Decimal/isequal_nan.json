@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/isequal_nan",
+  "records": [
+    {
+      "key": "nan_one",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "one_nan",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nan_nan",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32b470658a26ee3550f242b2f6e657e15938ed29cdb5866e889427de89a0537f"
+}

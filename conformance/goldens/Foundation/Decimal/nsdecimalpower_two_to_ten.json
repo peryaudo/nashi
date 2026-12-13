@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalpower_two_to_ten",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "1024"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e330cc81e01ffe4e7d20f5ff1919d49cbd3fb382bef0d389c530817c9563ce5"
+}

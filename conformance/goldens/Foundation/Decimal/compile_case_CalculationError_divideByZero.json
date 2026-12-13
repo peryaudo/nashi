@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_case_CalculationError_divideByZero",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f818901f10e7b6f15a7ba2b3219bef1853c13a43f29efb852abbc4415304ee19"
+}

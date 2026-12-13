@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_init_signOf_magnitudeOf",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8a244bed61135c6e0eb912800dbafd55cf65032a4627a4dcb8ee6bcf37a88b1"
+}

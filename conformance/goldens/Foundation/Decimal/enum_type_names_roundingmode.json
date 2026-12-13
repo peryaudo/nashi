@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/enum_type_names_roundingmode",
+  "records": [
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": "NSRoundingMode"
+    },
+    {
+      "key": "nsdecimalnumber",
+      "kind": "value",
+      "value": "NSRoundingMode"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c207741bafad01a53d6bd57d9440dc9fa87c729c5264eb79aba8513fd91e5ff"
+}

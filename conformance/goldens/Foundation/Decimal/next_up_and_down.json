@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/next_up_and_down",
+  "records": [
+    {
+      "key": "one_up",
+      "kind": "value",
+      "value": "1.00000000000000000000000000000000000001"
+    },
+    {
+      "key": "one_down",
+      "kind": "value",
+      "value": "0.99999999999999999999999999999999999999"
+    },
+    {
+      "key": "half_up",
+      "kind": "value",
+      "value": "1.50000000000000000000000000000000000001"
+    },
+    {
+      "key": "half_down",
+      "kind": "value",
+      "value": "1.49999999999999999999999999999999999999"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fe92c9daa2e827fffb59e45bf325f97b3e391a0bb0b01eac6ed5cc30550bc54"
+}

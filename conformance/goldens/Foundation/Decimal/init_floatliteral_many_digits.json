@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/init_floatliteral_many_digits",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "0.12345678901234569216"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "12345678901234567168"
+    },
+    {
+      "key": "special",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "795a99710b2241e539a8cd63215cec295a4c9b5837ac0e00a8cd40cae74c9a8e"
+}

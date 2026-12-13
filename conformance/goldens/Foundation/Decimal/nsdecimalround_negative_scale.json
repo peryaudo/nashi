@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalround_negative_scale",
+  "records": [
+    {
+      "key": "case0_plain",
+      "kind": "value",
+      "value": "130"
+    },
+    {
+      "key": "case0_down",
+      "kind": "value",
+      "value": "120"
+    },
+    {
+      "key": "case0_up",
+      "kind": "value",
+      "value": "130"
+    },
+    {
+      "key": "case0_bankers",
+      "kind": "value",
+      "value": "120"
+    },
+    {
+      "key": "case1_plain",
+      "kind": "value",
+      "value": "-130"
+    },
+    {
+      "key": "case1_down",
+      "kind": "value",
+      "value": "-130"
+    },
+    {
+      "key": "case1_up",
+      "kind": "value",
+      "value": "-120"
+    },
+    {
+      "key": "case1_bankers",
+      "kind": "value",
+      "value": "-120"
+    },
+    {
+      "key": "case2_plain",
+      "kind": "value",
+      "value": "140"
+    },
+    {
+      "key": "case2_down",
+      "kind": "value",
+      "value": "130"
+    },
+    {
+      "key": "case2_up",
+      "kind": "value",
+      "value": "140"
+    },
+    {
+      "key": "case2_bankers",
+      "kind": "value",
+      "value": "140"
+    },
+    {
+      "key": "case3_plain",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "case3_down",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "case3_up",
+      "kind": "value",
+      "value": "10"
+    },
+    {
+      "key": "case3_bankers",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "718f247d1e5b2fbb111429686639e08db69f05435d3f12cc19c108225a8174e9"
+}

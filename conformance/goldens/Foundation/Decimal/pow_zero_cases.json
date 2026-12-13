@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/pow_zero_cases",
+  "records": [
+    {
+      "key": "zero_zero",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "zero_three",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "nine_zero",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "nan_two",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8df1d0e22e88f01c261aaf0bc7cee8942e87e17da0adfcf373ce7a9929260494"
+}

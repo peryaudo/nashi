@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/pow_overflow_and_precision",
+  "records": [
+    {
+      "key": "big_isNaN",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "big",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "precise",
+      "kind": "value",
+      "value": "1.000000000700000000210000000035"
+    },
+    {
+      "key": "third",
+      "kind": "value",
+      "value": "0.111111111111111111111111111111111111108"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdd01e47c658f5f5a00683595c1798aba2b63cce86c5c9bef7433549a154dbc3"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalcompact_normalized_one",
+  "records": [
+    {
+      "key": "exponent_before",
+      "kind": "value",
+      "value": -5
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": {
+        "description": "1",
+        "exponent": 0,
+        "isNaN": false,
+        "significand": "1"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5baf8ce56f2ee0a7c3b6d44a1c1b06821cc15e8e96b67ebc6464526ed0156d2a"
+}

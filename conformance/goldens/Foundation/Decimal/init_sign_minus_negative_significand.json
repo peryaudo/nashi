@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/init_sign_minus_negative_significand",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "description": "5",
+        "exponent": 0,
+        "isNaN": false,
+        "significand": "5"
+      }
+    },
+    {
+      "key": "sign",
+      "kind": "value",
+      "value": "plus"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a925c925106f94f808bee42b02bd14b09fd6d6b495d316ae6191af3098a972d"
+}

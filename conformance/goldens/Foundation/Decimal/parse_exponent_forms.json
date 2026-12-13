@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Decimal/parse_exponent_forms",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": "1000"
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": "0.001"
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "case3",
+      "kind": "value",
+      "value": "100"
+    },
+    {
+      "key": "case4",
+      "kind": "value",
+      "value": "25"
+    },
+    {
+      "key": "case5",
+      "kind": "value",
+      "value": "100"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92021e7168793b25f0fdd75392bf2ccc6eaa6c442d839a75f0abff13c0306445"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/compound_add_subtract",
+  "records": [
+    {
+      "key": "after_add",
+      "kind": "value",
+      "value": "10.5"
+    },
+    {
+      "key": "after_subtract",
+      "kind": "value",
+      "value": "-9.75"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45024fb26fd02fcd2fb33d36975b8acc4bb7f80cc86ba1f9dae3aa31776a4f44"
+}

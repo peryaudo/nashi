@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/hash_set_of_equal_values",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "entries",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "second"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6a39bc34eb4ca1b3b9d268a1a6bd1ae238e16da42939fb34d45e22af6164141"
+}

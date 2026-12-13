@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/init_double_tiny_and_large",
+  "records": [
+    {
+      "key": "tiny",
+      "kind": "value",
+      "value": {
+        "description": "0.0000000001",
+        "exponent": -10,
+        "isNaN": false,
+        "significand": "1"
+      }
+    },
+    {
+      "key": "large",
+      "kind": "value",
+      "value": {
+        "description": "100000000000000000000",
+        "exponent": 20,
+        "isNaN": false,
+        "significand": "1"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81d9e8322e9734bf917e49e2c9664fc26ab5941ec593c4349e09b36bc12ff4f7"
+}

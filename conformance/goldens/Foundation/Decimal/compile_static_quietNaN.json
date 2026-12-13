@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_static_quietNaN",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ba4434b0d59955f5ace6bc575f8fdd1fba47ad425e8284775fe98c09a947e20"
+}

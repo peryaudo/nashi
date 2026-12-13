@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalnormalize_far_apart",
+  "records": [
+    {
+      "key": "before_a_exponent",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "before_b_exponent",
+      "kind": "value",
+      "value": -30
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": {
+        "description": "1000000000000000000000000000000",
+        "exponent": 30,
+        "isNaN": false,
+        "significand": "1"
+      }
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": {
+        "description": "0",
+        "exponent": 30,
+        "isNaN": false,
+        "significand": "0"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4dcfcb572c5f0f686a5870d20b0cd064cade1793cd188a079a5a1fa2fbe062b8"
+}

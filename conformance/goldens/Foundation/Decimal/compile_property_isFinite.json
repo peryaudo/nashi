@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_property_isFinite",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1f75302a58423f04c093faafbe9e566a22e74386190c70ba217cf179dfbb515"
+}

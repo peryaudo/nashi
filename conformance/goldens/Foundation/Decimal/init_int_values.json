@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/init_int_values",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "-42"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "100"
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": "-30000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b117556b81e8d1a0e15b0e3bd4ebede3d5fb8bd1c53be50200925b5e273aaa9c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_operator_multiply_assign",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdd59cacdc51b4f1eaf59a43ca595559f0ee00559dc46873a6060e16ac91a0ab"
+}

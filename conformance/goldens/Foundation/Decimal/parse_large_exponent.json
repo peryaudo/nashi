@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Decimal/parse_large_exponent",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "case3",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "case4",
+      "kind": "value",
+      "value": "0.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"
+    },
+    {
+      "key": "case5",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08dbcfb72d4c3dbb68508e5aece2de5682841d7a2cf1d9ee1698eb9dc8c08e04"
+}

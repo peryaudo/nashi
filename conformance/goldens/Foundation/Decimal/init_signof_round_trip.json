@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Decimal/init_signof_round_trip",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": "-12.5"
+    },
+    {
+      "key": "case0_signof",
+      "kind": "value",
+      "value": "-12.5"
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": "300"
+    },
+    {
+      "key": "case1_signof",
+      "kind": "value",
+      "value": "300"
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": "0.007"
+    },
+    {
+      "key": "case2_signof",
+      "kind": "value",
+      "value": "0.007"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "949d7fa765e9f7b3ef6b376a36859b269725640f58b9beb3c6c840ead91cecc5"
+}

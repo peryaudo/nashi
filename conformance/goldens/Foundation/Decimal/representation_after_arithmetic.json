@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Decimal/representation_after_arithmetic",
+  "records": [
+    {
+      "key": "product",
+      "kind": "value",
+      "value": {
+        "description": "10",
+        "exponent": 1,
+        "isNaN": false,
+        "significand": "1"
+      }
+    },
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": {
+        "description": "1",
+        "exponent": 0,
+        "isNaN": false,
+        "significand": "1"
+      }
+    },
+    {
+      "key": "quotient",
+      "kind": "value",
+      "value": {
+        "description": "100",
+        "exponent": 2,
+        "isNaN": false,
+        "significand": "1"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6fc05437d00c2a2d023368bee7cca59988989e7823ad8c12026fef88585c523"
+}

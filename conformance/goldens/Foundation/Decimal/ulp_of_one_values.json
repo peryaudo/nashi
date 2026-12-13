@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/ulp_of_one_values",
+  "records": [
+    {
+      "key": "one",
+      "kind": "value",
+      "value": "0.00000000000000000000000000000000000001"
+    },
+    {
+      "key": "one_point_five",
+      "kind": "value",
+      "value": "0.00000000000000000000000000000000000001"
+    },
+    {
+      "key": "hundred",
+      "kind": "value",
+      "value": "0.000000000000000000000000000000000001"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "210f8ed308c5a4c1d6408c4f930e300ef1154690b96bcf407a4052b7a27a93f6"
+}

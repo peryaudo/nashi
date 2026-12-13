@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Decimal/h_init_sign_values",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": {
+        "description": "-0.025",
+        "exponent": -3,
+        "isNaN": false,
+        "significand": "25"
+      }
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": {
+        "description": "-5000",
+        "exponent": 3,
+        "isNaN": false,
+        "significand": "5"
+      }
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": {
+        "description": "NaN",
+        "exponent": 0,
+        "isNaN": true,
+        "significand": "0"
+      }
+    },
+    {
+      "key": "d",
+      "kind": "value",
+      "value": {
+        "description": "0",
+        "exponent": 0,
+        "isNaN": false,
+        "significand": "0"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ad0524cd3bc099ee1bca02fcdab5a5893ea15564ff24e22f58ded28019558ba"
+}

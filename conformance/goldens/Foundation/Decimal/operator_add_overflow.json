@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/operator_add_overflow",
+  "records": [
+    {
+      "key": "isNaN",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af3a38b9e750afd335b651775b426efcd2248d734d08804ca6c296ef8b11b63e"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/h_negate_values",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": {
+        "description": "0.0045",
+        "exponent": -4,
+        "isNaN": false,
+        "significand": "45"
+      }
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "-0.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"
+    },
+    {
+      "key": "c_sign",
+      "kind": "value",
+      "value": "plus"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6d0ccf241d4f74bc8609609827c31f8592a4c9b7fff88639a1648d87e294ed3"
+}

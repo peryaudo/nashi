@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/codable_init_from_short_mantissa",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": "threw"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f22646c0b6d7cf36d026ab1aab9875df59ae52b28a0fc06d458973378d39990"
+}

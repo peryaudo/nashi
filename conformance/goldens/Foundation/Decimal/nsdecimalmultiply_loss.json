@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalmultiply_loss",
+  "records": [
+    {
+      "key": "plain_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "plain_result",
+      "kind": "value",
+      "value": "152415787532388367625361988887364731025"
+    },
+    {
+      "key": "down_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "down_result",
+      "kind": "value",
+      "value": "152415787532388367625361988887364731025"
+    },
+    {
+      "key": "up_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "up_result",
+      "kind": "value",
+      "value": "152415787532388367625361988887364731025"
+    },
+    {
+      "key": "bankers_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bankers_result",
+      "kind": "value",
+      "value": "152415787532388367625361988887364731025"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a66c68dae045324b95d8c7cb042d9118b33c4d99d9022667c072e1b0ead9df3d"
+}

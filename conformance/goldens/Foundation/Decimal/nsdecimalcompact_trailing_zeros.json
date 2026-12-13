@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalcompact_trailing_zeros",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": {
+        "description": "1.5",
+        "exponent": -1,
+        "isNaN": false,
+        "significand": "15"
+      }
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": {
+        "description": "1.5",
+        "exponent": -1,
+        "isNaN": false,
+        "significand": "15"
+      }
+    },
+    {
+      "key": "integer_after",
+      "kind": "value",
+      "value": {
+        "description": "12000",
+        "exponent": 3,
+        "isNaN": false,
+        "significand": "12"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14959aa8d78299fe76637f21147d6c1ac4d9aa06131fd87b2b91dc0bcb320425"
+}

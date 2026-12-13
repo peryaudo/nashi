@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/operator_multiply_basic",
+  "records": [
+    {
+      "key": "product",
+      "kind": "value",
+      "value": "-3.375"
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87de08837077629aa7a05510240b6d88491876cd3cabe993fca62c00ec2d94a5"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/h_strideable_values",
+  "records": [
+    {
+      "key": "distance",
+      "kind": "value",
+      "value": "14.5"
+    },
+    {
+      "key": "advanced",
+      "kind": "value",
+      "value": "-4.375"
+    },
+    {
+      "key": "stride",
+      "kind": "value",
+      "value": ["2", "2.3", "2.6", "2.9"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "744fb6b5a5e00a1d31dd7daeb8a3c8cc04e345604deee95b6a07e34c4c01777f"
+}

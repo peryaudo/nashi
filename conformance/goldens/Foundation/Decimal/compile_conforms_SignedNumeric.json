@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_conforms_SignedNumeric",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9310bfd8d6979a4b99e69a08f2f56e921e597a1b47eeb28af5b6b5176a00ded8"
+}

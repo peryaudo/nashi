@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/Decimal/h_parse_exponents",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": "-400"
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": "0.00006"
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": "9"
+    },
+    {
+      "key": "case3",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "case4",
+      "kind": "value",
+      "value": "25000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "key": "case5",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "case6",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "141ce014192d39b614f925735befd116bcd2fb8984460036e30bfb034a40de56"
+}

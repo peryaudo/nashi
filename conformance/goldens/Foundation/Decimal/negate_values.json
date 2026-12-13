@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/negate_values",
+  "records": [
+    {
+      "key": "once",
+      "kind": "value",
+      "value": "-12.5"
+    },
+    {
+      "key": "twice",
+      "kind": "value",
+      "value": "12.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "388d97bde110b3cd66e0461e015b066d6dd64a59fdeca66337a675c14f8085ac"
+}

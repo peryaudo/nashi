@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/Decimal/h_constants_use",
+  "records": [
+    {
+      "key": "pi_minus_three",
+      "kind": "value",
+      "value": "0.14159265358979323846264338327950288419"
+    },
+    {
+      "key": "greatest_halved",
+      "kind": "value",
+      "value": "1701411834604692317316873037158841057270000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "key": "least_sum",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "nonzero_positive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "normal_positive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan_sum",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "radix_cubed",
+      "kind": "value",
+      "value": "1000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9950a916129a737a80e39ae76f58f4e496224ba5706314af01104078adbdd751"
+}

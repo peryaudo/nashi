@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/init_empty_accumulates",
+  "records": [
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": "55"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8177d741418f8a491f146e62a24c27012fc66c3434cd47a495883618bb988d6"
+}

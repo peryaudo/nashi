@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalcopy_value",
+  "records": [
+    {
+      "key": "destination",
+      "kind": "value",
+      "value": {
+        "description": "-98.76",
+        "exponent": -2,
+        "isNaN": false,
+        "significand": "9876"
+      }
+    },
+    {
+      "key": "source",
+      "kind": "value",
+      "value": "-98.76"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67dd7d387cf825242a514d40a2ec7d7a2f7ef1e818e9f111bfc20de0e2f3388f"
+}

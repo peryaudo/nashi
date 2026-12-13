@@ -1,0 +1,86 @@
+{
+  "probe": "Foundation/Decimal/classify_zero_and_one",
+  "records": [
+    {
+      "key": "zero_class",
+      "kind": "value",
+      "value": "positiveZero"
+    },
+    {
+      "key": "zero_sign",
+      "kind": "value",
+      "value": "plus"
+    },
+    {
+      "key": "zero_flags",
+      "kind": "value",
+      "value": {
+        "isCanonical": true,
+        "isFinite": true,
+        "isInfinite": false,
+        "isNaN": false,
+        "isNormal": false,
+        "isSignMinus": false,
+        "isSignaling": false,
+        "isSignalingNaN": false,
+        "isSubnormal": false,
+        "isZero": true
+      }
+    },
+    {
+      "key": "one_class",
+      "kind": "value",
+      "value": "positiveNormal"
+    },
+    {
+      "key": "one_sign",
+      "kind": "value",
+      "value": "plus"
+    },
+    {
+      "key": "one_flags",
+      "kind": "value",
+      "value": {
+        "isCanonical": true,
+        "isFinite": true,
+        "isInfinite": false,
+        "isNaN": false,
+        "isNormal": true,
+        "isSignMinus": false,
+        "isSignaling": false,
+        "isSignalingNaN": false,
+        "isSubnormal": false,
+        "isZero": false
+      }
+    },
+    {
+      "key": "minus_one_class",
+      "kind": "value",
+      "value": "negativeNormal"
+    },
+    {
+      "key": "minus_one_sign",
+      "kind": "value",
+      "value": "minus"
+    },
+    {
+      "key": "minus_one_flags",
+      "kind": "value",
+      "value": {
+        "isCanonical": true,
+        "isFinite": true,
+        "isInfinite": false,
+        "isNaN": false,
+        "isNormal": true,
+        "isSignMinus": true,
+        "isSignaling": false,
+        "isSignalingNaN": false,
+        "isSubnormal": false,
+        "isZero": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34e3fbe1d0bf25a886b1ccc95333fa72875712d4bbec460ef63d6ecea12d5fa8"
+}

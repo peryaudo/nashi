@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/init_floatliteral_direct",
+  "records": [
+    {
+      "key": "literal",
+      "kind": "value",
+      "value": "1234.5678"
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": "1234.5678"
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa95882edbb9f4c2735a7b00302a34555e2fd471dbe559c708d67fd321bf5ae6"
+}

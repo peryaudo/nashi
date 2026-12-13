@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/numeric_reduce",
+  "records": [
+    {
+      "key": "total",
+      "kind": "value",
+      "value": "6.6"
+    },
+    {
+      "key": "product",
+      "kind": "value",
+      "value": "7.986"
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7160f014e8c68f9bec11f5b2d83e25749d3c7ea69ce34d1527a24dc97458fcdc"
+}

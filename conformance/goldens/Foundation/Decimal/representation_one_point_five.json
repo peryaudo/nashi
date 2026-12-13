@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Decimal/representation_one_point_five",
+  "records": [
+    {
+      "key": "trailing_zero",
+      "kind": "value",
+      "value": {
+        "description": "1.5",
+        "exponent": -1,
+        "isNaN": false,
+        "significand": "15"
+      }
+    },
+    {
+      "key": "short",
+      "kind": "value",
+      "value": {
+        "description": "1.5",
+        "exponent": -1,
+        "isNaN": false,
+        "significand": "15"
+      }
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": {
+        "description": "-1.5",
+        "exponent": -1,
+        "isNaN": false,
+        "significand": "15"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d08c5a88e0a91163c7533e344a90eb9e5f08fd2ac029794869b908ada7bbea9"
+}

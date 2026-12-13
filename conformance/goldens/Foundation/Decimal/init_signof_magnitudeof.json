@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/init_signof_magnitudeof",
+  "records": [
+    {
+      "key": "minus_from_first",
+      "kind": "value",
+      "value": "-2"
+    },
+    {
+      "key": "plus_from_first",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "both_minus",
+      "kind": "value",
+      "value": "-2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "edd47de5a473a2e1a7e79b26275e9a178d1a2d42068e80a4cb67bc3cecc5942d"
+}

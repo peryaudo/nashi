@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_property_isCanonical",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5608c7aed2fd4dbab4c226491517380629fbd54cc98d297b89add895d1691739"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalround_no_scale",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "1.25"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "940abf5fafffadcdfe6b9f6b0dda7fd5ecc91b8b3ccfe2a1c565e99af2eed03d"
+}

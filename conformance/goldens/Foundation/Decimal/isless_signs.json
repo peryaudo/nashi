@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/isless_signs",
+  "records": [
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zeros",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "far",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "near",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddb58244f1e289c19c24a72daaa4b1c9c7d55f820a9fe8163dae4768956043d6"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/operator_add_subtract_basic",
+  "records": [
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": "0.3"
+    },
+    {
+      "key": "difference",
+      "kind": "value",
+      "value": "0.1"
+    },
+    {
+      "key": "cancel",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5a90fab6323edc870803e01c6afb02f69ff6f9f84d95d99fe33f56664610b94"
+}

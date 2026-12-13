@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_case_CalculationError_underflow",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "601494587428944a969757bab2745da1b738433b473e4207119bb1dc5ebfe3bc"
+}

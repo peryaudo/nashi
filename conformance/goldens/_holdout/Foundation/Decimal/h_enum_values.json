@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Decimal/h_enum_values",
+  "records": [
+    {
+      "key": "modes",
+      "kind": "value",
+      "value": ["NSRoundingMode(rawValue: 3)", "NSRoundingMode(rawValue: 1)", "NSRoundingMode(rawValue: 4)", "NSRoundingMode(rawValue: 9)"]
+    },
+    {
+      "key": "errors",
+      "kind": "value",
+      "value": ["NSCalculationError(rawValue: 4)", "NSCalculationError(rawValue: 2)", "NSCalculationError(rawValue: 5)", "NSCalculationError(rawValue: 100)"]
+    },
+    {
+      "key": "is_up",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_underflow",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "types_match",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b18199a0de177184d528c8a5f3d50b46e987584f4f18dc695c4141fb7998f62"
+}

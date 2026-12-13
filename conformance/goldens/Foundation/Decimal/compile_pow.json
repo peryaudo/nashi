@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_pow",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c670dc595233c4c8f05ef40c9b8bc153cbc07fcaf6e08d48d28d4175624cb16"
+}

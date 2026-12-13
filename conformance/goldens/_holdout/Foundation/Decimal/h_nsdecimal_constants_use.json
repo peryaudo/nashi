@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/h_nsdecimal_constants_use",
+  "records": [
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "difference",
+      "kind": "value",
+      "value": 32759
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89b77766e8e3d7574b41350a80a4aa075f021487b976bc1d92886a40b75ddc31"
+}

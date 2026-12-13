@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_conforms_Comparable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96686a589bbdc699c53f00678f42125c57b12ab61015f0f9efa15e5ed7c6cb92"
+}

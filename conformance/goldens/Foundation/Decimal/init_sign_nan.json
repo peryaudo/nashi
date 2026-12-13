@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/init_sign_nan",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "description": "NaN",
+        "exponent": 0,
+        "isNaN": true,
+        "significand": "0"
+      }
+    },
+    {
+      "key": "sign",
+      "kind": "value",
+      "value": "minus"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eddf1e5af99c55a6a29e1b7348de2eb778cf687d5112421a45d665c48dc91ed3"
+}

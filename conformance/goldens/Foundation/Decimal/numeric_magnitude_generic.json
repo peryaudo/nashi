@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/numeric_magnitude_generic",
+  "records": [
+    {
+      "key": "negated",
+      "kind": "value",
+      "value": "-2.5"
+    },
+    {
+      "key": "negated_zero",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "negated_nan",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "magnitude",
+      "kind": "value",
+      "value": "1.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75f8949d5dc002a2594f6cd5e51028328f9ba374e221cb9442adbf8326981e91"
+}

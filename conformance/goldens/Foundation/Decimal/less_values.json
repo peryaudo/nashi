@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/less_values",
+  "records": [
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "exponent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f37757cd61a3bab3497ce354f3b9eb13fd04de1f7bf293557aad60482196bba9"
+}

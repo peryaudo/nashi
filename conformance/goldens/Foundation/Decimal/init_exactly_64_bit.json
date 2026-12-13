@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/init_exactly_64_bit",
+  "records": [
+    {
+      "key": "uint64_max",
+      "kind": "value",
+      "value": "18446744073709551615"
+    },
+    {
+      "key": "int64_min",
+      "kind": "value",
+      "value": "-9223372036854775808"
+    },
+    {
+      "key": "int8_minus_one",
+      "kind": "value",
+      "value": "-1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "122fd638bcd1ff61c11d49b12ae25cd95bce2772e1300be5981a13a46eecbddb"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_operator_add_assign",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad5b5da19342909b4c9ace52428ba4be49433c04125ba1f3299f738658dab4de"
+}

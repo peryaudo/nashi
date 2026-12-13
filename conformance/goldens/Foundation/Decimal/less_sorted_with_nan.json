@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/less_sorted_with_nan",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["NaN", "-1", "2"]
+    },
+    {
+      "key": "max",
+      "kind": "value",
+      "value": "2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bb33c7bf585c9972932ed647509b6dfb0e72d0027a0fd0e2a2d6c171a752094"
+}

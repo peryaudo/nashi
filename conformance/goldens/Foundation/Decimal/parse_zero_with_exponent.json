@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/parse_zero_with_exponent",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db5407313807d18661ae40b20dd764035088f53c624cb62f38af4cd0d4b9b7fe"
+}

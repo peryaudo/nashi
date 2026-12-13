@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/Decimal/calculationerror_noerror_cases",
+  "records": [
+    {
+      "key": "add",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subtract",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "multiply",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "divide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "power",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shift",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "normalize",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e545f52f5a2560949ca07f999f417fc7d2d3ee3f13b075b9679c7d8d24e606ec"
+}

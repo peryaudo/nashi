@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_enum_CalculationError",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6156f7225069b1000359967c78c4fc7847c977224bc492d7291cd71c7e120b35"
+}

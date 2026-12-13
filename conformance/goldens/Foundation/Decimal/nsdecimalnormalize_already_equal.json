@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalnormalize_already_equal",
+  "records": [
+    {
+      "key": "before_a_exponent",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "before_b_exponent",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": {
+        "description": "3",
+        "exponent": 0,
+        "isNaN": false,
+        "significand": "3"
+      }
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": {
+        "description": "4",
+        "exponent": 0,
+        "isNaN": false,
+        "significand": "4"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffea4a376c36dd0182a0533cbd36ca643e0f4b246d151ad6269ca3f728586e5f"
+}

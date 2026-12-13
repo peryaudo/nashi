@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Decimal/constants_magnitude_relations",
+  "records": [
+    {
+      "key": "least_is_negated_greatest",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "normal_equals_nonzero",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "greatest",
+      "kind": "value",
+      "value": {
+        "description": "3402823669209384634633746074317682114550000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "exponent": 127,
+        "isNaN": false,
+        "significand": "340282366920938463463374607431768211455"
+      }
+    },
+    {
+      "key": "normal",
+      "kind": "value",
+      "value": {
+        "description": "0.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "exponent": -127,
+        "isNaN": false,
+        "significand": "1"
+      }
+    },
+    {
+      "key": "nonzero",
+      "kind": "value",
+      "value": {
+        "description": "0.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "exponent": -127,
+        "isNaN": false,
+        "significand": "1"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "952dacac7565bc56bb6b458bd14d869837a04ee2a76c542f98386b8cc332d242"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/operator_rounding_over_precision",
+  "records": [
+    {
+      "key": "product",
+      "kind": "value",
+      "value": "152415787532388367526596557677488187881"
+    },
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": "100000000000000000000000000000000000001"
+    },
+    {
+      "key": "half",
+      "kind": "value",
+      "value": "10000000000000000000000000000000000000.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b29a53b63e50d25aa20cf95480e332393c6bf255595ef0f881d9273a1bbd9ba"
+}

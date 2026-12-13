@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/parse_nil_locale",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": "1.5"
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "case3",
+      "kind": "value",
+      "value": "7"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f23f8e414732f544af6bd50ee8fb529dd68668d2e761997b7883707ff4c9c74"
+}

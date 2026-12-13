@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/Decimal/h_nsdecimal_normalize_compact",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": {
+        "description": "250.000",
+        "exponent": -3,
+        "isNaN": false,
+        "significand": "250000"
+      }
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": {
+        "description": "0.004",
+        "exponent": -3,
+        "isNaN": false,
+        "significand": "4"
+      }
+    },
+    {
+      "key": "compacted",
+      "kind": "value",
+      "value": {
+        "description": "250",
+        "exponent": 1,
+        "isNaN": false,
+        "significand": "25"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2abb773dc9eaef99c6d5b5ae6fe6fe5fbcc875fd22f3d3c6876b9d920bd6911"
+}

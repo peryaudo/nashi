@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/codable_encode_calls_fraction",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["keyed", "exponent/0 Int32 -1", "length/1 UInt32 1", "isNegative/2 Bool false", "isCompact/3 Bool true", "mantissa/4 unkeyed", "element UInt16 15", "element UInt16 0", "element UInt16 0", "element UInt16 0", "element UInt16 0", "element UInt16 0", "element UInt16 0", "element UInt16 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69cfcbc8549c9d067ec19b6045785ade0f3480e4d7d67664a032ac6c609ea75b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_bridge_to_object",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e6bd6baf26da388311e3f335dc80c2007eb2070bf9e373ac6ad52571f63740f"
+}

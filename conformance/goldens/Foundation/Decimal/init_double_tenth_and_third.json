@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/init_double_tenth_and_third",
+  "records": [
+    {
+      "key": "tenth",
+      "kind": "value",
+      "value": {
+        "description": "0.1",
+        "exponent": -1,
+        "isNaN": false,
+        "significand": "1"
+      }
+    },
+    {
+      "key": "third",
+      "kind": "value",
+      "value": {
+        "description": "0.333333333333333248",
+        "exponent": -18,
+        "isNaN": false,
+        "significand": "333333333333333248"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd056b3257798eea9560927ac3387bce1014d973396bfc1c2b0bcafdef19b0eb"
+}

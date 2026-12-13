@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_init_floatLiteral",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62769d5bb9fbb1bff7cdbb8ab255d4421b85eb9d29786039da14f60d7386815c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_case_RoundingMode_bankers",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d141b38fe073b8e2273a9a842cf0311b06bd0b4a7dcaa1aba1649330b8400cd"
+}

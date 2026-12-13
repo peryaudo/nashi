@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_init_Int8",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a647416216b112f21273fa2c8d09550d0a91710d0834d7dbc25e3db03385434"
+}

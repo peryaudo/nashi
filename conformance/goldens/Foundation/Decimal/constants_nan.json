@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/constants_nan",
+  "records": [
+    {
+      "key": "quiet_is_nan",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan_is_nan",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76c508ea3ad2b0eae3d286515bff00c637cfca0028e0e5e47c6bc9af23515870"
+}

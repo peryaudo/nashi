@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Decimal/equality_and_order_nan",
+  "records": [
+    {
+      "key": "nan_equal_nan",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan_less_one",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "one_less_nan",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nan_equal_one",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "minus_less_nan",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85231bc4a61e92b3e97ce51e0bd618ebb146aa733d0e377e3a0d3942c84c76ee"
+}

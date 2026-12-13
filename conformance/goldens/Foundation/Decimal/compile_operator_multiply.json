@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_operator_multiply",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22b0ffbefe2948f5d11f17fd007d7c55a5e79b203bf59dcf386cba2c5e23dc83"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Decimal/h_nsdecimal_string",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": "-0.0625"
+    },
+    {
+      "key": "fr_FR",
+      "kind": "value",
+      "value": "-0,0625"
+    },
+    {
+      "key": "en_US",
+      "kind": "value",
+      "value": "-0.0625"
+    },
+    {
+      "key": "dictionary",
+      "kind": "value",
+      "value": "-0#0625"
+    },
+    {
+      "key": "empty_dictionary",
+      "kind": "value",
+      "value": "-0.0625"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8652cab1771602cc678457ab68028af7176b16edf9ef6b6bc968fa4bd26fd5a"
+}

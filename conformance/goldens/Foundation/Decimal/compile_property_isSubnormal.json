@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_property_isSubnormal",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "991010f52b365e950a6a1a35c97907178bbf2fbc991da1d3c442776415f21336"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/constants_radix_exponent",
+  "records": [
+    {
+      "key": "rebuilt",
+      "kind": "value",
+      "value": "1234.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "802fc016de70de53f5d80fced025ced0b2b906fb79c5f2c22166ed371461e4e4"
+}

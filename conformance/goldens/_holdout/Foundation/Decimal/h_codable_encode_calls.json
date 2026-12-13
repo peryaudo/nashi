@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/h_codable_encode_calls",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["keyed", "exponent/0 Int32 2", "length/1 UInt32 1", "isNegative/2 Bool true", "isCompact/3 Bool true", "mantissa/4 unkeyed", "element UInt16 64", "element UInt16 0", "element UInt16 0", "element UInt16 0", "element UInt16 0", "element UInt16 0", "element UInt16 0", "element UInt16 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b17348e773275e7516b1b820c3b64c1070314a6b00dd4e0a33ccff94f361f82a"
+}

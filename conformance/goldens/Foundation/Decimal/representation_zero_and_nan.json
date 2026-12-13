@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Decimal/representation_zero_and_nan",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": {
+        "description": "0",
+        "exponent": 0,
+        "isNaN": false,
+        "significand": "0"
+      }
+    },
+    {
+      "key": "parsed_zero",
+      "kind": "value",
+      "value": {
+        "description": "0",
+        "exponent": -3,
+        "isNaN": false,
+        "significand": "0"
+      }
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": {
+        "description": "NaN",
+        "exponent": 0,
+        "isNaN": true,
+        "significand": "0"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f98658a56bee71b5536a58aa59bc9c25313e867e0f9775a53e4418dfd6e284e3"
+}

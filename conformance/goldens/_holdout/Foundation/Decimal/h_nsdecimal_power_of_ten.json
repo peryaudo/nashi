@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Decimal/h_nsdecimal_power_of_ten",
+  "records": [
+    {
+      "key": "case0_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "case0_result",
+      "kind": "value",
+      "value": "-32500"
+    },
+    {
+      "key": "case1_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "case1_result",
+      "kind": "value",
+      "value": "0.005"
+    },
+    {
+      "key": "case2_error",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "case2_result",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "case3_error",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "case3_result",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5771110d802a4c9b29de26047447e14b7f683444b11802b8d84add5ab7017ed8"
+}

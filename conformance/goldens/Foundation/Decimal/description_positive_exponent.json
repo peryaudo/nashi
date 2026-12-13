@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/description_positive_exponent",
+  "records": [
+    {
+      "key": "e3",
+      "kind": "value",
+      "value": "1000"
+    },
+    {
+      "key": "e40",
+      "kind": "value",
+      "value": "70000000000000000000000000000000000000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "842382b3da2050d777965ca5f78b2901df64758b225133a8c339ccd22776560d"
+}

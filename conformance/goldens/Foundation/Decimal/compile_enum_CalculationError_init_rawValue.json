@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_enum_CalculationError_init_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c83b2230dce8b6d32d447d1a4be8ac11e608d8617a90fbdf16f2ca7fbaa24865"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/istotallyordered_nan",
+  "records": [
+    {
+      "key": "nan_one",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "one_nan",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nan_nan",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8937e182cf3903bc35581213b7a68458630cd95b6c9df0215083cc6f7d027f4"
+}

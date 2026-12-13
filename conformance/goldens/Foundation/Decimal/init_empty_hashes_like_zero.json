@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/init_empty_hashes_like_zero",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8318af7277e47b77249665127935641420ad514c49ffa09c828e769c61296f0d"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/Decimal/h_ulp_next_values",
+  "records": [
+    {
+      "key": "a_ulp",
+      "kind": "value",
+      "value": "0.0000000000000000000000000000000000000001"
+    },
+    {
+      "key": "a_up",
+      "kind": "value",
+      "value": "0.0040000000000000000000000000000000000001"
+    },
+    {
+      "key": "a_down",
+      "kind": "value",
+      "value": "0.0039999999999999999999999999999999999999"
+    },
+    {
+      "key": "a_magnitude",
+      "kind": "value",
+      "value": "0.004"
+    },
+    {
+      "key": "b_ulp",
+      "kind": "value",
+      "value": "0.000000000000000000000000000000000001"
+    },
+    {
+      "key": "b_up",
+      "kind": "value",
+      "value": "-69.999999999999999999999999999999999999"
+    },
+    {
+      "key": "b_down",
+      "kind": "value",
+      "value": "-70.000000000000000000000000000000000001"
+    },
+    {
+      "key": "b_magnitude",
+      "kind": "value",
+      "value": "70"
+    },
+    {
+      "key": "c_ulp",
+      "kind": "value",
+      "value": "0.0000000000000000000000000000000000001"
+    },
+    {
+      "key": "c_up",
+      "kind": "value",
+      "value": "12.2500000000000000000000000000000000001"
+    },
+    {
+      "key": "c_down",
+      "kind": "value",
+      "value": "12.2499999999999999999999999999999999999"
+    },
+    {
+      "key": "c_magnitude",
+      "kind": "value",
+      "value": "12.25"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a6d0dcd60793bb5774777e55e2747e1593526c9a92baf4a3c75df852e6980a7"
+}

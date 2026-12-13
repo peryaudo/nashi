@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/codable_plist_xml_form",
+  "records": [
+    {
+      "key": "xml",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<dict>\n\t\t<key>exponent</key>\n\t\t<integer>-1</integer>\n\t\t<key>isCompact</key>\n\t\t<true/>\n\t\t<key>isNegative</key>\n\t\t<false/>\n\t\t<key>length</key>\n\t\t<integer>1</integer>\n\t\t<key>mantissa</key>\n\t\t<array>\n\t\t\t<integer>15</integer>\n\t\t\t<integer>0</integer>\n\t\t\t<integer>0</integer>\n\t\t\t<integer>0</integer>\n\t\t\t<integer>0</integer>\n\t\t\t<integer>0</integer>\n\t\t\t<integer>0</integer>\n\t\t\t<integer>0</integer>\n\t\t</array>\n\t</dict>\n</array>\n</plist>\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13f945367ca18e689ffb59d513c2123973edeccdc4281adcfb915d43cf535818"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_property_nextDown",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "533e6cc82f89cd1fc5ca6ae1f5731886fa953c65a9fa01bd8f61d350075b0ce8"
+}

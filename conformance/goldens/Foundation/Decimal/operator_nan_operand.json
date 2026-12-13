@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/operator_nan_operand",
+  "records": [
+    {
+      "key": "add",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subtract",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "multiply",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "divide",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "899f61e8d246f59b34973239bfd3518b99ad47b4fc535c88cd1bfb7fbcc05d3e"
+}

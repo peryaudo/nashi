@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/bridge_any_conditional_nan",
+  "records": [
+    {
+      "key": "isNaN",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e8a0b841d8f118f5e438781c04540e5edec736e06277e7e2c850c8299daddbb"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/init_integer_representation",
+  "records": [
+    {
+      "key": "int",
+      "kind": "value",
+      "value": {
+        "description": "1200",
+        "exponent": 2,
+        "isNaN": false,
+        "significand": "12"
+      }
+    },
+    {
+      "key": "uint64",
+      "kind": "value",
+      "value": {
+        "description": "10000000000000000000",
+        "exponent": 19,
+        "isNaN": false,
+        "significand": "1"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e903ee832fb5d705b4eb12b770e5f06b4c3ea34ee33a1db43dc2115a536ddbba"
+}

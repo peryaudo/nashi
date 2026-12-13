@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/init_sign_minus_zero",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "description": "0",
+        "exponent": 0,
+        "isNaN": false,
+        "significand": "0"
+      }
+    },
+    {
+      "key": "sign",
+      "kind": "value",
+      "value": "plus"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e35faefa830015154dbfb290396ff03633f1b3851032cdc4625aab9afd54636e"
+}

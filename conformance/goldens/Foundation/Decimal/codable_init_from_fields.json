@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/codable_init_from_fields",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": ["-123.45"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55cef7647881d27cbf920caa66d1c87456562af93db22a3e87c6f6e136319794"
+}

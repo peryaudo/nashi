@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/bridge_any_conditional",
+  "records": [
+    {
+      "key": "nsnumber",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsdecimalnumber",
+      "kind": "value",
+      "value": "3.75"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9364ff906227d512e13ee4780b1c695f9f43d49711766d3049e1f714694bd487"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/constants_radix_shift",
+  "records": [
+    {
+      "key": "shifted",
+      "kind": "value",
+      "value": "0.07"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81a72fb570bacd91c761e92ae302495bba7231bf5c6da7f2a2cb861f7ee88f4c"
+}

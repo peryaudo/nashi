@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/negate_zero_and_nan",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "zero_sign",
+      "kind": "value",
+      "value": "plus"
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan_description",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b181e4cdeb6392d9f117a5d523a3ffa3460b2c3038f53c715158afd6b1b1315a"
+}

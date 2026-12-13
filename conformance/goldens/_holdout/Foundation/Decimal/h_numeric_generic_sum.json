@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/h_numeric_generic_sum",
+  "records": [
+    {
+      "key": "dot",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "negated",
+      "kind": "value",
+      "value": "6.5"
+    },
+    {
+      "key": "magnitude",
+      "kind": "value",
+      "value": "6.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "674afc992110af3c0e6ebf7bbba4bbae4a43b886bee352a1b87a69ab496f6228"
+}

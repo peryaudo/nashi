@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Decimal/h_representation_values",
+  "records": [
+    {
+      "key": "thousands",
+      "kind": "value",
+      "value": {
+        "description": "45000",
+        "exponent": 3,
+        "isNaN": false,
+        "significand": "45"
+      }
+    },
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": {
+        "description": "0.25",
+        "exponent": -2,
+        "isNaN": false,
+        "significand": "25"
+      }
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": {
+        "description": "-70000",
+        "exponent": 4,
+        "isNaN": false,
+        "significand": "7"
+      }
+    },
+    {
+      "key": "difference",
+      "kind": "value",
+      "value": {
+        "description": "10",
+        "exponent": 1,
+        "isNaN": false,
+        "significand": "1"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63f489f63492a750f75a16766c32d616d2c4321b8893469d28d467e39cf6275b"
+}

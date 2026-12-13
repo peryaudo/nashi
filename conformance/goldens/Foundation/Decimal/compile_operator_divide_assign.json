@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_operator_divide_assign",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7a670781deab6fc2fc738fda09d8353a063496efb18adb1bdb47dd027c3ee68"
+}

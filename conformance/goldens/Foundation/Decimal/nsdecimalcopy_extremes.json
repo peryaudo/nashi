@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalcopy_extremes",
+  "records": [
+    {
+      "key": "greatest",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tiny",
+      "kind": "value",
+      "value": {
+        "description": "0.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "exponent": -127,
+        "isNaN": false,
+        "significand": "1"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ff4ff01a6bd468e6605caab44e4b2c68e80856ca402593fef2eff8d8ca93975"
+}

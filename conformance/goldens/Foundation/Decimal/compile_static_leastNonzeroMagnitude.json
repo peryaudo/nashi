@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_static_leastNonzeroMagnitude",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba5da78a2bcb599dc75b98d1df251b9fd20eaf09d75962e4cceb3c8f8be8f453"
+}

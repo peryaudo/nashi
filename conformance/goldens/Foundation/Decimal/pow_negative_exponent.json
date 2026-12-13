@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/pow_negative_exponent",
+  "records": [
+    {
+      "key": "isNaN",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "0.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01432ca1f1278fc64b3ac80fe955fea299636bd31a094c5e9a74f4cb2d581b25"
+}

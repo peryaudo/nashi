@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/codable_decode_wrong_type",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "typeMismatch"
+    },
+    {
+      "key": "real",
+      "kind": "value",
+      "value": "typeMismatch"
+    },
+    {
+      "key": "empty_dictionary",
+      "kind": "value",
+      "value": "other"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e29623b02ce33798590fccb7d92765994689c02b42a91a1a920b529dfbb87c3"
+}

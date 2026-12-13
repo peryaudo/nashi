@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_case_CalculationError_overflow",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "628c38d1367535eb85183cad417a575d145b2b167287f07a2f9aa6f4c4a63b2b"
+}

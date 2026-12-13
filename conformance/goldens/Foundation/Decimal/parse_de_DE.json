@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/parse_de_DE",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": "1.5"
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "case3",
+      "kind": "value",
+      "value": "1234.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f720322934b362dc9d42389463a5ccfa25375017acc4e7aa65bfaa08fe5353d"
+}

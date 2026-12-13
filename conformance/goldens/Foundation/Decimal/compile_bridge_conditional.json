@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_bridge_conditional",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d762728bc9a5f7b8e6d500b28c923afa61521ff8a5ba32ef84af13adc25ce1b6"
+}

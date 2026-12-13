@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalcompare_signs_and_exponents",
+  "records": [
+    {
+      "key": "negative_positive",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "large",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "negative_zero",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee6ba650916cdc8c8245f541129f21b6df244385c3d1bdba13778f7b632a18c4"
+}

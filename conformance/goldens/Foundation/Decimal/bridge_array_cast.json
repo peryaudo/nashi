@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/bridge_array_cast",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["1", "2.5"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eca2770177ad5853109cc77a0d7b4a0d0bdbaffb3409f03f64c369b8be501c14"
+}

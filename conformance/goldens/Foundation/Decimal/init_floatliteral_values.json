@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/init_floatliteral_values",
+  "records": [
+    {
+      "key": "tenth",
+      "kind": "value",
+      "value": "0.1"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "3.132999999999999488"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b5f2f35fd4b62c814bd04e5f961434f916f7c96f806ca56a81348614525c871"
+}

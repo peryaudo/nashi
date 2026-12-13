@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_init_sign_exponent_significand",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a98743e97fbf9a133027460820266bd9eb2df02b6952f62ea5bb0f274ce67f77"
+}

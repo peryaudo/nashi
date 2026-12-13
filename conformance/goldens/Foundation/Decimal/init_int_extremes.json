@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Decimal/init_int_extremes",
+  "records": [
+    {
+      "key": "int_min",
+      "kind": "value",
+      "value": "-9223372036854775808"
+    },
+    {
+      "key": "int_max",
+      "kind": "value",
+      "value": "9223372036854775807"
+    },
+    {
+      "key": "int8_min",
+      "kind": "value",
+      "value": "-128"
+    },
+    {
+      "key": "int16_min",
+      "kind": "value",
+      "value": "-32768"
+    },
+    {
+      "key": "int32_min",
+      "kind": "value",
+      "value": "-2147483648"
+    },
+    {
+      "key": "int64_min",
+      "kind": "value",
+      "value": "-9223372036854775808"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ee2429bc53b664ab49548a7f924aa1268f5ac7eeb3599e65a87346d742388f1"
+}

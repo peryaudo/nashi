@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/bridge_to_nsdecimalnumber_nan",
+  "records": [
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "is_not_a_number",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "big",
+      "kind": "value",
+      "value": "12345678901234567890123456789012345678"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41210683823b7ebec39a2c60d8f4c43f28e29cacb53ea1ca06a541ed09e0e7bd"
+}

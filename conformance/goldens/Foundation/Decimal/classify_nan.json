@@ -1,0 +1,60 @@
+{
+  "probe": "Foundation/Decimal/classify_nan",
+  "records": [
+    {
+      "key": "nan_class",
+      "kind": "value",
+      "value": "quietNaN"
+    },
+    {
+      "key": "nan_sign",
+      "kind": "value",
+      "value": "minus"
+    },
+    {
+      "key": "nan_flags",
+      "kind": "value",
+      "value": {
+        "isCanonical": true,
+        "isFinite": false,
+        "isInfinite": false,
+        "isNaN": true,
+        "isNormal": false,
+        "isSignMinus": true,
+        "isSignaling": false,
+        "isSignalingNaN": false,
+        "isSubnormal": false,
+        "isZero": false
+      }
+    },
+    {
+      "key": "quiet_class",
+      "kind": "value",
+      "value": "quietNaN"
+    },
+    {
+      "key": "quiet_sign",
+      "kind": "value",
+      "value": "minus"
+    },
+    {
+      "key": "quiet_flags",
+      "kind": "value",
+      "value": {
+        "isCanonical": true,
+        "isFinite": false,
+        "isInfinite": false,
+        "isNaN": true,
+        "isNormal": false,
+        "isSignMinus": true,
+        "isSignaling": false,
+        "isSignalingNaN": false,
+        "isSubnormal": false,
+        "isZero": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4384bfa3a0aad1cdacc47b8c8a119e9340c3838942fd00c147ba92042590970"
+}

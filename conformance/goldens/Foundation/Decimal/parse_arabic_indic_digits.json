@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/parse_arabic_indic_digits",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23e978a3718c92e3b6394888917a38592d8cd7fe666b0b1b4cffd46b753933fb"
+}

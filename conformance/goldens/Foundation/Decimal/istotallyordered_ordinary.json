@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/istotallyordered_ordinary",
+  "records": [
+    {
+      "key": "less",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "greater",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee002cfa4198d4d9e9382bdfe1e6982a57ab6079edf1bc66c075909a84d0f074"
+}

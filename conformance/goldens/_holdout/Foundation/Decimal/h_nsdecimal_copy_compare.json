@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Decimal/h_nsdecimal_copy_compare",
+  "records": [
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": {
+        "description": "0.0007",
+        "exponent": -4,
+        "isNaN": false,
+        "significand": "7"
+      }
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "greater",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "less",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abbc2245f280b00ff5f82592e483a73486e92021ffbc2a2d86ca951744ff7075"
+}

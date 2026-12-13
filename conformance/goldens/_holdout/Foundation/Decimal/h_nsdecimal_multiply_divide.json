@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/Decimal/h_nsdecimal_multiply_divide",
+  "records": [
+    {
+      "key": "plain_multiply",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "plain_product",
+      "kind": "value",
+      "value": "-2194787380219478738385459533638545953370"
+    },
+    {
+      "key": "plain_divide",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "plain_quotient",
+      "kind": "value",
+      "value": "0.71428571428571428571428571428571428571"
+    },
+    {
+      "key": "down_multiply",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "down_product",
+      "kind": "value",
+      "value": "-2194787380219478738385459533638545953370"
+    },
+    {
+      "key": "down_divide",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "down_quotient",
+      "kind": "value",
+      "value": "0.71428571428571428571428571428571428571"
+    },
+    {
+      "key": "up_multiply",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "up_product",
+      "kind": "value",
+      "value": "-2194787380219478738385459533638545953370"
+    },
+    {
+      "key": "up_divide",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "up_quotient",
+      "kind": "value",
+      "value": "0.71428571428571428571428571428571428571"
+    },
+    {
+      "key": "bankers_multiply",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bankers_product",
+      "kind": "value",
+      "value": "-2194787380219478738385459533638545953370"
+    },
+    {
+      "key": "bankers_divide",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bankers_quotient",
+      "kind": "value",
+      "value": "0.71428571428571428571428571428571428571"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef3f116284d3fd3805aec0a088e6d697908c0b11a6c3a21ce646f85a775d215d"
+}

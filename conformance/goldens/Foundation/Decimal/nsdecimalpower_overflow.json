@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalpower_overflow",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "998c52392a63dd5ad654560bc7b686080eae80aefebd63d70b9f2cff2e20864f"
+}

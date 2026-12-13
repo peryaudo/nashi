@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/Decimal/h_nsdecimal_add_subtract",
+  "records": [
+    {
+      "key": "plain_add",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "plain_sum",
+      "kind": "value",
+      "value": "-1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "plain_subtract",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "plain_difference",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "down_add",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "down_sum",
+      "kind": "value",
+      "value": "-1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "down_subtract",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "down_difference",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "up_add",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "up_sum",
+      "kind": "value",
+      "value": "-1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "up_subtract",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "up_difference",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "bankers_add",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "bankers_sum",
+      "kind": "value",
+      "value": "-1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "bankers_subtract",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "bankers_difference",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e717ff2ea13cbff4d15fbee7bc09d5990f470b67deb80c7b729b612847296772"
+}

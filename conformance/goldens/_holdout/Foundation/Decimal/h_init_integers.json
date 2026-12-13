@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/h_init_integers",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["123456789", "-100", "32000", "-2000000000", "9223372036854775000", "18446744073709551000", "128", "40000", "4000000000", "9223372036854775809"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2cf63d7baa28a47adad42c0cccd7489155be6dd2c291057bf5cd83b1a5fedb2e"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Decimal/h_init_double_fractions",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": {
+        "description": "0.7",
+        "exponent": -1,
+        "isNaN": false,
+        "significand": "7"
+      }
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": {
+        "description": "0.666666666666666496",
+        "exponent": -18,
+        "isNaN": false,
+        "significand": "666666666666666496"
+      }
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": {
+        "description": "-9876.543210000001024",
+        "exponent": -15,
+        "isNaN": false,
+        "significand": "9876543210000001024"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82854618f01a92e7cbb41ee737b30be34308bbd3b2b792079d65b93f3059abf4"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_operator_subtract_assign",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff48a8d7261399854bfce0df14f079154481ff3c67d80ba123fded5f245d6736"
+}

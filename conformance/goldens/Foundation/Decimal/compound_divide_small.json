@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/compound_divide_small",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "isZero",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isNaN",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "559c2af55604467468aebe91d2bea10aeb0bf19d6d9b3569d3e130b15cc700de"
+}

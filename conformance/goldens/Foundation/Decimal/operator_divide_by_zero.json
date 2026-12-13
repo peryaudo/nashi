@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/operator_divide_by_zero",
+  "records": [
+    {
+      "key": "isNaN",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76d408abdec4b19a8e0330fa989efa8523b6a82743280e838f719f4a953961cf"
+}

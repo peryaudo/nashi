@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/init_double_greatest",
+  "records": [
+    {
+      "key": "greatest",
+      "kind": "value",
+      "value": {
+        "description": "NaN",
+        "exponent": 0,
+        "isNaN": true,
+        "significand": "0"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc9faafdfc88386737f2429a9d0833d9dc675b6c6e8adcb215ea8903884ad739"
+}

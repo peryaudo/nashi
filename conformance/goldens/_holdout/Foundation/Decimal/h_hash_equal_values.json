@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Decimal/h_hash_equal_values",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hash_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "set_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "hash_into_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "close_hash_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a817dcc048cd7ff9110f1e698cf7ae315d009c39d4b4dba4806812d8bc712802"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/description_small_fraction",
+  "records": [
+    {
+      "key": "e_minus_5",
+      "kind": "value",
+      "value": "0.00001"
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": "-0.000000000000000000000001"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6be85952a8d59c0fd7569f4141c8f57899969f3181daf02f253b2f38a6385aee"
+}

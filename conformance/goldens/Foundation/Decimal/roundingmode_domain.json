@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Decimal/roundingmode_domain",
+  "records": [
+    {
+      "key": "plain_raw",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "plain_description",
+      "kind": "value",
+      "value": "NSRoundingMode(rawValue: 0)"
+    },
+    {
+      "key": "down_raw",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "down_description",
+      "kind": "value",
+      "value": "NSRoundingMode(rawValue: 1)"
+    },
+    {
+      "key": "up_raw",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "up_description",
+      "kind": "value",
+      "value": "NSRoundingMode(rawValue: 2)"
+    },
+    {
+      "key": "bankers_raw",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "bankers_description",
+      "kind": "value",
+      "value": "NSRoundingMode(rawValue: 3)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb0a60529b8dc2e7602cf8241ed5f49deabe038920f21ee6cfbdce6d61939312"
+}

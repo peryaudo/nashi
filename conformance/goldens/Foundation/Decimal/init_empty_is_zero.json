@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/init_empty_is_zero",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "description": "0",
+        "exponent": 0,
+        "isNaN": false,
+        "significand": "0"
+      }
+    },
+    {
+      "key": "equals_zero",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "568959d633cdaa8beb31b2e3f8fd6c267059d397c201ed37215ba3022b68ad23"
+}

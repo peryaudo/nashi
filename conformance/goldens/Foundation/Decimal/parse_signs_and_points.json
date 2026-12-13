@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Decimal/parse_signs_and_points",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": "5"
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": "-0.5"
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": "0.5"
+    },
+    {
+      "key": "case3",
+      "kind": "value",
+      "value": "5"
+    },
+    {
+      "key": "case4",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "case5",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ead77381864a41328455c94f89a99d5e1f610629b0d486020c51603fbce1b9d"
+}

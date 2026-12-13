@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Decimal/init_narrow_maximums",
+  "records": [
+    {
+      "key": "int8_max",
+      "kind": "value",
+      "value": "127"
+    },
+    {
+      "key": "int16_max",
+      "kind": "value",
+      "value": "32767"
+    },
+    {
+      "key": "int32_max",
+      "kind": "value",
+      "value": "2147483647"
+    },
+    {
+      "key": "int64_max",
+      "kind": "value",
+      "value": "9223372036854775807"
+    },
+    {
+      "key": "uint8_zero",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "uint_zero",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "936c1fb84dd11e371c0df4a68df58bed6312119f079a6d2df19d95dee36a56a6"
+}

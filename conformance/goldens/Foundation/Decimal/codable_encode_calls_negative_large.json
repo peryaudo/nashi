@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/codable_encode_calls_negative_large",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["keyed", "exponent/0 Int32 1", "length/1 UInt32 6", "isNegative/2 Bool true", "isCompact/3 Bool true", "mantissa/4 unkeyed", "element UInt16 33045", "element UInt16 28217", "element UInt16 51633", "element UInt16 18110", "element UInt16 6962", "element UInt16 10212", "element UInt16 0", "element UInt16 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f6bbcec9b74bab20f54ce93c7b7f08e604ea59efd3f6f9b2fe618397b8a35ea"
+}

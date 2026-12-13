@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/init_floatliteral_negative",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "-2.5"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "-0.001"
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": "-7"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af1589262cdfcfe994f707578146aa415e767ab1c9636718345c8ac9cabe89e4"
+}

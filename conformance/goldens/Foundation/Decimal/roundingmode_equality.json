@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/roundingmode_equality",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain_down",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "up",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35a56d73313e9cb9c9571637ca7cc785569c418a7fb092a39cbec14e2a35989d"
+}

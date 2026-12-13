@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/isequal_signs",
+  "records": [
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zeros",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "far",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "near",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30400f7fd8968bb8cd6c22f9ac704d0c45e0e609ca49671ba1c57b1dc4ff86bf"
+}

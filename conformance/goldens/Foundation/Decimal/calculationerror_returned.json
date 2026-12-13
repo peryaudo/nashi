@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Decimal/calculationerror_returned",
+  "records": [
+    {
+      "key": "noError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lossOfPrecision",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "overflow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "underflow",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "divideByZero",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1197a06f7bab54623a9f952030e7ca43fb3c3ae9afbad3738ef66f8b499200b"
+}

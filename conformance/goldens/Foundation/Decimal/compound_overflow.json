@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/compound_overflow",
+  "records": [
+    {
+      "key": "add",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "subtract",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "multiply",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d02cbf3ede4bcc77efb7d9f06f8f62ae51e18b77b8dea159218015fc2f5ef9b"
+}

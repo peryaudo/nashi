@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_NSDecimalMultiplyByPowerOf10",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "503f9b2cfd7d99da04c540620263b56f389f02c93ed5405ddccf1159e898081b"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/pow_basic",
+  "records": [
+    {
+      "key": "two_ten",
+      "kind": "value",
+      "value": "1024"
+    },
+    {
+      "key": "negative_base",
+      "kind": "value",
+      "value": "-27"
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": "5.0625"
+    },
+    {
+      "key": "one",
+      "kind": "value",
+      "value": "7.25"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "414e0248b16046b2a6a8ca98a53ec33c7fec2f80a4f77fec1e1bac038f2073ee"
+}

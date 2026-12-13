@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/distance_to_values",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": "0.75"
+    },
+    {
+      "key": "backward",
+      "kind": "value",
+      "value": "-0.75"
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70ed1f0b26aa5d18587f77f978ea87f67d4e91fd5c796885393cec8cca0ebd73"
+}

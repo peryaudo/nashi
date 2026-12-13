@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_static_radix",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d93018475678101fefde5bf92609b3e656c098b9bcdc42ec3de56fde002aa690"
+}

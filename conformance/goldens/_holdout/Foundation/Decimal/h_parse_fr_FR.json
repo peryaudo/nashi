@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/h_parse_fr_FR",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": "2.75"
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": "1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cc564bc200133235bb190d93bca582c891135c7a4d6d8034f5a1d2d0c929705"
+}

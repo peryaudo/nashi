@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/h_parse_nil_locale",
+  "records": [
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": "-9.25"
+    },
+    {
+      "key": "comma",
+      "kind": "value",
+      "value": "9"
+    },
+    {
+      "key": "letters",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1db9489fa4b3ae08705a512375c62b59b557aa6599a39bf1ab33846ab6258be1"
+}

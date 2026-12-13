@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/Decimal/calculationerror_domain",
+  "records": [
+    {
+      "key": "noError_raw",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "noError_description",
+      "kind": "value",
+      "value": "NSCalculationError(rawValue: 0)"
+    },
+    {
+      "key": "lossOfPrecision_raw",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "lossOfPrecision_description",
+      "kind": "value",
+      "value": "NSCalculationError(rawValue: 1)"
+    },
+    {
+      "key": "overflow_raw",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "overflow_description",
+      "kind": "value",
+      "value": "NSCalculationError(rawValue: 3)"
+    },
+    {
+      "key": "underflow_raw",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "underflow_description",
+      "kind": "value",
+      "value": "NSCalculationError(rawValue: 2)"
+    },
+    {
+      "key": "divideByZero_raw",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "divideByZero_description",
+      "kind": "value",
+      "value": "NSCalculationError(rawValue: 4)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "307bcae0daa2ecf7d4c711a0443ae2a09b99ca3ea38d7ded666055f832014fb2"
+}

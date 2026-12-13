@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalnormalize_one_and_tiny",
+  "records": [
+    {
+      "key": "before_a_exponent",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "before_b_exponent",
+      "kind": "value",
+      "value": -5
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": {
+        "description": "1.00000",
+        "exponent": -5,
+        "isNaN": false,
+        "significand": "100000"
+      }
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": {
+        "description": "0.00001",
+        "exponent": -5,
+        "isNaN": false,
+        "significand": "1"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c75bd51b9c8a89345f3d07d5e6d4b4a5a04d779d6532b0319e3d5a7d57056c4a"
+}

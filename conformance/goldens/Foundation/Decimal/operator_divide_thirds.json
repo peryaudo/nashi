@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/operator_divide_thirds",
+  "records": [
+    {
+      "key": "third",
+      "kind": "value",
+      "value": "0.33333333333333333333333333333333333333"
+    },
+    {
+      "key": "two_thirds",
+      "kind": "value",
+      "value": "0.66666666666666666666666666666666666666"
+    },
+    {
+      "key": "minus_two_thirds",
+      "kind": "value",
+      "value": "-0.66666666666666666666666666666666666666"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac29eafe0698e5a50fb3b677cc3a65828a7ed88fe5727a60ff5e302118fd73eb"
+}

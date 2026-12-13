@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_conforms_AdditiveArithmetic",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e9481b3b997ddd4403af37b26c70a95f437d2c971e81a89740465cc58513ce7"
+}

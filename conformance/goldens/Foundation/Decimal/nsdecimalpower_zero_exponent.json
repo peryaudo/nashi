@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalpower_zero_exponent",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2df47d12bb3cf1295553bb0f6c1105721f5c646a77b3a4a17f3f2d6c7f474076"
+}

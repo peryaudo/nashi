@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_typealias_CalculationError",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b985bdbbfcaac8f40fe6616e6ad0598b72943805ecf330c3182ec3564f8f4306"
+}

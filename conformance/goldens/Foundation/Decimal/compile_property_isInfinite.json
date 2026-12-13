@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_property_isInfinite",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68cc9800a49d177b06c71fa47acc74a933f394c9c00fb92bff16c7840a10fa6c"
+}

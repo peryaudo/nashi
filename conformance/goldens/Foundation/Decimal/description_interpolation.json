@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/description_interpolation",
+  "records": [
+    {
+      "key": "describing",
+      "kind": "value",
+      "value": "-12.34"
+    },
+    {
+      "key": "reflecting",
+      "kind": "value",
+      "value": "-12.34"
+    },
+    {
+      "key": "interpolated",
+      "kind": "value",
+      "value": "v=-12.34"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47e0dc67a412152ad7915f1c8eaa086ea048314fdcfb93ffb76240e92815c2b6"
+}

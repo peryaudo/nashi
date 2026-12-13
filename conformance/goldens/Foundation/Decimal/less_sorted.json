@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Decimal/less_sorted",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["-1.5", "0", "2.999", "3", "10"]
+    },
+    {
+      "key": "min",
+      "kind": "value",
+      "value": "-1.5"
+    },
+    {
+      "key": "max",
+      "kind": "value",
+      "value": "10"
+    },
+    {
+      "key": "in_range",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "greater_or_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33fc88cdd6d803aa21636305acc5b6fa0c222fe91b4ca845572097a2032a0227"
+}

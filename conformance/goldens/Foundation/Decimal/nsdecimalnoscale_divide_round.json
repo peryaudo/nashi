@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalnoscale_divide_round",
+  "records": [
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two",
+      "kind": "value",
+      "value": "0.33"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0cc12475ee360997172444e5db15c1c7a0e255173cf1c278c98feb4294c6bf05"
+}

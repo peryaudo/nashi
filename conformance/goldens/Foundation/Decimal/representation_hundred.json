@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Decimal/representation_hundred",
+  "records": [
+    {
+      "key": "integer",
+      "kind": "value",
+      "value": {
+        "description": "100",
+        "exponent": 2,
+        "isNaN": false,
+        "significand": "1"
+      }
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": {
+        "description": "100",
+        "exponent": 2,
+        "isNaN": false,
+        "significand": "1"
+      }
+    },
+    {
+      "key": "scientific",
+      "kind": "value",
+      "value": {
+        "description": "100",
+        "exponent": 2,
+        "isNaN": false,
+        "significand": "1"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a54621627ccdc26969e4f11ff3303c7e641d9407f3895267d78b448b1a04797"
+}

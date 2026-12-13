@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/h_compound_sequence",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "17.6333333333333333333333333333333333333"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c914147edf68c92fe82b74b8911abb133d544fc5ef60ae864f53a65b48d28f2"
+}

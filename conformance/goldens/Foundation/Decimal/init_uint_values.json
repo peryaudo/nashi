@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Decimal/init_uint_values",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "7"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "200"
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": "50000"
+    },
+    {
+      "key": "d",
+      "kind": "value",
+      "value": "3000000000"
+    },
+    {
+      "key": "e",
+      "kind": "value",
+      "value": "10000000000000000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecdcd0d9d55157bcf9dfc1aae1720713540c66332a604a71fecd4f453341228a"
+}

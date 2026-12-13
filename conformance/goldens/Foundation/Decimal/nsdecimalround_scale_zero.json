@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalround_scale_zero",
+  "records": [
+    {
+      "key": "case0_plain",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "case0_down",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "case0_up",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "case0_bankers",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "case1_plain",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "case1_down",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "case1_up",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "case1_bankers",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "case2_plain",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "case2_down",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "case2_up",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "case2_bankers",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "case3_plain",
+      "kind": "value",
+      "value": "-1"
+    },
+    {
+      "key": "case3_down",
+      "kind": "value",
+      "value": "-1"
+    },
+    {
+      "key": "case3_up",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "case3_bankers",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "case4_plain",
+      "kind": "value",
+      "value": "-3"
+    },
+    {
+      "key": "case4_down",
+      "kind": "value",
+      "value": "-3"
+    },
+    {
+      "key": "case4_up",
+      "kind": "value",
+      "value": "-2"
+    },
+    {
+      "key": "case4_bankers",
+      "kind": "value",
+      "value": "-2"
+    },
+    {
+      "key": "case5_plain",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "case5_down",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "case5_up",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "case5_bankers",
+      "kind": "value",
+      "value": "3"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f420b0062e17dc88cfb162a6761dd2bec5934cda898006dd51620c17eaae0c6"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Decimal/nsdecimaldivide_two_thirds_negative",
+  "records": [
+    {
+      "key": "plain_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "plain_result",
+      "kind": "value",
+      "value": "-0.66666666666666666666666666666666666666"
+    },
+    {
+      "key": "down_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "down_result",
+      "kind": "value",
+      "value": "-0.66666666666666666666666666666666666666"
+    },
+    {
+      "key": "up_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "up_result",
+      "kind": "value",
+      "value": "-0.66666666666666666666666666666666666666"
+    },
+    {
+      "key": "bankers_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bankers_result",
+      "kind": "value",
+      "value": "-0.66666666666666666666666666666666666666"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5216c0255a95caf5b2bd4a82f7c5fcc0d55d588241d37c6a3b8a60e3123a8748"
+}

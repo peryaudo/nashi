@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/bridge_from_nsdecimalnumber_values",
+  "records": [
+    {
+      "key": "integer",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "parts",
+      "kind": "value",
+      "value": "-12.345"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fff49aad2c0e5e9f732436509bc0941a53355a6b0c653882b53ef63c554231af"
+}

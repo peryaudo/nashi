@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalcopy_nan_and_independent",
+  "records": [
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": "7"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e1981f4138fb2bd42042ea9a8351dfd13972d2658baa8df58d12320e20f7449"
+}

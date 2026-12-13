@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_conforms_ExpressibleByIntegerLiteral",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f57cf74686b3cc3160d839b1d9b0c3ee6a57b1bf86f058206c17dab8cc973b6"
+}

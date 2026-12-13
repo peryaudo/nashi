@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/advanced_by_extremes",
+  "records": [
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "overflow",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4770bade3c2753045c9210099f401661aa0271ea5e8c0bf5805181f6d789c589"
+}

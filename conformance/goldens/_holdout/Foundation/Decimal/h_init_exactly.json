@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/h_init_exactly",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "300"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "9999999999999999999"
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": "-170141183460469231731687303715884105727"
+    },
+    {
+      "key": "d",
+      "kind": "value",
+      "value": "100000000000000000000000000000000000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "440b2148938bea504749ff0ba41c652812a43d291f06b573d7c05dfb59359615"
+}

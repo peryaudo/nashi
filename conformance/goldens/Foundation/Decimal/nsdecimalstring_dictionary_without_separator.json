@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalstring_dictionary_without_separator",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": "2.75"
+    },
+    {
+      "key": "other_key",
+      "kind": "value",
+      "value": "2.75"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7926fbd127817c3a341ed310452105013e6be0cc8c8ee30b885154e6d2904897"
+}

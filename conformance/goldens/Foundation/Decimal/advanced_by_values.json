@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/advanced_by_values",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": "3.75"
+    },
+    {
+      "key": "backward",
+      "kind": "value",
+      "value": "-0.75"
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": "1.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee29acb3824d1a8925724bffdeaa9d537b66677e28003be93739aa9f16c68b0d"
+}

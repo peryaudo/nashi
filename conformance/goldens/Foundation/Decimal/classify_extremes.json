@@ -1,0 +1,112 @@
+{
+  "probe": "Foundation/Decimal/classify_extremes",
+  "records": [
+    {
+      "key": "greatest_class",
+      "kind": "value",
+      "value": "positiveNormal"
+    },
+    {
+      "key": "greatest_sign",
+      "kind": "value",
+      "value": "plus"
+    },
+    {
+      "key": "greatest_flags",
+      "kind": "value",
+      "value": {
+        "isCanonical": true,
+        "isFinite": true,
+        "isInfinite": false,
+        "isNaN": false,
+        "isNormal": true,
+        "isSignMinus": false,
+        "isSignaling": false,
+        "isSignalingNaN": false,
+        "isSubnormal": false,
+        "isZero": false
+      }
+    },
+    {
+      "key": "least_class",
+      "kind": "value",
+      "value": "negativeNormal"
+    },
+    {
+      "key": "least_sign",
+      "kind": "value",
+      "value": "minus"
+    },
+    {
+      "key": "least_flags",
+      "kind": "value",
+      "value": {
+        "isCanonical": true,
+        "isFinite": true,
+        "isInfinite": false,
+        "isNaN": false,
+        "isNormal": true,
+        "isSignMinus": true,
+        "isSignaling": false,
+        "isSignalingNaN": false,
+        "isSubnormal": false,
+        "isZero": false
+      }
+    },
+    {
+      "key": "tiny_class",
+      "kind": "value",
+      "value": "positiveNormal"
+    },
+    {
+      "key": "tiny_sign",
+      "kind": "value",
+      "value": "plus"
+    },
+    {
+      "key": "tiny_flags",
+      "kind": "value",
+      "value": {
+        "isCanonical": true,
+        "isFinite": true,
+        "isInfinite": false,
+        "isNaN": false,
+        "isNormal": true,
+        "isSignMinus": false,
+        "isSignaling": false,
+        "isSignalingNaN": false,
+        "isSubnormal": false,
+        "isZero": false
+      }
+    },
+    {
+      "key": "normal_class",
+      "kind": "value",
+      "value": "positiveNormal"
+    },
+    {
+      "key": "normal_sign",
+      "kind": "value",
+      "value": "plus"
+    },
+    {
+      "key": "normal_flags",
+      "kind": "value",
+      "value": {
+        "isCanonical": true,
+        "isFinite": true,
+        "isInfinite": false,
+        "isNaN": false,
+        "isNormal": true,
+        "isSignMinus": false,
+        "isSignaling": false,
+        "isSignalingNaN": false,
+        "isSubnormal": false,
+        "isZero": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60bc0c16a2a36e94b2c58eb525de325f24a56ab58e69e7b9d363f25a522731ec"
+}

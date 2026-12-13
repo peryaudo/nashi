@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_property_isSignalingNaN",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53c9a0da1930da0f362c85c9eec7cfec64ad7acdea1642c2d77f92f2190dc47c"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/h_init_empty",
+  "records": [
+    {
+      "key": "less_than_one",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "product",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "sign",
+      "kind": "value",
+      "value": "plus"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c11c52922bd2987ef50cc93ea6e5c0db14ece3d39ad3b9b37d0e03d183ba1fb"
+}

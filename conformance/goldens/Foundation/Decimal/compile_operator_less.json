@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_operator_less",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d9d387110aedd37f982c8e4d7800e8c4a6a72a7b565b8ad49b436186d27677d"
+}
