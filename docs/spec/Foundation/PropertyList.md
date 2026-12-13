@@ -16,7 +16,8 @@ make the open answers differ and the value that tells them apart (`nashi-probe-a
 oracle's goldens of the public probes were recorded in commit c0e84b787, those of W10's two later
 probes in 969b38249 and e8c400a3c, those of R10's probes on 2026-12-12 and the supporting
 compile probes and S16–S19 in 2d06dc5c9 and 2e22cb05c. The 15 direct stream probes
-were answered in c193122e0. All these goldens are under
+were answered in c193122e0. The four additional compile probes and three direct stream
+probes for property keys and available space were answered in 8dc153b77. All these goldens are under
 `conformance/goldens/Foundation/PropertyList/`. A statement of this memo is an oracle answer
 only where it names the golden it rests on, and every other item stays a question that those
 goldens answer probe by probe (`nashi-spec-author.md` R70). Where a page or the open source and a
@@ -102,7 +103,7 @@ in the same way.
 - Out: an initializer of the class. [PLS] lists none and every member is a type method; no
   entry is made and no probe makes an instance.
 - Out: `Copyable` and `Escapable`, which the compiler derives; nothing is declared for them.
-- The listing item adds 31 supporting declarations under the same area, each with its own
+- The listing item adds 35 supporting declarations under the same area, each with its own
   compile probe named in `compileProbe` of its `api-docs` entry (`compile_type_Stream`,
   `compile_Stream_Status_notOpen`, `compile_OutputStream_init_toBuffer_capacity`,
   `compile_NSDecimalNumber_init_string`, and so on). Availability is recorded for the stream
@@ -112,18 +113,16 @@ in the same way.
 - `compile_NSErrorPointer` accepts both `nil` and the address of a variable of type
   `NSError?` as an `NSErrorPointer`.
 - `compile_Stream_PropertyKey` constructs a key with `init(rawValue: "x")` and assigns
-  it to a nonoptional `Stream.PropertyKey`. The simulator accepts this call. The inventory
-  lists the type and the memory stream key but lacks this initializer, the
-  `rawValue` property and the `RawRepresentable` conformance. The separate
+  it to a nonoptional `Stream.PropertyKey`. The simulator accepts this call.
+  `compile_Stream_PropertyKey_init_rawValue` and `compile_Stream_PropertyKey_rawValue`
+  exercise the initializer and read the result's raw value as a `String`.
+  `compile_Stream_PropertyKey_conforms_rawrepresentable` requires `RawRepresentable`
+  with `RawValue == String`. The separate
   `compile_Stream_PropertyKey_dataWrittenToMemoryStreamKey` confirms the static key's type.
-  Neither probe reads a key's string value (N13). Both uses of the initializer
-  (`compile_Stream_PropertyKey` and `t_property_unset_keys`) pass a string literal.
-  A separate compile probe should pass a variable of type `String` and require a
-  nonoptional `Stream.PropertyKey` result. Check the conformance with a generic
-  constraint requiring `RawRepresentable` with `RawValue == String`.
-- `t_write_exact_room_then_one_more` reads `OutputStream.hasSpaceAvailable` and records
-  a Boolean. The inventory lacks this property. Its compile probe should require a
-  `Bool` result, independently of the buffer state measured in T.
+  `t_memory_key_raw_and_rebuilt` passes that key's raw value to the initializer and
+  uses the result directly as a property key.
+- `compile_OutputStream_hasSpaceAvailable` accepts `\.hasSpaceAvailable` as a
+  `KeyPath<OutputStream, Bool>`. T records how its value changes.
 - For `Stream.property(forKey:)`, the oracle rejected the
   inventory's `AnyObject?` return type (commit 19c81d7dd) and accepted
   `Any?` in `compile_Stream_property_forKey`. The target follows the latter signature.
@@ -787,7 +786,13 @@ the raw values recorded by the simulator.
 - `t_write_exact_room_then_one_more` writes all four bytes and leaves status 2. The next
   write returns −1 with status 7 and an error. The buffer still holds the four bytes.
   The probe reads `OutputStream.hasSpaceAvailable` **after the failure** and gets false.
-  There is no read of the property between the two writes (N14).
+- `t_has_space_buffer_states` reports false before opening, true after opening and
+  after writing two of four bytes, false immediately after filling the buffer and
+  false after closing it.
+- `t_has_space_overflow_and_memory` writes three bytes with two spaces left. The write
+  returns −1 with status 7, an error and no space available. The memory output reports
+  false before opening, true after opening and after a one-byte write, then false
+  after closing.
 - `t_write_zero_length` on an open memory stream returns 0 with status 5, no error and
   zero bytes of data. `t_write_after_close` returns −1 with status 6, no error and zero
   bytes of data.
@@ -808,6 +813,10 @@ the raw values recorded by the simulator.
 - `t_property_unset_keys` gets nil for a custom key on an open input and the memory key
   on an open buffer output. The memory key gives a non-nil result on an unopened memory
   output. The probe constructs the custom key with `Stream.PropertyKey.init(rawValue:)`.
+- `t_memory_key_raw_and_rebuilt` records `kCFStreamPropertyDataWritten` as the raw
+  value of `.dataWrittenToMemoryStreamKey`. A key rebuilt from that string compares
+  equal to the static key. After a direct write, both lookups return bytes [1, 2, 3].
+  An unrelated key and the empty key both return nil.
 
 ### E. Errors
 
@@ -954,18 +963,12 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
 - N12. Replace the final zero in `s18_decimal_string_40_digits_fraction` with 9 to
   distinguish rounding from truncation. Nashi uses swift-foundation's Decimal parser
   and description.
-- N13. Record `Stream.PropertyKey.dataWrittenToMemoryStreamKey.rawValue`. After a
-  successful S1 write, compare the bytes returned by `property(forKey:)` for the
-  static key and a key reconstructed from that string. Record whether the result
-  is nil for a key constructed from an unrelated string and for the empty string.
-  Nashi uses a private identifier for the static key and restricts memory data
-  to that key. Its identifier makes no assumption about the public raw value.
-- N14. Record `hasSpaceAvailable` before opening, after opening, after a partial fill,
-  immediately after filling the buffer and after close. Also read it after a write
-  larger than the remaining nonzero capacity, as in `t_write_two_into_buffer_then_overflow`.
-  This separates an error with room left from the error on a full buffer in
-  `t_write_exact_room_then_one_more`. Repeat the open, write and close observations
-  on a memory output.
+- N13. Repeat the rebuilt and empty key lookups from `t_memory_key_raw_and_rebuilt`
+  after an S1 property-list write. Nashi uses the same memory storage and key lookup
+  for direct and property-list writes.
+- N14. Read `hasSpaceAvailable` on opening a zero-capacity buffer and after the
+  zero-length write in `t_write_zero_length`. Nashi reports false for both, requiring
+  an open stream and, for a fixed buffer, unused capacity.
 - N15. Try a zero-length write after a successful write on memory and fixed-buffer
   outputs. Nashi applies the observed end status to both and keeps earlier bytes.
   Read with `Int.min` after a partial read and try nonpositive lengths on an open
@@ -986,8 +989,8 @@ process" were answered.
 
 ## Probes
 
-The public probes are under `conformance/probes/Foundation/PropertyList/`. The 79 compile
-probes (prefix `compile_`) cover the 48 original entries and 31 supporting declarations.
+The public probes are under `conformance/probes/Foundation/PropertyList/`. The 83 compile
+probes (prefix `compile_`) cover the 48 original entries and 35 supporting declarations.
 Behavioral probe names begin with the item in lower case (`x3_`, `p14_`).
 Each independent case has its own probe.
 
@@ -1004,13 +1007,14 @@ The original table counted 701 public probes after S7 was removed, the quarantin
 `w10_mutable_inputs_binary` was discarded and W10's read-back and array-root probes and the first
 four R10 probes were added. The continuation of R10 brought the public total to 716.
 The 31 additional compile probes and 21 S16–S19 probes brought it to 768.
-The 15 direct stream probes bring the public total to 783.
+The first 15 direct stream probes brought the public total to 783. Four more compile
+probes and three direct stream probes bring it to 790.
 The holdout column retains the earlier counts.
 
 | Group | Public | Holdout | Items |
 |---|---|---|---|
-| `compile_*` | 79 | 0 | one per `api-docs` entry (T6, L6) |
-| `t*` | 34 | 5 | T1 to T5 and direct stream calls |
+| `compile_*` | 83 | 0 | one per `api-docs` entry (T6, L6) |
+| `t*` | 37 | 5 | T1 to T5 and direct stream calls |
 | `v*` | 46 | 16 | V1 to V9 |
 | `w*` | 58 | 17 | W1 to W10 |
 | `x*` | 88 | 25 | X1 to X13 |

@@ -277,6 +277,9 @@ for kind in [Format.xml, .binary] {
     check(error == nil, "no write error")
     expect(output.streamStatus, .open, "the stream remains open")
     expect(output.property(forKey: .dataWrittenToMemoryStreamKey) as? Data, bytes, "the stream bytes")
+    let rebuilt = Stream.PropertyKey(rawValue: "kCFStreamPropertyDataWritten")
+    expect(output.property(forKey: rebuilt) as? Data, bytes, "the stream bytes by raw key")
+    check(output.property(forKey: Stream.PropertyKey(rawValue: "")) == nil, "empty key on memory output")
     output.close()
 
     let input = InputStream(data: bytes)
@@ -325,6 +328,7 @@ do {
     expect(output.write([4], maxLength: 1), 1, "initial write")
     expect(output.write([5], maxLength: 0), 0, "zero-length write")
     expect(output.streamStatus, .atEnd, "finished output")
+    check(!output.hasSpaceAvailable, "no space at end of memory output")
     check(output.streamError == nil, "no error after zero-length write")
     expect(output.property(forKey: .dataWrittenToMemoryStreamKey) as? Data, Data([4]), "retained data")
     output.close()
@@ -336,11 +340,14 @@ do {
     bytes.withUnsafeMutableBufferPointer { buffer in
         let output = OutputStream(toBuffer: buffer.baseAddress!, capacity: buffer.count)
         output.open()
+        check(output.hasSpaceAvailable, "room in open buffer")
         check(output.property(forKey: .dataWrittenToMemoryStreamKey) == nil, "t_property_unset_keys: fixed buffer")
         expect(output.write([6, 7, 8], maxLength: 3), 3, "exact write")
         expect(output.streamStatus, .open, "open after exact write")
+        check(!output.hasSpaceAvailable, "full buffer before overflow")
         expect(output.write([9], maxLength: 1), -1, "write past capacity")
         expect(output.streamStatus, .error, "error after overflow")
+        check(!output.hasSpaceAvailable, "full buffer after overflow")
         check(output.streamError != nil, "overflow sets the stream error")
         output.close()
     }
@@ -357,6 +364,7 @@ destination.withUnsafeMutableBufferPointer { buffer in
     expect(error?.code, NSPropertyListWriteStreamError, "a stream write error")
     check(error?.userInfo[NSUnderlyingErrorKey] is NSError, "the underlying stream error")
     expect(output.streamStatus, .error, "failed stream status")
+    check(!output.hasSpaceAvailable, "error with unused buffer space")
     output.close()
 }
 expect(destination, Array(repeating: 0, count: 16), "no partial write")

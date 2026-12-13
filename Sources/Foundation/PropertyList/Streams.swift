@@ -13,10 +13,14 @@ open class Stream: NSObject {
         case notOpen, opening, open, reading, writing, atEnd, closed, error
     }
 
-    public struct PropertyKey {
-        // Private identifier until the raw string is observed (PropertyList.md N13).
-        fileprivate let name: String
-        public static let dataWrittenToMemoryStreamKey = PropertyKey(name: "dataWrittenToMemoryStreamKey")
+    public struct PropertyKey: RawRepresentable {
+        public let rawValue: String
+
+        public init(rawValue: String) {
+            self.rawValue = rawValue
+        }
+
+        public static let dataWrittenToMemoryStreamKey = PropertyKey(rawValue: "kCFStreamPropertyDataWritten")
     }
 
     fileprivate var state = Status.notOpen
@@ -37,7 +41,7 @@ open class Stream: NSObject {
     }
 
     open func property(forKey key: PropertyKey) -> Any? {
-        guard key.name == PropertyKey.dataWrittenToMemoryStreamKey.name else { return nil }
+        guard key == .dataWrittenToMemoryStreamKey else { return nil }
         return memory.map { $0 as NSData }
     }
 
@@ -128,6 +132,10 @@ open class OutputStream: Stream {
         precondition(capacity >= 0)
         self.buffer = UnsafeMutableBufferPointer(start: buffer, count: capacity)
         super.init()
+    }
+
+    open var hasSpaceAvailable: Bool {
+        state == .open && buffer?.isEmpty != true
     }
 
     open func write(_ bytes: UnsafePointer<UInt8>, maxLength len: Int) -> Int {
