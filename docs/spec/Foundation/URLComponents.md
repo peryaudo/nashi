@@ -685,6 +685,11 @@ The following gaps include the answers from later runs where a public golden now
   [OSS-objc] defines no `description` override for `_NSSwiftURLQueryItem`. The target
   leaves `NSURLQueryItem.description` unimplemented pending observations for name
   `"a"` with values `nil`, `""` and `"b"`, constructed directly and by bridging.
+  Probes: `NSURLQueryItem_description_nil_value`, `NSURLQueryItem_description_empty_value`,
+  `NSURLQueryItem_description_nonempty_value`, `NSURLQueryItem_description_empty_name_nil_value`,
+  `URLQueryItem_bridge_to_object_description_nil_value`,
+  `URLQueryItem_bridge_to_object_description_nonempty_value` (addresses masked as `<addr>`); the holdout
+  covers the same behavior with other inputs.
 
 ## Ended the process
 
