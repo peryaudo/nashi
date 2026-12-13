@@ -346,6 +346,14 @@ app's `Info.plist` has no `NSUserActivityTypes` array.
   the initial value. They do not show which properties dirty a clean activity.
   Explicit writes read back immediately. A spin clears the flag when current with or
   without a delegate, and leaves it true on a never-current activity (`e4_needs_save_*`).
+- U-E5: All tested property writes and the user-info merge leave a clean activity clean
+  (`e5_needs_save_clean_*`). On a current activity whose first save cleared the flag,
+  assigning title or user info leaves it false and produces no further callback during
+  the spin (`e5_needs_save_after_save_title`, `e5_needs_save_after_save_user_info`).
+- U-E6: A save queued by becoming current still delivers one will-save callback and
+  leaves `needsSave` false if the activity is invalidated, resigns, or is explicitly
+  marked clean before the spin (`e6_pending_save_invalidate`, `e6_pending_save_resign`,
+  `e6_pending_save_needs_save_false`).
 - U-W1–W4: HTTP and HTTPS work across the tested casing, including opaque HTTP.
   The tested spellings, relative/base components and nil assignments are preserved
   (`w1_webpage_*`, `w2_webpage_*`). All tested referrer schemes and the referrer with
@@ -370,18 +378,22 @@ app's `Info.plist` has no `NSUserActivityTypes` array.
   enabled. A never-current activity receives no call (`g1_*`). The observed callback
   runs off the main thread (`g2_call_thread`). A delegate with no optional members
   is accepted and the save clears the flag (`g3_silent_delegate`).
+- U-G4: After a save clears the flag, becoming current again after resigning or after
+  another activity takes over produces a second will-save callback and ends with the
+  flag false (`g4_current_again_after_resign`, `g4_current_again_after_other`).
+  Calling `becomeCurrent()` while still current leaves the call count at one and the
+  flag false (`g4_current_again_without_resign`).
 - U-S1: The class name is `NSUserActivity`. The tested descriptions omit the
   activity type, title and user-info contents (`s1_*`). The instance reports the
   expected class membership and answers the tested selectors (`s2_object_protocol`).
-
-U-E5, U-E6 and U-G4 (`e5_*`, `e6_*`, `g4_*`) have no answer recorded here yet; their goldens
-hold it.
 
 ## Not probed
 
 - Set an expiration date with NaN or infinite reference intervals to test readback.
 - Supply NSUserActivityTypes in the app bundle to observe the deprecated initializer and
   to check the explicit empty type when the key is present.
+- Read `needsSave` immediately after a clean activity becomes current again, before
+  spinning the run loop. Nashi keeps the flag unchanged while queuing the save.
 
 - Handoff, Spotlight indexing, Siri suggestions, scene selection by `targetContentIdentifier`,
   expiry by the system, `userActivityWasContinued(_:)` and the continuation streams: each needs a

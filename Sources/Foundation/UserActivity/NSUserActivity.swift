@@ -120,7 +120,7 @@ open class NSUserActivity: NSObject {
             guard !invalidated, Self.currentActivity !== self else { return }
             Self.currentActivity = self
             activation &+= 1
-            scheduleSaveIfNeeded()
+            scheduleSave()
         }
     }
 
@@ -133,7 +133,6 @@ open class NSUserActivity: NSObject {
     @objc open func invalidate() {
         Self.lifecycleLock.withLock {
             invalidated = true
-            pendingSaves.removeAll()
             if Self.currentActivity === self { Self.currentActivity = nil }
         }
     }
@@ -143,8 +142,7 @@ open class NSUserActivity: NSObject {
         set {
             Self.lifecycleLock.withLock {
                 dirty = newValue
-                if !newValue { pendingSaves.removeAll() }
-                if Self.currentActivity === self { scheduleSaveIfNeeded() }
+                if newValue, Self.currentActivity === self { scheduleSave() }
             }
         }
     }
@@ -160,9 +158,9 @@ open class NSUserActivity: NSObject {
         }
     }
 
-    // Called with lifecycleLock held. A save queued by an activation can finish after resignation.
-    private func scheduleSaveIfNeeded() {
-        guard dirty, pendingSaves.insert(activation).inserted else { return }
+    // Called with lifecycleLock held. A queued save survives changes to currentness and needsSave.
+    private func scheduleSave() {
+        guard pendingSaves.insert(activation).inserted else { return }
         let save = Save(activity: self, activation: activation)
         RunLoop.main.perform {
             NSUserActivity.saveQueue.async { save.deliver() }
@@ -172,7 +170,7 @@ open class NSUserActivity: NSObject {
     private func deliverSave(for activation: UInt64) {
         let delegate = Self.lifecycleLock.withLock {
             guard pendingSaves.remove(activation) != nil else { return nil as (any NSUserActivityDelegate)? }
-            dirty = !pendingSaves.isEmpty
+            dirty = false
             return storedDelegate
         }
         delegate?.userActivityWillSave?(self)
