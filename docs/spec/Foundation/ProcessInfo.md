@@ -217,7 +217,7 @@ longer than needed for an asynchronous block (`performExpiringActivity`), and bo
   The first five are uppercase hexadecimal with widths 8, 4, 4, 4 and 12. The sixth
   has at least five ASCII digits and parses as the process identifier in decimal
   (`g2_shape`, `g2_contains_pid`). The last is 16 uppercase hexadecimal digits.
-  On successive reads all fields except the sixth changed (`g3_changing_field`).
+  In the recorded pair, all fields except the sixth changed (`g3_changing_field`).
   The hostname was absent (`g2_contains_host`), contrary to the documentation. The
   target uses a fresh UUID, the full decimal PID padded to at least five digits,
   and a process-local counter.
@@ -244,8 +244,10 @@ longer than needed for an asynchronous block (`performExpiringActivity`), and bo
   and ending its activity returns (`a2_*`).
 - A4–A5. Synchronous activity calls the block once on the calling thread for empty
   options, and once with userInitiated (`a4_perform_*`). The foreground expiring
-  activity ran once with false on a worker thread and the immediate check saw no call
-  (`a5_expiring_*`). The target submits this work asynchronously to a concurrent queue.
+  activity recorded one `false` argument (`a5_expiring_sequence`) and ran off the main
+  thread (`a5_expiring_thread`). In the gate probe, the callback finished and observed
+  the gate opened after the call returned (`a5_expiring_not_synchronous`). The target
+  submits this work asynchronously to a concurrent queue.
 
 ## Ended the process
 
@@ -266,12 +268,14 @@ longer than needed for an asynchronous block (`performExpiringActivity`), and bo
   for short PIDs requires observing one- to four-digit PIDs on the oracle and
   recording the field width and leading zeros. For single-digit PIDs the decimal
   and hexadecimal interpretations coincide.
+- Whether a particular UUID field can repeat on successive reads is unsettled. The target
+  generates independent UUIDs, which can share a field. Whole-string uniqueness can be
+  checked without requiring every UUID field to change.
 - A3 requires ending the same activity twice and ending a foreign object. The target treats
   both as having no active assertion to end.
-- Asynchronous ordering requires recording whether the block executes inline on the caller's
-  thread. A check just after return can race a worker on a concurrent queue.
-
-
+- The gate probe establishes that the callback can wait for the caller to return. Determining
+  whether a worker can enter the callback before the caller returns requires recording callback
+  entry separately from the gate opening.
 - The description of the agent and of an activity token (they hold an address).
 - The values of the identifier, host name, uptime, counts, memory and environment: they differ
   between runs or hosts; only the relations above are probed.
