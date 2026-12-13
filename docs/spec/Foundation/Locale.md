@@ -484,10 +484,10 @@ All probe names in this section are under `Foundation/Locale`.
 - The ordering algorithm used by either available-identifier API. Comparing many
   consecutive reads across fresh launches could distinguish a repeating sequence
   of orders from variation across launches.
-- Legacy alias conversion outside the observed regions and redundant scripts in
-  other identifier forms. Try `no`, `no_SE`, `iw_US`, `en_Latn_GB` and
-  `sr_Cyrl_RS` through both legacy conversions, and pass the last two through the
-  language-components initializer.
+- Legacy alias conversion and redundant-script removal are recorded by `canonical_aliases_and_scripts`
+  (`no`, `no_SE`, `iw_US`, `en_Latn_GB`, `sr_Cyrl_RS` through both legacy conversions and the
+  language-components initializer); a holdout probe covers other aliases and scripts. The kept script of
+  `NSLocale.languageIdentifier` is recorded by `nslocale_language_identifier_scripts` (holdout counterpart exists).
 - The values of `current`, `autoupdatingCurrent`, `preferredLanguages` and `preferredLocales`
   under any other settings than the pin of [ENV], their change after a settings change, and
   `currentLocaleDidChangeNotification` being posted: a probe cannot change the simulator's
