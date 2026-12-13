@@ -109,7 +109,9 @@ between a concrete block class and `NSBlock`.
 
 The copy identity recorded in N3 and N4 is consistent with either heap or
 global storage under D6. The name and chain probes identify the inspected
-Swift objects as `__NSMallocBlock__`. N9 establishes the ancestry of the
+Swift objects as `__NSMallocBlock__`. In particular, N1 records the heap
+class before any explicit copy. D4 describes Clang literals and does not
+conflict with that observation of a Swift block. N9 establishes the ancestry of the
 stack and global classes by name lookup.
 
 ## Observed
