@@ -574,14 +574,17 @@ statement about Apple's behavior.
 
 ### A: the array and set views
 
-- A1. `array` of `a, b, c`: the members in order; `set` of `a, b, c`: `count` and the sorted
-  members; both of the empty set: `count`.
+- A1. For `a, b, c`, `array` preserves that order (`a1_array`). The Swift set has count 3
+  and sorts to `a, b, c` (`a1_set`). Both counts are zero for an empty ordered set
+  (`a1_empty_array_and_set`).
 - A2. Read `m.array` or `m.set` from a mutable ordered set containing `a, b, c`, then call
   `m.add("d")` and `m.removeObject(at: 0)`. Both saved values have count 3. The array still
   reads `a, b, c` (`a2_array_after_changes`). The set answers false for `contains("d")` and
   true for `contains("a")` (`a2_set_after_changes`). Both behave as snapshots (D29).
-- A3. `m.array as NSArray` and `m.set as NSSet`: `isKind(of: NSMutableArray.self)` and
-  `isKind(of: NSMutableSet.self)`; whether two reads of `m.array as NSArray` `===` each other.
+- A3. For a mutable ordered set holding `a, b`, bridging `m.array` to `NSArray` and `m.set` to
+  `NSSet` gives false for both mutable subclass checks (`a3_array_view_kind`,
+  `a3_set_view_kind`). Two reads of `m.array as NSArray` give distinct objects
+  (`a3_array_view_identity`).
 
 ### O: sorting
 
@@ -634,7 +637,10 @@ statement about Apple's behavior.
   alone, "may end the process".
 - M9. `removeObjects(in:)` with an array, on `a, b, c`: `["c", "z", "a"]`; `[]`. With a range, on
   `a, b, c, d`: (1, 2), (0, 0), (4, 0). With (3, 2), alone, "may end the process".
-- M10. `removeAllObjects()` on `a, b`: `count`; then `add("c")`: the members.
+- M10. Clearing `a, b` gives count 0, then adding `c` leaves only `c` (`m10_remove_all`).
+  Clearing an empty set leaves count 0 (`m10_remove_all_empty`). Reading `m.array` separately
+  before and after clearing gives counts 2 and 0, and `m.contains("a")` is then false
+  (`m10_remove_all_array_view`). A2 checks Swift values saved before mutation.
 - M11. `replaceObject(at:with:)` on `a, b, c`: index 1 with `"x"`; index 1 with `"b"` (itself);
   index 1 with an `NSMutableString` `"b"` (which object the set holds); index 0 with `"c"`, a
   member at another index. The last is the open case: the answers are `c, b` (the other copy
@@ -713,7 +719,7 @@ statement about Apple's behavior.
 - `sortedArray(comparator:)`, `sortedArray(options:usingComparator:)`: O1, O2, K6.
 - `sort(comparator:)`, `sort(options:usingComparator:)`, `sortRange(_:options:usingComparator:)`:
   O3–O5, X3, K6.
-- `array`, `set`: A1–A3, X1, X2.
+- `array`, `set`: A1–A3, M10, X1, X2.
 - `description`, the two `description(withLocale:)`, `CustomStringConvertible`,
   `CustomDebugStringConvertible`: T1–T5.
 - `add(_:)`, `add(_:count:)`, `addObjects(from:)`: M1–M3.
@@ -771,17 +777,17 @@ statement about Apple's behavior.
 
 ## Oracle answers
 
-The oracle ran the public probes of this area; the answers below are the records of the public
-goldens (`conformance/goldens/Foundation/NSOrderedSet/<probe>.json`), one line per probe, and
-settle the "Unspecified" items above that the probe name leads with (K, C, Q, B, S, E, R, V, A,
-O, T, M, W, P, X). A line is what the oracle recorded, not a reading of it; where it and an
-alternative in an item above differ, the line decides. A value in a golden is the answer of the
-simulator's runtime, including where the pages are silent. A few answers, read from the lines:
-`m[3] = "x"` on a three-member set appends (`m15_subscript_set_append`); the numbers 1, 1.0 and
-true count as one member (`c11_numbers_equal_across_types`: count 1, and the member kept is the
-first of them, the `NSNumber` of the integer 1, by identity); after a member's text is mutated
-neither the old nor the new text is found (`q6_*`); `description(withLocale:)` with `de_DE`
-prints `1,5` (`t2_description_locale_german`).
+The public goldens are in `conformance/goldens/Foundation/NSOrderedSet/<probe>.json`.
+The 110 `compile_` probes cover the entries under "The declarations". The 27 conformance
+probes record `conforms = true` and the 83 class and member probes record `compiled = true`.
+The remaining 343 probes appear below, one per line. The prefix of each name identifies
+the "Unspecified" item that the record settles.
+
+For example, `m[3] = "x"` on a three-member set appends (`m15_subscript_set_append`).
+For the three `NSNumber` objects representing 1, 1.0 and true, the set keeps only the first
+object by identity (`c11_numbers_equal_across_types`). After a member's text changes, neither
+the old nor the new text is found (`q6_*`). With `de_DE`, `description(withLocale:)` prints
+`1,5` (`t2_description_locale_german`).
 
 - `a1_array`: members = ["a", "b", "c"]
 - `a1_empty_array_and_set`: array_count = 0; set_count = 0
@@ -1052,12 +1058,12 @@ prints `1,5` (`t2_description_locale_german`).
 - `s8_index_at_last`: seen = [1, 3]
 - `s8_indexes_at_last`: seen = [1, 3]
 - `t1_description_immutable_empty`: text = "{(\n)}"; utf16 = [123, 40, 10, 41, 125]
-- `t1_description_immutable_nested`: text = "{(\n        (\n        x\n    ),\n    \"a b\"\n)}"; utf16 = [123, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 120, 10, 32, 32, 32, 32, 41,  ...
+- `t1_description_immutable_nested`: text = "{(\n        (\n        x\n    ),\n    \"a b\"\n)}"; utf16 = [123, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 120, 10, 32, 32, 32, 32, 41, 44, 10, 32, 32, 32, 32, 34, 97, 32, 98, 34, 10, 41, 125]
 - `t1_description_immutable_numbers`: text = "{(\n    1,\n    2\n)}"; utf16 = [123, 40, 10, 32, 32, 32, 32, 49, 44, 10, 32, 32, 32, 32, 50, 10, 41, 125]
 - `t1_description_immutable_one`: text = "{(\n    a\n)}"; utf16 = [123, 40, 10, 32, 32, 32, 32, 97, 10, 41, 125]
 - `t1_description_immutable_two`: text = "{(\n    a,\n    b\n)}"; utf16 = [123, 40, 10, 32, 32, 32, 32, 97, 44, 10, 32, 32, 32, 32, 98, 10, 41, 125]
 - `t1_description_mutable_empty`: text = "{(\n)}"; utf16 = [123, 40, 10, 41, 125]
-- `t1_description_mutable_nested`: text = "{(\n        (\n        x\n    ),\n    \"a b\"\n)}"; utf16 = [123, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 120, 10, 32, 32, 32, 32, 41, 44 ...
+- `t1_description_mutable_nested`: text = "{(\n        (\n        x\n    ),\n    \"a b\"\n)}"; utf16 = [123, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 120, 10, 32, 32, 32, 32, 41, 44, 10, 32, 32, 32, 32, 34, 97, 32, 98, 34, 10, 41, 125]
 - `t1_description_mutable_numbers`: text = "{(\n    1,\n    2\n)}"; utf16 = [123, 40, 10, 32, 32, 32, 32, 49, 44, 10, 32, 32, 32, 32, 50, 10, 41, 125]
 - `t1_description_mutable_one`: text = "{(\n    a\n)}"; utf16 = [123, 40, 10, 32, 32, 32, 32, 97, 10, 41, 125]
 - `t1_description_mutable_two`: text = "{(\n    a,\n    b\n)}"; utf16 = [123, 40, 10, 32, 32, 32, 32, 97, 44, 10, 32, 32, 32, 32, 98, 10, 41, 125]
@@ -1121,7 +1127,7 @@ prints `1,5` (`t2_description_locale_german`).
 - `w4_union_empty`: members = ["a", "b", "c"]
 - `w4_union_self`: members = ["a", "b", "c"]
 - `w4_unionset_empty`: members = ["a", "b", "c"]
-- `x1_orders_agree`: order = ["0", "7", "14", "21", "28", "35", "42", "49", "6", "13", "20", "27", "34", "41", "48", "5", "12", "19", "26", "33", "40", "47", "4", "11", "18", "25", "32", "39", "46", "3", "10", "17", "24" ...
+- `x1_orders_agree`: order = ["0", "7", "14", "21", "28", "35", "42", "49", "6", "13", "20", "27", "34", "41", "48", "5", "12", "19", "26", "33", "40", "47", "4", "11", "18", "25", "32", "39", "46", "3", "10", "17", "24", "31", "38", "45", "2", "9", "16", "23", "30", "37", "44", "1", "8", "15", "22", "29", "36", "43"]; for_in = true; enumerate = true; enumerator = true; array = true
 - `x1_reverse_orders_agree`: enumerator = true; reversed = true; enumerate_reverse = true
 - `x2_index_of_each_member`: equal = true
 - `x2_objects_at_all_equals_array`: equal = true
