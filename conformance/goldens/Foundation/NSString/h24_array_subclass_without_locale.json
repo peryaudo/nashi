@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/h24_array_subclass_without_locale",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "nilLocale"
+    },
+    {
+      "key": "nilLocale",
+      "kind": "value",
+      "value": "nilLocale"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e632d2ce0f82162ef2b118b774dd85b00b2c4717ad6cb589c4fc91cc44137a8"
+}

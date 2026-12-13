@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/h23_object_description_without_locale",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "nilLocale"
+    },
+    {
+      "key": "nilLocale",
+      "kind": "value",
+      "value": "nilLocale"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18a2ff60e84b1ff4cd511f23dc27b2bc41601870c5d98e87728e286b5d132788"
+}

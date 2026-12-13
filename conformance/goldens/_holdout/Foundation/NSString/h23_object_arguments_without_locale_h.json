@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/h23_object_arguments_without_locale_h",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "absent/z"
+    },
+    {
+      "key": "nilLocale",
+      "kind": "value",
+      "value": "absent/z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a44762ee831456296924725b43abee9341775b105cdbf276a5a345c826796b7"
+}
