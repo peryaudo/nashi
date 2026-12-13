@@ -450,9 +450,10 @@ implementation may do whatever the documentation permits (PROMPT.md §3):
   dimensions.
 - Encoding a measurement whose unit has a converter that is not linear.
 - Secure archiving of an app subclass whose Objective-C runtime inherits both
-  `initWithCoder:` and a true `supportsSecureCoding`. The implementation accepts inherited
-  support in that case. A probe would first compare the subclass's and superclass's
-  initializer methods and then record the result of secure archive creation.
+  `initWithCoder:` and a true `supportsSecureCoding`. The implementation applies the
+  override requirement observed for memberless Swift subclasses. A probe would first verify
+  that the subclass and superclass resolve to the same initializer method, then record
+  the result of secure archive creation.
 
 Equality of plain units across classes, copy identity and `baseUnit()` of the other unit
 subclasses return a value and are recorded: `equal_plain_unit_class`,

@@ -242,7 +242,8 @@ open class NSKeyedArchiver: NSCoder {
         }
     }
 
-    // Measurement.md U5. An app subclass with its own coder initializer must declare secure coding support.
+    // Measurement.md U5. The tested app subclasses must declare secure coding support,
+    // including memberless subclasses.
     private static func supportsSecureArchive(_ object: AnyObject, archiveClass: AnyClass) -> Bool {
         let cls: AnyClass = type(of: object)
         guard (cls as? NSSecureCoding.Type)?.supportsSecureCoding == true else { return false }
@@ -253,10 +254,6 @@ open class NSKeyedArchiver: NSCoder {
         // Foundation classes can inherit the secure coding contract of their superclass.
         guard !String(reflecting: cls).hasPrefix("Foundation.") else { return true }
         let superclass: AnyClass? = class_getSuperclass(cls)
-        let initializer = sel_registerName("initWithCoder:")
-        guard let method = class_getInstanceMethod(cls, initializer),
-              method != class_getInstanceMethod(superclass, initializer) else { return true }
-
         let selector = sel_registerName("supportsSecureCoding")
         guard let inherited = class_getClassMethod(superclass, selector) else { return true }
         return class_getClassMethod(cls, selector) != inherited
