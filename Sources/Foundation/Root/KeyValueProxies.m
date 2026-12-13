@@ -9,6 +9,7 @@
 
 extern SEL _NashiKeySelector(NSString *, const char *, _Bool, const char *);
 extern void _NashiSetKeyObjectIvar(id, Ivar, id);
+extern id _NashiCreateMutableOrderedSet(void);
 
 @interface NSIndexSet : NSObject
 - (instancetype)initWithIndex:(NSUInteger)index;
@@ -94,7 +95,7 @@ id _NashiRelationship(id owner, NSString *key) {
 
 // M0. A setter takes a replacement. Only the two relationship ivar
 // spellings allow mutation in place, even if a getter also exists.
-static id mutationTarget(id owner, NSString *key, SEL *setter, Ivar *storage, const char *api) {
+static id mutationTarget(id owner, NSString *key, SEL *setter, Ivar *storage, NSUInteger *appendIndex, const char *api) {
     *setter = accessor(owner, key, "set", ":");
     *storage = NULL;
     Class cls = object_getClass(owner);
@@ -109,6 +110,12 @@ static id mutationTarget(id owner, NSString *key, SEL *setter, Ivar *storage, co
         }
     }
     if (!*setter) *setter = @selector(setValue:forUndefinedKey:);
+    // Ordered-set append resolves its insertion index before copying the relationship.
+    if (appendIndex) {
+        id current = [owner valueForKey:key];
+        if (!current) NASHI_UNIMPLEMENTED(api);
+        *appendIndex = [current count];
+    }
     // M4. Even an undefined-key setter needs a readable relationship.
     id target = [owner valueForKey:key];
     if (!target) NASHI_UNIMPLEMENTED(api);
@@ -131,18 +138,23 @@ void _NashiEditRelationship(id owner, NSString *key, NSUInteger index, id object
     if (!(insert || insertMany) || !(remove || removeMany)) {
         SEL setter;
         Ivar storage;
-        id target = mutationTarget(owner, key, &setter, &storage, api);
-        BOOL initializeArray = !target && object && !replace && !ordered;
-        if (initializeArray) target = [[NSMutableArray alloc] init];
+        NSUInteger *appendIndex = ordered && atEnd ? &index : NULL;
+        id target = mutationTarget(owner, key, &setter, &storage, appendIndex, api);
+        BOOL initializeStorage = !target && object && !replace && (!ordered || atEnd);
+        if (initializeStorage) {
+            target = ordered ? _NashiCreateMutableOrderedSet() : [[NSMutableArray alloc] init];
+        }
         if (!target) NASHI_UNIMPLEMENTED(api);
-        if (atEnd && object) [target addObject:object];
-        else if (atEnd) {
+        if (atEnd && object) {
+            if (appendIndex && setter) [target insertObject:object atIndex:index];
+            else [target addObject:object];
+        } else if (atEnd) {
             if (!setter && ![target count]) NASHI_UNIMPLEMENTED("NSMutableArray.removeLastObject()");
             [target removeLastObject];
         } else if (!object) [target removeObjectAtIndex:index];
         else if (replace) [target replaceObjectAtIndex:index withObject:object];
         else [target insertObject:object atIndex:index];
-        if (initializeArray) _NashiSetKeyObjectIvar(owner, storage, target);
+        if (initializeStorage) _NashiSetKeyObjectIvar(owner, storage, target);
         finishMutation(owner, key, setter, target);
         return;
     }
@@ -259,7 +271,7 @@ id _NashiMutableArray(id owner, NSString *key) {
     SEL setter;
     Ivar storage;
     const char *api = "NSObject.mutableSetValue(forKey:)";
-    NSMutableSet *set = mutationTarget(owner, key, &setter, &storage, api);
+    NSMutableSet *set = mutationTarget(owner, key, &setter, &storage, NULL, api);
     BOOL initializeSet = !set && adding;
     if (initializeSet) set = [[NSMutableSet alloc] init];
     if (!set) NASHI_UNIMPLEMENTED(api);

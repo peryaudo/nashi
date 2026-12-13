@@ -90,7 +90,8 @@ the constants. See the oracle answers below for the cases exercised.
   validation and batch operations. `KeyValueProxies.m` supplies live array and set views.
   Array and ordered-set edits share the indexed mutation search. All three mutable
   proxies copy the current collection for a setter and edit a direct ivar in place.
-  An insertion into a nil array or set ivar installs a new mutable collection.
+  An insertion into a nil array ivar or an append to a nil set or ordered-set
+  ivar installs a new mutable collection.
   For direct object writes, Nashi uses the stored property's strong ownership
   attribute when the declaring class has no strong ivar layout. The Nashi
   compiler emits this combination for Swift properties such as those in M0.
@@ -312,13 +313,11 @@ Probe names below are relative to `Foundation/KVC`.
 - S3. `s3_bool` gives true, false, true for "YES", "no", 2. `s3_int32_string`
   writes 42 for "42". On a computed Swift Bool, `s3_bool_computed` records true
   and false for "YES" and "no", and `s3_bool_computed_number` records true and
-  false for 1 and 0. The Nashi compiler gives computed Bool and Int8 properties
+  false for 1 and 0. `s3_bool_computed_number_two` records true for 2.
+  The Nashi compiler gives computed Bool and Int8 properties
   identical Objective-C property and method type encodings. The stored-field
   lookup used by KVC can distinguish stored properties. Computed Swift Bool
-  assignments from NSString currently trap on the Nashi target. The public
-  judge reports 153/154 passing, with `s3_bool_computed` trapping in
-  `NSObject.setValue(_:forKey:)`. The oracle answers above establish the Bool
-  conversion. Matching it while preserving the Int8 behavior requires the
+  assignments from NSString currently trap on the Nashi target. Matching the Bool conversion while preserving the Int8 behavior requires the
   target toolchain to expose the computed property's scalar type to KVC.
   `s3_int8_number` writes 100, −7 and 0 for NSNumber inputs
   100, −7 and 256. See "Ended the process" for NSString assigned to Int8.
@@ -402,6 +401,9 @@ Probe names below are relative to `Foundation/KVC`.
 - V3. `v3_key_path` logs the inner validator once and reads "inner".
 - M0. Adding "x" through a proxy for a nil direct array or set ivar installs a
   collection containing "x" (`m0_nil_array_add_ivar`, `m0_nil_set_add_ivar`).
+  Adding "x" through the nil direct ordered-set relationship and inserting it at
+  index zero through the nil direct array relationship each leave ["x"] in the
+  ivar (`m0_nil_ordered_set_add_ivar`, `m0_nil_array_insert_ivar`).
   `m0_nonnil_set_add_setter` records one setter call and the stored values "a"
   and "x". `m0_remove_last_setter_empty` records a setter call and counts of 0
   before and after removal, including in the backing store.
@@ -471,10 +473,8 @@ Earlier areas’ goldens send keys to the root class's getter:
 - O2. Test `@sum` with no right path on an empty and a nonempty array.
 - G12 with `superclass`; bulk accessors alone; identity of proxies across mutations.
 - M5 with an empty set and ordered set at `inner.tags`.
-- Added awaiting oracle goldens: `m0_nil_ordered_set_add_ivar` (add to a nil direct
-  ordered-set ivar), `m0_nil_array_insert_ivar` (insert at index zero into a nil direct array
-  ivar), `s3_bool_computed_number_two` (NSNumber 2 to a computed Bool) and
-  `s3_int8_computed_string` (NSString to a computed Int8, alone in its process).
+- M0. Insert at index zero through a nil direct ordered-set ivar and read the
+  backing value. Only the append has a golden for that relationship type.
 
 ## Ended the process
 
@@ -497,7 +497,7 @@ repaired in `c641e38d3` have no golden for the failing call.
   unrecognized selector). Nashi reports an unimplemented conversion for NSString
   assigned to signed or unsigned char or short encodings, whose conversion selectors
   NSString lacks. The diagnostic directly observed here is for `charValue`.
-  Probe `s3_int8_string` was discarded and has no golden; `s3_int32_string` is one step short (`intValue` exists on NSString).
+  Probes `s3_int8_string` and `s3_int8_computed_string` were discarded and have no goldens. `s3_int32_string` is one step short (`intValue` exists on NSString).
 - O11. `@sum` or `@avg` over doubles that include nonfinite or extreme values (NaN, infinity,
   greatest finite magnitude plus 1) ended the process with `NSDecimalNumberOverflowException`
   from `decimalValue`; no precondition narrower than that is known. Probe `o11_sum_nonfinite`

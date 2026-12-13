@@ -175,6 +175,11 @@ public var NSKeyValueValidationError: Int { 1024 }
 private func editRelationship(_ owner: NSObject, _ key: NSString, _ index: Int,
                               _ object: AnyObject?, _ replace: Bool, _ atEnd: Bool, _ ordered: Bool, _ api: UnsafePointer<CChar>)
 
+@_cdecl("_NashiCreateMutableOrderedSet")
+internal func createMutableOrderedSet() -> Unmanaged<NSMutableOrderedSet> {
+    .passRetained(NSMutableOrderedSet())
+}
+
 private final class OrderedRelationship: NSMutableOrderedSet {
     let owner: NSObject
     let key: String
@@ -202,6 +207,11 @@ private final class OrderedRelationship: NSMutableOrderedSet {
     override var count: Int { current.count }
     override func object(at idx: Int) -> Any { current.object(at: idx) }
     override func index(of object: Any) -> Int { current.index(of: object) }
+
+    override func add(_ object: Any) {
+        editRelationship(owner, key as NSString, 0, object as AnyObject, false, true, true,
+                         "NSObject.mutableOrderedSetValue(forKey:)")
+    }
 
     override func insert(_ object: Any, at idx: Int) {
         editRelationship(owner, key as NSString, idx, object as AnyObject, false, false, true,
