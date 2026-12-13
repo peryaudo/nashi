@@ -57876,9 +57876,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_DateComponents",
-      "membersTranscribed": false
+      "area": "Foundation/DateComponents",
+      "compileProbe": "Foundation/DateComponents/compile_type_DateComponents"
     },
     {
       "name": "TimeZone",

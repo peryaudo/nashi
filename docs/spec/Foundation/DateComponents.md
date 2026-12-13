@@ -473,6 +473,14 @@ Declarations of this unit:
 - `Sources/Foundation/DateComponents/CalendarUnit.swift`: `NSCalendar.Unit`, an `OptionSet` and
   `Sendable` structure with `rawValue`, `init(rawValue:)` and its nineteen current members.
 
+The type entry `struct DateComponents` in `api-docs/Foundation.json` (page [DC]) belongs to this
+area, not `Foundation/TypeIndex` (ADR-0131 Decision 1, ADR-0142 Decision 2). Its compile probe is
+`Foundation/DateComponents/compile_type_DateComponents`, whose public golden records that the
+type's metatype builds and the probe ran (`compiled` true). The area's own member entries already
+list the members of [DC], so the entry no longer has `membersTranscribed: false`. The type
+needs no new declaration because the vendored value type provides it (see above). The
+`Foundation/TypeIndex/compile_DateComponents` probe stays in that index area.
+
 The bridge also supplies the custom AnyHashable representation exercised by U13.
 `NSDateComponents` inherits its description from `NSObject`. Deprecated NS...CalendarUnit
 members and format styles are outside the implemented surface.
