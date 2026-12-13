@@ -490,18 +490,22 @@ Probe names below are relative to `Foundation/KVC`.
   `d3_dictionary_values_int` and `d4_set_values_int` observe an Int property through the
   batch members.
 
-- Mutation methods and key-path forms of the set and ordered-set proxies (M0, M5). These
-  probes await the oracle.
-  - `m2_ordered_set_indexed_methods_add`, `_add_existing`, `_insert_middle` and `_remove_at`
-    log the single-index methods and their index on an ordered-set proxy over ["p", "q", "s"].
-    Adding the member "q" again tells whether the proxy calls an insertion for it.
-  - `m2_ordered_set_index_set_methods_add` and `_remove_at` do the same with only
-    `insert<Key>:atIndexes:` and `remove<Key>AtIndexes:`.
-  - `m3_set_object_methods_*` and `m3_set_set_methods_*` add "b" or remove "c" with only
-    one pair of set mutation methods. `m3_set_both_methods_*` offers both pairs, so the log
-    tells which one the proxy prefers, which the sources leave open.
-  - `m5_key_path_set_proxy` and `m5_key_path_ordered_set_proxy` add "x" to the empty
-    collection at `inner.tags`.
+- M2. On an ordered-set proxy backed by indexed accessors,
+  `m2_ordered_set_indexed_methods_add` logs insertion at index 3,
+  `m2_ordered_set_indexed_methods_insert_middle` logs insertion at index 2,
+  and `m2_ordered_set_indexed_methods_remove_at` logs removal at index 1.
+  `m2_ordered_set_indexed_methods_add_existing` logs insertion at index 3
+  for an existing "q" and the store becomes ["p", "q", "s", "q"].
+  With bulk mutation methods, `m2_ordered_set_index_set_methods_add` logs
+  insertion of ["t"] at indexes [3] and `m2_ordered_set_index_set_methods_remove_at`
+  logs removal at indexes [1].
+- M3. `m3_set_object_methods_add` and `m3_set_object_methods_remove` log the
+  single-object methods for "b" and "c" respectively. With only set methods,
+  `m3_set_set_methods_add` and `m3_set_set_methods_remove` log singleton sets
+  containing those objects. With both pairs present, `m3_set_both_methods_add`
+  and `m3_set_both_methods_remove` log only the single-object methods.
+- M5. `m5_key_path_set_proxy` and `m5_key_path_ordered_set_proxy` both record
+  ["x"] in the initially empty collection at `inner.tags` after an add.
 
 ## Boundaries and interactions of each symbol
 
@@ -655,6 +659,12 @@ The `kvc-conform` target run exited `killed` after printing the
 `tools/conform` invocation. It produced no probe verdicts.
 
 ## Not probed
+
+- M2. Through a mutable ordered-set proxy backed only by indexed accessors, read
+  count and the first and last objects of a nonempty relationship before and
+  after an indexed edit. Look up a present member, an absent member, and a member
+  present at two indexes after an indexed append. The implementation forwards
+  reads to the indexed relationship and uses its first matching index for lookup.
 
 - S8. Assign a one-double box to a size and a box with two integer fields
   to a point and a size to settle those conversions.

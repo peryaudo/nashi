@@ -197,15 +197,29 @@ private final class OrderedRelationship: NSMutableOrderedSet {
         nashiUnimplemented("OrderedRelationship.init(arrayLiteral:)")
     }
 
-    private var current: NSOrderedSet {
-        guard let relationship = owner.value(forKey: key) as? NSOrderedSet else {
-            nashiUnimplemented("NSObject.mutableOrderedSetValue(forKey:)")
+    override var count: Int {
+        switch owner.value(forKey: key) {
+        case let relationship as NSOrderedSet: return relationship.count
+        case let relationship as NSArray: return relationship.count
+        default: nashiUnimplemented("NSObject.mutableOrderedSetValue(forKey:)")
         }
-        return relationship
     }
-    override var count: Int { current.count }
-    override func object(at idx: Int) -> Any { current.object(at: idx) }
-    override func index(of object: Any) -> Int { current.index(of: object) }
+
+    override func object(at idx: Int) -> Any {
+        switch owner.value(forKey: key) {
+        case let relationship as NSOrderedSet: return relationship.object(at: idx)
+        case let relationship as NSArray: return relationship.object(at: idx)
+        default: nashiUnimplemented("NSObject.mutableOrderedSetValue(forKey:)")
+        }
+    }
+
+    override func index(of object: Any) -> Int {
+        switch owner.value(forKey: key) {
+        case let relationship as NSOrderedSet: return relationship.index(of: object)
+        case let relationship as NSArray: return relationship.index(of: object)
+        default: nashiUnimplemented("NSObject.mutableOrderedSetValue(forKey:)")
+        }
+    }
 
     override func add(_ object: Any) {
         editRelationship(owner, key as NSString, 0, object as AnyObject, false, true, true,
