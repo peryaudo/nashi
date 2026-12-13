@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/Measurement/linear_secure_inherited_support_own_coder",
+  "records": [
+    {
+      "key": "subclassSupports",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4866,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca015ea39958fe1b24754a4c785082b00be033d9b18a9bf632d90a3a28c9cf5e"
+}

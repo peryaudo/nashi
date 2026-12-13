@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/Measurement/secure_inherited_support_memberless",
+  "records": [
+    {
+      "key": "subclassSupports",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4866,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f02f6352e9261b123eb749448f44936ea37eb90aa2d447259baf7acd4ee4659"
+}

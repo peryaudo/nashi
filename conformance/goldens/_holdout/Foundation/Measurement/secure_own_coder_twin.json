@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/Measurement/secure_own_coder_twin",
+  "records": [
+    {
+      "key": "subclassSupports",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4866,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "754fc11f78f025150590fdc05a97e0a2c0e10d66d5a690f105ed029407e2cebb"
+}

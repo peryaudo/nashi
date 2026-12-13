@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/secure_overridden_support_own_coder",
+  "records": [
+    {
+      "key": "subclassSupports",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72c70c5c7263eba4389c885d407f0594042911d4020a344521e37bb838e274ee"
+}
