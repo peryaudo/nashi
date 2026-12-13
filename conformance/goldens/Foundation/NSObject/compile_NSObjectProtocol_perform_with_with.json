@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSObject/compile_NSObjectProtocol_perform_with_with",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68d195343c90012821fd070def5e8abfe2c114f1b374d7729357e311dc81f69b"
+}

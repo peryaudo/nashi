@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSObject/k3_swift_protocol",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "767370af00cc0fbe62819ac4f845f6b8db7b44429938396a7e013da8f4926b0a"
+}
