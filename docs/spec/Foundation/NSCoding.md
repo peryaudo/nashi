@@ -1492,10 +1492,11 @@ and leave the result `nil`.
   The returned `NSCountedSet` has `count` 1 and `count(for: "a")` 2, with no error.
 
 The remaining counted-set edits each change one field of the archive of a single
-`"a"`. Each read throws error 4864. The localized descriptions start with
-`*** -[NSCountedSet initWithCoder:]: ` and end as follows.
+`"a"`. Each read throws error 4864. The localized description names the
+`NSCountedSet` decoder initializer. The table gives the suffix recorded in each
+public probe’s `error.localized` field.
 
-| Public probe | Field and value | Remainder of description |
+| Public probe | Field and value | Localized description suffix |
 |---|---|---|
 | `y19_c_counted_negative_distinct` | `NS.count = -1` | `cannot decode set with -1 elements in this version` |
 | `y19_c_counted_zero` | `NS.count0 = 0` | `decode failure at index 0 -- itemCount zero` |
