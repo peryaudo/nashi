@@ -1412,3 +1412,9 @@ package-skipping enumeration or direct lookup and named
 `URLResourceValues.isPackage`. The shared compile-failure record lock
 could not be opened. Both TypeIndex entries matched main in field order
 and values, and the target list contained the area once.
+
+The target rerun at `7f3b2b275` exited with status 2 and reported
+`Foundation/FileManager: public 318/332 PASS (14 TRAP)`. Every trap named
+`URLResourceValues.isPackage` during package-skipping enumeration or direct
+resource lookup. The shared compile-failure record lock could not be opened.
+`Foundation/FileManager` remains in the target area list.
