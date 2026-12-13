@@ -96,6 +96,12 @@ The capturing cases also record the counter. The block with an argument records 
 value. No probe records an address. `compile_type_block_convention` confirms that the cast
 to `AnyObject` and class lookup compile for a parameterless block.
 
+N11 takes the object without that cast. A Swift closure is passed to a
+`@convention(c)` function value whose block parameter does not escape. The value is the
+implementation of an `@objc` method of a probe class, which receives the argument as
+`AnyObject` and reads its class inside the call, before any `copy` message. The sources
+do not say whether Swift copies such a block before the call.
+
 ## Unspecified by the sources
 
 The public goldens settle the three registered names and their immediate
@@ -194,6 +200,22 @@ and after copying and `same = true`. The probes are
 `n10_name_before_after_copy_filescope_capture` for the literal that refers
 to a file-scope variable. These probes record names and identity.
 
+### N11. Block received through a non-escaping block parameter
+
+The sources leave open which class the receiving method sees: the stack, global or heap
+class, for a capturing closure and for one without captures. The chain begins with that
+class name, so each answer gives a different golden.
+
+| Swift closure passed | Chain as received | Chain of the copy and copy identity |
+|---|---|---|
+| `{ n += 1 }`, capturing a local variable | `n11_chain_noescape_arg_capture` | `n11_copy_noescape_arg_capture` |
+| `{ }`, without captures | `n11_chain_noescape_arg_nocapture` | `n11_copy_noescape_arg_nocapture` |
+
+The closure is never called, so the recorded counter shows its initial value. These are
+blocks built by Swift, so they do not show the classes of Objective-C literals (D4). The
+goldens hold what the simulator records, and the statements above about N1–N10 do not
+extend to these objects.
+
 ## On the target
 
 The ELF registration in `ThirdParty/objc4/elf/objc-blocks-elf.mm` pairs each
@@ -216,8 +238,8 @@ native runtime checks also compare each class address with its storage area, ver
 the symbol-to-class pairing on Linux.
 
 `make conform FILTER=Foundation/BlockClasses` judged the Nashi target and
-reported `Foundation/BlockClasses: public 25/25 PASS`, including both
-file-scope N10 probes.
+reported `Foundation/BlockClasses: public 25/25 PASS` for the N1–N10 probes,
+including both file-scope N10 probes.
 
 ### Objective-C literals and copies
 
@@ -277,7 +299,9 @@ helper: `harness/oracle-request` takes only `<name>.swift` files as probes.
 A Swift literal does not stand in for the Objective-C one, since both inputs
 of N8 already have the heap class at first inspection. The N9 name lookups are
 therefore the simulator evidence for the stack and global classes, and the
-Linux BlockLiterals test checks the pairing on the target. Should the oracle
+Linux BlockLiterals test checks the pairing on the target. N11 reads a
+Swift-built block before any copy message, which needs no helper, but it
+is not an Objective-C literal either. Should the oracle
 come to build Objective-C helpers, walk the class obtained in Objective-C and
 the Swift dynamic class in the callback, then repeat for the copy and record
 copy identity (D6).
