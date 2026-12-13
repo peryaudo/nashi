@@ -884,3 +884,11 @@ and restore the original mode on the same descriptor. Extension visibility
 continues to require write permission and reports the unset resource key on error.
 
 Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.
+
+### `file-manager-creation-date-edge-values`
+
+Match FileManager memo U35–U36. Pin the item while temporarily granting owner
+write permission, even when the owner lacks read access. Normalize nonfinite
+creation dates to the observed timestamp values.
+
+Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.

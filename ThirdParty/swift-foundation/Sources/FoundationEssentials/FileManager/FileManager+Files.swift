@@ -244,7 +244,17 @@ private let creationDateAttribute = "user.nashi.creation-date"
 private let extensionHiddenAttribute = "user.nashi.extension-hidden"
 
 private func setCreationDateAttribute(_ date: Date, at representation: UnsafePointer<CChar>, path: String) throws {
-    let value = Data(String(date.timeIntervalSince1970).utf8)
+    let seconds = date.timeIntervalSince1970
+    let storedSeconds: TimeInterval
+    // The FileManager oracle records whole seconds at the signed nanosecond limits.
+    if seconds.isNaN {
+        storedSeconds = 0
+    } else if seconds.isInfinite {
+        storedSeconds = (Double(seconds.sign == .minus ? Int64.min : Int64.max) / 1_000_000_000).rounded()
+    } else {
+        storedSeconds = seconds
+    }
+    let value = Data(String(storedSeconds).utf8)
     try creationDateAttribute.withCString { key in
         try value.withUnsafeBytes { bytes in
             if setxattr(representation, key, bytes.baseAddress, bytes.count, 0) == 0 {
@@ -256,7 +266,7 @@ private func setCreationDateAttribute(_ date: Date, at representation: UnsafePoi
             }
 
             // Linux requires write permission even for the owner to change a user xattr.
-            let fd = open(representation, O_RDONLY | O_NONBLOCK | O_CLOEXEC)
+            let fd = open(representation, O_PATH | O_CLOEXEC)
             guard fd >= 0 else {
                 throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
             }
@@ -269,12 +279,14 @@ private func setCreationDateAttribute(_ date: Date, at representation: UnsafePoi
             guard item.st_uid == geteuid(), mode & S_IWUSR == 0 else {
                 throw CocoaError.errorWithFilePath(path, errno: writeError, reading: false)
             }
-            guard fchmod(fd, mode | S_IWUSR) == 0 else {
+            // Resolve through the descriptor so a rename cannot redirect either chmod.
+            let pinnedPath = "/proc/self/fd/\(fd)"
+            guard chmod(pinnedPath, mode | S_IWUSR) == 0 else {
                 throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
             }
-            let result = fsetxattr(fd, key, bytes.baseAddress, bytes.count, 0)
+            let result = setxattr(pinnedPath, key, bytes.baseAddress, bytes.count, 0)
             let attributeError = errno
-            guard fchmod(fd, mode) == 0 else {
+            guard chmod(pinnedPath, mode) == 0 else {
                 throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
             }
             if result != 0 {
@@ -1040,7 +1052,7 @@ extension _FileManagerImpl {
             
             #if os(iOS) && canImport(Glibc)
             // The HFS codes and busy flag have no catalog values on iOS.
-            if let date = attributes[.creationDate] as? Date, date.timeIntervalSince1970.isFinite {
+            if let date = attributes[.creationDate] as? Date {
                 try setCreationDateAttribute(date, at: fileSystemRepresentation, path: path)
             }
             if let hidden = _readFileAttributePrimitive(attributes[.extensionHidden], as: Bool.self) {

@@ -407,16 +407,6 @@ Packages
   out a `._`-prefixed Unix domain socket, with or without a companion, at the top of the
   walk or below it? See `enumerator_url_appledouble_sockets`.
 
-Metadata writes
-- U35. Is a finite creation date written to a file its owner cannot open for reading (mode
-  `0o000`), and does the write change the mode? See `setAttributes_creation_date_mode_000`.
-- U36. What do creation dates of NaN, positive infinity and negative infinity do on a writable
-  file: an error, a kept earlier date, or a stored value? See
-  `setAttributes_creation_date_nan`, `setAttributes_creation_date_positive_infinity` and
-  `setAttributes_creation_date_negative_infinity`.
-- U37. Which names does `NSURLKeysOfUnsetValuesKey` hold when an extension visibility write is
-  rejected? See `setAttributes_extension_hidden_unset_keys`.
-
 ## Observed
 
 - U1. The shared instance has stable identity and a separately initialized manager is distinct.
@@ -628,7 +618,20 @@ Metadata writes
   Visibility stays false and the mode is unchanged in both probes. The visibility
   error contradicts B18's statement that refusals are ignored.
 
+- U35. `setAttributes_creation_date_mode_000` records a successful creation date write,
+  a readback of the new date, and an unchanged mode of `0o000`.
+- U36. After seeding an earlier date on a writable file, the creation date write succeeds
+  and reads back as 0 seconds since 1970 for NaN, 9,223,372,037 for positive infinity and
+  −9,223,372,037 for negative infinity. See `setAttributes_creation_date_nan`,
+  `setAttributes_creation_date_positive_infinity` and `setAttributes_creation_date_negative_infinity`.
+- U37. `setAttributes_extension_hidden_unset_keys` records an error with
+  `NSURLKeysOfUnsetValuesKey` present and the single name `NSURLHasHiddenExtensionKey`.
+
 ## Not probed
+
+- Finite creation dates near or beyond the signed nanosecond limits inferred from U36.
+  Settled by setting finite dates immediately inside and outside both limits and reading
+  back the dates and errors.
 
 - `isExecutableFile` and `isDeletableFile` on items of other owners, `setAttributes` of owner and
   group, `.immutable` and `.appendOnly`: the simulator's process owns every item it makes; items
