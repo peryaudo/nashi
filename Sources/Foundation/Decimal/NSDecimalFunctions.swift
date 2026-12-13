@@ -16,9 +16,13 @@ extension NSDecimalNumber {
 
 extension NSLocale {
     public struct Key: Hashable, Sendable {
-        private init() {}
+        fileprivate let rawValue: String
 
-        public static let decimalSeparator = Key()
+        fileprivate init(rawValue: String) {
+            self.rawValue = rawValue
+        }
+
+        public static let decimalSeparator = Key(rawValue: "kCFLocaleDecimalSeparator")
     }
 }
 
@@ -118,7 +122,9 @@ public func NSDecimalString(_ dcm: UnsafePointer<Decimal>, _ locale: Any?) -> St
         return _NSDecimalString(dcm, locale.locale)
     }
     if let dictionary = locale as? [AnyHashable: Any] {
-        let separator = (dictionary[NSLocale.Key.decimalSeparator] as? String)
+        let key = NSLocale.Key.decimalSeparator
+        let separator = (dictionary[key] as? String)
+            ?? (dictionary[key.rawValue] as? String)
             ?? (dictionary["NSDecimalSeparator"] as? String)
         if let separator {
             return dcm.pointee._toString(withDecimalSeparator: separator)

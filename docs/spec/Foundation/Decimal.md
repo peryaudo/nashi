@@ -56,8 +56,9 @@ The pages were read in their JSON form (`https://developer.apple.com/tutorials/d
 - The bridge: D-type names `NSDecimalNumber` as the reference type ("Using reference types");
   the four `_ObjectiveCBridgeable` requirements are recorded as OSS declares them for Apple's
   framework build (`Decimal+Compatibility.swift`, the `FOUNDATION_FRAMEWORK` branch).
-- `NSLocale.Key` and its `decimalSeparator` (D-key), the dictionary key `NSDecimalString`
-  reads; `NSLocale` itself keeps its entries.
+- `NSLocale.Key` is a string-backed `RawRepresentable` with `init(rawValue:)` and
+  `rawValue` (D-key). Its `decimalSeparator` identifies the dictionary entry read by
+  `NSDecimalString`. `NSLocale` itself keeps its entries.
 - Not here: `NSDecimalNumber` itself and `NSDecimalNumberHandler` and the protocol
   `NSDecimalNumberBehaviors`, which keep the entries they have (ADR-0142); the format styles
   (`formatted()`, `formatted(_:)`, `Decimal.FormatStyle`, `Decimal.ParseStrategy`, the three
@@ -201,9 +202,9 @@ an oracle answer.
   that differ beyond a Double's precision hash alike too.
 - `Codable` uses a keyed container with integer-backed keys `exponent`, `length`,
   `isNegative`, `isCompact` and a nested unkeyed `mantissa` of eight numbers.
-- `NSDecimalString` takes the separator of a `Locale`; only the framework branch reads a
-  dictionary (keys `NSDecimalSeparator` and `NSLocale.Key.decimalSeparator`, the latter
-  winning).
+- `NSDecimalString` takes the separator of a `Locale`. The OSS framework branch reads
+  dictionaries using `NSLocale.Key.decimalSeparator.rawValue` and falls back to the
+  literal key `NSDecimalSeparator`.
 - The framework branch bridges by `NSDecimalNumber(decimal:)` and `decimalValue`; a nil
   source of the unconditional bridge gives zero.
 - `pow(_:_:)` gives NaN when the power fails.
@@ -261,7 +262,16 @@ Probe identifiers below are relative to `Foundation/Decimal`.
   is 32767 and preserves the input. Max size is eight 16-bit words
   (`nsdecimalround_positive`, `nsdecimalround_negative`,
   `nsdecimalround_negative_scale`, `nsdecimalround_no_scale`,
-  `nsdecimal_constants`). Normalizing 1 against 0.00001 makes both exponents
+  `nsdecimal_constants`). At scales −166, −200, −32768 and −100000 the tested
+  nonzero inputs round to zero with exponent 127 or leave the destination intact
+  when directed rounding would overflow (`nsdecimalround_scale_minus_166`,
+  `nsdecimalround_scale_minus_200`, `nsdecimalround_scale_minus_32768`,
+  `nsdecimalround_scale_minus_100000`). At −100000 all four named modes preserve
+  zero and NaN with exponent 127 (`nsdecimalround_scale_minus_100000_zero_nan`).
+  At scales −128 and −165 a rounded unit can fit as a mantissa at exponent 127.
+  The greatest finite magnitude rounded up leaves the destination intact at both
+  scales (`nsdecimalround_scale_minus_128`, `nsdecimalround_scale_minus_165`).
+  Normalizing 1 against 0.00001 makes both exponents
   −5 and compacting the first number restores exponent 0. Normalizing operands
   far apart can return loss of precision (`nsdecimalnormalize_one_and_tiny`,
   `nsdecimalcompact_normalized_one`, `nsdecimalnormalize_far_apart`). Copy
@@ -277,6 +287,14 @@ Probe identifiers below are relative to `Foundation/Decimal`.
   separator gives `-05` and the separator `<>` appears in reverse order
   as `-0><5`
   (`nsdecimalstring_dictionary_locale_key_lengths`).
+- U5 and U12. Modes with raw values 4, 5 and `UInt.max` truncate toward zero in
+  the tested explicit rounding cases. For coarse rounding they produce zero at
+  exponent 127 in the tested cases (`nsdecimalround_unnamed_mode`,
+  `nsdecimalround_unnamed_mode_coarse`). The tested operands yield identical
+  records across all named and unnamed modes in `nsdecimaladd_unnamed_mode`,
+  `nsdecimalsubtract_unnamed_mode`, `nsdecimalmultiply_unnamed_mode`,
+  `nsdecimaldivide_unnamed_mode`, `nsdecimalpower_unnamed_mode`,
+  `nsdecimalmultiplybypowerof10_unnamed_mode` and `nsdecimalnormalize_unnamed_mode`.
 - U6 and U20. Integer, parsed and scientific 100 compact to significand 1 and
   exponent 2. Parsed 1.50 compacts to significand 15 and exponent −1, while
   parsed 0.000 retains exponent −3. The next values on either side of 1
@@ -337,6 +355,12 @@ Probe identifiers below are relative to `Foundation/Decimal`.
 
 ## Not probed
 
+- Record `NSLocale.Key.decimalSeparator.rawValue` and render 1.25 with a dictionary
+  keyed by that string alone and alongside the typed key and `NSDecimalSeparator`,
+  with a different separator for each key. The target checks the typed key first,
+  then follows the OSS order for the two string keys.
+- Round zero and NaN at scale −1 and −127 in each named mode and record the
+  exponent. The target preserves their original representation at these scales.
 - AnyHashable uses the stored Decimal for decimal number objects. Compare
   wrappers of NSDecimalNumber, NSNumber and Decimal for 1.25 and for two adjacent
   decimal values beyond binary64 precision to settle cross-type canonicalization.

@@ -607,3 +607,11 @@ dictionary-locale entry point. Use a checked exponent sum for shifts and an
 unsigned magnitude for integer powers so that extreme arguments stay within
 the existing calculation and error paths.
 Bound the rounding work by the 128-bit mantissa and the maximum stored exponent.
+
+### `decimal-coarse-rounding-exponent`
+
+Keep the maximum stored exponent for zero or NaN results at scales beyond
+the stored exponent range. The Decimal memo records the coarse-scale goldens
+and the precondition on the minimum integer scale.
+
+Files changed: `Sources/FoundationEssentials/Decimal/Decimal+Math.swift`.

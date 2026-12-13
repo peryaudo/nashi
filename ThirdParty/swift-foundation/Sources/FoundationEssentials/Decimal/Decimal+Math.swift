@@ -573,8 +573,16 @@ extension Decimal {
     internal func _round(
         scale: Int, roundingMode: RoundingMode
     ) throws -> Decimal {
-        if scale >= -Int(self._exponent) || self._length == 0 {
+        precondition(scale != Int.min, "Decimal rounding scale must be negatable")
+        if scale >= -Int(self._exponent) {
             return self
+        }
+        if self._length == 0 {
+            var result = self
+            if scale < -Int(CChar.max) {
+                result._exponent = Int32(CChar.max)
+            }
+            return result
         }
         // Even the largest 128-bit mantissa is below half a unit at this scale.
         let coarsestScale = -Int(CChar.max) - 39
@@ -648,7 +656,8 @@ extension Decimal {
             }
         }
         if result._length == 0 && exponent > CChar.max {
-            return .zero
+            result._exponent = Int32(CChar.max)
+            return result
         }
         result._isCompact = 0
 
