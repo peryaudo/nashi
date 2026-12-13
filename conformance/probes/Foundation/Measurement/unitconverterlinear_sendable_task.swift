@@ -9,7 +9,7 @@ private final class Box: @unchecked Sendable {
 }
 
 func probe_Foundation_Measurement_unitconverterlinear_sendable_task(_ r: Recorder) {
-    let converter = UnitConverterLinear(coefficient: 2, constant: 3)
+    nonisolated(unsafe) let converter = UnitConverterLinear(coefficient: 2, constant: 3)
     let box = Box()
     let done = DispatchSemaphore(value: 0)
     Task.detached {

@@ -151,7 +151,8 @@ Declarations [Unit], [Dim], [UC], [UCL], [NSM]
   a subclass must override. Its page lists no `NSCoding`, `NSCopying` or `Sendable`.
 - `UnitConverterLinear`: `init(coefficient:constant:)`, the convenience `init(coefficient:)`
   (the same with a constant of 0), read-only `coefficient` and `constant`, and `init?(coder:)`;
-  `NSSecureCoding` and `Sendable`. The conversion to the base unit is coefficient times value
+  `NSSecureCoding` and `Sendable` (the simulator refuses `Sendable`, see "Conformances" under
+  "Members of the unit classes"). The conversion to the base unit is coefficient times value
   plus constant; the reverse is value minus constant, divided by the coefficient.
 - `NSMeasurement`: `init(doubleValue:unit:)`, read-only `unit` (`@NSCopying`) and
   `doubleValue`, `init?(coder:)`; `NSCopying` and `NSSecureCoding`.
@@ -504,11 +505,12 @@ the units" states. No probe ended the process.
 
 ## Members of the unit classes
 
-Added 2026-12-13 for the 70 current symbols of this area in `api-docs/Foundation.json` that had
+Added 2026-12-13 for the 70 symbols of this area in `api-docs/Foundation.json` that had
 no compile probe: the members of `Unit`, `Dimension`, `UnitConverter`, `UnitConverterLinear`,
 `NSMeasurement`, the 47 predefined units of `UnitLength`, `UnitMass`, `UnitDuration` and
 `UnitTemperature`, and the conformances `Unit : NSCopying, NSSecureCoding, Sendable`,
-`UnitConverterLinear : NSSecureCoding, Sendable`, `NSMeasurement : NSCopying, NSSecureCoding`.
+`UnitConverterLinear : NSSecureCoding, Sendable`, `NSMeasurement : NSCopying, NSSecureCoding`
+(69 remain: the oracle refused `UnitConverterLinear : Sendable`, see "Conformances").
 It extends "The units" above and does not repeat it. Every statement is an own-words summary of
 the cited page or golden; nothing is quoted. The probes named here are public probes of this
 area (`conformance/probes/Foundation/Measurement/<name>.swift`); the holdout twins repeat the
@@ -595,6 +597,13 @@ Predefined units [UL.km], [UD.ms] and the class pages
 Conformances
 - [Unit] lists `NSCopying`, `NSSecureCoding`, `Sendable`; [UCL] lists `NSSecureCoding` and
   `Sendable`; [NSM] lists `NSCopying` and `NSSecureCoding`. [UC] lists none of them.
+- Oracle compiler diagnostic (run `001797180884604-f0c7598e`), which overrides [UCL]:
+  `UnitConverterLinear` where `Sendable` is required is refused, the conformance of
+  `UnitConverter` to `Sendable` being unavailable in iOS (marked `@_nonSendable(_assumed)`) and
+  the subclass inheriting it. The `api-docs` entry `UnitConverterLinear:Sendable` is removed and
+  no probe requires the conformance. For the same reason a converter used in a detached task
+  and again outside it does not compile; the probes that do so declare it
+  `nonisolated(unsafe)`.
 
 ### Oracle answers already recorded
 
@@ -647,7 +656,7 @@ Each records one value (a probe that records nothing stops the run). `api-docs` 
 | `compile_units_duration` | the 7 `UnitDuration` class properties | each typed `UnitDuration`; the count 7 |
 | `compile_units_temperature` | the 3 `UnitTemperature` class properties | each typed `UnitTemperature`; the count 3 |
 | `compile_unit_conformances` | `Unit:NSCopying`, `Unit:NSSecureCoding`, `Unit:Sendable` | `Unit` passed to generic functions constrained to each protocol |
-| `compile_unitconverterlinear_conformances` | `UnitConverterLinear:NSSecureCoding`, `UnitConverterLinear:Sendable` | as above |
+| `compile_unitconverterlinear_conformances` | `UnitConverterLinear:NSSecureCoding` | as above |
 | `compile_nsmeasurement_conformances` | `NSMeasurement:NSCopying`, `NSMeasurement:NSSecureCoding` | as above |
 
 ### Unspecified: confirm with a probe (unit members)
@@ -818,5 +827,6 @@ A process that ends gets no golden (PROMPT.md §7.2):
 
 No declaration is added: all 70 symbols are already declared in
 `Sources/Foundation/Measurement/Units.swift` and `NSMeasurement.swift` (see "Declarations"
-above). The probes U3, C7 and N3 check `init?(coder:)` against the archive keys listed under
+above). The compiler diagnostic under "Conformances" asks that `UnitConverter`, and with it
+`UnitConverterLinear`, not be usable as `Sendable` (an unavailable conformance). The probes U3, C7 and N3 check `init?(coder:)` against the archive keys listed under
 "Oracle answers already recorded". The `api-docs` entries name the compile probes of the table.

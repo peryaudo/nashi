@@ -48198,24 +48198,6 @@
       "compileProbe": "Foundation/Measurement/compile_unitconverterlinear_conformances"
     },
     {
-      "name": "UnitConverterLinear:Sendable",
-      "kind": "conformance",
-      "declaration": "extension UnitConverterLinear : Sendable",
-      "availability": {
-        "iOS": "10.0",
-        "iPadOS": "10.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.12",
-        "tvOS": "10.0",
-        "visionOS": "1.0",
-        "watchOS": "3.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/unitconverterlinear",
-      "area": "Foundation/Measurement",
-      "compileProbe": "Foundation/Measurement/compile_unitconverterlinear_conformances"
-    },
-    {
       "name": "NSMeasurement:NSCopying",
       "kind": "conformance",
       "declaration": "extension NSMeasurement : NSCopying",
