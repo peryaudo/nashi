@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/FileManager/resource_values_is_package_key",
+  "records": [
+    {
+      "key": "isPackage_plain",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "isPackage_bare.app",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "isPackage_meta.txt",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "isPackage_novel.zzqpkg",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "isPackage_UPPER.APP",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "isPackage_x.framework",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "isPackage_x.bundle",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "isPackage_x.xcodeproj",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "isPackage_x.rtfd",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "isPackage_file.app",
+      "kind": "value",
+      "value": "false"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0150b00e3c1f7e6cfc1f404b5b865caa2b180ed100597c745818e15fb2edd93b"
+}
