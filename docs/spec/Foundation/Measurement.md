@@ -944,6 +944,9 @@ pairwise probes exercise selected pairs. All three groups record doubles as bits
   ps, 1 s in ms; temperature −40 °C in °F, 0 °F in °C, 98.6 °F in °C, 0 °C in °F, 100 °C in °F
   (`units_length_pairwise`, `units_mass_pairwise`, `units_duration_pairwise`,
   `units_temperature_pairwise`).
+- P4 Centigrams as the source of a non-base pair: `Measurement(value: 1, unit:
+  UnitMass.centigrams).converted(to: .milligrams)`, the value as bits and the unit's symbol
+  (`units_mass_centigrams_convert`).
 
 ### Oracle answers to review questions
 
@@ -983,9 +986,6 @@ pairwise probes exercise selected pairs. All three groups record doubles as bits
   value encoded as an integer and as a real.
 
 ### Not probed (unit members)
-
-- Conversions from centigrams to another non-base unit. The mass pairwise probe uses
-  centigrams as a destination. Converting 1 cg to mg would exercise it as a source.
 
 - The finite `NSMeasurement` hash beyond the pairs in N5. The implementation hashes finite
   magnitudes and puts nonfinite amounts in the zero bucket. Opposite signed fractions,
