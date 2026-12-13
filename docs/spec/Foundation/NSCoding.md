@@ -1463,6 +1463,18 @@ and in Y18 also `init(coder:)` ([Cg]).
     `"hello"` outside the application subclass. Neither writer nor reader
     reports an error. The probe does not record which coding methods ran.
 
+  The seven `y15_i_*` probes use a nonsecure writer and map the archived name
+  back to the `NSError` subclass on read. All seven writes succeed.
+
+  - With a secure reader and an override returning true,
+    `y15_i_override_base_only` and `y15_i_override_sub_only` return the
+    subclass with code 9 and no reader error.
+  - With a secure reader and inherited secure coding support,
+    `y15_i_plain_base_only`, `y15_i_plain_sub_only` and `y15_i_plain_both`
+    return nil and report error 4864.
+  - `y15_i_override_insecure_reader` and `y15_i_plain_insecure_reader`
+    both return the subclass with code 9 and no reader error.
+
   A separate probe, `y15_error_empty_user_info`, securely round-trips
   `NSError` itself. With nil, empty and one-entry user info, the decoded
   dictionaries have counts 0, 0 and 1 respectively. All three results retain
@@ -1607,10 +1619,8 @@ reader combines unequal counts for the same reference.
 
 The largest accepted multiplicity remains unknown. See Y19 under “Not probed”
 for the discarded runs and the target's range check.
-`y19_g_counted_2p26` (67,108,864) probes one further step; its result is not yet
-observed. Until a golden shows an upper limit, Nashi's acceptance of large
-multiplicities rests on an assumption: any multiplicity the native reference
-buffer can represent is accepted. The oracle has not confirmed it.
+`y19_g_counted_2p26` sets `NS.count0` to 67,108,864 and returns an
+`NSCountedSet` containing only `"a"` with that multiplicity and no error.
 
 ## Boundaries and interactions of each symbol
 
@@ -1932,11 +1942,6 @@ These cases lack direct observations. The inputs that would settle them are name
 - Y12(c). Repeat `y12_c_remapped_class` on a fresh reader with the two reads of `b`
   reversed. Record identity, the error after each read and both initialization counts
   to isolate the effect of changing the class mapping.
-- Y15. The seven `y15_i_*` probes separate the secure-coding override from the allowed
-  classes for a renamed `NSError` subclass mapped back with `setClass`. They cross an
-  override of `supportsSecureCoding` (present or absent) with the reader's class list
-  (subclass only, `NSError` only, both) and with a reader that does not require secure
-  coding. Their results are not yet observed.
 - Y15. Archive a concrete `NSNumber` subclass that implements the primitives needed for
   construction and inherits the encoder. Record the class dictionary and the result,
   `objCType`, value and error on reading with the Y15 class list. For each Y15 subclass,
@@ -1968,7 +1973,9 @@ These cases lack direct observations. The inputs that would settle them are name
   For `NS.count0`, the keyed coder uses Int64 (Y18). The `I` in Y18(d)
   applies only to unkeyed writes. Neither observation establishes a limit
   on an individual field in a keyed archive. Of the successful reads,
-  `y19_g_counted_2p24` has the largest observed multiplicity.
+  `y19_g_counted_2p26` has the largest observed multiplicity. Try a single
+  multiplicity between 2²⁶ and the first timed-out input in a bounded oracle
+  run that records only `count` and `count(for:)`.
   Nashi adds duplicate counts with native overflow checking. For a keyed
   archive it requires the merged multiplicity to be representable as a run
   of object references, using the byte-size check of `NSSet.m`'s
@@ -2008,14 +2015,8 @@ These cases lack direct observations. The inputs that would settle them are name
 - Y15. Try string subclasses that inherit `character(at:)` unchanged and
   archive them both with and without a name mapping. Nashi keeps the
   subclass when its inherited storage can be initialized directly.
-  Compare `y15_error_decode` and `y15_h_error_subclass_secure` with the
-  same nonsecure writer and the same allowed classes, varying only the
-  override of `supportsSecureCoding`. Then vary whether the reader also
-  allows `NSError`. The existing probes change all three conditions.
-  For a name-only substitution in secure mode Nashi requires an error
-  subclass to override the base class's secure coding declaration and
-  return true. Also try an explicit override without a mapping and a
-  substitution with a recorded superclass list.
+  For a renamed `NSError` subclass with an explicit override returning true,
+  try a substitution with a recorded superclass list.
   Inspect the `NSUserInfo` references for nil and empty
   dictionaries in the archives from `y15_error_empty_user_info`. Nashi
   writes a null reference for both.
