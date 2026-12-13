@@ -66488,7 +66488,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscalendar/identifier/init(rawvalue:)",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSCalendar_Identifier_init_rawValue"
     },
     {
       "name": "NSCalendar.Identifier.gregorian",
