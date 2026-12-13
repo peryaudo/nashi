@@ -27,11 +27,12 @@ The baseline used the official toolchain's Foundation on Linux (PROMPT.md §7.6)
 With `Foundation/NSCoding` in `conformance/TARGET_AREAS.txt`, the same probes now
 exercise Nashi's Foundation on the target (PROMPT.md §6.3).
 The listing check (`make conform FILTER=Foundation/NSCoding`) reported
-`Foundation/NSCoding: public 591/591 PASS` against the Nashi target build. This
+`Foundation/NSCoding: public 597/597 PASS` against the Nashi target build. This
 run covers the baseline probes, the later collection and value coding probes
 (Y16–Y19), and the six file archive probes (Y1), including `y1_file_invalid_root`
 and `y1_file_corrupt_member`. It also covers the secure coding flag
-transitions and setter preconditions in S11.
+transitions and setter preconditions in S11 and the WritingOptions raw-value
+probes described under Target dependencies.
 The oracle answers and remaining coverage gaps are recorded in
 [Unspecified](#unspecified-by-the-pages-and-answers-from-public-probes) and
 [Not probed](#not-probed).
