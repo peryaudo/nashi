@@ -2,7 +2,9 @@
 import Foundation
 import ProbeKit
 
-final class MeasurementNamedScore: Unit, @unchecked Sendable {}
+final class MeasurementNamedScore: Unit, @unchecked Sendable {
+    override class var supportsSecureCoding: Bool { true }
+}
 
 /// An error as its domain and code only.
 private func errorInfo(_ error: any Error) -> [String: Any] {

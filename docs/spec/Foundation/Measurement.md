@@ -734,7 +734,8 @@ several symbols). Doubles are recorded as the hex of `bitPattern` wherever the l
   read: a `Unit` subclass with the subclass allowed (`unit_secure_named_subclass_read`) and with
   only `Unit` allowed (`unit_secure_named_subclass_superclass`); a `UnitLength` subclass with
   the subclass allowed (`unit_secure_named_dimension_read`) and with only `UnitLength` allowed
-  (`unit_secure_named_dimension_superclass`), `UnitConverterLinear` allowed in both.
+  (`unit_secure_named_dimension_superclass`), `UnitConverterLinear` allowed in both. The four
+  subclasses override `supportsSecureCoding` to true (see "Ended the process").
 - U6 `Sendable`: a unit created on the main thread and read in a `Task.detached` gives the same
   symbol and `===` (`unit_sendable_task`); the same for a converter
   (`unitconverterlinear_sendable_task`); and for a predefined unit read first inside two
@@ -859,6 +860,26 @@ A process that ends gets no golden (PROMPT.md §7.2):
   `NSKeyedArchiver` and a custom root class that encodes only `NS.converter` under the class
   name `NSUnitLength` (`setClassName(_:for:)`), read with `[UnitLength.self]`: throws, nil, or a
   unit and its symbol.
+
+## Ended the process
+
+Source: the oracle run `001797182282399-a88b2aa8` of this area. The four public
+`unit_secure_named_*` probes, as first written, ended the oracle host's process with
+`NSInvalidUnarchiveOperationException`; the stack shows it raised while the archiver was encoding.
+
+- Call: `NSKeyedArchiver.encode(_:forKey:)`, on an archiver made with
+  `requiringSecureCoding: true`, after `setClassName(_:for:)` for the object's class.
+- Object and state: a new instance of a Swift subclass of `Unit` or `UnitLength` that declares no
+  members of its own (`Unit` with symbols "goal" and "point"; `UnitLength` with symbols "cubit"
+  and "span" and a linear converter).
+- Precondition: the class of an object given to a secure archiver, when it is a subclass of a
+  secure-coding class that has its own `init?(coder:)` in the Objective-C runtime (the
+  exception's text says a memberless Swift subclass has one), must override
+  `supportsSecureCoding` itself; inheriting true is not enough.
+- One step short and nearest inputs: `unit_secure_named_before_encode` (everything up to the
+  encode, and the inherited `supportsSecureCoding`), `unit_secure_named_plain_unsecured` and
+  `unit_secure_named_dimension_unsecured` (the same kinds of subclass, archived and read with
+  secure coding off). The repaired `unit_secure_named_*` probes give the override.
 
 ### Declarations (unit members)
 

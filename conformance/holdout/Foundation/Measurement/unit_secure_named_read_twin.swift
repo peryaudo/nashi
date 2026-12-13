@@ -2,7 +2,9 @@
 import Foundation
 import ProbeKit
 
-final class MeasurementNamedSack: UnitMass, @unchecked Sendable {}
+final class MeasurementNamedSack: UnitMass, @unchecked Sendable {
+    override class var supportsSecureCoding: Bool { true }
+}
 
 /// An error as its domain and code only.
 private func errorInfo(_ error: any Error) -> [String: Any] {
