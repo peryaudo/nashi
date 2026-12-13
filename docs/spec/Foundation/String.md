@@ -645,6 +645,11 @@ Before the move to the target, this was a baseline area (PROMPT.md §7.6). With 
 `Foundation` target in `Package.swift`, the probes judged the Linux toolchain's Foundation.
 The oracle's build checks the names and types in the compile probes.
 
+The 26 String failures in the 2026-11-25 baseline in `docs/known-gaps.md` were on the
+toolchain's Foundation. With `Foundation/String` listed in `conformance/TARGET_AREAS.txt`,
+`make conform FILTER=Foundation/String` reported `public 626/626 PASS` on the Nashi target
+on 2026-12-12, including those cases.
+
 ### The target (item `Foundation/String`, 2026-12-08)
 
 On the target, `Foundation` is Nashi's module, which exports swift-foundation (ADR-0041,
