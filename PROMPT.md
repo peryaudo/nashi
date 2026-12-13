@@ -199,7 +199,7 @@ The planner orders the backlog: product items (those that change `Sources/` or a
 
 ### 4.5 Flows
 
-The loop runs without a model. Three flows under `harness/flows/`: `area`, `fix` and `nightly`, each the script of one item, run to its end by `harness/run-flow` as a process of its own. A flow decides and its driver does: every agent step is a fresh session started by `harness/agent-run`, whose context is discarded when it ends, and every command is run by the driver itself, however long it takes. Flows touch neither files nor the shell, use neither the current time nor random numbers, and name no model.
+The loop runs without a model. Three flows under `harness/flows/`: `area`, `fix` and `nightly`, each the script of one item, run to its end by `harness/run-flow` as a process of its own. The driver and the flows are Python; the harness uses no JavaScript. A flow decides and its driver does: every agent step is a fresh session started by `harness/agent-run`, whose context is discarded when it ends, and every command is run by the driver itself, however long it takes. Flows touch neither files nor the shell, use neither the current time nor random numbers, and name no model.
 
 `harness/agent-run <role>` starts the session in the harness the role's definition names, in the root checkout, with the task on its standard input, and prints the answer as one JSON line.
 - `claude` (the default): `claude -p --agent nashi-<role>` in `auto` permission mode, under the settings and the hook of §8.3. The session may start no agent, flow or scheduled job of its own.
@@ -212,17 +212,17 @@ The loop runs without a model. Three flows under `harness/flows/`: `area`, `fix`
 2. Spec author.
 3. Probe author.
 4. Command: `harness/oracle-request` (goldens are written into the item worktree), then `harness/commit-goldens`.
-5. Fresh implementer.
-6. Reviewer.
-7. Fresh implementer applies the must-fix findings.
-8. Command: `harness/land`.
+5. Work: fresh implementer.
+6. Review: reviewer.
+7. Land: commands only (the lints before landing, then `harness/land`).
 
-**`fix`:** command (`item start` + `make build`) → implementer → reviewer → fresh implementer applies findings → command (`land`). `fuzz` and `app` items run as `fix` items whose main step is a command (the fuzz run, or the app build and tally); their result goes to the planner, which writes the new work to `BACKLOG.md`.
+**`fix`:** Start (command: `item start` + `make build`) → Work (implementer) → Review (reviewer) → Land (commands). Its probe and oracle steps (the area's 3 and 4) run only when a finding is in a probe. `fuzz` and `app` items run as `fix` items whose main step is a command (the fuzz run, or the app build and tally); their result goes to the planner, which writes the new work to `BACKLOG.md`.
 
 **`nightly`:** one command (§4.2).
 
 Shared rules:
-- A finding in a probe or a golden (from the reviewer, or a `check-failed` caused by a probe) goes to a fresh probe author, then the flow reruns the oracle, then a fresh implementer.
+- Each phase starts only the roles that are its own: Spec and probes the spec author and the probe author, Work the implementer, Review the reviewer; Start, Oracle and Land run commands and start no agent. A phase that finds work for another role does not do it: it goes back to the phase of that role, and the flow runs on from there in order (Work → Review → Land). A must-fix finding in the code goes back to Work, and a failed or stopped landing (lints, `check-failed`, `conflict`, `dirty`) goes back to Work with the judge's output; every repair is reviewed again before the next landing.
+- A finding in a probe or a golden (from the reviewer, or a `check-failed` caused by a probe) goes back to the probe step, then the oracle, then Work.
 - Stuck tells the planner that the item's approach does not work; it is not a safety stop and not a penalty. No number of attempts ends a run stuck. Every failure a judge names goes to a fresh worker of the role that may answer it. A run ends stuck, parked and recorded with `tools/next-work --stuck` and a one-line reason, only when the same failure of the item's own work came back three times in a row, the worker before the third having been told that the repair before it changed nothing. For `make check` and the lints before landing, "same" means that every failing unit of the landing before fails again; for `dirty`, the same paths; for probes without a golden and for a refused oracle request, probe trees the repair left unchanged. A run also ends stuck at a status no fresh worker can settle (§4.3; an implementer that changed a protected path; a tool that gave no valid result).
 - A failure that is not the item's own (it fails on `main` too, or the same tree passed when judged again) uses up nothing. A landing stopped only by such failures ends the run `blocked`: the item is parked, stays queued and is held for an hour, and the planner gets the failures and queues their fix.
 - So that a flow ends: eight failed landings of the item's own work in one run end it stuck, the reason saying that each failed differently. A fourth conflict in one run ends it and the item is run again (ADR-0105).
@@ -409,8 +409,8 @@ Screenshots — neither the Mac-side ones nor the Linux-side ones — are not us
 4. **Probes (probe author):** The compile probes, and at least 3 per public symbol (normal, boundary, interaction with other APIs). At least 1 for each "unspecified" item. About 20% go to the holdout.
 5. **Oracle:** Register in the queue. Fix or discard probes that produced build errors, crashes, or quarantine.
 6. **Implement:** Until all public probes are `PASS`.
-7. **Adversarial review and fixing:** one reviewer; a fresh implementer applies the must-fix findings.
-8. **Land:** `harness/land` judges with `make check`, the holdout included.
+7. **Adversarial review:** one reviewer; must-fix findings go back to step 6 (or to step 4 when they are in a probe), and the repair is reviewed again.
+8. **Land:** `harness/land` judges with `make check`, the holdout included; a failure goes back to step 6.
 
 Fuzzing is not a step of the loop: the planner queues `fuzz` items per module (§7.7).
 
