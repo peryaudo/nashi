@@ -308,9 +308,9 @@ Probe names below are relative to `Foundation/KVC`.
 - G15, G4, T2 (strings). `g15_access_ivars_string` and `g15_access_ivars_mutable_string`
   read the class property on the runtime class of bridged NSString and NSMutableString
   instances (empty, short, long and non-ASCII) and on the two declared classes. Both goldens
-  record true for all five cases. Nashi inherits the default class property and excludes the
-  ivars of its two string storage classes from direct KVC lookup. Subclass ivars remain
-  eligible under G4 and T2.
+  record true for all five cases. Nashi inherits the default class property. Its direct
+  KVC lookup excludes implementation storage based on the declaring class's framework
+  image. Ivars declared by application subclasses remain eligible under G4 and T2.
 - G15, G4, T2 (string subclasses). `g15_subclass_ivar_string` and
   `g15_subclass_ivar_mutable_string` both record true for direct ivar access and an
   empty log of undefined-key calls. With no accessor, the NSString subclass reads
@@ -733,6 +733,10 @@ cache. All four new probes passed. The 28 geometry compile failures and 16
 `imp_implementationWithBlock` setup crashes remain.
 
 ## Not probed
+
+- G4, T2. On an NSValue subclass with undefined-key overrides and the range
+  initializer, read and write `size`, `storage`, and `encoding` and record the
+  override calls and whether the boxed range changes.
 
 - T4. Assign NSString values "-1", "4294967296" and "18446744073709551616" to a UInt32
   setter to settle signed text and overflow behavior. Nashi narrows its existing

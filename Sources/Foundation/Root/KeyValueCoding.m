@@ -65,14 +65,28 @@ double _NashiKeyDoubleValue(NSNumber *object) {
     return [object doubleValue];
 }
 
-// String backing fields describe Nashi's storage, including the read-only length.
+static BOOL isFrameworkClass(Class cls) {
+    const char *path = class_getImageName(cls);
+    if (!path) return NO;
+    const char *slash = strrchr(path, '/');
+    const char *image = slash ? slash + 1 : path;
+    return strcmp(image, "libFoundation.so") == 0 ||
+           strcmp(image, "libUIKit.so") == 0 ||
+           strcmp(image, "libCombine.so") == 0 ||
+           strcmp(image, "libswiftObjectiveC.so") == 0 ||
+           strcmp(image, "libNashiRuntime.so") == 0;
+}
+
+// Framework ivars describe Nashi's implementation storage.
 Ivar _NashiKeyInstanceVariable(Class cls, const char *name) {
     Ivar ivar = class_getInstanceVariable(cls, name);
-    if (ivar && (ivar == class_getInstanceVariable(objc_lookUpClass("_NashiUTF16String"), name) ||
-                 ivar == class_getInstanceVariable(objc_lookUpClass("NSMutableString"), name))) {
-        return NULL;
+    if (!ivar) return NULL;
+    Class parent = class_getSuperclass(cls);
+    while (parent && class_getInstanceVariable(parent, name) == ivar) {
+        cls = parent;
+        parent = class_getSuperclass(cls);
     }
-    return ivar;
+    return isFrameworkClass(cls) ? NULL : ivar;
 }
 
 // G4, T2. The runtime has no usable encoding for some Swift-only fields.
