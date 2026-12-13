@@ -776,15 +776,12 @@ Files changed: `Sources/FoundationInternationalization/String/SortDescriptor.swi
 
 ### `locale-target-behavior`
 
-Enable ICU exemplar sets for the target, including ICU's default-locale fallback.
 Use the host's pinned current locale and preferred language, omit preferences when
 encoding the current-locale sentinels, and normalize case in legacy identifiers.
 Use the complete observed ISO language and numbering-system lists. Expose the
 existing calendar identifier parser through the Foundation implementation SPI.
 
 Files changed: `Sources/FoundationEssentials/Calendar/Calendar.swift`,
-`Sources/FoundationEssentials/Locale/Locale.swift`, `Locale_Autoupdating.swift`,
-`Locale_Cache.swift`, `Locale_Protocol.swift`, `Locale_Unlocalized.swift`,
-`Sources/FoundationInternationalization/Locale/Locale+Components_ICU.swift`,
-and `Locale_ICU.swift`. See the Foundation/Locale memo, U1, U3, U6, U12, U17
-and U24.
+`Sources/FoundationEssentials/Locale/Locale.swift`, `Locale_Cache.swift`, and
+`Sources/FoundationInternationalization/Locale/Locale+Components_ICU.swift`.
+See the Foundation/Locale memo, U1, U3, U6, U17 and U24.

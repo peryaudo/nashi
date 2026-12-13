@@ -65,3 +65,5 @@ Foundation/HTTPCookie
 Foundation/SortDescriptor
 Foundation/Bundle
 Foundation/URLRequest
+
+Foundation/Locale

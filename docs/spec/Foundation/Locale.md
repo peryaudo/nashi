@@ -439,12 +439,14 @@ All probe names in this section are under `Foundation/Locale`.
 On the target, `Locale`, its nested types and their members are swift-foundation's [SF], built
 from `ThirdParty/swift-foundation/` without `FOUNDATION_FRAMEWORK`. That build leaves out the
 whole of `Locale_ObjC.swift`. Nashi supplies the reference bridge and reference class in
-`Sources/Foundation/` and enables the vendored ICU exemplar character set on the target:
+`Sources/Foundation/`, where Nashi’s `CharacterSet` is available:
 
 - `Sources/Foundation/Locale/LocaleBridging.swift`: `Locale:ReferenceConvertible`
   (`ReferenceType = NSLocale`) with the four requirements of `_ObjectiveCBridgeable`;
   `isoLanguageCodes`, `isoRegionCodes`, `isoCurrencyCodes`,
   `components(fromIdentifier:)`, `characterDirection(forLanguage:)`, `lineDirection(forLanguage:)`.
+- `Sources/Foundation/Locale/LocaleExemplar.swift`: `exemplarCharacterSet` uses ICU’s
+  standard exemplar set with case mappings, as in [SF]’s `Locale_ICU.swift`.
 - `Sources/Foundation/Number/NSLocale.swift`: the class keeps `init(localeIdentifier:)` (which
   `NSNumber.description(withLocale:)` already uses) and gains the required `init?(coder:)`.
 - `Sources/Foundation/Locale/NSLocaleMembers.swift`: the conformances to `NSCopying` and
