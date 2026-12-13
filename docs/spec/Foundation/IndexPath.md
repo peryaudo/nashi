@@ -304,9 +304,9 @@ Each item names the inputs whose answers settle it. Paths are written as their i
 Calls that ended the oracle's process through no fault of the probe's own code (R64).
 
 - E1. Range subscript set. Receiver: an `IndexPath` of two nodes, `[1, 2]`. Inputs: range `1..<1`,
-  new value `[7, 8]`. The system's `Foundation/IndexPath.swift` stopped with "Range 1..<1 is out of
-  bounds of count 2". Precondition: for a set, the range is inside `0...count` and is not `1..<1`
-  on a two-node path (O7; [OSS] has no case for that range in its two-index storage). Bounding
+  new value `[7, 8]`. The oracle process ended. Precondition: for a set, the range is inside
+  `0...count` and is not `1..<1` on a two-node path (O7; [OSS] has no case for that range in its
+  two-index storage). Bounding
   probes: `range_get_pair_middle` (the same receiver and range, read only),
   `range_set_around_pair` (the neighboring ranges and path lengths),
   `range_set_pair_replace_tail`, `range_set_short_paths`.
