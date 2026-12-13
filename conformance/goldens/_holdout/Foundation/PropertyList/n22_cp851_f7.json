@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/n22_cp851_f7",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [184]
+    },
+    {
+      "key": "is_xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_binary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "708f5b507860c081a223d8db22f29ef6f092d25dc3305641357a2e150d80f95c"
+}
