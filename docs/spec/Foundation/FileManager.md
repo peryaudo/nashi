@@ -22,6 +22,9 @@ in our own words; pages are cited by URL and not quoted. The pinned oracle is iO
 | D-ftype | https://developer.apple.com/documentation/foundation/fileattributetype and its member pages |
 | D-err | https://developer.apple.com/documentation/foundation/cocoaerror/code (the names of the file error codes; not fetched for this memo, cited as the place the codes are named) |
 | SF | Apple's official OSS, swift-foundation at the tag `swift-6.4.3-RELEASE` (commit `5fa10afe`), read 2026-12-13 in the pinned copy `ThirdParty/swift-foundation`; `S/` stands for `https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/FileManager/` |
+| D-url | https://developer.apple.com/documentation/foundation/url/resourcevalues(forkeys:), …/urlresourcekey, …/urlresourcekey/ispackagekey, …/urlresourcevalues, …/urlresourcevalues/ispackage |
+| D-pkg | https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFBundles/DocumentPackages/DocumentPackages.html (archived, written for the Mac) |
+| D-uttype | https://developer.apple.com/documentation/uniformtypeidentifiers/defining-file-and-data-types-for-your-app |
 | SF-F | `S/SwiftFileManager.swift`: the public class, `FileAttributeKey`, `FileAttributeType`, `DirectoryEnumerationOptions` outside Apple's framework build |
 | SF-D | `S/SwiftFileManagerDelegate.swift`: the delegate protocol outside the framework build |
 
@@ -32,7 +35,10 @@ their 62 member pages). [SF] was read only for its public declarations, for "Wha
 
 ## Scope
 
-- In (135 `api-docs` entries with area `Foundation/FileManager`, plus the two type entries below):
+- In (140 `api-docs` entries with area `Foundation/FileManager`, plus the two type entries below):
+  - for the package question only: `URL.resourceValues(forKeys:)`, `URLResourceKey` with
+    `isPackageKey`, and `URLResourceValues` with `isPackage`; the two types' other members are not
+    transcribed;
   - the entries of the types `FileManager` and `FileManagerDelegate` themselves are the ones main
     holds, with area `Foundation/TypeIndex` and the compile probes
     `Foundation/TypeIndex/compile_FileManager` and `Foundation/TypeIndex/compile_FileManagerDelegate`
@@ -90,8 +96,9 @@ their 62 member pages). [SF] was read only for its public declarations, for "Wha
     the keys of `userInfo`) and do not need the names of `CocoaError.Code`;
   - the `NSDictionary` accessors of attribute dictionaries (`fileSize()` and the rest):
     `Foundation/NSDictionary`;
-  - `URLResourceKey` and resource values of URLs: no area yet. The two members that take
-    `includingPropertiesForKeys:` are probed only with `nil` and `[]`.
+  - every other `URLResourceKey` and resource value of a URL, and `setResourceValues`: no area
+    yet. The two members that take `includingPropertiesForKeys:` are probed only with `nil` and
+    `[]`.
 
 ## What Nashi declares
 
@@ -229,6 +236,39 @@ Errors
 - B22. The throwing members throw in Swift where Objective-C returns `nil` or `NO`; no page names
   the domain, the code or the `userInfo` of any failure. The codes have names under D-err.
 
+Packages and resource values
+- B23. `resourceValues(forKeys:)` fills the members for the requested keys, leaves a value it does
+  not have `nil`, and throws when it cannot determine or read one; it caches on the URL instance.
+  `isPackage` is `true` for a directory treated as a single file, which may follow from its
+  filename extension. [D-url]
+- B24. A package is a directory identified by its filename extension. An app declares its own
+  package extension by a document type with `LSTypeIsPackage` in `CFBundleDocumentTypes`
+  [D-pkg], or by an exported or imported type declaration that has the extension and conforms to
+  `com.apple.package` [D-uttype].
+
+## Package classification
+
+The rule Nashi implements, for `skipsPackageDescendants` and `isPackage` alike:
+
+1. Only a directory can be a package (B23, B24; `file.app` in
+   `resource_values_is_package_key` is `false`).
+2. A directory is a package when the last extension of its name, compared without regard to case
+   (`.APP`, `.App`, `.BUNDLE` and `.APPEX` were observed as packages), is declared as a package by
+   the system or by the running app (B24). The app's declarations are those of its `Info.plist`
+   in either form of B24; they add to the system's.
+3. Every other directory is not a package, whether its extension is unknown to everyone
+   (`.zzqpkg`) or absent. What is inside the directory, such as `Contents/Info.plist`, does not
+   matter (`enumerator_url_package_metadata`).
+4. The system's declarations: no page this memo read lists them all, and the lookups it knows take
+   a type identifier or a tag, so no probe can ask for the whole set. Nashi's registry is the
+   extensions observed as packages in the enumeration goldens (see U20 under "Observed"):
+   `app`, `appex`, `band`, `bundle`, `dsym`, `imovielibrary`, `kext`, `key`, `lpdf`,
+   `mdimporter`, `menu`, `mpkg`, `numbers`, `pages`, `pages-tef`, `photoslibrary`, `pkg`,
+   `plugin`, `ppp`, `prefpane`, `qlgenerator`, `rtfd`, `saver`, `scptd`, `service`,
+   `systemextension`, `template`, `theater`, `wdgt`, `xpc`. It is data about the pinned system,
+   not a complete list (R68): a system extension nobody sampled is classified as no package on
+   Nashi. An observation of one adds it to the registry.
+
 ## Unspecified: confirm with a probe
 
 Each probe makes its own directory below `FileManager.default.temporaryDirectory` (a name fixed by
@@ -338,6 +378,14 @@ Current directory
 Errors
 - U26. For every failure in U5–U25 that throws: is the thrown value bridged to an `NSError` of
   `NSCocoaErrorDomain`, or of `NSPOSIXErrorDomain` directly? This is answered by U9's records.
+
+Packages
+- U27. Does `isPackage` of a directory agree with the enumerator's skipping, extension by
+  extension? See `resource_values_package_suffixes` and `resource_values_is_package_key`.
+- U28. `resourceValues(forKeys:)` of a missing item: error (domain, code, underlying) or `nil`?
+  With an empty key set: is `isPackage` `nil`? Of a symbolic link: does the name of the link or of
+  the target decide? See `resource_values_missing_item`, `resource_values_empty_key_set` and
+  `resource_values_symlink`.
 
 ## Observed
 
@@ -502,19 +550,11 @@ Errors
 - Moving across volumes (B7) needs a source and destination on different volumes; the simulator
   sandbox offers one volume under the temporary directory, so no probe can make the case.
   Settled by: nothing a probe of the sandbox can make.
-- Package classification beyond the observed directories. The default classifier needs
-  a general rule or a complete authoritative registry for the target, including its
-  lookup and app declaration rules (R68). The public probes sample suffixes under one
-  oracle app configuration. A complete registry would also need a rule for unknown
-  suffixes and for combining the system registry with app declarations. Comparing a
-  directory named with a declared suffix, its regular-file counterpart, and an undeclared
-  suffix would distinguish those cases. The enumerator currently traps at directory
-  entries eligible for descent with package skipping enabled.
-- App-declared packages. A paired oracle app build could compare descent into a directory
-  with the same novel suffix before and after declaring that suffix as a package in a
-  public document-type declaration. The oracle build fixes the app's Info.plist, so a
-  probe source alone cannot make that comparison. When URL resource values enter the
-  API inventory, the paired build could also compare `isPackageKey` in both configurations.
+- System package extensions outside the registry of "Package classification": no public list and
+  no enumerating lookup is known. Settled by: an observation of each further extension.
+- App-declared packages (B24, documentation only). The oracle host's `Info.plist` is fixed, so a
+  probe source cannot declare a type. A paired oracle app build could compare a directory with the
+  same novel extension before and after declaring it.
 - AppleDouble filtering for symbolic links and other non-directory entries in URL enumeration.
   Compare `._`-prefixed links to files and directories, dangling links, and FIFOs against the
   regular-file and directory cases in `enumerator_url_appledouble`.
@@ -558,3 +598,6 @@ probe calls `URL.resourceValues(forKeys:)`, `URLResourceKey.isPackageKey`, and
 `URLResourceValues.isPackage`, which the Foundation API inventory does not list.
 The URL resource-value API inventory and target support are prerequisites for
 running that probe on Nashi.
+The five entries of B23 are now in `api-docs/Foundation.json`; their target declarations and the
+registry of "Package classification" are what the target still lacks. The goldens of the four
+probes U27 and U28 name, other than `resource_values_is_package_key`, are not recorded yet.

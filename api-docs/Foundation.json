@@ -104676,6 +104676,98 @@
       "url": "https://developer.apple.com/documentation/foundation/fileattributetype/typeunknown",
       "area": "Foundation/FileManager",
       "compileProbe": "Foundation/FileManager/compile_FileAttributeType_typeUnknown"
+    },
+    {
+      "name": "URL.resourceValues(forKeys:)",
+      "kind": "method",
+      "declaration": "func resourceValues(forKeys keys: Set<URLResourceKey>) throws -> URLResourceValues",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/resourcevalues(forkeys:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_URL_resourceValues_forKeys"
+    },
+    {
+      "name": "URLResourceKey",
+      "kind": "struct",
+      "declaration": "struct URLResourceKey",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlresourcekey",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_type_URLResourceKey",
+      "membersTranscribed": false
+    },
+    {
+      "name": "URLResourceKey.isPackageKey",
+      "kind": "property",
+      "declaration": "static let isPackageKey: URLResourceKey",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlresourcekey/ispackagekey",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_URLResourceKey_isPackageKey"
+    },
+    {
+      "name": "URLResourceValues",
+      "kind": "struct",
+      "declaration": "struct URLResourceValues",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlresourcevalues",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_type_URLResourceValues",
+      "membersTranscribed": false
+    },
+    {
+      "name": "URLResourceValues.isPackage",
+      "kind": "property",
+      "declaration": "var isPackage: Bool? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlresourcevalues/ispackage",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_URLResourceValues_isPackage"
     }
   ]
 }
