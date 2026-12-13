@@ -857,11 +857,17 @@ for details beyond the observations above.
   Parsing uses the original factor.
 - `CFNumberFormatterGetValueFromString` reads up to 1024 UTF-16 units
   through ICU's decimal parser. `CFNumberFormatterCreateNumberFromString`
-  tries integer division first, preserving exact integer quotients beyond
-  Double precision. A floating result is allowed only with `allowsFloats`.
+  first asks ICU to parse integers only. With floats allowed, an incomplete
+  integer parse (including one stopped at a decimal point) or an inexact
+  quotient causes a new floating-point parse. A multiplier requires a
+  dividend at least as large in magnitude and a factor of magnitude at
+  least one for the integer path. Even for a fractional factor, the
+  divisibility test preserves integer precision beyond Double's range
+  of exact integers. A floating result is allowed only with `allowsFloats`.
   A conversion range error in the decimal input fails the parse.
 - Lenient parsing normalizes whitespace and removes it around punctuation,
-  retaining a space between letters or between decimal digits. A consumed
+  retaining a space between letters or between decimal digits. The zero
+  symbol undergoes the same normalization as the input. A consumed
   range includes removed spaces up to the last matched character.
 - The format and property accessors exclude plural currencies, ordinal
   numbers and spelling from pattern and symbol configuration. Context
@@ -870,6 +876,19 @@ for details beyond the observations above.
 
 ## Not probed on the target
 
+- `style_currencyPlural_round_trip` records en_US only. In de_DE, fr_FR
+  and pl_PL, try parsing the output for 12.5, then append "!" and check
+  both parsing entry points. If ICU stops within the currency name, the
+  target consumes the full matching formatted amount, leaving any
+  additional text for the range caller. Full-string parsing rejects the
+  additional text as in `number_from_invalid`.
+- `number_from_result_kind` records text and an NSDecimalNumber check.
+  Compare the Objective-C types for "42" and "42.0". The target
+  follows Core Foundation's integer and floating passes respectively.
+  With floats disabled and a multiplier of 1.5, try "0" and
+  "9007199254740993". The target rejects the first and returns the exact
+  integer quotient for the second. For lenient parsing try "no- value"
+  with zero symbol "no - value". The target recognizes zero.
 - For an integer beyond Double precision such as 9007199254740993 with
   `generatesDecimalNumbers` on, the target keeps the integer when constructing
   the decimal result. Compare its string value with the input. For

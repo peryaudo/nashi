@@ -11,6 +11,7 @@ final class NumberFormat {
     private let handle: UnsafeMutablePointer<UNumberFormat?>
     private let validRounding: Bool
     private var patternMultiplier: Int32 = 1
+    private static let parseCapacity: Int32 = 1024  // CFNumberFormatterGetValueFromString
 
     // CFNumberFormatterSetFormat and CFNumberFormatterSetProperty treat
     // plural currencies like the two rule-based styles.
@@ -61,7 +62,6 @@ final class NumberFormat {
         status = U_ZERO_ERROR
         swift_unum_setContext(handle, context, &status)
         set(UNUM_LENIENT_PARSE, settings.isLenient ? 1 : 0)
-        set(UNUM_PARSE_INT_ONLY, settings.allowsFloats ? 0 : 1)
         guard usesPattern else { return }
 
         if let code = settings.texts[Int(UNUM_CURRENCY_CODE.rawValue)], !code.isEmpty {
@@ -216,12 +216,19 @@ final class NumberFormat {
         if text == settings.positiveInfinitySymbol || text == settings.negativeInfinitySymbol {
             result = NSNumber(value: text == settings.positiveInfinitySymbol ? Double.infinity : -Double.infinity)
             position = Int32(end)
-        } else if usesPattern, text == settings.zeroSymbol {
+        } else if usesPattern, let zero = settings.zeroSymbol,
+                  text == (settings.isLenient ? Self.normalized(zero) : zero) {
             result = 0
             position = Int32(end)
         } else {
             guard let number = parseNumber(units, length: length, position: &position) else { return nil }
             result = number
+            // ICU can stop at the ISO code inside the localized currency name.
+            if settings.style == .currencyPlural, position < end, let rendered = string(number),
+               rendered.utf16.count <= Self.parseCapacity, start + rendered.utf16.count > position,
+               units[start..<end].starts(with: rendered.utf16) {
+                position = Int32(start + rendered.utf16.count)
+            }
         }
         if entire && !units.dropFirst(Int(position)).allSatisfy(Self.space) { return nil }
         if let minimum = settings.minimum, result.compare(minimum.number) == .orderedAscending { return nil }
@@ -237,31 +244,56 @@ final class NumberFormat {
         return (result, compressed?.ends[used - 1] ?? used)
     }
 
-    // CFNumberFormatterGetValueFromString asks ICU for decimal text. Try
-    // exact division before rounding either operand to floating point.
+    // CFNumberFormatterCreateNumberFromString tries an integer parse first.
+    // A decimal point can disappear from ICU's normalized decimal text.
     private func parseNumber(_ units: [UInt16], length: Int32, position: inout Int32) -> NSNumber? {
         let start = position
+        let factor = scale
+        if let text = decimalText(units, length: length, position: &position, integerOnly: true),
+           position == length || !settings.allowsFloats,
+           let integer = Int64(text), let quotient = exactQuotient(integer, by: factor) {
+            return NSNumber(value: quotient)
+        }
+        guard settings.allowsFloats else { return nil }
+        position = start
+        guard let text = decimalText(units, length: length, position: &position, integerOnly: false),
+              let value = Double(text), value.isNormal || Int64(text) == 0 else { return nil }
+        let scaled = value / factor
+        return scaled.isFinite ? NSNumber(value: scaled) : nil
+    }
+
+    // Clear the binary denominator of a fractional multiplier before division.
+    // For magnitude >= 1 this takes at most Double.significandBitCount shifts.
+    private func exactQuotient(_ value: Int64, by factor: Double) -> Int64? {
+        guard usesPattern, multiplier != nil else { return value }
+        guard abs(factor) >= 1, abs(factor) <= Double(value.magnitude) else { return nil }
+        var numerator = factor
+        var denominator: Int64 = 1
+        while numerator != numerator.rounded() {
+            numerator *= 2
+            denominator *= 2
+        }
+        guard let divisor = Int64(exactly: numerator) else { return nil }
+        let division = value.dividedReportingOverflow(by: divisor)
+        guard !division.overflow, value % divisor == 0 else { return nil }
+        return division.partialValue * denominator
+    }
+
+    private func decimalText(_ units: [UInt16], length: Int32, position: inout Int32,
+                             integerOnly: Bool) -> String? {
+        set(UNUM_PARSE_INT_ONLY, integerOnly ? 1 : 0)
+        let start = position
         var status = U_ZERO_ERROR
-        let capacity: Int32 = 1024
+        let capacity = Self.parseCapacity
         let limit = start + min(capacity, length - start)
         var digits = [CChar](repeating: 0, count: Int(capacity) + 1)
         let count = swift_unum_parseDecimal(handle, units, limit, &position, &digits, capacity, &status)
         guard status.rawValue <= 0, position > start, count > 0, count <= capacity else { return nil }
-        let text = digits.withUnsafeBufferPointer { String(cString: $0.baseAddress!) }
-        let factor = scale
-        let integer = Int64(text)
-        if let integer, let divisor = Int64(exactly: factor), divisor != 0 {
-            let division = integer.dividedReportingOverflow(by: divisor)
-            if !division.overflow, integer % divisor == 0 { return NSNumber(value: division.partialValue) }
-        }
-        guard let value = Double(text), value.isNormal || integer == 0 else { return nil }
-        let scaled = value / factor
-        if integer != nil, abs(factor) >= 1, factor.isFinite, factor != factor.rounded(),
-           value.truncatingRemainder(dividingBy: factor) == 0, let quotient = Int64(exactly: scaled) {
-            return NSNumber(value: quotient)
-        }
-        guard settings.allowsFloats else { return nil }
-        return scaled.isFinite ? NSNumber(value: scaled) : nil
+        return digits.withUnsafeBufferPointer { String(cString: $0.baseAddress!) }
+    }
+
+    private static func normalized(_ text: String) -> String {
+        String(decoding: compress(Array(text.utf16)).units, as: UTF16.self)
     }
 
     // Keep the original UTF-16 ends for getObjectValue after lenient

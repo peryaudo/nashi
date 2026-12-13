@@ -213,6 +213,46 @@ do {
     check(f.string(from: 2) == "6", "lost overrides after changing style")
 }
 
+// The integer pass must consume the number, including its affixes.
+do {
+    let f = NumberFormatter()
+    f.locale = Locale(identifier: "en_US")
+    f.numberStyle = .decimal
+    check(f.number(from: "42.0").map { String(cString: $0.objCType) } == "d", "decimal point lost")
+    check(f.number(from: "42").map { String(cString: $0.objCType) } == "q", "integer parse")
+    f.multiplier = 1.5
+    f.allowsFloats = false
+    let multiple: Int64 = 9_007_199_254_740_993
+    check(f.number(from: String(multiple))?.int64Value == multiple / 3 * 2, "exact fractional divisor")
+    check(f.number(from: String(multiple + 1)) == nil, "nonintegral quotient")
+    check(f.number(from: "0") == nil, "scaled zero requires floating fallback")
+    f.multiplier = -1
+    check(f.number(from: String(Int64.min)) == nil, "overflow without floating fallback")
+    f.allowsFloats = true
+    f.multiplier = nil
+    f.zeroSymbol = "no - value"
+    f.isLenient = true
+    check(f.number(from: "no- value")?.doubleValue == 0, "lenient zero symbol")
+}
+
+// ICU may recognize a currency code before the end of a currency name.
+do {
+    let f = NumberFormatter()
+    f.numberStyle = .currencyPlural
+    for identifier in ["de_DE", "fr_FR", "pl_PL"] {
+        f.locale = Locale(identifier: identifier)
+        let text = f.string(from: 12.5)!
+        check(f.number(from: text)?.doubleValue == 12.5, "currency name in \(identifier)")
+        let input = text + "!"
+        check(f.number(from: input) == nil, "trailing text after currency name in \(identifier)")
+        var range = NSRange(location: 0, length: input.utf16.count)
+        var object: AnyObject?
+        try f.getObjectValue(&object, for: input, range: &range)
+        check((object as? NSNumber)?.doubleValue == 12.5 && range == NSRange(location: 0, length: text.utf16.count),
+              "currency name range in \(identifier)")
+    }
+}
+
 let gmt = TimeZone(identifier: "GMT")!
 
 // One component alone is the empty text, whatever the instant (U10).
