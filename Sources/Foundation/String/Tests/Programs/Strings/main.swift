@@ -76,9 +76,6 @@ if CommandLine.arguments.count > 1 {
     case "regex-replace": _ = long.replacingOccurrences(of: "[a-c]", with: "x", options: .regularExpression, range: NSRange(location: 0, length: 3))
     case "regex-compare": _ = long.compare("a", options: .regularExpression)
     case "regex-mutable": _ = NSMutableString(string: "abc").replaceOccurrences(of: "a.c", with: "x", options: [.regularExpression, .caseInsensitive], range: NSRange(location: 0, length: 3))
-    case "string-regex-literal": _ = "aa".range(of: "a+", options: [.regularExpression, .literal])
-    case "string-regex-width": _ = "ａ".replacingOccurrences(of: "a", with: "x", options: [.regularExpression, .anchored, .widthInsensitive])
-    case "string-regex-backwards": _ = "aaa".replacingOccurrences(of: "aa", with: "x", options: [.regularExpression, .backwards])
     case "encoding-data": _ = long.data(using: 12345)
     case "encoding-init": _ = NSString(data: Data([0x61]), encoding: 2)
     case "encoding-length": _ = long.lengthOfBytes(using: 0)
@@ -805,6 +802,12 @@ let regexText = "Aa-a"
 let regexOptions: String.CompareOptions = [.regularExpression, .anchored, .caseInsensitive]
 check(regexText.range(of: "a+", options: regexOptions) == regexText.startIndex..<regexText.index(regexText.startIndex, offsetBy: 2), "anchored case-insensitive search")
 check(regexText.replacingOccurrences(of: "a+", with: "x", options: regexOptions) == "x-a", "anchored case-insensitive replacement")
+
+// String.md Y18 and X24: the extra comparison options leave regex matching unchanged.
+let regexLiteralText = "aa"
+check(regexLiteralText.range(of: "a+", options: [.regularExpression, .literal]) == regexLiteralText.startIndex..<regexLiteralText.endIndex, "literal option leaves regex syntax active")
+check("ａ".replacingOccurrences(of: "a", with: "x", options: [.regularExpression, .anchored, .widthInsensitive]) == "ａ", "anchored regex replacement preserves width differences")
+check("aaa".replacingOccurrences(of: "aa", with: "x", options: [.regularExpression, .backwards]) == "xa", "regex replacement resolves overlaps from the start")
 
 // String.md X15: the capture count sets the width of a group reference.
 check("abc".replacingOccurrences(of: "(b)(c)", with: "$02/$3/\\$1/\\", options: .regularExpression) == "abc2//$1/", "one-digit template references and escapes")

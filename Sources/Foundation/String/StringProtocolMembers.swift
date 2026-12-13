@@ -258,11 +258,7 @@ extension StringProtocol {
         let units = nashiUnits, wanted = Array(aString.utf16)
         let range = searchRange.map(nashiOffsets) ?? 0..<units.count
         if mask.contains(.regularExpression) {
-            // The first match wins even with backwards (String memo E3).
-            guard mask.isSubset(of: [.regularExpression, .caseInsensitive, .anchored, .backwards,
-                                    .diacriticInsensitive, .widthInsensitive]) else {
-                nashiUnimplemented("StringProtocol.range(of:options:range:locale:)")
-            }
+            // Regex search uses only anchoring and case insensitivity (String memo Y18).
             if locale != nil {
                 let matches = expressionMatches(wanted, in: units, range: range, mask, first: true)
                 guard let match = matches.first, let bounds = match[0] else { return nil }
@@ -295,9 +291,7 @@ extension StringProtocol {
         let range = searchRange.map(nashiOffsets) ?? 0..<units.count
         var found: [(range: Range<Int>, text: [UInt16])] = []
         if options.contains(.regularExpression) {
-            guard options.isSubset(of: [.regularExpression, .caseInsensitive, .anchored]) else {
-                nashiUnimplemented("StringProtocol.replacingOccurrences(of:with:options:range:)")
-            }
+            // Regex replacement uses only anchoring and case insensitivity (String memo X24).
             for match in expressionMatches(wanted, in: units, range: range, options, first: false) {
                 found.append((match[0]!, expandTemplate(inserted, match: match, in: units)))
             }

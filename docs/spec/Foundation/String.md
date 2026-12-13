@@ -311,12 +311,12 @@ Each item is followed by the public probes that record it.
   recorded ranges, and a range starting before the match gives nil.
   The swift-foundation regex branch in `String+Comparison.swift` consults
   only `anchored` and `caseInsensitive`.
-- Both folding flags together, anchored and unanchored, on a nonzero-origin
-  slice with decomposed accents and full-width text, with nil and `en_US`
-  locales: `range_regex_folding_slice_unanchored`. Its patterns differ from
-  the input in accent, normalization form or width, so ignoring a flag or
-  the locale changes which range comes back. The holdout has one probe of
-  this on other text.
+- Adding both folding flags leaves all the recorded ranges unchanged in
+  `range_regex_folding_slice_unanchored`, with nil and `en_US` locales,
+  both in the case-insensitive searches and in the anchored searches. In
+  the case-insensitive search with an upper bound inside a decomposed
+  grapheme, the plain pattern misses with nil locale and returns 4..<8
+  with `en_US`.
 
 `rangeOfCharacter(from:options:range:)` on a slice with split bounds
 - With backwards search and split surrogate pairs at both bounds, the lower-pair
@@ -440,10 +440,10 @@ Each item is followed by the public probes that record it.
   beside one: `range_regex_word_boundary_apostrophe_slice`. A boundary at the
   apostrophe and a whole-word rule give different ranges. The holdout has one
   probe each of this and of the Turkic item on other text.
-- `range(of:)` with `regularExpression` and `literal`, `numeric` or
-  `forcedOrdering`, one at a time: `range_regex_option_literal_numeric_forced`.
-  With `a+` on `x a+ aa`, a literal reading and a regex reading match at
-  different places.
+- Adding `literal`, `numeric` or `forcedOrdering` separately to
+  `regularExpression` leaves every recorded range unchanged in
+  `range_regex_option_literal_numeric_forced`. The pattern `a+` still
+  matches at UTF-16 offsets 2..<3 in `x a+ aa`.
 - With `numeric`, `7` matches `6..<7` in `file007` and `file7` misses (`range_numeric_option`).
 - Two options omitted by [range] change a miss into a match. `diacriticInsensitive`
   finds `naive` in `naïve` at `0..<5` (`range_diacritic_insensitive`), and
@@ -727,6 +727,12 @@ documentation permits (PROMPT.md §3):
 
 - For both `range(of:)` and `replacingOccurrences`, try `^a` on `Aa` with `regularExpression`,
   `caseInsensitive` and `anchored` together. Nashi applies both modifiers as described in [CmpOpt].
+- With an explicit `en_US` or `tr_TR` locale, repeat an anchored
+  case-insensitive regex search on a slice with a subrange starting on a
+  combining mark and ending within a grapheme, with the folding flags
+  and `backwards` together. Nashi uses the ICU region for explicit
+  locales. The swift-foundation `String+Comparison.swift` regex branch
+  matches a Swift subsequence with `prefixMatch` or `firstMatch`.
 - Ranges outside the receiver, for which the `NSString` pages name a range exception.
 - `padding` with an empty pad string when the result is longer, with a start index outside the
   pad string, or with a negative length.
@@ -1337,14 +1343,16 @@ Oracle results for the target:
   X16 covers comparisons with an explicit locale.
 
 `replacingOccurrences` with `regularExpression` and an option [CmpOpt] does not list for it
-- Each option has its own probe, alone and with `caseInsensitive` added, beside
-  a control with neither: `replacing_regex_option_literal`,
-  `replacing_regex_option_diacritic`, `replacing_regex_option_width`,
-  `replacing_regex_option_numeric`, `replacing_regex_option_forced_ordering`
-  and `replacing_regex_option_backwards`. The inputs differ in accent, width,
-  a literal `+` or overlapping matches, so an honoured option changes the
-  result. The backwards probe also records `anchored` with `backwards`. The
-  holdout covers `backwards` and the two folding options on other text.
+- X24. Adding `literal`, `numeric`, `forcedOrdering`, `diacriticInsensitive`,
+  `widthInsensitive` or `backwards` separately gives the same replacements
+  as regex alone in `replacing_regex_option_literal`,
+  `replacing_regex_option_numeric`, `replacing_regex_option_forced_ordering`,
+  `replacing_regex_option_diacritic`, `replacing_regex_option_width` and
+  `replacing_regex_option_backwards`. The case-insensitive variants still
+  apply case matching, as in the literal probe where `A+` becomes `X+`.
+  In the backwards probe, overlaps are resolved from the start, and adding
+  `anchored` replaces the contiguous matches at the start of the range.
+  This records behavior for combinations outside the options listed by [CmpOpt].
 
 Unspecified: confirm with a probe (target declarations; probes named per item):
 
