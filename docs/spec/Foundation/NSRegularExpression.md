@@ -415,6 +415,21 @@ process ended. Patterns that may backtrack heavily run on bounded input under
 - R7. Whether `type(of: result) == NSTextCheckingResult.self` (or a subclass), printed as a
   Boolean only.
 
+### R8–R9: archive boundaries
+
+- R8. Up to which value equal range components of a result's archive refer to one object. [The
+  oracle run showed reuse for small values and none for `1 << 56` and `NSNotFound`.] Nashi limits
+  reuse to values representable as signed 32-bit integers. `r8_archive_component_sharing` counts
+  the archive objects holding each of 2^k−1, 2^k and 2^k+1 (k from 0 to 61), each carried four
+  times by one result: 1 is shared, 4 is separate. A change between two powers would need a
+  finer probe. `r8_archive_negative_components` records the archive of repeated locations below
+  zero (`NSRange` components are signed in Swift): their spelling and whether they are shared.
+- R9. Which class the archive names for a result of each number of ranges. Nashi uses the
+  extended class for every count above three. `r9_archive_class_by_count` records the name for
+  factory-made results of 1 to 40 ranges and of counts around 64, 128, 256 and at 1000, and the
+  class chain of each name; `r9_archive_class_of_matches` records it for matched results of up
+  to 64 capture groups.
+
 ## Answers of the oracle run
 
 Probe IDs below refer to the public goldens in
@@ -600,12 +615,3 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
 - Unicode data: which characters `\w`, `\d`, `\p{...}` accept depends on the Unicode version of
   iOS's ICU and of the pinned ICU of the target; probes use characters of long standing only.
   A probe of a recently encoded character would settle the version.
-
-- The range of integers whose archive references are reused is unspecified. Nashi
-  limits reuse to values representable as signed 32-bit integers. Archive repeated
-  range components just below, at, and above integer storage boundaries to determine
-  the oracle rule.
-
-- The result class recorded for more than four ranges is unspecified. Nashi uses
-  the extended class for larger range lists. Archive a sequence of matches with
-  four or more capture groups to check for another class boundary.
