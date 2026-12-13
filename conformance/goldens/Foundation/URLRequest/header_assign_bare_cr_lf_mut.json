@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLRequest/header_assign_bare_cr_lf_mut",
+  "records": [
+    {
+      "key": "cr",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "lf",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ok",
+      "kind": "value",
+      "value": "ok"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1196c89dfa82dc69a836d163f3c436a220784821f63f66ad2b32f449478f85d4"
+}

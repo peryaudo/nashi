@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/header_add_crlf_existing_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ae3eafae1137f979e4ee2038641b4893ca210c7b9b793652c1d3caf004d1e0f"
+}

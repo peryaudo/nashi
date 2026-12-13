@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/header_add_lf_existing_mut",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "two"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2af840ec4d8e409262abb02c541ea425d38b51aabc69ef2ea1f7c377ca38183"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/header_add_cr_existing_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "one"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0af2af96c19b62bce3866d826cd0f1fc7dc4237e25e58e95c7fc778b9631c76b"
+}

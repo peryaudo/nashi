@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/header_add_crlf_existing_mut",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d146b1a3b53fb4a3c3e5d71086e8973ee14889460b959cd1ab81f36a3bc3e3c7"
+}

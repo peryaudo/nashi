@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/header_add_crlf_absent_mut",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ce5344d78478a568a1e175a3decb5aebec8f50c069de78a217b27409365535c"
+}

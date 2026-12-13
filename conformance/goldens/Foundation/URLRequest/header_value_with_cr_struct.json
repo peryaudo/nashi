@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/header_value_with_cr_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2c31c470725383fb29e6ea5b1ff17a7b15c310e4553fc18581a40c60769bb21"
+}

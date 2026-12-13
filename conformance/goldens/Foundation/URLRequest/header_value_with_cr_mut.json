@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/header_value_with_cr_mut",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2335a1e2662d2cbefc751d12c2f6d3e7d8fbc310b8987525fa1b031d053160ff"
+}

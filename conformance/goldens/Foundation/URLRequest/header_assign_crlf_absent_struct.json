@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/header_assign_crlf_absent_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c310d17f76e1a4874e5a8261fe6a5efaed52e83bae5633048409db55a7998f5"
+}

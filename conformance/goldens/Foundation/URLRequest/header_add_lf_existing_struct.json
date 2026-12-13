@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/header_add_lf_existing_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "two"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bceef4da99f7b8a6da00940db85e752bd654727ac806680bccfd625ad79e91e"
+}
