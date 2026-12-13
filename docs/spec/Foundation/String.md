@@ -137,7 +137,9 @@ Options [CmpOpt]
   the uppercase one under `caseInsensitive`.
 - `regularExpression` reads the search string as an ICU regular expression; only
   `caseInsensitive` and `anchored` combine with it, and it works only in the `range(of:...)`
-  family and `replacingOccurrences`.
+  family and `replacingOccurrences`. In the simulator, `range(of:)` still returns the
+  first match with `backwards` (E3, `range_regex_backwards`). The effect of `backwards`
+  on regex replacement remains unprobed.
 
 `capitalized` [cap]
 - The first character of every word becomes uppercase and the others lowercase. A word is a
@@ -715,6 +717,9 @@ were rebuilt against the existing `.build/StringComposition` target frameworks.
 reported **689/689 PASS** on 2026-12-13. The five additions cover Hangul
 composition and decomposition (E16), lossy ASCII with combining marks and
 lossy ISO Latin 1 with plain and precomposed letters (E6).
+
+After the regex option guards were restored in `d2aea7aed`,
+`make conform FILTER=Foundation/String` reported **689/689 PASS** on the Nashi target.
 
 Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
