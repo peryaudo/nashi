@@ -1165,7 +1165,11 @@ With the default zone set to `Asia/Tokyo` (see "Means of observation").
   with `true` and `NSKeyedUnarchiver.unarchivedObject(ofClass:from:)`: an `NSData` of 5
   bytes and of 0 bytes (the bytes), an `NSMutableData` (the bytes; whether what comes back
   `is NSMutableData` and can be appended to), an `NSDate` of 0.5 (the interval, exactly).
-  The archive's bytes are not recorded here.
+  The archive's bytes are not recorded here. The golden of `r2_nsmutabledata`
+  records a mutable result with bytes [1, 2, 3] and [1, 2, 3, 4] after append.
+  [NSIndexSet R6](NSIndexSet.md#archive-fields-and-malformed-records-observed)
+  records an `NSMutableData` dictionary with the bytes at `NS.data` in
+  both two-range archives.
 
 All three report true in `r1_supports_secure_coding`. Both `r2_nsdata_5` and
 `r2_nsdata_0` return nonnil objects with the original bytes. In `r2_nsmutabledata`
@@ -1248,6 +1252,11 @@ above. Conformances are with the member that shows them.
 
 Each case is left unobserved on purpose; the inputs that would settle it are named.
 
+- R2. To distinguish the coder primitives, encode and decode empty data
+  and [7, 0, 255] using a recording coder with and without keys. Nashi
+  uses the byte methods for `NS.data` and the sequential data methods
+  without keys. A missing payload returns nil. Try a missing `NS.data`
+  key alongside the empty payload.
 - N1. The exceptions the pages document: a range not inside the bytes in `getBytes(_:range:)`,
   `subdata(with:)` and the search range of `range(of:options:in:)` (D10, D12, D13); a range
   whose location lies beyond the length in `replaceBytes(in:withBytes:)` and

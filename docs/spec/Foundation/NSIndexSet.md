@@ -666,6 +666,19 @@ Objective-C type and value. The keyed decoder logs requests and calls to
   -1), check the ranges before archiving, then decode and call `add(2)`.
   To check the packed form, record the keyed encoding of a set enumerating
   (-3, 1) and (128, 1). Nashi packs locations by bit pattern.
+- R5 records the encoder for small fields. Nashi reads the same unsigned
+  32-bit fields in order and stops on a decoder error. It writes the low
+  32 bits for wider values. Try an unkeyed round trip for a singleton at
+  `UInt32.max + 1` and a decoder with a count and a location but no length.
+- R8 records a negative length only at (5, -1). Nashi uses the one-word
+  rule from [IndexSet](IndexSet.md) when the signed end is in 0...64 and
+  reports corrupt data for other negative lengths. Try (12, -4), (0, -1)
+  and (66, -1) in both integer and packed records. For a nonnegative
+  length, decoding keeps the stored location, including negative values.
+- R10 observes insertion into an empty set. Nashi applies the same
+  one-word rule as `IndexSet.insert(integersIn:)` when the existing indexes
+  fit in 0..<64 and the new range ends in 0...64. Try adding (-6, 9)
+  first to {8} and then to {70}. The initializer is separate (C3).
 - R11 adds an existing index. To observe a change after the same round trip
   with nonnegative inputs, add 5 to the decoded (2, 3), (10, 1) and enumerate
   the ranges again. R10 already shows insertion of a separate range.
@@ -966,6 +979,17 @@ QUARANTINED; the 27 are the same, and the new probe passes on Linux.
 
 ## On the target
 
+The landing repair uses the simulator records [R1–R11](#archive-fields-and-malformed-records-observed).
+The keyed encoder omits data for zero ranges and supplies mutable data
+for multiple ranges. The decoder checks for the data key before requesting
+`NSData`, which allows secure decoding of its mutable subclass. The
+recording coder can override `failWithError(_:)`. The decoder checks each
+range end before adding its length to the total (R8). The unkeyed format
+and the handling of negative inputs beyond the observations are under
+[Not probed](#not-probed).
+
+### Coding baseline before the landing repair
+
 On 2026-12-12, after the oracle recorded the 35 coding probes and the
 quarantined `s6_concurrent_indexes` was discarded ("Not stable"),
 `make conform FILTER=Foundation/NSIndexSet` reported 290/318 PASS (28 FAIL)
@@ -974,13 +998,13 @@ against the Nashi target. [Known gaps](../../known-gaps.md) lists all 28 for
 
 - Seven new probes pass. For both classes, the keyed logs for one and two
   ranges and the single-range archive match. The mutable R11 round trip also passes.
-- R1, R5, R6. The target writes empty data for the empty set, uses keyed calls
-  even for an unkeyed coder and archives the two-range bytes as a standalone
+- R1, R5, R6. The target wrote empty data for the empty set, used keyed calls
+  even for an unkeyed coder and archived the two-range bytes as a standalone
   data element. The simulator results are [below](#archive-fields-and-malformed-records-observed).
-- R7–R9. All 14 decoder probes fail to compile. The target declares
-  `failWithError(_:)` in an `NSCoder` extension that prevents the recording
+- R7–R9. All 14 decoder probes failed to compile. The target declared
+  `failWithError(_:)` in an `NSCoder` extension that prevented the recording
   coder from overriding it. These results give no target decoder observations.
-- R10. The difference starts before archiving. The target enumerates (-3, 5)
+- R10. The difference started before archiving. The target enumerated (-3, 5)
   where the simulator enumerates (61, 3). The counts after decoding are 6
   and 4 respectively, then 7 and 5 after `add(2)`.
 

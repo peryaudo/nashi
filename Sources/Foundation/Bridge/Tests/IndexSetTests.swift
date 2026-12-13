@@ -17,7 +17,7 @@ final class IndexSetTests: XCTestCase {
     /// The members against a model of random sets, the unobserved choices, the selectors and
     /// the reference type.
     func testMembersAgreeWithAModelAndTheRecordedChoices() throws {
-        try expectChecks(4890, of: try FrameworkBuild.made().program("IndexSets", in: indexSetPrograms))
+        try expectChecks(4898, of: try FrameworkBuild.made().program("IndexSets", in: indexSetPrograms))
     }
 
     /// Exchange secure archives with the toolchain's Foundation (NSIndexSet.md [CL]).
@@ -54,6 +54,8 @@ final class IndexSetTests: XCTestCase {
         let index = ": the index must be less than NSNotFound"
         let cases = [("init-index-notfound", "NSIndexSet.init(index:)" + index), ("mutable-init-index-notfound", "NSIndexSet.init(index:)" + index),
                      ("init-range-past-notfound", "NSIndexSet.init(indexesIn:)" + range), ("init-range-overflow", "NSIndexSet.init(indexesIn:)" + range),
+                     ("decode-past-notfound", "NSIndexSet.init(coder:)" + range),
+                     ("decode-packed-past-notfound", "NSIndexSet.init(coder:)" + range),
                      ("add-notfound", "NSMutableIndexSet.add(_:)" + index), ("add-in-past-notfound", "NSMutableIndexSet.add(in:)" + range),
                      ("shift-to-notfound", "NSMutableIndexSet.shiftIndexesStarting(at:by:): no index may be moved to NSNotFound or past it"),
                      ("shift-past-notfound", "NSMutableIndexSet.shiftIndexesStarting(at:by:): no index may be moved to NSNotFound or past it"),
@@ -72,8 +74,8 @@ final class IndexSetTests: XCTestCase {
     /// Even the empty set needs the coder's primitives. A bare NSCoder has none (NSCoding D5).
     func testCodingMembersReachAbstractCoderPrimitives() throws {
         let program = try FrameworkBuild.made().program("IndexSets", in: indexSetPrograms)
-        let cases = [("init-coder", "decodeInt64(forKey:)"), ("mutable-init-coder", "decodeInt64(forKey:)"),
-                     ("encode-with", "encode(_:forKey:)")]
+        let cases = [("init-coder", "decodeValue(ofObjCType:at:)"), ("mutable-init-coder", "decodeValue(ofObjCType:at:)"),
+                     ("encode-with", "encodeValue(ofObjCType:at:)")]
         for (argument, api) in cases {
             let ended = try execute([program.path, argument], seconds: 120)
             XCTAssertTrue(ended.signalled, "\(argument): status \(ended.status)")

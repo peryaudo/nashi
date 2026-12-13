@@ -147,6 +147,27 @@ if CommandLine.arguments.count > 1 {
     exit(0)
 }
 
+final class DataCoder: NSCoder {
+    var value: Data?
+    override func encode(_ data: Data) { value = data }
+    override func decodeData() -> Data? { value }
+}
+
+// ValueClasses.md R2 and NSIndexSet.md R6: mutable data in a secure archive.
+for payload: [UInt8] in [[], [7, 0, 255]] {
+    let source = mutable(payload)
+    let coder = DataCoder()
+    source.encode(with: coder)
+    let archive = try NSKeyedArchiver.archivedData(withRootObject: source, requiringSecureCoding: true)
+    source.length = 0
+    let restored = try NSKeyedUnarchiver.unarchivedObject(ofClass: NSMutableData.self, from: archive)
+    check(restored.map(bytes) == payload, "archived bytes")
+    restored?.append(Data([1]))
+    check(restored.map(bytes) == payload + [1], "decoded data remains mutable")
+    check(source.length == 0, "decoded storage is independent")
+    check(NSData(coder: coder).map(bytes) == payload, "unkeyed data snapshot")
+}
+
 // The changing members against an array of bytes.
 do {
     var numbers = Numbers()
