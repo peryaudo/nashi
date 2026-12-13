@@ -16,6 +16,6 @@ func probe_Foundation_UUID_random_nsuuid_pattern(_ r: Recorder) {
     let s = NSUUID().uuidString
     let allowed = Set("0123456789ABCDEF-")
     r.record("length", s.count)
-    r.record("groups", s.split(separator: "-", omittingEmptySubsequences: false).map { $0.count })
+    r.record("groups", s.components(separatedBy: "-").map { $0.count })
     r.record("allowedCharacters", s.allSatisfy { allowed.contains($0) })
 }
