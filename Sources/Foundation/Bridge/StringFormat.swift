@@ -169,10 +169,10 @@ extension String {
             return number.description(withLocale: locale)
         }
         if let object = object as? NSObjectProtocol {
-            // NSString memo H19 and H22: send the locale-aware message to the argument itself.
+            // NSString memo H19 and H22–H24: pass the locale, including nil, to the argument itself.
             let selector = Selector("descriptionWithLocale:")
-            if let locale, object.responds(to: selector),
-               let description = object.perform(selector, with: NSLocale(localeIdentifier: locale.identifier))?
+            if object.responds(to: selector),
+               let description = object.perform(selector, with: locale.map { NSLocale(localeIdentifier: $0.identifier) })?
                    .takeUnretainedValue() as? NSString {
                 return description as String
             }

@@ -1381,13 +1381,12 @@ reads one.
   `h22_array_subclass_description_method`, showing that the formatter calls
   `description(withLocale:)` with a non-nil locale on the array argument itself. H18 and H21
   record ordinary descriptions for the individual number and custom object inside an array.
-- H23. Which description method `%@` asks when there is no locale: the object of H19 through
-  `String(format:)` (recorded as `format`) and `String(format:locale:_:)` with `nil`
-  (`nilLocale`) in `h23_object_description_without_locale`. `"plain"` means `description`;
-  `"nilLocale"` means `descriptionWithLocale:` with `nil`.
-- H24. The same two calls on the array subclass of H22, in
-  `h24_array_subclass_without_locale`: `"plain"`, `"nilLocale"` and `"indentNilLocale"` tell the
-  three methods apart. H18's array cannot, since its text is the same either way.
+- H23. For the object of H19, both `String(format:)` (key `format`) and
+  `String(format:locale:_:)` with a nil locale (key `nilLocale`) record `"nilLocale"` in
+  `h23_object_description_without_locale`. Both call `descriptionWithLocale:` with nil.
+- H24. For the array subclass of H22, the same two calls both record `"nilLocale"` in
+  `h24_array_subclass_without_locale`. Both select the one-argument
+  `description(withLocale:)` and pass nil.
 
 ### A: asked after the run
 
