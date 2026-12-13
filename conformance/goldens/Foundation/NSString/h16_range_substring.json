@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/h16_range_substring",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "😀"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6700c56364c41451adf4ae48e47abbaaa01745925f12b8549ab8df9e0fded568"
+}

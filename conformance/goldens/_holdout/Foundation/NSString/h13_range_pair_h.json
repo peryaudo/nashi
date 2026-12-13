@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/h13_range_pair_h",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [2, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46574629e87e640b194b17100ad026cec9ef6d118782c393ab2074f4a305e134"
+}

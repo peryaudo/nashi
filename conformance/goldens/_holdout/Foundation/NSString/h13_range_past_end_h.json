@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/h13_range_past_end_h",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21c5622db0b1252fabe9f6ea879ec3b86fdd6a3a18e1dc58a1fd500b6113fc8b"
+}

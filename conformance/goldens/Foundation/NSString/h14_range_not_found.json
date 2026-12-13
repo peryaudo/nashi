@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/h14_range_not_found",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b91ad4262f19251d264955dd5720f717ce7c21257279cf5436c2ef76541e6bf"
+}

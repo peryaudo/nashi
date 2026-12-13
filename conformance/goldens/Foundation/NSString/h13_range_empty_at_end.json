@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/h13_range_empty_at_end",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [4, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c1c63bb0bfcfc7783d36bed73c1caf50ad7c996c9442f9999e35949e08f54f2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_range_init_nsrange_in_string",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83845228925c1ce51e5bef8d7320fd65db96b366935b2b3fa7532d4c40a3f69a"
+}

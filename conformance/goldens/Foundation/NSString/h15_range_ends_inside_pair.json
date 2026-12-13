@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/h15_range_ends_inside_pair",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [0, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "125e93d3986f984b0f001b046f5c2eb839e60f6808f4c616409b036e58921888"
+}
