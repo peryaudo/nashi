@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_ProgressReporter_previous",
+  "records": [
+    {
+      "key": "previousMajorReached",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea8772d4e54e81d08a49398d243ea72cc2cdbffb95cc7c52bc241810448bb797"
+}
