@@ -6,7 +6,7 @@
 
 import Dispatch
 import ObjectiveC
-import Synchronization
+internal import Synchronization
 import FoundationEssentials
 internal import NashiRuntime
 
