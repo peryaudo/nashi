@@ -275,6 +275,12 @@ Each item names the inputs whose answers settle it. Paths are written as their i
 - U47. Secure and nonsecure archiving, and reading back, of a subclass that inherits a
   `supportsSecureCoding` override from an intermediate subclass. Probe
   `ns_subclass_archive_inherited_secure`.
+- U48. A subclass archive read by `NSKeyedUnarchiver(forReadingFrom:)` with
+  `requiresSecureCoding` false: the path and class, or the error code. Subclasses inheriting
+  `supportsSecureCoding` from the base (one also overriding `init(coder:)`, counting its calls),
+  and a leaf under an intermediate override next to that intermediate. The reads of U29 and U47
+  all require secure coding, so they do not settle this. Probes
+  `ns_subclass_archive_nonsecure_read`, `ns_subclass_archive_nonsecure_read_inherited`.
 
 ## Not probed
 
@@ -488,6 +494,8 @@ Public behavior and compilation probes are in `conformance/probes/Foundation/Ind
 - `supportsSecureCoding` returns true for the base class and is inherited by subclasses.
   Inherited encoding for secure archives and inherited decoding require the concrete
   subclass to implement that class property and return true (U29, U38, U47).
+  Those observations cover secure archiving and secure reads; decoding without secure coding
+  is open until U48 has its oracle answer.
 - Keyed coding uses unsigned base-128 groups of the index bit patterns for the multi-index
   payload, as inferred from U27. Decoding requires `NSIndexPathLength`, bounds the count
   by the payload length for multi-index paths, and requires exactly that many
