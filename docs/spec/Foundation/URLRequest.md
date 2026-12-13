@@ -384,7 +384,13 @@ The overlay's storage and forwarding details are historical implementation detai
   third add supplies the spelling for all three views, which contain the
   comma-joined value. In `coding_archive_header_case_set_after_add`, set, add,
   then set with three casings preserves the first spelling in all three views
-  and stores the final value.
+  and stores the final value. `coding_archive_header_case_set_then_add` sets
+  `X-Key` and appends through `x-key`, then archives at once.
+  `coding_archive_header_case_adds_set_then_add` appends twice and sets before
+  the final differently cased append. Both record the public dictionary, and the
+  outer archive dictionary and decoded header payload in both coding modes. The
+  golden of each is the statement of which spelling each view holds in that state;
+  the views need not agree.
 - U40. `coding_foreign_archive_nonsecure` and `coding_foreign_archive_secure`
   both record NSCocoaErrorDomain code 4864 for their reconstructed XML input.
   Both fixtures store the three positional prefix integers as object references.
