@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/header_assign_case_conflict_count_mut",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "lowercasedKeys",
+      "kind": "value",
+      "value": ["x-a"]
+    },
+    {
+      "key": "valueIsOneOfInputs",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1546365cef0fc2b0f031b107768622e5f98f38bc2b4c9b252828e5a86addb6fe"
+}

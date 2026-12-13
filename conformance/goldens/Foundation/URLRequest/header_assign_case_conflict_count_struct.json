@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/header_assign_case_conflict_count_struct",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "lowercasedKeys",
+      "kind": "value",
+      "value": ["x-a"]
+    },
+    {
+      "key": "valueIsOneOfInputs",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a806740448f14c7e0e6b04656a2917f47a3837b18f6bd3099bc2ffc04c7c7b5f"
+}

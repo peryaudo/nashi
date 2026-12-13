@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLRequest/coding_archive_mutable_secure",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decodedNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secureDecodeNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secureDecodeMethod",
+      "kind": "value",
+      "value": "PUT"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7e96f3950e452b7e8c8e12da987c8a75f49612e442e943dc2d17a84ba3c8562"
+}
