@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/DateComponents/json_encode_calendar_standalone_vs_nested",
+  "records": [
+    {
+      "key": "standalone",
+      "kind": "value",
+      "value": "{\"current\":1,\"firstWeekday\":1,\"identifier\":\"gregorian\",\"locale\":{\"current\":0,\"identifier\":\"en_US_POSIX\"},\"minimumDaysInFirstWeek\":1,\"timeZone\":{\"identifier\":\"GMT\"}}"
+    },
+    {
+      "key": "standaloneModified",
+      "kind": "value",
+      "value": "{\"current\":0,\"firstWeekday\":3,\"identifier\":\"gregorian\",\"locale\":{\"current\":0,\"identifier\":\"en_US_POSIX\"},\"minimumDaysInFirstWeek\":1,\"timeZone\":{\"identifier\":\"GMT\"}}"
+    },
+    {
+      "key": "nested",
+      "kind": "value",
+      "value": "{\"calendar\":{\"current\":1,\"firstWeekday\":1,\"identifier\":\"gregorian\",\"locale\":{\"current\":0,\"identifier\":\"en_US_POSIX\"},\"minimumDaysInFirstWeek\":1,\"timeZone\":{\"identifier\":\"GMT\"}},\"year\":2024}"
+    },
+    {
+      "key": "nestedModified",
+      "kind": "value",
+      "value": "{\"calendar\":{\"current\":0,\"firstWeekday\":3,\"identifier\":\"gregorian\",\"locale\":{\"current\":0,\"identifier\":\"en_US_POSIX\"},\"minimumDaysInFirstWeek\":1,\"timeZone\":{\"identifier\":\"GMT\"}},\"year\":2024}"
+    },
+    {
+      "key": "currentStandalone",
+      "kind": "value",
+      "value": "{\"current\":1,\"firstWeekday\":1,\"identifier\":\"gregorian\",\"locale\":{\"current\":1,\"identifier\":\"en_US_POSIX\"},\"minimumDaysInFirstWeek\":1,\"timeZone\":{\"identifier\":\"GMT\"}}"
+    },
+    {
+      "key": "currentNested",
+      "kind": "value",
+      "value": "{\"calendar\":{\"current\":1,\"firstWeekday\":1,\"identifier\":\"gregorian\",\"locale\":{\"current\":1,\"identifier\":\"en_US_POSIX\"},\"minimumDaysInFirstWeek\":1,\"timeZone\":{\"identifier\":\"GMT\"}},\"year\":2024}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3dd97a9240190179333768d1106fb35155a525a8849d48e7745a2d068327d3a4"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponents/repeated_day_unset_vs_false_equality",
+  "records": [
+    {
+      "key": "unsetEqualsFalse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unsetEqualsTrue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "falseEqualsTrue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsUnsetEqualsFalse",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "643d7c257254451ea1471b478731f0dfa8d44570ef73904ea4b8b171cbad4d6d"
+}
