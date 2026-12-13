@@ -282,6 +282,16 @@ complete. Neither URL resource values nor package-skipping enumeration can
 therefore be completed for every directory from probes: where no sourced
 declaration decides an extension, the answer stays an unimplemented operation.
 
+The missing source was raised again as a review finding after the two prerequisite goldens.
+No probe or golden changes for it: an added extension sample would leave every other
+extension as open as before. The finding therefore stays open, and with it the public
+probes that record the classification of a directory with an extension (the
+`resource_values_package_suffixes*` and `enumerator_url_package_suffixes*` probes among
+them): they cannot be expected to pass on a target that answers those directories as
+unimplemented. Their goldens stand as oracle observations. What would close the gap is a
+§2.1.4 source of the system's type declarations, which is outside what this area's probes
+can produce.
+
 `resource_values_is_package_no_extension_or_directory` records `false` for each
 extensionless directory, including the one with `Contents/Info.plist`, and for each
 regular file, including those with `.app`, `.bundle`, `.rtfd` and `.APP` extensions.
