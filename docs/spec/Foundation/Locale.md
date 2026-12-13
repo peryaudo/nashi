@@ -442,7 +442,10 @@ All probe names in this section are under `Foundation/Locale`.
 - The complete stable membership of `Locale.availableIdentifiers` and
   `NSLocale.availableLocaleIdentifiers`. The full-list probes
   `available_identifiers_full` and `nslocale_available_identifiers_full` recorded
-  returned order and were quarantined after three oracle runs disagreed.
+  returned order and were quarantined after three oracle runs disagreed; both were discarded.
+  `available_identifiers_sorted`, `nslocale_available_identifiers_sorted` and
+  `available_identifiers_pair_counts` replace them: sorted copies with duplicates kept,
+  counts, unique counts, and ordered and sorted equality from one invocation.
   Capture both arrays in the same oracle invocation. Record the two counts and
   ordered equality, then sort each array while preserving duplicates. Compare
   the sorted arrays across repeated oracle runs to establish stable membership

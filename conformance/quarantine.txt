@@ -1,3 +1,1 @@
 Foundation/URLResponse/plain_secure_coding_fixture_capture oracle: 3 runs did not agree
-Foundation/Locale/available_identifiers_full oracle: 3 runs did not agree
-Foundation/Locale/nslocale_available_identifiers_full oracle: 3 runs did not agree
