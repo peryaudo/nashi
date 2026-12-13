@@ -180,6 +180,14 @@ All three walks reached `NSObject` and ended when `superclass()` returned
 Direct observation of the dynamic classes of Objective-C literals remains
 under [Not probed](#dynamic-classes-of-objective-c-literals).
 
+### N10. Class names before and after copying
+
+`n10_name_before_after_copy_capture` records `__NSMallocBlock__` for
+the capturing block before copying and for the returned copy. Its captured
+counter is 1. `n10_name_before_after_copy_nocapture` records
+`__NSMallocBlock__` at both points and reports `same = true`. N1–N4
+cover the superclass chains.
+
 ## On the target
 
 The ELF registration in `ThirdParty/objc4/elf/objc-blocks-elf.mm` pairs each
