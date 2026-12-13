@@ -2194,7 +2194,8 @@ conflict in the file. The entries name
 compile probe and golden under NSCoding, retained as coverage that no API
 listing entry names: `compile_class_JSONSerialization` and
 `compile_func_NSGetSizeAndAlignment`. The eight `Unit` classes have no
-NSCoding compile probe.
+NSCoding compile probe; their `compile_class_unit*` probes and goldens under
+Foundation/Measurement are kept the same way, and no listing entry names them.
 
 In the branch's own file the ten sit at other positions, and in another order
 among themselves, than in main's. The landed file follows main: the branch's
