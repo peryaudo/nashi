@@ -64398,6 +64398,1947 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
       "area": "Foundation/UUID"
+    },
+    {
+      "name": "DateComponents.init(calendar:timeZone:era:year:month:day:hour:minute:second:nanosecond:weekday:weekdayOrdinal:quarter:weekOfMonth:weekOfYear:yearForWeekOfYear:)",
+      "kind": "init",
+      "declaration": "init(calendar: Calendar? = nil, timeZone: TimeZone? = nil, era: Int? = nil, year: Int? = nil, month: Int? = nil, day: Int? = nil, hour: Int? = nil, minute: Int? = nil, second: Int? = nil, nanosecond: Int? = nil, weekday: Int? = nil, weekdayOrdinal: Int? = nil, quarter: Int? = nil, weekOfMonth: Int? = nil, weekOfYear: Int? = nil, yearForWeekOfYear: Int? = nil)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents/init(calendar:timezone:era:year:month:day:hour:minute:second:nanosecond:weekday:weekdayordinal:quarter:weekofmonth:weekofyear:yearforweekofyear:)",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.calendar",
+      "kind": "property",
+      "declaration": "var calendar: Calendar? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents/calendar",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.timeZone",
+      "kind": "property",
+      "declaration": "var timeZone: TimeZone? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents/timezone",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.isValidDate",
+      "kind": "property",
+      "declaration": "var isValidDate: Bool { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents/isvaliddate",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.isValidDate(in:)",
+      "kind": "method",
+      "declaration": "func isValidDate(in calendar: Calendar) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents/isvaliddate(in:)",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.date",
+      "kind": "property",
+      "declaration": "var date: Date? { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents/date",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.era",
+      "kind": "property",
+      "declaration": "var era: Int? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents/era",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.year",
+      "kind": "property",
+      "declaration": "var year: Int? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents/year",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.yearForWeekOfYear",
+      "kind": "property",
+      "declaration": "var yearForWeekOfYear: Int? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents/yearforweekofyear",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.quarter",
+      "kind": "property",
+      "declaration": "var quarter: Int? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents/quarter",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.month",
+      "kind": "property",
+      "declaration": "var month: Int? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents/month",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.isLeapMonth",
+      "kind": "property",
+      "declaration": "var isLeapMonth: Bool? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents/isleapmonth",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.weekOfMonth",
+      "kind": "property",
+      "declaration": "var weekOfMonth: Int? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents/weekofmonth",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.weekOfYear",
+      "kind": "property",
+      "declaration": "var weekOfYear: Int? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents/weekofyear",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.weekday",
+      "kind": "property",
+      "declaration": "var weekday: Int? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents/weekday",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.weekdayOrdinal",
+      "kind": "property",
+      "declaration": "var weekdayOrdinal: Int? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents/weekdayordinal",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.day",
+      "kind": "property",
+      "declaration": "var day: Int? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents/day",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.hour",
+      "kind": "property",
+      "declaration": "var hour: Int? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents/hour",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.minute",
+      "kind": "property",
+      "declaration": "var minute: Int? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents/minute",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.second",
+      "kind": "property",
+      "declaration": "var second: Int? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents/second",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.nanosecond",
+      "kind": "property",
+      "declaration": "var nanosecond: Int? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents/nanosecond",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.value(for:)",
+      "kind": "method",
+      "declaration": "func value(for component: Calendar.Component) -> Int?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents/value(for:)",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.setValue(_:for:)",
+      "kind": "method",
+      "declaration": "mutating func setValue(_ value: Int?, for component: Calendar.Component)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents/setvalue(_:for:)",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.dayOfYear",
+      "kind": "property",
+      "declaration": "var dayOfYear: Int? { get set }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "1.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents/dayofyear",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.isRepeatedDay",
+      "kind": "property",
+      "declaration": "var isRepeatedDay: Bool? { get set }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents/isrepeatedday",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "requirementOf": "CustomStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customstringconvertible/description",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.debugDescription",
+      "kind": "property",
+      "declaration": "var debugDescription: String { get }",
+      "requirementOf": "CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customdebugstringconvertible/debugdescription",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.customMirror",
+      "kind": "property",
+      "declaration": "var customMirror: Mirror { get }",
+      "requirementOf": "CustomReflectable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customreflectable/custommirror",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: DateComponents, rhs: DateComponents) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents:Equatable",
+      "kind": "conformance",
+      "declaration": "extension DateComponents : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents:Hashable",
+      "kind": "conformance",
+      "declaration": "extension DateComponents : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents:Sendable",
+      "kind": "conformance",
+      "declaration": "extension DateComponents : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents:Decodable",
+      "kind": "conformance",
+      "declaration": "extension DateComponents : Decodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents:Encodable",
+      "kind": "conformance",
+      "declaration": "extension DateComponents : Encodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension DateComponents : CustomStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension DateComponents : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents:CustomReflectable",
+      "kind": "conformance",
+      "declaration": "extension DateComponents : CustomReflectable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents:ReferenceConvertible",
+      "kind": "conformance",
+      "declaration": "extension DateComponents : ReferenceConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponents",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents.ReferenceType",
+      "kind": "typealias",
+      "declaration": "typealias ReferenceType = NSDateComponents",
+      "requirementOf": "ReferenceConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/referenceconvertible/referencetype",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents._bridgeToObjectiveC()",
+      "kind": "method",
+      "declaration": "func _bridgeToObjectiveC() -> NSDateComponents",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-foundation/blob/5fa10afe2b806f979c8a888e8bdeef0b321bf33c/Sources/FoundationEssentials/Calendar/DateComponents.swift",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents._forceBridgeFromObjectiveC(_:result:)",
+      "kind": "method",
+      "declaration": "static func _forceBridgeFromObjectiveC(_ dateComponents: NSDateComponents, result: inout DateComponents?)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-foundation/blob/5fa10afe2b806f979c8a888e8bdeef0b321bf33c/Sources/FoundationEssentials/Calendar/DateComponents.swift",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents._conditionallyBridgeFromObjectiveC(_:result:)",
+      "kind": "method",
+      "declaration": "static func _conditionallyBridgeFromObjectiveC(_ ns: NSDateComponents, result: inout DateComponents?) -> Bool",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-foundation/blob/5fa10afe2b806f979c8a888e8bdeef0b321bf33c/Sources/FoundationEssentials/Calendar/DateComponents.swift",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "DateComponents._unconditionallyBridgeFromObjectiveC(_:)",
+      "kind": "method",
+      "declaration": "static func _unconditionallyBridgeFromObjectiveC(_ source: NSDateComponents?) -> DateComponents",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-foundation/blob/5fa10afe2b806f979c8a888e8bdeef0b321bf33c/Sources/FoundationEssentials/Calendar/DateComponents.swift",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents",
+      "kind": "class",
+      "declaration": "class NSDateComponents",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSDateComponents : NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSDateComponents : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension NSDateComponents : NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/init(coder:)",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "requirementOf": "NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.supportsSecureCoding",
+      "kind": "property",
+      "declaration": "class var supportsSecureCoding: Bool { get }",
+      "requirementOf": "NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.copy(with:)",
+      "kind": "method",
+      "declaration": "func copy(with zone: NSZone? = nil) -> Any",
+      "requirementOf": "NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.isEqual(_:)",
+      "kind": "method",
+      "declaration": "func isEqual(_ object: Any?) -> Bool",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:)",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.hash",
+      "kind": "property",
+      "declaration": "var hash: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/hash",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.calendar",
+      "kind": "property",
+      "declaration": "var calendar: Calendar? { get set }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/calendar",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.timeZone",
+      "kind": "property",
+      "declaration": "var timeZone: TimeZone? { get set }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/timezone",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.isValidDate",
+      "kind": "property",
+      "declaration": "var isValidDate: Bool { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/isvaliddate",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.isValidDate(in:)",
+      "kind": "method",
+      "declaration": "func isValidDate(in calendar: Calendar) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/isvaliddate(in:)",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.date",
+      "kind": "property",
+      "declaration": "var date: Date? { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/date",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.era",
+      "kind": "property",
+      "declaration": "var era: Int { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/era",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.year",
+      "kind": "property",
+      "declaration": "var year: Int { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/year",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.yearForWeekOfYear",
+      "kind": "property",
+      "declaration": "var yearForWeekOfYear: Int { get set }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/yearforweekofyear",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.quarter",
+      "kind": "property",
+      "declaration": "var quarter: Int { get set }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/quarter",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.month",
+      "kind": "property",
+      "declaration": "var month: Int { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/month",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.isLeapMonth",
+      "kind": "property",
+      "declaration": "var isLeapMonth: Bool { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/isleapmonth",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.weekday",
+      "kind": "property",
+      "declaration": "var weekday: Int { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/weekday",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.weekdayOrdinal",
+      "kind": "property",
+      "declaration": "var weekdayOrdinal: Int { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/weekdayordinal",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.weekOfMonth",
+      "kind": "property",
+      "declaration": "var weekOfMonth: Int { get set }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/weekofmonth",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.weekOfYear",
+      "kind": "property",
+      "declaration": "var weekOfYear: Int { get set }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/weekofyear",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.day",
+      "kind": "property",
+      "declaration": "var day: Int { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/day",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.week()",
+      "kind": "method",
+      "declaration": "func week() -> Int",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "2.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/week()",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.setWeek(_:)",
+      "kind": "method",
+      "declaration": "func setWeek(_ v: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "2.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/setweek(_:)",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.hour",
+      "kind": "property",
+      "declaration": "var hour: Int { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/hour",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.minute",
+      "kind": "property",
+      "declaration": "var minute: Int { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/minute",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.second",
+      "kind": "property",
+      "declaration": "var second: Int { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/second",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.nanosecond",
+      "kind": "property",
+      "declaration": "var nanosecond: Int { get set }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/nanosecond",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.value(forComponent:)",
+      "kind": "method",
+      "declaration": "func value(forComponent unit: NSCalendar.Unit) -> Int",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/value(forcomponent:)",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.setValue(_:forComponent:)",
+      "kind": "method",
+      "declaration": "func setValue(_ value: Int, forComponent unit: NSCalendar.Unit)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/setvalue(_:forcomponent:)",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.dayOfYear",
+      "kind": "property",
+      "declaration": "var dayOfYear: Int { get set }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/dayofyear",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponents.isRepeatedDay",
+      "kind": "property",
+      "declaration": "var isRepeatedDay: Bool { get set }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/isrepeatedday",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSDateComponentUndefined",
+      "kind": "property",
+      "declaration": "var NSDateComponentUndefined: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdatecomponentundefined",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSUndefinedDateComponent",
+      "kind": "property",
+      "declaration": "var NSUndefinedDateComponent: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nsundefineddatecomponent",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSCalendar.Unit",
+      "kind": "struct",
+      "declaration": "struct Unit",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSCalendar.Unit:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension NSCalendar.Unit : OptionSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSCalendar.Unit:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSCalendar.Unit : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSCalendar.Unit.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/init(rawvalue:)",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSCalendar.Unit.rawValue",
+      "kind": "property",
+      "declaration": "let rawValue: UInt",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSCalendar.Unit.era",
+      "kind": "property",
+      "declaration": "static var era: NSCalendar.Unit { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/era",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSCalendar.Unit.year",
+      "kind": "property",
+      "declaration": "static var year: NSCalendar.Unit { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/year",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSCalendar.Unit.yearForWeekOfYear",
+      "kind": "property",
+      "declaration": "static var yearForWeekOfYear: NSCalendar.Unit { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/yearforweekofyear",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSCalendar.Unit.quarter",
+      "kind": "property",
+      "declaration": "static var quarter: NSCalendar.Unit { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/quarter",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSCalendar.Unit.month",
+      "kind": "property",
+      "declaration": "static var month: NSCalendar.Unit { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/month",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSCalendar.Unit.isLeapMonth",
+      "kind": "property",
+      "declaration": "static var isLeapMonth: NSCalendar.Unit { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/isleapmonth",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSCalendar.Unit.weekOfYear",
+      "kind": "property",
+      "declaration": "static var weekOfYear: NSCalendar.Unit { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/weekofyear",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSCalendar.Unit.weekOfMonth",
+      "kind": "property",
+      "declaration": "static var weekOfMonth: NSCalendar.Unit { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/weekofmonth",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSCalendar.Unit.weekday",
+      "kind": "property",
+      "declaration": "static var weekday: NSCalendar.Unit { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/weekday",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSCalendar.Unit.weekdayOrdinal",
+      "kind": "property",
+      "declaration": "static var weekdayOrdinal: NSCalendar.Unit { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/weekdayordinal",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSCalendar.Unit.day",
+      "kind": "property",
+      "declaration": "static var day: NSCalendar.Unit { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/day",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSCalendar.Unit.dayOfYear",
+      "kind": "property",
+      "declaration": "static var dayOfYear: NSCalendar.Unit { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/dayofyear",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSCalendar.Unit.isRepeatedDay",
+      "kind": "property",
+      "declaration": "static var isRepeatedDay: NSCalendar.Unit { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/isrepeatedday",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSCalendar.Unit.hour",
+      "kind": "property",
+      "declaration": "static var hour: NSCalendar.Unit { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/hour",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSCalendar.Unit.minute",
+      "kind": "property",
+      "declaration": "static var minute: NSCalendar.Unit { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/minute",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSCalendar.Unit.second",
+      "kind": "property",
+      "declaration": "static var second: NSCalendar.Unit { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/second",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSCalendar.Unit.nanosecond",
+      "kind": "property",
+      "declaration": "static var nanosecond: NSCalendar.Unit { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/nanosecond",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSCalendar.Unit.calendar",
+      "kind": "property",
+      "declaration": "static var calendar: NSCalendar.Unit { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/calendar",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSCalendar.Unit.timeZone",
+      "kind": "property",
+      "declaration": "static var timeZone: NSCalendar.Unit { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/timezone",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
     }
   ]
 }
