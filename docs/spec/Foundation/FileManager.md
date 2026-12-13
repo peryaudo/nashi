@@ -776,7 +776,9 @@ Creation-date readback without read permission
   (`bundle` in `oracle/OracleHost/run.py`) still writes a fixed `Info.plist` with neither
   `CFBundleDocumentTypes` nor an exported or imported type declaration. That change and the
   search for a type-declaration source above are the two open inputs for package
-  classification; no probe was added, repaired or discarded for them.
+  classification; no probe was added, repaired or discarded for them. When the two review
+  findings came back once more, `main`'s copy of the host script declared no type either, so
+  both stay open.
 
 ## Probes
 
