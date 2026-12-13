@@ -354,6 +354,16 @@ Probe names below are relative to `Foundation/KVC`.
 - T4 (structure). In `g6_range_set_roundtrip`, after `setValue(_:forKey:)` assigns
   an `NSValue(range:)` with location 7 and length 0, both the property and the
   `rangeValue` read back through `value(forKey:)` give location 7 and length 0.
+- S8 (open). The sources do not say what an NSString does to a setter for a pointer, a
+  selector, a C string, NSRange, CGPoint, CGSize or CGRect. The setter may parse the
+  string, store zero or another pointer, leave the property unchanged or end the process.
+  `s8_string_to_pointer`, `s8_string_to_selector`, `s8_string_to_cstring`,
+  `s8_string_to_range`, `s8_string_to_point`, `s8_string_to_size` and `s8_string_to_rect`
+  start from nonzero values to tell these apart; they have no golden yet. The pointer and
+  C string probes only compare pointers. `s8_value_to_point`, `s8_value_to_size` and
+  `s8_value_to_rect` assign an NSValue instead, one step from the string cases
+  (`g6_range_set_roundtrip` does so for NSRange). Nashi reports the string conversions as
+  unimplemented before attempting to store a value.
 - U4. `u4_override_get` answers "u:nope" for the missing key "nope". U5. The setter
   override logs the missing key once for each of a direct set, a one-component path
   and a batch (`u5_set_undefined`, `u5_set_key_path_undefined`, `u5_set_values_undefined`).
@@ -511,9 +521,6 @@ Earlier areas’ goldens send keys to the root class's getter:
 - T4. Assign an NSString to Objective-C unsigned int and unsigned long long setters.
   Nashi refuses these conversions based on their matching selectors (`unsignedIntValue`
   and `unsignedLongLongValue`).
-- T4. Assign an NSString to setters for a pointer, a selector, a C string,
-  NSRange, CGPoint, CGSize and CGRect. Nashi reports these conversions as
-  unimplemented before attempting to store a value.
 - O11. Check `@avg.self` on positive and negative inputs around the decimal division
   underflow boundary, with one member and with multiple members.
 - G12 with `superclass`; bulk accessors alone; identity of proxies across mutations.
