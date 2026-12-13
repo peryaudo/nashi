@@ -318,6 +318,19 @@ Each item is followed by the public probes that record it.
   grapheme, the plain pattern misses with nil locale and returns 4..<8
   with `en_US`.
 
+`range(of:options:range:locale:)` with `regularExpression` and bounds or context that
+split the text
+- Anchored, case-insensitive search of a nonzero-origin slice, alone and with both folding
+  flags and `backwards`, in a range that starts on a combining mark and ends inside a
+  grapheme, with nil, `en_US` and `tr_TR` locales:
+  `range_regex_anchored_split_grapheme_backwards`. A scalar match of `.` stops after one
+  mark and a grapheme match takes both; a lone first mark, lowercase `i` against `I`, and a
+  pattern at the end of the range separate scalar matching, Turkic casing and which end
+  anchors. The holdout has one probe of this item on other text.
+- A case-insensitive lookbehind, positive and negative, whose preceding character is just
+  outside the search range, inside or outside the slice, with and without `anchored`, with
+  nil and `en_US` locales: `range_regex_lookbehind_outside_range`.
+
 `rangeOfCharacter(from:options:range:)` on a slice with split bounds
 - With backwards search and split surrogate pairs at both bounds, the lower-pair
   set matches 3..<5 and the upper-pair set gives nil in both inputs. The inverted
@@ -727,18 +740,6 @@ documentation permits (PROMPT.md §3):
 
 - For both `range(of:)` and `replacingOccurrences`, try `^a` on `Aa` with `regularExpression`,
   `caseInsensitive` and `anchored` together. Nashi applies both modifiers as described in [CmpOpt].
-- With an explicit `en_US` or `tr_TR` locale, repeat an anchored
-  case-insensitive regex search on a slice with a subrange starting on a
-  combining mark and ending within a grapheme, with the folding flags
-  and `backwards` together. Nashi uses the ICU region for explicit
-  locales. The swift-foundation `String+Comparison.swift` regex branch
-  matches a Swift subsequence with `prefixMatch` or `firstMatch`.
-- Does `range(of:options:range:locale:)` match a case-insensitive regex with
-  lookbehind when the preceding character is just outside the search range?
-  Try `(?<=x)a` on `xA` within a nonzero-origin slice, with the range starting
-  at `A`, using nil and `en_US` locales and repeating with anchoring. Nashi
-  uses the ICU region for the explicit locale. The swift-foundation regex
-  path in `String+Comparison.swift` passes the sliced text to Swift Regex.
 - Ranges outside the receiver, for which the `NSString` pages name a range exception.
 - `padding` with an empty pad string when the result is longer, with a start index outside the
   pad string, or with a negative length.
