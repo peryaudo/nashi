@@ -539,7 +539,7 @@ Each case is left out on purpose. The inputs that would settle it are named.
   class for the echoed string and Y4's actual copy call are absent from those goldens.
 - N9. An embedded NUL in `"NSObject\0suffix"` or `"name\0suffix"` would distinguish a
   rejected or preserved name from the UTF-8 C string prefix used by the runtime calls here.
-  A subclass overriding only the class method `description()` would test whether the
-  inherited class `debugDescription()` follows that override as in D7.
+  The subclass overriding only the class method `description()` is now probed by S6, which
+  records whether the inherited class `debugDescription()` follows that override as in D7.
 - N10. For the description-only subclass in S4, recording `String(reflecting: d)`
   directly would distinguish `D` (consistent with S3) from any other nondefault text.
