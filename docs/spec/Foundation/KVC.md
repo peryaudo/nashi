@@ -355,8 +355,8 @@ Probe names below are relative to `Foundation/KVC`.
   structure's return convention.
   The `s8_value_to_point`, `s8_value_to_size` and `s8_value_to_rect` goldens also
   show that NSValue boxed with the encoding obtained from the destination's getter
-  supplies the assigned bytes. Nashi reads those bytes for geometry boxes until
-  NSValue supplies the typed geometry accessors.
+  supplies the assigned bytes. When the typed accessor is unavailable, Nashi
+  reads the bytes only if the NSValue encoding equals the destination encoding.
 - S8. `s8_string_to_pointer`, `s8_string_to_selector` and `s8_string_to_cstring`
   each record a single call to `setValue(_:forUndefinedKey:)` for the property key and
   an unchanged, nonnil property. The selector also differs from the one spelled
@@ -624,8 +624,9 @@ It printed no probe results.
 - T4. Assign an NSString to Objective-C unsigned int and unsigned long long setters.
   Nashi refuses these conversions based on their matching selectors (`unsignedIntValue`
   and `unsignedLongLongValue`).
-- S8. Assign a geometry box with a different encoding of the same size to a geometry
-  setter to check whether the conversion compares encodings or accepts the bytes.
+- S8. Assign an `NSValue(range:)` or an NSValue boxed with the CGSize encoding
+  to a CGPoint setter. These same-size assignments would establish how the
+  simulator handles mismatched encodings. Nashi traps on this fallback path.
 - O11. Check `@avg.self` on positive and negative inputs around the decimal division
   underflow boundary, with one member and with multiple members.
 - G12 with `superclass`; bulk accessors alone; identity of proxies across mutations.

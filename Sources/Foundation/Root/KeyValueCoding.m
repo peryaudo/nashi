@@ -35,6 +35,7 @@ extern id _NashiMutableSet(id, NSString *);
 @interface NSValue : NSObject
 - (id)initWithBytes:(const void *)bytes objCType:(const char *)type;
 - (void)getValue:(void *)bytes size:(NSUInteger)size;
+- (const char *)objCType;
 @end
 
 @interface NSNumber : NSValue
@@ -169,14 +170,15 @@ static void writeValue(id object, NSString *key, id value, Method method, Ivar i
         SCALARS(UNBOX)
     }
 #undef UNBOX
-// S8. Geometry boxes can supply bytes until NSValue has their typed accessors.
+// S8. Geometry boxes can supply bytes with the destination encoding.
 #define STRUCTURE(T, selectorName, boxedBytes) do { \
     SEL selector = sel_registerName(selectorName); \
     T item; \
     if ([value respondsToSelector:selector]) { \
         IMP implementation = [value methodForSelector:selector]; \
         item = ((T (*)(id, SEL))implementation)(value, selector); \
-    } else if (boxedBytes && [value isKindOfClass:[NSValue class]]) { \
+    } else if (boxedBytes && [value isKindOfClass:[NSValue class]] && \
+               strcmp([(NSValue *)value objCType], type) == 0) { \
         [(NSValue *)value getValue:&item size:sizeof item]; \
     } else { \
         NASHI_UNIMPLEMENTED("NSObject.setValue(_:forKey:)"); \
