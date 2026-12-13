@@ -480,6 +480,8 @@ Only what the cited goldens record (R70); everything else is open above.
   `TimeZone(secondsFromGMT:)` answers nil for the same three inputs (`init_seconds_limits`,
   `init_seconds_int_max`). The three probes stay: each has a golden, so none can be discarded
   (PROMPT.md §2.3 item 3), and removing the out-of-range input would assert less.
+  Nor does quarantine apply: each golden exists because three oracle runs agreed
+  (PROMPT.md §7.2), and the crash is Nashi's on the target, not the oracle's.
   `make conform FILTER=Foundation/TimeZone` reported 202/205 public probes passing.
   Those three probes were the only failures: the target host ended with signal 4 in each case.
   They have no entries in `PASSING.txt`.
