@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_number_from_invalid_percent",
+  "records": [
+    {
+      "key": "double",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "word",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "onlySymbol",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f803414080888284264a37c8bce406b13b4a3eb04bdb3cfac8716eb63795b4a"
+}

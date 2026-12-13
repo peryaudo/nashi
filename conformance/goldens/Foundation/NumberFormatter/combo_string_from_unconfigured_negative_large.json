@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_string_from_unconfigured_negative_large",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["-0", "-2", "1234567", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18dd0bef3c36b8915c40a1e378d16835aac3a175956df88b2b92e6b93ef7d447"
+}

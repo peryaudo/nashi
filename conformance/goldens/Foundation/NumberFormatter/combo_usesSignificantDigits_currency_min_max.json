@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_usesSignificantDigits_currency_min_max",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["5,0 €", "1.235 €", "0,00123 €"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3253dedb894bec9709fb06d7fddacfe0cc6a5d073a8db13f60cef93768237d93"
+}

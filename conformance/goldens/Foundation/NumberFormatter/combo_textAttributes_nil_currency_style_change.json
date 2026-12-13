@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_textAttributes_nil_currency_style_change",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a021a73d765fe3191f8990a069bc352961a848653021f37aa49f581a910a8ee5"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_isLenient_currency_symbol_missing",
+  "records": [
+    {
+      "key": "lenient_true",
+      "kind": "value",
+      "value": [15.5, 15.5, 15.5]
+    },
+    {
+      "key": "lenient_false",
+      "kind": "value",
+      "value": [null, null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb732665135993a89ceb76ad5c7b6c98a9565058111a50054800d12f0c4f723f"
+}

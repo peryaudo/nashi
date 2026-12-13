@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_style_ordinal_fraction_grouping",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["2nd", "1,000,000th", "22nd"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8bdf7b5f8a64997f3f9c6e3fd7069e6a7c727a345c1ac33af1c37f91c9a2ccf"
+}

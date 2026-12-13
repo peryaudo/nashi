@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_style_spellOut_parse_en_US",
+  "records": [
+    {
+      "key": "word",
+      "kind": "value",
+      "value": 42.0
+    },
+    {
+      "key": "digits",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09ac74d8314fca04df587e7a4915c7ad4bb741d12b05ee4fb2f1136f395bc4d2"
+}

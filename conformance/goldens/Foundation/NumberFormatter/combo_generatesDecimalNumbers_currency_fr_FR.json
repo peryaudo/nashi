@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_generatesDecimalNumbers_currency_fr_FR",
+  "records": [
+    {
+      "key": "isDecimal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1234.56"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "224c41de9da4c6407aca0dcb29ef4e5318f0342a089c1355d474255e616cf54f"
+}

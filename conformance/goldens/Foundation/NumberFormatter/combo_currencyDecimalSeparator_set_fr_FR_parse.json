@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_currencyDecimalSeparator_set_fr_FR_parse",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1 234.50 €"
+    },
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": 5.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c95eee26673b11f29ae412f49497a0b6f434850f5900a6cc929ba03a1b55053"
+}

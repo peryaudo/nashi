@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_usesGroupingSeparator_true_none_de_DE",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1.234.568"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2002edd0cfa1a6dbca8951afe2a369a4238b7d696c2e5815bd62f58890ba49a3"
+}

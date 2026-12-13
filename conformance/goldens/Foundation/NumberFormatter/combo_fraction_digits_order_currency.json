@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_fraction_digits_order_currency",
+  "records": [
+    {
+      "key": "max0",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "min3",
+      "kind": "value",
+      "value": [3, 3]
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "$5.500"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7dd682aa1966379d18d6236639c9612fc5fa844b9cb959030ae59f17a5b779aa"
+}

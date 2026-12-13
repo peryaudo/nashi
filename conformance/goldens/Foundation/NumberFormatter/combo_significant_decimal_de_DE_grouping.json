@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_significant_decimal_de_DE_grouping",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["1235000", "0,01235", "-98,77"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d0000da3165795a5aa4a6c2d3d47a7dd20538a9c90a40400d59254a6fff35ae"
+}

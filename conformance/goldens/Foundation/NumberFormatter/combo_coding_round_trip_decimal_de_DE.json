@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_coding_round_trip_decimal_de_DE",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "+1.234,2"
+    },
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "de_DE"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "450a88a6e6a89238016b69202662a65655b9e9a22ef7a4c9e30b8e8b763d7997"
+}

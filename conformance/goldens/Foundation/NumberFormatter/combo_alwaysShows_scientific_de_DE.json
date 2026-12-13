@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_alwaysShows_scientific_de_DE",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["5,E3", "1,2E1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efb4eba0d7734a300025b7e18a30c4af737c9871bfa616b2231ef11d6e955362"
+}

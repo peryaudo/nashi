@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_percentSymbol_fr_FR_style_none",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "30 pct"
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "pct"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7dae03af2a5fc7de813ee60f0afed37188e11aa97b39c755f9dd0ab62ff97859"
+}

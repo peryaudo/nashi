@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_groupingSize_set_currency_secondary",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "$123,4567,89.50"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb04edcfa235242031485d33a66cae683eb75b1540fbece6e72daa4d8a86ff87"
+}

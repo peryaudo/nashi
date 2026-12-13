@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_allowsFloats_false_currency_de_DE",
+  "records": [
+    {
+      "key": "whole",
+      "kind": "value",
+      "value": 12.0
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d47c11a01100b1a3f64e5c44a39f28730f6a135ec8d4b863a20fb0c14f9451b"
+}

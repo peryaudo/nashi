@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_string_from_small_double_percent",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["10%", "66.66666666666666%", "0.0000001%"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "753bfc70778218f3c9a8d2aca4a0bd6a2e450fb6d4f6fe9f9d07a8a1b305be6e"
+}

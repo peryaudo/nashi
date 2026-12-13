@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_fraction_digits_max_below_min_percent",
+  "records": [
+    {
+      "key": "digits",
+      "kind": "value",
+      "value": [2, 2]
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "12,35 %"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75e626d4bee9d5d7caf3d4943eac2edf568cadf2b029b0c9314dd7198389e88e"
+}

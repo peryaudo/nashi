@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_secondaryGroupingSize_hi_IN_set",
+  "records": [
+    {
+      "key": "sizes",
+      "kind": "value",
+      "value": [3, 3]
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "123,456,789"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5d63952e8d84642ae99ab65479ed235dee7e3a5e88186a9481bf53bcb6dd8a8"
+}

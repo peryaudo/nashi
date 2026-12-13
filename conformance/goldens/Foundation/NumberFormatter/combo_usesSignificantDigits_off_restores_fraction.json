@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_usesSignificantDigits_off_restores_fraction",
+  "records": [
+    {
+      "key": "on",
+      "kind": "value",
+      "value": "1,200"
+    },
+    {
+      "key": "off",
+      "kind": "value",
+      "value": "1,234.568"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33e5a57d0735e8199c1d213296574fcb413cb37a497afeb48c8f515d144c136b"
+}

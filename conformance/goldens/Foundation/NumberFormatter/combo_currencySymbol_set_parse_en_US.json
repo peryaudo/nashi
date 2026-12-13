@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_currencySymbol_set_parse_en_US",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "-Rs 12.50"
+    },
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": 12.5
+    },
+    {
+      "key": "oldSymbol",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4aa1d9aff9429158c41b0d73a62e35cd8eb9e09beb8db14059c3c616ad27502"
+}

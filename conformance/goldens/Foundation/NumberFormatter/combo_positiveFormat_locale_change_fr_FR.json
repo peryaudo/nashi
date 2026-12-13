@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_positiveFormat_locale_change_fr_FR",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "#,##0.0"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "12 345,7"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f6de6c0a9350c324e89909cd7eee919e6fa3759a57b5a05627862dc02833778"
+}

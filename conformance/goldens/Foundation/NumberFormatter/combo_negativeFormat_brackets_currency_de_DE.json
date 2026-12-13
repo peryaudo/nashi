@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_negativeFormat_brackets_currency_de_DE",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "(1.234,50 €)"
+    },
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": -1234.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e155eae8a65ccc2bc62ee5c3a7d19d63ad296a6d6a83d3221f991dead44e920"
+}

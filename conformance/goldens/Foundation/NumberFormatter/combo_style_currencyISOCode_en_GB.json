@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_style_currencyISOCode_en_GB",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["GBP 1,234.57", "-GBP 1.50"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "789a7576833778aa4d828959fb7da74ae393b9d00742d340c2725837e51d00d4"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_currencyGroupingSeparator_set_de_DE_isocode",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1_234_567,50 EUR"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "259a313bc51e9b93aa0cb6e6085fe8b2bde40c0c79ed5ea66c1f4eb33182aafa"
+}

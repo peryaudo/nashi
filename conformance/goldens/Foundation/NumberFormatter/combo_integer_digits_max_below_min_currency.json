@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_integer_digits_max_below_min_currency",
+  "records": [
+    {
+      "key": "digits",
+      "kind": "value",
+      "value": [2, 2]
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "$87.65"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "017edba33b077218450fe03ef4b799020e3d33f726e31e2596b3aa0dab106b64"
+}

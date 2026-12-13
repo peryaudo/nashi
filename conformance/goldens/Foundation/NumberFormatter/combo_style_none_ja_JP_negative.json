@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_style_none_ja_JP_negative",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["-2", "-4", "1234568"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd73966e8045833f2af24ee573e91b84e1c495415555d9127a98e30bfb18593e"
+}

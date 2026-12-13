@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_currencyCode_bhd_fr_FR_digits",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "min",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "3,500 BHD"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f303be71b147886c7058af43789c1a7892523ac0c710ab585821cc853f0f16ae"
+}

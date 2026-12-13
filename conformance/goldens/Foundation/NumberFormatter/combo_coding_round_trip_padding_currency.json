@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_coding_round_trip_padding_currency",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "$******42.50"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "938eb72acd1cddc3436e722429103551b3bebd98200f1449bc9c1cd628eba086"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_style_currency_roundtrip_ja_JP",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "¥4,321"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 4321.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fbf7d7a2350e9b52a8ed03bae8be670c0e83fd4ae5864c68530a1dc1e0815f0"
+}

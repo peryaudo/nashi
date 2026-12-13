@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_minusSign_set_parse_fr_FR",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "~4,5"
+    },
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": -4.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e7aabe15c717cd337c493face47839aaf4bd22dc3d153f34c631727dd6d3cde"
+}

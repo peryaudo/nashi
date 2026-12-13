@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_roundingMode_down_integers_currency",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["$0", "$1", "$2", "-$0", "-$1", "-$2", "$2", "-$2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "127712db971c81efe727fa14762fea7b0e755dca8d8a63c0875d066568845bb1"
+}

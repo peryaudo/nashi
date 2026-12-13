@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_hash_after_mutation_style_width",
+  "records": [
+    {
+      "key": "stillContained",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ec0bec547c22bd7375fdbcdf0956e15f30a7c5693772beb0424287ef7cf2edc"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_negativeFormat_set_then_digits_changed",
+  "records": [
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": "<4.500>"
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "<#,##0.0>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59c854e37b1db1d8b6924158fa4903f8f6b56106c8bdabdfdc161a6524fd4a85"
+}

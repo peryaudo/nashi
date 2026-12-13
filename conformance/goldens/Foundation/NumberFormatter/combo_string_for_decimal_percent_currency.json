@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_string_for_decimal_percent_currency",
+  "records": [
+    {
+      "key": "percent",
+      "kind": "value",
+      "value": "12%"
+    },
+    {
+      "key": "currency",
+      "kind": "value",
+      "value": "$1,234.50"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e437ace1c1291852a07b5224dcd326dfdafa7eb5a86a56e229162ec59e3d449"
+}

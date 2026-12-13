@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_alwaysShows_fr_FR_decimal",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["5,", "1 234,", "-8,"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "073019e48ddbe0b76ca2c4a972b89dba70020fdcb6d3cc636b95374173831546"
+}

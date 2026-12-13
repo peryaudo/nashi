@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_usesGroupingSeparator_false_percent_de_DE",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "12345 %"
+    },
+    {
+      "key": "again",
+      "kind": "value",
+      "value": "12.345 %"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e9497a8673bb5e51ce9d052941247d29c139f768c54a4ca4f2dc7c0a52e23ce"
+}

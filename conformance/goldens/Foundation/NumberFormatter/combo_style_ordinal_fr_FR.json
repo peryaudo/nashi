@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_style_ordinal_fr_FR",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["1er", "2e", "21e", "100e"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "958c68c4164903ec21618b6a1340e49fb94b239da04f47359d664e08eca5e6cb"
+}

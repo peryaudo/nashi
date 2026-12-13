@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_currencyCode_set_then_style_changed",
+  "records": [
+    {
+      "key": "plural",
+      "kind": "value",
+      "value": "2.00 US dollars"
+    },
+    {
+      "key": "accounting",
+      "kind": "value",
+      "value": "(SEK 3.50)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "184ff1c7042be806c8522c4efad4a2a98e9b2e59e80a38693f8325eeabfa65f9"
+}

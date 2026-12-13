@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_multiplier_currency_de_DE",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1.500,00 €"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 2.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc650d2350c88840ed707d4c98785f8f1d39701490286962600a9eb2be54e5ec"
+}

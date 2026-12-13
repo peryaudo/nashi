@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_string_from_nonfinite_scientific_fr_FR",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["NaN", "+∞", "-∞"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e91b0da20599988698dba8da31037711a59122290da77c0a19148bc5a67f5ce"
+}

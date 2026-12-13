@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_perMillSymbol_set_parse_de_DE",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "250pm"
+    },
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": 0.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c9b7e371a5f6be82379763fe93b580b559c37b8fae6d34139f3ed4721adceec"
+}

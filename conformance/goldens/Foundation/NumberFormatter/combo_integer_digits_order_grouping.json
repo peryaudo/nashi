@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_integer_digits_order_grouping",
+  "records": [
+    {
+      "key": "digits",
+      "kind": "value",
+      "value": [5, 5]
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "23 456,5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b56676094403469ebb55c8dd0208d546d8b7878dfd6cec8d485f774997b2b31"
+}

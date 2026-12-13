@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_roundingMode_set_before_digits",
+  "records": [
+    {
+      "key": "mode",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["2.675", "2.665", "1.005"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13dbdb1a2fdc052cf4230d86e95ccfd8633f025822102e04dd42aa2b4bb50db0"
+}

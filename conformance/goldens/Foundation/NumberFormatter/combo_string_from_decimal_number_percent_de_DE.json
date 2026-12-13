@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_string_from_decimal_number_percent_de_DE",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "12,345678901234 %"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46ace49281e824953ce4617479c8ea8c18ecad6bad1a54cbfbfb67e3eae25d68"
+}

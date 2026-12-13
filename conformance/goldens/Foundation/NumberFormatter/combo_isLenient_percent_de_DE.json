@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_isLenient_percent_de_DE",
+  "records": [
+    {
+      "key": "lenient_true",
+      "kind": "value",
+      "value": [0.4, 0.4, 0.4]
+    },
+    {
+      "key": "lenient_false",
+      "kind": "value",
+      "value": [null, null, 0.4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75425c892efe6f7e4c1ae9f87fb0b8975b7ac73db6f2d1015503b521678feaae"
+}

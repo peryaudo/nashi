@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_roundingIncrement_significant_digits",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["10", "15", "1,240"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90f6a9f9ed49e2959ab03809e58726f7b5b980c8667a32311535cf9b65b053d0"
+}

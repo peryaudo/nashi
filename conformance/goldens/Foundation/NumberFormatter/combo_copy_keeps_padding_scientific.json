@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_copy_keeps_padding_scientific",
+  "records": [
+    {
+      "key": "width",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1,23456789E4"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82ac2001db1996c9dc9d27e7dedb2dfd897def3967787d553abb7e1177e31015"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_style_ordinal_en_GB_teens",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["11th", "12th", "13th", "101st", "111th", "−2nd"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8708b3ecf8876d24c82258d1ba08f527f6875824ab48d7a0417c83697a6af1cd"
+}

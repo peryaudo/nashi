@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_maximum_set_parse_currency",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": 49.99
+    },
+    {
+      "key": "outside",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "boundary",
+      "kind": "value",
+      "value": 50.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c202a6acbb4bc6a1120e117e5ce1c29f4ef46b81a07810c4bad67ae0453f9c8"
+}

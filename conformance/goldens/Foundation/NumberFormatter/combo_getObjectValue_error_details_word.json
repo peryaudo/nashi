@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_getObjectValue_error_details_word",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "threw"
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c433a7bcd40bcdaee300fca029afa6aa47f6c31c50a3a4a5cdb457be4053ab6"
+}

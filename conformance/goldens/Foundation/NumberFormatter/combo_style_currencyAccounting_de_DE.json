@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_style_currencyAccounting_de_DE",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["-1.234,57 €", "1.234,57 €"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2c790279cc274d5c3bc869d073707747ab5a0b927b4f400b72ecb8526d9c573"
+}

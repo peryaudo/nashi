@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_positiveFormat_digits_then_set",
+  "records": [
+    {
+      "key": "digits",
+      "kind": "value",
+      "value": [4, 1, 1]
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "2,6"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7d66225621134e3a64f0fbe58831878d551be4351471efbe016c93eb5f11d07"
+}

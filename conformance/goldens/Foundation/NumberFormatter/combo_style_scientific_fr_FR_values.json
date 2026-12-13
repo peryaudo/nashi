@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_style_scientific_fr_FR_values",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["1E0", "1,23456E5", "-3,21E-4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1a1c9e53f392966048d9b3ea617a7bdbad9918c72b0d1efdff003534ab94ae7"
+}

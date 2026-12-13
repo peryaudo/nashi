@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_roundingIncrement_before_mode_order",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["1,5", "2", "-1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75df5a8bb0f83138ae49ce63262ba911808918f4ae5ea14b69b9be7b795d9305"
+}

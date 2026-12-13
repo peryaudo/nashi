@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_style_spellOut_ja_JP",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["〇", "二十一", "千二百三十四", "〇・五"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "609bc735fb31fdddf45586f64434aecdb8a1541c1f536d6e54387a967d400d1c"
+}

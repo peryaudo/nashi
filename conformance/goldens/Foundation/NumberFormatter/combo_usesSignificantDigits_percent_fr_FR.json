@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_usesSignificantDigits_percent_fr_FR",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["12,3456 %", "0,05 %", "250 %"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c431651b7fa0def216cfe1a086fcece77e913b4c494968ecacf63abcca6c2f0c"
+}

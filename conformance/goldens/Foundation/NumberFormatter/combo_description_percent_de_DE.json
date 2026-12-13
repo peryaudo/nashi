@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_description_percent_de_DE",
+  "records": [
+    {
+      "key": "isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3922bb67b9e91c72259f9dbfb796d7ea2465852d1c2c9ff2cedc2b66c719de80"
+}

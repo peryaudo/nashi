@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_formatWidth_width_before_character",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["~~~~~~12,5", "~~~~~~~~-3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afff874db13deefe2853fd17b2710e2432b513319f7b24cc7fd6726500545885"
+}

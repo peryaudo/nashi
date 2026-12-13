@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_roundingMode_style_change_keeps",
+  "records": [
+    {
+      "key": "mode",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "$1.99"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0cc4f2882b8ff81bffedf4d2525365f5ec20f3a18c23cb33cd7d761ebc853321"
+}

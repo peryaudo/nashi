@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_string_from_decimal_number_currency",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["$12,345,678,901,234,567,890.13", "-$0.00", "$0.99"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c39a67fa27cf88e9dce3e3ffa349647a77ef4c155530e15ef6741486fa40b37"
+}

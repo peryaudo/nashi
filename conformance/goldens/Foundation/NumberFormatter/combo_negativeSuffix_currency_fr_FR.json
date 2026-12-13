@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_negativeSuffix_currency_fr_FR",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "-45,50 DEBIT"
+    },
+    {
+      "key": "positive",
+      "kind": "value",
+      "value": "45,50 €"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ed108b7cea1a2c5b8de1d1dbcbba4ed05c0df5a448b2c456a61574560a67b67"
+}

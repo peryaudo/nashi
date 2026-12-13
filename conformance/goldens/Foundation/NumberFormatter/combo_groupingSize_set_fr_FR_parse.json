@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_groupingSize_set_fr_FR_parse",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1 23 45 67"
+    },
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": 1234567.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2522979c623f606a3a2f4b1da2ff729c7c89e79df4847c832dd358a7cbe4e08c"
+}

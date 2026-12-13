@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_secondaryGroupingSize_en_US_currency",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "$98,76,54,321.50"
+    },
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": 987654321.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "222cd6246e89e3d1d38dba7ea40b7c63469ef6c2961ec99fcbdd2dbc71f97ecf"
+}

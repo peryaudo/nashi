@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_string_from_integer_widths_currency",
+  "records": [
+    {
+      "key": "int8",
+      "kind": "value",
+      "value": "-128,00 €"
+    },
+    {
+      "key": "uint16",
+      "kind": "value",
+      "value": "65.535,00 €"
+    },
+    {
+      "key": "int64",
+      "kind": "value",
+      "value": "9.223.372.036.854.775.807,00 €"
+    },
+    {
+      "key": "uint64",
+      "kind": "value",
+      "value": "18.446.744.073.709.551.615,00 €"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e8c8ac83f228493f5ec76ef555425e384adfe7bd73cae72d47e07536ad132c5"
+}

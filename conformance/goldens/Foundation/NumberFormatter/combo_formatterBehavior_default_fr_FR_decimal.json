@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_formatterBehavior_default_fr_FR_decimal",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1 234,5"
+    },
+    {
+      "key": "string104",
+      "kind": "value",
+      "value": "1 234,5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95b4d66902bcc9c074c3065ee12db2e3bf857072d31023f1cbc4777c2b2a0ee9"
+}

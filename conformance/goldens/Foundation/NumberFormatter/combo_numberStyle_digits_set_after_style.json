@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_numberStyle_digits_set_after_style",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "0.123"
+    },
+    {
+      "key": "percent",
+      "kind": "value",
+      "value": "12.346%"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99bbfffbde57a727d8f0332b9d4c0277a728fb9a0a40217a91e981de17a5b92d"
+}

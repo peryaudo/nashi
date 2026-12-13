@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_locale_change_scientific_fr_FR",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["3.45E-2", "3,45E-2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f4c43f5a36106cebe5c13fb755381aa125cc680a3d6ce5cfce261006b9fbe7b"
+}

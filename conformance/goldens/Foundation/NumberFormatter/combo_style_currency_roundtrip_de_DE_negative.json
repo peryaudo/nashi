@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_style_currency_roundtrip_de_DE_negative",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "-8.765,43 €"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": -8765.43
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b786e277fed2c4005e3b5492d97da3e363678179e8b1934bd24c75180f0a4f58"
+}

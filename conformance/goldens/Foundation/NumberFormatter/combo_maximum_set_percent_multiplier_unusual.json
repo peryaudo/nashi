@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_maximum_set_percent_multiplier_unusual",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "5%"
+    },
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": 7.0
+    },
+    {
+      "key": "outside",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08e5e406d858f75b9a050012b8df3aef05f3f0cfe46bc4e12ee6455e0309420b"
+}

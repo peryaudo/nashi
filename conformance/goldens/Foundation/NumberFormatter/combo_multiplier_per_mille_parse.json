@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_multiplier_per_mille_parse",
+  "records": [
+    {
+      "key": "multiplier",
+      "kind": "value",
+      "value": 1000.0
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "123.4‰"
+    },
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": 0.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06740cd1a46b8c7e3f2c4b5af466a29cb6d5ff65652a1b9cedde59f65702ac42"
+}

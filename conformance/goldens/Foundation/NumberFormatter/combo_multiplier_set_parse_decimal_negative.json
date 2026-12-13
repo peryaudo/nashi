@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_multiplier_set_parse_decimal_negative",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "-9"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": -2.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fba52821aac4638d547d57651a1e0bf1bbeac008fcde998ed28c9c0d746a5645"
+}

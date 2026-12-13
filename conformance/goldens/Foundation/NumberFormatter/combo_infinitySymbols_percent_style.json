@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_infinitySymbols_percent_style",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["+big", "-big"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac65cde911452b752c697d848724b3bd54d6a65fc7c1bba55adfe20de8a8f6b1"
+}

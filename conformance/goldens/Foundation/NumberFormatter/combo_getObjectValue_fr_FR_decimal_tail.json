@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_getObjectValue_fr_FR_decimal_tail",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "returned"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 12.75
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [1, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83b56084e81eba7654eae558cb3a860a02697b676a06022710605e45fee44b78"
+}

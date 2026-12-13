@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_percentSymbol_set_parse",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "82pc"
+    },
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": 0.82
+    },
+    {
+      "key": "old",
+      "kind": "value",
+      "value": 0.82
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cf1f567640599abd32253f3bfd5e6131eeee63442098aaece5546ef32e9d728"
+}

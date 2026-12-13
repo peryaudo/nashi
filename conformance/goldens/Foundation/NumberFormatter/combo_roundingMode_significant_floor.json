@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_roundingMode_significant_floor",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["1.9", "-2", "190"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47a44a8e0daa80b3cc1f092b6ca847ee08c307ea5eb60617a1c710c28da4c365"
+}

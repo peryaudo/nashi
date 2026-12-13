@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_usesGroupingSeparator_style_change",
+  "records": [
+    {
+      "key": "uses",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "$7654321.00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "652cc13b0c8067c536a0a26d18d805b4999af18fb0faf38d5cf597f66285a7c6"
+}

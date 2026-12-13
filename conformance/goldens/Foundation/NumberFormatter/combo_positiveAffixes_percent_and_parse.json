@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_positiveAffixes_percent_and_parse",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "+40 pct"
+    },
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": 0.4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "314ce9122c72fcf4708462a33304123aa2af59a0ff1d259605493345918c9456"
+}

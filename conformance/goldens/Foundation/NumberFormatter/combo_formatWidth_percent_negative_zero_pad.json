@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_formatWidth_percent_negative_zero_pad",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["00005%", "000-5%", "00150%"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96558cc5c3edc036bf2e37584aee7ba01b2d9149930b9dda1ee15fb42268e890"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_locale_thai_digits_parse",
+  "records": [
+    {
+      "key": "thai",
+      "kind": "value",
+      "value": 23456.0
+    },
+    {
+      "key": "ascii",
+      "kind": "value",
+      "value": 23456.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fab4eebf6ad695b06365785550b51f2ceda849707014a04f9fb9afea0ae1fbc4"
+}

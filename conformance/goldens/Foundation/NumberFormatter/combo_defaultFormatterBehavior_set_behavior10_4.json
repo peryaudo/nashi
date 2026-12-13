@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_defaultFormatterBehavior_set_behavior10_4",
+  "records": [
+    {
+      "key": "instance",
+      "kind": "value",
+      "value": 1040
+    },
+    {
+      "key": "class",
+      "kind": "value",
+      "value": 1040
+    },
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "848628b4bee493bc463e3ca198536ecea0f8f5a70fddad7164e939b7df1a1d01"
+}

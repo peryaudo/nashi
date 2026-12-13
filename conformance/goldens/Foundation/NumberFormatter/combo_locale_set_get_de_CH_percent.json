@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_locale_set_get_de_CH_percent",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "de_CH"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "123’457%"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "280a67548ed723a5da2b56b6ba889d0e492aba2d5228a9f33c79b3d92f41d8e3"
+}

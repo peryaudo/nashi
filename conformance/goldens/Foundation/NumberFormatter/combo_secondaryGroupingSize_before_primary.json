@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_secondaryGroupingSize_before_primary",
+  "records": [
+    {
+      "key": "sizes",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "98.76.54.3"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "432eb44cd61a346f3a5299739b77cc4f28f2cc73065da3961ee8f5f6246ded7a"
+}

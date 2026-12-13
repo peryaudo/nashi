@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_style_percent_ja_JP_negative",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["46%", "-46%", "1,200%"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9b762630dcef7bd00bf93bad614bad46859d03efb31abee911feafe631428e3"
+}

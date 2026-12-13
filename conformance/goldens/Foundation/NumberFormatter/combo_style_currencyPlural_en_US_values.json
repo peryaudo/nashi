@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_style_currencyPlural_en_US_values",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["1.00 US dollars", "2.00 US dollars", "0.00 US dollars", "1.50 US dollars", "-3.00 US dollars"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09a9e71648dbf7de3a680347c28307623c0b4cee33828850f9aa080fd4ce8f0b"
+}

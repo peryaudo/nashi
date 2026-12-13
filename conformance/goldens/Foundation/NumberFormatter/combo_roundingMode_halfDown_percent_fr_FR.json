@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_roundingMode_halfDown_percent_fr_FR",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["12 %", "13 %", "-12 %", "50 %", "0 %", "-1 %"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15223ed2b660eb54592f60d0c36a0cf92094e143e624d8d484bac7f7f00b9998"
+}

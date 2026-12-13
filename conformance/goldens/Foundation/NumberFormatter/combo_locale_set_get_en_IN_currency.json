@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_locale_set_get_en_IN_currency",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "₹1,23,45,678.50"
+    },
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": 12345678.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5720d7147899079702e209b890fd8995e1fd68335b28d26675979fef440dbba3"
+}

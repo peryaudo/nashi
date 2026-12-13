@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_significant_max_below_min_currency",
+  "records": [
+    {
+      "key": "digits",
+      "kind": "value",
+      "value": [2, 2]
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "$1,200"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61866de8889878dae42428b7e459f05f5e216123792148b4178f02276b6218f1"
+}

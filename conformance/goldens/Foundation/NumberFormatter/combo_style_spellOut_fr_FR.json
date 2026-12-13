@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_style_spellOut_fr_FR",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["zéro", "soixante-et-onze", "quatre-vingt-dix-neuf", "un virgule cinq", "moins quatre"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cd8d918e9f1928a227d6610648623c1c36bc9af01c247d1e95c66a0f6788472"
+}

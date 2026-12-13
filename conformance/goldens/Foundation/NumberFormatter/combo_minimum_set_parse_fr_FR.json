@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_minimum_set_parse_fr_FR",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": 1.6
+    },
+    {
+      "key": "outside",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "boundary",
+      "kind": "value",
+      "value": 1.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7e5b53509403b96b6324575f1d0d06a546521603567fc3d6a54b4b239e737ef"
+}

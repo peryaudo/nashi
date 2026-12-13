@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_locale_change_style_percent_es_ES",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["50%", "50 %"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f70b7526358e9fe62d5c6e613ae77a595f9bfc62a518be306854f3b2d38b036"
+}

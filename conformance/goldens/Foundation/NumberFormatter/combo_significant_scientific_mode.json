@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_significant_scientific_mode",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["1.3E4", "1.3E-3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8353105d8c758545c111e26d1146e4a4c201209c4434814b0088ff0974ef2fee"
+}

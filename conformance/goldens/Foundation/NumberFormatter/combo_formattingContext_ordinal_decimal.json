@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_formattingContext_ordinal_decimal",
+  "records": [
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": "1,234.5"
+    },
+    {
+      "key": "ordinal",
+      "kind": "value",
+      "value": "3rd"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f97e1b057aec7b19222ec7c1946f5ce0882d4efda59e999e4387f157a26556e0"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_numberStyle_back_to_none_from_percent_fr_FR",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "12346"
+    },
+    {
+      "key": "grouping",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "maxFraction",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcea8c133c9d34ef58edc051a91cf5cd7556723468c7d578c50f4dd41068cd04"
+}

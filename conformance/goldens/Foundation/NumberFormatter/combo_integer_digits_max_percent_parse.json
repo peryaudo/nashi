@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_integer_digits_max_percent_parse",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "5%"
+    },
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": 3.45
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb0643c50386f40d79d8b66da591b14d918e86cf6b1c53eb689b5c5946a67e57"
+}

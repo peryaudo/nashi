@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_style_decimal_digit_defaults_ja_JP",
+  "records": [
+    {
+      "key": "digits",
+      "kind": "value",
+      "value": [1, 2000000000, 0, 0]
+    },
+    {
+      "key": "grouping",
+      "kind": "value",
+      "value": [true, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "072a035f4f49b6125d2e4301017297fead2e8bb3c3f53498839c8797822745c2"
+}

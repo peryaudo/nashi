@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_roundingIncrement_currency_fr_FR",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["1,00 €", "1,05 €", "1,00 €", "8,00 €"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "051fcbd6835fac3be720e7a586cc370400fade80af2388c6ab7c8b17db203638"
+}

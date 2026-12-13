@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_nilSymbol_decimal_and_none",
+  "records": [
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": "(nothing)"
+    },
+    {
+      "key": "none",
+      "kind": "value",
+      "value": "(nothing)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcf3625646e13985a2163b8d6586434c45bfd89f487e0dfe4322ec669f89d1d5"
+}

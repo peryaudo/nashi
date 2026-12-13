@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_notANumberSymbol_currency_percent",
+  "records": [
+    {
+      "key": "currency",
+      "kind": "value",
+      "value": "NaN!"
+    },
+    {
+      "key": "percent",
+      "kind": "value",
+      "value": "NaN!"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab87469b97a212990946bb91030d64cfc4fcfedfe3d53914be4aca388fe71e3d"
+}

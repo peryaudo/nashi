@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_string_from_thai_digits_percent",
+  "records": [
+    {
+      "key": "percent",
+      "kind": "value",
+      "value": "๓๘%"
+    },
+    {
+      "key": "currency",
+      "kind": "value",
+      "value": "฿๑,๒๓๔.๕๐"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24f9d8b0b8d2be893cd781d52b6dc5694a4694969881464c40553ed8796efe5b"
+}

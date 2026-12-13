@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_roundingIncrement_mode_up_percent",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["31%", "50%", "-31%"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3dd63cbce390eb50e22249dcbad171c78642c6810bc190598379db141c1fd0d2"
+}

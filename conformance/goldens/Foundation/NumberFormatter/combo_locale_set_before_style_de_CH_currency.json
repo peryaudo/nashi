@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_locale_set_before_style_de_CH_currency",
+  "records": [
+    {
+      "key": "code",
+      "kind": "value",
+      "value": "CHF"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "CHF 1’234.50"
+    },
+    {
+      "key": "again",
+      "kind": "value",
+      "value": "CHF 1’234.50"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c32b2706b620090ea9dfa8f5eec81cacdc3c2acacc31cd9079d2e6fb48863d3"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_zeroSymbol_percent_scientific",
+  "records": [
+    {
+      "key": "percent",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "scientific",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f6bc4504cf49b9dcd6aee8612fc0e281c86bddbf51fab601e1ebcee80eccaf6"
+}

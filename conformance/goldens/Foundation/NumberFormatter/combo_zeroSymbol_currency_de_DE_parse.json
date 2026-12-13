@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_zeroSymbol_currency_de_DE_parse",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": "gratis"
+    },
+    {
+      "key": "tiny",
+      "kind": "value",
+      "value": "0,00 €"
+    },
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2417de01bf7f498828adee757a97d26d5d195071be244153b1f7417dabe44acf"
+}

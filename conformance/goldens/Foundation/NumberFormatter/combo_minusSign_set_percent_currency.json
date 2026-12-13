@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_minusSign_set_percent_currency",
+  "records": [
+    {
+      "key": "percent",
+      "kind": "value",
+      "value": "neg 30%"
+    },
+    {
+      "key": "currency",
+      "kind": "value",
+      "value": "neg $3.00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9cbbb0a296db2604edb9d0521a2c8035676e5c5b0d40cc5e6fe77986eab56ed4"
+}

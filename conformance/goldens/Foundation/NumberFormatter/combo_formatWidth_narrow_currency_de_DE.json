@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_formatWidth_narrow_currency_de_DE",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "4.321,50 €"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e70e2961aad839eb7e2091e76e14f4dfd221198ebd2cbafbbb1c136558279d7"
+}

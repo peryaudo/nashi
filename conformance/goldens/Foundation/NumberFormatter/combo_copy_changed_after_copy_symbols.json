@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_copy_changed_after_copy_symbols",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "F 1.50"
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": "1,50 E"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b62b3a480ec52c0196f67aef5b5a97e919e682f3bc3778b515c9de1b30c291bf"
+}

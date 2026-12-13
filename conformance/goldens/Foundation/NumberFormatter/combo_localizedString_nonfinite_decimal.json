@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_localizedString_nonfinite_decimal",
+  "records": [
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "neg",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90f3aa57972cf5dd83b9a96bcf89a7783817813af9325f465e34d1e729034c5f"
+}

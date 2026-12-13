@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_numberStyle_reset_after_max_integer",
+  "records": [
+    {
+      "key": "digits",
+      "kind": "value",
+      "value": [1, 2, 2, 2]
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "$45.68"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f041a06086d2fe404469f192139c33f918f5774d3f06be7596c6a37a032ed8c7"
+}

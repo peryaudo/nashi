@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_textAttributes_positiveInfinity_locale_change",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "v"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "+∞"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7df125314d2c24ff1f18959051ed1a4e2deefc83138827fc69217972b360ada8"
+}

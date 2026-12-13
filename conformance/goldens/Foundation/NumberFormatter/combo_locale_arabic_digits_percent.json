@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_locale_arabic_digits_percent",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "٣٨٪؜"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09731cd2307c24285d0dbd601c1129d1650dda3f88e69ebd8fed6a89019be2da"
+}

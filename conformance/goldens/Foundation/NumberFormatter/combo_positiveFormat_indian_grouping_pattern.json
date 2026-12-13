@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_positiveFormat_indian_grouping_pattern",
+  "records": [
+    {
+      "key": "sizes",
+      "kind": "value",
+      "value": [3, 2]
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "9,87,65,432.10"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16200244d980b023671ab3a5ec86285eca5977a83615609557b6797860188a80"
+}

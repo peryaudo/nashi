@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_currencyCode_chf_de_DE",
+  "records": [
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "CHF"
+    },
+    {
+      "key": "international",
+      "kind": "value",
+      "value": "CHF"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1.234,56 CHF"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "120521fe447f200c2d5980f25c11a5354937d6e895cdc61013a2d3f31fb47292"
+}

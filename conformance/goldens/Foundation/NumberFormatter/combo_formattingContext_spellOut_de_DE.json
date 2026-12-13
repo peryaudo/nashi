@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_formattingContext_spellOut_de_DE",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["Ein­und­zwanzig", "ein­und­zwanzig", "ein­und­zwanzig", "ein­und­zwanzig"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b48daf2b03af2e6578889c0c2e4f18ea8488d12ab9b30eebfc1f118057188d57"
+}

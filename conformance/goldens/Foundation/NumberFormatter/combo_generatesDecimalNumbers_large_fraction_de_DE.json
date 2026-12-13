@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_generatesDecimalNumbers_large_fraction_de_DE",
+  "records": [
+    {
+      "key": "isDecimal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1234567890123457000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a182a6b778e5710cfbd0beb2ceaeb14b471526d1cb62ae44e637a77ff1297b4"
+}

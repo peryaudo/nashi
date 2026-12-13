@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_padding_position_before_width",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "12.5___ kg"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "271b42b9bb0ef01d7d187bfd9f74ceadfec9f45eb8cc46a884137565499bfeb6"
+}

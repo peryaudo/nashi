@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_generatesDecimalNumbers_percent_negative",
+  "records": [
+    {
+      "key": "isDecimal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "-0.125"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0816f5659ed3b183d4a01fa2c44e31dc8fd155286ed973e22b16dc5e574c0ab"
+}

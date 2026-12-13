@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_number_from_fr_FR_percent_currency",
+  "records": [
+    {
+      "key": "percent",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nbsp",
+      "kind": "value",
+      "value": 0.125
+    },
+    {
+      "key": "currency",
+      "kind": "value",
+      "value": 9.99
+    },
+    {
+      "key": "noSymbol",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c060abf4354eeabd728e735fc6b35559040df2a6178b2b6711fe21b3512af154"
+}

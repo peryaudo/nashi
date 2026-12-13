@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_exponentSymbol_set_fr_FR_parse",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "4,5x10^3"
+    },
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": 4500.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d7b9a000396c4ee07c254a23675092dceb2a50606f8e8042c4c9919514302c1"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_numberStyle_significant_flag_survives",
+  "records": [
+    {
+      "key": "uses",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "12%"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49598dab4a161218bc05a0cb8a89bd7d13a7adb11398c5d116ed3a7e4e987f5f"
+}

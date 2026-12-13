@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_allowsFloats_false_percent_parse",
+  "records": [
+    {
+      "key": "whole",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "exponent",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "grouped",
+      "kind": "value",
+      "value": 20.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e68a2e09427de888bb5685b7c8e5a7ab22ae92976a891919edc979476552504"
+}

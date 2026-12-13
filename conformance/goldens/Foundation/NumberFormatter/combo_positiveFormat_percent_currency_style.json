@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_positiveFormat_percent_currency_style",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1,234.6 JPY"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": "JPY"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0aeda68f0249e2a6535c8f16790d776baaeefded0da89b21dac1850e86d1fe8c"
+}

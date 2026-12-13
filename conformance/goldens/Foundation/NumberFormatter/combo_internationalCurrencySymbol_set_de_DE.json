@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_internationalCurrencySymbol_set_de_DE",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "-1.234,50 NOK"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": "EUR"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb6da583ea717cfd1a5468cf4caf9703601bc9d61ef72d0a0856c64eedb531cc"
+}

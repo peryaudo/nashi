@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_notANumberSymbol_parse",
+  "records": [
+    {
+      "key": "custom",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "default",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0c7ab43e7e6c5f484cf3b93c2eba705d37a39d2874a0c02253e0ff82822bc67"
+}

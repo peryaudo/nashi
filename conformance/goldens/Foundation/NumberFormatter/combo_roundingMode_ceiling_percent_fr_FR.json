@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_roundingMode_ceiling_percent_fr_FR",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["13 %", "14 %", "-12 %", "50 %", "1 %", "-0 %"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35443c42291fb8b36025c114f575bcef3e217e811c7ce8a573a9d5f6f5ef7252"
+}

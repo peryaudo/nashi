@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_number_from_de_DE_negative_grouped",
+  "records": [
+    {
+      "key": "grouped",
+      "kind": "value",
+      "value": -1234567.5
+    },
+    {
+      "key": "english",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "exponent",
+      "kind": "value",
+      "value": 2500.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d66f5a3e03c36d999a05de522a5604e0c6354697034987d4be200f4ac338747d"
+}

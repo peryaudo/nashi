@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_getObjectValue_partial_match_currency",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "returned"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 30.25
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be6afdcf853695cf18f28b9c7f9ad2cccb9e8a8583e1b2383a620ea7b29234a8"
+}

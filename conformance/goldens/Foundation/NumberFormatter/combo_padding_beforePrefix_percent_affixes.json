@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_padding_beforePrefix_percent_affixes",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["*********[50 %", "*********(-50)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8798cc9412316dcb1743d999741088b6b42fc49051c440d75f5841ff9332f43"
+}

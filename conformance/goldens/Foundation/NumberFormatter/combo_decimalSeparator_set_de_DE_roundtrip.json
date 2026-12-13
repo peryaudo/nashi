@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_decimalSeparator_set_de_DE_roundtrip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1.234'75"
+    },
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": 1234.75
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba241fab6e51d27ec3f9327e1ee72fc036e35c58e4577775fd528faeadd256b2"
+}

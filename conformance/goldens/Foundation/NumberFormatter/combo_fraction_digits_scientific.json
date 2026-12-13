@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_fraction_digits_scientific",
+  "records": [
+    {
+      "key": "digits",
+      "kind": "value",
+      "value": [3, 3]
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "3.14E4"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "273c7187d410ebac3f5d562faa77959f206570484f5b19c000e1140b73f07bc9"
+}

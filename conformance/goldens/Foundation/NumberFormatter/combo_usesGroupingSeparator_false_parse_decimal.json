@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_usesGroupingSeparator_false_parse_decimal",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1234567.5"
+    },
+    {
+      "key": "grouped",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": 1234567.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af6a4f5d73238f399db5c54fc9547b8a857e9dce2468a6a80099343611000eb5"
+}

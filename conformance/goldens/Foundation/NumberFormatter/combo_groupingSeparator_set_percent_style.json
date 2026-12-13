@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_groupingSeparator_set_percent_style",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "12.346%"
+    },
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": 15.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5f586523a4ea7f94858a4d78d0b2d15bf373db0aab193cc67a9754b0f343062"
+}

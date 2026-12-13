@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_negativeAffixes_parse_both",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "<12.5>"
+    },
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": -12.5
+    },
+    {
+      "key": "positive",
+      "kind": "value",
+      "value": 12.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eedfe895e66b3f336c6717ebbe21130bee7762cd6676aac1cb3aa213f2f22121"
+}

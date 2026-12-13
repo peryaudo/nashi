@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_positiveFormat_set_then_digits_changed",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "#,##0.00"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1234.5679"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0292dfa0773e1b125fc0d7b6f53e4c44f506231a26237abaad4421be79f808d5"
+}

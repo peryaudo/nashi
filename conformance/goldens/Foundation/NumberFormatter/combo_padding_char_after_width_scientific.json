@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/combo_padding_char_after_width_scientific",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "=======4.2E3"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9c44168e8b7d36ac1c3480b8e4029b75b6edc27f08ea5c29ce7072bd41a5c5d"
+}
