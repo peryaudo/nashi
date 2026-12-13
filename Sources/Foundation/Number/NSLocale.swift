@@ -19,7 +19,9 @@ open class NSLocale: NSObject, NSSecureCoding {
     public required init?(coder: NSCoder) {
         guard let name = coder.decodeObject(of: NSString.self, forKey: "NS.identifier")
         else { return nil }
-        locale = Locale(identifier: name as String)
+        let identifier = name as String
+        originalIdentifier = identifier
+        locale = Locale(identifier: identifier)
         super.init()
     }
 
@@ -28,16 +30,23 @@ open class NSLocale: NSObject, NSSecureCoding {
     }
 
     internal let locale: Locale
+    private let originalIdentifier: String?
+
+    internal var identifierForLanguageComponents: String {
+        originalIdentifier ?? locale.identifier
+    }
 
     @objc open var localeIdentifier: String { locale.identifier }
 
     @objc(initWithLocaleIdentifier:)
     public init(localeIdentifier string: String) {
+        originalIdentifier = string
         locale = Locale(identifier: string)
         super.init()
     }
 
     internal init(locale: Locale) {
+        originalIdentifier = nil
         self.locale = locale
         super.init()
     }

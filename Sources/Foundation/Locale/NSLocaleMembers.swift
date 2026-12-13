@@ -117,15 +117,22 @@ extension NSLocale {
     // Information about the locale.
     public var localeIdentifier: String { locale.identifier }
     public var languageIdentifier: String {
-        let language = locale.language._components.omittingDefaultScript
-        return Locale(identifier: language._identifier).identifier(.bcp47)
+        let identifier = identifierForLanguageComponents
+        let base = identifier.prefix { $0 != "@" && $0 != "." }
+        let language: Locale.Language.Components
+        if base.contains("_") {
+            language = Locale.Language.Components(identifier: Self.canonicalLanguageIdentifier(from: identifier))
+        } else {
+            language = locale.language._components.omittingDefaultScript
+        }
+        return Locale.identifier(.bcp47, from: language._identifier)
     }
     @available(iOS, deprecated: 27.3)
     public var countryCode: String? { regionCode }
     public var regionCode: String? { locale.region?.identifier }
     public var languageCode: String { locale.language.languageCode?.identifier ?? "" }
     public var scriptCode: String? {
-        Locale.Language(identifier: Self.canonicalLanguageIdentifier(from: localeIdentifier))
+        Locale.Language(identifier: Self.canonicalLanguageIdentifier(from: identifierForLanguageComponents))
             ._components.script?.identifier
     }
     public var variantCode: String? { locale.variant?.identifier }

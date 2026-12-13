@@ -385,7 +385,9 @@ All probe names in this section are under `Foundation/Locale`.
   `he_IL` / `he-IL` for `iw_IL` and `nb_NO` / `nb-NO` for `no_NO`.
   `canonical_aliases_and_scripts` also records `nb` for bare `no`, `he` for bare
   `iw`, `nb_SE` / `nb-SE` for `no_SE`, `he_US` / `he-US` for `iw_US`,
-  and `nb_NO_NY` / `nb-NO` for `no_NO_NY`. It records `en_GB` / `en-GB`
+  and `nb_NO_NY` / `nb-NO` for `no_NO_NY`. The target resolves legacy language
+  subtags through ICU and applies the observed Bokmål preference to Norwegian.
+  The probe records `en_GB` / `en-GB`
   and `sr_RS` / `sr-RS` for `en_Latn_GB` and `sr_Cyrl_RS`, respectively.
   Its language-components initializer records `en_GB`, `sr_RS`, `he_US`, and
   `nb_SE` for the corresponding components.
@@ -424,7 +426,11 @@ All probe names in this section are under `Foundation/Locale`.
   for the corresponding keys. `nslocale_key_raw_values` records the raw key spellings.
   `nslocale_language_identifier_scripts` records explicit scripts in `zh-Hans-HK`,
   `sr-Latn-RS`, `uz-Arab-AF`, and `zh-Hant`. It records `en-US` and a nil
-  script code for `en_Latn_US` and `en_US_POSIX`.
+  script code for `en_Latn_US` and `en_US_POSIX`. The target derives the script
+  code from the initializer input when available, before locale canonicalization
+  can remove the script. For the language identifier, it uses legacy language
+  canonicalization for underscore forms and omits the region's inferred script
+  for hyphenated forms. The separator comparison below remains unprobed.
 - U11. `components_to_locale` records `en_US@fw=mon;hours=h23` with Monday and a
   zero-to-twenty-three hour cycle, `fr_FR@currency=usd` with currency `usd`, and an
   empty identifier for empty components. The US region override on British English
