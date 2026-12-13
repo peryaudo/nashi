@@ -463,6 +463,15 @@ Creation-date readback without read permission
   the read leave the new mode in place? See `setAttributes_creation_date_then_mode_000`. A
   holdout probe observes the same behavior with other inputs.
 
+Change time across a creation-date read
+- U41. A file with a set creation date has no read permission: does
+  `attributesOfItem(atPath:)` leave the inode change time (`st_ctime`, seconds and nanoseconds
+  from `stat`) as it was? U35 and U40 record the date and the mode, which a read that changes
+  the mode and puts it back would also give. See
+  `setAttributes_creation_date_read_change_time_mode_000`, whose `controlSeen` records that a
+  later mode change shows in the same comparison. A holdout probe observes the same behavior
+  with other inputs.
+
 ## Observed
 
 - U1. The shared instance has stable identity and a separately initialized manager is distinct.
@@ -784,7 +793,7 @@ Creation-date readback without read permission
 ## Probes
 
 The probe author writes the compile probes the `compileProbe` fields name, and behavior probes
-for U1–U40. Every behavior probe works only below a directory it makes under
+for U1–U41. Every behavior probe works only below a directory it makes under
 `FileManager.default.temporaryDirectory` and masks that prefix in what it records.
 
 ## State on the target
