@@ -430,6 +430,9 @@ statement about Apple's behavior.
   sibling area's oracle refused them (`Foundation/NSSet` K10, `Foundation/NSIndexSet` K4).
 - K9. Whether `s == t` builds for two `NSOrderedSet`s and for an `NSOrderedSet` and an
   `NSMutableOrderedSet`, and whether `Set<NSOrderedSet>` and `AnyHashable(s)` build.
+- K10. With a subclass providing `count`, `object(at:)` and `index(of:)` for `p, q, r`,
+  the endpoints are `p` and `r`, membership succeeds for `q` and fails for `z`, and the array
+  contains all three in order (`k10_subclass_primitives`).
 
 ### C: creating
 
@@ -539,10 +542,15 @@ statement about Apple's behavior.
   set: whether the first `nextObject()` is `nil`.
 - E5. `for x in s` and repeated `next()` of `makeIterator()` on `a, b, c`: the members in order.
   `underestimatedCount` of sets of 0, 1 and 3 members (0 always, or the count).
-- E6. A mutable set changed during a walk, each alone, "may end the process": `add(_:)` of a new
-  object inside `enumerateObjects(_:)`; `add(_:)` between two `nextObject()` of an
-  `objectEnumerator()`; `add(_:)` inside `for`-`in`. The process ends, or the members the walk
-  went on to give show whether the new object was seen.
+- E6. Changing the receiver in the first forward block affects later calls. Replacing
+  `b` by `z` changes the next value (`e6_replace_inside_enumerate`), and removing the last
+  member shortens the walk (`e6_remove_inside_enumerate`). Appending `z` to `a, b` gives
+  `a, b, a` (`e6_add_inside_enumerate`). Appending `x, y` to `a, b, c` gives `a, b, c, x, a`
+  at indexes 0 through 4 (`e6_add_two_inside_enumerate`).
+  With `objectEnumerator()`, the walk still yields the original sequence after an append
+  or replacement between calls (`e6_add_between_next`, `e6_replace_between_next`), despite
+  D22's warning. A `for` loop also sees only the original pair after the append
+  (`e6_add_inside_for_in`).
 
 ### R: reversed
 
@@ -566,9 +574,11 @@ statement about Apple's behavior.
 - V4. `isSubset(of:)` with an ordered set: `b, a` of `a, b, c` (`true` if order is ignored, as
   D26 reads); `a, d` of `a, b, c`; the empty set of the empty set; `a, b` of `a, b`. With a Swift
   set: `a, b` of `["a", "b", "c"]`, and of `[]`.
-- V5. `hash`: whether `a, b` immutable and `a, b` mutable have equal hashes; whether `a, b` and
-  `b, a` do, and the empty set and `a`; whether `hash` of a mutable set changes after `add(_:)`;
-  whether `hashValue` equals `hash`. Each recorded as a `Bool`.
+- V5. Hashes are 2, 3 and 5 for sets of those sizes (`v5_hash_by_size`). They agree across
+  mutability and reordering (`v5_hash_immutable_mutable`, `v5_hash_other_order`), differ
+  between zero and one member (`v5_hash_empty_and_one`) and change after an addition
+  (`v5_hash_changes_after_add`). The Swift `hashValue` agrees with `hash`
+  (`v5_hashvalue_equals_hash`).
 - V6. An `NSOrderedSet` and an equal `NSMutableOrderedSet` as members of a Swift
   `Set<NSOrderedSet>`: the count (1 or 2).
 
@@ -610,8 +620,10 @@ statement about Apple's behavior.
 - T2. `description(withLocale:)` with `nil`, with `Locale(identifier: "en_US_POSIX")` and with
   `Locale(identifier: "de_DE")` on a set holding the number 1.5: the text (whether the element
   shows `1,5` with the German locale).
-- T3. `description(withLocale:indent:)` with indent 0, 1 and 2 on `a, b`: the text as UTF-16
-  code units.
+- T3. Indents 0, 1 and 2 add four spaces per level on each line
+  (`t3_description_indent_0`, `t3_description_indent_1`, `t3_description_indent_2`).
+  At 100, 101 and −1 the delimiters have 400 leading spaces and the sole member has 404
+  (`t3_description_indent_100`, `t3_description_indent_101`, `t3_description_indent_neg1`).
 - T4. `debugDescription`, `String(describing:)` and `"\(s)"` of `a, b`: equal to `description` or
   not (each a `Bool`), and the text where not.
 - T5. A string member outside ASCII (`"\u{E9}"`) and the empty string: the text as UTF-16 code
@@ -626,10 +638,10 @@ statement about Apple's behavior.
 - M3. `addObjects(from:)` on `a, b, c` with `["b", "d", "b", "e"]`: the members; with `[]`.
 - M4. `insert(_:at:)` with one object, on `a, b, c`: `"x"` at 0, at 1, at 3 (the count); `"c"` at
   0 (an existing member: the members unchanged, by D33).
-- M5. `insert(_:at:)` with an index set, on `a, b, c`: `["x", "y"]` at `[1, 3]` (`a, x, b, y, c`
-  by D33); `["x", "a"]` at `[0, 1]`, one object already a member (whether the existing member
-  moves, stays, or the pair is skipped); `[]` at `[]`. With `["x"]` at `[0, 1]` (counts differ)
-  and with `["x"]` at `[5]`, each alone, "may end the process".
+- M5. Inserting `x, y` at indexes 1 and 3 in `a, b, c` gives `a, x, b, y, c`
+  (`m5_insert_indexset`). Inserting `x, a` at 0 and 1 gives `x, a, b, c`
+  (`m5_insert_indexset_existing`). Skipping an existing member leaves the count unchanged
+  for the next insertion. An index beyond that count ended the process (see below).
 - M6. `remove(_:)` on `a, b, c`: of `"b"`; of `"z"`; of an `NSMutableString` `"c"`: the members.
 - M7. `removeObject(at:)` on `a, b, c` at 0 and at 2: the members. At 3, alone, "may end the
   process".
@@ -646,11 +658,13 @@ statement about Apple's behavior.
   member at another index. The last is the open case: the answers are `c, b` (the other copy
   removed), `a, b, c` unchanged, or `c, b, c` (a duplicate kept), told apart by the members and
   `count`. At 3, alone, "may end the process".
-- M12. `replaceObjects(at:with:)` on `a, b, c, d`: `[0, 2]` with `["x", "y"]`; `[1]` with `["d"]`
-  (a member elsewhere, as M11). With `[0, 1]` and `["x"]`, alone, "may end the process".
-- M13. `replaceObjects(in:with:count:)` on `a, b, c, d`: (1, 1) with `"x", "y"` and count 2 (the
-  set grows by one); (1, 2) with count 0 (a deletion); (4, 0) with `"x"` (an append); (0, 1) with
-  `"c"` (a member elsewhere, as M11). With (3, 2), alone, "may end the process".
+- M12. Replacing indexes 0 and 2 of `a, b, c, d` with `x, y` gives `x, b, y, d`
+  (`m12_replace_objects_at_0_2`). With `d, x` the result is `b, d, x`. The second insertion
+  still uses index 2 after the duplicate is skipped (`m12_replace_objects_at_two_collisions`).
+- M13. Range replacement can grow, delete or append (`m13_replace_in_1_1_grows`,
+  `m13_replace_in_1_2_delete`, `m13_replace_in_4_0_append`). Replacing the first three of
+  `a, b, c, d, e` with `d, e, x` leaves `x, d, e`. The two duplicates do not advance the
+  insertion position (`m13_replace_in_two_collisions`).
 - M14. `setObject(_:at:)` on `a, b, c`: `"x"` at 3 (appended, by D35); `"x"` at 1 (replaced);
   `"c"` at 0 (a member elsewhere, as M11). At 4, alone, "may end the process".
 - M15. The subscript setter, if K5 builds, on `a, b, c`: `m[1] = "x"`; `m[3] = "x"` (appended as
@@ -663,9 +677,9 @@ statement about Apple's behavior.
 
 ### W: the set operations of a mutable set
 
-- W1. `union(_:)` on `a, b` with `c, a, d`: the members in order (`a, b, c, d` if the new objects
-  are appended in the other set's order). `unionSet(_:)` with `["c"]`: the members in order; with
-  `["c", "d", "a"]`: `count` and the sorted members.
+- W1. Union of `a, b` with the ordered set `c, a, d` gives `a, b, c, d` (`w1_union`).
+  With a Swift set of five new strings, the appended suffix follows the argument's
+  iteration order (`w1_unionset_order`).
 - W2. `minus(_:)` on `a, b, c, d` with `d, b, z`; `minusSet(_:)` with `["a", "z"]`: the members in
   order.
 - W3. `intersect(_:)` on `a, b, c, d` with `d, b, z`: the members in order (`b, d`, the receiver's
@@ -735,20 +749,13 @@ statement about Apple's behavior.
 - `Sendable`, `SendableMetatype`: K4.
 - `CVarArg`, `NSObjectProtocol`: compile probes only.
 
-## Added after review
-
-Probes now record the behaviors the implementation fixed by choice:
-`v5_hash_by_size` (hash at 2, 3, 5 members), `w1_unionset_order` (added suffix against iteration of
-the argument), `e6_add_two_inside_enumerate`, `e6_remove_inside_enumerate`,
-`e6_replace_inside_enumerate`, `e6_replace_between_next`, `m12_replace_objects_at_two_collisions`,
-`m13_replace_in_two_collisions`, `m5_insert_indexset_existing_later` (a member already present with
-a later index above `count`; it may end the process, so precondition: none known beyond an index set
-that reaches past `count` after the skipped member), `t3_description_indent_neg1`, `_100`, `_101`,
-and `k10_subclass_primitives` (subclass overriding `count`, `object(at:)`, `index(of:)`, the
-primitive members of the subclassing notes).
-
 ## Not probed
 
+- E6 changes the receiver on the first forward call. To distinguish how later mutations
+  affect traversal, append `x` when the block receives index 1 of `a, b, c` in each direction
+  and record the index and value of every call. The implementation uses the current count
+  going forward and walks down from the original last index in reverse, skipping removed
+  positions.
 - The calls the pages say raise: `object(at:)` and the subscript with an index at or above
   `count` or below zero; `objects(at:)` with an index outside the set;
   `index(of:inSortedRange:options:usingComparator:)` with a range whose end is past `count`;
@@ -777,7 +784,7 @@ primitive members of the subclassing notes).
 The public goldens are in `conformance/goldens/Foundation/NSOrderedSet/<probe>.json`.
 The 110 `compile_` probes cover the entries under "The declarations". The 27 conformance
 probes record `conforms = true` and the 83 class and member probes record `compiled = true`.
-The remaining 343 probes appear below, one per line. The prefix of each name identifies
+The remaining 355 probes appear below, one per line. The prefix of each name identifies
 the "Unspecified" item that the record settles.
 
 For example, `m[3] = "x"` on a three-member set appends (`m15_subscript_set_append`).
@@ -883,6 +890,10 @@ the old nor the new text is found (`q6_*`). With `de_DE`, `description(withLocal
 - `e6_add_between_next`: seen = ["a", "b"]
 - `e6_add_inside_enumerate`: seen = ["a", "b", "a"]
 - `e6_add_inside_for_in`: seen = ["a", "b"]
+- `e6_add_two_inside_enumerate`: seen = ["0a", "1b", "2c", "3x", "4a"]
+- `e6_remove_inside_enumerate`: seen = ["0a", "1b", "2c"]; members = ["a", "b", "c"]
+- `e6_replace_between_next`: seen = ["a", "b", "c"]
+- `e6_replace_inside_enumerate`: seen = ["0a", "1z", "2c"]
 - `k1_init_immutable`: compiled = true
 - `k1_init_mutable`: compiled = true
 - `k2_objects_count_nonoptional_immutable`: compiled = true
@@ -915,6 +926,7 @@ the old nor the new text is found (`q6_*`). With `de_DE`, `description(withLocal
 - `k9_equal_immutable_mutable`: compiled = true
 - `k9_equal_two_immutable`: compiled = true
 - `k9_swift_set_of_ordered_sets`: compiled = true
+- `k10_subclass_primitives`: count = 3; first = "p"; last = "r"; contains_q = true; contains_z = false; index_r = 2; array = ["p", "q", "r"]
 - `m1_add_equal_mutable_string`: count = 3; is_held = true; is_other = false
 - `m1_add_existing`: members = ["a", "b", "c"]
 - `m1_add_new`: members = ["a", "b", "c", "d"]
@@ -960,11 +972,13 @@ the old nor the new text is found (`q6_*`). With `de_DE`, `description(withLocal
 - `m12_replace_objects_at_empty`: members = ["a", "b", "c"]
 - `m12_replace_objects_at_last`: members = ["a", "b", "x", "y"]
 - `m12_replace_objects_at_member_elsewhere`: members = ["a", "c", "d"]; count = 3
+- `m12_replace_objects_at_two_collisions`: members = ["b", "d", "x"]
 - `m13_replace_in_0_1_member_elsewhere`: members = ["b", "c", "d"]; count = 3
 - `m13_replace_in_1_1_grows`: members = ["a", "x", "y", "c", "d"]; count = 5
 - `m13_replace_in_1_2_delete`: members = ["a", "d"]; count = 2
 - `m13_replace_in_3_1`: members = ["a", "b", "c", "x"]
 - `m13_replace_in_4_0_append`: members = ["a", "b", "c", "d", "x"]; count = 5
+- `m13_replace_in_two_collisions`: members = ["x", "d", "e"]
 - `m14_set_object_append`: members = ["a", "b", "c", "x"]
 - `m14_set_object_member_elsewhere`: members = ["a", "b", "c"]; count = 3
 - `m14_set_object_replace`: members = ["a", "x", "c"]
@@ -1070,6 +1084,9 @@ the old nor the new text is found (`q6_*`). With `de_DE`, `description(withLocal
 - `t3_description_indent_0`: utf16 = [123, 40, 10, 32, 32, 32, 32, 97, 44, 10, 32, 32, 32, 32, 98, 10, 41, 125]
 - `t3_description_indent_1`: utf16 = [32, 32, 32, 32, 123, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 97, 44, 10, 32, 32, 32, 32, 32, 32, 32, 32, 98, 10, 32, 32, 32, 32, 41, 125]
 - `t3_description_indent_2`: utf16 = [32, 32, 32, 32, 32, 32, 32, 32, 123, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 97, 44, 10, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 98, 10, 32, 32, 32, 32, 32, 32, 32, 32, 41, 125]
+- `t3_description_indent_100`: utf16 = 400 spaces, "{(\n", 404 spaces, "a\n", 400 spaces, ")}"
+- `t3_description_indent_101`: utf16 = 400 spaces, "{(\n", 404 spaces, "a\n", 400 spaces, ")}"
+- `t3_description_indent_neg1`: utf16 = 400 spaces, "{(\n", 404 spaces, "a\n", 400 spaces, ")}"
 - `t4_debug_description_equal`: equal = true; text = "{(\n    a,\n    b\n)}"
 - `t4_interpolation_equal`: equal = true
 - `t4_string_describing_equal`: equal = true
@@ -1103,10 +1120,12 @@ the old nor the new text is found (`q6_*`). With `de_DE`, `description(withLocal
 - `v5_hash_immutable_mutable`: equal = true
 - `v5_hash_other_order`: equal = true
 - `v5_hashvalue_equals_hash`: equal = true
+- `v5_hash_by_size`: hash2 = 2; hash3 = 3; hash5 = 5
 - `v6_swift_set_of_both`: count = 1
 - `w1_union`: members = ["a", "b", "c", "d"]
 - `w1_unionset_one`: members = ["a", "b", "c"]
 - `w1_unionset_three`: count = 4; sorted = ["a", "b", "c", "d"]
+- `w1_unionset_order`: count = 7; suffix_matches = true
 - `w2_minus`: members = ["a", "c"]
 - `w2_minusset`: members = ["b", "c", "d"]
 - `w2_minusset_all`: count = 0
@@ -1132,12 +1151,9 @@ the old nor the new text is found (`q6_*`). With `de_DE`, `description(withLocal
 
 ### Ended the process
 
-No golden was recorded for the calls below: the host ended the process, or the oracle's build
-refused the probe, so nothing but that is known of them. Each call was alone in its probe and was
-made after every other value of its case had been recorded; the probes are removed. The
-precondition of each, as a property: the index, range or index set reaches past the end of the
-receiver, or (for the three marked) the counts or flags disagree. The nearest inputs that do not
-end the process are public probes of the same area.
+The calls below ended the process. Each ran alone and has no golden. The table gives the
+precondition and nearby valid cases. For indexed insertion, each index is checked against
+the count reached after the preceding insertions (D33).
 
 | Call and receiver | Inputs | Precondition | Probes one step short |
 |---|---|---|---|
@@ -1146,7 +1162,7 @@ end the process are public probes of the same area.
 | `init(orderedSet:range:copyItems:)` | range (3, 2) on four members | range end past the count | `c5_orderedset_range_3_1`, `c5_orderedset_range_4_0` |
 | `NSMutableOrderedSet(capacity:)` | -1 | negative capacity | `c9_capacity_0` |
 | `insert(_:at:)` with an index set on a mutable set | `["x"]` at `[0, 1]`; `["x"]` at `[5]` | the index set's count differs from the array's; an index past the count | `m5_insert_indexset`, `m5_insert_indexset_at_end` |
-| `insert(_:at:)` with an index set on a mutable set | `["a", "x"]` at `[1, 3]` on members `a`, `b` | an index past the count of the receiver | `m5_insert_indexset_existing`, `m5_insert_indexset_at_end` |
+| `insert(_:at:)` with an index set on a mutable set | `["a", "x"]` at `[1, 3]` on members `a`, `b` | an index exceeds the current count after a duplicate was skipped | `m5_insert_indexset_existing`, `m5_insert_indexset_at_end` |
 | `removeObject(at:)` | 3 on three members | index at or past the count | `m7_remove_at_last` |
 | `removeObjects(at:)` | `[1, 9]` on four members | an index past the count | `m8_remove_objects_at_last` |
 | `removeObjects(in:)` | (3, 2) on four members | range end past the count | `m9_remove_objects_in_range_3_1`, `m9_remove_objects_in_range_4_0` |
