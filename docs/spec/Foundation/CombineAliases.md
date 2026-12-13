@@ -71,8 +71,9 @@ for the page `https://developer.apple.com/documentation/<path>`).
   below).
 - Nashi declares the two aliases in the module Foundation
   (`Sources/Foundation/CombineAliases/CombineAliases.swift`), targeting the types of the module
-  Combine. Nashi's Combine imports no Foundation (`Sources/Combine`), so Foundation can import
-  Combine without a cycle. The name lookup results below describe which names are visible.
+  Combine. Foundation imports Combine in the alias declaration file and exposes the two public
+  aliases. Nashi's Combine imports no Foundation (`Sources/Combine`), so this dependency has no
+  cycle. The name lookup results below describe which names are visible.
 
 ## Oracle results
 
