@@ -628,6 +628,17 @@ Format initializers
   moves such a result to a larger buffer and formats it again, and each probe asks for one in
   `de_DE`: `format_locale_long_precision`, `format_locale_long_width`.
 
+## Ended the process
+
+The oracle ended its process at `data(using: .isoLatin1, allowLossyConversion: true)` on a
+`String` holding a Latin base letter followed by a combining mark (`q` + U+0301, `e` + U+0301,
+`e` + U+0323 + U+0301, `z` + U+030C): an `NSInternalInconsistencyException` "didn't convert
+all characters". No precondition on the receiver is known that predicts it; the combining
+sequences are the only common property of the inputs. Public probes one step short:
+`data_latin1_lossy_precomposed` (precomposed letters, same call) and
+`data_latin1_lossy_base_only` (the base letters alone). The ASCII lossy variants with
+combining marks (`data_ascii_lossy_latin_combining`) keep their goldens.
+
 ## Not probed
 
 A probe that ends the process gets no golden (PROMPT.md §7.2), and a probe may not depend on
