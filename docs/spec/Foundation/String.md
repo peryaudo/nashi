@@ -839,6 +839,10 @@ After the regex folding, locale and option probes in `44d7aee82` and the
 regex option handling change in `587343a7f`, the same command exited 0 and
 reported **950/950 PASS** on the Nashi target.
 
+With the split-grapheme and lookbehind probes in `f23c4bfee` and the
+regex search change in `ef6c616fd`, the same command exited 0 and reported
+**952/952 PASS** on the Nashi target.
+
 Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
 of `StringProtocol` is bound to a function type or key path on `String` and on `Substring`,
