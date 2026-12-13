@@ -434,3 +434,13 @@ across reads while keeping the bridge's integer conversion
 Files changed: none.
 
 Files added: `Sources/Foundation/URLComponentsBridging.swift`.
+
+### `url-components-port-subclasses`
+
+The port setter checks for an exact `NSNumber` before reading `intValue`.
+Assignment of a subclass remains unimplemented pending an oracle observation
+(`docs/spec/Foundation/URLComponents.md`, N15).
+
+Files changed: none.
+
+Files added: `Sources/Foundation/URLComponentsBridging.swift`.

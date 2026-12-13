@@ -522,7 +522,7 @@ documentation permits (PROMPT.md §3):
 - For `replacingOccurrences`, try `^a` on `Aa` with `regularExpression`, `caseInsensitive`
   and `anchored` together. Try `a+` on `aa á ａ a+` with `regularExpression` and each of
   `backwards`, `literal`, `diacriticInsensitive`, `widthInsensitive`, `numeric` and
-  `forcedOrdering` separately. Nashi leaves these latter combinations unimplemented.
+  `forcedOrdering` separately. Nashi leaves all these combinations unimplemented.
 - Ranges outside the receiver, for which the `NSString` pages name a range exception.
 - `padding` with an empty pad string when the result is longer, with a start index outside the
   pad string, or with a negative length.

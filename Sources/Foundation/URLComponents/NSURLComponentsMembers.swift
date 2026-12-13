@@ -35,7 +35,7 @@ extension NSURLComponents {
     }
 
     public convenience init?(URL url: URL, resolvingAgainstBaseURL resolve: Bool) {
-        self.init(url: url, resolvingAgainstBaseURL: resolve)
+        nashiUnimplemented("NSURLComponents.init(URL:resolvingAgainstBaseURL:)")
     }
 
     public var string: String? {

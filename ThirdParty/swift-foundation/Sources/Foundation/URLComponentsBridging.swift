@@ -37,15 +37,16 @@ internal final class _NSSwiftURLComponents: NSURLComponents {
         set { lock.withLock { $0 = Storage(newValue) } }
     }
 
-    // Keep an assigned integer box (A31), but snapshot conversions and subclass values
-    // before taking the lock. The bridge and the object must see the same integer.
+    // Keep an assigned integer box (A31). Subclass conversion remains open (N15).
     internal var portNumber: NSNumber? {
         get { lock.withLock { $0.portNumber } }
         set {
+            if let number = newValue, type(of: number) != NSNumber.self {
+                nashiUnimplemented("NSURLComponents.port")
+            }
             let port = newValue?.intValue
             let box: NSNumber?
-            if let number = newValue, type(of: number) == NSNumber.self,
-               case .integer = number.contents, !number.isBoolean {
+            if let number = newValue, case .integer = number.contents, !number.isBoolean {
                 box = number
             } else {
                 box = port.map { NSNumber(value: $0) }

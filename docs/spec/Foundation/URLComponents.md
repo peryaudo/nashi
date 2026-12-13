@@ -803,8 +803,8 @@ The following gaps include the answers from later runs where a public golden now
   without a golden. To settle the question, record the oracle compiler's response
   to `NSURLComponents(URL: u, resolvingAgainstBaseURL: true)` with
   `u = URL(string: "https://h/a")!` before adding a compile probe for that spelling.
-  On the target the `URL:` initializer forwards the URL and resolution flag to
-  the `url:` initializer. The `URL:` spelling is open, so its api-docs entry has no compile probe. The target delegates to the value type
+  Nashi declares the `URL:` initializer but leaves it unimplemented. Its api-docs
+  entry has no compile probe. The implemented members delegate to the value type
   [OSS-pin] with the path, integer port and range conversions of [OSS-objc].
   - A31 (f) covers assigned Int and Boolean objects and a parsed port. The target
     reuses an ordinary integer number, boxes other conversions as Int and keeps a
@@ -812,7 +812,8 @@ The following gaps include the answers from later runs where a public golden now
     assumptions, compare two reads after bridging a value with a port, and compare
     reads with the assigned number for 42.75 and Int64.max. A31 (b) records only
     their integer values. The discarded `NSURLComponents_members_port_subclass_intvalue`
-    probe had no golden. To check subclass conversion, assign a fully initialized
+    probe had no golden. Nashi leaves assignment of an `NSNumber` subclass unimplemented.
+    To check subclass conversion, assign a fully initialized
     NSNumber subclass overriding `intValue` and compare the returned object and value.
     A negative integer conversion (-1, UInt64.max) ends the oracle's process
     ("negative port number"); see "Ended the process".
@@ -1070,10 +1071,10 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
   into `api-docs`. The 32 entries reference 31 distinct compile probes. The additional
   compile probe in A31 (e) brings the public total for these members to 32.
   The extension in
-  `Sources/Foundation/URLComponents/NSURLComponentsMembers.swift` implements them on the
-  concrete class (U31, A31, N15). The concrete object protects its value with a mutex
+  `Sources/Foundation/URLComponents/NSURLComponentsMembers.swift` declares them on
+  `NSURLComponents` (U31, A31, N15). The concrete object protects its value with a mutex
   [OSS-objc]. Reads, copies and bridges take snapshots. Setters update one field under
-  the lock. The object reads a supplied number's `intValue` before locking and
+  the lock. For an exact `NSNumber`, the object reads `intValue` before locking and
   updates the integer and its box together (A31 f, N15).
   - The declarations sit in an extension, so a program's own subclass cannot override them; on
     the oracle they are open members of an Objective-C class. Moving them into the class body
