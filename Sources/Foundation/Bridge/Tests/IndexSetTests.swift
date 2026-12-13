@@ -17,7 +17,7 @@ final class IndexSetTests: XCTestCase {
     /// The members against a model of random sets, the unobserved choices, the selectors and
     /// the reference type.
     func testMembersAgreeWithAModelAndTheRecordedChoices() throws {
-        try expectChecks(4875, of: try FrameworkBuild.made().program("IndexSets", in: indexSetPrograms))
+        try expectChecks(4889, of: try FrameworkBuild.made().program("IndexSets", in: indexSetPrograms))
     }
 
     /// A call that breaks a precondition of "Ended the process" ends the process in that call,
@@ -46,8 +46,8 @@ final class IndexSetTests: XCTestCase {
     /// Even the empty set needs the coder's primitives. A bare NSCoder has none (NSCoding D5).
     func testCodingMembersReachAbstractCoderPrimitives() throws {
         let program = try FrameworkBuild.made().program("IndexSets", in: indexSetPrograms)
-        let cases = [("init-coder", "decodeValue(ofObjCType:at:)"), ("mutable-init-coder", "decodeValue(ofObjCType:at:)"),
-                     ("encode-with", "encodeValue(ofObjCType:at:)")]
+        let cases = [("init-coder", "decodeInt64(forKey:)"), ("mutable-init-coder", "decodeInt64(forKey:)"),
+                     ("encode-with", "encode(_:forKey:)")]
         for (argument, api) in cases {
             let ended = try execute([program.path, argument], seconds: 120)
             XCTAssertTrue(ended.signalled, "\(argument): status \(ended.status)")

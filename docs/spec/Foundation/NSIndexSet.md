@@ -63,6 +63,7 @@ symbol is in `api-docs/Foundation.json` under `url`.
 | [G-IS] | https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Collections/Articles/index.html (archived "Collections Programming Topics", chapter "Index Sets: Storing Indexes into an Array": fundamentals, mutable index sets, iterating, index sets and blocks) |
 | [OvN] | https://github.com/apple/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSIndexSet.swift (Apple's official open source, Apache-2.0 with the runtime library exception: `NSIndexSetIterator` and `makeIterator()`) |
 | [OvI] | https://github.com/apple/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/IndexSet.swift (same repository and licence: the struct `IndexSet` over a pair of handles to `NSIndexSet` and `NSMutableIndexSet`, its conformance to `_ObjectiveCBridgeable`, and the `AnyHashable` form of `NSIndexSet`) |
+| [CL] | https://github.com/swiftlang/swift-corelibs-foundation/tree/swift-6.4.3-RELEASE (Apple’s open-source Foundation at the release in `ThirdParty/swift-corelibs-foundation/VERSION`. The coding facts below come from exercising that release with the official Swift 6.4.3 Linux toolchain, separately from the simulator.) |
 
 One path answered 404 and has no page: `foundation/nsindexsetiterator/next()`. The archived
 path `Collections/Articles/IndexSets.html` answered 404 too; the chapter is at the path in the
@@ -205,6 +206,32 @@ they do; no entry moves.
   by [IS]; the member pages call only `init(indexesIn:)` and `init(indexSet:)` designated, and
   declare `init(index:)` as `convenience` [ISm]. The entries follow the member pages.
 - D9. `init(indexesInRange:)` and `init(coder:)` have pages without text [ISm].
+
+### Coding
+
+The public calls to a recording `NSCoder` in [CL] give the following format. The
+recording coder implements the keyed methods. They are used even when it returns
+false for `allowsKeyedCoding`.
+
+- `NSRangeCount` is the number of ranges, encoded as an integer. For one range
+  the other two fields are integers `NSLocation` and `NSLength`.
+- For other counts the encoder writes an `NSData` object at `NSRangeData`, empty
+  for the empty set. Each pair is a location followed by a length, in groups
+  of seven low bits first, with bit 7 set when another group follows. For
+  (2, 7), (128, 129), (16384, 1) the bytes are
+  `02 07 80 01 81 01 80 80 01 01`. The two singleton indexes 0 and
+  `NSNotFound - 1` give `00 01 fe ff ff ff ff ff ff ff 7f 01`.
+- The decoder reads the count first. Counts 0 and -1 return an empty set without
+  requesting data. Count 1 reads the two integers. For count 2 it requests
+  `NSData` by class. With no object, an empty object, three or six one-byte
+  integers or a fourth byte of 0x80 with no continuation it calls
+  `failWithError(_:)` with `NSCocoaErrorDomain` code 4864 and returns nil
+  (see also NSCoding D10–D11 and C1). With a complete pair of ranges it
+  returns a set even if a custom coder already reports an error.
+- [CL] accepts adjacent, overlapping and unordered ranges. For (0, 4) then
+  (4, 2), (0, 4) then (3, 3), and (4, 2) then (0, 2) it enumerates both
+  input ranges in their original order. See "Not probed" for how this
+  interacts with D1 and D3.
 
 ### Querying
 
@@ -608,14 +635,16 @@ statement about Apple's behavior.
   are those two, each alone. C3 and M1 bound them from below with the valid top of the range.
 - A `nil` block: Swift's declarations take non-optional closures.
 - `Foundation/NSCoding/r9_indexset` observes a secure round trip of a bridged value only.
-  To settle the representation, record the keys and bytes received by keyed and unkeyed
-  recording coders for an empty set and two disjoint ranges. Nashi writes the range count
-  and pairs of lower and exclusive upper bounds as little-endian integers, using
-  `NS.ranges` when keyed. It returns nil for incomplete data, non-maximal or unordered
-  ranges and unrepresentable counts. Feed those records back through a custom decoder
-  and supply a complete record with a non-nil coder error to settle rejection.
-  Archive a mutable set and add an index after decoding to check the
-  assumption that it remains mutable.
+  To compare [CL] with iOS, record the keyed and sequential coder calls for
+  empty, single and disjoint ranges including (128, 129). Feed the cases above
+  back through a custom decoder and record its error and the ranges enumerated.
+  For noncanonical order or overlap Nashi accepts the records and takes the
+  sorted union (D1, D3, E5, M2). To check representability, try a negative
+  length, a tenth group above 1, a range ending past `Int.max` and two lengths
+  totaling more than `Int.max`. Nashi treats unrepresentable records as corrupt
+  (NSCoding D10–D11). To check negative locations and mutability, archive a mutable
+  set holding (-3, 5) and (`NSNotFound - 1`, 1), decode it and add 2. Nashi
+  packs signed locations by their bit patterns and retains the mutable class.
 - Key-value coding and observing of an index set: not declared for these classes.
 - Subclasses of either class: forbidden [IS], [MIS].
 - The order of the calls under `.concurrent`, and the thread they run on: no answer is stable;
@@ -838,10 +867,8 @@ QUARANTINED; the 27 are the same, and the new probe passes on Linux.
 As of 2026-12-12, `NSIndexSet` implements `init(coder:)` and `encode(with:)` and
 `NSMutableIndexSet` inherits them. The golden of `Foundation/NSCoding/r9_indexset` records
 successful secure archiving of `IndexSet([1, 2, 5])`, no throw or error on decoding with
-`[NSIndexSet.self]` and the indexes [1, 2, 5]. The decoder keeps the coder alive
-while reading its buffer (NSCoding D26). The rebuilt target's IndexSets program
-printed 4,875 checks, including that round trip and rejection of short records,
-adjacent or unordered ranges and coder errors.
+`[NSIndexSet.self]` and the indexes [1, 2, 5]. The field layout and decoding
+checks above come from [CL]. The simulator golden records no archive fields.
 
 The coding compile probes, `Foundation/NSCoding/r9_indexset` and the G1–G6 buffer
 probes type-check against the rebuilt target. Type-checking all 283 public files together

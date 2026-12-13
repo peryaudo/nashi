@@ -45,56 +45,93 @@ open class NSIndexSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
     // docs/spec/Foundation/NSCoding.md D2 (NSSecureCoding).
     open class var supportsSecureCoding: Bool { true }
 
-    // NSCoding.md D6, D7, R9. Store a range count and pairs of bounds, without nested objects.
-    private static let rangesKey = "NS.ranges"
-
+    // NSIndexSet.md [CL], NSCoding.md D7–D11. A single range has its own integer
+    // fields. Multiple ranges share one data object of packed locations and lengths.
     @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
-        var length = 0
-        let bytes: UnsafeRawPointer?
-        if coder.allowsKeyedCoding {
-            bytes = coder.decodeBytes(forKey: NSIndexSet.rangesKey, returnedLength: &length).map(UnsafeRawPointer.init)
+        let count = coder.decodeInteger(forKey: "NSRangeCount")
+        if count <= 0 {
+            ranges = []
+        } else if count == 1 {
+            let location = coder.decodeInteger(forKey: "NSLocation")
+            let length = coder.decodeInteger(forKey: "NSLength")
+            let (end, overflow) = location.addingReportingOverflow(length)
+            guard !overflow, length >= 0 else {
+                coder.failWithError(codingError())
+                return nil
+            }
+            ranges = length == 0 ? [] : [location..<end]
         } else {
-            bytes = coder.decodeBytes(withReturnedLength: &length).map(UnsafeRawPointer.init)
+            guard let data = coder.decodeObject(of: NSData.self, forKey: "NSRangeData"),
+                  let decoded = NSIndexSet.unpack(data as Data, count: count) else {
+                if coder.error == nil { coder.failWithError(codingError()) }
+                return nil
+            }
+            ranges = decoded
         }
-        let word = MemoryLayout<Int>.size
-        guard coder.error == nil, let bytes, length >= word else { return nil }
-        // The decoded buffer belongs to the coder (NSCoding.md D26).
-        defer { withExtendedLifetime(coder) {} }
-        func read(_ offset: Int) -> Int {
-            Int(littleEndian: bytes.loadUnaligned(fromByteOffset: offset, as: Int.self))
+        super.init()
+    }
+
+    private static func unpack(_ data: Data, count: Int) -> [Range<Int>]? {
+        guard count <= data.count / 2 else { return nil }
+        var bytes = data.makeIterator()
+        func read() -> Int? {
+            var bits: UInt = 0
+            for shift in stride(from: 0, to: UInt.bitWidth, by: 7) {
+                guard let byte = bytes.next() else { return nil }
+                let payload = UInt(byte & 0x7f)
+                guard payload <= UInt.max >> shift else { return nil }
+                bits |= payload << shift
+                if byte < 0x80 { return Int(bitPattern: bits) }
+            }
+            return nil
         }
-        let pair = 2 * word
-        guard (length - word).isMultiple(of: pair), read(0) == (length - word) / pair else { return nil }
 
         var decoded: [Range<Int>] = []
         var total = 0
-        for offset in stride(from: word, to: length, by: pair) {
-            let lower = read(offset)
-            let upper = read(offset + word)
-            let (size, overflow) = upper.subtractingReportingOverflow(lower)
-            guard !overflow, size > 0, total <= Int.max - size else { return nil }
-            if let previous = decoded.last, previous.upperBound >= lower { return nil }
-            decoded.append(lower..<upper)
-            total += size
+        for _ in 0..<count {
+            guard let location = read(), let length = read(), length >= 0,
+                  location <= Int.max - length, total <= Int.max - length else { return nil }
+            if length > 0 {
+                decoded.append(location..<(location + length))
+                total += length
+            }
         }
-        ranges = decoded
-        super.init()
+        guard bytes.next() == nil else { return nil }
+        // D1, D3 and M2: even if the records are out of order or touch,
+        // the set holds each index once in ascending order.
+        if zip(decoded, decoded.dropFirst()).contains(where: { $0.upperBound >= $1.lowerBound }) {
+            var normalized: [Range<Int>] = []
+            for range in decoded.sorted(by: { $0.lowerBound < $1.lowerBound }) {
+                normalized.insertRange(range)
+            }
+            return normalized
+        }
+        return decoded
     }
 
     @objc(encodeWithCoder:)
     open func encode(with coder: NSCoder) {
-        var words = [ranges.count.littleEndian]
-        for range in ranges {
-            words.append(range.lowerBound.littleEndian)
-            words.append(range.upperBound.littleEndian)
-        }
-        words.withUnsafeBytes { buffer in
-            if coder.allowsKeyedCoding {
-                coder.encodeBytes(buffer.bindMemory(to: UInt8.self).baseAddress, length: buffer.count, forKey: NSIndexSet.rangesKey)
-            } else {
-                coder.encodeBytes(buffer.baseAddress, length: buffer.count)
+        let snapshot = ranges
+        coder.encode(snapshot.count, forKey: "NSRangeCount")
+        if snapshot.count == 1 {
+            coder.encode(snapshot[0].lowerBound, forKey: "NSLocation")
+            coder.encode(snapshot[0].count, forKey: "NSLength")
+        } else {
+            var data = Data()
+            func write(_ value: Int) {
+                var bits = UInt(bitPattern: value)
+                while bits >= 0x80 {
+                    data.append(UInt8(truncatingIfNeeded: bits) | 0x80)
+                    bits >>= 7
+                }
+                data.append(UInt8(bits))
             }
+            for range in snapshot {
+                write(range.lowerBound)
+                write(range.count)
+            }
+            coder.encode(NSData(data: data), forKey: "NSRangeData")
         }
     }
 
