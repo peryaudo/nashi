@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/minimumGroupingDigits_locale_default_pl_PL_four",
+  "records": [
+    {
+      "key": "min",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "four",
+      "kind": "value",
+      "value": "4321"
+    },
+    {
+      "key": "five",
+      "kind": "value",
+      "value": "54 321"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f81505974b9cd81102f161bcc544b07b3fde4886435ecc59df7140096c5365e"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/multiplier_nonfinite_parse",
+  "records": [
+    {
+      "key": "kind0",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "kind1",
+      "kind": "value",
+      "value": "nan"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "874d7071bbd4c6015c8de74e4c47b81546e6cfff84863f2bfa00ac0d959cc9cd"
+}

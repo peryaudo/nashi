@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/groupingSize_locale_default_en_IN_lakh",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "secondary",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "9,87,65,432.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7462e55b57be2771c249b755224fb149d1866ddafcceb5955dbbf0ba184fa1b"
+}

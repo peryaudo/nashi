@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/locale_set_get_de_CH_decimal",
+  "records": [
+    {
+      "key": "id",
+      "kind": "value",
+      "value": "de_CH"
+    },
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": "."
+    },
+    {
+      "key": "grouping",
+      "kind": "value",
+      "value": "’"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "7’654’321.25"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43f0200ab1201f48c247dcdae93aa0e3228e2a30cb6eb6ee86983865831909cf"
+}

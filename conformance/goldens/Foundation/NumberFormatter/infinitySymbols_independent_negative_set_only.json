@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/infinitySymbols_independent_negative_set_only",
+  "records": [
+    {
+      "key": "pos",
+      "kind": "value",
+      "value": "+∞"
+    },
+    {
+      "key": "neg",
+      "kind": "value",
+      "value": "NEGINF"
+    },
+    {
+      "key": "textPos",
+      "kind": "value",
+      "value": "+∞"
+    },
+    {
+      "key": "textNeg",
+      "kind": "value",
+      "value": "NEGINF"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a42309cd917c7575cf0d307366feb3e6b4cb4b1a4053bf580a388c5d5054dad3"
+}
