@@ -1615,6 +1615,26 @@ exit 2
 class AreaConflictTest(FixConflictTest):
     kind = "area"
 
+    def test_baseline_probe_findings_count_across_review_and_landing_repairs(self):
+        memo = f"docs/spec/{ITEM}.md"
+        finding = dict(file=memo, problem="unverified behavior", where="code", mustFix=True)
+        self.scenario({"reviewer": {"turns": [{"findings": [finding]}]},
+                       "implementer": {"write": memo, "probeFindings": ["missing case"]},
+                       "probe-author": {"areas": [ITEM]}})
+        path = Path(self.root, ".git/land-failures")
+        path.write_text(json.dumps([dict(self.check, probes=[name]) for name in ("one", "two")]))
+        result = self.flow("area", dict(ARGS, kind="baseline"))
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", "implementer probe findings repeated three times in a row"))
+        self.assert_owners()
+        self.assert_route(self.review + ["findings-holdout"] + self.work
+                          + (self.repair + self.review + self.land + self.work) * 2)
+        _, first, second = [c["task"] for c in self.calls() if c["role"] == "probe-author"]
+        for task in (first, second):
+            self.assertEqual(json.loads(task.splitlines()[1]), ["missing case"])
+        self.assertNotIn(self.repeat, first)
+        self.assertIn(self.repeat, second)
+
     def test_baseline_review_lint_check_and_conflict_repairs_return_to_work(self):
         memo = f"docs/spec/{ITEM}.md"
         finding = dict(file=memo, problem="wrong count", where="code", mustFix=True)
