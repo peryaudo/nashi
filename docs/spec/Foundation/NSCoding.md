@@ -1608,27 +1608,113 @@ These cases lack direct observations. The inputs that would settle them are name
 
 ### Collection and value coding members
 
-- Inspect the XML object tables of a set of strings, a mutable singleton set,
-  a counted set of `a`, `a`, `b`, null and two bytes of mutable data on the simulator.
-  The round trips in NSSet R1–R6 and ValueClasses R2 do not expose the fields.
-  Nashi follows the tables read with `PropertyListSerialization` from secure XML
-  archives made by [CL]. Plain and mutable sets have an inline `NS.objects` list of
-  references. Counted sets have a distinct-member count `NS.count` and pairs
-  `NS.object0`, `NS.count0`, etc. Null has just a class reference. Mutable data
-  has an inline byte string `NS.data`.
-- Pass a recording coder to both coding methods for the same inputs, empty data and
-  a fractional date, with and without keyed coding. For custom keyed coders Nashi
-  pairs the Y10a indexed calls with indexed reads and uses the same scheme for
-  ordinary sets. It uses the archive fields above for counted sets and data, and
-  Y14 for dates. A recording coder on [CL] saw sequential bytes from data even
-  with keys enabled. Nashi pairs sequential bytes only on a keyless coder, where
-  dates use a double (D6). Collections use keyed primitives (D3).
-- For malformed input, try a null member reference, an unequal number of keys
-  and values, a negative distinct count, duplicate counted members and zero or
-  negative multiplicities. Nashi rejects these inputs. Try a count of `Int.max`
-  for one member to distinguish storing the counter from expanding the set.
-- Repeat Y15 with mutable array and dictionary subclasses. Nashi uses the
-  corresponding mutable cluster class as for the immutable classes in Y15.
+No golden yet records the coding members of `NSSet`, `NSMutableSet`, `NSCountedSet`, `NSNull`,
+`NSData`, `NSMutableData`, `NSDate`, or of application subclasses of `NSMutableArray` and
+`NSMutableDictionary`. The round trips of NSSet R1–R6 and ValueClasses R2 give back equal
+objects and do not show the fields. Until the probes below have goldens, Nashi follows
+what [CL] does on Linux (see "For the implementer"). None of that counts as an oracle answer
+(R70). The pages give no more than a declaration: [Cg] and [SC] list these classes as
+adopters, and `init(coder:)` of `NSData` and `NSDate` has a page with no text
+(https://developer.apple.com/documentation/foundation/nsdata/init(coder:),
+https://developer.apple.com/documentation/foundation/nsdate/init(coder:)). `NSCountedSet` and
+`NSMutableData` have no coding page of their own and inherit the requirement. Each group
+below names its inputs. Each input that may end the process (R64) is the only input of its
+probe. Every top-level declaration of a probe has a name that no other file of the area
+declares, as the `y10a_` and `y15_` probes do.
+
+- Y16. Object tables. Each probe archives one root with
+  `archivedData(withRootObject:requiringSecureCoding:)` and secure coding off, as XML
+  (`outputFormat = .xml` on an `NSKeyedArchiver(requiringSecureCoding: false)` after
+  `encode(_:forKey:)` under `NSKeyedArchiveRootObjectKey` and `finishEncoding()`). It reads the
+  result with `PropertyListSerialization.propertyList(from:options:format:)` and records
+  `$archiver`, `$version`, the keys of `$top`, and `$objects` in the Y14 manner: leaves by value,
+  references by index, and class dictionaries by `$classname` and `$classes`. Inputs:
+  `NSSet(array: ["a", "b"])`, `NSMutableSet(array: ["a"])`,
+  `NSCountedSet(array: ["a", "a", "b"])`, `NSNull()`, `NSData(bytes: [1, 2], length: 2)` and
+  `NSMutableData(bytes: [1, 2], length: 2)`.
+  Unspecified: confirm with a probe.
+  - (a) Set member order is unspecified, so the probe records the member leaves sorted and
+    keeps each `NS.objects` reference as an index. Does the set dictionary hold the members
+    under one key `NS.objects` as an array of references (as [CL] writes), under indexed keys
+    `NS.object.0`, `NS.object.1`, or in some other form? Is the class `NSSet` with
+    `$classes` `["NSSet", "NSObject"]`, or another name?
+  - (b) For the mutable set, is the class dictionary `NSMutableSet` with `NSSet` and
+    `NSObject` as ancestors? Or does the archive name `NSSet`, the way `y15_array_archive`
+    names `NSArray`?
+  - (c) The counted set is the open case. Does it store a distinct count under `NS.count` plus
+    the pairs `NS.object<i>` / `NS.count<i>`, as [CL] does? Does it store an `NS.objects`
+    list that repeats `"a"` twice, or one without multiplicities? Or another layout? Which
+    `$classname` and `$classes` does it give? The probe records every key of the counted-set
+    dictionary with its value (an integer, or the leaf a reference reaches) so that any of
+    these layouts can be read from the golden.
+  - (d) Is `NSNull` a dictionary with only `$class`, and does its class dictionary have
+    `$classes` `["NSNull", "NSObject"]`? Or is it a leaf or some other form?
+  - (e) Is `NSData` a bare data leaf, as `y14_data_xml` showed for a bridged `Data`? For
+    `NSMutableData`, is it a dictionary with `NS.data` inline holding the bytes `[1, 2]` and
+    a class `NSMutableData` through `NSData`? Or is it also a bare leaf?
+- Y17. Mutable collection subclasses, in the manner of Y15. An application subclass of
+  `NSMutableArray` and one of `NSMutableDictionary` inherit their coding methods. Each needs
+  the primitive overrides its cluster requires, backed by a stored Swift array or
+  dictionary, holding `[1, "a"]` and `["k": 1]`. The writer sets a fixed name with
+  `setClassName(_:for:)` and archives the root as binary with secure coding off.
+  The `_archive` probe records the `$objects` table in the Y15 form. The `_decode` probe
+  maps the name back with `setClass(_:forClassName:)`, calls `decodeObject(of:forKey:)` with
+  the subclass, `NSString` and `NSNumber` allowed, and records the result's class (base
+  cluster, subclass, or `nil`), its contents and the reader's `error` code. A second
+  `_decode` probe also allows `NSMutableArray` or `NSMutableDictionary`.
+  Unspecified: confirm with a probe. Does the archive name the assigned subclass name,
+  `NSMutableArray` / `NSMutableDictionary`, or `NSArray` / `NSDictionary`? Does the
+  read give `nil` with 4864 as in `y15_array_decode`, or an object? If an object, which
+  class is it? Constructing the subclass may end the process, as the `NSNumber` subclass
+  of Y15 did. So construction and archiving go in a probe of their own.
+- Y18. Recording coders, in the manner of Y10a. The keyed recorder is the Y10a subclass. It
+  also overrides `decodeObject(forKey:)`, `decodeBool(forKey:)`, `decodeInteger(forKey:)`,
+  `decodeInt32(forKey:)`, `decodeInt64(forKey:)`, `decodeDouble(forKey:)`,
+  `decodeFloat(forKey:)`, `decodeBytes(forKey:returnedLength:)` and
+  `containsValue(forKey:)`. Each logs the call and key, and each answers from what the
+  same probe's `encode(with:)` recorded for the same input. The unkeyed recorder answers
+  `allowsKeyedCoding` with `false`. It overrides `encodeValue(ofObjCType:at:)`, `encode(_:)`
+  (object and data), `encodeBytes(_:length:)`, `decodeValue(ofObjCType:at:size:)`,
+  `decodeObject()`, `decodeData()` and `decodeBytes(withReturnedLength:)`. It logs each
+  type code, byte count and value and replays the encode log in order. Each probe records
+  the encode log and the decode log, then records the result of `init(coder:)` (`nil`, or
+  its class and contents). Inputs:
+  `NSSet(array: ["a"])`, `NSMutableSet(array: ["a"])`, `NSCountedSet(array: ["a", "a"])`,
+  `NSData()`, `NSData(bytes: [1, 2, 3], length: 3)`, `NSMutableData(bytes: [1, 2], length: 2)`,
+  `NSDate(timeIntervalSinceReferenceDate: 0)` and
+  `NSDate(timeIntervalSinceReferenceDate: 12345.5)`. Each input runs once with the keyed
+  recorder and once with the unkeyed one. A call that ends the process (for example, an
+  unrecorded method reached on the unkeyed coder) is the only input of its probe.
+  Unspecified: confirm with a probe.
+  - (a) Do the sets send one `NS.objects` array object, indexed `NS.object.<i>` objects, or
+    something else? Does the counted set send a distinct count and pairs, and under which keys?
+  - (b) Does data send `encodeBytes(_:length:forKey:)` under `NS.bytes`, an object under
+    `NS.data`, or the sequential `encodeBytes(_:length:)` / `encode(_:)` even with keys
+    allowed (as [CL] does)? For empty data, is the call still made with length 0, or is it
+    omitted?
+  - (c) Does the date send `encode(_:forKey:)` of a `Double` under `NS.time`? Does 12345.5
+    stay exact?
+  - (d) On the unkeyed recorder, which type codes and counts come in which order? Does each
+    `init(coder:)` read them back to an equal object, or return `nil`?
+- Y19. Malformed archives. Each probe edits an XML archive of a valid root, in the manner of
+  `y12_e`: reserialize with `PropertyListSerialization`, record `edit_applied`, then call
+  `NSKeyedUnarchiver.unarchivedObject(ofClasses:from:)` allowing `NSSet`, `NSCountedSet`,
+  `NSDictionary`, `NSString` and `NSNumber`. It records the result's class, count and
+  members (with `count(for:)` for a counted set), or the error domain, code and localized
+  description. If the process ends, the golden records only that. Each edit is the only
+  input of its probe. The edits apply to the layout Y16 records. If Y16 shows no such
+  field, the edit is moot and the probe records `edit_applied` false.
+  - (a) A set whose member reference is replaced by the `$null` reference (UID 0).
+  - (b) A dictionary with one more key reference than object references, and one with one
+    fewer.
+  - (c) A counted set of `"a"` with its distinct count set to −1, with a second pair naming
+    the same member, and with a multiplicity of 0, of −1 and of `Int.max`.
+  Unspecified: confirm with a probe. For each edit, which of these happens: the read throws
+  (and with which code), it returns an object with the bad entry dropped, it returns an
+  object that keeps the bad entry, or the process ends? For `Int.max`, does `count(for:)`
+  report `Int.max`? That would mean the counter is stored. Or does the read take time or
+  memory in proportion to the count, or fail? That probe runs through the oracle's normal
+  time limit, so a timeout is also a distinguishable answer.
 
 ## For the implementer
 
@@ -1639,3 +1725,13 @@ Apple's swift-corelibs-foundation in `CFBinaryPList.swift` and `CFPropertyList*.
 The carrier's target programs are Coders and Archives. CodingMembers exercises the
 collection and value classes in secure binary and XML archives. The later area item owns the
 target listing as the line `Foundation/NSCodingListing`.
+
+Until Y16 to Y19 have goldens, the collection and value coding members follow what [CL]
+does on Linux. Plain and mutable sets write an inline `NS.objects` list of references.
+Counted sets write `NS.count` for the distinct members, followed by `NS.object<i>` /
+`NS.count<i>` pairs. Null writes only its class. Mutable data writes `NS.data` inline.
+Dates write `NS.time`. On a recording keyed coder, data sends sequential bytes even with
+keys allowed. Nashi sends them only on a keyless coder, where a date is one double (D6)
+and the collections use keyed primitives (D3). Nashi rejects every Y19 edit. A Y17
+subclass is archived under the class of its mutable cluster. These are choices, not oracle
+answers; the goldens replace them.
