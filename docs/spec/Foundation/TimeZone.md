@@ -357,6 +357,10 @@ explicitly; no probe depends on the default locale (PROMPT.md §7.1). The oracle
 - C4. Behavior after the system zone changes while the process runs (`autoupdatingCurrent`
   following it, the cached `system`, the change notification): the oracle cannot change the
   simulator's zone during a probe.
+- C5. The stored representation when switching between equal zero-offset zones
+  outside the pinned-default setup: assign the GMT identifier to a calendar
+  already set to the UTC identifier and repeat in the opposite direction, then
+  read `calendar.timeZone.description` after each assignment.
 
 ## Ended the process
 
@@ -501,6 +505,12 @@ Only what the cited goldens record (R70); everything else is open above.
   (`calendar_description_zero_offset_zones`).
 - U43. A secure archive of Tokyo with `NS.data` referring to the name string fails
   with `NSCocoaErrorDomain` code 4864 (`unarchive_known_name_data_string`).
+- U44. After the change from Tokyo, the nested calendar prints `GMT (0)` for the
+  seconds, static GMT, GMT identifier and GMT abbreviation forms. It prints `GMT`
+  for the UTC and GMT+0 identifier forms. Giving DateComponents an explicit zone
+  leaves the calendar field as recorded without the explicit zone and adds a
+  `timeZone` field with the same zone text
+  (`datecomponents_description_zero_offset_calendar`).
 
 ## On the target
 
@@ -523,7 +533,11 @@ Only what the cited goldens record (R70); everything else is open above.
   standard style, a seasonal zone whose ICU long standard name is Greenwich Mean Time
   uses the short localized name. The London goldens show this in `names_ar_eg_posix`,
   `names_en_gb_ja_jp`, and `names_fr_fr_de_de`.
-- Standalone Calendar descriptions use the stored time zone's description (U42).
-  For a nested calendar with a fixed zero-offset zone, DateComponents uses the
-  zone identifier in the calendar field, as recorded by
-  `Foundation/DateComponents/description_calendar_and_time_zone`.
+- Calendar descriptions use the stored time zone's description, including in
+  DateComponents (U42, U44). On the target, assigning an equal zone to a Calendar
+  leaves its stored representation in place. In the DateComponents area,
+  `archive_xml_autoupdating_zone` changes the process default to a GMT zone
+  whose description is `GMT (0)` and leaves it set. The golden for
+  `description_calendar_and_time_zone` records `GMT` in the calendar field.
+  The default-zone setup must be explicit to settle the expected result in a
+  shared process.

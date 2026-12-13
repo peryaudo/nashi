@@ -548,13 +548,14 @@ extension DateComponents : CustomStringConvertible, CustomDebugStringConvertible
 
     public var customMirror: Mirror {
         var c: [(label: String?, value: Any)] = []
-        if let calendar {
-            let zone = calendar.timeZone
-            let zoneText = zone.fixedOffsetFromGMT == 0 ? zone.identifier : zone.description
-            c.append((label: "calendar", value: calendar.description(timeZoneText: zoneText)))
-        }
+        if let calendar { c.append((label: "calendar", value: calendar.debugDescription)) }
         if let zone = timeZone {
-            let description = zone.fixedOffsetFromGMT.map { "GMT (\($0))" } ?? zone.debugDescription
+            let description: String
+            if let offset = zone.fixedOffsetFromGMT, offset != 0 {
+                description = "GMT (\(offset))"
+            } else {
+                description = zone.debugDescription
+            }
             c.append((label: "timeZone", value: description))
         }
         if let r = era { c.append((label: "era", value: r)) }

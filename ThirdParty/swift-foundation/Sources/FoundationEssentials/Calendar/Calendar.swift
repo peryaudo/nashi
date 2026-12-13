@@ -1613,11 +1613,7 @@ public struct Calendar : Hashable, Equatable, Sendable {
 @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
 extension Calendar : CustomDebugStringConvertible, CustomStringConvertible, CustomReflectable {
     public var description: String {
-        description(timeZoneText: timeZone.description)
-    }
-
-    internal func description(timeZoneText: String) -> String {
-        return "\(identifier) (\(_calendar)) locale: \(locale?.identifier ?? "") time zone: \(timeZoneText) firstWeekday: \(firstWeekday) minDaysInFirstWeek: \(minimumDaysInFirstWeek)"
+        return "\(identifier) (\(_calendar)) locale: \(locale?.identifier ?? "") time zone: \(timeZone) firstWeekday: \(firstWeekday) minDaysInFirstWeek: \(minimumDaysInFirstWeek)"
     }
 
     public var debugDescription: String {
