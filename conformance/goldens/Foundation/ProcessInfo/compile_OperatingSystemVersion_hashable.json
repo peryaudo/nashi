@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_OperatingSystemVersion_hashable",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57f308f4bd3bd96e47d6b96eb8e6340ce94659d5ac5b7750d75456ed97ea3e54"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_enum_ThermalState_switch_exhaustive",
+  "records": [
+    {
+      "key": "codes",
+      "kind": "value",
+      "value": [0, 1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8aca6da905d254d8adcbc7028669e587daa2379191fe2b82a1c69a0a5448bfeb"
+}

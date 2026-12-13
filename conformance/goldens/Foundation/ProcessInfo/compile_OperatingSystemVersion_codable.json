@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_OperatingSystemVersion_codable",
+  "records": [
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4619d8d053993f339680b55dc6df3cf7342c714cf25cfa848354bc5d9507d1f"
+}

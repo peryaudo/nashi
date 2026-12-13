@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_OperatingSystemVersion_equatable",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "different",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87401085b40902328d4b07ed76dc746e06c096b4a3663e251cb5e8e9db45c0b1"
+}
