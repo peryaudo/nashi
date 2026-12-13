@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexPath/make_iterator_order",
+  "records": [
+    {
+      "key": "visited",
+      "kind": "value",
+      "value": [3, 1, 2]
+    },
+    {
+      "key": "exhausted",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0683fbd81ab5b364b78df1227e9645c5e16b0ecb623d8b1fd3605897f5a33ffb"
+}

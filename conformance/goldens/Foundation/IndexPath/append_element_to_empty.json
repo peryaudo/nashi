@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexPath/append_element_to_empty",
+  "records": [
+    {
+      "key": "one",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "three",
+      "kind": "value",
+      "value": [0, -4, 9223372036854775807]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c50231d8d02bd19d3ca97c27ec58e68541a9f788e01ec09e3c0f3c7dc742e6e2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/compile_NSIndexPath_supportsSecureCoding",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "089985e0aaec1f2281d18d343b38a10669362a9b019a02ca7e7f2ddb382c4d98"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexPath/ns_get_indexes_range",
+  "records": [
+    {
+      "key": "buffers",
+      "kind": "value",
+      "value": [
+        [-9, -9, -9],
+        [1, 2, 3],
+        [2, -9, -9],
+        [-9, -9, -9]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b30c135cc8090a5b280ac242d1dd98d80cc653255465a48c53b25a1cf1742d9d"
+}

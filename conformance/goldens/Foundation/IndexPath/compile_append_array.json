@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/compile_append_array",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ce9c888960b2cfa973db5f2685a9de6b6da409218d44300ff94b161eec50c29"
+}

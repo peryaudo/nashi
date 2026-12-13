@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexPath/ns_compare_pairs",
+  "records": [
+    {
+      "key": "ns",
+      "kind": "value",
+      "value": [0, -1, -1, -1, 1, 1, 1]
+    },
+    {
+      "key": "swapped",
+      "kind": "value",
+      "value": [0, 1, 1, 1, -1, -1, -1]
+    },
+    {
+      "key": "agree",
+      "kind": "value",
+      "value": [true, true, true, true, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32d5abad2f22b51c742d1389b7b05fd939db3e7887e46879acf6311bf061acc4"
+}

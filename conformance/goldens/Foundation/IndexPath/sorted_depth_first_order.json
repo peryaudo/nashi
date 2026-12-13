@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/IndexPath/sorted_depth_first_order",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": [
+        [],
+        [0, 9],
+        [1],
+        [1, 0, 0],
+        [1, 5],
+        [2]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2dcc94bec03a121baac7a0ffc5dbf5e4dd337f405a05b4fb461bbe67a68b670d"
+}

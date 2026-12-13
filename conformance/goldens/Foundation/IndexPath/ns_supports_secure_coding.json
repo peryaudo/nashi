@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/ns_supports_secure_coding",
+  "records": [
+    {
+      "key": "secure",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "232cf45bc3f2c24afb4af897e9f1c7fca6b5f6c9d86550da0c71a00ea5d94efd"
+}

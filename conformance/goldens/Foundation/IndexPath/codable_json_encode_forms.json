@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/codable_json_encode_forms",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": ["{\"indexes\":[]}", "{\"indexes\":[1]}", "{\"indexes\":[1,2]}", "{\"indexes\":[1,2,3]}", "{\"indexes\":[-1,9223372036854775807]}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be73148b9fb696b3abdd071477c6cf2bdd5b3db6081e8f8628bd4c76157643b9"
+}

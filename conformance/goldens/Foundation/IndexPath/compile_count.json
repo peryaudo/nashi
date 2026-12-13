@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/compile_count",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2092bf43f48edd05a1c8141c3fae9b8728bf10801e3848d2dad0a75868f23d6e"
+}

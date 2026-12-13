@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/compile_hash_into",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7e77e1b602dd9290aca6171f43437ed350b9ff47d3acb9259aedac94dd8546a"
+}

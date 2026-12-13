@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/IndexPath/append_variants_to_two_indexes",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": [
+        [1, 2],
+        [1, 2, 3],
+        [1, 2, 3, 4],
+        [1, 2, 3, 4, 5]
+      ]
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": [
+        [1, 2],
+        [1, 2, 3],
+        [1, 2, 3, 4],
+        [1, 2, 3, 4, 5]
+      ]
+    },
+    {
+      "key": "element",
+      "kind": "value",
+      "value": [1, 2, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a1ad82c42729f99ac02bb1a7eced1da3dad9178d3c1bb0a73d4f9e00c458482"
+}

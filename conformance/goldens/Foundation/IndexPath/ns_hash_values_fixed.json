@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/ns_hash_values_fixed",
+  "records": [
+    {
+      "key": "hash",
+      "kind": "value",
+      "value": [6, 14, 270, 4194582]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82fddaa1c21475ded72f5d2c2bc8602b68aa43a21e2ef74b8258bac303139d7c"
+}

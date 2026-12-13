@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexPath/init_empty_and_index",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": [-3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2b5701d4199c14020477a751c6d2d2673931edf4828a2f4a62457cb1e9d611e"
+}

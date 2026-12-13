@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/IndexPath/mirror_display_and_children",
+  "records": [
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "Optional(Swift.Mirror.DisplayStyle.collection)"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["nil", "nil", "nil"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["1", "2", "3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb2444135403960e921baefe5e3aac337697871fad9f428513805252c81f961f"
+}

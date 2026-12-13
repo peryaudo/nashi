@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/compile_conformance_IndexPath_ObjectiveCBridgeable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76332832c10f5d42c4dce085c97943036f96e08e1af2aefbfadfd7bd420a2396"
+}

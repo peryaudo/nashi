@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexPath/ns_copy",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "class",
+      "kind": "value",
+      "value": ["NSIndexPath", "NSIndexPath", "NSIndexPath"]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9bedecca332048ecd5808daf225020eac5a828424fc6c7e0ae24c918db26d3f1"
+}

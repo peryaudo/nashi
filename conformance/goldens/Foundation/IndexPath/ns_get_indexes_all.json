@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexPath/ns_get_indexes_all",
+  "records": [
+    {
+      "key": "three",
+      "kind": "value",
+      "value": [1, 2, 3, -9]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": [-9, -9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a13d13270a069f2ee06c0b4542cf622710ef77e54b608b86b3ecec8b2b7b2bc5"
+}

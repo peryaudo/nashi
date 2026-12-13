@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/compile_makeIterator",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38bafdf9580125728c5805692ac3c0396bb221d47b3c65c102bc7939055cf9ac"
+}

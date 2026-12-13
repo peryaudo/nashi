@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/compile_encode_to",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb47f0406d5a44468437ca4fe62de0e9cd4f7e43dca4cf7cff5c3fa4eb0337a0"
+}

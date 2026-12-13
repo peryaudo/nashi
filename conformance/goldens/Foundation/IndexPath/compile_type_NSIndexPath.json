@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/compile_type_NSIndexPath",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0c10036a20889d0d7fd67c05555410838f0adfb4d5cfad4f400a40f03e748f2"
+}

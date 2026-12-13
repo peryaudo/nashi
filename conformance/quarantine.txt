@@ -8,3 +8,6 @@ Foundation/NSError/q5_description_text oracle: 3 runs did not agree
 Foundation/Threading/a4_priority_mapping_gap oracle: 3 runs did not agree
 Foundation/Threading/a5_priority_instance_gap oracle: 3 runs did not agree
 Foundation/IndexSet/codable_json_key_order oracle: 3 runs did not agree
+Foundation/IndexPath/bridge_string_describing oracle: 3 runs did not agree
+Foundation/IndexPath/ns_debug_description_forms oracle: 3 runs did not agree
+Foundation/IndexPath/ns_description_forms oracle: 3 runs did not agree

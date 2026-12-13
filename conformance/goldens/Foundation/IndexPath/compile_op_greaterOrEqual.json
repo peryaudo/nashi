@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/compile_op_greaterOrEqual",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56641af4f8f83c0e6764a4e13c90b148e68a69b0eaef55369126f809acbe4abd"
+}

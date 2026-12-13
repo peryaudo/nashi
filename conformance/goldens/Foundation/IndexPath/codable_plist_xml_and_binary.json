@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexPath/codable_plist_xml_and_binary",
+  "records": [
+    {
+      "key": "xml",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>indexes</key>\n\t<array>\n\t\t<integer>1</integer>\n\t\t<integer>2</integer>\n\t</array>\n</dict>\n</plist>\n"
+    },
+    {
+      "key": "xmlBack",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "binaryBack",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ca90c214012d5ea6bae346652186a12c2a0478ba53368b89fd334603fbfb844"
+}

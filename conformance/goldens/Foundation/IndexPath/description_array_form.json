@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/description_array_form",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": ["[]", "[5]", "[1, 2]", "[1, 2, 3]", "[-1, 9223372036854775807]"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91f8a5a2775a5f3f0001f0782b5467e67812dcd9382b963483774b796416dda4"
+}

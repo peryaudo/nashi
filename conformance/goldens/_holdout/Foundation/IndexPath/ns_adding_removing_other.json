@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexPath/ns_adding_removing_other",
+  "records": [
+    {
+      "key": "added",
+      "kind": "value",
+      "value": [5, 6, 7, 8, 9]
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": [5, 6, 7]
+    },
+    {
+      "key": "addedToOne",
+      "kind": "value",
+      "value": [3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "949d66f37411c3158886c1d047a640a06a22ad24ba57c24eaa06e73f1057ed74"
+}

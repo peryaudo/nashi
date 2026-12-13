@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/compile_plus_assign",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49d9073d20e1ddf56c9989f1babb4a48a75edd5739cd28c4a7c16fd26e2d0a86"
+}

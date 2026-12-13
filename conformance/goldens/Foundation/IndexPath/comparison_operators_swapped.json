@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/IndexPath/comparison_operators_swapped",
+  "records": [
+    {
+      "key": "lt",
+      "kind": "value",
+      "value": [false, false, false, false, true, false, false]
+    },
+    {
+      "key": "le",
+      "kind": "value",
+      "value": [true, false, false, false, true, false, false]
+    },
+    {
+      "key": "gt",
+      "kind": "value",
+      "value": [false, true, true, true, false, true, true]
+    },
+    {
+      "key": "ge",
+      "kind": "value",
+      "value": [true, true, true, true, false, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2e32cf8840e390fedddbc7962c6dbba96de9e181ac9ed129d79ae12280d15d7"
+}

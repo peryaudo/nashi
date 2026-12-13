@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/dump_two_indexes",
+  "records": [
+    {
+      "key": "dump",
+      "kind": "value",
+      "value": "▿ 2 elements\n  - 1\n  - 2\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "579140a2d33bd652d3ee161c3f0572d46933098dd18600e867d266357db48d1b"
+}

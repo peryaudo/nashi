@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/compile_dropLast",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e9eedfa0606949165d31863a92af31a182b6d307fbb5524fa1ee975d166df34"
+}

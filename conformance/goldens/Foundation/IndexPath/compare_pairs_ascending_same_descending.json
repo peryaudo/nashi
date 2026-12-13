@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexPath/compare_pairs_ascending_same_descending",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": [0, -1, -1, -1, 1, -1, -1]
+    },
+    {
+      "key": "swapped",
+      "kind": "value",
+      "value": [0, 1, 1, 1, -1, 1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f29dab93250a0c1c503128492e86cc77824435f287fd152f25eb8dbd67531641"
+}

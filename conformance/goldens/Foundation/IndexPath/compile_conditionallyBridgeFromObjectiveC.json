@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/compile_conditionallyBridgeFromObjectiveC",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae507e0747424f16ceb914a30df8410a0f6d219c0fab090fafabdb747d073770"
+}

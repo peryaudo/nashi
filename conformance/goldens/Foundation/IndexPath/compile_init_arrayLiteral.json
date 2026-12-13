@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/compile_init_arrayLiteral",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec8dcd7a5a72a086a305150671dfe9e9f018ad91e86d8913c62b9a5353a0e50b"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexPath/ns_init_indexes_length_prefix_and_nil",
+  "records": [
+    {
+      "key": "prefix",
+      "kind": "value",
+      "value": [2, 1, 2, -1]
+    },
+    {
+      "key": "nilLength",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "440a99505688f1b0f12e0275672b393da2617030c66cf1aaacabb34f9f51ec14"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexPath/ns_class_names",
+  "records": [
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["NSIndexPath", "NSIndexPath", "NSIndexPath", "NSIndexPath"]
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "bridgedNames",
+      "kind": "value",
+      "value": ["NSIndexPath", "NSIndexPath", "NSIndexPath", "NSIndexPath"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffe7c6f65437a27f93e4baa32376168692a2daf1ffabc85173cf1b87937cfa7a"
+}

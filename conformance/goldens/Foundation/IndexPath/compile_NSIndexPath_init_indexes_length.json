@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/compile_NSIndexPath_init_indexes_length",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af124a28613d0264ef064fa3d9cb84c2440ab7d8fe1d83993e5b1c67085fcfea"
+}

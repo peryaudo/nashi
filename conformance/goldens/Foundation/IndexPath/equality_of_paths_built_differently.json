@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/IndexPath/equality_of_paths_built_differently",
+  "records": [
+    {
+      "key": "a==b",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a==c",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a==d",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a==e",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a==other",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d417b1e18decba9bc69715911c5102d29a75f74c03fd80ea2a3445ec2025ecd3"
+}

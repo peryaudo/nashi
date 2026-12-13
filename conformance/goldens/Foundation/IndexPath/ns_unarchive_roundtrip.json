@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexPath/ns_unarchive_roundtrip",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, true, true, true, true]
+    },
+    {
+      "key": "class",
+      "kind": "value",
+      "value": ["NSIndexPath", "NSIndexPath", "NSIndexPath", "NSIndexPath", "NSIndexPath"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e4a0e3f656b5d47c38d9f882d15f01b4738fdb0449c0850c4a12fe2a034fe0f"
+}

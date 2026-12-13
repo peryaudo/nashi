@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/IndexPath/range_subscript_set",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [1, 7, 8, 9, 3]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    },
+    {
+      "key": "d",
+      "kind": "value",
+      "value": [0, 1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fae08ec37c39e0d7d777541fa9785d791c81f055f2cb82931e9f3b57b011754"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexPath/append_other_inputs",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": [8, 9, 10]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b81485c590ed97992ef5b0ed0bd383997e0c5c49935f85bb4d2b0743daf6c679"
+}

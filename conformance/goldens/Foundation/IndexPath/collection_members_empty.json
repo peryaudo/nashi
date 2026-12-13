@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/IndexPath/collection_members_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "end",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "indices",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "reversed",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6562859cc6d5023f379069c04f9032c632f3dacb9f244b8f1737d986d22069f6"
+}

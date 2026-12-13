@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/compile_typealias_Index",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4580c8d0cdea3ed571229031c5e3d9f952a35a8a42b2837ed45f845147534e0e"
+}

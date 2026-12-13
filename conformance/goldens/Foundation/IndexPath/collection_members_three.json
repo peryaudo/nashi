@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/IndexPath/collection_members_three",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "end",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "indices",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "reversed",
+      "kind": "value",
+      "value": [3, 2, 1]
+    },
+    {
+      "key": "map",
+      "kind": "value",
+      "value": [2, 4, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e89a95c5ac8ea3f307ee2d341703173af9e7fcf28105af322d4fb6543c2c24b0"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexPath/bridge_any_hashable",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "baseIsIndexPath",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2f6c48ac245591b34ac0ff47d2da1a299c6a1f90f81bec2d59314e702f3cfbc"
+}

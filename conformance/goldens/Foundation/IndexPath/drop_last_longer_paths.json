@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexPath/drop_last_longer_paths",
+  "records": [
+    {
+      "key": "two",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "three",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "receiver",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a61733383082063fdabc5be3364572a9b95e872f3a5f0a84db9e44016c3c7302"
+}

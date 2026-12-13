@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexPath/index_after_before_inside",
+  "records": [
+    {
+      "key": "after0",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "before2",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "before1",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b8fab53b5d267731aec12343c4aadfb50e7525325f7bf3a4b8e825b77df49dc"
+}

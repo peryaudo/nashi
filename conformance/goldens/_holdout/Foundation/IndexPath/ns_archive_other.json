@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexPath/ns_archive_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [7, 0, 4, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07b6272a10844e7129c874480c55bb685a5066d9e9330399475e309cdd5f3532"
+}

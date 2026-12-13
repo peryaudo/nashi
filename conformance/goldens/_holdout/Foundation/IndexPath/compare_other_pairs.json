@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexPath/compare_other_pairs",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": [1, 0, -1, 1, 1]
+    },
+    {
+      "key": "lt",
+      "kind": "value",
+      "value": [false, false, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53fd194104bfc94fdcddceb58957ac02cebf7f081af3ff78ccab77e4a18bfe5f"
+}

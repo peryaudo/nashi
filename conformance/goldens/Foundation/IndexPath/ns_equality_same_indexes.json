@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/IndexPath/ns_equality_same_indexes",
+  "records": [
+    {
+      "key": "a.isEqual(b)",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a==b",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a.isEqual(c)",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b==c",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdf25b0ffe37050b9be68172e251360dc155f9f36aba82af68df4aefc79f5fb9"
+}

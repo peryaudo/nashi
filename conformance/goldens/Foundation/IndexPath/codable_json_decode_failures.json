@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/IndexPath/codable_json_decode_failures",
+  "records": [
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": "dataCorrupted "
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "typeMismatch indexes"
+    },
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": "keyNotFound indexes "
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": "typeMismatch "
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8662c589eecb05f49aef5ef0b968faaab32218aeb1710b7cdb90f4490ffed43"
+}

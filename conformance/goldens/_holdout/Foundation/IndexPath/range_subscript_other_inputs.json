@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexPath/range_subscript_other_inputs",
+  "records": [
+    {
+      "key": "mid",
+      "kind": "value",
+      "value": [7, 8, 9]
+    },
+    {
+      "key": "replaced",
+      "kind": "value",
+      "value": [1, 7, 8, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d80f8c2f486f39f5d758e0d91adb47ddeca2cc9eb1e0a80555d85ef18503fb6"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexPath/appending_to_empty_receiver",
+  "records": [
+    {
+      "key": "element",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": [3, 4, 5]
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b6a01aefa049113ffab858668f8ca756e08dfc8b083ec087dc31f3977268c79"
+}

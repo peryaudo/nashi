@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/compile_typealias_ObjectiveCType",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60cdd98631d331b5e03c6890bfb6075b0be727e6aaa1a96db410cd70fa046bce"
+}

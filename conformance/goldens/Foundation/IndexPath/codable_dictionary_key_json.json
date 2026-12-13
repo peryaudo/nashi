@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/codable_dictionary_key_json",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[{\"indexes\":[1,2]},7]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b382891c4b6f3961115248d0a2c800b4577640587c0b39f97e21c8107892064"
+}

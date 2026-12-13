@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/ns_compare_other_pairs",
+  "records": [
+    {
+      "key": "ns",
+      "kind": "value",
+      "value": [1, 0, -1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f3211a9fb35f15a84abe6d8b6e9bb65a68810cb01cc3224fae9e0f750dec8a6"
+}

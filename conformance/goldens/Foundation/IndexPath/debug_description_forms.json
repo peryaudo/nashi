@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/debug_description_forms",
+  "records": [
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": ["[]", "[5]", "[1, 2]", "[1, 2, 3]", "[-1, 9223372036854775807]"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d2db0a4fffe2eddca30c0ae810906882c09a62e413d5e88f8936831d16d0746"
+}

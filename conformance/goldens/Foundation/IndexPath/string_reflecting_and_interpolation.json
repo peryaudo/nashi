@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexPath/string_reflecting_and_interpolation",
+  "records": [
+    {
+      "key": "reflecting",
+      "kind": "value",
+      "value": ["[]", "[5]", "[1, 2]"]
+    },
+    {
+      "key": "interpolated",
+      "kind": "value",
+      "value": ["[]", "[5]", "[1, 2]"]
+    },
+    {
+      "key": "describing",
+      "kind": "value",
+      "value": ["[]", "[5]", "[1, 2]"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a46e438943e10d002978b16560566ee983e9c825d3e25b0c427d479aa4bce17a"
+}

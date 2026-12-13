@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/compile_forceBridgeFromObjectiveC",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b62ceba3387002c2e2810e35f3a892688edc29034eefc44ef71ce2cba74363a0"
+}

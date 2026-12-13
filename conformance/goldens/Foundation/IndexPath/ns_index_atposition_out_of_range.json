@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/IndexPath/ns_index_atposition_out_of_range",
+  "records": [
+    {
+      "key": "minusOne",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "max",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "atLength",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "702324d054b7b006ea9068ed67028d8bfd612f61e9ca71ff5b5eb07a024b0b6e"
+}

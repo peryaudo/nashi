@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/codable_roundtrip_json",
+  "records": [
+    {
+      "key": "roundtrip",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f295a34396677d65bc4954a0570f2c2ec8d87537d18bd5dd11496f2cfe35415"
+}

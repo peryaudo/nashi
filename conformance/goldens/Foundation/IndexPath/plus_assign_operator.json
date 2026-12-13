@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexPath/plus_assign_operator",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "fromEmpty",
+      "kind": "value",
+      "value": [4, 5, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca2d85af9e7ff27b23e5bbc469102019cb6ce1da8b0b46ecc2912710465a47eb"
+}

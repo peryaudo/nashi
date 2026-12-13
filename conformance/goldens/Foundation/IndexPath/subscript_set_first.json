@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexPath/subscript_set_first",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [9]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": [9, 2]
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": [9, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b089ea2d372376a74ad3c1737dbbb8f3229a148e7f74bde476362b4851894f22"
+}

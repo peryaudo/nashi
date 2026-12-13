@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexPath/index_after_end_before_start",
+  "records": [
+    {
+      "key": "afterEnd",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "beforeStart",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "afterNegative",
+      "kind": "value",
+      "value": -4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d08d838dd61650c2d0dc63455a0180519e6fdfe9264748b6983a97f4792fa21e"
+}

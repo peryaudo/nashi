@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/IndexPath/hash_equal_for_equal_paths",
+  "records": [
+    {
+      "key": "a,c",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a,d",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a,e",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59dbe41070b8f9e2f001eed4762287f07bfcfa04961baec5db5c7f44eaac58bd"
+}

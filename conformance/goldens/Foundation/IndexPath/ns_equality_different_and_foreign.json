@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/IndexPath/ns_equality_different_and_foreign",
+  "records": [
+    {
+      "key": "a==b",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "self",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c498fe85164d2f3339abeb8901867ddd64690421ab8a5853d3101a0c80287f76"
+}

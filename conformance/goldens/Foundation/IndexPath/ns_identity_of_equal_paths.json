@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexPath/ns_identity_of_equal_paths",
+  "records": [
+    {
+      "key": "one",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecb4858aa90c3da5b3d7271b624725ffe79a3e114f1ff16eae89f555fe0c57e1"
+}

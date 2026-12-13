@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/IndexPath/ns_adding",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": [
+        [0],
+        [-1],
+        [9223372036854775807]
+      ]
+    },
+    {
+      "key": "two",
+      "kind": "value",
+      "value": [
+        [1, 2, 0],
+        [1, 2, -1],
+        [1, 2, 9223372036854775807]
+      ]
+    },
+    {
+      "key": "receiverLength",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a6fdcabc322f1a2e043f5e8f11a54836f48b58c90cf57a7d5a009bfdf1611de"
+}

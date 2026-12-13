@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/compile_init_from",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de7ab4b112fb48611ddce0fffa28dd5e22ceb70139d3fc1972a82ec057b09e00"
+}

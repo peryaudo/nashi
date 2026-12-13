@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/compile_toCustomAnyHashable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8afdda270c2c83041945313556a01ca8b6a1562f7dd820fb60bad93f6415337f"
+}

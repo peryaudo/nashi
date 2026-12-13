@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexPath/drop_last_single_index",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "937bcb62aa518d1253f96d547da203eb007523cdc72f981e3fd22b03312dbbb5"
+}

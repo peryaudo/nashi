@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/compile_compare",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b5ad172ade745f35586c43a553efbb82895e95beb3c1952443d2d826be03117"
+}

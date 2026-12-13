@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/compile_customMirror",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4e32221315e6bd9b279b8071292618f92b2db2ba7987057ef61e9a21c764899"
+}

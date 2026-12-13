@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/IndexPath/equality_other_builds",
+  "records": [
+    {
+      "key": "a==b",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "c.dropLast.dropLast==a",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8102ae0d5073de298ca09c64d2d45cbd6001ac907d76d885f55de524f9897e30"
+}

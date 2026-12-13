@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/compile_index_after",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fab8197477cd45070c5e1b5ec74b5318085cc5158435f1fd9cba0c9c9f4afbd9"
+}

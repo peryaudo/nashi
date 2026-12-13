@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/IndexPath/append_variants_to_empty",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": [
+        [],
+        [3],
+        [3, 4],
+        [3, 4, 5]
+      ]
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": [
+        [],
+        [3],
+        [3, 4],
+        [3, 4, 5]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1078c9eaf0aa3ddfd0a2ef3e70039ae43b1cf17dde75559fb1393fbec7a3c24"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexPath/ns_length_and_index_atposition_basic",
+  "records": [
+    {
+      "key": "lengths",
+      "kind": "value",
+      "value": [0, 1, 3]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": [4, 9223372036854775807]
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": [1, 3, 9223372036854775807]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d21cebadad7e5b5d370b73243b58e935409f6114090d983f7ffaaac71bbd686"
+}

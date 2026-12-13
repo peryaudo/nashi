@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/IndexPath/bridge_arrays",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "classes",
+      "kind": "value",
+      "value": ["NSIndexPath", "NSIndexPath"]
+    },
+    {
+      "key": "cast",
+      "kind": "value",
+      "value": [
+        [5],
+        [6, 7]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1ddb0a730a31033b26a249d64916c584bba053c804dea7a6135a6681cb4882b"
+}

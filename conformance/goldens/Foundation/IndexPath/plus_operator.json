@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/IndexPath/plus_operator",
+  "records": [
+    {
+      "key": "sums",
+      "kind": "value",
+      "value": [
+        [],
+        [3],
+        [3, 4],
+        [1, 2],
+        [1, 2, 3],
+        [1, 2, 3, 4]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81c260216716e5667cbbc9eb347cee502cb0bc9189d667d4bc1013cc7950286a"
+}

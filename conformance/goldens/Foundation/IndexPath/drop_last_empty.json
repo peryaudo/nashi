@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/drop_last_empty",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1777c5073b27c9b4d28e21092aefe8895b719a013bea8b10d7a783ef53ebb62"
+}

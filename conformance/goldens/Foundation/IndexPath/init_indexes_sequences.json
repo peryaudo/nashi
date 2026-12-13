@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/IndexPath/init_indexes_sequences",
+  "records": [
+    {
+      "key": "lazy",
+      "kind": "value",
+      "value": [10, 20, 30]
+    },
+    {
+      "key": "set",
+      "kind": "value",
+      "value": [7]
+    },
+    {
+      "key": "stride",
+      "kind": "value",
+      "value": [0, 4, 8]
+    },
+    {
+      "key": "emptySeq",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": [9, 9, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d196a6c96de6e9b0fe54f78a92f1019f0c7db0ca29cede2dbab586f9ead9aec5"
+}

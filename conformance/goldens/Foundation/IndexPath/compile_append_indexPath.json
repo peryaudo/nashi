@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/compile_append_indexPath",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "264a3fbfaf5a6d1994d507385a37229520a2e76916abc4f1398b300977fa47af"
+}

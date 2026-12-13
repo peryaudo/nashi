@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/IndexPath/bridge_to_ns_values",
+  "records": [
+    {
+      "key": "lengths",
+      "kind": "value",
+      "value": [0, 1, 2, 3]
+    },
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [
+        [],
+        [4],
+        [1, 2],
+        [1, 2, 3]
+      ]
+    },
+    {
+      "key": "roundtrip",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e60dc6bd6c040efa07dc380798e72884bc809ee40d053e16e0c6fab003b7ea0"
+}

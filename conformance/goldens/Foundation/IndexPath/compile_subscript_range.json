@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/compile_subscript_range",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbb2509b9225b1353fd04f225e39951e09519b7d28285176866800e4f528a4e4"
+}

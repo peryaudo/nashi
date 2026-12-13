@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/IndexPath/bridge_arrays_other",
+  "records": [
+    {
+      "key": "cast",
+      "kind": "value",
+      "value": [
+        [9, 9, 9]
+      ]
+    },
+    {
+      "key": "fromValues",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da3e4350638953deb377375a4ea98fb13f3b71e009fe080482749b42f815bb8f"
+}

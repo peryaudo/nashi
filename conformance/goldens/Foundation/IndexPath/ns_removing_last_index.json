@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexPath/ns_removing_last_index",
+  "records": [
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": [
+        [],
+        [],
+        [1],
+        [1, 2]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aab63d09ed513b9741aed329f84dad977ba9aac21315b87c0f853f3ce1d57897"
+}

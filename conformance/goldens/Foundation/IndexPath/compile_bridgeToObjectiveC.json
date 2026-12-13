@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/compile_bridgeToObjectiveC",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1339ff222f41d1222d27215f76cd04d85e6faeacf9db2b63943197bd832049e"
+}

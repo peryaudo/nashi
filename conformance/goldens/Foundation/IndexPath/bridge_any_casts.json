@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexPath/bridge_any_casts",
+  "records": [
+    {
+      "key": "anyToIndexPath",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "anyObjectToIndexPath",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "valueToNS",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3566534f07ebdc55c62a6b980d18adbfceccc9db6fe75a14c11b015699e0f672"
+}

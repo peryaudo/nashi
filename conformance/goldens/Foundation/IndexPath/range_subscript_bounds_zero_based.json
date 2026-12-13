@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/IndexPath/range_subscript_bounds_zero_based",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "end",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "913010a5cffaead0ce8ecdc1e5c7f25475be6a48562afcc140180e1c2947aef7"
+}
