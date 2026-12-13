@@ -7,17 +7,42 @@
       "value": 7
     },
     {
-      "key": "lengths",
+      "key": "leading_lengths",
       "kind": "value",
-      "value": [8, 4, 4, 4, 12, 5, 16]
+      "value": [8, 4, 4, 4, 12]
     },
     {
-      "key": "upper_hex",
+      "key": "leading_upper_hex",
       "kind": "value",
-      "value": [true, true, true, true, true, true, true]
+      "value": true
+    },
+    {
+      "key": "pid_field_equals_pid",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pid_field_at_least_5",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pid_field_digits",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "last_length",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "last_upper_hex",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "d121ea2c13f0474bba34dc35bb42e88ab1adbf9d39fffb4129d13a61301f5793"
+  "source_sha256": "f240ad70dd38221d15b506cbf07551551ab95250f57d647c4bf99c5535a0be5d"
 }

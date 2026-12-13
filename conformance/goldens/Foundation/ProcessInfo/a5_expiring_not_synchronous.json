@@ -2,12 +2,17 @@
   "probe": "Foundation/ProcessInfo/a5_expiring_not_synchronous",
   "records": [
     {
-      "key": "ran_at_return",
+      "key": "block_finished",
       "kind": "value",
-      "value": false
+      "value": true
+    },
+    {
+      "key": "gate_opened_after_return",
+      "kind": "value",
+      "value": "yes"
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "30a6a232b9ba92eb7c0d3dd745dd13acc9a4b32aed92809ebd3c10d9f439a724"
+  "source_sha256": "eb4c709902b57e87ee1e7c62fc2408dfd54612df10166ad506fe79d53f5c5b13"
 }
