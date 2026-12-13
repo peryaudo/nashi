@@ -628,3 +628,8 @@ The target now has the package resource declarations and shares the system packa
 registry between URL resource reads and package-skipping enumeration. The supplied
 `make conform FILTER=Foundation/FileManager` run exited 0 and reported
 `Foundation/FileManager: public 264/264 PASS` against the Nashi target build.
+
+After `resource_values_package_suffixes_further` and
+`resource_values_package_suffixes_other` extended the observed package registry, the
+supplied flow run of `make conform FILTER=Foundation/FileManager` exited 0 and reported
+`Foundation/FileManager: public 266/266 PASS` against the Nashi target build.
