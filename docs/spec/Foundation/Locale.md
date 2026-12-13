@@ -408,6 +408,35 @@ Further questions
   `languageCode`, `scriptCode` and `regionCode` of `NSLocale` for the inputs of U37: whether
   the object replaces the same aliases and leaves out the same scripts as the canonicalizers.
 
+Domain sweeps. U39 to U43 record the alias and script-default domains whole instead of sampling
+them (R68). Most inputs come from a rule (every two- and three-letter language subtag, crossed
+with scripts, regions and separators); the legacy names and multi-letter tags are those of the
+tables in Apple's open-source
+[`CFLocaleIdentifier.c`](https://github.com/swiftlang/swift-corelibs-foundation/blob/main/Sources/CoreFoundation/CFLocaleIdentifier.c),
+which choose inputs only and state nothing about the answers. Regions are the codes of
+`iso_region_codes` plus retired and numeric ones. A canonicalizer sweep records
+`input>identifier|languageIdentifier` for each input that `Locale.canonicalIdentifier(from:)`
+does not return as given, or that `canonicalLanguageIdentifier(from:)` does not return as given
+with `-` for `_`; an input not listed came back that way. An `NSLocale` sweep records
+`input>languageIdentifier|scriptCode` for each input whose language identifier is not the input
+with `-` or whose script code is not the input's script.
+
+- U39. `canonical_sweep_two_letter_languages` and `canonical_sweep_three_letter_a_h`, `_i_p`,
+  `_q_z`: which language subtags are replaced, and by what, over every subtag of two and three
+  letters; for the two-letter ones also with a region, with `Latn`, and with both, in both
+  separator forms.
+- U40. `canonical_sweep_legacy_names` (old language names, grandfathered and multi-part tags,
+  in several case and region forms), `canonical_sweep_alias_forms` (each alias with and without
+  each of four scripts and a region, both separators) and `canonical_sweep_alias_suffixes`
+  (upper case, variants and keywords): whether the replacement depends on the form of the input.
+- U41. `canonical_sweep_alias_regions`: which regions change the replacement of the
+  region-sensitive aliases, or are replaced themselves.
+- U42. `canonical_sweep_script_regions_1`, `_2` and `nslocale_sweep_script_regions_1`, `_2`:
+  for languages written in more than one script, which script is left out in which region.
+- U43. `nslocale_sweep_scripts_a_i`, `_j_r`, `_s_z` and `nslocale_sweep_scripts_three_letter_1`
+  to `_4`: for each two-letter subtag, and each known three-letter language, which of the
+  scripts `NSLocale` leaves out of `languageIdentifier` and `scriptCode` without a region.
+
 ### Answers used by the implementation
 
 All probe names in this section are under `Foundation/Locale`.
@@ -586,9 +615,10 @@ All probe names in this section are under `Foundation/Locale`.
 
 ## Not probed
 
-- The full set of legacy language and region aliases used by the canonicalizers, and script
-  elision for every language and region: no page gives a range that would bound the inputs.
-  U30 to U38 sample combinations; an input outside them would extend the coverage.
+- Aliases and script defaults beyond U39 to U43: inputs of more than three letters that no
+  table of U40 lists, three-letter languages outside `iso_language_codes` and that source file in
+  the `NSLocale` sweeps, scripts outside the sweeps' lists, and combinations of variants and
+  keywords other than U40's.
 - The exact order either available-identifier API returns, and how it differs between launches:
   a probe runs in one launch, and a returned order is not a repeatable value (R20). U29 asks
   only what one launch can settle.
