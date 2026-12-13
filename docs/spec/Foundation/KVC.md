@@ -507,7 +507,12 @@ repaired in `c641e38d3` have no golden for the failing call.
 - O11. `@sum` or `@avg` over doubles that include nonfinite or extreme values (NaN, infinity,
   greatest finite magnitude plus 1) ended the process with `NSDecimalNumberOverflowException`
   from `decimalValue`; no precondition narrower than that is known. Probe `o11_sum_nonfinite`
-  was discarded and has no golden; `o11_sum_fractions` and `o11_sum_large` stay short of it.
+  was discarded and has no golden. `o11_sum_fractions` and `o11_sum_large` cover
+  successful conversions. When conversion of a projected member produces a decimal
+  NaN on Nashi, KVC stops at `nashiUnimplemented("NSObject.value(forKeyPath:)")`
+  before adding that member. The target regression program exercises this path with
+  NaN, both infinities, and the greatest finite double in `@sum`, and with the greatest
+  finite double in `@avg`. The oracle underflow case is listed under "Not probed".
 - M4. A read or mutation through a mutable array proxy requires a readable relationship
   when there are no accessors or accessible ivars. With only the undefined-key setter
   overridden, reading `count` and calling `add` separately each ended the process with
