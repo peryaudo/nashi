@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/o16_left_path_max",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3de6eb4cecfdd965f23f0910f02ef6681dfd62865f21dd27549c517e24b5c7cf"
+}
