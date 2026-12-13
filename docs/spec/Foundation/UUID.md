@@ -286,6 +286,8 @@ golden of that text; each is repaired under its id.
   Nor can the probe record which branch was built: a golden of Xcode 26.3 would then hold that
   the call was excluded, which a target that compiles the call could not match. Moving the pin
   is not a change of this area's probes or memo.
+  The finding was raised once more after commit `0085a0261`; the pin and the probe text were
+  unchanged, so the same answer stands and no probe was added, repaired or discarded.
 
 ## Declarations
 
