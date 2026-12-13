@@ -68331,7 +68331,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath/init()",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_init"
     },
     {
       "name": "IndexPath.init(index:)",
@@ -68348,7 +68349,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath/init(index:)",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_init_index"
     },
     {
       "name": "IndexPath.init(arrayLiteral:)",
@@ -68365,7 +68367,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath/init(arrayliteral:)",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_init_arrayLiteral"
     },
     {
       "name": "IndexPath.init(indexes:)",
@@ -68382,7 +68385,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath/init(indexes:)-7auqk",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_init_indexes_array"
     },
     {
       "name": "IndexPath.init(indexes:)",
@@ -68399,7 +68403,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath/init(indexes:)-55we8",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_init_indexes_sequence"
     },
     {
       "name": "IndexPath.Element",
@@ -68416,7 +68421,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath/element",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_typealias_Element"
     },
     {
       "name": "IndexPath.Index",
@@ -68433,7 +68439,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath/index",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_typealias_Index"
     },
     {
       "name": "IndexPath.Indices",
@@ -68450,7 +68457,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath/indices",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_typealias_Indices"
     },
     {
       "name": "IndexPath.startIndex",
@@ -68467,7 +68475,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath/startindex",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_startIndex"
     },
     {
       "name": "IndexPath.endIndex",
@@ -68484,7 +68493,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath/endindex",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_endIndex"
     },
     {
       "name": "IndexPath.subscript(_:)",
@@ -68501,7 +68511,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath/subscript(_:)-6p6ul",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_subscript_index"
     },
     {
       "name": "IndexPath.subscript(_:)",
@@ -68518,7 +68529,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath/subscript(_:)-4pgu1",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_subscript_range"
     },
     {
       "name": "IndexPath.+(_:_:)",
@@ -68535,7 +68547,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath/+(_:_:)",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_plus"
     },
     {
       "name": "IndexPath.+=(_:_:)",
@@ -68552,7 +68565,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath/+=(_:_:)",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_plus_assign"
     },
     {
       "name": "IndexPath.append(_:)",
@@ -68569,7 +68583,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath/append(_:)-6dxrh",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_append_indexPath"
     },
     {
       "name": "IndexPath.append(_:)",
@@ -68586,7 +68601,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath/append(_:)-6vsd5",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_append_array"
     },
     {
       "name": "IndexPath.append(_:)",
@@ -68603,7 +68619,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath/append(_:)-7qv6f",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_append_element"
     },
     {
       "name": "IndexPath.appending(_:)",
@@ -68620,7 +68637,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath/appending(_:)-93eco",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_appending_element"
     },
     {
       "name": "IndexPath.appending(_:)",
@@ -68637,7 +68655,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath/appending(_:)-53tcl",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_appending_indexPath"
     },
     {
       "name": "IndexPath.appending(_:)",
@@ -68654,7 +68673,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath/appending(_:)-174v0",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_appending_array"
     },
     {
       "name": "IndexPath.compare(_:)",
@@ -68671,7 +68691,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath/compare(_:)",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_compare"
     },
     {
       "name": "IndexPath.dropLast()",
@@ -68688,7 +68709,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath/droplast()",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_dropLast"
     },
     {
       "name": "IndexPath.index(after:)",
@@ -68705,7 +68727,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath/index(after:)",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_index_after"
     },
     {
       "name": "IndexPath.index(before:)",
@@ -68722,7 +68745,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath/index(before:)",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_index_before"
     },
     {
       "name": "IndexPath.makeIterator()",
@@ -68739,7 +68763,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath/makeiterator()",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_makeIterator"
     },
     {
       "name": "IndexPath:BidirectionalCollection",
@@ -68756,7 +68781,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_conformances_IndexPath"
     },
     {
       "name": "IndexPath:Collection",
@@ -68773,7 +68799,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_conformances_IndexPath"
     },
     {
       "name": "IndexPath:Comparable",
@@ -68790,7 +68817,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_conformances_IndexPath"
     },
     {
       "name": "IndexPath:CustomDebugStringConvertible",
@@ -68807,7 +68835,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_conformances_IndexPath"
     },
     {
       "name": "IndexPath:CustomReflectable",
@@ -68824,7 +68853,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_conformances_IndexPath"
     },
     {
       "name": "IndexPath:CustomStringConvertible",
@@ -68841,7 +68871,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_conformances_IndexPath"
     },
     {
       "name": "IndexPath:Decodable",
@@ -68858,7 +68889,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_conformances_IndexPath"
     },
     {
       "name": "IndexPath:Encodable",
@@ -68875,7 +68907,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_conformances_IndexPath"
     },
     {
       "name": "IndexPath:Equatable",
@@ -68892,7 +68925,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_conformances_IndexPath"
     },
     {
       "name": "IndexPath:ExpressibleByArrayLiteral",
@@ -68909,7 +68943,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_conformances_IndexPath"
     },
     {
       "name": "IndexPath:Hashable",
@@ -68926,7 +68961,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_conformances_IndexPath"
     },
     {
       "name": "IndexPath:MutableCollection",
@@ -68943,7 +68979,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_conformances_IndexPath"
     },
     {
       "name": "IndexPath:RandomAccessCollection",
@@ -68960,7 +68997,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_conformances_IndexPath"
     },
     {
       "name": "IndexPath:ReferenceConvertible",
@@ -68977,7 +69015,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_conformances_IndexPath"
     },
     {
       "name": "IndexPath:Sendable",
@@ -68994,7 +69033,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_conformances_IndexPath"
     },
     {
       "name": "IndexPath:Sequence",
@@ -69011,7 +69051,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_conformances_IndexPath"
     },
     {
       "name": "IndexPath.count",
@@ -69029,7 +69070,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/collection/count",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_count"
     },
     {
       "name": "IndexPath.description",
@@ -69047,7 +69089,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/customstringconvertible/description",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_description"
     },
     {
       "name": "IndexPath.debugDescription",
@@ -69065,7 +69108,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/customdebugstringconvertible/debugdescription",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_debugDescription"
     },
     {
       "name": "IndexPath.customMirror",
@@ -69083,7 +69127,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/customreflectable/custommirror",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_customMirror"
     },
     {
       "name": "IndexPath.hash(into:)",
@@ -69101,7 +69146,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_hash_into"
     },
     {
       "name": "IndexPath.==(_:_:)",
@@ -69119,7 +69165,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_op_equal"
     },
     {
       "name": "IndexPath.<(_:_:)",
@@ -69137,7 +69184,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/comparable/_(_:_:)-9jp4d",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_op_less"
     },
     {
       "name": "IndexPath.<=(_:_:)",
@@ -69155,7 +69203,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/comparable/_=(_:_:)-buc5",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_op_lessOrEqual"
     },
     {
       "name": "IndexPath.>(_:_:)",
@@ -69173,7 +69222,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/comparable/_(_:_:)-8j02g",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_op_greater"
     },
     {
       "name": "IndexPath.>=(_:_:)",
@@ -69191,7 +69241,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/comparable/_=(_:_:)-4hu01",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_op_greaterOrEqual"
     },
     {
       "name": "IndexPath.encode(to:)",
@@ -69209,7 +69260,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_encode_to"
     },
     {
       "name": "IndexPath.init(from:)",
@@ -69227,7 +69279,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_init_from"
     },
     {
       "name": "IndexPath.ArrayLiteralElement",
@@ -69245,7 +69298,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/expressiblebyarrayliteral/arrayliteralelement",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_typealias_ArrayLiteralElement"
     },
     {
       "name": "IndexPath.ReferenceType",
@@ -69263,7 +69317,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/referenceconvertible/referencetype",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_typealias_ReferenceType"
     },
     {
       "name": "IndexPath:_ObjectiveCBridgeable",
@@ -69272,7 +69327,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/IndexPath.swift",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_conformance_IndexPath_ObjectiveCBridgeable"
     },
     {
       "name": "IndexPath._ObjectiveCType",
@@ -69281,7 +69337,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/IndexPath.swift",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_typealias_ObjectiveCType"
     },
     {
       "name": "IndexPath._bridgeToObjectiveC()",
@@ -69290,7 +69347,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/IndexPath.swift",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_bridgeToObjectiveC"
     },
     {
       "name": "IndexPath._forceBridgeFromObjectiveC(_:result:)",
@@ -69299,7 +69357,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/IndexPath.swift",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_forceBridgeFromObjectiveC"
     },
     {
       "name": "IndexPath._conditionallyBridgeFromObjectiveC(_:result:)",
@@ -69308,7 +69367,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/IndexPath.swift",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_conditionallyBridgeFromObjectiveC"
     },
     {
       "name": "IndexPath._unconditionallyBridgeFromObjectiveC(_:)",
@@ -69317,7 +69377,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/IndexPath.swift",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_unconditionallyBridgeFromObjectiveC"
     },
     {
       "name": "NSIndexPath:_HasCustomAnyHashableRepresentation",
@@ -69326,7 +69387,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/IndexPath.swift",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_conformances_NSIndexPath"
     },
     {
       "name": "NSIndexPath._toCustomAnyHashable()",
@@ -69335,7 +69397,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/IndexPath.swift",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_toCustomAnyHashable"
     },
     {
       "name": "NSIndexPath",
@@ -69352,7 +69415,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsindexpath",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_type_NSIndexPath"
     },
     {
       "name": "NSIndexPath.init()",
@@ -69369,7 +69433,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_NSIndexPath_init"
     },
     {
       "name": "NSIndexPath.init(index:)",
@@ -69386,7 +69451,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsindexpath/init(index:)",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_NSIndexPath_init_index"
     },
     {
       "name": "NSIndexPath.init(indexes:length:)",
@@ -69403,7 +69469,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsindexpath/init(indexes:length:)",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_NSIndexPath_init_indexes_length"
     },
     {
       "name": "NSIndexPath.init(coder:)",
@@ -69420,7 +69487,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsindexpath/init(coder:)",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_NSIndexPath_init_coder"
     },
     {
       "name": "NSIndexPath.length",
@@ -69437,7 +69505,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsindexpath/length",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_NSIndexPath_length"
     },
     {
       "name": "NSIndexPath.adding(_:)",
@@ -69454,7 +69523,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsindexpath/adding(_:)",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_NSIndexPath_adding"
     },
     {
       "name": "NSIndexPath.removingLastIndex()",
@@ -69471,7 +69541,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsindexpath/removinglastindex()",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_NSIndexPath_removingLastIndex"
     },
     {
       "name": "NSIndexPath.compare(_:)",
@@ -69488,7 +69559,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsindexpath/compare(_:)",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_NSIndexPath_compare"
     },
     {
       "name": "NSIndexPath.index(atPosition:)",
@@ -69505,7 +69577,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsindexpath/index(atposition:)",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_NSIndexPath_index_atPosition"
     },
     {
       "name": "NSIndexPath.getIndexes(_:range:)",
@@ -69522,7 +69595,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsindexpath/getindexes(_:range:)",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_NSIndexPath_getIndexes_range"
     },
     {
       "name": "NSIndexPath.getIndexes(_:)",
@@ -69548,7 +69622,8 @@
         "watchOS": "27.3"
       },
       "url": "https://developer.apple.com/documentation/foundation/nsindexpath/getindexes(_:)",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_NSIndexPath_getIndexes"
     },
     {
       "name": "NSIndexPath:CVarArg",
@@ -69565,7 +69640,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsindexpath",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_conformances_NSIndexPath"
     },
     {
       "name": "NSIndexPath:CustomDebugStringConvertible",
@@ -69582,7 +69658,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsindexpath",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_conformances_NSIndexPath"
     },
     {
       "name": "NSIndexPath:CustomStringConvertible",
@@ -69599,7 +69676,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsindexpath",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_conformances_NSIndexPath"
     },
     {
       "name": "NSIndexPath:Equatable",
@@ -69616,7 +69694,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsindexpath",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_conformances_NSIndexPath"
     },
     {
       "name": "NSIndexPath:Hashable",
@@ -69633,7 +69712,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsindexpath",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_conformances_NSIndexPath"
     },
     {
       "name": "NSIndexPath:NSCoding",
@@ -69650,7 +69730,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsindexpath",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_conformances_NSIndexPath"
     },
     {
       "name": "NSIndexPath:NSCopying",
@@ -69667,7 +69748,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsindexpath",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_conformances_NSIndexPath"
     },
     {
       "name": "NSIndexPath:NSObjectProtocol",
@@ -69684,7 +69766,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsindexpath",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_conformances_NSIndexPath"
     },
     {
       "name": "NSIndexPath:NSSecureCoding",
@@ -69701,7 +69784,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsindexpath",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_conformances_NSIndexPath"
     },
     {
       "name": "NSIndexPath.copy(with:)",
@@ -69719,7 +69803,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_NSIndexPath_copy_with"
     },
     {
       "name": "NSIndexPath.encode(with:)",
@@ -69737,7 +69822,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_NSIndexPath_encode_with"
     },
     {
       "name": "NSIndexPath.supportsSecureCoding",
@@ -69755,7 +69841,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
-      "area": "Foundation/IndexPath"
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_NSIndexPath_supportsSecureCoding"
     }
   ]
 }

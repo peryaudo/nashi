@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: Apache-2.0
+// a subclass archived and read as NSIndexPath.
+import Foundation
+import ProbeKit
+
+func probe_Foundation_IndexPath_ns_subclass_archive(_ r: Recorder) {
+    final class IPSub: NSIndexPath, @unchecked Sendable {}
+    let o = IPSub(indexes: [1, 2], length: 2)
+    let data = try! NSKeyedArchiver.archivedData(withRootObject: o, requiringSecureCoding: true)
+    let plist = try! PropertyListSerialization.propertyList(from: data, options: [], format: nil) as! [String: Any]
+    let objs = plist["$objects"] as! [Any]
+    var classNames: [String] = []
+    for x in objs { if let d = x as? [String: Any], let n = d["$classname"] as? String { classNames.append(n) } }
+    r.record("classNames", classNames)
+    let back = try? NSKeyedUnarchiver.unarchivedObject(ofClass: NSIndexPath.self, from: data)
+    r.record("decoded", back != nil)
+    r.record("indexes", back.map { Array($0 as IndexPath) })
+}
