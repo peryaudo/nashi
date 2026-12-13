@@ -517,18 +517,14 @@ area (`conformance/probes/Foundation/Measurement/<name>.swift`); the holdout twi
 behavior groups, not the compile probes of the table below, with other units and amounts.
 
 The backlog's count of 70 includes the documented `UnitConverterLinear : Sendable`
-conformance. It has no positive compile probe and is owed none: the oracle compiler rejects the
-check (see "Conformances"), and a golden records only what the simulator build accepts. No probe
-relaxes concurrency checking to get the check through, because acceptance under relaxed checking
-would not show that the conformance exists. `api-docs` therefore has no entry for it. Only
-different oracle evidence, an accepted build of the `Sendable`-constrained check on an official
-simulator release, would reopen this; no new probe source can supply it on the current one. The 69
-supported symbols each have a cataloged compile probe with a golden. The public behavior goldens
-about the documented conformance are `unitconverterlinear_sendable_overload` (the fallback
-overload is selected for both converter classes, and the constrained overload is selected for
-`Unit`), `unitconverterlinear_sendable_convert`,
-`unitconverterlinear_sendable_task` and `unitconverterlinear_sendable_two_tasks` (a converter
-used in a detached task). The overload question also has a holdout counterpart.
+conformance. The oracle compiler rejects the constrained check (see "Conformances"), so
+the API catalog and positive compile probes cover 69 symbols. Each supported symbol
+has a cataloged compile probe with a golden. An accepted build of the same constrained
+check on an official simulator release would reopen the catalog decision.
+
+The public probe `unitconverterlinear_sendable_overload` records overload selection.
+The three detached-task probes observe converter use through unchecked holders.
+Their goldens and the compiler diagnostics are described under "Conformances."
 
 ### Sources of this section
 Fetched 2026-12-13 from developer.apple.com, one page at a time, more than one second apart.
