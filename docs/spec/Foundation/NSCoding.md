@@ -37,11 +37,9 @@ run covers the baseline probes, the later collection and value coding probes
 (Y16–Y19), and the six file archive probes (Y1), including `y1_file_invalid_root`
 and `y1_file_corrupt_member`. It also covers the secure coding flag
 transitions and setter preconditions in S11 and the WritingOptions raw-value
-probes described under Target dependencies. A fresh verification attempt ended
-with `exit=killed` for both the conformance command and the build, before
-either produced a verdict.
-The next two conformance runs through `harness/long-run` also exited with
-`exit=killed` before reporting a probe verdict.
+probes described under Target dependencies. Subsequent verification attempts
+ended before a verdict. The latest `harness/long-run wait nscoding` reported
+`state=exited` and `exit=killed` for `make conform FILTER=Foundation/NSCoding`.
 The oracle answers and remaining coverage gaps are recorded in
 [Unspecified](#unspecified-by-the-pages-and-answers-from-public-probes) and
 [Not probed](#not-probed).
