@@ -713,11 +713,6 @@ Objective-C type and value. The keyed decoder logs requests and calls to
 - For `NSRangeCount` 2, try absent or truncated data, an extra pair, or nine
   bytes of 0x80 followed by 0x02 as the first location and then 01 05 01.
   Nashi reports corrupt data (NSCoding D10–D11). R8 uses complete records.
-  To isolate the length sum from the end of a range, compare two packed
-  records in separate probes. Use (0, `Int.max - 1`), (1, 1) for a sum of
-  `Int.max` and change the second range to (1, 2) to exceed it by one.
-  Both records have the same union and all ends fit. Enumerate ranges
-  only. Nashi checks the sum before merging and rejects the second record.
 - Key-value coding and observing of an index set: not declared for these classes.
 - Subclasses of either class: forbidden [IS], [MIS].
 - The order of the calls under `.concurrent`, and the thread they run on: no answer is stable;
@@ -791,9 +786,10 @@ were removed. Each entry names the observations that bound the failure.
 - R8. The oracle process ended for `r8_past_max_single` and `r8_past_max_data`
   (end past `Int.max`, including (`Int.max - 1`, 5)) and `r8_total_overflow`
   ((0, `Int.max - 2`), (`Int.max - 1`, 4)). These probes were removed without
-  goldens. The last input also has an out-of-bounds end, so it cannot isolate
-  a check on the sum. Public probes `r8_total_sum_over` ((0, `Int.max - 1`), (1, 2)) and
-  `r8_total_sum_at` ((0, `Int.max - 1`), (1, 1)) keep every end in range and settle the sum alone.
+  goldens. The last input also has an out-of-bounds end. With both ends
+  in bounds, [R8](#archive-fields-and-malformed-records-observed) records
+  successful decoding at and above a length sum of `Int.max`
+  (`r8_total_sum_at`, `r8_total_sum_over`).
   The precondition for `NSIndexSet(coder:)` is that each
   decoded range ends at or below `NSNotFound`. The packed record in
   `r8_at_limit_data` reaches that limit exactly and decodes successfully.
@@ -817,7 +813,7 @@ members). `s6_concurrent_calls` and `s6_concurrent_index_is_50` have goldens.
 
 Public probes are in `conformance/probes/Foundation/NSIndexSet/`: 72 compile probes (one per
 entry that names a `compileProbe`: `compile_<Type>_<member>`, conformances as
-`compile_<Type>_conforms_<protocol>`, and `compile_typealias_NSRangePointer`) and 261 probes
+`compile_<Type>_conforms_<protocol>`, and `compile_typealias_NSRangePointer`) and 263 probes
 of behavior. A behavior probe takes its name from the letter and number of the item
 (`c2_`, `q3_`, `s5_`, `g4_`, `m2_`, `h1_`,
 `b7_` and so on, with K for what the compiler decides) and the case. The calls the items mark
@@ -832,7 +828,7 @@ named under "What the oracle's build refused" and "Ended the process".
 Holdout probes exist; each observes a behavior that a public probe above also observes with
 other inputs. Nothing else of them is stated here.
 
-All 50 public coding probes have goldens, including the corrected two-range
+All 52 public coding probes have goldens, including the corrected two-range
 `r8_negative_length_data` and the boundary case `r8_at_limit_data`.
 
 ## What the goldens answered
@@ -1020,7 +1016,12 @@ QUARANTINED; the 27 are the same, and the new probe passes on Linux.
 
 ## On the target
 
-With all 50 coding probes, `make conform FILTER=Foundation/NSIndexSet`
+The two new R8 records differ only in the length of a contained range.
+Nashi's `decodeRanges` checks the sum before merging, so its guard rejects
+`r8_total_sum_over` even though the union fits. The simulator accepts both
+records. The figures below predate these two probes.
+
+With the first 50 coding probes, `make conform FILTER=Foundation/NSIndexSet`
 reported **329/333 PASS (4 FAIL)** on the Nashi target. [Known gaps](../../known-gaps.md)
 lists all four for `Foundation/NSIndexSetCoding`.
 
@@ -1200,6 +1201,12 @@ and separate ranges.
 | `r8_negative_length_end_above_64_single` | (66, -1) | -1 | (66, -1) |
 | `r8_negative_length_data` | (5, -1), (40, 3) | 59 | (5, 59) |
 | `r8_at_limit_data` | (2, 1), (`Int.max - 1`, 1) | 2 | (2, 1), (`Int.max - 1`, 1) |
+| `r8_total_sum_at` | (0, `Int.max - 1`), (1, 1) | `Int.max - 1` | (0, `Int.max - 1`) |
+| `r8_total_sum_over` | (0, `Int.max - 1`), (1, 2) | `Int.max - 1` | (0, `Int.max - 1`) |
+
+The last two records have lengths totaling `Int.max` and `Int.max + 1`
+respectively. Both ends fit in each record. The second range lies inside
+the first, and both results count the shared indexes only once.
 
 Three more records supply `NSRangeCount` 1 and only `NSRangeData` alongside it.
 The bytes represent (12, -4) in `r8_negative_length_below_minus_one_data`,
