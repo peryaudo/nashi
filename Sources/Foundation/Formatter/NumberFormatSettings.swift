@@ -52,7 +52,7 @@ struct NumberSettings {
     var increment, multiplier, minimum, maximum: StoredNumber?
     var symbols: [Int: String] = [:]
     var texts: [Int: String] = [:]
-    private(set) var attributes: [Int: Int] = [:]
+    fileprivate(set) var attributes: [Int: Int] = [:]
 
     subscript(_ key: UNumberFormatAttribute) -> Int? {
         get { attributes[Int(key.rawValue)] }
@@ -71,5 +71,76 @@ struct NumberSettings {
             if key == low, let other = self[high], other >= 0 && other < limit { self[high] = limit }
             if key == high, let other = self[low], other > limit { self[low] = limit }
         }
+    }
+}
+
+// Preserve explicit overrides separately from the defaults computed by ICU.
+// See NumberFormatter.md, coding_round_trip and coding_round_trip_symbols.
+extension NumberFormatState {
+    func encode(with coder: NSCoder) {
+        coder.encode(settings.locale.identifier, forKey: "locale")
+        coder.encode(Int(bitPattern: settings.behavior), forKey: "behavior")
+        coder.encode(Int(bitPattern: settings.styleValue), forKey: "style")
+        coder.encode(settings.contextValue, forKey: "context")
+        coder.encode(Int(bitPattern: settings.rounding), forKey: "rounding")
+        coder.encode(Int(bitPattern: settings.padding), forKey: "padding")
+        coder.encode(settings.positive, forKey: "positiveFormat")
+        coder.encode(settings.negative, forKey: "negativeFormat")
+        coder.encode(settings.zeroSymbol, forKey: "zeroSymbol")
+        coder.encode(settings.positiveInfinitySymbol, forKey: "positiveInfinitySymbol")
+        coder.encode(settings.negativeInfinitySymbol, forKey: "negativeInfinitySymbol")
+        coder.encode(settings.nilSymbol, forKey: "nilSymbol")
+        coder.encode(settings.allowsFloats, forKey: "allowsFloats")
+        coder.encode(settings.isLenient, forKey: "isLenient")
+        coder.encode(settings.isPartialStringValidationEnabled, forKey: "isPartialStringValidationEnabled")
+        coder.encode(settings.generatesDecimalNumbers, forKey: "generatesDecimalNumbers")
+        coder.encode(settings.increment?.number, forKey: "roundingIncrement")
+        coder.encode(settings.multiplier?.number, forKey: "multiplier")
+        coder.encode(settings.minimum?.number, forKey: "minimum")
+        coder.encode(settings.maximum?.number, forKey: "maximum")
+        coder.encode(settings.symbols, forKey: "symbols")
+        coder.encode(settings.texts, forKey: "texts")
+        coder.encode(settings.attributes, forKey: "attributes")
+        coder.encode(attributes, forKey: "textAttributes")
+    }
+
+    init?(coder: NSCoder) {
+        guard let locale = coder.decodeObject(forKey: "locale") as? String,
+              let positiveInfinity = coder.decodeObject(forKey: "positiveInfinitySymbol") as? String,
+              let negativeInfinity = coder.decodeObject(forKey: "negativeInfinitySymbol") as? String,
+              let nilSymbol = coder.decodeObject(forKey: "nilSymbol") as? String,
+              let symbols = coder.decodeObject(forKey: "symbols") as? [Int: String],
+              let texts = coder.decodeObject(forKey: "texts") as? [Int: String],
+              let limits = coder.decodeObject(forKey: "attributes") as? [Int: Int],
+              let textAttributes = coder.decodeObject(forKey: "textAttributes") as? [String: [String: Any]]
+        else { return nil }
+        settings.locale = Locale(identifier: locale)
+        settings.behavior = UInt(bitPattern: coder.decodeInteger(forKey: "behavior"))
+        settings.styleValue = UInt(bitPattern: coder.decodeInteger(forKey: "style"))
+        settings.contextValue = coder.decodeInteger(forKey: "context")
+        settings.rounding = UInt(bitPattern: coder.decodeInteger(forKey: "rounding"))
+        settings.padding = UInt(bitPattern: coder.decodeInteger(forKey: "padding"))
+        settings.positive = coder.decodeObject(forKey: "positiveFormat") as? String
+        settings.negative = coder.decodeObject(forKey: "negativeFormat") as? String
+        settings.zeroSymbol = coder.decodeObject(forKey: "zeroSymbol") as? String
+        settings.positiveInfinitySymbol = positiveInfinity
+        settings.negativeInfinitySymbol = negativeInfinity
+        settings.nilSymbol = nilSymbol
+        settings.allowsFloats = coder.decodeBool(forKey: "allowsFloats")
+        settings.isLenient = coder.decodeBool(forKey: "isLenient")
+        settings.isPartialStringValidationEnabled = coder.decodeBool(forKey: "isPartialStringValidationEnabled")
+        settings.generatesDecimalNumbers = coder.decodeBool(forKey: "generatesDecimalNumbers")
+        func number(_ key: String) -> StoredNumber? {
+            (coder.decodeObject(forKey: key) as? NSNumber).map(StoredNumber.init)
+        }
+        settings.increment = number("roundingIncrement")
+        settings.multiplier = number("multiplier")
+        settings.minimum = number("minimum")
+        settings.maximum = number("maximum")
+        settings.symbols = symbols
+        settings.texts = texts
+        settings.attributes = limits
+        attributes = textAttributes
+        guard coder.error == nil else { return nil }
     }
 }

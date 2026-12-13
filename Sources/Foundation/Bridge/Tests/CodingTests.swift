@@ -8,7 +8,7 @@ private let codingPrograms = repository.appendingPathComponent("Sources/Foundati
 
 final class CodingTests: XCTestCase {
     func testPrimitivesSequentialCodingAndFailures() throws {
-        try expectChecks(69, of: try FrameworkBuild.made().program("Coders", in: codingPrograms))
+        try expectChecks(71, of: try FrameworkBuild.made().program("Coders", in: codingPrograms))
     }
 
     func testObjectGraphsClassChecksAndCodingMembers() throws {
@@ -33,7 +33,8 @@ final class CodingTests: XCTestCase {
 
     func testInvalidOperationsEndTheProcess() throws {
         let program = try FrameworkBuild.made().program("Coders", in: codingPrograms)
-        for argument in ["empty-reader", "format", "finish", "array", "fail", "conditional", "read"] {
+        for argument in ["empty-reader", "format", "finish", "array", "fail", "conditional", "read",
+                         "disable-after-enable", "disable-after-read"] {
             let ended = try execute([program.path, argument], seconds: 120)
             XCTAssertTrue(ended.signalled, "\(argument) returned \(ended.status)")
             XCTAssertEqual(ended.output, "", argument)

@@ -583,7 +583,7 @@ Conformances (no member pages under [NF])
 
 ## Probes
 
-699 public probes.
+704 public probes.
 
 - Compile probes (PROMPT.md §7.5 item 2; `api-docs` names each under `compileProbe`): one per
   class, member, case, initializer, and class conformance, and one per enumeration for its six
@@ -697,6 +697,10 @@ The names below use the abbreviations in the public probe index above.
   (`getObjectValue_empty_range`, `getObjectValue_empty_string*`).
   An empty range at the end of "123" throws, leaves a nil object and
   keeps the range (3, 0) in `getObjectValue_range_at_end`.
+  The repaired `getObjectValue_range_out_of_bounds` uses only valid ranges
+  of "123". It gets 23 for (1, 2), throws with nil for (3, 0) and gets
+  123 for (0, 3). Each range stays unchanged. See "Ended the process"
+  for the earlier version.
   `generatesDecimalNumbers_default` is false. When true, decimal results
   include 0.1 and 12345678901234570000 for the longer fractional input
   (`generatesDecimalNumbers_true_parses`, `generatesDecimalNumbers_precision`).
@@ -730,6 +734,8 @@ The names below use the abbreviations in the public probe index above.
   `usesSignificantDigits_true_formats` shows six significant digits.
   `integerDigits_beyond_int32` retains a maximum of Int32.max + 1,
   writes 1,234 and then writes 005 after a minimum of three is set.
+  The repaired `fractionDigits_beyond_int32` reads back a maximum of
+  100 and a minimum of two. It no longer tries a value beyond Int32.
 - `formattingContext_default` gives unknown. Sentence start, standalone
   and list item capitalize English words while mid-sentence leaves them
   lowercase (`formattingContext_spellOut_*`, `formattingContext_survives_style_change`).
@@ -745,7 +751,9 @@ The names below use the abbreviations in the public probe index above.
   An explicit factor replaces it (`multiplier_one_on_percent`).
   Zero formats to zero and fails to parse (`multiplier_zero`).
   `multiplier_fraction` writes integer 9 scaled by 0.5 as 4.
-  `multiplier_nonfinite` reports NaN and infinities on readback. Scaling
+  `multiplier_nonfinite` reports NaN and infinities on readback.
+  The repaired `multiplier_nonfinite_parse` reads back positive infinity
+  as infinite and NaN as NaN without any conversions. Scaling
   integer 5 by NaN, positive infinity and negative infinity gives grouped
   zero, Int64.max and Int64.min respectively. The target uses NSNumber's
   signed integer conversion on scaled signed integers. With a multiplier
@@ -778,21 +786,31 @@ The names below use the abbreviations in the public probe index above.
   `alwaysShowsDecimalSeparator_true_formats` and
   `alwaysShowsDecimalSeparator_scientific_style` include a separator
   even with no fractional part.
+- `groupingSize_locale_default_en_IN_lakh` gives 3 then 2 and
+  9,87,65,432.5. In `minimumGroupingDigits_locale_default_pl_PL_four`
+  the minimum is two, 4321 is ungrouped and 54 321 uses U+00A0.
+  `locale_set_get_de_CH_decimal` gives U+2019 between groups and
+  a decimal point. `locale_change_updates_currency_en_GB_code`
+  gives GBP, £ and £12.50. These use ICU's locale defaults.
+  `infinitySymbols_independent_negative_set_only` retains +∞ for
+  both the getter and output after changing the negative symbol.
 - `copy_is_independent`, `copy_keeps_configuration` and `copy_keeps_locale`
   show separate objects retaining settings. `equal_copy` and
   `equal_same_configuration` show identity equality. `coding_round_trip`
   and `coding_round_trip_symbols` preserve the selected digit limit,
-  locale and custom strings. `coding_secure_coding_required` throws.
+  locale and custom strings. Both turn off the new reader's initial
+  secure-coding setting before decoding, contrary to the general restriction
+  in NSCoding.md D28. `coding_secure_coding_required` throws.
 
 ## Not probed on the target
 
-- Three public probes lack goldens. For `getObjectValue_range_out_of_bounds`
-  the target throws a formatting error for ranges extending past the text
-  or starting beyond it. For `fractionDigits_beyond_int32` it keeps the
-  maximum of Int32.max + 1 without passing it to ICU. For
-  `multiplier_nonfinite_parse` it divides "5" by positive infinity or
-  NaN and accepts only finite results. What the simulator did with these
-  inputs is in "Oracle runs that gave no value" below.
+- For a maximum fraction limit of Int32.max + 1, the target keeps
+  the value and omits the override when configuring ICU. Assignment
+  and readback alone would test this. With positive infinity or NaN
+  as multiplier the target divides a parsed "5" by that factor and
+  accepts only finite results. See the original timeouts below.
+- Negative range components have no recorded result. For (-1, 1) or
+  (0, -1) on "123" the target throws a formatting error.
 - To distinguish decimal fallback from retaining the previous style,
   assign an unnamed style after percent. The target uses decimal.
   To check scaling outside the signed integer path, format a Double
@@ -800,49 +818,33 @@ The names below use the abbreviations in the public probe index above.
   point multiplication for these inputs.
 - The coding probes check local round trips only. To check interoperability,
   decode a simulator archive of a configured formatter on the target and
-  decode a target archive on the simulator. The target leaves formatter
-  coding and archive reading and writing unimplemented pending Foundation/NSCoding.
-  For a root adopting only `NSCoding`, it rejects a secure archive request
+  decode a target archive on the simulator. The target uses local keys
+  with NSKeyedArchiver, encoding the locale, explicit overrides and text
+  attributes. Changing the locale after decoding would test whether
+  defaults such as the decimal separator still follow the locale.
+  For a root adopting only `NSCoding`, the archiver rejects a secure request
   with Cocoa error 4866 (`Foundation/NSCoding/o9_plain_node_secure`).
   `coding_secure_coding_required` records only that the call threw.
 
+## Ended the process
+
+In oracle request 001797112611925-c9def8c5 the original
+`getObjectValue_range_out_of_bounds` ended on an uncaught
+`NSInvalidArgumentException` for range (2, 5) of "123" in en_US decimal
+style. No Swift error was caught and the calls with (5, 0) and (0, 9)
+were never reached. The target terminates when a nonnegative UTF-16
+range extends past the end of the string. An empty range at the end
+is within bounds.
+
 ## Oracle runs that gave no value
 
-Oracle request 001797112611925-c9def8c5 ran the three probes below on the
-simulator and recorded no value for any of them, so no golden exists and
-nothing here is an oracle answer (R70). Each item names the inputs for
-which no value is recorded and the narrower questions that remain.
+The same request timed out after ten seconds on each of the following
+original probes (en_US decimal). No step returned a recorded value.
+The answers above refer to the repaired probes under the same ids.
 
-- `fractionDigits_beyond_int32` (en_US, decimal style): the run did not
-  finish within the oracle's 10-second limit. Its steps were: set
-  `maximumFractionDigits` to Int32.max + 1, read it back, format 1.5 with
-  `string(from:)`, set `minimumFractionDigits` to 2 and read it back. No
-  value is recorded for any step, so it is not known which step took the
-  time. Unspecified: confirm with a probe that performs only the
-  assignment and the readback, with no formatting or parsing call after
-  it, whether the getter returns Int32.max + 1 unchanged, a clamped value
-  (Int32.max or another bound), or something else.
-- `getObjectValue_range_out_of_bounds` (en_US, decimal style, string
-  "123"): the process ended at the first call, `getObjectValue(_:for:range:)`
-  with the range {location 2, length 5}, which extends past the end of the
-  three-character string; the method did not throw a Swift error that the
-  probe could catch. Precondition as observed: a range whose end lies
-  beyond the string's length. The two other ranges of that probe
-  ({5, 0}, starting beyond the end, and {0, 9}) were never reached, and no
-  value is recorded for them. Out-of-bounds ranges are not asked again (a
-  probe that ends the process gets no golden). Unspecified: confirm with
-  probes whose ranges lie inside the string — the whole string, a leading
-  part such as {0, 2}, a trailing part such as {1, 2}, and an empty range
-  inside it — which number is returned, whether the call throws, and what
-  the range holds afterwards (unchanged, shrunk to the parsed part, or
-  otherwise).
-- `multiplier_nonfinite_parse` (en_US, decimal style): the run did not
-  finish within the oracle's 10-second limit. Its steps were: set the
-  multiplier to positive infinity, call `number(from: "5")`, set the
-  multiplier to NaN, call `number(from: "5")` again. No value is
-  recorded, so it is not known whether the first or the second parse
-  took the time. The readback of a non-finite multiplier without any
-  parse or format call is already recorded by the golden of
-  `multiplier_nonfinite`, and is not asked again. Unspecified (not
-  askable within the time limit): what `number(from:)` returns under an
-  infinite or NaN multiplier.
+- `fractionDigits_beyond_int32` set the maximum fraction count to
+  Int32.max + 1, read it back, formatted 1.5 and set and read a minimum
+  of two. The run did not identify which step timed out.
+- `multiplier_nonfinite_parse` set the multiplier to positive infinity
+  and parsed "5", then repeated with NaN. The run did not identify
+  which call timed out.

@@ -50,15 +50,81 @@ if CommandLine.arguments.count > 1 {
     case "encode-with": formatter.encode(with: NSCoder())
     case "formatter-init-coder": _ = Formatter(coder: NSCoder())
     case "formatter-encode-with": Formatter().encode(with: NSCoder())
-    case "number-init-coder": _ = NumberFormatter(coder: NSCoder())
-    case "number-encode-with": NumberFormatter().encode(with: NSCoder())
-    case "number-archive": _ = try? NSKeyedArchiver.archivedData(withRootObject: NumberFormatter(), requiringSecureCoding: false)
-    case "unarchiver-init": _ = try? NSKeyedUnarchiver(forReadingFrom: Data())
+    case "number-too-long", "number-past-end", "number-range-overflow":
+        let location = CommandLine.arguments[1] == "number-past-end" ? 6 : 1
+        let length = CommandLine.arguments[1] == "number-range-overflow" ? Int.max : 4
+        var range = NSRange(location: location, length: length)
+        try? NumberFormatter().getObjectValue(nil, for: "4567", range: &range)
     case "formatter-copy": _ = Formatter().copy()
     default: break
     }
     print("returned")
     exit(1)
+}
+
+// NumberFormatter.md, coding_round_trip, coding_round_trip_symbols and Not probed.
+do {
+    let f = NumberFormatter()
+    f.locale = Locale(identifier: "en_US")
+    f.numberStyle = .decimal
+    f.minimumFractionDigits = 2
+    f.maximumFractionDigits = 2
+    f.negativePrefix = "debit "
+    f.groupingSeparator = "_"
+    f.multiplier = 2
+    f.textAttributesForZero = ["label": "none"]
+    let data = try NSKeyedArchiver.archivedData(withRootObject: f, requiringSecureCoding: false)
+    let decoder = try NSKeyedUnarchiver(forReadingFrom: data)
+    decoder.requiresSecureCoding = false
+    let copy = decoder.decodeObject(forKey: NSKeyedArchiveRootObjectKey) as? NumberFormatter
+    check(decoder.error == nil, "archive decoding failed")
+    check(copy != nil && copy !== f, "formatter was not reconstructed")
+    check(copy?.locale.identifier == "en_US", "locale")
+    check(copy?.numberStyle == .decimal, "style")
+    check(copy?.textAttributesForZero?["label"] as? String == "none", "text attributes")
+    check(copy?.string(from: -750) == "debit 1_500.00", "overrides after decoding")
+    copy?.locale = Locale(identifier: "de_DE")
+    check(copy?.string(from: -750) == "debit 1_500,00", "locale defaults after decoding")
+    check(f.decimalSeparator == ".", "original changed")
+
+    let writer = NSKeyedArchiver(requiringSecureCoding: false)
+    f.encode(with: writer)
+    let reader = try NSKeyedUnarchiver(forReadingFrom: writer.encodedData)
+    reader.requiresSecureCoding = false
+    let decoded = NumberFormatter(coder: reader)
+    check(decoded?.negativePrefix == "debit ", "direct coding")
+    check(decoded?.maximumFractionDigits == 2, "direct digit coding")
+    check(decoded?.multiplier?.intValue == 2, "direct multiplier coding")
+    check((try? NSKeyedUnarchiver(forReadingFrom: Data())) == nil, "accepted empty archive")
+    check((try? NSKeyedArchiver.archivedData(withRootObject: f, requiringSecureCoding: true)) == nil,
+          "secure coding accepted a NumberFormatter")
+}
+
+// Bounded checks of the choices under "Not probed" in NumberFormatter.md.
+do {
+    let f = NumberFormatter()
+    f.locale = Locale(identifier: "en_US")
+    f.numberStyle = .decimal
+    f.maximumFractionDigits = Int(Int32.max) + 1
+    check(f.maximumFractionDigits == Int(Int32.max) + 1, "wide fraction limit")
+    f.maximumFractionDigits = 3
+    f.multiplier = NSNumber(value: Double.infinity)
+    check(f.number(from: "7")?.doubleValue == 0, "infinite multiplier")
+    check(f.string(from: NSNumber(value: UInt64.max)) == "+∞", "unsigned scaling")
+    check(f.string(from: NSNumber(value: -0.25)) == "-∞", "floating scaling")
+    f.multiplier = NSNumber(value: Double.nan)
+    check(f.number(from: "7") == nil, "NaN multiplier")
+    f.multiplier = nil
+    for invalid in [NSRange(location: -1, length: 1), NSRange(location: 0, length: -1)] {
+        var range = invalid
+        var code: Int?
+        do {
+            try f.getObjectValue(nil, for: "4567", range: &range)
+        } catch {
+            code = (error as NSError).code
+        }
+        check(code == 2048 && range == invalid, "negative range component")
+    }
 }
 
 let gmt = TimeZone(identifier: "GMT")!

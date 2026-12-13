@@ -6,7 +6,6 @@ import ObjectiveC
 import FoundationEssentials
 internal import _FoundationICU
 internal import Synchronization
-internal import NashiRuntime
 
 @objc(NSNumberFormatter)
 open class NumberFormatter: Formatter, @unchecked Sendable {
@@ -25,12 +24,15 @@ open class NumberFormatter: Formatter, @unchecked Sendable {
 
     @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
-        nashiUnimplemented("NumberFormatter.init(coder:)")
+        super.init()
+        guard let decoded = NumberFormatState(coder: coder) else { return nil }
+        state.withLock { $0 = decoded }
     }
 
     @objc(encodeWithCoder:)
     open override func encode(with coder: NSCoder) {
-        nashiUnimplemented("NumberFormatter.encode(with:)")
+        let snapshot = state.withLock { $0 }
+        snapshot.encode(with: coder)
     }
 
     open override func copy(with zone: NSZone? = nil) -> Any {
@@ -64,9 +66,12 @@ open class NumberFormatter: Formatter, @unchecked Sendable {
         let start = rangep?.pointee.location ?? 0
         let length = rangep?.pointee.length ?? text.count
         obj?.pointee = nil
-        if text.isEmpty && start == 0 && length == 0 { return }
-        guard start >= 0, start <= text.count, length >= 0, length <= text.count - start,
-              let (number, used) = format.parse(Array(text[start..<(start + length)]), entire: false) else {
+        guard start >= 0, length >= 0 else { throw CocoaError(.formatting) }
+        guard start <= text.count, length <= text.count - start else {
+            fatalError("NumberFormatter.getObjectValue: range outside the string")
+        }
+        if text.isEmpty { return }
+        guard let (number, used) = format.parse(Array(text[start..<(start + length)]), entire: false) else {
             throw CocoaError(.formatting)
         }
         rangep?.pointee.length = used

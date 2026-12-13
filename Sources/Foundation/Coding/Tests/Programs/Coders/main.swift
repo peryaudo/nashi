@@ -65,6 +65,15 @@ if let argument = CommandLine.arguments.dropFirst().first {
         writer.encodeBytes(&storage, length: 8)
         let reader = try NSKeyedUnarchiver(forReadingFrom: writer.encodedData)
         reader.decodeValue(ofObjCType: String(name.dropFirst("decode-".count)), at: &storage, size: 8)
+    case "disable-after-enable", "disable-after-read":
+        let reader = try NSKeyedUnarchiver(forReadingFrom: writer.encodedData)
+        if argument == "disable-after-enable" {
+            reader.requiresSecureCoding = false
+            reader.requiresSecureCoding = true
+        } else {
+            _ = reader.decodeInteger(forKey: "answer")
+        }
+        reader.requiresSecureCoding = false
     case "read":
         let reader = try NSKeyedUnarchiver(forReadingFrom: writer.encodedData)
         reader.finishDecoding()
@@ -147,6 +156,11 @@ check(plist.count == 4 && plist.object(forKey: "$archiver") as? String == "NSKey
 check(top.object(forKey: "$$secret") as? Int == 1 && top.object(forKey: "$0") != nil)
 
 func read() throws -> NSKeyedUnarchiver { try NSKeyedUnarchiver(forReadingFrom: data) }
+let configurable = try read()
+configurable.requiresSecureCoding = false
+check(!configurable.requiresSecureCoding && configurable.decodeInteger(forKey: "answer") == 42)
+configurable.requiresSecureCoding = true
+check(configurable.requiresSecureCoding)
 let reader = try read()
 check(reader.requiresSecureCoding && reader.decodingFailurePolicy == .setErrorAndReturn)
 check(reader.decodeInteger(forKey: "min") == Int.min && reader.decodeInteger(forKey: "max") == Int.max)

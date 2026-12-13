@@ -15,7 +15,7 @@ private let formatterPrograms = repository.appendingPathComponent("Sources/Found
 final class FormatterTests: XCTestCase {
     /// Every option set, round trips in other zones, and the unobserved choices.
     func testOptionSetsRoundTripsAndTheRecordedChoices() throws {
-        try expectChecks(6963, of: try FrameworkBuild.made().program("Formatters", in: formatterPrograms))
+        try expectChecks(6983, of: try FrameworkBuild.made().program("Formatters", in: formatterPrograms))
     }
 
     /// Options with a bit that no constant names end the process in the setter, with a message
@@ -32,15 +32,21 @@ final class FormatterTests: XCTestCase {
         }
     }
 
-    /// The coding members, and the copy of the abstract class, trap as unimplemented.
+    func testNumberRangePastEndTerminates() throws {
+        let program = try FrameworkBuild.made().program("Formatters", in: formatterPrograms)
+        for argument in ["number-too-long", "number-past-end", "number-range-overflow"] {
+            let ended = try execute([program.path, argument], seconds: 120)
+            XCTAssertTrue(ended.signalled, "\(argument): status \(ended.status)")
+            XCTAssertEqual(ended.output, "", argument)
+            XCTAssertTrue(ended.errors.contains("NumberFormatter.getObjectValue: range outside the string"), ended.errors)
+        }
+    }
+
+    /// The base and ISO coding members, and the copy of the abstract class, trap as unimplemented.
     func testCodingMembersAndTheBaseCopyAreUnimplemented() throws {
         let program = try FrameworkBuild.made().program("Formatters", in: formatterPrograms)
         let cases = [("init-coder", "ISO8601DateFormatter.init(coder:)"), ("encode-with", "ISO8601DateFormatter.encode(with:)"),
                      ("formatter-init-coder", "Formatter.init(coder:)"), ("formatter-encode-with", "Formatter.encode(with:)"),
-                     ("number-init-coder", "NumberFormatter.init(coder:)"),
-                     ("number-encode-with", "NumberFormatter.encode(with:)"),
-                     ("number-archive", "NSKeyedArchiver.archivedData(withRootObject:requiringSecureCoding:)"),
-                     ("unarchiver-init", "NSKeyedUnarchiver.init(forReadingFrom:)"),
                      ("formatter-copy", "Formatter.copy(with:)")]
         for (argument, api) in cases {
             try expectUnimplemented(api, of: program, reaching: argument)
