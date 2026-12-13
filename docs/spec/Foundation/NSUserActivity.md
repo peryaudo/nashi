@@ -434,6 +434,11 @@ app's `Info.plist` has no `NSUserActivityTypes` array.
   it in both cases (`g4_pending_replace_default_read`, `g4_pending_replace_dirty_read`).
   Invalidation clears it in the default case (`g4_pending_invalidate_default_read`). All
   five probes record one callback and a false flag after the spin.
+  The settled probes also record one callback and a false flag after invalidation
+  or a duplicate activation following an explicit save request
+  (`g4_invalidate_requested_save_settled`, `g4_twice_requested_save_settled`).
+  With no delegate, a duplicate activation leaves the flag false after the spin
+  (`g4_twice_no_delegate_settled`).
 - U-S1: The class name is `NSUserActivity`. The tested descriptions omit the
   activity type, title and user-info contents (`s1_*`). The instance reports the
   expected class membership and answers the tested selectors (`s2_object_protocol`).
