@@ -1634,7 +1634,7 @@ The largest observed successful read is 2²⁸. The smallest observed rejection
 among the large positive multiplicities is 2⁶⁰. Oracle reads at 2²⁹, 2³⁰,
 2⁴⁸, 2⁵⁵, 2⁵⁶, 2⁵⁸, 2⁵⁹ and 3 × 2⁵⁸ timed out and were discarded
 without goldens. These reads yielded no decode result within the one-second
-probe budget (R19). The exact maximum remains open. The observed bounds are
+probe budget (R19). The exact maximum remains open: every read between 2²⁸ and 2⁶⁰ that was tried exceeded the probe budget, so it cannot be bisected further by a one-second probe. `y19_g_counted_2p60_minus_1` asks the one value just below the smallest rejection; if it too times out, the limit lies in (3 × 2⁵⁸, 2⁶⁰) and stays unobserved. The observed bounds are
 acceptance at 2²⁸ and rejection at 2⁶⁰ with the message above.
 See Y19 under “Not probed” for the target’s range check.
 
