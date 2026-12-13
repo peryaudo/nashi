@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/FileManager/setAttributes_creation_date_read_change_time_mode_200",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dateWritten",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "modeChanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "statBefore",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "creationDate",
+      "kind": "value",
+      "value": 946684800
+    },
+    {
+      "key": "statAfter",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "changeTimeKept",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "controlSeen",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bded11d71c5e405c6b5a3fef053e6023ff0b70870fb6f646dbd58ea5b6442413"
+}
