@@ -321,6 +321,13 @@ ordered list of calls seen.
   `becomeCurrent()`, `becomeCurrent()` alone, or another activity becoming current and then the
   first again, each followed by a spin: the first activity has one `willSave` in all (no new
   save without a change) or two.
+- U-G5. Save edges, each with a recording delegate. After the first save: becoming current again
+  after resigning, `needsSave` read before the spin (`false`, or `true`). `needsSave = false` then
+  the first `becomeCurrent()`: no call, or one. After the first save, `needsSave = true` on an
+  activity that is still current, has resigned, was invalidated, or was replaced by another current
+  one: the calls after a spin (one `willSave` in all, or two) and the flag. After the first save,
+  resign, `needsSave = true`, `becomeCurrent()`: two calls in all, or three. Before the first spin,
+  `becomeCurrent()` twice, or with `resignCurrent()` between: one call, or two.
 
 ### S: description
 
@@ -413,12 +420,6 @@ app's `Info.plist` has no `NSUserActivityTypes` array.
 - Set an expiration date with NaN or infinite reference intervals to test readback.
 - Supply NSUserActivityTypes in the app bundle to observe the deprecated initializer and
   to check the explicit empty type when the key is present.
-- Read `needsSave` immediately after a clean activity becomes current again, before
-  spinning the run loop. Nashi keeps the flag unchanged while queuing the save.
-- After an activation's save has completed and the activity has resigned, set
-  `needsSave = true` and spin again to see whether another callback arrives. Nashi
-  queues saves from this setter only while the activity is current.
-
 - Handoff, Spotlight indexing, Siri suggestions, scene selection by `targetContentIdentifier`,
   expiry by the system, `userActivityWasContinued(_:)` and the continuation streams: each needs a
   second device or a system service; settled only by an activity continued from another device,
@@ -437,7 +438,7 @@ inputs.
 - `compile_*`: one compile probe per entry of the area in `api-docs/Foundation.json`.
 - The other public names start with the group letter and number of the item they answer: `c1_` to
   `c4_`, `d0_`, `d1_`, `k1_` to `k4_`, `e1_` to `e4_`, `w1_` to `w4_`, `i1_` to `i7_`, `l1_` to
-  `l4_`, `g1_` to `g4_`, `s1_` (with `e5_` and `e6_` for U-E5 and U-E6); `s2_` covers the `NSObject` membership of the class.
+  `l4_`, `g1_` to `g4_`, `s1_` (with `e5_` and `e6_` for U-E5 and U-E6, and `g4_` also for U-G5); `s2_` covers the `NSObject` membership of the class.
 - Each URL scheme of U-W1 and U-W3, each input of U-I5 and each lifecycle sequence of U-L1 is a
   probe of its own, so one that ends the process costs no other answer. `w3_*_no_scheme` adds a
   URL without a scheme.
@@ -450,4 +451,4 @@ inputs.
   probe ends within one second.
 - No probe can trigger `userActivityWasContinued(_:)` or the stream method from the system; the
   `d1_` probes call them through the `delegate` property.
-- A probe of U-E5 or U-G4 that needs a save before its next step spins 0.45 s twice.
+- A probe of U-E5, U-G4 or U-G5 that needs a save before its next step spins 0.45 s twice.
