@@ -342,6 +342,11 @@ explicitly; no probe depends on the default locale (PROMPT.md §7.1). The oracle
   of data: the decoded name and offset at J, nil, or the error's domain and code. Settles whether
   a present `NS.data` of the wrong type is rejected or ignored
   (`unarchive_known_name_data_string`).
+- U44. The `description` of `DateComponents` given each U42 calendar (year 2024), without a time
+  zone of its own and with the same zone as its own. Settles whether the calendar field prints the
+  zone identifier or the zone's description, whether that depends on the initializer, and whether
+  an explicit DateComponents zone changes it
+  (`datecomponents_description_zero_offset_calendar`).
 
 ## Not probed
 
@@ -352,10 +357,6 @@ explicitly; no probe depends on the default locale (PROMPT.md §7.1). The oracle
 - C4. Behavior after the system zone changes while the process runs (`autoupdatingCurrent`
   following it, the cached `system`, the change notification): the oracle cannot change the
   simulator's zone during a probe.
-
-- C5. The calendar field of DateComponents has no comparison across the U42
-  initializers. Assign each U42 calendar to DateComponents and print it with
-  and without an explicit DateComponents time zone to settle that formatting.
 
 ## Ended the process
 
