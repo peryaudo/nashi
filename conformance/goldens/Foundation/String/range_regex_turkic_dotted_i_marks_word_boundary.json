@@ -1,0 +1,1043 @@
+{
+  "probe": "Foundation/String/range_regex_turkic_dotted_i_marks_word_boundary",
+  "records": [
+    {
+      "key": "tr_TR from3 boundaryDotBelow",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from3 nonBoundaryDotBelow",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "tr_TR from3 dotBelowBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from3 dotBelowNonBoundary",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "tr_TR from3 boundaryMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from3 nonBoundaryMarks",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "tr_TR from3 marksBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from3 marksNonBoundary",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "tr_TR from3 boundaryLetter",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from3 nonBoundaryLetter",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "tr_TR from4 boundaryDotBelow",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from4 nonBoundaryDotBelow",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "tr_TR from4 dotBelowBoundary",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "tr_TR from4 dotBelowNonBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from4 boundaryMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from4 nonBoundaryMarks",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "tr_TR from4 marksBoundary",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "tr_TR from4 marksNonBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from4 boundaryLetter",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "tr_TR from4 nonBoundaryLetter",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from5 boundaryDotBelow",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from5 nonBoundaryDotBelow",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "tr_TR from5 dotBelowBoundary",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "tr_TR from5 dotBelowNonBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from5 boundaryMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from5 nonBoundaryMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from5 marksBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from5 marksNonBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from5 boundaryLetter",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "tr_TR from5 nonBoundaryLetter",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from8 boundaryAcute",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from8 nonBoundaryAcute",
+      "kind": "value",
+      "value": [10, 11]
+    },
+    {
+      "key": "tr_TR from8 acuteBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from8 acuteNonBoundary",
+      "kind": "value",
+      "value": [10, 11]
+    },
+    {
+      "key": "tr_TR from8 boundaryMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from8 nonBoundaryMarks",
+      "kind": "value",
+      "value": [9, 11]
+    },
+    {
+      "key": "tr_TR from8 marksBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from8 marksNonBoundary",
+      "kind": "value",
+      "value": [9, 11]
+    },
+    {
+      "key": "tr_TR from8 boundaryLetter",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from8 nonBoundaryLetter",
+      "kind": "value",
+      "value": [11, 12]
+    },
+    {
+      "key": "tr_TR from9 boundaryAcute",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from9 nonBoundaryAcute",
+      "kind": "value",
+      "value": [10, 11]
+    },
+    {
+      "key": "tr_TR from9 acuteBoundary",
+      "kind": "value",
+      "value": [10, 11]
+    },
+    {
+      "key": "tr_TR from9 acuteNonBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from9 boundaryMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from9 nonBoundaryMarks",
+      "kind": "value",
+      "value": [9, 11]
+    },
+    {
+      "key": "tr_TR from9 marksBoundary",
+      "kind": "value",
+      "value": [9, 11]
+    },
+    {
+      "key": "tr_TR from9 marksNonBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from9 boundaryLetter",
+      "kind": "value",
+      "value": [11, 12]
+    },
+    {
+      "key": "tr_TR from9 nonBoundaryLetter",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from10 boundaryAcute",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from10 nonBoundaryAcute",
+      "kind": "value",
+      "value": [10, 11]
+    },
+    {
+      "key": "tr_TR from10 acuteBoundary",
+      "kind": "value",
+      "value": [10, 11]
+    },
+    {
+      "key": "tr_TR from10 acuteNonBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from10 boundaryMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from10 nonBoundaryMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from10 marksBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from10 marksNonBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from10 boundaryLetter",
+      "kind": "value",
+      "value": [11, 12]
+    },
+    {
+      "key": "tr_TR from10 nonBoundaryLetter",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from3 boundarySmallI",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "tr_TR from3 smallIBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from3 smallINonBoundary",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "tr_TR from3 boundaryDottedI",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "tr_TR from3 dottedINonBoundary",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "tr_TR from8 precomposedBoundarySmallI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from8 precomposedSmallINonBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR from8 precomposedBoundaryDottedI",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "tr_TR from8 precomposedDottedINonBoundary",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "az_AZ from3 boundaryDotBelow",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from3 nonBoundaryDotBelow",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "az_AZ from3 dotBelowBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from3 dotBelowNonBoundary",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "az_AZ from3 boundaryMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from3 nonBoundaryMarks",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "az_AZ from3 marksBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from3 marksNonBoundary",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "az_AZ from3 boundaryLetter",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from3 nonBoundaryLetter",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "az_AZ from4 boundaryDotBelow",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from4 nonBoundaryDotBelow",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "az_AZ from4 dotBelowBoundary",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "az_AZ from4 dotBelowNonBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from4 boundaryMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from4 nonBoundaryMarks",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "az_AZ from4 marksBoundary",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "az_AZ from4 marksNonBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from4 boundaryLetter",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "az_AZ from4 nonBoundaryLetter",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from5 boundaryDotBelow",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from5 nonBoundaryDotBelow",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "az_AZ from5 dotBelowBoundary",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "az_AZ from5 dotBelowNonBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from5 boundaryMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from5 nonBoundaryMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from5 marksBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from5 marksNonBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from5 boundaryLetter",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "az_AZ from5 nonBoundaryLetter",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from8 boundaryAcute",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from8 nonBoundaryAcute",
+      "kind": "value",
+      "value": [10, 11]
+    },
+    {
+      "key": "az_AZ from8 acuteBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from8 acuteNonBoundary",
+      "kind": "value",
+      "value": [10, 11]
+    },
+    {
+      "key": "az_AZ from8 boundaryMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from8 nonBoundaryMarks",
+      "kind": "value",
+      "value": [9, 11]
+    },
+    {
+      "key": "az_AZ from8 marksBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from8 marksNonBoundary",
+      "kind": "value",
+      "value": [9, 11]
+    },
+    {
+      "key": "az_AZ from8 boundaryLetter",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from8 nonBoundaryLetter",
+      "kind": "value",
+      "value": [11, 12]
+    },
+    {
+      "key": "az_AZ from9 boundaryAcute",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from9 nonBoundaryAcute",
+      "kind": "value",
+      "value": [10, 11]
+    },
+    {
+      "key": "az_AZ from9 acuteBoundary",
+      "kind": "value",
+      "value": [10, 11]
+    },
+    {
+      "key": "az_AZ from9 acuteNonBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from9 boundaryMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from9 nonBoundaryMarks",
+      "kind": "value",
+      "value": [9, 11]
+    },
+    {
+      "key": "az_AZ from9 marksBoundary",
+      "kind": "value",
+      "value": [9, 11]
+    },
+    {
+      "key": "az_AZ from9 marksNonBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from9 boundaryLetter",
+      "kind": "value",
+      "value": [11, 12]
+    },
+    {
+      "key": "az_AZ from9 nonBoundaryLetter",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from10 boundaryAcute",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from10 nonBoundaryAcute",
+      "kind": "value",
+      "value": [10, 11]
+    },
+    {
+      "key": "az_AZ from10 acuteBoundary",
+      "kind": "value",
+      "value": [10, 11]
+    },
+    {
+      "key": "az_AZ from10 acuteNonBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from10 boundaryMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from10 nonBoundaryMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from10 marksBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from10 marksNonBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from10 boundaryLetter",
+      "kind": "value",
+      "value": [11, 12]
+    },
+    {
+      "key": "az_AZ from10 nonBoundaryLetter",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from3 boundarySmallI",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "az_AZ from3 smallIBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from3 smallINonBoundary",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "az_AZ from3 boundaryDottedI",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "az_AZ from3 dottedINonBoundary",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "az_AZ from8 precomposedBoundarySmallI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from8 precomposedSmallINonBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ from8 precomposedBoundaryDottedI",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "az_AZ from8 precomposedDottedINonBoundary",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "en_US from3 boundaryDotBelow",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from3 nonBoundaryDotBelow",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US from3 dotBelowBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from3 dotBelowNonBoundary",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US from3 boundaryMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from3 nonBoundaryMarks",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "en_US from3 marksBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from3 marksNonBoundary",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "en_US from3 boundaryLetter",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from3 nonBoundaryLetter",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "en_US from4 boundaryDotBelow",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from4 nonBoundaryDotBelow",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US from4 dotBelowBoundary",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US from4 dotBelowNonBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from4 boundaryMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from4 nonBoundaryMarks",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "en_US from4 marksBoundary",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "en_US from4 marksNonBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from4 boundaryLetter",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "en_US from4 nonBoundaryLetter",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from5 boundaryDotBelow",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from5 nonBoundaryDotBelow",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US from5 dotBelowBoundary",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US from5 dotBelowNonBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from5 boundaryMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from5 nonBoundaryMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from5 marksBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from5 marksNonBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from5 boundaryLetter",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "en_US from5 nonBoundaryLetter",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from8 boundaryAcute",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from8 nonBoundaryAcute",
+      "kind": "value",
+      "value": [10, 11]
+    },
+    {
+      "key": "en_US from8 acuteBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from8 acuteNonBoundary",
+      "kind": "value",
+      "value": [10, 11]
+    },
+    {
+      "key": "en_US from8 boundaryMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from8 nonBoundaryMarks",
+      "kind": "value",
+      "value": [9, 11]
+    },
+    {
+      "key": "en_US from8 marksBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from8 marksNonBoundary",
+      "kind": "value",
+      "value": [9, 11]
+    },
+    {
+      "key": "en_US from8 boundaryLetter",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from8 nonBoundaryLetter",
+      "kind": "value",
+      "value": [11, 12]
+    },
+    {
+      "key": "en_US from9 boundaryAcute",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from9 nonBoundaryAcute",
+      "kind": "value",
+      "value": [10, 11]
+    },
+    {
+      "key": "en_US from9 acuteBoundary",
+      "kind": "value",
+      "value": [10, 11]
+    },
+    {
+      "key": "en_US from9 acuteNonBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from9 boundaryMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from9 nonBoundaryMarks",
+      "kind": "value",
+      "value": [9, 11]
+    },
+    {
+      "key": "en_US from9 marksBoundary",
+      "kind": "value",
+      "value": [9, 11]
+    },
+    {
+      "key": "en_US from9 marksNonBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from9 boundaryLetter",
+      "kind": "value",
+      "value": [11, 12]
+    },
+    {
+      "key": "en_US from9 nonBoundaryLetter",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from10 boundaryAcute",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from10 nonBoundaryAcute",
+      "kind": "value",
+      "value": [10, 11]
+    },
+    {
+      "key": "en_US from10 acuteBoundary",
+      "kind": "value",
+      "value": [10, 11]
+    },
+    {
+      "key": "en_US from10 acuteNonBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from10 boundaryMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from10 nonBoundaryMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from10 marksBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from10 marksNonBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from10 boundaryLetter",
+      "kind": "value",
+      "value": [11, 12]
+    },
+    {
+      "key": "en_US from10 nonBoundaryLetter",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from3 boundarySmallI",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "en_US from3 smallIBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from3 smallINonBoundary",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "en_US from3 boundaryDottedI",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "en_US from3 dottedINonBoundary",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "en_US from8 precomposedBoundarySmallI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from8 precomposedSmallINonBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US from8 precomposedBoundaryDottedI",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "en_US from8 precomposedDottedINonBoundary",
+      "kind": "value",
+      "value": [8, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a26a2c1c55abab5f7aa8e115aba4d68ce719cea5128d2a1dfd57efbf864d0c0"
+}

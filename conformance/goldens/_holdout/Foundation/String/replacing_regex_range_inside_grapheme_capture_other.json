@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/String/replacing_regex_range_inside_grapheme_capture_other",
+  "records": [
+    {
+      "key": "from3 boundaryPrecomposed",
+      "kind": "value",
+      "value": [113, 58, 111, 795, 769, 32, 110, 771, 117, 44, 91, 117, 241, 93, 46]
+    },
+    {
+      "key": "from3 precomposedBoundary",
+      "kind": "value",
+      "value": [113, 58, 111, 795, 769, 32, 110, 771, 117, 44, 91, 241, 117, 93, 46]
+    },
+    {
+      "key": "from3 nonBoundaryDecomposed",
+      "kind": "value",
+      "value": [113, 58, 111, 795, 769, 32, 110, 771, 117, 44, 241, 117, 46]
+    },
+    {
+      "key": "from3 boundaryReorderedMarks",
+      "kind": "value",
+      "value": [113, 58, 111, 795, 769, 32, 110, 771, 117, 44, 241, 117, 46]
+    },
+    {
+      "key": "from3 reorderedMarksBoundary",
+      "kind": "value",
+      "value": [113, 58, 111, 795, 769, 32, 110, 771, 117, 44, 241, 117, 46]
+    },
+    {
+      "key": "from3 toneMarkBoundary",
+      "kind": "value",
+      "value": [113, 58, 111, 795, 769, 32, 110, 771, 117, 44, 241, 117, 46]
+    },
+    {
+      "key": "from4 boundaryPrecomposed",
+      "kind": "value",
+      "value": [113, 58, 111, 795, 769, 32, 110, 771, 117, 44, 91, 117, 241, 93, 46]
+    },
+    {
+      "key": "from4 precomposedBoundary",
+      "kind": "value",
+      "value": [113, 58, 111, 795, 769, 32, 110, 771, 117, 44, 91, 241, 117, 93, 46]
+    },
+    {
+      "key": "from4 nonBoundaryDecomposed",
+      "kind": "value",
+      "value": [113, 58, 111, 795, 769, 32, 110, 771, 117, 44, 241, 117, 46]
+    },
+    {
+      "key": "from4 boundaryReorderedMarks",
+      "kind": "value",
+      "value": [113, 58, 111, 795, 769, 32, 110, 771, 117, 44, 241, 117, 46]
+    },
+    {
+      "key": "from4 reorderedMarksBoundary",
+      "kind": "value",
+      "value": [113, 58, 111, 795, 769, 32, 110, 771, 117, 44, 241, 117, 46]
+    },
+    {
+      "key": "from4 toneMarkBoundary",
+      "kind": "value",
+      "value": [113, 58, 111, 795, 769, 32, 110, 771, 117, 44, 241, 117, 46]
+    },
+    {
+      "key": "from5 boundaryPrecomposed",
+      "kind": "value",
+      "value": [113, 58, 111, 795, 769, 32, 110, 771, 117, 44, 91, 117, 241, 93, 46]
+    },
+    {
+      "key": "from5 precomposedBoundary",
+      "kind": "value",
+      "value": [113, 58, 111, 795, 769, 32, 110, 771, 117, 44, 91, 241, 117, 93, 46]
+    },
+    {
+      "key": "from5 nonBoundaryDecomposed",
+      "kind": "value",
+      "value": [113, 58, 111, 795, 769, 32, 110, 771, 117, 44, 241, 117, 46]
+    },
+    {
+      "key": "from5 boundaryReorderedMarks",
+      "kind": "value",
+      "value": [113, 58, 111, 795, 769, 32, 110, 771, 117, 44, 241, 117, 46]
+    },
+    {
+      "key": "from5 reorderedMarksBoundary",
+      "kind": "value",
+      "value": [113, 58, 111, 795, 769, 32, 110, 771, 117, 44, 241, 117, 46]
+    },
+    {
+      "key": "from5 toneMarkBoundary",
+      "kind": "value",
+      "value": [113, 58, 111, 795, 769, 32, 110, 771, 117, 44, 241, 117, 46]
+    },
+    {
+      "key": "from8 boundaryPrecomposed",
+      "kind": "value",
+      "value": [113, 58, 111, 795, 769, 32, 110, 771, 117, 44, 91, 117, 241, 93, 46]
+    },
+    {
+      "key": "from8 precomposedBoundary",
+      "kind": "value",
+      "value": [113, 58, 111, 795, 769, 32, 110, 771, 117, 44, 91, 241, 117, 93, 46]
+    },
+    {
+      "key": "from8 nonBoundaryDecomposed",
+      "kind": "value",
+      "value": [113, 58, 111, 795, 769, 32, 110, 771, 117, 44, 241, 117, 46]
+    },
+    {
+      "key": "from8 boundaryReorderedMarks",
+      "kind": "value",
+      "value": [113, 58, 111, 795, 769, 32, 110, 771, 117, 44, 241, 117, 46]
+    },
+    {
+      "key": "from8 reorderedMarksBoundary",
+      "kind": "value",
+      "value": [113, 58, 111, 795, 769, 32, 110, 771, 117, 44, 241, 117, 46]
+    },
+    {
+      "key": "from8 toneMarkBoundary",
+      "kind": "value",
+      "value": [113, 58, 111, 795, 769, 32, 110, 771, 117, 44, 241, 117, 46]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0b0ff23e3cbcc568d973eec0d4ba2041eb37b84da93e4eea98ee2cd53cc8d7a"
+}

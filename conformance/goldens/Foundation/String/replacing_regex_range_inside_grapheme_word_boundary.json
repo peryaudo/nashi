@@ -1,0 +1,508 @@
+{
+  "probe": "Foundation/String/replacing_regex_range_inside_grapheme_word_boundary",
+  "records": [
+    {
+      "key": "ci from3 boundaryPrecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 60, 116, 124, 233, 62, 45]
+    },
+    {
+      "key": "ci from3 precomposedBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 60, 233, 116, 62, 45]
+    },
+    {
+      "key": "ci from3 nonBoundaryPrecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from3 boundaryDecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 60, 116, 124, 101, 769, 62, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from3 boundaryReorderedMarks",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from3 reorderedMarksBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from3 storedMarksBoundary",
+      "kind": "value",
+      "value": [45, 97, 60, 803, 770, 62, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from3 boundaryToneMark",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from3 nonBoundaryToneMark",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from3 toneMarkBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from4 boundaryPrecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 60, 116, 124, 233, 62, 45]
+    },
+    {
+      "key": "ci from4 precomposedBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 60, 233, 116, 62, 45]
+    },
+    {
+      "key": "ci from4 nonBoundaryPrecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from4 boundaryDecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 60, 116, 124, 101, 769, 62, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from4 boundaryReorderedMarks",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from4 reorderedMarksBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from4 storedMarksBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from4 boundaryToneMark",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from4 nonBoundaryToneMark",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from4 toneMarkBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from5 boundaryPrecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 60, 116, 124, 233, 62, 45]
+    },
+    {
+      "key": "ci from5 precomposedBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 60, 233, 116, 62, 45]
+    },
+    {
+      "key": "ci from5 nonBoundaryPrecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from5 boundaryDecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 60, 116, 124, 101, 769, 62, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from5 boundaryReorderedMarks",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from5 reorderedMarksBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from5 storedMarksBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from5 boundaryToneMark",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from5 nonBoundaryToneMark",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from5 toneMarkBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from7 boundaryPrecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 60, 116, 124, 233, 62, 45]
+    },
+    {
+      "key": "ci from7 precomposedBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 60, 233, 116, 62, 45]
+    },
+    {
+      "key": "ci from7 nonBoundaryPrecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from7 boundaryDecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 60, 116, 124, 101, 769, 62, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from7 boundaryReorderedMarks",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from7 reorderedMarksBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from7 storedMarksBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from7 boundaryToneMark",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from7 nonBoundaryToneMark",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from7 toneMarkBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from8 boundaryPrecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 60, 116, 124, 233, 62, 45]
+    },
+    {
+      "key": "ci from8 precomposedBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 60, 233, 116, 62, 45]
+    },
+    {
+      "key": "ci from8 nonBoundaryPrecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from8 boundaryDecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from8 boundaryReorderedMarks",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from8 reorderedMarksBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from8 storedMarksBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from8 boundaryToneMark",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from8 nonBoundaryToneMark",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "ci from8 toneMarkBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from3 boundaryPrecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from3 precomposedBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from3 nonBoundaryPrecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from3 boundaryDecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from3 boundaryReorderedMarks",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from3 reorderedMarksBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from3 storedMarksBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from3 boundaryToneMark",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from3 nonBoundaryToneMark",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from3 toneMarkBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from4 boundaryPrecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from4 precomposedBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from4 nonBoundaryPrecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from4 boundaryDecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from4 boundaryReorderedMarks",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from4 reorderedMarksBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from4 storedMarksBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from4 boundaryToneMark",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from4 nonBoundaryToneMark",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from4 toneMarkBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from5 boundaryPrecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from5 precomposedBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from5 nonBoundaryPrecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from5 boundaryDecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from5 boundaryReorderedMarks",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from5 reorderedMarksBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from5 storedMarksBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from5 boundaryToneMark",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from5 nonBoundaryToneMark",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from5 toneMarkBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from7 boundaryPrecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from7 precomposedBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from7 nonBoundaryPrecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from7 boundaryDecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 60, 116, 124, 101, 769, 62, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from7 boundaryReorderedMarks",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from7 reorderedMarksBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from7 storedMarksBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from7 boundaryToneMark",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from7 nonBoundaryToneMark",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from7 toneMarkBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from8 boundaryPrecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from8 precomposedBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from8 nonBoundaryPrecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from8 boundaryDecomposed",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from8 boundaryReorderedMarks",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from8 reorderedMarksBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from8 storedMarksBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from8 boundaryToneMark",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from8 nonBoundaryToneMark",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    },
+    {
+      "key": "anchoredCI from8 toneMarkBoundary",
+      "kind": "value",
+      "value": [45, 97, 803, 770, 32, 101, 769, 116, 45, 233, 116, 45]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd844e728dee725cf9562d434df320092e753efe3b0ea77a0694d807fb0943b6"
+}
