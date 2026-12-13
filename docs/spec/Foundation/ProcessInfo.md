@@ -230,10 +230,12 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   and advances by at least one tick per call. The golden bounds the differences.
 - G6. The PID and its matching field were both five digits, with no leading zero
   (`g6_pid_field_width`). Both the decimal PID and its minimum-width-five rendering
-  matched the field in that run. The recorded PID width depends on the process,
-  so a different PID width can fail the comparison even when the field is correct.
-  The target retains decimal rendering until an oracle observation with a shorter
-  PID settles whether padding is required.
+  matched the field in that run. On the target, the public judge recorded a
+  three-digit PID and a matching three-digit field, then failed the comparison
+  on both widths and the minimum-width-five match. The PID digit count comes
+  from the process identifier independently of the generated string. An oracle
+  observation with a shorter PID is needed to settle padding. The probe needs
+  a relation that stays stable across launches.
 - O1–O4. The pinned runtime reports 26.2.0 and Version 26.2 (Build 23C54)
   (`o1_os_version`, `o2_os_version_string`). Comparison is lexicographic, including
   negative and maximum inputs (`o3_at_least_*`). The default initializer zeroes the
