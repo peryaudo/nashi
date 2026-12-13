@@ -384,7 +384,12 @@ split the text
   negative, and an unbounded repetition, on nonzero-origin slices holding all, part or
   none of the preceding text, which is always outside the search range:
   `range_regex_lookbehind_variable_length`. Swift Regex in the Linux 6.4.3 toolchain
-  rejects these patterns, and ICU accepts all but the unbounded one.
+  rejects these patterns, and ICU accepts all but the unbounded one. The oracle
+  gives the same results for both locales. Positive optional lookbehind returns
+  5..<6 when the slice holds either all or part of the preceding text. Positive
+  alternation returns 5..<6 only when the slice holds all of it. Each negative
+  assertion returns 5..<6 exactly where its positive counterpart gives nil.
+  The unbounded repetition gives nil in all six searches.
 
 `rangeOfCharacter(from:options:range:)` on a slice with split bounds
 - With backwards search and split surrogate pairs at both bounds, the lower-pair
@@ -406,7 +411,10 @@ split the text
   and backwards in a range from there to inside the upper pair, with adjacent pairs and
   with BMP letters between them: `rangeOfCharacter_surrogate_receiver_in_pair`. The probe
   also records where the receiver starts, because the Linux 6.4.3 standard library rounds
-  a substring bound inside a pair down to the scalar boundary.
+  a substring bound inside a pair down to the scalar boundary. The oracle
+  records receiver start 2 in both cases. With adjacent pairs, the lower-pair
+  and inverted sets match 2..<4 and the upper-pair set gives nil. With BMP
+  letters between the pairs, only the inverted set matches, at 5..<6.
 
 `lengthOfBytes(using: .nonLossyASCII)`
 - All four receiver forms count 25 bytes for the mixed ASCII, Latin-1, BMP,
