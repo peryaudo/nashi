@@ -1350,7 +1350,8 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   `characterSet_alphanumerics_plane16`, one probe for each plane. In plane 1 the
   simulator also excludes the Tangut ideographs U+17000 through U+187F7 and
   U+18D00 through U+18D08 despite their category Lo. It includes U+18800 through
-  U+18CD5 and U+18CFF. These two exclusions apply here to `alphanumerics` only.
+  U+18CD5 and U+18CFF. The complete plane 1 run of `letters`
+  (`characterSet_letters_plane1`) confirms the same two ideograph exclusions.
 - Y6. `punctuationCharacters` through `trimmingCharacters(in:)`
   (`trimming_punctuation_other`): the leading and trailing runs of `!`, `(`, `)`, `?`, `.` and
   `-` go, as do U+2018, U+2019 and U+201C (categories Pi and Pf). An input made only of
@@ -1389,24 +1390,48 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   Core Foundation encoding bridge for lossy ASCII on the protocol,
   consistent with the framework path's use of `NSString` for this encoding.
 
-Public probes for the cases Y5 to Y9 and X16 leave open (no golden yet):
+- Y10. `rangeOfCharacter_surrogate_end_string` and
+  `rangeOfCharacter_surrogate_end_substring` record the preceding BMP scalar for
+  the inverted set, and nil for the supplementary scalar set, in all four
+  directions and anchoring combinations. A nonempty range ending at a low
+  surrogate therefore excludes the split pair. The corresponding
+  `rangeOfCharacter_surrogate_empty_string` and
+  `rangeOfCharacter_surrogate_empty_substring` record nil throughout for
+  an empty range inside the pair.
+- Y11. `data_non_lossy_ascii_receivers` records nil for strict concrete
+  `String` conversion of the decomposed and supplementary inputs, and a
+  question mark per non-ASCII scalar in lossy concrete conversion.
+  `Substring` and generic `StringProtocol` calls emit lowercase Unicode
+  escapes per UTF-16 code unit for both loss settings. The FoundationEssentials
+  framework path calls into NSString for the protocol overload
+  (`StringProtocol+Essentials.swift`). The ASCII controls and octal escapes
+  follow the existing non-lossy ASCII byte-count rules.
+- Y12. `data_ascii_lossy_receivers_combining` records 0xFF substitutions in
+  concrete calls and question marks in protocol calls for unrelated and
+  stacked combining marks and a musical symbol. `data_ascii_strict_receivers`
+  records nil for both non-ASCII inputs and the original bytes for ASCII.
+  `data_iso_latin1_lossy_receivers` and `data_mac_roman_lossy_receivers`
+  record precomposition of the decomposed letter and two question marks for the
+  supplementary scalar, across all four receiver forms.
+- Y13. In `format_locale_grouping_swiss_scientific`, French Swiss `%e`,
+  `%E` and scientific `%g` use a period and uppercase E. In
+  `format_locale_grouping_swiss_arabic_fraction`, the Arabic numbering system
+  uses Arabic digits and U+066B for the radix, including the scientific field.
+- Y14. The sliced operands of `compare_locale_fold_resume_accents_slices`
+  order the accent variants in opposite directions when swapped and reverse
+  the order of the numbered strings when numeric comparison is added.
+  `compare_locale_fold_resume_expansion_slices` records opposite results when
+  the expansion and numbered operands are swapped.
 
-- Y5, `letters.contains(_:)` over the Tangut ranges: `characterSet_letters_plane1` records
-  the membership runs of all of plane 1.
-- X16 on slices: `compare_locale_fold_resume_accents_slices` and
-  `compare_locale_fold_resume_expansion_slices` compare `Substring` values left after
-  dropping one leading character from each operand.
-- Y8, a search range that ends inside a surrogate pair or is empty inside one:
-  `rangeOfCharacter_surrogate_end_substring`, `rangeOfCharacter_surrogate_end_string`,
-  `rangeOfCharacter_surrogate_empty_substring` and
-  `rangeOfCharacter_surrogate_empty_string` search forwards and backwards, each with and
-  without `anchored`. The `string` probes include generic `StringProtocol` calls.
-- Y9, concrete, sliced and generic receivers with decomposed letters and supplementary
-  scalars: `data_ascii_strict_receivers`, `data_ascii_lossy_receivers_combining` (other
-  combining sequences), `data_non_lossy_ascii_receivers`, `data_iso_latin1_lossy_receivers`
-  and `data_mac_roman_lossy_receivers`.
-- Y7, fractional separators: `format_locale_grouping_swiss_scientific` and
-  `format_locale_grouping_swiss_arabic_fraction`.
+Not probed:
+
+- `rangeOfCharacter(from:options:range:)` with both ends split in different
+  surrogate pairs and `[.anchored, .backwards]` on a nonzero-origin slice.
+- Protocol non-lossy ASCII output bytes for ASCII controls, literal
+  backslashes and Latin-1 boundaries mixed with combining marks.
+- `String.init(bytes:encoding:)` and `String.init(data:encoding:)` with
+  non-lossy ASCII octal and Unicode escapes, malformed escapes, and lone
+  surrogate escapes.
 
 Other open cases include `inverted` of a set other than `decimalDigits`; equality and hashing of
 `StringTransform` values; `String.EnumerationOptions` values built with `init(rawValue:)` from a

@@ -986,3 +986,9 @@ conversion bridge when available. The concrete `String` overload replaces
 non-ASCII scalars with 0xFF (String.md, Y9).
 
 Files changed: `Sources/FoundationEssentials/String/StringProtocol+Essentials.swift`.
+
+### `string-protocol-non-lossy-ascii`
+
+Route protocol calls to the existing Core Foundation encoding hook for non-lossy ASCII.
+Concrete String retains the scalar conversion in FoundationEssentials. The receiver-specific
+behavior is recorded by `data_non_lossy_ascii_receivers` (Foundation/String).

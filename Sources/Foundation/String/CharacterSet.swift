@@ -113,16 +113,16 @@ public struct CharacterSet: Sendable {
     }
 }
 
-/// A letter or mark of `letters` on the target, which leaves some of the standard library's out.
+/// String.md Y5: letters also omits the Tangut ideographs in both blocks.
 private func isLetter(_ scalar: UInt32) -> Bool {
     isLetterOrMark(scalar) && !isLetterLeftOutOnTarget(scalar)
+        && !(0x17000...0x187F7).contains(scalar) && !(0x18D00...0x18D08).contains(scalar)
 }
 
-/// String.md Y5: the supplementary membership runs omit the Tangut
-/// ideographs in both blocks, but include the Tangut components.
+/// String.md Y5: alphanumerics adds the number categories to letters.
 private func isAlphanumeric(_ scalar: UInt32) -> Bool {
     if isLetter(scalar) {
-        return !(0x17000...0x187F7).contains(scalar) && !(0x18D00...0x18D08).contains(scalar)
+        return true
     }
     switch assignedScalar(scalar)?.properties.generalCategory {
     case .decimalNumber, .letterNumber, .otherNumber: return true

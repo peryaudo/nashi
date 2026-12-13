@@ -318,8 +318,8 @@ extension StringProtocol {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
     public func data(using encoding: String.Encoding, allowLossyConversion: Bool = false) -> Data? {
 #if !FOUNDATION_FRAMEWORK
-        if encoding == .ascii && allowLossyConversion,
-           let data = _cfStringEncodingConvert(string: String(self), using: encoding.rawValue, allowLossyConversion: true) {
+        if encoding == .nonLossyASCII || (encoding == .ascii && allowLossyConversion),
+           let data = _cfStringEncodingConvert(string: String(self), using: encoding.rawValue, allowLossyConversion: allowLossyConversion) {
             return data
         }
 #endif

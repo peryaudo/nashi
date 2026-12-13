@@ -98,9 +98,15 @@ extension StringProtocol {
     public func rangeOfCharacter(from aSet: CharacterSet, options mask: String.CompareOptions = [],
                                  range aRange: Range<Self.Index>? = nil) -> Range<Self.Index>? {
         var range = nashiNSRange(aRange)
-        if range.length > 0 && range.location > 0 {
+        guard range.length > 0 else { return nil }
+        let units = utf16
+        let end = nashiIndex(range.location + range.length)
+        if end != units.endIndex, isLowSurrogate(UInt32(units[end])),
+           isHighSurrogate(UInt32(units[units.index(before: end)])) {
+            range.length -= 1
+        }
+        if range.location > 0 {
             let start = nashiIndex(range.location)
-            let units = utf16
             if isLowSurrogate(UInt32(units[start])),
                isHighSurrogate(UInt32(units[units.index(before: start)])) {
                 range.location -= 1
@@ -483,7 +489,7 @@ enum StringConversion {
         case .japaneseEUC:
             return JapaneseTable.japaneseEUC.encode(units, lossy: lossy)
         case .nonLossyASCII:
-            nashiUnimplemented("String.Encoding.nonLossyASCII")
+            return encodeNonLossyASCII(units)
         }
     }
 
@@ -509,6 +515,32 @@ enum StringConversion {
             nashiUnimplemented("String.Encoding.nonLossyASCII")
         }
     }
+}
+
+/// Encodes each UTF-16 code unit. Supplementary scalars use two Unicode escapes.
+private func encodeNonLossyASCII(_ units: [UInt16]) -> [UInt8] {
+    var bytes: [UInt8] = []
+    bytes.reserveCapacity(units.count)
+    for unit in units {
+        switch unit {
+        case 0x5C:
+            bytes.append(contentsOf: [0x5C, 0x5C])
+        case 0x20...0x7E, 0x09, 0x0A, 0x0D:
+            bytes.append(UInt8(unit))
+        case 0...0xFF:
+            bytes.append(0x5C)
+            for shift in [6, 3, 0] {
+                bytes.append(0x30 + UInt8((unit >> shift) & 7))
+            }
+        default:
+            bytes.append(contentsOf: [0x5C, 0x75])
+            for shift in [12, 8, 4, 0] {
+                let digit = UInt8((unit >> shift) & 15)
+                bytes.append(digit < 10 ? 0x30 + digit : 0x61 + digit - 10)
+            }
+        }
+    }
+    return bytes
 }
 
 /// swift-foundation sends the conversions it has no code for to this function, which
