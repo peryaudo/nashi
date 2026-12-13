@@ -175,6 +175,11 @@ that index; `len` is the value of `length`.
 - S3. `attributedSubstring(from:)` gives an attributed string with the characters and the
   attributes that lie inside the range. The range must lie inside the receiver; a range whose
   location is `len` and whose length is 0 is valid and gives an empty attributed string [ASm].
+  The oracle returned mutable substrings for both immutable and mutable receivers
+  (`n1_substring_immutable_class`, `u6_substring_class`). The range may select just
+  the leading surrogate of U+1F600. The resulting substring has length 1
+  (`u1_substring_splits_pair`) and its Swift `string` reads U+FFFD
+  (`n1_substring_surrogate_split`).
 
 ### A. The attributes of one index, with the effective range
 
@@ -233,7 +238,10 @@ that index; `len` is the value of `length`.
 
 - Q1. `isEqual(to:)` is true when both the text and the attributes of the two strings are the
   same, compared character by character: each character and its attributes must be the same in
-  both [ASm].
+  both [ASm]. For U+00E9 and U+0065 U+0301, attributed text compares unequal
+  (`n3_equal_composed_decomposed`). The same spellings compare equal as Swift keys
+  (`u38_normalization`), yet looking up the decomposed name on text marked with
+  the composed name returns nil (`u38_normalization_as_attribute`).
 - Q2. Equality between an attributed string and a plain string is not simply defined, which is
   given as the reason the class is not a string [G-C].
 
@@ -558,6 +566,10 @@ A trailing star denotes every public probe with that prefix.
 
 ## Not probed
 
+- N1 reads the split pair through Swift `string`. The target compares the UTF-16
+  units of that string for Q1. To check whether equality distinguishes an isolated
+  surrogate from U+FFFD, take the leading half of U+1F600 in plain attributed text
+  and compare it with `NSAttributedString(string: "\u{FFFD}")` using `isEqual(to:)`.
 - N6 exercises the inherited `NSObject.init()` through a subclass with its own storage.
   The target initializes empty base storage. Reading `length` and `string` in a subclass
   that calls `super.init()` without overriding either would test that choice.
