@@ -317,6 +317,8 @@ Behavior
   an absent domain and code.
 - Nil for the object pointer or the range pointer, which the declaration allows:
   `getObjectValue_nil_pointers`, `getObjectValue_nil_range`.
+- A range ending at the string boundary, including an empty range there:
+  `getObjectValue_range_at_end` and the repaired `getObjectValue_range_out_of_bounds`.
 - Agreement with `number(from:)` and with `generatesDecimalNumbers`:
   `getObjectValue_matches_number_from`, `getObjectValue_decimal_numbers`.
 
@@ -377,6 +379,9 @@ Integer and fraction digits
   `minimumFractionDigits_above_maximum`, `maximumFractionDigits_below_minimum`.
 - Limits far above what a `Double` holds: `maximumIntegerDigits_large`,
   `maximumFractionDigits_large`.
+- A maximum above Int32.max for integer digits (`integerDigits_beyond_int32`)
+  and a bounded maximum of 100 for fraction digits (the repaired
+  `fractionDigits_beyond_int32`).
 - With grouping, in scientific and currency styles, and on parsing:
   `minimumIntegerDigits_with_grouping`, `maximumIntegerDigits_scientific`,
   `maximumFractionDigits_currency`, `minimumFractionDigits_parse_unaffected`.
@@ -431,6 +436,9 @@ Multiplier
   percent style: `multiplier_set_formats`, `multiplier_set_parses`, `multiplier_zero`,
   `multiplier_negative`, `multiplier_fraction`, `multiplier_set_nil`,
   `multiplier_one_on_percent`.
+- Nonfinite factors on readback and integer formatting (`multiplier_nonfinite`),
+  readback alone (the repaired `multiplier_nonfinite_parse`) and overflow
+  when dividing a parsed value by a finite factor (`multiplier_scaled_parse_overflow`).
 
 Format patterns
 - The pattern syntax itself (the iOS pages name none; the macOS-only `format` page points to
@@ -662,6 +670,9 @@ The names below use the abbreviations in the public probe index above.
   `currencyCode_changes_symbol` and `currencyCode_fraction_digits` show
   the symbol and precision following the currency. Lowercase codes read
   back unchanged (`currencyCode_lowercase`).
+  `locale_unknown_identifier` retains xx_YY and writes 1234.5 without
+  grouping. `locale_empty_identifier` retains the empty identifier and
+  writes the currency sign, U+00A0 and 1,234.50.
 - `string_from_integer_widths` preserves every digit through UInt64.max.
   `string_from_bool` gives 1 and 0, `string_from_float` includes the
   Float approximation, and `string_from_negative_zero` retains the sign.
@@ -679,14 +690,30 @@ The names below use the abbreviations in the public probe index above.
   and fullwidth digits, and style affixes can parse. A leading plus and
   trailing letters fail. Missing currency and percent signs fail in the
   strict cases. `isLenient_true_parses` accepts missing and spaced currency
-  symbols but still rejects trailing letters. `number_from_spaces` and
-  `number_from_other_whitespace` accept surrounding spaces, a leading tab
-  and trailing NBSP but reject a trailing newline. `number_from_nonfinite_text`
-  and `notANumberSymbol_custom_round_trip` reject NaN and bare infinity
-  but accept the signed infinities. `zeroSymbol_parse` accepts the zero
+  symbols but still rejects trailing letters.
+- `number_from_unconfigured` accepts 42.75 and rejects "1,234".
+  In en_US decimal style, `number_from_misplaced_grouping` rejects short
+  and long groups, doubled commas and a comma in the fraction.
+  `number_from_repeated_decimal_separator` accepts ".5" and "5." but
+  rejects "..5" and "4.5.6". In de_DE, `number_from_other_locale_separators`
+  accepts "1.234,5" and rejects "1,234.5".
+- `number_from_spaces` and `number_from_other_whitespace` accept surrounding
+  spaces, a leading tab or em space and trailing NBSP but reject a trailing
+  newline. In fr_FR, even with leniency off, `number_from_ascii_space_grouping`
+  parses both "98 765,25" and the same input with the locale separator
+  as 98765.25. In en_US, `isLenient_grouping` accepts "1 234" but rejects
+  "1,2,3" with leniency on.
+- `number_from_scientific_style` accepts a negative exponent and plain
+  "42". `number_from_percent_spaced` rejects "25 %" and reads "2.5%" as
+  0.025. `number_from_spellOut` reads "one hundred twenty-three" as 123
+  and rejects both "123" and "Twelve".
+- `number_from_nonfinite_text` rejects NaN and bare infinity but accepts
+  the signed infinities. `notANumberSymbol_custom_round_trip` writes
+  "not-a-number" and gets nil parsing it. `zeroSymbol_parse` accepts the zero
   string and numeric zero. `number_from_result_kind` gives integer text
-  even for 42.0. `number_from_large` preserves Int64.max and rejects the
-  401-digit input.
+  even for 42.0. `number_from_large` preserves Int64.max as text, gives
+  a Double value of 9.223372036854776e+18 for the next integer and rejects
+  the 401-digit input.
 - `getObjectValue_subrange`, `getObjectValue_partial_match` and
   `getObjectValue_leading_space_range` preserve the location and report
   the consumed length including leading spaces. Nil pointers are allowed
@@ -695,15 +722,17 @@ The names below use the abbreviations in the public probe index above.
   result, unchanged range and NSCocoaErrorDomain 2048. An empty range
   within text fails but the empty string returns nil without throwing
   (`getObjectValue_empty_range`, `getObjectValue_empty_string*`).
-  An empty range at the end of "123" throws, leaves a nil object and
+  An empty range at the end of "123" throws, yields no number and
   keeps the range (3, 0) in `getObjectValue_range_at_end`.
   The repaired `getObjectValue_range_out_of_bounds` uses only valid ranges
-  of "123". It gets 23 for (1, 2), throws with nil for (3, 0) and gets
+  of "123". It gets 23 for (1, 2), throws with no number for (3, 0) and gets
   123 for (0, 3). Each range stays unchanged. See "Ended the process"
   for the earlier version.
   `generatesDecimalNumbers_default` is false. When true, decimal results
   include 0.1 and 12345678901234570000 for the longer fractional input
   (`generatesDecimalNumbers_true_parses`, `generatesDecimalNumbers_precision`).
+  `getObjectValue_decimal_numbers` also gives an NSDecimalNumber with
+  text "0.1". `generatesDecimalNumbers_nonfinite` gets nil for "NaN".
 - `allowsFloats_false_parses` rejects decimal points for full input.
   `allowsFloats_false_get_object_value` consumes just the integer prefix.
   `allowsFloats_false_exponent_and_grouping` accepts an integral exponent
@@ -732,10 +761,14 @@ The names below use the abbreviations in the public probe index above.
   `maximumSignificantDigits_zero`). Also contrary to [sig], minimum
   integer padding survives in `usesSignificantDigits_ignores_fraction_digits`.
   `usesSignificantDigits_true_formats` shows six significant digits.
+  Turning the flag off retains a minimum of five but writes 1.5
+  without padding (`minimumSignificantDigits_without_uses_flag`).
   `integerDigits_beyond_int32` retains a maximum of Int32.max + 1,
   writes 1,234 and then writes 005 after a minimum of three is set.
   The repaired `fractionDigits_beyond_int32` reads back a maximum of
-  100 and a minimum of two. It no longer tries a value beyond Int32.
+  100 and a minimum of two. `maximumFractionDigits_large` reads back
+  340, writes "0.25" and gives three characters for 0.1. Neither
+  golden establishes a fraction limit beyond Int32.
 - `formattingContext_default` gives unknown. Sentence start, standalone
   and list item capitalize English words while mid-sentence leaves them
   lowercase (`formattingContext_spellOut_*`, `formattingContext_survives_style_change`).
@@ -746,16 +779,18 @@ The names below use the abbreviations in the public probe index above.
   `paddingCharacter_default`, `paddingCharacter_multiple_characters`,
   `paddingCharacter_non_bmp`). `paddingPosition_<P>_*` shows padding
   on the selected side of an affix.
+  A narrow width leaves "1,234,567" intact (`formatWidth_narrower_than_number`).
+  `formatWidth_parse_padded` reads both `******42` and `42` as 42.
 - `multiplier_default` gives nil, both `multiplier_percent_*` cases
   give 100, and nil restores that factor (`multiplier_set_nil`).
   An explicit factor replaces it (`multiplier_one_on_percent`).
   Zero formats to zero and fails to parse (`multiplier_zero`).
   `multiplier_fraction` writes integer 9 scaled by 0.5 as 4.
-  `multiplier_nonfinite` reports NaN and infinities on readback.
+  `multiplier_nonfinite` reports NaN and infinities on readback. It
+  formats integer 5 with NaN, positive infinity and negative infinity
+  as "0", grouped Int64.max and grouped Int64.min respectively.
   The repaired `multiplier_nonfinite_parse` reads back positive infinity
-  as infinite and NaN as NaN without any conversions. Scaling
-  integer 5 by NaN, positive infinity and negative infinity gives grouped
-  zero, Int64.max and Int64.min respectively. The target uses NSNumber's
+  as infinite and NaN as NaN without any conversions. The target uses NSNumber's
   signed integer conversion on scaled signed integers. With a multiplier
   of 1e-300, `multiplier_scaled_parse_overflow` rejects "1000000000"
   and reads "1" as 9.999999999999999e+299.
@@ -783,6 +818,9 @@ The names below use the abbreviations in the public probe index above.
   changes the groups left of the first, and `secondaryGroupingSize_zero_after_set`
   restores the primary size. `minimumGroupingDigits_default` gives one
   and `minimumGroupingDigits_locale_default_es_ES` gives two.
+  With a minimum of two in en_US, `minimumGroupingDigits_set_formats`
+  writes "1234" and "12,345". `minimumGroupingDigits_parse` accepts
+  both "1,234" and "1234".
   `alwaysShowsDecimalSeparator_true_formats` and
   `alwaysShowsDecimalSeparator_scientific_style` include a separator
   even with no fractional part.
@@ -796,18 +834,20 @@ The names below use the abbreviations in the public probe index above.
   both the getter and output after changing the negative symbol.
 - `copy_is_independent`, `copy_keeps_configuration` and `copy_keeps_locale`
   show separate objects retaining settings. `equal_copy` and
-  `equal_same_configuration` show identity equality. `coding_round_trip`
-  and `coding_round_trip_symbols` preserve the selected digit limit,
-  locale and custom strings. Both turn off the new reader's initial
+  `equal_same_configuration` show identity equality.
+- `coding_round_trip` reads back a maximum of three fraction digits
+  and formats 1234.5678 as "$1,234.568". `coding_round_trip_symbols`
+  reads back de_DE and formats -1234567.5 as "(1_234_567,5)". Both
+  archive and decode successfully. Both turn off the new reader's initial
   secure-coding setting before decoding, contrary to the general restriction
   in NSCoding.md D28. `coding_secure_coding_required` throws.
 
 ## Not probed on the target
 
 - For a maximum fraction limit of Int32.max + 1, the target keeps
-  the value and omits the override when configuring ICU. Assignment
-  and readback alone would test this. With positive infinity or NaN
-  as multiplier the target divides a parsed "5" by that factor and
+  the value and omits the override when configuring ICU. A readback
+  immediately after assignment would test retention. With positive infinity
+  or NaN as multiplier the target divides a parsed "5" by that factor and
   accepts only finite results. See the original timeouts below.
 - Negative range components have no recorded result. For (-1, 1) or
   (0, -1) on "123" the target throws a formatting error.
