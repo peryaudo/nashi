@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/a5_expiring_entry_order",
+  "records": [
+    {
+      "key": "entered_within_wait",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["returned", "entered"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "356b68352f27ac65e6e3a14a94631ae6556d7caf9ff236872c5e09b98da30caa"
+}
