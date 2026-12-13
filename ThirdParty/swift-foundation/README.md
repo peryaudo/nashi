@@ -818,5 +818,6 @@ Files added: `Sources/FoundationInternationalization/Locale/Locale+AvailableIden
 
 ### `legacyCanonicalIdentifier`
 
-`Locale.swift` validates and passes only the ASCII prefix before the first
-NUL to the legacy C canonicalizers (U45).
+`Locale.swift` validates every byte of the input against the ASCII and 256-byte
+limits before calling the legacy C canonicalizers. On valid input the C
+string ends at the first NUL (U44–U46, U48–U49).

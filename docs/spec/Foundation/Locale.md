@@ -680,17 +680,32 @@ All probe names in this section are under `Foundation/Locale`.
   and the results retain DEL.
 - U45. `canonical_embedded_nul_inputs` records the canonical form of the
   prefix before the first NUL for all four APIs, including an empty result for
-  a leading NUL. The target validates ASCII on that prefix.
+  a leading NUL. See U49 for validation of the full input.
 - U46. `canonical_length_boundary` records nonempty results for all four APIs
   at the tested lengths from 153 through 256 bytes and empty results at 1000
   bytes. The locale forms retain the uppercased long variants, while the
   language forms return `en-US` or `he-IL` for those inputs. The long keyword
-  value is dropped in both forms. The target uses a provisional 512-byte
-  working buffer including the terminator.
+  value is dropped in both forms.
+- U47. `nslocale_measurement_system_for_key` records the same strings for
+  direct and bridged instances. The tested `ms` keywords leave the result
+  unchanged, while `measure` changes it and `rg` selects the effective region.
+  `nslocale_measurement_system_by_region` records "U.K." for GB, MM and UK,
+  "U.S." for LR and US, and "Metric" for the other 674 two-letter regions.
+- U48. `canonical_length_cutoff` records empty results for every length from
+  257 through 1000 bytes across the four ASCII shapes and all four APIs.
+  Together with U46, this sets the target input limit at 256 bytes.
+- U49. `canonical_bytes_after_nul` records empty results for the tested
+  non-ASCII scalars on either side of NUL and for the long ASCII suffix.
+  With a DEL suffix the canonicalizers return the canonical prefix.
+  The target validates the entire input before C string processing.
 
 - `CharacterSet.contains(_:)` is already in `api-docs/Foundation.json`; the implementation is not a probe matter.
 
 ## Not probed
+
+- The legacy measurement-system key for language-only identifiers other than
+  the recorded empty and root identifiers, and for unknown `measure` values.
+  Inputs such as `en`, `my`, and `en_GB@measure=unknown` would settle these.
 
 - Aliases and script defaults beyond U39 to U43: inputs of more than three letters that no
   table of U40 lists, three-letter languages outside `iso_language_codes` and that source file in

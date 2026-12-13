@@ -164,12 +164,26 @@ extension NSLocale {
         case .alternateQuotationBeginDelimiterKey: return alternateQuotationBeginDelimiter
         case .alternateQuotationEndDelimiterKey: return alternateQuotationEndDelimiter
         case .measurementSystem:
-            switch locale.measurementSystem {
+            switch legacyMeasurementSystem {
             case .us: return "U.S."
             case .uk: return "U.K."
             default: return "Metric"
             }
         default: return nil
+        }
+    }
+
+    // Regional classification recorded by the legacy key (Locale memo, U47).
+    private var legacyMeasurementSystem: Locale.MeasurementSystem {
+        let components = Locale.Components(identifier: localeIdentifier)
+        if let system = components.measurementSystem { return system }
+        if localeIdentifier.isEmpty { return .us }
+
+        switch locale.region?.identifier {
+        case "GB", "MM", "UK": return .uk
+        case "LR", "US": return .us
+        case nil: return locale.measurementSystem
+        default: return .metric
         }
     }
 

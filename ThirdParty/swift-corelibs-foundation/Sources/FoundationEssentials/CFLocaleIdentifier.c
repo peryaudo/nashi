@@ -15,8 +15,7 @@
 #include <_foundation_unicode/uloc.h>
 #include <_foundation_unicode/uenum.h>
 
-// Working capacity for legacy ASCII locale identifiers, including the terminator.
-// The exact oracle cutoff is unmeasured (Foundation/Locale memo, U46).
+// Working capacity for canonicalization, including room for alias expansion.
 enum {
     kLocaleIdentifierCStringMax = 512
 };
