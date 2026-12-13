@@ -338,6 +338,13 @@ Probe names below are relative to Foundation/DateComponents.
   On the target, each nested reference class owns its keyed coding.
   `NSDateComponents` decodes the calendar and zone through those classes.
   `NSTimeZone` requires the data field and resolves the zone by identifier.
+  The standalone archive goldens record the same results with secure and nonsecure
+  decoding. `archive_standalone_calendar_root` returns the Gregorian identifier,
+  `archive_standalone_locale_root` returns `ja_JP`, and
+  `archive_standalone_timezone_root` returns `Asia/Tokyo` with a 32,400-second offset
+  at the Unix epoch. `archive_typed_fields_in_other_archive` records `buddhist`,
+  `fr_FR`, and `Europe/Paris` in both decoding modes for fields stored under
+  separate keys.
 - U13 through U16. `bridge_from_object_flags` records that an unset leap-month flag
   bridges as nil and explicitly set false and true retain their values. The bridge array,
   type and AnyHashable probes record the object representation and value equivalence.
@@ -349,7 +356,11 @@ Probe names below are relative to Foundation/DateComponents.
 
 ## Target conformance
 
-The Nashi target judge reported `218/218 PASS` for the public probes in this area.
+The Nashi target judge reported `222/226 PASS (4 FAIL)`. The three standalone
+archive probes and the typed-fields probe fail to compile. The Foundation API
+inventory lacks the `NSCalendar` identifier type, initializer and getter, the
+`NSLocale.localeIdentifier` getter, and the `NSTimeZone` name initializer,
+name getter, and date-based offset method used by those probes.
 
 ## Not probed
 
@@ -361,9 +372,6 @@ The Nashi target judge reported `218/218 PASS` for the public probes in this are
 - Archive a nonzero fixed-offset time zone and an autoupdating zone to determine the
   keyed name and data. Decode a named zone whose supplied TZif data differs from
   the installed zoneinfo to determine whether decoding honors the supplied rules.
-- Standalone roots (`archive_standalone_*_root`) and typed fields in another archive
-  (`archive_typed_fields_in_other_archive`) of `NSCalendar`, `NSLocale`, `NSTimeZone`, decoded
-  secure and nonsecure, are probed; goldens pending.
 - Check the class-description prefix for empty components and check class hashes across processes.
 - Check validity with a negative nanosecond at the start of a minute.
 
