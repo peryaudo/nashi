@@ -434,6 +434,9 @@ Errors
   In `enumerator_url_package_suffixes_extra`, the oracle lists all 24 directories.
   It omits children under `.pkg`, `.mpkg`, `.scptd`, `.band`, `.service`, `.wdgt`,
   and `.lpdf`, and visits children under the other 17 tested suffixes.
+  In `enumerator_url_package_suffixes_wide`, all 48 directories are yielded.
+  The enumerator omits children under `.pages-tef`, `.rtfd`, `.dSYM`,
+  `.imovielibrary`, and `.band`, and visits children under the other 43 suffixes.
   In `enumerator_url_package_metadata`, children of both `.app` directories are skipped,
   with or without `Contents/Info.plist`. Children of both suffixless directories, the `.txt`
   directory with that file, and both `.zzqpkg` directories are visited. The probe records
@@ -485,16 +488,6 @@ Errors
   document-type declarations. A paired app-build probe could settle the effect of a declaration
   on that suffix. It would still take a general rule or a complete authoritative source for
   the default suffix domain to implement package classification under R68.
-  The suffix probes, including `enumerator_url_package_suffixes_extra`, record examples
-  from the fixed app build. They leave the behavior of unobserved suffixes and the effect
-  of app declarations open. R68 requires a general rule or a complete authoritative source
-  before implementing classification.
-- Answer to the review findings on package classification (R68). No probe can supply a
-  complete authoritative suffix list or a paired app build; `enumerator_url_package_suffixes_wide`
-  adds 48 further system and document suffixes (public) to widen the recorded domain, so the
-  implementer derives the rule from the union of the suffix goldens. A paired app-build
-  comparison with and without a document-type declaration stays unprobeable from probe files
-  and is unresolved; the implementation must not claim that declarations are or are not relevant.
 - AppleDouble filtering for symbolic links and other non-directory entries in URL enumeration.
   Compare `._`-prefixed links to files and directories, dangling links, and FIFOs against the
   regular-file and directory cases in `enumerator_url_appledouble`.
@@ -538,3 +531,9 @@ The latest flow run of `make conform FILTER=Foundation/FileManager` exited 2 and
 reported `Foundation/FileManager: public 246/252 PASS (6 TRAP)`. The new
 `enumerator_url_package_suffixes_extra` probe traps at the same unimplemented
 package-classification check as the five probes above.
+
+The subsequent flow run of `make conform FILTER=Foundation/FileManager` exited 2 and
+reported `Foundation/FileManager: public 246/253 PASS (7 TRAP)`. The wide suffix
+probe reaches the same unimplemented package classification as the preceding six.
+The suffix goldens provide observations for individual extensions in the oracle app.
+R68 requires a complete authoritative suffix domain or a general classification rule.
