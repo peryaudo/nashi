@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/replacingCharacters_mark_other",
+  "records": [
+    {
+      "key": "removeMark",
+      "kind": "value",
+      "value": ["61", "65", "62"]
+    },
+    {
+      "key": "removeBase",
+      "kind": "value",
+      "value": ["61", "301", "62"]
+    },
+    {
+      "key": "addMark",
+      "kind": "value",
+      "value": ["61", "65", "323", "301", "62"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a267f02029b99890973704ee7582bfaa9344d1332315404225e53f215e87f11"
+}

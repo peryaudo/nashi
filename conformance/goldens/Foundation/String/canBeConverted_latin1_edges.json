@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/canBeConverted_latin1_edges",
+  "records": [
+    {
+      "key": "nbsp",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "x80",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "x101",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mixed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fd31280821a4af050586a394197c6c6e99a2fcec2e76ffd2ffeda7cae116c59"
+}

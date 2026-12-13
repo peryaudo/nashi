@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/paragraphRange_line_separator_other",
+  "records": [
+    {
+      "key": "p1",
+      "kind": "value",
+      "value": [0, 4]
+    },
+    {
+      "key": "l1",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "p2",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "l2",
+      "kind": "value",
+      "value": [6, 7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1322afdb9dabd8547500dbc75859fa0092bc689a4a87beb312aa69adb4eec5dd"
+}

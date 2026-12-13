@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/compare_case_insensitive_inner_range",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "less",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6bf1782d48a7603dcc43a6e9c71745de0b1e48c20b60112f47e4afffc62d91e4"
+}

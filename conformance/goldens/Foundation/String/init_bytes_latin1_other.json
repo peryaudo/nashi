@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/init_bytes_latin1_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["c0", "ff", "80"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1504686d0d4b77165f4467931116ceb9f7da587bff51a2723eecb960929d78e2"
+}

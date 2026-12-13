@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/lengthOfBytes_utf8_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d0db8c2d1e87cf7aadb76249a36011afac99cbb3faaf073bde5ade0442f9e25"
+}

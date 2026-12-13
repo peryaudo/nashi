@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/compare_forced_ordering_ties",
+  "records": [
+    {
+      "key": "lowerFirst",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "differs",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da4f7dfdcb896c581b068a6b74bee0788f9ac151acfb5685f84bd1804f92e7c7"
+}

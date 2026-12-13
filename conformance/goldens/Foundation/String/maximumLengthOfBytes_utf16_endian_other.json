@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/maximumLengthOfBytes_utf16_endian_other",
+  "records": [
+    {
+      "key": "be",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "le",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c4ca1b0c5a6ba3f96645a8aabea080a0ecebaa808d9dc6719cb889a3f018165"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/replacing_regex_anchors_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "#ne #wo  #hree"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ">abc"
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": "abc<"
+    },
+    {
+      "key": "d",
+      "kind": "value",
+      "value": "--"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a5a702f17a461b76c2667ca395ed0bf108117686554e285a6acf084ac8da58b"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/lengthOfBytes_latin1_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ea8492fa54a10a31403947a244ab22d16bcdf35ed9f21b6366b88f379474a49"
+}

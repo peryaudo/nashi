@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/String/percent_remove_invalid_utf8_other",
+  "records": [
+    {
+      "key": "overlongA",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "overlong3",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "loneCont",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tooHigh",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "truncated",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "513238a7ada5fe387a1d9e576b75a3c77daf27320a8f008e9d18d0134a905783"
+}

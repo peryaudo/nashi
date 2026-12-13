@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/folding_diacritic_sentence",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "Arvizturo tukorfurogep"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "naive facade"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c0aa8900f54b80565550c79cecd61b6a46c1e7794ea013b9ac9e12f954b0bb9"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/decomposedCompatibility_symbols_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["53", "4d"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["54", "4d"]
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": ["31"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "205140c754e3fc5bcd78fc91abb9d55424ef483de2d28f3f86f5491195d51e7d"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/format_locale_arguments_other",
+  "records": [
+    {
+      "key": "fr",
+      "kind": "value",
+      "value": "2,25 m"
+    },
+    {
+      "key": "us",
+      "kind": "value",
+      "value": "2.25 m"
+    },
+    {
+      "key": "de",
+      "kind": "value",
+      "value": "1.234.567|0,5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf1013e6d8fd73a210d1c82ada5de63416f46dee8fbc03fbc48c2340a34e8cba"
+}

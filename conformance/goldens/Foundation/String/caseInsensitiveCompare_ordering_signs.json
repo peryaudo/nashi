@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/caseInsensitiveCompare_ordering_signs",
+  "records": [
+    {
+      "key": "upperLeft",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "lowerLeft",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "prefix",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1c162b9b0ad51eada57339d0fec34a3987688778dca6a40392eb0763a24046e"
+}

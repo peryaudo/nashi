@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/commonPrefix_plain_words",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "inter"
+    },
+    {
+      "key": "none",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "whole",
+      "kind": "value",
+      "value": "abc"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80310f5c911fb01e2ccd809d1280193e3241c9989dc011bad6fbc38b8e1e2dc9"
+}

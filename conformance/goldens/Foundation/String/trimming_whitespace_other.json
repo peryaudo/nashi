@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/trimming_whitespace_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "\n\tz\t\n"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "y"
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": "z"
+    },
+    {
+      "key": "d",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fa519c83fcfab763102cd1de0725263cd22791602a6b26d7e4abe9c4f2578a5"
+}

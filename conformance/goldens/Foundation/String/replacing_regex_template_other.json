@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/replacing_regex_template_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "13/12/2026"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "bbaab"
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": "a\\b"
+    },
+    {
+      "key": "d",
+      "kind": "value",
+      "value": "$1y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee00b842b3ac7c83a29567ddb847bd71b263ca1459f9c93fe54f4521cd10339c"
+}

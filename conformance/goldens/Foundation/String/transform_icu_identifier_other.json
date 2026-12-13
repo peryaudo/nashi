@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/transform_icu_identifier_other",
+  "records": [
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": "abc def"
+    },
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": "ABC DEF"
+    },
+    {
+      "key": "title",
+      "kind": "value",
+      "value": "Abc Def"
+    },
+    {
+      "key": "latin",
+      "kind": "value",
+      "value": "a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73a604652821aafdf2eacb79baff7bea4f12d4556c42b3b0e0c0252934e9f1aa"
+}

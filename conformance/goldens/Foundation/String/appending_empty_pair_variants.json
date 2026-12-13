@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/appending_empty_pair_variants",
+  "records": [
+    {
+      "key": "emptyThenText",
+      "kind": "value",
+      "value": "z"
+    },
+    {
+      "key": "textThenEmpty",
+      "kind": "value",
+      "value": "z"
+    },
+    {
+      "key": "emptyCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3add84b307aa5ffd7df4fa3fd0d451956da5c914750636f81ec98ab9e300d7e"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/lineRange_multi_line_selection",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [0, 6]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": [0, 4]
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": [4, 11]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "095f23e46b16f90edd35382cd0e42bc12b8b8cdc0b565bd2eb3f89f33a615aaf"
+}

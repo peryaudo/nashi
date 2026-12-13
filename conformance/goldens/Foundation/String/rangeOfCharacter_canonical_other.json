@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_canonical_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e84bfdd976ac00e7175d4c0e05fda5e746339733f3365052a8108598b01b0e73"
+}

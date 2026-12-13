@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/format_locale_integer_grouping_variants",
+  "records": [
+    {
+      "key": "en",
+      "kind": "value",
+      "value": "1,234,567"
+    },
+    {
+      "key": "de",
+      "kind": "value",
+      "value": "1.234.567"
+    },
+    {
+      "key": "in",
+      "kind": "value",
+      "value": "1,23,45,678"
+    },
+    {
+      "key": "neg",
+      "kind": "value",
+      "value": "-1 234"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44db621fb95557e7bd5fffc57766f03c7ec4778bb2b30bf4abf67cc99f9a59f1"
+}

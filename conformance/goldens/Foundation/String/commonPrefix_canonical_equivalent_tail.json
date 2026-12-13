@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/commonPrefix_canonical_equivalent_tail",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["63", "61", "f1", "6f", "6e"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["65", "301"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e77a6cf1392081c62055605db382c7dcff1b9c0cbb96b6b1644c02a7821f73d5"
+}

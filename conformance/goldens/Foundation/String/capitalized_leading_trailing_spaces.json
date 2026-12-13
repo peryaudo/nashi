@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/capitalized_leading_trailing_spaces",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "   One   Two "
+    },
+    {
+      "key": "tabs",
+      "kind": "value",
+      "value": "A\tB\nC"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05fe805b4c61739f6c45dd840a8f82e6feac5077f263fbba55ec6d827c5740f0"
+}

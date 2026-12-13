@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/appending_mark_after_vowel",
+  "records": [
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": ["70", "65", "301", "71"]
+    },
+    {
+      "key": "characterCount",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75658f8324c8bfa5d9c936aeb2ac8aed2086c4f8493d2387e4d3d22e1e8d85cd"
+}

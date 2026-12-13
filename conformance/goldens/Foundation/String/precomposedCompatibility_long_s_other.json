@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/precomposedCompatibility_long_s_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["1e69"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["73"]
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": ["66", "69"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9507b1874449c893a960188a79213ecec645e22beca6cf03c201b63b57d78bf"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/appending_three_step_chain",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "xyzw"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2716458f71f5870e572c9f49b3d94c829e41693e121d21ace301d080802199f2"
+}

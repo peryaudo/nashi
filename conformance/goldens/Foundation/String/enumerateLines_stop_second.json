@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/enumerateLines_stop_second",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["u", "v"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e90e705f5fb8b23db574c8778762d55bb87c21e940af8d5b63c6ca3b6b9720f"
+}

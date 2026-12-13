@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/compare_numeric_version_strings",
+  "records": [
+    {
+      "key": "greater",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "equalLeading",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8aa47169ccc3026b39d8647a13923e14b8626caad119298f1eaa7ff901108d0"
+}

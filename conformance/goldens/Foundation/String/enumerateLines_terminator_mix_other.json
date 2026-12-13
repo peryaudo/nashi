@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/String/enumerateLines_terminator_mix_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": [
+        ["70"],
+        ["71"],
+        [],
+        ["72"],
+        ["73"],
+        ["74"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3b63a868560426939d5aeded2ccd28475617e7f7cc779969d7f417fae5f517d"
+}

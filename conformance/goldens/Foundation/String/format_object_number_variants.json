@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/format_object_number_variants",
+  "records": [
+    {
+      "key": "neg",
+      "kind": "value",
+      "value": "<-123>"
+    },
+    {
+      "key": "dbl",
+      "kind": "value",
+      "value": "<-0.5>"
+    },
+    {
+      "key": "big",
+      "kind": "value",
+      "value": "<1234567>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06eefb4a2140cbf27df299926bf2dd416a7e1b86c826455705e8c88c187aa7c9"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/range_partial_grapheme_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": [3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8e8d9f3140f3943b272c635100a2d555f3e85fe3e2248ae254da08662d75224"
+}

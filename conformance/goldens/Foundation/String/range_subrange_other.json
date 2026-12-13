@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/range_subrange_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [3, 6]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": [3, 6]
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76e23db0d97216fc5d877d2771a439774e3cadd99f8bc929052ceb13e7691a47"
+}

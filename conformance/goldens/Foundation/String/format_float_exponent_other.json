@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/format_float_exponent_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "1.234568E+04|6e+00|1.234E-05"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "100000|1e+06|0.0001"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "801b65934c30913f428e0abac151e659ce241f905a9faac8f9b45c162b6818da"
+}

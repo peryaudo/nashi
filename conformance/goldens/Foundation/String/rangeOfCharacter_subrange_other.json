@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_subrange_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "d",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14baec88f1f2a6f6a9f3c76b063f8ceaa725662c9f4a7986c379129d226d1259"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/maximumLengthOfBytes_utf8_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": 15
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "d",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5439bbb28a9d66233149b1fea0887c8b6fa07f9aa5e932ff16fe8a579ebeb197"
+}

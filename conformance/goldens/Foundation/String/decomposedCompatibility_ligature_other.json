@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/decomposedCompatibility_ligature_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["66", "69", "66", "66", "69"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["73", "323", "307"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48e2841e72f380a43c63a3d6c7d2515bfa30422115df8d1b730577eb83c1372e"
+}

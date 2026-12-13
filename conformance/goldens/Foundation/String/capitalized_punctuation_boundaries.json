@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/capitalized_punctuation_boundaries",
+  "records": [
+    {
+      "key": "quotes",
+      "kind": "value",
+      "value": "'Tis \"Fine\" Isn't"
+    },
+    {
+      "key": "semicolon",
+      "kind": "value",
+      "value": "X;Y,Z.W-V"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6dfd09337647785fae5c78ec1297c8ab98f2680ee6b9d8b87ac7c62f5f6dafe8"
+}

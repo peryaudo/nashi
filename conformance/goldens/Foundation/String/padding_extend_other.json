@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/padding_extend_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "ab-----"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "x"
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": "zzz"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3222b2d9d6cfcaefeab32eaf10756c19c13d878b4936f4eded2b961ab1746350"
+}

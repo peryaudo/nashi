@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/trimming_combining_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["65"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["65"]
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": ["78", "65", "301"]
+    },
+    {
+      "key": "d",
+      "kind": "value",
+      "value": ["301"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e1e3ca9e9ea3cf23529c024acd9bf2b7a6d91ccb0befdb6461104e9bec257b3"
+}

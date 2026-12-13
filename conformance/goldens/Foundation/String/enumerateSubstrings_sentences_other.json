@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/String/enumerateSubstrings_sentences_other",
+  "records": [
+    {
+      "key": "substrings",
+      "kind": "value",
+      "value": ["Hi there! ", "Is it? ", "Yes... ", "Done."]
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 10],
+        [10, 17],
+        [17, 24],
+        [24, 29]
+      ]
+    },
+    {
+      "key": "enclosing",
+      "kind": "value",
+      "value": [
+        [0, 10],
+        [10, 17],
+        [17, 24],
+        [24, 29]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52e45efd1a36976c4339df4734276246eb0c5233b3f7d92cfbfd7cf6c905fe82"
+}

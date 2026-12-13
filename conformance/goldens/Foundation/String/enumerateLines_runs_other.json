@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/enumerateLines_runs_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": [
+        [],
+        [],
+        ["6b"],
+        []
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0ca192b87dd58ba8adc13ac10fdaecb8c4cc93d22abb04f1322cc05f6d3d49b"
+}

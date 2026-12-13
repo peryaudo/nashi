@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/percent_add_query_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "k=v&x=y%20z"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "a+b%25c"
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": "q?/:@"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a56fb9e75b7adaf3110ab6a53fb5c489c51200f62a3f89bb74bd72dc1d24b50"
+}

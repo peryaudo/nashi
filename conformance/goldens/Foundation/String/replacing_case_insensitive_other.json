@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/replacing_case_insensitive_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "bbbb"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "x x"
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4adbc41f6d3b2b3833535cb61a65fa1bf511fb662d9e0373cfe0eda216e3e0de"
+}

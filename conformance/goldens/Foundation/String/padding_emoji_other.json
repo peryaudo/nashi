@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/padding_emoji_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "😀---"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "a😀****"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7573a906155ac4ff00fbd61a2bee32217764d3b4ef00fcdd79bf44e5a277784"
+}

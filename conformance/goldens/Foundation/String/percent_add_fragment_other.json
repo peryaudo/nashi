@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/percent_add_fragment_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "a%20b/c?d%23e"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "%7Bx%7D%7C%22y%22%3Cz%3E"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe00dfcacd31aa34c0dce96a0934c3c9f9b413b067a57f034549ec5bee4d58f7"
+}

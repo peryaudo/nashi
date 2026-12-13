@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/data_utf16_bom_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [255, 254, 97, 0, 98, 0, 99, 0]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": [255, 254]
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": [255, 254, 66, 48]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a78bdc7619e60e7276c9ada85f521ec65fbcf3b2b53bcce38a273c6c51c695d1"
+}

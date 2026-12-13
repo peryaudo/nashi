@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/format_locale_arguments_nil_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "007:002.5"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "-1,1000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39dea514eed21e53ca4cfb5bdaaaa264369dfbfa5759ced35109e4ec598bce61"
+}

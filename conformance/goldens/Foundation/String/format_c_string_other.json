@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/format_c_string_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "[abcdefgh][ab][abc   ]"
+    },
+    {
+      "key": "w",
+      "kind": "value",
+      "value": "[  xyz][]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34940aebd985ae662105a4be6a602475f412fc17f59b7f449d477ef8ab5036b5"
+}

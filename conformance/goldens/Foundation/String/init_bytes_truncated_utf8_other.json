@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/init_bytes_truncated_utf8_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": "ab"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f75ed796a8e45cef87b2edc761677e4c9350883968f5b13c4c3b270a44fbe9a5"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/compile_option_types_construction",
+  "records": [
+    {
+      "key": "rawA",
+      "kind": "value",
+      "value": 70
+    },
+    {
+      "key": "rawC",
+      "kind": "value",
+      "value": 512
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aaac7a9a9da9b8fa9bc2215dd5b90761a7aa4a1a7c358e962e1a17095e2d2d3f"
+}

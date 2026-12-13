@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/format_arguments_integers_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "7--8"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "100 200"
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": "ff 10"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d93210d3193786046319ed92a31c833c14beec38cabd447b4f9e1491f36258f9"
+}

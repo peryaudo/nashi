@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/canBeConverted_mac_roman_other_chars",
+  "records": [
+    {
+      "key": "umlaut",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "euro",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "han",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ligature",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84475620251ba4fc3d0b576b738b27ddea2bc7769e9312bc20706af88669d0ec"
+}

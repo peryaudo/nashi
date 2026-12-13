@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/format_float_rounding_variants",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "0 2 2 4"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "0.2 0.1 1.00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71ede4f42adcef2d77c3164ec6b14a966bdf8b66b9ef1ad7dd910385d7d708af"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/transform_to_unicode_name_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "a\\N{LATIN SMALL LETTER U WITH DIAERESIS}"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "\\N{GREEK SMALL LETTER ALPHA} \\N{KATAKANA LETTER A}"
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": "\\N{SNOWMAN}"
+    },
+    {
+      "key": "d",
+      "kind": "value",
+      "value": "é"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe7c4224948634153db7d422999803ed9324da6b1f772e866392c43ef6349511"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/init_data_ascii_boundary_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["41", "7e"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04241f25ee7fbd281027b147616eea5f7a40a94a34600f71c29d74c95101a12f"
+}

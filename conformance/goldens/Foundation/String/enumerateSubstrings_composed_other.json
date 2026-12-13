@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/String/enumerateSubstrings_composed_other",
+  "records": [
+    {
+      "key": "substrings",
+      "kind": "value",
+      "value": ["🇺🇸", "👩‍💻", "é🏽"]
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 9],
+        [9, 13]
+      ]
+    },
+    {
+      "key": "enclosing",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 9],
+        [9, 13]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebb9585aa26fbd670a52aa76e7d8d7737962b6b3a1c4a467452180e1584bf7e8"
+}

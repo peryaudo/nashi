@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/transform_to_xml_hex_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "x&y&#x3042;"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "&#x1F600;\"'"
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": "éあ"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84bc29b072e930f209711274cc8033c04d8f236f7f97e93dfe09250444f5b302"
+}

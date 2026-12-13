@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/trimming_punctuation_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "wow"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": "$5.00"
+    },
+    {
+      "key": "d",
+      "kind": "value",
+      "value": "q"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f8d409ed740499710a1d2a80b8f5c1316026ee79345c799dbe1e217f1b46c02"
+}

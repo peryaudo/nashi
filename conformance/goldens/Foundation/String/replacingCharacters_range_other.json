@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/replacingCharacters_range_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "bye world"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "hello, world"
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cde63a09aa2d4d14f0055a0dec7886063b240dec2a2269a1e9487a31d65b6fd1"
+}

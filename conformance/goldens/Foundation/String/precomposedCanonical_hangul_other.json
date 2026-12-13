@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/precomposedCanonical_hangul_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["ac01"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["d55c", "11ab"]
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": ["d558"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc169a86979c2f26f1ace56ac24fc14c789506872b5f2b415540ffc5450dc777"
+}

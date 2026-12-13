@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/caseInsensitiveCompare_greek_and_cyrillic",
+  "records": [
+    {
+      "key": "cyr",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "greek",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "cyrLess",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e43af0179abfa5a2c5041ecb189d89e4a49c6771f40d9855dbc9a93e0ad17db"
+}

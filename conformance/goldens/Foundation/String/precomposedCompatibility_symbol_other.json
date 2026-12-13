@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/precomposedCompatibility_symbol_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["53", "4d"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["31", "6d", "32"]
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": ["4d", "48", "7a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "609e61746b15f99b47eca13e50e70c7af1e5a0a4691a111e0d6246dc53e7ab34"
+}

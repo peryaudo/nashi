@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/components_string_multichar_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["a", "b", "c", ""]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["", "a"]
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": ["abc"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf2f1a63ed3988bd0f50a3a46bf2a32944b152e161a23689ba86d1a31acba32f"
+}

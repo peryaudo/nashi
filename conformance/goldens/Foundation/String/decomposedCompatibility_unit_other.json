@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/decomposedCompatibility_unit_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["6d", "32"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["6b", "67"]
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": ["49"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca27d2fe597abc7998b81dcae229d8c94c2205175a9ce5a18f474a396bc2f412"
+}

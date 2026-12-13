@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_non_bmp_other",
+  "records": [
+    {
+      "key": "backwards",
+      "kind": "value",
+      "value": [7, 9]
+    },
+    {
+      "key": "forwards",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "anchoredBack",
+      "kind": "value",
+      "value": [7, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08133a0cee2ab7b244a0ec3aab2ec6ae264a299dceaf63a5a78f225f62242683"
+}

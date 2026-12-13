@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/init_data_utf16_big_endian_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["3042", "1f600"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["41"]
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": ["41"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3579e7f1f881b252c7b02879158fc8cef1964e7be12724f3ddd42f564dd7cf25"
+}

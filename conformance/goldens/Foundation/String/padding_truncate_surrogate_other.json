@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/padding_truncate_surrogate_other",
+  "records": [
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": ["61", "fffd"]
+    },
+    {
+      "key": "utf16Count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "w",
+      "kind": "value",
+      "value": ["1f600", "fffd"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b74f8e972c062724f2cf80da5942611db0158eb5808191894a0e88f71a8c65f"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/replacingCharacters_end_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "xyz?"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "xy123"
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": "new"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4e1416df810679df7a18f58c877a7e73b3ecfead5bc78840cfc5f477bc7fc2d"
+}

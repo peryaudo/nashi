@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/format_positional_variants",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "20/10"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "ppq"
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": "2.2 4 t"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b31eebefbfebb5d1382bf26c9a8b68be06b18bac65edb2e83be9d6bc7686af6"
+}

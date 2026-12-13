@@ -1,0 +1,30 @@
+{
+  "probe": "Foundation/String/components_string_canonical_forward",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "parts",
+      "kind": "value",
+      "value": [
+        [],
+        ["78", "7c"],
+        []
+      ]
+    },
+    {
+      "key": "other",
+      "kind": "value",
+      "value": [
+        [],
+        ["62"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f2e3534992f82a9bd52e3bf39e95bbf0fbfc0fdf9adfffddecee682fa0e2d31"
+}

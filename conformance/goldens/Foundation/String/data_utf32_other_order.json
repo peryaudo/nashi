@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/data_utf32_other_order",
+  "records": [
+    {
+      "key": "be",
+      "kind": "value",
+      "value": [0, 1, 0, 0, 0, 0, 0, 97]
+    },
+    {
+      "key": "le",
+      "kind": "value",
+      "value": [0, 0, 1, 0, 97, 0, 0, 0]
+    },
+    {
+      "key": "bom",
+      "kind": "value",
+      "value": [255, 254, 0, 0, 97, 0, 0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bace624a6c109263a31ed7384991352e048e5cef768bb2dcb5f4b25dbecdb7ef"
+}

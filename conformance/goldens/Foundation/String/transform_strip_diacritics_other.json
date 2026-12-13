@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/transform_strip_diacritics_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["41", "6e", "67", "73", "74", "72", "6f", "6d", "20", "d8", "72", "65", "20", "110"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["65", "7a"]
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": ["41", "65"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c205cb1abea92eb712ed060eebc3048857ab348e208ed61978c6c2a66f4a3993"
+}

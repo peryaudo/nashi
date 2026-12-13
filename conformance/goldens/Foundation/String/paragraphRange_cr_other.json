@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/paragraphRange_cr_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": [2, 5]
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": [5, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b95083708edd159e1e67eced81a65a4d3e1ff8e2283c4b541d3586165d98646"
+}

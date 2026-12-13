@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/data_ascii_lossy_emoji_mixed",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [97, 255, 98]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": [255]
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a7cac4f627dbd2970448f8f76ad33cfb717689365eb9ab82b3427b227075462"
+}

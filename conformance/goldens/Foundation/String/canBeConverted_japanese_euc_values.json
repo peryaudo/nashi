@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/canBeConverted_japanese_euc_values",
+  "records": [
+    {
+      "key": "hiragana",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pound",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cyrillic",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "150726e8a3d0fa2aa4954d3a76a334dcbdeb60051c69b69b19aa1fd1e7f83cef"
+}

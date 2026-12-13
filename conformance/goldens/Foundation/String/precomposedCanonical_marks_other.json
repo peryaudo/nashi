@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/precomposedCanonical_marks_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["1ead"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["1ead"]
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": ["1edb"]
+    },
+    {
+      "key": "d",
+      "kind": "value",
+      "value": ["1d6"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76dca15c16b937f3281f409ad0bb748a6101ae1351a8fd56f5070538fe3fabcd"
+}

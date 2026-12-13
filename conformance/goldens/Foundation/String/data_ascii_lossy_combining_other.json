@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/data_ascii_lossy_combining_other",
+  "records": [
+    {
+      "key": "eAcute",
+      "kind": "value",
+      "value": [101, 255, 120]
+    },
+    {
+      "key": "oUmlaut",
+      "kind": "value",
+      "value": [255, 111]
+    },
+    {
+      "key": "strict",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3c21e0b9563ef5e6b04486b6f76b3ccbacc916c7b3cab666272d5b83224b43c"
+}

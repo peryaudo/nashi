@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/components_set_leading_and_trailing",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["", "", "a", "b", "", ""]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["", ""]
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": [""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82a9cccb098ba9262b830549f6e11e1a4722d0a6132252a3bb843572bda32804"
+}

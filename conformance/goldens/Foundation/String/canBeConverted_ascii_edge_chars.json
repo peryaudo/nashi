@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/canBeConverted_ascii_edge_chars",
+  "records": [
+    {
+      "key": "del",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nul",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nextBeyond",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "newlines",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31562f10217f2fbc405f0440ee1104a49c7a3e4323d4f8a62d841660ded522f1"
+}

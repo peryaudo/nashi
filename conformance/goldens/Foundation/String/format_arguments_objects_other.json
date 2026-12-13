@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/format_arguments_objects_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "1.5/s/1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c1e08089a897cce70631132b9048320bbf32802b4c3a6b011a482a86349e9d1"
+}

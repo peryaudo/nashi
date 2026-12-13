@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/compare_literal_composed_vs_decomposed",
+  "records": [
+    {
+      "key": "standard",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "literal",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "literalAfter",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7090351647f6b1908d4a6fbbc8db4c32a832dc280198809adf328ba6dff140c"
+}

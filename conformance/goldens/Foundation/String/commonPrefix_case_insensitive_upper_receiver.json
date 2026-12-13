@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/commonPrefix_case_insensitive_upper_receiver",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "HEL"
+    },
+    {
+      "key": "sensitive",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "819a22a33470529f18347a4fa94d6afb9cc02a2d38e8f49b176377ebb2c2c0d9"
+}

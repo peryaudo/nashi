@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/percent_add_host_other_script",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "%E4%B8%AD%E6%96%87.com"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "caf%C3%A9%20x"
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": "%5B%3A%3A1%5D%3A80"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85478d4476a9be9a376bcb9b4b858dccf1f3964a813b7a2db28a85437b5f3cc5"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/replacing_range_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "aX-X-X-"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "aaaXa"
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": "aXbbXbbXa"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d063090c16b365c9e42998eb3298d1b91c58c38bed5ace8415998bd46845e0dc"
+}

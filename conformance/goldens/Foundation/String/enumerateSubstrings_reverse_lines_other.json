@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/String/enumerateSubstrings_reverse_lines_other",
+  "records": [
+    {
+      "key": "substrings",
+      "kind": "value",
+      "value": ["cc", "", "bb", "aa"]
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [8, 10],
+        [7, 7],
+        [4, 6],
+        [0, 2]
+      ]
+    },
+    {
+      "key": "enclosing",
+      "kind": "value",
+      "value": [
+        [8, 11],
+        [7, 8],
+        [4, 7],
+        [0, 4]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2772cec1694cae5c885ed8ae439b8cfcd1600875104ebebf1e7ee1503a748401"
+}

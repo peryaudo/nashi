@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/lineRange_interior_positions",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [0, 6]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": [6, 11]
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": [0, 6]
+    },
+    {
+      "key": "d",
+      "kind": "value",
+      "value": [11, 16]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93b1003bb344fea5d0131279469c7899d73580984c848b860aa51219aff625e8"
+}

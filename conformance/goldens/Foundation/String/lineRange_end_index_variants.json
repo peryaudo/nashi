@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/lineRange_end_index_variants",
+  "records": [
+    {
+      "key": "lf",
+      "kind": "value",
+      "value": [3, 3]
+    },
+    {
+      "key": "none",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "cr",
+      "kind": "value",
+      "value": [3, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "468db4a9cfc955b58d81daf70019d0f0d4b4f3df6ca13150919500d34bc46979"
+}

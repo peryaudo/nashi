@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/range_backwards_case_insensitive_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": [0, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce4a5ad34cdfec5a1b03cf6b53c48712552129e77adc6e30cd1bc0b5483c1442"
+}

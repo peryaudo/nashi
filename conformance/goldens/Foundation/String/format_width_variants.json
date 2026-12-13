@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/format_width_variants",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "[   42][42   ][00042]"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "[+5][ 5][ff][0xff]"
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": "[12345][1]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2eda3755f2e9637ac19f97023b846d5599110293e199fba5d029acba394dc2a"
+}

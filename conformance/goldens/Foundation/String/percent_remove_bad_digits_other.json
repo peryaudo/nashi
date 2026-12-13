@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/String/percent_remove_bad_digits_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "d",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "e",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12587de8a01a9b8481e3c198af0b0130d5cd0795cb1f0ea981c63a64d9f84c85"
+}

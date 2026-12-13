@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/range_turkish_other",
+  "records": [
+    {
+      "key": "noLocaleI",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "trI",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "trDotless",
+      "kind": "value",
+      "value": [0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d42f70ca0204765f28c9c1636139a8615fc1859fbfed9325bc2262e5aa4fe9d4"
+}

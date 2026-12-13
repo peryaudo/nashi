@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/enumerateSubstrings_stop_reverse_other",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["four", "three"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "398e70b9ed2e00ee05a0e1e393c06fdd08dc2dbf02edee53257c47042a25da42"
+}

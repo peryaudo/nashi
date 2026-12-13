@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/format_locale_separators_variants",
+  "records": [
+    {
+      "key": "es",
+      "kind": "value",
+      "value": "1234,50"
+    },
+    {
+      "key": "pt",
+      "kind": "value",
+      "value": "0,8"
+    },
+    {
+      "key": "ru",
+      "kind": "value",
+      "value": "0,500"
+    },
+    {
+      "key": "ar",
+      "kind": "value",
+      "value": "١٫٥٠"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4547613ec68601a9c9782471e27dffa639ab375dd6c46a3a3dda95158cf82b4a"
+}

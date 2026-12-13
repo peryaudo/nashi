@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/lineRange_crlf_other_positions",
+  "records": [
+    {
+      "key": "onCR",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "onLF",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "third",
+      "kind": "value",
+      "value": [7, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d53faec531b7431bfe6ca21ed932e74c3e30bc086d5f1559cece950906a20b1c"
+}

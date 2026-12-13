@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/paragraphRange_selection_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [4, 8]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": [0, 14]
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": [0, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf720fc6b819666c3f160510bfa32add64679b691b3ff9471d28c61ab2b317f3"
+}

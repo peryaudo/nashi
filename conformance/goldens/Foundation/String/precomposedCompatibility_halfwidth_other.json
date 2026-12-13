@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/precomposedCompatibility_halfwidth_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["30ab", "3099"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["30d5", "309a", "30a2"]
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": ["30a2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f6dc0143f343dc362ec989fc4e51b08acbad4fd165cf08eac7e14036c426ac6"
+}

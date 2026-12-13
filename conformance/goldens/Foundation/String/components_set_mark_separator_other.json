@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/String/components_set_mark_separator_other",
+  "records": [
+    {
+      "key": "parts",
+      "kind": "value",
+      "value": [
+        ["6f", "61"],
+        ["70"],
+        ["71"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb66183629aa6084aa42239c5f3cf7cddf12122db9ad7523e81f6765c10b3c2e"
+}

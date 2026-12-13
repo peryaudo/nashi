@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/percent_remove_surrogate_other",
+  "records": [
+    {
+      "key": "hi",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "lo",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "beforeSurrogates",
+      "kind": "value",
+      "value": ["d7ff"]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": ["e000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30341d096a1ea19f1ade436a7c637a7cde2f644b0e8dfde1785376d54ae9f946"
+}

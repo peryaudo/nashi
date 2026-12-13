@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/folding_width_other",
+  "records": [
+    {
+      "key": "latin",
+      "kind": "value",
+      "value": ["41", "62", "23"]
+    },
+    {
+      "key": "voiced",
+      "kind": "value",
+      "value": ["30ab", "3099"]
+    },
+    {
+      "key": "fullKana",
+      "kind": "value",
+      "value": ["30a2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f467be9f0a1064dfb21a59110819799c6408d9e903d7b9e0058bb19ed546638"
+}

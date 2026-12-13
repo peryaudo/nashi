@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/init_data_bom_only_other",
+  "records": [
+    {
+      "key": "be",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "utf32",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "bomThenA",
+      "kind": "value",
+      "value": ["41"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "020e79a16082ac18f761d53549a68e48e8a872a481a42a2bb780c89a68fe603f"
+}

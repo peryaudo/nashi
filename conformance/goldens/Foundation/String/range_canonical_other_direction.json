@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/range_canonical_other_direction",
+  "records": [
+    {
+      "key": "standard",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "literal",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "prefix",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b2a90cf1a7f76daee21acbfdf22be33a132526bce3f48ee3ce9f126e1285741"
+}

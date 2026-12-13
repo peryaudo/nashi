@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/transform_hiragana_katakana_other",
+  "records": [
+    {
+      "key": "rev",
+      "kind": "value",
+      "value": ["304b", "305f", "304b", "306a", "78", "3041"]
+    },
+    {
+      "key": "fwd",
+      "kind": "value",
+      "value": ["30d2", "30e9", "30ac", "61", "30a2", "3099"]
+    },
+    {
+      "key": "long",
+      "kind": "value",
+      "value": ["30fc"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fae85e43f29aa599bb73371acc18e78ec2c8106c2fc0c703e20ca26f0ca1ef62"
+}

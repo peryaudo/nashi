@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/components_string_adjacent_separators",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["xx", "yy"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["", ","]
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": [""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dca1edd2e4bead448751b7b58c03d6ca04776fa61867370faa55e7be752b4f73"
+}

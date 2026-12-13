@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/init_data_invalid_utf8_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "d",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a373127bb70a2b897a5a4445b10da744188d69115a64124ca7e87748140741a2"
+}

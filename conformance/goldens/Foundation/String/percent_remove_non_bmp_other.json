@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/percent_remove_non_bmp_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["1f680", "78"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["3042", "10000"]
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": ["1f600"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33535b78a0002b3629876df2ac68f1910177f6593af97c78e080fabdd22f0f9c"
+}
