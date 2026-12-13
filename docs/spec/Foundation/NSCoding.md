@@ -2185,10 +2185,10 @@ listing entry names: `compile_class_JSONSerialization` and
 `compile_func_NSGetSizeAndAlignment`. The eight `Unit` classes have no
 NSCoding compile probe.
 
-Where the ten sit in the `symbols` array differs between this branch and main,
-both in position and in their order among themselves. They are left that way:
-`tools/api-docs-merge`, run on the merge base, main `eda61e1a1` and this branch,
-takes identical entries once, and its result holds the ten exactly as main
-does, in main's order. Reordering them in a later commit of this branch would
-move entries its parent commit holds, which the driver reports as a conflict
-when that commit is replayed onto main's order.
+In the branch's own file the ten sit at other positions, and in another order
+among themselves, than in main's. The landed file follows main: the branch's
+five commits of `api-docs/Foundation.json` were rebased onto main `eda61e1a1`
+in a scratch repository holding only that file, with main's
+`tools/api-docs-merge` as the merge driver. The rebase succeeded, and its
+result holds every entry of main unchanged and in main's order, followed by the
+entries only the branch has. No entry is moved on the branch.
