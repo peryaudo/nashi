@@ -490,6 +490,19 @@ Probe names below are relative to `Foundation/KVC`.
   `d3_dictionary_values_int` and `d4_set_values_int` observe an Int property through the
   batch members.
 
+- Mutation methods and key-path forms of the set and ordered-set proxies (M0, M5). These
+  probes await the oracle.
+  - `m2_ordered_set_indexed_methods_add`, `_add_existing`, `_insert_middle` and `_remove_at`
+    log the single-index methods and their index on an ordered-set proxy over ["p", "q", "s"].
+    Adding the member "q" again tells whether the proxy calls an insertion for it.
+  - `m2_ordered_set_index_set_methods_add` and `_remove_at` do the same with only
+    `insert<Key>:atIndexes:` and `remove<Key>AtIndexes:`.
+  - `m3_set_object_methods_*` and `m3_set_set_methods_*` add "b" or remove "c" with only
+    one pair of set mutation methods. `m3_set_both_methods_*` offers both pairs, so the log
+    tells which one the proxy prefers, which the sources leave open.
+  - `m5_key_path_set_proxy` and `m5_key_path_ordered_set_proxy` add "x" to the empty
+    collection at `inner.tags`.
+
 ## Boundaries and interactions of each symbol
 
 | Symbol | Happy path | Edge (empty / nil) | Error |
@@ -658,7 +671,6 @@ The `kvc-conform` target run exited `killed` after printing the
 - O11. Check `@avg.self` on positive and negative inputs around the decimal division
   underflow boundary, with one member and with multiple members.
 - G12 with `superclass`; bulk accessors alone; identity of proxies across mutations.
-- M5 with an empty set and ordered set at `inner.tags`.
 
 ## Ended the process
 
