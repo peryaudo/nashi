@@ -371,9 +371,13 @@ split the text
 - Anchored, case-insensitive ICU set intersection combined with lookbehind, lookahead or
   both, with a nil locale on a nonzero-origin slice, in ranges that start on a base letter
   after an `x` and end before its combining mark, after it, or one unit further:
-  `range_regex_set_intersection_lookaround_slice`. Whether each assertion sees the character
-  outside the search range is left to the oracle's record. Nashi uses ICU with the receiver
-  as context when Swift Regex rejects the whole pattern. The vendored swift-foundation
+  `range_regex_set_intersection_lookaround_slice`. For the Basic Latin class, positive
+  lookbehind sees the preceding `x` at every upper bound. Positive lookahead sees the
+  diaeresis only when the range includes it. The negative assertions give the opposite
+  results, and the combined assertions match only when both conditions hold. Each
+  successful match is 4..<5 in base-relative UTF-16 units. The Greek class with positive
+  lookbehind gives nil at all three bounds. Nashi uses ICU with the receiver as context
+  when Swift Regex rejects the whole pattern. The vendored swift-foundation
   `String+Comparison.swift` path propagates the parse error.
 
 `rangeOfCharacter(from:options:range:)` on a slice with split bounds
