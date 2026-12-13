@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/h22_array_subclass_description_method",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "withLocale"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9875859634fa414ff7b585e925df711977f713cc5f4703b5d780c6f13abe3ef5"
+}
