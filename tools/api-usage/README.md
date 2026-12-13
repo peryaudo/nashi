@@ -101,9 +101,11 @@ Rows are sorted by descending count and then ascending name. If both maps have a
 same name and count, the member row comes first. The report takes the shortest
 prefix whose cumulative count reaches at least 95% of the module's attributed count. It reports
 every row in that prefix and the gaps for each unimplemented row. A bare global function name
-such as `NSLocalizedString` checks all documented signatures of that function. Other names are
-checked as written, including argument labels when present. A missing member of an indexed
-owner contributes to the total and has no area if there is no matching API entry.
+such as `NSLocalizedString` checks all documented signatures of that function. The same rule
+applies to initializer-shaped member rows such as `NSLocalizedString.init(_:comment:)` when
+there is no exact API entry for the row. Other names are checked as written, including argument
+labels when present. A missing member of an indexed owner contributes to the total and has
+no area if there is no matching API entry.
 
 A row needs a current API entry. Every current entry for the row must be in an area listed in
 `conformance/TARGET_AREAS.txt`, have a public compile probe that passes on Linux, and have no

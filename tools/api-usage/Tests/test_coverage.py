@@ -223,6 +223,22 @@ sys.exit(module["main"]())
         self.put(TARGETS, "Kit/Main\nKit/Other\n")
         self.assertTrue(self.cli("--complete")["complete"])
 
+    def test_global_function_call_checks_all_current_signatures(self):
+        self.docs(symbol("Make(_:option:)", "function"),
+                  symbol("Make(value:option:)", "function", area="Kit/Other"))
+        name = "Make.init(_:)"
+        self.usage({}, {name: 1})
+        result = self.cli("--complete", status=1)
+        row = dict(name=name, count=1, kind="members")
+        self.assertEqual(result["top95"], [row])
+        self.assertEqual(result["unimplemented"], [dict(row, gaps=[
+            dict(area="Kit/Other", reason=f"area is not listed in {TARGETS}"),
+        ])])
+        self.put(TARGETS, "Kit/Main\nKit/Other\n")
+        result = self.cli("--complete")
+        self.assertEqual(result["unimplemented"], [])
+        self.assertTrue(result["complete"])
+
     def test_target_file_rejects_missing_malformed_and_duplicate_inputs(self):
         self.usage({"Value": 1})
         path = self.root / TARGETS

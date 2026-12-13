@@ -58,6 +58,7 @@ def load_tally(path):
 def index_symbols(symbols):
     owners = set()
     entries = defaultdict(list)
+    functions = defaultdict(list)
     for entry in symbols:
         name = entry["name"]
         entries[name].append(entry)
@@ -66,7 +67,9 @@ def index_symbols(symbols):
             owners.add(stem)
             if stem != name:
                 entries[stem].append(entry)
-    return owners, entries
+            if entry["kind"] == "function":
+                functions[stem].append(entry)
+    return owners, entries, functions
 
 
 def gaps_for(entries, targets, public, why_not_passing, trapped):
@@ -101,7 +104,7 @@ def report(root, module, tally, verdicts_path):
     calls, _ = coverage.find_traps(root, required=True)
     trapped = {name for _, _, name in calls}
 
-    owners, entries = index_symbols(symbols)
+    owners, entries, functions = index_symbols(symbols)
     ranked = sorted(((name, kind, count) for (name, kind), count in counts.items()
                      if name.partition(".")[0] in owners),
                     key=lambda row: (-row[2], row[0], row[1]))
@@ -115,7 +118,11 @@ def report(root, module, tally, verdicts_path):
         cumulative += count
         row = {"name": name, "count": count, "kind": kind}
         top.append(row)
-        gaps = gaps_for(entries.get(name), targets, public, why_not_passing, trapped)
+        matches = entries.get(name)
+        owner, _, member = name.partition(".")
+        if matches is None and kind == "members" and member.startswith("init(") and member.endswith(")"):
+            matches = functions.get(owner)
+        gaps = gaps_for(matches, targets, public, why_not_passing, trapped)
         if gaps:
             missing.append(dict(row, gaps=gaps))
     return {"version": 1, "module": module, "verdicts": verdicts, "total": total,
