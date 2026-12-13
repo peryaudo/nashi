@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/String/data_shift_jis_lossy_halfwidth_mark_receivers",
+  "records": [
+    {
+      "key": "voiced string",
+      "kind": "value",
+      "value": [63]
+    },
+    {
+      "key": "voiced substring",
+      "kind": "value",
+      "value": [63]
+    },
+    {
+      "key": "voiced genericString",
+      "kind": "value",
+      "value": [63]
+    },
+    {
+      "key": "voiced genericSubstring",
+      "kind": "value",
+      "value": [63]
+    },
+    {
+      "key": "voicedSupplementary string",
+      "kind": "value",
+      "value": [63, 63, 63]
+    },
+    {
+      "key": "voicedSupplementary substring",
+      "kind": "value",
+      "value": [63, 63, 63]
+    },
+    {
+      "key": "voicedSupplementary genericString",
+      "kind": "value",
+      "value": [63, 63, 63]
+    },
+    {
+      "key": "voicedSupplementary genericSubstring",
+      "kind": "value",
+      "value": [63, 63, 63]
+    },
+    {
+      "key": "semivoicedSupplementary string",
+      "kind": "value",
+      "value": [63, 63, 63]
+    },
+    {
+      "key": "semivoicedSupplementary substring",
+      "kind": "value",
+      "value": [63, 63, 63]
+    },
+    {
+      "key": "semivoicedSupplementary genericString",
+      "kind": "value",
+      "value": [63, 63, 63]
+    },
+    {
+      "key": "semivoicedSupplementary genericSubstring",
+      "kind": "value",
+      "value": [63, 63, 63]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe36a7fcaecdfa7603584cc88b9ead3823b4fe836af4f2626665256a06d0a293"
+}

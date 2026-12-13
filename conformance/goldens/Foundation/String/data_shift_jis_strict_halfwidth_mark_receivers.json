@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/String/data_shift_jis_strict_halfwidth_mark_receivers",
+  "records": [
+    {
+      "key": "voiced string",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "voiced substring",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "voiced genericString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "voiced genericSubstring",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "voicedSupplementary string",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "voicedSupplementary substring",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "voicedSupplementary genericString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "voicedSupplementary genericSubstring",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "semivoicedSupplementary string",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "semivoicedSupplementary substring",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "semivoicedSupplementary genericString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "semivoicedSupplementary genericSubstring",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8ccda7c4c3ab41b8c48df67a0c9a4d3a169f3b25e434d1474759f5cc2eabcbb"
+}
