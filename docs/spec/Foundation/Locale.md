@@ -1,0 +1,417 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Foundation/Locale
+
+Spec memo for the value type `Locale`, its nested types, and the class `NSLocale` (PROMPT.md
+§7.6 step 2). Every statement is an own-words summary of the cited page or of Apple's official
+OSS; nothing is quoted. "Unspecified" marks what the pages leave open; each item is stated so
+that a probe's record tells its open answers apart. No golden of this area exists yet, so this
+memo states no oracle answer (R70): every value below is from a page, and every value a page does
+not give is under "Unspecified" or "Not probed".
+
+## Sources
+
+Fetched 2026-12-13 from developer.apple.com through its documentation data, one page at a time,
+about one page per second. `L` stands for
+`https://developer.apple.com/documentation/foundation/locale` and `N` for
+`https://developer.apple.com/documentation/foundation/nslocale`.
+
+| Tag | Page |
+|---|---|
+| [L] | L (topics and the conformance list) |
+| [init] | L/init(identifier:), L/init(components:), L/init(languagecode:script:languageregion:), L/init(languagecomponents:) |
+| [cur] | L/current, L/autoupdatingcurrent |
+| [lists] | L/availableidentifiers, L/isoregioncodes, L/isolanguagecodes, L/isocurrencycodes, L/commonisocurrencycodes, L/preferredlanguages, L/preferredlocales |
+| [conv] | L/canonicalidentifier(from:), L/canonicallanguageidentifier(from:), L/components(fromidentifier:), L/identifier(fromcomponents:), L/identifier(_:from:), L/identifier(_:), L/identifier(fromwindowslocalecode:), L/windowslocalecode(fromidentifier:) |
+| [info] | L/identifier, L/languagecode-swift.property, L/regioncode, L/scriptcode, L/variantcode, L/collationidentifier, L/collatoridentifier, L/calendar, L/exemplarcharacterset, L/usesmetricsystem, L/currencycode, L/timezone |
+| [sym] | L/decimalseparator, L/groupingseparator, L/currencysymbol, L/quotationbegindelimiter, L/quotationenddelimiter, L/alternatequotationbegindelimiter, L/alternatequotationenddelimiter |
+| [new] | L/language-swift.property, L/region-swift.property, L/subdivision-swift.property, L/variant-swift.property, L/currency-swift.property, L/collation-swift.property, L/measurementsystem-swift.property, L/numberingsystem-swift.property, L/availablenumberingsystems, L/firstdayofweek, L/hourcycle-swift.property |
+| [loc] | L/localizedstring(for:) and the eight L/localizedstring(for…:) pages |
+| [dir] | L/characterdirection(forlanguage:), L/linedirection(forlanguage:), L/languagedirection |
+| [Co] | L/components and its 15 member pages |
+| [La] | L/language-swift.struct, its 15 member pages, L/language-swift.struct/components and its six member pages |
+| [LC] | L/languagecode-swift.struct and the member pages named in "Scope", L/languagecode-swift.struct/identifiertype with its two cases |
+| [Rg] | L/region-swift.struct and the member pages named in "Scope", L/region-swift.struct/category-swift.struct with its five constants |
+| [Sc] | L/script and the member pages named in "Scope" |
+| [Cu], [MS], [NS], [Col], [Va], [Sd] | L/currency-swift.struct, L/measurementsystem-swift.struct, L/numberingsystem-swift.struct, L/collation-swift.struct, L/variant-swift.struct, L/subdivision-swift.struct, each with its member pages |
+| [Wd], [HC], [IT] | L/weekday, L/hourcycle-swift.enum, L/identifiertype, each with its case pages |
+| [N] | N (topics, superclass and conformance list) and every member page it lists |
+| [NK] | N/key and its 20 member pages |
+| [ND] | N/languagedirection and its six member pages |
+| [SF] | swift-foundation `swift-6.4.3-RELEASE` (the vendored copy, `ThirdParty/swift-foundation/VERSION`): `Sources/FoundationEssentials/Locale/Locale.swift`, `Sources/FoundationInternationalization/Locale/Locale_ObjC.swift` |
+| [ENV] | `oracle/ORACLE_ENV.json` and `oracle/OracleHost/run.py` (the pinned simulator) |
+
+## Scope
+
+In this area, 430 entries of `api-docs/Foundation.json` with `"area": "Foundation/Locale"`:
+
+- the struct `Locale` [L]: every initializer, property and method its topics list, the type
+  alias `LanguageDirection`, and its 9 conformances
+  (`CustomDebugStringConvertible`, `CustomReflectable`, `CustomStringConvertible`, `Decodable`,
+  `Encodable`, `Equatable`, `Hashable`, `ReferenceConvertible`, `Sendable`);
+- the nested types the topics of [L] name, each with the members of its page and the conformances
+  it lists: `Components`, `Language`, `Language.Components`, `LanguageCode` (with
+  `IdentifierType`), `Script`, `Region` (with `Category`), `Subdivision`, `Variant`, `Currency`,
+  `Collation`, `MeasurementSystem`, `NumberingSystem`, `Weekday`, `HourCycle`, `IdentifierType`;
+- `Locale:_ObjectiveCBridgeable` and its four requirements, named as [SF] (`Locale_ObjC.swift`)
+  declares them; no developer.apple.com page documents them;
+- the class `NSLocale` [N] with every member its page lists (moved here from
+  `Foundation/NSNumber`, which used only the class and `init(localeIdentifier:)`), its
+  conformances to `NSCoding`, `NSSecureCoding`, `NSCopying` with their requirements, `NSLocale.Key`
+  [NK] with its 19 keys and `init(rawValue:)`, and `NSLocale.LanguageDirection` [ND] with its five
+  cases.
+
+Not in this area, and absent from `api-docs` until a later area adds them:
+
+- The named constants of `Locale.LanguageCode` (105, `english` and the like), `Locale.Region`
+  (about 250, `unitedStates` and the like) and `Locale.Script` (about 37, `latin` and the like):
+  each page gives only a name and a type, not the code it stands for; [SF] declares them all, so
+  they compile on the target, and the area that adds them must record each one's `identifier`
+  whole (R68). Only `unavailable`, `uncoded`, `unidentified`, `multiple`,
+  `Region.unknown`, `Region.world`, `Region.latinAmerica` and `Script.unknown` are here, because
+  their pages state what they stand for.
+- `Locale.CurrentLocaleDidChangeMessage` (iOS 26): its conformance is to
+  `NotificationCenter.MainActorMessage`, which no area has declared; it belongs with the messages
+  of `Foundation/NotificationCenter`.
+- The calendar identifier constants of `NSCalendar` (`NSJapaneseCalendar` and the rest) that
+  [N] lists under "Locale Calendar Identifiers", and `NSCalendar` beyond what
+  `Foundation/Calendar` declares.
+- `Copyable`, `Escapable`, `SendableMetatype`, `BitwiseCopyable` and `CVarArg`, which the type
+  pages also list: every struct and enum has the first three; `BitwiseCopyable` of
+  `NSLocale.LanguageDirection` follows from its raw type; `CVarArg`, `Equatable`, `Hashable`,
+  `CustomStringConvertible` and `NSObjectProtocol` of `NSLocale` are those of `NSObject`.
+- `TimeZone`, `Calendar`, `CharacterSet` and `NotificationCenter`, which probes use only to read
+  results.
+
+## Documented behavior
+
+Creating a locale [init], [Co]
+- `init(identifier:)` takes either a BCP-47 form (underscore or hyphen, with `-u-` extension
+  keys, as in `en-u-nu-thai-ca-buddhist`) or an ICU form with `@key=value;key=value` keywords
+  (`en@calendar=buddhist;numbers=thai`).
+- `init(components:)` builds a locale from a `Locale.Components`; every property left nil takes
+  the default of the language and region, every set property overrides it. The page's example:
+  English with British language conventions but `region` set to US takes the US conventions for
+  region-bound traits (currency, measurement).
+- The `Components` page states that for `en-US` the default first day of the week is Sunday and
+  the default hour cycle is one-to-twelve, and that setting `firstDayOfWeek = .monday` and
+  `hourCycle = .zeroToTwentyThree` on the components overrides both.
+- `Components` properties correspond to BCP-47 `-u-` keys: `calendar` ca, `collation` co,
+  `currency` cu, `firstDayOfWeek` fw, `hourCycle` hc, `measurementSystem` ms, `numberingSystem` nu,
+  `region` rg (overrides region-bound preferences; unset, the language's region is used),
+  `subdivision` sd, `timeZone` tz, `variant` va. `init(locale:)` copies a locale's values,
+  `init(identifier:)` parses either identifier form, `languageComponents` is the Unicode language
+  part.
+- `init(languageCode:script:languageRegion:)` and `init(languageComponents:)` build a locale from
+  the language part alone.
+
+The user's locale [cur]
+- Both are the locale the app runs in: the system locale, adjusted by a per-app choice in
+  Settings and by which localizations the app has (an English-only app on a Spanish device gets
+  English).
+- `current` is fixed when read; `autoupdatingCurrent` reflects later changes of the settings
+  when read, until it is mutated. An autoupdating locale compares equal only to another
+  autoupdating locale.
+- `hourCycle` and `measurementSystem` of these two give the user's override when the user set
+  one.
+- On the oracle the app is launched with `-AppleLocale en_US_POSIX`, `-AppleLanguages (en)` and
+  `TZ=UTC` on iOS 26.2 [ENV]; what `current` answers there is not stated by any page (see
+  "Unspecified").
+
+Identifiers and codes [info], [new], [conv]
+- `identifier` is the locale's identifier. For "zh-Hant-HK" the pages give language code `zh`,
+  script code `Hant`, region code `HK`, currency code `HKD`, currency symbol `HK$`. For
+  `en_US@collation=phonebook` the collation identifier is `phonebook`; for `en_POSIX` the variant
+  code is `POSIX`.
+- The properties added in iOS 16 (`language`, `region`, `subdivision`, `variant`, `currency`,
+  `collation`, `measurementSystem`, `numberingSystem`, `firstDayOfWeek`, `hourCycle`) report the
+  value of the corresponding `-u-`/`@` key when the identifier carries one (`en-US@cu=cad`,
+  `en-GB@rg=US`, `en-US@fw=mon`, `en-US@hc=h23`, `en-US@ms=metric`, `en-US@nu=jpanfin`,
+  `en-US@va=posix`, `en-US@co=phonetic`) or when the locale was made from components, and the
+  locale's default otherwise. `region` falls back to the language's region.
+- `firstDayOfWeek` is the day a calendar view should start with; it need not follow the weekend.
+- `calendar` is the locale's calendar, Gregorian when the locale names none.
+- `availableNumberingSystems` for `ar-AE` holds `latn` and `arab`.
+- `identifier(_:)` gives the identifier in one of three forms [IT]: `icu`
+  (`th_TH@calendar=gregorian;numbers=thai`), `bcp47` (`th-TH-u-ca-gregory-nu-thai`), and `cldr`,
+  which uses the parts of `icu` without the keyword list (`th_TH_u_ca_gregory_nu_thai`).
+  `identifier(_:from:)` converts a string of the given form.
+- `components(fromIdentifier:)` (deprecated in iOS 16) splits an identifier into a dictionary;
+  `identifier(fromComponents:)` joins one. [N] gives the example: `en_US@calendar=japanese` splits
+  into language `en`, country `US`, and calendar, the last as a calendar object (the
+  `NSJapaneseCalendar` constant), and joining that dictionary gives back the identifier.
+- `canonicalIdentifier(from:)` (deprecated in iOS 16, renamed `identifier(_:from:)`) and
+  `canonicalLanguageIdentifier(from:)` map an arbitrary string to the canonical identifier.
+- Windows locale codes convert both ways; `Locale`'s functions give nil when they cannot convert.
+
+Symbols and separators [sym]
+- For `en_US`: decimal separator `.`, grouping separator `,`, quotation marks U+201C and U+201D,
+  alternate quotation marks U+2018 and U+2019. For `zh-Hant-HK`: quotation marks U+300C and
+  U+300D, alternates U+300E and U+300F. All are optional on `Locale` and non-optional on
+  `NSLocale`.
+
+Lists of identifiers and codes [lists], [LC], [Rg], [Cu], [MS], [NS], [Col]
+- `availableIdentifiers`, `isoRegionCodes`, `isoLanguageCodes`, `isoCurrencyCodes` (the last three
+  deprecated in iOS 16, replaced by `Region.isoRegions`, `LanguageCode.isoLanguageCodes`,
+  `Currency.isoCurrencies`), `commonISOCurrencyCodes`. [N] adds that not every code has locale
+  data, and that the language list uses the ISO 639-1 code where one exists and ISO 639-2
+  otherwise; `LanguageCode.isoLanguageCodes` likewise holds the two-letter codes and the
+  three-letter ones without a two-letter equivalent.
+- [N]'s example of common currency codes includes AED, AUD, BZD, DKK, EUR, GBP, JPY, KES, MXN,
+  OMR, STD, USD, XCD, ZWD.
+- `MeasurementSystem.measurementSystems` are those CLDR defines; `metric`, `us`, `uk` are named,
+  and the identifiers `metric` and `ussystem` are given as examples.
+- `preferredLanguages` is the user's ordered language list, which `Bundle` combines with the app's
+  localizations; `preferredLocales` (iOS 26) is the list of preferred locales including per-app
+  overrides. `Language.systemLanguages` holds the languages of all product localizations of the
+  platform.
+
+Localized names [loc]
+- Each `localizedString(for…:)` names a code in the receiver's language. Examples in `en`:
+  language `es` and identifier `es` give "Spanish", region `fr` gives "France", script `Hans`
+  "Simplified Han", variant `POSIX` "Computer", currency `USD` "US Dollar", collation `phonebook`
+  "Phonebook Sort Order", calendar `.buddhist` "Buddhist Calendar". [N] for `en_US`: country `GB`
+  "United Kingdom", currency `JPY` "Japanese Yen", language `zh` "Chinese", identifier `fr_FR`
+  "French (France)", script `Hant` "Traditional Han", calendar `gregorian` "Gregorian Calendar".
+- Each `NSLocale.localizedString(for…:)` is the same as `displayName(forKey:value:)` with the
+  matching key.
+
+Language [La]
+- `Language(identifier:)` takes a Unicode language identifier (`en-US`, `es-419`, `zh-Hant-TW`).
+  `maximalIdentifier` always includes the script (`zh-Hant-TW`, `en-Latn-US`);
+  `minimalIdentifier` may leave script and region out (`zh-TW`, `en`).
+- `isEquivalent(to:)` compares after filling in the missing parts (`en`, `en-US`, `en-Latn`,
+  `en-Latn-US` are equivalent; `en-GB` is not). `parent` of `en_US_POSIX` is `en_US`; nil when no
+  parent is known. `hasCommonParent(with:)` says whether two languages share a parent.
+- `characterDirection` is the order of characters in a line (left-to-right for English,
+  top-to-bottom for Mongolian in Mongolian script); `lineLayoutDirection` the order of lines.
+  The deprecated `characterDirection(forLanguage:)` and `lineDirection(forLanguage:)` point to
+  them, and [N] says they give `unknown` when the direction cannot be determined.
+
+Component types [LC], [Rg], [Sc], [Cu], [Va], [Sd], [Col], [NS]
+- Each is made from its identifier string, also as a string literal. `LanguageCode` takes a
+  two-letter ISO 639-1 or three-letter ISO 639-2 code or a custom one; `isISOLanguage` is true for
+  `en` and false for `gibberish`. `identifier(.alpha2)` gives the two-letter and `.alpha3` the
+  three-letter code (`en`, `eng`), nil when the code is not ISO or has no such form. The special
+  codes: `multiple` mul, `unavailable` zxx, `uncoded` mis, `unidentified` und.
+- `Region` and `Script` identifiers are case-insensitive on input (`US`; `Arab`, `Cyrl`, `Latn`).
+  `Region("US").containingRegion` is `021` (Northern America); `Region("021").subRegions` are BM,
+  CA, GL, PM, US; `continent` may be nil, e.g. for a non-ISO region. `Region.Category` (iOS 26)
+  is world, continent (directly in world), subcontinent (directly in a continent), territory,
+  grouping (a region with defined membership).
+- `Script.isISOScript` says whether the script is in ISO 15924; `Script.unknown` is the uncoded
+  script.
+- `Currency` takes a BCP-47 currency id (`usd`, `jpy`); `isISOCurrency` says whether it is in ISO
+  4217; `unknown` is the currency for transactions without one.
+- `Subdivision.subdivision(for:)` gives the whole-region subdivision (`uszzzz` for US).
+- `Collation.standard` is a language's default order; `searchRules` is only for deciding whether
+  strings match (it suppresses Thai and Lao contractions) and not for ordering.
+- `HourCycle`: `zeroToEleven`, `oneToTwelve`, `zeroToTwentyThree`, `oneToTwentyFour`. `Weekday`:
+  seven cases.
+
+`NSLocale` [N], [NK], [ND]
+- `init(localeIdentifier:)` is the designated initializer; `localeIdentifier` may differ from the
+  string given, since the class may canonicalize it. Examples of identifiers: `en_GB`,
+  `es_ES_PREEURO`, `zh-Hant_HK_POSIX@collation=pinyin;currency=CNY`.
+- Each instance property equals `object(forKey:)` with its key. The keys' values are strings
+  except: `calendar` (a calendar object), `exemplarCharacterSet` (a character set),
+  `usesMetricSystem` (a Boolean number; false suggests US units), and `measurementSystem` (a
+  string describing the system; the page's examples are "Metric" and "U.S.").
+- `languageIdentifier` (iOS 17) is the language part (`en-US` for `en_US@rg=gbzzzz`);
+  `regionCode` (iOS 17) prefers the `rg` key (`GB` there) and is nil without a region.
+  `countryCode` is deprecated as of iOS 27.3.
+- `current`, `autoupdatingCurrent` and `system` are `Locale` values in Swift; `system` is the root
+  locale with backstop values and little localization.
+- `currentLocaleDidChangeNotification` is posted when the user's locale changes.
+- `LanguageDirection` has `unknown`, `leftToRight`, `rightToLeft`, `topToBottom`, `bottomToTop`,
+  and `Locale.LanguageDirection` is the same type [dir]. [SF] gives the raw values 0 to 4 in
+  that order.
+
+Coding [L]
+- `Locale` and every nested struct are `Codable`; `Weekday` and `HourCycle` are `Codable` and
+  `RawRepresentable`; `NSLocale` supports secure coding. No page gives a coded form.
+
+## Unspecified: confirm with a probe
+
+Each item names the inputs that tell its open answers apart. `I` is the identifier set
+{`en_US`, `en_GB`, `fr_FR`, `de_DE`, `ja_JP`, `zh-Hant-HK`, `ar_EG`, `ar-AE`, `hi_IN`, `en_US_POSIX`,
+`es_419`, `pt_BR`, `ru_RU`, `th_TH`, `he_IL`, `""`, `root`, `xx_YY`}.
+
+Identifiers
+- U1. What `identifier` gives back for each string of: `en_US`, `en-US`, `EN_us`, `en_us`, `en`,
+  `en-u-ca-japanese`, `en@calendar=japanese`, `en_US@calendar=japanese;numbers=arab`,
+  `en-US-u-nu-arab-ca-japanese`, `zh_Hant_HK`, `zh-Hant-HK`, `sr_Latn`, `en_POSIX`, `iw_IL`,
+  `no_NO`, `xx_YY`, `""`, `root`, `123`, `en_US_POSIX`: is it the string unchanged, canonicalized
+  (case, separator, keyword order, deprecated codes), or something else. The open answers differ
+  per input, so each is its own record.
+- U2. `identifier(.icu)`, `identifier(.bcp47)`, `identifier(.cldr)` of the U1 locales, and
+  `Locale.identifier(_:from:)` for each type on the U1 strings.
+- U3. `canonicalIdentifier(from:)` and `canonicalLanguageIdentifier(from:)` of the U1 strings,
+  and how each differs from `identifier` (e.g. whether `@calendar` keywords survive the language
+  form).
+- U4. `components(fromIdentifier:)` of `en_US@calendar=japanese`, `zh-Hant-HK`,
+  `en_US_POSIX@currency=EUR`, `""`: which keys (the `kCFLocale…` style names or the BCP-47
+  ones), and whether the calendar value is an identifier string; and
+  `identifier(fromComponents:)` of those dictionaries and of `["kCFLocaleLanguageCodeKey": "en"]`
+  with and without a country, script, variant and calendar entry.
+- U5. Windows codes: `windowsLocaleCode(fromIdentifier:)` for `en_US`, `ja_JP`, `fr`, `xx`, and
+  `identifier(fromWindowsLocaleCode:)` for 1033, 1041, 1036, 0, -1, 0x7FFFFFFF; the same pair on
+  `NSLocale` (where a missing code must come back as some `UInt32`: 0 or another).
+
+The user's locale (on the pinned oracle)
+- U6. `Locale.current.identifier`, `autoupdatingCurrent.identifier`, `NSLocale.current`,
+  `NSLocale.system.identifier` (empty, `root`, `en_US_POSIX` or other), `preferredLanguages`,
+  `preferredLocales`, `Language.systemLanguages` (count and first entries): under the pin these
+  are fixed, so the probe records them, and the record is valid only for the pin.
+- U7. Equality and hash: `current == current`, `current == autoupdatingCurrent`,
+  `autoupdatingCurrent == autoupdatingCurrent`, `current == Locale(identifier: current.identifier)`,
+  `Locale(identifier: "en_US") == Locale(identifier: "en-US")`, and whether equal locales have
+  equal `hashValue` within one run (only the Boolean is recorded).
+- U8. `description`, `debugDescription` and the mirror of `Locale(identifier: "en_US")`, of
+  `current` and of `autoupdatingCurrent` (the text names the identifier and a kind such as
+  "current" or "autoupdating", or not).
+
+Codes and properties
+- U9. For each locale of `I`: `languageCode`, `regionCode`, `scriptCode`, `variantCode`,
+  `collationIdentifier`, `collatorIdentifier`, `currencyCode`, `calendar.identifier`,
+  `usesMetricSystem`, `timeZone`, and the iOS 16 values `language.languageCode?.identifier`,
+  `language.script?.identifier`, `language.region?.identifier`, `region`, `subdivision`,
+  `variant`, `currency`, `collation`, `measurementSystem`, `numberingSystem`,
+  `availableNumberingSystems`, `firstDayOfWeek`, `hourCycle`. Whether the deprecated code
+  properties give nil or a default for `""`, `root` and `xx_YY` is the open point.
+- U10. The `-u-`/`@` keys: each of `en-US@cu=cad`, `en-GB@rg=US`, `en-GB@rg=uszzzz`,
+  `en-US@fw=mon`, `en-US@hc=h23`, `en-US@ms=metric`, `en-US@ms=uksystem`, `en-US@nu=jpanfin`,
+  `en-US@va=posix`, `en-US@co=phonetic`, `en-US@sd=usca`, `en-US@tz=usnyc`, `en_US@calendar=buddhist`,
+  and the same keys in BCP-47 form, with an invalid value (`fw=xyz`, `hc=h99`, `ms=foo`): the
+  property, `identifier`, and the dependent values (`currencySymbol`, `usesMetricSystem`,
+  `calendar.identifier`, `regionCode`).
+- U11. `Locale(components:)` built from `Components(identifier:)`, from
+  `Components(locale:)` with one field changed, and from `Components(languageCode: "en",
+  languageRegion: "GB")` with `region = "US"`: the resulting `identifier` (which form, which
+  keyword order) and the values of U9. Also `Locale.Components` equality and the identifier of
+  a components value with every field nil.
+- U12. `exemplarCharacterSet` of `en_US`, `ja_JP`, `ar_EG` and `xx_YY`: nil or not, and
+  membership of `a`, `z`, `é`, `あ`, `ا`, `1`, ` `; `NSLocale.exemplarCharacterSet` for the same.
+
+Symbols and separators
+- U13. For each locale of `I`: `decimalSeparator`, `groupingSeparator`, `currencySymbol`,
+  `quotationBeginDelimiter`, `quotationEndDelimiter`, `alternateQuotationBeginDelimiter`,
+  `alternateQuotationEndDelimiter`, recorded as Unicode scalar values (the grouping separator of
+  `fr_FR` may be U+202F, U+00A0 or U+0020; only the record tells), and which of them are nil for
+  `""`, `root` and `xx_YY`. The same for `NSLocale`, whose properties are not optional.
+
+Localized names
+- U14. Each `localizedString(for…:)` in receivers `en_US`, `fr_FR`, `ja_JP`, `en_US_POSIX`, `""`:
+  for the documented examples (`es`, `fr`, `Hans`, `POSIX`, `USD`, `phonebook`, `.buddhist`,
+  `GB`, `JPY`, `zh`, `fr_FR`, `Hant`, `gregorian`) and for unknown inputs (`xx`, `XX`, `Zzzz`,
+  `ABC`, `""`, `en_XX`, lower-case `us` as a region, lower-case `usd` as a currency): the string, or
+  nil, or the input echoed. Each code's name is one datum of a domain no rule generates, so the
+  names a probe relies on must be recorded whole for each input and receiver (R68); a sample
+  does not stand for the rest.
+- U15. `localizedString(forIdentifier:)` on composite identifiers: `en_US@calendar=japanese`,
+  `zh-Hant-HK`, `en-US-u-nu-arab`, `sr_Latn_RS`: how the parts are joined (parentheses, commas,
+  keyword names).
+- U16. `NSLocale.displayName(forKey:value:)` for each key of [NK] with a valid value, with a value
+  of the wrong type (an `Int` for `.languageCode`, a string for `.calendar`), and for the keys
+  without display names (`.decimalSeparator`, `.usesMetricSystem`): nil or a string.
+
+Lists
+- U17. `availableIdentifiers`, `isoRegionCodes`, `isoLanguageCodes`, `isoCurrencyCodes`,
+  `commonISOCurrencyCodes`, `Region.isoRegions`, `LanguageCode.isoLanguageCodes`,
+  `Currency.isoCurrencies`, `NumberingSystem.availableNumberingSystems`,
+  `Collation.availableCollations`, `MeasurementSystem.measurementSystems`, and the `NSLocale`
+  lists: count, order (sorted or not), duplicates, and membership of chosen entries (`en_US`,
+  `en_US_POSIX`, `root`, `zh_Hant_HK`, `es_419`; `US`, `001`, `EU`, `ZZ`, `QO`; `en`, `eng`, `mul`,
+  `und`; `USD`, `XXX`, `XTS`, `ZWD`). Each list is a domain no rule generates: a probe that
+  judges membership must record the whole list (R68), not a few members.
+- U18. Whether `isoRegionCodes` and `Region.isoRegions` hold the same identifiers, and whether
+  `isoCurrencyCodes` equals `Currency.isoCurrencies` mapped to identifiers (the deprecated lists
+  name the new ones as replacements; equal, upper/lower case, or different sets).
+
+Component types
+- U19. The `identifier` of `LanguageCode`, `Script`, `Region`, `Currency`, `Variant`,
+  `Subdivision`, `Collation`, `NumberingSystem`, `MeasurementSystem` made from `"EN"`, `"en"`,
+  `"latn"`, `"us"`, `"USD"`, `"usd"`, `"POSIX"`, `"metric"`, `"ussystem"`, `"UK"`, `""`: stored as
+  given or normalized in case; and whether two values made from differently cased strings are
+  equal and hash equal.
+- U20. `isISOLanguage`, `isISORegion`, `isISOScript`, `isISOCurrency` for valid, invalid,
+  differently cased and three-letter inputs (`en`, `eng`, `EN`, `zz`, `001`, `US`, `us`, `Latn`,
+  `latn`, `Zzzz`, `USD`, `usd`, `XXX`); `LanguageCode.identifier(.alpha2/.alpha3)` for `en`,
+  `eng`, `haw`, `zz`, `mul`.
+- U21. `Region`: `containingRegion`, `continent`, `subcontinent`, `category`, `subRegions`,
+  `subRegions(ofCategory:)` and `isoRegions(ofCategory:)` for `US`, `021`, `019`, `150`, `001`,
+  `419`, `EU`, `ZZ`, `AQ`; the identifiers of `world` (`001` per [SF]) and `latinAmerica`.
+- U22. `Language`: `maximalIdentifier`, `minimalIdentifier`, `parent`, `languageCode`, `script`,
+  `region`, `characterDirection`, `lineLayoutDirection`, `hasCommonParent(with:)` and
+  `isEquivalent(to:)` for `en`, `en-US`, `en-Latn`, `en-GB`, `zh-TW`, `zh-Hant`, `ar`, `he`, `mn-Mong`,
+  `ja`, `xx`, `""`; and the deprecated `characterDirection(forLanguage:)` and
+  `lineDirection(forLanguage:)` for `en`, `ar`, `he`, `mn-Mong`, `ja`, `xx`, `""` (raw values).
+- U23. `Subdivision.subdivision(for:)` of `US`, `GB`, `001`, `ZZ`.
+
+Coding
+- U24. The JSON that `JSONEncoder` (sorted keys) makes from `Locale(identifier: "en_US")`,
+  `current`, `autoupdatingCurrent`, a locale made from components with a `-u-` key, and from each
+  nested type (`Components`, `Language`, `Language.Components`, `LanguageCode`, `Region`,
+  `Script`, `Currency`, `Variant`, `Subdivision`, `Collation`, `NumberingSystem`,
+  `MeasurementSystem`, `Weekday`, `HourCycle`, `Region.Category`); whether the decoded value of
+  each equals the original, and whether a decoded `autoupdatingCurrent` is autoupdating again
+  (equal to `autoupdatingCurrent`).
+- U25. Decoding errors: a `Locale` from `"en_US"` (a bare string), `{}`, `{"identifier": 1}`; a
+  `Weekday` from `"funday"` and from a number; a `HourCycle` from `"h23"`: the error case
+  (`typeMismatch`, `dataCorrupted`, `keyNotFound`), its coding path, and whether decoding succeeds
+  instead.
+- U26. `NSLocale` through `NSKeyedArchiver` with secure coding: the archive's keys and class
+  names (`$classes`), the decoded `localeIdentifier`, `NSLocale.supportsSecureCoding`, and
+  whether `copy()` returns the same object (`===`).
+
+Bridge
+- U27. `Locale(identifier: "fr_FR") as NSLocale`: `localeIdentifier`, class name
+  (`NSStringFromClass(type(of:))`, which may be a private subclass name; record only whether it
+  equals `"NSLocale"`), and back with `as Locale`: equal to the original. `NSLocale(localeIdentifier:)
+  as Locale` for `""`, `xx_YY`, `en-US`. `Locale.current as NSLocale` and
+  `Locale.autoupdatingCurrent as NSLocale` back to `Locale`: equal to the original or not.
+- U28. `NSLocale` equality and hash: `NSLocale(localeIdentifier: "en_US")` against another of
+  the same identifier, against `en-US`, and against the bridged `Locale` (`isEqual(_:)`).
+
+## Not probed
+
+- The values of `current`, `autoupdatingCurrent`, `preferredLanguages` and `preferredLocales`
+  under any other settings than the pin of [ENV], their change after a settings change, and
+  `currentLocaleDidChangeNotification` being posted: a probe cannot change the simulator's
+  settings (PROMPT.md §7.1). Inputs that would settle them: a launch with another
+  `-AppleLocale`, which only the oracle host could make.
+- The text of the deprecation warnings of the members deprecated in iOS 16 and of
+  `NSLocale.countryCode`: compiler diagnostics, which an oracle compile probe would record; until
+  then the declarations carry the deprecation version without a message.
+- Behavior of `NSLocale` subclasses and of `object(forKey:)` with a key made by
+  `Key(rawValue:)` that is not one of the 19: no page describes it; a probe would pass
+  `"kCFLocaleLanguageCodeKey"` and `"nonsense"` and record the result type and value.
+- Whether any member ends the process: no page names a precondition. If a probe ends the process
+  on the oracle, only that fact, its input and the bounding inputs are recorded (R66).
+
+## Declarations
+
+On the target, `Locale`, its nested types and their members are swift-foundation's [SF], built
+from `ThirdParty/swift-foundation/` without `FOUNDATION_FRAMEWORK`. That build leaves out the
+whole of `Locale_ObjC.swift` and the `exemplarCharacterSet` property of `Locale.swift`, so these
+are declared under `Sources/Foundation/`, every body a trap:
+
+- `Sources/Foundation/Locale/LocaleBridging.swift`: `Locale:ReferenceConvertible`
+  (`ReferenceType = NSLocale`) with the four requirements of `_ObjectiveCBridgeable`;
+  `exemplarCharacterSet`, `isoLanguageCodes`, `isoRegionCodes`, `isoCurrencyCodes`,
+  `components(fromIdentifier:)`, `characterDirection(forLanguage:)`, `lineDirection(forLanguage:)`.
+- `Sources/Foundation/Number/NSLocale.swift`: the class keeps `init(localeIdentifier:)` (which
+  `NSNumber.description(withLocale:)` already uses) and gains the required `init?(coder:)`.
+- `Sources/Foundation/Locale/NSLocaleMembers.swift`: the conformances to `NSCopying` and
+  `NSSecureCoding` with `copy(with:)`, `encode(with:)` and `supportsSecureCoding`; every member
+  of [N]; `NSLocale.Key` with `init(rawValue:)`, `rawValue`, `==`, `hash(into:)` and its 19 keys,
+  declared as computed type properties (the pages declare them as constants; reading them is the
+  same in source).
+- `NSLocale.LanguageDirection` is a type alias of [SF]'s `Locale.LanguageDirection` enumeration
+  (raw type `UInt`, the five cases in the documented order), so that the two names denote one type
+  as [dir] states; on Apple's platforms the alias runs the other way. Its cases and
+  `init(rawValue:)` are [SF]'s.
+
+Known differences of [SF]'s non-framework build that the implementing step must check against
+the goldens (none is an oracle answer yet): `Language.systemLanguages` is empty there;
+`characterDirection(forLanguage:)` and its siblings live only in the framework file; on the
+target `Locale.LanguageDirection` is an enumeration and not an alias.

@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
-// https://developer.apple.com/documentation/foundation/nslocale: the class and
+// https://developer.apple.com/documentation/foundation/nslocale: the class,
 // https://developer.apple.com/documentation/foundation/nslocale/init(localeidentifier:), which
-// make an object that `NSNumber.description(withLocale:)` reads as the locale of that
-// identifier.
+// makes an object that `NSNumber.description(withLocale:)` reads as the locale of that
+// identifier, and https://developer.apple.com/documentation/foundation/nslocale/init(coder:),
+// which `NSCoding` requires in the class itself, with `encode(with:)`,
+// `supportsSecureCoding` and `localeIdentifier`. The other members are in
+// Sources/Foundation/Locale/NSLocaleMembers.swift (docs/spec/Foundation/Locale.md).
 
 import ObjectiveC
 import FoundationEssentials
