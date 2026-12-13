@@ -1619,6 +1619,9 @@ reader combines unequal counts for the same reference.
 
 The largest accepted multiplicity remains unknown. See Y19 under “Not probed”
 for the discarded runs and the target's range check.
+`y19_g_counted_2p27` and `y19_g_counted_2p28` set `NS.count0` to 134,217,728 and
+268,435,456 with the same recorded fields; they narrow the bracket between 2²⁶ and the
+timed-out 2³¹ − 1 and await the oracle.
 `y19_g_counted_2p26` sets `NS.count0` to 67,108,864 and returns an
 `NSCountedSet` containing only `"a"` with that multiplicity and no error.
 
