@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/j_writing_options_zero_raw_value",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "equalsEmpty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a28ae7d3db3ebf195ae950d895dcf07d54e766d8b6535d1a72dc6a4248f2c57c"
+}

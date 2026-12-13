@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/j_writing_options_raw_value_sorts_keys",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"alpha\":1,\"bravo\":2,\"charlie\":3,\"delta\":4,\"echo\":5}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d59dbfe6b16e2f7a22a0ec21765f8876153813383663f6df7d216271ca96a9b"
+}

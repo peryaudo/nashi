@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/j_writing_options_h_union_sorts",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"kilo\":6,\"mike\":7,\"yankee\":8,\"zulu\":9}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aca80e13ef12a2b03ec5b4105680ab3a343b9c374d4a448ba909e7de783b760f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/j_writing_options_sorted_keys_raw_value",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce1ae3576e69aca0b3520d34a8e19092606e3a69a2379bca9605640a0d52e558"
+}

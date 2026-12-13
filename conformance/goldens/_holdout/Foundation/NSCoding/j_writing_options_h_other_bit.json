@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/j_writing_options_h_other_bit",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 1073741824
+    },
+    {
+      "key": "containsSortedKeys",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff444b2881a114c084c51bba8a17bac3859373b70dcb8a5bc5d73c454cad486f"
+}

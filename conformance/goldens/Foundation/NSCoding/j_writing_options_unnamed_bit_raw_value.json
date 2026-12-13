@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/j_writing_options_unnamed_bit_raw_value",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 1048578
+    },
+    {
+      "key": "containsSortedKeys",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "409328b5deeb5bdb055821ba144cb48a9a7a441bca7dc995db7c8cc0e2909326"
+}
