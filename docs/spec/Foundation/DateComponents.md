@@ -300,11 +300,17 @@ Probe names below are relative to Foundation/DateComponents.
   positions: 1 for the fixture and the current calendar, and 0 for the modified
   fixture. The current calendar's locale encodes its own marker as 1, while the
   explicitly constructed locale encodes 0. [SFC] derives the current calendar from
-  the environment, so the fixture comparison depends on the machine's settings.
+  locale preferences and the system time zone.
   `json_encode_key_order_unsorted` records the sorted set of three keys and the year after
-  parsing. This probe calls `JSONSerialization`, which is absent from the target API inventory
-  and tracked as a separate Foundation area. Decoding the encoded bytes with
-  `JSONDecoder` into `[String: Int]` would exercise the same key and value assertions.
+  parsing.
+
+  The target judge reports that these three calendar probes fail. The current calendar in
+  the oracle golden has locale `en_US_POSIX` and first weekday 1. The target's current
+  calendar has locale `en_001` and first weekday 2. The target reports the fixed fixture
+  as unequal to its current calendar and encodes its calendar marker as 0, both
+  standalone and nested. Its current calendar still encodes marker 1 in both positions.
+  These comparisons depend on locale defaults, which PROMPT.md §7.1 excludes from
+  probes.
 - U12. `archive_xml_of_year_month_day` records NS.year, NS.month and NS.day as integers,
   NS.leapMonth as integer zero and NS.repeatedDay as a plist boolean.
   `archive_round_trip_fields` records equality to the original object with an unset
@@ -336,13 +342,13 @@ Probe names below are relative to Foundation/DateComponents.
 
 ## Not probed
 
-- For settings-independent coverage, build the fixed fixture from the identifier,
-  time zone, locale identifier and week settings of `Calendar.current`. Compare it
-  and a copy with a different first weekday to `Calendar.current`, and record the
-  standalone and nested calendar markers separately from the encoded locale.
-  The target run uses `en_001` with first weekday 2 and includes locale preferences
-  in the JSON. The oracle run uses `en_US_POSIX` with first weekday 1 and its golden
-  omits locale preferences.
+- Check equality and inequality using explicitly configured calendars that differ only
+  in first weekday. For the current-calendar marker, compare standalone and nested
+  encoding of `Calendar.current` and a copy with a different first weekday. Record
+  the markers and compare the nested payload with the standalone payload within each
+  run so the result is independent of the concrete locale and week settings. For the
+  calendar-and-time-zone encoding probe, assert the explicit fields and compare the
+  nested calendar payload with the encoding of the same calendar on its own.
 - Record the component description and mirror child for a nonzero fixed offset and a
   named daylight-saving zone.
 - Class generic access to the flags: get an unset flag and an explicitly false flag, then set
