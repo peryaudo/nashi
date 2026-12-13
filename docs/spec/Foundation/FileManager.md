@@ -1393,3 +1393,10 @@ URL directory enumeration or direct resource lookup. The shared
 compile-failure record lock could not be opened. Both TypeIndex entries
 matched main in key order and values, and the target list contained the
 area once.
+
+The target judge at `0bcc7c09c` reported
+`Foundation/FileManager: public 318/332 PASS (14 TRAP)` and exited with
+status 2. All 14 traps named `URLResourceValues.isPackage`. The run
+completed without a shared compile-failure record because its lock could
+not be opened. Both TypeIndex entries matched main in field order and
+values, and the target area was listed once.
