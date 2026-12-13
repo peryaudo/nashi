@@ -1095,3 +1095,8 @@ At branch head `1dcc07c15`, the `filemanager` run of
 At branch head `0f323287c`, `harness/long-run wait filemanager-conform`
 reported `state=exited` and `exit=killed` for
 `make conform FILTER=Foundation/FileManager`. The judge printed no verdict.
+
+At branch head `3a966ca54`, the conformance harness reported `state=exited`
+and `exit=killed` after printing only the conform invocation. The judge
+printed no verdict. Both TypeIndex entries match main in key order and
+values, and the target area is listed.
