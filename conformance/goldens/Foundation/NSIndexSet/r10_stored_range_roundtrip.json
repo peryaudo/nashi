@@ -1,0 +1,39 @@
+{
+  "probe": "Foundation/NSIndexSet/r10_stored_range_roundtrip",
+  "records": [
+    {
+      "key": "before_ranges",
+      "kind": "value",
+      "value": [
+        [61, 3],
+        [9223372036854775806, 1]
+      ]
+    },
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [61, 3],
+        [9223372036854775806, 1]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecde0aa3ee9f4fa4fbdeaeed72e9d10a5c198e1a03e47d257a7b700d55a1de11"
+}
