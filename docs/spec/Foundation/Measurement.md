@@ -530,9 +530,9 @@ What is observed instead is the absence, by `unitconverterlinear_sendable_overlo
 holdout twin. An official simulator release that accepts the constrained check would reopen
 the catalog decision.
 
-The public probe `unitconverterlinear_sendable_overload` records overload selection.
-The three detached-task probes observe converter use through unchecked holders.
-Their goldens and the compiler diagnostics are described under "Conformances."
+The three detached-task probes exercise conversion and property access through unchecked
+holders. Those outcomes are behavior coverage for the converter APIs. The overload probe
+and the compiler diagnostics under "Conformances" are the evidence for Sendable availability.
 
 ### Sources of this section
 Fetched 2026-12-13 from developer.apple.com, one page at a time, more than one second apart.
