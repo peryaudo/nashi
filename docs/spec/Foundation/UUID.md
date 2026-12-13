@@ -287,6 +287,8 @@ golden of that text; each is repaired under its id.
   The finding was raised again and checked at `e095e328a`, at `8324f7573` and, with `main` at
   `86940bbc4`, at `250643b46`: the pin on `main` is unchanged, so no probe is changed and the
   answer stands until the pin moves.
+  It was raised once more and checked against `main` at `7acd407ad`: `oracle/ORACLE_ENV.json` was
+  last changed at `fe3ef136a` and still pins Xcode 26.3 with iOS 26.2, so the answer is unchanged.
 
 ## Declarations
 
