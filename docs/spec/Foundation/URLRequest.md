@@ -387,10 +387,11 @@ The overlay's storage and forwarding details are historical implementation detai
   and stores the final value. `coding_archive_header_case_set_then_add` sets
   `X-Key` and appends through `x-key`, then archives at once.
   `coding_archive_header_case_adds_set_then_add` appends twice and sets before
-  the final differently cased append. Both record the public dictionary, and the
-  outer archive dictionary and decoded header payload in both coding modes. The
-  golden of each is the statement of which spelling each view holds in that state;
-  the views need not agree.
+  the final differently cased append. The first records `x-key` with `a,b`
+  in the public dictionary and in the outer dictionary of both binary archive
+  modes. The second records `Accept` with `c,d` in those same views. In
+  both cases the decoded payload uses the same spelling and wraps the joined
+  value in a single-element array.
 - U40. `coding_foreign_archive_nonsecure` and `coding_foreign_archive_secure`
   both record NSCocoaErrorDomain code 4864 for their reconstructed XML input.
   Both fixtures store the three positional prefix integers as object references.
@@ -522,6 +523,14 @@ The overlay's storage and forwarding details are historical implementation detai
   respectively, for the values assigned by the probes.
 
 ### Not probed
+
+- U37 and U39 differ in archive format and request setup. To isolate the
+  archive spelling rule, encode the same request after setting a header and
+  appending through a different casing, using both XML and binary output.
+  Repeat with a second field and with a body, adding each separately.
+- For the add, add, set, add sequence in U39, record the public dictionary
+  and archive spelling immediately after the set on a separate request.
+  The existing golden observes the result after the final append.
 
 - The UID probes mask both addresses. The target uses the UID object address
   and a shared type address for the two positions.
