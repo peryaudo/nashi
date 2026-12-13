@@ -22,9 +22,9 @@
       "value": "D"
     },
     {
-      "key": "desc_reflecting",
+      "key": "desc_reflecting_is_default",
       "kind": "value",
-      "value": "D"
+      "value": false
     },
     {
       "key": "desc_interpolation",
@@ -32,9 +32,9 @@
       "value": "D"
     },
     {
-      "key": "debug_describing",
+      "key": "debug_describing_is_default",
       "kind": "value",
-      "value": "<_TtC10OracleHostP33_E3F8CC7919CC0FF190C4176776AE1F7C9DebugOnly: 0xADDR>"
+      "value": true
     },
     {
       "key": "debug_reflecting",
@@ -42,12 +42,12 @@
       "value": "G"
     },
     {
-      "key": "debug_interpolation",
+      "key": "debug_interpolation_is_default",
       "kind": "value",
-      "value": "<_TtC10OracleHostP33_E3F8CC7919CC0FF190C4176776AE1F7C9DebugOnly: 0xADDR>"
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "996bbe08c3dfb151b9229efd0a21e4be927a78544aa9e46b81d3fb06b002200d"
+  "source_sha256": "f9b4a80480f665b145c7d410aae69016568013418add02e029b278a23494f2fb"
 }
