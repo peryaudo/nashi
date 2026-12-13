@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/padding_start_index_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "zyzxyz"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "zxyzxy"
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": "zzxyzx"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48ce6a055737da76dc2ada79677cd8ad7a29624c77fa122d3f628137617e205d"
+}
