@@ -509,6 +509,10 @@ Earlier areas’ goldens send keys to the root class's getter:
 
 ## Target verification
 
+The long-run wrapper reported `state=exited` and `exit=killed` for both
+`toolchain/build` and `make conform FILTER=Foundation/KVC`. Neither run
+produced a new judge result.
+
 The supplied flow result for `make conform FILTER=Foundation/KVC` reports exit 2,
 with 172 of 185 public probes passing, 11 failures and two traps. Judging the
 saved public target results with `tools/conform --filter Foundation/KVC --results
