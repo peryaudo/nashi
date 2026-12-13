@@ -41,7 +41,7 @@ The iOS 26.2 observations below cite public goldens in
   - `NSURLRequest.CachePolicy`, `.NetworkServiceType` and `.Attribution`, with their cases,
     `init(rawValue:)` and `rawValue`, plus `CachePolicy.reloadIgnoringCacheData`.
 - All three request types expose `httpBodyStream` as `InputStream?`. This area
-  supplies the data-backed `InputStream.init(data:)` dependency
+  uses the stream implementation in `Foundation/PropertyList` for `InputStream.init(data:)`
   (https://developer.apple.com/documentation/foundation/inputstream/init(data:)).
   The declaration and initializer compile on the oracle in `compile_class_InputStream`
   and `compile_InputStream_init_data`. General stream operations are outside this area.
@@ -291,7 +291,6 @@ The overlay's storage and forwarding details are historical implementation detai
   `coding_archive_fields_cookiePartition`).
   `coding_archive_keys_nonsecure` records one top key, 19 table entries,
   and class records for NSMutableURLRequest, NSMutableDictionary and NSURL.
-  The target reads its earlier named-key archives as well.
 - U31. Immutable subclass copies preserve identity. Copies of mutable subclasses
   and mutable copies of either subclass produce base mutable references
   (`subclass_ns_copy_class`, `subclass_mut_copy_class`).
@@ -419,6 +418,16 @@ The overlay's storage and forwarding details are historical implementation detai
   that a set after one differently cased append preserves the original spelling.
 
 ### Not probed
+
+- The XML archive field probes resolve references through a dictionary or a
+  substring of the UID description. The oracle results record the resolved
+  fields. A probe that parses an XML archive with `PropertyListSerialization`
+  and records the exact description of a referenced UID would establish the
+  text, including any variable parts.
+- The coding probes use `NSKeyedArchiver` and `NSKeyedUnarchiver`. A custom
+  `NSCoder` that records the keys and values passed by `encode(with:)` and
+  supplies those values to `init(coder:)` would establish the behavior with
+  other coders.
 
 - No probe decodes bytes actually emitted by the other system, and none can
   under the current probe model. A probe runs on one system at a time. Simulator
