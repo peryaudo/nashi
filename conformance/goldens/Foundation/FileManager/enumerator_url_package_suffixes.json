@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_package_suffixes",
+  "records": [
+    {
+      "key": "descends_a.APP",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_b.bundle",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_c.framework",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_d.xcodeproj",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_e.txt",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_f.rtfd",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_g.plugin",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_h.appex",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "all",
+      "kind": "value",
+      "value": ["a.APP", "b.bundle", "c.framework", "c.framework/inner", "d.xcodeproj", "d.xcodeproj/inner", "e.txinner", "e.txt", "f.rtfd", "g.plugin", "h.appex"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48f2dbea382a8e0f483e83110f324cdbe6629e6613816d45a4b04b30ca156f78"
+}
