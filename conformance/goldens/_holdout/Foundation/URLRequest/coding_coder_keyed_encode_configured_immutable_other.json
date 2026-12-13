@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/coding_coder_keyed_encode_configured_immutable_other",
+  "records": [
+    {
+      "key": "sourceIsMutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["Bool allowOnlyPartitionedCookies number(c):0", "Bool allowPrivateAccessTokensForThirdParty number(c):0", "Bool allowsPersistentDNS number(c):0", "Bool assumesHTTP3Capable number(c):1", "Bool blockTrackers number(c):0", "Bool failInsecureLoadWithHTTPSDNSRecord number(c):0", "Bool ignoreHSTS number(c):0", "Bool isWebSearchContent number(c):0", "Bool knownTracker number(c):0", "Bool preventHSTSStorage number(c):0", "Bool privacyProxyFailClosed number(c):0", "Bool privacyProxyFailClosedForUnreachableHosts number(c):0", "Bool privacyProxyFailClosedForUnreachableNonMainHosts number(c):0", "Bool privacyProxyStrictFailClosed number(c):0", "Bool prohibitPrivacyProxy number(c):0", "Bool requiresShortConnectionTimeout number(c):0", "Bool schemeWasUpgradedDueToDynamicHSTS number(c):0", "Bool unsafeAllowedInEarlyData number(c):0", "Bool useEnhancedPrivacyMode number(c):0", "CInt allowedProtocolTypes number(i):0", "CInt allowsConstrainedNetworkAccess number(i):0", "CInt allowsExpensiveNetworkAccess number(i):1", "CInt allowsUCA number(i):0", "CInt requiresDNSSECValidation number(i):2", "Double payloadTransmissionTimeout number(d):0", "Double startTimeoutTime number(d):0", "Int attribution number(q):1", "object __nsurlrequest_proto_prop_obj_0 number(c):1", "object __nsurlrequest_proto_prop_obj_1 url:http://other.example/items/7#top", "object __nsurlrequest_proto_prop_obj_10 number(c):0", "object __nsurlrequest_proto_prop_obj_11 number(q):0", "object __nsurlrequest_proto_prop_obj_12 number(d):0", "object __nsurlrequest_proto_prop_obj_13 number(d):0", "object __nsurlrequest_proto_prop_obj_14 number(q):3", "object __nsurlrequest_proto_prop_obj_15 number(q):-1", "object __nsurlrequest_proto_prop_obj_16 nil", "object __nsurlrequest_proto_prop_obj_17 number(i):2", "object __nsurlrequest_proto_prop_obj_18 string:PUT", "object __nsurlrequest_proto_prop_obj_19 dict{string:Accept-Language=string:fr;string:__hhaa__=headerPayload{Accept-Language=[fr]}}", "object __nsurlrequest_proto_prop_obj_2 number(d):3.25", "object __nsurlrequest_proto_prop_obj_20 data:9,8,7", "object __nsurlrequest_proto_prop_obj_21 nil", "object __nsurlrequest_proto_prop_obj_3 number(q):3", "object __nsurlrequest_proto_prop_obj_4 url:http://other.example/", "object __nsurlrequest_proto_prop_obj_5 number(c):0", "object __nsurlrequest_proto_prop_obj_6 number(q):398", "object __nsurlrequest_proto_prop_obj_7 nil", "object __nsurlrequest_proto_prop_obj_8 nil", "object __nsurlrequest_proto_prop_obj_9 number(c):0", "object __nsurlrequest_proto_props nil", "object boundInterfaceIdentifier nil", "object contentDispositionEncodingFallbackArray nil", "object cookiePartitionIdentifier string:alt", "object trackerContext nil", "value i number(i):2", "value i number(i):22", "value i number(i):9"]
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb44d401847ff59a3b28986942228d1ac11031fe82061cd404d235ed949c9ef4"
+}

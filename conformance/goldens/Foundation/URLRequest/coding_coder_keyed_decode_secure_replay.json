@@ -1,0 +1,135 @@
+{
+  "probe": "Foundation/URLRequest/coding_coder_keyed_decode_secure_replay",
+  "records": [
+    {
+      "key": "reads",
+      "kind": "value",
+      "value": ["decodeValue i", "decodeValue i", "decodeValue i", "classes[] __nsurlrequest_proto_prop_obj_0", "classes[] __nsurlrequest_proto_prop_obj_1", "classes[] __nsurlrequest_proto_prop_obj_2", "classes[] __nsurlrequest_proto_prop_obj_3", "classes[] __nsurlrequest_proto_prop_obj_4", "classes[] __nsurlrequest_proto_prop_obj_5", "classes[] __nsurlrequest_proto_prop_obj_6", "classes[] __nsurlrequest_proto_prop_obj_7", "classes[] __nsurlrequest_proto_prop_obj_8", "classes[] __nsurlrequest_proto_prop_obj_9", "classes[] __nsurlrequest_proto_prop_obj_10", "classes[] __nsurlrequest_proto_prop_obj_11", "classes[] __nsurlrequest_proto_prop_obj_12", "classes[] __nsurlrequest_proto_prop_obj_13", "classes[] __nsurlrequest_proto_prop_obj_14", "classes[] __nsurlrequest_proto_prop_obj_15", "classes[] __nsurlrequest_proto_prop_obj_16", "classes[] __nsurlrequest_proto_prop_obj_17", "classes[] __nsurlrequest_proto_prop_obj_18", "classes[] __nsurlrequest_proto_prop_obj_19", "classes[] __nsurlrequest_proto_prop_obj_20", "classes[] __nsurlrequest_proto_prop_obj_21", "classes[] __nsurlrequest_proto_props", "Double startTimeoutTime", "Bool requiresShortConnectionTimeout", "Bool preventHSTSStorage", "Bool ignoreHSTS", "Bool schemeWasUpgradedDueToDynamicHSTS", "Double payloadTransmissionTimeout", "CInt allowedProtocolTypes", "classes[NSString] boundInterfaceIdentifier", "CInt allowsExpensiveNetworkAccess", "CInt allowsConstrainedNetworkAccess", "CInt allowsUCA", "Bool assumesHTTP3Capable", "Int attribution", "Bool knownTracker", "classes[NSString] trackerContext", "classes[NSString] cookiePartitionIdentifier", "Bool privacyProxyFailClosed", "Bool privacyProxyStrictFailClosed", "Bool privacyProxyFailClosedForUnreachableNonMainHosts", "Bool privacyProxyFailClosedForUnreachableHosts", "CInt requiresDNSSECValidation", "Bool allowsPersistentDNS", "Bool prohibitPrivacyProxy", "Bool allowPrivateAccessTokensForThirdParty", "Bool useEnhancedPrivacyMode", "Bool blockTrackers", "Bool failInsecureLoadWithHTTPSDNSRecord", "Bool isWebSearchContent", "Bool allowOnlyPartitionedCookies", "Bool unsafeAllowedInEarlyData", "classes[NSArray,NSNumber] contentDispositionEncodingFallbackArray"]
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "class_isMutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "https://example.com/p?q=1"
+    },
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "PATCH"
+    },
+    {
+      "key": "headers",
+      "kind": "value",
+      "value": {
+        "X-Test": "v"
+      }
+    },
+    {
+      "key": "body",
+      "kind": "value",
+      "value": [0, 1, 254, 255]
+    },
+    {
+      "key": "hasStream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "timeout",
+      "kind": "value",
+      "value": 12.5
+    },
+    {
+      "key": "cachePolicy",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "mainDocumentURL",
+      "kind": "value",
+      "value": "https://example.com/doc"
+    },
+    {
+      "key": "cellular",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "expensive",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "constrained",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ultraConstrained",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cookies",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pipelining",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "serviceType",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "attribution",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "partition",
+      "kind": "value",
+      "value": "part"
+    },
+    {
+      "key": "http3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "persistentDNS",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dnssec",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsOriginal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3db7e95a087b067ce5e800ae8603f512d12c3681ff1f2c529a87f4e7f35e6c01"
+}

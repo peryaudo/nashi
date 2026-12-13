@@ -1,0 +1,133 @@
+{
+  "probe": "Foundation/URLRequest/coding_coder_keyed_decode_secure_replay_default",
+  "records": [
+    {
+      "key": "reads",
+      "kind": "value",
+      "value": ["decodeValue i", "decodeValue i", "decodeValue i", "classes[] __nsurlrequest_proto_prop_obj_0", "classes[] __nsurlrequest_proto_prop_obj_1", "classes[] __nsurlrequest_proto_prop_obj_2", "classes[] __nsurlrequest_proto_prop_obj_3", "classes[] __nsurlrequest_proto_prop_obj_4", "classes[] __nsurlrequest_proto_prop_obj_5", "classes[] __nsurlrequest_proto_prop_obj_6", "classes[] __nsurlrequest_proto_prop_obj_7", "classes[] __nsurlrequest_proto_prop_obj_8", "classes[] __nsurlrequest_proto_prop_obj_9", "classes[] __nsurlrequest_proto_prop_obj_10", "classes[] __nsurlrequest_proto_prop_obj_11", "classes[] __nsurlrequest_proto_prop_obj_12", "classes[] __nsurlrequest_proto_prop_obj_13", "classes[] __nsurlrequest_proto_prop_obj_14", "classes[] __nsurlrequest_proto_prop_obj_15", "classes[] __nsurlrequest_proto_props", "Double startTimeoutTime", "Bool requiresShortConnectionTimeout", "Bool preventHSTSStorage", "Bool ignoreHSTS", "Bool schemeWasUpgradedDueToDynamicHSTS", "Double payloadTransmissionTimeout", "CInt allowedProtocolTypes", "classes[NSString] boundInterfaceIdentifier", "CInt allowsExpensiveNetworkAccess", "CInt allowsConstrainedNetworkAccess", "CInt allowsUCA", "Bool assumesHTTP3Capable", "Int attribution", "Bool knownTracker", "classes[NSString] trackerContext", "classes[NSString] cookiePartitionIdentifier", "Bool privacyProxyFailClosed", "Bool privacyProxyStrictFailClosed", "Bool privacyProxyFailClosedForUnreachableNonMainHosts", "Bool privacyProxyFailClosedForUnreachableHosts", "CInt requiresDNSSECValidation", "Bool allowsPersistentDNS", "Bool prohibitPrivacyProxy", "Bool allowPrivateAccessTokensForThirdParty", "Bool useEnhancedPrivacyMode", "Bool blockTrackers", "Bool failInsecureLoadWithHTTPSDNSRecord", "Bool isWebSearchContent", "Bool allowOnlyPartitionedCookies", "Bool unsafeAllowedInEarlyData", "classes[NSArray,NSNumber] contentDispositionEncodingFallbackArray"]
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "class_isMutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "https://example.com/a"
+    },
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "GET"
+    },
+    {
+      "key": "headers",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "body",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hasStream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "timeout",
+      "kind": "value",
+      "value": 60.0
+    },
+    {
+      "key": "cachePolicy",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "mainDocumentURL",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "cellular",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "expensive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "constrained",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ultraConstrained",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cookies",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pipelining",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "serviceType",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "attribution",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "partition",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "http3",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "persistentDNS",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dnssec",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsOriginal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35f1440c1e2ec3515e360fb186ed84dd7a6c5e5dce442fbcfa7e616627029f09"
+}
