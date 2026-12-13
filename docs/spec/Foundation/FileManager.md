@@ -626,9 +626,16 @@ Packages
   −9,223,372,037 for negative infinity. See `setAttributes_creation_date_nan`,
   `setAttributes_creation_date_positive_infinity` and `setAttributes_creation_date_negative_infinity`.
 - U37. `setAttributes_extension_hidden_unset_keys` records an error with
-  `NSURLKeysOfUnsetValuesKey` present and the single name `NSURLHasHiddenExtensionKey`.
+  `NSURLKeysOfUnsetValuesKey` present and `names` equal to `["NSURLHasHiddenExtensionKey"]`.
+  The probe records the same `names` array for a string array and for an array of
+  `URLResourceKey` values mapped through `rawValue`, so the golden leaves the payload type
+  unspecified.
 
 ## Not probed
+
+- The concrete payload type for `NSURLKeysOfUnsetValuesKey` on the rejected extension visibility
+  write in U37. Repeat the read-only file case and record which cast succeeds before converting
+  the keys to names.
 
 - Finite creation dates near or beyond the signed nanosecond limits inferred from U36.
   Settled by setting finite dates immediately inside and outside both limits and reading
