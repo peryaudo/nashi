@@ -61,7 +61,8 @@ The iOS 26.2 observations below cite public goldens in
 
 The Objective-C class heads provide the designated initializer and the two nullability
 variants of `httpMethod`. A Swift subclass can call the designated initializer
-(`subclass_super_init_designated`). The three types share a Swift state representation.
+and implement the required `init(coder:)` (`subclass_super_init_designated`).
+The three types share a Swift state representation.
 
 ## Behavior the documentation states
 

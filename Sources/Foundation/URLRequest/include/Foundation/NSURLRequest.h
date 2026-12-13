@@ -61,7 +61,7 @@ OBJC_VISIBLE
     __attribute__((swift_private, objc_designated_initializer));
 - (nonnull id)nashiRequestState __attribute__((swift_private));
 
-- (nullable instancetype)initWithCoder:(nonnull NSCoder *)coder __attribute__((objc_designated_initializer));
+- (nullable instancetype)initWithCoder:(nonnull NSCoder *)coder __attribute__((objc_designated_initializer, swift_attr("required")));
 
 @property (nullable, readonly, copy) NSString *HTTPMethod __attribute__((swift_name("httpMethod")));
 
