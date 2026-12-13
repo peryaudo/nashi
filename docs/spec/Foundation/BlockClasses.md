@@ -104,7 +104,7 @@ between a concrete block class and `NSBlock`.
 
 | Registered class | Immediate superclass | Name evidence | Chain evidence |
 |---|---|---|---|
-| `__NSMallocBlock__` | `NSBlock` | `n1_name_nocapture`, `n2_name_capture`, `n3_name_copy_capture` | N1–N5 chain probes, `n8_chain_global_function`, and `n8_filescope_literal` |
+| `__NSMallocBlock__` | `NSBlock` | `n1_name_nocapture`, `n2_name_capture`, `n3_name_copy_capture` | `n1_chain_nocapture`, `n2_chain_capture`, `n3_chain_copy_capture`, `n4_chain_copy_nocapture`, `n5_chain_nonescaping`, `n8_chain_global_function`, `n8_filescope_literal` |
 | `__NSStackBlock__` | `NSBlock` | `n9_stack_class_lookup` | `n9_stack_class_lookup` |
 | `__NSGlobalBlock__` | `NSBlock` | `n9_global_class_lookup` | `n9_global_class_lookup` |
 | `NSBlock` | `NSObject` | `n9_nsblock_class_lookup` | `n9_nsblock_class_lookup` |
@@ -277,11 +277,6 @@ Swift-only sources (R41). In N8, both Swift inputs already have the heap class
 at first inspection. With the Objective-C helper, walk the class obtained in
 Objective-C and the Swift dynamic class in the callback, then repeat for the
 copy and record copy identity (D6).
-
-Every Swift block directly inspected by these probes has the heap class.
-The public probe build accepts only Swift sources, so the Objective-C helper
-setup above is outside current probe coverage. N9 covers the registered stack
-and global class names and their chains.
 
 ### Other areas
 
