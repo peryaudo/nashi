@@ -289,6 +289,10 @@ Probe identifiers below are relative to `Foundation/Decimal`.
   raw string address the same entry in an AnyHashable dictionary
   (`locale_key_rawValue_decimalSeparator`, `locale_key_rawValue_equality`,
   `nsdecimalstring_dictionary_typed_and_raw_value`).
+  A key built from the tested custom string also compares equal to that string
+  in AnyHashable. A dictionary entry inserted with either representation can
+  be found with the other, and a set containing both has one entry
+  (`locale_key_custom_anyhashable`).
   That entry takes precedence over the legacy `NSDecimalSeparator` string
   (`nsdecimalstring_dictionary_both_keys`,
   `nsdecimalstring_dictionary_raw_value_and_legacy`,
