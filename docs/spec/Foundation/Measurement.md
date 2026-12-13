@@ -1172,12 +1172,17 @@ A process that ends gets no golden (PROMPT.md §7.2):
   class. Bounding probes: `dimension_base_unit_identity` (a subclass returns) and
   `converter_subclass_calls` (an overriding subclass is called). The implementation stops the
   process there, as the pages require an override.
-- A unit archive with a missing or non-string `NS.symbol` has no oracle result. `Unit.init(coder:)`
-  asks the decoder for an `NSString` and returns nil if the decoder returns no string. To distinguish
-  the two inputs, archive a custom root under the class name `NSUnitLength` with a valid linear
-  `NS.converter` and integer `NS.specifier`. Omit `NS.symbol` in one archive and encode an `NSNumber`
-  for it in the other. Read both archives with `UnitLength` as the allowed root class and record
-  whether each read produces a unit, returns nil, or reports a decoding error.
+
+### Unit archives without a string symbol
+
+Unspecified: what reading a unit archive gives when `NS.symbol` is missing, and when it holds a
+value that is not a string. `unit_coder_missing_symbol` and `unit_coder_number_symbol` (an
+`NSNumber`) ask this. Each archives a custom root under the class name `NSUnitLength` with a
+linear `NS.converter` and integer `NS.specifier`, reads it with secure coding through
+`unarchivedObject(ofClasses:from:)`, and records either whether the result is nil and a unit, or
+the error's domain and code. A string-symbol control read in the same probe shows that the forged
+archive is otherwise readable. The holdout repeats both with other unit classes and values. No
+golden is recorded yet.
 
 ## Ended the process
 
