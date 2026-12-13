@@ -65,7 +65,7 @@ private enum RequestArchiveFlag {
 
 private func encodeRequestArchive(_ state: RequestState, with coder: NSKeyedArchiver) {
     let hasHTTPProperties = state.explicitHTTPMethod != nil || state.allHTTPHeaderFields != nil ||
-        state.httpBody != nil || state.httpShouldUsePipelining
+        state.httpBody != nil || state.explicitPipelining != nil
     var numbers: [Int64: NSNumber] = [:]
     func number(_ value: Int64) -> NSNumber {
         if let existing = numbers[value] { return existing }
@@ -79,7 +79,7 @@ private func encodeRequestArchive(_ state: RequestState, with coder: NSKeyedArch
     var flags = RequestArchiveFlag.base
     if !state.httpShouldHandleCookies { flags |= RequestArchiveFlag.cookiesDisabled }
     if !state.allowsCellularAccess { flags |= RequestArchiveFlag.cellularDisabled }
-    if state.httpShouldUsePipelining { flags |= RequestArchiveFlag.pipelining }
+    if state.explicitPipelining != nil { flags |= RequestArchiveFlag.pipelining }
     if state.hasExplicitCachePolicy { flags |= RequestArchiveFlag.explicitCachePolicy }
     if state.hasExplicitTimeout { flags |= RequestArchiveFlag.explicitTimeout }
     var properties: [Any?] = [

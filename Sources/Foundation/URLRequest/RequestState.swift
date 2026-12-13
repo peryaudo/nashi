@@ -28,7 +28,11 @@ internal struct RequestState: Sendable {
     var allHTTPHeaderFields: [String : String]? = nil
     var httpBody: Data? = nil
     var httpShouldHandleCookies: Bool = true
-    var httpShouldUsePipelining: Bool = false
+    private(set) var explicitPipelining: Bool?
+    var httpShouldUsePipelining: Bool {
+        get { explicitPipelining ?? false }
+        set { explicitPipelining = newValue }
+    }
     var explicitHTTPMethod: String?
     var httpMethod: String { explicitHTTPMethod ?? "GET" }
 

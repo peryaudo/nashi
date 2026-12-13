@@ -238,14 +238,18 @@ The overlay's storage and forwarding details are historical implementation detai
   `coding_archive_fields_*` probes, including `networkServiceType_background`
   and `networkServiceType_voip` suffixes. The sampled values at position 6
   have bits 1, 3 and 6 set when cookies are disabled, cellular access is
-  disabled and pipelining is enabled, respectively. Bits 7 and 8 distinguish
+  disabled and pipelining is explicitly assigned, respectively. In both coding
+  modes, explicitly assigning either pipelining value sets bit 6 and adds an HTTP
+  section (`coding_archive_fields_pipelining`, `coding_archive_fields_pipelining_off`).
+  Bits 7 and 8 distinguish
   an explicitly assigned cache policy or timeout even when the assigned value
   is the default (`coding_archive_fields_cachePolicy_explicit_default` and
   `coding_archive_fields_timeout_explicit_default`).
   Setting a method explicitly, including GET, or adding headers, setting a
-  body or enabling pipelining makes an HTTP section appear. See
+  body also makes an HTTP section appear. Assigning GET after PUT keeps the
+  section and stores GET (`coding_archive_fields_method_reset_get`). See
   `coding_archive_fields_method_explicit_get`, `coding_archive_fields_headers_empty_assign`,
-  `coding_archive_fields_body_empty` and `coding_archive_fields_pipelining`.
+  `coding_archive_fields_body_empty`.
   The section stores the method, a mutable header dictionary and the optional
   body. The dictionary's `__hhaa__` key holds CRLF twice followed by a base64
   binary property list. In the sampled payloads each header maps to a
@@ -257,7 +261,9 @@ The overlay's storage and forwarding details are historical implementation detai
   from 0 to 2 when disabled (`coding_archive_fields_expensive_off`,
   `coding_archive_fields_constrained_off`). The sampled HTTP/3 and persistent
   DNS fields change from 0 to 1 when enabled (`coding_archive_fields_http3`,
-  `coding_archive_fields_persistentDNS`). User attribution and the cookie
+  `coding_archive_fields_persistentDNS`). The same values are recorded for
+  ultra-constrained access and DNSSEC validation (`coding_archive_fields_ultraConstrained_on`,
+  `coding_archive_fields_dnssec_on`). User attribution and the cookie
   partition are stored in named fields (`coding_archive_fields_attribution_user`,
   `coding_archive_fields_cookiePartition`).
   `coding_archive_keys_nonsecure` records one top key, 19 table entries,
@@ -276,11 +282,11 @@ The overlay's storage and forwarding details are historical implementation detai
   supplying their default values to each initializer. The target marks nondefault
   initializer values as explicit and always marks property assignments as explicit.
   Property assignments of the defaults are probed (U33).
-- Archive fields with ultra-constrained access or DNSSEC validation enabled, with
-  pipelining assigned false, and with the method reset to GET are probed in
-  `coding_archive_fields_ultraConstrained_on`, `_dnssec_on`, `_pipelining_off` and
-  `_method_reset_get`; their goldens are pending. `NSMutableURLRequest.httpMethod` is
-  non-optional, so a nil reset cannot be written.
+- Compare the HTTP section after setting `URLRequest.httpMethod` to PUT and then
+  nil before bridging and archiving. The GET reassignment probe uses the
+  non-optional `NSMutableURLRequest.httpMethod`.
+- Re-archive requests decoded from archives with explicit true and false
+  pipelining assignments and compare the flags and HTTP section.
 - Cross-decode simulator and target archives for mutable and immutable requests
   in both coding modes to verify wire compatibility.
 - Body-stream behavior waits for `InputStream` support (Scope).
