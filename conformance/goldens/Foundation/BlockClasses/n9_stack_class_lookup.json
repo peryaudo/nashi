@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/BlockClasses/n9_stack_class_lookup",
+  "records": [
+    {
+      "key": "registered",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc4b6b41fd70e1e49b6a000698cdb217b872e4f722c76988e9d354758f9366c3"
+}

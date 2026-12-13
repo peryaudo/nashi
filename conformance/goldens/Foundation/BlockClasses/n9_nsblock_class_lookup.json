@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/BlockClasses/n9_nsblock_class_lookup",
+  "records": [
+    {
+      "key": "registered",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d47781f3bcce4d5e90825435478fb61731eb7febe725017773fbc0091909c7ab"
+}
