@@ -634,14 +634,12 @@ x = 0 and that y changed from 9 when the box holds a struct with one double fiel
 from the CGSize getter's box. Nashi copies the two double components for a point
 or size and uses a zero point for a box with one double field.
 
-The replacement value of y for the one-double box is not yet observed.
-`s8_single_value_to_point_y` records it directly, for a box holding −2.5 on a point
-initially at (7, 9). The zero y in Nashi stays an assumption until that golden
-exists. If the oracle's repeated runs disagree, the value is not specified.
+The `s8_single_value_to_point_y` golden records y = 0 for a box holding −2.5
+assigned to a point initially at (7, 9). Together the two one-double probes
+record both components of the zero point for that conversion.
 
-Before this change, the `kvc-current` target run exited `killed` without probe
-results. After the change, the `kvc-build-geometry` build exited `killed` after
-printing `tools/build`.
+The `kvc-conform` target run exited `killed` after printing the
+`tools/conform` invocation. It produced no probe verdicts.
 
 ## Not probed
 
