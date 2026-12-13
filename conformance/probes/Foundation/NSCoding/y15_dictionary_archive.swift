@@ -48,7 +48,7 @@ private func recordArchive(_ r: Recorder, _ data: Data) {
     r.record("top_dict_keys", topDict.keys.sorted())
     r.record("top", describe(top["$top"] ?? "<nil>"))
 }
-final class NSC_y15_dictionary_Sub: NSDictionary {
+final class NSC_y15_dictionary_ArchSub: NSDictionary {
     var items: [String: Any] = [:]
     override var count: Int { items.count }
     override func object(forKey aKey: Any) -> Any? { (aKey as? String).flatMap { items[$0] } }
@@ -56,7 +56,7 @@ final class NSC_y15_dictionary_Sub: NSDictionary {
 }
 
 func probe_Foundation_NSCoding_y15_dictionary_archive(_ r: Recorder) {
-    let o = NSC_y15_dictionary_Sub()
+    let o = NSC_y15_dictionary_ArchSub()
     o.items = ["k": 1]
     let archiver = NSKeyedArchiver(requiringSecureCoding: false)
     archiver.setClassName("probe.y15.dictionary.Sub", for: type(of: o))

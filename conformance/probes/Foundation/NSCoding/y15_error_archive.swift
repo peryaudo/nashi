@@ -48,10 +48,10 @@ private func recordArchive(_ r: Recorder, _ data: Data) {
     r.record("top_dict_keys", topDict.keys.sorted())
     r.record("top", describe(top["$top"] ?? "<nil>"))
 }
-final class NSC_y15_error_Sub: NSError {}
+final class NSC_y15_error_ArchSub: NSError {}
 
 func probe_Foundation_NSCoding_y15_error_archive(_ r: Recorder) {
-    let o = NSC_y15_error_Sub(domain: "probe.y15", code: 5, userInfo: nil)
+    let o = NSC_y15_error_ArchSub(domain: "probe.y15", code: 5, userInfo: nil)
     let archiver = NSKeyedArchiver(requiringSecureCoding: false)
     archiver.setClassName("probe.y15.error.Sub", for: type(of: o))
     archiver.encode(o, forKey: NSKeyedArchiveRootObjectKey)

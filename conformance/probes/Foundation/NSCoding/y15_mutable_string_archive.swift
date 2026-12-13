@@ -48,7 +48,7 @@ private func recordArchive(_ r: Recorder, _ data: Data) {
     r.record("top_dict_keys", topDict.keys.sorted())
     r.record("top", describe(top["$top"] ?? "<nil>"))
 }
-final class NSC_y15_mutable_string_Sub: NSMutableString {
+final class NSC_y15_mutable_string_ArchSub: NSMutableString {
     var store: String = ""
     override var length: Int { store.utf16.count }
     override func character(at index: Int) -> unichar { Array(store.utf16)[index] }
@@ -61,7 +61,7 @@ final class NSC_y15_mutable_string_Sub: NSMutableString {
 }
 
 func probe_Foundation_NSCoding_y15_mutable_string_archive(_ r: Recorder) {
-    let o = NSC_y15_mutable_string_Sub()
+    let o = NSC_y15_mutable_string_ArchSub()
     o.store = "abc"
     let archiver = NSKeyedArchiver(requiringSecureCoding: false)
     archiver.setClassName("probe.y15.mutable_string.Sub", for: type(of: o))

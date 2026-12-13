@@ -48,10 +48,10 @@ private func recordArchive(_ r: Recorder, _ data: Data) {
     r.record("top_dict_keys", topDict.keys.sorted())
     r.record("top", describe(top["$top"] ?? "<nil>"))
 }
-final class NSC_y15_number_Sub: NSNumber {}
+final class NSC_y15_number_ArchSub: NSNumber {}
 
 func probe_Foundation_NSCoding_y15_number_archive(_ r: Recorder) {
-    let o = NSC_y15_number_Sub(value: 42)
+    let o = NSC_y15_number_ArchSub(value: 42)
     let archiver = NSKeyedArchiver(requiringSecureCoding: false)
     archiver.setClassName("probe.y15.number.Sub", for: type(of: o))
     archiver.encode(o, forKey: NSKeyedArchiveRootObjectKey)

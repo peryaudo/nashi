@@ -54,14 +54,14 @@ private func elementText(_ o: AnyObject) -> String {
     return "<other>"
 }
 
-final class NSC_y15_array_Sub: NSArray {
+final class NSC_y15_array_ArchSub: NSArray {
     var items: [Any] = []
     override var count: Int { items.count }
     override func object(at index: Int) -> Any { items[index] }
 }
 
 func probe_Foundation_NSCoding_y15_array_archive(_ r: Recorder) {
-    let o = NSC_y15_array_Sub()
+    let o = NSC_y15_array_ArchSub()
     o.items = ["a", 1]
     let archiver = NSKeyedArchiver(requiringSecureCoding: false)
     archiver.setClassName("probe.y15.array.Sub", for: type(of: o))
