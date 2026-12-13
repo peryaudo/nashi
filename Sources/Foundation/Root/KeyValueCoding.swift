@@ -1,82 +1,65 @@
 // SPDX-License-Identifier: Apache-2.0
-// Setter search and unboxing in Apple's Key-Value Coding Programming Guide
-// (SearchImplementation and DataTypes, linked in NumberFormatter.md).
+// The members of key-value coding that the Objective-C header cannot carry
+// (<Foundation/NSKeyValueCoding.h>, docs/spec/Foundation/KVC.md): the mutable ordered set proxies,
+// whose class is Swift's, and the constants. Declared, not yet implemented.
 
 import ObjectiveC
-import Glibc
 internal import NashiRuntime
 
 extension NSObject {
-    @objc(setValue:forKey:)
-    open func setValue(_ value: Any?, forKey key: String) {
-        guard !key.isEmpty, !key.utf8.contains(0), !key.contains(":") else {
-            nashiUnimplemented("NSObject.setValue(_:forKey:)")
-        }
-        let suffix = key.prefix(1).uppercased() + key.dropFirst() + ":"
-        for prefix in ["set", "_set"] {
-            let selector = NSSelectorFromString(prefix + suffix)
-            guard let method = class_getInstanceMethod(type(of: self), selector) else { continue }
-            assign(value.map { $0 as AnyObject }, using: method, selector: selector)
-            return
-        }
-        // Direct instance variable access and undefined keys belong to Foundation/KVC.
-        nashiUnimplemented("NSObject.setValue(_:forKey:)")
+    @objc(mutableOrderedSetValueForKey:)
+    open func mutableOrderedSetValue(forKey key: String) -> NSMutableOrderedSet {
+        nashiUnimplemented("NSObject.mutableOrderedSetValue(forKey:)")
     }
 
-    private func assign(_ value: AnyObject?, using method: Method, selector: Selector) {
-        let result = method_copyReturnType(method)
-        defer { free(result) }
-        guard String(cString: result) == "v", method_getNumberOfArguments(method) == 3,
-              let argument = method_copyArgumentType(method, 2) else {
-            nashiUnimplemented("NSObject.setValue(_:forKey:)")
-        }
-        defer { free(argument) }
-        let implementation = method_getImplementation(method)
-        let encoding = String(cString: argument)
-        if encoding == "@" {
-            typealias Setter = @convention(c) (AnyObject, Selector, AnyObject?) -> Void
-            unsafeBitCast(implementation, to: Setter.self)(self, selector, value)
-            return
-        }
-        guard let number = value as? NSNumber else {
-            nashiUnimplemented("NSObject.setValue(_:forKey:)")
-        }
-        // Match the accessor's ABI, including signedness and the floating-point registers.
-        switch encoding {
-        case "B":
-            typealias Setter = @convention(c) (AnyObject, Selector, Bool) -> Void
-            unsafeBitCast(implementation, to: Setter.self)(self, selector, number.boolValue)
-        case "c":
-            typealias Setter = @convention(c) (AnyObject, Selector, Int8) -> Void
-            unsafeBitCast(implementation, to: Setter.self)(self, selector, number.int8Value)
-        case "C":
-            typealias Setter = @convention(c) (AnyObject, Selector, UInt8) -> Void
-            unsafeBitCast(implementation, to: Setter.self)(self, selector, number.uint8Value)
-        case "s":
-            typealias Setter = @convention(c) (AnyObject, Selector, Int16) -> Void
-            unsafeBitCast(implementation, to: Setter.self)(self, selector, number.int16Value)
-        case "S":
-            typealias Setter = @convention(c) (AnyObject, Selector, UInt16) -> Void
-            unsafeBitCast(implementation, to: Setter.self)(self, selector, number.uint16Value)
-        case "i", "l":
-            typealias Setter = @convention(c) (AnyObject, Selector, Int32) -> Void
-            unsafeBitCast(implementation, to: Setter.self)(self, selector, number.int32Value)
-        case "I", "L":
-            typealias Setter = @convention(c) (AnyObject, Selector, UInt32) -> Void
-            unsafeBitCast(implementation, to: Setter.self)(self, selector, number.uint32Value)
-        case "q":
-            typealias Setter = @convention(c) (AnyObject, Selector, Int64) -> Void
-            unsafeBitCast(implementation, to: Setter.self)(self, selector, number.int64Value)
-        case "Q":
-            typealias Setter = @convention(c) (AnyObject, Selector, UInt64) -> Void
-            unsafeBitCast(implementation, to: Setter.self)(self, selector, number.uint64Value)
-        case "f":
-            typealias Setter = @convention(c) (AnyObject, Selector, Float) -> Void
-            unsafeBitCast(implementation, to: Setter.self)(self, selector, number.floatValue)
-        case "d":
-            typealias Setter = @convention(c) (AnyObject, Selector, Double) -> Void
-            unsafeBitCast(implementation, to: Setter.self)(self, selector, number.doubleValue)
-        default: nashiUnimplemented("NSObject.setValue(_:forKey:)")
-        }
+    @objc(mutableOrderedSetValueForKeyPath:)
+    open func mutableOrderedSetValue(forKeyPath keyPath: String) -> NSMutableOrderedSet {
+        nashiUnimplemented("NSObject.mutableOrderedSetValue(forKeyPath:)")
     }
+}
+
+extension NSExceptionName {
+    public static var undefinedKeyException: NSExceptionName {
+        nashiUnimplemented("NSExceptionName.undefinedKeyException")
+    }
+}
+
+extension NSKeyValueOperator {
+    public static var averageKeyValueOperator: NSKeyValueOperator {
+        nashiUnimplemented("NSKeyValueOperator.averageKeyValueOperator")
+    }
+    public static var countKeyValueOperator: NSKeyValueOperator {
+        nashiUnimplemented("NSKeyValueOperator.countKeyValueOperator")
+    }
+    public static var distinctUnionOfArraysKeyValueOperator: NSKeyValueOperator {
+        nashiUnimplemented("NSKeyValueOperator.distinctUnionOfArraysKeyValueOperator")
+    }
+    public static var distinctUnionOfObjectsKeyValueOperator: NSKeyValueOperator {
+        nashiUnimplemented("NSKeyValueOperator.distinctUnionOfObjectsKeyValueOperator")
+    }
+    public static var distinctUnionOfSetsKeyValueOperator: NSKeyValueOperator {
+        nashiUnimplemented("NSKeyValueOperator.distinctUnionOfSetsKeyValueOperator")
+    }
+    public static var maximumKeyValueOperator: NSKeyValueOperator {
+        nashiUnimplemented("NSKeyValueOperator.maximumKeyValueOperator")
+    }
+    public static var minimumKeyValueOperator: NSKeyValueOperator {
+        nashiUnimplemented("NSKeyValueOperator.minimumKeyValueOperator")
+    }
+    public static var sumKeyValueOperator: NSKeyValueOperator {
+        nashiUnimplemented("NSKeyValueOperator.sumKeyValueOperator")
+    }
+    public static var unionOfArraysKeyValueOperator: NSKeyValueOperator {
+        nashiUnimplemented("NSKeyValueOperator.unionOfArraysKeyValueOperator")
+    }
+    public static var unionOfObjectsKeyValueOperator: NSKeyValueOperator {
+        nashiUnimplemented("NSKeyValueOperator.unionOfObjectsKeyValueOperator")
+    }
+    public static var unionOfSetsKeyValueOperator: NSKeyValueOperator {
+        nashiUnimplemented("NSKeyValueOperator.unionOfSetsKeyValueOperator")
+    }
+}
+
+public var NSKeyValueValidationError: Int {
+    nashiUnimplemented("NSKeyValueValidationError")
 }

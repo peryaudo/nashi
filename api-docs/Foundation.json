@@ -69940,6 +69940,672 @@
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/VarArgs.swift",
       "area": "Foundation/NSString"
+    },
+    {
+      "name": "NSObject.value(forKey:)",
+      "kind": "method",
+      "declaration": "func value(forKey key: String) -> Any?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/value(forkey:)",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSObject.value(forKeyPath:)",
+      "kind": "method",
+      "declaration": "func value(forKeyPath keyPath: String) -> Any?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/value(forkeypath:)",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSObject.dictionaryWithValues(forKeys:)",
+      "kind": "method",
+      "declaration": "func dictionaryWithValues(forKeys keys: [String]) -> [String : Any]",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/dictionarywithvalues(forkeys:)",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSObject.value(forUndefinedKey:)",
+      "kind": "method",
+      "declaration": "func value(forUndefinedKey key: String) -> Any?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/value(forundefinedkey:)",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSObject.mutableArrayValue(forKey:)",
+      "kind": "method",
+      "declaration": "func mutableArrayValue(forKey key: String) -> NSMutableArray",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/mutablearrayvalue(forkey:)",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSObject.mutableArrayValue(forKeyPath:)",
+      "kind": "method",
+      "declaration": "func mutableArrayValue(forKeyPath keyPath: String) -> NSMutableArray",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/mutablearrayvalue(forkeypath:)",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSObject.mutableSetValue(forKey:)",
+      "kind": "method",
+      "declaration": "func mutableSetValue(forKey key: String) -> NSMutableSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/mutablesetvalue(forkey:)",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSObject.mutableSetValue(forKeyPath:)",
+      "kind": "method",
+      "declaration": "func mutableSetValue(forKeyPath keyPath: String) -> NSMutableSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/mutablesetvalue(forkeypath:)",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSObject.mutableOrderedSetValue(forKey:)",
+      "kind": "method",
+      "declaration": "func mutableOrderedSetValue(forKey key: String) -> NSMutableOrderedSet",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/mutableorderedsetvalue(forkey:)",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSObject.mutableOrderedSetValue(forKeyPath:)",
+      "kind": "method",
+      "declaration": "func mutableOrderedSetValue(forKeyPath keyPath: String) -> NSMutableOrderedSet",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/mutableorderedsetvalue(forkeypath:)",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSObject.setValue(_:forKeyPath:)",
+      "kind": "method",
+      "declaration": "func setValue(_ value: Any?, forKeyPath keyPath: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setvalue(_:forkeypath:)",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSObject.setValuesForKeys(_:)",
+      "kind": "method",
+      "declaration": "func setValuesForKeys(_ keyedValues: [String : Any])",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setvaluesforkeys(_:)",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSObject.setNilValueForKey(_:)",
+      "kind": "method",
+      "declaration": "func setNilValueForKey(_ key: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setnilvalueforkey(_:)",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSObject.setValue(_:forUndefinedKey:)",
+      "kind": "method",
+      "declaration": "func setValue(_ value: Any?, forUndefinedKey key: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setvalue(_:forundefinedkey:)",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSObject.validateValue(_:forKey:)",
+      "kind": "method",
+      "declaration": "func validateValue(_ ioValue: AutoreleasingUnsafeMutablePointer<AnyObject?>, forKey inKey: String) throws",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/validatevalue(_:forkey:)",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSObject.validateValue(_:forKeyPath:)",
+      "kind": "method",
+      "declaration": "func validateValue(_ ioValue: AutoreleasingUnsafeMutablePointer<AnyObject?>, forKeyPath inKeyPath: String) throws",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/validatevalue(_:forkeypath:)",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSObject.accessInstanceVariablesDirectly",
+      "kind": "property",
+      "declaration": "class var accessInstanceVariablesDirectly: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSExceptionName.undefinedKeyException",
+      "kind": "property",
+      "declaration": "static let undefinedKeyException: NSExceptionName",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexceptionname/undefinedkeyexception",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSKeyValueValidationError",
+      "kind": "property",
+      "declaration": "var NSKeyValueValidationError: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluevalidationerror-swift.var",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSKeyValueOperator.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator/init(rawvalue:)",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSKeyValueOperator.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: String { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSKeyValueOperator.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: NSKeyValueOperator, rhs: NSKeyValueOperator) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSKeyValueOperator.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSKeyValueOperator:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueOperator : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSKeyValueOperator:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueOperator : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSKeyValueOperator:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueOperator : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSKeyValueOperator:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueOperator : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSKeyValueOperator:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueOperator : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSKeyValueOperator.averageKeyValueOperator",
+      "kind": "property",
+      "declaration": "static let averageKeyValueOperator: NSKeyValueOperator",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator/averagekeyvalueoperator",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSKeyValueOperator.countKeyValueOperator",
+      "kind": "property",
+      "declaration": "static let countKeyValueOperator: NSKeyValueOperator",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator/countkeyvalueoperator",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSKeyValueOperator.distinctUnionOfArraysKeyValueOperator",
+      "kind": "property",
+      "declaration": "static let distinctUnionOfArraysKeyValueOperator: NSKeyValueOperator",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator/distinctunionofarrayskeyvalueoperator",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSKeyValueOperator.distinctUnionOfObjectsKeyValueOperator",
+      "kind": "property",
+      "declaration": "static let distinctUnionOfObjectsKeyValueOperator: NSKeyValueOperator",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator/distinctunionofobjectskeyvalueoperator",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSKeyValueOperator.distinctUnionOfSetsKeyValueOperator",
+      "kind": "property",
+      "declaration": "static let distinctUnionOfSetsKeyValueOperator: NSKeyValueOperator",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator/distinctunionofsetskeyvalueoperator",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSKeyValueOperator.maximumKeyValueOperator",
+      "kind": "property",
+      "declaration": "static let maximumKeyValueOperator: NSKeyValueOperator",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator/maximumkeyvalueoperator",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSKeyValueOperator.minimumKeyValueOperator",
+      "kind": "property",
+      "declaration": "static let minimumKeyValueOperator: NSKeyValueOperator",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator/minimumkeyvalueoperator",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSKeyValueOperator.sumKeyValueOperator",
+      "kind": "property",
+      "declaration": "static let sumKeyValueOperator: NSKeyValueOperator",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator/sumkeyvalueoperator",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSKeyValueOperator.unionOfArraysKeyValueOperator",
+      "kind": "property",
+      "declaration": "static let unionOfArraysKeyValueOperator: NSKeyValueOperator",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator/unionofarrayskeyvalueoperator",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSKeyValueOperator.unionOfObjectsKeyValueOperator",
+      "kind": "property",
+      "declaration": "static let unionOfObjectsKeyValueOperator: NSKeyValueOperator",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator/unionofobjectskeyvalueoperator",
+      "area": "Foundation/KVC"
+    },
+    {
+      "name": "NSKeyValueOperator.unionOfSetsKeyValueOperator",
+      "kind": "property",
+      "declaration": "static let unionOfSetsKeyValueOperator: NSKeyValueOperator",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator/unionofsetskeyvalueoperator",
+      "area": "Foundation/KVC"
     }
   ]
 }
