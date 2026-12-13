@@ -25,7 +25,7 @@ private func describe(_ v: Any) -> Any {
 }
 
 func probe_Foundation_NSCoding_y10_archive_unit_pascals(_ r: Recorder) {
-    let root: NSObject = NSMeasurement(doubleValue: 1.5, unit: UnitPressure.pascals)
+    let root: NSObject = NSMeasurement(doubleValue: 1.5, unit: UnitPressure.newtonsPerMetersSquared)
     var data = Data()
     do {
         data = try NSKeyedArchiver.archivedData(withRootObject: root, requiringSecureCoding: false)
