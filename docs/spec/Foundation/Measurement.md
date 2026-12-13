@@ -753,6 +753,8 @@ recorded as the hex of `bitPattern` wherever the last bit decides.
   subclass that inherits the property. `unit_secure_private_override_read` archives a private
   subclass with an override and reads it with only `Unit` allowed, recovering the original
   subclass and the symbol `goal`. Both use the runtime class name.
+  These results distinguish the override requirement from Swift class visibility and explicit
+  archive naming.
 - U6 `Sendable`: a unit created on the main thread and read in a `Task.detached` gives the same
   symbol and `===` (`unit_sendable_task`); the same for a converter
   (`unitconverterlinear_sendable_task`); and for a predefined unit read first inside two
