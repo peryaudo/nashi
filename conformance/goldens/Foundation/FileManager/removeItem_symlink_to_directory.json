@@ -11,10 +11,20 @@
     {
       "key": "tree",
       "kind": "value",
-      "value": []
+      "value": ["d", "d/a"]
+    },
+    {
+      "key": "target_exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "child_kept",
+      "kind": "value",
+      "value": "x"
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c10d9c83cb2af4fa1dad03a9de4a1cf023778ec8c98df3cc7a0bf13c4dba9fe7"
+  "source_sha256": "97818f04536a36c03627e930c3eba58c4c8a33b9eb9a7f26ac9ee25619a5d225"
 }
