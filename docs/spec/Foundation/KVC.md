@@ -77,10 +77,8 @@ ordered-set members and the constants take the versions their own pages give.
   `sumKeyValueOperator`, `unionOfArraysKeyValueOperator`, `unionOfObjectsKeyValueOperator`,
   `unionOfSetsKeyValueOperator`.
 
-The item's goal names the getters, setters, key paths, undefined-key hooks, collection
-operators and batch members. Its probes and implementation should cover those first.
-Validation and the proxies are declared so the class has the whole protocol, but they can be
-implemented later. Their open points are listed below (V, M).
+The public probes cover the root methods, validation and mutable relationships as well as
+the constants. See the oracle answers below for the cases exercised.
 
 ### What Nashi declares
 
@@ -88,13 +86,11 @@ implemented later. Their open points are listed below (V, M).
   `NSObject (NSKeyValueCoding)` with every member except the two ordered-set proxies. It also
   declares the string-backed type `NSKeyValueOperator` as `swift_newtype(enum)`, so Swift sees
   a struct with `init(rawValue:)` and no unlabeled `init(_:)`, matching [op].
-- `Sources/Foundation/Root/KeyValueCoding.m` holds the category's bodies. All of them are
-  `NASHI_UNIMPLEMENTED("<Type.member>")`.
-- `Sources/Foundation/Root/KeyValueCoding.swift` declares the ordered-set proxies as `@objc`
-  members of an `NSObject` extension, because `NSMutableOrderedSet` is a Swift class here. It
-  also declares the twelve constants and `NSKeyValueValidationError` as computed properties
-  whose bodies are `nashiUnimplemented`. Their raw values are oracle questions (C1–C3), so no
-  value is written down before a golden gives it.
+- `Sources/Foundation/Root/KeyValueCoding.m` implements lookup, boxing and unboxing, paths,
+  validation and batch operations. `KeyValueProxies.m` supplies live array and set views.
+- `Sources/Foundation/Root/KeyValueCoding.swift` implements selector spelling, collection
+  operators and constants. It supplies the ordered-set proxies as `@objc` members of an
+  `NSObject` extension because `NSMutableOrderedSet` is a Swift class here.
 - NSArray, NSSet and NSDictionary already declare their own `valueForKey:` and
   `setValue:forKey:` (their areas). Those now override the category's members. Code in those
   classes that passes a key on to the root class reaches this area's members.
@@ -202,7 +198,8 @@ implemented later. Their open points are listed below (V, M).
   combine the right path's values of every inner element into one array, the second without
   duplicates. `@distinctUnionOfSets` works the same way on a set of sets and returns an
   NSSet. [op] also names `@unionOfSets`, which the guide does not describe.
-- O7. The array and nesting operators raise an exception if a leaf value is nil.
+- O7. The guide says the array and nesting operators raise an exception if a leaf value
+  is nil. The simulator contradicts this for `@unionOfObjects` (O14, `o14_union_nil`).
 - O8. The guide's examples for O3–O6 give numbers for sample data (13 elements, total 5935,
   mean shown as 456.54 in currency, the distinct payees). A probe may reproduce that data. The
   guide gives no order for the distinct operators.
@@ -239,158 +236,93 @@ implemented later. Their open points are listed below (V, M).
 - Results are recorded through the Swift type of the answer: `is NSNumber`, `as? Int`,
   `as? String`, `is NSNull`, `is NSArray`, `is NSSet`, `(x as? NSNumber)?.objCType` read
   through `String(cString:)`, `type(of:)` only as `is` tests against public classes.
-- An exception (U1, T5, O7) cannot be caught in Swift. Such a probe records the values it
-  computed before the call and then makes the call as its last statement. The golden records
-  that the process ended. Of such a crash, record only that the process ended and the
-  precondition (R66).
+- Calls that ended the oracle process have no golden. See "Ended the process" for their
+  preconditions.
 
-## Unspecified: confirm with a probe
+## Unspecified by the documentation — oracle answers
 
-### K: what the compiler accepts
+Probe names below are relative to `Foundation/KVC`.
 
-- K1. One compile probe per entry: assign each member to a variable of its `api-docs` type.
-  The conformances are checked with `NSKeyValueOperator.sumKeyValueOperator as any Hashable`
-  and similar.
-- K2. Whether `validateValue(_:forKey:)` can be called with `&v` where `var v: AnyObject?`.
-  Record accepted or the diagnostic.
+### Declarations and constants
 
-### G: the getter
+- K1. The `compile_*` probes each recorded `compiled == true`, including the operator
+  conformances and the signatures of the six mutable proxy methods. K2. Passing `&v` for
+  `var v: AnyObject?` works for both validation methods (`v1_no_validator`, `v3_key_path`).
+- C1. In `c1_operator_raw_values`, the raw strings are `avg`, `count`, `distinctUnionOfArrays`,
+  `distinctUnionOfObjects`, `distinctUnionOfSets`, `max`, `min`, `sum`, `unionOfArrays`,
+  `unionOfObjects`, `unionOfSets`. None carries the leading @. `c1_operator_init` round-trips
+  sum and preserves an unknown string. `c1_operator_hash` finds equal hashes for equal values
+  and two distinct set members.
+- C2. `c2_undefined_key_exception` gives `NSUnknownKeyException` as the raw string.
+  C3. `c3_validation_error` gives 1024.
 
-- G8. On a class with `@objc var i: Int = 7`, `@objc var d: Double = 1.5`, `@objc var b: Bool
-  = true`, `@objc var s: String = "x"`, `@objc var o: String? = nil` and `@objc var r: CGRect`,
-  record for each key: whether the value is nil, whether it is an NSNumber, `as? Int` /
-  `as? Double` / `as? Bool` / `as? String`, and for numbers the `objCType` string. Answers:
-  scalars come back as NSNumber with one of several encodings (`q`, `d`, `c` or `B` for Bool),
-  `o` comes back as nil, `r` comes back as an NSValue; or something else.
-- G9. Accessor order (G1): one class per subset of the methods `getK()`, `k()`, `isK()`,
-  `_k()` (all `@objc`, each returning a distinct Int: 1, 2, 3, 4). Record `value(forKey: "k")`
-  for the full set and for each set with the earlier ones removed. Answers: 1, 2, 3, 4 in G1's
-  order, or another order.
-- G10. Key capitalization (G7): key `k` with only `@objc func getK()`, and key `URL` with
-  `@objc var URL`. Record the value or that the process ended.
-- G11. Instance variables (G4). A Swift class has a stored property `var _hidden = 5` that is
-  not `@objc`. Record `value(forKey: "hidden")`, `value(forKey: "_hidden")` and the same with
-  `accessInstanceVariablesDirectly` overridden to false. Answers for each: an NSNumber 5, nil,
-  or the process ended (no ivar visible, or an ivar without a usable type).
-- G12. Inherited members of NSObject itself: `NSObject().value(forKey:)` with `"description"`,
-  `"hash"`, `"self"`, `"superclass"`, `"isProxy"`. Record the type of each answer (String,
-  NSNumber with its intValue compared to `hash`, the same object by `===`), or that the
-  process ended.
-- G13. `value(forKey: "")`: nil, a value, or the process ended.
-- G14. Collection proxies (G2, G3): a class with `@objc func countOfItems() -> Int` and
-  `@objc func objectInItemsAtIndex(_ i: Int) -> Any`. Record `value(forKey: "items")` with
-  `is NSArray`, its count and its elements. Also a class with the three set methods, with
-  `is NSSet` and count.
-- G15. `accessInstanceVariablesDirectly` on `NSObject` and on a subclass that does not
-  override it: true or false.
+### Getters
 
-### S: the setter
+- G8. `g1_int`, `g2_double`, `g3_bool` and `g7_objc_types` show NSNumber with encodings
+  `q`, `d`, `c` for Int, Double and Bool respectively. The integer 7 also casts to Double,
+  and true gives integer 1. `g4_string` answers both String and NSString. The unset optional
+  answers nil and reads back the subsequent assignment (`g5_nil_optional`). The CGRect in
+  `g6_rect` gives an NSValue for which the NSNumber test is false.
+- G9. `g9_accessor_order` returns 1, 2, 3, 4 as each earlier method is removed from
+  `getK`, `k`, `isK`, `_k`, confirming G1. G10. `g10_get_prefix` finds `getK` for `k` and
+  `g10_uppercase_key` reads the property spelled `URL` for `URL`.
+- G12. In `g12_nsobject_keys`, description casts to String, hash as an NSNumber has the
+  receiver's hash as its intValue, self preserves identity and isProxy gives false.
+- G14. `g14_array_proxy` gets an NSArray of count 3 with elements 10, 20, 30 from count and
+  indexed accessors. `g14_set_proxy` gets an NSSet of count 2 from count, enumerator and
+  member accessors. G15. `g15_access_ivars` records true for NSObject and its plain subclass,
+  false for the override.
 
-- S1. Setter order (T1): a class with `@objc func setK(_:)` and `@objc func _setK(_:)` that
-  log their calls. Record which ran.
-- S2. Unwrapping (T4) into `@objc var i: Int`: setting `NSNumber(value: 3)`, `3.9 as
-  NSNumber`, `"12" as NSString`, `true as NSNumber`. Record `i` after each, or that the process
-  ended. Answers for the string: 12, 0, or the process ended.
-- S3. `@objc var b: Bool`: setting `"YES"`, `"no"` and `NSNumber(value: 2)`. Record `b`.
-- S4. A nil value for `@objc var i: Int` (T5). In one probe, a subclass overrides
-  `setNilValueForKey(_:)` to set `i = -1`: record `i` and the key passed in. In another,
-  without the override, the process ends (record that only).
-- S5. A nil value for `@objc var o: String?`: record that `o` is nil afterwards.
-- S6. The value goes through the setter: with `@objc var s: String { didSet { log } }`, record
-  the log after `setValue("v", forKey: "s")`.
+### Setters, undefined keys and batch operations
 
-### P: key paths
+- S1. `s1_setter_order` logs only `setK` with both setters available. S2. `s2_unwrap_int`
+  writes 3, 3, 1 for 3, 3.9 and true. `s2_unwrap_string` writes 12 for the string "12".
+  `s2_unwrap_double` writes 4.0 and 2.25 for integer and floating-point inputs.
+- S3. `s3_bool` gives true, false, true for "YES", "no", 2. S4. `s4_nil_override` delivers
+  the key `i` once and the override sets the integer to −1. S5. `s5_nil_optional` clears
+  an optional string. S6. `s6_through_setter` records one didSet for "v" and reads "v".
+  `s7_set_string` reads back "hello".
+- U4. `u4_override_get` answers "u:nope" for the missing key "nope". U5. The setter
+  override logs the missing key once for each of a direct set, a one-component path
+  and a batch (`u5_set_undefined`, `u5_set_key_path_undefined`, `u5_set_values_undefined`).
+- D3. `d3_dictionary_values` gets two entries, "x" and NSNull. `d1_empty_keys` gets zero.
+  D4. `d4_set_values` sets the string to "v" and clears the optional for NSNull.
+  `d4_set_values_null_int` delivers `i` once to the nil override, leaving −1. D5. These
+  results constrain the final state only.
 
-- P1. `value(forKeyPath: "a.b.c")` through three objects; `"a"` alone; a path whose middle
-  value is nil (`a.b` with `b == nil`): nil or the process ended.
-- P2. Through a dictionary: an object whose `@objc var info: NSDictionary` holds `"k": 1`.
-  Record `value(forKeyPath: "info.k")` and `value(forKeyPath: "info.missing")` (nil or
-  something else).
-- P3. Through a collection (B4): `"items.name"` where `items` is an NSArray of three objects,
-  one of which has `name == nil`. Record `is NSArray`, the count and the elements, with
-  `is NSNull` for the nil one.
-- P4. Malformed paths: `""`, `"."`, `"a."`, `".a"`, `"a..b"`. For each, record nil, a value,
-  or that the process ended (one probe per path).
-- P5. `setValue(_:forKeyPath:)` with `"a.b"`: record `a.b` afterwards. With a collection in
-  the middle (`"items.name"`), record each element's name.
+### Key paths and collection operators
 
-### O: collection operators
+- P1. `p1_single_key` preserves child identity. `p1_three_levels` gets "b" and 3 through
+  one and two children. `p1_nil_middle` returns nil when the child is nil. P2. `p2_dictionary`
+  returns 1 for the stored key and nil for the absent one. P3. `p3_collection` returns an
+  NSArray of three elements with NSNull between "a" and "c".
+- P5. `p5_set_path` changes the child name to "z" and leaves the root name "a".
+  `p5_set_collection` writes "same" to both elements.
+- O10. `o10_count`, `o10_count_empty` and `o10_count_right_path` give 3, 0 and 3, the last
+  for `@count.n`. O11. `o11_sum` and `o11_sum_type` give an NSDecimalNumber with Double value
+  7 and encoding `d` for 1, 2, 4. `o11_avg` records 2.333333. Replacing 2 by nil gives 5
+  and 1.666667 (`o11_sum_nil`, `o11_avg_nil`), consistent with including the nil in the
+  divisor. Empty input gives zero sum and nil average (`o11_sum_empty`, `o11_avg_empty`).
+- O12. `o12_max` and `o12_min` give 3 and 1 with a nil among the numbers. An empty array has
+  nil maximum (`o12_max_empty`). `o12_max_string` gives "zebra" and "apple" as extrema.
+- O13. `o13_union_objects` preserves "b", "a", "b", "c". `o13_distinct_union_objects` gives
+  an array in the order "b", "c", "a" on this run. O14. Despite O7, `o14_union_nil` returns
+  an array of count 2 for "a", nil, "c". Its contents were not recorded.
+- O15. `o15_union_arrays` flattens to "a", "b", "b", "c". `o15_distinct_union_arrays` gives
+  an array and `o15_distinct_union_sets` a set, both with sorted strings "a", "b", "c".
+- O16. After `items`, count gives 3 and sum gives 7 (`o16_left_path_count`,
+  `o16_left_path_sum`). O19. `o19_set_count`, `o19_set_sum`, `o19_set_max` give 3, 6, 3.
+  `o19_set_distinct_union` gives an NSSet with sorted strings "a", "b".
 
-For each item, the receiver is an immutable `NSArray` (and, where noted, an `NSSet`) of
-objects with `@objc var n: NSNumber?` and `@objc var name: String?`.
+### Validation and mutable proxies
 
-- O10. `@count` on `[1, 2, 3]`, on the empty array, and `@count.n` (right path ignored?).
-  Record `as? Int`.
-- O11. `@sum.n` and `@avg.n` on `[1, 2, 4]`, on `[1, nil, 4]` and on the empty array.
-  Record nil-ness, `is NSDecimalNumber`, `as? Double`, and `objCType`. Answers for the empty
-  array: 0, nil, or another value. Whether the result class is NSNumber or NSDecimalNumber
-  decides how the implementation sums.
-- O12. `@max.n` and `@min.n` on `[3, nil, 1, 2]` and on the empty array. Record nil-ness and
-  `as? Int`. Also `@max.name` on strings, recording `as? String`.
-- O13. `@unionOfObjects.name` and `@distinctUnionOfObjects.name` on
-  `["b", "a", "b", "c"]`. Record the element sequence in order (the distinct form's order is
-  not documented: insertion order, sorted, or hash order), and the count.
-- O14. `@unionOfObjects.name` when one element has nil (O7): the process ends, or the result
-  skips the nil, or the result holds NSNull.
-- O15. `@unionOfArrays.name`, `@distinctUnionOfArrays.name` on an array of two arrays.
-  `@distinctUnionOfSets.name` and `@unionOfSets.name` on a set of two sets: record the result's
-  class (`is NSSet` / `is NSArray`) and its sorted contents.
-- O16. An operator after a left path: an object with `@objc var items: NSArray`, path
-  `"items.@sum.n"` and `"items.@count"`.
-- O17. An operator sent to a non-collection: `obj.value(forKeyPath: "@count")` on a plain
-  NSObject subclass. Record a value, nil, or that the process ended.
-- O18. An unknown operator `"@foo.n"` on an array: a value, nil, or the process ended.
-- O19. The operators on an `NSSet` receiver: `@count`, `@sum.n`, `@max.n`,
-  `@distinctUnionOfObjects.name` (record the result's class).
-
-### D: batch members
-
-- D3. `dictionaryWithValues(forKeys: ["s", "o"])` where `o` is nil: record the count,
-  `d["s"] as? String` and `d["o"] is NSNull`.
-- D4. `setValuesForKeys(["s": "v", "o": NSNull()])`: record `s` and whether `o` is nil.
-  `["i": NSNull()]` for an Int property: does it reach `setNilValueForKey` (observe it with an
-  override that logs)?
-- D5. The order of calls in D4 for a two-key dictionary is not documented. Do not record it.
-  Record only the final state.
-
-### U: undefined keys
-
-- U4. A subclass overrides `value(forUndefinedKey:)` to return `"u:" + key`. Record
-  `value(forKey: "nope")` and `value(forKeyPath: "nope.x")` (does the override's string then
-  answer `x`?, a value or the process ended).
-- U5. A subclass overrides `setValue(_:forUndefinedKey:)` to log the key. Record the log after
-  `setValue(1, forKey: "nope")` and after `setValuesForKeys(["nope": 1])`.
-- U6. Without overrides, `value(forKey: "nope")` on an NSObject subclass ends the process. One
-  bounding probe records the values computed first, then makes the call.
-- U7. A Swift property that is not `@objc` (`var plain = 1`) asked by key: a value or the
-  process ended (G4 reaches the ivar `plain` only if the runtime describes it).
-
-### V: validation
-
-- V1. No `validate<Key>` method: `try validateValue(&v, forKey: "s")` does not throw, and `v`
-  is unchanged (`===` the original).
-- V2. With `@objc func validateS(_ p: AutoreleasingUnsafeMutablePointer<AnyObject?>) throws`
-  that replaces the value with `"fixed"`: record `v`. With one that throws
-  `NSError(domain: "d", code: 7)`: record the caught error's domain and code.
-- V3. `validateValue(_:forKeyPath:)` with `"a.s"` reaches the validator of `a`: record its log.
-
-### M: mutable proxies
-
-- M1. `mutableArrayValue(forKey: "items")` with only `@objc var items: [String]`: append `"x"`
-  through the proxy, then record `items`. Also record the proxy's `count` before and after.
-- M2. The same with indexed mutation methods present: record which methods ran.
-- M3. `mutableSetValue(forKey:)` and `mutableOrderedSetValue(forKey:)` the same way, with
-  `NSSet` / `NSOrderedSet` properties.
-- M4. A key no property answers: creating the proxy succeeds, and the first mutation ends the
-  process. Record the values before the mutation.
-
-### C: constants
-
-- C1. `rawValue` of each of the eleven `NSKeyValueOperator` constants. The pages describe each
-  only by its operator, so the strings must be recorded whole: all eleven, one record each
-  (R68). Candidates: the operator with its `@` (`"@avg"`) or without it.
-- C2. `NSExceptionName.undefinedKeyException.rawValue`.
-- C3. `NSKeyValueValidationError`: its Int value.
+- V1. `v1_no_validator` keeps the same object without throwing. V2. `v2_replace` gets
+  "fixed" and `v2_throws` catches domain "d", code 7. V3. `v3_key_path` logs the inner
+  validator once and reads "inner".
+- M1. `m1_array_proxy` grows from one to two and the property becomes ["a", "x"].
+  M2. `m2_indexed_methods` logs one insertion and the store becomes [1, 7].
+  M3. `m3_set_proxy` and `m3_ordered_set_proxy` grow from one to two with "a" and "b"
+  (set contents sorted for recording). `m5_key_path_proxy` appends "x" to the inner array.
 
 ## Boundaries and interactions of each symbol
 
@@ -412,7 +344,7 @@ objects with `@objc var n: NSNumber?` and `@objc var name: String?`.
 
 ## Observed
 
-No golden of this area exists yet. Earlier areas' goldens send keys to the root class's getter:
+Earlier areas’ goldens send keys to the root class's getter:
 
 - Foundation/NSArray/v2_value_forKey_nested_length: `value(forKey: "length")` on an `NSArray`
   of two `NSArray`s of `NSString` answers arrays of the strings' lengths (`[[1], [1, 2]]`).
@@ -426,14 +358,27 @@ No golden of this area exists yet. Earlier areas' goldens send keys to the root 
 
 ## Not probed
 
-Everything under "Unspecified" is not probed. The inputs that settle each item are given
-there.
+- G11, U7. Ask for `hidden`, `_hidden` and `plain` on Swift-only stored Int properties
+  `_hidden` and `plain`, with direct access both enabled and disabled. The implementation
+  uses G4 and T2 for ivars with a runtime encoding. Also test G12 with `superclass`.
+- U4. Follow a missing key with `.length` when the override returns a string. B3 predicts
+  the string's length. D5. The batch setter uses the dictionary's enumeration order.
+- O11. Test the average's class, fractional sums, large integers, NaN and both infinities.
+  For now both operations accumulate as Decimal and use NSNumber's decimal conversion
+  (nonfinite inputs become decimal NaN). Test O12 with an empty minimum and equal extrema.
+- O13–O15. Check distinct order with collisions and repeated runs. The array uses NSSet
+  enumeration. Check the actual elements for a nil leaf in an object union and separately
+  exercise nil in distinct and nested unions. Only the ordinary object union has a count
+  observation with nil. Other unions follow O7. Test operators on NSOrderedSet with
+  the same inputs as O10–O15.
+- M4. Create a proxy for an unknown key and then mutate it, recording undefined-key
+  overrides. Also test indexed bulk accessors alone and direct-ivar mutations without a
+  setter. The searches follow G2–G4 and M0.
 
 ## Ended the process
 
-On the oracle, an uncaught Objective-C exception from KVC ends the host process; Swift cannot
-catch it. Observed calls (receiver: an NSObject subclass or a collection; the calls were last
-in their probe, and the probes are discarded):
+G13, P4, U6, S4, O15, O17 and O18. These calls ended the oracle process on an NSObject
+subclass or a collection. Each was the last call in a discarded probe.
 
 - `value(forKey:)` on a receiver with no accessor, ivar or `valueForUndefinedKey:` override,
   also for the key `""`; likewise `value(forKeyPath:)` with a key path made of `.` only, empty,
@@ -442,7 +387,7 @@ in their probe, and the probes are discarded):
 - `setValue(nil, forKey:)` on a scalar property without a `setNilValueForKey:` override.
 - `value(forKeyPath: "@count")` on a plain object (the operator is read as a key).
 - `value(forKeyPath:)` with an unknown operator, or `@unionOfObjects`-style operators the
-  receiver class does not implement (`NSSet` and `@unionOfSets`): NSInvalidArgumentException.
+  receiver class does not implement (`NSSet` and `@unionOfSets`).
 
 Precondition (general): the key or operator is not handled by the receiver and no override
 turns the failure into a value. Public probes one step short: the keys that exist, overrides

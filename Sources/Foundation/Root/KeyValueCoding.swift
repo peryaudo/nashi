@@ -111,12 +111,19 @@ internal func keyOperator(_ collection: NSObject, _ key: NSString, _ path: NSStr
          .distinctUnionOfSetsKeyValueOperator:
         let distinct = op != .unionOfObjectsKeyValueOperator && op != .unionOfArraysKeyValueOperator
         precondition(distinct || !(collection is NSSet), "Unsupported union on a set")
+        // O14 contradicts the guide's nil-leaf rule (O7) for unionOfObjects.
+        func leaf(_ member: Any) -> NSObject {
+            guard let value = project(member) else { preconditionFailure("Missing union value") }
+            return value
+        }
         var values: [Any] = []
-        if op == .unionOfObjectsKeyValueOperator || op == .distinctUnionOfObjectsKeyValueOperator {
+        if op == .unionOfObjectsKeyValueOperator {
             values = members.compactMap(project)
+        } else if op == .distinctUnionOfObjectsKeyValueOperator {
+            values = members.map(leaf)
         } else {
             for member in members {
-                values.append(contentsOf: elements(member as! NSObject).compactMap(project))
+                values.append(contentsOf: elements(member as! NSObject).map(leaf))
             }
         }
         if !distinct { return NSArray(array: values) }
