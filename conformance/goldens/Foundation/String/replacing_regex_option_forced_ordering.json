@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/String/replacing_regex_option_forced_ordering",
+  "records": [
+    {
+      "key": "regex otherCase",
+      "kind": "value",
+      "value": "X A X+"
+    },
+    {
+      "key": "regex canonical",
+      "kind": "value",
+      "value": "é X"
+    },
+    {
+      "key": "regex fullwidth",
+      "kind": "value",
+      "value": "X ａ"
+    },
+    {
+      "key": "option otherCase",
+      "kind": "value",
+      "value": "X A X+"
+    },
+    {
+      "key": "option canonical",
+      "kind": "value",
+      "value": "é X"
+    },
+    {
+      "key": "option fullwidth",
+      "kind": "value",
+      "value": "X ａ"
+    },
+    {
+      "key": "optionCI otherCase",
+      "kind": "value",
+      "value": "X X X+"
+    },
+    {
+      "key": "optionCI canonical",
+      "kind": "value",
+      "value": "é X"
+    },
+    {
+      "key": "optionCI fullwidth",
+      "kind": "value",
+      "value": "X ａ"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a65b12707fc44dff9a74f40ab4d24c87a5e486352935f3cb52916b6b82e4f0a1"
+}

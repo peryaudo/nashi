@@ -1,0 +1,408 @@
+{
+  "probe": "Foundation/String/range_regex_folding_slice_unanchored",
+  "records": [
+    {
+      "key": "nil ci plainOnDecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ci precomposedOnDecomposed",
+      "kind": "value",
+      "value": [4, 9]
+    },
+    {
+      "key": "nil ci decomposedOnPrecomposed",
+      "kind": "value",
+      "value": [20, 24]
+    },
+    {
+      "key": "nil ci plainOnPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ci plainOnDiaeresis",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ci asciiOnFullwidth",
+      "kind": "value",
+      "value": [25, 28]
+    },
+    {
+      "key": "nil ci fullwidthOnAscii",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ci startsAtFullwidth",
+      "kind": "value",
+      "value": [25, 28]
+    },
+    {
+      "key": "nil ci startsAtWord",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ci upperCutsGrapheme",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ciBoth plainOnDecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ciBoth precomposedOnDecomposed",
+      "kind": "value",
+      "value": [4, 9]
+    },
+    {
+      "key": "nil ciBoth decomposedOnPrecomposed",
+      "kind": "value",
+      "value": [20, 24]
+    },
+    {
+      "key": "nil ciBoth plainOnPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ciBoth plainOnDiaeresis",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ciBoth asciiOnFullwidth",
+      "kind": "value",
+      "value": [25, 28]
+    },
+    {
+      "key": "nil ciBoth fullwidthOnAscii",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ciBoth startsAtFullwidth",
+      "kind": "value",
+      "value": [25, 28]
+    },
+    {
+      "key": "nil ciBoth startsAtWord",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ciBoth upperCutsGrapheme",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchored plainOnDecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchored precomposedOnDecomposed",
+      "kind": "value",
+      "value": [4, 9]
+    },
+    {
+      "key": "nil anchored decomposedOnPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchored plainOnPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchored plainOnDiaeresis",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchored asciiOnFullwidth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchored fullwidthOnAscii",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchored startsAtFullwidth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchored startsAtWord",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchored upperCutsGrapheme",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredBoth plainOnDecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredBoth precomposedOnDecomposed",
+      "kind": "value",
+      "value": [4, 9]
+    },
+    {
+      "key": "nil anchoredBoth decomposedOnPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredBoth plainOnPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredBoth plainOnDiaeresis",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredBoth asciiOnFullwidth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredBoth fullwidthOnAscii",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredBoth startsAtFullwidth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredBoth startsAtWord",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredBoth upperCutsGrapheme",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US ci plainOnDecomposed",
+      "kind": "value",
+      "value": [4, 8]
+    },
+    {
+      "key": "en_US ci precomposedOnDecomposed",
+      "kind": "value",
+      "value": [20, 24]
+    },
+    {
+      "key": "en_US ci decomposedOnPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US ci plainOnPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US ci plainOnDiaeresis",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US ci asciiOnFullwidth",
+      "kind": "value",
+      "value": [25, 28]
+    },
+    {
+      "key": "en_US ci fullwidthOnAscii",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US ci startsAtFullwidth",
+      "kind": "value",
+      "value": [25, 28]
+    },
+    {
+      "key": "en_US ci startsAtWord",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US ci upperCutsGrapheme",
+      "kind": "value",
+      "value": [4, 8]
+    },
+    {
+      "key": "en_US ciBoth plainOnDecomposed",
+      "kind": "value",
+      "value": [4, 8]
+    },
+    {
+      "key": "en_US ciBoth precomposedOnDecomposed",
+      "kind": "value",
+      "value": [20, 24]
+    },
+    {
+      "key": "en_US ciBoth decomposedOnPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US ciBoth plainOnPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US ciBoth plainOnDiaeresis",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US ciBoth asciiOnFullwidth",
+      "kind": "value",
+      "value": [25, 28]
+    },
+    {
+      "key": "en_US ciBoth fullwidthOnAscii",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US ciBoth startsAtFullwidth",
+      "kind": "value",
+      "value": [25, 28]
+    },
+    {
+      "key": "en_US ciBoth startsAtWord",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US ciBoth upperCutsGrapheme",
+      "kind": "value",
+      "value": [4, 8]
+    },
+    {
+      "key": "en_US anchored plainOnDecomposed",
+      "kind": "value",
+      "value": [4, 8]
+    },
+    {
+      "key": "en_US anchored precomposedOnDecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchored decomposedOnPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchored plainOnPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchored plainOnDiaeresis",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchored asciiOnFullwidth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchored fullwidthOnAscii",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchored startsAtFullwidth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchored startsAtWord",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchored upperCutsGrapheme",
+      "kind": "value",
+      "value": [4, 8]
+    },
+    {
+      "key": "en_US anchoredBoth plainOnDecomposed",
+      "kind": "value",
+      "value": [4, 8]
+    },
+    {
+      "key": "en_US anchoredBoth precomposedOnDecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchoredBoth decomposedOnPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchoredBoth plainOnPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchoredBoth plainOnDiaeresis",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchoredBoth asciiOnFullwidth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchoredBoth fullwidthOnAscii",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchoredBoth startsAtFullwidth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchoredBoth startsAtWord",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchoredBoth upperCutsGrapheme",
+      "kind": "value",
+      "value": [4, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22cad6c4e22591aa56094ccff6a4b367fa0288821a398a2dd4783587df49eedd"
+}

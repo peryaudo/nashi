@@ -1,0 +1,488 @@
+{
+  "probe": "Foundation/String/range_regex_locale_turkish_i_subrange",
+  "records": [
+    {
+      "key": "nil plain smallI",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil plain dotlessI",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "nil plain capitalI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil plain capitalDotted",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "nil plain dotlessAtCapital",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil plain smallAtCapital",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil plain dottedDecomposed",
+      "kind": "value",
+      "value": [8, 10]
+    },
+    {
+      "key": "nil plain smallDecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ci smallI",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "nil ci dotlessI",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "nil ci capitalI",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil ci capitalDotted",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "nil ci dotlessAtCapital",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ci smallAtCapital",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "nil ci dottedDecomposed",
+      "kind": "value",
+      "value": [8, 10]
+    },
+    {
+      "key": "nil ci smallDecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredCI smallI",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "nil anchoredCI dotlessI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredCI capitalI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredCI capitalDotted",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredCI dotlessAtCapital",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredCI smallAtCapital",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "nil anchoredCI dottedDecomposed",
+      "kind": "value",
+      "value": [8, 10]
+    },
+    {
+      "key": "nil anchoredCI smallDecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US plain smallI",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US plain dotlessI",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US plain capitalI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US plain capitalDotted",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "en_US plain dotlessAtCapital",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US plain smallAtCapital",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US plain dottedDecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US plain smallDecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US ci smallI",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "en_US ci dotlessI",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US ci capitalI",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US ci capitalDotted",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "en_US ci dotlessAtCapital",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US ci smallAtCapital",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "en_US ci dottedDecomposed",
+      "kind": "value",
+      "value": [8, 10]
+    },
+    {
+      "key": "en_US ci smallDecomposed",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "en_US anchoredCI smallI",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "en_US anchoredCI dotlessI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchoredCI capitalI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchoredCI capitalDotted",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchoredCI dotlessAtCapital",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchoredCI smallAtCapital",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "en_US anchoredCI dottedDecomposed",
+      "kind": "value",
+      "value": [8, 10]
+    },
+    {
+      "key": "en_US anchoredCI smallDecomposed",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "tr_TR plain smallI",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "tr_TR plain dotlessI",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "tr_TR plain capitalI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR plain capitalDotted",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "tr_TR plain dotlessAtCapital",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR plain smallAtCapital",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR plain dottedDecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR plain smallDecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR ci smallI",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "tr_TR ci dotlessI",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "tr_TR ci capitalI",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "tr_TR ci capitalDotted",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "tr_TR ci dotlessAtCapital",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR ci smallAtCapital",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "tr_TR ci dottedDecomposed",
+      "kind": "value",
+      "value": [8, 10]
+    },
+    {
+      "key": "tr_TR ci smallDecomposed",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "tr_TR anchoredCI smallI",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "tr_TR anchoredCI dotlessI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR anchoredCI capitalI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR anchoredCI capitalDotted",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR anchoredCI dotlessAtCapital",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR anchoredCI smallAtCapital",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "tr_TR anchoredCI dottedDecomposed",
+      "kind": "value",
+      "value": [8, 10]
+    },
+    {
+      "key": "tr_TR anchoredCI smallDecomposed",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "az_AZ plain smallI",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "az_AZ plain dotlessI",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "az_AZ plain capitalI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ plain capitalDotted",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "az_AZ plain dotlessAtCapital",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ plain smallAtCapital",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ plain dottedDecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ plain smallDecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ ci smallI",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "az_AZ ci dotlessI",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "az_AZ ci capitalI",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "az_AZ ci capitalDotted",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "az_AZ ci dotlessAtCapital",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ ci smallAtCapital",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "az_AZ ci dottedDecomposed",
+      "kind": "value",
+      "value": [8, 10]
+    },
+    {
+      "key": "az_AZ ci smallDecomposed",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "az_AZ anchoredCI smallI",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "az_AZ anchoredCI dotlessI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ anchoredCI capitalI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ anchoredCI capitalDotted",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ anchoredCI dotlessAtCapital",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az_AZ anchoredCI smallAtCapital",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "az_AZ anchoredCI dottedDecomposed",
+      "kind": "value",
+      "value": [8, 10]
+    },
+    {
+      "key": "az_AZ anchoredCI smallDecomposed",
+      "kind": "value",
+      "value": [8, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc8b07725555f4dcfda2132e1f9d1d8b7b266688671e1c0206ff72562592d3c3"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/String/replacing_regex_option_backwards_other",
+  "records": [
+    {
+      "key": "regex overlapping",
+      "kind": "value",
+      "value": "QQo"
+    },
+    {
+      "key": "regex template",
+      "kind": "value",
+      "value": "1:k;2:m;"
+    },
+    {
+      "key": "option overlapping",
+      "kind": "value",
+      "value": "QQo"
+    },
+    {
+      "key": "option template",
+      "kind": "value",
+      "value": "1:k;2:m;"
+    },
+    {
+      "key": "optionCI overlapping",
+      "kind": "value",
+      "value": "QQo"
+    },
+    {
+      "key": "optionCI template",
+      "kind": "value",
+      "value": "1:k;2:m;"
+    },
+    {
+      "key": "anchoredBothEnds",
+      "kind": "value",
+      "value": "Y.nono"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e13334b0972d8d4fb49ed7f24ba76fc09b033b0a2d0debc769e8fff8090ca945"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/String/replacing_regex_option_width",
+  "records": [
+    {
+      "key": "regex asciiOnFullwidth",
+      "kind": "value",
+      "value": "X ａ Ａ X"
+    },
+    {
+      "key": "regex fullwidthOnAscii",
+      "kind": "value",
+      "value": "a X A"
+    },
+    {
+      "key": "regex digits",
+      "kind": "value",
+      "value": "<2> １２"
+    },
+    {
+      "key": "option asciiOnFullwidth",
+      "kind": "value",
+      "value": "X ａ Ａ X"
+    },
+    {
+      "key": "option fullwidthOnAscii",
+      "kind": "value",
+      "value": "a X A"
+    },
+    {
+      "key": "option digits",
+      "kind": "value",
+      "value": "<2> １２"
+    },
+    {
+      "key": "optionCI asciiOnFullwidth",
+      "kind": "value",
+      "value": "X ａ Ａ X"
+    },
+    {
+      "key": "optionCI fullwidthOnAscii",
+      "kind": "value",
+      "value": "a X A"
+    },
+    {
+      "key": "optionCI digits",
+      "kind": "value",
+      "value": "<2> １２"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b900d4a8a29b6a64d3131f7f35b8ad813db9a0f90f22ed524855009993d2e5d6"
+}

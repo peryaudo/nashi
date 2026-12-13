@@ -1,0 +1,248 @@
+{
+  "probe": "Foundation/String/range_regex_folding_slice_unanchored_other",
+  "records": [
+    {
+      "key": "nil ci plainOnDecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ci precomposedOnDecomposed",
+      "kind": "value",
+      "value": [4, 8]
+    },
+    {
+      "key": "nil ci decomposedOnPrecomposed",
+      "kind": "value",
+      "value": [12, 15]
+    },
+    {
+      "key": "nil ci asciiOnFullwidth",
+      "kind": "value",
+      "value": [16, 18]
+    },
+    {
+      "key": "nil ci fullwidthOnAscii",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ci startsAtFullwidth",
+      "kind": "value",
+      "value": [16, 18]
+    },
+    {
+      "key": "nil ciBoth plainOnDecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ciBoth precomposedOnDecomposed",
+      "kind": "value",
+      "value": [4, 8]
+    },
+    {
+      "key": "nil ciBoth decomposedOnPrecomposed",
+      "kind": "value",
+      "value": [12, 15]
+    },
+    {
+      "key": "nil ciBoth asciiOnFullwidth",
+      "kind": "value",
+      "value": [16, 18]
+    },
+    {
+      "key": "nil ciBoth fullwidthOnAscii",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ciBoth startsAtFullwidth",
+      "kind": "value",
+      "value": [16, 18]
+    },
+    {
+      "key": "nil anchored plainOnDecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchored precomposedOnDecomposed",
+      "kind": "value",
+      "value": [4, 8]
+    },
+    {
+      "key": "nil anchored decomposedOnPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchored asciiOnFullwidth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchored fullwidthOnAscii",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchored startsAtFullwidth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredBoth plainOnDecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredBoth precomposedOnDecomposed",
+      "kind": "value",
+      "value": [4, 8]
+    },
+    {
+      "key": "nil anchoredBoth decomposedOnPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredBoth asciiOnFullwidth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredBoth fullwidthOnAscii",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredBoth startsAtFullwidth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR ci plainOnDecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR ci precomposedOnDecomposed",
+      "kind": "value",
+      "value": [12, 15]
+    },
+    {
+      "key": "fr_FR ci decomposedOnPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR ci asciiOnFullwidth",
+      "kind": "value",
+      "value": [16, 18]
+    },
+    {
+      "key": "fr_FR ci fullwidthOnAscii",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR ci startsAtFullwidth",
+      "kind": "value",
+      "value": [16, 18]
+    },
+    {
+      "key": "fr_FR ciBoth plainOnDecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR ciBoth precomposedOnDecomposed",
+      "kind": "value",
+      "value": [12, 15]
+    },
+    {
+      "key": "fr_FR ciBoth decomposedOnPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR ciBoth asciiOnFullwidth",
+      "kind": "value",
+      "value": [16, 18]
+    },
+    {
+      "key": "fr_FR ciBoth fullwidthOnAscii",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR ciBoth startsAtFullwidth",
+      "kind": "value",
+      "value": [16, 18]
+    },
+    {
+      "key": "fr_FR anchored plainOnDecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR anchored precomposedOnDecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR anchored decomposedOnPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR anchored asciiOnFullwidth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR anchored fullwidthOnAscii",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR anchored startsAtFullwidth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR anchoredBoth plainOnDecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR anchoredBoth precomposedOnDecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR anchoredBoth decomposedOnPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR anchoredBoth asciiOnFullwidth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR anchoredBoth fullwidthOnAscii",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR anchoredBoth startsAtFullwidth",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f967e62e20aded5db5c1aef3029b5f2cb0bb4080e2381a90a74653898ea006f"
+}

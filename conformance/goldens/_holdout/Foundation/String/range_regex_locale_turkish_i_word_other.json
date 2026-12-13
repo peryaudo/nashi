@@ -1,0 +1,188 @@
+{
+  "probe": "Foundation/String/range_regex_locale_turkish_i_word_other",
+  "records": [
+    {
+      "key": "nil ci dotlessPrefix",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ci dottedPrefix",
+      "kind": "value",
+      "value": [3, 6]
+    },
+    {
+      "key": "nil ci dotlessSuffix",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ci dottedTitle",
+      "kind": "value",
+      "value": [14, 17]
+    },
+    {
+      "key": "nil ci smallTitle",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ci capitalInLast",
+      "kind": "value",
+      "value": [11, 13]
+    },
+    {
+      "key": "nil anchoredCI dotlessPrefix",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredCI dottedPrefix",
+      "kind": "value",
+      "value": [3, 6]
+    },
+    {
+      "key": "nil anchoredCI dotlessSuffix",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredCI dottedTitle",
+      "kind": "value",
+      "value": [14, 17]
+    },
+    {
+      "key": "nil anchoredCI smallTitle",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredCI capitalInLast",
+      "kind": "value",
+      "value": [11, 13]
+    },
+    {
+      "key": "tr_TR ci dotlessPrefix",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR ci dottedPrefix",
+      "kind": "value",
+      "value": [3, 6]
+    },
+    {
+      "key": "tr_TR ci dotlessSuffix",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR ci dottedTitle",
+      "kind": "value",
+      "value": [14, 17]
+    },
+    {
+      "key": "tr_TR ci smallTitle",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR ci capitalInLast",
+      "kind": "value",
+      "value": [11, 13]
+    },
+    {
+      "key": "tr_TR anchoredCI dotlessPrefix",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR anchoredCI dottedPrefix",
+      "kind": "value",
+      "value": [3, 6]
+    },
+    {
+      "key": "tr_TR anchoredCI dotlessSuffix",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR anchoredCI dottedTitle",
+      "kind": "value",
+      "value": [14, 17]
+    },
+    {
+      "key": "tr_TR anchoredCI smallTitle",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR anchoredCI capitalInLast",
+      "kind": "value",
+      "value": [11, 13]
+    },
+    {
+      "key": "az ci dotlessPrefix",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az ci dottedPrefix",
+      "kind": "value",
+      "value": [3, 6]
+    },
+    {
+      "key": "az ci dotlessSuffix",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az ci dottedTitle",
+      "kind": "value",
+      "value": [14, 17]
+    },
+    {
+      "key": "az ci smallTitle",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az ci capitalInLast",
+      "kind": "value",
+      "value": [11, 13]
+    },
+    {
+      "key": "az anchoredCI dotlessPrefix",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az anchoredCI dottedPrefix",
+      "kind": "value",
+      "value": [3, 6]
+    },
+    {
+      "key": "az anchoredCI dotlessSuffix",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az anchoredCI dottedTitle",
+      "kind": "value",
+      "value": [14, 17]
+    },
+    {
+      "key": "az anchoredCI smallTitle",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "az anchoredCI capitalInLast",
+      "kind": "value",
+      "value": [11, 13]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a33f8c181d626e99705f34abc95cbe545519a866279f38cb352808b6b41a929"
+}

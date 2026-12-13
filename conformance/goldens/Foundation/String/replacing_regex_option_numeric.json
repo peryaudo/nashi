@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/String/replacing_regex_option_numeric",
+  "records": [
+    {
+      "key": "regex leadingZeros",
+      "kind": "value",
+      "value": "X 0X 00X ７"
+    },
+    {
+      "key": "regex digitRun",
+      "kind": "value",
+      "value": "file007 X"
+    },
+    {
+      "key": "regex letters",
+      "kind": "value",
+      "value": "X á ａ X+"
+    },
+    {
+      "key": "option leadingZeros",
+      "kind": "value",
+      "value": "X 0X 00X ７"
+    },
+    {
+      "key": "option digitRun",
+      "kind": "value",
+      "value": "file007 X"
+    },
+    {
+      "key": "option letters",
+      "kind": "value",
+      "value": "X á ａ X+"
+    },
+    {
+      "key": "optionCI leadingZeros",
+      "kind": "value",
+      "value": "X 0X 00X ７"
+    },
+    {
+      "key": "optionCI digitRun",
+      "kind": "value",
+      "value": "file007 X"
+    },
+    {
+      "key": "optionCI letters",
+      "kind": "value",
+      "value": "X á ａ X+"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80e243abd177a440fc570593074110d8b04a715aab487b209478c83bf7486190"
+}

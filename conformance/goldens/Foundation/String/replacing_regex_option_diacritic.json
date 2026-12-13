@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/String/replacing_regex_option_diacritic",
+  "records": [
+    {
+      "key": "regex plainOnAccented",
+      "kind": "value",
+      "value": "X á X́ Á"
+    },
+    {
+      "key": "regex precomposedPattern",
+      "kind": "value",
+      "value": "a X á Á"
+    },
+    {
+      "key": "regex decomposedPattern",
+      "kind": "value",
+      "value": "a á X"
+    },
+    {
+      "key": "regex word",
+      "kind": "value",
+      "value": "X café X́"
+    },
+    {
+      "key": "option plainOnAccented",
+      "kind": "value",
+      "value": "X á X́ Á"
+    },
+    {
+      "key": "option precomposedPattern",
+      "kind": "value",
+      "value": "a X á Á"
+    },
+    {
+      "key": "option decomposedPattern",
+      "kind": "value",
+      "value": "a á X"
+    },
+    {
+      "key": "option word",
+      "kind": "value",
+      "value": "X café X́"
+    },
+    {
+      "key": "optionCI plainOnAccented",
+      "kind": "value",
+      "value": "X á X́ Á"
+    },
+    {
+      "key": "optionCI precomposedPattern",
+      "kind": "value",
+      "value": "a X á X"
+    },
+    {
+      "key": "optionCI decomposedPattern",
+      "kind": "value",
+      "value": "a á X"
+    },
+    {
+      "key": "optionCI word",
+      "kind": "value",
+      "value": "X café X́"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d94e01295c99b72dbafba4bf618686f2492211a9dd017d93f91c28ce2360c2c"
+}

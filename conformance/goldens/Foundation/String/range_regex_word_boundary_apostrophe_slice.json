@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/String/range_regex_word_boundary_apostrophe_slice",
+  "records": [
+    {
+      "key": "nil ci beforeApostrophe",
+      "kind": "value",
+      "value": [3, 6]
+    },
+    {
+      "key": "nil ci afterApostrophe",
+      "kind": "value",
+      "value": [7, 8]
+    },
+    {
+      "key": "nil ci decomposedBeforeApostrophe",
+      "kind": "value",
+      "value": [9, 14]
+    },
+    {
+      "key": "nil ci decomposedAfterApostrophe",
+      "kind": "value",
+      "value": [15, 16]
+    },
+    {
+      "key": "nil ci beforeCurly",
+      "kind": "value",
+      "value": [17, 18]
+    },
+    {
+      "key": "nil ci afterCurly",
+      "kind": "value",
+      "value": [19, 24]
+    },
+    {
+      "key": "nil ci trailingApostrophe",
+      "kind": "value",
+      "value": [25, 29]
+    },
+    {
+      "key": "nil ci firstWord",
+      "kind": "value",
+      "value": [3, 6]
+    },
+    {
+      "key": "nil ci firstDecomposedWord",
+      "kind": "value",
+      "value": [9, 14]
+    },
+    {
+      "key": "nil ci firstCurlyWord",
+      "kind": "value",
+      "value": [17, 18]
+    },
+    {
+      "key": "nil ci rangeEndsBeforeApostrophe",
+      "kind": "value",
+      "value": [3, 6]
+    },
+    {
+      "key": "nil ci rangeStartsAfterApostrophe",
+      "kind": "value",
+      "value": [7, 8]
+    },
+    {
+      "key": "en_US ci beforeApostrophe",
+      "kind": "value",
+      "value": [3, 6]
+    },
+    {
+      "key": "en_US ci afterApostrophe",
+      "kind": "value",
+      "value": [7, 8]
+    },
+    {
+      "key": "en_US ci decomposedBeforeApostrophe",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US ci decomposedAfterApostrophe",
+      "kind": "value",
+      "value": [15, 16]
+    },
+    {
+      "key": "en_US ci beforeCurly",
+      "kind": "value",
+      "value": [17, 18]
+    },
+    {
+      "key": "en_US ci afterCurly",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US ci trailingApostrophe",
+      "kind": "value",
+      "value": [25, 29]
+    },
+    {
+      "key": "en_US ci firstWord",
+      "kind": "value",
+      "value": [3, 6]
+    },
+    {
+      "key": "en_US ci firstDecomposedWord",
+      "kind": "value",
+      "value": [9, 14]
+    },
+    {
+      "key": "en_US ci firstCurlyWord",
+      "kind": "value",
+      "value": [17, 18]
+    },
+    {
+      "key": "en_US ci rangeEndsBeforeApostrophe",
+      "kind": "value",
+      "value": [3, 6]
+    },
+    {
+      "key": "en_US ci rangeStartsAfterApostrophe",
+      "kind": "value",
+      "value": [7, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8507478b67f7ddad54fa14e76cba843d59b805948934b4101009f8d84c72d995"
+}

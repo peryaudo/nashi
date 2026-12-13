@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/String/replacing_regex_option_backwards",
+  "records": [
+    {
+      "key": "regex overlapping",
+      "kind": "value",
+      "value": "XXa"
+    },
+    {
+      "key": "regex template",
+      "kind": "value",
+      "value": "1a 2b 3c"
+    },
+    {
+      "key": "regex emptyMatch",
+      "kind": "value",
+      "value": "-a-b-c-"
+    },
+    {
+      "key": "regex accentedFullwidth",
+      "kind": "value",
+      "value": "<á> <ａ> á"
+    },
+    {
+      "key": "option overlapping",
+      "kind": "value",
+      "value": "XXa"
+    },
+    {
+      "key": "option template",
+      "kind": "value",
+      "value": "1a 2b 3c"
+    },
+    {
+      "key": "option emptyMatch",
+      "kind": "value",
+      "value": "-a-b-c-"
+    },
+    {
+      "key": "option accentedFullwidth",
+      "kind": "value",
+      "value": "<á> <ａ> á"
+    },
+    {
+      "key": "optionCI overlapping",
+      "kind": "value",
+      "value": "XXa"
+    },
+    {
+      "key": "optionCI template",
+      "kind": "value",
+      "value": "1a 2b 3c"
+    },
+    {
+      "key": "optionCI emptyMatch",
+      "kind": "value",
+      "value": "-a-b-c-"
+    },
+    {
+      "key": "optionCI accentedFullwidth",
+      "kind": "value",
+      "value": "<á> <ａ> á"
+    },
+    {
+      "key": "anchoredBothEnds",
+      "kind": "value",
+      "value": "X-abab"
+    },
+    {
+      "key": "anchoredStartOnly",
+      "kind": "value",
+      "value": "XX-"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6494cc2c8a25a677017d7715168b55e3406573128f396bbdbf291e8001e95c1"
+}

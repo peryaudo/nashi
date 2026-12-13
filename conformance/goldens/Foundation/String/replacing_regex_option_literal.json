@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/String/replacing_regex_option_literal",
+  "records": [
+    {
+      "key": "regex plusSign",
+      "kind": "value",
+      "value": "X X+ A+"
+    },
+    {
+      "key": "regex template",
+      "kind": "value",
+      "value": "aa aa"
+    },
+    {
+      "key": "regex canonical",
+      "kind": "value",
+      "value": "é X"
+    },
+    {
+      "key": "option plusSign",
+      "kind": "value",
+      "value": "X X+ A+"
+    },
+    {
+      "key": "option template",
+      "kind": "value",
+      "value": "aa aa"
+    },
+    {
+      "key": "option canonical",
+      "kind": "value",
+      "value": "é X"
+    },
+    {
+      "key": "optionCI plusSign",
+      "kind": "value",
+      "value": "X X+ X+"
+    },
+    {
+      "key": "optionCI template",
+      "kind": "value",
+      "value": "aa aa"
+    },
+    {
+      "key": "optionCI canonical",
+      "kind": "value",
+      "value": "é X"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78f8eab88e39b4694935b5a73964d62a0bb701a2155cb5f65652628b9ce89d5c"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/String/replacing_regex_option_folding_other",
+  "records": [
+    {
+      "key": "diacriticPlain",
+      "kind": "value",
+      "value": "Y ö Ÿ"
+    },
+    {
+      "key": "diacriticAccented",
+      "kind": "value",
+      "value": "o Y ö"
+    },
+    {
+      "key": "regex asciiOnFullwidth",
+      "kind": "value",
+      "value": "Y ｎｏ"
+    },
+    {
+      "key": "regex fullwidthOnAscii",
+      "kind": "value",
+      "value": "no Y"
+    },
+    {
+      "key": "option asciiOnFullwidth",
+      "kind": "value",
+      "value": "Y ｎｏ"
+    },
+    {
+      "key": "option fullwidthOnAscii",
+      "kind": "value",
+      "value": "no Y"
+    },
+    {
+      "key": "optionCI asciiOnFullwidth",
+      "kind": "value",
+      "value": "Y ｎｏ"
+    },
+    {
+      "key": "optionCI fullwidthOnAscii",
+      "kind": "value",
+      "value": "no Y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "055d4dbeeaf710d713f88a19fd7523107d9b5eedcf546e54bfe762ab5583a9a6"
+}

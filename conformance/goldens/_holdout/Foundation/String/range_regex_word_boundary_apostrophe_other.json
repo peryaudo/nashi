@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/String/range_regex_word_boundary_apostrophe_other",
+  "records": [
+    {
+      "key": "nil ci beforeApostrophe",
+      "kind": "value",
+      "value": [2, 5]
+    },
+    {
+      "key": "nil ci afterApostrophe",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "nil ci nameTail",
+      "kind": "value",
+      "value": [10, 15]
+    },
+    {
+      "key": "nil ci beforeCurly",
+      "kind": "value",
+      "value": [16, 18]
+    },
+    {
+      "key": "nil ci firstNameWord",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "nil ci firstCurlyWord",
+      "kind": "value",
+      "value": [16, 18]
+    },
+    {
+      "key": "en_GB ci beforeApostrophe",
+      "kind": "value",
+      "value": [2, 5]
+    },
+    {
+      "key": "en_GB ci afterApostrophe",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "en_GB ci nameTail",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_GB ci beforeCurly",
+      "kind": "value",
+      "value": [16, 18]
+    },
+    {
+      "key": "en_GB ci firstNameWord",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "en_GB ci firstCurlyWord",
+      "kind": "value",
+      "value": [16, 18]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf7a3c642f35e00c4219853285557e917771ccc202120e8b6e7f9ab24c96db98"
+}

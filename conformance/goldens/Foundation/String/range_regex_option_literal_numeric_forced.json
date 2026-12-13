@@ -1,0 +1,108 @@
+{
+  "probe": "Foundation/String/range_regex_option_literal_numeric_forced",
+  "records": [
+    {
+      "key": "regex plusSign",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "regex otherCase",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "regex canonical",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "regex fullwidth",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "regex leadingZeros",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "literal plusSign",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "literal otherCase",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "literal canonical",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "literal fullwidth",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "literal leadingZeros",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "numeric plusSign",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "numeric otherCase",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "numeric canonical",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "numeric fullwidth",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "numeric leadingZeros",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "forcedOrdering plusSign",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "forcedOrdering otherCase",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "forcedOrdering canonical",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "forcedOrdering fullwidth",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "forcedOrdering leadingZeros",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7700e8aa2171cfa2e1f2f5612614cdf295414c2db51d16db2abf7c06ae8770d8"
+}
