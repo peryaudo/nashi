@@ -361,20 +361,15 @@ Probe names below are relative to `Foundation/KVC`.
   each record a single call to `setValue(_:forUndefinedKey:)` for the property key and
   an unchanged, nonnil property. The selector also differs from the one spelled
   by the string. Nashi routes these assignments to the undefined-key setter.
-- Unspecified: S8, KVC on pointer, selector and C string storage. The sources do not say what
-  `setValue(_:forKey:)` does with nil, an NSNumber or an NSValue for these types, what
-  `value(forKey:)` returns for them, or how an ivar with no accessor differs from a property.
-  The probes use an UnsafeMutableRawPointer, a Selector and an `UnsafeMutablePointer<CChar>`.
-  Setter probes (`s8_<input>_to_<type>_setter`, input nil, number or value) use an `@objc`
-  property. Ivar probes (`s8_<input>_to_<type>_ivar`, also with the input string) add an ivar
-  encoded `^v`, `:` or `*` to a class built at run time, with no accessor. Each records the
-  hooks that ran (nil-value or undefined-key) and whether the stored bits stayed, became nil,
-  became those of the NSValue or became the number. `s8_read_<type>_getter` and
-  `s8_read_<type>_ivar` read an initialized nonnull value and record the class of the result,
-  its encoding and whether it holds the stored bits. `s8_ivar_control` shows that an integer
-  ivar built the same way is read and written. Nashi uses the nil-value hook for nil and the
-  undefined-key hook for every nonnil assignment, and reports the reads as unimplemented.
-  These probes await the oracle.
+- S8. For each of `pointer`, `selector` and `cstring`, the `s8_<input>_to_<type>_setter`
+  and `s8_<input>_to_<type>_ivar` goldens record one undefined-key setter call and unchanged,
+  nonnil storage for nil, NSNumber and NSValue. The `s8_string_to_<type>_ivar` goldens
+  record the same result for NSString. The direct ivars have encodings `^v`, `:` and `*`.
+  For each type, `s8_read_<type>_getter` and `s8_read_<type>_ivar` record one undefined-key
+  getter call and the string returned by that override. `s8_ivar_control` shows that an
+  integer ivar built the same way is read and written. These results qualify G5 and T5 for
+  these encodings. Nashi dispatches both undefined-key hooks for these types, including
+  the setter hook for nil.
 - U4. `u4_override_get` answers "u:nope" for the missing key "nope". U5. The setter
   override logs the missing key once for each of a direct set, a one-component path
   and a batch (`u5_set_undefined`, `u5_set_key_path_undefined`, `u5_set_values_undefined`).
@@ -582,6 +577,14 @@ entries shared with main under ADR-0137, `NSKeyValueOperator` and
 `NSObject.setValue(_:forKey:)`, match main in field order and values
 (compared with `git show main:api-docs/Foundation.json` at the same commit).
 
+After the S8 oracle run, the target judge printed 178 of 213 passes, 30 failures and
+five traps before the S8 hook changes. In addition to the Boolean and geometry results
+above, 16 direct-ivar probes crashed in their setup because `imp_implementationWithBlock`
+is unavailable in the ELF runtime. Three nil setter probes called the nil-value hook and
+three getter probes trapped. `toolchain/build --status` subsequently reported a successful
+compiler build. The `kvc-s8-build` long run exited `killed` after invoking `tools/build`,
+so there is no fresh target verdict for the rebuilt compiler or the hook changes.
+
 ## Not probed
 
 - U4. Follow a missing key with `.length` when the override returns a string. B3 predicts
@@ -593,14 +596,7 @@ entries shared with main under ADR-0137, `NSKeyValueOperator` and
 - T4. Assign an NSString to Objective-C unsigned int and unsigned long long setters.
   Nashi refuses these conversions based on their matching selectors (`unsignedIntValue`
   and `unsignedLongLongValue`).
-- S8. Assign nil, an NSNumber or a pointer-sized NSValue to pointer, selector and C
-  string destinations, covering setters and direct ivar access. Override both hooks
-  and record which hook runs and whether the destination changes. Nashi uses the
-  nil-value hook for nil and the undefined-key hook for every nonnil assignment.
-  Read initialized nonnull values of these types using `value(forKey:)` through
-  getters and direct ivar access. Record the returned type and value or the failure.
-  Nashi reports these reads as unimplemented.
-  Assign a geometry box with a different encoding of the same size to a geometry
+- S8. Assign a geometry box with a different encoding of the same size to a geometry
   setter to check whether the conversion compares encodings or accepts the bytes.
 - O11. Check `@avg.self` on positive and negative inputs around the decimal division
   underflow boundary, with one member and with multiple members.

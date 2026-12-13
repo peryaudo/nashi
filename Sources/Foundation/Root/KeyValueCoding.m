@@ -116,8 +116,9 @@ static BOOL isPointerEncoding(const char *type) {
     return *type == '^' || *type == ':' || *type == '*';
 }
 
-static id readValue(id object, Method method, Ivar ivar, const char *type) {
-    if (isPointerEncoding(type)) NASHI_UNIMPLEMENTED("NSObject.value(forKey:)");
+static id readValue(id object, NSString *key, Method method, Ivar ivar, const char *type) {
+    // S8. Pointer, selector and C string encodings use the undefined-key hooks.
+    if (isPointerEncoding(type)) return [object valueForUndefinedKey:key];
     if (*type == '@' || *type == '#') {
         if (ivar) return object_getIvar(object, ivar);
         return ((id (*)(id, SEL))method_getImplementation(method))(object, method_getName(method));
@@ -140,6 +141,10 @@ static id readValue(id object, Method method, Ivar ivar, const char *type) {
 }
 
 static void writeValue(id object, NSString *key, id value, Method method, Ivar ivar, const char *type) {
+    if (isPointerEncoding(type)) {
+        [object setValue:value forUndefinedKey:key];
+        return;
+    }
     if (*type == '@' || *type == '#') {
         if (ivar && *type == '@') _NashiSetKeyObjectIvar(object, ivar, value);
         else if (ivar) object_setIvarWithStrongDefault(object, ivar, value);
@@ -148,11 +153,6 @@ static void writeValue(id object, NSString *key, id value, Method method, Ivar i
     }
     if (!value) {
         [object setNilValueForKey:key];
-        return;
-    }
-    // S8. These encodings use the undefined-key setter for non-nil inputs.
-    if (isPointerEncoding(type)) {
-        [object setValue:value forUndefinedKey:key];
         return;
     }
 #define WRITE(T, v) do { \
@@ -236,14 +236,14 @@ static id destination(id object, NSString *path, NSString **key) {
         Method method = class_getInstanceMethod(object_getClass(self), names[i]);
         if (!method || method_getNumberOfArguments(method) != 2) continue;
         char *encoding = method_copyReturnType(method);
-        id value = readValue(self, method, NULL, typeOf(encoding));
+        id value = readValue(self, key, method, NULL, typeOf(encoding));
         free(encoding);
         return value;
     }
     id relationship = _NashiRelationship(self, key);
     if (relationship) return relationship;
     Ivar ivar = field(self, key);
-    if (ivar) return readValue(self, NULL, ivar, typeOf(ivar_getTypeEncoding(ivar)));
+    if (ivar) return readValue(self, key, NULL, ivar, typeOf(ivar_getTypeEncoding(ivar)));
     return [self valueForUndefinedKey:key];
 }
 
