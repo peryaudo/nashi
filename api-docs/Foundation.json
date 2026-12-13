@@ -57527,9 +57527,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSRegularExpression",
-      "membersTranscribed": false
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/TypeIndex/compile_NSRegularExpression"
     },
     {
       "name": "NSDataDetector",
@@ -57565,9 +57564,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSTextCheckingResult",
-      "membersTranscribed": false
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/TypeIndex/compile_NSTextCheckingResult"
     },
     {
       "name": "NSSpellServer",
@@ -76642,6 +76640,2175 @@
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/yottabytes",
       "area": "Foundation/ByteCountFormatter",
       "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
+    },
+    {
+      "name": "NSRegularExpression:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression : CVarArg",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression : CustomStringConvertible",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression : Equatable",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression : Hashable",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression : NSCoding",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression : NSCopying",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression : NSObjectProtocol",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression : NSSecureCoding",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression : Sendable",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression : SendableMetatype",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.init(pattern:options:)",
+      "kind": "init",
+      "declaration": "init(pattern: String, options: NSRegularExpression.Options = []) throws",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/init(pattern:options:)",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.pattern",
+      "kind": "property",
+      "declaration": "var pattern: String { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/pattern",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.options",
+      "kind": "property",
+      "declaration": "var options: NSRegularExpression.Options { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.property",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.numberOfCaptureGroups",
+      "kind": "property",
+      "declaration": "var numberOfCaptureGroups: Int { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/numberofcapturegroups",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.numberOfMatches(in:options:range:)",
+      "kind": "method",
+      "declaration": "func numberOfMatches(in string: String, options: NSRegularExpression.MatchingOptions = [], range: NSRange) -> Int",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/numberofmatches(in:options:range:)",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.enumerateMatches(in:options:range:using:)",
+      "kind": "method",
+      "declaration": "func enumerateMatches(in string: String, options: NSRegularExpression.MatchingOptions = [], range: NSRange, using block: (NSTextCheckingResult?, NSRegularExpression.MatchingFlags, UnsafeMutablePointer<ObjCBool>) -> Void)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/enumeratematches(in:options:range:using:)",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.matches(in:options:range:)",
+      "kind": "method",
+      "declaration": "func matches(in string: String, options: NSRegularExpression.MatchingOptions = [], range: NSRange) -> [NSTextCheckingResult]",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matches(in:options:range:)",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.firstMatch(in:options:range:)",
+      "kind": "method",
+      "declaration": "func firstMatch(in string: String, options: NSRegularExpression.MatchingOptions = [], range: NSRange) -> NSTextCheckingResult?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/firstmatch(in:options:range:)",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.rangeOfFirstMatch(in:options:range:)",
+      "kind": "method",
+      "declaration": "func rangeOfFirstMatch(in string: String, options: NSRegularExpression.MatchingOptions = [], range: NSRange) -> NSRange",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/rangeoffirstmatch(in:options:range:)",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.replaceMatches(in:options:range:withTemplate:)",
+      "kind": "method",
+      "declaration": "func replaceMatches(in string: NSMutableString, options: NSRegularExpression.MatchingOptions = [], range: NSRange, withTemplate templ: String) -> Int",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/replacematches(in:options:range:withtemplate:)",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.stringByReplacingMatches(in:options:range:withTemplate:)",
+      "kind": "method",
+      "declaration": "func stringByReplacingMatches(in string: String, options: NSRegularExpression.MatchingOptions = [], range: NSRange, withTemplate templ: String) -> String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/stringbyreplacingmatches(in:options:range:withtemplate:)",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.escapedTemplate(for:)",
+      "kind": "method",
+      "declaration": "class func escapedTemplate(for string: String) -> String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/escapedtemplate(for:)",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.escapedPattern(for:)",
+      "kind": "method",
+      "declaration": "class func escapedPattern(for string: String) -> String",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/escapedpattern(for:)",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.replacementString(for:in:offset:template:)",
+      "kind": "method",
+      "declaration": "func replacementString(for result: NSTextCheckingResult, in string: String, offset: Int, template templ: String) -> String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/replacementstring(for:in:offset:template:)",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/init(coder:)",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.copy(with:)",
+      "kind": "method",
+      "declaration": "func copy(with zone: NSZone? = nil) -> Any",
+      "requirementOf": "NSCopying",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "requirementOf": "NSCoding",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.supportsSecureCoding",
+      "kind": "property",
+      "declaration": "class var supportsSecureCoding: Bool { get }",
+      "requirementOf": "NSSecureCoding",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.Options",
+      "kind": "struct",
+      "declaration": "struct Options",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.Options:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression.Options : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.Options:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression.Options : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.Options:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression.Options : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.Options:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression.Options : OptionSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.Options:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression.Options : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.Options:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression.Options : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.Options:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression.Options : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.Options:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression.Options : SetAlgebra",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.Options.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct/init(rawvalue:)",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.Options.rawValue",
+      "kind": "property",
+      "declaration": "let rawValue: UInt",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.Options.caseInsensitive",
+      "kind": "property",
+      "declaration": "static var caseInsensitive: NSRegularExpression.Options { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct/caseinsensitive",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.Options.allowCommentsAndWhitespace",
+      "kind": "property",
+      "declaration": "static var allowCommentsAndWhitespace: NSRegularExpression.Options { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct/allowcommentsandwhitespace",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.Options.ignoreMetacharacters",
+      "kind": "property",
+      "declaration": "static var ignoreMetacharacters: NSRegularExpression.Options { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct/ignoremetacharacters",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.Options.dotMatchesLineSeparators",
+      "kind": "property",
+      "declaration": "static var dotMatchesLineSeparators: NSRegularExpression.Options { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct/dotmatcheslineseparators",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.Options.anchorsMatchLines",
+      "kind": "property",
+      "declaration": "static var anchorsMatchLines: NSRegularExpression.Options { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct/anchorsmatchlines",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.Options.useUnixLineSeparators",
+      "kind": "property",
+      "declaration": "static var useUnixLineSeparators: NSRegularExpression.Options { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct/useunixlineseparators",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.Options.useUnicodeWordBoundaries",
+      "kind": "property",
+      "declaration": "static var useUnicodeWordBoundaries: NSRegularExpression.Options { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct/useunicodewordboundaries",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingOptions",
+      "kind": "struct",
+      "declaration": "struct MatchingOptions",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingOptions:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression.MatchingOptions : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingOptions:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression.MatchingOptions : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingOptions:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression.MatchingOptions : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingOptions:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression.MatchingOptions : OptionSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingOptions:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression.MatchingOptions : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingOptions:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression.MatchingOptions : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingOptions:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression.MatchingOptions : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingOptions:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression.MatchingOptions : SetAlgebra",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingOptions.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions/init(rawvalue:)",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingOptions.rawValue",
+      "kind": "property",
+      "declaration": "let rawValue: UInt",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingOptions.reportProgress",
+      "kind": "property",
+      "declaration": "static var reportProgress: NSRegularExpression.MatchingOptions { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions/reportprogress",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingOptions.reportCompletion",
+      "kind": "property",
+      "declaration": "static var reportCompletion: NSRegularExpression.MatchingOptions { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions/reportcompletion",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingOptions.anchored",
+      "kind": "property",
+      "declaration": "static var anchored: NSRegularExpression.MatchingOptions { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions/anchored",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingOptions.withTransparentBounds",
+      "kind": "property",
+      "declaration": "static var withTransparentBounds: NSRegularExpression.MatchingOptions { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions/withtransparentbounds",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingOptions.withoutAnchoringBounds",
+      "kind": "property",
+      "declaration": "static var withoutAnchoringBounds: NSRegularExpression.MatchingOptions { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions/withoutanchoringbounds",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingFlags",
+      "kind": "struct",
+      "declaration": "struct MatchingFlags",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingFlags:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression.MatchingFlags : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingFlags:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression.MatchingFlags : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingFlags:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression.MatchingFlags : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingFlags:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression.MatchingFlags : OptionSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingFlags:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression.MatchingFlags : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingFlags:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression.MatchingFlags : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingFlags:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression.MatchingFlags : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingFlags:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension NSRegularExpression.MatchingFlags : SetAlgebra",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingFlags.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags/init(rawvalue:)",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingFlags.rawValue",
+      "kind": "property",
+      "declaration": "let rawValue: UInt",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingFlags.progress",
+      "kind": "property",
+      "declaration": "static var progress: NSRegularExpression.MatchingFlags { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags/progress",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingFlags.completed",
+      "kind": "property",
+      "declaration": "static var completed: NSRegularExpression.MatchingFlags { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags/completed",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingFlags.hitEnd",
+      "kind": "property",
+      "declaration": "static var hitEnd: NSRegularExpression.MatchingFlags { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags/hitend",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingFlags.requiredEnd",
+      "kind": "property",
+      "declaration": "static var requiredEnd: NSRegularExpression.MatchingFlags { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags/requiredend",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSRegularExpression.MatchingFlags.internalError",
+      "kind": "property",
+      "declaration": "static var internalError: NSRegularExpression.MatchingFlags { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags/internalerror",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSTextCheckingResult : CVarArg",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSTextCheckingResult : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSTextCheckingResult : CustomStringConvertible",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSTextCheckingResult : Equatable",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSTextCheckingResult : Hashable",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSTextCheckingResult : NSCoding",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSTextCheckingResult : NSCopying",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSTextCheckingResult : NSObjectProtocol",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension NSTextCheckingResult : NSSecureCoding",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.range",
+      "kind": "property",
+      "declaration": "var range: NSRange { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/range",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.resultType",
+      "kind": "property",
+      "declaration": "var resultType: NSTextCheckingResult.CheckingType { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/resulttype",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.numberOfRanges",
+      "kind": "property",
+      "declaration": "var numberOfRanges: Int { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/numberofranges",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.range(at:)",
+      "kind": "method",
+      "declaration": "func range(at idx: Int) -> NSRange",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/range(at:)",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.range(withName:)",
+      "kind": "method",
+      "declaration": "func range(withName name: String) -> NSRange",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/range(withname:)",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.regularExpressionCheckingResult(ranges:count:regularExpression:)",
+      "kind": "method",
+      "declaration": "class func regularExpressionCheckingResult(ranges: NSRangePointer, count: Int, regularExpression: NSRegularExpression) -> NSTextCheckingResult",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/regularexpressioncheckingresult(ranges:count:regularexpression:)",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.regularExpression",
+      "kind": "property",
+      "declaration": "@NSCopying var regularExpression: NSRegularExpression? { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/regularexpression",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.adjustingRanges(offset:)",
+      "kind": "method",
+      "declaration": "func adjustingRanges(offset: Int) -> NSTextCheckingResult",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/adjustingranges(offset:)",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/init(coder:)",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.copy(with:)",
+      "kind": "method",
+      "declaration": "func copy(with zone: NSZone? = nil) -> Any",
+      "requirementOf": "NSCopying",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "requirementOf": "NSCoding",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.supportsSecureCoding",
+      "kind": "property",
+      "declaration": "class var supportsSecureCoding: Bool { get }",
+      "requirementOf": "NSSecureCoding",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.CheckingType",
+      "kind": "struct",
+      "declaration": "struct CheckingType",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.CheckingType:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NSTextCheckingResult.CheckingType : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.CheckingType:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSTextCheckingResult.CheckingType : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.CheckingType:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension NSTextCheckingResult.CheckingType : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.CheckingType:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension NSTextCheckingResult.CheckingType : OptionSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.CheckingType:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSTextCheckingResult.CheckingType : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.CheckingType:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSTextCheckingResult.CheckingType : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.CheckingType:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSTextCheckingResult.CheckingType : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.CheckingType:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension NSTextCheckingResult.CheckingType : SetAlgebra",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.CheckingType.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt64)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/init(rawvalue:)",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.CheckingType.rawValue",
+      "kind": "property",
+      "declaration": "let rawValue: UInt64",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.CheckingType.orthography",
+      "kind": "property",
+      "declaration": "static var orthography: NSTextCheckingResult.CheckingType { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/orthography",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.CheckingType.spelling",
+      "kind": "property",
+      "declaration": "static var spelling: NSTextCheckingResult.CheckingType { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/spelling",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.CheckingType.grammar",
+      "kind": "property",
+      "declaration": "static var grammar: NSTextCheckingResult.CheckingType { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/grammar",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.CheckingType.date",
+      "kind": "property",
+      "declaration": "static var date: NSTextCheckingResult.CheckingType { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/date",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.CheckingType.address",
+      "kind": "property",
+      "declaration": "static var address: NSTextCheckingResult.CheckingType { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/address",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.CheckingType.link",
+      "kind": "property",
+      "declaration": "static var link: NSTextCheckingResult.CheckingType { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/link",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.CheckingType.quote",
+      "kind": "property",
+      "declaration": "static var quote: NSTextCheckingResult.CheckingType { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/quote",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.CheckingType.dash",
+      "kind": "property",
+      "declaration": "static var dash: NSTextCheckingResult.CheckingType { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/dash",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.CheckingType.replacement",
+      "kind": "property",
+      "declaration": "static var replacement: NSTextCheckingResult.CheckingType { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/replacement",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.CheckingType.correction",
+      "kind": "property",
+      "declaration": "static var correction: NSTextCheckingResult.CheckingType { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/correction",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.CheckingType.regularExpression",
+      "kind": "property",
+      "declaration": "static var regularExpression: NSTextCheckingResult.CheckingType { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/regularexpression",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.CheckingType.phoneNumber",
+      "kind": "property",
+      "declaration": "static var phoneNumber: NSTextCheckingResult.CheckingType { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/phonenumber",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.CheckingType.transitInformation",
+      "kind": "property",
+      "declaration": "static var transitInformation: NSTextCheckingResult.CheckingType { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/transitinformation",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.CheckingType.allCustomTypes",
+      "kind": "property",
+      "declaration": "static var allCustomTypes: NSTextCheckingResult.CheckingType { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/allcustomtypes",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.CheckingType.allSystemTypes",
+      "kind": "property",
+      "declaration": "static var allSystemTypes: NSTextCheckingResult.CheckingType { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/allsystemtypes",
+      "area": "Foundation/NSRegularExpression"
+    },
+    {
+      "name": "NSTextCheckingResult.CheckingType.allTypes",
+      "kind": "property",
+      "declaration": "static var allTypes: NSTextCheckingResult.CheckingType { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/alltypes",
+      "area": "Foundation/NSRegularExpression"
     }
   ]
 }

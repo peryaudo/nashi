@@ -1,0 +1,399 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Foundation/NSRegularExpression
+
+Spec memo for `NSRegularExpression` and the part of `NSTextCheckingResult` that regular
+expressions use: creating an expression and the error of a malformed pattern, the seven
+`Options`, the matching methods (`enumerateMatches`, `matches`, `firstMatch`, `numberOfMatches`,
+`rangeOfFirstMatch`) with their `MatchingOptions` and `MatchingFlags`, capture groups by number
+and by name, the replace methods and the template syntax, `escapedPattern(for:)` and
+`escapedTemplate(for:)` (PROMPT.md §7.6 steps 2 and 3; ADR-0142). Every statement under
+"Documented behavior" is an own-words summary of the cited page; nothing is quoted. Statements
+marked [CL] come from Apple's official OSS (swift-corelibs-foundation) and say what that
+implementation does, which is not necessarily what iOS does; each such point is also an item
+under "Unspecified". No golden of the area exists yet, so nothing here is an oracle answer:
+everything not documented stays under "Unspecified" until the oracle run.
+
+## Sources
+
+- The class, its overview, the syntax tables (metacharacters, operators, template, flags), the
+  notes on thread safety and performance:
+  https://developer.apple.com/documentation/foundation/nsregularexpression
+- Creating and reading back: .../nsregularexpression/init(pattern:options:),
+  .../nsregularexpression/pattern, .../nsregularexpression/options-swift.property,
+  .../nsregularexpression/numberofcapturegroups, .../nsregularexpression/init(coder:)
+- Matching: .../nsregularexpression/enumeratematches(in:options:range:using:),
+  .../nsregularexpression/matches(in:options:range:),
+  .../nsregularexpression/firstmatch(in:options:range:),
+  .../nsregularexpression/numberofmatches(in:options:range:),
+  .../nsregularexpression/rangeoffirstmatch(in:options:range:)
+- Replacing: .../nsregularexpression/stringbyreplacingmatches(in:options:range:withtemplate:),
+  .../nsregularexpression/replacematches(in:options:range:withtemplate:),
+  .../nsregularexpression/replacementstring(for:in:offset:template:)
+- Escaping: .../nsregularexpression/escapedpattern(for:), .../nsregularexpression/escapedtemplate(for:)
+- The option sets, each with the pages of its constants and of `init(rawValue:)`:
+  .../nsregularexpression/options-swift.struct, .../nsregularexpression/matchingoptions,
+  .../nsregularexpression/matchingflags
+- The result: https://developer.apple.com/documentation/foundation/nstextcheckingresult,
+  .../nstextcheckingresult/range, .../nstextcheckingresult/resulttype,
+  .../nstextcheckingresult/numberofranges, .../nstextcheckingresult/range(at:),
+  .../nstextcheckingresult/range(withname:), .../nstextcheckingresult/regularexpression,
+  .../nstextcheckingresult/regularexpressioncheckingresult(ranges:count:regularexpression:),
+  .../nstextcheckingresult/adjustingranges(offset:), .../nstextcheckingresult/init(coder:),
+  .../nstextcheckingresult/checkingtype with the pages of its sixteen constants and
+  `init(rawValue:)`
+- The ICU regular expression syntax the class page points to:
+  https://unicode-org.github.io/icu/userguide/strings/regexp.html (linked from the class page;
+  used only for what the class page defers to ICU)
+- [CL] Apple's swift-corelibs-foundation at the tag `swift-6.4.3-RELEASE` (the tag of
+  `ThirdParty/swift-corelibs-foundation/VERSION`):
+  https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/Foundation/NSRegularExpression.swift,
+  .../Sources/Foundation/NSTextCheckingResult.swift,
+  .../Sources/CoreFoundation/CFRegularExpression.c
+
+(`...` stands for `https://developer.apple.com/documentation/foundation` in the first lists and
+for the repository's tag URL in the last.) The pinned target is iOS 26.2; availability below is
+what the pages state.
+
+## Scope
+
+### The declarations
+
+`api-docs/Foundation.json` holds 129 entries of the area:
+
+- `NSRegularExpression` (moved here from `Foundation/TypeIndex`), its eleven conformances
+  (`CVarArg`, `CustomDebugStringConvertible`, `CustomStringConvertible`, `Equatable`,
+  `Hashable`, `NSCoding`, `NSCopying`, `NSObjectProtocol`, `NSSecureCoding`, `Sendable`,
+  `SendableMetatype`; it inherits from `NSObject`, and `NSDataDetector` inherits from it), its
+  fifteen documented members, and the three requirements of its protocols that the class
+  implements (`copy(with:)`, `encode(with:)`, `supportsSecureCoding`).
+- `NSRegularExpression.Options`, `.MatchingOptions` and `.MatchingFlags`: each a structure with
+  eight conformances (`BitwiseCopyable`, `Equatable`, `ExpressibleByArrayLiteral`, `OptionSet`,
+  `RawRepresentable`, `Sendable`, `SendableMetatype`, `SetAlgebra`), `init(rawValue: UInt)`,
+  `rawValue`, and its constants (seven, five, five).
+- `NSTextCheckingResult` (moved here from `Foundation/TypeIndex`), its nine conformances (those
+  of `NSRegularExpression` without `Sendable` and `SendableMetatype`), the members regular
+  expressions use (`range`, `resultType`, `numberOfRanges`, `range(at:)`, `range(withName:)`,
+  `regularExpression`, `regularExpressionCheckingResult(ranges:count:regularExpression:)`,
+  `adjustingRanges(offset:)`, `init(coder:)`) and the three protocol requirements.
+- `NSTextCheckingResult.CheckingType` with its eight conformances, `init(rawValue: UInt64)`,
+  `rawValue`, its thirteen kinds and the three unions `allCustomTypes`, `allSystemTypes`,
+  `allTypes` (iOS 8.0). The whole structure is here because `resultType` answers it.
+
+Availability: the class, its creation members, `pattern`, `options`, `numberOfCaptureGroups`,
+`escapedPattern(for:)` and `init(coder:)` are from iOS 4.0; the matching, replacing and
+`escapedTemplate(for:)` pages and the three option sets say iOS 2.0, earlier than the class.
+On the result, `range(withName:)` is from iOS 11.0 and `adjustingRanges(offset:)` from 5.0; the
+rest from 4.0. `CheckingType.regularExpression`, `.phoneNumber` and `.transitInformation` are
+from 4.0, the other ten kinds from 2.0. No member of the area is deprecated.
+
+### What Nashi declares
+
+Nothing of the area existed under `Sources/` before this item. Every entry above is declared in
+`Sources/Foundation/RegularExpression/NSRegularExpression.swift` with the body
+`nashiUnimplemented("<name>")`, `<name>` the entry's name: the two classes as subclasses of
+`NSObject` under their Objective-C names, the three option sets and `CheckingType` as structures
+whose `rawValue`, initializer and constants trap, and `adjustingRanges(offset:)` in an extension
+of `NSTextCheckingResult` (it is on that page as an extension method). The classes declare no
+other initializer, so `NSRegularExpression()` and `NSTextCheckingResult()` do not compile against
+these declarations; K1 decides whether they must.
+
+### Not in this area
+
+On `NSTextCheckingResult`'s page but for the data detector and the text checker, left to a later
+area: the factories `linkCheckingResult`, `addressCheckingResult`,
+`transitInformationCheckingResult`, `phoneNumberCheckingResult`, the two `dateCheckingResult`,
+`dashCheckingResult`, `quoteCheckingResult`, `replacementCheckingResult`, `spellCheckingResult`,
+the two `correctionCheckingResult`, `orthographyCheckingResult`, `grammarCheckingResult`; the
+properties `url`, `addressComponents`, `components`, `phoneNumber`, `date`, `duration`,
+`timeZone`, `replacementString`, `alternativeStrings`, `orthography`, `grammarDetails`;
+`NSTextCheckingKey`, the key constant groups, `NSTextCheckingTypes` and the anonymous constants
+(`.../1476845-anonymous`). Also elsewhere: `NSDataDetector`, the `.regularExpression` option of
+`NSString` and `String` searching (`Foundation/NSString`, `Foundation/String`), and Swift's own
+`Regex`, which is the standard library's.
+
+## Documented behavior
+
+### Creating
+
+- `init(pattern:options:)` compiles the pattern with the options and throws when it cannot
+  (the Objective-C method answers nil with an error; Swift imports it as a throwing initializer).
+  The page names neither the error's domain, code nor user info (E1).
+- [CL] corelibs throws an `NSError` of domain `NSCocoaErrorDomain`, code 2048
+  (`NSFormattingError`), with the user-info key `NSInvalidValue` holding the pattern, for every
+  failure alike; with `ignoreMetacharacters` it compiles the escaped pattern (see escaping).
+- The syntax is ICU's (class page, with its four tables). Points from the tables that probes
+  test: `\w` is letters of the categories Ll, Lu, Lt, Lo and digits Nd; `\s` is tab, line feed,
+  form feed, carriage return and the Z categories; `\d` is category Nd; `\b` outside a set is
+  the boundary between `\w` and `\W` with combining marks ignored, inside a set it is backspace;
+  `\x{h...}` takes one to six hex digits, `\U` exactly eight; `\0ooo` is octal up to `\0377`;
+  a back reference `\n` must name an existing group; look-behind must have bounded length;
+  `(?ismwx-ismwx)` and `(?ismwx-ismwx:...)` switch the flags inside the pattern; the
+  quantifiers have greedy, lazy (`?`) and possessive (`+`) forms.
+- `pattern` is the pattern; `options` the options given at creation; `numberOfCaptureGroups`
+  the number of capture groups, which bounds `$n` in templates and fixes how many ranges each
+  result has. Reading a result's range at an index above the number of groups raises an
+  exception (numberofcapturegroups).
+
+### The options
+
+- `caseInsensitive` (flag `i`): letters match regardless of case.
+- `allowCommentsAndWhitespace` (`x`): white space and `#` comments in the pattern are ignored.
+- `ignoreMetacharacters`: the whole pattern is a literal string.
+- `dotMatchesLineSeparators` (`s`): `.` also matches a line terminator; a carriage return
+  followed by a line feed counts as one terminator and is matched by one `.`.
+- `anchorsMatchLines` (`m`): `^` and `$` also match at the start and end of each line, not only
+  of the input.
+- `useUnixLineSeparators`: only line feed is a line separator; otherwise all the standard ones
+  are.
+- `useUnicodeWordBoundaries` (`w`): `\b` uses the word boundaries of UAX #29 instead of the
+  simple word/non-word classification; the class page warns that the two differ much in runs of
+  spaces and other non-word characters.
+- No page gives a raw value. [CL] corelibs uses bits 0 to 6 in the order listed above.
+
+### Matching
+
+- `enumerateMatches(in:options:range:using:)` is the method the others are built on and the one a
+  subclass overrides. Without the reporting options the block is called once per match, with a
+  non-nil result and flags; the block stops the enumeration by storing `true` through `stop`,
+  and should only ever store `true`.
+- `reportProgress`: the block is also called now and then during a long match with a nil result
+  and the `progress` flag. `reportCompletion`: the block is called once after matching ends,
+  with a nil result, the `completed` flag and any of `hitEnd`, `requiredEnd`, `internalError`
+  that apply. The two options act only in `enumerateMatches`.
+- `hitEnd`: the match operation reached the end of the search range. `requiredEnd`: the current
+  match depended on where the search range ends. `internalError`: matching failed for an
+  internal reason (such as a pattern needing exponential memory) before the whole range was
+  examined.
+- `anchored`: only matches at the start of the search range. `withTransparentBounds`: matching
+  may look at text outside the search range (word boundaries, look-around).
+  `withoutAnchoringBounds`: `^` and `$` do not match at the ends of the search range, only at
+  the ends of the whole string. The last two do nothing when the range is the whole string.
+  The enumerate page says these three may apply to every match and replace method.
+- `matches` answers every match as an array, `firstMatch` the first or nil, `numberOfMatches`
+  the count, `rangeOfFirstMatch` the first match's range or `{NSNotFound, 0}` when there is none;
+  each is a convenience over `enumerateMatches`. The class page notes that a match may have
+  zero length, so comparing with `{NSNotFound, 0}` is the reliable test of "no match".
+- Ranges and lengths are in UTF-16 code units (`NSRange` over the string as `NSString`).
+- The instance is immutable and safe to use on several threads at once; the string must not
+  change during a match, from another thread or from the block.
+- [CL] corelibs: `matches`, `firstMatch`, `numberOfMatches`, `rangeOfFirstMatch` remove the two
+  reporting options; each match call of the block carries the `hitEnd`/`requiredEnd` flags of
+  that match; the completion call is skipped when the block stopped; with `anchored`, a match
+  must begin where the previous one ended (so contiguous matches all count).
+
+### The result
+
+- `range` is the overall range and is always present; `range(at: 0)` equals it; `range(at: i)`
+  for `i` in 1 to `numberOfRanges - 1` is the range of group `i`, `{NSNotFound, 0}` when the
+  group did not take part in the match. A result has at least one range.
+- `resultType` is `.regularExpression` for the results of a plain `NSRegularExpression`.
+- `regularExpressionCheckingResult(ranges:count:regularExpression:)` makes a result of type
+  `.regularExpression` from a C array of `count` ranges, the first being the overall range.
+- `regularExpression` is the expression of the result (declared `@NSCopying`).
+- `adjustingRanges(offset:)` answers a new result whose ranges are moved by `offset`.
+- `range(withName:)` (iOS 11) has no description on its page; by its name it answers the range of
+  the named group. [CL] corelibs answers `{NSNotFound, 0}` for a name the pattern lacks.
+- `CheckingType` is an option set of `UInt64`; its pages give no raw values. [CL] corelibs
+  gives `regularExpression` bit 10 and also `correction` bit 10, which cannot both be iOS's
+  (R4).
+
+### Templates
+
+- In a template `$n` is replaced by the text of group `n` (`$0` the whole match). A `$` not
+  followed by a digit is itself. Digits beyond those needed to write the number of groups are
+  ordinary characters. A backslash makes the next character literal; it is needed only before
+  `$` and `\`, harmless before others.
+- `stringByReplacingMatches` answers a new string; `replaceMatches` changes the mutable string in
+  place and answers the number of matches. `replacementString(for:in:offset:template:)` expands
+  the template for one result taken from `string`, after moving the result by `offset`.
+- [CL] corelibs: a `$n` with `n` at least the number of ranges becomes the empty string; a
+  group that did not take part gives the empty string; text outside the search range is kept.
+
+### Escaping
+
+- `escapedPattern(for:)` adds a backslash before each character that would be a pattern
+  metacharacter, so the result matches the string literally; the page's example turns `(N/A)`
+  into `\(N\/A\)` (so `/` is escaped although it is no ICU metacharacter).
+- `escapedTemplate(for:)` has the same description and example on its page, although a
+  template only gives meaning to `$` and `\`.
+- [CL] corelibs uses for both the set `* ? + [ ( ) { } ^ $ | \ . /` and nothing else.
+
+## Means of observation
+
+A probe compiles fixed patterns on fixed strings and prints ranges as `{location, length}`
+(with `NSNotFound` printed as the word), counts, strings with their UTF-16 lengths, raw values
+of the option sets, and for errors the domain, code, the sorted user-info keys and the value of
+each key that is a string. It prints no address: a `description` that holds one is printed with
+each `0x` hexadecimal run replaced by `0xX`. A probe whose call may end the process (an index or
+range out of bounds, an invalid offset) is a probe of its own and records only whether the
+process ended. Patterns that may backtrack heavily run on bounded input under
+`harness/limited`.
+
+## Unspecified: confirm with a probe
+
+### K: what the compiler decides (compile probes)
+
+- K1. Whether `NSRegularExpression()` and `NSTextCheckingResult()` compile (inherited `init()`)
+  or are refused; if the first compiles, what `pattern` and `numberOfCaptureGroups` of it read.
+- K2. Whether `try` is required for `NSRegularExpression(pattern:)` (documented throws) and
+  whether `options:` and the matching `options:` may be left out (documented default `[]`).
+- K3. Whether `NSTextCheckingResult` is `Sendable` (the page lists no such conformance): a
+  probe passing a result to a `@Sendable` closure under Swift 6 mode compiles, warns or is
+  refused (the diagnostic is the answer).
+- K4. Whether a subclass of `NSRegularExpression` can override `enumerateMatches` and whether
+  `matches(in:)` of that subclass calls the override (the page calls it the method to override):
+  the probe prints whether the override ran and how many matches `matches` answered.
+
+### E: the error of a malformed pattern
+
+- E1. For each of these patterns, whether creation throws, and if so the error's domain, code,
+  the sorted user-info keys and the string values: `(`, `)`, `[`, `[a`, `*`, `a{2,1}`, `\`,
+  `a**`, `(?<n>a)(?<n>b)`, `\k<x>`, `\2` with one group, `(?<=a*)b`, `\p{Bogus}`,
+  `\N{NO SUCH NAME}`, `\x{110000}`, `\U00110000`, `(?z)`, `[z-a]`. The answers tell apart: one
+  code for all (corelibs: 2048) or a code per ICU error; a user-info holding the pattern under
+  `NSInvalidValue` or other keys; and the `localizedDescription`, recorded whole. If code or text
+  differ by ICU error, the domain of ICU's regular expression errors must be recorded whole
+  (R68): one pattern per error ICU defines for patterns, not a sample.
+- E2. Whether the empty pattern `""` compiles, and what `numberOfMatches` it answers on `"abc"`
+  (an empty match at each of the 4 positions, or another count).
+- E3. Whether undefined option bits (`Options(rawValue: 1 << 7)`, `1 << 31`) are refused, and
+  whether `options.rawValue` reads them back.
+- E4. Whether a malformed pattern with `ignoreMetacharacters` (`(`) compiles (documented: it is
+  a literal) and matches `"a(b"` at `{1, 1}`.
+
+### C: creating and reading back
+
+- C1. `pattern` of an expression made with `ignoreMetacharacters`: the given pattern or the
+  escaped one.
+- C2. `numberOfCaptureGroups` of `(a)(?:b)(?<n>c)(?=d)` (documented groups: 2 capturing) and of
+  `(a)` with `ignoreMetacharacters` (0 expected).
+- C3. `isEqual` and `hash` of two expressions with the same pattern and options, with different
+  options, with different patterns; whether `copy()` answers the same object (`===`).
+- C4. A keyed archive round trip with `NSKeyedArchiver`/`NSKeyedUnarchiver`: whether it
+  succeeds, `pattern` and `options` of the decoded object, and the archive's keys for the two
+  values ([CL] `NSPattern`, `NSOptions`).
+- C5. `description` of an expression of pattern `a(b)` and options `caseInsensitive`, with the
+  address masked (whether it shows the pattern and the options' raw value).
+
+### O: each option on fixed inputs
+
+- O1. `caseInsensitive`: `numberOfMatches` of `"ß"` in `"SS"` and of `"SS"` in `"ß"`; of `"i"` in
+  `"İ"` and `"ı"`; of `"ǅ"` in `"ǆ"` and `"Ǆ"`; of `"[a-z]"` in `"K"` (Kelvin sign U+212A).
+- O2. `allowCommentsAndWhitespace`: matches of `"a b # c\nd"` in `"abd"` and `"ab d"`; whether
+  `"[ ]"` still matches a space; whether `"\ "` matches a space.
+- O3. `dotMatchesLineSeparators`: ranges of `"a.b"` in `"a\nb"`, `"a\rb"`, `"a\u{2028}b"`,
+  `"a\u{85}b"`, and of `"a.b"` in `"a\r\nb"` (documented: one `.` takes the pair), each with and
+  without the option.
+- O4. `anchorsMatchLines`: the ranges of `"^\w+$"` in `"ab\ncd\r\nef\u{2028}gh"`, with and
+  without the option and with `useUnixLineSeparators` added.
+- O5. `useUnixLineSeparators`: whether `"$"` with `anchorsMatchLines` matches before `\r`, before
+  `\u{2028}`, and whether `.` matches `\r` (ranges printed).
+- O6. `useUnicodeWordBoundaries`: the ranges of `"\b\w+\b"` and the positions where `"\b"` alone
+  matches, in `"can't stop"`, `"3.14"`, `"a  b"`, `"日本語"`, with and without the option.
+- O7. The inline flags: whether `"(?i)a"` equals `caseInsensitive`, whether `"(?-i)a"` turns
+  off the option given at creation, and whether `options` reads back unchanged.
+
+### M: matching
+
+- M1. Zero-length matches: the ranges `matches` answers for `"a*"` on `"baaac"`, for `"\b"` on
+  `"ab cd"`, for `"(?=a)"` on `"aaa"`, and for `""` on `""`.
+- M2. UTF-16: the ranges of `"."` and `"\X"` on `"e\u{301}👍🏽"`, and whether `"."` ever splits a
+  surrogate pair; the range of `"b"` in `"😀b"` (`{2, 1}` if in UTF-16).
+- M3. The search range: `numberOfMatches` of `"a"` in `"aaaa"` with range `{1, 2}`; and,
+  each in its own probe, whether a range past the end (`{0, 5}` on a 4-unit string) or of
+  location `NSNotFound` ends the process or answers 0, and the same for `rangeOfFirstMatch`.
+- M4. `anchored`: `numberOfMatches` of `"a"` in `"aab"` and in `"aba"` (2 and 1 if contiguous
+  matches count, 1 and 1 if only the first); `firstMatch` of `"b"` in `"ab"` with range `{1, 1}`.
+- M5. Bounds: `"\bb"` on `"ab"` with range `{1, 1}` with and without `withTransparentBounds`;
+  `"(?<=a)b"` likewise; `"^b$"` on `"abc"` with range `{1, 1}` with and without
+  `withoutAnchoringBounds`; and the same three on a range that is the whole string (documented:
+  no effect).
+- M6. `\G`: the ranges of `"\Ga"` on `"aab"` and `"aba"`.
+- M7. Groups: `numberOfRanges` and each `range(at:)` of `"(a)|(b)"` on `"b"` (group 1 is
+  `{NSNotFound, 0}` by the pages), and of `"(a)?b"` on `"b"`; `range(at:)` with index
+  `numberOfRanges` and with −1, each in its own probe (documented exception: whether the
+  process ends).
+- M8. `rangeOfFirstMatch` of `"x"` on `"abc"` (documented `{NSNotFound, 0}`) and of `"x*"` on
+  `"abc"` (`{0, 0}` expected) — and the same `matches` count for both.
+- M9. Back references, possessive, atomic and lazy forms (the ranges `matches` answers):
+  `"(\w)\1"` on `"aabbc"`, `"a++a"` on `"aaa"` (no match by the operator table), `"(?>a+)a"` on
+  `"aaa"` (no match), `"a{2,3}?"` on `"aaaa"`.
+
+### F: the block and its flags
+
+- F1. On `"aXbX"` with `"X"`: the number of block calls, and for each the result's range or nil
+  and the flags' raw value, with no option, with `reportCompletion`, with `reportProgress`, and
+  with both. Tells apart whether match calls carry `hitEnd`/`requiredEnd` and what the
+  completion call's flags are.
+- F2. `hitEnd` and `requiredEnd` of the completion call for `"a$"` on `"ba"`, `"ab"` on `"a"`,
+  `"a+"` on `"aa"` (whole string) and on `"aab"` with range `{0, 2}`.
+- F3. Setting `stop` in the first call with `reportCompletion`: whether the completion call
+  still happens (corelibs: no) and the total number of calls.
+- F4. Whether `matches`, `firstMatch` and `numberOfMatches` ignore `reportProgress` and
+  `reportCompletion` (counts printed with and without them).
+- F5. Whether a result kept past the block keeps its ranges (read after the enumeration).
+
+### N: named groups
+
+- N1. `range(withName:)` on `"(?<year>\d{4})-(?<m>\d\d)"` over `"x2024-05"`: the ranges of
+  `year` and `m`, and for the name `nope`, whether it answers `{NSNotFound, 0}` or the process
+  ends (own probe).
+- N2. A named group that did not take part (`"(?<a>x)|(?<b>y)"` on `"y"`): the range of `a`.
+- N3. Names that ICU refuses or accepts: whether `(?<1a>x)`, `(?<a_b>x)`, `(?<é>x)` compile
+  (E1 rules for the error).
+- N4. Templates with names: whether `"${year}"` in a template is expanded or kept literally.
+
+### T: templates and replacing
+
+- T1. `stringByReplacingMatches` of `"(a)(b)?"` on `"xaby a"` with each template: `"$1"`, `"$2"`,
+  `"$0$0"`, `"$"`, `"$$1"`, `"\$1"`, `"\\"` (one backslash), `"\"` (a trailing backslash),
+  `"\n"` (backslash then `n`), `"$3"` (above the groups), `"$10"` (1 group: `$1` then `0`?).
+- T2. With twelve groups, `"$10"` and `"$1x"` and `"$100"`; documented: digits beyond what the
+  group count needs are literal.
+- T3. `replaceMatches` on an `NSMutableString`: the returned count and the new string, for a
+  replacement longer and one shorter than the match, for zero matches (count 0, unchanged), and
+  with a search range `{1, 3}` (text outside kept).
+- T4. Replacing zero-length matches: `"x*"` with `"-"` on `"abc"` (`"-a-b-c-"` or another).
+- T5. `replacementString(for:in:offset:template:)` for the result of `"(b)"` on `"abc"` with
+  offset 0 and with offset 1 against the string `"zabc"`, template `"[$1]"`.
+
+### S: escaping
+
+- S1. `escapedPattern(for:)` of each printable ASCII character 0x20 to 0x7E alone, and of tab,
+  line feed, `#`, `-`, `é`, `👍`: which get a backslash. The set is a domain no rule generates
+  from the pages: record all 95 printable characters whole.
+- S2. `escapedTemplate(for:)` of the same characters (same set as S1, or only `$` and `\`).
+- S3. That the escaped pattern of `"(N/A)"` reads `\(N\/A\)` (documented), and that
+  `NSRegularExpression(pattern: escapedPattern(for: s))` matches `s` whole for
+  `s = "a.b*c+?^$[](){}|\\/"`.
+- S4. `escapedPattern(for: "")` and `escapedTemplate(for: "")`.
+
+### R: the result object
+
+- R1. The raw values of the sixteen `CheckingType` constants, and `resultType.rawValue` of a
+  match: a domain no rule generates; record all sixteen (corelibs' duplicate bit 10 is the case
+  in point).
+- R2. The raw values of the seven `Options`, five `MatchingOptions` and five `MatchingFlags`:
+  record all seventeen.
+- R3. Whether `result.regularExpression === regex` (the property is `@NSCopying`, and C3 tells
+  whether a copy is the same object).
+- R4. `regularExpressionCheckingResult` with two ranges `{1, 2}` and `{NSNotFound, 0}`:
+  `numberOfRanges`, `range`, `range(at: 1)`, `resultType` raw value; and with `count` 0, in its
+  own probe (process ends or a result with what range).
+- R5. `adjustingRanges(offset:)` with offset 3 and −1 on a result of ranges `{2, 1}` and
+  `{NSNotFound, 0}` (does the absent range stay absent?), and with offset −3 (location below
+  zero) in its own probe: the process ends or what range.
+- R6. `isEqual` of two results of the same match taken by two calls; `copy()` identity; a keyed
+  archive round trip of a result (whether it succeeds and keeps ranges and expression).
+- R7. Whether `type(of: result) == NSTextCheckingResult.self` (or a subclass), printed as a
+  Boolean only.
+
+## Not probed
+
+- Thread safety and long matches: `reportProgress` frequency and `internalError` need inputs
+  whose cost cannot be bounded on the oracle; they stay unspecified. What would settle the flag:
+  a pattern ICU stops with a stack or time limit (for example `(a|a)*b` on a few thousand `a`)
+  run under a bounded harness, recording whether a completion call carries `internalError`.
+- Unicode data: which characters `\w`, `\d`, `\p{...}` accept depends on the Unicode version of
+  iOS's ICU and of the pinned ICU of the target; probes use characters of long standing only.
+  A probe of a recently encoded character would settle the version.
