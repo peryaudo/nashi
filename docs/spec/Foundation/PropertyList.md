@@ -15,7 +15,8 @@ the simulator. "Unspecified" marks what the pages do not say; each item states t
 make the open answers differ and the value that tells them apart (`nashi-probe-author.md` R59). The
 oracle's goldens of the public probes were recorded in commit c0e84b787, those of W10's two later
 probes in 969b38249 and e8c400a3c, those of R10's probes on 2026-12-12 and the supporting
-compile probes and S16–S19 in 2d06dc5c9 and 2e22cb05c, under
+compile probes and S16–S19 in 2d06dc5c9 and 2e22cb05c. The 15 direct stream probes
+were answered in c193122e0. All these goldens are under
 `conformance/goldens/Foundation/PropertyList/`. A statement of this memo is an oracle answer
 only where it names the golden it rests on, and every other item stays a question that those
 goldens answer probe by probe (`nashi-spec-author.md` R70). Where a page or the open source and a
@@ -327,24 +328,25 @@ statement about Apple's behavior.
 
 ### T. Types and constants
 
-- T1. The raw values of `openStep`, `xml`, `binary`. Record the three `rawValue`s. The pages
-  give none; A2 gives 1, 100, 200. **The domain is three points and is recorded whole**
-  (`nashi-probe-author.md` R68).
-- T2. `PropertyListFormat(rawValue:)` for 0, 1, 2, 99, 100, 101, 200, 201 and `UInt.max`:
-  `nil`, or which case. An imported enumeration may accept any number or only the three.
-  Record `nil`-ness and, where not `nil`, the `rawValue` read back and which case `==` it.
-- T3. The raw values of `mutableContainers` and `mutableContainersAndLeaves`, and of the
-  empty set; whether `mutableContainersAndLeaves.contains(.mutableContainers)` (it would if the
-  values were 1 and 3, not if 1 and 2), and the raw value of the union of the two.
-- T4. `MutabilityOptions(rawValue:)` with bits no constant names (4, 8, `UInt.max`): the raw
-  value read back (kept or masked).
-- T5. The values of the seven constants of D21, and the `Bool`s
-  `NSPropertyListErrorMinimum <= c && c <= NSPropertyListErrorMaximum` for each of the five
-  codes. **The domain is seven points and is recorded whole** (`nashi-probe-author.md` R68); A2
-  gives four of them and none of write-invalid, minimum and maximum.
-- T6. The conformances of the class [PLS]: two references to the class object compared with
-  `==` are not what the conformances are about; a compile probe per conformance binds the
-  metatype's instance type to the protocol and nothing is run.
+- T1. `t1_format_raw_values` records the whole domain of named formats. The values of
+  `openStep`, `xml` and `binary` are 1, 100 and 200 respectively, agreeing with A2.
+- T2. `PropertyListFormat(rawValue:)` returns a non-nil value with the original raw
+  number for 0, 1, 2, 99, 100, 101, 200, 201 and `UInt.max` (the nine
+  `t2_init_rawValue_*` probes). Only 1, 100 and 200 compare equal to a named format,
+  each to the one in T1.
+- T3. `t3_option_raw_values` gives 1 for `mutableContainers`, 2 for
+  `mutableContainersAndLeaves` and 0 for the empty set. Neither option contains the
+  other (`t3_leaves_contains_containers`). Their union is 3 and intersection is 0
+  (`t3_union`).
+- T4. `MutabilityOptions(rawValue:)` keeps the raw bits in `t4_rawValue_4`,
+  `t4_rawValue_8` and `t4_rawValue_max`. Neither 4 nor 8 contains either option.
+  `UInt.max` contains both.
+- T5. `t5_code_values` records 3840 for corrupt input, 3841 for unknown version, 3842
+  for read stream, 3851 for write stream and 3852 for invalid output. All five are in
+  range (`t5_codes_in_range`). `t5_range_bounds` completes the seven constants of D21
+  with minimum 3840 and maximum 4095.
+- T6. All six class conformances listed under Scope compile on the simulator (the six
+  `compile_conforms_*` probes). These probes check the instance type through its metatype.
 
 ### V. `propertyList(_:isValidFor:)`
 
@@ -766,8 +768,9 @@ the three formats, read with `[]`, `.mutableContainers`, `.mutableContainersAndL
 
 ### T. Direct stream calls
 
-These calls bypass the serializer. The status numbers below are the raw values recorded
-by the simulator.
+The `t_*` probes call streams directly. Their numbering is independent of the
+`t1_*` through `t5_*` probes of types and constants. The status numbers below are
+the raw values recorded by the simulator.
 
 - `t_write_partial_short_buffer` returns −1, sets an error and leaves status 7 and the
   entire buffer unchanged. In `t_write_two_into_buffer_then_overflow` the first two
@@ -986,13 +989,14 @@ request lowers every name of the area and finds no repeat.
 The original table counted 701 public probes after S7 was removed, the quarantined
 `w10_mutable_inputs_binary` was discarded and W10's read-back and array-root probes and the first
 four R10 probes were added. The continuation of R10 brought the public total to 716.
-The 31 additional compile probes and 21 S16–S19 probes bring it to 768.
+The 31 additional compile probes and 21 S16–S19 probes brought it to 768.
+The 15 direct stream probes bring the public total to 783.
 The holdout column retains the earlier counts.
 
 | Group | Public | Holdout | Items |
 |---|---|---|---|
 | `compile_*` | 79 | 0 | one per `api-docs` entry (T6, L6) |
-| `t*` | 19 | 5 | T1 to T5 |
+| `t*` | 34 | 5 | T1 to T5 and direct stream calls |
 | `v*` | 46 | 16 | V1 to V9 |
 | `w*` | 58 | 17 | W1 to W10 |
 | `x*` | 88 | 25 | X1 to X13 |
