@@ -233,6 +233,15 @@ in order (original, copy) and the helper's identity result. A distinct copy
 identifies the stack input (D6). The file-scope declaration establishes global
 storage (D4).
 
+### N9. Lookup of the registered classes by name
+
+The oracle stages only Swift, so no helper can make a stack or file-scope literal. Three public
+probes ask `NSClassFromString` for `__NSStackBlock__`, `__NSGlobalBlock__` and `NSBlock`. Each records
+whether a class is registered and, if so, its complete superclass chain (`n9_stack_class_lookup`,
+`n9_global_class_lookup`, `n9_nsblock_class_lookup`). This settles the names and chains of the two
+registrations without a literal in hand. It does not show which class an Objective-C literal has
+before copying (D4); that still needs the helper.
+
 ### Other areas
 
 `Foundation/NSObject` S1–S4 cover descriptions of `NSObject` and test subclasses.
