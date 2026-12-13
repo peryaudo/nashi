@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/t1_thermal_unnamed_unknown_default",
+  "records": [
+    {
+      "key": "made",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dbc1897e1be6db753d3f205e74d4a0441ded6a31c126fb26678188db2f9fcd18"
+}
