@@ -386,18 +386,14 @@ Probe names below are relative to Foundation/DateComponents.
 
 ## Target conformance
 
-`make conform FILTER=Foundation/DateComponents` reported `241/241 PASS` on the
+`make conform FILTER=Foundation/DateComponents` reported `261/261 PASS` on the
 Nashi target. This run includes the raw calendar identifier and time zone name probes,
-the standalone and typed-fields archive probes, and the seven reference API declaration
-probes. The reference classes expose the documented construction
-and inspection APIs [NSArchiveTypes]. Calendar identifiers use the CF spellings
-from [SFC]. The calendar initializer resolves the identifier to a supported
-`Calendar.Identifier`, and the locale and time-zone accessors use their stored
+the standalone and typed-fields archive probes, the generic flag access and
+autoupdating-zone archive probes, and the explicit-null JSON decoding probe.
+The reference classes expose the documented construction and inspection APIs
+[NSArchiveTypes]. The calendar initializer resolves an identifier to a supported
+`Calendar.Identifier`, and the locale and time zone accessors use their stored
 value types.
-
-After the generic flag access and autoupdating-zone archive changes,
-`make conform FILTER=Foundation/DateComponents` reported `247/247 PASS`,
-including the explicit-null JSON decoding probe.
 
 The named `NSCalendar.Identifier` constants are declared as documented in the
 identifier member pages cited by `api-docs/Foundation.json`. They use [SFC]'s
