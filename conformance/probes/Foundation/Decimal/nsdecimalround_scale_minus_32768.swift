@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// NSDecimalRound at scale Int.min + 1 into a nonzero destination (U5).
+// NSDecimalRound at scale -32768, the least 16-bit integer into a nonzero destination (U5).
 import Foundation
 import ProbeKit
 
@@ -7,7 +7,7 @@ private let posix = Locale(identifier: "en_US_POSIX")
 private func dec(_ s: String) -> Decimal { Decimal(string: s, locale: posix)! }
 private let modes: [(String, NSDecimalNumber.RoundingMode)] = [("plain", .plain), ("down", .down), ("up", .up), ("bankers", .bankers)]
 
-func probe_Foundation_Decimal_nsdecimalround_scale_int_min_plus_one(_ r: Recorder) {
+func probe_Foundation_Decimal_nsdecimalround_scale_minus_32768(_ r: Recorder) {
     let inputs: [(String, Decimal)] = [
         ("one", Decimal(1)), ("minus_one", Decimal(-1)), ("large", dec("6e127")),
         ("greatest", Decimal.greatestFiniteMagnitude), ("least", -Decimal.greatestFiniteMagnitude),
@@ -16,7 +16,7 @@ func probe_Foundation_Decimal_nsdecimalround_scale_int_min_plus_one(_ r: Recorde
         for (label, mode) in modes {
             var number = value
             var result = Decimal(42)
-            NSDecimalRound(&result, &number, Int.min + 1, mode)
+            NSDecimalRound(&result, &number, -32768, mode)
             r.record(input + "_" + label, result.description)
             r.record(input + "_" + label + "_exponent", result.exponent)
         }

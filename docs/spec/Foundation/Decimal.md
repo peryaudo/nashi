@@ -353,10 +353,10 @@ Probe identifiers below are relative to `Foundation/Decimal`.
 - `codable_decode_wrong_type` matches the cases of `DecodingError` and records the case name,
   not a description, whose text differs between platforms.
 - Rounding at scales coarser than the exponent range is asked at −127, −128, −165, −166, −200,
-  `Int32.min` and `Int.min + 1`, for ±1, a large value and both finite extremes, into a nonzero
+  −32768 and −100000, for ±1, a large value and both finite extremes, into a nonzero
   destination (`nsdecimalround_scale_minus_127`, `…_minus_128`, `…_minus_165`, `…_minus_166`,
-  `…_minus_200`, `…_int32_min`, `…_int_min_plus_one`; U5). Zero and NaN are asked at `Int.min`
-  (`nsdecimalround_scale_int_min_zero_nan`; see E2).
+  `…_minus_200`, `…_minus_32768`, `…_minus_100000`; U5). Zero and NaN are asked at
+  `Int.min + 1` (`nsdecimalround_scale_near_int_min_zero_nan`; see E2 and E3).
 - The modes with raw values 4, 5 and `UInt.max` stand next to the four named ones on inputs
   that need rounding (`nsdecimalround_unnamed_mode`, `nsdecimalround_unnamed_mode_coarse`,
   `nsdecimaladd_unnamed_mode`, `…subtract…`, `…multiply…`, `…divide…`, `…power…`,
@@ -377,17 +377,33 @@ E1. `init(_: Double)` of positive infinity.
   probes `init_double_negative_greatest` and `init_double_signaling_nan`.
 
 E2. `NSDecimalRound` at scale `Int.min`.
-- Recorded call (oracle run of 2026-12-13; the probe `nsdecimalround_scale_int_min` was
-  discarded): `NSDecimalRound(&result, &number, Int.min, mode)`, a free function, with `result`
-  holding 42 before each call. The probe called it in turn for `number` 1, −1, 6 × 10¹²⁷, the
-  greatest finite magnitude and its negative, each with `.plain`, `.down`, `.up`, `.bankers`.
-  The process ended during one of these twenty calls, with no message; the run does not say
+- Recorded call (oracle runs of 2026-12-13; the probes `nsdecimalround_scale_int_min` and
+  `nsdecimalround_scale_int_min_zero_nan` were discarded):
+  `NSDecimalRound(&result, &number, Int.min, mode)`, a free function, with `result` holding 42
+  before each call, for `mode` `.plain`, `.down`, `.up` and `.bankers`. The first probe called
+  it for `number` 1, −1, 6 × 10¹²⁷, the greatest finite magnitude and its negative; the second
+  for zero and NaN. Each probe ended the process during one of its calls; the runs do not say
   which.
-- Precondition: the scale is `Int.min`. Which of the values and modes above end the process
-  was not observed, so none narrower can be given.
-- Bounded by `nsdecimalround_scale_int_min_plus_one` (one step short),
-  `nsdecimalround_scale_int32_min`, `nsdecimalround_scale_minus_200` and
-  `nsdecimalround_scale_int_min_zero_nan` (other numbers at the same scale).
+- Precondition: the scale is `Int.min`, for a zero or NaN `number` as well as for a nonzero
+  one. Which of the values and modes above end the process was not observed, so none narrower
+  can be given.
+- Bounded by `nsdecimalround_scale_near_int_min_zero_nan` (one step short, zero and NaN),
+  `nsdecimalround_scale_minus_200`, `…_minus_32768` and `…_minus_100000` (nonzero values; see
+  E3).
+
+E3. `NSDecimalRound` of a nonzero value at scales `Int32.min` and `Int.min + 1`.
+- Recorded call (oracle run of 2026-12-13; the probes `nsdecimalround_scale_int32_min` and
+  `nsdecimalround_scale_int_min_plus_one` were discarded):
+  `NSDecimalRound(&result, &number, scale, mode)` with `result` holding 42, for `number` 1,
+  −1, 6 × 10¹²⁷, the greatest finite magnitude and its negative, each with the four named
+  modes. Each probe ran past the oracle's limit of 10 seconds, which ended the process.
+- Precondition: `number` is one of those values and the scale is `Int32.min` or
+  `Int.min + 1`. Which of the calls does not return in time was not observed, nor whether it
+  ever returns. An inference, not an observation: the running time grows with the magnitude
+  of the scale.
+- Bounded by `nsdecimalround_scale_minus_200`, `…_minus_32768` and `…_minus_100000` (same
+  values, nearer scales) and `nsdecimalround_scale_near_int_min_zero_nan` (other numbers at
+  `Int.min + 1`).
 
 ## Implementation notes
 
