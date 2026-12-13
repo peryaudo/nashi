@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CombineAliases/published_type_names_other",
+  "records": [
+    {
+      "key": "reflecting",
+      "kind": "value",
+      "value": "Combine.Published<Swift.Array<Swift.String>>"
+    },
+    {
+      "key": "publisher_reflecting",
+      "kind": "value",
+      "value": "Combine.Published<Swift.Optional<Swift.Double>>.Publisher"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5703d43f06020e6e4b2eccfb2ba85656d95ddafbadeb2ed222fd639a1da8eebe"
+}

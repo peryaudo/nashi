@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CombineAliases/compile_member_assign_to",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecffc8cf9335adf46c5d12162b5f835cfb6f1146a25783e3c6557ee667253783"
+}

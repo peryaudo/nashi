@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CombineAliases/observable_object_without_published",
+  "records": [
+    {
+      "key": "after_set",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after_send",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09fba0d993355a2b9fc6c1d0d087858fdbf215d52c2ca943a96d643d9bd82e5f"
+}

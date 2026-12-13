@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CombineAliases/compile_unqualified_names_both_imports",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28d6ecf61690e3d85b2937115d177856a72ca748b81176734264412935edcc2b"
+}

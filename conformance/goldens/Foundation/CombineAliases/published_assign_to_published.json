@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CombineAliases/published_assign_to_published",
+  "records": [
+    {
+      "key": "mirror",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "changes",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00d7ee0d56b36c2395f04aa9da6162691c2a63931b8f74a85753da08e44e442a"
+}

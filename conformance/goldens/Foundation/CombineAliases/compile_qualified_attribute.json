@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CombineAliases/compile_qualified_attribute",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49e15a3cc9ce19376e964fa8346f526e0f35ce321262a5fc664afdb86c559e82"
+}

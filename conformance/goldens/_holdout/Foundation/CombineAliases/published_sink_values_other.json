@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CombineAliases/published_sink_values_other",
+  "records": [
+    {
+      "key": "received",
+      "kind": "value",
+      "value": ["x", "x", "y", "x"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44b407fa833045849a1fcb26dda86b2018fe3da6338f91213a2192b6b353c25d"
+}

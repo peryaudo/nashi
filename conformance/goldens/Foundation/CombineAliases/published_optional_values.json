@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CombineAliases/published_optional_values",
+  "records": [
+    {
+      "key": "received",
+      "kind": "value",
+      "value": ["<nil>", "a", "<nil>"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a3397b7c36a6089b030a38004f626a5a5572af785ffaa8946dc9092df304fb2"
+}

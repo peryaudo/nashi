@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CombineAliases/compile_member_sink",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "faac5230dead19184c281fd2b9337494f4de93dad663b02373fe579a6edb3fc2"
+}

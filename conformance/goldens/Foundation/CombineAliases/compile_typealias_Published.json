@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CombineAliases/compile_typealias_Published",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adc875cc7789cb5ab675a143a1a12b50de7f3f5d5e08e1bc726c358b127a5965"
+}

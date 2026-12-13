@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CombineAliases/object_will_change_reads_value",
+  "records": [
+    {
+      "key": "after_first_set",
+      "kind": "value",
+      "value": [20]
+    },
+    {
+      "key": "after_second_set",
+      "kind": "value",
+      "value": [20, 25]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3eaf9230f3facc3715ff17aa1edec82e4ff4614e88fabdecccd56bd3395d7fb2"
+}

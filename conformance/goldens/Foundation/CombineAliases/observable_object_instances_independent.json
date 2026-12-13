@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CombineAliases/observable_object_instances_independent",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4efff4ac885745f371e7a3910d61aacf38317086fb719fb5406d3a0f06a394b8"
+}

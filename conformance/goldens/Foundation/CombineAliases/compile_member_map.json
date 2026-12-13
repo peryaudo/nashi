@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CombineAliases/compile_member_map",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "811bb73008ce69ee59232feb686aa5c2da183624cfbee975e376fcca039d0221"
+}

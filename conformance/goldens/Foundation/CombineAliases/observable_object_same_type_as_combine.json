@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CombineAliases/observable_object_same_type_as_combine",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same_identifier",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf27320b9148ce8fb040dc7c247d62f9d913e822ba86c3cd4b323031e8d6e679"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CombineAliases/observable_object_nsobject_subclass_other",
+  "records": [
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": [0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22522b287ed78373d195b2224b650bb4d1bc7a84dfad5f761827db7b2188018d"
+}

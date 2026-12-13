@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/CombineAliases/object_will_change_two_properties_other",
+  "records": [
+    {
+      "key": "read",
+      "kind": "value",
+      "value": [
+        [1, 2],
+        [1, 7],
+        [5, 7]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92d34b468b6f680f91b45915e5fc0d7e509205931957698fc2a58b2f666d49f8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CombineAliases/observable_object_dynamic_cast",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4138bf2e2f19574b46ba8e9c8204b7bdc219eddc0b49702da565e43c41aecc6f"
+}

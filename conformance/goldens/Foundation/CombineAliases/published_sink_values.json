@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CombineAliases/published_sink_values",
+  "records": [
+    {
+      "key": "after_first_set",
+      "kind": "value",
+      "value": [20, 25]
+    },
+    {
+      "key": "after_second_set",
+      "kind": "value",
+      "value": [20, 25, 25]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c0e7239fa6ab4032c1fdae17bad02533fadfad5e3f3500cae4e7f83437bfa38"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CombineAliases/published_type_names",
+  "records": [
+    {
+      "key": "describing",
+      "kind": "value",
+      "value": "Published<Int>"
+    },
+    {
+      "key": "reflecting",
+      "kind": "value",
+      "value": "Combine.Published<Swift.Int>"
+    },
+    {
+      "key": "publisher_describing",
+      "kind": "value",
+      "value": "Publisher"
+    },
+    {
+      "key": "publisher_reflecting",
+      "kind": "value",
+      "value": "Combine.Published<Swift.String>.Publisher"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29529bc8c5d686167b67447615fedebb5c4d5267f1f2f249e8fdf6d4cb1fe0fa"
+}

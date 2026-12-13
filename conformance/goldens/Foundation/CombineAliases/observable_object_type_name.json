@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CombineAliases/observable_object_type_name",
+  "records": [
+    {
+      "key": "describing",
+      "kind": "value",
+      "value": "ObservableObject"
+    },
+    {
+      "key": "reflecting",
+      "kind": "value",
+      "value": "Combine.ObservableObject"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40d6f256c3d42e2459c4a678523eb3b3fd6823cd1af90697277cf7a81d8e21d1"
+}

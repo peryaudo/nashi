@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CombineAliases/published_same_type_as_combine_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a74bbe72a5ef07fc232ec55ba2f41fa4c59a8db7ca07ca3117a8e79b718a7f49"
+}
