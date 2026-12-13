@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/compile_NSCalendar_Identifier_republicOfChina",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d35da2e874648934ada632d9c0db68f0f7a1dbc0513780662f6acd183e03bbd8"
+}

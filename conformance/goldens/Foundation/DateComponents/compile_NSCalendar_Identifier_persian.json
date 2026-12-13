@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/compile_NSCalendar_Identifier_persian",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f09a3b837961a23ef499f44ed50db50194fc0ff529383c47c3c8f9d0822605e9"
+}

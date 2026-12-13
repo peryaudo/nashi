@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/compile_NSCalendar_Identifier_ethiopicAmeteMihret",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05daffd0d7eaf87e01df98e40433d0e3d6b0491e3757db286b3bb8fe22693f9f"
+}

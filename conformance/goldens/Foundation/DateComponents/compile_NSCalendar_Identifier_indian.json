@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/compile_NSCalendar_Identifier_indian",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72d50c7abdefc51696950fb09e9fa17033afffa29782743a66736410073d0cfe"
+}

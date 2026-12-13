@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/compile_NSCalendar_Identifier_islamicCivil",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a51b9be09ca1ee6a06c1289ea1615c4e792e0a767d888d6cdfbf6aa47ac9f39a"
+}
