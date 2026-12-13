@@ -11,9 +11,7 @@ internal import NashiRuntime
 
 public typealias NSUserActivityPersistentIdentifier = String
 
-public var NSUserActivityTypeBrowsingWeb: String {
-    "NSUserActivityTypeBrowsingWeb"
-}
+public let NSUserActivityTypeBrowsingWeb: String = "NSUserActivityTypeBrowsingWeb"
 
 @objc public protocol NSUserActivityDelegate: NSObjectProtocol {
     @objc(userActivityWillSave:)

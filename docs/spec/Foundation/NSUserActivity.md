@@ -77,12 +77,10 @@ The conformances come from `NSObject`. The delegate is weak and its three Object
 requirements are optional. The deprecated zero-argument initializer remains an unimplemented
 declaration until the target has main-bundle metadata lookup.
 
-The public probe `c3_info_types_absent` does not build on the Nashi target: it calls
-`Bundle.main.object(forInfoDictionaryKey:)`, which belongs to the queued area
-`Foundation/Bundle`. It stays a `FAIL` outside `PASSING.txt` until that lookup exists; the
-area's other public probes build without it. It has a golden, so it is neither discarded nor
-rewritten to do without `Bundle` (PROMPT.md §2.3 item 3), and the key's absence, the
-precondition it records for `init()`, can only be read through the bundle.
+The target judge reports 183 of 184 public probes passing. The oracle golden for
+`c3_info_types_absent` records `absent: true`. On the Nashi target the probe fails to compile
+with `cannot find 'Bundle' in scope` at `Bundle.main.object(forInfoDictionaryKey:)`.
+That lookup belongs to the queued area `Foundation/Bundle`.
 
 ### Not in this area
 
