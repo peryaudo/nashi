@@ -500,3 +500,12 @@ Files changed: `Sources/FoundationEssentials/PropertyList/PlistEncoder.swift`,
 `Sources/_FoundationCShims/include/module.modulemap`.
 
 Files added: `Sources/_FoundationCShims/include/NashiPropertyListFormat.h`.
+
+### `uuid-parsing-and-debug-conformance`
+
+The non-Darwin parser requires ASCII hexadecimal pairs and canonical separator positions.
+It preserves C-string termination (Foundation/UUID, P1–P20). UUID declares
+`CustomDebugStringConvertible` using its existing property (D-type).
+
+Files changed: `Sources/_FoundationCShims/uuid.c`,
+`Sources/FoundationEssentials/UUID.swift`.

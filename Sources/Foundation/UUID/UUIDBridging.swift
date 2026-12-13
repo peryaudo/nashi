@@ -8,24 +8,24 @@
 
 import ObjectiveC
 import FoundationEssentials
-internal import NashiRuntime
 
 extension UUID: ReferenceConvertible {
     public typealias ReferenceType = NSUUID
 
     public func _bridgeToObjectiveC() -> NSUUID {
-        nashiUnimplemented("UUID._bridgeToObjectiveC()")
+        NSUUID(value: self)
     }
 
     public static func _forceBridgeFromObjectiveC(_ x: NSUUID, result: inout UUID?) {
-        nashiUnimplemented("UUID._forceBridgeFromObjectiveC(_:result:)")
+        result = x.bridgedValue
     }
 
     public static func _conditionallyBridgeFromObjectiveC(_ input: NSUUID, result: inout UUID?) -> Bool {
-        nashiUnimplemented("UUID._conditionallyBridgeFromObjectiveC(_:result:)")
+        result = input.bridgedValue
+        return true
     }
 
     public static func _unconditionallyBridgeFromObjectiveC(_ source: NSUUID?) -> UUID {
-        nashiUnimplemented("UUID._unconditionallyBridgeFromObjectiveC(_:)")
+        source!.bridgedValue
     }
 }

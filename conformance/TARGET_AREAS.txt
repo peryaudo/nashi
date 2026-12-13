@@ -40,3 +40,4 @@ Foundation/NumberFormatter
 Foundation/URL
 Foundation/PropertyList
 Foundation/PropertyListEncoder
+Foundation/UUID

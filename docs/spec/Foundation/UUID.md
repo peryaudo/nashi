@@ -4,9 +4,7 @@
 Spec memo for the area `Foundation/UUID` (PROMPT.md §7.6 step 2). It covers the value type
 `UUID`, the class `NSUUID`, and the bridge between them. Everything below is a summary in our own
 words; pages are cited by URL and not quoted. The pinned oracle is iOS 26.2
-(`oracle/ORACLE_ENV.json`). No oracle run exists yet for this area: every item under
-"Unspecified" is open, and where a golden later disagrees with a page or with OSS, the golden
-decides (PROMPT.md §3).
+(`oracle/ORACLE_ENV.json`). The public goldens record the observations below.
 
 ## Sources
 
@@ -147,135 +145,57 @@ Nothing here is a statement about Apple's behavior.
 - **Availability.** The oracle is iOS 26.2. Code naming `random(using:)` is guarded with
   `#available(iOS 26.4, *)`; on the oracle the guarded branch does not run.
 
-## Unspecified: confirm with a probe
+## Oracle observations
 
-Each item names what distinguishes its open answers.
-
-### K: what the compiler decides
-
-- K1. That every declaration in `api-docs` for the area compiles as transcribed: one compile
-  probe per member, the conformances by assigning a `UUID` / `NSUUID` to a variable of each
-  protocol's existential or generic constraint.
-- K2. The availability of `UUID: Comparable`: whether `UUID() < UUID()` compiles without a guard
-  at the project's deployment target, and if not, the diagnostic.
-- K3. Whether `NSUUID(UUIDString: "…")` and `NSUUID(UUIDBytes: p)` compile in Swift; answers:
-  compile and behave as the lower-case spellings / rejected with a diagnostic (record its text) /
-  accepted with a deprecation warning (record it).
-- K4. Whether `random(using:)` compiles without an availability guard at deployment target 26.2
-  (expected: rejected, record the diagnostic), and with the guard.
-- K5. Whether `UUID.ReferenceType.self == NSUUID.self`, and whether `uuid` can be assigned to
-  (expected: not, record the diagnostic).
-
-### P: which texts `init?(uuidString:)` accepts
-
-For each text: nil, or the 16 bytes. The same texts are given to `NSUUID(uuidString:)` (N1), so
-the two answers can be compared.
-
-- P1. `E621E1F8-C36C-495A-93FC-0C247A3E6E5F` (the page's example).
-- P2. The same in lower case. P3. In mixed case (`e621E1f8-…`).
-- P4. The 32 digits without hyphens.
-- P5. Enclosed in braces `{…}`.
-- P6. With one leading space; with one leading tab.
-- P7. With one trailing space. P8. With one trailing newline.
-- P9. With the prefix `urn:uuid:`.
-- P10. Thirty-five characters (the last digit removed).
-- P11. Thirty-seven characters (one digit appended).
-- P12. Thirty-six characters with hyphens in the wrong places (groups 7-5-4-4-12).
-- P13. A non-hexadecimal letter (`G`) in place of one digit.
-- P14. A pair that begins with `+` or `-` (`+621E1F8-…`), and a group beginning `0x`
-  (`0x21E1F8-…` is too short; use `E621E1F8-0x6C-495A-…` keeping 36 characters).
-- P15. A space in place of the first digit of a group after a hyphen (`E621E1F8- 36C-…`).
-- P16. Full-width digits in place of ASCII ones.
-- P17. The example followed by a NUL character and `X`.
-- P18. The empty string.
-- P19. `00000000-0000-0000-0000-000000000000` and `FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF`.
-- P20. A text whose version nibble is 1 and variant bits are not `10`
-  (`E621E1F8-C36C-195A-C3FC-0C247A3E6E5F`): accepted with the bytes as written, or refused.
-
-### T: text forms of a fixed UUID
-
-- T1. `uuidString` of the nil UUID, of all `0xFF`, of bytes `0x00…0x0F`: case of the letters and
-  layout.
-- T2. Whether `description`, `debugDescription`, `"\(u)"` and `String(reflecting: u)` equal
-  `uuidString`, and their text when they do not.
-- T3. The custom mirror: the number of children and the display style; the text `dump(u)` writes
-  into a string.
-- T4. A round trip: `UUID(uuidString: u.uuidString)` equals `u` for the three fixed values.
-
-### R: random values (properties only)
-
-- R1. For `UUID()`: version nibble 4, variant `10`, two consecutive values differ, `uuidString`
-  matches the upper-case 8-4-4-4-12 pattern.
-- R2. The same for `NSUUID()` and its `uuidString`.
-
-### O: equality, order, hashing
-
-- O1. `==` for equal bytes made in two ways (`init(uuid:)` and `init?(uuidString:)` of P2), and
-  for values differing only in byte 15.
-- O2. `<` for pairs: differing only at byte 0 (`0x01` vs `0x02`), only at byte 15, `0x7F` vs
-  `0x80` at byte 0 (signed or unsigned), byte 0 smaller but byte 15 larger (which byte decides),
-  and equal values (`<` false both ways). Answers tell lexicographic from byte 0 apart from
-  lexicographic from byte 15, and signed from unsigned.
-- O3. `NSUUID.compare(_:)` for the same pairs: `orderedAscending`, `orderedSame` or
-  `orderedDescending` (raw values), and whether it agrees with O2 in every pair.
-- O4. Whether `hashValue` is equal for equal UUIDs; whether it equals the finalized value of a
-  fresh `Hasher` given the 16 bytes by `combine(bytes:)` (as in OSS); whether a `Set` of the
-  same UUID inserted twice has count 1.
-- O5. `NSUUID.isEqual(_:)`: with another object of equal bytes (true/false); with an object of
-  other bytes; with the `UUID` of equal bytes passed as `Any`; with an `NSString` of the same
-  text; with nil. Whether `hash` is equal for two equal objects.
-- O6. The class of `NSUUID()`, of `NSUUID(uuidString:)`, and of `u as NSUUID`:
-  `isMember(of: NSUUID.self)` and `NSStringFromClass(type(of:))` (a private subclass name would
-  appear here).
-- O7. `NSUUID.description` and `debugDescription` of a fixed object, address masked: whether
-  they hold the class name, an address, and `uuidString`, and in which order.
-
-### N: NSUUID members
-
-- N1. `NSUUID(uuidString:)` for P1–P20: nil or the bytes from `getBytes(_:)`.
-- N2. `getBytes(_:)` into a 20-byte buffer prefilled with `0xAA`: the 20 bytes after the call
-  (whether exactly 16 are written).
-- B1. `NSUUID(uuidBytes:)` with a pointer to bytes `0x00…0x0F`: `uuidString` and bytes.
-- B2. `NSUUID(uuidBytes: nil)`: whether the result equals the nil UUID; if not, whether it is a
-  version-4 value (never record its text). Answers: zeros / random version 4 / other / process
-  ends.
-- N3. `copy(with:)`: whether the result is the same object (`===`), is an `NSUUID`, and is equal.
-
-### C: coding
-
-- C1. `NSUUID.supportsSecureCoding`.
-- C2. `NSKeyedArchiver.archivedData(withRootObject:requiringSecureCoding: true)` of a fixed
-  object: whether it succeeds; the archive read back with `PropertyListSerialization`: the sorted
-  keys of the object's dictionary in `$objects`, and for each the type (`Data`, `String`,
-  number) and, for `Data`, its bytes; the class name entry (`$classname`, `$classes`).
-- C3. Unarchiving that archive with `unarchivedObject(ofClass: NSUUID.self, from:)`: the result's
-  bytes and `isMember(of: NSUUID.self)`.
-- C4. Archiving the `UUID` value itself as the root object (bridged): whether it succeeds and
-  whether the archive equals C2's.
-- C5. `JSONEncoder` of `[u]` for a fixed `u`: the text (upper case, quoted string). Of a struct
-  holding a `UUID` property.
-- C6. `JSONDecoder` of `["e621e1f8-c36c-495a-93fc-0c247a3e6e5f"]` (lower case): the bytes or the
-  error.
-- C7. `JSONDecoder` of `["not a uuid"]`: the case of `DecodingError`, the coding path as an
-  array of strings, and the text of `debugDescription` (one datum; recorded whole), and whether
-  `underlyingError` is nil.
-- C8. `JSONDecoder` of `[1]`: the case of `DecodingError` (type mismatch expected) and its path.
-- C9. `PropertyListEncoder` (XML) of `[u]`: whether the UUID is a `<string>` and its text.
-
-### X: the bridge
-
-- X1. `u as NSUUID` then `as UUID`: bytes equal to `u`.
-- X2. An `Any` holding an `NSUUID`: `as? UUID` succeeds or not; an `Any` holding a `UUID`:
-  `as? NSUUID` succeeds or not; an `Any` holding an `NSString`: `as? UUID` fails or not.
-- X3. `AnyHashable(NSUUID(…)) == AnyHashable(UUID(…))` for equal bytes; the count of a
-  `Set<AnyHashable>` holding both; `(AnyHashable(obj).base is UUID)`.
-- X4. Whether bridging the same `UUID` twice gives the same object (`===`).
-- X5. A program's own subclass of `NSUUID` (no overrides) made with `init(uuidString:)` and
-  converted to `UUID`: the bytes, and whether `init(uuidString:)` of the subclass gives an object
-  of the subclass (`isMember(of:)`).
-- X6. An `NSArray` of two `NSUUID`s cast to `[UUID]`: count and bytes.
+- K1–K2, K5. The `compile_*` probes confirm their respective signatures and conformances,
+  including `<` and the `ReferenceType` alias.
+- P1–P20, N1. The `parse_*` probes show that both initializers accept ASCII hexadecimal in
+  either case in the 8-4-4-4-12 layout, including all zeros, all ones, and the version and
+  variant in `parse_version_1_variant_c`. `parse_nul_then_x` shows that both stop at NUL.
+  Both reject malformed inputs, including signs, hexadecimal prefixes and whitespace that
+  the vendored non-Darwin parser can accept.
+- T1–T4. `string_*` records uppercase text and fixed-value round trips.
+  `description_equals_string`, `debug_description` and `interpolation_and_reflecting` record
+  the same text. `mirror_children` and `mirror_display_style` record zero children and struct
+  style. `dump_text` records one line with a dash, a space and the UUID string.
+- R1–R2. The `random_uuid_*` and `random_nsuuid_*` goldens record the version and variant bits
+  and canonical layout. The Swift value also round trips and two consecutive values differ.
+- O1–O4. `equal_two_ways` and `equal_differs_byte15` show bytewise equality.
+  The `less_*` and `nscompare_*` probes show unsigned lexicographic ordering from byte 0.
+  `hash_combine_bytes` records hashing the raw bytes. `hash_equal_for_equal` and
+  `hash_set_duplicate` record consistent hashes and deduplication.
+- O5–O7. `ns_isEqual_*` records equality with an equal NSUUID or UUID in Any and false for
+  a string or nil. `ns_hash_equal` records consistent hashes. `ns_class_init` and
+  `ns_class_from_string` record the concrete subclass name. `ns_description` records the
+  UUID string. `ns_debug_description` prefixes it with the concrete class and address.
+- N2–N3, B1–B2. `ns_getBytes_prefilled` records exactly 16 bytes written.
+  `ns_uuidBytes_sequence` records the supplied bytes and `ns_uuidBytes_nil` records all
+  zeros from a nil pointer. `ns_copy_with` records identity copying.
+- C1–C4. `ns_supportsSecureCoding` records true. `ns_archive_keys` records inline data under
+  `NS.uuidbytes`. `ns_archive_classname` records NSUUID as the archive class.
+  `ns_unarchive_roundtrip` records equal bytes and a concrete subclass on decode.
+  `ns_archive_uuid_value_root` records the same archive from a bridged value.
+- C5–C9. `codable_json_encode_*` records uppercase strings. `codable_json_decode_lower` and
+  `codable_json_decode_upper` accept either case. `codable_json_decode_invalid_error`
+  records dataCorrupted at Index 0 with the vendored diagnostic and nil underlying error.
+  `codable_json_decode_number_error` records typeMismatch at Index 0.
+  `codable_plist_xml_encode` records a string element.
+- X1–X4, X6. `bridge_roundtrip`, `bridge_any_*` and `bridge_array_*` record the casts and bytes.
+  `bridge_anyhashable_equal`, `bridge_anyhashable_set` and `bridge_dictionary_key` record
+  cross-type equality and key behavior. `bridge_same_object_twice` records equal objects
+  with separate identities.
+- X5. `bridge_subclass` records nil from the inherited string initializer on a subclass
+  with no overrides.
 
 ## Not probed
+
+- K3–K5. Call the capitalized initializer labels, assign to `uuid`, and compile
+  `random(using:)` with and without a guard. `compile_random_using` only exercises `UUID()`.
+- Try the inherited byte and coder initializers on a subclass. Bridge an instance with
+  an overridden `getBytes(_:)` to establish whether the bridge should read through it.
+- Directly decode an archive with a missing `NS.uuidbytes` key, or pass a non-keyed coder.
+  `ns_init_coder_nil_key` uses an archive of a different class. Nashi returns nil when the
+  keyed representation is unavailable.
 
 - `random(using:)` at run time: the oracle (iOS 26.2) lacks it. Settled by a run on iOS 26.4 or
   later with a deterministic generator (for example one that returns a fixed sequence of
@@ -293,6 +213,5 @@ the two answers can be compared.
   `api-docs` lists them under this area with the documentation's URLs.
 - `Sources/Foundation/UUID/NSUUID.swift` declares `NSUUID` (Objective-C name `NSUUID`) with the
   documented members; `Sources/Foundation/UUID/UUIDBridging.swift` declares
-  `UUID: ReferenceConvertible` with the four bridging requirements. Every body is
-  `nashiUnimplemented("<Type.member>")` until implemented. The overrides of `isEqual(_:)`,
+  `UUID: ReferenceConvertible` with the four bridging requirements. The overrides of `isEqual(_:)`,
   `hash` and `description` are NSObject's members, which D-ns tells to use for comparing.

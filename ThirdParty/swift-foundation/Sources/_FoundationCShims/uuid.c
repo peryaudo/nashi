@@ -221,23 +221,28 @@ int _foundation_uuid_is_null(const uuid_t uu)
     return !memcmp(uu, UUID_NULL, sizeof(uuid_t));
 }
 
-int _foundation_uuid_parse(const uuid_string_t in, uuid_t uu)
-{
-    int n = 0;
-    
-    sscanf(in,
-           "%2hhx%2hhx%2hhx%2hhx-"
-           "%2hhx%2hhx-"
-           "%2hhx%2hhx-"
-           "%2hhx%2hhx-"
-           "%2hhx%2hhx%2hhx%2hhx%2hhx%2hhx%n",
-           &uu[0], &uu[1], &uu[2], &uu[3],
-           &uu[4], &uu[5],
-           &uu[6], &uu[7],
-           &uu[8], &uu[9],
-           &uu[10], &uu[11], &uu[12], &uu[13], &uu[14], &uu[15], &n);
-    
-    return (n != 36 || in[n] != '\0' ? -1 : 0);
+// Nashi requires ASCII hexadecimal pairs (Foundation/UUID, P1–P20).
+static int hex_nibble(unsigned char digit) {
+    if (digit >= '0' && digit <= '9') return digit - '0';
+    if (digit >= 'A' && digit <= 'F') return digit - 'A' + 10;
+    if (digit >= 'a' && digit <= 'f') return digit - 'a' + 10;
+    return -1;
+}
+
+int _foundation_uuid_parse(const uuid_string_t in, uuid_t uu) {
+    if (strlen(in) != 36) return -1;
+
+    size_t cursor = 0;
+    for (size_t byte = 0; byte < sizeof(uuid_t); ++byte) {
+        if (byte == 4 || byte == 6 || byte == 8 || byte == 10) {
+            if (in[cursor++] != '-') return -1;
+        }
+        int high = hex_nibble(in[cursor++]);
+        int low = hex_nibble(in[cursor++]);
+        if (high < 0 || low < 0) return -1;
+        uu[byte] = (uint8_t)((high << 4) | low);
+    }
+    return 0;
 }
 
 void _foundation_uuid_unparse_lower(const uuid_t uu, uuid_string_t out) {

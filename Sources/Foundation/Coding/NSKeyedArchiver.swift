@@ -155,6 +155,8 @@ open class NSKeyedArchiver: NSCoder {
         // Y15: inherited collection coding describes the cluster, even for an app subclass.
         if object is NSArray { return object is NSMutableArray ? NSMutableArray.self : NSArray.self }
         if object is NSDictionary { return object is NSMutableDictionary ? NSMutableDictionary.self : NSDictionary.self }
+        // Foundation/UUID, C2. The concrete UUID uses its public superclass in archives.
+        if cls == ConcreteUUID.self { return NSUUID.self }
         switch String(cString: class_getName(cls)) {
         case "_NashiUTF16String": return NSString.self
         case "_NashiSet", "_NashiSingleObjectSet": return NSSet.self

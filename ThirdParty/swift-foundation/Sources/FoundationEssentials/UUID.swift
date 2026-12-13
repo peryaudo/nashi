@@ -146,7 +146,8 @@ public struct UUID : Hashable, Equatable, CustomStringConvertible, Sendable {
 }
 
 @available(macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, *)
-extension UUID : CustomReflectable {
+// Nashi exposes the documented conformance using the existing debugDescription.
+extension UUID : CustomReflectable, CustomDebugStringConvertible {
     public var customMirror: Mirror {
         let c : [(label: String?, value: Any)] = []
         let m = Mirror(self, children:c, displayStyle: .struct)
