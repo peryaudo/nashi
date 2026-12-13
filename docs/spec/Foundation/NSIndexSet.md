@@ -661,20 +661,29 @@ Objective-C type and value. The keyed decoder logs requests and calls to
 - K4 without a cast. Passing `b: NSIndexSet` directly to `a.contains(b)`, `a.isEqual(to: b)`
   or `m.add(b)` would test whether Swift accepts those calls. The declarations follow
   the `IndexSet` parameter types in [ISm] and [MISm].
-- Beyond the bridged round trip in `Foundation/NSCoding/r9_indexset`, R1–R11 now
-  [record the coding behavior](#archive-fields-and-malformed-records-observed).
-  R10 enumerates only nonnegative locations before archiving. For a stored
-  negative location, try `add(-1)` alone (`m1_add_negative` records first index
-  -1), check the ranges before archiving, then decode and call `add(2)`.
+- `Foundation/NSCoding/r9_indexset` covers the bridged round trip and
+  [R1–R11](#archive-fields-and-malformed-records-observed) cover the class
+  records. A round trip with a stored negative location remains open.
+  `r10_negative_build` already enumerates (61, 3) for the input (-3, 5)
+  before archiving. Try `add(-1)` alone (`m1_add_negative` records first index
+  -1), record the ranges before archiving and after decoding, then call
+  `add(2)` and record the class, count and ranges again.
   To check the packed form, record the keyed encoding of a set enumerating
   (-3, 1) and (128, 1). Nashi packs locations by bit pattern.
+- R1, R6. The two-range recording encoders cast the object at `NSRangeData`
+  to `Data` to log its bytes. The archive lists `NSMutableData`. To check
+  whether the custom coder also receives mutable data, record
+  `isKind(of: NSMutableData.self)` on the object before the cast for each
+  set class. Nashi supplies mutable data to both kinds of coder.
 - R5, R9. The [unkeyed error probes](#archive-fields-and-malformed-records-observed)
   supply every field, including the zero location and zero length below.
-  Try [1, 0, 3] with an error already set before the count. Separately, try
-  [1, 40] with a new error and no write for the length. Record the result
-  and failure calls. Nashi accepts an earlier error but treats a zero read
-  with a new error as a missing field. The simulator accepts both supplied
-  zeros. The result when the coder leaves the field unwritten remains open.
+  Try [1, 0, 3] with an error already set before the count. For comparison
+  with `r5_unkeyed_decode_zero_length_with_new_error`, supply [1, 40] and
+  set the same error on the third request while leaving the length unwritten.
+  Record the requests, result, final error and failure calls. Nashi accepts
+  an earlier error but treats a zero read with a new error as a missing field.
+  The simulator accepts both supplied zeros. The result when the coder
+  leaves the field unwritten remains open.
 - R8. Only `r8_negative_length_data` exercises a packed negative length.
   Try two ranges with (12, -4), (66, -1) or (0, -1) first and (128, 1)
   second, each record separately. The three count-one data cases below never
@@ -772,7 +781,7 @@ were removed. Each entry names the observations that bound the failure.
   decoded range ends at or below `NSNotFound`. The packed record in
   `r8_at_limit_data` reaches that limit exactly and decodes successfully.
 - R8. The later run also ended for `r8_negative_length_end_below_zero_single`
-  (integer fields (0, -1), discarded in `4f46dbbf6`). The inferred precondition
+  (integer fields (0, -1), discarded without a golden). The inferred precondition
   for integer fields with a nonnegative location and negative length is
   that the range end be nonnegative.
   `r8_negative_length_single` and `r8_negative_length_below_minus_one_single`
@@ -827,6 +836,8 @@ Each answer below is what the named golden records, for those inputs only.
   compiles as `(NSCoder) -> NSIndexSet?`. Both classes satisfy `NSCoding` and `NSSecureCoding`
   (`compile_NSIndexSet_conforms_nscoding`, `compile_NSIndexSet_conforms_nssecurecoding`,
   `compile_NSMutableIndexSet_conforms_nscoding`, `compile_NSMutableIndexSet_conforms_nssecurecoding`).
+  [R1–R11](#archive-fields-and-malformed-records-observed) give the calls,
+  archive contents and decoding results for the two classes.
 - G1. `compile_typealias_NSRangePointer` confirms that Swift accepts an `NSRangePointer`
   as an `UnsafeMutablePointer<NSRange>` and vice versa without a cast.
   `compile_NSIndexSet_getIndexes_maxCount_inIndexRange` records that the call compiles
@@ -1107,8 +1118,11 @@ call with type `I`. For a mutable set with (2^32 + 5, 1),
 32 bits of the wide field.
 
 **R5 decoding.** Each request logged by the unkeyed decoder is
-`decodeValue(ofObjCType:at:)` with type `I`. All six initializers return
-a set and none calls `failWithError(_:)`.
+`decodeValue(ofObjCType:at:)` with type `I`. All six calls to `NSIndexSet(coder:)`
+return a set and none calls `failWithError(_:)`. Each coder writes every
+requested value. In the two zero-field cases it writes the zero before
+setting its error on that same request. With a zero location the initializer
+still requests the length. With a zero length the result is an empty set.
 
 | Public probe | Values supplied | Requests | Count and enumerated ranges | Coder error |
 |---|---|---:|---|---|
@@ -1131,10 +1145,12 @@ for the `NS.bytes` key seen by a custom data encoder. The recorded `$classname` 
 - `NSMutableIndexSet` followed by [`NSMutableIndexSet`, `NSIndexSet`, `NSObject`] for mutable sets.
 - `NSMutableData` followed by [`NSMutableData`, `NSData`, `NSObject`] before the set class in both two-range archives.
 
-**R7.** In `r7_decode_*`, each initializer returns a set enumerating the input
-ranges above. Only `NSMutableIndexSet(coder:)` gives true for
-`isKind(of: NSMutableIndexSet.self)`. Neither reports an error or calls
-`failWithError(_:)`. Both first request `decodeInteger(forKey: "NSRangeCount")`.
+**R7.** The decoder and round-trip probes in R7–R11 record mutability
+with `isKind(of: NSMutableIndexSet.self)`. In `r7_decode_*`, each initializer
+returns a set enumerating the input ranges above. Only
+`NSMutableIndexSet(coder:)` passes the mutable class check. Neither reports
+an error or calls `failWithError(_:)`. Both first request
+`decodeInteger(forKey: "NSRangeCount")`.
 
 | Record | Further requests in order | Set count |
 |---|---|---|

@@ -1361,7 +1361,7 @@ G6, G11, M4, M5, M6, T2, T6, T9, S5, B6) did not end it and have goldens.
 - R2. In the later recording coder run, `r2_coder_decode_keyed_bytes`,
   `r2_coder_decode_keyed_empty`, `r2_coder_decode_keyed_missing` and
   `r2_coder_decode_keyed_mutable` ended the process and were discarded
-  without goldens (`4f46dbbf6`). The custom coder offered [7, 0, 255],
+  without goldens. The custom coder offered [7, 0, 255],
   empty data or no value to `NSData(coder:)`, and [7, 0, 255] to
   `NSMutableData(coder:)`. No request or failing precondition is isolated.
   The secure round trip in `r2_nsmutabledata` succeeds.
