@@ -689,6 +689,14 @@ letters and digits becomes `_`, with none at the ends. Examples:
   `compile_ProgressReporter_previous` records the fraction of a finished `Progress`. Their goldens
   are rewritten by the oracle.
 
+These seven probes are stand-ins, not observations of the six names: they own no behavior of
+`Progress`, no class registry and no symbol table, and the memo gives no domain or rules for the
+values they record. A later item that implements `ProgressManager`, `ProgressReporter`,
+`Subprogress`, `NSArchiver`, `NSUnarchiver` or `NSRealMemoryAvailable()` takes nothing from them.
+`tools/conform --discard` refused all seven because goldens exist under their ids, and a probe
+with a golden is not deleted by hand (§2.3.3); they stay until the oracle or the supervisor
+retires them. The six names stay unprobed, `compileProbe` null.
+
 ## Printed type names
 
 Domain: `String(describing: T.self)` for a type `T` of Foundation. Rules the goldens show (oracle
