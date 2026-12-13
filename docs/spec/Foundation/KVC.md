@@ -509,9 +509,12 @@ Earlier areas’ goldens send keys to the root class's getter:
 
 ## Target verification
 
-The long-run wrapper reported `state=exited` and `exit=killed` for both
-`toolchain/build` and `make conform FILTER=Foundation/KVC`. Neither run
-produced a new judge result.
+The latest flow invocation of `toolchain/build` exited 0 after launching the
+compiler job. `toolchain/build --status` exited 4 and reported the job still
+running. The focused property-encoding test continued to report the previous
+compiler's patch series. The long-run wrapper reported `state=exited` and
+`exit=killed` for the public conformance rerun, so the latest judge result
+is still the one below.
 
 The supplied flow result for `make conform FILTER=Foundation/KVC` reports exit 2,
 with 172 of 185 public probes passing, 11 failures and two traps. Judging the
