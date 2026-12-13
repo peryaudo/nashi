@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// U36: a creation date of positive infinity set on a writable file.
+// U38: a finite creation date set on a writable file.
 import Foundation
 import ProbeKit
 
