@@ -552,6 +552,12 @@ split the text
   Both give nil anchored. With the split upper bound, the decomposed spelling matches
   4..<5 in both modes and the precomposed spelling matches 5..<6 unanchored and gives
   nil anchored. These results are the same in both orders and case settings.
+- Whether alternating canonically equivalent spellings of a pattern with a variable-length
+  lookbehind changes later searches when a range bound is inside a grapheme and the locale
+  is nil: `range_regex_equivalent_lookbehind_inside_grapheme` alternates a precomposed and
+  decomposed class range, and two orders of two combining marks. Each spelling goes first
+  on its own patterns, in both case settings, anchored and unanchored, with the upper bound
+  after the following letters or between the marks.
 
 `rangeOfCharacter(from:options:range:)` on a slice with split bounds
 - An empty range at the trailing surrogate of a supplementary scalar, with a set holding
