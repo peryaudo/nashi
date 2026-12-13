@@ -123,7 +123,7 @@ extension NSError {
                 let error = underlying as NSError
                 entries.append("\(key)=\(ErrorText.address(of: error)) {\(error.describe(depth: depth + 1))}")
             } else {
-                entries.append("\(key)=\(ErrorText.of(value))")
+                entries.append("\(key)=\(ErrorText.userInfoValue(value))")
             }
         }
         return result + " UserInfo={" + entries.joined(separator: ", ") + "}"

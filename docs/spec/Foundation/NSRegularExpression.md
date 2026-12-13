@@ -420,8 +420,8 @@ Probe IDs below refer to the public goldens in
   `nonisolated(unsafe)`. Both `k4_override_matches` and `k4_override_first_match`
   record one call to the enumeration override.
 - E1–E4. Every `e1_` golden records Cocoa error 2048, only the original pattern under
-  `NSInvalidValue`, and a localized description of the form “The value ‘pattern’ is
-  invalid.” with curly double quotes around the pattern. `e2_empty_pattern` records
+  `NSInvalidValue`, and a localized description of the form
+  `The value “pattern” is invalid.` `e2_empty_pattern` records
   that the pattern initializer rejects an empty string. `e3_option_bit7` and
   `e3_option_bit31` preserve the unknown bits and match twice. `e4_literal_paren`
   matches the literal parenthesis at location 1.
@@ -536,6 +536,12 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   user info. The integer and fractional values in `e6_invalid_value_integer` and
   `e6_invalid_value_double` appear without quotes or digit grouping in the
   localized description, localized failure reason and error description.
+  The boxed Boolean reads as `1` in the localized text and `true` in user info
+  (`e6_invalid_value_boolean`). The boxed maximum unsigned integer keeps all its
+  unsigned digits in both places (`e6_invalid_value_large_unsigned`). NaN and the
+  two infinities read as `NaN`, `INF` and `-INF` in the localized text and as
+  `nan`, `+infinity` and `-infinity` in user info (`e6_invalid_value_nan`,
+  `e6_invalid_value_infinity`, `e6_invalid_value_negative_infinity`).
 - C4, R6. The expression XML archive stores `NSOptions` as a scalar integer and
   `NSPattern` as a reference to a string (`c4_archive_xml`). Both result archives
   store `NSRegularExpression` as an object reference, the whole-match location and length

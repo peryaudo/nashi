@@ -187,6 +187,16 @@ internal enum ErrorText {
         return String(describing: value)
     }
 
+    // Boxed user-info values use the spellings observed in NSRegularExpression.md, E6.
+    static func userInfoValue(_ value: Any) -> String {
+        if type(of: value) is NSNumber.Type, let number = value as? NSNumber {
+            if number.isBoolean { return String(number.boolValue) }
+            let scalar = number.doubleValue
+            if scalar.isInfinite { return scalar.sign == .minus ? "-infinity" : "+infinity" }
+        }
+        return of(value)
+    }
+
     static func address(of object: AnyObject) -> String {
         "0x" + String(UInt(bitPattern: Unmanaged.passUnretained(object).toOpaque()), radix: 16)
     }

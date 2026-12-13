@@ -176,7 +176,11 @@ internal enum SystemErrorDomains {
             switch invalid {
             case let string as String:
                 rendered = "“\(string)”"
-            case is NSNumber, is any BinaryInteger, is any BinaryFloatingPoint:
+            case let number as NSNumber:
+                rendered = nonfiniteFormattingText(number.doubleValue) ?? number.stringValue
+            case let number as any BinaryFloatingPoint:
+                rendered = nonfiniteFormattingText(number) ?? ErrorText.of(invalid)
+            case is any BinaryInteger:
                 rendered = ErrorText.of(invalid)
             default:
                 rendered = nil
@@ -193,6 +197,12 @@ internal enum SystemErrorDomains {
         case NSLocalizedRecoverySuggestionErrorKey: return texts.recoverySuggestion
         default: return nil
         }
+    }
+
+    private static func nonfiniteFormattingText(_ number: any BinaryFloatingPoint) -> String? {
+        if number.isNaN { return "NaN" }
+        if number.isInfinite { return number.sign == .minus ? "-INF" : "INF" }
+        return nil
     }
 
     // MARK: POSIX
