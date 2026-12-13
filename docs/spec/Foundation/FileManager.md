@@ -291,7 +291,7 @@ what each asks for:
 | Paired app builds with and without the `Info.plist` declaration | A `harness/` item that gives one oracle build the declaration (B24); this area can then add a public and a holdout probe comparing a declared with an undeclared extension. |
 | A relaunch between writing and reading a creation date | A `harness/` item that relaunches the oracle host between the two (see "Not probed"). |
 
-At `main` `aadbfaccc` (checked 2026-12-13), `oracle/`, `harness/`, `tools/` and `BACKLOG.md`
+At `main` `86940bbc4` (checked 2026-12-13), `oracle/`, `harness/`, `tools/` and `BACKLOG.md`
 name neither a package type declaration key nor such a relaunch. Both `harness/` items have
 to be planned before another pass over this area can close their findings. Until then, the
 public probes that record the classification of a directory with an extension (the
@@ -893,7 +893,7 @@ Links as the root of an enumerator
   read 2026-12-13). Settled by: a paired oracle app build that compares a directory with the same
   novel extension with and without the declaration, which needs a change of the oracle host that
   this area's probes cannot make. As of 2026-12-13 the host's app bundle
-  (`bundle` in `oracle/OracleHost/run.py`, on this branch and on `main` at `aadbfaccc`) writes a fixed
+  (`bundle` in `oracle/OracleHost/run.py`, on this branch and on `main` at `86940bbc4`) writes a fixed
   `Info.plist` with neither `CFBundleDocumentTypes` nor an exported or imported type
   declaration. That change and the search for a type-declaration source above are the two
   open inputs for package classification.
