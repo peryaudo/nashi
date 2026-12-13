@@ -568,6 +568,17 @@ All probe names in this section are under `Foundation/Locale`.
   Chinese uses the regional default in `languageIdentifier`, and the CN
   inputs show that the hyphen form retains Hans in `scriptCode`.
 
+- U37. `canonical_legacy_further_combinations` records Serbian with Cyrillic
+  elided for both spellings of `sh-Cyrl-CS`, and Latin retained for
+  `sh-Latn-CS`. It records both explicit scripts retained in the hyphenated
+  Norwegian inputs, and Latin elided for Indonesian with ID and SG. The Hebrew
+  and Javanese aliases retain Latin in the recorded inputs, while the Tagalog
+  alias and the Moldavian input elide it.
+- U38. `nslocale_legacy_further_combinations` records the same locale
+  identifiers as U37 and both explicit Norwegian scripts in the language
+  identifiers. For the Moldavian input it records `mo-RO` as the locale
+  identifier, `ro-RO` as the language identifier, and `mo` as the language code.
+
 - `CharacterSet.contains(_:)` is already in `api-docs/Foundation.json`; the implementation is not a probe matter.
 
 ## Not probed

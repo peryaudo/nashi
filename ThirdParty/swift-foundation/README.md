@@ -865,3 +865,11 @@ legacy alias keeps them, and normalize the Serbian and Mandarin regional forms
 described by the Foundation/Locale memo, U32–U36.
 
 File changed: `Sources/FoundationEssentials/Locale/Locale.swift`.
+
+### `legacy-alias-script-elision`
+
+Apply default-script elision to the Serbian regional alias, Indonesian,
+and the observed Tagalog and Moldavian forms in the legacy canonicalizers
+(Foundation/Locale memo, U37).
+
+File changed: `Sources/FoundationEssentials/Locale/Locale.swift`.

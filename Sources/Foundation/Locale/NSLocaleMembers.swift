@@ -120,7 +120,9 @@ extension NSLocale {
         var components = Locale.Language.Components(
             identifier: Self.canonicalLanguageIdentifier(from: identifierForLanguageComponents)
         )
-        guard components.region != nil else { return components }
+        guard components.region != nil, components.languageCode != Locale.LanguageCode("no") else {
+            return components
+        }
         // Chinese also uses the region to determine whether the script is redundant.
         if components.languageCode == Locale.LanguageCode("zh") {
             if components.script == nil {
@@ -135,7 +137,11 @@ extension NSLocale {
     }
 
     public var languageIdentifier: String {
-        Locale.identifier(.bcp47, from: languageIdentifierComponents._identifier)
+        let components = languageIdentifierComponents
+        if components.languageCode == Locale.LanguageCode("no") {
+            return components._identifier.replacingOccurrences(of: "_", with: "-")
+        }
+        return Locale.identifier(.bcp47, from: components._identifier)
     }
     @available(iOS, deprecated: 27.3)
     public var countryCode: String? { regionCode }

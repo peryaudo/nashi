@@ -916,11 +916,13 @@ public struct Locale : Hashable, Equatable, Sendable {
                         canonicalLanguage = language
                     }
                     let usesLegacySeparators = separator == "_" && end < base.endIndex && base[end] == "_"
-                    let elidesDefaultScript = (usesLegacySeparators || language == "in") && region != nil
+                    let elidesDefaultScript = region != nil &&
+                        (usesLegacySeparators || canonicalLanguage == "id" || language == "tl" ||
+                         language == "mo" || (language == "sh" && canonicalLanguage == "sr"))
                     // Chinese locale identifiers use a regional default. Language identifiers keep the script.
                     let scriptRegion = canonicalLanguage == "zh" && !languageForm ? region : nil
                     let scriptComponents = Language.Components(
-                        languageCode: LanguageCode(canonicalLanguage), script: script,
+                        languageCode: LanguageCode(language == "mo" ? "ro" : canonicalLanguage), script: script,
                         region: scriptRegion.map { Region($0) }
                     )
                     let keepsExplicitScript = language == "jw" || (canonicalLanguage == "zh" && languageForm)
