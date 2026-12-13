@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/IndexPath/ns_archive_negative_singleton",
+  "records": [
+    {
+      "key": "minusOne.element",
+      "kind": "value",
+      "value": "<integer>-1</integer>"
+    },
+    {
+      "key": "minusOne.decodedIndex",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "min.element",
+      "kind": "value",
+      "value": "<integer>-9223372036854775808</integer>"
+    },
+    {
+      "key": "min.decodedIndex",
+      "kind": "value",
+      "value": -9223372036854775808
+    },
+    {
+      "key": "max.element",
+      "kind": "value",
+      "value": "<integer>9223372036854775807</integer>"
+    },
+    {
+      "key": "max.decodedIndex",
+      "kind": "value",
+      "value": 9223372036854775807
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6837ff7834ed4cf7872a192948092b0543752ffca0a3d17e065882b93743986f"
+}

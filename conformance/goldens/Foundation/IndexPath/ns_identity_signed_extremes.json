@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/IndexPath/ns_identity_signed_extremes",
+  "records": [
+    {
+      "key": "minusOne",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativePair",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "min",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "max",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "minMax",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mixedThree",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13f7c0c699e46e7377b7470ff2d1032db23534d99c7f6816e91913d8e187165b"
+}

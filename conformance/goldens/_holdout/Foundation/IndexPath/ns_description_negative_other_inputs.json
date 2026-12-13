@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexPath/ns_description_negative_other_inputs",
+  "records": [
+    {
+      "key": "tail",
+      "kind": "value",
+      "value": "{length = 3, path = 3 - 18446744073709531616 - 0}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5f4bb727e61d9887b2c7247c8fcdff3948b33e74afee3c5db97074e722b515b"
+}

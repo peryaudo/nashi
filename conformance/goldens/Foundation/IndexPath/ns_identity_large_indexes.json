@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/IndexPath/ns_identity_large_indexes",
+  "records": [
+    {
+      "key": "below",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "single",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "threeLarge",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "wide",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1d2b717071e59e99854ba5e21f9ad465e4a2e5cef5e30c02d294391f8f5c7f9"
+}

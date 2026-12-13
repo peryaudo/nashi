@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/IndexPath/ns_identity_base_and_subclass",
+  "records": [
+    {
+      "key": "baseAndSub",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subAndSub",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "laterBaseAndSub",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "baseAndLaterBase",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "oneIsSubclass",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f12ed1b5b2f9d46f40a80e4628b0825bde6290d0e0fa08cf6300b4cb5cd5686"
+}

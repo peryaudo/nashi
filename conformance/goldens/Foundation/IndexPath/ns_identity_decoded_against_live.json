@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/IndexPath/ns_identity_decoded_against_live",
+  "records": [
+    {
+      "key": "empty.same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "single.same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "single.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two.same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "three.same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "three.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "large.same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "large.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negative.same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negative.equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b73ef666beace391c99e65827ba3ccf8510cb9ff5c0b8e673e7ca7b141504c7"
+}

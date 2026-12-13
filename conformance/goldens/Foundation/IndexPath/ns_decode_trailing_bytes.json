@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/IndexPath/ns_decode_trailing_bytes",
+  "records": [
+    {
+      "key": "control.decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "control.length",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "control.indexes",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "oneExtraIndex.decoded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "oneExtraIndex.errorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "oneExtraIndex.errorCode",
+      "kind": "value",
+      "value": 4864
+    },
+    {
+      "key": "extraZero.decoded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extraZero.errorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "extraZero.errorCode",
+      "kind": "value",
+      "value": 4864
+    },
+    {
+      "key": "extraUnfinished.decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extraUnfinished.length",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "extraUnfinished.indexes",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7a38cfacdb147a823b505eb1afb5af56828dd04dce735c7013c3a8c4f5bb62b"
+}

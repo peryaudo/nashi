@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/IndexPath/ns_decode_missing_value",
+  "records": [
+    {
+      "key": "controlSingle.decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "controlSingle.length",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "controlSingle.indexes",
+      "kind": "value",
+      "value": [5]
+    },
+    {
+      "key": "noValue.decoded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noValue.errorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "noValue.errorCode",
+      "kind": "value",
+      "value": 4864
+    },
+    {
+      "key": "noData.decoded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noData.errorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "noData.errorCode",
+      "kind": "value",
+      "value": 4864
+    },
+    {
+      "key": "noLength.decoded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noLength.errorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "noLength.errorCode",
+      "kind": "value",
+      "value": 4864
+    },
+    {
+      "key": "fewerIndexes.decoded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fewerIndexes.errorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "fewerIndexes.errorCode",
+      "kind": "value",
+      "value": 4864
+    },
+    {
+      "key": "emptyData.decoded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "emptyData.errorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "emptyData.errorCode",
+      "kind": "value",
+      "value": 4864
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a2b28a4569ae45329161467fe071ccbdd6945b34d1721d7993cd6f9582cb697"
+}

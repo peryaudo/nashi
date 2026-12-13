@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexPath/ns_description_signed_indexes",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": ["<NSIndexPath: <addr>> {length = 1, path = 18446744073709551615}", "<NSIndexPath: <addr>> {length = 2, path = 9223372036854775808 - 9223372036854775807}"]
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": ["<NSIndexPath: <addr>> {length = 1, path = 18446744073709551615}", "<NSIndexPath: <addr>> {length = 2, path = 9223372036854775808 - 9223372036854775807}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ae2e0ab14fe02c1f77005363ec58feb4f92bead82ded2cafd839ac0220f4e0c"
+}

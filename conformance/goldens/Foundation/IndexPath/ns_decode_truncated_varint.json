@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/IndexPath/ns_decode_truncated_varint",
+  "records": [
+    {
+      "key": "control.decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "control.length",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "control.indexes",
+      "kind": "value",
+      "value": [128, 2]
+    },
+    {
+      "key": "lastUnfinished.decoded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lastUnfinished.errorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "lastUnfinished.errorCode",
+      "kind": "value",
+      "value": 4864
+    },
+    {
+      "key": "onlyUnfinished.decoded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "onlyUnfinished.errorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "onlyUnfinished.errorCode",
+      "kind": "value",
+      "value": 4864
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb96a67bb693eb2ee249f47affe706d3f1bf5427f4d0f174f40997ccf5365256"
+}

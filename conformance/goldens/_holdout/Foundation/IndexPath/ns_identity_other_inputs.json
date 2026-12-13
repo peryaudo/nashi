@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexPath/ns_identity_other_inputs",
+  "records": [
+    {
+      "key": "five",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "large",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b5f40d3efd07c83a0fe81463b1f269be0d9b6753df466ab3503b7f6e9d3809e"
+}

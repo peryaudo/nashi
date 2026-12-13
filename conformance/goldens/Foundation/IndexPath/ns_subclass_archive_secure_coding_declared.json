@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/IndexPath/ns_subclass_archive_secure_coding_declared",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "both.decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "both.sameClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "both.indexes",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "ownOnly.decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ownOnly.sameClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ownOnly.indexes",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "coderInits",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee2ddcf9ea4a1f3aa8ecdee398c5bfef65dbbad054a8abf34c1cd778d8946778"
+}

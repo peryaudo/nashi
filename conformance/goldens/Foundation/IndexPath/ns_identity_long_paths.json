@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/IndexPath/ns_identity_long_paths",
+  "records": [
+    {
+      "key": "three",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "four",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ten",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hundred",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "485d44f9e2911ca58b11820bda495c2935f6342b4f1da11c16a87c58cd906079"
+}

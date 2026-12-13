@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/IndexPath/ns_decode_negative_count",
+  "records": [
+    {
+      "key": "control.decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "control.length",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "control.indexes",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "alone.decoded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "alone.errorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "alone.errorCode",
+      "kind": "value",
+      "value": 4864
+    },
+    {
+      "key": "withValue.decoded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "withValue.errorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "withValue.errorCode",
+      "kind": "value",
+      "value": 4864
+    },
+    {
+      "key": "withData.decoded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "withData.errorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "withData.errorCode",
+      "kind": "value",
+      "value": 4864
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a40c1149cc55a30f963f5c17bb1cb9788349e10ae9a2e5c3603c224c747cd9f8"
+}
