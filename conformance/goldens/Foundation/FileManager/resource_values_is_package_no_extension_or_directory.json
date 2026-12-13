@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/FileManager/resource_values_is_package_no_extension_or_directory",
+  "records": [
+    {
+      "key": "isPackage_app",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "isPackage_bundle",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "isPackage_shaped",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "isPackage_a.app",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "isPackage_b.bundle",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "isPackage_c.rtfd",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "isPackage_D.APP",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "isPackage_noext",
+      "kind": "value",
+      "value": "false"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0e75d3d70ad61f60f99dd3517a4f44e8b36e0f6c33008db0bf9086a79cba901"
+}

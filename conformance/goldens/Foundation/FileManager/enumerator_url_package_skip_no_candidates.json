@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_package_skip_no_candidates",
+  "records": [
+    {
+      "key": "skipsPackages",
+      "kind": "value",
+      "value": ["app", "app/bundle", "app/bundle/leaf", "app/bundle/z.rtfd", "app/y.bundle", "x.app"]
+    },
+    {
+      "key": "noOptions",
+      "kind": "value",
+      "value": ["app", "app/bundle", "app/bundle/leaf", "app/bundle/z.rtfd", "app/y.bundle", "x.app"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f8a9ab7bb5512e47325b7009050805af54f07fab59aaac688276c112e54230c"
+}
