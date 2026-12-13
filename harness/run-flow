@@ -8,11 +8,12 @@
 //   agent(task, {agentType, schema})   a fresh session of the role, started by harness/agent-run;
 //                                      the answer; a session that gave none ends the run stuck
 //   shell({name, dir, command})        the command, run here by bash in dir (relative to the root
-//                                      checkout) however long it takes: {exit, json, tail}, json
+//                                      checkout) for up to eight hours: {exit, json, tail}, json
 //                                      the last line of its output that is a JSON object.
 //                                      With capture, output holds all lines (e.g. pretty JSON).
 //                                      asImplementer checks the role's hook and protected paths;
-//                                      a denied command returns {refusal} without starting bash
+//                                      a denied command returns {refusal} without starting bash.
+//                                      A timeout returns the reason in stopped with the output tail.
 //   workflow(name, args)               another flow, in this process
 //   parallel(thunks), phase(title), log(text)
 // Prints the flow's result as one JSON line and writes it to result.json of the run's directory,
@@ -33,6 +34,7 @@ const ROOT = path.dirname(path.dirname(fs.realpathSync(__filename)))
 const FLOWS = process.env.NASHI_FLOWS_DIR || path.join(ROOT, 'harness', 'flows')
 const AGENT_RUN = process.env.NASHI_AGENT_RUN || path.join(ROOT, 'harness', 'agent-run')
 const COMMAND_CAP_MS = 8 * 3600 * 1000
+const IMPLEMENTER_CAP_MS = 3600 * 1000
 const PROTECTED = /^conformance\/(probes|holdout|goldens|regressions)\/|^conformance\/(PASSING\.txt|STATUS\.json|quarantine\.txt)$/
 const RULES = /^(harness\/|tools\/|\.claude\/|Makefile$|Package\.swift$|PROMPT\.md$|CLAUDE\.md$)/
 
@@ -148,13 +150,25 @@ function runShell({ name: step, dir, command, asImplementer, capture }) {
     const out = fs.openSync(file, 'w')
     const started = Date.now()
     note(`shell start [${dir}] ${command}`)
-    const child = spawn('bash', ['-c', command], { cwd: path.join(ROOT, dir), env: { ...process.env, NASHI_RUN_DIR: runDir, NASHI_ITEM: item }, stdio: ['ignore', out, out], detached: true })
+    const [program, ...argv] = asImplementer
+      ? ['python3', '-I', path.join(ROOT, 'harness', 'capped-command'), command]
+      : ['bash', '-c', command]
+    const child = spawn(program, argv, { cwd: path.join(ROOT, dir), env: { ...process.env, NASHI_RUN_DIR: runDir, NASHI_ITEM: item }, stdio: ['ignore', out, out], detached: true })
     children.add(child)
-    const cap = setTimeout(() => { try { process.kill(-child.pid, 'SIGKILL') } catch {} }, COMMAND_CAP_MS)
+    let stopped
+    const cap = setTimeout(() => {
+      if (asImplementer) {
+        // The supervisor kills the group and reaps descendants even across setsid.
+        if (child.kill('SIGTERM')) stopped = 'stopped at the one-hour limit'
+      } else {
+        try { process.kill(-child.pid, 'SIGKILL') } catch {}
+      }
+    }, asImplementer ? IMPLEMENTER_CAP_MS : COMMAND_CAP_MS)
     const done = exit => {
       clearTimeout(cap)
       children.delete(child)
       fs.closeSync(out)
+      if (stopped) note(`capped command ${stopped}`)
       const output = fs.readFileSync(file, 'utf8').trimEnd()
       const lines = output.split('\n')
       // A worker's output is feedback for that role, never a judge's file to copy.
@@ -166,7 +180,7 @@ function runShell({ name: step, dir, command, asImplementer, capture }) {
         if (typeof said.output === 'string' && fs.statSync(said.output).isFile()) fs.copyFileSync(said.output, file.replace(/\.out$/, '.judge.out'))
       } catch {}
       note(`shell end ${Math.round((Date.now() - started) / 1000)}s exit ${exit} [${dir}] ${command}`)
-      resolve({ exit, json, tail: lines.slice(-20).join('\n'), ...(capture ? { output } : {}) })
+      resolve({ exit, json, tail: lines.slice(-20).join('\n'), ...(stopped ? { stopped } : {}), ...(capture ? { output } : {}) })
     }
     // A failed spawn emits close after error. Finish and close the output only once.
     child.on('error', error => fs.writeSync(out, `run-flow: the command could not be started: ${error}\n`))

@@ -221,7 +221,8 @@ async function implement(task, phase, afterProbes = false) {
     if (command === undefined || command === '') break
     if (typeof command !== 'string' || !command.trim()) return result('stuck', 'invalid capped command')
     const ran = await shell({ name: `${slug}-${++step}`, dir: wt, command, phase, asImplementer: true })
-    const outcome = ran.refusal ? `refused by the hook, did not run:\n${ran.refusal}` : `exit ${ran.exit}\n${ran.tail}`
+    const status = ran.stopped || `exit ${ran.exit}`
+    const outcome = ran.refusal ? `refused by the hook, did not run:\n${ran.refusal}` : `${status}\n${ran.tail}`
     prompt = `${task}\nContinue from the previous implementer's work. Use the result below to finish the task and fix any failure. Respect any hook refusal.\nCapped command: ${JSON.stringify(command)}\n${outcome}`
   }
   if (!afterProbes && findings.length) return probes(findings, phase)

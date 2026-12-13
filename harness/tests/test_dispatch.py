@@ -32,7 +32,8 @@ from unittest.mock import patch
 
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
-COPIED = ["tools/dispatch", "tools/next-work", "tools/check", "harness/run-flow", "harness/item", "harness/land", "harness/commit-main",
+COPIED = ["tools/dispatch", "tools/next-work", "tools/check", "harness/run-flow", "harness/capped-command",
+          "harness/item", "harness/land", "harness/commit-main",
           "harness/preland-lints", "harness/flows/area.js", "harness/flows/fix.js", "harness/flows/nightly.js", ".claude/hooks/pretool.py"]
 LINTS = ("tools/lint-integrity", "tools/license-check", "tools/thirdparty-similarity")
 ITEM = "Foundation/Demo"
@@ -247,9 +248,9 @@ class Scratch(ScratchDirectory):
             loader.exec_module(module)
         return module
 
-    def flow(self, name, args):
+    def flow(self, name, args, *, timeout=120):
         ran = subprocess.run([os.path.join(self.root, "harness/run-flow"), name, json.dumps(args)], cwd=self.root,
-                             env=scratch_env(), capture_output=True, text=True, timeout=120)
+                             env=scratch_env(), capture_output=True, text=True, timeout=timeout)
         self.assertEqual(ran.returncode, 0, ran.stderr)
         return json.loads(ran.stdout.strip().splitlines()[-1])
 
@@ -522,6 +523,77 @@ class CappedCommandTest(Scratch):
         self.assertNotIn(" phase Review\n", log)
         self.assertNotIn(" phase Land\n", log)
         self.assertEqual(git(self.root, "rev-list", "--count", "main").strip(), "1")
+
+    def shorten_implementer_hour(self):
+        # Scale just the scratch driver's clock for this timer. No production override.
+        driver = Path(self.root, "harness/run-flow")
+        source = driver.read_text()
+        hour = "const IMPLEMENTER_CAP_MS = 3600 * 1000"
+        self.assertEqual(source.count(hour), 1)
+        driver.write_text(source.replace(hour, "const IMPLEMENTER_CAP_MS = 1000"))
+        git(self.root, "commit", "-qm", "one-second implementer limit", "--", "harness/run-flow")
+
+    def test_timeout_kills_group_and_detached_child_and_hands_tail_to_next_implementer(self):
+        self.shorten_implementer_hour()
+        write(self.run_dir / "slow.py", """import os, signal, sys, time
+signal.signal(signal.SIGTERM, signal.SIG_IGN)
+role = "leader"
+for child in ("member", "detached"):
+    if os.fork() == 0:
+        role = child
+        if child == "detached":
+            os.setsid()
+        break
+with open(os.environ["NASHI_RUN_DIR"] + "/pids", "a") as f:
+    print(role, os.getpid(), os.getpgrp(), file=f)
+if role == "leader":
+    for i in range(25):
+        print(i, flush=True)
+    print("last diagnostic", file=sys.stderr, flush=True)
+time.sleep(20)
+""")
+        command = 'exec python3 "$NASHI_RUN_DIR/slow.py"'
+        self.scenario({"implementer": {"turns": [{"cappedCommand": command}]}})
+        result = self.flow("fix", ARGS, timeout=12)
+        self.assertEqual(result["status"], "landed", result)
+        calls = self.calls()
+        self.assertEqual([c["role"] for c in calls], ["implementer", "implementer", "reviewer"])
+        tail = [str(i) for i in range(6, 25)] + ["last diagnostic"]
+        prompt = calls[1]["task"].splitlines()
+        start = prompt.index("Capped command: " + json.dumps(command))
+        self.assertEqual(prompt[start + 1:prompt.index("Milestone (for commit subjects): M4")],
+                         ["stopped at the one-hour limit", *tail])
+        records = [line.split() for line in (self.run_dir / "pids").read_text().splitlines()]
+        self.assertCountEqual([role for role, _, _ in records], ["leader", "member", "detached"])
+        pids = {role: (int(pid), int(group)) for role, pid, group in records}
+        self.assertEqual(pids["leader"][0], pids["leader"][1])
+        self.assertEqual(pids["member"][1], pids["leader"][1])
+        self.assertNotEqual(pids["detached"][1], pids["leader"][1])
+        for role, (pid, _) in pids.items():
+            with self.assertRaises(ProcessLookupError, msg=f"{role} {pid} survived the limit"):
+                os.kill(pid, 0)
+
+    def test_repeated_timeouts_then_an_ordinary_failure_each_get_a_fresh_implementer(self):
+        self.shorten_implementer_hour()
+        commands = ["echo first; sleep 20", "echo second; sleep 20", "echo third; exit 137"]
+        self.scenario({"implementer": {"turns": [{"cappedCommand": command} for command in commands]}})
+        result = self.flow("fix", ARGS, timeout=12)
+        self.assertEqual(result["status"], "landed", result)
+        calls = self.calls()
+        self.assertEqual([c["role"] for c in calls], ["implementer"] * 4 + ["reviewer"])
+        self.assertIn("\nstopped at the one-hour limit\nfirst\n", calls[1]["task"])
+        self.assertIn("\nstopped at the one-hour limit\nsecond\n", calls[2]["task"])
+        self.assertIn("\nexit 137\nthird\n", calls[3]["task"])
+        self.assertNotIn("stopped at the one-hour limit", calls[3]["task"])
+
+    def test_first_build_can_outlast_the_implementer_limit(self):
+        self.shorten_implementer_hour()
+        write(Path(self.root, "Makefile"), 'build:\n\t@sleep 1.5\n\t@echo done > "$$NASHI_RUN_DIR/built"\ncheck:\n\t@true\n')
+        git(self.root, "commit", "-qm", "slow first build", "--", "Makefile")
+        result = self.flow("fix", ARGS, timeout=12)
+        self.assertEqual((self.run_dir / "built").read_text(), "done\n")
+        self.assertEqual([c["role"] for c in self.calls()], ["implementer", "reviewer"])
+        self.assertEqual(result["status"], "landed", result)
 
     def test_refused_command_never_starts_and_the_next_implementer_gets_the_refusal(self):
         command = 'touch "$NASHI_RUN_DIR/started"; echo bad >> conformance/probes/Foundation/Demo/p.swift'

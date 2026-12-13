@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Supervise one implementer command. run-flow sends SIGTERM at the deadline or on cancellation."""
+import ctypes
+import os
+import signal
+import subprocess
+import sys
+from pathlib import Path
+
+
+def reap_descendants():
+    # A group kill misses children that started a new session. As Linux's
+    # subreaper we adopt them, one generation at a time, without PID reuse.
+    children = Path("/proc/thread-self/children")
+    while pids := children.read_text().split():
+        for pid in pids:
+            os.kill(int(pid), signal.SIGKILL)
+        for pid in pids:
+            os.waitpid(int(pid), 0)
+
+
+def run(command):
+    PR_SET_CHILD_SUBREAPER = 36
+    if ctypes.CDLL(None, use_errno=True).prctl(PR_SET_CHILD_SUBREAPER, 1, 0, 0, 0) == -1:
+        error = ctypes.get_errno()
+        raise OSError(error, os.strerror(error))
+
+    child = None
+    stopped = False
+
+    def stop(signum, frame):
+        nonlocal stopped
+        stopped = True
+        if child is not None:
+            os.killpg(child.pid, signal.SIGKILL)
+
+    signal.signal(signal.SIGTERM, stop)
+    child = subprocess.Popen(["bash", "-c", command], start_new_session=True)
+    if stopped:  # SIGTERM arrived during spawn.
+        os.killpg(child.pid, signal.SIGKILL)
+    # Keep the leader's PID reserved until the handler can no longer signal its group.
+    os.waitid(os.P_PID, child.pid, os.WEXITED | os.WNOWAIT)
+    signal.signal(signal.SIGTERM, signal.SIG_IGN)
+    status = child.wait()
+    if stopped:
+        reap_descendants()
+    return status if status >= 0 else 128 - status
+
+
+if __name__ == "__main__":
+    sys.exit(run(sys.argv[1]))
