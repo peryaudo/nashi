@@ -218,8 +218,9 @@ longer than needed for an asynchronous block (`performExpiringActivity`), and bo
   five fields and the last field changed on successive reads (`g2_shape`, `g3_changing_field`).
   The hostname was absent (`g2_contains_host`), contrary to the documentation. The Linux
   implementation uses a fresh UUID, the actual decimal PID and a process-local counter.
-  The PID's width varies with allocation. A whole-string search for a hexadecimal PID can
-  match an unrelated UUID field (`g2_contains_pid`).
+  The PID's width varies with allocation. Compare the PID field with the current PID when
+  checking its shape. A whole-string search for a hexadecimal PID can match an unrelated UUID
+  field (`g2_contains_pid`).
 - O1–O4. The pinned runtime reports 26.2.0 and Version 26.2 (Build 23C54)
   (`o1_os_version`, `o2_os_version_string`). Comparison is lexicographic, including
   negative and maximum inputs (`o3_at_least_*`). The default initializer zeroes the
@@ -227,7 +228,9 @@ longer than needed for an asynchronous block (`performExpiringActivity`), and bo
   NSOperatingSystemVersion spelling (`o4_version_*`).
 - O6. The oracle hostname is nonempty and differs from gethostname (`o6_hostname`).
   The target retains the vendored hostname lookup. The comparison alone cannot establish
-  which hostname source the oracle uses.
+  which hostname source the oracle uses or whether the inequality holds across simulator
+  hosts. The two names need to be observed independently across host configurations to
+  establish the relationship.
 - M1–M4. Counts match the corresponding sysconf values (`m1_counts_*`), memory is positive
   and page-aligned (`m2_memory`), and uptime is positive, nondecreasing, within 0.1 s of
   CLOCK_MONOTONIC_RAW, and advances between 0.1 and 1 s over a 0.1 s sleep (`m3_uptime_*`,
