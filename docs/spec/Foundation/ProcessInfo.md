@@ -311,11 +311,19 @@ longer than needed for an asynchronous block (`performExpiringActivity`), and bo
   process is a probe of its own.
 - A4. `performActivity`: whether the block has run when the call returns (documented: it is
   synchronous), whether it ran on the calling thread, whether it ran exactly once; the same with
-  options `[]` and `.userInitiated`, and with an empty reason.
+  options `[]` and `.userInitiated`.
 - A5. `performExpiringActivity` from a foreground app: whether the block has run when the call
   returns (documented: no, asynchronously), whether it is called once with `false`, whether it
   runs on the main thread, and the sequence of its arguments within a bounded wait of 2 s
   (answers: `[false]`, `[true]`, `[false, true]`, or no call).
+
+## Ended the process
+
+- `performActivity(options:reason:using:)` on `ProcessInfo.processInfo` with an empty reason string
+  (observed on the oracle: an `NSInvalidArgumentException`, "Cannot begin activity without reason
+  string or empty reason string", ends the process). Precondition: the reason must be non-empty.
+  Public probes one step short: `a4_perform_sync` and `a4_perform_user_initiated` call it with
+  non-empty reasons and other options.
 
 ## Not probed
 
