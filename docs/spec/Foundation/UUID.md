@@ -314,6 +314,8 @@ golden of that text; each is repaired under its id.
   The rerun from `b46d87bd0` (`uuid-verify`) also exited with `exit=killed` before
   a judge verdict. The `uuid-implementer` rerun from `b4501ee07` also exited with
   `exit=killed` after the `tools/conform` invocation and before a judge verdict.
+  The `uuid-current` rerun from `1ca630a5b` likewise exited with `exit=killed`
+  after printing the `tools/conform` invocation. The judge issued no verdict.
   All 47 linked public compile probes still match their golden source hashes.
   The checked-in `conformance/PASSING.txt`
   contains no UUID area entries, so the completed area run is the recorded target evidence.
