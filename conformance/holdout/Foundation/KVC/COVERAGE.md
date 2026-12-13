@@ -9,6 +9,7 @@ Each holdout probe observes a behavior that a public probe also observes with ot
 - `m3_set_proxy_other`: `m3_set_proxy_remove` (removal).
 - `d3_dictionary_values_other`: `d3_dictionary_values`, and `d3_dictionary_values_int` for the number read from an Int property.
 - `d4_set_values_other`: `d4_set_values`, `d1_empty_keys` and `d5_set_values_log` for the empty dictionary, and `d4_set_values_int` for the number stored into an Int property.
+- `g4_range_value_storage_other`: `g4_range_value_storage`, with another range and another number.
 - `s8_value_to_rect_other` and `s8_responder_to_range_other` follow this rule; `s8_value_to_rect` and `s8_responder_to_range` are their public probes.
 
 ## Ended the process (holdout)

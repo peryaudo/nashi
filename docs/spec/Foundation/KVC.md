@@ -320,6 +320,13 @@ Probe names below are relative to `Foundation/KVC`.
   `t3_read_only_length_mutable_string` each record one call to the undefined-key
   setter with `length` after assigning a number to that key. The recorded length
   stays 40 for the immutable string and 80 for the mutable string.
+- G4, T2 (range-backed NSValue). `g4_range_value_size`, `g4_range_value_storage` and
+  `g4_range_value_encoding` each take an NSValue made with `NSValue(range:)`, put both
+  undefined-key hooks on a runtime subclass of its class, then read and write the key
+  `size`, `storage` or `encoding`. They record whether the read gives nil, the hook calls
+  of the read and of the write, and `rangeValue` after the write. The hooks show whether
+  the key reaches them or some implementation storage; the range shows whether a write
+  changed the boxed value. These probes have no oracle answer yet.
 
 ### Setters, undefined keys and batch operations
 
@@ -733,10 +740,6 @@ cache. All four new probes passed. The 28 geometry compile failures and 16
 `imp_implementationWithBlock` setup crashes remain.
 
 ## Not probed
-
-- G4, T2. On an NSValue subclass with undefined-key overrides and the range
-  initializer, read and write `size`, `storage`, and `encoding` and record the
-  override calls and whether the boxed range changes.
 
 - T4. Assign NSString values "-1", "4294967296" and "18446744073709551616" to a UInt32
   setter to settle signed text and overflow behavior. Nashi narrows its existing
