@@ -92,7 +92,8 @@ to `AnyObject` and class lookup compile for a parameterless block.
 ## Unspecified by the sources
 
 The public goldens settle the three registered names and their immediate
-superclasses.
+superclasses. None of the recorded chains contains an intermediate class
+between a concrete block class and `NSBlock`.
 
 | Registered class | Immediate superclass | Public probe |
 |---|---|---|

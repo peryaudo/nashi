@@ -235,8 +235,8 @@ in reach:
 
 - `_NSConcreteStackBlock`, `_NSConcreteMallocBlock` and `_NSConcreteGlobalBlock` become classes
   (`objc_initializeClassPair`, the metaclasses in storage of this library), subclasses of
-  `NSBlock`, which this library defines below `NSObject`; that name and that superclass are
-  what `../test/cacheflush-constant.m` of objc4 declares. A block is then an object: it can be
+  `NSBlock`, which this library defines directly below `NSObject` (see “Block class names”
+  below). A block is then an object: it can be
   sent messages, kept in a variable of type `id`, passed to a method, referred to weakly, and
   given associated objects.
 - `copy` is `_Block_copy`. For a block on the heap `retain` and `release` are `_Block_copy` and
@@ -267,7 +267,9 @@ Each inherits directly from `NSBlock`, which inherits from `NSObject`. The simul
 records the heap chain on Swift block objects (N1–N5 and N8) and the stack, global
 and base class chains by name lookup (N9 in the
 [spec memo](../../../docs/spec/Foundation/BlockClasses.md#observed)).
-The storage symbols retain their `_NSConcrete…Block` names.
+The storage symbols retain their `_NSConcrete…Block` names. The Linux BlockLiterals
+test checks the dynamic classes and chains of stack and global Objective-C literals
+and their copies. N9 checks the corresponding class registrations on the simulator.
 
 - **The other areas** (`_NSConcreteAutoBlock`, `_NSConcreteFinalizingBlock`,
   `_NSConcreteWeakBlockVariable`) are for garbage collection, which the Blocks runtime never
