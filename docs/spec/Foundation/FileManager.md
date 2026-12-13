@@ -727,7 +727,9 @@ Creation-date readback without read permission
   (`resource_values_package_suffixes_further`, `resource_values_package_suffixes_other` and
   `resource_values_package_suffixes_rest` add samples), and extensions form no bounded domain
   that could be recorded whole (R68), so the full registry stays unverified whatever they
-  record. Settled by: an observation of each further extension.
+  record. An observation of a further extension settles that extension only. Settled by: a
+  §2.1.4 source of type declarations that answers for any extension (see "Package
+  classification"); no added probe or golden of this area supplies one.
 - AppleDouble filtering of device nodes in URL enumeration. Making a device node with
   `mknod` needs superuser privilege
   (https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/mknod.2.html), which the sandboxed oracle process does not have, so no
