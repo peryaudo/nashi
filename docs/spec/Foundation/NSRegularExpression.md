@@ -506,24 +506,25 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   `k1_no_argument_result_count`. Nearest other inputs: `r1_result_type_of_match` (`resultType`
   of a matched result), `r4_factory_two_ranges` (`range` of a factory-made one).
 
-## Added after the oracle run
+## Answers from the follow-up oracle run
 
-The answers to these are what their goldens record once the oracle has run them. A call here that
-ends the process goes to "Ended the process" (R64); `k1_no_argument_regex` and
-`k1_no_argument_result` are one step short of every call on a bare object.
-
-- C4, R6, the archives' fields and value types (interoperability with iOS archives): the whole
-  archive as an XML property list, for an expression (`c4_archive_xml`), a result with an absent
-  capture (`r6_result_archive_xml_absent`) and a result with no capture group
-  (`r6_result_archive_xml_present`).
-- K1, an expression made with no argument: its options, a match count and a first match on
-  `"abc"`, each in its own probe (`k1_no_argument_regex_options`, `k1_no_argument_regex_count`,
-  `k1_no_argument_regex_first`).
-- K1, a result made with no argument: its number of ranges (`k1_no_argument_result_count`);
-  its type and range end the process (see "Ended the process").
-- M4, F1, `anchored` with `reportProgress` and `reportCompletion`: every block call for `a` on
-  `"ba"` (`m4_anchored_reporting_gap`), `a*` on `"ba"` (`m4_anchored_reporting_empty_gap`) and
-  `a*` on `"aaba"` (`m4_anchored_reporting_empty_after`).
+- C4, R6. The expression XML archive stores `NSOptions` as a scalar integer and
+  `NSPattern` as a reference to a string (`c4_archive_xml`). Both result archives
+  store `NSRegularExpression` as an object reference, the whole-match location and length
+  as scalar integers, and `NSRangeArray` as a mutable array of boxed ranges in match and
+  capture order. An absent capture is boxed with location `NSNotFound` and length zero
+  (`r6_result_archive_xml_absent`, `r6_result_archive_xml_present`).
+- K1. A bare expression has zero option bits and finds zero matches on `"abc"`.
+  The first-match probe records the absent range (`k1_no_argument_regex_options`,
+  `k1_no_argument_regex_count`, `k1_no_argument_regex_first`). A bare result reports one
+  range (`k1_no_argument_result_count`). The type and range accessors are covered under
+  "Ended the process".
+- M4, F1. With anchoring and both reporting options, `a` on `"ba"` sends only
+  completion. The two `a*` probes send a zero-length match at the first gap, then
+  completion with `hitEnd`. On `"aaba"` a length-two match precedes the zero-length
+  match. None of these three runs records a progress call
+  (`m4_anchored_reporting_gap`, `m4_anchored_reporting_empty_gap`,
+  `m4_anchored_reporting_empty_after`).
 
 ## Not probed
 

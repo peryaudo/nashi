@@ -53,9 +53,17 @@ open class NSTextCheckingResult: NSObject, NSCopying, NSSecureCoding {
     }
 
     open class var supportsSecureCoding: Bool { true }
-    open var range: NSRange { range(at: 0) }
-    open var resultType: CheckingType { expression == nil ? [] : .regularExpression }
-    open var numberOfRanges: Int { ranges.count }
+    open var range: NSRange {
+        precondition(expression != nil, "An abstract NSTextCheckingResult has no range")
+        return range(at: 0)
+    }
+
+    open var resultType: CheckingType {
+        precondition(expression != nil, "An abstract NSTextCheckingResult has no result type")
+        return .regularExpression
+    }
+
+    open var numberOfRanges: Int { expression == nil ? 1 : ranges.count }
 
     open func range(at idx: Int) -> NSRange {
         precondition(ranges.indices.contains(idx), "Range index out of bounds")
@@ -101,7 +109,8 @@ extension NSTextCheckingResult: @unchecked Sendable {}
 private final class SimpleRegexResult: NSTextCheckingResult {
     override var description: String {
         let identity = describe(self) as String
-        return "\(identity)\(NSStringFromRange(range)){\(regularExpression!.description)}"
+        let matchRange = range
+        return "\(identity){\(matchRange.location), \(matchRange.length)}{\(regularExpression!.description)}"
     }
 }
 
