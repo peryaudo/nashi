@@ -874,30 +874,20 @@ for details beyond the observations above.
   and leniency still apply. This agrees with `currencyCode_plural_style`
   and the digit defaults recorded for those three styles.
 
+## Probed on the target
+
+Public probes now record the choices that the code makes: `style_unnamed_after_percent`,
+`isLenient_zeroSymbol_spacing`, `isLenient_zeroSymbol_surrounding_spaces`,
+`multiplier_fraction_allowsFloats_false`, `multiplier_int64_min_negative_one`,
+`number_from_objc_type`, `style_currencyPlural_trailing_text`,
+`isLenient_range_after_start` and `getObjectValue_negative_range_component`.
+Their goldens settle the open answers; the code follows the goldens.
+
 ## Not probed on the target
 
-- `style_currencyPlural_round_trip` records en_US only. In de_DE, fr_FR
-  and pl_PL, try parsing the output for 12.5, then append "!" and check
-  both parsing entry points. If ICU stops within the currency name, the
-  target consumes the full matching formatted amount, leaving any
-  additional text for the range caller. Full-string parsing rejects the
-  additional text as in `number_from_invalid`.
-- `number_from_result_kind` records text and an NSDecimalNumber check.
-  Compare the Objective-C types for "42" and "42.0". The target
-  follows Core Foundation's integer and floating passes respectively.
-  With floats disabled and a multiplier of 1.5, try "0" and
-  "9007199254740993". The target rejects the first and returns the exact
-  integer quotient for the second. For lenient parsing try "no- value"
-  with zero symbol "no - value". The target recognizes zero.
 - For an integer beyond Double precision such as 9007199254740993 with
   `generatesDecimalNumbers` on, the target keeps the integer when constructing
-  the decimal result. Compare its string value with the input. For
-  Int64.min divided by -1, the target falls back to Double if floats are
-  allowed. Test both settings of `allowsFloats`.
-- The target applies [num]'s surrounding space rule to custom zero and
-  infinity strings. Test " zero " with `zeroSymbol` set to "zero".
-  For a lenient range beginning after the first character, try the
-  range (1, 8) of "x  3. 25!". The target consumes seven UTF-16 units.
+  the decimal result. Compare its string value with the input.
 
 - To check reentrancy, replace or clear a text attribute whose last
   reference is held by the formatter. Have its deinitializer read the
