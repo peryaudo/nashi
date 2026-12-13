@@ -1512,6 +1512,12 @@ inputs; the probes named take the place of the one that ended.
   to `.openStep`. Precondition: the format set is `.xml` or `.binary`, the two the pages offer.
   Bounded by `a6_set_binary` (`.xml` then `.binary` set, read back, and the archive's format)
   and the A5 probes.
+- X8. `version(forClassName:)` on an `NSCoder` subclass that does not override it (the
+  receiver of the discarded `x8_version_recording_coder`). Observed: the host ended with
+  `NSInvalidArgumentException`, reason "-versionForClassName: only defined for abstract class",
+  so the base default raises, like Y2. Precondition: the subclass overrides the method.
+  Bounded by `x8_version_coder_short` (a subclass that overrides it, and `systemVersion`) and the
+  `x8_version_archiver` and `x8_version_unarchiver` probes.
 - F8. `NSKeyedUnarchiver()` (the deprecated `init()`), before any property was read.
   Precondition: none can be given beyond that the initializer is never called; every call ended
   the process. `f8_policies` now reads the policies of `init(forReadingFrom:)` and
