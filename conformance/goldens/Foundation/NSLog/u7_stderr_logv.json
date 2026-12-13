@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSLog/u7_stderr_logv",
+  "records": [
+    {
+      "key": "wrote",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ends_with_message_line",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ba31768415a873827a416fcac51d4a5b4c5a274248e86062cb5ad64e18adb81"
+}

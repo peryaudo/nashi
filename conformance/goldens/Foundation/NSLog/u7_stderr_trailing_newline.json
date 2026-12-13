@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSLog/u7_stderr_trailing_newline",
+  "records": [
+    {
+      "key": "wrote",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "line_feeds",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aae11db3a0d31319f2459c817cafac1c6a736a3dcafdf65f2e8c9648a9a39556"
+}

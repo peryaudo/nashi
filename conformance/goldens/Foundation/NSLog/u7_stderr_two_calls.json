@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSLog/u7_stderr_two_calls",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "in_order",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54a2b0dd78a3d9bf70056e7f000cd73e96fd207cb21cfb0e1a9f8b259df9a253"
+}

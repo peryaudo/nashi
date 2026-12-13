@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSLog/u7_stderr_newline_argument",
+  "records": [
+    {
+      "key": "wrote",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "line_feeds",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb1ac59d846e7151de5b2842f72bcd205e892c80ddd2f779665666634e5f5522"
+}

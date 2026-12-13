@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSLog/u7_stderr_concurrent",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": 80
+    },
+    {
+      "key": "whole_messages",
+      "kind": "value",
+      "value": 80
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74793f43bfc7277829550bb76c4c9275fe919fd42212812d3c2880bd4576728b"
+}

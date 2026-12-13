@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSLog/h_stderr_logv_newline",
+  "records": [
+    {
+      "key": "line_feeds",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ends_with_message_line",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5d04ad9a63d6fe51422d7bccdfa08ddc887493ad20bf9e12407e88406656c59"
+}

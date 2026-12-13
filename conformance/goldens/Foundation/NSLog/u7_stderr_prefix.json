@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSLog/u7_stderr_prefix",
+  "records": [
+    {
+      "key": "starts_with_date_time",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bracket_and_process_id",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06ac5cc17719b63a1c45ed3745e2841711f148c22922ba2f022442c0d48021bd"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSLog/h_stderr_mixed_calls",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "in_order",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35c31d537a9d7a07ee1d115f93d9db92c9498eb098f4850d86f8301f73926cc6"
+}
