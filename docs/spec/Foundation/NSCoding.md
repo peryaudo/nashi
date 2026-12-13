@@ -1612,6 +1612,7 @@ public probe’s `error.localized` field.
 | `y19_c_counted_negative_distinct` | `NS.count = -1` | `cannot decode set with -1 elements in this version` |
 | `y19_c_counted_zero` | `NS.count0 = 0` | `decode failure at index 0 -- itemCount zero` |
 | `y19_c_counted_negative` | `NS.count0 = -1` | `cannot store -1 instances of item 'a' in this version` |
+| `y19_g_counted_2p62` | `NS.count0 = 2⁶²` | `cannot store 4611686018427387904 instances of item 'a' in this version` |
 | `y19_c_counted_int_max` | `NS.count0 = Int.max` | `cannot store 9223372036854775807 instances of item 'a' in this version` |
 | `y19_d_counted_int_max_minus_1` | `NS.count0 = Int.max - 1` | `cannot store 9223372036854775806 instances of item 'a' in this version` |
 
@@ -1978,12 +1979,10 @@ These cases lack direct observations. The inputs that would settle them are name
   `y19_g_counted_2p28` has the largest observed multiplicity. The probes
   `y19_g_counted_2p29` and `y19_g_counted_2p30` (536,870,912 and
   1,073,741,824) both timed out on the oracle and were discarded without
-  goldens in `cb03b600e`. The largest accepted multiplicity remains unknown.
-  `y19_g_counted_2p48` and `y19_g_counted_2p62` set `NS.count0` to 2⁴⁸ and 2⁶² to
-  find where the range check starts, since rejections return at once while accepted
-  values above 2²⁸ timed out. A timeout of either again gives no bound.
-  The timed-out reads give no upper bound. The recorded successes and
-  rejections establish behavior only at the measured inputs.
+  goldens in `cb03b600e`. The 2⁴⁸ read also timed out and was discarded
+  without a golden in `69dc14b20`. The public golden for
+  `y19_g_counted_2p62` records rejection at 2⁶² with code 4864 and a nil
+  result. The largest accepted multiplicity remains unknown.
   Nashi adds duplicate counts with native overflow checking. For a keyed
   archive it requires the merged multiplicity to be representable as a run
   of object references, using the byte-size check of `NSSet.m`'s
@@ -1993,8 +1992,8 @@ These cases lack direct observations. The inputs that would settle them are name
   writing the merged set leaves a readable archive. The `CodingMembers`
   test merges 2³¹ and 2³¹ + 1, then writes and reads back a single
   multiplicity of 2³² + 1 in binary and XML.
-  No further probe is added: every read above 2²⁸ exceeded the one-second
-  budget (R19), so the limit cannot be bounded within a probe and stays open.
+  The timed-out reads exceeded the one-second budget (R19) and leave
+  acceptance at those inputs unresolved.
   Establishing the simulator limit needs a bounded read at the largest
   accepted count and the next integer. A single-field read at 2³² would
   distinguish the target choice from an unsigned 32-bit limit.
@@ -2064,8 +2063,8 @@ collection and value classes in secure binary and XML archives.
   `NS.count = -1` and `NS.count0` set to 0, -1, `Int.max - 1` or `Int.max`. The duplicate reference
   decodes without error to one distinct member with multiplicity 2.
   `y19_g_counted_2p28` records a successful read at multiplicity 2²⁸.
-  The larger attempts at 2²⁹ and 2³⁰ timed out, leaving the upper limit
-  open (see "Not probed").
+  The oracle rejected 2⁶² with code 4864. Reads at 2²⁹, 2³⁰ and 2⁴⁸
+  timed out, leaving the largest accepted value open (see "Not probed").
 
 ### Target dependencies
 
