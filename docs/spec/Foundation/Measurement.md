@@ -458,7 +458,7 @@ subclasses return a value and are recorded: `equal_plain_unit_class`,
 
 ## Probes
 
-The target judge reported 256 public probes passing. Every member and operator of `Measurement` has
+The target judge reported 301/301 public probes passing. Every member and operator of `Measurement` has
 one compile probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under
 `compileProbe`) and at least three behavior probes (normal, boundary, interaction). The nine
 class entries (`Unit`, `Dimension`, the unit classes, the converters, `NSMeasurement`) and the
@@ -480,7 +480,7 @@ No probe depends on the locale, the time zone, the clock, or the file system.
 conformances, and the `_ObjectiveCBridgeable` requirements) and, in
 `Sources/Foundation/Measurement/`, `Units.swift` (`Unit`,
 `Dimension`, the converters, the four unit classes) and `NSMeasurement.swift`, including
-`init?(coder:)` of every class. The classes carry the Objective-C names of the pages'
+the keyed decoders for `Unit`, `Dimension`, `UnitConverterLinear` and `NSMeasurement`. The classes carry the Objective-C names of the pages'
 Objective-C side (`NSUnit`, `NSDimension`, `NSUnitConverter`, `NSUnitConverterLinear`,
 `NSUnitLength`, `NSUnitMass`, `NSUnitDuration`, `NSUnitTemperature`, `NSMeasurement`). Beyond
 the page members they declare what the listed conformances require: `init?(coder:)` (also on
@@ -675,6 +675,11 @@ Conformances
   and read successfully and return objects of the original subclass, including when the
   allowed class is its superclass. The decoded symbols are `goal`, `point`, `cubit` and
   `span`, respectively.
+- The classes tested in `unit_supports_secure_coding` all report true, including the app
+  subclass. `UnitConverterLinear` and `NSMeasurement` also report true
+  (`linear_supports_secure_coding`, `nsmeasurement_supports_secure_coding`).
+- The kilometers converter is linear with coefficient 1000 and constant +0.0
+  (`dimension_converter_predefined`, `units_table_length`).
 - `dimension_init_converter_identity` records that a dimension stores the converter instance
   passed to its initializer. `dimension_base_unit_identity` records that all four unit
   classes return their predefined base unit instance from `baseUnit()`.
@@ -727,6 +732,10 @@ Conformances
 - A secure linear converter archive carries `NS.coefficient` and `NS.constant`. The round
   trips recover coefficient 2 and constant 3 in one case, and a NaN coefficient and negative
   zero constant in the other (`linear_coder_round_trip`, `linear_coder_nan`).
+- Four units made with the one-argument linear initializer and coefficient 0.25 convert to
+  1 kg (`linear_init_coefficient_convert`). An `NSMeasurement` initialized with 2.5 and the
+  predefined meters unit stores 2.5 and exposes the same unit instance
+  (`nsmeasurement_init_stores`).
 - `NSMeasurement` preserves the tested negative zero, NaN, positive infinity and least
   positive subnormal (`nsmeasurement_init_nonfinite`). A copy retains the value and unit
   object (`nsmeasurement_copy_fields`). A secure archive round trip recovers 7.25 °C with
@@ -796,6 +805,9 @@ recorded as the hex of `bitPattern` wherever the last bit decides.
   plain unit and a user `Unit` subclass (`unit_copy_zone`); a copy used as a `Measurement` unit
   gives `===` on `Measurement.unit` (`unit_copy_measurement`); a copy of a custom dimension keeps
   `converter` `===` (`unit_copy_converter`).
+  The copy used to construct a measurement is both its stored unit and the original unit
+  (`unit_copy_measurement`). The copied dimension retains its original converter instance
+  (`unit_copy_converter`).
 - U5 `NSSecureCoding`: `supportsSecureCoding` of `Unit`, `Dimension`, `UnitLength`,
   `UnitTemperature` and a user subclass of `Unit` that does not override it
   (`unit_supports_secure_coding`); a secure archive of a user `Unit` subclass read with
@@ -1008,6 +1020,10 @@ pairwise probes exercise selected pairs. All three groups record doubles as bits
   ps, 1 s in ms; temperature −40 °C in °F, 0 °F in °C, 98.6 °F in °C, 0 °C in °F, 100 °C in °F
   (`units_length_pairwise`, `units_mass_pairwise`, `units_duration_pairwise`,
   `units_temperature_pairwise`).
+  The pairwise goldens record 5280 ft for 1 mi and the double immediately below 1000 nm
+  for 1 µm (`units_length_pairwise`). They record Fahrenheit results with bit patterns
+  `0xc0440000000001e2` for −40 °C and `0x406a7fffffffff40` for 100 °C
+  (`units_temperature_pairwise`).
 - P4 Centigrams as the source of a non-base pair: `Measurement(value: 1, unit:
   UnitMass.centigrams).converted(to: .milligrams)`, the value as bits and the unit's symbol
   (`units_mass_centigrams_convert`).
