@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSIndexSet/r5_unkeyed_decode_zero_length_with_new_error",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "requests",
+      "kind": "value",
+      "value": ["value I", "value I", "value I"]
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "error_set",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "580884a93ec81139f7d9614441ce31db76f280802ca2dcfb66c93498f589295a"
+}
