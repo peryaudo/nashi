@@ -3,7 +3,8 @@
 
 **Ten-entry replacement (ADR-0140): done.** The kept branch already
 contains the probe author's replacement. All ten entries equal those in main
-`092113d47` in keys, key order and values. The entry names and their placement
+`13b4daa42` in keys, key order and values, `area`, `compileProbe` and
+`membersTranscribed` included. The entry names and their placement
 in the branch's file are described under [Target dependencies](#target-dependencies).
 
 Spec memo for the two protocols `NSCoding` and `NSSecureCoding` (their requirements
@@ -2190,9 +2191,7 @@ Foundation/Measurement, the eight class entries under `Foundation/TypeIndex`.
 Under ADR-0140 these ten entries (`JSONSerialization`,
 `NSGetSizeAndAlignment(_:_:_:)` and the eight `Unit` classes) are main's, taken
 verbatim. All ten entries were rechecked against `api-docs/Foundation.json`
-at main `092113d47`: the text of each entry is the same byte for byte, and a
-trial merge of the branch with that commit (`git merge-tree`) reports no
-conflict in the file. The entries name
+at main `13b4daa42`: the text of each entry is the same byte for byte. The entries name
 `Foundation/TypeIndex` compile probes from main. Two of the ten also have a
 compile probe and golden under NSCoding, retained as coverage that no API
 listing entry names: `compile_class_JSONSerialization` and
@@ -2207,6 +2206,11 @@ in a scratch repository holding only that file, with main's
 `tools/api-docs-merge` as the merge driver. The rebase succeeded, and its
 result holds every entry of main unchanged and in main's order, followed by the
 entries only the branch has. No entry is moved on the branch.
+
+The same holds against main `13b4daa42`: `tools/api-docs-merge`, run on copies
+of the three files (merge base, main, branch), reports no conflict. Its result
+begins with main's entries unchanged and in main's order, so the ten stand there
+as in main, in content and in order among themselves.
 
 Main later moved the `NSCalendar.Identifier` entry to
 `Foundation/DateComponents` (main `5eb3e398f`), so a trial merge listed that
