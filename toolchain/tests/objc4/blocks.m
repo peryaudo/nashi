@@ -73,6 +73,7 @@ int main(void)
     Class base = objc_getClass("NSBlock");
     CHECK(base != Nil);
     CHECK(class_getSuperclass(base) == [NSObject class]);
+    CHECK(class_getSuperclass([NSObject class]) == Nil);
 
     // The three kinds and their classes.
     IntBlock global = ^(int x) { return x + 1; };
@@ -116,6 +117,8 @@ int main(void)
     CHECK(heap != stack);
     CHECK(object_getClass(heap) == (Class)_NSConcreteMallocBlock);
     CHECK_STR(object_getClassName(heap), class_getName((Class)_NSConcreteMallocBlock));
+    // Foundation/BlockClasses N3 records the name of the heap class after copying.
+    CHECK_STR(object_getClassName(heap), "__NSMallocBlock__");
     CHECK([object retainCount] == 2);
     CHECK(heap(5) == 22);
     factor = 100;

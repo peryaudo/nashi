@@ -62,10 +62,10 @@ in the Swift resource directory so clients load that version of the runtime.
   balanced [BPT]. A block property is declared `copy`, and ARC copies blocks where needed [POC].
 - D3. In Swift, a value of a `@convention(block)` function type is a reference to an
   Objective-C block object. It is compatible with `id` [TSPL].
-- D4. The compiler puts a block literal inside a function on the stack, with the stack area as
-  its `isa`. A block literal at file scope, or one that captures nothing, gets the global area as
-  its `isa` and the global flag [ABI]. That rule is for clang's blocks. No source says which
-  form Swift emits (N1–N5).
+- D4. In Clang, a capturing literal inside a function starts with the stack area as its
+  `isa`. A file-scope literal or a literal without captures uses the global area and the
+  global flag [ABI]. This distinction describes the original Objective-C literals. It
+  does not predict the class of a Swift block converted to `AnyObject` (N1–N5).
 - D5. A non-escaping block carries the global flag too, so copying it returns the original
   [ABI]. Its `isa` is not stated.
 - D6. Lead [libclosure]: `_Block_copy` returns a global block unchanged. For a block already on
@@ -127,6 +127,16 @@ inspection. They do not establish where the original literal was stored (D4–D5
 `n6_names_compare` records equality in all four comparisons of the N1–N4 names.
 `n6_copy_of_copy` finds the second copy identical to the first, consistent with D6.
 The captured counters remain 1.
+
+### Mapping the observation to the runtime
+
+The N3 probes inspect a copy of a Swift block. On the target, the native test
+`toolchain/tests/objc4/blocks.m` also exercises the transition that N3 cannot show.
+It checks that a capturing Objective-C literal uses `_NSConcreteStackBlock` before
+`Block_copy` and that the copy uses `_NSConcreteMallocBlock` (D4, D6). It checks the
+heap class name against `n3_name_copy_capture` and the hierarchy through the root
+against `n3_chain_copy_capture`. The storage symbols identify the classes in that
+test independently of their registered names.
 
 ### Other observations
 
