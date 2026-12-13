@@ -172,7 +172,14 @@ The overlay's storage and forwarding details are historical implementation detai
   `header_non_ascii_name_case_struct`, and `header_add_after_set_empty_struct`.
   The `header_*_struct` probes for empty names, spaces, colons, reserved fields, CRLF
   and LF show that all these names are stored, surrounding spaces are preserved,
-  and values containing CRLF or LF are rejected. Setting nil for an absent field
+  and values containing CRLF or LF are rejected by `setValue` on a field with no value.
+  The other CR and LF paths have their own `*_struct` and `*_mut` probes: a bare CR
+  (`header_value_with_cr_*`), a `setValue` on a field that already has a value
+  (`header_set_crlf_existing_*`), `addValue` (`header_add_crlf_absent_*`,
+  `header_add_crlf_existing_*`, `header_add_cr_existing_*`, `header_add_lf_existing_*`)
+  and dictionary assignment (`header_assign_crlf_absent_*`,
+  `header_assign_crlf_existing_*`, `header_assign_bare_cr_lf_*`). The golden of each
+  is the statement of what that path does. Setting nil for an absent field
   creates an empty dictionary (`header_set_nil_on_absent_struct`). Contrary to a
   replacement reading of H5, assignment merges dictionaries, and assigning nil leaves
   the fields in place (`header_assign_replaces_struct`, `header_assign_nil_struct`).
