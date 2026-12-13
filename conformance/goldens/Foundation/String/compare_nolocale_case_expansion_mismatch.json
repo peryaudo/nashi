@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/String/compare_nolocale_case_expansion_mismatch",
+  "records": [
+    {
+      "key": "sTvsSharpAB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "sTvsSharpBA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "ssvsSharpAB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ssvsSharpBA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ligvsFFIAB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ligvsFFOBA",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4cdae6e48047791e80fbf30eb66de41d1ef00aaae18cfdd7c90e47045a5c8493"
+}

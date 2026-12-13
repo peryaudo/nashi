@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/String/range_nolocale_case_expansion",
+  "records": [
+    {
+      "key": "sharpFwd",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "sharpBack",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "ligFooCI",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "ligFfiCI",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "ligFooLit",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "ligFfiLit",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "ligInText",
+      "kind": "value",
+      "value": [1, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef8866b084bf30f156ae6d6129378497807ceadd05e831196cb2b7ab03b7975d"
+}
