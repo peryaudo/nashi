@@ -528,12 +528,17 @@ The overlay's storage and forwarding details are historical implementation detai
   secure coding off and on. The `accept` probes use the names of U37 and the
   `custom` probes the names of U39. For each name, one probe has that header
   alone, one adds a second field (`_second_header`) and one adds a body
-  (`_body`). Each records the public, outer archive and payload spellings. The
-  golden of each states which spelling that condition gives.
+  (`_body`). In all six probes, the public dictionary, outer archive and
+  payload use the same spelling across both formats and secure-coding modes.
+  The field is spelled `Accept` in the accept probes and `x-key` in the custom
+  probes. The second field keeps its `X-Test` spelling.
 - U56. `coding_archive_header_case_adds_then_set_accept` and
   `coding_archive_header_case_adds_then_set_custom` append twice and set with
   three casings, and record the same views immediately after the set, with no
-  final append. The first repeats the start of the `Accept` sequence in U39.
+  final append. The public dictionary, outer archive and payload all use
+  `Accept` and `X-KEY`, respectively, across both formats and secure-coding
+  modes. The public and outer dictionaries contain `c` and the payload
+  contains `[c]` in both probes.
 
 ### Not probed
 
