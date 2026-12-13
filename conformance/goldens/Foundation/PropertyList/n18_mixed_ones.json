@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/n18_mixed_ones",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "62706c6973743030a20102223f800000233ff0000000000000080b100000000000000101000000000000000300000000000000000000000000000019"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f97904e9f879a78d9587f6acb53a2fc0e222a2acca6870b0ec46351ae8e516a"
+}

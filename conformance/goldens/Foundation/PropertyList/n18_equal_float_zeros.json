@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/n18_equal_float_zeros",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "62706c6973743030a201012200000000080b0000000000000101000000000000000200000000000000000000000000000010"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc6e33543eff3c0f6fdc9e1e66a82d8ca92dbe02ce0ce5014460bb5e633fafcb"
+}

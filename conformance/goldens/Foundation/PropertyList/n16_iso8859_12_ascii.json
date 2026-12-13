@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/PropertyList/n16_iso8859_12_ascii",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "string": "a"
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a2c54b291760be2c719403106f6e3fdd5064d4d5beaab730433ead02f538be8"
+}

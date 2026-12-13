@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/n18_equal_double_ones",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "62706c6973743030a20101233ff0000000000000080b0000000000000101000000000000000200000000000000000000000000000014"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb964e40f28e49111eb2bd7e390bc3c39a86b0f1ce8fda417edfdd50b8ab42f0"
+}

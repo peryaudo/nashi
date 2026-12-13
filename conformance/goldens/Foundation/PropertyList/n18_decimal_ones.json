@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/n18_decimal_ones",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "62706c6973743030a20102233ff0000000000000233ff0000000000000080b14000000000000010100000000000000030000000000000000000000000000001d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a47963c95f00435281ce13992177910159a0ffd5e1e322ebdf8edd062a125a1"
+}

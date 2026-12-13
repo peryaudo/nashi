@@ -1,0 +1,32 @@
+{
+  "probe": "Foundation/PropertyList/n17_utf16le_no_bom_array",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          },
+          {
+            "string": "b"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64e117e7dddd302a1df9876d9f9708091584cafa4c4f14d00c776716b8f385a3"
+}

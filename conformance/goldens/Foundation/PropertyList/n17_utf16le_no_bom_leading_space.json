@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/PropertyList/n17_utf16le_no_bom_leading_space",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "string": "ab"
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3710258cb2c34257392cf9412fe032b527aa249d07ceca9371c5dff3aab9fb1"
+}

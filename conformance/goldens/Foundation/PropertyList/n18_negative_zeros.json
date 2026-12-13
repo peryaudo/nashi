@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/n18_negative_zeros",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "62706c6973743030a20102238000000000000000238000000000000000080b14000000000000010100000000000000030000000000000000000000000000001d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a8753930014876c6689c0d880d5bdb2b6069324ddbb448d8ff284a789aac799"
+}

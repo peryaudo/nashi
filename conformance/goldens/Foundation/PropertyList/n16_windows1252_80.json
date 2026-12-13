@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/PropertyList/n16_windows1252_80",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "string": "€"
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1df96dd92d78f595cb7d316dd2b8bb5061b38f960b18cb00f6f30fb0c2b657f0"
+}

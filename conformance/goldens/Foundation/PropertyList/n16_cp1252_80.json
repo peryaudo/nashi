@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/PropertyList/n16_cp1252_80",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "string": "€"
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88710f583c8ed8e0a4e2ed7fb83d4ef69fe711e94a28cff4149634e384a7bca8"
+}

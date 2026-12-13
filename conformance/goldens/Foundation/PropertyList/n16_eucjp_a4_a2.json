@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/PropertyList/n16_eucjp_a4_a2",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "string": "あ"
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18319116c3fa579cb20c5e7e900740b26be22fde09365e88c1d47d222f964b57"
+}

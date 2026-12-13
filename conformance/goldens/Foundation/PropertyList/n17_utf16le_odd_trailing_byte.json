@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/PropertyList/n17_utf16le_odd_trailing_byte",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "string": "ab"
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1319a894e793eef9c6d0d315a0ea2c629d62fd00df14d83f965db0f8a952b7b"
+}

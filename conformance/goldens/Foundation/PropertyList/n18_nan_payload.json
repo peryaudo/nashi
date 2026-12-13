@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/n18_nan_payload",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "62706c6973743030a20101237ff8000000000000080b0000000000000101000000000000000200000000000000000000000000000014"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99669827bc898b063873405e8cf36f4cf129a551c5e5d6deab59aa1465f264cd"
+}
