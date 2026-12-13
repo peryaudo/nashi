@@ -3,7 +3,7 @@
 import Foundation
 import ProbeKit
 
-private let blockFileScope: @convention(block) () -> Void = {}
+nonisolated(unsafe) private let blockFileScope: @convention(block) () -> Void = {}
 
 private func chainNames(_ o: AnyObject) -> [String] {
     var out: [String] = []
