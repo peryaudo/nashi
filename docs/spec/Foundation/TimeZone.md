@@ -535,9 +535,7 @@ Only what the cited goldens record (R70); everything else is open above.
   `names_en_gb_ja_jp`, and `names_fr_fr_de_de`.
 - Calendar descriptions use the stored time zone's description, including in
   DateComponents (U42, U44). On the target, assigning an equal zone to a Calendar
-  leaves its stored representation in place. In the DateComponents area,
-  `archive_xml_autoupdating_zone` changes the process default to a GMT zone
-  whose description is `GMT (0)` and leaves it set. The golden for
-  `description_calendar_and_time_zone` records `GMT` in the calendar field.
-  The default-zone setup must be explicit to settle the expected result in a
-  shared process.
+  leaves its stored representation in place. A probe that sets the process default zone
+  restores it, so a later probe in a shared process does not start with that zone's
+  representation. `archive_xml_autoupdating_zone` in the DateComponents area does so,
+  and `description_calendar_and_time_zone` there runs under the default it started with.

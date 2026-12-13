@@ -3,6 +3,8 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_DateComponents_archive_xml_autoupdating_zone(_ r: Recorder) {
+    let saved = NSTimeZone.default
+    defer { NSTimeZone.default = saved }
     NSTimeZone.default = TimeZone(identifier: "GMT")!
     let n = NSDateComponents()
     n.timeZone = TimeZone.autoupdatingCurrent
