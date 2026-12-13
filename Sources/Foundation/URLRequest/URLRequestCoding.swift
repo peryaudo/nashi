@@ -88,7 +88,7 @@ private func encodeRequestArchive(_ state: RequestState, with coder: NSKeyedArch
         for (index, property) in properties.enumerated() {
             coder.encode(property, forKey: securePropertyPrefix + String(index))
         }
-        if !hasHTTPProperties { coder.encode(nil, forKey: "__nsurlrequest_proto_props") }
+        coder.encode(nil, forKey: "__nsurlrequest_proto_props")
     } else {
         for property in properties { coder.encode(property) }
         coder.encode(nil as Any?)

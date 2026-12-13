@@ -224,6 +224,8 @@ Coding, copying and types
   in both XML archive modes. The first three numbered fields describe the archive
   prefix and positional property count. Nonsecure archives continue with numbered
   fields, while secure archives use `__nsurlrequest_proto_prop_obj_0` onward.
+  Every sampled secure archive also has a null `__nsurlrequest_proto_props`
+  field, including those with an HTTP section.
   The URL, timeout, cache policy and cellular access occupy corresponding
   positions. Changing the timeout, policy or cellular access also changes a
   shared numeric field, consistent with flag bits 8, 7 and 3 respectively in
