@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/o11_sum_least_nonzero",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": "9221120237041090560"
+    },
+    {
+      "key": "is_zero",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d4ee3e0215c3cbdab9b1796c882fc818ab613fae4e8b2da828a5d2d2db1f193"
+}
