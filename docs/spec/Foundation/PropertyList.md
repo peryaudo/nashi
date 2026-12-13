@@ -19,10 +19,9 @@ only where it names the golden it rests on, and every other item stays a questio
 goldens answer probe by probe (`nashi-spec-author.md` R70). Where a page or the open source and a
 golden disagree, the golden decides (PROMPT.md §3), and the statement is then marked so.
 
-This is a baseline area (PROMPT.md §7.6 "Baseline areas"): it is not listed in
-`conformance/TARGET_AREAS.txt`, `import Foundation` in a probe is the toolchain's module, and the
-unit is this memo, the `api-docs` entries, the probes and their goldens. Nothing is written under
-`Sources/`.
+The baseline was measured with the toolchain module. The listing item adds the area to
+`conformance/TARGET_AREAS.txt` for the Nashi build (ADR-0055). The results recorded below for
+the toolchain describe that earlier baseline.
 
 The pages say what a property list is, name the three formats and say that the old ASCII one is
 only read, say that the write option is unused, that the read options are the mutability options
@@ -565,19 +564,18 @@ recorded only through reading back (B8).
   select elsewhere: `ascii7` (US-ASCII), `cp819` (ISO-8859-1), `unicode-1-1-utf-8` (UTF-8),
   `latin2` (ISO-8859-2) and `UTF32LE` (UTF-32 little-endian without separators). The record of
   each is the one of R10: the string read with its kind, or the error record with the format
-  pointee (preset `.binary`). The open answers per name are four, and the record tells them
-  apart: (a) success with the string `a`; (b) code 3840 with the debug description of the
-  failure to determine the encoding (R10's answer for `macintosh`); (c) code 3840 with the debug
-  description of an unknown encoding naming the declared name as written (R10's answer for the
-  parts); (d) any other error record (for `UTF32LE` the bytes are no valid UTF-32, so a name
-  that selects that encoding may fail in conversion rather than in the lookup). Unspecified:
-  confirm with a probe. What the open source predicts is N10's paragraph (the toolchain's ICU
-  maps `mac`, `csMacintosh`, `macroman`, `x-mac-roman` and `macos-0_2-10.2` to `windows-10000`,
-  which the table then refuses as Mac Roman; `x-mac-macintosh` and `x-mac-iso-8859-1` are
-  unknown; the four aliases resolve; `UTF32LE` is unknown); it is no oracle answer. A holdout
-  probe of R10 declares a name that no public probe of R10 declares (section "Probes": a holdout
-  probe repeats a public one with other inputs), and every probe name spells the declared name
-  in lower case with `_` for each separator (`r10_declared_csmacintosh`, `r10_declared_utf32le`).
+  pointee (preset `.binary`). The public goldens give these answers.
+
+  - `r10_declared_ascii7`, `r10_declared_cp819`, `r10_declared_unicode_1_1_utf_8` and
+    `r10_declared_latin2` return the string `a` and report XML.
+  - `r10_declared_windows_10000`, `r10_declared_mac_intosh`, `r10_declared_mac`,
+    `r10_declared_csmacintosh`, `r10_declared_macroman`, `r10_declared_x_mac_roman` and
+    `r10_declared_macos_0_2_10_2` give the same failure to determine the encoding as
+    `r10_declared_macintosh`.
+  - `r10_declared_x_mac_macintosh`, `r10_declared_x_mac_iso_8859_1`,
+    `r10_declared_iso8859_9223372036854775808` and `r10_declared_utf32le` give the unknown
+    encoding error with the original spelling. The two failure groups report Cocoa 3840
+    and leave the format at binary.
 
 ### P. The XML parser
 
@@ -778,6 +776,45 @@ the three formats, read with `[]`, `.mutableContainers`, `.mutableContainersAndL
 - L6. That both build with a deprecation warning and not an error is what their compile probes
   show; the oracle's diagnostics are recorded with them.
 
+### Oracle answers used in the listing item
+
+- V3, V4, W3. `v3_root_nsurl`, `v4_nsurl_array_depth1`, `v4_nsurl_dictionary_depth1` and
+  `v4_nsurl_depth3` reject the URL in all three formats. The write errors in
+  `w3_root_nsurl_xml` and `w3_root_nsurl_binary` identify CFURL.
+- V8, W9, R6. `v8_decimal` accepts the decimal in XML and binary only.
+  `w9_kind_decimal_1_5` writes 1.5 as a real and a binary double. The real survives
+  `r6_round_trip_w9_values_xml` and `r6_round_trip_w9_values_binary`.
+- M1, M4, L4. In `m1_levels_control_immutable` and `m1_levels_control_mutable` the
+  string and data report their respective immutable or mutable archiver classes. The data
+  after unarchiving tests as mutable in **both** controls. This also holds for the binary
+  and XML reads (`m1_levels_binary_none`, `m1_levels_xml_none`), for `m1_levels_openstep_none`,
+  for `m4_options_raw_3`, `m4_options_raw_4`, `m4_options_raw_5` and for
+  `l4_obsolete_read_levels_none`. In the XML reads just named the containers come back
+  mutable despite the default immutability described in D15. The binary read without
+  options gives immutable containers. These measurements do not establish whether a
+  direct mutation of an unarchived data object would succeed.
+- S1, S8. `s1_write_xml` and `s1_write_binary` match the direct bytes and counts with no
+  error. `s8_status_after_write` records status 2. `s8_two_writes` records the concatenation
+  and the individual byte counts.
+- S2–S4. `s2_stream_never_opened` and `s3_stream_closed` return zero without an error and
+  leave status 0 and 6 respectively. `s4_buffer_capacity_10` returns zero, changes no bytes
+  and leaves status 7 with Cocoa 3851 and an underlying error.
+- S5–S6. `s5_root_not_property_list` and `s5_member_not_property_list` return zero with
+  Cocoa 3851 naming CFNull and leave the output empty. `s6_failure_nil_error_pointer`
+  returns zero and continues.
+- S9, S13, S14. `s9_read_xml`, `s9_read_binary` and `s9_read_openstep` agree with data reads.
+  `s9_read_mutable_containers` records counts 5 and 2 after mutation. `s13_trailing_bytes`
+  returns the XML value with status 5 and no bytes available. `s14_half_read_stream`
+  succeeds after the caller reads two bytes.
+- S10, S15, E4. `s10_input_never_opened` and `s10_input_closed` throw Cocoa 3842 with
+  the debug description alone and retain status 0 and 6. `s15_missing_file` gives the same
+  code with an underlying error, POSIX 2 in `e4_stream_underlying_error`.
+- S11–S12. `s11_short_3_bytes`, `s11_short_5_bytes` and `s12_empty_stream` give Cocoa 3840
+  for too few bytes. `s11_short_6_bytes` succeeds, consistent with A8.
+- E1. `e1_read_error_bridging` and `e1_write_error_bridging` catch CocoaError with codes
+  3840 and 3851 respectively. Each NSError has the same code and both views have one
+  user info entry.
+
 ## Boundaries and interactions of each symbol
 
 The cases the probe stage covers for each entry beyond its compile probe (PROMPT.md §7.6 step
@@ -822,23 +859,20 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
 - N8. The stream members with file and socket streams other than S15's missing file.
 - N9. An instance of the class and its inherited `NSObject` members; no initializer is
   documented.
-- N10. Moved to R10 (continued): each name it listed is now read by a public probe of its own;
-  the paragraph below keeps what the open source predicts for them, which is no oracle answer.
-  Declared encoding names next to those of R10: other names of Mac Roman (`windows-10000`,
-  `mac_intosh`) and an ISO 8859 part that fits no integer (`ISO-8859-9223372036854775808`).
-  Nashi follows the open source and refuses them as R10's names are refused.
-  The same document can test `mac`, `csMacintosh`, `macroman`, `x-mac-roman` and `macos-0_2-10.2`.
-  The toolchain's ICU (swift-6.4.3-RELEASE) gives `windows-10000` for all five, so Nashi treats
-  them as Mac Roman. For `x-mac-macintosh`, the canonical lookup strips `x-mac-` and rejects
-  the table value zero. ICU has no alias for the full name, so the reader reports an unknown
-  encoding. `x-mac-iso-8859-1` has neither a table entry nor an ICU alias.
-  Other cases to try are `ascii7`, `cp819`, `unicode-1-1-utf-8` and `latin2` (ASCII, Latin-1,
-  UTF-8 and Latin-2 respectively), and `UTF32LE` (unknown because ICU gives no preferred name
-  under any of the three standards Core Foundation checks). These follow
-  [CFStringUtilities.c](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFStringUtilities.c),
-  [CFStringEncodingDatabase.c](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFStringEncodingDatabase.c)
-  and [CFICUConverters.c](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFICUConverters.c),
-  which asks ICU for Windows, Java and MIME names in that order.
+- N10. R10 settles the ASCII documents. To distinguish Latin-2 from Latin-1, declare
+  ISO-8859-2 and put byte A1 in the string. Nashi uses the toolchain ICU converter for
+  the encoding identified by [swift-foundation's charset list](https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/String/IANACharsetNames.swift).
+- N11. Inspect the underlying error of S4 (the implementation assumes POSIX ENOMEM),
+  try a buffer exactly large enough, and inspect the stream after a second open or a
+  zero-length read. The stream support here covers the memory, fixed buffer and file
+  input operations used in S. The declarations supporting those calls need independent
+  compile probes and availability checks against [Stream](https://developer.apple.com/documentation/foundation/stream),
+  [InputStream](https://developer.apple.com/documentation/foundation/inputstream) and
+  [OutputStream](https://developer.apple.com/documentation/foundation/outputstream).
+- N12. Try invalid decimal strings, nil and a decimal beyond binary64 precision. The
+  implementation uses Decimal parsing, assumes NaN on failure and uses its double
+  conversion for serialization. Try unarchiving a standalone NSData with only NSData
+  allowed and checking its class. The implementation applies M1 to direct data leaves.
 
 ## Ended the process
 
@@ -918,11 +952,6 @@ request lowers every name of the area and finds no repeat.
 
 Not a statement about Apple's behavior.
 
-- The area is a baseline area; nothing under `Sources/` is written for it. The later item that
-  lists the area in `conformance/TARGET_AREAS.txt` owes every public probe that is FAIL or TRAP
-  on Linux; by A1 the compile probes of `writePropertyList(_:to:format:options:error:)` and of
-  the two obsolete methods are among them, and `docs/known-gaps.md` lists the rest once the
-  Linux results exist.
 - Section "What Apple's open source says" may guide an implementation only where a golden
   agrees with it; where they differ the golden decides (PROMPT.md §3).
 - A call that ended the oracle's process becomes a trap on its stated precondition, never on a

@@ -111,8 +111,12 @@ if CommandLine.arguments.count > 1 {
     switch what {
     case "shift-jis":
         _ = read(Data("<?xml version=\"1.0\" encoding=\"Shift_JIS\"?><plist><array/></plist>".utf8))
-    case "latin2":
-        _ = read(declared("latin2", "a", .utf8))
+    case "latin3":
+        _ = read(declared("ISO-8859-3", "a", .utf8))
+    case "openstep-stream":
+        let stream = OutputStream(toMemory: ())
+        stream.open()
+        _ = Serialization.writePropertyList(["a", "b"], to: stream, format: .openStep, options: 0, error: nil)
     case "code-page":
         _ = read(Data("<?xml version=\"1.0\" encoding=\"windows-1252\"?><plist><array/></plist>".utf8))
     default: break
@@ -317,7 +321,12 @@ func declared(_ name: String, _ text: String, _ encoding: String.Encoding) -> Da
 }
 expect(read(declared("ISO-8859-1", "é", .isoLatin1)) as? String, "é", "r8_latin1_declared")
 expect(read(declared("latin1", "é", .isoLatin1)) as? String, "é", "an alias of the registry")
-// ICU aliases resolved by __CFStringEncodingGetFromICUName (PropertyList.md, N10).
+// ICU aliases resolved by __CFStringEncodingGetFromICUName (PropertyList.md, R10).
+var declaredFormat = Format.binary
+let latin2 = try Serialization.propertyList(from: declared("latin2", "a", .utf8), format: &declaredFormat)
+expect(latin2 as? String, "a", "r10_declared_latin2")
+expect(declaredFormat, .xml, "the format of Latin-2 text")
+expect(read(declared("ISO-8859-2", "¡", .isoLatin1)) as? String, "Ą", "byte A1 in Latin-2")
 expect(read(declared("cp819", "é", .isoLatin1)) as? String, "é", "Latin-1 by its ICU alias")
 expect(read(declared("ascii7", "a", .ascii)) as? String, "a", "ASCII by its ICU alias")
 expect(read(declared("unicode-1-1-utf-8", "é", .utf8)) as? String, "é", "UTF-8 by its ICU alias")

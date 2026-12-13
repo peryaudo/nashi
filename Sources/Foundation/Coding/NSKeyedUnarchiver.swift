@@ -266,7 +266,10 @@ open class NSKeyedUnarchiver: NSCoder {
         let result: AnyObject
         if let string = entry as? NSString {
             result = NSString(string: string)
-        } else if entry is NSNumber || entry is NSData || entry is NSDate {
+        } else if let data = entry as? NSData {
+            // PropertyList.md M1: even immutable data comes back mutable after unarchiving.
+            result = NSMutableData(bytes: data.bytes, length: data.length)
+        } else if entry is NSNumber || entry is NSDate {
             result = entry as AnyObject
         } else {
             return corrupt(nil)

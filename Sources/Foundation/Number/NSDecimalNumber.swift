@@ -1,30 +1,31 @@
 // SPDX-License-Identifier: Apache-2.0
 // https://developer.apple.com/documentation/foundation/nsdecimalnumber
-// NumberFormatter returns a decimal rendering of the parsed number
-// (generatesDecimalNumbers_precision, generatesDecimalNumbers_true_parses).
+// https://developer.apple.com/documentation/foundation/nsdecimalnumber/init(string:)
+// PropertyList.md V8, W9 and R6. Keep the decimal for decimalValue and give the
+// property-list writers the binary64 representation of the number.
 
 import ObjectiveC
-import FoundationEssentials
+@_spi(SwiftCorelibsFoundation) import FoundationEssentials
+import FoundationInternationalization
 
 @objc(NSDecimalNumber)
 open class NSDecimalNumber: NSNumber, @unchecked Sendable {
     private var decimal: Decimal?
 
-    public convenience init(string numberValue: String?) {
-        let value = numberValue.flatMap { Decimal(string: $0) } ?? .nan
-        self.init(value: Double(value.description) ?? .nan)
-        decimal = value
-    }
-
     open class var notANumber: NSDecimalNumber {
         NSDecimalNumber(value: Double.nan)
     }
 
-    open override var decimalValue: Decimal {
-        decimal ?? super.decimalValue
-    }
-
+    // NumberFormatter.md: generatesDecimalNumbers_precision, generatesDecimalNumbers_true_parses.
     open override var stringValue: String {
         decimal?.description ?? Decimal(string: super.stringValue)?.description ?? super.stringValue
     }
+
+    public convenience init(string numberValue: String?) {
+        let value = numberValue.flatMap { Decimal(string: $0) } ?? .nan
+        self.init(value: value._doubleValue)
+        decimal = value
+    }
+
+    open override var decimalValue: Decimal { decimal ?? super.decimalValue }
 }

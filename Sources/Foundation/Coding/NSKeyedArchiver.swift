@@ -17,6 +17,13 @@ private final class EncodingScope {
     }
 }
 
+// PropertyList.md M1. Report the same class the keyed writer uses for the object.
+extension NSObject {
+    @objc open var classForKeyedArchiver: AnyClass? {
+        NSKeyedArchiver.archiveClass(self)
+    }
+}
+
 @objc(NSKeyedArchiver)
 open class NSKeyedArchiver: NSCoder {
     private var scope = EncodingScope()
@@ -143,7 +150,7 @@ open class NSKeyedArchiver: NSCoder {
 
     // D14, Y15 and NSError.md D36. Swift's storage families descend from the
     // private bases in swiftlang/swift stdlib/public/stubs/SwiftNativeNSXXXBase.mm.gyb.
-    private func archiveClass(_ object: AnyObject) -> AnyClass {
+    fileprivate static func archiveClass(_ object: AnyObject) -> AnyClass {
         let cls: AnyClass = type(of: object)
         // Y15: inherited collection coding describes the cluster, even for an app subclass.
         if object is NSArray { return object is NSMutableArray ? NSMutableArray.self : NSArray.self }
@@ -219,7 +226,7 @@ open class NSKeyedArchiver: NSCoder {
 
         // R1, R4, R9 and PropertyList.md D2. Only the built-in immutable
         // values can be leaves. Frozen strings use NSMutableString (NSString.md O-M).
-        let cls: AnyClass = archiveClass(object)
+        let cls: AnyClass = (object as? NSObject)?.classForKeyedArchiver ?? Self.archiveClass(object)
         if cls == NSString.self || cls == NSNumber.self || cls == NSData.self ||
             (cls == NSMutableString.self && object.copy() as AnyObject === object) {
             objects.append(object)

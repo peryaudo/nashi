@@ -589,8 +589,7 @@ private struct PropertyListText {
             xml = bytes[skipped...]
             converted = nil
         case .other(let encoding, let skipped):
-            let encoding = StringEncoding(encoding, for: "PropertyListSerialization.propertyList(from:options:format:)")
-            guard let units = bytes.withUnsafeBytes({ decodeText(UnsafeRawBufferPointer(rebasing: $0[skipped...]), encoding) }) else {
+            guard let units = bytes.withUnsafeBytes({ decodePropertyListText(UnsafeRawBufferPointer(rebasing: $0[skipped...]), encoding) }) else {
                 throw corruptPropertyList("Could not determine the encoding of the XML data (string creation failed)")
             }
             converted = units

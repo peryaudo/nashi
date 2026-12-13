@@ -89,7 +89,8 @@ internal enum NamedEncoding {
         case 10000: self = .macRoman
         case 20127: self = .implemented(.ascii)
         case 28591: self = .implemented(.isoLatin1)
-        case 28592...28606, 65000: self = .known
+        case 28592: self = .implemented(.isoLatin2)
+        case 28593...28606, 65000: self = .known
         case _ where NamedEncoding.codePages.contains(page): self = .known
         default: return nil
         }

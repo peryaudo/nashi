@@ -19,6 +19,13 @@ import ObjectiveC
 import FoundationEssentials
 internal import NashiRuntime
 
+// PropertyList.md D11, E1. The CocoaError value already holds the user info.
+public typealias NSErrorPointer = AutoreleasingUnsafeMutablePointer<NSError?>?
+
+extension CocoaError {
+    public var errorCode: Int { code.rawValue }
+}
+
 public typealias NSErrorDomain = NSString
 
 public let NSCocoaErrorDomain: String = "NSCocoaErrorDomain"

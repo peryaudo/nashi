@@ -2,8 +2,7 @@
 // PropertyListSerialization (https://developer.apple.com/documentation/foundation/propertylistserialization),
 // from the pages of its members and the answers of the oracle (docs/spec/Foundation/PropertyList.md).
 // The three formats are read and written in ThirdParty/swift-corelibs-foundation/Sources/Foundation
-// (CFPropertyList.swift, CFPropertyListXML.swift, CFOldStylePList.swift, CFBinaryPList.swift). The two
-// members that take a stream are not declared: the target has no InputStream and no OutputStream yet.
+// (CFPropertyList.swift, CFPropertyListXML.swift, CFOldStylePList.swift, CFBinaryPList.swift).
 
 import FoundationEssentials
 
@@ -43,8 +42,8 @@ open class PropertyListSerialization: NSObject {
         do {
             try PropertyListValidator.validate(plist, format: format.rawValue)
         } catch let error as InvalidPropertyList {
-            throw propertyListError(
-                NSPropertyListWriteStreamError, "Property list invalid for format: \(format.rawValue) (\(error.reason))")
+            throw CocoaError(.propertyListWriteStream, userInfo: [
+                NSDebugDescriptionErrorKey: "Property list invalid for format: \(format.rawValue) (\(error.reason))"])
         }
         guard let data = written(plist, format) else {
             throw _GenericObjCError.nilError
@@ -57,9 +56,68 @@ open class PropertyListSerialization: NSObject {
         from data: Data, options opt: PropertyListSerialization.ReadOptions = [],
         format: UnsafeMutablePointer<PropertyListSerialization.PropertyListFormat>?
     ) throws -> Any {
-        let (object, read) = try readPropertyList(data, options: opt.rawValue)
-        format?.pointee = PropertyListFormat(rawValue: read)!
-        return object
+        do {
+            let (object, read) = try readPropertyList(data, options: opt.rawValue)
+            format?.pointee = PropertyListFormat(rawValue: read)!
+            return object
+        } catch {
+            throw CocoaError(.init(rawValue: error.code), userInfo: error.userInfo)
+        }
+    }
+
+    // S1–S8. Validate before sending any bytes. A stream may accept only part of a write.
+    open class func writePropertyList(
+        _ plist: Any, to stream: OutputStream, format: PropertyListFormat, options opt: WriteOptions, error outError: NSErrorPointer
+    ) -> Int {
+        precondition(format != .openStep, "OpenStep property lists cannot be written to a stream")
+        guard stream.streamStatus == .open else { return 0 }
+        do {
+            let bytes = try data(fromPropertyList: plist, format: format, options: opt)
+            return try bytes.withUnsafeBytes { raw in
+                let buffer = raw.bindMemory(to: UInt8.self)
+                var offset = 0
+                while offset < buffer.count {
+                    let remaining = buffer.count - offset
+                    let count = stream.write(buffer.baseAddress! + offset, maxLength: remaining)
+                    guard count > 0, count <= remaining else {
+                        throw streamError(stream, .propertyListWriteStream,
+                            "Property list writing could not be completed because the stream had an unknown error.")
+                    }
+                    offset += count
+                }
+                return offset
+            }
+        } catch {
+            outError?.pointee = error as NSError
+            return 0
+        }
+    }
+
+    // A8, S9–S15. Read from the current position through EOF, leaving the stream with the caller.
+    open class func propertyList(
+        with stream: InputStream, options opt: ReadOptions = [], format: UnsafeMutablePointer<PropertyListFormat>?
+    ) throws -> Any {
+        var bytes = Data()
+        var buffer = [UInt8](repeating: 0, count: 8192)
+        while true {
+            let count = stream.read(&buffer, maxLength: buffer.count)
+            guard count >= 0, count <= buffer.count else {
+                throw streamError(stream, .propertyListReadStream,
+                    "Property list reading could not be completed because the stream had an unknown error. Did you forget to open the stream?")
+            }
+            if count == 0 { break }
+            bytes.append(contentsOf: buffer.prefix(count))
+        }
+        guard bytes.count >= 6 else {
+            throw CocoaError(.propertyListReadCorrupt, userInfo: [NSDebugDescriptionErrorKey: "stream had too few bytes"])
+        }
+        return try propertyList(from: bytes, options: opt, format: format)
+    }
+
+    private static func streamError(_ stream: Stream, _ code: CocoaError.Code, _ text: String) -> CocoaError {
+        var info: [String: Any] = [NSDebugDescriptionErrorKey: text]
+        if let cause = stream.streamError { info[NSUnderlyingErrorKey] = cause as NSError }
+        return CocoaError(code, userInfo: info)
     }
 
     @available(iOS, introduced: 2.0, deprecated: 8.0, message: "Use data(fromPropertyList:format:options:)")

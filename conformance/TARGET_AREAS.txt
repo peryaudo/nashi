@@ -38,3 +38,4 @@ Foundation/NSObject
 Foundation/NotificationCenter
 Foundation/NumberFormatter
 Foundation/URL
+Foundation/PropertyList
