@@ -1,0 +1,32 @@
+{
+  "probe": "Foundation/NSCoding/y19_c_counted_negative",
+  "records": [
+    {
+      "key": "edit_applied",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain",
+        "localized": "*** -[NSCountedSet initWithCoder:]: cannot store -1 instances of item 'a' in this version"
+      }
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59afd9f972f47e9a22909b8a25d372717cbd59070a09247d98ecc33c5e6eb0d8"
+}

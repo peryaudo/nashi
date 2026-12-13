@@ -1,0 +1,74 @@
+{
+  "probe": "Foundation/NSCoding/y16_counted_set_other",
+  "records": [
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format_is_xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "top_keys",
+      "kind": "value",
+      "value": ["$archiver", "$objects", "$top", "$version"]
+    },
+    {
+      "key": "archiver",
+      "kind": "value",
+      "value": "NSKeyedArchiver"
+    },
+    {
+      "key": "version",
+      "kind": "value",
+      "value": 100000
+    },
+    {
+      "key": "objects_count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "top_dict_keys",
+      "kind": "value",
+      "value": ["root"]
+    },
+    {
+      "key": "top",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "root": {
+            "ref": {
+              "dict": {
+                "$class": {
+                  "ref": {
+                    "dict": {
+                      "$classes": ["NSCountedSet", "NSMutableSet", "NSSet", "NSObject"],
+                      "$classname": "NSCountedSet"
+                    }
+                  }
+                },
+                "NS.count": 2.0,
+                "NS.count0": 1.0,
+                "NS.count1": 3.0,
+                "NS.object0": {
+                  "ref": "p"
+                },
+                "NS.object1": {
+                  "ref": "q"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04326573f4b44b5cacec571c265a53fab4d2bed52ed7bc6f114da506fa57e214"
+}

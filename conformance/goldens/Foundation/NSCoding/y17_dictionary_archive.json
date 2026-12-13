@@ -1,0 +1,54 @@
+{
+  "probe": "Foundation/NSCoding/y17_dictionary_archive",
+  "records": [
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "top_keys",
+      "kind": "value",
+      "value": ["$archiver", "$objects", "$top", "$version"]
+    },
+    {
+      "key": "objects_count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "objects",
+      "kind": "value",
+      "value": [
+        "$null",
+        {
+          "dict": {
+            "$class": "<ref>",
+            "NS.keys": ["<ref>"],
+            "NS.objects": ["<ref>"]
+          }
+        },
+        "k",
+        1.0,
+        {
+          "dict": {
+            "$classes": ["NSMutableDictionary", "NSDictionary", "NSObject"],
+            "$classname": "NSMutableDictionary"
+          }
+        }
+      ]
+    },
+    {
+      "key": "top",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "root": "<ref>"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15af1d7b0eb84c493e18f84862f577fa715d5d90caf1c459f3c8b95f7fad0d16"
+}

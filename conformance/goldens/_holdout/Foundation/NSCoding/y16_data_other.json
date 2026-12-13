@@ -1,0 +1,56 @@
+{
+  "probe": "Foundation/NSCoding/y16_data_other",
+  "records": [
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format_is_xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "top_keys",
+      "kind": "value",
+      "value": ["$archiver", "$objects", "$top", "$version"]
+    },
+    {
+      "key": "archiver",
+      "kind": "value",
+      "value": "NSKeyedArchiver"
+    },
+    {
+      "key": "version",
+      "kind": "value",
+      "value": 100000
+    },
+    {
+      "key": "objects_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "top_dict_keys",
+      "kind": "value",
+      "value": ["root"]
+    },
+    {
+      "key": "top",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "root": {
+            "ref": {
+              "data": []
+            }
+          }
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8020292a35000867cde4acecedf1a13008a1b50f568b49cb96cfe4c83f408b9"
+}

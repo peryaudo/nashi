@@ -1,0 +1,32 @@
+{
+  "probe": "Foundation/NSCoding/y19_a_set_null_member_other",
+  "records": [
+    {
+      "key": "edit_applied",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4865,
+        "domain": "NSCocoaErrorDomain",
+        "localized": "The data couldn’t be read because it is missing."
+      }
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2035d43815bb9fb04d279c6bcb407f28fc05c8dda79684a27335739774bd4ce5"
+}

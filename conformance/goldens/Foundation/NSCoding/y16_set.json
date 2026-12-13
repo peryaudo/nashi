@@ -1,0 +1,73 @@
+{
+  "probe": "Foundation/NSCoding/y16_set",
+  "records": [
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format_is_xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "top_keys",
+      "kind": "value",
+      "value": ["$archiver", "$objects", "$top", "$version"]
+    },
+    {
+      "key": "archiver",
+      "kind": "value",
+      "value": "NSKeyedArchiver"
+    },
+    {
+      "key": "version",
+      "kind": "value",
+      "value": 100000
+    },
+    {
+      "key": "objects_count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "top_dict_keys",
+      "kind": "value",
+      "value": ["root"]
+    },
+    {
+      "key": "top",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "root": {
+            "ref": {
+              "dict": {
+                "$class": {
+                  "ref": {
+                    "dict": {
+                      "$classes": ["NSSet", "NSObject"],
+                      "$classname": "NSSet"
+                    }
+                  }
+                },
+                "NS.objects": [
+                  {
+                    "ref": "a"
+                  },
+                  {
+                    "ref": "b"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c4b711fa88f402a95240dc9efcd7bac41b3bb5944273183955d7f9a196acd96"
+}

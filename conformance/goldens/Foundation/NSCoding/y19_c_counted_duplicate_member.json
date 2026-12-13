@@ -1,0 +1,35 @@
+{
+  "probe": "Foundation/NSCoding/y19_c_counted_duplicate_member",
+  "records": [
+    {
+      "key": "edit_applied",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "count": 1,
+        "counts": {
+          "a": "2"
+        },
+        "is_counted": true,
+        "members": ["a"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df780f6ff4fabdebc0f2480aa6eda941b82425fefb7747324366d707a5c6a023"
+}

@@ -1,0 +1,32 @@
+{
+  "probe": "Foundation/NSCoding/y19_b_dict_fewer_objects_other",
+  "records": [
+    {
+      "key": "edit_applied",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain",
+        "localized": "counts dont match between objects (1) and keys (2)"
+      }
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f4029c60593345c08d385e4ab7071c4cd1590665d9aa38e2235955be4ce60df"
+}

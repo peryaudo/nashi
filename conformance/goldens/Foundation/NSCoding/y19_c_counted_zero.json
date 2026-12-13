@@ -1,0 +1,32 @@
+{
+  "probe": "Foundation/NSCoding/y19_c_counted_zero",
+  "records": [
+    {
+      "key": "edit_applied",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain",
+        "localized": "*** -[NSCountedSet initWithCoder:]: decode failure at index 0 -- itemCount zero"
+      }
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bf6bd64be074ca0ec3a81458af08408330ccc9d15b90be9048d63ef8b9cc084"
+}

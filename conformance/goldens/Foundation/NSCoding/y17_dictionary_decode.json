@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/NSCoding/y17_dictionary_decode",
+  "records": [
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_subclass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "599159214bb5073359714a3d03a113e5c81216fa4ea34b0e150bfbd11399222e"
+}

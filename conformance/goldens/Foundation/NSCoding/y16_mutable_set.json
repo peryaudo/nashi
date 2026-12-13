@@ -1,0 +1,70 @@
+{
+  "probe": "Foundation/NSCoding/y16_mutable_set",
+  "records": [
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format_is_xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "top_keys",
+      "kind": "value",
+      "value": ["$archiver", "$objects", "$top", "$version"]
+    },
+    {
+      "key": "archiver",
+      "kind": "value",
+      "value": "NSKeyedArchiver"
+    },
+    {
+      "key": "version",
+      "kind": "value",
+      "value": 100000
+    },
+    {
+      "key": "objects_count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "top_dict_keys",
+      "kind": "value",
+      "value": ["root"]
+    },
+    {
+      "key": "top",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "root": {
+            "ref": {
+              "dict": {
+                "$class": {
+                  "ref": {
+                    "dict": {
+                      "$classes": ["NSMutableSet", "NSSet", "NSObject"],
+                      "$classname": "NSMutableSet"
+                    }
+                  }
+                },
+                "NS.objects": [
+                  {
+                    "ref": "a"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "437b7b7efc3b2eaf25d531d23b0326d4507ef760219754ea286e0284d4e2c177"
+}

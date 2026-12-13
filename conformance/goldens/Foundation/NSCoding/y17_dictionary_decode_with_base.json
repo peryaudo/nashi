@@ -1,0 +1,37 @@
+{
+  "probe": "Foundation/NSCoding/y17_dictionary_decode_with_base",
+  "records": [
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_subclass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": {
+        "count": 1,
+        "entries": ["k=1"],
+        "is_dictionary": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a08d6a1b477d3c275fe29ccd9a9cc3abdbc0100406a3218e56e88d72cd66aea5"
+}

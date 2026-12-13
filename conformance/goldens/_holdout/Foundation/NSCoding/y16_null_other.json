@@ -1,0 +1,81 @@
+{
+  "probe": "Foundation/NSCoding/y16_null_other",
+  "records": [
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format_is_xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "top_keys",
+      "kind": "value",
+      "value": ["$archiver", "$objects", "$top", "$version"]
+    },
+    {
+      "key": "archiver",
+      "kind": "value",
+      "value": "NSKeyedArchiver"
+    },
+    {
+      "key": "version",
+      "kind": "value",
+      "value": 100000
+    },
+    {
+      "key": "objects_count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "top_dict_keys",
+      "kind": "value",
+      "value": ["root"]
+    },
+    {
+      "key": "top",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "root": {
+            "ref": {
+              "dict": {
+                "$class": {
+                  "ref": {
+                    "dict": {
+                      "$classes": ["NSArray", "NSObject"],
+                      "$classname": "NSArray"
+                    }
+                  }
+                },
+                "NS.objects": [
+                  {
+                    "ref": {
+                      "dict": {
+                        "$class": {
+                          "ref": {
+                            "dict": {
+                              "$classes": ["NSNull", "NSObject"],
+                              "$classname": "NSNull"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2f49dde66ad910e20977b71db902e003f30751ee952a8461eca86c9e7d2479c"
+}
