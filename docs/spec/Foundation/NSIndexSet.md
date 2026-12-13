@@ -979,6 +979,9 @@ QUARANTINED; the 27 are the same, and the new probe passes on Linux.
 
 ## On the target
 
+After the landing repair, `make conform FILTER=Foundation/NSIndexSet` reported
+318/318 public probes PASS on the Nashi target, including all 35 coding probes.
+
 The landing repair uses the simulator records [R1–R11](#archive-fields-and-malformed-records-observed).
 The keyed encoder omits data for zero ranges and supplies mutable data
 for multiple ranges. The decoder checks for the data key before requesting
