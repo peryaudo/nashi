@@ -145,7 +145,10 @@ private func decodeRequestArchive(_ coder: NSKeyedUnarchiver) -> RequestStorage?
         hasExplicitCachePolicy: flags.int64Value & RequestArchiveFlag.explicitCachePolicy != 0,
         hasExplicitTimeout: flags.int64Value & RequestArchiveFlag.explicitTimeout != 0
     )
-    // U28: pipelining reads back as false even when its archive flag is set.
+    // U33: decoding preserves the explicit assignment flag and resets its value to false.
+    if flags.int64Value & RequestArchiveFlag.pipelining != 0 {
+        state.httpShouldUsePipelining = false
+    }
     state.httpShouldHandleCookies = cookies.boolValue
     state.networkServiceType = NSURLRequest.NetworkServiceType(rawValue: UInt(truncatingIfNeeded: service.int64Value))!
     state.mainDocumentURL = read(4, [NSURL.self]) as? URL

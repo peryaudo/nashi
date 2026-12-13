@@ -283,11 +283,9 @@ The overlay's storage and forwarding details are historical implementation detai
   supplying their default values to each initializer. The target marks nondefault
   initializer values as explicit and always marks property assignments as explicit.
   Property assignments of the defaults are probed (U33).
-- Probe `coding_archive_fields_method_nil_after_put` records the HTTP section after
-  `URLRequest.httpMethod` goes PUT then nil before bridging and archiving. The GET reassignment probe uses the
-  non-optional `NSMutableURLRequest.httpMethod`.
-- Probes `coding_rearchive_decoded_pipelining_true` and `_false` re-archive requests decoded
-  from archives with explicit pipelining assignments and record the flag and HTTP section.
+- Archive a fresh structure after setting its method to nil. The target keeps
+  the method implicit in this case. Compare the archive's property count with an
+  untouched request and one assigned GET explicitly.
 - Cross-decode simulator and target archives for mutable and immutable requests
   in both coding modes to verify wire compatibility.
 - Blocked: the target has no `InputStream`, so body-stream probes (assignment exclusion, copying,
