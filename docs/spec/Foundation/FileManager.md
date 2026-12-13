@@ -1209,3 +1209,7 @@ At `88da7d597`, `harness/long-run wait filemanager-conform` reported
 `state=exited` and `exit=killed` for `make conform FILTER=Foundation/FileManager`.
 The judge printed only its invocation. Both TypeIndex entries matched main
 in key order and values, and the area was listed once.
+
+At `3dddd8322`, `filemanager-current` printed only
+`tools/conform --filter Foundation/FileManager` before `harness/long-run wait`
+reported `state=exited` and `exit=killed`. The judge returned no target verdict.
