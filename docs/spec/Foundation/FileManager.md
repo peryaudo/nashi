@@ -1183,3 +1183,8 @@ the judge returned a target verdict.
 
 At `a88d5f886`, `fm-area-review` printed `tools/conform --filter Foundation/FileManager`.
 The harness then reported `state=exited` and `exit=killed`. The judge returned no verdict.
+At `2f297db5c`, the `fm` run of `make conform FILTER=Foundation/FileManager`
+printed only the conform invocation before `harness/long-run wait fm`
+reported `state=exited` and `exit=killed`. The judge returned no verdict.
+Both TypeIndex entries matched main in key order and values, and the target
+area was listed once.
