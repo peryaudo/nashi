@@ -247,7 +247,7 @@ open class NSKeyedArchiver: NSCoder {
         if cls != archiveClass {
             return (archiveClass as? NSSecureCoding.Type)?.supportsSecureCoding == true
         }
-        let selector = #selector(getter: NSSecureCoding.supportsSecureCoding)
+        let selector = sel_registerName("supportsSecureCoding")
         guard let inherited = class_getClassMethod(class_getSuperclass(cls), selector) else { return true }
         return class_getClassMethod(cls, selector) != inherited
     }
