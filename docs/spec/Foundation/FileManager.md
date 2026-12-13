@@ -786,7 +786,12 @@ Change time across a creation-date read
   of the sandbox can make.
 - App-declared packages (B24, documentation only). The oracle host's `Info.plist` is fixed, so a
   probe source cannot declare a type: both forms of B24 are `Info.plist` entries of the app
-  [D-pkg, D-uttype]. The runtime initializer of an app-owned type is no substitute:
+  [D-pkg, D-uttype]. Only the half without a declaration is observed:
+  `enumerator_url_package_metadata` visits the children of the `.zzqpkg` directories, and
+  `resource_values_is_package_key` records `false` for `novel.zzqpkg`. A probe cannot supply
+  the other half by writing a bundle with its own `Info.plist` into the sandbox: the
+  declarations B24 describes are those of an app, and this memo knows of no public call that
+  registers such a directory's types. The runtime initializer of an app-owned type is no substitute:
   `UTType(exportedAs:conformingTo:)` takes an identifier and a parent type, and no filename
   extension
   (https://developer.apple.com/documentation/uniformtypeidentifiers/uttype-swift.struct/init(exportedas:conformingto:),
