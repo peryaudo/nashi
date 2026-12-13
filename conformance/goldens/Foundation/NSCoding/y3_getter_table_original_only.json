@@ -4,7 +4,7 @@
     {
       "key": "class_names",
       "kind": "value",
-      "value": ["OracleHost.NSC_y3_table_orig_Base"]
+      "value": ["<module>.NSC_y3_table_orig_Base"]
     },
     {
       "key": "getter_calls",
@@ -34,5 +34,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c5ec512c92aa4b5f8aaca22ab693ba4ee7ad09c566c7db251903cccbf76dff90"
+  "source_sha256": "41c86672d51a1e90673bee2026a41fe803bd11c6d5c6a38788448cf25af67e26"
 }

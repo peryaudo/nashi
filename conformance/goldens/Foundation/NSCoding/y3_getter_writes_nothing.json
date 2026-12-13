@@ -4,7 +4,7 @@
     {
       "key": "class_names",
       "kind": "value",
-      "value": ["OracleHost.NSC_y3_writes_nothing_Node"]
+      "value": ["<module>.NSC_y3_writes_nothing_Node"]
     },
     {
       "key": "top_keys",
@@ -44,5 +44,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "bb8a0d2f21ce643baf5f12043c323917435ac2c4bf44cfd1ca979ce3bfffc87a"
+  "source_sha256": "ce36a3b94930a99a5b7bc71eebdffe49a9984f5fc09582ab02db5a54e4140f1f"
 }

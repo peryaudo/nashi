@@ -4,7 +4,7 @@
     {
       "key": "class_names",
       "kind": "value",
-      "value": ["OracleHost.NSC_y3_answers_nil_Node"]
+      "value": ["<module>.NSC_y3_answers_nil_Node"]
     },
     {
       "key": "top_keys",
@@ -44,5 +44,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7bddb4e62e798bda477fda08c95e3f7b4fce2cd27bd9cdd8982875fa3bf21c55"
+  "source_sha256": "50b3936cbb3578e079c3e2ae8bcf10abe81fc7cfd1e52bd704adb18604d1bf49"
 }

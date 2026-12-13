@@ -17,8 +17,8 @@
       "value": {
         "class_records": [
           {
-            "classes": ["OracleHost.NSC_y3_getter_writes_Node", "NSObject"],
-            "classname": "OracleHost.NSC_y3_getter_writes_Node"
+            "classes": ["<module>.NSC_y3_getter_writes_Node", "NSObject"],
+            "classname": "<module>.NSC_y3_getter_writes_Node"
           }
         ],
         "objects": [
@@ -34,7 +34,7 @@
             "keys": ["$classes", "$classname"],
             "values": {
               "$classes": "<ref>",
-              "$classname": "OracleHost.NSC_y3_getter_writes_Node"
+              "$classname": "<module>.NSC_y3_getter_writes_Node"
             }
           }
         ],
@@ -96,5 +96,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "77aa95d26cfb7d085cbfcb8944d70940eb90e962abf0c0a100d46a7da593c32f"
+  "source_sha256": "ac7ed926c18d82c29672dbe7e8707e4b3ce86b4cfe44959deec42fa8150f4ae1"
 }

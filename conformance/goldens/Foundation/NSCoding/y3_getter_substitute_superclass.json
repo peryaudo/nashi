@@ -4,7 +4,7 @@
     {
       "key": "class_names",
       "kind": "value",
-      "value": ["OracleHost.NSC_y3_substitute_superclass_Base"]
+      "value": ["<module>.NSC_y3_substitute_superclass_Base"]
     },
     {
       "key": "top_keys",
@@ -44,5 +44,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b7ca4e4cf02349e273c36228eb7fc331b913ff4f57b8354c942ad75933946012"
+  "source_sha256": "7eab133d2b7f46371efb3f8dce10fe154d7d61ba519b75ab7645883646121565"
 }
