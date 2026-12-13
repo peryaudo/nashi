@@ -523,7 +523,8 @@ relaxes concurrency checking to get the check through, because acceptance under 
 would not show that the conformance exists. `api-docs` therefore has no entry for it. The 69
 supported symbols each have a cataloged compile probe with a golden. The public behavior goldens
 about the documented conformance are `unitconverterlinear_sendable_overload` (the fallback
-overload is selected for both converter classes), `unitconverterlinear_sendable_convert`,
+overload is selected for both converter classes, and the constrained overload is selected for
+`Unit`), `unitconverterlinear_sendable_convert`,
 `unitconverterlinear_sendable_task` and `unitconverterlinear_sendable_two_tasks` (a converter
 used in a detached task). The overload question also has a holdout counterpart.
 
@@ -1017,8 +1018,12 @@ recorded as the hex of `bitPattern` wherever the last bit decides.
 
 #### P: the predefined units
 
-The to-base and from-base probes each exercise every predefined unit in their class. The
-pairwise probes exercise selected pairs. All three groups record doubles as bits.
+Every predefined property has three public behavior observations: its symbol and converter
+fields in the unit tables, its conversion to the base unit (P1), and its conversion from the
+base unit (P2). The table goldens are `units_table_length`, `units_table_mass`,
+`units_table_duration` and `units_table_temperature`, with subsecond duration entries in
+`units_duration_subsecond`. The pairwise probes (P3 and P4) add selected cross-unit cases.
+The tables and conversion probes record doubles as bits.
 - P1 To the base unit: `Measurement(value: 3, unit: u).converted(to: base).value` for each `u`
   (whether it equals `3 * coefficient + constant` rounded once)
   (`units_length_to_base`, `units_mass_to_base`, `units_duration_to_base`,
