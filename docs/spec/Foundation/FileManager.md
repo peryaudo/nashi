@@ -715,7 +715,10 @@ Creation-date readback without read permission
   is a list of types, not of every package extension the system declares, and
   `UTType(filenameExtension:conformingTo:)` answers only for the extension it is given
   (https://developer.apple.com/documentation/uniformtypeidentifiers/uttype-swift.struct/init(filenameextension:conformingto:)),
-  so neither yields the registry. Probes can only sample extensions
+  so neither yields the registry. `UTType.types(tag:tagClass:conformingTo:)` returns an array
+  of types, but it too starts from a tag the caller gives
+  (https://developer.apple.com/documentation/uniformtypeidentifiers/uttype-swift.struct/types(tag:tagclass:conformingto:)),
+  so it lists no extension that was not asked. Probes can only sample extensions
   (`resource_values_package_suffixes_further`, `resource_values_package_suffixes_other` and
   `resource_values_package_suffixes_rest` add samples), and extensions form no bounded domain
   that could be recorded whole (R68), so the full registry stays unverified whatever they
