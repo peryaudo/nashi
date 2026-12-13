@@ -214,6 +214,13 @@ runs only in framework tests. Using it for probes requires both probe builds
 to compile the helper with `-fblocks -fno-objc-arc` and import its declaration
 into Swift.
 
+Review finding (public probes for a capturing Objective-C literal and a file-scope literal):
+no probe can be written today. `build_host` stages and compiles only `.swift` files, and a
+Swift probe cannot make a stack or file-scope literal, because every `@convention(block)`
+value it builds reaches the walk as a heap block (N1-N5, N8). `oracle/` and `tools/` are
+outside a probe author's remit, so the probes wait for an item that lets the oracle build an
+Objective-C helper. Until then no oracle request is needed for this finding.
+
 Both remaining registrations require public oracle goldens for the two Objective-C
 inputs in the table. Each original's chain determines its registered name and
 whether the runtime needs an intermediate class. The native checks establish how
