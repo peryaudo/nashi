@@ -76656,7 +76656,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_NSRegularExpression_CVarArg"
     },
     {
       "name": "NSRegularExpression:CustomDebugStringConvertible",
@@ -76673,7 +76674,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_NSRegularExpression_CustomDebugStringConvertible"
     },
     {
       "name": "NSRegularExpression:CustomStringConvertible",
@@ -76690,7 +76692,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_NSRegularExpression_CustomStringConvertible"
     },
     {
       "name": "NSRegularExpression:Equatable",
@@ -76707,7 +76710,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_NSRegularExpression_Equatable"
     },
     {
       "name": "NSRegularExpression:Hashable",
@@ -76724,7 +76728,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_NSRegularExpression_Hashable"
     },
     {
       "name": "NSRegularExpression:NSCoding",
@@ -76741,7 +76746,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_NSRegularExpression_NSCoding"
     },
     {
       "name": "NSRegularExpression:NSCopying",
@@ -76758,7 +76764,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_NSRegularExpression_NSCopying"
     },
     {
       "name": "NSRegularExpression:NSObjectProtocol",
@@ -76775,7 +76782,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_NSRegularExpression_NSObjectProtocol"
     },
     {
       "name": "NSRegularExpression:NSSecureCoding",
@@ -76792,7 +76800,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_NSRegularExpression_NSSecureCoding"
     },
     {
       "name": "NSRegularExpression:Sendable",
@@ -76809,7 +76818,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_NSRegularExpression_Sendable"
     },
     {
       "name": "NSRegularExpression:SendableMetatype",
@@ -76826,7 +76836,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_NSRegularExpression_SendableMetatype"
     },
     {
       "name": "NSRegularExpression.init(pattern:options:)",
@@ -76843,7 +76854,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/init(pattern:options:)",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_init_pattern_options"
     },
     {
       "name": "NSRegularExpression.pattern",
@@ -76860,7 +76872,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/pattern",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_pattern"
     },
     {
       "name": "NSRegularExpression.options",
@@ -76877,7 +76890,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.property",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_options"
     },
     {
       "name": "NSRegularExpression.numberOfCaptureGroups",
@@ -76894,7 +76908,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/numberofcapturegroups",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_numberOfCaptureGroups"
     },
     {
       "name": "NSRegularExpression.numberOfMatches(in:options:range:)",
@@ -76911,7 +76926,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/numberofmatches(in:options:range:)",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_numberOfMatches"
     },
     {
       "name": "NSRegularExpression.enumerateMatches(in:options:range:using:)",
@@ -76928,7 +76944,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/enumeratematches(in:options:range:using:)",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_enumerateMatches"
     },
     {
       "name": "NSRegularExpression.matches(in:options:range:)",
@@ -76945,7 +76962,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matches(in:options:range:)",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_matches"
     },
     {
       "name": "NSRegularExpression.firstMatch(in:options:range:)",
@@ -76962,7 +76980,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/firstmatch(in:options:range:)",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_firstMatch"
     },
     {
       "name": "NSRegularExpression.rangeOfFirstMatch(in:options:range:)",
@@ -76979,7 +76998,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/rangeoffirstmatch(in:options:range:)",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_rangeOfFirstMatch"
     },
     {
       "name": "NSRegularExpression.replaceMatches(in:options:range:withTemplate:)",
@@ -76996,7 +77016,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/replacematches(in:options:range:withtemplate:)",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_replaceMatches"
     },
     {
       "name": "NSRegularExpression.stringByReplacingMatches(in:options:range:withTemplate:)",
@@ -77013,7 +77034,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/stringbyreplacingmatches(in:options:range:withtemplate:)",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_stringByReplacingMatches"
     },
     {
       "name": "NSRegularExpression.escapedTemplate(for:)",
@@ -77030,7 +77052,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/escapedtemplate(for:)",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_escapedTemplate"
     },
     {
       "name": "NSRegularExpression.escapedPattern(for:)",
@@ -77047,7 +77070,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/escapedpattern(for:)",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_escapedPattern"
     },
     {
       "name": "NSRegularExpression.replacementString(for:in:offset:template:)",
@@ -77064,7 +77088,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/replacementstring(for:in:offset:template:)",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_replacementString"
     },
     {
       "name": "NSRegularExpression.init(coder:)",
@@ -77081,7 +77106,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/init(coder:)",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_regex_init_coder"
     },
     {
       "name": "NSRegularExpression.copy(with:)",
@@ -77099,7 +77125,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_regex_copy"
     },
     {
       "name": "NSRegularExpression.encode(with:)",
@@ -77117,7 +77144,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_regex_encode"
     },
     {
       "name": "NSRegularExpression.supportsSecureCoding",
@@ -77135,7 +77163,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_regex_supportsSecureCoding"
     },
     {
       "name": "NSRegularExpression.Options",
@@ -77152,7 +77181,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_type_Options"
     },
     {
       "name": "NSRegularExpression.Options:BitwiseCopyable",
@@ -77169,7 +77199,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_Options_BitwiseCopyable"
     },
     {
       "name": "NSRegularExpression.Options:Equatable",
@@ -77186,7 +77217,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_Options_Equatable"
     },
     {
       "name": "NSRegularExpression.Options:ExpressibleByArrayLiteral",
@@ -77203,7 +77235,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_Options_ExpressibleByArrayLiteral"
     },
     {
       "name": "NSRegularExpression.Options:OptionSet",
@@ -77220,7 +77253,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_Options_OptionSet"
     },
     {
       "name": "NSRegularExpression.Options:RawRepresentable",
@@ -77237,7 +77271,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_Options_RawRepresentable"
     },
     {
       "name": "NSRegularExpression.Options:Sendable",
@@ -77254,7 +77289,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_Options_Sendable"
     },
     {
       "name": "NSRegularExpression.Options:SendableMetatype",
@@ -77271,7 +77307,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_Options_SendableMetatype"
     },
     {
       "name": "NSRegularExpression.Options:SetAlgebra",
@@ -77288,7 +77325,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_Options_SetAlgebra"
     },
     {
       "name": "NSRegularExpression.Options.init(rawValue:)",
@@ -77305,7 +77343,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct/init(rawvalue:)",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_Options_init_rawValue"
     },
     {
       "name": "NSRegularExpression.Options.rawValue",
@@ -77323,7 +77362,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_Options_rawValue"
     },
     {
       "name": "NSRegularExpression.Options.caseInsensitive",
@@ -77340,7 +77380,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct/caseinsensitive",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_Options_caseInsensitive"
     },
     {
       "name": "NSRegularExpression.Options.allowCommentsAndWhitespace",
@@ -77357,7 +77398,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct/allowcommentsandwhitespace",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_Options_allowCommentsAndWhitespace"
     },
     {
       "name": "NSRegularExpression.Options.ignoreMetacharacters",
@@ -77374,7 +77416,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct/ignoremetacharacters",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_Options_ignoreMetacharacters"
     },
     {
       "name": "NSRegularExpression.Options.dotMatchesLineSeparators",
@@ -77391,7 +77434,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct/dotmatcheslineseparators",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_Options_dotMatchesLineSeparators"
     },
     {
       "name": "NSRegularExpression.Options.anchorsMatchLines",
@@ -77408,7 +77452,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct/anchorsmatchlines",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_Options_anchorsMatchLines"
     },
     {
       "name": "NSRegularExpression.Options.useUnixLineSeparators",
@@ -77425,7 +77470,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct/useunixlineseparators",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_Options_useUnixLineSeparators"
     },
     {
       "name": "NSRegularExpression.Options.useUnicodeWordBoundaries",
@@ -77442,7 +77488,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/options-swift.struct/useunicodewordboundaries",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_Options_useUnicodeWordBoundaries"
     },
     {
       "name": "NSRegularExpression.MatchingOptions",
@@ -77459,7 +77506,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_type_MatchingOptions"
     },
     {
       "name": "NSRegularExpression.MatchingOptions:BitwiseCopyable",
@@ -77476,7 +77524,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_MatchingOptions_BitwiseCopyable"
     },
     {
       "name": "NSRegularExpression.MatchingOptions:Equatable",
@@ -77493,7 +77542,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_MatchingOptions_Equatable"
     },
     {
       "name": "NSRegularExpression.MatchingOptions:ExpressibleByArrayLiteral",
@@ -77510,7 +77560,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_MatchingOptions_ExpressibleByArrayLiteral"
     },
     {
       "name": "NSRegularExpression.MatchingOptions:OptionSet",
@@ -77527,7 +77578,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_MatchingOptions_OptionSet"
     },
     {
       "name": "NSRegularExpression.MatchingOptions:RawRepresentable",
@@ -77544,7 +77596,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_MatchingOptions_RawRepresentable"
     },
     {
       "name": "NSRegularExpression.MatchingOptions:Sendable",
@@ -77561,7 +77614,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_MatchingOptions_Sendable"
     },
     {
       "name": "NSRegularExpression.MatchingOptions:SendableMetatype",
@@ -77578,7 +77632,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_MatchingOptions_SendableMetatype"
     },
     {
       "name": "NSRegularExpression.MatchingOptions:SetAlgebra",
@@ -77595,7 +77650,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_MatchingOptions_SetAlgebra"
     },
     {
       "name": "NSRegularExpression.MatchingOptions.init(rawValue:)",
@@ -77612,7 +77668,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions/init(rawvalue:)",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_MatchingOptions_init_rawValue"
     },
     {
       "name": "NSRegularExpression.MatchingOptions.rawValue",
@@ -77630,7 +77687,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_MatchingOptions_rawValue"
     },
     {
       "name": "NSRegularExpression.MatchingOptions.reportProgress",
@@ -77647,7 +77705,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions/reportprogress",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_MatchingOptions_reportProgress"
     },
     {
       "name": "NSRegularExpression.MatchingOptions.reportCompletion",
@@ -77664,7 +77723,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions/reportcompletion",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_MatchingOptions_reportCompletion"
     },
     {
       "name": "NSRegularExpression.MatchingOptions.anchored",
@@ -77681,7 +77741,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions/anchored",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_MatchingOptions_anchored"
     },
     {
       "name": "NSRegularExpression.MatchingOptions.withTransparentBounds",
@@ -77698,7 +77759,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions/withtransparentbounds",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_MatchingOptions_withTransparentBounds"
     },
     {
       "name": "NSRegularExpression.MatchingOptions.withoutAnchoringBounds",
@@ -77715,7 +77777,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingoptions/withoutanchoringbounds",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_MatchingOptions_withoutAnchoringBounds"
     },
     {
       "name": "NSRegularExpression.MatchingFlags",
@@ -77732,7 +77795,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_type_MatchingFlags"
     },
     {
       "name": "NSRegularExpression.MatchingFlags:BitwiseCopyable",
@@ -77749,7 +77813,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_MatchingFlags_BitwiseCopyable"
     },
     {
       "name": "NSRegularExpression.MatchingFlags:Equatable",
@@ -77766,7 +77831,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_MatchingFlags_Equatable"
     },
     {
       "name": "NSRegularExpression.MatchingFlags:ExpressibleByArrayLiteral",
@@ -77783,7 +77849,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_MatchingFlags_ExpressibleByArrayLiteral"
     },
     {
       "name": "NSRegularExpression.MatchingFlags:OptionSet",
@@ -77800,7 +77867,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_MatchingFlags_OptionSet"
     },
     {
       "name": "NSRegularExpression.MatchingFlags:RawRepresentable",
@@ -77817,7 +77885,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_MatchingFlags_RawRepresentable"
     },
     {
       "name": "NSRegularExpression.MatchingFlags:Sendable",
@@ -77834,7 +77903,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_MatchingFlags_Sendable"
     },
     {
       "name": "NSRegularExpression.MatchingFlags:SendableMetatype",
@@ -77851,7 +77921,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_MatchingFlags_SendableMetatype"
     },
     {
       "name": "NSRegularExpression.MatchingFlags:SetAlgebra",
@@ -77868,7 +77939,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_MatchingFlags_SetAlgebra"
     },
     {
       "name": "NSRegularExpression.MatchingFlags.init(rawValue:)",
@@ -77885,7 +77957,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags/init(rawvalue:)",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_MatchingFlags_init_rawValue"
     },
     {
       "name": "NSRegularExpression.MatchingFlags.rawValue",
@@ -77903,7 +77976,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_MatchingFlags_rawValue"
     },
     {
       "name": "NSRegularExpression.MatchingFlags.progress",
@@ -77920,7 +77994,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags/progress",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_MatchingFlags_progress"
     },
     {
       "name": "NSRegularExpression.MatchingFlags.completed",
@@ -77937,7 +78012,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags/completed",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_MatchingFlags_completed"
     },
     {
       "name": "NSRegularExpression.MatchingFlags.hitEnd",
@@ -77954,7 +78030,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags/hitend",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_MatchingFlags_hitEnd"
     },
     {
       "name": "NSRegularExpression.MatchingFlags.requiredEnd",
@@ -77971,7 +78048,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags/requiredend",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_MatchingFlags_requiredEnd"
     },
     {
       "name": "NSRegularExpression.MatchingFlags.internalError",
@@ -77988,7 +78066,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsregularexpression/matchingflags/internalerror",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_MatchingFlags_internalError"
     },
     {
       "name": "NSTextCheckingResult:CVarArg",
@@ -78005,7 +78084,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_NSTextCheckingResult_CVarArg"
     },
     {
       "name": "NSTextCheckingResult:CustomDebugStringConvertible",
@@ -78022,7 +78102,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_NSTextCheckingResult_CustomDebugStringConvertible"
     },
     {
       "name": "NSTextCheckingResult:CustomStringConvertible",
@@ -78039,7 +78120,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_NSTextCheckingResult_CustomStringConvertible"
     },
     {
       "name": "NSTextCheckingResult:Equatable",
@@ -78056,7 +78138,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_NSTextCheckingResult_Equatable"
     },
     {
       "name": "NSTextCheckingResult:Hashable",
@@ -78073,7 +78156,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_NSTextCheckingResult_Hashable"
     },
     {
       "name": "NSTextCheckingResult:NSCoding",
@@ -78090,7 +78174,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_NSTextCheckingResult_NSCoding"
     },
     {
       "name": "NSTextCheckingResult:NSCopying",
@@ -78107,7 +78192,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_NSTextCheckingResult_NSCopying"
     },
     {
       "name": "NSTextCheckingResult:NSObjectProtocol",
@@ -78124,7 +78210,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_NSTextCheckingResult_NSObjectProtocol"
     },
     {
       "name": "NSTextCheckingResult:NSSecureCoding",
@@ -78141,7 +78228,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_NSTextCheckingResult_NSSecureCoding"
     },
     {
       "name": "NSTextCheckingResult.range",
@@ -78158,7 +78246,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/range",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_result_range"
     },
     {
       "name": "NSTextCheckingResult.resultType",
@@ -78175,7 +78264,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/resulttype",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_result_resultType"
     },
     {
       "name": "NSTextCheckingResult.numberOfRanges",
@@ -78192,7 +78282,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/numberofranges",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_result_numberOfRanges"
     },
     {
       "name": "NSTextCheckingResult.range(at:)",
@@ -78209,7 +78300,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/range(at:)",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_result_range_at"
     },
     {
       "name": "NSTextCheckingResult.range(withName:)",
@@ -78226,7 +78318,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/range(withname:)",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_result_range_withName"
     },
     {
       "name": "NSTextCheckingResult.regularExpressionCheckingResult(ranges:count:regularExpression:)",
@@ -78243,7 +78336,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/regularexpressioncheckingresult(ranges:count:regularexpression:)",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_result_regularExpressionCheckingResult"
     },
     {
       "name": "NSTextCheckingResult.regularExpression",
@@ -78260,7 +78354,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/regularexpression",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_result_regularExpression"
     },
     {
       "name": "NSTextCheckingResult.adjustingRanges(offset:)",
@@ -78277,7 +78372,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/adjustingranges(offset:)",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_result_adjustingRanges"
     },
     {
       "name": "NSTextCheckingResult.init(coder:)",
@@ -78294,7 +78390,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/init(coder:)",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_result_init_coder"
     },
     {
       "name": "NSTextCheckingResult.copy(with:)",
@@ -78312,7 +78409,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_result_copy"
     },
     {
       "name": "NSTextCheckingResult.encode(with:)",
@@ -78330,7 +78428,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_result_encode"
     },
     {
       "name": "NSTextCheckingResult.supportsSecureCoding",
@@ -78348,7 +78447,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_result_supportsSecureCoding"
     },
     {
       "name": "NSTextCheckingResult.CheckingType",
@@ -78365,7 +78465,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_type_CheckingType"
     },
     {
       "name": "NSTextCheckingResult.CheckingType:BitwiseCopyable",
@@ -78382,7 +78483,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_CheckingType_BitwiseCopyable"
     },
     {
       "name": "NSTextCheckingResult.CheckingType:Equatable",
@@ -78399,7 +78501,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_CheckingType_Equatable"
     },
     {
       "name": "NSTextCheckingResult.CheckingType:ExpressibleByArrayLiteral",
@@ -78416,7 +78519,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_CheckingType_ExpressibleByArrayLiteral"
     },
     {
       "name": "NSTextCheckingResult.CheckingType:OptionSet",
@@ -78433,7 +78537,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_CheckingType_OptionSet"
     },
     {
       "name": "NSTextCheckingResult.CheckingType:RawRepresentable",
@@ -78450,7 +78555,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_CheckingType_RawRepresentable"
     },
     {
       "name": "NSTextCheckingResult.CheckingType:Sendable",
@@ -78467,7 +78573,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_CheckingType_Sendable"
     },
     {
       "name": "NSTextCheckingResult.CheckingType:SendableMetatype",
@@ -78484,7 +78591,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_CheckingType_SendableMetatype"
     },
     {
       "name": "NSTextCheckingResult.CheckingType:SetAlgebra",
@@ -78501,7 +78609,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_conforms_CheckingType_SetAlgebra"
     },
     {
       "name": "NSTextCheckingResult.CheckingType.init(rawValue:)",
@@ -78518,7 +78627,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/init(rawvalue:)",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_CheckingType_init_rawValue"
     },
     {
       "name": "NSTextCheckingResult.CheckingType.rawValue",
@@ -78536,7 +78646,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_CheckingType_rawValue"
     },
     {
       "name": "NSTextCheckingResult.CheckingType.orthography",
@@ -78553,7 +78664,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/orthography",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_CheckingType_orthography"
     },
     {
       "name": "NSTextCheckingResult.CheckingType.spelling",
@@ -78570,7 +78682,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/spelling",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_CheckingType_spelling"
     },
     {
       "name": "NSTextCheckingResult.CheckingType.grammar",
@@ -78587,7 +78700,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/grammar",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_CheckingType_grammar"
     },
     {
       "name": "NSTextCheckingResult.CheckingType.date",
@@ -78604,7 +78718,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/date",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_CheckingType_date"
     },
     {
       "name": "NSTextCheckingResult.CheckingType.address",
@@ -78621,7 +78736,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/address",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_CheckingType_address"
     },
     {
       "name": "NSTextCheckingResult.CheckingType.link",
@@ -78638,7 +78754,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/link",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_CheckingType_link"
     },
     {
       "name": "NSTextCheckingResult.CheckingType.quote",
@@ -78655,7 +78772,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/quote",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_CheckingType_quote"
     },
     {
       "name": "NSTextCheckingResult.CheckingType.dash",
@@ -78672,7 +78790,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/dash",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_CheckingType_dash"
     },
     {
       "name": "NSTextCheckingResult.CheckingType.replacement",
@@ -78689,7 +78808,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/replacement",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_CheckingType_replacement"
     },
     {
       "name": "NSTextCheckingResult.CheckingType.correction",
@@ -78706,7 +78826,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/correction",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_CheckingType_correction"
     },
     {
       "name": "NSTextCheckingResult.CheckingType.regularExpression",
@@ -78723,7 +78844,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/regularexpression",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_CheckingType_regularExpression"
     },
     {
       "name": "NSTextCheckingResult.CheckingType.phoneNumber",
@@ -78740,7 +78862,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/phonenumber",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_CheckingType_phoneNumber"
     },
     {
       "name": "NSTextCheckingResult.CheckingType.transitInformation",
@@ -78757,7 +78880,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/transitinformation",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_CheckingType_transitInformation"
     },
     {
       "name": "NSTextCheckingResult.CheckingType.allCustomTypes",
@@ -78774,7 +78898,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/allcustomtypes",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_CheckingType_allCustomTypes"
     },
     {
       "name": "NSTextCheckingResult.CheckingType.allSystemTypes",
@@ -78791,7 +78916,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/allsystemtypes",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_CheckingType_allSystemTypes"
     },
     {
       "name": "NSTextCheckingResult.CheckingType.allTypes",
@@ -78808,7 +78934,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstextcheckingresult/checkingtype/alltypes",
-      "area": "Foundation/NSRegularExpression"
+      "area": "Foundation/NSRegularExpression",
+      "compileProbe": "Foundation/NSRegularExpression/compile_CheckingType_allTypes"
     }
   ]
 }
