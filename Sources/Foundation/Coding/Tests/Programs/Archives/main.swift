@@ -98,6 +98,51 @@ struct Problem: CustomNSError {
     var errorUserInfo: [String: Any] { ["key": "message"] }
 }
 
+// D1, D14, Y15. Inheriting a coding implementation preserves the application class.
+final class AppError: NSError, @unchecked Sendable {}
+final class AppNumber: NSNumber, @unchecked Sendable {
+    required init?(coder: NSCoder) {
+        guard let value = NSNumber(coder: coder) else { return nil }
+        super.init(value: value.uint64Value)
+    }
+    required init(integerLiteral value: Int) { super.init(value: value) }
+    required init(floatLiteral value: Double) { super.init(value: value) }
+    required init(booleanLiteral value: Bool) { super.init(value: Int8(value ? 1 : 0)) }
+    override init(value: UInt64) { super.init(value: value) }
+}
+final class AppMutableString: NSMutableString {}
+final class EmptyString: NSString {
+    override var length: Int { 0 }
+}
+final class AppArray: NSArray {
+    let items: NSArray
+    override init() { items = NSArray(); super.init() }
+    override init(objects: UnsafePointer<AnyObject>?, count: Int) {
+        items = NSArray(objects: objects, count: count)
+        super.init()
+    }
+    override var count: Int { items.count }
+    override func object(at index: Int) -> Any { items.object(at: index) }
+}
+final class AppDictionary: NSDictionary {
+    let entries: NSDictionary
+    override init() { entries = NSDictionary(); super.init() }
+    override init(objects: UnsafePointer<AnyObject>?, forKeys keys: UnsafePointer<any NSCopying>?, count: Int) {
+        entries = NSDictionary(objects: objects, forKeys: keys, count: count)
+        super.init()
+    }
+    override var count: Int { entries.count }
+    override func keyEnumerator() -> NSEnumerator { entries.keyEnumerator() }
+    override func object(forKey key: Any) -> Any? { entries.object(forKey: key) }
+}
+
+check(try roundTrip(AppError(domain: "app", code: 41)).code == 41)
+check(try roundTrip(AppNumber(value: UInt64.max)).uint64Value == UInt64.max)
+check(try roundTrip(AppMutableString(string: "text")) as String == "text")
+check(try roundTrip(EmptyString()).length == 0)
+check(try roundTrip(AppArray(array: ["item"])).firstObject as? String == "item")
+check(try roundTrip(AppDictionary(dictionary: ["key": 8])).object(forKey: "key") as? Int == 8)
+
 let a = Node("a")
 let b = Node("b")
 a.next = b

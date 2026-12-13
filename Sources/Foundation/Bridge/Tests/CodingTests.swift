@@ -8,11 +8,22 @@ private let codingPrograms = repository.appendingPathComponent("Sources/Foundati
 
 final class CodingTests: XCTestCase {
     func testPrimitivesSequentialCodingAndFailures() throws {
-        try expectChecks(60, of: try FrameworkBuild.made().program("Coders", in: codingPrograms))
+        try expectChecks(61, of: try FrameworkBuild.made().program("Coders", in: codingPrograms))
     }
 
     func testObjectGraphsClassChecksAndCodingMembers() throws {
-        try expectChecks(59, of: try FrameworkBuild.made().program("Archives", in: codingPrograms))
+        try expectChecks(65, of: try FrameworkBuild.made().program("Archives", in: codingPrograms))
+    }
+
+    func testKeyedValueMethodsRejectPointers() throws {
+        let program = try FrameworkBuild.made().program("Coders", in: codingPrograms)
+        let pointerTypes = ["@", "r@\"NSString\"", "@?", "#", ":", "*", "^v", "{Box=[1^i]}", "(Choice=Q@)", "array"]
+        for argument in pointerTypes.flatMap({ ["encode-" + $0, "decode-" + $0] }) {
+            let ended = try execute([program.path, argument], seconds: 120)
+            XCTAssertTrue(ended.signalled, "\(argument) returned \(ended.status)")
+            XCTAssertEqual(ended.output, "", argument)
+            XCTAssertTrue(ended.errors.contains("Fatal error: Cannot archive pointer values by copying bytes\n"), argument)
+        }
     }
 
     func testInvalidOperationsEndTheProcess() throws {

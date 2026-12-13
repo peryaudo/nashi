@@ -141,17 +141,29 @@ open class NSKeyedArchiver: NSCoder {
         return reference
     }
 
-    // Bridge storage subclasses carry the name of the public class in the archive.
+    // D14, Y15 and NSError.md D36. Swift's storage families descend from the
+    // private bases in swiftlang/swift stdlib/public/stubs/SwiftNativeNSXXXBase.mm.gyb.
     private func archiveClass(_ object: AnyObject) -> AnyClass {
-        switch object {
-        case is NSMutableString: return NSMutableString.self
-        case is NSMutableArray: return NSMutableArray.self
-        case is NSArray: return NSArray.self
-        case is NSMutableDictionary: return NSMutableDictionary.self
-        case is NSDictionary: return NSDictionary.self
-        case is NSError: return NSError.self
-        default: return type(of: object)
+        let cls: AnyClass = type(of: object)
+        switch String(cString: class_getName(cls)) {
+        case "_NashiUTF16String": return NSString.self
+        case "_NashiObjectArray": return NSArray.self
+        case "_NashiMutableObjectArray": return NSMutableArray.self
+        case "_NashiDictionary": return NSDictionary.self
+        case "_NashiMutableDictionary": return NSMutableDictionary.self
+        case "__SwiftNativeNSError": return NSError.self
+        default: break
         }
+        var parent: AnyClass? = class_getSuperclass(cls)
+        while let base = parent {
+            switch String(cString: class_getName(base)) {
+            case "__SwiftNativeNSStringBase": return NSString.self
+            case "__SwiftNativeNSArrayBase": return NSArray.self
+            case "__SwiftNativeNSDictionaryBase": return NSDictionary.self
+            default: parent = class_getSuperclass(base)
+            }
+        }
+        return cls
     }
 
     private func store(_ value: Any?, at key: String, conditional: Bool = false) {
@@ -190,14 +202,11 @@ open class NSKeyedArchiver: NSCoder {
             }
         }
 
-        // NSString.md O-M: frozen strings can be instances of NSMutableString.
-        if let string = object as? NSString, !(string is NSMutableString) || string.copy() as AnyObject === string {
-            objects.append(string)
-            return
-        }
-        // R4, R9 and PropertyList.md D2. Keep immutable property-list leaves
-        // in the object table, preserving their native scalar representations.
-        if object is NSNumber || type(of: object) == NSData.self || type(of: object) == NSDate.self {
+        // R1, R4, R9 and PropertyList.md D2. Only the built-in immutable
+        // values can be leaves. Frozen strings use NSMutableString (NSString.md O-M).
+        let cls: AnyClass = archiveClass(object)
+        if cls == NSString.self || cls == NSNumber.self || cls == NSData.self || cls == NSDate.self ||
+            (cls == NSMutableString.self && object.copy() as AnyObject === object) {
             objects.append(object)
             return
         }
@@ -206,7 +215,7 @@ open class NSKeyedArchiver: NSCoder {
         scope = EncodingScope()
         objects.append(scope.fields)
         coding.encode(with: self)
-        scope.fields.setObject(classReference(archiveClass(object)), forKey: "$class" as NSString)
+        scope.fields.setObject(classReference(cls), forKey: "$class" as NSString)
         scope = parent
     }
 
@@ -260,8 +269,8 @@ open class NSKeyedArchiver: NSCoder {
     open override func encode(_ data: Data) { put(data as NSData, at: scope.next()) }
 
     open override func encodeValue(ofObjCType type: UnsafePointer<CChar>, at addr: UnsafeRawPointer) {
-        guard let layout = TypeEncoding.layout(of: type) else { fatalError("Invalid Objective-C type encoding") }
-        put(NSData(bytes: addr, length: layout.size), at: scope.next())
+        let size = TypeEncoding.codingSize(of: type)
+        put(NSData(bytes: addr, length: size), at: scope.next())
     }
 
     open override func encodeBytes(_ byteaddr: UnsafeRawPointer?, length: Int) {

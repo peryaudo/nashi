@@ -167,8 +167,9 @@ open class NSKeyedUnarchiver: NSCoder {
     }
 
     private func readValue(_ type: UnsafePointer<CChar>, _ data: UnsafeMutableRawPointer, capacity: Int?) {
-        guard let size = TypeEncoding.layout(of: type)?.size, capacity.map({ size <= $0 }) ?? true else {
-            fatalError("Invalid type or insufficient storage for decoded value")
+        let size = TypeEncoding.codingSize(of: type)
+        if let capacity, size > capacity {
+            fatalError("Insufficient storage for decoded value")
         }
         guard let value = field(scope.next()) else { return }
         guard let bytes = value as? NSData, bytes.length == size else { return corrupt(()) }

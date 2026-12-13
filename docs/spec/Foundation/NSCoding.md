@@ -1356,6 +1356,9 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   `@` (objects through the value methods), which [Com] says not to do; and the value methods
   with a type code of more than one type. They would be settled by those calls on a keyed
   archiver, with `nashi-probe-author.md` R64 if the process ends.
+  Also try `#`, `:`, `*`, `^v` and a structure containing an array of pointers on both write
+  and read. Nashi rejects types containing pointers before copying bytes in either direction
+  (D6, D14). The keyed object methods use references in the object table (D19).
 - Y6. The deprecated `decodeValue(ofObjCType:at:)` without a size: it writes through a pointer of
   unknown capacity. It would be settled by a call with a buffer large enough for the type code
   `i`, compared with the sized form of U2.
@@ -1405,6 +1408,12 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   (Foundation/PropertyList D2). Binary dates preserve the interval's bits.
   XML date elements have whole-second precision (Foundation/PropertyList A4). R9 does
   not establish the simulator's XML representation.
+- Y15. Archive application subclasses of `NSString`, `NSMutableString`, `NSNumber`, `NSError`,
+  `NSArray` and `NSDictionary` with inherited encoders. Inspect the class names and decode
+  with each subclass as the allowed class. Nashi keeps the application class (D1, D14),
+  using a separate scalar for the number's value. Only storage used by the Foundation
+  and Swift bridges takes the public class name or its property-list representation
+  (R1, R2, R4, R7 and Foundation/NSError D36).
 
 ## For the implementer
 

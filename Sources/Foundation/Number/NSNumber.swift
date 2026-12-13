@@ -51,6 +51,10 @@ open class NSNumber: NSValue, SharedInstanceInitializable, @unchecked Sendable {
 
     public required convenience init?(coder: NSCoder) {
         guard let number = coder.decodeObject(of: NSNumber.self, forKey: "NS.number") else { return nil }
+        self.init(coding: number)
+    }
+
+    private convenience init(coding number: NSNumber) {
         if number.isBoolean {
             self.init(value: number.boolValue)
         } else {
@@ -64,7 +68,8 @@ open class NSNumber: NSValue, SharedInstanceInitializable, @unchecked Sendable {
     }
 
     open override func encode(with coder: NSCoder) {
-        coder.encode(self, forKey: "NS.number")
+        // NSCoding.md Y15. A subclass needs a separate scalar leaf here.
+        coder.encode(type(of: self) == NSNumber.self ? self : NSNumber(coding: self), forKey: "NS.number")
     }
 
     @objc(initWithBool:)

@@ -35,6 +35,7 @@ let bytes: [UInt8] = [1, 4, 9]
 writer.encode(42, forKey: "answer")
 
 if let argument = CommandLine.arguments.dropFirst().first {
+    var storage: UInt64 = 0
     switch argument {
     case "empty-reader":
         let cls: NSObject.Type = NSKeyedUnarchiver.self
@@ -44,6 +45,17 @@ if let argument = CommandLine.arguments.dropFirst().first {
     case "array": writer.encodeArray(ofObjCType: "C", count: 0, at: bytes)
     case "fail": writer.failWithError(NSError(domain: "test", code: 7))
     case "conditional": Recording().encodeConditionalObject(nil, forKey: "key")
+    case "encode-array": writer.encodeArray(ofObjCType: "@", count: 1, at: &storage)
+    case "decode-array":
+        writer.encodeBytes(&storage, length: 8)
+        let reader = try NSKeyedUnarchiver(forReadingFrom: writer.encodedData)
+        reader.decodeArray(ofObjCType: "@", count: 1, at: &storage)
+    case let name where name.hasPrefix("encode-"):
+        writer.encodeValue(ofObjCType: String(name.dropFirst("encode-".count)), at: &storage)
+    case let name where name.hasPrefix("decode-"):
+        writer.encodeBytes(&storage, length: 8)
+        let reader = try NSKeyedUnarchiver(forReadingFrom: writer.encodedData)
+        reader.decodeValue(ofObjCType: String(name.dropFirst("decode-".count)), at: &storage, size: 8)
     case "read":
         let reader = try NSKeyedUnarchiver(forReadingFrom: writer.encodedData)
         reader.finishDecoding()
@@ -151,6 +163,16 @@ let sequential = reader.decodeBytes(withReturnedLength: &count)
 check(count == 3 && Array(UnsafeRawBufferPointer(start: sequential, count: count)) == bytes)
 check(reader.decodeObject() == nil && reader.error == nil)
 check(reader.decodeData() == nil && reader.error == nil)
+
+// D6, Y5. A field name can contain type code characters without being a pointer.
+let aggregateType = "{Pair=\"x@y\"[2i]}"
+let aggregateWriter = NSKeyedArchiver(requiringSecureCoding: true)
+let pairValues: [Int32] = [.min, .max]
+aggregateWriter.encodeValue(ofObjCType: aggregateType, at: pairValues)
+let aggregateReader = try NSKeyedUnarchiver(forReadingFrom: aggregateWriter.encodedData)
+var decodedPair: [Int32] = [0, 0]
+aggregateReader.decodeValue(ofObjCType: aggregateType, at: &decodedPair, size: 8)
+check(decodedPair == pairValues && aggregateReader.error == nil)
 
 // U4-U6. Each conditional consumes a position, even when the reference stays nil.
 let stream = NSKeyedArchiver(requiringSecureCoding: false)

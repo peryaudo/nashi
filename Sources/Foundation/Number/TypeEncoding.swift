@@ -9,6 +9,7 @@ internal enum TypeEncoding {
     internal struct Layout: Equatable {
         var size: Int
         var alignment: Int
+        var containsPointer = false
     }
 
     /// The layout of the one type `encoding` names, or nil.
@@ -20,7 +21,15 @@ internal enum TypeEncoding {
         return layout
     }
 
-    private static let pointer = Layout(size: MemoryLayout<UnsafeRawPointer>.size, alignment: MemoryLayout<UnsafeRawPointer>.alignment)
+    // NSCoding.md D6, Y5. Even a pointer within an aggregate is process-local.
+    internal static func codingSize(of encoding: UnsafePointer<CChar>) -> Int {
+        guard let layout = layout(of: encoding) else { fatalError("Invalid Objective-C type encoding") }
+        guard !layout.containsPointer else { fatalError("Cannot archive pointer values by copying bytes") }
+        return layout.size
+    }
+
+    private static let pointer = Layout(size: MemoryLayout<UnsafeRawPointer>.size,
+                                        alignment: MemoryLayout<UnsafeRawPointer>.alignment, containsPointer: true)
 
     private struct Reader {
         var next: UnsafePointer<UInt8>
@@ -94,7 +103,7 @@ internal enum TypeEncoding {
                     return nil
                 }
                 let (size, overflow) = element.size.multipliedReportingOverflow(by: count)
-                return overflow ? nil : Layout(size: size, alignment: element.alignment)
+                return overflow ? nil : Layout(size: size, alignment: element.alignment, containsPointer: element.containsPointer)
             case UInt8(ascii: "{"):
                 return aggregate(closing: UInt8(ascii: "}"), overlapping: false)
             case UInt8(ascii: "("):
@@ -116,11 +125,13 @@ internal enum TypeEncoding {
             next += 1
             var size = 0
             var alignment = 1
+            var containsPointer = false
             while peek != closing {
                 guard skipQuoted(), let field = type() else {
                     return nil
                 }
                 alignment = Swift.max(alignment, field.alignment)
+                containsPointer = containsPointer || field.containsPointer
                 if overlapping {
                     size = Swift.max(size, field.size)
                 } else {
@@ -132,7 +143,7 @@ internal enum TypeEncoding {
                 }
             }
             next += 1
-            return Layout(size: TypeEncoding.rounded(size, to: alignment), alignment: alignment)
+            return Layout(size: TypeEncoding.rounded(size, to: alignment), alignment: alignment, containsPointer: containsPointer)
         }
 
         /// What a pointer points to, which needs no length: any type, `v`, `?`, or a
