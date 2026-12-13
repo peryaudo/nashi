@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/BlockClasses/n14_chain_uncopied_block",
+  "records": [
+    {
+      "key": "added",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "chain",
+      "kind": "value",
+      "value": ["__NSStackBlock__", "NSBlock", "NSObject"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e47a9c131c08fe793d72a3ad79655fbeb4d11934f3376b51e8862e9ced65561f"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/BlockClasses/n14_copy_uncopied_block_other",
+  "records": [
+    {
+      "key": "added",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyChain",
+      "kind": "value",
+      "value": ["__NSMallocBlock__", "NSBlock", "NSObject"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": 42
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfe46b55bbb28a895156ed2d378552fb8bdf4835d7caf1cfa0badf9e3f500bce"
+}
