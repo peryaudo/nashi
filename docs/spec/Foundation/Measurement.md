@@ -529,9 +529,8 @@ holdout twin. The public golden records `false` for both `UnitConverterLinear` a
 `UnitConverter`, with `true` for the `Unit` control. An official simulator release that
 accepts the constrained check would reopen the catalog decision.
 
-Until then the area is one positive compile probe short of the backlog's count: 69 of the 70
-are covered, and no probe, golden or `api-docs` entry is added for the 70th. A probe that did
-not build could get no golden, and one that builds cannot require the refused conformance.
+The 69 supported symbols have positive compile coverage. The overload probe and its golden
+cover the absence of the 70th conformance.
 
 The three detached-task probes exercise conversion and property access through unchecked
 holders. Those outcomes are behavior coverage for the converter APIs. The overload probe
@@ -1037,14 +1036,21 @@ recorded as the hex of `bitPattern` wherever the last bit decides.
 
 #### P: the predefined units
 
-Each predefined property appears in the symbol and converter tables and in both directions
-of the base-unit conversion probes. The table goldens are `units_table_length`,
-`units_table_mass`, `units_table_duration` and `units_table_temperature`, with subsecond
-duration entries in `units_duration_subsecond`. For the four base-unit properties themselves,
-P1 and P2 are same-unit conversions. The separate `dimension_converter_base_unit` probe
-calls the meters converter directly and exposes its signed-zero behavior. P3 covers selected
-unit pairs. P4 and P5 add conversions from centigrams and milliseconds.
-The tables and conversion probes record doubles as bits.
+Each of the 48 predefined properties has a table golden that records its symbol and converter,
+a to-base golden that uses it as the source, and a from-base golden that uses it as the
+destination. The table probe for a subsecond duration is `units_duration_subsecond`.
+
+| Class | Table probe | To-base probe | From-base probe |
+|---|---|---|---|
+| `UnitLength` | `units_table_length` | `units_length_to_base` | `units_length_from_base` |
+| `UnitMass` | `units_table_mass` | `units_mass_to_base` | `units_mass_from_base` |
+| `UnitDuration` | `units_table_duration`, `units_duration_subsecond` | `units_duration_to_base` | `units_duration_from_base` |
+| `UnitTemperature` | `units_table_temperature` | `units_temperature_to_base` | `units_temperature_from_base` |
+
+For the four base-unit properties themselves, P1 and P2 are same-unit conversions.
+`dimension_converter_base_unit` calls the meters converter directly and exposes its
+signed-zero behavior. P3 covers selected unit pairs. P4 and P5 add conversions from
+centigrams and milliseconds. The tables and conversion probes record doubles as bits.
 - P1 converts an amount of 3 in each predefined unit to its class's base unit. The direct
   converter's fused rounding is established by `converter_to_base_fused`. The P1 probes are
   (`units_length_to_base`, `units_mass_to_base`, `units_duration_to_base`,
