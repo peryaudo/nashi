@@ -271,8 +271,6 @@ golden of that text; each is repaired under its id.
   No probe repair or added probe in this item can close that gap: any call that names the method
   on Darwin under the current pin does not build (K5), and moving the pin is a toolchain switch
   with a re-capture of the goldens (ADR-0037), outside this area.
-  The finding was raised again and the pin read again, in this branch and on `main`: it is
-  still Xcode 26.3 with iOS 26.2, so the answer stands and no probe changes.
 
 ## Declarations
 
@@ -290,9 +288,9 @@ golden of that text; each is repaired under its id.
   unavailable capitalised initializers below. The four bridging requirements with OSS-bridge
   URLs name `compile_bridge_*` probes with goldens.
 - `Foundation/UUID` is listed in `conformance/TARGET_AREAS.txt`.
-  With the public goldens recorded in commit `6e51dd3a2` and the memo at `99270da3f`,
-  a fresh run of `make conform FILTER=Foundation/UUID` exited 0 and reported
-  `Foundation/UUID: public 186/186 PASS` against the Nashi target build.
+  At item revision `42ab3cf2b`, `make conform FILTER=Foundation/UUID` exited 0 and reported
+  `Foundation/UUID: public 186/186 PASS` against the Nashi target build. This result includes
+  the Linux compile check for `random(using:)`.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
   not declare the method (K5), so the probe names it on Darwin only under `compiler(>=6.3)`: its
   golden of Xcode 26.3 attests nothing about the signature, which rests on D-random and OSS until
