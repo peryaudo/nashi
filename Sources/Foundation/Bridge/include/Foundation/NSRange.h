@@ -14,6 +14,9 @@
 #include <objc/NSObjCRuntime.h>
 #include <_FoundationCShims/NashiFormatterTypes.h>
 
+// https://developer.apple.com/documentation/foundation/nsrangepointer
+typedef NSRange *NSRangePointer;
+
 static const NSInteger NSNotFound = NSIntegerMax;
 
 #endif

@@ -72,7 +72,7 @@ open class NSAttributedString: NSObject, NSCopying, NSMutableCopying, NSSecureCo
         return NSAttributedString(units: characters, runs: part)
     }
 
-    private func lookup(_ location: Int, _ name: NSString?, _ range: UnsafeMutablePointer<NSRange>?,
+    private func lookup(_ location: Int, _ name: NSString?, _ range: NSRangePointer?,
                         limit: NSRange? = nil) -> Attributes {
         if let limit { _ = checked(limit) }
         precondition(location >= 0 && (location < length || (limit == nil && length == 0 && location == 0)))
@@ -81,21 +81,21 @@ open class NSAttributedString: NSObject, NSCopying, NSMutableCopying, NSSecureCo
         return values
     }
 
-    open func attributes(at location: Int, effectiveRange range: UnsafeMutablePointer<NSRange>?) -> [Key: Any] {
+    open func attributes(at location: Int, effectiveRange range: NSRangePointer?) -> [Key: Any] {
         lookup(location, nil, range).keyed
     }
 
-    open func attributes(at location: Int, longestEffectiveRange range: UnsafeMutablePointer<NSRange>?,
+    open func attributes(at location: Int, longestEffectiveRange range: NSRangePointer?,
                          in rangeLimit: NSRange) -> [Key: Any] {
         lookup(location, nil, range, limit: rangeLimit).keyed
     }
 
-    open func attribute(_ attrName: Key, at location: Int, effectiveRange range: UnsafeMutablePointer<NSRange>?) -> Any? {
+    open func attribute(_ attrName: Key, at location: Int, effectiveRange range: NSRangePointer?) -> Any? {
         let name = attrName.rawValue as NSString
         return lookup(location, name, range)[name]
     }
 
-    open func attribute(_ attrName: Key, at location: Int, longestEffectiveRange range: UnsafeMutablePointer<NSRange>?,
+    open func attribute(_ attrName: Key, at location: Int, longestEffectiveRange range: NSRangePointer?,
                         in rangeLimit: NSRange) -> Any? {
         let name = attrName.rawValue as NSString
         return lookup(location, name, range, limit: rangeLimit)[name]

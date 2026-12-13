@@ -31,3 +31,4 @@ Foundation/DateFormatter
 Foundation/NSOrderedSet
 Foundation/NSIndexSet
 Foundation/URLComponents
+Foundation/NSAttributedString

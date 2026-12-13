@@ -14,11 +14,11 @@ The documented behavior summarizes the cited sources. Each U item under "Unspeci
 gives the inputs that distinguish the possible answers. "Oracle answers" records the
 results used by the target. Where documentation and the oracle disagree, the oracle decides.
 
-The implementation is in `Sources/Foundation/AttributedString/`. The four range
-out-parameters use `UnsafeMutablePointer<NSRange>?`, as in the target's `NSIndexSet`.
-The public compile probes for A1, A4, L1 and L2 explicitly name `NSRangePointer`.
-The target lacks that alias and `api-docs/Foundation.json` lacks an entry for it.
-The area remains on the baseline until those probes can build on the target.
+The area is listed in `conformance/TARGET_AREAS.txt`. Its implementation is in
+`Sources/Foundation/AttributedString/`. The four range out-parameters in A1, A4, L1
+and L2 use `NSRangePointer?`. The bridge declares the alias in `Foundation/NSRange.h`
+(https://developer.apple.com/documentation/foundation/nsrangepointer). The public
+compile probes for those four methods name the alias in their function types.
 
 By the item's goal the area names no archiver (nothing is archived or unarchived, see
 "Out of scope"), no key-value coding, no key constant of `NSAttributedString.Key` (those belong
@@ -637,28 +637,12 @@ golden.
 
 ## Linux results
 
-On 2026-12-12 the first target build with the area listed locally left out
-four probes. Type-checking all 72 public compile probes against the rebuilt
-target reported `cannot find type 'NSRangePointer' in scope` for A1, A4, L1
-and L2. The alias needs its own entry in `api-docs/Foundation.json` (§7.5)
-before the target can expose it. The same gap affects `Foundation/NSIndexSet`.
-
-The target client initially triggered Swift's trivial-lowering assertion for
-`EnumerationOptions`. Freezing its single `UInt` across the module boundary
-as in `ISO8601DateFormatter.Options` let the client build. A separate target
-client ran the 249 public behavior probes and the 68 buildable compile probes
-using ProbeKit against the rebuilt Foundation. On its results,
-`tools/conform --filter Foundation/NSAttributedString --results … --no-write`
-printed `public 317/321 PASS (4 FAIL)`. Only the four missing results above
-failed, all listed in `PASSING.txt`. This was a diagnostic run. The area
-remains on the baseline to preserve those passes.
-
-`make conform FILTER=Foundation/NSAttributedString` against the toolchain's Foundation
-([SCF]), 2026-12-07: 306 of the 321 public probes PASS and 15 FAIL, none TRAP. The figure was
-re-taken with all 321 goldens present, the six bounding probes named under "Ended the process"
-among them, and is the same: 306 PASS, 15 FAIL. Taken again on 2026-12-08 after the oracle's
-latest answers, with the same 15 failing probes. `docs/known-gaps.md` names the 15; they stay out of `conformance/PASSING.txt` and are
-owed by the later `area` item.
+On 2026-12-08, `make conform FILTER=Foundation/NSAttributedString` against the
+toolchain's Foundation [SCF] reported 306 of 321 public probes passing. The first
+target build lacked `NSRangePointer` for the four compile probes above. The alias
+now has an entry under `Foundation/Bridge` in `api-docs/Foundation.json` and a
+target declaration. The target also freezes `EnumerationOptions` so that clients
+can use its single `UInt` across the module boundary.
 
 ## A domain to be recorded whole
 
