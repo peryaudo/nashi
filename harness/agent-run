@@ -305,19 +305,16 @@ def save_planner_session(session):
             temporary.unlink(missing_ok=True)
 
 
-def planner_session_loss(done, answer, reason, record, session):
-    if done.returncode < 0:
-        return None
-    if answer is not None:
-        if record.get("session") != session:
-            return "Claude returned a result from a different or unidentified session"
+def planner_session_loss(done, answer, reason, record):
+    turns = record.get("turns")
+    if done.returncode < 0 or answer is not None or (turns is not None and (type(turns) is not int or turns != 0)):
         return None
     diagnostics = [done.stderr, reason]
     if not done.stdout.lstrip().startswith(("{", "[")):
         diagnostics.append(done.stdout)
     if any(LIMIT.search(detail) for detail in diagnostics):
         return None
-    if any(CONTEXT_EXHAUSTED.search(detail) for detail in diagnostics):
+    if turns == 0 and any(CONTEXT_EXHAUSTED.search(detail) for detail in diagnostics):
         return "Claude exhausted the session context"
     if any(SESSION_REFUSED.search(detail) for detail in diagnostics):
         return "Claude refused the stored session id"
@@ -519,19 +516,21 @@ def run_claude(role, front, schema, task, cleanup, deadline, saved_session=None)
         done, results, waited = run_session(command, prompt, role, cleanup, deadline)
         answer, reason, record = claude_answer(done, schema)
         reported_session = record.get("session")
-        if saved_session is not None:
-            loss = planner_session_loss(done, answer, reason, record, saved_session)
+        if saved_session is not None and not turn and waited is None and not results:
+            loss = planner_session_loss(done, answer, reason, record)
             if loss:
                 raise PlannerSessionLost(loss)
         if turn:
-            if reported_session is not None and reported_session != session:
+            if saved_session is None and reported_session is not None and reported_session != session:
                 raise ContinuationFailed("Claude resumed a different session")
             if answer is None or (isinstance(answer, str) and not answer.strip()):
                 raise ContinuationFailed(f"Claude continuation gave no answer: {reason or 'missing or empty answer'}")
         if waited is None:
+            if turn and saved_session is not None and reported_session is not None:
+                cleanup["session"] = reported_session
             return answer, reason, record
 
-        if not turn:
+        if not turn or (saved_session is not None and reported_session is not None):
             session = reported_session
             if not isinstance(session, str) or not session.strip():
                 raise ContinuationFailed("Claude cannot continue after a running command without a recorded session id")

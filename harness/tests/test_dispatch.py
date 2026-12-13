@@ -3467,7 +3467,7 @@ subprocess.Popen([sys.executable, "-c", "import time; time.sleep(0.25)"])
         root = Path(self.root)
         write(root / ".claude/agents/nashi-planner.md", "---\nmodel: demo\neffort: high\n---\nPlan.\n")
         write(root / "claude", """#!/usr/bin/env python3
-import json, sys
+import json, subprocess, sys
 from pathlib import Path
 
 args = sys.argv[1:]
@@ -3479,14 +3479,20 @@ if session and task == "refused":
     sys.exit("No conversation found with session ID: " + session)
 if task == "always-refused":
     sys.exit("No conversation found")
-if session and task in ("limit", "context", "api"):
+if session and task == "continued-context":
+    subprocess.Popen([sys.executable, "-c", "import time; time.sleep(0.3)"])
+if session and task.endswith("Finish the task and give your final answer."):
+    task = "context"
+if session and task in ("limit", "context", "context-after-work", "api"):
     error, status = {
         "limit": ("Usage limit reached", 429),
         "context": ("context_length_exceeded", 400),
+        "context-after-work": ("context_length_exceeded", 400),
         "api": ("Internal server error", 500),
     }[task]
     print(json.dumps({"is_error": True, "result": error,
-                      "api_error_status": status, "session_id": "error-session"}))
+                      "api_error_status": status, "session_id": "error-session",
+                      "num_turns": int(task == "context-after-work")}))
     sys.exit(1)
 if session and task == "different":
     session = "unexpected-session"
@@ -3529,7 +3535,6 @@ print(json.dumps({"session_id": session or task + "-session", "result": task}))
         self.assertEqual(first.returncode, 0, first.stderr)
         for task, reason in (
             ("refused", "Claude refused the stored session id"),
-            ("different", "Claude returned a result from a different or unidentified session"),
             ("context", "Claude exhausted the session context"),
         ):
             with self.subTest(task=task):
@@ -3547,6 +3552,47 @@ print(json.dumps({"session_id": session or task + "-session", "result": task}))
                 step, = self.planner_records("steps.jsonl")[len(steps_before):]
                 self.assertEqual((step["session_mode"], step["fresh_reason"], step["session"]),
                                  ("fresh", reason, task + "-session"))
+
+    def test_planner_accepts_an_answer_under_a_new_session_id(self):
+        self.planner_session_fixture()
+        first = self.plan("first")
+        self.assertEqual(first.returncode, 0, first.stderr)
+        ran = self.plan("different")
+        self.assertEqual((ran.returncode, json.loads(ran.stdout)), (0, "different"), ran.stderr)
+        self.assertEqual(self.planner_state.read_text(), "unexpected-session\n")
+        first_call, resumed = self.planner_records("calls.jsonl")
+        self.assertEqual(resumed, {"args": first_call["args"] + ["--resume", "first-session"],
+                                   "task": "different"})
+        _, step = self.planner_records("steps.jsonl")
+        self.assertEqual((step["session_mode"], step["session"]), ("resumed", "unexpected-session"))
+
+    def test_planner_ends_the_step_when_context_runs_out_after_work(self):
+        self.planner_session_fixture()
+        first = self.plan("first")
+        self.assertEqual(first.returncode, 0, first.stderr)
+        ran = self.plan("context-after-work")
+        self.assertEqual((ran.returncode, ran.stdout), (1, ""), ran.stderr)
+        self.assertIn("context_length_exceeded", ran.stderr)
+        self.assertEqual(self.planner_state.read_text(), "first-session\n")
+        first_call, resumed = self.planner_records("calls.jsonl")
+        self.assertEqual(resumed, {"args": first_call["args"] + ["--resume", "first-session"],
+                                   "task": "context-after-work"})
+
+    def test_planner_ends_the_step_when_a_continuation_runs_out_of_context(self):
+        self.make_rebase(0, conflict=False)
+        self.planner_session_fixture()
+        first = self.plan("first")
+        self.assertEqual(first.returncode, 0, first.stderr)
+        ran = self.plan("continued-context")
+        self.assertEqual((ran.returncode, ran.stdout), (1, ""), ran.stderr)
+        self.assertIn("Claude continuation gave no answer", ran.stderr)
+        self.assertIn("context_length_exceeded", ran.stderr)
+        self.assertEqual(self.planner_state.read_text(), "first-session\n")
+        first_call, resumed, continued = self.planner_records("calls.jsonl")
+        expected = first_call["args"] + ["--resume", "first-session"]
+        self.assertEqual(resumed, {"args": expected, "task": "continued-context"})
+        self.assertEqual(continued["args"], expected)
+        self.assertTrue(continued["task"].endswith("Finish the task and give your final answer."))
 
     def test_planner_keeps_session_on_limit_and_other_api_errors(self):
         self.planner_session_fixture()
