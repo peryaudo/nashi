@@ -439,13 +439,8 @@ All probe names in this section are under `Foundation/Locale`.
   `uz-Arab-AF`, and `zh-Hant` for initializer inputs `zh_Hans_HK`, `sr_Latn_RS`,
   `uz_Arab_AF`, and `zh_Hant`, respectively, with each script also returned by
   `scriptCode`. It records `en-US` and a nil
-  script code for `en_Latn_US` and `en_US_POSIX`. The target derives the script
-  code from the initializer input when available. It keeps the legacy language
-  canonicalizer's script and restores an explicit script that canonicalization
-  removed if that script differs from the inferred default for the language and
-  region. The language identifier uses those components for underscore forms
-  and omits the inferred default script for hyphenated forms. U31 compares the
-  separators.
+  script code for `en_Latn_US` and `en_US_POSIX`. See U31 for the effect of
+  separators on the script code.
 - U11. `components_to_locale` records `en_US@fw=mon;hours=h23` with Monday and a
   zero-to-twenty-three hour cycle, `fr_FR@currency=usd` with currency `usd`, and an
   empty identifier for empty components. The US region override on British English
@@ -506,11 +501,30 @@ All probe names in this section are under `Foundation/Locale`.
   of the original value through the bridge, including autoupdating current.
   `nslocale_equality_hash` records unequal references for `en_US` and `en-US`, and
   equality between `en_US` and the corresponding bridged value.
+- U29. `available_identifiers_many_reads` records more than two distinct orders
+  across 20 reads of each API.
+- U30. `canonical_script_adding_aliases` records that both classes preserve `sh`,
+  `sh_BA`, `mo` and `mo_MD` as language subtags, while `sh_RS` and `sh-RS` map
+  to Serbian without a script subtag. Both classes map `in` to `id`, `jw` to `jv`,
+  and `tl` to `fil` for the recorded inputs. For `cmn_TW`, both return `zh_TW`
+  from locale canonicalization and `zh-Hant` from language canonicalization.
+- U31. `nslocale_language_identifier_separators` records `zh-HK` and `zh-TW`
+  for traditional Chinese in either separator form, with a nil script code
+  in the underscore form and `Hant` in the hyphen form. Both forms of simplified
+  Chinese in Hong Kong yield `zh-Hans-HK` and `Hans`. Both forms of Uzbek in
+  Afghanistan yield `uz-Arab-AF` and `Arab`.
 
 - `CharacterSet.contains(_:)` is already in `api-docs/Foundation.json`; the implementation is not a probe matter.
 
 ## Not probed
 
+- The full set of legacy language and region aliases used by the canonicalizers.
+  U30 distinguishes selected Apple and ICU behaviors. Identifiers with explicit
+  script subtags, other regions for `sh`, and other regions for `cmn` would help
+  distinguish a regional alias from suppression of a redundant component.
+- Script elision for further languages whose inferred script varies by region.
+  Inputs such as `pa_Arab_PK` and `pa-Arab-PK` would distinguish elision based
+  on the language default from elision based on the region.
 - The exact order either available-identifier API returns, and how it differs between launches:
   a probe runs in one launch, and a returned order is not a repeatable value (R20). U29 asks
   only what one launch can settle.
