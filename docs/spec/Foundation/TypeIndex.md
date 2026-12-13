@@ -99,8 +99,7 @@ letters and digits becomes `_`, with none at the ends. Examples:
   `api-docs` is null. The oracle records no compiler diagnostic in a golden, so U1 and U2 are
   settled for these six only by the build failure, which is the evidence that they are not
   writable. The files `compile_NSArchiver`, `compile_NSUnarchiver`, `compile_ProgressManager`,
-  `compile_ProgressReporter`, `compile_Subprogress` and `compile_NSRealMemoryAvailable` (public) and
-  `compile_ProgressManager_other` (holdout) are runtime-presence probes of the name, not compile
+  `compile_ProgressReporter`, `compile_Subprogress` and `compile_NSRealMemoryAvailable` (public) are runtime-presence probes of the name, not compile
   probes. They look the class up by name (`NSClassFromString`), or the symbol (`dlsym`) for the
   function. `Subprogress` is a struct, so its lookup can only answer false and tells nothing; its
   golden (`present` false) is kept only because a golden is never removed.
@@ -700,4 +699,4 @@ version. Its URL is in `api-docs/Foundation.json`.
 - Public: 268 files `conformance/probes/Foundation/TypeIndex/compile_<name>.swift`, one per
   entry with an iOS version, each recording `compiled` = true.
 - Holdout: a sample of the classes, structures and enumerations has a second probe over the same
-  name through its printed type name (`compile_<name>_other`). The public set covers every name.
+  name through its printed type name; the files are under the protected holdout path. The public set covers every name.
