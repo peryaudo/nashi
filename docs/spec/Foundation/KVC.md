@@ -315,6 +315,14 @@ Probe names below are relative to `Foundation/KVC`.
   and false for "YES" and "no", and `s3_bool_computed_number` records true and
   false for 1 and 0. `s3_bool_computed_number_two` records true for 2, and
   `s3_bool_computed_number_256` records true for 256.
+  `s3_bool_computed_number_fraction` records true for 0.5, 1e-300 and −0.5.
+  `s3_bool_computed_number_beyond_int64` records true for 9.3e18,
+  1.8446744073709552e19 and 1e30. `s3_bool_computed_number_nan` and
+  `s3_bool_computed_number_infinity` record true for NaN and both infinities.
+  `s3_bool_computed_number_negative_zero` records false for −0.0.
+  `s3_bool_inherited_setter` records true, false and true for 2, 0 and 0.5.
+  `s3_bool_override_setter` records one override call after assigning 2,
+  with the override storing false for 2 and true for 0.
   `s3_int8_number` writes 100, −7 and 0 for NSNumber inputs
   100, −7 and 256. See "Ended the process" for NSString assigned to Int8.
 
@@ -322,7 +330,10 @@ Probe names below are relative to `Foundation/KVC`.
   Objective-C accessors as `B`. KVC uses that type on the selected setter to
   choose `boolValue` before making the call. An Int8 setter uses `c` and
   `charValue`. For a `c` setter from an older compiler, KVC can recover Bool
-  for a stored Swift property from its backing field.
+  for a stored Swift property from its backing field. Computed properties need
+  a target compiler built with patch 0024, including when the setter is inherited.
+  The compiler used by the 168/174 target run emitted `c` for both native Swift Bool
+  and Int8 in a direct encoding check.
 - S4. `s4_nil_override` delivers
   the key `i` once and the override sets the integer to −1. S5. `s5_nil_optional` clears
   an optional string. S6. `s6_through_setter` records one didSet for "v" and reads "v".
@@ -362,6 +373,12 @@ Probe names below are relative to `Foundation/KVC`.
   `o11_sum_least_nonzero` records a present NSNumber whose Double value has bit pattern
   `0x7ff8000000000000` (quiet NaN) and compares unequal to zero. Nashi propagates an
   unrepresentably small nonzero magnitude as decimal NaN in `@sum`.
+  `o11_sum_small_e100` and `o11_sum_small_e128` record finite nonzero Double
+  results of 1.0000000000000008e-100 and 1.0000000000000008e-128 respectively.
+  `o11_sum_small_e140` and `o11_sum_small_e200` record quiet NaN for the
+  single inputs 1e-140 and 1e-200. `o11_sum_mixed_underflow` and
+  `o11_sum_mixed_underflow_negative` both record quiet NaN when a
+  positive or negative underflowing input is summed with a representable one.
 - O12. `o12_max` and `o12_min` give 3 and 1 with a nil among the numbers. An empty array has
   nil maximum (`o12_max_empty`). `o12_max_string` gives "zebra" and "apple" as extrema.
 - O13. `o13_union_objects` returns an NSArray with strings "b", "a", "b", "c" in that
@@ -472,23 +489,12 @@ Earlier areas’ goldens send keys to the root class's getter:
 
 ## Not probed
 
-- S3. Added, awaiting the oracle: NSNumber NaN, both infinities, negative zero, fractions
-  (0.5, 1e-300, -0.5) and magnitudes beyond Int64 assigned to a computed Swift Bool
-  (`s3_bool_computed_number_nan`, `_infinity`, `_negative_zero`, `_fraction`,
-  `_beyond_int64`), plus a Bool setter inherited from a superclass
-  (`s3_bool_inherited_setter`) and one overridden in a subclass (`s3_bool_override_setter`).
-  The target delegates these inputs to NSNumber's `boolValue`.
 - U4. Follow a missing key with `.length` when the override returns a string. B3 predicts
   the string's length.
 - O13, O14, O23. Check distinct order with collisions and repeated runs. The array uses
   NSSet enumeration. Check actual contents after a nil leaf in the ordinary object union
   (assumed omitted as in O23), and nil in nested unions (O7).
 - O2. Test `@sum` with no right path on an empty and a nonempty array.
-- O11. Added, awaiting the oracle: `@sum` over single 1e-100, 1e-128, 1e-140 and 1e-200
-  (`o11_sum_small_e100`, `_e128`, `_e140`, `_e200`) to locate the underflow boundary;
-  `o11_sum_mixed_underflow` and `o11_sum_mixed_underflow_negative` for an underflowing member
-  beside a representable one; `o11_avg_small_e100` for `@avg` just short of the underflow
-  that ended the process. `@avg` with an underflowing member is not probed (see Ended the process).
 - G12 with `superclass`; bulk accessors alone; identity of proxies across mutations.
 - M5 with an empty set and ordered set at `inner.tags`.
 
