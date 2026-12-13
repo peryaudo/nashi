@@ -3,7 +3,7 @@
 
 **Ten-entry replacement (ADR-0140): done.** The kept branch already
 contains the probe author's replacement. All ten entries equal those in main
-`1c77c4d8f`, byte for byte, in keys, key order and values, `area`, `compileProbe` and
+`0968f2a6c` in keys, key order and values, `area`, `compileProbe` and
 `membersTranscribed` included. The entry names and their placement
 in the branch's file are described under [Target dependencies](#target-dependencies).
 
@@ -2192,7 +2192,7 @@ Foundation/Measurement, the eight class entries under `Foundation/TypeIndex`.
 Under ADR-0140 these ten entries (`JSONSerialization`,
 `NSGetSizeAndAlignment(_:_:_:)` and the eight `Unit` classes) are main's, taken
 verbatim. All ten entries were rechecked against `api-docs/Foundation.json`
-at main `1c77c4d8f`: the text of each entry is the same byte for byte. The entries name
+at main `0968f2a6c`: each has the same keys, key order and values. The entries name
 `Foundation/TypeIndex` compile probes from main. Those probe and golden files
 are not in the branch's own tree: main added them (`7cac2a199`) after the
 branch's merge base, so they arrive with main when the branch is rebased to
