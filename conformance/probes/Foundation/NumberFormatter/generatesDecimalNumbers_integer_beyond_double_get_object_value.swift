@@ -8,7 +8,8 @@ func probe_Foundation_NumberFormatter_generatesDecimalNumbers_integer_beyond_dou
     f.numberStyle = .decimal
     f.generatesDecimalNumbers = true
     var obj: AnyObject?
-    let ok = f.getObjectValue(&obj, for: "9007199254740993", range: nil, error: nil)
+    var ok = true
+    do { try f.getObjectValue(&obj, for: "9007199254740993", range: nil) } catch { ok = false }
     r.record("ok", ok)
     r.record("text", (obj as? NSNumber)?.stringValue)
 }
