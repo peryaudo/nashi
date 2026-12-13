@@ -263,11 +263,12 @@ The rule Nashi implements, for `skipsPackageDescendants` and `isPackage` alike:
    for both APIs. App-declared types still lack target bundle metadata and oracle coverage.
 4. The system's declarations: no page this memo read lists them all, and the lookups it knows take
    a type identifier or a tag, so no probe can ask for the whole set. Nashi's registry is the
-   extensions observed as packages in the enumeration goldens (see U20 under "Observed"):
-   `app`, `appex`, `band`, `bundle`, `dsym`, `imovielibrary`, `kext`, `key`, `lpdf`,
-   `mdimporter`, `menu`, `mpkg`, `numbers`, `pages`, `pages-tef`, `photoslibrary`, `pkg`,
-   `plugin`, `ppp`, `prefpane`, `qlgenerator`, `rtfd`, `saver`, `scptd`, `service`,
-   `systemextension`, `template`, `theater`, `wdgt`, `xpc`. The target checks membership in
+   extensions observed as packages in the enumeration and resource value goldens (U20 and U27):
+   `app`, `appex`, `band`, `bundle`, `dsym`, `imovielibrary`, `kext`, `key`, `key-tef`,
+   `lpdf`, `mdimporter`, `menu`, `mpkg`, `numbers`, `numbers-tef`, `pages`, `pages-tef`,
+   `photoslibrary`, `pkg`, `pkpass`, `plugin`, `ppp`, `prefpane`, `qlgenerator`, `rtfd`,
+   `saver`, `scptd`, `service`, `slidesaver`, `systemextension`, `template`, `theater`, `wdgt`,
+   `xpc`. The target checks membership in
    this registry. The oracle may declare additional packages, so matching its full registry
    still requires the evidence described under "Not probed".
 
@@ -526,9 +527,11 @@ Packages
   includes the directory `._dir` and visits its child by default. Hidden skipping also excludes
   `._dir`, its child, and `.plain`. Shallow enumeration includes `._dir` and `.plain`.
 
-- U27. `resource_values_package_suffixes` records true for the 30 observed package extensions
-  listed under "Package classification", and false for `framework`, `xcodeproj`, `txt` and
+- U27. `resource_values_package_suffixes` records true for 30 package extensions in the
+  registry, and false for `framework`, `xcodeproj`, `txt` and
   `app.bak`. These classifications agree with the enumeration goldens for the shared inputs.
+  `resource_values_package_suffixes_further` records true for `key-tef`, `numbers-tef`, `pkpass`
+  and `slidesaver`, and false for every other extension it tests.
 - U28. `resource_values_empty_key_set` records nil for both a directory with a package
   extension and a plain directory. `resource_values_missing_item` records Cocoa 260 with
   POSIX 2 underneath, both with and without a package extension. `resource_values_symlink`
