@@ -446,6 +446,15 @@ and `NSLocale`, with every string written in ASCII escapes.
 - U51. `nslocale_measurement_system_unknown_measure`: whether an unrecognized, empty or
   differently spelled `measure` or `ms` value is returned as it is, ignored in favor of the
   region's system, replaced by "Metric", or gives nothing.
+- U52. `nslocale_measurement_system_measure_alphabet`: which strings the legacy key gives for
+  `measure=imperial`, for unrecognized values holding hyphens, underscores or digits, and for
+  values holding a period, plus sign, slash or space, on U.S., U.K. and metric regions.
+- U53. `nslocale_measurement_system_long_language_codes`: the legacy key for language-only
+  identifiers of more than three letters, including language names, and with a script, a
+  variant, a region or a keyword added.
+- U54. `nslocale_measurement_system_language_scripts`: whether a script without a region
+  (Shavian, Deseret and others) keeps the language's classification, follows a likely region
+  of the language and script, or gives "Metric".
 
 Domain sweeps. U39 to U43 record the alias and script-default domains whole instead of sampling
 them (R68). Most inputs come from a rule (every two- and three-letter language subtag, crossed
@@ -728,12 +737,6 @@ All probe names in this section are under `Foundation/Locale`.
 
 ## Not probed
 
-- The legacy measurement-system key for language-only identifiers of more than three letters
-  (for example `abcd` and `qaaa`), for alternate scripts on nonmetric languages
-  (for example `en_Shaw`), and for other `measure` values (for example `imperial`
-  and `unknown-value` in `en_US`). The implementation uses the ICU default for
-  longer language codes, retains the observed language classification without a
-  region, and recognizes the vendored `imperial` alias for `uksystem`.
 - Aliases and script defaults beyond U39 to U43: inputs of more than three letters that no
   table of U40 lists, three-letter languages outside `iso_language_codes` and that source file in
   the `NSLocale` sweeps, scripts outside the sweeps' lists, and combinations of variants and
