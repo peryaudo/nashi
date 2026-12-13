@@ -26,6 +26,7 @@ internal struct RequestState: Sendable {
     var cookiePartitionIdentifier: String? = nil
     var attribution: NSURLRequest.Attribution = .developer
     private(set) var allHTTPHeaderFields: [String : String]? = nil
+    private var setHeaderNames: Set<String> = []
     private var appendedHeaderNames: [String: String] = [:]
 
     var archiveHeaderFields: [String: String] {
@@ -62,8 +63,14 @@ internal struct RequestState: Sendable {
 
     mutating func setHeader(_ value: String?, for field: String) {
         if let value, value.utf8.contains(where: { $0 == 10 || $0 == 13 }) { return }
-        let name = appendedHeaderNames[field.lowercased()] ?? field
+        let folded = field.lowercased()
+        let name = appendedHeaderNames[folded] ?? field
         storeHeader(value, for: name)
+        if value == nil {
+            setHeaderNames.remove(folded)
+        } else {
+            setHeaderNames.insert(folded)
+        }
     }
 
     private mutating func storeHeader(_ value: String?, for field: String, archiveName: String? = nil) {
@@ -77,7 +84,8 @@ internal struct RequestState: Sendable {
     mutating func addHeader(_ value: String, for field: String) {
         guard !value.utf8.contains(where: { $0 == 10 || $0 == 13 }) else { return }
         let combined = self.value(for: field).map { $0 + "," + value } ?? value
-        let archiveName = appendedHeaderNames[field.lowercased()] == nil ? headerKey(for: field) : nil
+        let previousWasSet = setHeaderNames.remove(field.lowercased()) != nil
+        let archiveName = previousWasSet ? headerKey(for: field) : nil
         storeHeader(combined, for: field, archiveName: archiveName == field ? nil : archiveName)
     }
 

@@ -386,12 +386,12 @@ The overlay's storage and forwarding details are historical implementation detai
   type, attribution, partition identifier and HTTP/3 flag. Pipelining reads back false.
   For these fixtures, changing the prefix to inline integers resolves the rejection.
 
-`coding_archive_header_case_add_four` appends through four casings.
-`coding_archive_header_case_same_then_add` and
-`coding_archive_header_case_same_then_set` set a header, append with the same
-spelling, then append or set with another casing. Each records the public
-dictionary and both archived header dictionaries. Their goldens decide the
-spelling; the sequences above do not predict it.
+- U41. In `coding_archive_header_case_add_four`, the fourth append supplies the spelling
+  for the public dictionary, the outer archive dictionary and the decoded header payload.
+  In `coding_archive_header_case_same_then_add` and `coding_archive_header_case_same_then_set`,
+  a set followed by an append with the same spelling allows the third write to supply
+  the spelling in all three dictionaries. The third write joins the values for an
+  append and leaves only the new value for a set.
 
 ### Not probed
 
@@ -405,4 +405,5 @@ spelling; the sequences above do not predict it.
   content (U37), the binary layout (U38) and decoding reconstructed fixtures
   (U40). They do not establish that either system accepts the other's exact
   bytes.
-- Header sequences longer than four writes are not probed.
+- Header sequences longer than four writes are not probed. A fifth append with a new
+  casing would check which spelling appears in the public and archived dictionaries.
