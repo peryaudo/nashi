@@ -418,7 +418,8 @@ All probe names in this section are under `Foundation/Locale`.
   the deprecated region list differs from the modern list even after sorting. The deprecated
   currency and language lists match their modern counterparts mapped to identifiers.
   `nslocale_lists` records 1,040 available identifiers for `NSLocale` and reports that
-  its array differs from the Swift array.
+  its array differs from the Swift array. The comparison is order-sensitive, and the
+  golden records no count for the Swift array.
 - `nslocale_language_direction_values` records the named raw values 0 through 4,
   successful initialization from unnamed raw values 5 and 6, and interpolation
   in the form `NSLocaleLanguageDirection(rawValue: 0)`.
@@ -443,8 +444,10 @@ All probe names in this section are under `Foundation/Locale`.
   `available_identifiers_full` and `nslocale_available_identifiers_full` recorded
   returned order and were quarantined after three oracle runs disagreed.
   Record both lists sorted, preserving duplicates. Sorting would distinguish
-  changes in membership or multiplicity from changes in order. The count and
-  array comparison in `nslocale_lists` do not identify the missing entries.
+  changes in membership or multiplicity from changes in order. Keep the separate
+  count and ordered array comparison in `nslocale_lists` as observations of those
+  API results. The target currently shares the ICU list between both APIs, yielding
+  1,034 entries and equal arrays in that probe.
 - Legacy alias conversion outside the observed regions and redundant scripts in
   other identifier forms. Try `no`, `no_SE`, `iw_US`, `en_Latn_GB` and
   `sr_Cyrl_RS` through both legacy conversions, and pass the last two through the
