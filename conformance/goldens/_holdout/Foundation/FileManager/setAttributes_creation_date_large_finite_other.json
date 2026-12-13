@@ -1,0 +1,32 @@
+{
+  "probe": "Foundation/FileManager/setAttributes_creation_date_large_finite_other",
+  "records": [
+    {
+      "key": "seed",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 1000000000
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": -9100000000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "451214880ce4dcddc6e99c9d771d065c2a39f1d51dfc0a389b18de25f6ad1d7a"
+}

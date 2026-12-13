@@ -1,0 +1,32 @@
+{
+  "probe": "Foundation/FileManager/setAttributes_creation_date_beyond_upper_limit",
+  "records": [
+    {
+      "key": "seed",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 1000000000
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 9223372037
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98ece006447f8ca5bcee56da03224ffc3c0db3375c2c2ee52ca521140189f181"
+}

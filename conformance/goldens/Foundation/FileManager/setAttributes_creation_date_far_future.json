@@ -1,0 +1,32 @@
+{
+  "probe": "Foundation/FileManager/setAttributes_creation_date_far_future",
+  "records": [
+    {
+      "key": "seed",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 1000000000
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 9223372037
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba790ca265e92b6cc9e2a43bb311b51cb6f2119020f874ab9546a07e51539455"
+}

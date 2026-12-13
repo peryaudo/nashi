@@ -5,6 +5,11 @@
       "key": "unsetKeys",
       "kind": "value",
       "value": {
+        "castsToResourceKey": false,
+        "castsToResourceKeys": true,
+        "castsToString": false,
+        "castsToStrings": true,
+        "keyCount": 1,
         "names": ["NSURLHasHiddenExtensionKey"],
         "present": true,
         "threw": true
@@ -13,5 +18,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "28655e44b24e1c87713f5f4f57e05136e603c936f52ba6a3c770f5376463e48e"
+  "source_sha256": "abe0f34a9e3fd6f5fdf887cf37161181da4e546836fe44cb6d118a8313ea0c57"
 }
