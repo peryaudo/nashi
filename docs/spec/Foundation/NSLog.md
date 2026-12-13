@@ -135,6 +135,14 @@ between runs (U7). What a probe can read through public API is:
   object before the next (`a a b b`), and whether a pass follows the order of the arguments or the
   order in which the format names them.
 
+- U11. Time zone of the stamp. The pages name a time stamp without a zone. With the `TZ`
+  environment variable set to a zone of fixed nonzero offset (`Asia/Kathmandu`, +05:45, for
+  `NSLog`; `Pacific/Marquesas`, -09:30, for `NSLogv`) and, on Darwin, the cached system time
+  zone reset (`NSTimeZone.resetSystemTimeZone()`), each probe records whether that zone took effect and
+  whether the stamp's hour and minute are those of that zone or of UTC at the time of the call
+  (`u11_stamp_zone`, `u11_stamp_zone_logv`). The answers to tell apart: the process's local zone,
+  UTC, or neither (both false).
+
 ## Oracle results
 
 - [TI] With `import Foundation`, a probe that forms the function reference `NSLog(_:_:)` builds
@@ -201,9 +209,9 @@ between runs (U7). What a probe can read through public API is:
   type (`NSLog("%@", 5)`, `NSLog("%s", "swift")`, `NSLog("100%")`): C variadic rules make these
   undefined, so a probe may end the process. If one is probed it is bounded by the cases of U1 that
   return, and only "returned" or "the process ended" is recorded.
-- The values of the time stamp and the process id, the fraction of a second and time zone of the
-  stamp, and the values of any further field: they differ between runs or hosts, and the goal
-  excludes the line. U7 and U9 ask only for the shapes named there.
+- The values of the time stamp and the process id, the fraction of a second, and the values of
+  any further field: they differ between runs or hosts, and the goal excludes the line. U7, U9 and
+  U11 ask only for the shapes and booleans named there.
 
 ## What Nashi does
 
@@ -212,7 +220,8 @@ between runs (U7). What a probe can read through public API is:
 - Both functions use the `String(format:)` formatter and send the resulting UTF-8 message
   directly to the standard error descriptor. Empty formatted messages produce no write, as
   observed in U7 for an empty format and for `%@` with empty text.
-  The prefix formats the call time from `Date()` in UTC as `yyyy-MM-dd HH:mm:ss.SSS`.
+  The prefix formats the call time from `Date()` in UTC as `yyyy-MM-dd HH:mm:ss.SSS`; the choice
+  of UTC has no golden behind it yet (U11), and the U11 goldens decide it.
   It then includes the process name and the bracketed process ID and POSIX
   thread identifier separated by a colon. Concurrent writes are serialized and leave C
   standard I/O buffers alone. A newline is appended when the formatted message lacks a final LF.
