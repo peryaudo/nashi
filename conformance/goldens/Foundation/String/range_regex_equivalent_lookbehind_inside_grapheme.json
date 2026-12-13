@@ -1,0 +1,1288 @@
+{
+  "probe": "Foundation/String/range_regex_equivalent_lookbehind_inside_grapheme",
+  "records": [
+    {
+      "key": "toEnd sensitive decomposedFirst class first acuteFirst unanchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst class first acuteFirst anchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst class first dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst class first dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst class second acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst class second acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst class second dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst class second dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst class firstAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst class firstAgain acuteFirst anchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst class firstAgain dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst class firstAgain dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst class secondAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst class secondAgain acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst class secondAgain dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst class secondAgain dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst marks first acuteFirst unanchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst marks first acuteFirst anchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst marks first dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst marks first dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst marks second acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst marks second acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst marks second dotFirst unanchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst marks second dotFirst anchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst marks firstAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst marks firstAgain acuteFirst anchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst marks firstAgain dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst marks firstAgain dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst marks secondAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst marks secondAgain acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst marks secondAgain dotFirst unanchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd sensitive decomposedFirst marks secondAgain dotFirst anchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst class first acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst class first acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst class first dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst class first dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst class second acuteFirst unanchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst class second acuteFirst anchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst class second dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst class second dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst class firstAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst class firstAgain acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst class firstAgain dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst class firstAgain dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst class secondAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst class secondAgain acuteFirst anchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst class secondAgain dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst class secondAgain dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst marks first acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst marks first acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst marks first dotFirst unanchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst marks first dotFirst anchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst marks second acuteFirst unanchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst marks second acuteFirst anchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst marks second dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst marks second dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst marks firstAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst marks firstAgain acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst marks firstAgain dotFirst unanchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst marks firstAgain dotFirst anchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst marks secondAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst marks secondAgain acuteFirst anchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst marks secondAgain dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd sensitive precomposedFirst marks secondAgain dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst class first acuteFirst unanchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst class first acuteFirst anchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst class first dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst class first dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst class second acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst class second acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst class second dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst class second dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst class firstAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst class firstAgain acuteFirst anchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst class firstAgain dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst class firstAgain dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst class secondAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst class secondAgain acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst class secondAgain dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst class secondAgain dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst marks first acuteFirst unanchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst marks first acuteFirst anchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst marks first dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst marks first dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst marks second acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst marks second acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst marks second dotFirst unanchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst marks second dotFirst anchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst marks firstAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst marks firstAgain acuteFirst anchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst marks firstAgain dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst marks firstAgain dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst marks secondAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst marks secondAgain acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst marks secondAgain dotFirst unanchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd insensitive decomposedFirst marks secondAgain dotFirst anchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst class first acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst class first acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst class first dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst class first dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst class second acuteFirst unanchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst class second acuteFirst anchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst class second dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst class second dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst class firstAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst class firstAgain acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst class firstAgain dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst class firstAgain dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst class secondAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst class secondAgain acuteFirst anchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst class secondAgain dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst class secondAgain dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst marks first acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst marks first acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst marks first dotFirst unanchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst marks first dotFirst anchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst marks second acuteFirst unanchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst marks second acuteFirst anchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst marks second dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst marks second dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst marks firstAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst marks firstAgain acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst marks firstAgain dotFirst unanchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst marks firstAgain dotFirst anchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst marks secondAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst marks secondAgain acuteFirst anchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst marks secondAgain dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toEnd insensitive precomposedFirst marks secondAgain dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst class first acuteFirst unanchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst class first acuteFirst anchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst class first dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst class first dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst class second acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst class second acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst class second dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst class second dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst class firstAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst class firstAgain acuteFirst anchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst class firstAgain dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst class firstAgain dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst class secondAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst class secondAgain acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst class secondAgain dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst class secondAgain dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst marks first acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst marks first acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst marks first dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst marks first dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst marks second acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst marks second acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst marks second dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst marks second dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst marks firstAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst marks firstAgain acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst marks firstAgain dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst marks firstAgain dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst marks secondAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst marks secondAgain acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst marks secondAgain dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive decomposedFirst marks secondAgain dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst class first acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst class first acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst class first dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst class first dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst class second acuteFirst unanchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst class second acuteFirst anchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst class second dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst class second dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst class firstAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst class firstAgain acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst class firstAgain dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst class firstAgain dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst class secondAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst class secondAgain acuteFirst anchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst class secondAgain dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst class secondAgain dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst marks first acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst marks first acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst marks first dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst marks first dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst marks second acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst marks second acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst marks second dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst marks second dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst marks firstAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst marks firstAgain acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst marks firstAgain dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst marks firstAgain dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst marks secondAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst marks secondAgain acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst marks secondAgain dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks sensitive precomposedFirst marks secondAgain dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst class first acuteFirst unanchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst class first acuteFirst anchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst class first dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst class first dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst class second acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst class second acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst class second dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst class second dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst class firstAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst class firstAgain acuteFirst anchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst class firstAgain dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst class firstAgain dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst class secondAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst class secondAgain acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst class secondAgain dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst class secondAgain dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst marks first acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst marks first acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst marks first dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst marks first dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst marks second acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst marks second acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst marks second dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst marks second dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst marks firstAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst marks firstAgain acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst marks firstAgain dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst marks firstAgain dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst marks secondAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst marks secondAgain acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst marks secondAgain dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive decomposedFirst marks secondAgain dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst class first acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst class first acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst class first dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst class first dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst class second acuteFirst unanchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst class second acuteFirst anchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst class second dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst class second dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst class firstAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst class firstAgain acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst class firstAgain dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst class firstAgain dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst class secondAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst class secondAgain acuteFirst anchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst class secondAgain dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst class secondAgain dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst marks first acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst marks first acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst marks first dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst marks first dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst marks second acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst marks second acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst marks second dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst marks second dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst marks firstAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst marks firstAgain acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst marks firstAgain dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst marks firstAgain dotFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst marks secondAgain acuteFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst marks secondAgain acuteFirst anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst marks secondAgain dotFirst unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "betweenMarks insensitive precomposedFirst marks secondAgain dotFirst anchored",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e1a6a2b231820d40a91851282c66986422107a91cb15d1b4af789a755fb37fa"
+}
