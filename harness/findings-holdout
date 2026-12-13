@@ -28,6 +28,7 @@ import stat
 import subprocess
 import sys
 
+sys.dont_write_bytecode = True
 from flow_common import canonical, digest
 from holdout_names import HOLDOUT, HoldoutNames, fail
 

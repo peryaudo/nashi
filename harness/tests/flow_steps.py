@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Drive the real Python flows with deterministic agent and command responses."""
+import runpy
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # flow_common, as in run-flow
+
+
+class Steps:
+    def __init__(self, path):
+        self.path = Path(path)
+        self.events = []
+        self.implementers = 0
+
+    def run(self, args):
+        result = runpy.run_path(str(self.path))["flow"](args, self)
+        return {"events": self.events, "result": result}
+
+    def phase(self, title):
+        pass
+
+    def parallel(self, *tasks):
+        return [task() for task in tasks]
+
+    def workflow(self, name, args):
+        self.events.append(dict(type="workflow", name=name))
+        return self.follow(name, args)
+
+    def follow(self, name, args):
+        return runpy.run_path(str(self.path.with_name(name + ".py")))["flow"](args, self)
+
+    def agent(self, role, prompt, phase, label, schema=None):
+        self.events.append(dict(type=role, prompt=prompt))
+        return self.answer(role, prompt)
+
+    def answer(self, role, prompt):
+        if role == "nashi-probe-author":
+            return {"summary": "s", "areas": ["Foundation/NSSet"]}
+        if role == "nashi-implementer":
+            self.implementers += 1
+            return {"summary": "s", "probeFindings": ["a probe is wrong"] if self.implementers == 1 else []}
+        if role == "nashi-reviewer":
+            return {"findings": []}
+        if role == "nashi-spec-author":
+            return "done"
+        raise AssertionError(role)
+
+    def shell(self, name, directory, command, phase, *, capture=False, as_implementer=False):
+        self.events.append(dict(type="nashi-runner", command=command, dir=directory))
+        return self.command(directory, command)
+
+    def command(self, directory, command):
+        if command.startswith("harness/preland-lints "):
+            reply = '{"status":"passed","output":"lints.out"}'
+            return dict(exit=0, json=reply, output=reply, tail=reply)
+        if command.startswith("harness/land "):
+            return dict(exit=0, json='{"status":"merged","commit":"abc"}', tail="")
+        return dict(exit=0, json="", tail="")

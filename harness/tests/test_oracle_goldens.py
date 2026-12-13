@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Tests that every oracle request of the workflows is followed by the goldens commit, run by `make check`.
 
-Each workflow of harness/flows/ that runs `harness/oracle-request --area` is run under node with
+Each workflow of harness/flows/ that runs `harness/oracle-request --area` runs in Python with
 stand-ins for agent(), parallel(), phase() and workflow(), and the commands its runner steps get are
 recorded. A request that ends with 0 or 1 must be followed, before any other agent starts, by
 `../../harness/commit-goldens <milestone> <area>` in the worktree, the one definition of that step; a failed commit ends
@@ -19,6 +19,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from flow_steps import Steps
+
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
 WORKFLOWS = os.path.join(ROOT, "harness", "flows")
@@ -31,145 +33,157 @@ HEAD = "git rev-parse --verify HEAD"
 DIFF = ("git diff --quiet --no-ext-diff BEFORE AFTER -- "
         "conformance/probes/Foundation/NSSet conformance/holdout/Foundation/NSSet")
 
-# Runs one workflow script with stand-ins and prints {events, result} as one JSON line.
-# SCENARIO: {oracleExit, commitExit, areas}. Every agent call is an event; a runner's event is its command and DIR.
-DRIVER = r"""
-const fs = require('fs')
-const path = require('path')
-const { execFileSync } = require('child_process')
-const [file, scenarioText, argsText, harness] = process.argv.slice(2)
-const scenario = JSON.parse(scenarioText)
-function load(file) {
-  const source = fs.readFileSync(file, 'utf8').replace(/^export const meta\b/m, 'const meta')
-  return new (Object.getPrototypeOf(async function () {}).constructor)('args', 'agent', 'parallel', 'phase', 'workflow', 'shell', 'log', source)
-}
-const events = []
-let implementers = 0, authors = 0, requests = 0, checks = 0
-const git = (...args) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...args])
-function commitRepair() {
-  if (requests && scenario.noCommit) return
-  if (!fs.existsSync('.git')) git('init', '-q', '-b', 'main')
-  for (const set of ['probes', 'holdout']) {
-    const dir = path.join('conformance', set, 'Foundation/NSSet')
-    fs.mkdirSync(dir, { recursive: true })
-    const change = (scenario.repairs || [])[requests - 1]
-    if (!requests || change === set) fs.appendFileSync(path.join(dir, set + '.swift'), set)
-  }
-  fs.appendFileSync('memo', 'unrelated')
-  if (scenario.otherArea) {
-    const other = 'conformance/probes/Foundation/NSSetOther'
-    fs.mkdirSync(other, { recursive: true })
-    fs.appendFileSync(path.join(other, 'other.swift'), 'changed')
-  }
-  git('add', '--', 'conformance', 'memo')
-  if (requests && scenario.staged) git('commit', '-q', '-m', 'author', '--', 'memo')
-  else git('commit', '-q', '-m', 'author')
-  if (requests && scenario.staged) {
-    fs.appendFileSync('conformance/probes/Foundation/NSSet/probes.swift', 'staged')
-    git('add', '--', 'conformance')
-  }
-}
-// A check's missing probes are {name: committed source}. Exercise the real
-// repair-sources step in a scratch repository, with a new commit even on no progress.
-function repairSources() {
-  if (!fs.existsSync('.git')) git('init', '-q', '-b', 'main')
-  const missing = scenario.missing[checks - 1]
-  const probes = missing === true ? {demo: 'original'} : missing
-  for (const set of ['probes', 'holdout']) {
-    const dir = path.join('conformance', set, 'Foundation/NSSet')
-    fs.mkdirSync(dir, { recursive: true })
-    for (const name of fs.readdirSync(dir)) fs.unlinkSync(path.join(dir, name))
-    if ((set === 'holdout') !== !!scenario.held) continue
-    for (const [name, source] of Object.entries(probes)) fs.writeFileSync(path.join(dir, name + '.swift'), source)
-  }
-  if (scenario.companion) {
-    const { area, sources } = scenario.companion
-    const dir = path.join('conformance', scenario.held ? 'probes' : 'holdout', area)
-    fs.mkdirSync(dir, { recursive: true })
-    fs.writeFileSync(path.join(dir, 'companion.swift'), sources[checks - 1])
-  }
-  git('add', '--', 'conformance')
-  git('commit', '-q', '--allow-empty', '-m', 'check ' + checks)
-  if (scenario.dirty && checks > 1) fs.appendFileSync(scenario.dirty, 'uncommitted')
-  const output = execFileSync(path.join(harness, 'repair-sources'), { encoding: 'utf8' }).trimEnd()
-  if (scenario.held && Object.keys(probes).some(name => output.includes(name))) throw new Error('holdout name disclosed')
-  if (!scenario.held && output.includes('companion')) throw new Error('holdout name disclosed')
-  return { exit: 0, output, tail: output }
-}
-async function agent(prompt, opts) {
-  const type = (opts && opts.agentType) || 'default'
-  if (type === 'nashi-runner') {
-    const command = (prompt.match(/^RUN: (.*)$/m) || [])[1]
-    const dir = (prompt.match(/^DIR: (.*)$/m) || [])[1]
-    events.push({ type, command, dir })
-    if (command.startsWith('git diff ')) {
-      if (scenario.diffReply) return scenario.diffReply
-      try {
-        git(...command.split(' ').slice(1))
-        return { exit: 0 }
-      } catch (error) {
-        if (error.status !== 1) throw error
-        return { exit: 1 }
-      }
-    }
-    if (command.startsWith('git rev-parse ')) {
-      if (scenario.treeReply) return scenario.treeReply
-      const output = git(...command.split(' ').slice(1)).toString().trimEnd()
-      return { exit: 0, output, tail: output }
-    }
-    if (command.startsWith('harness/oracle-request')) {
-      if (requests >= 15) throw new Error('unbounded request loop')
-      const id = 'job-' + ++requests
-      const result = { id, probes: [] }
-      if (!scenario.publicOnly) result.holdout_result = 'oracle/results/conformance/holdout/' + id + '.json'
-      const output = JSON.stringify(scenario.oracleReply || result, null, 1)
-      const exit = (scenario.exits || [])[requests - 1] ?? scenario.oracleExit
-      return { exit, output, tail: output }
-    }
-    if (command.includes('harness/commit-goldens')) return { exit: scenario.commitExit, tail: 'commit' }
-    if (command === 'tools/conform --goldens') {
-      const missing = (authors || scenario.parked) && (scenario.missing || [])[checks++]
-      if (checks > 10) throw new Error('unbounded repair loop')
-      const names = scenario.held && scenario.companion ? scenario.companion.area + '/companion\n'
-        : scenario.held || missing === true ? '' : Object.keys(missing || {}).map(n => 'Foundation/NSSet/' + n + '\n').join('')
-      const tail = missing ? names + 'missing golden in Foundation/NSSet\ncheck ' + checks : 'complete'
-      return { exit: missing ? scenario.checkExit || 1 : 0, tail, output: 'first line of report\n' + tail }
-    }
-    if (command === '../../harness/repair-sources') return scenario.sourceReply || repairSources()
-    if (command.startsWith('../../harness/findings-holdout ')) {
-      return { exit: 0, json: JSON.stringify({ count: 1, digest: command.split(' ')[1], holdout: [] }) }
-    }
-    if (command === '../../harness/carrier-areas') return { exit: 0, json: '{"sources":false,"listed":[]}' }
-    if (command.startsWith('harness/preland-lints ')) {
-      const json = '{"status":"passed","output":"lints.out"}'
-      return { exit: 0, json, output: json, tail: json }
-    }
-    if (command.startsWith('harness/land')) return { exit: 0, json: '{"status":"merged","commit":"abc"}', tail: '' }
-    return { exit: 0, json: '', tail: '' }
-  }
-  events.push({ type, prompt })
-  if (type === 'nashi-probe-author') {
-    if (scenario.exits || scenario.oracleExit === 2) commitRepair()
-    const areas = (scenario.replies || [])[authors++] || scenario.areas
-    return { summary: 's', areas }
-  }
-  if (type === 'nashi-implementer') return { summary: 's', probeFindings: ++implementers === 1 && !scenario.cleanWork ? ['a probe is wrong'] : [] }
-  if (type === 'nashi-reviewer') return { findings: scenario.review ?
-    [{file: 'docs/spec/Foundation/NSSet.md', problem: 'add coverage', mustFix: true, where: 'probe'}] : [] }
-  return 'done'
-}
-// A command step of a flow: the stand-in answers it as the branch of agent() above does.
-const shell = ({ dir, command }) => agent(`RUN: ${command}\nDIR: ${dir}`, { agentType: 'nashi-runner' })
-const parallel = thunks => Promise.all(thunks.map(t => t()))
-const workflow = async (name, args) => {
-  events.push({ type: 'workflow', name })
-  if (!scenario.follow && !args.refused) return { status: 'landed' }
-  return load(path.join(path.dirname(file), name + '.js'))(args, agent, parallel, () => {}, workflow, shell, () => {})
-}
-load(file)(JSON.parse(argsText), agent, parallel, () => {}, workflow, shell, () => {})
-  .then(result => console.log(JSON.stringify({ events, result })))
-  .catch(error => { console.error(String(error && error.stack || error)); process.exit(3) })
-"""
+
+def append(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a") as f:
+        f.write(text)
+
+
+class OracleSteps(Steps):
+    def __init__(self, path, root, scenario):
+        super().__init__(path)
+        self.root = root
+        self.scenario = scenario
+        self.requests = self.checks = self.authors = 0
+
+    def git(self, *args):
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *args],
+                              cwd=self.root, capture_output=True, text=True, check=True, timeout=60).stdout
+
+    def commit_repair(self):
+        scenario = self.scenario
+        if self.requests and scenario.get("noCommit"):
+            return
+        if not (self.root / ".git").exists():
+            self.git("init", "-q", "-b", "main")
+        changes = scenario.get("repairs", [])
+        for tree in ("probes", "holdout"):
+            if not self.requests or (self.requests <= len(changes) and changes[self.requests - 1] == tree):
+                append(self.root / "conformance" / tree / "Foundation/NSSet" / (tree + ".swift"), tree)
+        append(self.root / "memo", "unrelated")
+        if scenario.get("otherArea"):
+            append(self.root / "conformance/probes/Foundation/NSSetOther/other.swift", "changed")
+        self.git("add", "--", "conformance", "memo")
+        if self.requests and scenario.get("staged"):
+            self.git("commit", "-q", "-m", "author", "--", "memo")
+            append(self.root / "conformance/probes/Foundation/NSSet/probes.swift", "staged")
+            self.git("add", "--", "conformance")
+        else:
+            self.git("commit", "-q", "-m", "author")
+
+    def repair_sources(self):
+        """Run the real step on a new commit even when no source changed."""
+        if not (self.root / ".git").exists():
+            self.git("init", "-q", "-b", "main")
+        scenario = self.scenario
+        missing = scenario["missing"][self.checks - 1]
+        probes = {"demo": "original"} if missing is True else missing
+        held = scenario.get("held", False)
+        for tree in ("probes", "holdout"):
+            directory = self.root / "conformance" / tree / "Foundation/NSSet"
+            directory.mkdir(parents=True, exist_ok=True)
+            for path in directory.iterdir():
+                path.unlink()
+            if (tree == "holdout") == held:
+                for name, source in probes.items():
+                    (directory / (name + ".swift")).write_text(source)
+        if "companion" in scenario:
+            other = scenario["companion"]
+            directory = self.root / "conformance" / ("probes" if held else "holdout") / other["area"]
+            directory.mkdir(parents=True, exist_ok=True)
+            (directory / "companion.swift").write_text(other["sources"][self.checks - 1])
+        self.git("add", "--", "conformance")
+        self.git("commit", "-q", "--allow-empty", "-m", f"check {self.checks}")
+        if scenario.get("dirty") and self.checks > 1:
+            append(self.root / scenario["dirty"], "uncommitted")
+        output = subprocess.run([os.path.join(HARNESS, "repair-sources")], cwd=self.root, check=True,
+                                capture_output=True, text=True, timeout=60).stdout.rstrip()
+        if any(name in output for name in (probes if held else ["companion"])):
+            raise AssertionError("holdout name disclosed")
+        return dict(exit=0, output=output, tail=output)
+
+    def check(self):
+        scenario = self.scenario
+        reports = scenario.get("missing", [])
+        missing = False
+        if self.authors or scenario.get("parked"):
+            if self.checks < len(reports):
+                missing = reports[self.checks]
+            self.checks += 1
+        if self.checks > 10:
+            raise AssertionError("unbounded repair loop")
+        names = ""
+        if scenario.get("held"):
+            if "companion" in scenario:
+                names = scenario["companion"]["area"] + "/companion\n"
+        elif isinstance(missing, dict):
+            names = "".join(f"Foundation/NSSet/{name}\n" for name in missing)
+        tail = f"{names}missing golden in Foundation/NSSet\ncheck {self.checks}" if missing else "complete"
+        return dict(exit=scenario.get("checkExit", 1) if missing else 0, tail=tail, output="first line of report\n" + tail)
+
+    def command(self, directory, command):
+        scenario = self.scenario
+        if command.startswith("git diff "):
+            if "diffReply" in scenario:
+                return scenario["diffReply"]
+            try:
+                self.git(*command.split()[1:])
+            except subprocess.CalledProcessError as error:
+                if error.returncode != 1:
+                    raise
+                return dict(exit=1)
+            return dict(exit=0)
+        if command.startswith("git rev-parse "):
+            if "treeReply" in scenario:
+                return scenario["treeReply"]
+            output = self.git(*command.split()[1:]).rstrip()
+            return dict(exit=0, output=output, tail=output)
+        if command.startswith("harness/oracle-request"):
+            if self.requests >= 15:
+                raise AssertionError("unbounded request loop")
+            self.requests += 1
+            job = f"job-{self.requests}"
+            result = dict(id=job, probes=[])
+            if not scenario.get("publicOnly"):
+                result["holdout_result"] = f"oracle/results/conformance/holdout/{job}.json"
+            output = json.dumps(scenario.get("oracleReply", result), indent=1)
+            exits = scenario.get("exits", [])
+            code = exits[self.requests - 1] if self.requests <= len(exits) else scenario["oracleExit"]
+            return dict(exit=code, output=output, tail=output)
+        if "harness/commit-goldens" in command:
+            return dict(exit=scenario["commitExit"], tail="commit")
+        if command == CHECK:
+            return self.check()
+        if command == SOURCES:
+            return scenario["sourceReply"] if "sourceReply" in scenario else self.repair_sources()
+        if command.startswith("../../harness/findings-holdout "):
+            return dict(exit=0, json=json.dumps(dict(count=1, digest=command.split()[1], holdout=[])))
+        if command == "../../harness/carrier-areas":
+            return dict(exit=0, json='{"sources":false,"listed":[]}')
+        return super().command(directory, command)
+
+    def answer(self, role, prompt):
+        scenario = self.scenario
+        if role == "nashi-probe-author":
+            if "exits" in scenario or scenario["oracleExit"] == 2:
+                self.commit_repair()
+            replies = scenario.get("replies", [])
+            areas = replies[self.authors] if self.authors < len(replies) else scenario["areas"]
+            self.authors += 1
+            return dict(summary="s", areas=areas)
+        if role == "nashi-implementer" and scenario.get("cleanWork"):
+            return dict(summary="s", probeFindings=[])
+        if role == "nashi-reviewer" and scenario.get("review"):
+            return dict(findings=[dict(file="docs/spec/Foundation/NSSet.md", problem="add coverage",
+                                       mustFix=True, where="probe")])
+        return super().answer(role, prompt)
+
+    def follow(self, name, args):
+        if self.scenario.get("follow") or args.get("refused"):
+            return super().follow(name, args)
+        return dict(status="landed")
+
 
 ARGS = {"id": "Foundation/NSSet", "kind": "fix", "goal": "g", "milestone": 4}
 
@@ -177,7 +191,7 @@ ARGS = {"id": "Foundation/NSSet", "kind": "fix", "goal": "g", "milestone": 4}
 def workflows_with_oracle_requests():
     found = []
     for name in sorted(os.listdir(WORKFLOWS)):
-        if name.endswith(".js"):
+        if name.endswith(".py"):
             with open(os.path.join(WORKFLOWS, name)) as f:
                 if ORACLE in f.read():
                     found.append(os.path.join(WORKFLOWS, name))
@@ -186,14 +200,7 @@ def workflows_with_oracle_requests():
 
 def run_workflow(path, scenario, args=ARGS):
     with tempfile.TemporaryDirectory() as tmp:
-        driver = os.path.join(tmp, "driver.js")
-        with open(driver, "w") as f:
-            f.write(DRIVER)
-        ran = subprocess.run(["node", driver, path, json.dumps(scenario), json.dumps(args), HARNESS],
-                             cwd=tmp, capture_output=True, text=True, timeout=60)
-    if ran.returncode != 0:
-        raise AssertionError("node could not run %s (exit %d): %s" % (path, ran.returncode, ran.stderr[-2000:]))
-    return json.loads(ran.stdout.strip().splitlines()[-1])
+        return OracleSteps(path, Path(tmp), scenario).run(args)
 
 
 def missing_commits(events, milestone):
@@ -212,7 +219,7 @@ def missing_commits(events, milestone):
 class WorkflowsCommitGoldensTest(unittest.TestCase):
     def test_both_workflows_request_the_oracle(self):
         names = [os.path.basename(p) for p in workflows_with_oracle_requests()]
-        self.assertEqual(names, ["area.js", "fix.js"])
+        self.assertEqual(names, ["area.py", "fix.py"])
 
     def check(self, path, oracle_exit):
         scenario = {"oracleExit": oracle_exit, "commitExit": 0, "areas": ["Foundation/NSSet", "Foundation/NSArray"]}
@@ -230,7 +237,7 @@ class WorkflowsCommitGoldensTest(unittest.TestCase):
                     self.check(path, oracle_exit)
 
     def test_fix_commits_every_area_the_probe_author_names(self):
-        requests = self.check(os.path.join(WORKFLOWS, "fix.js"), 1)
+        requests = self.check(os.path.join(WORKFLOWS, "fix.py"), 1)
         self.assertEqual([e["command"] for e in requests], [ORACLE + "Foundation/NSSet", ORACLE + "Foundation/NSArray"])
 
     def test_a_failed_commit_ends_the_run_stuck_before_another_agent(self):
@@ -253,7 +260,7 @@ class WorkflowsCommitGoldensTest(unittest.TestCase):
             with self.subTest(workflow=os.path.basename(path)):
                 with open(path) as f:
                     source = f.read()
-                stripped = re.sub(r"^.*(harness/commit-goldens|!committed).*\n", "", source, flags=re.M)
+                stripped = re.sub(r"committed = .*harness/commit-goldens.*", 'committed = {"exit": 0}', source)
                 self.assertNotEqual(stripped, source)
                 with tempfile.TemporaryDirectory() as tmp:
                     copy = os.path.join(tmp, os.path.basename(path))
@@ -276,7 +283,7 @@ class MissingGoldensTest(unittest.TestCase):
         scenario = dict(oracleExit=1, commitExit=0, areas=[self.area], follow=True,
                         cleanWork=kind == "area", missing=missing)
         scenario.update(options)
-        out = run_workflow(os.path.join(WORKFLOWS, kind + ".js"), scenario, dict(ARGS, kind=kind))
+        out = run_workflow(os.path.join(WORKFLOWS, kind + ".py"), scenario, dict(ARGS, kind=kind))
         events = out["events"]
         for event in events:
             if event.get("command", "").startswith("git diff "):
@@ -876,6 +883,4 @@ class CommitGoldensScriptTest(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    if shutil.which("node") is None:
-        raise SystemExit("test_oracle_goldens: node is needed to run the workflows and was not found")
     unittest.main()

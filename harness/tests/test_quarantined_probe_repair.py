@@ -5,7 +5,7 @@
 ADR-0059 and ADR-0075: the oracle refuses a golden for an id conformance/quarantine.txt lists, so a
 probe repaired in place stops the area's oracle run. The texts that tell the probe author so are
 held to the rule here: the probe author's definition, every prompt the workflows give the probe
-author (each workflow is run under node with stand-ins for agent(), parallel(), phase() and
+author (each workflow runs in Python with stand-ins for agent(), parallel(), phase() and
 workflow(), as test_oracle_goldens.py does), and the refusal of a golden that the oracle daemon
 passes on from oracle/OracleHost/run.py, both where the daemon writes a golden (write_golden) and
 where a run on the Mac agrees for a listed probe. The daemon's quarantine line of a holdout probe
@@ -13,15 +13,14 @@ goes to the holdout's own list and never to conformance/quarantine.txt.
 """
 import importlib.machinery
 import importlib.util
-import json
+import ast
 import os
-import re
 import subprocess
 import sys
 import tempfile
 import unittest
 
-sys.dont_write_bytecode = True
+from flow_steps import Steps
 
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
@@ -38,55 +37,19 @@ EXCEPTION = ("crashed or timed out, repair it in place or discard it", "last cac
              "no request for the probe or its area is outstanding", "neither set has ever held a golden or a passing line for the id",
              "history of the branch and main", "Repair in place a probe that did not build", "ADR-0108", "ADR-0109")
 
-# Runs one workflow script with stand-ins and prints {prompts, result} as one JSON line: the prompt of
-# every probe author it starts. The first implementer reports a probe finding, so fix.js reaches its
-# probe author; area.js starts its own before the oracle step.
-DRIVER = r"""
-const fs = require('fs')
-const [path, argsText] = process.argv.slice(2)
-const source = fs.readFileSync(path, 'utf8').replace(/^export const meta\b/m, 'const meta')
-const body = new (Object.getPrototypeOf(async function () {}).constructor)('args', 'agent', 'parallel', 'phase', 'workflow', 'shell', 'log', source)
-const prompts = []
-let implementers = 0
-async function agent(prompt, opts) {
-  const type = (opts && opts.agentType) || 'default'
-  if (type === 'nashi-runner') {
-    const command = (prompt.match(/^RUN: (.*)$/m) || [])[1]
-    if (command.startsWith('harness/preland-lints ')) {
-      const json = '{"status":"passed","output":"lints.out"}'
-      return { exit: 0, json, output: json, tail: json }
-    }
-    if (command.startsWith('harness/land')) return { exit: 0, json: '{"status":"merged","commit":"abc"}', tail: '' }
-    return { exit: 0, json: '', tail: '' }
-  }
-  if (type === 'nashi-probe-author') { prompts.push(prompt); return { summary: 's', areas: ['Foundation/NSSet'] } }
-  if (type === 'nashi-implementer') return { summary: 's', probeFindings: ++implementers === 1 ? ['a probe is wrong'] : [] }
-  if (type === 'nashi-reviewer') return { findings: [] }
-  return 'done'
-}
-// A command step of a flow: the stand-in answers it as the branch of agent() above does.
-const shell = ({ dir, command }) => agent(`RUN: ${command}\nDIR: ${dir}`, { agentType: 'nashi-runner' })
-const parallel = thunks => Promise.all(thunks.map(t => t()))
-const workflow = async () => ({ status: 'landed' })
-body(JSON.parse(argsText), agent, parallel, () => {}, workflow, shell, () => {})
-  .then(result => console.log(JSON.stringify({ prompts, result })))
-  .catch(error => { console.error(String(error && error.stack || error)); process.exit(3) })
-"""
+class QuarantineSteps(Steps):
+    def follow(self, name, args):
+        return {"status": "landed"}
+
 
 ARGS = {"id": "Foundation/NSSet", "kind": "fix", "goal": "g", "milestone": 4}
 PROBE = "Foundation/NSSet/w1_count"
 
 
 def run_workflow(name):
-    with tempfile.TemporaryDirectory() as tmp:
-        driver = os.path.join(tmp, "driver.js")
-        with open(driver, "w") as f:
-            f.write(DRIVER)
-        ran = subprocess.run(["node", driver, os.path.join(WORKFLOWS, name), json.dumps(ARGS)],
-                             capture_output=True, text=True, timeout=60)
-    if ran.returncode != 0:
-        raise AssertionError("node could not run %s (exit %d): %s" % (name, ran.returncode, ran.stderr[-2000:]))
-    return json.loads(ran.stdout.strip().splitlines()[-1])
+    out = QuarantineSteps(os.path.join(WORKFLOWS, name)).run(ARGS)
+    out["prompts"] = [e["prompt"] for e in out["events"] if e["type"] == "nashi-probe-author"]
+    return out
 
 
 def load_run():
@@ -146,7 +109,7 @@ class QuarantinedProbeRepairTest(unittest.TestCase):
         self.assertEqual(sum(all(part in paragraph for part in EXCEPTION) for paragraph in paragraphs), 1)
 
     def test_every_probe_author_prompt_of_the_workflows_holds_the_rule(self):
-        for name in ("area.js", "fix.js"):
+        for name in ("area.py", "fix.py"):
             with self.subTest(workflow=name):
                 out = run_workflow(name)
                 self.assertEqual(out["result"]["status"], "landed", out["result"])
@@ -159,9 +122,10 @@ class QuarantinedProbeRepairTest(unittest.TestCase):
 
     def test_every_probe_author_call_of_the_workflows_is_driven(self):
         # A probe author started on a path the driver does not reach would escape the test above.
-        for name, expected in (("area.js", 1), ("fix.js", 1)):
+        for name, expected in (("area.py", 1), ("fix.py", 1)):
             with open(os.path.join(WORKFLOWS, name)) as f:
-                calls = len(re.findall(r"'nashi-probe-author'", f.read()))
+                calls = sum(isinstance(expr, ast.Constant) and expr.value == "nashi-probe-author"
+                            for expr in ast.walk(ast.parse(f.read())))
             self.assertEqual(calls, expected, "%s: %d probe author calls; drive each in this test" % (name, calls))
 
     def test_the_refused_golden_of_a_quarantined_probe_says_discard_and_a_new_name(self):
