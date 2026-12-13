@@ -1379,7 +1379,7 @@ The target rerun at `9fa7f3ce5` exited with status 2 and reported
 compile-failure record lock. The two TypeIndex entries matched main in field
 order and values, and the target list contained the area once.
 
-The target rerun at `bd733717c` exited with status 2 and reported
+The target reruns at `bd733717c` and `af574cfa3` exited with status 2 and reported
 `Foundation/FileManager: public 318/332 PASS (14 TRAP)`. All 14 traps named
 `URLResourceValues.isPackage` in URL enumeration or URL resource value
 lookup. The judge could not open the shared compile-failure record lock.
