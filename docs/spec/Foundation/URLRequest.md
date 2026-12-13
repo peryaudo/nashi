@@ -206,7 +206,8 @@ The overlay's storage and forwarding details are historical implementation detai
   child list (`mirror_display_style`, `mirror_labels`, `mirror_child_values_default`).
 - U28–U30. The `coding_round_trip_*` probes preserve tested properties except
   pipelining, which reads back false after archiving true
-  (`coding_round_trip_httpShouldUsePipelining`). The relative URL reads back
+  (`coding_round_trip_httpShouldUsePipelining`). U33 separately records how an
+  explicit assignment changes the archive fields. The relative URL reads back
   absolute and empty data remains present.
   The `coding_decoded_class_of_*` probes preserve mutability. The wrong-root string
   returns nil without throwing (`coding_root_is_string`).
@@ -289,4 +290,6 @@ The overlay's storage and forwarding details are historical implementation detai
   pipelining assignments and compare the flags and HTTP section.
 - Cross-decode simulator and target archives for mutable and immutable requests
   in both coding modes to verify wire compatibility.
-- Body-stream behavior waits for `InputStream` support (Scope).
+- Once `InputStream` is available, assign a stream after setting a data body and
+  reverse the assignment order. Check which property stays populated after each
+  assignment, then check whether copying and keyed archiving preserve a stream.
