@@ -261,6 +261,12 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   string or empty reason string", ends the process). Precondition: the reason must be non-empty.
   Public probes one step short: `a4_perform_sync` and `a4_perform_user_initiated` call it with
   non-empty reasons and other options.
+- `beginActivity(options:reason:)` with an empty reason (`a6_begin_empty_reason`): the oracle's
+  message names beginning the activity, so the same precondition holds (non-empty reason). One
+  step short: `a2_begin_end_returns`.
+- A3, `endActivity` of an already ended token (`a3_end_twice`) or of an object that is not an
+  activity token (`a3_end_foreign`): may end the process; no precondition is known. One step
+  short: `a3_end_after_other_begin`, `a2_begin_end_returns`.
 
 ## Not probed
 
@@ -300,7 +306,10 @@ conformance. K1 and K4 have successful compile goldens. The other K cases remain
 The runtime probes are named by memo item (`p1` to `p8`, `g1` to `g4`, `o1` to `o6`,
 `m1` to `m4`, `t1` to `t3`, `a1` to `a5`). The target judge reported all 93
 public probes passing against the refreshed goldens. `A3` (`endActivity` twice or of
-a foreign object) is not probed because it may end the process.
+a foreign object) is probed by `a3_*` and the empty reason of `beginActivity` by `a6_*`; both
+may end the process (see "Ended the process"). K2 (`compile_ProcessInfo_init`), K3
+(`compile_OperatingSystemVersion_equatable|hashable|codable`) and the `ThermalState` switch forms
+(`compile_enum_ThermalState_switch_*`) are public probes.
 
 Holdout: `conformance/holdout/Foundation/ProcessInfo/` holds probes of the shared agent, the
 identifier, the environment, `globallyUniqueString`, the version boundaries, the counts, the thermal
