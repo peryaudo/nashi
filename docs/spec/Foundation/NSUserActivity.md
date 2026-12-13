@@ -323,14 +323,14 @@ ordered list of calls seen.
   activity, in the default state and after `needsSave = true`: `false`, or `true`
   (`g4_first_activation_default_read`, `g4_first_activation_dirty_read`).
   Before the first spin, `needsSave` read immediately after `resignCurrent()`, `invalidate()` or
-  another activity becoming current, each following a default first activation or an explicit
-  `needsSave = true` before it: `false`, or `true` (`g4_pending_resign_*_read`,
-  `g4_pending_invalidate_*_read`, `g4_pending_replace_*_read`). The same read after two
-  `becomeCurrent()` calls, with an explicit request or without a delegate, and after
-  `invalidate()` follows an explicit request: the calls and the flag after the spin
-  (`g4_twice_requested_save_settled`, `g4_twice_no_delegate_settled`,
-  `g4_invalidate_requested_save_settled`). The immediate read of these three sequences is not
-  asked (see "Not probed").
+  another activity becoming current, each following a default first activation: `false`, or
+  `true`; the same read after `resignCurrent()` or replacement following an explicit
+  `needsSave = true` (`g4_pending_resign_*_read`, `g4_pending_invalidate_default_read`,
+  `g4_pending_replace_*_read`). After `invalidate()` follows an explicit request, and after two
+  `becomeCurrent()` calls with an explicit request or without a delegate, only the calls and the
+  flag after the spin are asked (`g4_invalidate_requested_save_settled`,
+  `g4_twice_requested_save_settled`, `g4_twice_no_delegate_settled`); see "Not probed" for the
+  immediate reads.
 
 ### S: description
 
