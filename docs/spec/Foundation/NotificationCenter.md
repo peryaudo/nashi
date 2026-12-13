@@ -368,8 +368,9 @@ the cited golden records; a question the golden leaves open stays an item below.
   registered and posted directly matches the same constant and an equal value (1, 1) and not a
   different one (0); `String` `"sender"` likewise (1, 1, 0). With the registration made on the
   held conversion: `Int.max` matches only that held object (1, then 0 for the constant, an equal
-  value, and a different one); the 40-character non-ASCII string matches the held object and
-  the same constant (1, 1) but not a separately built equal string or a different one (0, 0);
+  value, and a different one). With the 40-character string made by repeating `é`, both the
+  held object and the original string matched. A separately built equal string and a different
+  string each gave zero calls (G:p7_sender_string_long). In the remaining cases,
   the structure and the enumeration case match only the held object (1, 0, 0, 0). In every case
   the received object casts back to the Swift type with the value posted.
 - A-P8. Without an object filter, the received object is the one posted, and a structure casts
@@ -393,11 +394,9 @@ the cited golden records; a question the golden leaves open stays an item below.
   integer each matched once. In G:p16_sender_int_{2p56,min_plus1} only the held object matched.
   G:p16_sender_string_len{1,7,8,11} gave three matches for the repeated ASCII letter.
   G:p16_sender_string_len{12,15} and G:p16_sender_string_nonascii2 matched only the held
-  conversion. In G:p16_sender_string_len16 the held object and the original literal matched,
-  the separately built string did not. As in A-P7, matching can depend on shared storage.
-  The tagged value bounds used for D13 come from the Swift LLVM sources cited in
-  `ThirdParty/llvm-project/Sources/Foundation/TaggedPointerBounds.swift` and the payload
-  width from Apple's objc4 `runtime/objc-internal.h` (see `ObjectIdentity.swift`).
+  conversion. In G:p16_sender_string_len16 the held object and the original literal each
+  matched once. The separately built string gave zero calls. X15 describes how Nashi makes
+  that distinction.
 
 ### Order and multiplicity (O)
 
@@ -486,9 +485,11 @@ the cited golden records; a question the golden leaves open stays an item below.
   equal to itself, to a copy, and to one built equal, not to a different value. `Int.max` and
   the structure: a notification is not even equal to itself (all four `false`). The
   40-character non-ASCII string: equal to itself and to a copy, not to one built equal.
-- A-V6, A-V7. `userInfo`: `nil` against `nil` and `[:]` against `[:]` equal, `nil` against
-  `[:]` unequal, equal one-entry dictionaries equal, any other difference unequal; a value that
-  is a class instance compares by identity (G:v6_equal_by_userInfo, G:v7_userInfo_class_value).
+- A-V6, A-V7. Two absent dictionaries, two empty dictionaries and two identical one-entry
+  dictionaries each gave equal notifications. Absence against an empty dictionary and
+  changes to a key, value or entry count gave unequal notifications (G:v6_equal_by_userInfo).
+  For the probe's plain Swift class, the notifications compared equal only when the two
+  dictionaries held the same instance (G:v7_userInfo_class_value).
 - A-V8. Hashes are equal for notifications that differ only in the object, or only in the value
   of a key, or only in the order of insertion of eight keys into dictionaries of very different
   capacities, and unequal for different names and different keys; every pair found equal has
@@ -578,8 +579,9 @@ the cited golden records; a question the golden leaves open stays an item below.
 
 - A-C1. Nonsecure archiving and decoding returned a distinct, unequal notification with
   the original name, object text and one dictionary entry `k: v` (G:c1_archive_keyed).
-  The archive keys and encoding order are recorded in Foundation/NSCoding
-  `y10_archive_notification` and `y10a_calls_notification`.
+  Foundation/NSCoding `y10_archive_notification` records the keys `NS.name`, `NS.object`
+  and `NS.userinfo` (lowercase `i`). `y10a_calls_notification` records the encoder writing
+  those keys in that order.
 - A-C2, A-C4. Requiring secure coding for the notification or giving it an uncodable
   sender with security off made archiving throw `NSCocoaErrorDomain` 4866
   (G:c2_archive_secure, G:c4_archive_plain_object).
@@ -729,9 +731,9 @@ statement about Apple's behavior.
   different value. A converted object made at the call is released when the call returns, so
   a later conversion may take its address and match by identity by chance: for the structure
   and the enumeration, and for an `Int` (`Int.max`) and a `String` (40 non-ASCII characters)
-  whose conversions are not shared objects, register instead with the object the value
+  whose conversions may allocate, register instead with the object the value
   converts to (`value as AnyObject`), held for the whole probe, and post with that object
-  first, then the three values. Record the three counts per kind (one key per kind), and whether the
+  first, then the three values. Record one count per post and whether the
   received `object` casts back to the Swift type with the value posted. The open answers are
   "matched by value", "matched only when the conversion happens to give the same object", and
   "never matched", and they may differ per kind.
@@ -1163,9 +1165,13 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   to preserve synchronous handling without waiting for the same operation to finish.
 - X15. For a long literal, A-P16 holds the bridge alive. Register with the raw literal,
   drain an autorelease pool, then post the literal to settle the lifetime of a temporary
-  bridge. Nashi keeps only a weak reference for allocated senders and compares live string
-  storage for repeated bridges. Compare two notifications carrying that literal and one
-  carrying a separately built copy to settle the same storage distinction in equality.
+  bridge. Compare two notifications carrying that literal and one carrying a separately
+  built copy to settle the same distinction in equality. Nashi keeps only a weak reference
+  for allocated senders and compares the live UTF-8 buffers of repeatedly bridged strings.
+  For tagged values, the bounds used for D13 come
+  from the Swift LLVM sources cited in
+  `ThirdParty/llvm-project/Sources/Foundation/TaggedPointerBounds.swift` and the payload
+  width from Apple's objc4 `runtime/objc-internal.h` (see `ObjectIdentity.swift`).
 - X6. `description` and `debugDescription` of a center, and the whole text of the description
   of an `NSNotification`: they hold addresses. They would be settled by a comparison after the
   addresses are replaced by a fixed text.
@@ -1211,7 +1217,7 @@ size), V12, B10, B11 (two), R11, L3 (three), L4, S1 to S12, Q5 to Q8, and C1 to 
   one public probe with the inputs the item names that records the value telling its open
   answers apart (R59). Items with separate cases have a probe each: K3 for the value and the
   class, P7 per kind of sender (`int`, `string`, `struct`, `enum`, and `int_large` and
-  `string_long` for values whose conversions are not shared objects), R2 for removing twice,
+  `string_long` for values whose conversions may allocate), R2 for removing twice,
   an object never registered, and a token of another center, V5 per kind of object (with
   `int_large` and `string_long` as for P7), P11 for identity and equality and for the hash,
   K7 for the bare call, `removeObserver(_:)`, and `removeObserver(_:name:object:)`, B9 for

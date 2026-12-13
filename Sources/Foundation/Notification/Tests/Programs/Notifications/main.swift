@@ -71,7 +71,8 @@ func reached(_ registered: Any, _ senders: [Any]) -> [Int] {
 }
 
 func built(_ text: String) -> String {
-    String(text.reversed().reversed())
+    // Reversing twice can give back the original string and its storage.
+    String(decoding: Array(text.utf8), as: UTF8.self)
 }
 
 // Senders that are values: an integer is one sender with an equal one of its type when it fits
@@ -96,9 +97,12 @@ check(reached("", [built("")]) == [1], "the empty string")
 
 let literal = "a long literal string sender"
 let heldLiteral = literal as AnyObject
-check(reached(heldLiteral, [literal, built(literal)]) == [1, 0], "shared and separate storage for equal senders")
-check(Notification(name: Notification.Name("a"), object: heldLiteral) == Notification(name: Notification.Name("a"), object: literal),
-      "the same literal storage in two notifications")
+let rebuilt = built(literal)
+check(rebuilt == literal, "the rebuilt sender has the same text")
+check(reached(heldLiteral, [literal, rebuilt]) == [1, 0], "shared and separate storage for equal senders")
+let original = Notification(name: Notification.Name("a"), object: heldLiteral)
+check(original == Notification(name: original.name, object: literal), "the same literal storage in two notifications")
+check(original != Notification(name: original.name, object: rebuilt), "separate storage in two notifications")
 
 // The same rule in the equality of two values and of two objects.
 let plain = Notification.Name("test.plain")
@@ -136,6 +140,22 @@ converted = nil
 Notification._forceBridgeFromObjectiveC(large, result: &converted)
 check(converted?.name == plain, "the forced conversion")
 check(AnyHashable(large) == AnyHashable(large as Notification) && AnyHashable(large).base is Notification, "an NSNotification as a key")
+
+// Supply the keys from Foundation/NSCoding y10_archive_notification independently of
+// NSNotification.encode(with:), so a spelling error shared by both methods cannot round-trip.
+do {
+    let writer = NSKeyedArchiver(requiringSecureCoding: false)
+    writer.encode(plain.rawValue, forKey: "NS.name")
+    writer.encode("sender", forKey: "NS.object")
+    writer.encode(["count": 4], forKey: "NS.userinfo")
+    let reader = try NSKeyedUnarchiver(forReadingFrom: writer.encodedData)
+    reader.requiresSecureCoding = false
+    let decoded = NSNotification(coder: reader)
+    reader.finishDecoding()
+    check(reader.error == nil && decoded?.name == plain, "decoded notification name")
+    check(decoded?.object as? String == "sender", "decoded notification sender")
+    check(decoded?.userInfo?["count"] as? Int == 4, "decoded notification dictionary")
+}
 
 // A posted object reaches a method as itself when it is written as a conversion in the call;
 // a value held in a variable, or changed, is converted to a new object by the caller.

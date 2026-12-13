@@ -13,11 +13,11 @@ private let notificationPrograms = repository.appendingPathComponent("Sources/Fo
 
 final class NotificationTests: XCTestCase {
     /// Senders that are converted values, the equality and the hash of the two types, the
-    /// conversions, a posted object against a posted value, a subclass, the descriptions,
-    /// removal by name and object, a block released by its removal, two threads, and the weak
-    /// references the center loads only outside its lock.
+    /// conversions, decoding from the archive keys, a posted object against a posted value,
+    /// a subclass, the descriptions, removal by name and object, a block released by its
+    /// removal, two threads, and the weak references the center loads only outside its lock.
     func testSendersEqualityConversionsRemovalAndThreads() throws {
-        try expectChecks(63, of: try FrameworkBuild.made().program("Notifications", in: notificationPrograms))
+        try expectChecks(68, of: try FrameworkBuild.made().program("Notifications", in: notificationPrograms))
     }
 
     /// A queued block can post to the same serial queue and is gone after removal.
