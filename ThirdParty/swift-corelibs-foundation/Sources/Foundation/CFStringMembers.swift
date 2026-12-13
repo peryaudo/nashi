@@ -343,11 +343,10 @@ func latinBytes(_ units: [UInt16], lossy: Bool, encode: (UInt16) -> UInt8?) -> [
                 end += 1
             }
             if end > index, let byte = encode(character) {
+                guard end == units.count || !isLatinCombiningMark(units[end]) else { return nil }
                 bytes.append(byte)
                 index = end
-                if index == units.count || !isLatinCombiningMark(units[index]) {
-                    continue
-                }
+                continue
             }
             guard lossy else { return nil }
             while index < units.count && isLatinCombiningMark(units[index]) {
