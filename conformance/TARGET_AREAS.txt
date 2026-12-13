@@ -46,3 +46,4 @@ Foundation/BlockClasses
 Foundation/DateComponents
 Foundation/ProcessInfo
 Foundation/CombineAliases
+Foundation/CombineMemberLookup
