@@ -758,9 +758,11 @@ The eleven iOS 26 identifiers (`identifier_<id>_components`, `identifier_<id>_ra
   400 days of year, month, day and leap-month fields per scan. Reconstruction supplies
   those fields and noon UTC with the era omitted. The first recorded offsets are 0,
   +21912, +87677 and -65766 days, respectively, consistent with resolving the supplied
-  year in cycle 78. The target supplies that cycle in Foundation date construction
-  when the era is absent. [AICU]'s `chnsecal.cpp` defaults
-  to cycle 1 in ICU field resolution.
+  year in cycle 78 at the time of the oracle run. In [AICU], the Apple-specific
+  code in `calendar.cpp` (`Calendar::clear`, rdar://14271954) sets the era of a
+  Chinese-calendar subclass to the era at the current instant. The Vietnamese
+  engine follows that rule in the calendar's time zone. An explicitly supplied
+  era overrides the value set on clear.
 - Answered (`identifier_vietnamese_date_from_month_day_only`): with both era and year
   omitted (UTC, en_US), month 1, day 1 at midnight gives -533779200 seconds from the
   reference date in both calendars. Month 5, day 20 at noon gives -521899200 for

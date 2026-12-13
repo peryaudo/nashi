@@ -485,10 +485,3 @@ Files changed: none.
 
 Files added: `Sources/Foundation/URLBridging.swift`,
 `Sources/Foundation/URLComponentsBridging.swift`.
-
-### `vietnamese-date-construction-era`
-
-Supply the default era for Vietnamese date construction, including when the caller
-omits the year. See the Vietnamese construction probes in `docs/spec/Foundation/Calendar.md`.
-
-Files changed: `Sources/FoundationInternationalization/Calendar/Calendar_ICU.swift`.

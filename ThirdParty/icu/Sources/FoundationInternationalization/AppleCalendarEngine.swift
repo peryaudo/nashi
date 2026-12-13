@@ -15,6 +15,10 @@
 // which ICU's Calendar asks of its zone and locale data, come from the _CalendarZone of
 // Sources/Foundation/Calendar/Internationalization/HinduSupport.swift.
 
+#if canImport(FoundationEssentials)
+import FoundationEssentials
+#endif
+
 internal import _FoundationICU
 
 #if canImport(Glibc)
@@ -127,6 +131,17 @@ struct _AppleICUCalendar {
         areFieldsSet = false
         areAllFieldsSet = false
         areFieldsVirtuallySet = false
+
+        // Apple's Calendar::clear seeds the era of Chinese-family calendars from now.
+        if case .vietnamese = rules {
+            var current = self
+            var status = U_ZERO_ERROR
+            current.setTimeInMillis(Date.now.timeIntervalSince1970 * 1000, &status)
+            let era = current.get(F.era, &status)
+            if status.isSuccess {
+                set(F.era, era)
+            }
+        }
     }
 
     mutating func clear(_ field: Int) {

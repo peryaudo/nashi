@@ -1184,9 +1184,7 @@ internal final class _CalendarICU: _CalendarProtocol, @unchecked Sendable {
 
             var nanosecond = 0.0
 
-            // Vietnamese date construction defaults to cycle 78 (Foundation/Calendar memo).
-            let defaultEra = identifier == .vietnamese ? 78 : nil
-            if let value = components.era ?? defaultEra {
+            if let value = components.era {
                 ucal_set(ucalendar, UCAL_ERA, Int32(truncatingIfNeeded: value))
             }
             if let value = components.year { ucal_set(ucalendar, UCAL_YEAR, Int32(truncatingIfNeeded: value)) }
