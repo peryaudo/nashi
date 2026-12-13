@@ -147,8 +147,9 @@ Nothing here is a statement about Apple's behavior.
 
 ## Oracle observations
 
-- K1–K2, K5. The `compile_*` probes confirm their respective signatures and conformances,
-  including `<` and the `ReferenceType` alias.
+- The `compile_*` probes confirm the signatures and conformances they exercise, including
+  the `ReferenceType` alias. `compile_less` compiles `<` without an availability guard for
+  the probe app’s deployment target (K2).
 - P1–P20, N1. The `parse_*` probes show that both initializers accept ASCII hexadecimal in
   either case in the 8-4-4-4-12 layout, including all zeros, all ones, and the version and
   variant in `parse_version_1_variant_c`. `parse_nul_then_x` shows that both stop at NUL.
@@ -206,7 +207,7 @@ Nothing here is a statement about Apple's behavior.
 
 - `random(using:)` at run time: the oracle (iOS 26.2) lacks it. Settled by a run on iOS 26.4 or
   later with a deterministic generator (for example one that returns a fixed sequence of
-  `UInt64`), recording the bytes; until then only K4 and the OSS statement above describe it.
+  `UInt64`), recording the bytes. D-random and OSS describe the API pending that observation.
 - Constant time of `compare(_:)` and `<`: not observable by a probe.
 - The unconditional conversion of a nil `NSUUID` to `UUID` (OSS-bridge force-unwraps it): public
   code reaches it only through a cast of `nil`, which the Swift runtime handles before the
