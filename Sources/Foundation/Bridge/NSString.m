@@ -38,8 +38,6 @@ static BOOL holds(NSUInteger length, NSRange range) {
 
 @implementation _NashiUTF16String
 
-+ (BOOL)accessInstanceVariablesDirectly { return NO; }
-
 - (NSUInteger)length {
     return _length;
 }

@@ -7,6 +7,7 @@
 #import <objc/message.h>
 #import <objc/runtime.h>
 
+extern Ivar _NashiKeyInstanceVariable(Class, const char *);
 extern SEL _NashiKeySelector(NSString *, const char *, _Bool, const char *);
 extern void _NashiSetKeyObjectIvar(id, Ivar, id);
 extern id _NashiCreateMutableOrderedSet(void);
@@ -114,7 +115,7 @@ static id mutationTarget(id owner, NSString *key, SEL *setter, Ivar *storage, NS
         const char *prefixes[] = { "_", "" };
         for (NSUInteger i = 0; i < sizeof(prefixes) / sizeof(prefixes[0]); i++) {
             SEL name = _NashiKeySelector(key, prefixes[i], NO, "");
-            Ivar ivar = class_getInstanceVariable(cls, sel_getName(name));
+            Ivar ivar = _NashiKeyInstanceVariable(cls, sel_getName(name));
             const char *type = ivar ? ivar_getTypeEncoding(ivar) : NULL;
             if (!type || !*type) continue;
             if (*type != '@') NASHI_UNIMPLEMENTED(api);

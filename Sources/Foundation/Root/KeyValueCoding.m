@@ -65,6 +65,16 @@ double _NashiKeyDoubleValue(NSNumber *object) {
     return [object doubleValue];
 }
 
+// String backing fields describe Nashi's storage, including the read-only length.
+Ivar _NashiKeyInstanceVariable(Class cls, const char *name) {
+    Ivar ivar = class_getInstanceVariable(cls, name);
+    if (ivar && (ivar == class_getInstanceVariable(objc_lookUpClass("_NashiUTF16String"), name) ||
+                 ivar == class_getInstanceVariable(objc_lookUpClass("NSMutableString"), name))) {
+        return NULL;
+    }
+    return ivar;
+}
+
 // G4, T2. The runtime has no usable encoding for some Swift-only fields.
 static Ivar field(id object, NSString *key) {
     Class cls = object_getClass(object);
@@ -74,7 +84,7 @@ static Ivar field(id object, NSString *key) {
         _NashiKeySelector(key, "", NO, ""), _NashiKeySelector(key, "is", YES, "")
     };
     for (size_t i = 0; i < sizeof names / sizeof *names; i++) {
-        Ivar ivar = class_getInstanceVariable(cls, sel_getName(names[i]));
+        Ivar ivar = _NashiKeyInstanceVariable(cls, sel_getName(names[i]));
         if (ivar && ivar_getTypeEncoding(ivar) && *ivar_getTypeEncoding(ivar)) return ivar;
     }
     return NULL;

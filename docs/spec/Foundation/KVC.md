@@ -307,9 +307,10 @@ Probe names below are relative to `Foundation/KVC`.
   false for the override.
 - G15, G4, T2 (strings). `g15_access_ivars_string` and `g15_access_ivars_mutable_string`
   read the class property on the runtime class of bridged NSString and NSMutableString
-  instances (empty, short, long and non-ASCII) and on the two declared classes. They have no
-  golden yet. Nashi opts its two concrete string storage classes out to protect their backing
-  storage; that choice stands only if the goldens record false for those instances.
+  instances (empty, short, long and non-ASCII) and on the two declared classes. Both goldens
+  record true for all five cases. Nashi inherits the default class property and excludes the
+  ivars of its two string storage classes from direct KVC lookup. Subclass ivars remain
+  eligible under G4 and T2.
 
 ### Setters, undefined keys and batch operations
 
@@ -710,7 +711,19 @@ The run for the scalar-string review fix also reported `state=exited` and
 `exit=killed` after invoking `tools/conform --filter Foundation/KVC`. It produced
 no target probe verdicts.
 
+With a worktree-local Clang module cache, `make build` completed with zero
+errors and warnings. The fresh target judge reported 234 of 278 public probes
+passing, including both G15 string probes. All 44 failures occurred before
+the probes could exercise KVC. Twenty-eight could not compile because the
+geometry types were out of scope and 16 crashed in setup at
+`imp_implementationWithBlock`.
+
 ## Not probed
+
+- G15, G4, T2. Check direct KVC on an accessorless ivar added by an NSString or
+  NSMutableString subclass while the class property is true. Check an attempted
+  assignment to the read-only `length` on the built-in string classes with a
+  recoverable undefined-key hook. The G15 goldens read only the class property.
 
 - T4. Assign NSString values "-1", "4294967296" and "18446744073709551616" to a UInt32
   setter to settle signed text and overflow behavior. Nashi narrows its existing

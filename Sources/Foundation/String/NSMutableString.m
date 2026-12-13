@@ -28,8 +28,6 @@
     BOOL _wide;
 }
 
-+ (BOOL)accessInstanceVariablesDirectly { return NO; }
-
 - (instancetype)init {
     return [super init];
 }
