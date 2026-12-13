@@ -165,7 +165,11 @@ private final class OrderedRelationship: NSMutableOrderedSet {
     }
 
     required init?(coder: NSCoder) {
-        nashiUnimplemented("NSMutableOrderedSet.init(coder:)")
+        nashiUnimplemented("OrderedRelationship.init(coder:)")
+    }
+
+    required init(arrayLiteral elements: Any...) {
+        nashiUnimplemented("OrderedRelationship.init(arrayLiteral:)")
     }
 
     private var current: NSOrderedSet { owner.value(forKey: key) as! NSOrderedSet }
