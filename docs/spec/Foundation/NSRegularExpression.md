@@ -264,6 +264,11 @@ process ended. Patterns that may backtrack heavily run on bounded input under
   made with `NSCocoaErrorDomain`, code 2048 and a numeric `NSInvalidValue` read: the number is
   put into the text (`e6_invalid_value_integer` with 1234567, which also tells grouped digits
   from plain ones; `e6_invalid_value_double` with 2.5) or the text is one that names no value.
+  Values whose spelling the integer and the fraction do not settle: a boxed `true`
+  (`e6_invalid_value_boolean`: `1`, `true` or no value), `UInt64.max`
+  (`e6_invalid_value_large_unsigned`: unsigned digits, a signed reading or a rounded form), NaN
+  (`e6_invalid_value_nan`) and each infinity (`e6_invalid_value_infinity`,
+  `e6_invalid_value_negative_infinity`: the spelling, such as `nan`, `inf`, `+∞` or a word).
 
 ### C: creating and reading back
 
@@ -559,11 +564,6 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   (`m4_anchored_reporting_partial`).
 
 ## Not probed
-
-- E6. Numeric invalid-value rendering beyond the recorded integer and fraction.
-  Nashi uses its ordinary error-value rendering. Values such as a boxed Boolean,
-  a large unsigned integer, NaN, and both infinities would settle their spelling
-  and whether the value appears in the localized text.
 
 - Thread safety and long matches: `reportProgress` frequency and `internalError` need inputs
   whose cost cannot be bounded on the oracle; they stay unspecified. What would settle the flag:
