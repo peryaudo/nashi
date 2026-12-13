@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSRegularExpression/m4_anchored_reporting_after_match",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        ["{0, 1}", "0"],
+        ["nil", "2"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e959862d8a7a2292e8724e26558ce02a4375e4ec89af6a552f581400efb58939"
+}
