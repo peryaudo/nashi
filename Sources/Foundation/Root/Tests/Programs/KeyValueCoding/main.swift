@@ -32,6 +32,16 @@ if let argument = CommandLine.arguments.dropFirst().first {
     case "proxyCount": _ = WriteOnly().mutableArrayValue(forKey: "items").count
     case "proxyAdd": WriteOnly().mutableArrayValue(forKey: "items").add("a")
     case "proxyInsert": WriteOnly().mutableArrayValue(forKey: "items").insert("a", at: 0)
+    case "setProxyCount": _ = WriteOnly().mutableSetValue(forKey: "tags").count
+    case "orderedProxyCount": _ = WriteOnly().mutableOrderedSetValue(forKey: "ordered").count
+    case "setProxyAddThenCount":
+        let proxy = WriteOnly().mutableSetValue(forKey: "tags")
+        proxy.add("a")
+        _ = proxy.count
+    case "orderedProxyAddThenCount":
+        let proxy = WriteOnly().mutableOrderedSetValue(forKey: "ordered")
+        proxy.add("a")
+        _ = proxy.count
     case "write": NSObject().setValue("value", forKey: "missing")
     case "nil": Scalar().setValue(nil, forKey: "number")
     case "union": _ = NSSet().value(forKeyPath: "@unionOfSets.self")
@@ -51,10 +61,14 @@ func check(_ holds: Bool, _ message: String) {
     if !holds { print("FAILED: \(message)") }
 }
 
-// M4. A missing array getter fails on use, even with an undefined-key setter.
+// M4. Creation is lazy even when the receiver cannot answer a count.
 let writeOnly = WriteOnly()
 let unreadable = writeOnly.mutableArrayValue(forKey: "items")
 check(writeOnly.keys.isEmpty, "creating a proxy needs neither a read nor a write")
+let unreadableSet = writeOnly.mutableSetValue(forKey: "tags")
+check(writeOnly.keys.isEmpty, "creating a set proxy leaves the setter untouched")
+let unreadableOrdered = writeOnly.mutableOrderedSetValue(forKey: "ordered")
+check(writeOnly.keys.isEmpty, "creating an ordered set proxy leaves the setter untouched")
 
 // M0, M4. A readable array without a setter reaches the undefined-key setter.
 let sink = WithArrayGetter()

@@ -717,7 +717,7 @@ final class FoundationRootTests: FrameworkTestCase {
     }
 
     func testKeyValueCodingMutationFallbacksAndDecimalSums() throws {
-        try expectChecks(19, of: try frameworks().program("KeyValueCoding", in: rootPrograms))
+        try expectChecks(21, of: try frameworks().program("KeyValueCoding", in: rootPrograms))
     }
 
     func testKeyValueCodingExceptionPathsNameTheirMembers() throws {
@@ -726,6 +726,10 @@ final class FoundationRootTests: FrameworkTestCase {
                                 ("proxyCount", "NSObject.value(forUndefinedKey:)"),
                                 ("proxyAdd", "NSObject.value(forUndefinedKey:)"),
                                 ("proxyInsert", "NSObject.value(forUndefinedKey:)"),
+                                ("setProxyCount", "NSObject.value(forUndefinedKey:)"),
+                                ("orderedProxyCount", "NSObject.value(forUndefinedKey:)"),
+                                ("setProxyAddThenCount", "NSObject.value(forUndefinedKey:)"),
+                                ("orderedProxyAddThenCount", "NSObject.value(forUndefinedKey:)"),
                                 ("write", "NSObject.setValue(_:forUndefinedKey:)"),
                                 ("nil", "NSObject.setNilValueForKey(_:)"),
                                 ("union", "NSObject.value(forKeyPath:)"),

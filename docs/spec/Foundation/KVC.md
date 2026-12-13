@@ -374,9 +374,10 @@ Probe names below are relative to `Foundation/KVC`.
   In `m4_unknown_key_proxy_setter_only` the receiver overrides **both** hooks. Creating
   the array proxy leaves the log empty. Appending "x" logs one undefined-key read
   followed by one undefined-key write for the same key. The setter records ["x"].
-  With **only** the setter override, `m4_unknown_key_proxy_setter_only_create`
-  records successful creation and an empty setter log. The separate count and
-  append calls are covered under "Ended the process".
+  With **only** the setter override, `m4_unknown_key_proxy_setter_only_create`,
+  `m4_unknown_key_set_proxy_setter_only_create` and
+  `m4_unknown_key_ordered_set_proxy_setter_only_create` each record successful
+  creation and an empty setter log. See "Ended the process" for subsequent uses.
   With only indexed getters, `m4_indexed_getters_only` reads count 3, first 0 and last 20.
 - M5. In `m5_key_path_proxy`, appending "x" through the array proxy for `inner.items`
   leaves the initially empty inner array holding ["x"].
@@ -396,7 +397,7 @@ Probe names below are relative to `Foundation/KVC`.
 | `setValuesForKeys(_:)` | D4 | D4 (NSNull for optional and scalar) | U5 |
 | `accessInstanceVariablesDirectly` | G15 | — | G11 |
 | `validateValue` (both) | V1, V2, V3 | — | V2 (throwing) |
-| mutable proxies | M1–M3 (key), M5 (array path) | M4, M5 (empty array) | M4 (array without a getter) |
+| mutable proxies | M1–M3 (key), M5 (array path) | M4, M5 (empty array) | M4 (count without a getter) |
 | constants | C1–C3 | — | — |
 
 ## Observed
@@ -446,9 +447,11 @@ Earlier areas’ goldens send keys to the root class's getter:
   and uses each set's enumeration order. Compare two different members of one set
   with equal projected values to check multiplicity within a set. Also test
   `@distinctUnionOfSets.self` on an NSArray of sets.
-- M4. With only an undefined-key setter, test creation, count and add separately for
-  set and ordered-set proxies. For these two kinds Nashi still sends nil to the
-  setter on an edit without a readable relationship. For the array proxy, test
+- M4. With only an undefined-key setter, call `add` on a fresh set or ordered-set
+  proxy and record the setter log and argument **without reading the proxy**.
+  The discarded mutation probes also read `count`, which fails on its own.
+  Pending an isolated observation, Nashi follows the setter fallback in M0 for
+  both kinds and sends nil when there is no collection to copy. For the array proxy, test
   insertion at index zero separately. Nashi uses the same read as for an append.
   Test bulk accessors alone and check identity before and after mutation with only a writable
   collection ivar. Repeat with a setter and retain each successive value to check
@@ -479,6 +482,10 @@ repaired in `c641e38d3` have no golden for the failing call.
   overridden, reading `count` and calling `add` separately each ended the process with
   `NSUnknownKeyException` from `valueForKey:`. Both probes were discarded in
   `11d14ef3a` and have no golden. Creation alone succeeds, as recorded above.
+- M4. With the same setter-only receiver, reading `count` on a mutable set or
+  ordered-set proxy ended the process. For each kind, a separate probe calling
+  `add` followed by `count` also ended the process. The four probes discarded
+  in `526e559a2` have no goldens. The latter two do not isolate the failing call.
 
 Precondition (general): the key or operator is not handled by the receiver and no override
 turns the failure into a value. Public probes one step short: the keys that exist, overrides
