@@ -297,6 +297,8 @@ golden of that text; each is repaired under its id.
   The flow reran `make conform FILTER=Foundation/UUID` and exited 0. The judge reported
   `Foundation/UUID: public 186/186 PASS` against the Nashi target build, including the
   Linux compile check for `random(using:)`.
+  Two item-worktree reruns subsequently reported `exit=killed` from `harness/long-run`
+  before either printed a judge verdict.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
   not declare the method (K5), so the probe names it on Darwin only under `compiler(>=6.3)`: its
   golden of Xcode 26.3 attests nothing about the signature, which rests on D-random and OSS until
