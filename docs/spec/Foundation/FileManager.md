@@ -1130,3 +1130,9 @@ At `835734fd6`, `harness/long-run wait filemanager-verify` reported
 `state=exited` and `exit=killed` for
 `make conform FILTER=Foundation/FileManager`. The judge printed only its
 invocation and returned no verdict.
+
+At `8d4ce55bb`, `harness/long-run wait filemanager` returned
+`state=exited` and `exit=killed` for
+`make conform FILTER=Foundation/FileManager`. The only output was the
+conform invocation. Both TypeIndex entries matched main in key order and
+values, and the target area was listed once.
