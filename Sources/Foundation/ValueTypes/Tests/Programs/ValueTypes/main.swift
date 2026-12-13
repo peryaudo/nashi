@@ -127,6 +127,12 @@ let identifier = UUID(uuidString: "E621E1F8-C36C-495A-93FC-0C247A3E6E5F")
 check(identifier?.uuidString == "E621E1F8-C36C-495A-93FC-0C247A3E6E5F" && UUID() != UUID(), "UUID")
 check(Decimal(string: "0.1")! + Decimal(string: "0.2")! == Decimal(string: "0.3")!, "Decimal adds tenths exactly")
 check(IndexPath(indexes: [1, 2, 3]).count == 3, "IndexPath")
+var insertedPath: IndexPath = [1, 4]
+insertedPath[1..<1] = [2, 3]
+check(insertedPath == [1, 2, 3, 4], "an IndexPath inserts between two nodes")
+var replacedPath: IndexPath = [1, 4]
+replacedPath[1..<2] = [2, 3]
+check(replacedPath == [1, 2, 3], "an IndexPath retains the prefix when replacing its second node")
 check(ProcessInfo.processInfo.processorCount == Int(sysconf(Int32(_SC_NPROCESSORS_CONF))), "the processors of the machine")
 check(ProcessInfo.processInfo.physicalMemory == UInt64(sysconf(Int32(_SC_PHYS_PAGES))) * UInt64(sysconf(Int32(_SC_PAGESIZE))), "the memory of the machine")
 check(ProcessInfo.processInfo.operatingSystemVersionString != "Unknown", "the name of the system")

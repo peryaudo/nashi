@@ -22,9 +22,7 @@ second apart. The exact URL of every symbol is in `api-docs/Foundation.json` und
 | [NIP] | https://developer.apple.com/documentation/foundation/nsindexpath |
 | [NIP.*] | the member pages below [NIP]: `init(index:)`, `init(indexes:length:)`, `init(coder:)`, `length`, `adding(_:)`, `removinglastindex()`, `compare(_:)`, `index(atposition:)`, `getindexes(_:range:)`, `getindexes(_:)`, `row` (scope only) |
 | [req] | the protocol requirement pages under https://developer.apple.com/documentation/swift/ (`collection/count`, `customstringconvertible/description`, `customdebugstringconvertible/debugdescription`, `customreflectable/custommirror`, `hashable/hash(into:)`, `equatable/==(_:_:)`, the four operators of `comparable`, `encodable/encode(to:)`, `decodable/init(from:)`, `expressiblebyarrayliteral/arrayliteralelement`), and under https://developer.apple.com/documentation/foundation/ `referenceconvertible/referencetype`, `nscopying/copy(with:)`, `nscoding/encode(with:)`, `nssecurecoding/supportssecurecoding`; `NSIndexPath.init()` is https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init() |
-| [OSS] | https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/IndexPath.swift, Apple's official open source (Apache-2.0 with the runtime library exception), the release `ThirdParty/swift-foundation/VERSION` pins; the same file is vendored unchanged at `ThirdParty/swift-foundation/Sources/FoundationEssentials/IndexPath.swift` and was read there |
-
-No golden exists for the area yet; "Oracle answers" below is empty until the probes have run.
+| [OSS] | https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/IndexPath.swift, Apple's official open source (Apache-2.0 with the runtime library exception), vendored at `ThirdParty/swift-foundation/Sources/FoundationEssentials/IndexPath.swift` with changes listed in the vendor README |
 
 ## Scope
 
@@ -128,7 +126,7 @@ goldens). What it states:
   unconditionally gives the empty path. `AnyHashable` of an `NSIndexPath` is the `AnyHashable` of
   the bridged `IndexPath`.
 
-## Unspecified: confirm with a probe
+## Questions for the oracle
 
 Each item names the inputs whose answers settle it. Paths are written as their indexes.
 
@@ -231,10 +229,6 @@ Each item names the inputs whose answers settle it. Paths are written as their i
 
 ## Not probed
 
-Each of these ends the process on the oracle, or may; a probe would only crash, so none is run.
-The behavior is recorded as: the process ends; the precondition; the bounding probes that stay on
-the valid side.
-
 - C1. One-node subscript get or set at a position outside `0..<count` (for example `[1, 2][2]`,
   `[][0]`, `[1][-1]`): the process ends per O7. Precondition: `0 <= position < count`. Bounding
   probes: U9 and U11 read and write the last valid position.
@@ -249,28 +243,104 @@ the valid side.
   Not probed, because a probe that may crash would be discarded and gives no golden.
 - C5. Decoding an `IndexPath` from JSON whose indexes overflow `Int` (`{"indexes":[1e30]}`): the
   decoder's own error, belonging to `Foundation/JSONDecoder`; not probed here.
-- C6. Hash values (U4) and `NSIndexPath.hash` across inputs no probe lists: no rule is known; if
-  U21 shows the values depend only on the indexes, an implementation still has only the recorded
-  points, and the domain cannot be recorded whole. The implementation then needs only equal
-  hashes for equal paths.
+- C6. The `NSIndexPath.hash` rule across inputs remains open. To distinguish possible formulas,
+  record how hashes change with length, with each index position varied independently over powers
+  of two, and with negative indexes and both integer extremes. Also compare the hash of a plain
+  path with an equal subclass instance and repeat the observations across runs.
+- C7. The three identity pairs in U22 establish sharing for those inputs. Compare separate
+  constructions of longer paths, signed extremes, and plain paths against subclass instances
+  to determine where sharing stops.
+- C8. Construct a custom unkeyed coder that records the type encodings and values passed by
+  `encode(with:)`. Decode through a matching reader to determine whether unkeyed archives work.
+- C9. For a two-node path, insert at `1..<1` and replace `1..<2` with a path of two or more nodes.
+  These cases extend the range replacement coverage of U8.
 
 ## Oracle answers
 
-None yet: no golden exists under `conformance/goldens/Foundation/IndexPath/`. Each answer will be
-stated here with the golden that records it, after the area's probes have run on the oracle.
+- U1–U2. The strings use array syntax, including for reflection and interpolation. The mirror is
+  a collection with unlabeled integer children, and the dump of `[1, 2]` is headed by
+  `2 elements`. Probes `description_array_form`, `debug_description_forms`,
+  `string_reflecting_and_interpolation`, `mirror_display_and_children`, and `dump_two_indexes`.
+- U3–U4. The tested comparisons order prefixes before longer paths and compare the first
+  differing index as signed. The operators agree with that order. Equal paths built by the
+  different constructors compare equal and have equal hashes. Probes
+  `compare_pairs_ascending_same_descending`, `comparison_operators`,
+  `comparison_operators_swapped`, `equality_of_paths_built_differently`, and
+  `hash_equal_for_equal_paths`.
+- U5–U6. Dropping the last node of the empty path or a singleton gives the empty path. On longer
+  paths it preserves the preceding nodes. The tested append variants concatenate the operands
+  in order. The nonmutating variants preserve the receiver. Probes `drop_last_empty`,
+  `drop_last_single_index`, `drop_last_longer_paths`, `append_variants_to_empty`,
+  `append_element_to_empty`, `append_variants_to_two_indexes`,
+  `appending_to_empty_receiver`, `appending_leaves_receiver_unchanged`, `plus_operator`,
+  and `plus_assign_operator`.
+- U7–U9. A range read produces a zero-based path. The tested replacements can expand, empty,
+  prepend to, and extend the path. Setting one node changes only that node. Probes
+  `range_subscript_get`, `range_subscript_bounds_zero_based`, `range_subscript_set`,
+  `subscript_set_first`, and `subscript_set_last_and_read`.
+- U10–U12. The neighboring-index calls return 3 after the end of the two-node path, -1 before
+  the start, and -4 after -5. Collection positions are zero-based. The empty path has nil
+  first and last, and iteration and the sequence initializer preserve input order in the
+  tested cases. Probes `index_after_end_before_start`, `collection_members_empty`,
+  `collection_members_single`, `collection_members_three`, `make_iterator_order`, and
+  `init_indexes_sequences`.
+- U13–U16. JSON encodes the signed nodes as an array under `indexes`. Decoding ignores extra
+  keys. A fractional node gives `dataCorrupted` at the root, a string in place of the array
+  gives `typeMismatch` at `indexes`, a missing key gives `keyNotFound` at the root, and a
+  top-level array gives `typeMismatch` at the root. The XML property list holds an integer
+  array under `indexes`, and both property-list formats round-trip. A single dictionary entry
+  encodes as an array containing the encoded path followed by its value. Probes
+  `codable_json_encode_forms`, `codable_json_decode_valid`,
+  `codable_json_decode_failures`, `codable_plist_xml_and_binary`, and
+  `codable_dictionary_key_json`.
+- U17. The pointer initializer uses only the requested prefix and accepts a nil pointer
+  with zero length. Missing positions include -1, the end index, and `Int.max`, and return
+  `NSNotFound`. Probes `ns_init_indexes_length_prefix_and_nil`,
+  `ns_length_and_index_atposition_basic`, and `ns_index_atposition_out_of_range`.
+- U18 and U34 remain open. The address-normalized reference descriptions need a stable probe
+  for empty, short, and longer paths, including construction through the bridge.
+- U19–U20. Appending preserves the receiver and the supplied signed index. Removing the sole
+  node or removing from an empty path gives an empty path. Reference comparison puts
+  `[-1]` after `[0]` and `[Int.min]` after `[Int.max]`, opposite to value comparison.
+  The other tested pairs agree with the value type. Probes `ns_adding`,
+  `ns_removing_last_index`, and `ns_compare_pairs`.
+- U21–U22. Equal reference paths have equal hashes. Different paths, numbers, arrays,
+  and nil compare unequal. The four recorded numeric hashes are 6, 14, 270, and 4194582
+  for `[]`, `[0]`, `[1]`, and `[1, 2]`. Separate initializations of each tested equal
+  pair share identity. Probes `ns_equality_same_indexes`, `ns_equality_different_and_foreign`,
+  `ns_hash_values_fixed`, and `ns_identity_of_equal_paths`.
+- U23–U26. Immutable copies preserve identity. Initialized and bridged instances in
+  the class-name probe are `NSIndexPath`. A range copy starts writing at the beginning of
+  the destination and writes no elements for an empty range. The full copy writes exactly
+  the nodes. Secure coding is supported. Probes `ns_copy`, `ns_class_names`,
+  `ns_get_indexes_range`, `ns_get_indexes_all`, and `ns_supports_secure_coding`.
+- U27 remains open. The archive-layout probe is quarantined. A stable probe needs to record
+  the keys and data bytes and normalize variable references in the archive.
+- U28–U29. Secure coding round-trips each of the five plain paths as `NSIndexPath`. The
+  subclass archive has entries for `NSMutableData` and the oracle host's local Swift subclass.
+  Its top-level decode produces no object. The golden identifies the host-specific class name
+  and the decode result. It does not establish a general decoding rule for subclasses. Probes
+  `ns_unarchive_roundtrip` and `ns_subclass_archive`.
+- U30–U33. The paths preserve their lengths and indexes in both directions, including casts
+  through `Any`, `AnyObject`, and `NSArray`. The reference path supplies the value path as
+  its `AnyHashable` base, and a set containing both equivalent forms has one element.
+  Probes `bridge_to_ns_values`, `bridge_any_casts`, `bridge_any_hashable`, and
+  `bridge_arrays`.
 
 ## Probes
 
-The probe author writes, per item above, a behavior probe for U1 to U34 (several items may share a
-probe where the inputs do), a compile probe per `api-docs` entry with no `compileProbe`, and holdout
-probes for the comparison (U3, U20), coding (U13 to U15, U27, U28) and bridge (U30 to U33) groups.
-No probe names a member listed as out of scope.
+Public behavior and compilation probes are in `conformance/probes/Foundation/IndexPath/`.
 
 ## Implementation notes
 
-- `IndexPath` is swift-foundation's, vendored unchanged; where a golden differs from O1 to O9 the
-  vendored file is changed under `ThirdParty/swift-foundation/` with a named change in its README
-  (ADR-0099).
-- `NSIndexPath`, the conformance of `IndexPath` to `ReferenceConvertible` and its bridge are
-  declared in `Sources/Foundation/IndexPaths/NSIndexPath.swift`, every body
-  `nashiUnimplemented`, until the implementation item.
+- `IndexPath` uses the vendored swift-foundation implementation. Range replacement preserves
+  both sides of the selected range across all four storage forms (D5, U8, and C9).
+- `NSIndexPath` stores an immutable `IndexPath`. Its comparison uses the unsigned bit
+  representation of each index to match U20. Its hash uses the value path's hash, which
+  preserves the equality contract while the exact reference hash rule remains open (C6).
+- A weak cache shares live plain paths by value. Subclasses keep their own instances. The
+  pointer initializer is a Swift convenience initializer to allow reuse of existing instances,
+  so subclass designated initializers cannot delegate to it as they can on iOS.
+- Nashi's keyed round-trip stores signed 64-bit little-endian indexes as a data object under
+  `NS.indexes`. Interchange with simulator archives awaits a stable layout observation (U27).
+  Subclass archives use the class name of the running binary.
