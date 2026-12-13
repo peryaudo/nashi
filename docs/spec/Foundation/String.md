@@ -718,9 +718,8 @@ documentation permits (PROMPT.md §3):
   `caseInsensitive` and `anchored` together. Nashi applies both modifiers as described in [CmpOpt].
 - For both methods, try `a+` on `aa á ａ a+` with `regularExpression` and each of `literal`,
   `diacriticInsensitive`, `widthInsensitive`, `numeric` and `forcedOrdering` separately.
-  Also try `backwards` for replacement. Nashi leaves these combinations unimplemented.
-  The anchored, case-insensitive `range(of:)` forms with `diacriticInsensitive`
-  or `widthInsensitive` are asked under “Unspecified”.
+  Also try `backwards` for replacement. Y18 records the anchored, case-insensitive
+  `range(of:)` forms with either folding option on a slice.
 - Ranges outside the receiver, for which the `NSString` pages name a range exception.
 - `padding` with an empty pad string when the result is longer, with a start index outside the
   pad string, or with a negative length.
@@ -795,7 +794,9 @@ letter exclusions, split-surrogate bounds and protocol non-lossy ASCII changes
 With the oracle goldens for Y15–Y17, the same command exited 0 with
 **933/933 PASS** on the Nashi target. With the five additional slice search
 and byte-count goldens in `3d03ed4e3`, the same command exited 0 and reported
-**938/938 PASS** on the Nashi target.
+**938/938 PASS** on the Nashi target. With the two anchored regex folding
+probes and the search change in Y18, the same command exited 0 and reported
+**940/940 PASS** on the Nashi target.
 
 Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
