@@ -510,19 +510,20 @@ no compile probe: the members of `Unit`, `Dimension`, `UnitConverter`, `UnitConv
 `NSMeasurement`, the 48 predefined units of `UnitLength`, `UnitMass`, `UnitDuration` and
 `UnitTemperature`, and the conformances `Unit : NSCopying, NSSecureCoding, Sendable`,
 `UnitConverterLinear : NSSecureCoding`, `NSMeasurement : NSCopying, NSSecureCoding`.
+It extends "The units" above and does not repeat it. Every statement is an own-words summary of
+the cited page or golden; nothing is quoted. The probes named here are public probes of this
+area (`conformance/probes/Foundation/Measurement/<name>.swift`); the holdout twins repeat
+behavior groups, not the compile probes of the table below, with other units and amounts.
+
 The documentation also lists `UnitConverterLinear : Sendable`, which was counted as a 70th
 symbol. It is not one: the oracle compiler refuses the conformance (see "Conformances"), and the
 simulator is right over the documentation. It has no `api-docs` entry and no compile probe, since
-a probe that requires it does not build and so can have no golden. What the simulator does
-instead has a probe of its own, `unitconverterlinear_sendable_overload`.
-So of the 70 symbols the backlog entry counts, 69 have a compile probe, and
-one, the refused conformance, can have no compile probe. What is observed of it has goldens:
-`unitconverterlinear_sendable_overload`, `unitconverterlinear_sendable_convert`,
-`unitconverterlinear_sendable_task` and `unitconverterlinear_sendable_two_tasks`.
-It extends "The units" above and does not repeat it. Every statement is an own-words summary of
-the cited page or golden; nothing is quoted. The probes named here are public probes of this
-area (`conformance/probes/Foundation/Measurement/<name>.swift`); the holdout twins repeat the
-behavior groups, not the compile probes, with other units and amounts.
+a probe that requires it does not build and so can have no golden. So of the 70 symbols the
+backlog entry counts, 69 have a compile probe, and the refused one can have none. What the
+simulator does instead has goldens: `unitconverterlinear_sendable_overload` (the refusal),
+`unitconverterlinear_sendable_convert`, `unitconverterlinear_sendable_task` and
+`unitconverterlinear_sendable_two_tasks` (a converter used in a detached task). No holdout twin
+asks which overload a type selects.
 
 ### Sources of this section
 Fetched 2026-12-13 from developer.apple.com, one page at a time, more than one second apart.
