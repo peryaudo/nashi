@@ -180,6 +180,10 @@ between runs (U7). What a probe can read through public API is:
   lines, with the same value on one thread and a different value on another.
   `u9_prefix_logv` records a point after the seconds, the name before the bracket, a colon
   after the process ID, and the closing bracket and message at the end.
+- U10. `u10_two_objects` records description order `a, b, a, b` and printed markers
+  `a3, b4`. `u10_two_objects_positional` records `b, a, b, a` and prints `b3, a4`,
+  following the order of specifiers in the format. `u10_two_objects_logv` records
+  `y, x, y, x` and prints `y3, x4`.
 
 ## Ended the process
 
