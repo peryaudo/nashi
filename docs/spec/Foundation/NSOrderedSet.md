@@ -1146,6 +1146,7 @@ end the process are public probes of the same area.
 | `init(orderedSet:range:copyItems:)` | range (3, 2) on four members | range end past the count | `c5_orderedset_range_3_1`, `c5_orderedset_range_4_0` |
 | `NSMutableOrderedSet(capacity:)` | -1 | negative capacity | `c9_capacity_0` |
 | `insert(_:at:)` with an index set on a mutable set | `["x"]` at `[0, 1]`; `["x"]` at `[5]` | the index set's count differs from the array's; an index past the count | `m5_insert_indexset`, `m5_insert_indexset_at_end` |
+| `insert(_:at:)` with an index set on a mutable set | `["a", "x"]` at `[1, 3]` on members `a`, `b` | an index past the count of the receiver | `m5_insert_indexset_existing`, `m5_insert_indexset_at_end` |
 | `removeObject(at:)` | 3 on three members | index at or past the count | `m7_remove_at_last` |
 | `removeObjects(at:)` | `[1, 9]` on four members | an index past the count | `m8_remove_objects_at_last` |
 | `removeObjects(in:)` | (3, 2) on four members | range end past the count | `m9_remove_objects_in_range_3_1`, `m9_remove_objects_in_range_4_0` |
