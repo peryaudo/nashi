@@ -117,7 +117,7 @@ private func encodeRequestArchive(_ state: RequestState, with coder: NSKeyedArch
     coder.encode(state.cookiePartitionIdentifier, forKey: "cookiePartitionIdentifier")
     coder.encode(Int64(bitPattern: UInt64(state.attribution.rawValue)), forKey: "attribution")
     for (key, property, initial, nondefault) in archiveFlags {
-        coder.encode(state[keyPath: property] == initial ? 0 : nondefault, forKey: key)
+        coder.encode(Int64(state[keyPath: property] == initial ? 0 : nondefault), forKey: key)
     }
 }
 
