@@ -821,12 +821,19 @@ bytes, including a space and 0xFF. String input gives the encoded relative text
   of `http://nashi.example/dir/` (`n12_data_bad_authority_with_base`).
   The bytes 61 20 62 E9 (hex) give `a%20b%C3%A9` for both strings and
   come back unchanged as data (`n12_data_space_bytes`).
-- N13. The file path value's bytes keep a literal percent sign, a literal
-  `%20`, and the decomposed UTF-8 of `é`, respectively. The bridged class
-  and the value made from the absolute string both give the encoded bytes
-  with `%25`, `%2520` and `e%CC%81` (`n13_file_percent`,
-  `n13_file_encoded_string`, `n13_file_nonascii`). A string-created value
-  also keeps `%25` and `%C3%A9` as written (`n13_string_percent_encoded`).
+- N13. For each file path below, the bytes from `URL(filePath:)` and from
+  the bridged `NSURL` differ. Rebuilding a `URL` with `URL(string: u.absoluteString)`
+  gives the same bytes as the bridge. The table shows the differing part of
+  each byte sequence after the common UTF-8 prefix `file:///nashi/`.
+
+  | Public probe | File path value | Bridged object and reparsed value |
+  |---|---|---|
+  | `n13_file_percent` | `100%/a` | `100%25/a` |
+  | `n13_file_encoded_string` | `a%20b` | `a%2520b` |
+  | `n13_file_nonascii` | `cafe` followed by bytes CC 81 (hex) | `cafe%CC%81` |
+
+  In `n13_string_percent_encoded` the input already contains escapes.
+  Both the absolute string and the bytes retain `100%25/caf%C3%A9`.
 
 ### G: file system representation
 
@@ -855,11 +862,14 @@ leaves the buffer untouched (`g2_*`). The four space-path readings agree
 - G4. Agreement: the string from `fileSystemRepresentation`, from
   `getFileSystemRepresentation`, from `path`, and from `URL.withUnsafeFileSystemRepresentation`
   for the URL of G1 (four strings).
-- N14. A length of −1 returns false and leaves every buffer byte untouched
-  (`n14_negative_maxlength`). Both the literal file name `a%00` and URL text
-  ending in `a%2500` give the path `/nashi/a%00`. The method succeeds and writes
-  that path, one terminator and nothing further (`n14_literal_percent00_file`,
-  `n14_percent_2500_path`). The latter also reads that path from the property.
+- N14. A length of −1 returns false and leaves all 32 bytes untouched
+  (`n14_negative_maxlength`). In `n14_literal_percent00_file` the file path
+  `/nashi/a%00` gives `URL.absoluteString` of `file:///nashi/a%2500`.
+  In `n14_percent_2500_path` an `NSURL` parsed from that text returns
+  `/nashi/a%00` from both `path` and `fileSystemRepresentation`.
+  In both cases the method succeeds, writes the literal path and one NUL,
+  and leaves the remaining 20 bytes untouched. G3 shows the failure when
+  the URL text itself contains a NUL escape.
 
 ### Q: equality, hash, copying
 
@@ -1045,8 +1055,8 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | `fileURL(withPath:isDirectory:relativeTo:)`, `init(fileURLWithPath:isDirectory:relativeTo:)` | F6 | F5, F6 (absolute path) | F12 |
 | `fileURL(withPathComponents:)` | F10 | F10 (`[]`, `["/"]`) | F10 (slash inside) |
 | the two file-system-representation creators | F11 | F11 (relative, bad bytes) | G4 |
-| `fileSystemRepresentation`, `getFileSystemRepresentation(_:maxLength:)` | G1 | G2, G3 | G4 |
-| the three data creators, `dataRepresentation` | E1 | E3 | E2, X1, B1 |
+| `fileSystemRepresentation`, `getFileSystemRepresentation(_:maxLength:)` | G1 | G2, G3, N14 | G4 |
+| the three data creators, `dataRepresentation` | E1 | E3, N12 | E2, X1, B1, N13 |
 | `init(scheme:host:path:)` | X2 | X2 (`nil`, empty) | X2 (against the file initializer) |
 | `absoluteString`, `absoluteURL`, `baseURL`, `relativeString` | P11 | P12, C1 | C5, B1 |
 | `relativePath`, `path` | P3 | P1, P4 | P5, B8 |
@@ -1066,7 +1076,7 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | `init(coder:)`, the conformances `NSCoding`, `NSSecureCoding` | K1 | none here | `Foundation/NSCoding` R9 |
 | the six `relativeToURL:` spellings | K2 | none | none |
 | `customPlaygroundQuickLook` | K3 | none | none |
-| the bridge `URL as NSURL`, `NSURL as URL` | B1, B3 | B9, B11 | B2, B4 to B8, B10, B12 |
+| the bridge `URL as NSURL`, `NSURL as URL` | B1, B3 | B9, B11, N13 | B2, B4 to B8, B10, B12, N14 |
 
 ## Not probed
 
@@ -1097,8 +1107,7 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 - N10. `NSURL` as a `CVarArg` beyond `%@` (X5): the area that takes the format members.
 
 - N11. A recording coder could settle the exact keys by encoding a relative
-  URL with a base. Nashi uses NS.base and NS.relative. The round trip in
-  Foundation/NSCoding `r9_url_relative` establishes the retained base and text.
+  URL with a base. Nashi uses `NS.base` and `NS.relative`.
   To check initializer inheritance beyond B12, pass a keyed reader of those
   fields to an empty subclass's `init(coder:)` and bridge the result. Nashi
   initializes the subclass with the same URL storage as the base class.
@@ -1184,3 +1193,9 @@ The latest run adds four N12, four N13 and three N14 probes for a total of
 `Sources/Foundation/ValueTypes/Essentials/NSURLSupport.swift` shares the
 vendored parser, file representation routines, resolver and value storage
 (ThirdParty/swift-foundation/README.md, `url-reference-storage`).
+
+The coding members live in `Sources/Foundation/URL/NSURL.swift`. In
+`Foundation/NSCoding`, `k5_secure_coding_types` and `k5_supports_secure_coding`
+record true for `NSURL`. In `r9_url_relative` the secure archive of a relative
+`URL` decodes as an `NSURL` with a base, relative text `b/c` and absolute text
+`https://example.com/a/b/c`. The archive keys remain unobserved (N11).

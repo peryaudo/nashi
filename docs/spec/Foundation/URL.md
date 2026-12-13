@@ -7,8 +7,8 @@ the pages are cited by URL and not quoted. The pinned oracle is iOS 26.2
 (`oracle/ORACLE_ENV.json`).
 
 The area was first written as a baseline area: this memo, the `api-docs` entries, the probes and
-their goldens, judged against the toolchain's Foundation. It is now an area of the Nashi target,
-where `URL` is the structure of swift-foundation that the module `Foundation` exports (ADR-0041).
+their goldens, judged against the toolchain's Foundation. On the Nashi target, `Foundation` exports
+the `URL` structure from swift-foundation (ADR-0041). See "State on the target" for probe coverage.
 "What Nashi declares" states what that leaves to declare and where the exported type is read to
 differ from the oracle; "Observed" states what the goldens record for the 41 public probes that
 `conformance/PASSING.txt` does not list; "Settled by the second run" states what the goldens of
@@ -66,9 +66,8 @@ each has a compile probe the oracle built.
   `requirementOf` and the protocol's page.
 - `Copyable`, `Escapable`, and `SendableMetatype` are also listed on D-type; every struct has them
   without a declaration, so `api-docs` carries no entry for them.
-- `NSURL` is in `api-docs` at type level only (`membersTranscribed: false`), because
-  `URL.ReferenceType` names it. Its members need the Objective-C runtime of M2 and belong to an
-  area of their own.
+- The class entry for `NSURL` belongs to this area because `URL.ReferenceType`
+  names it. Its members are recorded under `Foundation/NSURL`.
 - Out, each for a later area of its own, with no entry here: members that read the device's file
   system or sandbox layout (the common-directory properties, `currentDirectory()`,
   `homeDirectory`, `homeDirectory(forUser:)`, `init(for:in:appropriateFor:create:)`, resource
@@ -98,11 +97,10 @@ not set:
    the receiver's `absoluteString`. Only `compile_customPlaygroundQuickLook` names the member,
    and it forms a key path without reading it.
 2. `URL: ReferenceConvertible`, `URL.ReferenceType` and the class `NSURL` are inside the same
-   condition [SF-U]. They are not declared by this unit: the conformance needs the class and the
-   bridge, which are the BACKLOG lines `Foundation/NSURL` and `Foundation/NSURLImplementation`.
-   `compile_URL_reference_type` is the one public probe that names them; it is in `PASSING.txt`
-   from the baseline and is read not to build on the target until that line lands
-   (`docs/known-gaps.md`).
+   condition [SF-U]. Nashi declares the class in `Sources/Foundation/URL/NSURL.swift`
+   and the conformance, type alias and bridge in `Sources/Foundation/URL/URLBridging.swift`.
+   `compile_URL_reference_type` checks the conformance and assigns `URL.ReferenceType.self`
+   to a variable of type `NSURL.Type`. See `NSURL.md` B1–B12 for the bridge observations.
 
 Nothing else is declared: the other 81 entries are members the exported structure has, and a
 second declaration of a member of a structure of another module would not replace it for a
@@ -227,6 +225,11 @@ Representations
   legal ASCII URL string may misbehave. [D-member] For a URL parsed from text with a non-ASCII
   character, the bytes are the text as given, not percent-encoded: `http://example.com/café`
   (`dataRepresentation_non_ascii_was_encoded`). [O]
+  The simulator also differs from the documented rule for `URL(filePath:)`.
+  The bytes retain spaces, literal percent signs and decomposed UTF-8.
+  Bridging to `NSURL` gives the percent-encoded bytes (`Foundation/NSURL`
+  probes `b1_file`, `n13_file_percent`, `n13_file_encoded_string` and
+  `n13_file_nonascii`, detailed in `NSURL.md` B1 and N13).
 - `isFileURL`: the scheme is `file`. `hasDirectoryPath`: the path denotes a directory. [D-member]
 - `withUnsafeFileSystemRepresentation(_:)` hands the closure the path as a NUL-terminated C string
   in canonical UTF-8, or `nil` when the URL has no such representation, and returns what the
@@ -789,23 +792,20 @@ probes below on other input text.
 
 ## State on the target
 
-The area is not yet listed in `conformance/TARGET_AREAS.txt`; the unit that makes its probes
-pass on the target adds the line. With the line added for one run (`make conform
-FILTER=Foundation/URL`, 2026-12-08, after the changes of ADR-0090 and the bitmap-based
-decomposition above), 1432 of the 1438 public probes pass on the target, the 41 of "Observed" and
-the 72 of "Settled by the second run" among them; the six that fail are the six below. Listing it now makes six probes of `PASSING.txt` fail on the
-target (`make conform FILTER=Foundation/URL` with the line, 2026-12-08): the five
-`codable_plist_shape_*` probes call `PropertyListSerialization` (BACKLOG
-`Foundation/PropertyListSources`) and `compile_URL_reference_type` needs `NSURL`
-(`Foundation/NSURLImplementation`), so the line waits for those two items. Until then the probes are built with the official toolchain,
-and neither the 41 probes of "Observed" nor the 72 of "Settled by the second run" are listed in
-`conformance/PASSING.txt` (`docs/known-gaps.md`). Meanwhile `make check` holds each rule of
-README `url-oracle-behavior` and the declaration of `decomposedStringWithCanonicalMapping` through the unit
-test `URLTests.testTheChangedRulesHold` (`Sources/Foundation/Bridge/Tests/URLTests.swift`), which
-builds and runs the program `Sources/Foundation/URL/Tests/Programs/URLs` on the target: 153 checks
-of the rules of O-A to O-I and N-A to N-I on input text of its own. No process-stopping call
-is known for the area: no golden of it records one, so no trap message and no crash record
-belongs in this memo. One domain of this area has one datum per point that no rule
+`Foundation/NSURL` is listed in `conformance/TARGET_AREAS.txt`. The separate
+`Foundation/URL` area still runs against the official toolchain. The 2026-12-08
+target run of `make conform FILTER=Foundation/URL` passed 1432 of 1438 public
+probes after ADR-0090, including the 41 under "Observed" and the 72 under
+"Settled by the second run". Of the six failures, five `codable_plist_shape_*` probes needed
+`PropertyListSerialization`, since supplied by `Foundation/PropertyListSources`.
+The sixth, `compile_URL_reference_type`, needed the class and bridge described
+above. That run predates both changes.
+
+`URLTests.testTheChangedRulesHold` in `Sources/Foundation/Bridge/Tests/URLTests.swift`
+runs `Sources/Foundation/URL/Tests/Programs/URLs` on the target. Its checks cover
+O-A to O-I, N-A to N-I, canonical decomposition, bridging, equality and secure coding.
+
+No golden of this area records a process-stopping call. One domain of this area has one datum per point that no rule
 generates (R68): the set of scalars that the file system text of `URL(filePath:)` leaves
 undecomposed (N-E (a)), recorded whole by the twelve `init_filePath_decomposition_*` probes. The
 other answers above are text transformations that the stated rules generate.
