@@ -1,0 +1,433 @@
+{
+  "probe": "Foundation/URLRequest/coding_archive_binary_table_equal_values",
+  "records": [
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tableCount",
+      "kind": "value",
+      "value": 24
+    },
+    {
+      "key": "top_root",
+      "kind": "value",
+      "value": "#0"
+    },
+    {
+      "key": "root_$0",
+      "kind": "value",
+      "value": "int:2"
+    },
+    {
+      "key": "root_$1",
+      "kind": "value",
+      "value": "int:9"
+    },
+    {
+      "key": "root_$10",
+      "kind": "value",
+      "value": "#1"
+    },
+    {
+      "key": "root_$11",
+      "kind": "value",
+      "value": "#1"
+    },
+    {
+      "key": "root_$12",
+      "kind": "value",
+      "value": "#2"
+    },
+    {
+      "key": "root_$13",
+      "kind": "value",
+      "value": "#3"
+    },
+    {
+      "key": "root_$14",
+      "kind": "value",
+      "value": "#4"
+    },
+    {
+      "key": "root_$15",
+      "kind": "value",
+      "value": "#5"
+    },
+    {
+      "key": "root_$16",
+      "kind": "value",
+      "value": "#5"
+    },
+    {
+      "key": "root_$17",
+      "kind": "value",
+      "value": "#4"
+    },
+    {
+      "key": "root_$18",
+      "kind": "value",
+      "value": "#6"
+    },
+    {
+      "key": "root_$19",
+      "kind": "value",
+      "value": "#1"
+    },
+    {
+      "key": "root_$2",
+      "kind": "value",
+      "value": "int:22"
+    },
+    {
+      "key": "root_$20",
+      "kind": "value",
+      "value": "#7"
+    },
+    {
+      "key": "root_$21",
+      "kind": "value",
+      "value": "#8"
+    },
+    {
+      "key": "root_$22",
+      "kind": "value",
+      "value": "#9"
+    },
+    {
+      "key": "root_$23",
+      "kind": "value",
+      "value": "#10"
+    },
+    {
+      "key": "root_$24",
+      "kind": "value",
+      "value": "#1"
+    },
+    {
+      "key": "root_$25",
+      "kind": "value",
+      "value": "#1"
+    },
+    {
+      "key": "root_$3",
+      "kind": "value",
+      "value": "#2"
+    },
+    {
+      "key": "root_$4",
+      "kind": "value",
+      "value": "#11"
+    },
+    {
+      "key": "root_$5",
+      "kind": "value",
+      "value": "#12"
+    },
+    {
+      "key": "root_$6",
+      "kind": "value",
+      "value": "#13"
+    },
+    {
+      "key": "root_$7",
+      "kind": "value",
+      "value": "#14"
+    },
+    {
+      "key": "root_$8",
+      "kind": "value",
+      "value": "#2"
+    },
+    {
+      "key": "root_$9",
+      "kind": "value",
+      "value": "#15"
+    },
+    {
+      "key": "root_$class",
+      "kind": "value",
+      "value": "#16"
+    },
+    {
+      "key": "root_allowOnlyPartitionedCookies",
+      "kind": "value",
+      "value": "bool:false"
+    },
+    {
+      "key": "root_allowPrivateAccessTokensForThirdParty",
+      "kind": "value",
+      "value": "bool:false"
+    },
+    {
+      "key": "root_allowedProtocolTypes",
+      "kind": "value",
+      "value": "int:0"
+    },
+    {
+      "key": "root_allowsConstrainedNetworkAccess",
+      "kind": "value",
+      "value": "int:0"
+    },
+    {
+      "key": "root_allowsExpensiveNetworkAccess",
+      "kind": "value",
+      "value": "int:0"
+    },
+    {
+      "key": "root_allowsPersistentDNS",
+      "kind": "value",
+      "value": "bool:false"
+    },
+    {
+      "key": "root_allowsUCA",
+      "kind": "value",
+      "value": "int:0"
+    },
+    {
+      "key": "root_assumesHTTP3Capable",
+      "kind": "value",
+      "value": "bool:false"
+    },
+    {
+      "key": "root_attribution",
+      "kind": "value",
+      "value": "int:0"
+    },
+    {
+      "key": "root_blockTrackers",
+      "kind": "value",
+      "value": "bool:false"
+    },
+    {
+      "key": "root_boundInterfaceIdentifier",
+      "kind": "value",
+      "value": "#1"
+    },
+    {
+      "key": "root_contentDispositionEncodingFallbackArray",
+      "kind": "value",
+      "value": "#1"
+    },
+    {
+      "key": "root_cookiePartitionIdentifier",
+      "kind": "value",
+      "value": "#17"
+    },
+    {
+      "key": "root_failInsecureLoadWithHTTPSDNSRecord",
+      "kind": "value",
+      "value": "bool:false"
+    },
+    {
+      "key": "root_ignoreHSTS",
+      "kind": "value",
+      "value": "bool:false"
+    },
+    {
+      "key": "root_isWebSearchContent",
+      "kind": "value",
+      "value": "bool:false"
+    },
+    {
+      "key": "root_knownTracker",
+      "kind": "value",
+      "value": "bool:false"
+    },
+    {
+      "key": "root_payloadTransmissionTimeout",
+      "kind": "value",
+      "value": "real64:0.0"
+    },
+    {
+      "key": "root_preventHSTSStorage",
+      "kind": "value",
+      "value": "bool:false"
+    },
+    {
+      "key": "root_privacyProxyFailClosed",
+      "kind": "value",
+      "value": "bool:false"
+    },
+    {
+      "key": "root_privacyProxyFailClosedForUnreachableHosts",
+      "kind": "value",
+      "value": "bool:false"
+    },
+    {
+      "key": "root_privacyProxyFailClosedForUnreachableNonMainHosts",
+      "kind": "value",
+      "value": "bool:false"
+    },
+    {
+      "key": "root_privacyProxyStrictFailClosed",
+      "kind": "value",
+      "value": "bool:false"
+    },
+    {
+      "key": "root_prohibitPrivacyProxy",
+      "kind": "value",
+      "value": "bool:false"
+    },
+    {
+      "key": "root_requiresDNSSECValidation",
+      "kind": "value",
+      "value": "int:0"
+    },
+    {
+      "key": "root_requiresShortConnectionTimeout",
+      "kind": "value",
+      "value": "bool:false"
+    },
+    {
+      "key": "root_schemeWasUpgradedDueToDynamicHSTS",
+      "kind": "value",
+      "value": "bool:false"
+    },
+    {
+      "key": "root_startTimeoutTime",
+      "kind": "value",
+      "value": "real64:0.0"
+    },
+    {
+      "key": "root_trackerContext",
+      "kind": "value",
+      "value": "#1"
+    },
+    {
+      "key": "root_unsafeAllowedInEarlyData",
+      "kind": "value",
+      "value": "bool:false"
+    },
+    {
+      "key": "root_useEnhancedPrivacyMode",
+      "kind": "value",
+      "value": "bool:false"
+    },
+    {
+      "key": "entry_1",
+      "kind": "value",
+      "value": "string:$null"
+    },
+    {
+      "key": "entry_2",
+      "kind": "value",
+      "value": "bool:true"
+    },
+    {
+      "key": "entry_3",
+      "kind": "value",
+      "value": "bool:false"
+    },
+    {
+      "key": "entry_4",
+      "kind": "value",
+      "value": "int:0"
+    },
+    {
+      "key": "entry_5",
+      "kind": "value",
+      "value": "real64:0.0"
+    },
+    {
+      "key": "entry_6",
+      "kind": "value",
+      "value": "int:-1"
+    },
+    {
+      "key": "entry_7",
+      "kind": "value",
+      "value": "int:2"
+    },
+    {
+      "key": "entry_8",
+      "kind": "value",
+      "value": "string:POST"
+    },
+    {
+      "key": "entry_9",
+      "kind": "value",
+      "value": "{$class=#21;#18=#17;#19=#20}"
+    },
+    {
+      "key": "entry_10",
+      "kind": "value",
+      "value": "data:UE9TVA=="
+    },
+    {
+      "key": "entry_11",
+      "kind": "value",
+      "value": "{$class=#22;NS.base=#1;NS.relative=#23}"
+    },
+    {
+      "key": "entry_12",
+      "kind": "value",
+      "value": "real64:2.0"
+    },
+    {
+      "key": "entry_13",
+      "kind": "value",
+      "value": "int:2"
+    },
+    {
+      "key": "entry_14",
+      "kind": "value",
+      "value": "{$class=#22;NS.base=#1;NS.relative=#23}"
+    },
+    {
+      "key": "entry_15",
+      "kind": "value",
+      "value": "int:388"
+    },
+    {
+      "key": "entry_16",
+      "kind": "value",
+      "value": "{$classes=[string:NSMutableURLRequest,string:NSURLRequest,string:NSObject];$classname=string:NSMutableURLRequest}"
+    },
+    {
+      "key": "entry_17",
+      "kind": "value",
+      "value": "string:POST"
+    },
+    {
+      "key": "entry_18",
+      "kind": "value",
+      "value": "string:X-Same"
+    },
+    {
+      "key": "entry_19",
+      "kind": "value",
+      "value": "string:__hhaa__"
+    },
+    {
+      "key": "entry_20",
+      "kind": "value",
+      "value": "headerPayload{X-Same=[POST]}"
+    },
+    {
+      "key": "entry_21",
+      "kind": "value",
+      "value": "{$classes=[string:NSMutableDictionary,string:NSDictionary,string:NSObject];$classname=string:NSMutableDictionary}"
+    },
+    {
+      "key": "entry_22",
+      "kind": "value",
+      "value": "{$classes=[string:NSURL,string:NSObject];$classname=string:NSURL}"
+    },
+    {
+      "key": "entry_23",
+      "kind": "value",
+      "value": "string:https://example.com/s"
+    },
+    {
+      "key": "unreachedCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08ee990511304f79223006607be8dfbbd1d4936f922bb166d84dbcbac82eb634"
+}

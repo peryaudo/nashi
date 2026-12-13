@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/URLRequest/coding_archive_header_case_add_repeated",
+  "records": [
+    {
+      "key": "publicKeys",
+      "kind": "value",
+      "value": ["X-KEY"]
+    },
+    {
+      "key": "plain_outerKeys",
+      "kind": "value",
+      "value": ["X-KEY"]
+    },
+    {
+      "key": "plain_outerValues",
+      "kind": "value",
+      "value": ["a,b,c"]
+    },
+    {
+      "key": "plain_payloadKeys",
+      "kind": "value",
+      "value": ["X-KEY"]
+    },
+    {
+      "key": "plain_payloadValues",
+      "kind": "value",
+      "value": ["[a,b,c]"]
+    },
+    {
+      "key": "secure_outerKeys",
+      "kind": "value",
+      "value": ["X-KEY"]
+    },
+    {
+      "key": "secure_outerValues",
+      "kind": "value",
+      "value": ["a,b,c"]
+    },
+    {
+      "key": "secure_payloadKeys",
+      "kind": "value",
+      "value": ["X-KEY"]
+    },
+    {
+      "key": "secure_payloadValues",
+      "kind": "value",
+      "value": ["[a,b,c]"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bc702319c0bd89caa16ee729b5085a2d90bf2d99e60dcaed931e45fa3b28224"
+}

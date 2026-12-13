@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/coding_foreign_archive_other",
+  "records": [
+    {
+      "key": "threwDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "threwCode",
+      "kind": "value",
+      "value": 4864
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77e8c6ca2bebfa2ac42338b2031a21b564a7b45b77ff9bc17cfeeaa8a47adec5"
+}

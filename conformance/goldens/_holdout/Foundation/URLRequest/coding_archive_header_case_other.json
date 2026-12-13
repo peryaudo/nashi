@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/URLRequest/coding_archive_header_case_other",
+  "records": [
+    {
+      "key": "publicKeys",
+      "kind": "value",
+      "value": ["x-Trace-Id"]
+    },
+    {
+      "key": "plain_outerKeys",
+      "kind": "value",
+      "value": ["x-Trace-Id"]
+    },
+    {
+      "key": "plain_outerValues",
+      "kind": "value",
+      "value": ["3,4"]
+    },
+    {
+      "key": "plain_payloadKeys",
+      "kind": "value",
+      "value": ["x-Trace-Id"]
+    },
+    {
+      "key": "plain_payloadValues",
+      "kind": "value",
+      "value": ["[3,4]"]
+    },
+    {
+      "key": "secure_outerKeys",
+      "kind": "value",
+      "value": ["x-Trace-Id"]
+    },
+    {
+      "key": "secure_outerValues",
+      "kind": "value",
+      "value": ["3,4"]
+    },
+    {
+      "key": "secure_payloadKeys",
+      "kind": "value",
+      "value": ["x-Trace-Id"]
+    },
+    {
+      "key": "secure_payloadValues",
+      "kind": "value",
+      "value": ["[3,4]"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "803a0296f8e1360d3acd446b7173a2097313dbc39af4ef2ef51791db63d1ef30"
+}
