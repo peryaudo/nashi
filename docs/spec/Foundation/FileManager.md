@@ -492,11 +492,13 @@ Change time across a creation-date read
   See `default_same_object` and `init_distinct_object`. The
   `delegate_initially_nil` golden records nil delegates for both the shared and new managers.
   `delegate_set_and_clear` records the identity of the assigned delegate and nil after clearing.
-  For B1 and B2, `delegate_shared_set_and_clear` asks whether the shared instance gives back a
-  delegate set on it and reads nil after clearing, `delegate_shared_called` whether it asks that
-  delegate before and after clearing, and `delegate_other_instance_not_shared` whether it asks a
-  delegate set on a separate instance. These three have no golden yet. A holdout probe observes
-  the separate-instance case with other inputs.
+  For B1 and B2, `delegate_shared_set_and_clear` records that the shared instance gives back
+  the delegate set on it, that a new manager's delegate stays nil, and that the shared one reads
+  nil after clearing. `delegate_shared_called` records one path should-remove call for a removal
+  made while the delegate is set and none for a removal after clearing; both removals succeed.
+  `delegate_other_instance_not_shared` records that a move through the shared instance succeeds
+  without asking a delegate set on a separate instance. A holdout probe observes the
+  separate-instance case with other inputs.
 - U2–U4. The delegate logs in `delegate_copy_both`, `delegate_link_both`,
   `delegate_move_both` and `delegate_remove_both` show URL callbacks when both forms are
   implemented. Copy, link and remove visit the root, nested directory and nested file in
