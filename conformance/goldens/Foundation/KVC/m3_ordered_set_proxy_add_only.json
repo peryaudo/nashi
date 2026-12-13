@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/m3_ordered_set_proxy_add_only",
+  "records": [
+    {
+      "key": "tags",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38c1ab9d458422e1270253f059630fec7d635d5e8691b2aaa3416ef0cdf0e949"
+}
