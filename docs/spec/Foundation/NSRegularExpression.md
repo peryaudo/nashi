@@ -306,7 +306,9 @@ process ended. Patterns that may backtrack heavily run on bounded input under
   match on `"ba"` with `reportCompletion` (`m4_anchored_reporting_lookahead`).
   And whether completion carries `hitEnd` or only `completed` when no candidate follows a
   nonempty match: `"a"` on `"abb"` with `reportCompletion`
-  (`m4_anchored_reporting_after_match`).
+  (`m4_anchored_reporting_after_match`). Anchored `ab` on `"aba"` with completion
+  reporting sends `{0, 2}` with no flags, then completion with `hitEnd`
+  (`m4_anchored_reporting_partial`).
   And whether a partial candidate that reaches the end of the range after a match adds
   `hitEnd` to completion (6) or not (2): `"ab"` on `"aba"` with `anchored` and
   `reportCompletion` (`m4_anchored_reporting_partial`).
