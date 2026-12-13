@@ -406,6 +406,17 @@ Packages
   `enumerator_url_appledouble_links` and `enumerator_url_appledouble_fifo`. Does it leave
   out a `._`-prefixed Unix domain socket, with or without a companion, at the top of the
   walk or below it? See `enumerator_url_appledouble_sockets`.
+
+Metadata writes
+- U35. Is a finite creation date written to a file its owner cannot open for reading (mode
+  `0o000`), and does the write change the mode? See `setAttributes_creation_date_mode_000`.
+- U36. What do creation dates of NaN, positive infinity and negative infinity do on a writable
+  file: an error, a kept earlier date, or a stored value? See
+  `setAttributes_creation_date_nan`, `setAttributes_creation_date_positive_infinity` and
+  `setAttributes_creation_date_negative_infinity`.
+- U37. Which names does `NSURLKeysOfUnsetValuesKey` hold when an extension visibility write is
+  rejected? See `setAttributes_extension_hidden_unset_keys`.
+
 ## Observed
 
 - U1. The shared instance has stable identity and a separately initialized manager is distinct.
@@ -619,12 +630,6 @@ Packages
 
 ## Not probed
 
-- Creation-date writes on files whose owners cannot open them for reading, and non-finite
-  creation dates. Settled by: set a finite date on an owned mode-`0o000` file, and try
-  NaN and both infinities on an otherwise writable file, recording errors and readback.
-- The value of `NSURLKeysOfUnsetValuesKey` for a rejected extension visibility write.
-  Settled by: record that value in the read-only case.
-
 - `isExecutableFile` and `isDeletableFile` on items of other owners, `setAttributes` of owner and
   group, `.immutable` and `.appendOnly`: the simulator's process owns every item it makes; items
   owned by others are outside its sandbox. Settled by: nothing a probe of the sandbox can make.
@@ -651,7 +656,7 @@ Packages
 ## Probes
 
 The probe author writes the compile probes the `compileProbe` fields name, and behavior probes
-for U1–U34. Every behavior probe works only below a directory it makes under
+for U1–U37. Every behavior probe works only below a directory it makes under
 `FileManager.default.temporaryDirectory` and masks that prefix in what it records.
 
 ## State on the target
