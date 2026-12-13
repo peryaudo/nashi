@@ -142,6 +142,8 @@ open class NSRegularExpression: NSObject, NSCopying, NSSecureCoding, @unchecked 
                 uregex_setText(matcher, buffer.baseAddress, textLength, &status)
                 let regionEnd = Int64(NSMaxRange(range))
                 uregex_setRegion64(matcher, Int64(range.location), regionEnd, &status)
+                // ICU lookbehind already sees preceding text with opaque bounds,
+                // as observed in m5_transparent_lookbehind.
                 uregex_useTransparentBounds(matcher, options.contains(.withTransparentBounds) ? 1 : 0, &status)
                 uregex_useAnchoringBounds(matcher, options.contains(.withoutAnchoringBounds) ? 0 : 1, &status)
                 let anchored = options.contains(.anchored)
@@ -158,29 +160,28 @@ open class NSRegularExpression: NSObject, NSCopying, NSSecureCoding, @unchecked 
                 }
 
                 var next = Int64(range.location)
-                var matchedEmpty = false
+                var previousMatchWasEmpty = false
                 var completion: MatchingFlags = [.completed]
                 while status.rawValue <= 0 {
-                    let found: Int8
-                    if anchored {
-                        // An empty match leaves no eligible later start. Check the
-                        // terminal boundary for the completion flags.
-                        uregex_setRegion64(matcher, matchedEmpty ? regionEnd : next, regionEnd, &status)
-                        found = uregex_lookingAt64(matcher, -1, &status)
-                    } else {
-                        found = uregex_findNext(matcher, &status)
-                    }
+                    let found = uregex_findNext(matcher, &status) != 0
                     if reporting.stopped { return }
                     guard status.rawValue <= 0 else { break }
                     var flags: MatchingFlags = []
                     if uregex_hitEnd(matcher, &status) != 0 { flags.insert(.hitEnd) }
                     if uregex_requireEnd(matcher, &status) != 0 { flags.insert(.requiredEnd) }
                     if anchored {
-                        completion = flags.union(.completed)
+                        // After an empty match ICU advances past the required
+                        // start. A failed search there contributes no end flags.
+                        if found || !previousMatchWasEmpty {
+                            completion = flags.union(.completed)
+                        } else {
+                            completion = [.completed]
+                        }
                     } else {
                         completion.formUnion(flags)
                     }
-                    guard found != 0, !matchedEmpty else { break }
+                    guard found else { break }
+                    if anchored && uregex_start64(matcher, 0, &status) != next { break }
 
                     let ranges = (0...captureCount).map { index -> NSRange in
                         let start = Int(uregex_start64(matcher, Int32(index), &status))
@@ -192,7 +193,7 @@ open class NSRegularExpression: NSObject, NSCopying, NSSecureCoding, @unchecked 
                     if reporting.stopped { return }
                     if anchored {
                         next = Int64(NSMaxRange(ranges[0]))
-                        matchedEmpty = ranges[0].length == 0
+                        previousMatchWasEmpty = ranges[0].length == 0
                     }
                 }
                 if options.contains(.reportCompletion) {

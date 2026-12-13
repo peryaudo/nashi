@@ -26,9 +26,7 @@ open class NSTextCheckingResult: NSObject, NSCopying, NSSecureCoding {
     public required init?(coder: NSCoder) {
         guard coder.allowsKeyedCoding,
               let expression = coder.decodeObject(of: NSRegularExpression.self, forKey: "NSRegularExpression") else { return nil }
-        let decodedRanges = coder.containsValue(forKey: "NSRangeArray")
-            ? Self.decodeBoxedRanges(coder) : Self.decodeLegacyRanges(coder)
-        guard let decodedRanges else { return nil }
+        guard let decodedRanges = Self.decodeBoxedRanges(coder) else { return nil }
         ranges = decodedRanges
         self.expression = expression
         super.init()
@@ -50,21 +48,6 @@ open class NSTextCheckingResult: NSObject, NSCopying, NSSecureCoding {
         }
         guard ranges[0] == match else { return nil }
         return ranges
-    }
-
-    private static func decodeLegacyRanges(_ coder: NSCoder) -> [NSRange]? {
-        guard let data = coder.decodeObject(of: NSData.self, forKey: "NSRanges") else { return nil }
-        let bytes = data as Data
-        let componentSize = MemoryLayout<Int64>.size
-        let stride = 2 * componentSize
-        guard !bytes.isEmpty, bytes.count.isMultiple(of: stride) else { return nil }
-        return bytes.withUnsafeBytes { buffer in
-            Swift.stride(from: 0, to: buffer.count, by: stride).map { index in
-                let location = Int64(littleEndian: buffer.loadUnaligned(fromByteOffset: index, as: Int64.self))
-                let length = Int64(littleEndian: buffer.loadUnaligned(fromByteOffset: index + componentSize, as: Int64.self))
-                return NSRange(location: Int(location), length: Int(length))
-            }
-        }
     }
 
     open func copy(with zone: NSZone? = nil) -> Any { self }

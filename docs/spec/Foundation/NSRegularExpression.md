@@ -436,6 +436,7 @@ Probe IDs below refer to the public goldens in
   restrict matches to the supplied range, including an empty match at the end.
   Anchored and previous-match-end searches find the contiguous prefix
   (`m4_anchored_contiguous`, `m4_anchored_first_in_range`, `m6_previous_match_end`).
+  Anchored `^a` on `"aa"` matches only `{0, 1}` (`m4_anchored_line_start`).
   The `m5_` goldens record transparent word and lookahead boundaries and optional
   range anchoring. The observed lookbehind sees preceding text even with default
   bounds (`m5_transparent_lookbehind`). The `m7_` goldens record numbered groups
@@ -530,9 +531,15 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   completion with `hitEnd`. On `"aaba"` a length-two match precedes the zero-length
   match. None of these three runs records a progress call
   (`m4_anchored_reporting_gap`, `m4_anchored_reporting_empty_gap`,
-  `m4_anchored_reporting_empty_after`).
+  `m4_anchored_reporting_empty_after`). Anchored `(?=b)` on `"ba"` sends
+  `{0, 0}` with no flags, then completion with only `completed`
+  (`m4_anchored_reporting_lookahead`).
 
 ## Not probed
+
+- Anchored completion with no later candidate after a nonempty match. An anchored
+  search for `a` in `"abb"` with `reportCompletion` would settle whether scanning
+  to the end of the search range contributes `hitEnd` in that case.
 
 - Thread safety and long matches: `reportProgress` frequency and `internalError` need inputs
   whose cost cannot be bounded on the oracle; they stay unspecified. What would settle the flag:
