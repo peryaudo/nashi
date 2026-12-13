@@ -2204,22 +2204,22 @@ NSCoding compile probe; their `compile_class_unit*` probes and goldens under
 Foundation/Measurement are kept the same way, and no listing entry names them.
 
 In the branch's own file the ten sit at other positions, and in another order
-among themselves, than in main's. The landed file follows main: the branch's
-five commits of `api-docs/Foundation.json` were rebased onto main `eda61e1a1`
-in a scratch repository holding only that file, with main's
-`tools/api-docs-merge` as the merge driver. The rebase succeeded, and its
-result holds every entry of main unchanged and in main's order, followed by the
-entries only the branch has. No entry is moved on the branch: with a further
-commit that put the ten into main's relative order, the same scratch rebase onto
-main `13b4daa42` stopped on a conflict (the driver reports entries moved by the
-commit that the rebased file does not hold in that order), so such a commit
-would stop the landing. Without it that rebase succeeds, the result begins with
-main's entries unchanged, and the ten are main's in content and order.
+among themselves, than in main's. They are not moved: `tools/api-docs-merge`
+treats a commit that moves entries its parent holds as a conflict when the file
+it is replayed onto does not already hold them in that order.
 
-The same holds against main `13b4daa42`: `tools/api-docs-merge`, run on copies
-of the three files (merge base, main, branch), reports no conflict. Its result
-begins with main's entries unchanged and in main's order, so the ten stand there
-as in main, in content and in order among themselves.
+Rechecked at main `a2bb7a4e9`, in scratch copies holding only this file:
+
+- The text of each of the ten entries is the same as main's.
+- A three-way merge of the whole file by `tools/api-docs-merge` (merge base,
+  main, branch) reports no conflict. Its result begins with every entry of main
+  unchanged and in main's order, so the ten are as in main.
+- Replaying the branch's commits of this file one by one onto main, as a rebase
+  does, stops at the first of them: it added some of these names with other
+  text than main's, and a later commit of the branch replaces that text. The
+  same happens onto main `eda61e1a1` and `13b4daa42`, so this memo's earlier
+  statement that such a rebase succeeds was wrong. The landing flow has to
+  resolve that conflict by keeping main's entries.
 
 Main later moved the `NSCalendar.Identifier` entry to
 `Foundation/DateComponents` (main `5eb3e398f`), so a trial merge listed that
