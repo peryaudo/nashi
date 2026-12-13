@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSCoding/y15_h_string_subclass_secure",
+  "records": [
+    {
+      "key": "plain_archive_error",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "plain_value",
+      "kind": "value",
+      "value": "hello"
+    },
+    {
+      "key": "plain_is_subclass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "plain_failed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mapped_archive_error",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mapped_value",
+      "kind": "value",
+      "value": "hello"
+    },
+    {
+      "key": "mapped_is_subclass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mapped_failed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec3c8f8c39761235e21f1de2dfbb04cab88cad55d71a0638b5b693e6a9dc8189"
+}
