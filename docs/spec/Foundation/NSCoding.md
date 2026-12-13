@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Foundation/NSCoding
 
-**Ten-entry replacement (ADR-0140): done.** At main `394d81563` each of the ten
+**Ten-entry replacement (ADR-0140): done.** At main `f92c5468a` each of the ten
 entry blocks is byte for byte main's (keys, order and values), and no listing
 entry names the compile probes kept for them (see
 [Target dependencies](#target-dependencies)).
