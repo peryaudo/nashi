@@ -1049,12 +1049,13 @@ Each through `archivedData(withRootObject:requiringSecureCoding: true)` and
   (`s11_b_false_fresh_decode`), with the same decode on an untouched reader as the control
   (`s11_c_default_decode`): an object or `nil` and the error tells whether the assignment took
   effect. Set to `true` and read back (`s11_d_set_true`), then to `false`
-  (`s11_e_true_then_false`). Read a keyed integer and read the flag (`s11_f_read_flag`), then set
-  it to `false` (see “Ended the process”) or assign `true` again (`s11_i_read_then_true`). On a
-  reader from `init(forReadingWith:)`, read a keyed integer and set it to `true`
-  (`s11_j_with_read_then_true`). On a reader from `init(forReadingWith:)`, set `true`
-  and then `false` (`s11_h_with_true_then_false`; `s6_set_secure` is one step short). Each
-  assignment or decode may raise (D28) and end the process.
+  (`s11_e_true_then_false`). Read a keyed integer and read the flag, on a reader from each
+  initializer (`s11_f_read_flag`, `s11_k_with_read_flag`). On a reader from
+  `init(forReadingWith:)`, set `true` and then `false` (`s11_h_with_true_then_false`;
+  `s6_set_secure` is one step short). Set `true` and then read a keyed integer and the flag, on
+  a reader from each initializer (`s11_m_true_then_read`, `s11_l_with_true_then_read`). Each
+  assignment or decode may raise (D28) and end the process; assignment after a read does (see
+  “Ended the process”).
 
 ### F: failures, the policy, and the error
 
@@ -1771,15 +1772,18 @@ inputs; the probes named take the place of the one that ended.
   No initializer log establishes which read was attempted. Nashi keeps the
   keyed reads of Y18 for set initializers, so a coder without those overrides
   reaches the abstract primitive (D4–D5).
-- S11. Setting `requiresSecureCoding` to `false` on an `NSKeyedUnarchiver` from
-  `init(forReadingFrom:)` after `decodeInteger(forKey:)` of an archived `Int`. Observed: the
-  host ended with `NSInvalidUnarchiveOperationException`, reason "-[NSKeyedUnarchiver
-  setRequiresSecureCoding:]: unarchiver has started; cannot change secure coding state" (the
-  discarded `s11_g_read_then_false`). Precondition: the receiver has not started decoding when
-  its secure coding state is changed. Bounded by `s11_f_read_flag` (one step short),
-  `s11_a_false_fresh_flag` and `s11_e_true_then_false` (the same assignment before any read),
-  `s11_i_read_then_true` (the unchanged value after a read) and `s11_j_with_read_then_true`
-  (the other initializer and direction).
+- S11. Assigning `requiresSecureCoding` of an `NSKeyedUnarchiver` after
+  `decodeInteger(forKey:)` of an archived `Int`. Three calls ended the host, each with
+  `NSInvalidUnarchiveOperationException`, reason "-[NSKeyedUnarchiver
+  setRequiresSecureCoding:]: unarchiver has started; cannot change secure coding state":
+  `false` on a reader from `init(forReadingFrom:)` (the discarded `s11_g_read_then_false`),
+  `true`, the value it already has, on such a reader (the discarded `s11_i_read_then_true`),
+  and `true` on a reader from `init(forReadingWith:)` (the discarded
+  `s11_j_with_read_then_true`). Precondition: the property is not assigned, with any value,
+  after the receiver has started decoding. Bounded by `s11_f_read_flag` and
+  `s11_k_with_read_flag` (one step short, on each initializer), `s11_a_false_fresh_flag` and
+  `s11_e_true_then_false` (assignments of `false` before any read), and
+  `s11_m_true_then_read` and `s11_l_with_true_then_read` (`true` assigned before the read).
 - F8. `NSKeyedUnarchiver()` (the deprecated `init()`), before any property was read.
   Precondition: none can be given beyond that the initializer is never called; every call ended
   the process. `f8_policies` now reads the policies of `init(forReadingFrom:)` and
@@ -1892,7 +1896,9 @@ These cases lack direct observations. The inputs that would settle them are name
 - Y2, D28. The flag transitions are item S11. Before any decode the goldens let the caller
   disable the initial default, also after assigning `true` (`s11_a_false_fresh_flag`,
   `s11_b_false_fresh_decode`, `s11_e_true_then_false`, `s11_h_with_true_then_false`); after a
-  keyed read, disabling it ends the process (see “Ended the process”).
+  keyed read, assigning it ends the process (see “Ended the process”). Assigning `false`, the
+  initial value, after a read on a reader from `init(forReadingWith:)` has no observation; the
+  precondition there covers it.
 - Y2. The documented exceptions (D15, D25, D27): `unarchiveObject(with:)` and
   `init(forReadingWith:)` with data that is not an archive, a secure archiver asked
   to encode an object of a class that does not adopt `NSSecureCoding` with `encode(_:forKey:)`, a

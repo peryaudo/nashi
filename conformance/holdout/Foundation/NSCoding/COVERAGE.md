@@ -17,6 +17,12 @@ Each holdout probe observes a behavior that a public probe also observes with ot
   then `requiresSecureCoding = false`. The host ended with
   `NSInvalidUnarchiveOperationException` (unarchiver has started; cannot change secure coding
   state; result 001797180497428-69ba7a34). Precondition: the receiver has not started decoding
-  when its secure coding state is changed. No holdout probe observes the ending itself; one step
-  short and the nearest inputs are covered by `s11_i_read_then_true_other` (public
-  `s11_i_read_then_true`).
+  when its secure coding state is changed. No holdout probe observes the ending itself.
+- `s11_i_read_then_true_other` (discarded): on an `NSKeyedUnarchiver` from
+  `init(forReadingFrom:)`, `decodeObject(of: NSString.self, forKey:)` of the archived string "s",
+  then `requiresSecureCoding = true` (the value it already has). The host ended with the same
+  exception (result 001797180613433-2756a576). Precondition: the property is not assigned, with
+  any value, after the receiver has started decoding. No holdout probe observes this ending
+  either.
+- `s11_k_with_read_flag_other` (a string read through `init(forReadingWith:)`): public
+  `s11_k_with_read_flag`.
