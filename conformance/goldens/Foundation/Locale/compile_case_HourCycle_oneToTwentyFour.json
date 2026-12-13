@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_case_HourCycle_oneToTwentyFour",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9722b248a22779da3d5da5564537d3745834ee311e91b0e46088f05707b92154"
+}

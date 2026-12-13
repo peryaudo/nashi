@@ -1,0 +1,83 @@
+{
+  "probe": "Foundation/Locale/coding_nested_types_json",
+  "records": [
+    {
+      "key": "Components",
+      "kind": "value",
+      "value": "[{\"hourCycle\":\"h23\",\"languageComponents\":{\"languageCode\":\"en\",\"region\":\"US\"}}]"
+    },
+    {
+      "key": "Language",
+      "kind": "value",
+      "value": "[{\"components\":{\"languageCode\":\"zh\",\"region\":\"TW\",\"script\":\"Hant\"}}]"
+    },
+    {
+      "key": "LanguageComponents",
+      "kind": "value",
+      "value": "[{\"languageCode\":\"zh\",\"region\":\"TW\",\"script\":\"Hant\"}]"
+    },
+    {
+      "key": "LanguageCode",
+      "kind": "value",
+      "value": "[\"en\"]"
+    },
+    {
+      "key": "Region",
+      "kind": "value",
+      "value": "[\"US\"]"
+    },
+    {
+      "key": "Script",
+      "kind": "value",
+      "value": "[\"Latn\"]"
+    },
+    {
+      "key": "Currency",
+      "kind": "value",
+      "value": "[\"usd\"]"
+    },
+    {
+      "key": "Variant",
+      "kind": "value",
+      "value": "[\"POSIX\"]"
+    },
+    {
+      "key": "Subdivision",
+      "kind": "value",
+      "value": "[\"uszzzz\"]"
+    },
+    {
+      "key": "Collation",
+      "kind": "value",
+      "value": "[\"phonebook\"]"
+    },
+    {
+      "key": "NumberingSystem",
+      "kind": "value",
+      "value": "[\"latn\"]"
+    },
+    {
+      "key": "MeasurementSystem",
+      "kind": "value",
+      "value": "[\"metric\"]"
+    },
+    {
+      "key": "Weekday",
+      "kind": "value",
+      "value": "[\"mon\"]"
+    },
+    {
+      "key": "HourCycle",
+      "kind": "value",
+      "value": "[\"h23\"]"
+    },
+    {
+      "key": "Category",
+      "kind": "value",
+      "value": "[1]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4053bb3fb1f2991696723e564d874cc5af0af23e034f8151dca7ad2106883846"
+}

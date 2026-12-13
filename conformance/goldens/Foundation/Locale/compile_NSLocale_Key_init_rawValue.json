@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_NSLocale_Key_init_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8806d68601f5ebbcb7518665ab38cd4337829256697b411b3fb3742564b2108d"
+}

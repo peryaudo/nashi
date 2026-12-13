@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Locale/component_identifier_storage_other",
+  "records": [
+    {
+      "key": "i:Fr",
+      "kind": "value",
+      "value": ["Fr", "Fr", "Fr", "Fr", "Fr"]
+    },
+    {
+      "key": "i:hant",
+      "kind": "value",
+      "value": ["hant", "hant", "hant", "hant", "hant"]
+    },
+    {
+      "key": "i:jp",
+      "kind": "value",
+      "value": ["jp", "jp", "jp", "jp", "jp"]
+    },
+    {
+      "key": "i:Eur",
+      "kind": "value",
+      "value": ["Eur", "Eur", "Eur", "Eur", "Eur"]
+    },
+    {
+      "key": "i:ussystem",
+      "kind": "value",
+      "value": ["ussystem", "ussystem", "ussystem", "ussystem", "ussystem"]
+    },
+    {
+      "key": "i:ABC",
+      "kind": "value",
+      "value": ["ABC", "ABC", "ABC", "ABC", "ABC"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6bc2fcf8f49a03030efecd99af3fa1ebac21fb5ab4e05a0166d8f753d6041b50"
+}

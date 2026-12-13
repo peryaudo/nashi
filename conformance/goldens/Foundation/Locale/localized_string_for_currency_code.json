@@ -1,0 +1,233 @@
+{
+  "probe": "Foundation/Locale/localized_string_for_currency_code",
+  "records": [
+    {
+      "key": "r:en_US|i:USD",
+      "kind": "value",
+      "value": "US Dollar"
+    },
+    {
+      "key": "r:en_US|i:JPY",
+      "kind": "value",
+      "value": "Japanese Yen"
+    },
+    {
+      "key": "r:en_US|i:EUR",
+      "kind": "value",
+      "value": "Euro"
+    },
+    {
+      "key": "r:en_US|i:usd",
+      "kind": "value",
+      "value": "US Dollar"
+    },
+    {
+      "key": "r:en_US|i:XXX",
+      "kind": "value",
+      "value": "Unknown Currency"
+    },
+    {
+      "key": "r:en_US|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US|i:ABC",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US|i:GBP",
+      "kind": "value",
+      "value": "British Pound"
+    },
+    {
+      "key": "r:en_US|i:CNY",
+      "kind": "value",
+      "value": "Chinese Yuan"
+    },
+    {
+      "key": "r:fr_FR|i:USD",
+      "kind": "value",
+      "value": "dollar des États-Unis"
+    },
+    {
+      "key": "r:fr_FR|i:JPY",
+      "kind": "value",
+      "value": "yen japonais"
+    },
+    {
+      "key": "r:fr_FR|i:EUR",
+      "kind": "value",
+      "value": "euro"
+    },
+    {
+      "key": "r:fr_FR|i:usd",
+      "kind": "value",
+      "value": "dollar des États-Unis"
+    },
+    {
+      "key": "r:fr_FR|i:XXX",
+      "kind": "value",
+      "value": "devise inconnue ou non valide"
+    },
+    {
+      "key": "r:fr_FR|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:fr_FR|i:ABC",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:fr_FR|i:GBP",
+      "kind": "value",
+      "value": "livre sterling"
+    },
+    {
+      "key": "r:fr_FR|i:CNY",
+      "kind": "value",
+      "value": "yuan renminbi chinois"
+    },
+    {
+      "key": "r:ja_JP|i:USD",
+      "kind": "value",
+      "value": "米ドル"
+    },
+    {
+      "key": "r:ja_JP|i:JPY",
+      "kind": "value",
+      "value": "日本円"
+    },
+    {
+      "key": "r:ja_JP|i:EUR",
+      "kind": "value",
+      "value": "ユーロ"
+    },
+    {
+      "key": "r:ja_JP|i:usd",
+      "kind": "value",
+      "value": "米ドル"
+    },
+    {
+      "key": "r:ja_JP|i:XXX",
+      "kind": "value",
+      "value": "不明または無効な通貨"
+    },
+    {
+      "key": "r:ja_JP|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:ja_JP|i:ABC",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:ja_JP|i:GBP",
+      "kind": "value",
+      "value": "英国ポンド"
+    },
+    {
+      "key": "r:ja_JP|i:CNY",
+      "kind": "value",
+      "value": "中国人民元"
+    },
+    {
+      "key": "r:en_US_POSIX|i:USD",
+      "kind": "value",
+      "value": "US Dollar"
+    },
+    {
+      "key": "r:en_US_POSIX|i:JPY",
+      "kind": "value",
+      "value": "Japanese Yen"
+    },
+    {
+      "key": "r:en_US_POSIX|i:EUR",
+      "kind": "value",
+      "value": "Euro"
+    },
+    {
+      "key": "r:en_US_POSIX|i:usd",
+      "kind": "value",
+      "value": "US Dollar"
+    },
+    {
+      "key": "r:en_US_POSIX|i:XXX",
+      "kind": "value",
+      "value": "Unknown Currency"
+    },
+    {
+      "key": "r:en_US_POSIX|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US_POSIX|i:ABC",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US_POSIX|i:GBP",
+      "kind": "value",
+      "value": "British Pound"
+    },
+    {
+      "key": "r:en_US_POSIX|i:CNY",
+      "kind": "value",
+      "value": "Chinese Yuan"
+    },
+    {
+      "key": "r:|i:USD",
+      "kind": "value",
+      "value": "USD"
+    },
+    {
+      "key": "r:|i:JPY",
+      "kind": "value",
+      "value": "JPY"
+    },
+    {
+      "key": "r:|i:EUR",
+      "kind": "value",
+      "value": "EUR"
+    },
+    {
+      "key": "r:|i:usd",
+      "kind": "value",
+      "value": "USD"
+    },
+    {
+      "key": "r:|i:XXX",
+      "kind": "value",
+      "value": "XXX"
+    },
+    {
+      "key": "r:|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:|i:ABC",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:|i:GBP",
+      "kind": "value",
+      "value": "GBP"
+    },
+    {
+      "key": "r:|i:CNY",
+      "kind": "value",
+      "value": "CNY"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32118996da2088f0b6ae9876ab4a6da123807d3cecfbaeca1e2e9556127e378e"
+}

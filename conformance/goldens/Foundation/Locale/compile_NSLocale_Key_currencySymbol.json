@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_NSLocale_Key_currencySymbol",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e62898541ea8c76464c57e0046a5bdb268fdfc2b1aed1d194d8eb6018221d81"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_NSLocale_Key_scriptCode",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "317b559dcf031607085ba2a730c8a86e757bdcd01a6ef0f0fe5395f25bee9d86"
+}

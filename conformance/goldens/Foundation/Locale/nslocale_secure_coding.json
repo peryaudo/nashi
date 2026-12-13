@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/Locale/nslocale_secure_coding",
+  "records": [
+    {
+      "key": "supportsSecureCoding",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decodedIdentifier",
+      "kind": "value",
+      "value": "fr_FR"
+    },
+    {
+      "key": "decodedEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "topKeys",
+      "kind": "value",
+      "value": ["$archiver", "$objects", "$top", "$version"]
+    },
+    {
+      "key": "objects",
+      "kind": "value",
+      "value": [
+        "$null",
+        ["$class", "NS.identifier"],
+        "fr_FR",
+        ["$classes", "$classname"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17905baac73cb3b210c45801d328fae2683904202a84f1774d0aaa3f1b0734c7"
+}

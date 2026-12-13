@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/Locale/coding_locale_json",
+  "records": [
+    {
+      "key": "enUS",
+      "kind": "value",
+      "value": "[{\"current\":0,\"identifier\":\"en_US\"}]"
+    },
+    {
+      "key": "hyphen",
+      "kind": "value",
+      "value": "[{\"current\":0,\"identifier\":\"en-US\"}]"
+    },
+    {
+      "key": "keyword",
+      "kind": "value",
+      "value": "[{\"current\":0,\"identifier\":\"en_US@calendar=japanese\"}]"
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": "[{\"current\":0,\"identifier\":\"\"}]"
+    },
+    {
+      "key": "fromComponents",
+      "kind": "value",
+      "value": "[{\"current\":0,\"identifier\":\"en_US@fw=mon\"}]"
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": "[{\"current\":1,\"identifier\":\"en_US_POSIX\"}]"
+    },
+    {
+      "key": "autoupdating",
+      "kind": "value",
+      "value": "[{\"current\":2,\"identifier\":\"en_US_POSIX\"}]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1ff6608e56fb8dd564c313e5d5bb80cccd1eb260bc97ae9c3c90c5def541bb1"
+}

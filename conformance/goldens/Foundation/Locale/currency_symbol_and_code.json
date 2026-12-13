@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/Locale/currency_symbol_and_code",
+  "records": [
+    {
+      "key": "i:en_US",
+      "kind": "value",
+      "value": ["USD", "$", "USD"]
+    },
+    {
+      "key": "i:en_GB",
+      "kind": "value",
+      "value": ["GBP", "£", "GBP"]
+    },
+    {
+      "key": "i:fr_FR",
+      "kind": "value",
+      "value": ["EUR", "€", "EUR"]
+    },
+    {
+      "key": "i:ja_JP",
+      "kind": "value",
+      "value": ["JPY", "¥", "JPY"]
+    },
+    {
+      "key": "i:zh-Hant-HK",
+      "kind": "value",
+      "value": ["HKD", "HK$", "HKD"]
+    },
+    {
+      "key": "i:en_US@cu=cad",
+      "kind": "value",
+      "value": ["USD", "$", "USD"]
+    },
+    {
+      "key": "i:de_CH",
+      "kind": "value",
+      "value": ["CHF", "CHF", "CHF"]
+    },
+    {
+      "key": "i:hi_IN",
+      "kind": "value",
+      "value": ["INR", "₹", "INR"]
+    },
+    {
+      "key": "i:en_US_POSIX",
+      "kind": "value",
+      "value": ["USD", "$", "USD"]
+    },
+    {
+      "key": "i:",
+      "kind": "value",
+      "value": ["nil", "¤", "nil"]
+    },
+    {
+      "key": "i:xx_YY",
+      "kind": "value",
+      "value": ["nil", "¤", "nil"]
+    },
+    {
+      "key": "i:en-GB@rg=US",
+      "kind": "value",
+      "value": ["GBP", "£", "GBP"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5abfa25bc118aa07c71d6eef766a416d8f8b496374cc4a5ad7c5f10a3ad5f53"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Locale/coding_locale_round_trip_other",
+  "records": [
+    {
+      "key": "fr",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zh",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a61ee154ed8db7fa0db3696a648542d3566c402283d9142ba5499c5315f4faa9"
+}

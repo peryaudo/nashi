@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Locale/language_components",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": ["zh", "Hant", "TW"]
+    },
+    {
+      "key": "language",
+      "kind": "value",
+      "value": "zh-Hant-TW"
+    },
+    {
+      "key": "noScript",
+      "kind": "value",
+      "value": "zh-TW"
+    },
+    {
+      "key": "fromIdentifier",
+      "kind": "value",
+      "value": ["en", "Latn", "US"]
+    },
+    {
+      "key": "fromLanguage",
+      "kind": "value",
+      "value": ["es", "Latn", "419"]
+    },
+    {
+      "key": "initForms",
+      "kind": "value",
+      "value": "sr-Latn-RS"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efcd7128979c985d90f08032715bfe12cd5abbf73fb720874c694e47547c206d"
+}

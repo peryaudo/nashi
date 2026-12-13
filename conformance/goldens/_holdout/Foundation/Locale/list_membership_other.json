@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/Locale/list_membership_other",
+  "records": [
+    {
+      "key": "avail:de_DE",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "avail:ja_JP",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "avail:fr_CA",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "avail:sr_Latn_RS",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "avail:xx_YY",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "region:DE",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "region:JP",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "region:419",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "region:AQ",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "region:XK",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cur:EUR",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cur:JPY",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cur:BTC",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cur:CHF",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c78ea48f3265198647af22c717f990e4d49f10f0b164e8a33e9a9de4b69ea238"
+}

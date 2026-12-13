@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_case_NSLocale_LanguageDirection_topToBottom",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a8c9b4c95d0631f2af5f347ffbc3b3da6a48444ba1bebed81559c822c69d4ae"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Locale/coding_locale_round_trip",
+  "records": [
+    {
+      "key": "enUS",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "keyword",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "autoupdating",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "autoupdatingAgain",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "autoupdatingIsCurrent",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a63a76d769da8c3cf258d0605cb8282098d7e09504219849071d8bf091335a1"
+}

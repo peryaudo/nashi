@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/Locale/current_properties_pinned",
+  "records": [
+    {
+      "key": "current.language",
+      "kind": "value",
+      "value": "en"
+    },
+    {
+      "key": "current.region",
+      "kind": "value",
+      "value": "US"
+    },
+    {
+      "key": "current.calendar",
+      "kind": "value",
+      "value": "gregorian"
+    },
+    {
+      "key": "current.currency",
+      "kind": "value",
+      "value": "USD"
+    },
+    {
+      "key": "current.measurementSystem",
+      "kind": "value",
+      "value": "ussystem"
+    },
+    {
+      "key": "current.hourCycle",
+      "kind": "value",
+      "value": "oneToTwelve"
+    },
+    {
+      "key": "current.firstDayOfWeek",
+      "kind": "value",
+      "value": "sunday"
+    },
+    {
+      "key": "current.timeZone",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "current.decimalSeparator",
+      "kind": "value",
+      "value": "."
+    },
+    {
+      "key": "autoupdating.language",
+      "kind": "value",
+      "value": "en"
+    },
+    {
+      "key": "autoupdating.region",
+      "kind": "value",
+      "value": "US"
+    },
+    {
+      "key": "autoupdating.calendar",
+      "kind": "value",
+      "value": "gregorian"
+    },
+    {
+      "key": "autoupdating.currency",
+      "kind": "value",
+      "value": "USD"
+    },
+    {
+      "key": "autoupdating.measurementSystem",
+      "kind": "value",
+      "value": "ussystem"
+    },
+    {
+      "key": "autoupdating.hourCycle",
+      "kind": "value",
+      "value": "oneToTwelve"
+    },
+    {
+      "key": "autoupdating.firstDayOfWeek",
+      "kind": "value",
+      "value": "sunday"
+    },
+    {
+      "key": "autoupdating.timeZone",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "autoupdating.decimalSeparator",
+      "kind": "value",
+      "value": "."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9494f78bd0a1bf4e9f0c5a95fdd8b527f9cca330fd4ac3d074e750683b4a0ab7"
+}

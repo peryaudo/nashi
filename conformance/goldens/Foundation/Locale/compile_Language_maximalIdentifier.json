@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_Language_maximalIdentifier",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b909842ba956bdad1581a6cf3a3a3ab329d9a87b73f60f8a1e8dd9ec177bb8f"
+}

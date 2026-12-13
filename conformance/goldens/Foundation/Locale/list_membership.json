@@ -1,0 +1,208 @@
+{
+  "probe": "Foundation/Locale/list_membership",
+  "records": [
+    {
+      "key": "avail:en_US",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "avail:en_US_POSIX",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "avail:root",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "avail:zh_Hant_HK",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "avail:es_419",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "avail:en-US",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "avail:",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "region:US",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "region:001",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "region:EU",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "region:ZZ",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "region:QO",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "region:us",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lang:en",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lang:eng",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lang:mul",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lang:und",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lang:haw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lang:EN",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cur:USD",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cur:XXX",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cur:XTS",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cur:ZWD",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cur:usd",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cur:STD",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "common:AED",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "common:AUD",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "common:BZD",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "common:DKK",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "common:EUR",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "common:GBP",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "common:JPY",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "common:KES",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "common:MXN",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "common:OMR",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "common:STD",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "common:USD",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "common:XCD",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "common:ZWD",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "common:XXX",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5792d3a8aaac9c74bd6174063622ef0e819f510324a282ddd7ed5772b76be2ea"
+}

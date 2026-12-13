@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_NSLocale_usesMetricSystem",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4dadfaa4b2ffaecbf4389862354e95526581ccae9d0d2d78d6a209ab08ac6d50"
+}

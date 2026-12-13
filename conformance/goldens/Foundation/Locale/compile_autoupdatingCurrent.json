@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_autoupdatingCurrent",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ad52cc226abbb3dee355b5271c45a9196343b8905ed86bff6d852a0bc236a5f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_Script_isISOScript",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11fa1c84680a761c9422e777fe0eef58f21578cf646412a8554b95ceef886e4d"
+}

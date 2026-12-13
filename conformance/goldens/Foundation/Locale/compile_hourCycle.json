@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_hourCycle",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a1be22277583c4f32b6fae2193b95c3c9dfe49def1f5fed9fa5d72b26269f0c"
+}

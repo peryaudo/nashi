@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_collationIdentifier",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99737fed3a6edadfb6fde1e6c6ab282b4ba29a8ac03ece421f4328cdf6f732a3"
+}

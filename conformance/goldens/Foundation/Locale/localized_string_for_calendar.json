@@ -1,0 +1,208 @@
+{
+  "probe": "Foundation/Locale/localized_string_for_calendar",
+  "records": [
+    {
+      "key": "r:en_US|c:gregorian",
+      "kind": "value",
+      "value": "Gregorian Calendar"
+    },
+    {
+      "key": "r:en_US|c:buddhist",
+      "kind": "value",
+      "value": "Buddhist Calendar"
+    },
+    {
+      "key": "r:en_US|c:japanese",
+      "kind": "value",
+      "value": "Japanese Calendar"
+    },
+    {
+      "key": "r:en_US|c:islamic",
+      "kind": "value",
+      "value": "Hijri Calendar"
+    },
+    {
+      "key": "r:en_US|c:iso8601",
+      "kind": "value",
+      "value": "ISO-8601 Calendar"
+    },
+    {
+      "key": "r:en_US|c:chinese",
+      "kind": "value",
+      "value": "Chinese Calendar"
+    },
+    {
+      "key": "r:en_US|c:hebrew",
+      "kind": "value",
+      "value": "Hebrew Calendar"
+    },
+    {
+      "key": "r:en_US|c:persian",
+      "kind": "value",
+      "value": "Persian Calendar"
+    },
+    {
+      "key": "r:fr_FR|c:gregorian",
+      "kind": "value",
+      "value": "calendrier grégorien"
+    },
+    {
+      "key": "r:fr_FR|c:buddhist",
+      "kind": "value",
+      "value": "calendrier bouddhiste"
+    },
+    {
+      "key": "r:fr_FR|c:japanese",
+      "kind": "value",
+      "value": "calendrier japonais"
+    },
+    {
+      "key": "r:fr_FR|c:islamic",
+      "kind": "value",
+      "value": "calendrier hégirien"
+    },
+    {
+      "key": "r:fr_FR|c:iso8601",
+      "kind": "value",
+      "value": "calendrier ISO 8601"
+    },
+    {
+      "key": "r:fr_FR|c:chinese",
+      "kind": "value",
+      "value": "calendrier chinois"
+    },
+    {
+      "key": "r:fr_FR|c:hebrew",
+      "kind": "value",
+      "value": "calendrier hébraïque"
+    },
+    {
+      "key": "r:fr_FR|c:persian",
+      "kind": "value",
+      "value": "calendrier persan"
+    },
+    {
+      "key": "r:ja_JP|c:gregorian",
+      "kind": "value",
+      "value": "西暦（グレゴリオ暦）"
+    },
+    {
+      "key": "r:ja_JP|c:buddhist",
+      "kind": "value",
+      "value": "仏暦"
+    },
+    {
+      "key": "r:ja_JP|c:japanese",
+      "kind": "value",
+      "value": "和暦"
+    },
+    {
+      "key": "r:ja_JP|c:islamic",
+      "kind": "value",
+      "value": "ヒジュラ暦"
+    },
+    {
+      "key": "r:ja_JP|c:iso8601",
+      "kind": "value",
+      "value": "ISO-8601"
+    },
+    {
+      "key": "r:ja_JP|c:chinese",
+      "kind": "value",
+      "value": "中国暦"
+    },
+    {
+      "key": "r:ja_JP|c:hebrew",
+      "kind": "value",
+      "value": "ユダヤ暦"
+    },
+    {
+      "key": "r:ja_JP|c:persian",
+      "kind": "value",
+      "value": "ペルシア暦"
+    },
+    {
+      "key": "r:en_US_POSIX|c:gregorian",
+      "kind": "value",
+      "value": "Gregorian Calendar"
+    },
+    {
+      "key": "r:en_US_POSIX|c:buddhist",
+      "kind": "value",
+      "value": "Buddhist Calendar"
+    },
+    {
+      "key": "r:en_US_POSIX|c:japanese",
+      "kind": "value",
+      "value": "Japanese Calendar"
+    },
+    {
+      "key": "r:en_US_POSIX|c:islamic",
+      "kind": "value",
+      "value": "Hijri Calendar"
+    },
+    {
+      "key": "r:en_US_POSIX|c:iso8601",
+      "kind": "value",
+      "value": "ISO-8601 Calendar"
+    },
+    {
+      "key": "r:en_US_POSIX|c:chinese",
+      "kind": "value",
+      "value": "Chinese Calendar"
+    },
+    {
+      "key": "r:en_US_POSIX|c:hebrew",
+      "kind": "value",
+      "value": "Hebrew Calendar"
+    },
+    {
+      "key": "r:en_US_POSIX|c:persian",
+      "kind": "value",
+      "value": "Persian Calendar"
+    },
+    {
+      "key": "r:|c:gregorian",
+      "kind": "value",
+      "value": "Gregorian Calendar"
+    },
+    {
+      "key": "r:|c:buddhist",
+      "kind": "value",
+      "value": "Buddhist Calendar"
+    },
+    {
+      "key": "r:|c:japanese",
+      "kind": "value",
+      "value": "Japanese Calendar"
+    },
+    {
+      "key": "r:|c:islamic",
+      "kind": "value",
+      "value": "Hijri Calendar"
+    },
+    {
+      "key": "r:|c:iso8601",
+      "kind": "value",
+      "value": "ISO-8601 Calendar"
+    },
+    {
+      "key": "r:|c:chinese",
+      "kind": "value",
+      "value": "Chinese Calendar"
+    },
+    {
+      "key": "r:|c:hebrew",
+      "kind": "value",
+      "value": "Hebrew Calendar"
+    },
+    {
+      "key": "r:|c:persian",
+      "kind": "value",
+      "value": "Persian Calendar"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18d39705873f554a323cf97e599bc9df15a0dd51353aba24d367cb2c1134d5d9"
+}

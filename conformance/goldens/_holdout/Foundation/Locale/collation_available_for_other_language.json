@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Locale/collation_available_for_other_language",
+  "records": [
+    {
+      "key": "list",
+      "kind": "value",
+      "value": [
+        ["standard", "phonebook", "search", "emoji", "eor"],
+        ["standard", "search", "traditional", "emoji", "eor"],
+        ["standard", "search", "traditional", "emoji", "eor"],
+        ["standard", "unihan", "emoji", "eor", "search"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3409693174e11e5779e1a18f22291f93685eee1d0164644bd90837544c5d5cd1"
+}

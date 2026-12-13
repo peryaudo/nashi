@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/Locale/localized_string_for_identifier_other",
+  "records": [
+    {
+      "key": "r:de_DE|i:de_AT",
+      "kind": "value",
+      "value": "Deutsch (Österreich)"
+    },
+    {
+      "key": "r:de_DE|i:es_419",
+      "kind": "value",
+      "value": "Spanisch (Lateinamerika)"
+    },
+    {
+      "key": "r:de_DE|i:zh_Hans_CN",
+      "kind": "value",
+      "value": "Chinesisch (vereinfacht, China, Festland)"
+    },
+    {
+      "key": "r:de_DE|i:en_GB@currency=EUR",
+      "kind": "value",
+      "value": "Englisch (Vereinigtes Königreich, Währung=Euro)"
+    },
+    {
+      "key": "r:zh-Hant-HK|i:de_AT",
+      "kind": "value",
+      "value": "德文（奧地利）"
+    },
+    {
+      "key": "r:zh-Hant-HK|i:es_419",
+      "kind": "value",
+      "value": "西班牙文（拉丁美洲）"
+    },
+    {
+      "key": "r:zh-Hant-HK|i:zh_Hans_CN",
+      "kind": "value",
+      "value": "簡體中文（中國大陸）"
+    },
+    {
+      "key": "r:zh-Hant-HK|i:en_GB@currency=EUR",
+      "kind": "value",
+      "value": "英文（英國，貨幣=歐元）"
+    },
+    {
+      "key": "r:en_GB|i:de_AT",
+      "kind": "value",
+      "value": "German (Austria)"
+    },
+    {
+      "key": "r:en_GB|i:es_419",
+      "kind": "value",
+      "value": "Spanish (Latin America)"
+    },
+    {
+      "key": "r:en_GB|i:zh_Hans_CN",
+      "kind": "value",
+      "value": "Chinese, Simplified (China mainland)"
+    },
+    {
+      "key": "r:en_GB|i:en_GB@currency=EUR",
+      "kind": "value",
+      "value": "English (United Kingdom, Currency=Euro)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a575cc97f75d753168e858614ecf48eaa60cfb12b6bd81f3286a2ea52ae7b36"
+}

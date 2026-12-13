@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/Locale/special_language_codes",
+  "records": [
+    {
+      "key": "multiple",
+      "kind": "value",
+      "value": "mul"
+    },
+    {
+      "key": "unavailable",
+      "kind": "value",
+      "value": "zxx"
+    },
+    {
+      "key": "uncoded",
+      "kind": "value",
+      "value": "mis"
+    },
+    {
+      "key": "unidentified",
+      "kind": "value",
+      "value": "und"
+    },
+    {
+      "key": "regionUnknown",
+      "kind": "value",
+      "value": "ZZ"
+    },
+    {
+      "key": "regionWorld",
+      "kind": "value",
+      "value": "001"
+    },
+    {
+      "key": "regionLatinAmerica",
+      "kind": "value",
+      "value": "419"
+    },
+    {
+      "key": "scriptUnknown",
+      "kind": "value",
+      "value": "Zzzz"
+    },
+    {
+      "key": "currencyUnknown",
+      "kind": "value",
+      "value": "xxx"
+    },
+    {
+      "key": "variantPosix",
+      "kind": "value",
+      "value": "posix"
+    },
+    {
+      "key": "measurement",
+      "kind": "value",
+      "value": ["metric", "ussystem", "uksystem"]
+    },
+    {
+      "key": "collation",
+      "kind": "value",
+      "value": ["standard", "search"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94e570619cea9ba82f14b4f442993dd83daaff03e5b654e08f0ecb3735e35a94"
+}

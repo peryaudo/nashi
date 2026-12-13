@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_Region_continent",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f165931e90b8076a0d8551e873fc5df9a8d3cf8393178a63f6691cc78727b7f"
+}

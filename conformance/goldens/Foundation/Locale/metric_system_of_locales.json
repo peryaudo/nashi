@@ -1,0 +1,73 @@
+{
+  "probe": "Foundation/Locale/metric_system_of_locales",
+  "records": [
+    {
+      "key": "i:en_US",
+      "kind": "value",
+      "value": ["ussystem", "false", "false", "true", "false"]
+    },
+    {
+      "key": "i:en_GB",
+      "kind": "value",
+      "value": ["uksystem", "true", "false", "false", "true"]
+    },
+    {
+      "key": "i:fr_FR",
+      "kind": "value",
+      "value": ["metric", "true", "true", "false", "false"]
+    },
+    {
+      "key": "i:ja_JP",
+      "kind": "value",
+      "value": ["metric", "true", "true", "false", "false"]
+    },
+    {
+      "key": "i:de_DE",
+      "kind": "value",
+      "value": ["metric", "true", "true", "false", "false"]
+    },
+    {
+      "key": "i:en_US@ms=metric",
+      "kind": "value",
+      "value": ["ussystem", "false", "false", "true", "false"]
+    },
+    {
+      "key": "i:en_GB@ms=ussystem",
+      "kind": "value",
+      "value": ["uksystem", "true", "false", "false", "true"]
+    },
+    {
+      "key": "i:en_GB@rg=US",
+      "kind": "value",
+      "value": ["uksystem", "true", "false", "false", "true"]
+    },
+    {
+      "key": "i:",
+      "kind": "value",
+      "value": ["ussystem", "false", "false", "true", "false"]
+    },
+    {
+      "key": "i:xx_YY",
+      "kind": "value",
+      "value": ["metric", "true", "true", "false", "false"]
+    },
+    {
+      "key": "i:en_US_POSIX",
+      "kind": "value",
+      "value": ["ussystem", "false", "false", "true", "false"]
+    },
+    {
+      "key": "i:my_MM",
+      "kind": "value",
+      "value": ["uksystem", "true", "false", "false", "true"]
+    },
+    {
+      "key": "i:en_LR",
+      "kind": "value",
+      "value": ["ussystem", "false", "false", "true", "false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6e8f849242df33d9d9266f99ed4ba62acac69cb538331f0eced5e5cf61b4477"
+}

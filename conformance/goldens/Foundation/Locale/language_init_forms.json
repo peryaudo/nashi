@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Locale/language_init_forms",
+  "records": [
+    {
+      "key": "codeScriptRegion",
+      "kind": "value",
+      "value": "zh-Hant_HK"
+    },
+    {
+      "key": "codeOnly",
+      "kind": "value",
+      "value": "en"
+    },
+    {
+      "key": "nothing",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "regionOnly",
+      "kind": "value",
+      "value": "_US"
+    },
+    {
+      "key": "languageComponents",
+      "kind": "value",
+      "value": "en_US"
+    },
+    {
+      "key": "componentsOfLocale",
+      "kind": "value",
+      "value": "zh"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a68359fac1eedcef2d3afcf0c3c0ccd368cf75b1ae4956a98a6ea817c527503"
+}

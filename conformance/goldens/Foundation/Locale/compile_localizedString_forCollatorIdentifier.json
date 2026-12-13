@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_localizedString_forCollatorIdentifier",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3aa324a518a520ce093c9320ee4d8f435c3dce9e93a26c94df09dd0da8fcfba9"
+}

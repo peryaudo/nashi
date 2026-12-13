@@ -1,0 +1,118 @@
+{
+  "probe": "Foundation/Locale/language_directions",
+  "records": [
+    {
+      "key": "i:en",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "i:en-US",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "i:en-Latn",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "i:en-GB",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "i:zh-TW",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "i:zh-Hant",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "i:ar",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "i:he",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "i:mn-Mong",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "i:ja",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "i:xx",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "i:",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "i:es-419",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "i:sr",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "i:pt",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "f:en",
+      "kind": "value",
+      "value": [1, 3, 1, 3]
+    },
+    {
+      "key": "f:ar",
+      "kind": "value",
+      "value": [2, 3, 2, 3]
+    },
+    {
+      "key": "f:he",
+      "kind": "value",
+      "value": [2, 3, 2, 3]
+    },
+    {
+      "key": "f:mn-Mong",
+      "kind": "value",
+      "value": [1, 3, 1, 3]
+    },
+    {
+      "key": "f:ja",
+      "kind": "value",
+      "value": [1, 3, 1, 3]
+    },
+    {
+      "key": "f:xx",
+      "kind": "value",
+      "value": [1, 3, 1, 3]
+    },
+    {
+      "key": "f:",
+      "kind": "value",
+      "value": [1, 3, 1, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d7fa29b78555e1d5709d2ee5720aad203b3fc6d5e9c15f89c3b8fef02bcef25"
+}

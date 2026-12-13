@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/Locale/language_code_identifier_types",
+  "records": [
+    {
+      "key": "i:en",
+      "kind": "value",
+      "value": ["en", "eng"]
+    },
+    {
+      "key": "i:eng",
+      "kind": "value",
+      "value": ["en", "eng"]
+    },
+    {
+      "key": "i:haw",
+      "kind": "value",
+      "value": ["haw", "haw"]
+    },
+    {
+      "key": "i:zz",
+      "kind": "value",
+      "value": [null, null]
+    },
+    {
+      "key": "i:mul",
+      "kind": "value",
+      "value": ["mul", "mul"]
+    },
+    {
+      "key": "i:EN",
+      "kind": "value",
+      "value": ["en", "eng"]
+    },
+    {
+      "key": "i:fr",
+      "kind": "value",
+      "value": ["fr", "fra"]
+    },
+    {
+      "key": "i:fra",
+      "kind": "value",
+      "value": ["fr", "fra"]
+    },
+    {
+      "key": "i:und",
+      "kind": "value",
+      "value": ["und", "und"]
+    },
+    {
+      "key": "i:zxx",
+      "kind": "value",
+      "value": ["zxx", "zxx"]
+    },
+    {
+      "key": "i:mis",
+      "kind": "value",
+      "value": ["mis", "mis"]
+    },
+    {
+      "key": "i:",
+      "kind": "value",
+      "value": [null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "191b13b17959dab55b2e639c7880458d3a74c52601cf93e8d1f093053348021f"
+}

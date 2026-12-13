@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_NSLocale_windowsLocaleCode_fromLocaleIdentifier",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0aa7e0cc01554a49923b3d0ff16bd6b91783cfe1807b5ef09ab66761271665df"
+}

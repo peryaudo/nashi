@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Locale/metric_system_of_locales_other",
+  "records": [
+    {
+      "key": "i:en_AU",
+      "kind": "value",
+      "value": ["metric", "true"]
+    },
+    {
+      "key": "i:en_CA",
+      "kind": "value",
+      "value": ["metric", "true"]
+    },
+    {
+      "key": "i:es_MX",
+      "kind": "value",
+      "value": ["metric", "true"]
+    },
+    {
+      "key": "i:pt_BR",
+      "kind": "value",
+      "value": ["metric", "true"]
+    },
+    {
+      "key": "i:en_GB@ms=uksystem",
+      "kind": "value",
+      "value": ["uksystem", "true"]
+    },
+    {
+      "key": "i:fr_FR@ms=ussystem",
+      "kind": "value",
+      "value": ["metric", "true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3daf427a0c837607d714f06dca208398ea9d262d2938a4094adf13755406787"
+}

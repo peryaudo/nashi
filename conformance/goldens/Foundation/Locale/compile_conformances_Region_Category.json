@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_conformances_Region_Category",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": [true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3d2849478badce8cc99128d837bb4079d16163723b2b90ef69855cbd275d11a"
+}

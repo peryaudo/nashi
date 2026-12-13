@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Locale/code_properties_of_other_locales",
+  "records": [
+    {
+      "key": "i:en_AU",
+      "kind": "value",
+      "value": ["en", "AU", "nil", "nil", "standard", "en_AU", "AUD", "gregorian", "true", "nil"]
+    },
+    {
+      "key": "i:es_MX",
+      "kind": "value",
+      "value": ["es", "MX", "nil", "nil", "standard", "es_MX", "MXN", "gregorian", "true", "nil"]
+    },
+    {
+      "key": "i:it_IT",
+      "kind": "value",
+      "value": ["it", "IT", "nil", "nil", "standard", "it_IT", "EUR", "gregorian", "true", "nil"]
+    },
+    {
+      "key": "i:ko_KR",
+      "kind": "value",
+      "value": ["ko", "KR", "nil", "nil", "standard", "ko_KR", "KRW", "gregorian", "true", "nil"]
+    },
+    {
+      "key": "i:nl_BE",
+      "kind": "value",
+      "value": ["nl", "BE", "nil", "nil", "standard", "nl_BE", "EUR", "gregorian", "true", "nil"]
+    },
+    {
+      "key": "i:sv_SE",
+      "kind": "value",
+      "value": ["sv", "SE", "nil", "nil", "standard", "sv_SE", "SEK", "gregorian", "true", "nil"]
+    },
+    {
+      "key": "i:zh_Hans_CN",
+      "kind": "value",
+      "value": ["zh", "CN", "nil", "nil", "standard", "zh_CN", "CNY", "gregorian", "true", "nil"]
+    },
+    {
+      "key": "i:pt_PT",
+      "kind": "value",
+      "value": ["pt", "PT", "nil", "nil", "standard", "pt_PT", "EUR", "gregorian", "true", "nil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b533df67ccd6240028488fa880f8e15169c1b5ed0911d84226629cd4d3a679bf"
+}

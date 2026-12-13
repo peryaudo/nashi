@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_conformances_NSLocale_Key",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41c735f9c23e61c275e6ef625bee431ae4447fa86bcfb22d0679816a94101847"
+}

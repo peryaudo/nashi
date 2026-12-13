@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/Locale/keyword_other_values",
+  "records": [
+    {
+      "key": "i:en-US@cu=eur",
+      "kind": "value",
+      "value": ["en-US@cu=eur", "USD", "$", "false", "ussystem", "gregorian", "US", "US", "sunday", "oneToTwelve", "latn", "nil", "standard", "nil", "nil"]
+    },
+    {
+      "key": "i:en-GB@rg=de",
+      "kind": "value",
+      "value": ["en-GB@rg=de", "GBP", "£", "true", "uksystem", "gregorian", "GB", "GB", "monday", "zeroToTwentyThree", "latn", "nil", "standard", "nil", "nil"]
+    },
+    {
+      "key": "i:en-US@fw=sat",
+      "kind": "value",
+      "value": ["en-US@fw=sat", "USD", "$", "false", "ussystem", "gregorian", "US", "US", "saturday", "oneToTwelve", "latn", "nil", "standard", "nil", "nil"]
+    },
+    {
+      "key": "i:en-US@hc=h11",
+      "kind": "value",
+      "value": ["en-US@hc=h11", "USD", "$", "false", "ussystem", "gregorian", "US", "US", "sunday", "oneToTwelve", "latn", "nil", "standard", "nil", "nil"]
+    },
+    {
+      "key": "i:en-GB@ms=ussystem",
+      "kind": "value",
+      "value": ["en-GB@ms=ussystem", "GBP", "£", "true", "uksystem", "gregorian", "GB", "GB", "monday", "zeroToTwentyThree", "latn", "nil", "standard", "nil", "nil"]
+    },
+    {
+      "key": "i:en-US@nu=arab",
+      "kind": "value",
+      "value": ["en-US@nu=arab", "USD", "$", "false", "ussystem", "gregorian", "US", "US", "sunday", "oneToTwelve", "latn", "nil", "standard", "nil", "nil"]
+    },
+    {
+      "key": "i:en-US-u-cu-jpy",
+      "kind": "value",
+      "value": ["en-US-u-cu-jpy", "JPY", "¥", "false", "ussystem", "gregorian", "US", "US", "sunday", "oneToTwelve", "latn", "nil", "standard", "nil", "nil"]
+    },
+    {
+      "key": "i:en-US-u-fw-fri",
+      "kind": "value",
+      "value": ["en-US-u-fw-fri", "USD", "$", "false", "ussystem", "gregorian", "US", "US", "friday", "oneToTwelve", "latn", "nil", "standard", "nil", "nil"]
+    },
+    {
+      "key": "i:en-US-u-hc-h12",
+      "kind": "value",
+      "value": ["en-US-u-hc-h12", "USD", "$", "false", "ussystem", "gregorian", "US", "US", "sunday", "oneToTwelve", "latn", "nil", "standard", "nil", "nil"]
+    },
+    {
+      "key": "i:en-US-u-rg-gbzzzz",
+      "kind": "value",
+      "value": ["en-US-u-rg-gbzzzz", "GBP", "£", "true", "uksystem", "gregorian", "GB", "GB", "monday", "zeroToTwentyThree", "latn", "nil", "standard", "nil", "nil"]
+    },
+    {
+      "key": "i:fr@calendar=islamic",
+      "kind": "value",
+      "value": ["fr@calendar=islamic", "nil", "¤", "true", "metric", "islamic", "nil", "nil", "monday", "zeroToTwentyThree", "latn", "nil", "standard", "nil", "nil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "212feb9fa4a34d37f21aee2a0efd4f53e99eb0a7d6cd5980e76e85a70769b713"
+}

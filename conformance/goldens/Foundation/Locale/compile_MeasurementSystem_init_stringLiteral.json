@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_MeasurementSystem_init_stringLiteral",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed079a9fa4a34947b2b9f58e93af908247c9f95e87f0b6a85a0cc84b18cb9ac7"
+}

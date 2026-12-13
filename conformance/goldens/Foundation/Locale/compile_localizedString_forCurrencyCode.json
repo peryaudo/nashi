@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_localizedString_forCurrencyCode",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1de50ab3c33941d163584174f518c9bb2b4474aabbd1cfc9ad8218e97a4044da"
+}

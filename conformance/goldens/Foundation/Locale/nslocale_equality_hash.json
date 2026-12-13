@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/Locale/nslocale_equality_hash",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hyphen",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "different",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bridged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashHyphen",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "self",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "757fc632a6d996eec07774d22e162a668037aae9ab9fc40aeeaa8aeccf61a764"
+}

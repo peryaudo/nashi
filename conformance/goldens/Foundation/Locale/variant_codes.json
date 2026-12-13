@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Locale/variant_codes",
+  "records": [
+    {
+      "key": "i:en_POSIX",
+      "kind": "value",
+      "value": ["POSIX", "POSIX", "en-posix"]
+    },
+    {
+      "key": "i:en_US_POSIX",
+      "kind": "value",
+      "value": ["POSIX", "POSIX", "en_US_POSIX"]
+    },
+    {
+      "key": "i:en_US@va=posix",
+      "kind": "value",
+      "value": ["nil", "nil", "en_US@va=posix"]
+    },
+    {
+      "key": "i:en-US-u-va-posix",
+      "kind": "value",
+      "value": ["nil", "nil", "en-US-u-va-posix"]
+    },
+    {
+      "key": "i:ca_ES_VALENCIA",
+      "kind": "value",
+      "value": ["VALENCIA", "VALENCIA", "ca_ES_VALENCIA"]
+    },
+    {
+      "key": "i:de_DE_1901",
+      "kind": "value",
+      "value": ["1901", "1901", "de_DE_1901"]
+    },
+    {
+      "key": "i:en_US",
+      "kind": "value",
+      "value": ["nil", "nil", "en_US"]
+    },
+    {
+      "key": "i:",
+      "kind": "value",
+      "value": ["nil", "nil", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1fe1bd944b4e7c7b1a75ac18830e85a8d390905500cab2244777e5be20e58fd"
+}

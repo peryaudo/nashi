@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_LanguageCode_isoLanguageCodes",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f89468a2bfab5fe882f01b4ea09440b55bbe7b7b05c044c8d038fe40a9a2b6b"
+}

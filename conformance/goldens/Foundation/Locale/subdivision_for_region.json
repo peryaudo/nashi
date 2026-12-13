@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Locale/subdivision_for_region",
+  "records": [
+    {
+      "key": "i:US",
+      "kind": "value",
+      "value": "USzzzz"
+    },
+    {
+      "key": "i:GB",
+      "kind": "value",
+      "value": "GBzzzz"
+    },
+    {
+      "key": "i:001",
+      "kind": "value",
+      "value": "001zzzz"
+    },
+    {
+      "key": "i:ZZ",
+      "kind": "value",
+      "value": "ZZzzzz"
+    },
+    {
+      "key": "i:DE",
+      "kind": "value",
+      "value": "DEzzzz"
+    },
+    {
+      "key": "i:",
+      "kind": "value",
+      "value": "zzzz"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f64ea8e2ea3f556977e9741298c87b57e4bee2af0991b169337dae4e44b886aa"
+}

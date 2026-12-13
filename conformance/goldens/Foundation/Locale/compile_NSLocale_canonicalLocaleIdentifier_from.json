@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_NSLocale_canonicalLocaleIdentifier_from",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4681828fa978cfd4c15d348bce7601401e8260f5b7388aab1996e754304b3ff0"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/Locale/components_to_locale",
+  "records": [
+    {
+      "key": "fromIdentifier",
+      "kind": "value",
+      "value": "en_US"
+    },
+    {
+      "key": "overrides",
+      "kind": "value",
+      "value": "en_US@fw=mon;hours=h23"
+    },
+    {
+      "key": "overridesValues",
+      "kind": "value",
+      "value": ["monday", "zeroToTwentyThree"]
+    },
+    {
+      "key": "localeChanged",
+      "kind": "value",
+      "value": "fr_FR@currency=usd"
+    },
+    {
+      "key": "localeChangedCurrency",
+      "kind": "value",
+      "value": "usd"
+    },
+    {
+      "key": "regionOverride",
+      "kind": "value",
+      "value": "en_GB@rg=uszzzz"
+    },
+    {
+      "key": "regionOverrideValues",
+      "kind": "value",
+      "value": ["USD", "ussystem", "US", "GB"]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "equalSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalChanged",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12949fb500ee6193cafe54538a3ab0579d871bf6c50e8bdc46ac414f54cba496"
+}

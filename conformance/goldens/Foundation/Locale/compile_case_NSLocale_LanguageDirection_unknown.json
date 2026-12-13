@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_case_NSLocale_LanguageDirection_unknown",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e1c5aa07dd62f3d028189ac083d5dada7990c287492b03c4d5258d1eb0042b2"
+}

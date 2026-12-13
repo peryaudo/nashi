@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_NSLocale_localizedString_forCurrencyCode",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d060f90514647f90fe00f01fbe5fce5c8bc641ef5b7330e2fd1143a6664ca2f2"
+}

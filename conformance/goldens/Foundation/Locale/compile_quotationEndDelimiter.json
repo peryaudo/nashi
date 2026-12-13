@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_quotationEndDelimiter",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "067c7758476e92bff176e241695e42685763f89cd32f71fff0ff421394355382"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/Locale/identifier_of_other_strings",
+  "records": [
+    {
+      "key": "i:en_GB",
+      "kind": "value",
+      "value": "en_GB"
+    },
+    {
+      "key": "i:EN-gb",
+      "kind": "value",
+      "value": "en-GB"
+    },
+    {
+      "key": "i:fr@calendar=buddhist",
+      "kind": "value",
+      "value": "fr@calendar=buddhist"
+    },
+    {
+      "key": "i:de-u-co-phonebk",
+      "kind": "value",
+      "value": "de-u-CO-phonebk"
+    },
+    {
+      "key": "i:zh_Hans_CN",
+      "kind": "value",
+      "value": "zh_CN"
+    },
+    {
+      "key": "i:he_IL",
+      "kind": "value",
+      "value": "he_IL"
+    },
+    {
+      "key": "i:in_ID",
+      "kind": "value",
+      "value": "id_ID"
+    },
+    {
+      "key": "i:sr-Cyrl-RS",
+      "kind": "value",
+      "value": "sr-RS"
+    },
+    {
+      "key": "i:und",
+      "kind": "value",
+      "value": "und"
+    },
+    {
+      "key": "i:x",
+      "kind": "value",
+      "value": "x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b172d0f9dcdf6fb0921176a450269e0cd2d93aa36b84641b172592adfd1e6d2"
+}

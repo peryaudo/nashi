@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Locale/nslocale_lists",
+  "records": [
+    {
+      "key": "available",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isoCountry",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isoLanguage",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isoCurrency",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "commonCurrency",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": [1040, 257, 620, 308, 159]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1844dbe1ee13ef80d38e99ffdbae8077767e3be5deaad736a89174c791c9ca39"
+}

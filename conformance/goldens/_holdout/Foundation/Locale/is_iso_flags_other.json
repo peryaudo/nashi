@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Locale/is_iso_flags_other",
+  "records": [
+    {
+      "key": "i:fr",
+      "kind": "value",
+      "value": [true, false, true, false]
+    },
+    {
+      "key": "i:fra",
+      "kind": "value",
+      "value": [true, false, true, false]
+    },
+    {
+      "key": "i:DE",
+      "kind": "value",
+      "value": [true, true, true, false]
+    },
+    {
+      "key": "i:de",
+      "kind": "value",
+      "value": [true, false, true, false]
+    },
+    {
+      "key": "i:Cyrl",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "i:EUR",
+      "kind": "value",
+      "value": [false, false, false, true]
+    },
+    {
+      "key": "i:eur",
+      "kind": "value",
+      "value": [false, false, false, true]
+    },
+    {
+      "key": "i:QQQ",
+      "kind": "value",
+      "value": [false, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7fc9230473ec90c8a47a3bfc91563014938f4efcbb917a63227a812b084d158c"
+}

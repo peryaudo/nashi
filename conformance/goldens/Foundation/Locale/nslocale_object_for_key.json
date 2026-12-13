@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/Locale/nslocale_object_for_key",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "String:en_US"
+    },
+    {
+      "key": "languageCode",
+      "kind": "value",
+      "value": "String:en"
+    },
+    {
+      "key": "countryCode",
+      "kind": "value",
+      "value": "String:US"
+    },
+    {
+      "key": "scriptCode",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "variantCode",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "calendar",
+      "kind": "value",
+      "value": "Calendar"
+    },
+    {
+      "key": "collationIdentifier",
+      "kind": "value",
+      "value": "String:standard"
+    },
+    {
+      "key": "usesMetricSystem",
+      "kind": "value",
+      "value": "Bool:false"
+    },
+    {
+      "key": "measurementSystem",
+      "kind": "value",
+      "value": "String:U.S."
+    },
+    {
+      "key": "decimalSeparator",
+      "kind": "value",
+      "value": "String:."
+    },
+    {
+      "key": "groupingSeparator",
+      "kind": "value",
+      "value": "String:,"
+    },
+    {
+      "key": "currencySymbol",
+      "kind": "value",
+      "value": "String:$"
+    },
+    {
+      "key": "currencyCode",
+      "kind": "value",
+      "value": "String:USD"
+    },
+    {
+      "key": "collatorIdentifier",
+      "kind": "value",
+      "value": "String:en_US"
+    },
+    {
+      "key": "quotationBegin",
+      "kind": "value",
+      "value": "String:“"
+    },
+    {
+      "key": "exemplarCharacterSet",
+      "kind": "value",
+      "value": "CharacterSet"
+    },
+    {
+      "key": "customKey",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rawKey",
+      "kind": "value",
+      "value": "en"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdcd25ca2adfde3610f31421dc5d38b5298c00bb7c22d62cadc0888ec3608e43"
+}

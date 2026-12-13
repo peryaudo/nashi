@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/Locale/description_and_mirror",
+  "records": [
+    {
+      "key": "en_US.description",
+      "kind": "value",
+      "value": "en_US (fixed en_US)"
+    },
+    {
+      "key": "en_US.debugDescription",
+      "kind": "value",
+      "value": "en_US (fixed en_US)"
+    },
+    {
+      "key": "en_US.mirror",
+      "kind": "value",
+      "value": ["identifier=en_US", "locale=fixed en_US"]
+    },
+    {
+      "key": "current.description",
+      "kind": "value",
+      "value": "en_US_POSIX (fixed en_US_POSIX)"
+    },
+    {
+      "key": "current.debugDescription",
+      "kind": "value",
+      "value": "en_US_POSIX (fixed en_US_POSIX)"
+    },
+    {
+      "key": "current.mirror",
+      "kind": "value",
+      "value": ["identifier=en_US_POSIX", "locale=fixed en_US_POSIX"]
+    },
+    {
+      "key": "autoupdating.description",
+      "kind": "value",
+      "value": "en_US_POSIX (autoupdating en_US_POSIX)"
+    },
+    {
+      "key": "autoupdating.debugDescription",
+      "kind": "value",
+      "value": "en_US_POSIX (autoupdating en_US_POSIX)"
+    },
+    {
+      "key": "autoupdating.mirror",
+      "kind": "value",
+      "value": ["identifier=en_US_POSIX", "locale=autoupdating en_US_POSIX"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "919e44417b50bcdeb2066bf97730fbb7a01adcebb9c629bfdb032cb26c0904f9"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Locale/identifier_from_components_other",
+  "records": [
+    {
+      "key": "d0",
+      "kind": "value",
+      "value": "fr_CA"
+    },
+    {
+      "key": "d1",
+      "kind": "value",
+      "value": "sr_Latn"
+    },
+    {
+      "key": "d2",
+      "kind": "value",
+      "value": "_US"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69bfc9a7cc1647fde757323da76f1036cda01372c4f886d18cfd06608648d2f8"
+}

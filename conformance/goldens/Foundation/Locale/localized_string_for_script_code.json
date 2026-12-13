@@ -1,0 +1,233 @@
+{
+  "probe": "Foundation/Locale/localized_string_for_script_code",
+  "records": [
+    {
+      "key": "r:en_US|i:Hans",
+      "kind": "value",
+      "value": "Simplified Han"
+    },
+    {
+      "key": "r:en_US|i:Hant",
+      "kind": "value",
+      "value": "Traditional Han"
+    },
+    {
+      "key": "r:en_US|i:Latn",
+      "kind": "value",
+      "value": "Latin"
+    },
+    {
+      "key": "r:en_US|i:Zzzz",
+      "kind": "value",
+      "value": "Unknown Script"
+    },
+    {
+      "key": "r:en_US|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US|i:Cyrl",
+      "kind": "value",
+      "value": "Cyrillic"
+    },
+    {
+      "key": "r:en_US|i:Arab",
+      "kind": "value",
+      "value": "Arabic"
+    },
+    {
+      "key": "r:en_US|i:latn",
+      "kind": "value",
+      "value": "Latin"
+    },
+    {
+      "key": "r:en_US|i:ABC",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:fr_FR|i:Hans",
+      "kind": "value",
+      "value": "sinogrammes simplifiés"
+    },
+    {
+      "key": "r:fr_FR|i:Hant",
+      "kind": "value",
+      "value": "sinogrammes traditionnels"
+    },
+    {
+      "key": "r:fr_FR|i:Latn",
+      "kind": "value",
+      "value": "latin"
+    },
+    {
+      "key": "r:fr_FR|i:Zzzz",
+      "kind": "value",
+      "value": "écriture inconnue"
+    },
+    {
+      "key": "r:fr_FR|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:fr_FR|i:Cyrl",
+      "kind": "value",
+      "value": "cyrillique"
+    },
+    {
+      "key": "r:fr_FR|i:Arab",
+      "kind": "value",
+      "value": "arabe"
+    },
+    {
+      "key": "r:fr_FR|i:latn",
+      "kind": "value",
+      "value": "latin"
+    },
+    {
+      "key": "r:fr_FR|i:ABC",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:ja_JP|i:Hans",
+      "kind": "value",
+      "value": "漢字（簡体字）"
+    },
+    {
+      "key": "r:ja_JP|i:Hant",
+      "kind": "value",
+      "value": "漢字（繁体字）"
+    },
+    {
+      "key": "r:ja_JP|i:Latn",
+      "kind": "value",
+      "value": "ラテン文字"
+    },
+    {
+      "key": "r:ja_JP|i:Zzzz",
+      "kind": "value",
+      "value": "不明な文字"
+    },
+    {
+      "key": "r:ja_JP|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:ja_JP|i:Cyrl",
+      "kind": "value",
+      "value": "キリル文字"
+    },
+    {
+      "key": "r:ja_JP|i:Arab",
+      "kind": "value",
+      "value": "アラビア文字"
+    },
+    {
+      "key": "r:ja_JP|i:latn",
+      "kind": "value",
+      "value": "ラテン文字"
+    },
+    {
+      "key": "r:ja_JP|i:ABC",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US_POSIX|i:Hans",
+      "kind": "value",
+      "value": "Simplified Han"
+    },
+    {
+      "key": "r:en_US_POSIX|i:Hant",
+      "kind": "value",
+      "value": "Traditional Han"
+    },
+    {
+      "key": "r:en_US_POSIX|i:Latn",
+      "kind": "value",
+      "value": "Latin"
+    },
+    {
+      "key": "r:en_US_POSIX|i:Zzzz",
+      "kind": "value",
+      "value": "Unknown Script"
+    },
+    {
+      "key": "r:en_US_POSIX|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US_POSIX|i:Cyrl",
+      "kind": "value",
+      "value": "Cyrillic"
+    },
+    {
+      "key": "r:en_US_POSIX|i:Arab",
+      "kind": "value",
+      "value": "Arabic"
+    },
+    {
+      "key": "r:en_US_POSIX|i:latn",
+      "kind": "value",
+      "value": "Latin"
+    },
+    {
+      "key": "r:en_US_POSIX|i:ABC",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:|i:Hans",
+      "kind": "value",
+      "value": "Simplified Han"
+    },
+    {
+      "key": "r:|i:Hant",
+      "kind": "value",
+      "value": "Traditional Han"
+    },
+    {
+      "key": "r:|i:Latn",
+      "kind": "value",
+      "value": "Latin"
+    },
+    {
+      "key": "r:|i:Zzzz",
+      "kind": "value",
+      "value": "Unknown Script"
+    },
+    {
+      "key": "r:|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:|i:Cyrl",
+      "kind": "value",
+      "value": "Cyrillic"
+    },
+    {
+      "key": "r:|i:Arab",
+      "kind": "value",
+      "value": "Arabic"
+    },
+    {
+      "key": "r:|i:latn",
+      "kind": "value",
+      "value": "Latin"
+    },
+    {
+      "key": "r:|i:ABC",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "385f8db98a4a9a44a9c5bb68a5fb4ea130c9208265ced00ae1a29b5524ddcf9a"
+}

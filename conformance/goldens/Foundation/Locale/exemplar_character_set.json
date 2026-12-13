@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Locale/exemplar_character_set",
+  "records": [
+    {
+      "key": "i:en_US",
+      "kind": "value",
+      "value": ["false", "true", "true", "false", "false", "false", "false", "false"]
+    },
+    {
+      "key": "n:en_US",
+      "kind": "value",
+      "value": ["true", "true", "false", "false", "false", "false", "false"]
+    },
+    {
+      "key": "i:ja_JP",
+      "kind": "value",
+      "value": ["false", "false", "false", "false", "true", "false", "false", "false"]
+    },
+    {
+      "key": "n:ja_JP",
+      "kind": "value",
+      "value": ["false", "false", "false", "true", "false", "false", "false"]
+    },
+    {
+      "key": "i:ar_EG",
+      "kind": "value",
+      "value": ["false", "false", "false", "false", "false", "true", "false", "false"]
+    },
+    {
+      "key": "n:ar_EG",
+      "kind": "value",
+      "value": ["false", "false", "false", "false", "true", "false", "false"]
+    },
+    {
+      "key": "i:xx_YY",
+      "kind": "value",
+      "value": ["false", "true", "true", "false", "false", "false", "false", "false"]
+    },
+    {
+      "key": "n:xx_YY",
+      "kind": "value",
+      "value": ["true", "true", "false", "false", "false", "false", "false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81023e2f0d331247b92848ef26b75605cc30ed57ed00cfb54ce65f5a3b45abaa"
+}

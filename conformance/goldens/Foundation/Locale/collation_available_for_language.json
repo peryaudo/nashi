@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/collation_available_for_language",
+  "records": [
+    {
+      "key": "list",
+      "kind": "value",
+      "value": ["pinyin", "stroke", "unihan", "zhuyin", "emoji", "eor", "search", "standard"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "694df02106edd6f67badbfa57f1ae8caf09b25ca887072fa7b5da8b2b655bbba"
+}

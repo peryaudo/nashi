@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/Locale/nslocale_localized_strings",
+  "records": [
+    {
+      "key": "en_US.country",
+      "kind": "value",
+      "value": ["United Kingdom", "United States", null, null]
+    },
+    {
+      "key": "en_US.currency",
+      "kind": "value",
+      "value": ["Japanese Yen", "US Dollar", null]
+    },
+    {
+      "key": "en_US.language",
+      "kind": "value",
+      "value": ["Chinese", "Spanish", null]
+    },
+    {
+      "key": "en_US.locale",
+      "kind": "value",
+      "value": ["French (France)", "English (United States, Calendar=Japanese Calendar)", ""]
+    },
+    {
+      "key": "en_US.script",
+      "kind": "value",
+      "value": ["Traditional Han", "Simplified Han", "Unknown Script"]
+    },
+    {
+      "key": "en_US.calendar",
+      "kind": "value",
+      "value": ["Gregorian Calendar", "Buddhist Calendar", null]
+    },
+    {
+      "key": "en_US.collation",
+      "kind": "value",
+      "value": ["Phonebook Sort Order", null]
+    },
+    {
+      "key": "en_US.collator",
+      "kind": "value",
+      "value": [null, null]
+    },
+    {
+      "key": "en_US.variant",
+      "kind": "value",
+      "value": ["Computer", null]
+    },
+    {
+      "key": "fr_FR.country",
+      "kind": "value",
+      "value": ["Royaume-Uni", "États-Unis", null, null]
+    },
+    {
+      "key": "fr_FR.currency",
+      "kind": "value",
+      "value": ["yen japonais", "dollar des États-Unis", null]
+    },
+    {
+      "key": "fr_FR.language",
+      "kind": "value",
+      "value": ["chinois", "espagnol", null]
+    },
+    {
+      "key": "fr_FR.locale",
+      "kind": "value",
+      "value": ["français (France)", "anglais (États-Unis, calendrier=calendrier japonais)", ""]
+    },
+    {
+      "key": "fr_FR.script",
+      "kind": "value",
+      "value": ["sinogrammes traditionnels", "sinogrammes simplifiés", "écriture inconnue"]
+    },
+    {
+      "key": "fr_FR.calendar",
+      "kind": "value",
+      "value": ["calendrier grégorien", "calendrier bouddhiste", null]
+    },
+    {
+      "key": "fr_FR.collation",
+      "kind": "value",
+      "value": ["ordre de l’annuaire", null]
+    },
+    {
+      "key": "fr_FR.collator",
+      "kind": "value",
+      "value": [null, null]
+    },
+    {
+      "key": "fr_FR.variant",
+      "kind": "value",
+      "value": ["informatique", null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8946bf6c484ae3ff9f984a8c675aca934054ada0af57de7160870e2ffa033ab7"
+}

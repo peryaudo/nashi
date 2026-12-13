@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Locale/region_hierarchy_other",
+  "records": [
+    {
+      "key": "i:DE",
+      "kind": "value",
+      "value": ["155", "150", "155", "territory", ""]
+    },
+    {
+      "key": "i:JP",
+      "kind": "value",
+      "value": ["030", "142", "030", "territory", ""]
+    },
+    {
+      "key": "i:BR",
+      "kind": "value",
+      "value": ["005", "019", "005", "territory", ""]
+    },
+    {
+      "key": "i:142",
+      "kind": "value",
+      "value": ["001", "nil", "nil", "continent", "145,143,030,034,035"]
+    },
+    {
+      "key": "i:053",
+      "kind": "value",
+      "value": ["009", "009", "nil", "subcontinent", "AU,CC,CX,HM,NF,NZ"]
+    },
+    {
+      "key": "i:UN",
+      "kind": "value",
+      "value": ["nil", "nil", "nil", "grouping", "AD,AE,AF,AG,AL,AM,AO,AR,AT,AU,AZ,BA,BB,BD,BE,BF,BG,BH,BI,BJ,BN,BO,BR,BS,BT,BW,BY,BZ,CA,CD,CF,CG,CH,CI,CL,CM,CN,CO,CR,CU,CV,CY,CZ,DE,DJ,DK,DM,DO,DZ,EC,EE,EG,ER,ES,ET,FI,FJ,FM,FR,GA,GB,GD,GE,GH,GM,GN,GQ,GR,GT,GW,GY,HN,HR,HT,HU,ID,IE,IL,IN,IQ,IR,IS,IT,JM,JO,JP,KE,KG,KH,KI,KM,KN,KP,KR,KW,KZ,LA,LB,LC,LI,LK,LR,LS,LT,LU,LV,LY,MA,MC,MD,ME,MG,MH,MK,ML,MM,MN,MR,MT,MU,MV,MX,MW,MY,MZ,NA,NE,NG,NI,NL,NO,NR,NP,NZ,OM,PA,PE,PG,PH,PK,PL,PT,PW,PY,QA,RO,RS,RU,RW,SA,SB,SC,SD,SE,SG,SI,SK,SL,SM,SN,SO,SR,SS,ST,SV,SY,SZ,TD,TG,TH,TJ,TL,TM,TN,TO,TR,TT,TV,TZ,UA,UG,US,UY,UZ,VC,VE,VN,VU,WS,YE,ZA,ZM,ZW"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa8ff789a32a73a5c29df8c616174ad0f7e2b55e1dd62ce57dcd1bb2bbcef311"
+}

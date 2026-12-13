@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Locale/bridge_locale_other",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "ja_JP@calendar=japanese"
+    },
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "properties",
+      "kind": "value",
+      "value": ["japanese", "JPY", "ja"]
+    },
+    {
+      "key": "nsCopy",
+      "kind": "value",
+      "value": "ja_JP@calendar=japanese"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a53dd9addc6f453c3a44253cd3c38c1775825bc6436c57f6dcc9447f2af3b02"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_Subdivision_init_arg",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "916ce8880c98932db24306a5ff7282b5cadea8b7d0326521fc8304a1c1717f9f"
+}

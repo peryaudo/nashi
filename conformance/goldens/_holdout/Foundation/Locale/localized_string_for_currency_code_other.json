@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/Locale/localized_string_for_currency_code_other",
+  "records": [
+    {
+      "key": "r:de_DE|i:CHF",
+      "kind": "value",
+      "value": "Schweizer Franken"
+    },
+    {
+      "key": "r:de_DE|i:AUD",
+      "kind": "value",
+      "value": "Australischer Dollar"
+    },
+    {
+      "key": "r:de_DE|i:BTC",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:de_DE|i:INR",
+      "kind": "value",
+      "value": "Indische Rupie"
+    },
+    {
+      "key": "r:zh-Hant-HK|i:CHF",
+      "kind": "value",
+      "value": "瑞士法郎"
+    },
+    {
+      "key": "r:zh-Hant-HK|i:AUD",
+      "kind": "value",
+      "value": "澳元"
+    },
+    {
+      "key": "r:zh-Hant-HK|i:BTC",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:zh-Hant-HK|i:INR",
+      "kind": "value",
+      "value": "印度盧比"
+    },
+    {
+      "key": "r:en_GB|i:CHF",
+      "kind": "value",
+      "value": "Swiss Franc"
+    },
+    {
+      "key": "r:en_GB|i:AUD",
+      "kind": "value",
+      "value": "Australian Dollar"
+    },
+    {
+      "key": "r:en_GB|i:BTC",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_GB|i:INR",
+      "kind": "value",
+      "value": "Indian Rupee"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fff1e02fc042759ae247b3b2970bff18e9b939c56e162ed4966091d6a06a29e6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_Collation_searchRules",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff062f606a6e43854433110b5177e9b3b790a628912d7e1da778e11948f1aa52"
+}

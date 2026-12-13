@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/numbering_system_available",
+  "records": [
+    {
+      "key": "list",
+      "kind": "value",
+      "value": ["adlm", "ahom", "arab", "arabext", "armn", "armnlow", "bali", "beng", "bhks", "brah", "cakm", "cham", "cyrl", "deva", "diak", "ethi", "fullwide", "gara", "geor", "gong", "gonm", "grek", "greklow", "gujr", "gukh", "guru", "hanidays", "hanidec", "hans", "hansfin", "hant", "hantfin", "hebr", "hmng", "hmnp", "java", "jpan", "jpanfin", "jpanyear", "kali", "kawi", "khmr", "knda", "krai", "lana", "lanatham", "laoo", "latn", "lepc", "limb", "mathbold", "mathdbl", "mathmono", "mathsanb", "mathsans", "mlym", "modi", "mong", "mroo", "mtei", "mymr", "mymrepka", "mymrpao", "mymrshan", "mymrtlng", "nagm", "newa", "nkoo", "olck", "onao", "orya", "osma", "outlined", "rohg", "roman", "romanlow", "saur", "segment", "shrd", "sind", "sinh", "sora", "sund", "sunu", "takr", "talu", "taml", "tamldec", "telu", "thai", "tibt", "tirh", "tithibna", "tithibnp", "tithiena", "tithieng", "tithienk", "tithienm", "tithienp", "tithient", "tithigua", "tithigup", "tithihia", "tithihip", "tithikna", "tithiknp", "tithimla", "tithimlp", "tithimra", "tithimrp", "tithiora", "tithiorp", "tithipaa", "tithipap", "tithitaa", "tithitap", "tithitea", "tithitep", "tithiura", "tithiurp", "tnsa", "vaii", "wara", "wcho"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7b5e92f3062f3c18113044b9535d065bc21958f48c5c8367bddd5b81fea19bf"
+}

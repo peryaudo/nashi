@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_conformances_HourCycle",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": [true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d1fddc79058f30ce2aa2f25bf58a4a8f394dd3d12005160c171adf5bc53414d"
+}

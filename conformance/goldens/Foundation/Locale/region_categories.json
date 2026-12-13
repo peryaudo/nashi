@@ -1,0 +1,133 @@
+{
+  "probe": "Foundation/Locale/region_categories",
+  "records": [
+    {
+      "key": "iso:world",
+      "kind": "value",
+      "value": ["001"]
+    },
+    {
+      "key": "sub001:world",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sub019:world",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "subUS:world",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "equal:world",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "iso:continent",
+      "kind": "value",
+      "value": ["142", "150", "002", "019", "009"]
+    },
+    {
+      "key": "sub001:continent",
+      "kind": "value",
+      "value": ["019", "002", "150", "142", "009"]
+    },
+    {
+      "key": "sub019:continent",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "subUS:continent",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "equal:continent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "iso:subcontinent",
+      "kind": "value",
+      "value": ["143", "151", "154", "155", "015", "013", "QO", "005", "014", "017", "018", "021", "061", "029", "030", "034", "035", "039", "053", "054", "057", "145", "011"]
+    },
+    {
+      "key": "sub001:subcontinent",
+      "kind": "value",
+      "value": ["021", "013", "029", "005", "015", "011", "017", "014", "018", "154", "155", "151", "039", "145", "143", "030", "034", "035", "053", "054", "057", "061", "QO"]
+    },
+    {
+      "key": "sub019:subcontinent",
+      "kind": "value",
+      "value": ["021", "013", "029", "005"]
+    },
+    {
+      "key": "subUS:subcontinent",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "equal:subcontinent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "iso:territory",
+      "kind": "value",
+      "value": ["AR", "AS", "AT", "AU", "AW", "AX", "AZ", "BA", "BB", "BD", "BE", "BF", "BG", "BH", "BI", "BJ", "BL", "BM", "BN", "BO", "BQ", "BR", "BS", "BT", "BV", "BW", "BY", "BZ", "CA", "CC", "CD", "CF", "CG", "CH", "CI", "CK", "CL", "CM", "CN", "CO", "CP", "CQ", "CR", "CU", "CV", "CW", "CX", "CY", "CZ", "DE", "DG", "DJ", "DK", "DM", "DO", "DZ", "EA", "EC", "EE", "EG", "EH", "ER", "ES", "ET", "FI", "FJ", "FK", "FM", "FO", "FR", "GA", "GB", "GD", "GE", "GF", "GG", "GH", "GI", "GL", "GM", "GN", "GP", "GQ", "GR", "GS", "GT", "GU", "GW", "GY", "HK", "HM", "HN", "HR", "HT", "HU", "IC", "ID", "IE", "IL", "IM", "IN", "IO", "IQ", "IR", "IS", "IT", "JE", "JM", "JO", "JP", "KE", "KG", "KH", "KI", "KM", "KN", "KP", "KR", "KW", "KY", "KZ", "LA", "LB", "LC", "LI", "LK", "LR", "LS", "LT", "LU", "LV", "LY", "MA", "MC", "MD", "ME", "MF", "MG", "MH", "MK", "ML", "MM", "MN", "MO", "MP", "MQ", "MR", "MS", "MT", "MU", "MV", "MW", "MX", "MY", "MZ", "NA", "NC", "NE", "NF", "NG", "NI", "NL", "NO", "NP", "NR", "NU", "NZ", "OM", "PA", "PE", "PF", "PG", "PH", "PK", "PL", "PM", "PN", "PR", "PS", "PT", "PW", "PY", "QA", "RE", "RO", "RS", "RU", "RW", "SA", "SB", "SC", "SD", "SE", "SG", "SH", "SI", "SJ", "SK", "SL", "SM", "SN", "SO", "SR", "SS", "ST", "SV", "SX", "SY", "SZ", "TA", "TC", "TD", "TF", "TG", "TH", "TJ", "TK", "TL", "TM", "TN", "TO", "TR", "TT", "TV", "TW", "TZ", "UA", "UG", "UM", "US", "UY", "UZ", "VA", "VC", "VE", "VG", "VI", "VN", "VU", "WF", "WS", "XK", "YE", "YT", "ZA", "ZM", "ZW", "AC", "AD", "AE", "AF", "AG", "AI", "AL", "AM", "AO", "AQ"]
+    },
+    {
+      "key": "sub001:territory",
+      "kind": "value",
+      "value": ["BM", "CA", "GL", "PM", "US", "BZ", "CR", "GT", "HN", "MX", "NI", "PA", "SV", "AG", "AI", "AW", "BB", "BL", "BQ", "BS", "CU", "CW", "DM", "DO", "GD", "GP", "HT", "JM", "KN", "KY", "LC", "MF", "MQ", "MS", "PR", "SX", "TC", "TT", "VC", "VG", "VI", "AR", "BO", "BR", "BV", "CL", "CO", "EC", "FK", "GF", "GS", "GY", "PE", "PY", "SR", "UY", "VE", "DZ", "EG", "EH", "LY", "MA", "SD", "TN", "EA", "IC", "BF", "BJ", "CI", "CV", "GH", "GM", "GN", "GW", "LR", "ML", "MR", "NE", "NG", "SH", "SL", "SN", "TG", "AO", "CD", "CF", "CG", "CM", "GA", "GQ", "ST", "TD", "BI", "DJ", "ER", "ET", "IO", "KE", "KM", "MG", "MU", "MW", "MZ", "RE", "RW", "SC", "SO", "SS", "TF", "TZ", "UG", "YT", "ZM", "ZW", "BW", "LS", "NA", "SZ", "ZA", "GG", "IM", "JE", "AX", "DK", "EE", "FI", "FO", "GB", "IE", "IS", "LT", "LV", "NO", "SE", "SJ", "CQ", "AT", "BE", "CH", "DE", "FR", "LI", "LU", "MC", "NL", "BG", "BY", "CZ", "HU", "MD", "PL", "RO", "RU", "SK", "UA", "AD", "AL", "BA", "ES", "GI", "GR", "HR", "IT", "ME", "MK", "MT", "RS", "PT", "SI", "SM", "VA", "XK", "AE", "AM", "AZ", "BH", "CY", "GE", "IL", "IQ", "JO", "KW", "LB", "OM", "PS", "QA", "SA", "SY", "TR", "YE", "TM", "TJ", "KG", "KZ", "UZ", "CN", "HK", "JP", "KP", "KR", "MN", "MO", "TW", "AF", "BD", "BT", "IN", "IR", "LK", "MV", "NP", "PK", "BN", "ID", "KH", "LA", "MM", "MY", "PH", "SG", "TH", "TL", "VN", "AU", "CC", "CX", "HM", "NF", "NZ", "FJ", "NC", "PG", "SB", "VU", "FM", "GU", "KI", "MH", "MP", "NR", "PW", "UM", "AS", "CK", "NU", "PF", "PN", "TK", "TO", "TV", "WF", "WS", "AQ", "AC", "CP", "DG", "TA"]
+    },
+    {
+      "key": "sub019:territory",
+      "kind": "value",
+      "value": ["BM", "CA", "GL", "PM", "US", "BZ", "CR", "GT", "HN", "MX", "NI", "PA", "SV", "AG", "AI", "AW", "BB", "BL", "BQ", "BS", "CU", "CW", "DM", "DO", "GD", "GP", "HT", "JM", "KN", "KY", "LC", "MF", "MQ", "MS", "PR", "SX", "TC", "TT", "VC", "VG", "VI", "AR", "BO", "BR", "BV", "CL", "CO", "EC", "FK", "GF", "GS", "GY", "PE", "PY", "SR", "UY", "VE"]
+    },
+    {
+      "key": "subUS:territory",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "equal:territory",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "iso:grouping",
+      "kind": "value",
+      "value": ["419", "EU", "EZ", "202", "UN", "003"]
+    },
+    {
+      "key": "sub001:grouping",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sub019:grouping",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "subUS:grouping",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "equal:grouping",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf174d4e47edbc11a4501ff2f7a7aeda3ff5e724cb70b03490102e277fad5e29"
+}

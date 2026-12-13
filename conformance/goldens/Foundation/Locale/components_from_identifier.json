@@ -1,0 +1,74 @@
+{
+  "probe": "Foundation/Locale/components_from_identifier",
+  "records": [
+    {
+      "key": "i:en_US@calendar=japanese",
+      "kind": "value",
+      "value": {
+        "calendar": "japanese",
+        "kCFLocaleCountryCodeKey": "US",
+        "kCFLocaleLanguageCodeKey": "en"
+      }
+    },
+    {
+      "key": "n:en_US@calendar=japanese",
+      "kind": "value",
+      "value": {
+        "calendar": "japanese",
+        "kCFLocaleCountryCodeKey": "US",
+        "kCFLocaleLanguageCodeKey": "en"
+      }
+    },
+    {
+      "key": "i:zh-Hant-HK",
+      "kind": "value",
+      "value": {
+        "kCFLocaleCountryCodeKey": "HK",
+        "kCFLocaleLanguageCodeKey": "zh",
+        "kCFLocaleScriptCodeKey": "Hant"
+      }
+    },
+    {
+      "key": "n:zh-Hant-HK",
+      "kind": "value",
+      "value": {
+        "kCFLocaleCountryCodeKey": "HK",
+        "kCFLocaleLanguageCodeKey": "zh",
+        "kCFLocaleScriptCodeKey": "Hant"
+      }
+    },
+    {
+      "key": "i:en_US_POSIX@currency=EUR",
+      "kind": "value",
+      "value": {
+        "currency": "EUR",
+        "kCFLocaleCountryCodeKey": "US",
+        "kCFLocaleLanguageCodeKey": "en",
+        "kCFLocaleVariantCodeKey": "POSIX"
+      }
+    },
+    {
+      "key": "n:en_US_POSIX@currency=EUR",
+      "kind": "value",
+      "value": {
+        "currency": "EUR",
+        "kCFLocaleCountryCodeKey": "US",
+        "kCFLocaleLanguageCodeKey": "en",
+        "kCFLocaleVariantCodeKey": "POSIX"
+      }
+    },
+    {
+      "key": "i:",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "n:",
+      "kind": "value",
+      "value": {}
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35be26e3551640938267f12122f1022d1077e68ea7859ac47a09364de4c587a1"
+}

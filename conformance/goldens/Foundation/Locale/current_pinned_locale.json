@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/Locale/current_pinned_locale",
+  "records": [
+    {
+      "key": "current",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "autoupdating",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "nsCurrent",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "nsAutoupdating",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "system",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "preferredLanguages",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "nsPreferredLanguages",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "preferredLocales",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "systemLanguagesCount",
+      "kind": "value",
+      "value": 55
+    },
+    {
+      "key": "systemLanguagesFirst",
+      "kind": "value",
+      "value": ["en-Latn-US", "en-Latn-GB", "en-Latn-AU", "en-Latn-IN", "zh-Hans-CN"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "524349f3f49653c94ab3632785f67bc719e650ed6332f3f86c5c6aa86f9accb9"
+}

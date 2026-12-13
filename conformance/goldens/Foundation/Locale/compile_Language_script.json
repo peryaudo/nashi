@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_Language_script",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35fa8253ae75d94007980df019cf9c40a1776deda979cce968fa4849d55aacd0"
+}

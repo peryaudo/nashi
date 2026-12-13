@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Locale/components_to_locale_other",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": "de_DE@calendar=buddhist;collation=search;numbers=thai"
+    },
+    {
+      "key": "ja",
+      "kind": "value",
+      "value": "ja-Jpan_JP@measure=ussystem;timezone=Asia/Tokyo"
+    },
+    {
+      "key": "jaMeasurement",
+      "kind": "value",
+      "value": "ussystem"
+    },
+    {
+      "key": "languageOnly",
+      "kind": "value",
+      "value": "fr_CA"
+    },
+    {
+      "key": "languageComponents",
+      "kind": "value",
+      "value": "pt_BR"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5947ffea150bd0f98f5a505efc6a130d0a3456efea94444ff17ba30b83797b5"
+}

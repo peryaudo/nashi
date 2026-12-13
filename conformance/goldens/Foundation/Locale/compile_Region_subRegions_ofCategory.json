@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_Region_subRegions_ofCategory",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b329b869ff06eb8839eb94da9edd4cdf5a069bea0d339b1bc19ab82c79c662b8"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/Locale/identifier_from_components",
+  "records": [
+    {
+      "key": "d0",
+      "kind": "value",
+      "value": ["en", "en"]
+    },
+    {
+      "key": "d1",
+      "kind": "value",
+      "value": ["en_US", "en_US"]
+    },
+    {
+      "key": "d2",
+      "kind": "value",
+      "value": ["zh_Hant_HK", "zh_Hant_HK"]
+    },
+    {
+      "key": "d3",
+      "kind": "value",
+      "value": ["en_US_POSIX", "en_US_POSIX"]
+    },
+    {
+      "key": "d4",
+      "kind": "value",
+      "value": ["en_US@calendar=japanese", "en_US@calendar=japanese"]
+    },
+    {
+      "key": "d5",
+      "kind": "value",
+      "value": ["en@kcflocalecalendaridentifierkey=japanese", "en@kcflocalecalendaridentifierkey=japanese"]
+    },
+    {
+      "key": "d6",
+      "kind": "value",
+      "value": ["@country=US;language=en", "@country=US;language=en"]
+    },
+    {
+      "key": "d7",
+      "kind": "value",
+      "value": ["", ""]
+    },
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": "en_US@calendar=japanese"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64e21103993921a7aabb99e9691d0c54c1279c2eae5fff4a9b0016beb4eedee6"
+}

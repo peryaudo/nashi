@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_NSLocale_Key_exemplarCharacterSet",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8a5ff61ce6d73c52e66309ccb1e6a081d1348b0c1a2082b331e6b7be51b0528"
+}

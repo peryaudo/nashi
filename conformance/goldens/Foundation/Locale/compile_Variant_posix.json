@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_Variant_posix",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51e535cc0285204fb0dddb0ac0211b85bfc7e5def3666c37d21ad2b81bb0bf05"
+}

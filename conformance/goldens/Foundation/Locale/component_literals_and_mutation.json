@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Locale/component_literals_and_mutation",
+  "records": [
+    {
+      "key": "languageCode",
+      "kind": "value",
+      "value": "fr"
+    },
+    {
+      "key": "region",
+      "kind": "value",
+      "value": "GB"
+    },
+    {
+      "key": "script",
+      "kind": "value",
+      "value": "Cyrl"
+    },
+    {
+      "key": "currency",
+      "kind": "value",
+      "value": "eur"
+    },
+    {
+      "key": "measurementSystem",
+      "kind": "value",
+      "value": "ussystem"
+    },
+    {
+      "key": "debugDescriptions",
+      "kind": "value",
+      "value": ["US", "US", "usd"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7efed85331c9e3b569faaa996e6e9b8bd78aa74461acc2c19a6f03fe6d0d5b3"
+}

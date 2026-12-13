@@ -1,0 +1,253 @@
+{
+  "probe": "Foundation/Locale/language_equivalence_other",
+  "records": [
+    {
+      "key": "a:fr|b:fr",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "a:fr|b:fr-FR",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "a:fr|b:fr-CA",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:fr|b:pt-BR",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:fr|b:pt-PT",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:fr|b:es-419",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:fr|b:es-MX",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:fr-FR|b:fr",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "a:fr-FR|b:fr-FR",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "a:fr-FR|b:fr-CA",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "a:fr-FR|b:pt-BR",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:fr-FR|b:pt-PT",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:fr-FR|b:es-419",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:fr-FR|b:es-MX",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:fr-CA|b:fr",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:fr-CA|b:fr-FR",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "a:fr-CA|b:fr-CA",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "a:fr-CA|b:pt-BR",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:fr-CA|b:pt-PT",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:fr-CA|b:es-419",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:fr-CA|b:es-MX",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:pt-BR|b:fr",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:pt-BR|b:fr-FR",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:pt-BR|b:fr-CA",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:pt-BR|b:pt-BR",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "a:pt-BR|b:pt-PT",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "a:pt-BR|b:es-419",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:pt-BR|b:es-MX",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:pt-PT|b:fr",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:pt-PT|b:fr-FR",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:pt-PT|b:fr-CA",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:pt-PT|b:pt-BR",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "a:pt-PT|b:pt-PT",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "a:pt-PT|b:es-419",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:pt-PT|b:es-MX",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:es-419|b:fr",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:es-419|b:fr-FR",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:es-419|b:fr-CA",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:es-419|b:pt-BR",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:es-419|b:pt-PT",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:es-419|b:es-419",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "a:es-419|b:es-MX",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:es-MX|b:fr",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:es-MX|b:fr-FR",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:es-MX|b:fr-CA",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:es-MX|b:pt-BR",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:es-MX|b:pt-PT",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:es-MX|b:es-419",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "a:es-MX|b:es-MX",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de3a2408d9e352cd5fcc49622eec87871f8e6154c340a64bbc258438a91fa0ee"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/Locale/nslocale_display_name_for_key_other",
+  "records": [
+    {
+      "key": "languageCode",
+      "kind": "value",
+      "value": "anglais"
+    },
+    {
+      "key": "countryCode",
+      "kind": "value",
+      "value": "États-Unis"
+    },
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "anglais (États-Unis)"
+    },
+    {
+      "key": "currencyCode",
+      "kind": "value",
+      "value": "dollar des États-Unis"
+    },
+    {
+      "key": "calendar",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "scriptCode",
+      "kind": "value",
+      "value": "latin"
+    },
+    {
+      "key": "decimalSeparator",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03deb6ed656bdb2d886f43843b40b450b2749385c4a66f2b0793db7fb5a3909b"
+}

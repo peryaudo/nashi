@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/Locale/nslocale_language_direction_values",
+  "records": [
+    {
+      "key": "raw:0",
+      "kind": "value",
+      "value": "NSLocaleLanguageDirection(rawValue: 0)"
+    },
+    {
+      "key": "raw:1",
+      "kind": "value",
+      "value": "NSLocaleLanguageDirection(rawValue: 1)"
+    },
+    {
+      "key": "raw:2",
+      "kind": "value",
+      "value": "NSLocaleLanguageDirection(rawValue: 2)"
+    },
+    {
+      "key": "raw:3",
+      "kind": "value",
+      "value": "NSLocaleLanguageDirection(rawValue: 3)"
+    },
+    {
+      "key": "raw:4",
+      "kind": "value",
+      "value": "NSLocaleLanguageDirection(rawValue: 4)"
+    },
+    {
+      "key": "raw:5",
+      "kind": "value",
+      "value": "NSLocaleLanguageDirection(rawValue: 5)"
+    },
+    {
+      "key": "raw:6",
+      "kind": "value",
+      "value": "NSLocaleLanguageDirection(rawValue: 6)"
+    },
+    {
+      "key": "rawValues",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4]
+    },
+    {
+      "key": "alias",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a50e834279656fcd7cc80dcff4ee4286ebe139d53e8d8e17991c9df802b11fb3"
+}

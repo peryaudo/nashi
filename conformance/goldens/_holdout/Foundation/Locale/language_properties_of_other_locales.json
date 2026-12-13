@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Locale/language_properties_of_other_locales",
+  "records": [
+    {
+      "key": "i:en_AU",
+      "kind": "value",
+      "value": ["en", "Latn", "AU", "AU", "nil", "nil", "AUD", "standard", "metric", "latn", "monday", "oneToTwelve"]
+    },
+    {
+      "key": "i:es_MX",
+      "kind": "value",
+      "value": ["es", "Latn", "MX", "MX", "nil", "nil", "MXN", "standard", "metric", "latn", "sunday", "oneToTwelve"]
+    },
+    {
+      "key": "i:it_IT",
+      "kind": "value",
+      "value": ["it", "Latn", "IT", "IT", "nil", "nil", "EUR", "standard", "metric", "latn", "monday", "zeroToTwentyThree"]
+    },
+    {
+      "key": "i:ko_KR",
+      "kind": "value",
+      "value": ["ko", "Kore", "KR", "KR", "nil", "nil", "KRW", "standard", "metric", "latn", "sunday", "oneToTwelve"]
+    },
+    {
+      "key": "i:nl_BE",
+      "kind": "value",
+      "value": ["nl", "Latn", "BE", "BE", "nil", "nil", "EUR", "standard", "metric", "latn", "monday", "zeroToTwentyThree"]
+    },
+    {
+      "key": "i:sv_SE",
+      "kind": "value",
+      "value": ["sv", "Latn", "SE", "SE", "nil", "nil", "SEK", "standard", "metric", "latn", "monday", "zeroToTwentyThree"]
+    },
+    {
+      "key": "i:zh_Hans_CN",
+      "kind": "value",
+      "value": ["zh", "Hans", "CN", "CN", "nil", "nil", "CNY", "standard", "metric", "latn", "sunday", "zeroToTwentyThree"]
+    },
+    {
+      "key": "i:pt_PT",
+      "kind": "value",
+      "value": ["pt", "Latn", "PT", "PT", "nil", "nil", "EUR", "standard", "metric", "latn", "sunday", "zeroToTwentyThree"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a6b7e8e17681e8d08b2fcd1588866ab5ed27384ed0e620ed3502065fd771ddd"
+}

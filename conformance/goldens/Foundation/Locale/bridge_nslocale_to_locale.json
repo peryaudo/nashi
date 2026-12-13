@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/Locale/bridge_nslocale_to_locale",
+  "records": [
+    {
+      "key": "i:",
+      "kind": "value",
+      "value": ["", "true", "true"]
+    },
+    {
+      "key": "i:xx_YY",
+      "kind": "value",
+      "value": ["xx_YY", "true", "true"]
+    },
+    {
+      "key": "i:en-US",
+      "kind": "value",
+      "value": ["en-US", "true", "true"]
+    },
+    {
+      "key": "i:en_US",
+      "kind": "value",
+      "value": ["en_US", "true", "true"]
+    },
+    {
+      "key": "i:zh-Hant-HK",
+      "kind": "value",
+      "value": ["zh-Hant-HK", "true", "true"]
+    },
+    {
+      "key": "conditional",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemClass",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "931c15c029be75add77f5c57ed6c92c8d2f429e26e71dcdc389affec3ee4ff7c"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/Locale/nslocale_windows_locale_code",
+  "records": [
+    {
+      "key": "to:en_US",
+      "kind": "value",
+      "value": 1033
+    },
+    {
+      "key": "to:ja_JP",
+      "kind": "value",
+      "value": 1041
+    },
+    {
+      "key": "to:fr",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "to:xx",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "to:",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "from:1033",
+      "kind": "value",
+      "value": "en_US"
+    },
+    {
+      "key": "from:1041",
+      "kind": "value",
+      "value": "ja_JP"
+    },
+    {
+      "key": "from:1036",
+      "kind": "value",
+      "value": "fr_FR"
+    },
+    {
+      "key": "from:0",
+      "kind": "value",
+      "value": "root"
+    },
+    {
+      "key": "from:4294967295",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67b37e9e9517492a4a1ac50d9b1adb8af9a00445071f612d303d33995b99cb9e"
+}

@@ -1,0 +1,113 @@
+{
+  "probe": "Foundation/Locale/keyword_values",
+  "records": [
+    {
+      "key": "i:en-US@cu=cad",
+      "kind": "value",
+      "value": ["en-US@cu=cad", "USD", "$", "false", "ussystem", "gregorian", "US", "US", "sunday", "oneToTwelve", "latn", "nil", "standard", "nil", "nil"]
+    },
+    {
+      "key": "i:en-GB@rg=US",
+      "kind": "value",
+      "value": ["en-GB@rg=US", "GBP", "£", "true", "uksystem", "gregorian", "GB", "GB", "monday", "zeroToTwentyThree", "latn", "nil", "standard", "nil", "nil"]
+    },
+    {
+      "key": "i:en-GB@rg=uszzzz",
+      "kind": "value",
+      "value": ["en-GB@rg=uszzzz", "USD", "$", "false", "ussystem", "gregorian", "US", "US", "sunday", "oneToTwelve", "latn", "nil", "standard", "nil", "nil"]
+    },
+    {
+      "key": "i:en-US@fw=mon",
+      "kind": "value",
+      "value": ["en-US@fw=mon", "USD", "$", "false", "ussystem", "gregorian", "US", "US", "monday", "oneToTwelve", "latn", "nil", "standard", "nil", "nil"]
+    },
+    {
+      "key": "i:en-US@hc=h23",
+      "kind": "value",
+      "value": ["en-US@hc=h23", "USD", "$", "false", "ussystem", "gregorian", "US", "US", "sunday", "oneToTwelve", "latn", "nil", "standard", "nil", "nil"]
+    },
+    {
+      "key": "i:en-US@ms=metric",
+      "kind": "value",
+      "value": ["en-US@ms=metric", "USD", "$", "false", "ussystem", "gregorian", "US", "US", "sunday", "oneToTwelve", "latn", "nil", "standard", "nil", "nil"]
+    },
+    {
+      "key": "i:en-US@ms=uksystem",
+      "kind": "value",
+      "value": ["en-US@ms=uksystem", "USD", "$", "false", "ussystem", "gregorian", "US", "US", "sunday", "oneToTwelve", "latn", "nil", "standard", "nil", "nil"]
+    },
+    {
+      "key": "i:en-US@nu=jpanfin",
+      "kind": "value",
+      "value": ["en-US@nu=jpanfin", "USD", "$", "false", "ussystem", "gregorian", "US", "US", "sunday", "oneToTwelve", "latn", "nil", "standard", "nil", "nil"]
+    },
+    {
+      "key": "i:en-US@va=posix",
+      "kind": "value",
+      "value": ["en-US@va=posix", "USD", "$", "false", "ussystem", "gregorian", "US", "US", "sunday", "oneToTwelve", "latn", "nil", "standard", "nil", "nil"]
+    },
+    {
+      "key": "i:en-US@co=phonetic",
+      "kind": "value",
+      "value": ["en-US@co=phonetic", "USD", "$", "false", "ussystem", "gregorian", "US", "US", "sunday", "oneToTwelve", "latn", "nil", "standard", "nil", "nil"]
+    },
+    {
+      "key": "i:en-US@sd=usca",
+      "kind": "value",
+      "value": ["en-US@sd=usca", "USD", "$", "false", "ussystem", "gregorian", "US", "US", "sunday", "oneToTwelve", "latn", "nil", "standard", "usca", "nil"]
+    },
+    {
+      "key": "i:en-US@tz=usnyc",
+      "kind": "value",
+      "value": ["en-US@tz=usnyc", "USD", "$", "false", "ussystem", "gregorian", "US", "US", "sunday", "oneToTwelve", "latn", "nil", "standard", "nil", "nil"]
+    },
+    {
+      "key": "i:en_US@calendar=buddhist",
+      "kind": "value",
+      "value": ["en_US@calendar=buddhist", "USD", "$", "false", "ussystem", "buddhist", "US", "US", "sunday", "oneToTwelve", "latn", "nil", "standard", "nil", "nil"]
+    },
+    {
+      "key": "i:en-US-u-fw-mon",
+      "kind": "value",
+      "value": ["en-US-u-fw-mon", "USD", "$", "false", "ussystem", "gregorian", "US", "US", "monday", "oneToTwelve", "latn", "nil", "standard", "nil", "nil"]
+    },
+    {
+      "key": "i:en-US-u-hc-h23",
+      "kind": "value",
+      "value": ["en-US-u-hc-h23", "USD", "$", "false", "ussystem", "gregorian", "US", "US", "sunday", "zeroToTwentyThree", "latn", "nil", "standard", "nil", "nil"]
+    },
+    {
+      "key": "i:en-US-u-ms-metric",
+      "kind": "value",
+      "value": ["en-US-u-ms-metric", "USD", "$", "true", "metric", "gregorian", "US", "US", "sunday", "oneToTwelve", "latn", "nil", "standard", "nil", "nil"]
+    },
+    {
+      "key": "i:en-US-u-nu-thai",
+      "kind": "value",
+      "value": ["en-US-u-nu-Thai", "USD", "$", "false", "ussystem", "gregorian", "US", "US", "sunday", "oneToTwelve", "thai", "nil", "standard", "nil", "nil"]
+    },
+    {
+      "key": "i:en-US-u-ca-japanese",
+      "kind": "value",
+      "value": ["en-US-u-ca-japanese", "USD", "$", "false", "ussystem", "japanese", "US", "US", "sunday", "oneToTwelve", "latn", "nil", "standard", "nil", "nil"]
+    },
+    {
+      "key": "i:en-US@fw=xyz",
+      "kind": "value",
+      "value": ["en-US@fw=xyz", "USD", "$", "false", "ussystem", "gregorian", "US", "US", "sunday", "oneToTwelve", "latn", "nil", "standard", "nil", "nil"]
+    },
+    {
+      "key": "i:en-US@hc=h99",
+      "kind": "value",
+      "value": ["en-US@hc=h99", "USD", "$", "false", "ussystem", "gregorian", "US", "US", "sunday", "oneToTwelve", "latn", "nil", "standard", "nil", "nil"]
+    },
+    {
+      "key": "i:en-US@ms=foo",
+      "kind": "value",
+      "value": ["en-US@ms=foo", "USD", "$", "false", "ussystem", "gregorian", "US", "US", "sunday", "oneToTwelve", "latn", "nil", "standard", "nil", "nil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7badb6ab3947b31ad9d17990caf813a479b6e554d985984200dca148ba942539"
+}

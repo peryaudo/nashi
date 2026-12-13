@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/Locale/localized_string_for_language_code_other",
+  "records": [
+    {
+      "key": "r:de_DE|i:fr",
+      "kind": "value",
+      "value": "Französisch"
+    },
+    {
+      "key": "r:de_DE|i:pt",
+      "kind": "value",
+      "value": "Portugiesisch"
+    },
+    {
+      "key": "r:de_DE|i:ru",
+      "kind": "value",
+      "value": "Russisch"
+    },
+    {
+      "key": "r:de_DE|i:ar",
+      "kind": "value",
+      "value": "Arabisch"
+    },
+    {
+      "key": "r:de_DE|i:eng",
+      "kind": "value",
+      "value": "Englisch"
+    },
+    {
+      "key": "r:de_DE|i:zh-Hant",
+      "kind": "value",
+      "value": "Chinesisch"
+    },
+    {
+      "key": "r:zh-Hant-HK|i:fr",
+      "kind": "value",
+      "value": "法文"
+    },
+    {
+      "key": "r:zh-Hant-HK|i:pt",
+      "kind": "value",
+      "value": "葡萄牙文"
+    },
+    {
+      "key": "r:zh-Hant-HK|i:ru",
+      "kind": "value",
+      "value": "俄文"
+    },
+    {
+      "key": "r:zh-Hant-HK|i:ar",
+      "kind": "value",
+      "value": "阿拉伯文"
+    },
+    {
+      "key": "r:zh-Hant-HK|i:eng",
+      "kind": "value",
+      "value": "英文"
+    },
+    {
+      "key": "r:zh-Hant-HK|i:zh-Hant",
+      "kind": "value",
+      "value": "中文"
+    },
+    {
+      "key": "r:en_GB|i:fr",
+      "kind": "value",
+      "value": "French"
+    },
+    {
+      "key": "r:en_GB|i:pt",
+      "kind": "value",
+      "value": "Portuguese"
+    },
+    {
+      "key": "r:en_GB|i:ru",
+      "kind": "value",
+      "value": "Russian"
+    },
+    {
+      "key": "r:en_GB|i:ar",
+      "kind": "value",
+      "value": "Arabic"
+    },
+    {
+      "key": "r:en_GB|i:eng",
+      "kind": "value",
+      "value": "English"
+    },
+    {
+      "key": "r:en_GB|i:zh-Hant",
+      "kind": "value",
+      "value": "Chinese"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59fceb396e34cf60e68767d9c614a89599c4c06871d1836cbd04898bb874c735"
+}

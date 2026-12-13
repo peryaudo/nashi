@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/Locale/language_properties_of_locales",
+  "records": [
+    {
+      "key": "i:en_US",
+      "kind": "value",
+      "value": ["en", "Latn", "US", "US", "nil", "nil", "USD", "standard", "ussystem", "latn", "sunday", "oneToTwelve"]
+    },
+    {
+      "key": "i:en_GB",
+      "kind": "value",
+      "value": ["en", "Latn", "GB", "GB", "nil", "nil", "GBP", "standard", "uksystem", "latn", "monday", "zeroToTwentyThree"]
+    },
+    {
+      "key": "i:fr_FR",
+      "kind": "value",
+      "value": ["fr", "Latn", "FR", "FR", "nil", "nil", "EUR", "standard", "metric", "latn", "monday", "zeroToTwentyThree"]
+    },
+    {
+      "key": "i:de_DE",
+      "kind": "value",
+      "value": ["de", "Latn", "DE", "DE", "nil", "nil", "EUR", "standard", "metric", "latn", "monday", "zeroToTwentyThree"]
+    },
+    {
+      "key": "i:ja_JP",
+      "kind": "value",
+      "value": ["ja", "Jpan", "JP", "JP", "nil", "nil", "JPY", "standard", "metric", "latn", "sunday", "zeroToTwentyThree"]
+    },
+    {
+      "key": "i:zh-Hant-HK",
+      "kind": "value",
+      "value": ["zh", "Hant", "HK", "HK", "nil", "nil", "HKD", "standard", "metric", "latn", "sunday", "oneToTwelve"]
+    },
+    {
+      "key": "i:ar_EG",
+      "kind": "value",
+      "value": ["ar", "Arab", "EG", "EG", "nil", "nil", "EGP", "standard", "metric", "arab", "saturday", "oneToTwelve"]
+    },
+    {
+      "key": "i:ar-AE",
+      "kind": "value",
+      "value": ["ar", "Arab", "AE", "AE", "nil", "nil", "AED", "standard", "metric", "latn", "monday", "oneToTwelve"]
+    },
+    {
+      "key": "i:hi_IN",
+      "kind": "value",
+      "value": ["hi", "Deva", "IN", "IN", "nil", "nil", "INR", "standard", "metric", "latn", "sunday", "oneToTwelve"]
+    },
+    {
+      "key": "i:en_US_POSIX",
+      "kind": "value",
+      "value": ["en", "Latn", "US", "US", "nil", "POSIX", "USD", "standard", "ussystem", "latn", "sunday", "oneToTwelve"]
+    },
+    {
+      "key": "i:es_419",
+      "kind": "value",
+      "value": ["es", "Latn", "419", "419", "nil", "nil", "nil", "standard", "metric", "latn", "monday", "oneToTwelve"]
+    },
+    {
+      "key": "i:pt_BR",
+      "kind": "value",
+      "value": ["pt", "Latn", "BR", "BR", "nil", "nil", "BRL", "standard", "metric", "latn", "sunday", "zeroToTwentyThree"]
+    },
+    {
+      "key": "i:ru_RU",
+      "kind": "value",
+      "value": ["ru", "Cyrl", "RU", "RU", "nil", "nil", "RUB", "standard", "metric", "latn", "monday", "zeroToTwentyThree"]
+    },
+    {
+      "key": "i:th_TH",
+      "kind": "value",
+      "value": ["th", "Thai", "TH", "TH", "nil", "nil", "THB", "standard", "metric", "latn", "sunday", "zeroToTwentyThree"]
+    },
+    {
+      "key": "i:he_IL",
+      "kind": "value",
+      "value": ["he", "Hebr", "IL", "IL", "nil", "nil", "ILS", "standard", "metric", "latn", "sunday", "zeroToTwentyThree"]
+    },
+    {
+      "key": "i:",
+      "kind": "value",
+      "value": ["nil", "nil", "nil", "nil", "nil", "nil", "nil", "standard", "ussystem", "latn", "sunday", "oneToTwelve"]
+    },
+    {
+      "key": "i:root",
+      "kind": "value",
+      "value": ["root", "nil", "nil", "nil", "nil", "nil", "nil", "standard", "metric", "latn", "monday", "oneToTwelve"]
+    },
+    {
+      "key": "i:xx_YY",
+      "kind": "value",
+      "value": ["xx", "nil", "YY", "YY", "nil", "nil", "nil", "standard", "metric", "latn", "monday", "zeroToTwentyThree"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2e1fa137df9ab60c7e3edca1e194f8ac24321f44b84e9ddb5522ec49ccf8183"
+}

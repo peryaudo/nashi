@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_case_IdentifierType_bcp47",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d79360a8a22895b384c709a9c72f686955c3e736fd1b29ddd9cd5c54eff98c64"
+}

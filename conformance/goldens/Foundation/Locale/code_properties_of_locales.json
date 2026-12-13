@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/Locale/code_properties_of_locales",
+  "records": [
+    {
+      "key": "i:en_US",
+      "kind": "value",
+      "value": ["en", "US", "nil", "nil", "standard", "en_US", "USD", "gregorian", "false", "nil"]
+    },
+    {
+      "key": "i:en_GB",
+      "kind": "value",
+      "value": ["en", "GB", "nil", "nil", "standard", "en_GB", "GBP", "gregorian", "true", "nil"]
+    },
+    {
+      "key": "i:fr_FR",
+      "kind": "value",
+      "value": ["fr", "FR", "nil", "nil", "standard", "fr_FR", "EUR", "gregorian", "true", "nil"]
+    },
+    {
+      "key": "i:de_DE",
+      "kind": "value",
+      "value": ["de", "DE", "nil", "nil", "standard", "de_DE", "EUR", "gregorian", "true", "nil"]
+    },
+    {
+      "key": "i:ja_JP",
+      "kind": "value",
+      "value": ["ja", "JP", "nil", "nil", "standard", "ja_JP", "JPY", "gregorian", "true", "nil"]
+    },
+    {
+      "key": "i:zh-Hant-HK",
+      "kind": "value",
+      "value": ["zh", "HK", "Hant", "nil", "standard", "zh-Hant-HK", "HKD", "gregorian", "true", "nil"]
+    },
+    {
+      "key": "i:ar_EG",
+      "kind": "value",
+      "value": ["ar", "EG", "nil", "nil", "standard", "ar_EG", "EGP", "gregorian", "true", "nil"]
+    },
+    {
+      "key": "i:ar-AE",
+      "kind": "value",
+      "value": ["ar", "AE", "nil", "nil", "standard", "ar-AE", "AED", "gregorian", "true", "nil"]
+    },
+    {
+      "key": "i:hi_IN",
+      "kind": "value",
+      "value": ["hi", "IN", "nil", "nil", "standard", "hi_IN", "INR", "gregorian", "true", "nil"]
+    },
+    {
+      "key": "i:en_US_POSIX",
+      "kind": "value",
+      "value": ["en", "US", "nil", "POSIX", "standard", "en_US_POSIX", "USD", "gregorian", "false", "nil"]
+    },
+    {
+      "key": "i:es_419",
+      "kind": "value",
+      "value": ["es", "419", "nil", "nil", "standard", "es_419", "nil", "gregorian", "true", "nil"]
+    },
+    {
+      "key": "i:pt_BR",
+      "kind": "value",
+      "value": ["pt", "BR", "nil", "nil", "standard", "pt_BR", "BRL", "gregorian", "true", "nil"]
+    },
+    {
+      "key": "i:ru_RU",
+      "kind": "value",
+      "value": ["ru", "RU", "nil", "nil", "standard", "ru_RU", "RUB", "gregorian", "true", "nil"]
+    },
+    {
+      "key": "i:th_TH",
+      "kind": "value",
+      "value": ["th", "TH", "nil", "nil", "standard", "th_TH", "THB", "buddhist", "true", "nil"]
+    },
+    {
+      "key": "i:he_IL",
+      "kind": "value",
+      "value": ["he", "IL", "nil", "nil", "standard", "he_IL", "ILS", "gregorian", "true", "nil"]
+    },
+    {
+      "key": "i:",
+      "kind": "value",
+      "value": ["nil", "nil", "nil", "nil", "standard", "", "nil", "gregorian", "false", "nil"]
+    },
+    {
+      "key": "i:root",
+      "kind": "value",
+      "value": ["root", "nil", "nil", "nil", "standard", "root", "nil", "gregorian", "true", "nil"]
+    },
+    {
+      "key": "i:xx_YY",
+      "kind": "value",
+      "value": ["xx", "YY", "nil", "nil", "standard", "xx_YY", "nil", "gregorian", "true", "nil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4bf2a1900df1463ee3e25090fa72f7f22d36ab59cffd314c8e5fe2cc0592bf57"
+}

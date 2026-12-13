@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_exemplarCharacterSet",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7231083072cbd778f1b158f92974fa0ff7a78e02fcbc15c180406b3532a5d328"
+}

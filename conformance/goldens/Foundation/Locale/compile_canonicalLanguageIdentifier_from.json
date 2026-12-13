@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_canonicalLanguageIdentifier_from",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f0c7194879f86dfaf1aa49d871aa8cd604cd6a9ddcb4d810375eb1af15e7cef"
+}

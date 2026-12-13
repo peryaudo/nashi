@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_Region_world",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f031b6ae519d71348ae8e30435c5147f5b3eb657a027df9767b8dabfd3ffedd8"
+}

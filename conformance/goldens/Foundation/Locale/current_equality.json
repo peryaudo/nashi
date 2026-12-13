@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/Locale/current_equality",
+  "records": [
+    {
+      "key": "currentSelf",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "currentAuto",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "autoSelf",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "currentRebuilt",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "autoRebuilt",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "currentHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "autoHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d555e9cfb932a71012a2364368055dc7237802f1cbfbbb7c1cc94d01cb0c8d8"
+}

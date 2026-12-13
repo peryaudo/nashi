@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_variantCode",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73405ccfc90f1d81fe2a19f8dabb0e36085998a814d8078370be5c5763598b46"
+}

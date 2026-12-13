@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_currencySymbol",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "452883e934253d836f4a910ff4d7b636e0a89cc4f15085c50260959168e12039"
+}

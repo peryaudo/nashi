@@ -1,0 +1,83 @@
+{
+  "probe": "Foundation/Locale/localized_string_for_region_code_other",
+  "records": [
+    {
+      "key": "r:de_DE|i:DE",
+      "kind": "value",
+      "value": "Deutschland"
+    },
+    {
+      "key": "r:de_DE|i:BR",
+      "kind": "value",
+      "value": "Brasilien"
+    },
+    {
+      "key": "r:de_DE|i:CN",
+      "kind": "value",
+      "value": "China, Festland"
+    },
+    {
+      "key": "r:de_DE|i:EU",
+      "kind": "value",
+      "value": "Europäische Union"
+    },
+    {
+      "key": "r:de_DE|i:UN",
+      "kind": "value",
+      "value": "Vereinte Nationen"
+    },
+    {
+      "key": "r:zh-Hant-HK|i:DE",
+      "kind": "value",
+      "value": "德國"
+    },
+    {
+      "key": "r:zh-Hant-HK|i:BR",
+      "kind": "value",
+      "value": "巴西"
+    },
+    {
+      "key": "r:zh-Hant-HK|i:CN",
+      "kind": "value",
+      "value": "中國大陸"
+    },
+    {
+      "key": "r:zh-Hant-HK|i:EU",
+      "kind": "value",
+      "value": "歐盟"
+    },
+    {
+      "key": "r:zh-Hant-HK|i:UN",
+      "kind": "value",
+      "value": "聯合國"
+    },
+    {
+      "key": "r:en_GB|i:DE",
+      "kind": "value",
+      "value": "Germany"
+    },
+    {
+      "key": "r:en_GB|i:BR",
+      "kind": "value",
+      "value": "Brazil"
+    },
+    {
+      "key": "r:en_GB|i:CN",
+      "kind": "value",
+      "value": "China mainland"
+    },
+    {
+      "key": "r:en_GB|i:EU",
+      "kind": "value",
+      "value": "European Union"
+    },
+    {
+      "key": "r:en_GB|i:UN",
+      "kind": "value",
+      "value": "United Nations"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20ff424b25c5a9740dee6421111ac11e55ba6418de5e10b30c1fce1b2f4cc59e"
+}

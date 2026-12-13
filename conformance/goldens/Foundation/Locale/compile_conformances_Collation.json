@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_conformances_Collation",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89d006fca6bdaac0f362dad2bc5d11b1b61fa86be8da712cd15de2db8a8c4755"
+}

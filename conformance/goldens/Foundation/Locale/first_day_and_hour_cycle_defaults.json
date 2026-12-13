@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/Locale/first_day_and_hour_cycle_defaults",
+  "records": [
+    {
+      "key": "i:en_US",
+      "kind": "value",
+      "value": ["sunday", "oneToTwelve"]
+    },
+    {
+      "key": "i:en_GB",
+      "kind": "value",
+      "value": ["monday", "zeroToTwentyThree"]
+    },
+    {
+      "key": "i:fr_FR",
+      "kind": "value",
+      "value": ["monday", "zeroToTwentyThree"]
+    },
+    {
+      "key": "i:de_DE",
+      "kind": "value",
+      "value": ["monday", "zeroToTwentyThree"]
+    },
+    {
+      "key": "i:ja_JP",
+      "kind": "value",
+      "value": ["sunday", "zeroToTwentyThree"]
+    },
+    {
+      "key": "i:ar_EG",
+      "kind": "value",
+      "value": ["saturday", "oneToTwelve"]
+    },
+    {
+      "key": "i:he_IL",
+      "kind": "value",
+      "value": ["sunday", "zeroToTwentyThree"]
+    },
+    {
+      "key": "i:hi_IN",
+      "kind": "value",
+      "value": ["sunday", "oneToTwelve"]
+    },
+    {
+      "key": "i:en_US@fw=mon",
+      "kind": "value",
+      "value": ["monday", "oneToTwelve"]
+    },
+    {
+      "key": "i:en_US@hc=h23",
+      "kind": "value",
+      "value": ["sunday", "oneToTwelve"]
+    },
+    {
+      "key": "i:en_GB@hc=h12",
+      "kind": "value",
+      "value": ["monday", "zeroToTwentyThree"]
+    },
+    {
+      "key": "i:de_DE@hc=h11",
+      "kind": "value",
+      "value": ["monday", "zeroToTwentyThree"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cd0406fa355d36780b1a1717f7fe00939641a16833467ec24478ad430b835f4"
+}

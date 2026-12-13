@@ -1,0 +1,118 @@
+{
+  "probe": "Foundation/Locale/nslocale_key_raw_values",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "kCFLocaleIdentifierKey"
+    },
+    {
+      "key": "languageCode",
+      "kind": "value",
+      "value": "kCFLocaleLanguageCodeKey"
+    },
+    {
+      "key": "countryCode",
+      "kind": "value",
+      "value": "kCFLocaleCountryCodeKey"
+    },
+    {
+      "key": "scriptCode",
+      "kind": "value",
+      "value": "kCFLocaleScriptCodeKey"
+    },
+    {
+      "key": "variantCode",
+      "kind": "value",
+      "value": "kCFLocaleVariantCodeKey"
+    },
+    {
+      "key": "exemplarCharacterSet",
+      "kind": "value",
+      "value": "kCFLocaleExemplarCharacterSetKey"
+    },
+    {
+      "key": "calendar",
+      "kind": "value",
+      "value": "kCFLocaleCalendarKey"
+    },
+    {
+      "key": "collationIdentifier",
+      "kind": "value",
+      "value": "collation"
+    },
+    {
+      "key": "usesMetricSystem",
+      "kind": "value",
+      "value": "kCFLocaleUsesMetricSystemKey"
+    },
+    {
+      "key": "measurementSystem",
+      "kind": "value",
+      "value": "kCFLocaleMeasurementSystemKey"
+    },
+    {
+      "key": "decimalSeparator",
+      "kind": "value",
+      "value": "kCFLocaleDecimalSeparatorKey"
+    },
+    {
+      "key": "groupingSeparator",
+      "kind": "value",
+      "value": "kCFLocaleGroupingSeparatorKey"
+    },
+    {
+      "key": "currencySymbol",
+      "kind": "value",
+      "value": "kCFLocaleCurrencySymbolKey"
+    },
+    {
+      "key": "currencyCode",
+      "kind": "value",
+      "value": "currency"
+    },
+    {
+      "key": "collatorIdentifier",
+      "kind": "value",
+      "value": "kCFLocaleCollatorIdentifierKey"
+    },
+    {
+      "key": "quotationBegin",
+      "kind": "value",
+      "value": "kCFLocaleQuotationBeginDelimiterKey"
+    },
+    {
+      "key": "quotationEnd",
+      "kind": "value",
+      "value": "kCFLocaleQuotationEndDelimiterKey"
+    },
+    {
+      "key": "altQuotationBegin",
+      "kind": "value",
+      "value": "kCFLocaleAlternateQuotationBeginDelimiterKey"
+    },
+    {
+      "key": "altQuotationEnd",
+      "kind": "value",
+      "value": "kCFLocaleAlternateQuotationEndDelimiterKey"
+    },
+    {
+      "key": "customEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "customHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "different",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54302a8a992c5eca0027dca6bd8c1b21ff15a9d67e5394f27bcdf05aade8d8db"
+}

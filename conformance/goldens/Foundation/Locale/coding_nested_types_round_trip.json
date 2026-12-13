@@ -1,0 +1,83 @@
+{
+  "probe": "Foundation/Locale/coding_nested_types_round_trip",
+  "records": [
+    {
+      "key": "Components",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Language",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "LanguageComponents",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "LanguageCode",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Region",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Script",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Currency",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Variant",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Subdivision",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Collation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "NumberingSystem",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "MeasurementSystem",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Weekday",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "HourCycle",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Category",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17a0b3980afdb008a726019fc991b12339163c64075eb97d03f890c2207b98df"
+}

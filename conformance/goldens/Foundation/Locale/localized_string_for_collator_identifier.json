@@ -1,0 +1,133 @@
+{
+  "probe": "Foundation/Locale/localized_string_for_collator_identifier",
+  "records": [
+    {
+      "key": "r:en_US|i:phonebook",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US|i:pinyin",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US|i:standard",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US|i:xx",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:fr_FR|i:phonebook",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:fr_FR|i:pinyin",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:fr_FR|i:standard",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:fr_FR|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:fr_FR|i:xx",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:ja_JP|i:phonebook",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:ja_JP|i:pinyin",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:ja_JP|i:standard",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:ja_JP|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:ja_JP|i:xx",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US_POSIX|i:phonebook",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US_POSIX|i:pinyin",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US_POSIX|i:standard",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US_POSIX|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US_POSIX|i:xx",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:|i:phonebook",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:|i:pinyin",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:|i:standard",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:|i:xx",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2d76a2f836c03eec091128e5f0627cb2883118a05365286d89c15892dc54b72"
+}

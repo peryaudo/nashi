@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/Locale/region_hierarchy",
+  "records": [
+    {
+      "key": "i:US",
+      "kind": "value",
+      "value": ["021", "019", "021", "territory", ""]
+    },
+    {
+      "key": "i:021",
+      "kind": "value",
+      "value": ["019", "019", "nil", "subcontinent", "BM,CA,GL,PM,US"]
+    },
+    {
+      "key": "i:019",
+      "kind": "value",
+      "value": ["001", "nil", "nil", "continent", "021,013,029,005"]
+    },
+    {
+      "key": "i:150",
+      "kind": "value",
+      "value": ["001", "nil", "nil", "continent", "154,155,151,039"]
+    },
+    {
+      "key": "i:001",
+      "kind": "value",
+      "value": ["nil", "nil", "nil", "world", "019,002,150,142,009"]
+    },
+    {
+      "key": "i:419",
+      "kind": "value",
+      "value": ["nil", "nil", "nil", "grouping", "013,029,005"]
+    },
+    {
+      "key": "i:EU",
+      "kind": "value",
+      "value": ["nil", "nil", "nil", "grouping", "AT,BE,CY,CZ,DE,DK,EE,ES,FI,FR,GR,HR,HU,IE,IT,LT,LU,LV,MT,NL,PL,PT,SE,SI,SK,BG,RO"]
+    },
+    {
+      "key": "i:ZZ",
+      "kind": "value",
+      "value": ["nil", "nil", "nil", "nil", ""]
+    },
+    {
+      "key": "i:AQ",
+      "kind": "value",
+      "value": ["QO", "009", "QO", "territory", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "085d2f4db28eae8bd19b0d31c182d42b874408dcf8a72a2707db8269749203a3"
+}

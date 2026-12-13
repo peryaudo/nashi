@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/Locale/coding_decode_errors",
+  "records": [
+    {
+      "key": "localeString",
+      "kind": "value",
+      "value": "typeMismatch:Index 0"
+    },
+    {
+      "key": "localeEmpty",
+      "kind": "value",
+      "value": "keyNotFound:identifier:Index 0"
+    },
+    {
+      "key": "localeNumber",
+      "kind": "value",
+      "value": "typeMismatch:Index 0/identifier"
+    },
+    {
+      "key": "localeProper",
+      "kind": "value",
+      "value": "ok:1"
+    },
+    {
+      "key": "weekdayString",
+      "kind": "value",
+      "value": "dataCorrupted:Index 0"
+    },
+    {
+      "key": "weekdayNumber",
+      "kind": "value",
+      "value": "typeMismatch:Index 0"
+    },
+    {
+      "key": "weekdayOutOfRange",
+      "kind": "value",
+      "value": "typeMismatch:Index 0"
+    },
+    {
+      "key": "hourCycleString",
+      "kind": "value",
+      "value": "ok:1"
+    },
+    {
+      "key": "hourCycleNumber",
+      "kind": "value",
+      "value": "typeMismatch:Index 0"
+    },
+    {
+      "key": "regionNumber",
+      "kind": "value",
+      "value": "typeMismatch:Index 0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "022e4105c4d1f0f251950d47d0a6faa8b7f876706ea56c19976fcf6c086ab7b3"
+}

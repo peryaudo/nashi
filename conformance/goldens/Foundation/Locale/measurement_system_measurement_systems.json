@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/measurement_system_measurement_systems",
+  "records": [
+    {
+      "key": "list",
+      "kind": "value",
+      "value": ["metric", "ussystem", "uksystem"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "791a8657d37a865a6c14ea43b6a3df514b7b5b31117b2057669aec0d9cbf3358"
+}

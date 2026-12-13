@@ -1,0 +1,508 @@
+{
+  "probe": "Foundation/Locale/language_equivalence",
+  "records": [
+    {
+      "key": "a:en|b:en",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "a:en|b:en-US",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "a:en|b:en-Latn",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "a:en|b:en-Latn-US",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "a:en|b:en-GB",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:en|b:zh-TW",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "a:en|b:zh-Hant",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:en|b:ar",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "a:en|b:xx",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "a:en|b:",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "a:en-US|b:en",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "a:en-US|b:en-US",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "a:en-US|b:en-Latn",
+      "kind": "value",
+      "value": [true, true, false]
+    },
+    {
+      "key": "a:en-US|b:en-Latn-US",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "a:en-US|b:en-GB",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:en-US|b:zh-TW",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:en-US|b:zh-Hant",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:en-US|b:ar",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:en-US|b:xx",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:en-US|b:",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:en-Latn|b:en",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "a:en-Latn|b:en-US",
+      "kind": "value",
+      "value": [true, true, false]
+    },
+    {
+      "key": "a:en-Latn|b:en-Latn",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "a:en-Latn|b:en-Latn-US",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "a:en-Latn|b:en-GB",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:en-Latn|b:zh-TW",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:en-Latn|b:zh-Hant",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:en-Latn|b:ar",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:en-Latn|b:xx",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:en-Latn|b:",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:en-Latn-US|b:en",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "a:en-Latn-US|b:en-US",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "a:en-Latn-US|b:en-Latn",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "a:en-Latn-US|b:en-Latn-US",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "a:en-Latn-US|b:en-GB",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:en-Latn-US|b:zh-TW",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:en-Latn-US|b:zh-Hant",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:en-Latn-US|b:ar",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:en-Latn-US|b:xx",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:en-Latn-US|b:",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:en-GB|b:en",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:en-GB|b:en-US",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:en-GB|b:en-Latn",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:en-GB|b:en-Latn-US",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:en-GB|b:en-GB",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "a:en-GB|b:zh-TW",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:en-GB|b:zh-Hant",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:en-GB|b:ar",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:en-GB|b:xx",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:en-GB|b:",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:zh-TW|b:en",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "a:zh-TW|b:en-US",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:zh-TW|b:en-Latn",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:zh-TW|b:en-Latn-US",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:zh-TW|b:en-GB",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:zh-TW|b:zh-TW",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "a:zh-TW|b:zh-Hant",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "a:zh-TW|b:ar",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "a:zh-TW|b:xx",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "a:zh-TW|b:",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "a:zh-Hant|b:en",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:zh-Hant|b:en-US",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:zh-Hant|b:en-Latn",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:zh-Hant|b:en-Latn-US",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:zh-Hant|b:en-GB",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:zh-Hant|b:zh-TW",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "a:zh-Hant|b:zh-Hant",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "a:zh-Hant|b:ar",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:zh-Hant|b:xx",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:zh-Hant|b:",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:ar|b:en",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "a:ar|b:en-US",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:ar|b:en-Latn",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:ar|b:en-Latn-US",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:ar|b:en-GB",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:ar|b:zh-TW",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "a:ar|b:zh-Hant",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:ar|b:ar",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "a:ar|b:xx",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "a:ar|b:",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "a:xx|b:en",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "a:xx|b:en-US",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:xx|b:en-Latn",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:xx|b:en-Latn-US",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:xx|b:en-GB",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:xx|b:zh-TW",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "a:xx|b:zh-Hant",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:xx|b:ar",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "a:xx|b:xx",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "a:xx|b:",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "a:|b:en",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "a:|b:en-US",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:|b:en-Latn",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:|b:en-Latn-US",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:|b:en-GB",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:|b:zh-TW",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "a:|b:zh-Hant",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "a:|b:ar",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "a:|b:xx",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "a:|b:",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be4d7e506262566cd568725e11ee527dd146443b44720306a6c15b80e948c793"
+}

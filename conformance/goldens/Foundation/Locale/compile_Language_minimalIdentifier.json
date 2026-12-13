@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_Language_minimalIdentifier",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd0b13ffdf59a8c2d8071a5aebe93b927ae920f08cee08cfbfde86a6f27fe5f0"
+}

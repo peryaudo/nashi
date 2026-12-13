@@ -1,0 +1,32 @@
+{
+  "probe": "Foundation/Locale/components_from_identifier_other",
+  "records": [
+    {
+      "key": "i:de_DE@collation=phonebook",
+      "kind": "value",
+      "value": {
+        "collation": "phonebook",
+        "kCFLocaleCountryCodeKey": "DE",
+        "kCFLocaleLanguageCodeKey": "de"
+      }
+    },
+    {
+      "key": "i:pt-BR",
+      "kind": "value",
+      "value": {
+        "kCFLocaleCountryCodeKey": "BR",
+        "kCFLocaleLanguageCodeKey": "pt"
+      }
+    },
+    {
+      "key": "i:en",
+      "kind": "value",
+      "value": {
+        "kCFLocaleLanguageCodeKey": "en"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1693b5796c0eff174f28b6758483b790f637d0f7a4ac1ccf23e4c56ddd881f0"
+}

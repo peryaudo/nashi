@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/Locale/windows_locale_code",
+  "records": [
+    {
+      "key": "to:en_US",
+      "kind": "value",
+      "value": 1033
+    },
+    {
+      "key": "to:ja_JP",
+      "kind": "value",
+      "value": 1041
+    },
+    {
+      "key": "to:fr",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "to:xx",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "to:de_DE",
+      "kind": "value",
+      "value": 1031
+    },
+    {
+      "key": "to:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "from:1033",
+      "kind": "value",
+      "value": "en_US"
+    },
+    {
+      "key": "from:1041",
+      "kind": "value",
+      "value": "ja_JP"
+    },
+    {
+      "key": "from:1036",
+      "kind": "value",
+      "value": "fr_FR"
+    },
+    {
+      "key": "from:0",
+      "kind": "value",
+      "value": "root"
+    },
+    {
+      "key": "from:-1",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "from:2147483647",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "from:1031",
+      "kind": "value",
+      "value": "de_DE"
+    },
+    {
+      "key": "from:2057",
+      "kind": "value",
+      "value": "en_GB"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b2caa0536d2219ed686d404c7c1eeceb6b0884138760c0fdc8fa5167fc5bea0"
+}

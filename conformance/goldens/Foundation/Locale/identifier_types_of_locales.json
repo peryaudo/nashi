@@ -1,0 +1,108 @@
+{
+  "probe": "Foundation/Locale/identifier_types_of_locales",
+  "records": [
+    {
+      "key": "i:en_US",
+      "kind": "value",
+      "value": ["en_US", "en-US", "en_US"]
+    },
+    {
+      "key": "i:en-US",
+      "kind": "value",
+      "value": ["en_US", "en-US", "en_US"]
+    },
+    {
+      "key": "i:EN_us",
+      "kind": "value",
+      "value": ["en_US", "en-US", "en_US"]
+    },
+    {
+      "key": "i:en_us",
+      "kind": "value",
+      "value": ["en_US", "en-US", "en_US"]
+    },
+    {
+      "key": "i:en",
+      "kind": "value",
+      "value": ["en", "en", "en"]
+    },
+    {
+      "key": "i:en-u-ca-japanese",
+      "kind": "value",
+      "value": ["en@calendar=japanese", "en-u-ca-japanese", "en_u_ca_japanese"]
+    },
+    {
+      "key": "i:en@calendar=japanese",
+      "kind": "value",
+      "value": ["en@calendar=japanese", "en-u-ca-japanese", "en_u_ca_japanese"]
+    },
+    {
+      "key": "i:en_US@calendar=japanese;numbers=arab",
+      "kind": "value",
+      "value": ["en_US@calendar=japanese;numbers=arab", "en-US-u-ca-japanese-nu-arab", "en_US_u_ca_japanese_nu_arab"]
+    },
+    {
+      "key": "i:en-US-u-nu-arab-ca-japanese",
+      "kind": "value",
+      "value": ["en_US@calendar=japanese;numbers=arab", "en-US-u-ca-japanese-nu-arab", "en_US_u_ca_japanese_nu_arab"]
+    },
+    {
+      "key": "i:zh_Hant_HK",
+      "kind": "value",
+      "value": ["zh_HK", "zh-HK", "zh_HK"]
+    },
+    {
+      "key": "i:zh-Hant-HK",
+      "kind": "value",
+      "value": ["zh_Hant_HK", "zh-Hant-HK", "zh_Hant_HK"]
+    },
+    {
+      "key": "i:sr_Latn",
+      "kind": "value",
+      "value": ["sr_Latn", "sr-Latn", "sr_Latn"]
+    },
+    {
+      "key": "i:en_POSIX",
+      "kind": "value",
+      "value": ["en__POSIX", "en-u-va-posix", "en_u_va_posix"]
+    },
+    {
+      "key": "i:iw_IL",
+      "kind": "value",
+      "value": ["he_IL", "he-IL", "he_IL"]
+    },
+    {
+      "key": "i:no_NO",
+      "kind": "value",
+      "value": ["nb_NO", "nb-NO", "nb_NO"]
+    },
+    {
+      "key": "i:xx_YY",
+      "kind": "value",
+      "value": ["xx_YY", "xx-YY", "xx_YY"]
+    },
+    {
+      "key": "i:",
+      "kind": "value",
+      "value": ["", "und", "root"]
+    },
+    {
+      "key": "i:root",
+      "kind": "value",
+      "value": ["root", "root", "root"]
+    },
+    {
+      "key": "i:123",
+      "kind": "value",
+      "value": ["123", "und", "root"]
+    },
+    {
+      "key": "i:en_US_POSIX",
+      "kind": "value",
+      "value": ["en_US_POSIX", "en-US-u-va-posix", "en_US_u_va_posix"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a235150c98f86f1847377abc80cbe9a83e9a5dca516b2cd2fb186129896049f"
+}

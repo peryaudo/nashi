@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Locale/coding_locale_json_other",
+  "records": [
+    {
+      "key": "fr",
+      "kind": "value",
+      "value": "[{\"current\":0,\"identifier\":\"fr_FR\"}]"
+    },
+    {
+      "key": "zh",
+      "kind": "value",
+      "value": "[{\"current\":0,\"identifier\":\"zh-Hant-HK\"}]"
+    },
+    {
+      "key": "components",
+      "kind": "value",
+      "value": "[{\"currency\":\"CHF\",\"languageComponents\":{\"languageCode\":\"de\",\"region\":\"DE\"}}]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0bbb40ee6ad5dc635af084528f38843925226062beae1f4ce62455b9e6df32e"
+}

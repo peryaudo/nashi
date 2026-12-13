@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_case_Weekday_monday",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c276b46926e3cb5d43967acd1389ab7683d3610f62d429faa13dd42cfd99c191"
+}

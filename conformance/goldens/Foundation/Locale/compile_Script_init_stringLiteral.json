@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_Script_init_stringLiteral",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23b2bfebd04c087836af1931ce13189c69e26874a8caf64549017f064e9ea213"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Locale/collation_identifiers",
+  "records": [
+    {
+      "key": "i:en_US",
+      "kind": "value",
+      "value": ["standard", "en_US", "standard"]
+    },
+    {
+      "key": "i:en_US@collation=phonebook",
+      "kind": "value",
+      "value": ["phonebook", "en_US@collation=phonebook", "phonebook"]
+    },
+    {
+      "key": "i:de_DE@collation=phonebook",
+      "kind": "value",
+      "value": ["phonebook", "de_DE@collation=phonebook", "phonebook"]
+    },
+    {
+      "key": "i:zh@collation=pinyin",
+      "kind": "value",
+      "value": ["pinyin", "zh@collation=pinyin", "pinyin"]
+    },
+    {
+      "key": "i:en_US@co=phonetic",
+      "kind": "value",
+      "value": ["standard", "en_US@co=phonetic", "standard"]
+    },
+    {
+      "key": "i:en-u-co-pinyin",
+      "kind": "value",
+      "value": ["pinyin", "en-u-CO-pinyin", "pinyin"]
+    },
+    {
+      "key": "i:",
+      "kind": "value",
+      "value": ["standard", "", "standard"]
+    },
+    {
+      "key": "i:xx_YY",
+      "kind": "value",
+      "value": ["standard", "xx_YY", "standard"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40036728d64e810911436d648e0570f871d2390d3b6ed9dc177807836cd61d68"
+}

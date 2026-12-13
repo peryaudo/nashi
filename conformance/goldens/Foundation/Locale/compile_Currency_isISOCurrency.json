@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_Currency_isISOCurrency",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91f5ae09e3f098146a755dda9417f68a445a7e27a423c7cd77ca69d156360abe"
+}

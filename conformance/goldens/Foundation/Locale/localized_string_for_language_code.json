@@ -1,0 +1,283 @@
+{
+  "probe": "Foundation/Locale/localized_string_for_language_code",
+  "records": [
+    {
+      "key": "r:en_US|i:es",
+      "kind": "value",
+      "value": "Spanish"
+    },
+    {
+      "key": "r:en_US|i:zh",
+      "kind": "value",
+      "value": "Chinese"
+    },
+    {
+      "key": "r:en_US|i:xx",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US|i:XX",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US|i:en",
+      "kind": "value",
+      "value": "English"
+    },
+    {
+      "key": "r:en_US|i:EN",
+      "kind": "value",
+      "value": "English"
+    },
+    {
+      "key": "r:en_US|i:de",
+      "kind": "value",
+      "value": "German"
+    },
+    {
+      "key": "r:en_US|i:ja",
+      "kind": "value",
+      "value": "Japanese"
+    },
+    {
+      "key": "r:en_US|i:und",
+      "kind": "value",
+      "value": "Unknown language"
+    },
+    {
+      "key": "r:en_US|i:mul",
+      "kind": "value",
+      "value": "Multiple languages"
+    },
+    {
+      "key": "r:fr_FR|i:es",
+      "kind": "value",
+      "value": "espagnol"
+    },
+    {
+      "key": "r:fr_FR|i:zh",
+      "kind": "value",
+      "value": "chinois"
+    },
+    {
+      "key": "r:fr_FR|i:xx",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:fr_FR|i:XX",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:fr_FR|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:fr_FR|i:en",
+      "kind": "value",
+      "value": "anglais"
+    },
+    {
+      "key": "r:fr_FR|i:EN",
+      "kind": "value",
+      "value": "anglais"
+    },
+    {
+      "key": "r:fr_FR|i:de",
+      "kind": "value",
+      "value": "allemand"
+    },
+    {
+      "key": "r:fr_FR|i:ja",
+      "kind": "value",
+      "value": "japonais"
+    },
+    {
+      "key": "r:fr_FR|i:und",
+      "kind": "value",
+      "value": "langue indéterminée"
+    },
+    {
+      "key": "r:fr_FR|i:mul",
+      "kind": "value",
+      "value": "multilingue"
+    },
+    {
+      "key": "r:ja_JP|i:es",
+      "kind": "value",
+      "value": "スペイン語"
+    },
+    {
+      "key": "r:ja_JP|i:zh",
+      "kind": "value",
+      "value": "中国語"
+    },
+    {
+      "key": "r:ja_JP|i:xx",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:ja_JP|i:XX",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:ja_JP|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:ja_JP|i:en",
+      "kind": "value",
+      "value": "英語"
+    },
+    {
+      "key": "r:ja_JP|i:EN",
+      "kind": "value",
+      "value": "英語"
+    },
+    {
+      "key": "r:ja_JP|i:de",
+      "kind": "value",
+      "value": "ドイツ語"
+    },
+    {
+      "key": "r:ja_JP|i:ja",
+      "kind": "value",
+      "value": "日本語"
+    },
+    {
+      "key": "r:ja_JP|i:und",
+      "kind": "value",
+      "value": "言語不明"
+    },
+    {
+      "key": "r:ja_JP|i:mul",
+      "kind": "value",
+      "value": "複数言語"
+    },
+    {
+      "key": "r:en_US_POSIX|i:es",
+      "kind": "value",
+      "value": "Spanish"
+    },
+    {
+      "key": "r:en_US_POSIX|i:zh",
+      "kind": "value",
+      "value": "Chinese"
+    },
+    {
+      "key": "r:en_US_POSIX|i:xx",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US_POSIX|i:XX",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US_POSIX|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US_POSIX|i:en",
+      "kind": "value",
+      "value": "English"
+    },
+    {
+      "key": "r:en_US_POSIX|i:EN",
+      "kind": "value",
+      "value": "English"
+    },
+    {
+      "key": "r:en_US_POSIX|i:de",
+      "kind": "value",
+      "value": "German"
+    },
+    {
+      "key": "r:en_US_POSIX|i:ja",
+      "kind": "value",
+      "value": "Japanese"
+    },
+    {
+      "key": "r:en_US_POSIX|i:und",
+      "kind": "value",
+      "value": "Unknown language"
+    },
+    {
+      "key": "r:en_US_POSIX|i:mul",
+      "kind": "value",
+      "value": "Multiple languages"
+    },
+    {
+      "key": "r:|i:es",
+      "kind": "value",
+      "value": "Spanish"
+    },
+    {
+      "key": "r:|i:zh",
+      "kind": "value",
+      "value": "Chinese"
+    },
+    {
+      "key": "r:|i:xx",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:|i:XX",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:|i:en",
+      "kind": "value",
+      "value": "English"
+    },
+    {
+      "key": "r:|i:EN",
+      "kind": "value",
+      "value": "English"
+    },
+    {
+      "key": "r:|i:de",
+      "kind": "value",
+      "value": "German"
+    },
+    {
+      "key": "r:|i:ja",
+      "kind": "value",
+      "value": "Japanese"
+    },
+    {
+      "key": "r:|i:und",
+      "kind": "value",
+      "value": "Unknown language"
+    },
+    {
+      "key": "r:|i:mul",
+      "kind": "value",
+      "value": "Multiple languages"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57068ab5a4a6083ec7e36c457826250450f151149891054bfe32a4874b89d325"
+}

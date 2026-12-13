@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_Variant_init_arg",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ca473b08cd1e036dd8a75941595bef829d7a5c2234f8a4aa673e1866fc66891"
+}

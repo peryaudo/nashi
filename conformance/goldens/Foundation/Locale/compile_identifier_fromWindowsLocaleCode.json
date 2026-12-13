@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_identifier_fromWindowsLocaleCode",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed52a69c6683c2c79681e91b1cfbc2aba1c3597644e3fa3d4c5977bc042a0ee3"
+}

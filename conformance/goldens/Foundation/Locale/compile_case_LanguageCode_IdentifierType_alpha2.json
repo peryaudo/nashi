@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_case_LanguageCode_IdentifierType_alpha2",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1bd3b72ad45753cdc1fc1c7c467aa8ff4d581c69e086532132e22a85fb2c43ba"
+}

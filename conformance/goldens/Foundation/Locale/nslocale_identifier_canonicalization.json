@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Locale/nslocale_identifier_canonicalization",
+  "records": [
+    {
+      "key": "i:en_GB",
+      "kind": "value",
+      "value": "en_GB"
+    },
+    {
+      "key": "i:es_ES_PREEURO",
+      "kind": "value",
+      "value": "es_ES_PREEURO"
+    },
+    {
+      "key": "i:zh-Hant_HK_POSIX@collation=pinyin;currency=CNY",
+      "kind": "value",
+      "value": "zh-Hant_HK_POSIX@collation=pinyin;currency=CNY"
+    },
+    {
+      "key": "i:en-US",
+      "kind": "value",
+      "value": "en-US"
+    },
+    {
+      "key": "i:EN_us",
+      "kind": "value",
+      "value": "en_US"
+    },
+    {
+      "key": "i:",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "i:xx_YY",
+      "kind": "value",
+      "value": "xx_YY"
+    },
+    {
+      "key": "i:root",
+      "kind": "value",
+      "value": "root"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5df3d1be3b83302f2bd0b937601c1160a4d65e730ec44b9f53072fe355afaa87"
+}

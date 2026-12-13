@@ -1,0 +1,258 @@
+{
+  "probe": "Foundation/Locale/localized_string_for_region_code",
+  "records": [
+    {
+      "key": "r:en_US|i:fr",
+      "kind": "value",
+      "value": "France"
+    },
+    {
+      "key": "r:en_US|i:GB",
+      "kind": "value",
+      "value": "United Kingdom"
+    },
+    {
+      "key": "r:en_US|i:US",
+      "kind": "value",
+      "value": "United States"
+    },
+    {
+      "key": "r:en_US|i:us",
+      "kind": "value",
+      "value": "United States"
+    },
+    {
+      "key": "r:en_US|i:XX",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US|i:001",
+      "kind": "value",
+      "value": "world"
+    },
+    {
+      "key": "r:en_US|i:419",
+      "kind": "value",
+      "value": "Latin America"
+    },
+    {
+      "key": "r:en_US|i:JP",
+      "kind": "value",
+      "value": "Japan"
+    },
+    {
+      "key": "r:en_US|i:ZZ",
+      "kind": "value",
+      "value": "Unknown Region"
+    },
+    {
+      "key": "r:fr_FR|i:fr",
+      "kind": "value",
+      "value": "France"
+    },
+    {
+      "key": "r:fr_FR|i:GB",
+      "kind": "value",
+      "value": "Royaume-Uni"
+    },
+    {
+      "key": "r:fr_FR|i:US",
+      "kind": "value",
+      "value": "États-Unis"
+    },
+    {
+      "key": "r:fr_FR|i:us",
+      "kind": "value",
+      "value": "États-Unis"
+    },
+    {
+      "key": "r:fr_FR|i:XX",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:fr_FR|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:fr_FR|i:001",
+      "kind": "value",
+      "value": "Monde"
+    },
+    {
+      "key": "r:fr_FR|i:419",
+      "kind": "value",
+      "value": "Amérique latine"
+    },
+    {
+      "key": "r:fr_FR|i:JP",
+      "kind": "value",
+      "value": "Japon"
+    },
+    {
+      "key": "r:fr_FR|i:ZZ",
+      "kind": "value",
+      "value": "région indéterminée"
+    },
+    {
+      "key": "r:ja_JP|i:fr",
+      "kind": "value",
+      "value": "フランス"
+    },
+    {
+      "key": "r:ja_JP|i:GB",
+      "kind": "value",
+      "value": "イギリス"
+    },
+    {
+      "key": "r:ja_JP|i:US",
+      "kind": "value",
+      "value": "アメリカ合衆国"
+    },
+    {
+      "key": "r:ja_JP|i:us",
+      "kind": "value",
+      "value": "アメリカ合衆国"
+    },
+    {
+      "key": "r:ja_JP|i:XX",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:ja_JP|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:ja_JP|i:001",
+      "kind": "value",
+      "value": "世界"
+    },
+    {
+      "key": "r:ja_JP|i:419",
+      "kind": "value",
+      "value": "ラテンアメリカ"
+    },
+    {
+      "key": "r:ja_JP|i:JP",
+      "kind": "value",
+      "value": "日本"
+    },
+    {
+      "key": "r:ja_JP|i:ZZ",
+      "kind": "value",
+      "value": "不明な地域"
+    },
+    {
+      "key": "r:en_US_POSIX|i:fr",
+      "kind": "value",
+      "value": "France"
+    },
+    {
+      "key": "r:en_US_POSIX|i:GB",
+      "kind": "value",
+      "value": "United Kingdom"
+    },
+    {
+      "key": "r:en_US_POSIX|i:US",
+      "kind": "value",
+      "value": "United States"
+    },
+    {
+      "key": "r:en_US_POSIX|i:us",
+      "kind": "value",
+      "value": "United States"
+    },
+    {
+      "key": "r:en_US_POSIX|i:XX",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US_POSIX|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US_POSIX|i:001",
+      "kind": "value",
+      "value": "world"
+    },
+    {
+      "key": "r:en_US_POSIX|i:419",
+      "kind": "value",
+      "value": "Latin America"
+    },
+    {
+      "key": "r:en_US_POSIX|i:JP",
+      "kind": "value",
+      "value": "Japan"
+    },
+    {
+      "key": "r:en_US_POSIX|i:ZZ",
+      "kind": "value",
+      "value": "Unknown Region"
+    },
+    {
+      "key": "r:|i:fr",
+      "kind": "value",
+      "value": "France"
+    },
+    {
+      "key": "r:|i:GB",
+      "kind": "value",
+      "value": "United Kingdom"
+    },
+    {
+      "key": "r:|i:US",
+      "kind": "value",
+      "value": "United States"
+    },
+    {
+      "key": "r:|i:us",
+      "kind": "value",
+      "value": "United States"
+    },
+    {
+      "key": "r:|i:XX",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:|i:001",
+      "kind": "value",
+      "value": "world"
+    },
+    {
+      "key": "r:|i:419",
+      "kind": "value",
+      "value": "Latin America"
+    },
+    {
+      "key": "r:|i:JP",
+      "kind": "value",
+      "value": "Japan"
+    },
+    {
+      "key": "r:|i:ZZ",
+      "kind": "value",
+      "value": "Unknown Region"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "091c0c552c2aa26301ce8baa9bec0afcb25b6cf05ab5039ffcd646d105f385ae"
+}

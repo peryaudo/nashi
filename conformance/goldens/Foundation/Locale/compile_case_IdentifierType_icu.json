@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_case_IdentifierType_icu",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1589062813f1ce12dd483caaa1dad65f0cec644199e41366c5ec448b60f00666"
+}

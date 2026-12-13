@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Locale/subdivision_for_region_other",
+  "records": [
+    {
+      "key": "i:FR",
+      "kind": "value",
+      "value": "FRzzzz"
+    },
+    {
+      "key": "i:JP",
+      "kind": "value",
+      "value": "JPzzzz"
+    },
+    {
+      "key": "i:CA",
+      "kind": "value",
+      "value": "CAzzzz"
+    },
+    {
+      "key": "i:419",
+      "kind": "value",
+      "value": "419zzzz"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "531f3cf4a155b16b2baee9970e445f24c4586737abbb334ef94218ba0b8999f3"
+}

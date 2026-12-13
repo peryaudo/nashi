@@ -1,0 +1,108 @@
+{
+  "probe": "Foundation/Locale/canonical_identifier_from",
+  "records": [
+    {
+      "key": "i:en_US",
+      "kind": "value",
+      "value": "en_US"
+    },
+    {
+      "key": "i:en-US",
+      "kind": "value",
+      "value": "en-US"
+    },
+    {
+      "key": "i:EN_us",
+      "kind": "value",
+      "value": "en_US"
+    },
+    {
+      "key": "i:en_us",
+      "kind": "value",
+      "value": "en_US"
+    },
+    {
+      "key": "i:en",
+      "kind": "value",
+      "value": "en"
+    },
+    {
+      "key": "i:en-u-ca-japanese",
+      "kind": "value",
+      "value": "en-u-CA-japanese"
+    },
+    {
+      "key": "i:en@calendar=japanese",
+      "kind": "value",
+      "value": "en@calendar=japanese"
+    },
+    {
+      "key": "i:en_US@calendar=japanese;numbers=arab",
+      "kind": "value",
+      "value": "en_US@calendar=japanese;numbers=arab"
+    },
+    {
+      "key": "i:en-US-u-nu-arab-ca-japanese",
+      "kind": "value",
+      "value": "en-US-u-nu-Arab-ca-japanese"
+    },
+    {
+      "key": "i:zh_Hant_HK",
+      "kind": "value",
+      "value": "zh_HK"
+    },
+    {
+      "key": "i:zh-Hant-HK",
+      "kind": "value",
+      "value": "zh-Hant-HK"
+    },
+    {
+      "key": "i:sr_Latn",
+      "kind": "value",
+      "value": "sr-Latn"
+    },
+    {
+      "key": "i:en_POSIX",
+      "kind": "value",
+      "value": "en-posix"
+    },
+    {
+      "key": "i:iw_IL",
+      "kind": "value",
+      "value": "he_IL"
+    },
+    {
+      "key": "i:no_NO",
+      "kind": "value",
+      "value": "nb_NO"
+    },
+    {
+      "key": "i:xx_YY",
+      "kind": "value",
+      "value": "xx_YY"
+    },
+    {
+      "key": "i:",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "i:root",
+      "kind": "value",
+      "value": "root"
+    },
+    {
+      "key": "i:123",
+      "kind": "value",
+      "value": "123"
+    },
+    {
+      "key": "i:en_US_POSIX",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbfb8a86df4ddb7071fe8880f99a49afe39138512b4ed23739a9e1bc61dba864"
+}

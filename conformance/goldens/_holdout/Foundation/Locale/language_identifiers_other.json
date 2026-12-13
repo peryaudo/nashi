@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Locale/language_identifiers_other",
+  "records": [
+    {
+      "key": "i:fr",
+      "kind": "value",
+      "value": ["fr-Latn-FR", "fr", "root", "fr", "Latn", "nil"]
+    },
+    {
+      "key": "i:fr-CA",
+      "kind": "value",
+      "value": ["fr-Latn-CA", "fr-CA", "fr-Latn-FR", "fr", "Latn", "CA"]
+    },
+    {
+      "key": "i:de-CH",
+      "kind": "value",
+      "value": ["de-Latn-CH", "de-CH", "de-Latn-DE", "de", "Latn", "CH"]
+    },
+    {
+      "key": "i:ko",
+      "kind": "value",
+      "value": ["ko-Kore-KR", "ko", "root", "ko", "Kore", "nil"]
+    },
+    {
+      "key": "i:hi",
+      "kind": "value",
+      "value": ["hi-Deva-IN", "hi", "root", "hi", "Deva", "nil"]
+    },
+    {
+      "key": "i:ru-Cyrl",
+      "kind": "value",
+      "value": ["ru-Cyrl-RU", "ru", "ru-Cyrl-RU", "ru", "Cyrl", "nil"]
+    },
+    {
+      "key": "i:zh-Hans",
+      "kind": "value",
+      "value": ["zh-Hans-CN", "zh", "zh-Hans-CN", "zh", "Hans", "nil"]
+    },
+    {
+      "key": "i:en_US_POSIX",
+      "kind": "value",
+      "value": ["en-Latn-US", "en", "en-Latn-US", "en", "Latn", "US"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b26ce2780196f09246ec1ad8cc6973441891e1829a80b0529994b1e1ce1aa535"
+}

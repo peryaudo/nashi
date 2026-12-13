@@ -1,0 +1,158 @@
+{
+  "probe": "Foundation/Locale/localized_string_for_variant_code",
+  "records": [
+    {
+      "key": "r:en_US|i:POSIX",
+      "kind": "value",
+      "value": "Computer"
+    },
+    {
+      "key": "r:en_US|i:posix",
+      "kind": "value",
+      "value": "Computer"
+    },
+    {
+      "key": "r:en_US|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US|i:XX",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US|i:1901",
+      "kind": "value",
+      "value": "Traditional German orthography"
+    },
+    {
+      "key": "r:en_US|i:PINYIN",
+      "kind": "value",
+      "value": "Pinyin Romanization"
+    },
+    {
+      "key": "r:fr_FR|i:POSIX",
+      "kind": "value",
+      "value": "informatique"
+    },
+    {
+      "key": "r:fr_FR|i:posix",
+      "kind": "value",
+      "value": "informatique"
+    },
+    {
+      "key": "r:fr_FR|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:fr_FR|i:XX",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:fr_FR|i:1901",
+      "kind": "value",
+      "value": "orthographe allemande traditionnelle"
+    },
+    {
+      "key": "r:fr_FR|i:PINYIN",
+      "kind": "value",
+      "value": "pinyin"
+    },
+    {
+      "key": "r:ja_JP|i:POSIX",
+      "kind": "value",
+      "value": "コンピュータ"
+    },
+    {
+      "key": "r:ja_JP|i:posix",
+      "kind": "value",
+      "value": "コンピュータ"
+    },
+    {
+      "key": "r:ja_JP|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:ja_JP|i:XX",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:ja_JP|i:1901",
+      "kind": "value",
+      "value": "ドイツ語旧正書法"
+    },
+    {
+      "key": "r:ja_JP|i:PINYIN",
+      "kind": "value",
+      "value": "ピン音（ローマ字表記法）"
+    },
+    {
+      "key": "r:en_US_POSIX|i:POSIX",
+      "kind": "value",
+      "value": "Computer"
+    },
+    {
+      "key": "r:en_US_POSIX|i:posix",
+      "kind": "value",
+      "value": "Computer"
+    },
+    {
+      "key": "r:en_US_POSIX|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US_POSIX|i:XX",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US_POSIX|i:1901",
+      "kind": "value",
+      "value": "Traditional German orthography"
+    },
+    {
+      "key": "r:en_US_POSIX|i:PINYIN",
+      "kind": "value",
+      "value": "Pinyin Romanization"
+    },
+    {
+      "key": "r:|i:POSIX",
+      "kind": "value",
+      "value": "Computer"
+    },
+    {
+      "key": "r:|i:posix",
+      "kind": "value",
+      "value": "Computer"
+    },
+    {
+      "key": "r:|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:|i:XX",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:|i:1901",
+      "kind": "value",
+      "value": "Traditional German orthography"
+    },
+    {
+      "key": "r:|i:PINYIN",
+      "kind": "value",
+      "value": "Pinyin Romanization"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36b1e9871906131435208dc1463dbdbb817253cc34ea2d5d34759812265bd5c2"
+}

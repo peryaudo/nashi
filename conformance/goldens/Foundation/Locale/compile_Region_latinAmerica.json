@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_Region_latinAmerica",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3855bb487d9f6cf19e28551ed87c57b32a986e67b7e7c0aed1b1f4672fe61f61"
+}

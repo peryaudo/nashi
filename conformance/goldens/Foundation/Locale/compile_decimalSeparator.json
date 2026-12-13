@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_decimalSeparator",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2ba6169cb8e15b339cb9f240629a3ecd7a045aad1e91fb1bb636a519dea57a3"
+}

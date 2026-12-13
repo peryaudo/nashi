@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_groupingSeparator",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b128992effdf793c10554dc296613bb80e1317e0eb9148cdda4b9c11c1d744c1"
+}

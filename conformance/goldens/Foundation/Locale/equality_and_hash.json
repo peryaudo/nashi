@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Locale/equality_and_hash",
+  "records": [
+    {
+      "key": "sameString",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hyphen",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "differentRegion",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "keyword",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hashSameString",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashHyphen",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lowercase",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c55047c3f82c07d0e3dc96559674d9525698033ed5fdbb7449c4a1d01254031"
+}

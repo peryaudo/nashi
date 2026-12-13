@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_NumberingSystem_availableNumberingSystems",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bba1e15afed49234926f755fbcfbac52d4fd3f4ad898c606cd5930cbdfd1e7e2"
+}

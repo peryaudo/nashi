@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Locale/bridge_locale_to_nslocale",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "fr_FR"
+    },
+    {
+      "key": "className",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "roundTripIdentifier",
+      "kind": "value",
+      "value": "fr_FR"
+    },
+    {
+      "key": "currentBack",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "autoBack",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "autoBackIsCurrent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "autoIdentifier",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b65cf8df49525a149ce1658d12848fc6a2a1f5a951cd7809f0cd63f7ff713d37"
+}

@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/Locale/is_iso_flags",
+  "records": [
+    {
+      "key": "i:en",
+      "kind": "value",
+      "value": [true, false, true, false]
+    },
+    {
+      "key": "i:eng",
+      "kind": "value",
+      "value": [true, false, true, false]
+    },
+    {
+      "key": "i:EN",
+      "kind": "value",
+      "value": [true, false, true, false]
+    },
+    {
+      "key": "i:zz",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "i:001",
+      "kind": "value",
+      "value": [false, true, false, false]
+    },
+    {
+      "key": "i:US",
+      "kind": "value",
+      "value": [false, true, false, false]
+    },
+    {
+      "key": "i:us",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "i:Latn",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "i:latn",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "i:Zzzz",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "i:USD",
+      "kind": "value",
+      "value": [false, false, false, true]
+    },
+    {
+      "key": "i:usd",
+      "kind": "value",
+      "value": [false, false, false, true]
+    },
+    {
+      "key": "i:XXX",
+      "kind": "value",
+      "value": [false, true, false, true]
+    },
+    {
+      "key": "i:",
+      "kind": "value",
+      "value": [false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "900a01d933bff5a8b7c0d11f49aeb131535df6a2e37469c7da0d97c48bf417a0"
+}

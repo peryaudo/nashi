@@ -1,0 +1,103 @@
+{
+  "probe": "Foundation/Locale/nslocale_display_name_for_key",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "French (France)"
+    },
+    {
+      "key": "languageCode",
+      "kind": "value",
+      "value": "French"
+    },
+    {
+      "key": "countryCode",
+      "kind": "value",
+      "value": "France"
+    },
+    {
+      "key": "scriptCode",
+      "kind": "value",
+      "value": "Traditional Han"
+    },
+    {
+      "key": "variantCode",
+      "kind": "value",
+      "value": "Computer"
+    },
+    {
+      "key": "currencyCode",
+      "kind": "value",
+      "value": "Euro"
+    },
+    {
+      "key": "currencySymbol",
+      "kind": "value",
+      "value": "€"
+    },
+    {
+      "key": "calendar",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "calendarString",
+      "kind": "value",
+      "value": "Buddhist Calendar"
+    },
+    {
+      "key": "collationIdentifier",
+      "kind": "value",
+      "value": "Phonebook Sort Order"
+    },
+    {
+      "key": "collatorIdentifier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "measurementSystem",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "decimalSeparator",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "groupingSeparator",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "usesMetricSystem",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "exemplarCharacterSet",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "quotationBegin",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "languageCodeInt",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "calendarWrongType",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c52f1e2c9da917ee2d58cd6d49fa2b1d3a769bc6d08d082bfe0aa4c4e499e255"
+}

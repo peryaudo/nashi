@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_Currency_init_arg",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "781904857c9cf519a2621829a76d5aaa1e55404cfd2f46b1726602b6615f41f5"
+}

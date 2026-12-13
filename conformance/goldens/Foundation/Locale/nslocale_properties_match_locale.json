@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Locale/nslocale_properties_match_locale",
+  "records": [
+    {
+      "key": "i:en_US",
+      "kind": "value",
+      "value": ["en_US", "en", "US", "US", "nil", "nil", "en-US", "gregorian", "false", "USD", "standard", "en_US"]
+    },
+    {
+      "key": "i:fr_FR",
+      "kind": "value",
+      "value": ["fr_FR", "fr", "FR", "FR", "nil", "nil", "fr-FR", "gregorian", "true", "EUR", "standard", "fr_FR"]
+    },
+    {
+      "key": "i:ja_JP",
+      "kind": "value",
+      "value": ["ja_JP", "ja", "JP", "JP", "nil", "nil", "ja-JP", "gregorian", "true", "JPY", "standard", "ja_JP"]
+    },
+    {
+      "key": "i:zh-Hant-HK",
+      "kind": "value",
+      "value": ["zh-Hant-HK", "zh", "HK", "HK", "Hant", "nil", "zh-HK", "gregorian", "true", "HKD", "standard", "zh-Hant-HK"]
+    },
+    {
+      "key": "i:en_US@calendar=buddhist",
+      "kind": "value",
+      "value": ["en_US@calendar=buddhist", "en", "US", "US", "nil", "nil", "en-US", "buddhist", "false", "USD", "standard", "en_US@calendar=buddhist"]
+    },
+    {
+      "key": "i:en_US@rg=gbzzzz",
+      "kind": "value",
+      "value": ["en_US@rg=gbzzzz", "en", "GB", "GB", "nil", "nil", "en-US", "gregorian", "true", "GBP", "standard", "en_US@rg=gbzzzz"]
+    },
+    {
+      "key": "i:",
+      "kind": "value",
+      "value": ["", "", "nil", "nil", "nil", "nil", "und", "gregorian", "false", "nil", "standard", ""]
+    },
+    {
+      "key": "i:xx_YY",
+      "kind": "value",
+      "value": ["xx_YY", "xx", "YY", "YY", "nil", "nil", "xx-YY", "gregorian", "true", "nil", "standard", "xx_YY"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c31cd39eab449f39ca0afaf35e26549e6452629a952a148d8a1037bce86fbb4"
+}

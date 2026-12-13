@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_Region_isoRegions",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a18d95e66db43c4a2c366cebfb71a9e5401ada180d964ed000883c988831864a"
+}

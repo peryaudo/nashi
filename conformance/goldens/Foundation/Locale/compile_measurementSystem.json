@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_measurementSystem",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "534eb0850b0c52e843f259f8b7c9ee0d7e064e13dfbc8c1926184cdd04f8e865"
+}

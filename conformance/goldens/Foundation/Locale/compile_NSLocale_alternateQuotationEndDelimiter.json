@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_NSLocale_alternateQuotationEndDelimiter",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc54c2f379611069d4fbc45da64a3484d3216dbff2adeb879d29ecc57bba6c9d"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/Locale/identifier_types_of_other_locales",
+  "records": [
+    {
+      "key": "i:en_GB",
+      "kind": "value",
+      "value": ["en_GB", "en-GB", "en_GB"]
+    },
+    {
+      "key": "i:EN-gb",
+      "kind": "value",
+      "value": ["en_GB", "en-GB", "en_GB"]
+    },
+    {
+      "key": "i:fr@calendar=buddhist",
+      "kind": "value",
+      "value": ["fr@calendar=buddhist", "fr-u-ca-buddhist", "fr_u_ca_buddhist"]
+    },
+    {
+      "key": "i:de-u-co-phonebk",
+      "kind": "value",
+      "value": ["de@collation=phonebook", "de-u-co-phonebk", "de_u_co_phonebk"]
+    },
+    {
+      "key": "i:zh_Hans_CN",
+      "kind": "value",
+      "value": ["zh_CN", "zh-CN", "zh_CN"]
+    },
+    {
+      "key": "i:he_IL",
+      "kind": "value",
+      "value": ["he_IL", "he-IL", "he_IL"]
+    },
+    {
+      "key": "i:in_ID",
+      "kind": "value",
+      "value": ["id_ID", "id-ID", "id_ID"]
+    },
+    {
+      "key": "i:sr-Cyrl-RS",
+      "kind": "value",
+      "value": ["sr_RS", "sr-RS", "sr_RS"]
+    },
+    {
+      "key": "i:und",
+      "kind": "value",
+      "value": ["und", "und", "root"]
+    },
+    {
+      "key": "i:x",
+      "kind": "value",
+      "value": ["x", "und", "root"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ced7942378cac2ce973d67c4cd568dd837640e92c0b7ad701c269e32d5ed53d"
+}

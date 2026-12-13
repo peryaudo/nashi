@@ -1,0 +1,73 @@
+{
+  "probe": "Foundation/Locale/component_identifier_storage",
+  "records": [
+    {
+      "key": "i:EN",
+      "kind": "value",
+      "value": ["EN", "EN", "EN", "EN", "EN", "EN", "EN", "EN", "EN"]
+    },
+    {
+      "key": "i:en",
+      "kind": "value",
+      "value": ["en", "en", "en", "en", "en", "en", "en", "en", "en"]
+    },
+    {
+      "key": "i:latn",
+      "kind": "value",
+      "value": ["latn", "latn", "latn", "latn", "latn", "latn", "latn", "latn", "latn"]
+    },
+    {
+      "key": "i:us",
+      "kind": "value",
+      "value": ["us", "us", "us", "us", "us", "us", "us", "us", "us"]
+    },
+    {
+      "key": "i:USD",
+      "kind": "value",
+      "value": ["USD", "USD", "USD", "USD", "USD", "USD", "USD", "USD", "USD"]
+    },
+    {
+      "key": "i:usd",
+      "kind": "value",
+      "value": ["usd", "usd", "usd", "usd", "usd", "usd", "usd", "usd", "usd"]
+    },
+    {
+      "key": "i:POSIX",
+      "kind": "value",
+      "value": ["POSIX", "POSIX", "POSIX", "POSIX", "POSIX", "POSIX", "POSIX", "POSIX", "POSIX"]
+    },
+    {
+      "key": "i:metric",
+      "kind": "value",
+      "value": ["metric", "metric", "metric", "metric", "metric", "metric", "metric", "metric", "metric"]
+    },
+    {
+      "key": "i:ussystem",
+      "kind": "value",
+      "value": ["ussystem", "ussystem", "ussystem", "ussystem", "ussystem", "ussystem", "ussystem", "ussystem", "ussystem"]
+    },
+    {
+      "key": "i:UK",
+      "kind": "value",
+      "value": ["UK", "UK", "UK", "UK", "UK", "UK", "UK", "UK", "UK"]
+    },
+    {
+      "key": "i:",
+      "kind": "value",
+      "value": ["", "", "", "", "", "", "", "", ""]
+    },
+    {
+      "key": "i:Latn",
+      "kind": "value",
+      "value": ["Latn", "Latn", "Latn", "Latn", "Latn", "Latn", "Latn", "Latn", "Latn"]
+    },
+    {
+      "key": "i:US",
+      "kind": "value",
+      "value": ["US", "US", "US", "US", "US", "US", "US", "US", "US"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1882e6a9c1692dcc15ebbb0f45cefd8bfa6a596369f568f4949dfc27c61f4533"
+}

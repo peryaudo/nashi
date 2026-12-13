@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Locale/currency_symbol_and_code_other",
+  "records": [
+    {
+      "key": "i:en_AU",
+      "kind": "value",
+      "value": ["AUD", "$", "AUD"]
+    },
+    {
+      "key": "i:es_MX",
+      "kind": "value",
+      "value": ["MXN", "$", "MXN"]
+    },
+    {
+      "key": "i:ko_KR",
+      "kind": "value",
+      "value": ["KRW", "₩", "KRW"]
+    },
+    {
+      "key": "i:ru_RU",
+      "kind": "value",
+      "value": ["RUB", "₽", "RUB"]
+    },
+    {
+      "key": "i:pt_BR",
+      "kind": "value",
+      "value": ["BRL", "R$", "BRL"]
+    },
+    {
+      "key": "i:en_US@cu=jpy",
+      "kind": "value",
+      "value": ["USD", "$", "USD"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da942e3727576ae848e6b9f1c8072fd98ce2372d67a1645a25eaf73400d5cb7c"
+}

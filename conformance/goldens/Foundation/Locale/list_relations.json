@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Locale/list_relations",
+  "records": [
+    {
+      "key": "regionsEqualCodes",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "regionsSortedEqualCodes",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "currenciesEqualCodes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "currenciesLowercasedEqualCodes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "languagesEqualCodes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "availableHasDuplicates",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "availableSorted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "commonSorted",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b364800fab3e0a0b9f2a5e5c6ca6d20538efa37d3fa5e3ea2e081f98bce267b"
+}

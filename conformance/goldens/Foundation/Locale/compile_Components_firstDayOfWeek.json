@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_Components_firstDayOfWeek",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5317388e858329b22b67e42f320fb280a54a6e0b797c82ea7d2f302320fa52e1"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/Locale/component_case_equality",
+  "records": [
+    {
+      "key": "languageCode",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "script",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "region",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "currency",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "variant",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "subdivision",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "collation",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "numbering",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "measurement",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "literal",
+      "kind": "value",
+      "value": "us"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca1554e59e4426b3753ae8c4ae9c75c258fa821dc01d53e1f006a24c4a8fe414"
+}

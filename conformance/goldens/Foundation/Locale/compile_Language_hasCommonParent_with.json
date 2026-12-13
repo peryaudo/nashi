@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_Language_hasCommonParent_with",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "beed6cbe4671623003bcf7dc1be96a3e8b6372a797df72e8ec1d819f1970344c"
+}

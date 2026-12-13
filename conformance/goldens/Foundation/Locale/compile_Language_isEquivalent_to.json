@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_Language_isEquivalent_to",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0cc84ba89a2136bfb65244d7377d7fabd6a579c9f35be4ba248a1dc1c1c1fd43"
+}

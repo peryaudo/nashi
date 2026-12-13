@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/Locale/calendar_and_timezone_of_locale",
+  "records": [
+    {
+      "key": "i:en_US",
+      "kind": "value",
+      "value": ["gregorian", "en_US", "nil"]
+    },
+    {
+      "key": "i:th_TH",
+      "kind": "value",
+      "value": ["buddhist", "th_TH", "nil"]
+    },
+    {
+      "key": "i:ar_SA",
+      "kind": "value",
+      "value": ["islamic-umalqura", "ar_SA", "nil"]
+    },
+    {
+      "key": "i:ja_JP@calendar=japanese",
+      "kind": "value",
+      "value": ["japanese", "ja_JP@calendar=japanese", "nil"]
+    },
+    {
+      "key": "i:en_US@calendar=buddhist",
+      "kind": "value",
+      "value": ["buddhist", "en_US@calendar=buddhist", "nil"]
+    },
+    {
+      "key": "i:en-US-u-ca-islamic",
+      "kind": "value",
+      "value": ["islamic", "en-US-u-ca-islamic", "nil"]
+    },
+    {
+      "key": "i:fa_IR",
+      "kind": "value",
+      "value": ["persian", "fa_IR", "nil"]
+    },
+    {
+      "key": "i:he_IL",
+      "kind": "value",
+      "value": ["gregorian", "he_IL", "nil"]
+    },
+    {
+      "key": "i:xx_YY",
+      "kind": "value",
+      "value": ["gregorian", "xx_YY", "nil"]
+    },
+    {
+      "key": "i:",
+      "kind": "value",
+      "value": ["gregorian", "", "nil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9dbe72695431fae785d6388e2d4b310fe6b3be09546bb08fa072703d8e35859f"
+}

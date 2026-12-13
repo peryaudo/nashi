@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_Collation_availableCollations_for",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39b4d4f69745d322f77d73688ef0ef551897bc37fec7a727a3099419144a6a3e"
+}

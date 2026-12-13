@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_usesMetricSystem",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3ca7afe1ae93c8b8a77e11bbab370ff6676744ca77a2cf0f3dcc8f80afb3d0a"
+}

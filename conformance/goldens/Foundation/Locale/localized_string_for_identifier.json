@@ -1,0 +1,258 @@
+{
+  "probe": "Foundation/Locale/localized_string_for_identifier",
+  "records": [
+    {
+      "key": "r:en_US|i:fr_FR",
+      "kind": "value",
+      "value": "French (France)"
+    },
+    {
+      "key": "r:en_US|i:es",
+      "kind": "value",
+      "value": "Spanish"
+    },
+    {
+      "key": "r:en_US|i:en_XX",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US|i:en_US@calendar=japanese",
+      "kind": "value",
+      "value": "English (United States, Calendar=Japanese Calendar)"
+    },
+    {
+      "key": "r:en_US|i:zh-Hant-HK",
+      "kind": "value",
+      "value": "Chinese, Traditional (Hong Kong)"
+    },
+    {
+      "key": "r:en_US|i:en-US-u-nu-arab",
+      "kind": "value",
+      "value": "English (United States, Numbers=Arabic-Indic Digits)"
+    },
+    {
+      "key": "r:en_US|i:sr_Latn_RS",
+      "kind": "value",
+      "value": "Serbian (Latin, Serbia)"
+    },
+    {
+      "key": "r:en_US|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US|i:en_US_POSIX",
+      "kind": "value",
+      "value": "English (United States, Computer)"
+    },
+    {
+      "key": "r:en_US|i:pt_BR",
+      "kind": "value",
+      "value": "Portuguese (Brazil)"
+    },
+    {
+      "key": "r:fr_FR|i:fr_FR",
+      "kind": "value",
+      "value": "français (France)"
+    },
+    {
+      "key": "r:fr_FR|i:es",
+      "kind": "value",
+      "value": "espagnol"
+    },
+    {
+      "key": "r:fr_FR|i:en_XX",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:fr_FR|i:en_US@calendar=japanese",
+      "kind": "value",
+      "value": "anglais (États-Unis, calendrier=calendrier japonais)"
+    },
+    {
+      "key": "r:fr_FR|i:zh-Hant-HK",
+      "kind": "value",
+      "value": "chinois traditionnel (Hong Kong)"
+    },
+    {
+      "key": "r:fr_FR|i:en-US-u-nu-arab",
+      "kind": "value",
+      "value": "anglais (États-Unis, nombres=chiffres arabes)"
+    },
+    {
+      "key": "r:fr_FR|i:sr_Latn_RS",
+      "kind": "value",
+      "value": "serbe (latin, Serbie)"
+    },
+    {
+      "key": "r:fr_FR|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:fr_FR|i:en_US_POSIX",
+      "kind": "value",
+      "value": "anglais (États-Unis, informatique)"
+    },
+    {
+      "key": "r:fr_FR|i:pt_BR",
+      "kind": "value",
+      "value": "portugais (Brésil)"
+    },
+    {
+      "key": "r:ja_JP|i:fr_FR",
+      "kind": "value",
+      "value": "フランス語（フランス）"
+    },
+    {
+      "key": "r:ja_JP|i:es",
+      "kind": "value",
+      "value": "スペイン語"
+    },
+    {
+      "key": "r:ja_JP|i:en_XX",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:ja_JP|i:en_US@calendar=japanese",
+      "kind": "value",
+      "value": "英語（アメリカ合衆国、暦法=和暦）"
+    },
+    {
+      "key": "r:ja_JP|i:zh-Hant-HK",
+      "kind": "value",
+      "value": "繁体中国語（香港）"
+    },
+    {
+      "key": "r:ja_JP|i:en-US-u-nu-arab",
+      "kind": "value",
+      "value": "英語（アメリカ合衆国、数値書式=アラビア・インド数字）"
+    },
+    {
+      "key": "r:ja_JP|i:sr_Latn_RS",
+      "kind": "value",
+      "value": "セルビア語（ラテン文字、セルビア）"
+    },
+    {
+      "key": "r:ja_JP|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:ja_JP|i:en_US_POSIX",
+      "kind": "value",
+      "value": "英語（アメリカ合衆国、コンピュータ）"
+    },
+    {
+      "key": "r:ja_JP|i:pt_BR",
+      "kind": "value",
+      "value": "ポルトガル語（ブラジル）"
+    },
+    {
+      "key": "r:en_US_POSIX|i:fr_FR",
+      "kind": "value",
+      "value": "French (France)"
+    },
+    {
+      "key": "r:en_US_POSIX|i:es",
+      "kind": "value",
+      "value": "Spanish"
+    },
+    {
+      "key": "r:en_US_POSIX|i:en_XX",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US_POSIX|i:en_US@calendar=japanese",
+      "kind": "value",
+      "value": "English (United States, Calendar=Japanese Calendar)"
+    },
+    {
+      "key": "r:en_US_POSIX|i:zh-Hant-HK",
+      "kind": "value",
+      "value": "Chinese, Traditional (Hong Kong)"
+    },
+    {
+      "key": "r:en_US_POSIX|i:en-US-u-nu-arab",
+      "kind": "value",
+      "value": "English (United States, Numbers=Arabic-Indic Digits)"
+    },
+    {
+      "key": "r:en_US_POSIX|i:sr_Latn_RS",
+      "kind": "value",
+      "value": "Serbian (Latin, Serbia)"
+    },
+    {
+      "key": "r:en_US_POSIX|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:en_US_POSIX|i:en_US_POSIX",
+      "kind": "value",
+      "value": "English (United States, Computer)"
+    },
+    {
+      "key": "r:en_US_POSIX|i:pt_BR",
+      "kind": "value",
+      "value": "Portuguese (Brazil)"
+    },
+    {
+      "key": "r:|i:fr_FR",
+      "kind": "value",
+      "value": "French (France)"
+    },
+    {
+      "key": "r:|i:es",
+      "kind": "value",
+      "value": "Spanish"
+    },
+    {
+      "key": "r:|i:en_XX",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:|i:en_US@calendar=japanese",
+      "kind": "value",
+      "value": "English (United States, Calendar=Japanese Calendar)"
+    },
+    {
+      "key": "r:|i:zh-Hant-HK",
+      "kind": "value",
+      "value": "zh (Hant, HK)"
+    },
+    {
+      "key": "r:|i:en-US-u-nu-arab",
+      "kind": "value",
+      "value": "English (United States, Numbers=Arabic-Indic Digits)"
+    },
+    {
+      "key": "r:|i:sr_Latn_RS",
+      "kind": "value",
+      "value": "Serbian (Latin, Serbia)"
+    },
+    {
+      "key": "r:|i:",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "r:|i:en_US_POSIX",
+      "kind": "value",
+      "value": "English (United States, Computer)"
+    },
+    {
+      "key": "r:|i:pt_BR",
+      "kind": "value",
+      "value": "Portuguese (Brazil)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11708e93048c3829276ac3be9d32f6033d0bcaa30d5e12db07ac1c5fb96245a2"
+}

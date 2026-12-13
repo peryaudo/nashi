@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_Components_timeZone",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94842e5143c2ff499cad1c75135d36e926d07c19fa5e569475c2388c85a77946"
+}

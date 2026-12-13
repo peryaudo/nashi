@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_case_IdentifierType_cldr",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d900c4dc50b3aefc30497bff9cd216a9e0fa9ee216d45228ee6f249dcb3c3a8"
+}
