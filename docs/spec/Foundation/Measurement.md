@@ -272,9 +272,6 @@ Unspecified about the units: confirm with a probe
 - `Unit.copy(with:)` and `NSMeasurement.copy(with:)`: the copy is the original (`===`) for a
   plain unit, a predefined unit, a custom dimension and a measurement, which keeps its amount
   (`unit_copy_identity`, `nsmeasurement_copy_identity`).
-- `Dimension.baseUnit()` called on `Dimension` itself: whether it returns (and then its symbol)
-  or ends the process; a process that ends gets no golden, so only the returning case can be
-  recorded.
 
 
 What the implementation takes for the units:
@@ -528,8 +525,9 @@ diagnostic (such as a `@preconcurrency` import) would not show that the conforma
 and `Sendable`, a marker protocol, cannot be named in an `is` or `as?` check
 ([SE-0302](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0302-concurrent-value-and-concurrent-closures.md)).
 What is observed instead is the absence, by `unitconverterlinear_sendable_overload` and its
-holdout twin. An official simulator release that accepts the constrained check would reopen
-the catalog decision.
+holdout twin. The public golden records `false` for both `UnitConverterLinear` and
+`UnitConverter`, with `true` for the `Unit` control. An official simulator release that
+accepts the constrained check would reopen the catalog decision.
 
 Until then the area is one positive compile probe short of the backlog's count: 69 of the 70
 are covered, and no probe, golden or `api-docs` entry is added for the 70th. A probe that did
@@ -1182,7 +1180,8 @@ A process that ends gets no golden (PROMPT.md §7.2):
   called on an instance of `UnitConverter` itself. Preconditions: the receiver is the abstract
   class. Bounding probes: `dimension_base_unit_identity` (a subclass returns) and
   `converter_subclass_calls` (an overriding subclass is called). The implementation stops the
-  process there, as the pages require an override.
+  process there based on the override requirement in [Dim] and [UC]. The bounding goldens
+  record subclass calls only.
 
 ### Unit archives without a string symbol
 
