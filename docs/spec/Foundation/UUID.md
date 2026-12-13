@@ -152,9 +152,10 @@ Nothing here is a statement about Apple's behavior.
 
 ## Oracle observations
 
-- The public compile goldens confirm the signatures and conformances exercised on iOS 26.2,
-  including the `ReferenceType` alias. The golden of `compile_random_using_guarded` covers
-  only the code that remains when the call to `random(using:)` is omitted on Darwin (K5).
+- The public compile probes exercise 46 of the 47 current documentation entries on the
+  pinned oracle, including the `ReferenceType` alias. For the remaining entry,
+  `UUID.random(using:)`, the golden of `compile_random_using_guarded` records completion
+  with the call excluded on Darwin (K5). The same probe compiles the call on the Nashi target.
   `compile_less` compiles `<` without an availability guard for the probe app’s deployment
   target (K2). `compile_conforms_UUID_Comparable` also compiles a use of the conformance at
   that target.
