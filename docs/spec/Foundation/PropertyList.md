@@ -122,7 +122,7 @@ in the same way.
   `t_memory_key_raw_and_rebuilt` passes that key's raw value to the initializer and
   uses the result directly as a property key.
 - `compile_OutputStream_hasSpaceAvailable` accepts `\.hasSpaceAvailable` as a
-  `KeyPath<OutputStream, Bool>`. T records how its value changes.
+  `KeyPath<OutputStream, Bool>`. See “Direct stream calls” for the observed values.
 - For `Stream.property(forKey:)`, the oracle rejected the
   inventory's `AnyObject?` return type (commit 19c81d7dd) and accepted
   `Any?` in `compile_Stream_property_forKey`. The target follows the latter signature.
@@ -789,7 +789,7 @@ the raw values recorded by the simulator.
 - `t_has_space_buffer_states` reports false before opening, true after opening and
   after writing two of four bytes, false immediately after filling the buffer and
   false after closing it.
-- `t_has_space_overflow_and_memory` writes three bytes with two spaces left. The write
+- `t_has_space_overflow_and_memory` attempts to write three bytes with room for two. The write
   returns −1 with status 7, an error and no space available. The memory output reports
   false before opening, true after opening and after a one-byte write, then false
   after closing.
@@ -1069,6 +1069,10 @@ The holdout column retains the earlier counts.
   reported `Foundation/PropertyList: public 780/783 PASS (3 FAIL)` with
   the same three build errors.
   The simulator results for those calls are recorded under Scope and T.
+- At `265901228`, the flow ran `make conform FILTER=Foundation/PropertyList` on the
+  Nashi target and reported `Foundation/PropertyList: public 790/790 PASS`.
+  All three probes that previously failed to build now pass, along with the seven
+  new probes for stream property keys and output space and all 19 R10 encoding probes.
 
 ## For the implementer
 
