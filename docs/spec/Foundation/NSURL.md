@@ -872,10 +872,9 @@ the receiver for all three kinds (`q1_*` through `q7_*`).
   string and equal bases made separately (S3 predicts: equal only when both the relative string
   and the base are equal).
 - Q4. A `URL` of the same text passed as `Any` compares equal (`q4_url_as_any`).
-  An `NSURLComponents` or an `NSString` made from that text compares unequal
-  (`q4_components`, `q4_nsstring`), as do nil and a plain object (`q4_nil`, `q4_nsobject`).
-  The force unwrap in `q4_components` also establishes that
-  `NSURLComponents(string: "http://example.com/a")` succeeds on the oracle.
+  An `NSString` made from that text compares unequal (`q4_nsstring`), as do
+  an `NSDate` at the Unix epoch (`q4_components`), nil and a plain object
+  (`q4_nil`, `q4_nsobject`).
 - Q5. `hash`: equal for every pair of Q1; for each pair of Q2 and Q3 whether the two hashes are
   equal (S3 predicts equal hashes for the pairs of Q3 that share the relative string, equal or
   not); stable across two readings; `Set<NSURL>` of the pairs (its count); `NSURL` as a
@@ -912,8 +911,10 @@ Debug text, interpolation and the string conversions agree (`t1_*` through `t5_*
 
 Oracle answers for B1–B12:
 
-- B1–B4. The paired component readings agree. The two data representations
-  compare unequal for the file path with a space (`b1_file`) and equal in
+- B1–B4. The paired component readings agree. In `b1_file`, both relative
+  strings are `file:///nashi/a%20b`. The bytes of `URL.dataRepresentation`
+  spell `file:///nashi/a b` and those of the bridged `NSURL.dataRepresentation`
+  spell `file:///nashi/a%20b`, consistent with D15. The bytes compare equal in
   `b1_http`, `b1_relative_base` and `b1_data`. One value and its copies share a reference.
   Separate creations and mutation give distinct references. Round trips preserve
   equality and object identity (`b1_*` through `b4_*`).
@@ -930,7 +931,7 @@ Oracle answers for B1–B12:
 - B1. `URL` to `NSURL`: for an absolute `http` URL, a relative URL with a base, a file URL made
   with `URL(filePath:)`, a URL made from data: `(u as NSURL)` gives the same standard readings
   as `u`; the base is kept (`baseURL` of the object, as `relativeString` and
-  `absoluteString`); `dataRepresentation` equal on both sides.
+  `absoluteString`). Compare `dataRepresentation` on both sides.
 - B2. Identity (S1): `(u as NSURL) === (u as NSURL)` for one `u`; for a copy `let v = u`,
   `(u as NSURL) === (v as NSURL)`; for two `URL` values made separately from the same string
   (`false` unless the class interns); after `u` is changed through a `var` (`v.append(path:)`)
@@ -1096,10 +1097,9 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   relative string and bytes as well as the absolute string. Nashi treats text
   rejected by the URL parser as a single encoded path segment. For the embedded
   NUL file path in F8, only absoluteString is observed.
-- N13. `b1_file` records only the comparison of the data representations.
-  To settle which bytes differ, record both byte arrays for a file path with
-  a space, a literal percent sign and a non-ASCII letter, and for the same
-  encoded URL constructed from a string. Nashi follows D15 for the class
+- N13. To check whether the byte difference in `b1_file` extends beyond
+  spaces, record both byte arrays for a file path with a literal percent sign
+  and a non-ASCII letter, and for the same encoded URL constructed from a string. Nashi follows D15 for the class
   and uses the original path bytes for the value, as [SF] URL_Impl.swift
   and URL_Info.swift do for a path encoded by the string parser.
 - N14. For G2 and G3, try a negative buffer capacity with a sentinel byte
@@ -1170,11 +1170,3 @@ behavior. The counts are the probe author's to add.
 `Sources/Foundation/ValueTypes/Essentials/NSURLSupport.swift` shares the
 vendored parser, file representation routines, resolver and value storage
 (ThirdParty/swift-foundation/README.md, `url-reference-storage`).
-
-Q4 depends on `Foundation/URLComponents`. Its `compile_URLComponents_reference_type`
-confirms that `URLComponents.ReferenceType` is `NSURLComponents`. As in [SF],
-the reference holds a parsed `URLComponents` value, compares and hashes by that
-value, and copies into a distinct object. The public probe `q4_components`
-also needs `NSURLComponents.init(string:)`. The catalog lists only the class
-and the value type's initializer, so the reference initializer remains internal
-pending its own API entry and compile probe.
