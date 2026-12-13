@@ -568,10 +568,15 @@ recorded only through reading back (B8).
 - R7. Text before and after an XML document: a byte order mark, spaces and line feeds before
   the declaration; after the `plist` end tag white space, the letter `x`, a comment, a second
   complete `plist` element. Success with the first document, or the error record.
-- R8. Encodings of an XML input holding `é`: UTF-8 without a declaration; UTF-16 big-endian
-  and little-endian with a byte order mark; a declaration naming ISO-8859-1 over the byte
-  `E9`; a declaration naming UTF-8 over the byte `E9` (not valid UTF-8); a declaration naming
-  an encoding that does not exist. The string read, or the error record.
+- R8. The reader returns `["é"]` and reports XML for UTF-8 without a declaration
+  (`r8_utf8_no_declaration`), UTF-16 with either byte order mark
+  (`r8_utf16_big_endian_bom`, `r8_utf16_little_endian_bom`) and byte `E9` declared
+  as ISO-8859-1 (`r8_latin1_declared`). Declaring UTF-8 over that same byte
+  (`r8_utf8_declared_latin1_byte`) gives a string conversion error and includes
+  `kCFPropertyListOldStyleParsingError` in the user info. With `X-NO-SUCH-ENCODING`
+  (`r8_unknown_encoding`), the user info contains only the debug description naming
+  the unknown encoding. Both failures give Cocoa 3840 and leave the format at its
+  preset value of `.binary`.
 - R9. Bytes after a binary property list's trailer (one byte `00`; ten bytes), and white space
   before `bplist00`: success, or the error record (A5 puts the trailer at the end).
 
@@ -1094,6 +1099,9 @@ The holdout column retains the earlier counts.
 - After the oracle answered `s18_decimal_string_negative_fraction`, the flow ran
   `make conform FILTER=Foundation/PropertyList` on the Nashi target and reported
   `Foundation/PropertyList: public 791/791 PASS`.
+- At `d04e53120`, the flow ran `make conform FILTER=Foundation/PropertyList` on the
+  Nashi target and reported `Foundation/PropertyList: public 797/797 PASS`. This
+  includes the S6 binary write failure and the five new direct stream probes.
 
 ## For the implementer
 
