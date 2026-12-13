@@ -831,3 +831,8 @@ source for the system declarations and the running app's declarations.
 A subsequent rerun of the same area command also reported `state=exited`
 and `exit=killed`. Its only output was `tools/conform --filter Foundation/FileManager`.
 The last supplied target verdict above remains the latest verdict in this memo.
+
+The worker repeated `make conform FILTER=Foundation/FileManager` after the
+memo update on per-tag lookup. `harness/long-run wait filemanager` reported
+`state=exited` and `exit=killed` after printing only
+`tools/conform --filter Foundation/FileManager`. The run produced no verdict.
