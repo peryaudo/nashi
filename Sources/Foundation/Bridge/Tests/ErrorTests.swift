@@ -16,7 +16,7 @@ final class ErrorTests: XCTestCase {
     /// the compiler calls, the provider of a bridged domain, both methods of the recovery
     /// attempter, the description, the system domains, equality, and the string members.
     func testSelectorsBridgeAttempterDescriptionDomainsAndEquality() throws {
-        try expectChecks(304, of: try FrameworkBuild.made().program("Errors", in: errorPrograms))
+        try expectChecks(305, of: try FrameworkBuild.made().program("Errors", in: errorPrograms))
     }
 
     /// A call that breaks a precondition the spec memo states ("Ended the process") ends the

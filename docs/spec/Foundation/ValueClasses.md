@@ -807,9 +807,9 @@ said.
   Answer: `e2_line_64` and `e2_line_76` show CR followed by LF at each break, as do
   `e2_line_64_cr_lf` and `e2_line_76_cr_lf`. The `_cr` and `_lf` variants of both line
   lengths show only the requested mark. The probes use separate calls to
-  `StringProtocol.replacingOccurrences(of:with:)` to mark the two scalars. The default
-  search can therefore replace CR within CRLF even though Swift counts the pair as one
-  character. For combining marks see [String](String.md), `replacing_partial_grapheme`.
+  `StringProtocol.replacingOccurrences(of:with:)` to mark CR first, then LF.
+  The [String](String.md) probes `replacing_crlf_cr` and `replacing_crlf_lf` confirm
+  that either scalar can be replaced while the pair is still intact.
 - E3. Open cases of the line options: an input whose text is exactly one line long (48 bytes
   with 64, 57 bytes with 76): a line ending after it, or none; both length options together:
   lines of 64, of 76, or none; an ending option without a length option: ignored, or not.

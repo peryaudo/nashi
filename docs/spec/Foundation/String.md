@@ -308,10 +308,10 @@ Each item is followed by the public probes that record it.
 - Overlapping occurrences, and from which end they are paired under `backwards`:
   `replacing_overlapping`, `replacing_backwards`, `replacing_backwards_odd`.
 - Whether inserted text is searched again: `replacing_no_rescan`.
-- A target that is one half of a CR LF pair, and the pair itself inside `CR CR LF`:
-  `replacing_crlf_cr`, `replacing_crlf_lf`, `replacing_crlf_crlf_in_crcrlf`. Each replaces with `|`
-  and the golden records what the oracle returns, so whether either half of the pair can match is
-  settled by the oracle alone.
+- With default options either half of CR LF can match independently. For `a\r\nb`,
+  `replacing_crlf_cr` gives `a|\nb` and `replacing_crlf_lf` gives `a\r|b`. When the target
+  is the whole pair, `replacing_crlf_crlf_in_crcrlf` turns `\r\r\nb` into `\r|b`, leaving
+  the first CR intact.
 - What `anchored` means for "every occurrence": `replacing_anchored`,
   `replacing_anchored_backwards`.
 - An occurrence cut by the search range, and an empty range: `replacing_range_boundary`.
@@ -336,8 +336,10 @@ Each item is followed by the public probes that record it.
   `replacing_regex_template_backslash_letter` records `n\` for `\n\\`.
 - Whether `$0` and backslashes in the replacement are literal without `regularExpression`:
   `replacing_template_literal_without_regex`.
-- Canonical equivalence against `literal`, and a target equal to the base of a combining
-  sequence: `replacing_canonical`, `replacing_partial_grapheme`.
+- In `replacing_canonical` the decomposed target `e\u{301}` matches the precomposed
+  `é` in `café` by default, yielding `cafE`. With `literal` the text stays unchanged.
+  In `replacing_partial_grapheme` a search for `e` in `e\u{301}e` replaces only the final
+  `e`, giving `e\u{301}o`.
 
 `replacingCharacters(in:with:)`
 - A range whose bounds lie inside a grapheme cluster: `replacingCharacters_inside_grapheme`.
@@ -542,7 +544,7 @@ documentation permits (PROMPT.md §3):
 
 ## Probes
 
-618 probes: 495 public and 123 holdout (19.9%). Every one of the 41 entries has one compile
+The public set has 506 probes. Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
 of `StringProtocol` is bound to a function type or key path on `String` and on `Substring`,
 with a `Substring` argument where the declaration is generic over the argument, which only a
@@ -569,6 +571,7 @@ Conventions of the probes:
 
 ## Declarations
 
-`Package.swift` has no `Foundation` target, so this is a baseline area (PROMPT.md §7.6):
-nothing under `Sources/` declares this API, the probes judge the toolchain's Foundation on Linux,
-and the oracle's build decides whether the names and types in the compile probes are right.
+This area still judges the toolchain's Foundation on Linux (PROMPT.md §7.6).
+`Sources/Foundation/Bridge/StringMembers.swift` implements a subset on the Nashi target
+for use by other areas. Its default replacement uses `NSString` search, which the
+[ValueClasses](ValueClasses.md) Base64 probes exercise when marking line endings (E2).

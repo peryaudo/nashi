@@ -445,6 +445,7 @@ do {
     same("abc".replacingOccurrences(of: "b", with: ""), "ac", "an empty replacement")
     same("a\r\nb".replacingOccurrences(of: "\r", with: ""), "a\nb", "remove CR inside a line ending")
     same("a\r\nb".replacingOccurrences(of: "\n", with: "|"), "a\r|b", "replace LF inside a line ending")
+    same("\r\r\nb".replacingOccurrences(of: "\r\n", with: "|"), "\r|b", "match CRLF after a lone CR")
     same("e\u{301}e".replacingOccurrences(of: "e", with: "x"), "e\u{301}x", "preserve combining sequences")
     same("é".replacingOccurrences(of: "e\u{301}", with: "x"), "x", "match canonical equivalents")
     let text = "a-a-a"
