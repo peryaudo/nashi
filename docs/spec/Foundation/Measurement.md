@@ -635,11 +635,20 @@ Conformances
 - `unit_coder_dimension_round_trip` reads both the custom length and Fahrenheit as equal
   units with identical converter bits. The custom length retains its runtime class. Fahrenheit
   comes back with a different runtime class.
+- `unit_coder_predefined` reads a grams root as a distinct, equal unit and reads the kilometers
+  root with only `Unit` allowed, yielding the symbol `km`. With only `NSMeasurement` allowed,
+  `nsmeasurement_coder_classes` reads measurements containing a plain unit (`pts`) and a
+  dimension (`ft`).
+- `unit_copy_zone` records that both copy entry points return the receiver for a plain unit and
+  a subclass inheriting the copy implementation. `nsmeasurement_copy_zone` records that
+  `copy(with: nil)` returns the measurement itself.
 - `unit_secure_subclass_read` reports `NSCocoaErrorDomain` 4866 during secure archive creation
   for the private Swift subclass. No read is reached. `unit_supports_secure_coding` separately
   records that a user subclass inherits a true `supportsSecureCoding`.
 - `converter_to_base_fused` records −2⁻⁵⁴ for a coefficient of 1/3, constant −1 and input 3,
   which identifies a fused multiply-add.
+- `converter_from_base_division` records the correctly rounded quotients for 7 divided by 10
+  and 7 divided by 3, distinguishing division from multiplication by rounded reciprocals.
 - `nsmeasurement_unit_copying` shows that the measurement stores a copy of the unit at
   initialization and returns it on subsequent reads. `nsmeasurement_isequal` shows equal
   measurements and matching hashes for equal amounts paired with equal units, including
