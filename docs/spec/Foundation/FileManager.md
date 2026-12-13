@@ -706,6 +706,8 @@ With `enumerator_url_appledouble_sockets` and its oracle golden added, the suppl
 run of `make conform FILTER=Foundation/FileManager` exited 0 and reported
 `Foundation/FileManager: public 272/272 PASS` against the Nashi target build.
 
-
 With the metadata attribute probes added, the supplied target run exited 2 and
-reported `Foundation/FileManager: public 287/292 PASS (5 FAIL)`.
+reported `Foundation/FileManager: public 287/292 PASS (5 FAIL)`. After the metadata
+implementation changes, the flow ran `make conform FILTER=Foundation/FileManager`
+against the Nashi target build. It exited 0 and reported
+`Foundation/FileManager: public 292/292 PASS`.
