@@ -351,7 +351,9 @@ The overlay's storage and forwarding details are historical implementation detai
   `requiresDNSSECValidation` are integers. Both `payloadTransmissionTimeout`
   and `startTimeoutTime` are reals. The probes set `Accept` and append through
   `accept`. The archive uses `Accept` both in the outer dictionary and in the
-  decoded payload, where the comma-joined value is one array element. In this sequence the public header dictionary uses the spelling of the append.
+  decoded payload, where the comma-joined value is one array element. U6–U13
+  describe the public dictionary's spelling after a two-write append sequence.
+  U39 and U41 compare the public and archived spellings after further writes.
 
 ### Binary object table, header spellings and foreign archives
 
