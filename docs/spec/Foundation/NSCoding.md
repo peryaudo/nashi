@@ -1582,7 +1582,7 @@ by key or in sequence and replays them to `init(coder:)`. The calls below are in
 Each edit probe archives a root with secure coding on, edits the mutable property list,
 serializes it again as XML and calls `unarchivedObject(ofClasses:from:)` allowing
 `NSSet`, `NSCountedSet`, `NSDictionary`, `NSString` and `NSNumber`. Every edit applied.
-Three reads succeed. The other eight throw in `NSCocoaErrorDomain` and leave
+Six reads succeed. The other eight throw in `NSCocoaErrorDomain` and leave
 the result `nil`.
 
 - `y19_a_set_null_member` replaces the sole reference in `NS.objects` by UID 0.
@@ -1619,11 +1619,10 @@ reader combines unequal counts for the same reference.
 
 The largest accepted multiplicity remains unknown. See Y19 under “Not probed”
 for the discarded runs and the target's range check.
-`y19_g_counted_2p27` and `y19_g_counted_2p28` set `NS.count0` to 134,217,728 and
-268,435,456 with the same recorded fields; they narrow the bracket between 2²⁶ and the
-timed-out 2³¹ − 1 and await the oracle.
-`y19_g_counted_2p26` sets `NS.count0` to 67,108,864 and returns an
-`NSCountedSet` containing only `"a"` with that multiplicity and no error.
+`y19_g_counted_2p26`, `y19_g_counted_2p27` and `y19_g_counted_2p28` set
+`NS.count0` to 67,108,864, 134,217,728 and 268,435,456 respectively. Each
+returns an `NSCountedSet` containing only `"a"` with the edited multiplicity
+and no error.
 
 ## Boundaries and interactions of each symbol
 
@@ -1976,8 +1975,8 @@ These cases lack direct observations. The inputs that would settle them are name
   For `NS.count0`, the keyed coder uses Int64 (Y18). The `I` in Y18(d)
   applies only to unkeyed writes. Neither observation establishes a limit
   on an individual field in a keyed archive. Of the successful reads,
-  `y19_g_counted_2p26` has the largest observed multiplicity. Try a single
-  multiplicity between 2²⁶ and the first timed-out input in a bounded oracle
+  `y19_g_counted_2p28` has the largest observed multiplicity. Try a single
+  multiplicity between 2²⁸ and the first timed-out input in a bounded oracle
   run that records only `count` and `count(for:)`.
   Nashi adds duplicate counts with native overflow checking. For a keyed
   archive it requires the merged multiplicity to be representable as a run
