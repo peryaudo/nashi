@@ -253,6 +253,14 @@ golden of that text; each is repaired under its id.
 - The unconditional conversion of a nil `NSUUID` to `UUID` (OSS-bridge force-unwraps it): public
   code reaches it only through a cast of `nil`, which the Swift runtime handles before the
   bridge; settled, if at all, by `(nil as NSUUID?) as! UUID`, which may end the process.
+- The signature of `random(using:)` on iOS, and any use of `NSUUID(UUIDBytes:)` or
+  `NSUUID(UUIDString:)`. No probe text for this area can settle either on the pinned oracle: its
+  compiler refuses all three names (K3, K5), and a guard that hides the call from Darwin records
+  nothing about iOS. The signature needs an oracle with the iOS 26.4 SDK or later, where
+  `compile_random_using_guarded` would have to name the method on Darwin too (under a new probe
+  name, since its golden is already recorded). The two capitalised spellings are unavailable to
+  Swift, so they get no compile probe; `compile_NSUUID_init_capital_bytes` and
+  `compile_NSUUID_init_capital_string` compile the spellings they are renamed to.
 
 ## Declarations
 
