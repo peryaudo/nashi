@@ -1231,6 +1231,28 @@ Split bounds, Japanese marks, native numbering, lookbehind and folding
   expansion combinations produce nonzero results, reversed when the operands are swapped.
   X16 distinguishes the swift-foundation comparison from the CF collation path.
 
+Open bounds, mark runs and dotted I ordering
+- How many replacement bytes do lossy Shift JIS and Japanese EUC emit for four or more
+  leading combining voicing marks? `data_japanese_lossy_long_leading_mark_runs` converts runs
+  of 4, 5, 7 and 12 marks, with and without an ASCII suffix, as a `String`, as a slice
+  starting at the marks' base and as a slice starting after that removed starter. The run
+  lengths keep a fixed two bytes, one byte per two marks and one byte per mark apart.
+- Do `range(of:)` and regex replacement agree on `\b` and `\B` when the adjacent letter is
+  outside the search range and inside the receiver, for patterns Swift Regex can compile and
+  a nil locale? `range_regex_replacing_word_boundary_agreement` runs both on a `String`
+  receiver, a slice holding the letter and a slice equal to the range, with and without
+  anchoring. A match that sees the letter differs from one bounded at the range.
+- Does explicit membership of the lower pair win when the upper bound falls before a later
+  scalar of a BMP-starting grapheme that has both a mark and a ZWJ or emoji modifier?
+  `rangeOfCharacter_surrogate_start_extended_grapheme_end` searches sets holding the pair,
+  the pair and the starter, and their inverses in all four directions, so the recorded
+  offsets tell a match of the pair from one of the starter or no match.
+- How does a Turkish locale order bounded slices with decomposed and precomposed dotted I
+  followed by equal-value digit runs, under `numeric`, `caseInsensitive` and
+  `diacriticInsensitive` with and without `forcedOrdering`?
+  `compare_locale_turkish_dotted_digit_slices` varies the composition and the digit width
+  separately and together, swaps the operands, and repeats under `en_US`.
+
 ## Ended the process
 
 The oracle ended the process with an `NSInternalInconsistencyException`
@@ -2098,21 +2120,6 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   (`init_data_non_lossy_ascii_raw_bytes`).
 
 ### Not probed
-
-- Does lossy Shift JIS or Japanese EUC emit more than two replacement bytes for a slice
-  starting with four or more combining voicing marks? Compare a `String`, a slice starting
-  at its base's first scalar, and a slice starting immediately after a removed starter.
-- For a nil-locale, case-insensitive regex with a lower bound after the slice start, do
-  `range(of:)` and regex replacement see preceding receiver context when Swift Regex can
-  compile the pattern? Run both operations with `\b` and `\B` on the same adjacent-letter
-  slices and bounded ranges, with and without anchoring.
-- Does explicit membership of the lower pair win when the upper bound falls before a mark
-  in a BMP-starting grapheme that also has a non-mark extender, such as ZWJ or an emoji
-  modifier? Check both directions and anchoring against the inverse set.
-- With a Turkish locale and `caseInsensitive`, `diacriticInsensitive`, `numeric` and
-  `forcedOrdering`, how does a bounded slice containing decomposed dotted I compare with
-  precomposed dotted I followed by an equal-value digit run with different leading zeros?
-  Swap the operands and repeat without `forcedOrdering` to isolate the collation tie break.
 
 Other open cases include `inverted` of a set other than `decimalDigits`; equality and hashing of
 `StringTransform` values; `String.EnumerationOptions` values built with `init(rawValue:)` from a
