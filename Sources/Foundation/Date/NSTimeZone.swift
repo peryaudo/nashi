@@ -19,6 +19,18 @@ open class NSTimeZone: NSObject, NSSecureCoding {
         super.init()
     }
 
+    @objc(initWithName:)
+    public convenience init?(name tzName: String) {
+        guard let zone = TimeZone(identifier: tzName) else { return nil }
+        self.init(zone)
+    }
+
+    @objc open var name: String { value.identifier }
+
+    open func secondsFromGMT(for aDate: Date) -> Int {
+        value.secondsFromGMT(for: aDate)
+    }
+
     @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
         guard let name = coder.decodeObject(of: NSString.self, forKey: "NS.name"),

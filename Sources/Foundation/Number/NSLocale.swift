@@ -26,6 +26,8 @@ open class NSLocale: NSObject, NSSecureCoding {
 
     internal let locale: Locale
 
+    @objc open var localeIdentifier: String { locale.identifier }
+
     @objc(initWithLocaleIdentifier:)
     public init(localeIdentifier string: String) {
         locale = Locale(identifier: string)

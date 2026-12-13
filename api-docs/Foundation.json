@@ -66465,6 +66465,54 @@
       "url": "https://developer.apple.com/documentation/foundation/nstimezone/secondsfromgmt(for:)",
       "area": "Foundation/DateComponents",
       "compileProbe": "Foundation/DateComponents/compile_NSTimeZone_secondsFromGMT_for"
+    },
+    {
+      "name": "NSCalendar.Identifier.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: String { get }",
+      "availability": {
+        "iOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/identifier/rawvalue",
+      "area": "Foundation/DateComponents",
+      "compileProbe": "Foundation/DateComponents/archive_standalone_calendar_root"
+    },
+    {
+      "name": "NSCalendar.Identifier.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: String)",
+      "availability": {
+        "iOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/identifier/init(rawvalue:)",
+      "area": "Foundation/DateComponents",
+      "compileProbe": null
+    },
+    {
+      "name": "NSCalendar.Identifier.gregorian",
+      "kind": "property",
+      "declaration": "static let gregorian: NSCalendar.Identifier",
+      "availability": {
+        "iOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/identifier/gregorian",
+      "area": "Foundation/DateComponents",
+      "compileProbe": "Foundation/DateComponents/compile_NSCalendar_Identifier"
+    },
+    {
+      "name": "NSCalendar.Identifier.buddhist",
+      "kind": "property",
+      "declaration": "static let buddhist: NSCalendar.Identifier",
+      "availability": {
+        "iOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/identifier/buddhist",
+      "area": "Foundation/DateComponents",
+      "compileProbe": "Foundation/DateComponents/archive_typed_fields_in_other_archive"
     }
   ]
 }

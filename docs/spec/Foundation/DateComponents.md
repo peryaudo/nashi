@@ -47,6 +47,7 @@ Fetched 2026-12-13 from developer.apple.com, one page at a time. `B` stands for
 | [SFC] | Apple's official OSS: https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/Calendar/Calendar.swift |
 | [SFT] | Apple's official OSS: https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationInternationalization/TimeZone/TimeZone_ObjC.swift |
 | [SFO] | Apple's official OSS: https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationInternationalization/Calendar/Calendar_ObjC.swift |
+| [NSArchiveTypes] | Apple documentation URLs in `api-docs/Foundation.json` for `NSCalendar.Identifier`, `NSCalendar.init(identifier:)`, `NSCalendar.calendarIdentifier`, `NSLocale.localeIdentifier`, `NSTimeZone.init(name:)`, `NSTimeZone.name`, and `NSTimeZone.secondsFromGMT(for:)` |
 
 Not fetched, outside this area: the format styles of `DateComponents` (`HTTPFormatStyle`,
 `ISO8601FormatStyle`, `formatted(_:)`, the two `init(_:strategy:)`), `init(subscriptionPeriod:)`
@@ -356,13 +357,13 @@ Probe names below are relative to Foundation/DateComponents.
 
 ## Target conformance
 
-The Nashi target judge reported `222/226 PASS (4 FAIL)`. The three standalone
-archive probes and the typed-fields probe failed to compile because the Foundation API
-inventory lacked the `NSCalendar` identifier type, initializer and getter, the
-`NSLocale.localeIdentifier` getter, and the `NSTimeZone` name initializer, name getter
-and `secondsFromGMT(for:)`. The inventory now lists these seven symbols under this area,
-each with a compile probe (`compile_NSCalendar_*`, `compile_NSLocale_localeIdentifier`,
-`compile_NSTimeZone_*`).
+The judge before the reference API implementation reported `222/233 PASS (11 FAIL)`.
+The failures were the four standalone and typed-fields archive probes and seven
+declaration probes. The reference classes now expose the documented construction
+and inspection APIs [NSArchiveTypes]. Calendar identifiers use the CF spellings
+from [SFC]. The calendar initializer resolves the identifier to a supported
+`Calendar.Identifier`, and the locale and time-zone accessors use their stored
+value types.
 
 ## Not probed
 
@@ -376,6 +377,9 @@ each with a compile probe (`compile_NSCalendar_*`, `compile_NSLocale_localeIdent
   the installed zoneinfo to determine whether decoding honors the supplied rules.
 - Check the class-description prefix for empty components and check class hashes across processes.
 - Check validity with a negative nanosecond at the start of a minute.
+- Construct calendar identifiers from their raw strings, then check initialization
+  with an unknown identifier and with alternate spellings such as `ethioaa`.
+  Check construction of a time zone by an unknown name and by a zoneinfo alias.
 
 ## Domains recorded whole
 

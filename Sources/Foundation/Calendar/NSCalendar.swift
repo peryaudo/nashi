@@ -9,6 +9,17 @@ internal import NashiRuntime
 
 @objc(NSCalendar)
 open class NSCalendar: NSObject, NSCopying, NSSecureCoding {
+    public struct Identifier: RawRepresentable, Hashable, Sendable {
+        public let rawValue: String
+
+        public init(rawValue: String) {
+            self.rawValue = rawValue
+        }
+
+        public static let gregorian = Self(rawValue: Calendar.Identifier.gregorian._cfCalendarIdentifier)
+        public static let buddhist = Self(rawValue: Calendar.Identifier.buddhist._cfCalendarIdentifier)
+    }
+
     // Keyed fields recorded in docs/spec/Foundation/DateComponents.md, U12.
     open class var supportsSecureCoding: Bool { true }
     internal let value: Calendar
@@ -16,6 +27,17 @@ open class NSCalendar: NSObject, NSCopying, NSSecureCoding {
     internal init(_ value: Calendar) {
         self.value = value
         super.init()
+    }
+
+    public convenience init?(identifier calendarIdentifierConstant: Identifier) {
+        guard let identifier = Calendar.Identifier(identifierString: calendarIdentifierConstant.rawValue),
+              identifier._cfCalendarIdentifier == calendarIdentifierConstant.rawValue
+        else { return nil }
+        self.init(Calendar(identifier: identifier))
+    }
+
+    open var calendarIdentifier: Identifier {
+        Identifier(rawValue: value.identifier._cfCalendarIdentifier)
     }
 
     @objc(initWithCoder:)
