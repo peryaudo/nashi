@@ -9,7 +9,8 @@ func probe_Foundation_IndexPath_ns_archive_layout(_ r: Recorder) {
         if let a = v as? [Any] { return a.map { plain($0) } }
         if let d = v as? Data { return "data:" + d.map { String($0) }.joined(separator: ",") }
         if let n = v as? NSNumber { return String(describing: n) }
-        return v
+        if v is String { return v }
+        return String(describing: v)
     }
     func dump(_ o: NSIndexPath) -> String {
         let data = try! NSKeyedArchiver.archivedData(withRootObject: o, requiringSecureCoding: true)
