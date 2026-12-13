@@ -2038,6 +2038,12 @@ These cases lack direct observations. The inputs that would settle them are name
   for rejection. Establishing the simulator limit would require a bounded
   observation that distinguishes acceptance at the largest count from
   rejection at the next integer.
+  No further probe is added for this. The counts above 2^28 that were
+  tried either returned the rejection or did not return in time, so a
+  probe can record a rejected count but not a larger accepted one.
+  Another point between the two bounds would repeat a timeout. Giving
+  up on the read after a delay would make the record depend on elapsed
+  time (R20, R21) and leave the read running in the oracle host (R19).
   Try counts 2 and 3 on the same reference and compare the result with a
   single field holding 5. On success, archive the merged set again and
   read it back to check both directions.
