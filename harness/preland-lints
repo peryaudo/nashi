@@ -25,6 +25,13 @@ def regular(name):
 
 
 def rebase(root, item):
+    status = subprocess.check_output(["git", "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all"],
+                                     stderr=subprocess.PIPE)
+    if status:
+        land = runpy.run_path(regular(root / "harness/land"))
+        paths, protected = land["dirty_paths"](root, item, status)
+        return report(1, "dirty", item=item, paths=paths, protected=protected)
+
     done = subprocess.run(["git", "rebase", "main"], capture_output=True)
     if done.returncode == 0:
         return None
@@ -40,13 +47,6 @@ def rebase(root, item):
         paths, _ = land["dirty_paths"](root, item, b"".join(b"UU " + os.fsencode(p) + b"\0" for p in paths))
         return report(1, "conflict", item=item, paths=paths, protected=protected)
 
-    # Tracked edits can prevent a rebase. Preserve the normal dirty repair loop.
-    status = subprocess.check_output(["git", "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all"],
-                                     stderr=subprocess.PIPE)
-    if status:
-        land = runpy.run_path(regular(root / "harness/land"))
-        paths, protected = land["dirty_paths"](root, item, status)
-        return report(1, "dirty", item=item, paths=paths, protected=protected)
     return report(2, "error", reason=f"git rebase main failed (exit {done.returncode})")
 
 

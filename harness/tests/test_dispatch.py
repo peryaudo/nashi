@@ -638,21 +638,25 @@ class FixConflictTest(Scratch):
         (root / "harness/land").rename(root / "harness/real-land")
         write(root / "harness/land", """#!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-import json, os, sys
+import json, os, runpy, sys
 from pathlib import Path
-path = Path(".git/land-failures")
-failures = json.loads(path.read_text())
-if not failures:
+if __name__ != "__main__":
+    # Pre-landing checks import the real path rules without attempting a landing.
+    land = runpy.run_path(str(Path(__file__).with_name("real-land")))
+    dirty_paths, PROTECTED = land["dirty_paths"], land["PROTECTED"]
+else:
+    path = Path(".git/land-failures")
+    failures = json.loads(path.read_text())
+    if failures:
+        failure = failures.pop(0)
+        path.write_text(json.dumps(failures))
+        if "leave" not in failure:
+            print(json.dumps(failure))
+            sys.exit(1)
+        wt = Path(".worktrees", sys.argv[1].replace("/", "_"))
+        for name in failure["leave"]:
+            (wt / name).write_text("left behind")
     os.execv("harness/real-land", ["harness/real-land", *sys.argv[1:]])
-failure = failures.pop(0)
-path.write_text(json.dumps(failures))
-if "leave" in failure:
-    wt = Path(".worktrees", sys.argv[1].replace("/", "_"))
-    for name in failure["leave"]:
-        (wt / name).write_text("left behind")
-    os.execv("harness/real-land", ["harness/real-land", *sys.argv[1:]])
-print(json.dumps(failure))
-sys.exit(1)
 """, 0o755)
         git(self.root, "add", "--", "BACKLOG.md", "harness")
         git(self.root, "commit", "-qm", "script landing failures", "--", "BACKLOG.md", "harness")
@@ -667,10 +671,12 @@ sys.exit(1)
         write(self.run_dir / "meta.json", json.dumps({"id": ITEM, "flow": self.kind}))
         return result
 
-    def assert_rounds(self, count):
+    def assert_rounds(self, count, preland_stops=0):
         steps = [line.split(" ", 1)[1] for line in (self.run_dir / "log").read_text().splitlines()]
-        round_steps = ["agent implementer start", "agent reviewer start", f"shell start [.] harness/land {ITEM}"]
-        self.assertEqual([step for step in steps if step in round_steps], round_steps * count)
+        review = ["agent implementer start", "agent reviewer start", f"shell start [.] harness/preland-lints {ITEM}"]
+        round_steps = review + [f"shell start [.] harness/land {ITEM}"]
+        self.assertEqual([step for step in steps if step in round_steps],
+                         review * preland_stops + round_steps * (count - preland_stops))
         return [c["task"] for c in self.calls() if c["role"] == "implementer"]
 
     def tick(self, now):
@@ -827,7 +833,7 @@ if [ "$lines" -le {failures} ]; then exit 1; fi
         before = git(self.root, "rev-parse", "main").strip()
         result = self.run_item([])
         self.assertEqual(result["status"], "landed", result)
-        _, repair = self.assert_rounds(2)
+        _, repair = self.assert_rounds(2, preland_stops=1)
         self.assertIn(json.dumps([file]), repair)
         self.assertEqual(git(self.root, "show", "main:" + file), "x\n")
         self.assertEqual(Path(self.root, ".git/reviewed").read_text().splitlines(),
@@ -923,6 +929,8 @@ class LandingTest(Scratch):
         script = wt / "tools/check"
         git(wt, "mv", "--", "tools/check", "tools/.check")
         git(wt, "commit", "-qm", "hide check", "--", "tools/check", "tools/.check")
+        # Keep the malformed entries invisible to Git so the regular-file check runs.
+        Path(self.root, ".git/info/exclude").write_text("/tools/check\n/tools/Check\n")
         shutil.copy2(script.with_name(".check"), script.with_name("Check"))
         for kind in ("missing", "symlink", "fifo", "directory"):
             with self.subTest(kind=kind):
@@ -937,6 +945,17 @@ class LandingTest(Scratch):
                 if kind in ("symlink", "fifo"):
                     script.unlink()
 
+    def test_preland_reports_untracked_files_before_rebasing_or_running_lints(self):
+        wt = Path(self.root, ".worktrees/Foundation_Demo")
+        before = git(wt, "rev-parse", "HEAD")
+        git(self.root, "commit", "-qm", "advance main", "--", "BACKLOG.md")
+        paths = ["Sources/New/unfinished.txt", "api-docs/New/Demo.json"]
+        for path in paths:
+            write(wt / path, "untracked\n")
+        self.assertEqual(self.preland(1), {"status": "dirty", "item": ITEM, "paths": paths, "protected": True})
+        self.assertEqual(git(wt, "rev-parse", "HEAD"), before)
+        self.assertFalse((wt / ".build").exists())
+
     def test_preland_reports_tracked_edits_that_block_rebase(self):
         wt = Path(self.root, ".worktrees/Foundation_Demo")
         write(wt / "Sources/demo.txt", "unfinished\n")
@@ -947,6 +966,8 @@ class LandingTest(Scratch):
     def test_preland_rejects_an_output_directory_replaced_by_a_file_fifo_or_symlink(self):
         wt = Path(self.root, ".worktrees/Foundation_Demo")
         build = wt / ".build"
+        # The scratch .gitignore covers only directories.
+        Path(self.root, ".git/info/exclude").write_text("/.build\n")
         other = wt / ".Build"
         other.mkdir()
         for kind in ("file", "fifo", "symlink"):
