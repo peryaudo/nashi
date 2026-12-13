@@ -22,7 +22,7 @@ CASES = [
     re.compile(r"check-suites: failed test case (.+)$"),
     re.compile(r"check-suites: .*?the suite (\w+)"),
 ]
-LINTS = {"tools/claudemd-check", "tools/lint-integrity", "tools/license-check", "tools/hook-test",
+LINTS = {"harness/adr-purpose", "tools/claudemd-check", "tools/lint-integrity", "tools/license-check", "tools/hook-test",
          "tools/readme-check", "harness/holdout-names-check", "tools/thirdparty-similarity"}
 
 

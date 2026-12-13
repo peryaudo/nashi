@@ -12,9 +12,18 @@ while [ $# -gt 0 ] && [ "$1" != -m ]; do paths+=("$1"); shift; done
 exec 9>"$root/.git/nashi-main.lock"
 flock 9
 [ "$(git symbolic-ref --short HEAD)" = main ] || { echo "commit-main: the root checkout is not on main" >&2; exit 1; }
-other="$(git status --porcelain -- . "${paths[@]/#/:!}")"
+other="$(GIT_OPTIONAL_LOCKS=0 git status --porcelain -- . "${paths[@]/#/:!}")"
 [ -z "$other" ] || { echo "commit-main: the root tree is dirty outside the given paths:" >&2; echo "$other" >&2; exit 1; }
+selected="$(git ls-files --cached --others --exclude-standard --with-tree=HEAD -- "${paths[@]}")"
+if [[ $'\n'"$selected"$'\n' == *$'\nDECISIONS.md\n'* ]]; then
+    harness/adr-purpose --for-commit
+fi
 git add -A -- "${paths[@]}"
-git diff --cached --quiet -- "${paths[@]}" && exit 0
+if git diff --cached --quiet -- "${paths[@]}"; then
+    exit 0
+else
+    status=$?
+    [ "$status" -eq 1 ] || exit "$status"
+fi
 git commit -q -m "$2" -- "${paths[@]}"
 git rev-parse --short HEAD

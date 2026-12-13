@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Check the Purpose line of each ADR. See harness/adr-purpose.md, version 1."""
+import argparse
+from pathlib import Path
+import re
+import stat
+import subprocess
+import sys
+
+DECISIONS = Path("DECISIONS.md")
+HEADING = re.compile(r"## ADR-([0-9]+)\b")
+PURPOSE = "- Purpose:"
+
+
+def check(content):
+    purposes = {}
+    current = None
+    for line in content.decode("utf-8").split("\n"):
+        if line.startswith("## ADR-"):
+            match = HEADING.match(line)
+            if match is None:
+                raise ValueError(f"malformed ADR heading: {line}")
+            number = match[1]
+            key = number.lstrip("0") or "0"
+            if key in purposes:
+                raise ValueError(f"duplicate ADR-{number}")
+            current = []
+            purposes[key] = (number, current)
+        elif line.startswith(("## ", "# ")):
+            current = None
+        elif current is not None and line.startswith(PURPOSE):
+            current.append(line[len(PURPOSE):].strip())
+    if not purposes:
+        raise ValueError("no ADR headings found")
+    invalid = [f"ADR-{number}" for number, lines in purposes.values()
+               if len(lines) != 1 or not lines[0]]
+    if invalid:
+        raise ValueError("expected exactly one nonempty Purpose line in " + ", ".join(invalid))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--for-commit", action="store_true", help="check Git's clean-filtered content")
+    args = parser.parse_args()
+    try:
+        if not stat.S_ISREG(DECISIONS.lstat().st_mode):
+            raise ValueError("expected a regular file")
+        if args.for_commit:
+            blob = subprocess.check_output(["git", "hash-object", "-w", "--", str(DECISIONS)]).strip()
+            content = subprocess.check_output(["git", "cat-file", "blob", blob])
+        else:
+            content = DECISIONS.read_bytes()
+        check(content)
+    except subprocess.CalledProcessError as error:
+        print(f"adr-purpose: {DECISIONS}: Git failed (exit {error.returncode})", file=sys.stderr)
+        return 2
+    except (OSError, ValueError) as error:
+        print(f"adr-purpose: {DECISIONS}: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
