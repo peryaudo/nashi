@@ -22,7 +22,7 @@ private func stringHasFrozenStorage(_ string: NSString) -> CInt
 
 // D14, Y15 and NSError.md D36. Swift's storage families descend from the
 // private bases in swiftlang/swift stdlib/public/stubs/SwiftNativeNSXXXBase.mm.gyb.
-private func defaultCodingClass(_ object: AnyObject) -> AnyClass {
+private func storageCodingClass(_ object: AnyObject) -> AnyClass {
     let cls: AnyClass = type(of: object)
     // Y15: inherited collection coding describes the cluster, even for an app subclass.
     if object is NSArray { return object is NSMutableArray ? NSMutableArray.self : NSArray.self }
@@ -51,6 +51,29 @@ private func defaultCodingClass(_ object: AnyObject) -> AnyClass {
         }
     }
     return cls
+}
+
+// Measurement.md U8, U11 and U12. A cluster can archive a public class.
+private func defaultCodingClass(_ object: AnyObject) -> AnyClass {
+    let storageClass: AnyClass = storageCodingClass(object)
+    guard storageClass == type(of: object) else { return storageClass }
+    switch object {
+    case is NSMutableString: return NSMutableString.self
+    case is NSString: return NSString.self
+    case is NSMutableData: return NSMutableData.self
+    case is NSData: return NSData.self
+    case is NSNumber: return NSNumber.self
+    case is NSValue: return NSValue.self
+    case is NSCountedSet: return storageClass
+    case is NSMutableSet: return NSMutableSet.self
+    case is NSSet: return NSSet.self
+    case is NSDate: return NSDate.self
+    case is NSMutableOrderedSet: return NSMutableOrderedSet.self
+    case is NSOrderedSet: return NSOrderedSet.self
+    case is NSMutableAttributedString: return NSMutableAttributedString.self
+    case is NSAttributedString: return NSAttributedString.self
+    default: return storageClass
+    }
 }
 
 extension NSObject {
@@ -242,15 +265,12 @@ open class NSKeyedArchiver: NSCoder {
         }
     }
 
-    // Measurement.md U5, U8 and U11. Outside the tested class clusters, a
-    // distinct decoding initializer requires its own secure coding declaration.
-    private static func supportsSecureArchive(_ object: AnyObject) -> Bool {
-        let cls: AnyClass = type(of: object)
-        guard (cls as? NSSecureCoding.Type)?.supportsSecureCoding == true else { return false }
-        if object is NSArray || object is NSDictionary || object is NSString ||
-            object is NSSet || object is NSData || object is NSNumber {
-            return true
-        }
+    // Measurement.md U5 and U12. Check initializer ownership on the class
+    // the archive names, since that is the class the decoder will instantiate.
+    private static func supportsSecureArchive(_ object: AnyObject, codingClass cls: AnyClass) -> Bool {
+        guard (type(of: object) as? NSSecureCoding.Type)?.supportsSecureCoding == true,
+              (cls == type(of: object) || (cls as? NSSecureCoding.Type)?.supportsSecureCoding == true)
+        else { return false }
         let superclass: AnyClass? = class_getSuperclass(cls)
         let initializer = sel_registerName("initWithCoder:")
         guard let method = class_getInstanceMethod(cls, initializer) else { return true }
@@ -272,7 +292,7 @@ open class NSKeyedArchiver: NSCoder {
         let id = ObjectIdentifier(object)
         if let known = identities[id] { return known }
         guard let coding = object as? NSCoding,
-              !secure || Self.supportsSecureArchive(object) else {
+              !secure || Self.supportsSecureArchive(object, codingClass: codingClass) else {
             rejectInvalidCodingValue()
             return nil
         }

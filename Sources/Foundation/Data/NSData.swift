@@ -408,6 +408,8 @@ extension NSData {
 /// them (memo, D2), so that a subclass that overrides them has the rest.
 @objc(NSMutableData)
 open class NSMutableData: NSData {
+    open override class var supportsSecureCoding: Bool { true }
+
     /// The bytes the allocation has room for.
     private var capacity = 0
 

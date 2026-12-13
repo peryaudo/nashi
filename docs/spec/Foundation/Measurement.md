@@ -1038,6 +1038,16 @@ pairwise probes exercise selected pairs. All three groups record doubles as bits
   `supportsSecureCoding` and archive successfully. The number probe additionally records
   that its `initWithCoder:` implementation differs from its superclass's
   (`secure_cluster_data_own_coder`, `secure_cluster_number_own_coder`).
+- U12 The subclasses of `NSDate`, `NSValue`, `NSOrderedSet`, `NSAttributedString` and
+  `NSUUID` reported their superclass as `classForKeyedArchiver` and archived successfully.
+  The subclasses of `NSURL`, `NSError` and `NSMeasurement` reported their own class
+  and threw `NSCocoaErrorDomain` 4866. Each of the eight `secure_family_*_own_coder`
+  goldens records a distinct initializer and inherited true secure-coding support.
+  The app-defined subclass selecting its superclass through `classForCoder` archived
+  successfully (`secure_replaced_class_custom`). The `NSData` subclass selecting its
+  own class threw the same 4866 error (`secure_kept_class_cluster`). The controls support
+  applying the initializer check to the selected archive class. The Foundation catalog
+  lacks `NSObject.classForCoder` and `NSUUID`, which those probes need on Linux.
 - U9 A meters archive rewritten through property-list serialization with the specifier left
   untouched decodes a separate meters-shaped object and re-encodes 1280.0. Removing the field
   still decodes a separate meters-shaped object and re-encodes 0.0. Assigning the field any of
@@ -1056,6 +1066,12 @@ pairwise probes exercise selected pairs. All three groups record doubles as bits
   immediately above 10 (`units_mass_centigrams_convert`).
 
 ### Not probed (unit members)
+
+- Secure archiving when a secure object selects a replacement class that reports false
+  for `supportsSecureCoding`, or a replacement subclass that inherits true but implements
+  its own decoder. Extend the U12 app-defined control with one replacement of each kind
+  and record the archive result. The implementation applies the secure-coding checks
+  to the class that will be decoded.
 
 A process that ends gets no golden (PROMPT.md §7.2):
 - `Dimension.baseUnit()` called on `Dimension` itself, and the two methods of `UnitConverter`
@@ -1079,14 +1095,12 @@ Source: the oracle run `001797182282399-a88b2aa8` of this area. The four public
 - Object and state: a new instance of a Swift subclass of `Unit` or `UnitLength` that declares no
   members of its own (`Unit` with symbols "goal" and "point"; `UnitLength` with symbols "cubit"
   and "span" and a linear converter).
-- Precondition: the class of an object given to a secure archiver, when it is a subclass of a
-  secure-coding class and has a distinct `initWithCoder:` implementation in the Objective-C runtime,
-  must override `supportsSecureCoding` itself. The class cluster families tested in U8 and
-  U11 accept an inherited true declaration even with a distinct initializer; which other
-  classes do, and whether a replaced archiver class is what decides it, is open until U12 is
-  answered. The two
-  runtime-created subclasses in U5 shared both method implementations with their superclass
-  and archived successfully.
+- Precondition: if the selected archive class is a subclass of a secure-coding class
+  and has a distinct `initWithCoder:` implementation, it must override
+  `supportsSecureCoding`. U12 bounds the requirement with the throwing archive API
+  and the two controls that change the class selected for archiving. The two
+  runtime-created subclasses in U5 shared both method implementations with their
+  superclass and archived successfully.
 - One step short and nearest inputs: `unit_secure_named_before_encode` (everything up to the
   encode, and the inherited `supportsSecureCoding`), `unit_secure_named_plain_unsecured` and
   `unit_secure_named_dimension_unsecured` (the same kinds of subclass, archived and read with

@@ -40,6 +40,8 @@ extension SharedInstanceInitializable {
 
 @objc(NSNumber)
 open class NSNumber: NSValue, SharedInstanceInitializable, @unchecked Sendable {
+    open override class var supportsSecureCoding: Bool { true }
+
     /// The two Boolean numbers; every number made from a `Bool` is one of them.
     internal static let yes = NSNumber(boolean: true)
     internal static let no = NSNumber(boolean: false)
