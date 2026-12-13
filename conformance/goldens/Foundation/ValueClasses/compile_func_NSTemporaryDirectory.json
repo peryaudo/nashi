@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_func_NSTemporaryDirectory",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0e5af6846e87285008aab8df138f055bfe7a7c8100412581885e78adf9a3bef"
+}
