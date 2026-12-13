@@ -167,7 +167,6 @@ without a row of a vendored kind holds recorded adaptations only. `tools/license
 - `Sources/Foundation/Formatter/NumberFormat.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/CoreFoundation/CFNumberFormatter.c`)
 - `Sources/Foundation/Measurement/NSMeasurement.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/Foundation/NSMeasurement.swift`)
 - `Sources/Foundation/Measurement/Units.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/Foundation/Unit.swift`)
-- `Sources/Foundation/PropertyList/PropertyListText.swift`: cites without adapting: `swiftlang/swift-foundation` (`Sources/FoundationEssentials/String/IANACharsetNames.swift`)
 - `Sources/Foundation/Root/Description.swift`: cites without adapting: `apple-oss-distributions/objc4` (`runtime/objc-runtime-new.mm`), `swiftlang/swift-corelibs-foundation` (`Sources/Foundation/NSObject.swift`)
 - `Sources/Foundation/RunLoop/RunLoopClock.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/CoreFoundation/CFRunLoop.c`)
 - `Sources/Foundation/Set/NSSet.m`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/SetBridging.swift`)
