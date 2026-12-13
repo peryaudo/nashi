@@ -987,3 +987,7 @@ At `cd5aea214`, the `filemanager-current` run of
 `make conform FILTER=Foundation/FileManager` printed only the conform
 invocation. The harness reported `state=exited` and `exit=killed` before
 the judge returned a verdict.
+
+The rerun at `e991ce4c9`, tracked as `filemanager-verify`, also ended with
+`state=exited` and `exit=killed` after printing only the conform invocation.
+The judge supplied no verdict for the current public suite.
