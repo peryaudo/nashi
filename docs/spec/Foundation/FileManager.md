@@ -906,7 +906,16 @@ for U1–U44. Every behavior probe works only below a directory it makes under
 
 ## State on the target
 
-Listed in `conformance/TARGET_AREAS.txt`. The target judge reported 168 passes and 76
+The target judge at `07762af87` reported
+`Foundation/FileManager: public 318/332 PASS (14 TRAP)` and exited with
+status 2. All 14 traps named `URLResourceValues.isPackage`, nine in URL
+enumeration and five in direct resource lookup. The judge ran against the
+Nashi target without the shared compile-failure record because its lock
+could not be opened. The `FileManager` and `FileManagerDelegate` TypeIndex
+entries matched `main` at `394d81563` in field order and values.
+`Foundation/FileManager` appeared once in `conformance/TARGET_AREAS.txt`.
+
+The target judge reported 168 passes and 76
 failures after the enumeration changes and before the vendored corrections described above.
 The later run after the directory enumeration option layout fix reached the worker time cap.
 It reported staging 41 previously omitted probes and ended before printing a verdict.
