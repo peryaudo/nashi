@@ -1231,27 +1231,37 @@ Split bounds, Japanese marks, native numbering, lookbehind and folding
   expansion combinations produce nonzero results, reversed when the operands are swapped.
   X16 distinguishes the swift-foundation comparison from the CF collation path.
 
-Open bounds, mark runs and dotted I ordering
-- How many replacement bytes do lossy Shift JIS and Japanese EUC emit for four or more
-  leading combining voicing marks? `data_japanese_lossy_long_leading_mark_runs` converts runs
-  of 4, 5, 7 and 12 marks, with and without an ASCII suffix, as a `String`, as a slice
-  starting at the marks' base and as a slice starting after that removed starter. The run
-  lengths keep a fixed two bytes, one byte per two marks and one byte per mark apart.
-- Do `range(of:)` and regex replacement agree on `\b` and `\B` when the adjacent letter is
-  outside the search range and inside the receiver, for patterns Swift Regex can compile and
-  a nil locale? `range_regex_replacing_word_boundary_agreement` runs both on a `String`
-  receiver, a slice holding the letter and a slice equal to the range, with and without
-  anchoring. A match that sees the letter differs from one bounded at the range.
-- Does explicit membership of the lower pair win when the upper bound falls before a later
-  scalar of a BMP-starting grapheme that has both a mark and a ZWJ or emoji modifier?
-  `rangeOfCharacter_surrogate_start_extended_grapheme_end` searches sets holding the pair,
-  the pair and the starter, and their inverses in all four directions, so the recorded
-  offsets tell a match of the pair from one of the starter or no match.
-- How does a Turkish locale order bounded slices with decomposed and precomposed dotted I
-  followed by equal-value digit runs, under `numeric`, `caseInsensitive` and
-  `diacriticInsensitive` with and without `forcedOrdering`?
-  `compare_locale_turkish_dotted_digit_slices` varies the composition and the digit width
-  separately and together, swaps the operands, and repeats under `en_US`.
+Bounds, mark runs and dotted I ordering
+- In `data_japanese_lossy_long_leading_mark_runs`, both Shift JIS and Japanese EUC
+  emit two question marks for the sampled runs of 4, 5, 7 and 12 leading
+  voicing marks, whether the receiver is a String or a slice beginning after
+  the removed starter. Both emit one question mark when the slice includes
+  the ASCII starter and preserve the ASCII suffix where present. The
+  standalone swift-foundation path delegates Japanese EUC to ICU
+  (`StringProtocol+Essentials.swift`).
+- In `range_regex_replacing_word_boundary_agreement`, the sampled nil-locale,
+  case-insensitive searches and replacements see a word boundary at either
+  edge of the bounded range, even where the receiver holds an adjacent letter.
+  The corresponding non-boundary patterns do not match. The String and both
+  slice forms agree with and without anchoring. Nashi uses a bounded
+  Swift Regex search when possible, as in swift-foundation's
+  `String+Comparison.swift`, and uses ICU's bounded region for replacement.
+- In `rangeOfCharacter_surrogate_start_extended_grapheme_end`, forward searches
+  for the pair alone match the whole pair, including under anchoring. Its
+  inverse matches the next starter without anchoring and gives nil with
+  forward anchoring. With the pair and starter in the set, a forward
+  unanchored search matches the starter and an anchored search gives nil.
+  The inverse of this mixed set matches the whole pair in both forward
+  searches. Backwards anchoring checks the last included scalar.
+- In `compare_locale_turkish_dotted_digit_slices`, the bounded comparisons
+  give equality for every recorded pair with numeric, case-insensitive and
+  diacritic-insensitive comparison. Adding forced ordering makes every pair
+  unequal and reversing the operands reverses the result. The lowercase
+  decomposed sample reverses its order between tr_TR and en_US. The other
+  sampled pairs have the same order in both locales. The swift-foundation
+  standalone comparison slices the receiver before passing it to the
+  platform comparator (`StringProtocol+Stub.swift`). Nashi resumes collation
+  within the bounded UTF-16 input as described in X16.
 
 ## Ended the process
 
@@ -1378,6 +1388,10 @@ above, `make conform FILTER=Foundation/String` exited 0 and reported
 With the five later oracle answers and the split-bound and leading-voicing-mark
 changes, `make conform FILTER=Foundation/String` exited 0 and reported
 **1045/1045 PASS** on the Nashi target.
+
+With the extended grapheme bounds and Japanese EUC voicing changes,
+`make conform FILTER=Foundation/String` exited 0 and reported
+**1049/1049 PASS** on the Nashi target.
 
 Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
@@ -2037,9 +2051,12 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   and the set containing the pair's scalar. Nashi includes the preceding
   high surrogate for such a lower bound before searching through `NSString`.
   If the pair ends at a grapheme boundary and the upper bound lands inside
-  a grapheme consisting of a BMP starter followed by marks, just before one of the marks,
-  Nashi tests the split initial unit separately. The conjunct, supplementary-starter,
-  regional-indicator and ZWJ samples test membership of the whole lower pair instead.
+  a BMP-starting grapheme at a scalar boundary, the set containing
+  both the lower pair and the starter and its inverse can test the split initial
+  unit separately. The samples include mark runs and graphemes with joiners and
+  emoji extenders. A set containing only the lower pair and its inverse test
+  membership of the whole pair. The conjunct, supplementary-starter and
+  regional-indicator samples also test membership of the whole lower pair.
   A match there maps to the whole scalar's range
   (`rangeOfCharacter_surrogate_start_base_end` and
   `rangeOfCharacter_surrogate_receiver_in_pair_unanchored`). When the range ends
@@ -2120,6 +2137,23 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   (`init_data_non_lossy_ascii_raw_bytes`).
 
 ### Not probed
+
+- Does a supplementary-only set with multiple members, or a mixed set with an
+  unrelated BMP member, match the whole lower pair when a range ends inside a
+  BMP-starting grapheme? Test both directions and anchoring, with the set and
+  its inverse. The public golden samples the pair alone and the pair with the
+  actual starter. The implementation generalizes by the set's scalar planes.
+- Do lossy Shift JIS and Japanese EUC collapse voicing marks in the same way
+  when a BMP starter is unencodable or follows a supplementary scalar? Test
+  both concrete and sliced receivers alongside the strict conversions.
+- Does bounded, anchored regex search agree with replacement for Unicode
+  word boundaries at a combining mark or joiner under a non-nil locale?
+  Compare the same receiver with a nil locale and vary the position of the
+  adjacent scalar inside and outside the bounds.
+- Does localized numeric comparison resume at the same position after
+  equal-value digit runs when width-insensitive folding meets dotted I or
+  an expansion? Compare bounded Turkish and English slices with and without
+  forced ordering.
 
 Other open cases include `inverted` of a set other than `decimalDigits`; equality and hashing of
 `StringTransform` values; `String.EnumerationOptions` values built with `init(rawValue:)` from a

@@ -104,6 +104,19 @@ public struct CharacterSet: Sendable {
         members.holds(scalar)
     }
 
+    /// An explicit supplementary-only set (or its inverse) searches whole scalars
+    /// at a split lower bound even when the upper bound is inside a grapheme.
+    var usesSupplementaryScalarSearch: Bool {
+        let explicit: Members
+        if case .inverted(let underlying) = members {
+            explicit = underlying
+        } else {
+            explicit = members
+        }
+        guard case .scalars(let scalars) = explicit, !scalars.isEmpty else { return false }
+        return scalars.allSatisfy { $0 > 0xFFFF }
+    }
+
     /// The URL component whose predefined set this is, if it is one.
     var urlComponent: URLComponent? {
         if case .url(let component) = members {

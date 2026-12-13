@@ -133,17 +133,19 @@ extension StringProtocol {
                 // alone for membership, but a match still starts at the scalar boundary.
                 let base = Substring(self).base
                 let pairEnd = units.index(after: start)
-                if pairEnd.samePosition(in: base) != nil, end > pairEnd,
-                   let mark = end.samePosition(in: base.unicodeScalars), mark < base.endIndex,
-                   mark.samePosition(in: base) == nil, isMark(base.unicodeScalars[mark].value) {
-                    var starter = base.unicodeScalars.index(before: mark)
+                if !aSet.usesSupplementaryScalarSearch,
+                   pairEnd.samePosition(in: base) != nil, end > pairEnd,
+                   let endScalar = end.samePosition(in: base.unicodeScalars), endScalar < base.endIndex,
+                   endScalar.samePosition(in: base) == nil {
+                    var starter = base.unicodeScalars.index(before: endScalar)
                     while starter > pairEnd, starter.samePosition(in: base) == nil {
                         base.unicodeScalars.formIndex(before: &starter)
                     }
                     let graphemeEnd = base.index(after: starter)
                     if base.unicodeScalars[starter].value <= 0xFFFF,
                        base.unicodeScalars[base.unicodeScalars.index(after: starter)..<graphemeEnd]
-                           .allSatisfy({ isMark($0.value) }) {
+                           .allSatisfy({ isMark($0.value) || $0.value == 0x200D
+                               || $0.properties.isEmojiModifier || $0.properties.isEmoji }) {
                         splitStart = range.location
                     }
                 }

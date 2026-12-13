@@ -7,14 +7,9 @@
 struct JapaneseTable {
     private var singles: [UInt8: UInt16] = [:]
     private var pairs: [UInt16: UInt16] = [:]
-    private var foldsVoicingMarks = false
     private var written: [UInt16: [UInt8]] = [:]
 
-    static let shiftJIS: JapaneseTable = {
-        var table = JapaneseTable(decoding: shiftJISDecodingText, encoding: shiftJISEncodingText)
-        table.foldsVoicingMarks = true
-        return table
-    }()
+    static let shiftJIS = JapaneseTable(decoding: shiftJISDecodingText, encoding: shiftJISEncodingText)
     static let japaneseEUC: JapaneseTable = {
         var table = JapaneseTable(decoding: japaneseEUCDecodingText, encoding: japaneseEUCEncodingText)
         // E15: the JIS rows ignore the trail's high bit. The other two rows use all 256 trails.
@@ -90,7 +85,7 @@ struct JapaneseTable {
             }
         }
         while let unit = remaining.popFirst() {
-            if lossy, foldsVoicingMarks, !isHighSurrogate(UInt32(unit)), !isLowSurrogate(UInt32(unit)),
+            if lossy, !isHighSurrogate(UInt32(unit)), !isLowSurrogate(UInt32(unit)),
                let next = remaining.first, voicingMarks.contains(next) {
                 // String.md: a BMP base and its combining voicing marks use one replacement byte.
                 remaining = remaining.drop(while: voicingMarks.contains)
