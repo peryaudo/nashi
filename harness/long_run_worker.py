@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Supervise a detached long-run command and publish its result atomically."""
 
+from contextlib import nullcontext
 import ctypes
 import os
 from pathlib import Path
@@ -56,7 +57,14 @@ def supervise(child, deadline):
         reap_children(child)
 
 
-def main(directory, command):
+def started(directory, reply):
+    publish(directory, "pid", os.getpid())
+    if reply is not None:
+        with reply:
+            reply.write("start=ok\n")
+
+
+def main(directory, command, reply):
     deadline = None
     if os.environ.get("NASHI_AGENT_SESSION") == "1":
         try:
@@ -73,10 +81,10 @@ def main(directory, command):
         print(f"long-run: {error}", file=sys.stderr)
         status = 127 if isinstance(error, FileNotFoundError) else 126
         publish(directory, "exit", status)
-        publish(directory, "pid", os.getpid())
+        started(directory, reply)
         return status
 
-    publish(directory, "pid", os.getpid())
+    started(directory, reply)
     if deadline is None:
         status = child.wait()
     else:
@@ -90,7 +98,12 @@ def main(directory, command):
 
 
 if __name__ == "__main__":
-    try:
-        sys.exit(main(Path(sys.argv[1]), sys.argv[2:]))
-    except (OSError, ValueError) as error:
-        sys.exit(f"long-run: {error}")
+    supervised = os.environ.pop("NASHI_LONG_RUN_SUPERVISED", None) == "1"
+    acknowledgement = os.fdopen(8, "w") if supervised else nullcontext()
+    with acknowledgement as reply:
+        try:
+            sys.exit(main(Path(sys.argv[1]), sys.argv[2:], reply))
+        except (OSError, ValueError) as error:
+            if reply is not None and not reply.closed:
+                reply.write(f"long-run: {error}\n")
+            sys.exit(f"long-run: {error}")

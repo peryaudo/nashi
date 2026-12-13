@@ -34,7 +34,7 @@ HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
 COPIED = ["tools/dispatch", "tools/next-work", "tools/check", "harness/run-flow", "harness/flow_common.py", "harness/capped-command",
           "harness/item", "harness/land", "harness/commit-main", "harness/check-signature", "harness/check_details.py",
-          "harness/failure-origin", "harness/holdout_names.py",
+          "harness/failure-origin", "harness/holdout_names.py", "harness/long_run_client.py",
           "harness/preland-lints", "harness/flows/area.py", "harness/flows/fix.py", "harness/flows/nightly.py", ".claude/hooks/pretool.py"]
 LINTS = ("tools/lint-integrity", "tools/license-check", "tools/thirdparty-similarity")
 ITEM = "Foundation/Demo"
@@ -3253,8 +3253,8 @@ class AgentRunTest(ScratchDirectory):
     def setUp(self):
         super().setUp()
         os.makedirs(os.path.join(self.root, "harness"))
-        shutil.copy2(os.path.join(HARNESS, "agent-run"), os.path.join(self.root, "harness/agent-run"))
-        shutil.copy2(os.path.join(HARNESS, "flow_common.py"), os.path.join(self.root, "harness/flow_common.py"))
+        for name in ("agent-run", "flow_common.py", "long_run_client.py"):
+            shutil.copy2(Path(HARNESS, name), Path(self.root, "harness", name))
         write(os.path.join(self.root, ".claude/agents/nashi-reviewer.md"), "---\nname: nashi-reviewer\nmodel: claude-opus-5-5\n---\n\nReview.\n")
         write(os.path.join(self.root, ".claude/agents/nashi-implementer.md"), "---\nname: nashi-implementer\nmodel: gpt-6.3-astra\nharness: codex\neffort: high\n---\n\nImplement.\n")
         write(os.path.join(self.root, "CLAUDE.md"), "rules\n")
@@ -3284,8 +3284,6 @@ echo '{"result":"reviewed"}'
         self.assertEqual((step["role"], step["item"], step["ok"]), ("reviewer", None, True))
 
     def test_both_harnesses_fail_and_reap_children_at_the_step_cap(self):
-        runner = Path(self.root, "harness/agent-run")
-        runner.write_text(runner.read_text().replace("STEP_CAP_S = 6 * 3600", "STEP_CAP_S = 1"))
         for program, role in (("claude", "reviewer"), ("codex", "implementer")):
             with self.subTest(program=program):
                 root = Path(self.root)
@@ -3304,7 +3302,10 @@ if "-o" in sys.argv:
 else:
     print(json.dumps({"result": "done", "session_id": "cap-session"}))
 """, 0o755)
-                ran = self.run_it(role, stdin="Work.", env={"PATH": self.root + os.pathsep + os.environ["PATH"]})
+                ran = self.run_it(role, stdin="Work.", env={
+                    "PATH": self.root + os.pathsep + os.environ["PATH"],
+                    "NASHI_AGENT_STEP_CAP_S": "1",
+                })
                 self.assertEqual((ran.returncode, ran.stdout), (1, ""), ran.stderr)
                 self.assertIn("a descendant process ran past the 1-second step cap", ran.stderr)
                 for pid in json.loads((root / "child-pids").read_text()):

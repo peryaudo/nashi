@@ -40,3 +40,17 @@ or an index lock before comparing paths. Either condition or a protected
 change stops the run immediately. Two answer
 failures at one step end the run stuck with the role and both causes.
 `harness/tests/test_dispatch.py` exercises the runner and driver.
+
+## Codex long-run protocol, version 1
+
+The runner gives a Codex session a private Unix sequenced-packet socket in
+`NASHI_LONG_RUN_SOCKET`. A `long-run start` sends one UTF-8 JSON packet of
+at most 128 KiB containing `[cwd, name, command, ...args]` and receives one
+packet containing `[exitStatus, stdout, stderr]`. The runner checks the
+start against the session's hook and launches the worker as its own
+descendant, using the configured workspace sandbox when enabled. A start
+acknowledges only after publishing the worker's PID. Subsequent wait, show
+and path commands read the worktree's run files directly. The step cap
+includes these workers and the runner reaps them before continuing or
+returning an answer. `harness/tests/test_long_run.py` exercises the exchange
+through separate tool calls and verifies cleanup at the step deadline.

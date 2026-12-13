@@ -61,11 +61,21 @@ def run_with_tree_cleanup(command, **kwargs):
 args = sys.argv[1:]
 if args[0] == "sandbox":
     command = args[args.index("--") + 1:]
-    if command[1] == "start":
+    if command[1:3] == ["start", "preflight"]:
         assert os.environ.get("NASHI_AGENT_SESSION") == "1"
         assert 15 < int(os.environ["NASHI_LONG_RUN_LIMIT_S"]) <= 3600
         if os.environ["TEST_CASE"] == "preflight-killed":
-            sys.exit(run_with_tree_cleanup(command).returncode)
+            with subprocess.Popen(command, stdout=subprocess.PIPE, text=True) as child:
+                ack = child.stdout.readline()
+                assert ack == "start=ok\\n", ack
+                child.kill()
+                child.wait()
+                print(ack, end="", flush=True)
+            sys.exit(0)
+    if command[1:3] == ["start", "worker"]:
+        assert os.environ.get("NASHI_LONG_RUN_SUPERVISED") == "1"
+        assert "-c" in args and 'sandbox_mode="workspace-write"' in args
+        Path("sandbox-started-worker").touch()
     sys.exit(subprocess.run(command).returncode)
 
 mode, case, script, repo = (os.environ[k] for k in
@@ -97,6 +107,7 @@ else:
     else:
         command = "sleep 30; exit 7"
     assert run("start", "worker", command) == "start=ok\\n"
+    assert Path(repo, "sandbox-started-worker").exists() == (mode == "on")
     observed = run("wait", "worker", "0")
     if observed != "state=running\\n":
         sys.exit(f"long-run failed across tool calls: {observed.splitlines()!r}")
@@ -444,7 +455,9 @@ class AgentLongRunTest(unittest.TestCase):
                         self.assertIn("set `NASHI_CODEX_SANDBOX=off` in ~/.nashi.env", done.stdout)
 
     def run_case(self, sandbox, case, *, tool_cleanup=False):
-        with tempfile.TemporaryDirectory() as temp:
+        scratch = Path(HARNESS).parent / ".harness"
+        scratch.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=scratch, prefix="test-long-run-") as temp:
             root = Path(temp)
             fake = root / "codex"
             fake.write_text(FAKE_CODEX)
@@ -462,7 +475,8 @@ class AgentLongRunTest(unittest.TestCase):
                                   env=env, text=True, timeout=20)
             record = json.loads((root / "steps.jsonl").read_text())
             settled = subprocess.run([LONG_RUN, "wait", "worker", "0"], cwd=repo,
-                                     capture_output=True, text=True, check=True, timeout=5)
+                                     capture_output=True, text=True, timeout=5)
+            self.assertEqual(settled.returncode, 0, done.stderr + settled.stderr)
             if case == "deadline":
                 self.assertEqual((done.returncode, done.stdout), (1, ""), done.stderr)
                 self.assertIn("a descendant process ran past the 3-second step cap", done.stderr)

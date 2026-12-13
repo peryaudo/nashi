@@ -35,8 +35,11 @@ import ctypes
 import json
 import os
 import re
+import select
+import shlex
 import shutil
 import signal
+import socket
 import subprocess
 import sys
 import tempfile
@@ -47,6 +50,7 @@ from stat import S_ISREG
 sys.dont_write_bytecode = True
 
 from flow_common import RESUMABLE_GIT_OPERATIONS, parse_json
+from long_run_client import MAX_REQUEST, SOCKET_ENV  # harness/agent-step.md, long-run protocol v1
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AGENTS = os.path.join(ROOT, ".claude", "agents")
@@ -84,30 +88,42 @@ def codex_sandbox():
     return value == "on"
 
 
+def sandbox_command():
+    return ["codex", "sandbox", "-c", 'sandbox_mode="workspace-write"',
+            "-c", f"sandbox_workspace_write.writable_roots={json.dumps(CODEX_WRITABLE)}",
+            "-c", "sandbox_workspace_write.network_access=true", "--"]
+
+
 def check_sandbox_long_run():
-    sandbox = ["codex", "sandbox", "-c", 'sandbox_mode="workspace-write"',
-               "-c", f"sandbox_workspace_write.writable_roots={json.dumps(CODEX_WRITABLE)}",
-               "-c", "sandbox_workspace_write.network_access=true", "--"]
+    sandbox = sandbox_command()
     script = os.path.join(ROOT, "harness", "long-run")
     scratch = Path(ROOT, ".harness")
     scratch.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=scratch, prefix="preflight-") as cwd:
         subprocess.run(["git", "init", "-q"], cwd=cwd, check=True, timeout=10)
         env = dict(os.environ, NASHI_AGENT_SESSION="1", NASHI_LONG_RUN_LIMIT_S="20")
-        start = subprocess.run(
-            sandbox + [script, "start", "preflight", "bash", "-c",
-                       "for ((i=0; i<150; i++)); do "
-                       "if [ -f release ]; then echo preflight-ran; exit 7; fi; sleep 0.1; done; exit 8"],
-            cwd=cwd, env=env, capture_output=True, text=True, timeout=20)
-        if start.returncode or start.stdout.splitlines() != ["start=ok"]:
-            raise RuntimeError(f"start returned {start.returncode}: {(start.stderr or start.stdout).strip()}")
-        wait = subprocess.run(
-            sandbox + ["bash", "-c", 'touch release && exec "$@"', "preflight",
-                       script, "wait", "preflight", "10"],
-            cwd=cwd, capture_output=True, text=True, timeout=20)
-        if wait.returncode or wait.stdout.splitlines() != ["state=exited", "exit=7", "preflight-ran"]:
-            detail = (wait.stdout + wait.stderr).strip()
-            raise RuntimeError(f"the run did not survive its starting command (wait returned {wait.returncode}: {detail})")
+        env.pop(SOCKET_ENV, None)
+        env["NASHI_LONG_RUN_SUPERVISED"] = "1"
+        start = sandbox + [script, "start", "preflight", "bash", "-c",
+                           "for ((i=0; i<150; i++)); do "
+                           "if [ -f release ]; then echo preflight-ran; exit 7; fi; sleep 0.1; done; exit 8"]
+        enable_subreaper()
+        try:
+            started, result = launch_long_run(start, cwd, env, time.monotonic() + 10)
+            status, stdout, stderr = result
+            if status or stdout != "start=ok\n":
+                raise RuntimeError(f"start returned {status}: {(stderr or stdout).strip()}")
+            wait = subprocess.run(
+                sandbox + ["bash", "-c", 'touch release && exec "$@"', "preflight",
+                           script, "wait", "preflight", "10"],
+                cwd=cwd, capture_output=True, text=True, timeout=20)
+            if wait.returncode or wait.stdout.splitlines() != ["state=exited", "exit=7", "preflight-ran"]:
+                detail = (wait.stdout + wait.stderr).strip()
+                raise RuntimeError(f"the run did not survive its starting command (wait returned {wait.returncode}: {detail})")
+            if started.wait(timeout=2) != 7:
+                raise RuntimeError("the sandbox did not propagate the run's exit status")
+        finally:
+            reap_session({}, time.monotonic(), lambda: False)
 
 
 def preflight():
@@ -239,13 +255,91 @@ class ContinuationFailed(Exception):
     pass
 
 
-def run_session(command, task, role, cleanup, deadline):
+def start_long_run(request, role, deadline, sandboxed):
+    if (not isinstance(request, list) or len(request) < 3
+            or any(not isinstance(arg, str) or "\0" in arg for arg in request)):
+        raise ValueError("invalid long-run start request")
+    cwd, name, *args = request
+    worktree = (item_worktree() or Path(ROOT)).resolve()
+    cwd = Path(cwd).resolve(strict=True)
+    if not cwd.is_relative_to(worktree):
+        raise ValueError("long-run must start inside the item worktree")
+    script = os.path.join(ROOT, "harness", "long-run")
+    env = child_env(role)
+    env.pop(SOCKET_ENV, None)
+    env["NASHI_LONG_RUN_SUPERVISED"] = "1"
+    checked = args
+    if len(args) == 1 and " " in args[0] and not (cwd / args[0]).exists():
+        checked = ["bash", "-c", args[0]]
+    event = dict(cwd=str(cwd), tool_name="exec_command",
+                 tool_input={"command": shlex.join([script, "start", name, *checked])})
+    check = subprocess.run([sys.executable, CODEX_HOOK], input=json.dumps(event),
+                           cwd=cwd, env=env, capture_output=True, text=True,
+                           timeout=max(0.001, deadline - time.monotonic()))
+    if check.returncode:
+        return 1, "", check.stderr or "long-run: supervisor hook rejected the start\n"
+
+    command = [script, "start", name, *args]
+    if sandboxed:
+        command = sandbox_command() + command
+    _, result = launch_long_run(command, cwd, env, deadline)
+    return result
+
+
+def launch_long_run(command, cwd, env, deadline):
+    child = subprocess.Popen(command, cwd=cwd, env=env, stdin=subprocess.DEVNULL,
+                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                             start_new_session=True)
+    with child.stdout as response:
+        output = b""
+        while len(output) < MAX_REQUEST:
+            if not select.select([response], [], [], max(0, deadline - time.monotonic()))[0]:
+                break
+            chunk = os.read(response.fileno(), 4096)
+            if not chunk:
+                status = child.wait(timeout=max(0.001, deadline - time.monotonic()))
+                if status == 3 and output.splitlines()[-1:] == [b"start=busy"]:
+                    return child, (3, "start=busy\n", "")
+                return child, (1, "", output[-4000:].decode(errors="replace") or "long-run: the command did not start\n")
+            output += chunk
+            if b"start=ok" in output.split(b"\n")[:-1]:
+                return child, (0, "start=ok\n", "")
+    child.kill()
+    child.wait()
+    return child, (1, "", "long-run: timed out waiting for the command to start\n")
+
+
+def serve_long_run(listener, role, deadline, sandboxed):
+    try:
+        connection, _ = listener.accept()
+    except BlockingIOError:
+        return
+    with connection:
+        connection.settimeout(1)
+        try:
+            request = connection.recv(MAX_REQUEST + 1)
+            if not request or len(request) > MAX_REQUEST:
+                raise ValueError("invalid long-run request size")
+            result = start_long_run(parse_json(request), role, min(deadline, time.monotonic() + 15), sandboxed)
+        except (OSError, ValueError, RecursionError, subprocess.SubprocessError, ContinuationFailed) as error:
+            result = (1, "", f"long-run: {error}\n")
+        try:
+            connection.sendall(json.dumps(result).encode())
+        except (BrokenPipeError, ConnectionResetError):
+            # The tool can be cancelled while a start is in progress.
+            pass
+
+
+def enable_subreaper():
     # Adopt even descendants that create their own process group (e.g. tool runners).
     PR_SET_CHILD_SUBREAPER = 36
     if ctypes.CDLL(None, use_errno=True).prctl(PR_SET_CHILD_SUBREAPER, 1, 0, 0, 0) == -1:
         error = ctypes.get_errno()
         raise OSError(error, os.strerror(error))
 
+
+def run_session(command, task, role, cleanup, deadline, listener=None):
+    enable_subreaper()
     if time.monotonic() >= deadline:
         raise subprocess.TimeoutExpired(command, STEP_CAP_S)
     stopped = False
@@ -263,14 +357,21 @@ def run_session(command, task, role, cleanup, deadline):
               tempfile.TemporaryFile(mode="w+", encoding="utf-8", errors="replace") as stderr):
             stdin.write(task)
             stdin.seek(0)
+            env = child_env(role)
+            if listener is not None:
+                env[SOCKET_ENV] = listener.getsockname()
             child = subprocess.Popen(command, stdin=stdin, stdout=stdout, stderr=stderr,
-                                     cwd=ROOT, env=child_env(role), start_new_session=True)
+                                     cwd=ROOT, env=env, start_new_session=True)
+            sandboxed = "--dangerously-bypass-approvals-and-sandbox" not in command
             try:
                 while child.poll() is None and not stopped:
                     remaining = deadline - time.monotonic()
                     if remaining <= 0:
                         raise subprocess.TimeoutExpired(command, STEP_CAP_S)
-                    time.sleep(min(0.05, remaining))
+                    if listener is None:
+                        time.sleep(min(0.05, remaining))
+                    elif select.select([listener], [], [], min(0.05, remaining))[0]:
+                        serve_long_run(listener, role, deadline, sandboxed)
             finally:
                 if child.returncode is None:
                     child.kill()
@@ -465,7 +566,11 @@ def codex_answer(done, answer_file, schema):
 
 
 def run_codex(role, front, body, schema, task, cleanup, deadline):
-    with tempfile.TemporaryDirectory(prefix="nashi-agent-") as tmp:
+    with (tempfile.TemporaryDirectory(prefix="nashi-agent-") as tmp,
+          socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as listener):
+        listener.bind(os.path.join(tmp, "long-run.sock"))
+        listener.listen()
+        listener.setblocking(False)
         schema_file = None
         if schema is not None:
             schema_file = os.path.join(tmp, "schema.json")
@@ -478,7 +583,7 @@ def run_codex(role, front, body, schema, task, cleanup, deadline):
         for turn in range(MAX_CONTINUATIONS + 1):
             answer_file = os.path.join(tmp, f"answer-{turn}")
             command = codex_command(role, front, schema_file, answer_file, session)
-            done, results, waited = run_session(command, prompt, role, cleanup, deadline)
+            done, results, waited = run_session(command, prompt, role, cleanup, deadline, listener)
             answer, reason, record = codex_answer(done, answer_file, schema)
             if session:
                 if record.get("session", session) != session:
