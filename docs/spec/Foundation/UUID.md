@@ -65,7 +65,8 @@ The Objective-C selectors named below are the `externalID` fields of those pages
   (D-ns-compare); it is declared with the Swift type the page shows and without `@objc`, since
   the page's abstract states its Swift use only.
 - The `Comparable` conformance has no availability on D-type; OSS marks it iOS 17. `api-docs`
-  records iOS 17.0 for it from OSS, to be confirmed by K2.
+  records iOS 17.0 for it from OSS. K2 confirms the operator at the probe app's deployment
+  target and does not establish its introduction version.
 
 ## Documented behavior
 
@@ -155,7 +156,8 @@ Nothing here is a statement about Apple's behavior.
   including the `ReferenceType` alias. The golden of `compile_random_using_guarded` covers
   only the code that remains when the call to `random(using:)` is omitted on Darwin (K5).
   `compile_less` compiles `<` without an availability guard for the probe app’s deployment
-  target (K2).
+  target (K2). `compile_conforms_UUID_Comparable` also compiles a use of the conformance at
+  that target.
 - P1–P20, N1. The `parse_*` probes show that both initializers accept ASCII hexadecimal in
   either case in the 8-4-4-4-12 layout, including all zeros, all ones, and the version and
   variant in `parse_version_1_variant_c`. `parse_nul_then_x` shows that both stop at NUL.
