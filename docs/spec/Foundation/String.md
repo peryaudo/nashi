@@ -379,6 +379,12 @@ split the text
   lookbehind gives nil at all three bounds. Nashi uses ICU with the receiver as context
   when Swift Regex rejects the whole pattern. The vendored swift-foundation
   `String+Comparison.swift` path propagates the parse error.
+- Anchored, case-insensitive variable-length lookbehinds with nil and `en_US` locales:
+  an optional character and an alternation of different lengths, each positive and
+  negative, and an unbounded repetition, on nonzero-origin slices holding all, part or
+  none of the preceding text, which is always outside the search range:
+  `range_regex_lookbehind_variable_length`. Swift Regex in the Linux 6.4.3 toolchain
+  rejects these patterns, and ICU accepts all but the unbounded one.
 
 `rangeOfCharacter(from:options:range:)` on a slice with split bounds
 - With backwards search and split surrogate pairs at both bounds, the lower-pair
@@ -396,6 +402,11 @@ split the text
   backwards and both: `rangeOfCharacter_surrogate_start_base_end`. Nashi repairs the split
   surrogate bound before scanning the UTF-16 range. The vendored swift-foundation
   `StringProtocol+Essentials.swift` path slices first and searches the resulting scalar view.
+- A receiver requested from the trailing surrogate of the lower pair, searched anchored
+  and backwards in a range from there to inside the upper pair, with adjacent pairs and
+  with BMP letters between them: `rangeOfCharacter_surrogate_receiver_in_pair`. The probe
+  also records where the receiver starts, because the Linux 6.4.3 standard library rounds
+  a substring bound inside a pair down to the scalar boundary.
 
 `lengthOfBytes(using: .nonLossyASCII)`
 - All four receiver forms count 25 bytes for the mixed ASCII, Latin-1, BMP,
