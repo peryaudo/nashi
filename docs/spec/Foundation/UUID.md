@@ -279,11 +279,6 @@ golden of that text; each is repaired under its id.
   the Xcode version used to build it. Confirming runtime behavior also requires an iOS
   26.4 or later simulator and the deterministic generator case above.
   `docs/known-gaps.md` tracks this gap.
-  A review finding of 2026-12-13 asked for this confirmation. No probe is repaired or added
-  for it: `compile_random_using_guarded` already holds the call, and only a later oracle pin
-  (`oracle/ORACLE_ENV.json`), which a probe cannot change, can compile it.
-  The finding was raised again on the same pin (Xcode 26.3, iOS 26.2); the answer is unchanged,
-  and no oracle request is made, since this pin would record the same golden.
 
 ## Declarations
 
@@ -304,8 +299,9 @@ golden of that text; each is repaired under its id.
 - `Foundation/UUID` appears once in `conformance/TARGET_AREAS.txt`.
   At commit `8b91788bf`, `make conform FILTER=Foundation/UUID` exited 0 and reported
   `Foundation/UUID: public 186/186 PASS` against the Nashi target, including the Linux compile
-  check for `random(using:)`. A rerun at `7a6d07351` ended before a judge verdict.
-  The long-run harness reported `state=exited` and `exit=killed`.
+  check for `random(using:)`. A rerun at `3fbecde0d` ended before a judge verdict.
+  The long-run harness reported `state=exited` and `exit=killed` after printing
+  `tools/conform --filter Foundation/UUID`.
   The API index, public probe sources, goldens, target area list, Nashi UUID sources,
   and vendored swift-foundation match the passing revision.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
