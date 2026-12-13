@@ -323,6 +323,10 @@ explicitly; no probe depends on the default locale (PROMPT.md §7.1). The oracle
   "Asia/Tokyo")!)` and the hashes of the two; a `Set<AnyHashable>` holding both: its count.
 - U36. Bridging `autoupdatingCurrent` to `NSTimeZone` and back: `==` `autoupdatingCurrent`.
   `NSTimeZone.local as TimeZone == TimeZone.autoupdatingCurrent`.
+- U40. `NSTimeZone(forSecondsFromGMT:)` with `Int.min` and, as its neighbour, `Int.min + 1`:
+  a zero reference bit pattern as for the U37 inputs, a zone (its name and offset at J), or, for
+  `Int.min`, the end of the process as for the value initializer (`nstz_seconds_int_min`,
+  `nstz_seconds_int_min_neighbor`).
 
 ## Not probed
 
@@ -340,10 +344,6 @@ explicitly; no probe depends on the default locale (PROMPT.md §7.1). The oracle
 - C6. A secure keyed archive of `Asia/Tokyo` with `NS.data` replaced by a string.
   The target validates the type of a present field. The decoded name and offset,
   or the error domain and code, would settle this case.
-- C7. `NSTimeZone(forSecondsFromGMT: Int.min)` has no recorded answer. The target
-  delegates to the value initializer, whose magnitude precondition traps on this
-  input. A separate reference initializer probe would determine whether the call
-  ends the simulator process or returns a zero reference like the U37 inputs.
 
 ## Ended the process
 
