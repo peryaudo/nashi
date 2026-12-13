@@ -1404,8 +1404,8 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   two open answers apart. G5's stop flag is set on an `NSMutableData` built by three appends,
   the receiver most likely to be held in more than one region; the number of calls is recorded
   whatever the layout.
-- The holdout, in `conformance/holdout/Foundation/ValueClasses/`, holds 184 probes (19.17% of
-  the 960 probe files of both sets): 54 compile probes that reach a declaration in another form than its public compile probe
+- The holdout, in `conformance/holdout/Foundation/ValueClasses/`, holds 184 probes (19.11% of
+  the 963 probe files of both sets): 54 compile probes that reach a declaration in another form than its public compile probe
   (an unapplied reference, a key path, an option-set literal, an existential metatype), and 130
   probes of the groups K (1), C (8), G (18), Q (8), H (7), M (14), E (13), F (13), O (3),
   T (18), S (9), B (13), R (2) and X (3). Each holdout probe has a public probe that observes the
