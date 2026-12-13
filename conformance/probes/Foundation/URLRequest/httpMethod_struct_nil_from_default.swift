@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+func probe_Foundation_URLRequest_httpMethod_struct_nil_from_default(_ r: Recorder) {
+    let u = URL(string: "https://example.com/a")!
+    var q = URLRequest(url: u)
+    q.httpMethod = nil
+    r.record("method", q.httpMethod)
+}

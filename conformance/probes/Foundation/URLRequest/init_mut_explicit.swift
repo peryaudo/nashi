@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+func probe_Foundation_URLRequest_init_mut_explicit(_ r: Recorder) {
+    let u = URL(string: "https://example.com/a")!
+    let q = NSMutableURLRequest(url: u, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 3)
+    r.record("policy", q.cachePolicy.rawValue)
+    r.record("timeout", q.timeoutInterval)
+}
