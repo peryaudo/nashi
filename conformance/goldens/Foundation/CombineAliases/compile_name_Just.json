@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CombineAliases/compile_name_Just",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "Combine.Just<Swift.Int>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad1002c2af25ac5c241d02a8213c28a3e88211d42c78ab053c0a13c66ea184f0"
+}

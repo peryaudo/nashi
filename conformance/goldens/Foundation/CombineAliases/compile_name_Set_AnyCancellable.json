@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CombineAliases/compile_name_Set_AnyCancellable",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "Swift.Set<Combine.AnyCancellable>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f54fadc353565f43ff4211caffec2ec4edf0578d02e313aa228fa21846d0dc47"
+}

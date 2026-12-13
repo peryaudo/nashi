@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CombineAliases/compile_name_PassthroughSubject",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "Combine.PassthroughSubject<Swift.Int, Swift.Never>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ababa1fba6bca889fbc7e824b08a41b1795814f75067298110bc339d9ecf8ea3"
+}

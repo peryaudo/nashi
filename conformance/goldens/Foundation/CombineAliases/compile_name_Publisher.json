@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CombineAliases/compile_name_Publisher",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "Combine.Publisher"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc923fe00004d62945ebeb51ba11900a78ff8f51411417afead5308eeade60be"
+}

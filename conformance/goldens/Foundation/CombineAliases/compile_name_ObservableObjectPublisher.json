@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CombineAliases/compile_name_ObservableObjectPublisher",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "Combine.ObservableObjectPublisher"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "940a6379e95c4f2b55983bc87a9f040481e2bfdabdcd0d8ec170e79fe9d49c2d"
+}

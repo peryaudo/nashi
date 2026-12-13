@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CombineAliases/compile_name_AnyCancellable",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "Combine.AnyCancellable"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "976581a4897007478383468cd24e4dad5661bce653b6710e1fb7c2834248b4c4"
+}

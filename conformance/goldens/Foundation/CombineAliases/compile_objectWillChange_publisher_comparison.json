@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CombineAliases/compile_objectWillChange_publisher_comparison",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebf0164f88649e3718b1cff320af0abc8aee0e80103e7edc26370fb2baf37127"
+}
