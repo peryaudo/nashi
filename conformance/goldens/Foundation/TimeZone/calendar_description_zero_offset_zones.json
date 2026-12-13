@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/TimeZone/calendar_description_zero_offset_zones",
+  "records": [
+    {
+      "key": "seconds0.calendarZoneText",
+      "kind": "value",
+      "value": "GMT (0)"
+    },
+    {
+      "key": "seconds0.identifier",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "seconds0.zoneDescription",
+      "kind": "value",
+      "value": "GMT (0)"
+    },
+    {
+      "key": "static.calendarZoneText",
+      "kind": "value",
+      "value": "GMT (0)"
+    },
+    {
+      "key": "static.identifier",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "static.zoneDescription",
+      "kind": "value",
+      "value": "GMT (0)"
+    },
+    {
+      "key": "gmt.calendarZoneText",
+      "kind": "value",
+      "value": "GMT (0)"
+    },
+    {
+      "key": "gmt.identifier",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "gmt.zoneDescription",
+      "kind": "value",
+      "value": "GMT (0)"
+    },
+    {
+      "key": "utc.calendarZoneText",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "utc.identifier",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "utc.zoneDescription",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "gmtPlus0.calendarZoneText",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "gmtPlus0.identifier",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "gmtPlus0.zoneDescription",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "abbreviation.calendarZoneText",
+      "kind": "value",
+      "value": "GMT (0)"
+    },
+    {
+      "key": "abbreviation.identifier",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "abbreviation.zoneDescription",
+      "kind": "value",
+      "value": "GMT (0)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb4c703f2d6818a64e96ce0ade753f3fb54e2141a87913788bf3136e9785dbcc"
+}
