@@ -663,6 +663,12 @@ documentation permits (PROMPT.md §3):
 - For both methods, try `a+` on `aa á ａ a+` with `regularExpression` and each of `literal`,
   `diacriticInsensitive`, `widthInsensitive`, `numeric` and `forcedOrdering` separately.
   Also try `backwards` for replacement. Nashi leaves these combinations unimplemented.
+- With `regularExpression`, does `range(of:)` match a precomposed literal against its
+  decomposed spelling, or does `.` match the whole decomposed grapheme? Check an explicit
+  subrange on a slice with a nonzero start index, with and without `caseInsensitive` and
+  `anchored`, and record UTF-16 bounds. Swift-foundation's `String+Comparison.swift`
+  and `RegexPatternCache.swift` (swift-6.4.3-RELEASE) use Swift Regex for this search.
+  Nashi uses ICU's regular expression matcher.
 - Ranges outside the receiver, for which the `NSString` pages name a range exception.
 - `padding` with an empty pad string when the result is longer, with a start index outside the
   pad string, or with a negative length.
@@ -720,6 +726,9 @@ lossy ISO Latin 1 with plain and precomposed letters (E6).
 
 After the regex option guards were restored in `d2aea7aed`,
 `make conform FILTER=Foundation/String` reported **689/689 PASS** on the Nashi target.
+
+After the public combination probes were added and `punctuationCharacters` was
+implemented (Y6), the same command reported **858/858 PASS** on the Nashi target.
 
 Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
