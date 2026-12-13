@@ -100,7 +100,7 @@ open class NumberFormatter: Formatter, @unchecked Sendable {
         }
     }
 
-    open var numberStyle: Style {
+    @objc open var numberStyle: Style {
         get { state.withLock { $0.settings.style } }
         set { state.withLock { $0.settings.styleValue = newValue.rawValue } }
     }

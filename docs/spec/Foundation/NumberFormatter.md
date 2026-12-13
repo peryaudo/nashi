@@ -87,7 +87,10 @@ Not in this area:
   `style_unnamed_after_percent` calls `setValue(_:forKey:)` on the formatter.
   The Foundation API inventory lists that method only for NSMutableDictionary,
   NSArray and NSSet. The target cannot compile this call until the inherited
-  setter is available.
+  setter is available. Apple's [accessor search rules](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/KeyValueCoding/SearchImplementation.html)
+  make `setNumberStyle:` the first setter the inherited method looks for
+  with this key. The target exposes the existing `numberStyle` property
+  to Objective-C for that lookup.
 - `IntegerFormatStyle`, `FloatingPointFormatStyle`, and `FormatStyle`, which [NF] recommends in
   Swift: other areas.
 
@@ -907,6 +910,30 @@ The names below use the abbreviations in the public probe index above.
 - `combo_coding_round_trip_padding_currency` sets width twelve, then
   the padding character and its position. After decoding, the currency
   string for 42.5 is "$******42.50".
+- `combo_fraction_digits_order_currency` changes the maximum to zero,
+  then the minimum to three. Both limits read zero after the first
+  assignment and three after the second, and 5.5 gives "$5.500".
+  With percent style in de_DE, `combo_fraction_digits_max_below_min_percent`
+  sets a minimum of four followed by a maximum of two. Both read two
+  and 0.123456 gives "12,35 %". In `combo_fraction_digits_scientific`
+  both limits read three after a maximum of one and a minimum of
+  three, and 31415.9 gives "3.14E4".
+- `combo_significant_order_percent` sets a maximum of three significant
+  digits and then a minimum of five. Both read five and 0.123456 gives
+  "12.346%". In currency style `combo_significant_max_below_min_currency`
+  sets a minimum of six followed by a maximum of two. Both read two
+  and 1234.5678 gives "$1,200".
+- `combo_currencyCode_bhd_fr_FR_digits` reads three for both fraction
+  limits in ISO currency style with code BHD and writes "3,500 BHD".
+  `combo_currencySymbol_set_parse_en_US` replaces the currency symbol
+  with "Rs". It writes "-Rs 12.50" for -12.5 and reads "Rs12.50" as
+  12.5 while rejecting "$12.50".
+- `combo_multiplier_per_mille_parse` reads a multiplier of 1000 after
+  applying `#0.#‰` to decimal style. It writes "123.4‰" for 0.1234
+  and reads "250‰" as 0.25. `combo_perMillSymbol_set_parse_de_DE`
+  sets "pm" after the pattern `#0‰` and round trips 0.25 as "250pm".
+  In percent style `combo_positiveAffixes_percent_and_parse` replaces
+  both positive affixes and round trips 0.4 as "+40 pct".
 
 ## Core Foundation scaling and decimal parsing
 
@@ -948,6 +975,49 @@ for details beyond the observations above.
   and the digit defaults recorded for those three styles.
 
 ## Not probed on the target
+
+The following questions come from comparing the target with Apple's
+[swift-corelibs-foundation NumberFormatter.swift](https://github.com/swiftlang/swift-corelibs-foundation/blob/8ddfb630bbb581f71fba5960a821dbbd9215a70e/Sources/Foundation/NumberFormatter.swift),
+especially `State.formatter()`, `_setFormatterAttributes` and the digit
+setters. That implementation installs a custom pattern last. The target
+uses the order observed above for digits and applies explicit symbols,
+affixes, rounding and width after the pattern. These are open questions
+for the simulator. Unless stated otherwise use en_US and record getters,
+formatted text and a parse of that text.
+
+- With decimal style and a fraction minimum of one and maximum of five,
+  does 4.123456 keep five places in both assignment orders? Repeat after
+  switching to percent. With just a minimum of four significant digits,
+  what maximum reads back and how does 123.456789 round before and after
+  turning significant digits off and back on?
+- In currency, accounting and ISO styles, what happens to the fraction
+  limits and symbols when assigning JPY, a custom currency symbol and
+  an international symbol in opposite orders? Try 12.75 and repeat
+  after switching locale to fr_FR. Do explicit fraction limits set
+  before the code survive the switch?
+- For a negative pattern alone, does the positive side keep its currency
+  and precision if a prefix and maximum fraction count precede the
+  pattern? Try both signs of 1234.5678 and reverse the assignments.
+  With both patterns present, does replacing the positive one keep
+  the negative affixes?
+- Does a percent style keep its factor when the pattern has no percent
+  sign or has a per mille sign? Set distinct percent and per mille symbols
+  together. Compare 0.375 with an explicit multiplier of ten set before
+  and after the pattern and then cleared.
+- Does a pattern with an embedded width and pad character keep them
+  when width, position and character are set before it? Repeat in
+  reverse order, then set width to zero. With a positive pattern
+  containing a literal prefix, also compare an explicit prefix and a
+  rounding increment of 0.25 on either side of the pattern for 3.37.
+- In en_IN does an explicit primary grouping size preserve the locale's
+  secondary size after changing styles? Compare 12345678 in decimal
+  and currency with grouping disabled and reenabled.
+- With a custom negative prefix and both infinity strings set, how
+  does currency style write and parse each infinity? For a partial
+  parse, compare `number(from:)` and `getObjectValue` on "25% tail"
+  with percent style, bounds, decimal generation and integer-only
+  parsing enabled in turn.
+
 
 - Compare the same large fractional NSDecimalNumber across decimal,
   currency, accounting, ISO and plural currency styles, with and without

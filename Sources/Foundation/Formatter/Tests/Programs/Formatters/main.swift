@@ -275,6 +275,10 @@ do {
     let f = NumberFormatter()
     f.locale = Locale(identifier: "en_US")
     f.numberStyle = .percent
+    let getter = #selector(getter: NumberFormatter.numberStyle)
+    let setter = #selector(setter: NumberFormatter.numberStyle)
+    check(f.responds(to: getter) && "\(getter)" == "numberStyle", "Objective-C style getter")
+    check(f.responds(to: setter) && "\(setter)" == "setNumberStyle:", "Objective-C style setter")
     check(f.string(from: 0.25) == "25%", "initial percent pattern")
     f.numberStyle = NumberFormatter.Style(rawValue: 99)!
     check(f.numberStyle.rawValue == 99 && f.string(from: 0.25) == "0.25", "unnamed style after percent")
