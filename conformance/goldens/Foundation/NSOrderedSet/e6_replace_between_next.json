@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/e6_replace_between_next",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "308cb6a2b4fa7b564811c95d08f52d968cf548bd290611ff9e9fb940dd492df2"
+}

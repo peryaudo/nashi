@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSOrderedSet/v5_hash_by_size",
+  "records": [
+    {
+      "key": "hash2",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "hash3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "hash5",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2a0f0d5cb13138c411b6997eba980dff3a9ca5b504abf86672575b559c7e003"
+}

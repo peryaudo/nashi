@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/e6_replace_inside_enumerate",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["0a", "1z", "2c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13b50a0ee2e7baadd77d9e1e22ad040e3796c25e9608364eb21857e45d758e9e"
+}

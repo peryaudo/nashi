@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/w1_unionset_order",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "suffix_matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38f22d09f588c506d742be08ede556226d3a64d7b19d4e78d48c272ae51fa9c4"
+}

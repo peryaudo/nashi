@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/e6_remove_inside_enumerate",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["0a", "1b", "2c"]
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "316f4fe22e1a2853bae8d374c395d675166568baa7fc40f403945d272700bd99"
+}

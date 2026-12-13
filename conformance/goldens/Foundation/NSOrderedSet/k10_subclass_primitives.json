@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSOrderedSet/k10_subclass_primitives",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "p"
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": "r"
+    },
+    {
+      "key": "contains_q",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains_z",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "index_r",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": ["p", "q", "r"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "251470f98bdeafa5bbffc46a060dbdc464ca6b4a1d446be5c8a6ea4dae207d36"
+}

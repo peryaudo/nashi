@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/m12_replace_objects_at_two_collisions",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["b", "d", "x"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc20c501416a759ab67d720aceb8980c8f5f6e79e0d954ad999c249c338185de"
+}
