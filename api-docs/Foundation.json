@@ -50426,17 +50426,18 @@
       "declaration": "init(_ value: Float80)",
       "requirementOf": "BinaryFloatingPoint",
       "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.0",
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
         "macOS": "10.0",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "1.0"
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
       },
       "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
-      "area": "Foundation/CGFloat"
+      "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint/init(_:)-1nijh",
+      "area": "Foundation/CGFloat",
+      "compileProbe": null
     },
     {
       "name": "CGFloat.RawExponent",
@@ -51743,7 +51744,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/double/init(_:)-7ag2w",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_Double_init_CGFloat"
     },
     {
       "name": "Set:_ObjectiveCBridgeable",

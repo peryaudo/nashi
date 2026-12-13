@@ -12,7 +12,8 @@ reaches through `import Foundation`, had `api-docs` entries but no memo and no p
 
 ## Sources
 
-Fetched 2026-12-08 from developer.apple.com (the DocC data of each page), one page at a time.
+Fetched 2026-12-08 from developer.apple.com (the DocC data of each page), one page at a time;
+[F80] and [DI] fetched 2026-12-13, with [SL] from Apple's official OSS.
 
 | Tag | Page |
 |---|---|
@@ -25,6 +26,9 @@ Fetched 2026-12-08 from developer.apple.com (the DocC data of each page), one pa
 | [S] | https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/strideable-implementations |
 | [BFP] | https://developer.apple.com/documentation/swift/binaryfloatingpoint |
 | [FP] | https://developer.apple.com/documentation/swift/floatingpoint |
+| [F80] | https://developer.apple.com/documentation/swift/binaryfloatingpoint/init(_:)-1nijh |
+| [DI] | https://developer.apple.com/documentation/swift/double/init(_:)-7ag2w |
+| [SL] | https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/FloatingPoint.swift |
 
 Where [C] has a page of its own for a member, the member's `api-docs` entry cites that page and
 takes its declaration from it: `init(floatLiteral:)` [FL] (whose parameter is
@@ -37,8 +41,8 @@ members carry `requirementOf` and cite the protocol page that states the require
 `Comparable`, `Encodable`, `Decodable`). Each such declaration is the requirement as that page
 states it with `Self` written `CGFloat`, and its associated types bound as the oracle records
 them in `type_aliases`: `RawSignificand` and `RawExponent` `UInt`, `Exponent` `Int`,
-`Magnitude` and `Stride` `CGFloat`. `init(_: Float80)` is [BFP]'s requirement of that name.
-Their availability is [C]'s.
+`Magnitude` and `Stride` `CGFloat`. Their availability is [C]'s, except for `init(_: Float80)`
+(see "Scope").
 
 ## Scope
 
@@ -50,14 +54,22 @@ golden: `Double.init(_:)` taking a `CGFloat`, which the page
 https://developer.apple.com/documentation/swift/double/init(_:)-7ag2w lists among `Double`'s
 initializers (iOS 2.0), and the `CVarArg` requirements `CGFloat._cVarArgEncoding` and
 `CGFloat._cVarArgAlignment`, cited from the Swift standard library's `VarArgs.swift` (Apple's
-official OSS) because Nashi declares them publicly. None of the three has a compile probe yet.
+official OSS) because Nashi declares them publicly. `Double.init(_:)` names the compile probe
+`compile_Double_init_CGFloat` (not written yet): it binds `Double.init(_:)` to
+`(CGFloat) -> Double` and records `compiles` true, like `compile_init_CGFloat`. [DI] gives the
+declaration `init(_ value: CGFloat)` and availability iOS 2.0, iPadOS 2.0, Mac Catalyst 2.0,
+macOS 10.0, tvOS 9.0, visionOS 1.0, watchOS 1.0, as the entry states. The two `_cVarArg`
+entries cite OSS, not a documentation page, and name no compile probe.
 
 Not in this area:
 
-- `init(_: Float80)` is listed in `api-docs` but has no compile probe: `Float80` exists only on
-  x86 targets, and whether the oracle's simulator is one is the host's to decide
-  (`nashi-probe-author.md` R67). It stays without `compileProbe` until a probe can ask without
-  depending on the host.
+- `init(_: Float80)`: its own page [F80] names macOS (from 10.10 for the protocol requirement)
+  and no other platform, and the standard library source [SL] declares the requirement only
+  for i386 and x86_64 targets outside Windows and Android. iOS devices and the simulator on
+  Apple silicon are arm64, so it is not an iOS API. Its `api-docs` entry cites [F80], states
+  macOS 10.0 ([C]'s, since the member exists wherever `CGFloat` and `Float80` both do) and `null`
+  for every other platform, so `tools/api-coverage` does not count it as current, and names no
+  compile probe. This memo writes no Nashi declaration for it.
 - `init(_: NSNumber)`, `init(exactly:)`, `init(truncating:)` of [C]: NSNumber bridging, for the
   NSNumber area (M4, needs the Objective-C layer).
 - The conformances to `Animatable`, `VectorArithmetic` (SwiftUI) and
@@ -185,7 +197,7 @@ Where Nashi differs from these answers:
 
 ## Not probed
 
-- `init(_: Float80)`, see "Scope".
+- `init(_: Float80)`, see "Scope": not an iOS API, so no probe asks the oracle about it.
 - `Int(cg)` of NaN, infinities and out-of-range values: it ends the process, so only in-range values are recorded; `Int(exactly:)` covers the non-finite inputs.
 - The exact hash values, which are seeded per process (PROMPT.md §7.1); only equalities of
   hashes within one run are recorded.
@@ -200,7 +212,7 @@ has not run them, and only an oracle run can write it.
 
 | Group | Public | Holdout | What |
 |---|---|---|---|
-| `compile_*` | 93 | 0 | one per `api-docs` entry with a compile probe |
+| `compile_*` | 93 | 0 | one per `api-docs` entry with a compile probe; `api-docs` names 94, `compile_Double_init_CGFloat` is still to be written |
 | `description_*` | 9 | 4 | `description` and the printing forms |
 | `mirror_*` | 5 | 2 | `customMirror`, `Mirror(reflecting:)`, `dump` |
 | `hash_*` | 7 | 4 | `hashValue`, `hash(into:)`, sets, dictionaries, `AnyHashable` |
