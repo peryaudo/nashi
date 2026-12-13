@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/FileManager/resource_values_missing_item",
+  "records": [
+    {
+      "key": "gone_threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gone_domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "gone_code",
+      "kind": "value",
+      "value": 260
+    },
+    {
+      "key": "gone_underlyingDomain",
+      "kind": "value",
+      "value": "NSPOSIXErrorDomain"
+    },
+    {
+      "key": "gone_underlyingCode",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "gone.app_threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gone.app_domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "gone.app_code",
+      "kind": "value",
+      "value": 260
+    },
+    {
+      "key": "gone.app_underlyingDomain",
+      "kind": "value",
+      "value": "NSPOSIXErrorDomain"
+    },
+    {
+      "key": "gone.app_underlyingCode",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a99ab2ee3a7353ca7d64d24a166ac8108eba40cf1e24bfd7b4d1728ea53a11b"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/FileManager/resource_values_symlink",
+  "records": [
+    {
+      "key": "toApp",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "named.app",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "dangling.app",
+      "kind": "value",
+      "value": "false"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9dbedc0c6ff424aa47d952fcd1df3ba61773fde6b3d25c6e575a90d333712d4f"
+}

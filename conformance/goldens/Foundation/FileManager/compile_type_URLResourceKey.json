@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_type_URLResourceKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90c404adb82ab7e84298b7ab568d3b0199fb5dec857abee258eb335edf99d98c"
+}

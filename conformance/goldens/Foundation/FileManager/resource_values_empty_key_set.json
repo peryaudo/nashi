@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/resource_values_empty_key_set",
+  "records": [
+    {
+      "key": "a.app",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5490570bd57d180d42bdedebf7a8b647fc14bac1e2f4ff83e9b460e8569f673a"
+}

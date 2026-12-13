@@ -1,0 +1,178 @@
+{
+  "probe": "Foundation/FileManager/resource_values_package_suffixes",
+  "records": [
+    {
+      "key": "app",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "appex",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "band",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "bundle",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "dSYM",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "imovielibrary",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "kext",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "lpdf",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "mdimporter",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "menu",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "mpkg",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "numbers",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "pages",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "pages-tef",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "photoslibrary",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "pkg",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "plugin",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "ppp",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "prefPane",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "qlgenerator",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "rtfd",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "saver",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "scptd",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "service",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "systemextension",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "template",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "theater",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "wdgt",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "xpc",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "framework",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "xcodeproj",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "txt",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "app.bak",
+      "kind": "value",
+      "value": "false"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c33eb48f108e0139fdc1168cb2efb2777d96128ca1faa0c31d30f80695cf557e"
+}
