@@ -668,15 +668,13 @@ Objective-C type and value. The keyed decoder logs requests and calls to
   -1), check the ranges before archiving, then decode and call `add(2)`.
   To check the packed form, record the keyed encoding of a set enumerating
   (-3, 1) and (128, 1). Nashi packs locations by bit pattern.
-- R5, R9. The two [unkeyed error probes](#archive-fields-and-malformed-records-observed)
-  supply every field. Try [1, 0, 3] with an error already set before the count,
-  then with a new error on the zero location. Also try [1, 40] with a new
-  error and no write for the length. Record the result and failure calls.
-  Nashi keeps a complete record with an earlier error. The unkeyed read
-  has no return value, so a zero written alongside a new error is
-  indistinguishable from an unwritten field. Nashi treats both as a failed
-  read (NSCoding D11) and leaves the coder's error in place without another
-  failure call.
+- R5, R9. The [unkeyed error probes](#archive-fields-and-malformed-records-observed)
+  supply every field, including the zero location and zero length below.
+  Try [1, 0, 3] with an error already set before the count. Separately, try
+  [1, 40] with a new error and no write for the length. Record the result
+  and failure calls. Nashi accepts an earlier error but treats a zero read
+  with a new error as a missing field. The simulator accepts both supplied
+  zeros. The result when the coder leaves the field unwritten remains open.
 - R8. Only `r8_negative_length_data` exercises a packed negative length.
   Try two ranges with (12, -4), (66, -1) or (0, -1) first and (128, 1)
   second, each record separately. The three count-one data cases below never
@@ -793,7 +791,7 @@ members). `s6_concurrent_calls` and `s6_concurrent_index_is_50` have goldens.
 
 Public probes are in `conformance/probes/Foundation/NSIndexSet/`: 72 compile probes (one per
 entry that names a `compileProbe`: `compile_<Type>_<member>`, conformances as
-`compile_<Type>_conforms_<protocol>`, and `compile_typealias_NSRangePointer`) and 259 probes
+`compile_<Type>_conforms_<protocol>`, and `compile_typealias_NSRangePointer`) and 261 probes
 of behavior. A behavior probe takes its name from the letter and number of the item
 (`c2_`, `q3_`, `s5_`, `g4_`, `m2_`, `h1_`,
 `b7_` and so on, with K for what the compiler decides) and the case. The calls the items mark
@@ -808,7 +806,7 @@ named under "What the oracle's build refused" and "Ended the process".
 Holdout probes exist; each observes a behavior that a public probe above also observes with
 other inputs. Nothing else of them is stated here.
 
-All 48 public coding probes have goldens, including the corrected two-range
+All 50 public coding probes have goldens, including the corrected two-range
 `r8_negative_length_data` and the boundary case `r8_at_limit_data`.
 
 ## What the goldens answered
@@ -994,16 +992,15 @@ QUARANTINED; the 27 are the same, and the new probe passes on Linux.
 
 ## On the target
 
-With 13 more public coding probes, `make conform FILTER=Foundation/NSIndexSet`
+Before the two R5 zero-field probes, with 13 additions to the first 35 coding probes, `make conform FILTER=Foundation/NSIndexSet`
 first reported **327/331 PASS (4 FAIL)** on the Nashi target. After the
 unkeyed reader began checking for a new error at each field, the same
 command reported **329/331 PASS (2 FAIL)**. Both
 `r5_unkeyed_decode_error_after_count` and `r5_unkeyed_decode_error_mid`
 now pass. The reader keeps the supplied values in both records and leaves
-the error in place. See [Not probed](#not-probed) for a zero field
-accompanied by a new error.
+the error in place.
 
-The two remaining failures are listed for `Foundation/NSIndexSetCoding`
+The two failures from that run are listed for `Foundation/NSIndexSetCoding`
 in [Known gaps](../../known-gaps.md).
 
 - R8. `r8_negative_length_end_above_64_single` lacks the mutability, count
@@ -1105,7 +1102,7 @@ call with type `I`. For a mutable set with (2^32 + 5, 1),
 32 bits of the wide field.
 
 **R5 decoding.** Each request logged by the unkeyed decoder is
-`decodeValue(ofObjCType:at:)` with type `I`. All four initializers return
+`decodeValue(ofObjCType:at:)` with type `I`. All six initializers return
 a set and none calls `failWithError(_:)`.
 
 | Public probe | Values supplied | Requests | Count and enumerated ranges | Coder error |
@@ -1114,6 +1111,8 @@ a set and none calls `failWithError(_:)`.
 | `r5_unkeyed_decode_two` | 2, 2, 7, 128, 129 | 5 | 136, (2, 7), (128, 129) | nil |
 | `r5_unkeyed_decode_error_after_count` | 2, 2, 7, 128, 129 | 5 | 136, (2, 7), (128, 129) | Set after value 1, still set at return |
 | `r5_unkeyed_decode_error_mid` | 2, 2, 7, 128, 129 | 5 | 136, (2, 7), (128, 129) | Set after value 3, still set at return |
+| `r5_unkeyed_decode_zero_with_new_error` | 1, 0, 3 | 3 | 3, (0, 3) | Set on the zero location, still set at return |
+| `r5_unkeyed_decode_zero_length_with_new_error` | 1, 40, 0 | 3 | 0, no ranges | Set on the zero length, still set at return |
 
 **R6.** In `r6_archive_*`, all six secure archives are readable. Each set
 dictionary has `$class` and the integer fields above. The empty and single
