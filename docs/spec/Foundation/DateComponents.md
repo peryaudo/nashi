@@ -393,11 +393,13 @@ Probe names below are relative to Foundation/DateComponents.
 
 ## Target conformance
 
-`make conform FILTER=Foundation/DateComponents` reported `263/263 PASS` on the
+`make conform FILTER=Foundation/DateComponents` reported `265/265 PASS` on the
 Nashi target. This run includes the named calendar identifier raw values and round trips,
 the raw calendar identifier and time zone name probes,
 the standalone and typed-fields archive probes, the generic flag access and
-autoupdating-zone archive probes, and the explicit-null JSON decoding probe.
+autoupdating-zone archive probes, the explicit-null JSON decoding probe,
+`archive_xml_of_every_numeric_field`, and
+`compile_NSCalendar_Identifier_init_rawValue`.
 The reference classes expose the documented construction and inspection APIs
 [NSArchiveTypes]. The calendar initializer resolves an identifier to a supported
 `Calendar.Identifier`, and the locale and time zone accessors use their stored
