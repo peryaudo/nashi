@@ -42,7 +42,8 @@ process ended without recording values on oracle request 001797124854670-89ec35d
 N9 and N10 describe the remaining subclass questions. For U31 the oracle recorded
 14 additional public goldens after the probe rename (A31 a–d, f). The next six cover
 five valid assignments bounding the failures in request 001797128026326-85f7b6ac
-and a call with the `url:` label (A31 b, e). N15 describes the remaining gaps.
+and a call with the `url:` label (A31 b, e). Two more record port identity after
+assigning a Boolean and after parsing a URL (A31 f). N15 describes the remaining gaps.
 
 The goldens of the probes added for U27 to U30 (`bridge_*`, `URLQueryItem_bridge_*`,
 `NSURLComponents_class_name`, `NSURLQueryItem_init_class_name`,
@@ -843,8 +844,13 @@ Oracle request 001797128026326-85f7b6ac ran five probes that each ended the proc
   `..._setter_valid_scheme`, `..._setter_valid_user`, `..._setter_valid_host`, and the existing
   `port_*` probes.
 
-No other call of this area is recorded as ending the oracle host's process. The target also
-stops on unconditional conversion of a nil `NSURLQueryItem` to `URLQueryItem` (T1).
+The discarded `NSURLComponents_members_port_subclass_intvalue` probe ended the oracle
+host with an `NSNumber` subclass lacking a designated initializer (discard commit
+`7e097af5f`). This leaves the behavior of the port setter for a properly initialized
+subclass open (N15).
+
+The target also stops on unconditional conversion of a nil `NSURLQueryItem` to
+`URLQueryItem` (T1).
 [OSS-pin] unwraps it by force. No golden records that conversion.
 
 ## Retired probes
@@ -881,7 +887,7 @@ oracle and N10's value questions have no recorded answer. A31 records the U31 be
   probes, which need `NSURLComponents` and `NSURLQueryItem` to exist as types.
 - The behavior probe plan calls for at least three per symbol (a plain case, a boundary,
   an interaction with another member or with `URL`, `JSONEncoder`, `Set`), plus the probes
-  of U1–U21. For T4, A31 groups the 24 public `NSURLComponents_members_*` probes by
+  of U1–U21. For T4, A31 groups the 26 public `NSURLComponents_members_*` probes by
   the questions they answer. Several check multiple getters or ranges together.
 - About one probe in five is in the holdout tree, spread over every symbol group above; compile
   probes are all public.
@@ -924,6 +930,8 @@ oracle and N10's value questions have no recorded answer. A31 records the U31 be
   reported `Foundation/URLComponents: public 391/391 PASS` on the Nashi target.
   The 20 additional probes comprise 19 behavior probes and one compile probe (A31).
   The latter exercises a second use of `url:` (N15).
+- With the Boolean and parsed port probes (A31 f), `make conform FILTER=Foundation/URLComponents`
+  reported `Foundation/URLComponents: public 393/393 PASS` on the Nashi target.
 
 ## On the target (M4)
 
