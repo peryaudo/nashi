@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSLog/h_stderr_empty_pair",
+  "records": [
+    {
+      "key": "wrote",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "line_feeds",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95ad7b5059b6ac7e7285f5ec45474a16b3114f73a68911558c8524c3f4c7b6a1"
+}
