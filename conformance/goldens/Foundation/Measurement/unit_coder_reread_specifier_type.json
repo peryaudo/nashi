@@ -1,0 +1,236 @@
+{
+  "probe": "Foundation/Measurement/unit_coder_reread_specifier_type",
+  "records": [
+    {
+      "key": "originalType",
+      "kind": "value",
+      "value": "int2"
+    },
+    {
+      "key": "originalSpecifier",
+      "kind": "value",
+      "value": 1280.0
+    },
+    {
+      "key": "unchanged.inputType",
+      "kind": "value",
+      "value": "int2"
+    },
+    {
+      "key": "unchanged.inputSpecifier",
+      "kind": "value",
+      "value": 1280.0
+    },
+    {
+      "key": "unchanged.read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unchanged.symbol",
+      "kind": "value",
+      "value": "m"
+    },
+    {
+      "key": "unchanged.coefficient",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "unchanged.isSingleton",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unchanged.type",
+      "kind": "value",
+      "value": "int2"
+    },
+    {
+      "key": "unchanged.specifier",
+      "kind": "value",
+      "value": 1280.0
+    },
+    {
+      "key": "integerOwn.inputType",
+      "kind": "value",
+      "value": "int2"
+    },
+    {
+      "key": "integerOwn.inputSpecifier",
+      "kind": "value",
+      "value": 1280.0
+    },
+    {
+      "key": "integerOwn.read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "integerOwn.symbol",
+      "kind": "value",
+      "value": "m"
+    },
+    {
+      "key": "integerOwn.coefficient",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "integerOwn.isSingleton",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "integerOwn.type",
+      "kind": "value",
+      "value": "int2"
+    },
+    {
+      "key": "integerOwn.specifier",
+      "kind": "value",
+      "value": 1280.0
+    },
+    {
+      "key": "realOwn.inputType",
+      "kind": "value",
+      "value": "real8"
+    },
+    {
+      "key": "realOwn.inputSpecifier",
+      "kind": "value",
+      "value": 1280.0
+    },
+    {
+      "key": "realOwn.error",
+      "kind": "value",
+      "value": {
+        "code": 4865,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "integerZero.inputType",
+      "kind": "value",
+      "value": "int1"
+    },
+    {
+      "key": "integerZero.inputSpecifier",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "integerZero.read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "integerZero.symbol",
+      "kind": "value",
+      "value": "m"
+    },
+    {
+      "key": "integerZero.coefficient",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "integerZero.isSingleton",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "integerZero.type",
+      "kind": "value",
+      "value": "int1"
+    },
+    {
+      "key": "integerZero.specifier",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "integerMass.inputType",
+      "kind": "value",
+      "value": "int2"
+    },
+    {
+      "key": "integerMass.inputSpecifier",
+      "kind": "value",
+      "value": 1536.0
+    },
+    {
+      "key": "integerMass.read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "integerMass.symbol",
+      "kind": "value",
+      "value": "m"
+    },
+    {
+      "key": "integerMass.coefficient",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "integerMass.isSingleton",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "integerMass.type",
+      "kind": "value",
+      "value": "int2"
+    },
+    {
+      "key": "integerMass.specifier",
+      "kind": "value",
+      "value": 1536.0
+    },
+    {
+      "key": "integerUnknown.inputType",
+      "kind": "value",
+      "value": "int2"
+    },
+    {
+      "key": "integerUnknown.inputSpecifier",
+      "kind": "value",
+      "value": 9999.0
+    },
+    {
+      "key": "integerUnknown.read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "integerUnknown.symbol",
+      "kind": "value",
+      "value": "m"
+    },
+    {
+      "key": "integerUnknown.coefficient",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "integerUnknown.isSingleton",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "integerUnknown.type",
+      "kind": "value",
+      "value": "int2"
+    },
+    {
+      "key": "integerUnknown.specifier",
+      "kind": "value",
+      "value": 9999.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfc96c0a34d35eeaa0cf7a484ffe1d9a39acdeb6a1d4529f7862df86e5e10402"
+}
