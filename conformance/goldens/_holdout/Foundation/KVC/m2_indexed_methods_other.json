@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/m2_indexed_methods_other",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["insert:0"]
+    },
+    {
+      "key": "store",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe41ae5ca75166ddec22ceb63ac5d940a7f7be4aa3abd10f5f359d43eb56c2d0"
+}

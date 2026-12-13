@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/o11_sum_nil_other",
+  "records": [
+    {
+      "key": "as_double",
+      "kind": "value",
+      "value": 15.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "052531ca4dbd6ea227244e474547c2e6015c94d5d11fbe733039ce8bd74c1521"
+}

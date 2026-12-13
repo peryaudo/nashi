@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/s4_nil_override_other",
+  "records": [
+    {
+      "key": "level",
+      "kind": "value",
+      "value": -2.5
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["level"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f308d9d26b3c7be41f76ce7f945f19fb84fd49d70a0c5a89d20b2b4d834fda1"
+}

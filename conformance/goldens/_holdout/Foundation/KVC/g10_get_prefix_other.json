@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/g10_get_prefix_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "from-get"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67fd68c8f4ed6be385312db3597c3319129d73b46c727c931fb340c5c417fc4a"
+}

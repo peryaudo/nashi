@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/v2_throws_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "title.check"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 42
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "978152741ca24f4f9bdbdc88f2d56bf34c22473b1ea77dc232e186e3229ad406"
+}
