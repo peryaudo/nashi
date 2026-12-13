@@ -78,7 +78,9 @@ the goal of this item forbids recording it. What a probe can read through public
   `NSLog("%@", "swift string")`, `NSLog("%@", NSString(string: "ns"))`,
   `NSLog("%@", NSNumber(value: 3))`, `NSLog("%@", [1, 2] as NSArray)`, `NSLog("%c", CChar(65))`,
   `NSLog("%%")`, `NSLog("%2$@ %1$@", "a", "b")`, `NSLog("non-ASCII é 日本 😀")`,
-  a format of 10,000 characters, and `NSLog` with 20 `%d` arguments.
+  a format of 1,000 characters, `NSLog("%@", ...)` with a text of 1,000 characters, and `NSLog`
+  with 20 `%d` arguments. A format of 10,000 characters was asked too and is under "Ended the
+  process".
 - U2. `NSLogv` through `withVaList`: `withVaList([Int32(42)]) { NSLogv("%d", $0) }`, the same with
   `[]` and format `"no args"`, and with `["x" as NSString]` and format `"%@"`; record `true` after
   each and the value `withVaList` returns when the closure returns a sentinel after the call
@@ -102,12 +104,22 @@ the goal of this item forbids recording it. What a probe can read through public
 
 - [TI] With `import Foundation`, a probe that forms the function reference `NSLog(_:_:)` builds
   and runs (`Foundation/TypeIndex/compile_NSLog`, `compiled` = true), and so does one that forms
-  `NSLogv(_:_:)` (`Foundation/TypeIndex/compile_NSLogv`, `compiled` = true). No golden of this area
-  exists yet.
+  `NSLogv(_:_:)` (`Foundation/TypeIndex/compile_NSLogv`, `compiled` = true).
+- The goldens of this area are under `conformance/goldens/Foundation/NSLog/`; they are not yet
+  summarized here.
+
+## Ended the process
+
+- `NSLog(String(repeating: "a", count: 10_000))`, the global function (no receiver), a format of
+  10,000 characters without a specifier and no argument: the call was followed by no record within
+  the oracle's time limit, and the oracle terminated the host (public probe `u1_long_format`,
+  2026-12-13, discarded; no golden). Precondition: none can be given; one length was observed, and
+  the run does not tell the call apart from the capture of the host's console. One step short and
+  nearest inputs: `u1_format_1000` and `u1_argument_1000`.
 
 ## Not probed
 
-- Every item U1–U6: no golden of this area records it; the inputs are listed under each item.
+- A format or filled-in text longer than 1,000 characters.
 - A format whose specifiers ask for more arguments than are given, or for an argument of another
   type (`NSLog("%@", 5)`, `NSLog("%s", "swift")`, `NSLog("100%")`): C variadic rules make these
   undefined, so a probe may end the process. If one is probed it is bounded by the cases of U1 that
