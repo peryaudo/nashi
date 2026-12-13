@@ -17,6 +17,8 @@ func probe_Foundation_URLRequest_coding_archive_immutable_secure(_ r: Recorder) 
         }
     } catch {
         r.record("threw", true)
+        r.record("threwDomain", (error as NSError).domain)
+        r.record("threwCode", (error as NSError).code)
     }
     do {
         let data = try NSKeyedArchiver.archivedData(withRootObject: m, requiringSecureCoding: true)
@@ -25,5 +27,7 @@ func probe_Foundation_URLRequest_coding_archive_immutable_secure(_ r: Recorder) 
         r.record("secureDecodeMethod", d?.httpMethod)
     } catch {
         r.record("secureDecodeThrew", true)
+        r.record("secureDecodeThrewDomain", (error as NSError).domain)
+        r.record("secureDecodeThrewCode", (error as NSError).code)
     }
 }
