@@ -100,8 +100,8 @@ between a concrete block class and `NSBlock`.
 | Registered class | Immediate superclass | Public probe |
 |---|---|---|
 | `__NSMallocBlock__` | `NSBlock` | `n1_chain_nocapture`, `n2_chain_capture`, `n3_chain_copy_capture`, `n4_chain_copy_nocapture` |
-| `__NSStackBlock__` | `NSBlock` | `n9_stack_class_lookup` |
-| `__NSGlobalBlock__` | `NSBlock` | `n9_global_class_lookup` |
+| `__NSStackBlock__` | `NSBlock` | Registered class lookup in `n9_stack_class_lookup` |
+| `__NSGlobalBlock__` | `NSBlock` | Registered class lookup in `n9_global_class_lookup` |
 | `NSBlock` | `NSObject` | `n9_nsblock_class_lookup` |
 
 The copy identity recorded in N3 and N4 is consistent with either heap or
@@ -167,11 +167,11 @@ pass `"__NSStackBlock__"`, `"__NSGlobalBlock__"` and `"NSBlock"` to
 The ELF registration in `ThirdParty/objc4/elf/objc-blocks-elf.mm` pairs each
 Blocks runtime storage symbol with the corresponding observed class name.
 
-| Storage symbol | Registered name | Simulator evidence for the name |
+| Storage symbol | Registered name | How the simulator observed the class |
 |---|---|---|
-| `_NSConcreteStackBlock` | `__NSStackBlock__` | `n9_stack_class_lookup` |
-| `_NSConcreteMallocBlock` | `__NSMallocBlock__` | `n1_name_nocapture`, `n2_name_capture`, `n3_name_copy_capture` |
-| `_NSConcreteGlobalBlock` | `__NSGlobalBlock__` | `n9_global_class_lookup` |
+| `_NSConcreteStackBlock` | `__NSStackBlock__` | Registered class lookup in `n9_stack_class_lookup` |
+| `_NSConcreteMallocBlock` | `__NSMallocBlock__` | Dynamic class of Swift block objects in `n1_name_nocapture`, `n2_name_capture`, and `n3_name_copy_capture` |
+| `_NSConcreteGlobalBlock` | `__NSGlobalBlock__` | Registered class lookup in `n9_global_class_lookup` |
 
 Registration uses `NSBlock` as the immediate superclass for all three,
 following the superclass chains above.
