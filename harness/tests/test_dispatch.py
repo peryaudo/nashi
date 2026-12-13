@@ -47,10 +47,17 @@ root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 role, task = sys.argv[1], sys.stdin.read()
 with open(os.path.join(root, "scenario.json")) as f:
     how = json.load(f).get(role, {})
+phase = None
+if role != "planner":
+    with open(os.path.join(os.environ["NASHI_RUN_DIR"], "log")) as log:
+        for line in log:
+            event = line.rstrip().partition(" ")[2]
+            if event.startswith("phase "):
+                phase = event.removeprefix("phase ")
 with open(os.path.join(root, ".git", "agent-calls.jsonl"), "a+") as f:
     f.seek(0)
     turn = sum(json.loads(line)["role"] == role for line in f)
-    f.write(json.dumps({"role": role, "task": task, "argv": sys.argv[1:], "nashi_item": os.environ.get("NASHI_ITEM")}) + "\n")
+    f.write(json.dumps({"role": role, "phase": phase, "task": task, "argv": sys.argv[1:], "nashi_item": os.environ.get("NASHI_ITEM")}) + "\n")
 if turn < len(how.get("turns", [])):
     how = how["turns"][turn]
 if how.get("fail"):
@@ -76,7 +83,11 @@ elif role == "reviewer":
     if how.get("recordHead"):
         with open(os.path.join(root, ".git", "reviewed"), "a") as f:
             subprocess.run(["git", "-C", wt, "rev-parse", "HEAD"], stdout=f, check=True)
-    print(json.dumps({"findings": []}))
+    findings = how.get("findings", [])
+    if findings:
+        with open(os.path.join(wt, "conformance/holdout/.review-findings.json"), "w") as f:
+            json.dump(findings, f)
+    print(json.dumps({"findings": findings}))
 elif role == "probe-author":
     print(json.dumps({"summary": "s", "areas": how.get("areas", [])}))
 elif role == "planner":
@@ -233,6 +244,14 @@ class Scratch(ScratchDirectory):
                 return [json.loads(line) for line in f]
         except OSError:
             return []
+
+    def assert_owners(self):
+        owners = {"spec-author": "Spec and probes", "probe-author": "Spec and probes",
+                  "implementer": "Work", "reviewer": "Review"}
+        calls = self.calls()
+        self.assertTrue(calls)
+        self.assertEqual([(c["role"], c["phase"]) for c in calls],
+                         [(c["role"], owners[c["role"]]) for c in calls])
 
     def backlog(self):
         with open(os.path.join(self.root, "BACKLOG.md")) as f:
@@ -529,6 +548,7 @@ if [ -f "$NASHI_RUN_DIR/asked" ]; then echo '{"b" * 64} {ITEM}/p'; else echo '{"
         self.assertEqual(result["status"], "landed", result)
         calls = self.calls()
         self.assertEqual([call["role"] for call in calls], ["probe-author", "probe-author", "implementer", "reviewer"])
+        self.assert_owners()
         self.assertIn(report, calls[0]["task"])
         self.assertIn(report, calls[1]["task"])
         self.assertIn("oracle/results/job.json", calls[1]["task"])
@@ -763,6 +783,7 @@ sys.exit(3)
         calls = self.calls()
         self.assertEqual([c["role"] for c in calls],
                          ["implementer", "implementer", "probe-author"] + ["implementer"] * 5 + ["reviewer"])
+        self.assert_owners()
         self.assertIn('["repair needed"]', calls[2]["task"].splitlines())
         for index, (name, code) in zip((1, 4, 5, 6, 7), outcomes, strict=True):
             self.assertIn(f"\nexit {code}\n{name}\n", calls[index]["task"])
@@ -1098,6 +1119,12 @@ class FixConflictTest(Scratch):
     conflict = {"status": "conflict", "paths": ["Sources/demo.txt"], "protected": False}
     repeat = "The previous repair changed nothing of this failure."
     repeated_check = "check-failed: same failure three times in a row"
+    oracle = ["Oracle", "oracle-request", "commit-goldens"]
+    repair = ["Spec and probes", "probe-author"] + oracle
+    work = ["Work", "implementer"]
+    review = ["Review", "reviewer"]
+    land = ["Land", "preland-lints", "land"]
+    clean = work + review + land
 
     def setUp(self):
         super().setUp()
@@ -1106,6 +1133,10 @@ class FixConflictTest(Scratch):
         (root / "BACKLOG.md").write_text("# Backlog\n\n" + self.line + "\n")
         write(root / ".git/info/exclude", "/failed-check.out\n")
         write(root / "conformance/holdout/.keep", "")
+        shutil.copy2(Path(HARNESS, "findings-holdout"), root / "harness")
+        write(root / "harness/carrier-areas", f"""#!/bin/sh
+echo '{{"sources":true,"listed":["{ITEM}"]}}'
+""", 0o755)
         write(root / "harness/oracle-request", "#!/bin/sh\necho '{\"id\":\"job\"}'\n", 0o755)
         write(root / "harness/commit-goldens", "#!/bin/sh\nexit 0\n", 0o755)
         # Inject only the failures. Once exhausted, let the real land merge the item.
@@ -1126,10 +1157,14 @@ else:
         path.write_text(json.dumps(failures))
         wt = Path(".worktrees", sys.argv[1].replace("/", "_"))
         if failure.get("status") == "check-failed":
-            command = "tools/conform --changed Foundation"
+            command = failure.pop("command", "tools/conform --changed Foundation")
             lines = ["$ " + command]
+            lines.extend(failure.pop("diagnostics", []))
             for name in failure.pop("probes", ["demo"]):
-                lines.append("RATCHET Foundation/Demo/" + name + " is listed in PASSING.txt and is now FAIL")
+                if command == "tools/conform --goldens":
+                    lines.append("NO_GOLDEN Foundation/Demo/" + name + ": there is no golden")
+                else:
+                    lines.append("RATCHET Foundation/Demo/" + name + " is listed in PASSING.txt and is now FAIL")
             lines.extend(["make check: FAILED (status 1): " + command, "make check: FAILED: " + command])
             (wt / failure["output"]).write_text("\\n".join(lines) + "\\n")
         if "leave" not in failure:
@@ -1150,9 +1185,35 @@ else:
         result = self.flow(self.kind, dict(ARGS, kind=self.kind))
         self.assertEqual(json.loads(path.read_text()), [], result)
         write(self.run_dir / "meta.json", json.dumps({"id": ITEM, "flow": self.kind}))
+        self.assert_owners()
         return result
 
+    def assert_route(self, expected, *, refused=False):
+        # Include every phase line and agent start, plus the commands marking
+        # the review checks, oracle requests, commits and landing attempts.
+        route = []
+        for line in (self.run_dir / "log").read_text().splitlines():
+            step = line.split(" ", 1)[1]
+            if step.startswith("phase "):
+                route.append(step.removeprefix("phase "))
+            elif step.startswith("agent ") and step.endswith(" start"):
+                route.append(step.split()[1])
+            elif step.startswith("shell start "):
+                command = step.split("] ", 1)[1].removeprefix("../../")
+                name = command.split()[0].removeprefix("harness/")
+                if name in ("findings-holdout", "carrier-areas", "oracle-request", "commit-goldens", "preland-lints", "land"):
+                    route.append(name)
+        initial = []
+        if self.kind == "area":
+            initial = ["Spec and probes", "spec-author", "probe-author"]
+            if not refused:
+                initial += self.oracle
+        self.assertEqual(route, ["Start"] + initial + expected)
+        self.assertEqual([c["role"] for c in self.calls()], [step for step in route if step in
+                         ("spec-author", "probe-author", "implementer", "reviewer")])
+
     def assert_rounds(self, count, preland_stops=()):
+        self.assert_route([step for i in range(count) for step in (self.clean[:-1] if i in preland_stops else self.clean)])
         steps = [line.split(" ", 1)[1] for line in (self.run_dir / "log").read_text().splitlines()]
         review = ["agent implementer start", "agent reviewer start", f"shell start [.] harness/preland-lints {ITEM}"]
         round_steps = review + [f"shell start [.] harness/land {ITEM}"]
@@ -1165,6 +1226,80 @@ else:
                 patch.object(self.dispatcher, "start", return_value=123) as start:
             self.dispatcher.Loop().tick()
         return [call.args[2] for call in start.call_args_list]
+
+    def test_code_finding_returns_to_work_and_review_before_land(self):
+        finding = dict(file="Sources/demo.txt", problem="wrong count", where="code", mustFix=True)
+        self.scenario({"reviewer": {"turns": [{"findings": [finding]}]}})
+        result = self.run_item([])
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_route(self.work + self.review + ["findings-holdout"] + self.clean)
+        self.assertEqual(json.loads(self.calls()[-2]["task"].splitlines()[1]), [finding])
+
+    def test_probe_review_goes_through_oracle_then_back_to_work_and_review(self):
+        finding = dict(file="conformance/goldens/Foundation/Demo/p.json", problem="missing case", where="probe", mustFix=True)
+        self.scenario({"reviewer": {"turns": [{"findings": [finding]}]}, "probe-author": {"areas": [ITEM]}})
+        result = self.run_item([])
+        self.assertEqual(result["status"], "landed", result)
+        checks = ["findings-holdout"] + (["carrier-areas"] if self.kind == "fix" else [])
+        self.assert_route(self.work + self.review + checks + self.repair + self.clean)
+        self.assertEqual(json.loads(self.calls()[-3]["task"].splitlines()[1]), [finding])
+
+    def test_probe_cause_reported_by_implementer_after_failed_check(self):
+        self.scenario({"implementer": {"turns": [{}, {"probeFindings": ["invalid probe"]}]},
+                       "probe-author": {"areas": [ITEM]}})
+        result = self.run_item([self.check])
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_route(self.clean + self.work + self.repair + self.clean)
+        self.assertIn("Its output is failed-check.out;", self.calls()[-4]["task"])
+        self.assertEqual(json.loads(self.calls()[-3]["task"].splitlines()[1]), ["invalid probe"])
+
+    def test_an_oracle_refusal_goes_back_to_the_probe_author(self):
+        write(Path(self.root, "harness/oracle-request"), """#!/bin/sh
+echo '{"id":"job"}'
+if [ ! -f "$NASHI_RUN_DIR/refused" ]; then
+    touch "$NASHI_RUN_DIR/refused" || exit 3
+    exit 2
+fi
+""", 0o755)
+        git(self.root, "commit", "-qm", "refuse first request", "--", "harness/oracle-request")
+        if self.kind == "fix":
+            self.scenario({"implementer": {"turns": [{"probeFindings": ["coverage"]}]},
+                           "probe-author": {"areas": [ITEM]}})
+        result = self.run_item([])
+        self.assertEqual(result["status"], "landed", result)
+        self.assertIn("The oracle refused " + ITEM + ".", self.calls()[-3]["task"])
+        before = self.work + ["Spec and probes", "probe-author"] if self.kind == "fix" else []
+        self.assert_route(before + ["Oracle", "oracle-request"] + self.repair + self.clean, refused=True)
+
+    def test_missing_golden_at_landing_returns_directly_to_probes_and_counts_across_repairs(self):
+        self.scenario({"probe-author": {"areas": [ITEM]}})
+        result = self.run_item([dict(self.check, command="tools/conform --goldens")] * 3)
+        self.assertEqual((result["status"], result["reason"]), ("stuck", self.repeated_check))
+        self.assert_route(self.clean + (self.repair + self.clean) * 2)
+        first, second = [c["task"] for c in self.calls() if c["role"] == "probe-author"][-2:]
+        for task in (first, second):
+            self.assertIn("Its output is failed-check.out;", task)
+        self.assertNotIn(self.repeat, first)
+        self.assertIn(self.repeat, second)
+
+    def test_mixed_check_sends_each_worker_its_own_failures(self):
+        command = "tools/license-check"
+        probe = "conformance/probes/Foundation/Demo/p.swift: missing license"
+        code = "Sources/demo.txt: missing license"
+        self.scenario({"probe-author": {"areas": [ITEM]}})
+        result = self.run_item([dict(self.check, command=command, probes=[], diagnostics=[probe, code])])
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_route(self.clean + self.repair + self.clean)
+        author, worker = self.calls()[-3:-1]
+        prompt, = json.loads(author["task"].splitlines()[1])
+        self.assertEqual(json.loads(prompt.splitlines()[1]), [[command, probe]])
+        self.assertEqual(json.loads(worker["task"].splitlines()[1]), [[command, code]])
+
+    def test_conflict_returns_to_work_and_review_before_land(self):
+        result = self.run_item([self.conflict])
+        self.assertEqual(result["status"], "landed", result)
+        _, repair = self.assert_rounds(2)
+        self.assertIn('rebase conflict in ["Sources/demo.txt"]', repair)
 
     # harness/preland-lints.md, version 1. Exercise the real command, runner and
     # review loop. Each implementer appends one line in its own commit.
@@ -1182,6 +1317,7 @@ if [ "$lines" -le {failures} ]; then exit 1; fi
         land = [f"shell start [.] harness/land {ITEM}"]
         steps = [line.split(" ", 1)[1] for line in (self.run_dir / "log").read_text().splitlines()]
         attempts = len(landings) or 1
+        self.assert_route(self.clean[:-1] * failures + self.clean * attempts)
         self.assertEqual([s for s in steps if s in review + land],
                          review * failures + (review + land) * attempts)
         tasks = [c["task"] for c in self.calls() if c["role"] == "implementer"]
@@ -1299,6 +1435,7 @@ if [ "$lines" -le {failures} ]; then exit 1; fi
         self.assertEqual((driver, flow), (os.path.join(self.root, "harness/run-flow"), self.kind))
         resumed = self.flow(flow, json.loads(args))
         self.assertEqual((resumed["item"], resumed["status"]), (ITEM, "landed"), resumed)
+        self.assert_owners()
         self.assertEqual(git(self.root, "show", "main:Sources/demo.txt"), "x\n" * 5)
 
     def assert_different_checks_land(self, count):
@@ -1459,6 +1596,7 @@ class AreaConflictTest(FixConflictTest):
         result = self.flow("area", dict(ARGS, kind="baseline"))
         self.assertEqual((result["status"], result["reason"]), ("stuck", 'dirty: baseline item ["notes.txt"]'))
         self.assertEqual([c["role"] for c in self.calls()], ["spec-author", "probe-author", "reviewer"])
+        self.assert_owners()
 
 
 class LandingTest(Scratch):

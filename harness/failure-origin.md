@@ -33,7 +33,7 @@ still fails if its replay names details. If a failed replay loses all
 details of a command that originally named units, the comparison is
 unavailable. A checkout, build or replay error also makes it unavailable.
 In these cases the result includes a nonempty `unavailable` diagnostic,
-all units go in `item`, and the flow tells the implementer why.
+all units go in `item`, and the flow tells each worker why.
 
 ```json
 {"item":[["tools/build --build-tests"]],"main":[],"varying":[],"unavailable":"main build failed"}

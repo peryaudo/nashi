@@ -8,7 +8,7 @@ META = {
     'name': 'fix',
     'description': 'One fix, fuzz or app item: build, implement (or run), review, apply findings, land',
     'whenToUse': 'BACKLOG items of kind fix, fuzz or app. args: {id, kind, goal, milestone}. Returns {status: landed|stuck|blocked|waiting-for-oracle|conflict-limit, item, branch, reason, forPlanner?} (harness/item-result.md, version 1). The area workflow runs it for its implement-review-land part.',
-    'phases': [{ 'title': 'Start' }, { 'title': 'Work' }, { 'title': 'Review' }, { 'title': 'Land' }],
+    'phases': [{ 'title': 'Start' }, { 'title': 'Spec and probes' }, { 'title': 'Oracle' }, { 'title': 'Work' }, { 'title': 'Review' }, { 'title': 'Land' }],
 }
 
 WORK = {
@@ -80,6 +80,13 @@ def quote(path):
     return "'" + path.replace("'", "'\\''") + "'"
 
 
+def probe_failure(unit):
+    # A ratchet failure identifies a behavior. Only a probe check or a
+    # diagnostic against a probe file identifies work for the probe author.
+    return (unit[0] in ("tools/gen-registry --check", "tools/conform --goldens")
+            or len(unit) == 2 and re.search(r"(?:^|[\s/:])conformance/(?:probes|holdout|goldens)/", unit[1]))
+
+
 class History:
     """ADR-0122. Two successive repeats mean the worker already got the warning."""
 
@@ -110,8 +117,13 @@ class Item:
         self.goal, self.milestone = args["goal"], args["milestone"]
         self.slug = self.item.replace("/", "_")
         self.wt = f".worktrees/{self.slug}"
+        # area.py hands over in Oracle, including on a refused request.
+        self.phase = "Oracle" if args.get("started") else None
         self.planner = {}
         self.step = self.reviews = 0
+        self.checks, self.lints = History(), History()
+        self.failed_landings = self.conflicts = 0
+        self.last_dirty, self.dirty_warned = None, False
         self.oracle_paths = [oracle_path(args["initial"]["oracle"])] if args.get("initial") else []
 
     def finish(self, status, reason):
@@ -123,24 +135,29 @@ class Item:
     def stuck(self, reason):
         self.finish("stuck", reason)
 
-    def run(self, directory, command, phase, capture=False, *, as_implementer=False):
+    def enter(self, phase):
+        self.phase = phase
+        self.steps.phase(phase)
+
+    def run(self, directory, command, capture=False, *, as_implementer=False):
         self.step += 1
-        return self.steps.shell(f"{self.slug}-{self.step}", directory, command, phase,
+        return self.steps.shell(f"{self.slug}-{self.step}", directory, command, self.phase,
                                 capture=capture, as_implementer=as_implementer)
 
     def prompt(self, task):
         return f"{task}\nMilestone (for commit subjects): M{self.milestone}\nITEM: {self.item}"
 
-    def author(self, task, phase):
+    def author(self, task):
+        self.enter("Spec and probes")
         return self.steps.agent("nashi-probe-author", self.prompt(f"{task}\n{QUARANTINED}"),
-                                phase, f"probe-author: {self.item}", WORK)
+                                self.phase, f"probe-author: {self.item}", WORK)
 
-    def check_goldens(self, phase):
-        return self.run(self.wt, "tools/conform --goldens", phase, True)
+    def check_goldens(self):
+        return self.run(self.wt, "tools/conform --goldens", True)
 
-    def repair_sources(self, phase):
+    def repair_sources(self):
         """harness/repair-sources.md, version 2. A holdout label names only its area."""
-        ran = self.run(self.wt, "../../harness/repair-sources", phase, True)
+        ran = self.run(self.wt, "../../harness/repair-sources", True)
         if not ran or ran.get("exit") != 0 or not isinstance(ran.get("output"), str):
             return None
         sources, public_ids = {}, set()
@@ -156,12 +173,12 @@ class Item:
             sources[key] = label
         return sources
 
-    def require_goldens(self, phase, check):
+    def require_goldens(self, check):
         previous = {}
         while check and check["exit"] == 1:
             if None in self.oracle_paths:
                 self.stuck(f"missing oracle result path after tools/conform --goldens failed:\n{check['tail']}")
-            missing = self.repair_sources(phase)
+            missing = self.repair_sources()
             if not missing:
                 self.stuck("harness/repair-sources gave no valid answer")
             repeated = {}
@@ -178,30 +195,30 @@ class Item:
                 "Discard each quarantined probe from the request. For the others, repair in place any probe that did not build. "
                 "Repair or discard a probe that crashed or timed out under the conditions below.\n"
                 "Commit and return in areas every Module/Area needing an oracle request, including any still missing goldens.\n"
-                f"{warning}\n{source}\ntools/conform --goldens:\n{check.get('output') or check['tail']}", phase)
-            self.request_goldens(phase, repaired.get("areas", []))
-            check = self.check_goldens(phase)
+                f"{warning}\n{source}\ntools/conform --goldens:\n{check.get('output') or check['tail']}")
+            self.request_goldens(repaired.get("areas", []))
+            check = self.check_goldens()
         if not check:
             self.stuck("tools/conform --goldens gave no answer")
         if check["exit"] != 0:
             self.stuck(f"tools/conform --goldens failed (exit {check['exit']}):\n{check['tail']}")
 
-    def request_area(self, phase, area, oracle):
+    def request_area(self, area, oracle):
         previous, warned = None, False
         while True:
             if oracle is None:
-                oracle = self.run(self.wt, f"harness/oracle-request --area {area}", phase, True)
+                oracle = self.run(self.wt, f"harness/oracle-request --area {area}", True)
             path = oracle and oracle.get("exit") == 2 and oracle_path(oracle)
             if not path:
                 return oracle
-            head = self.run(self.wt, "git rev-parse --verify HEAD", phase, True)
+            head = self.run(self.wt, "git rev-parse --verify HEAD", True)
             commit = head and head.get("output")
             if not head or head.get("exit") != 0 or not isinstance(commit, str) or not re.fullmatch(
                     r"[0-9a-f]{40}|[0-9a-f]{64}", commit):
                 self.stuck("git rev-parse could not identify the commit before repair")
             if previous:
                 diff = self.run(self.wt, f"git diff --quiet --no-ext-diff {previous} {commit} -- "
-                                f"conformance/probes/{area} conformance/holdout/{area}", phase)
+                                f"conformance/probes/{area} conformance/holdout/{area}")
                 if not diff or diff.get("exit") not in (0, 1):
                     self.stuck("git diff could not compare the committed probe trees")
                 if warned and diff["exit"] == 0:
@@ -212,23 +229,26 @@ class Item:
                 f"The oracle refused {area}. Read the full result from the repository root:\n{path}\n{PROBE_REPEAT if warned else ''}\n"
                 "If the error points to a declaration report, read it in the item worktree. Resolve conflicting top-level declarations without changing what the probes ask.\n"
                 "Repair the probe tree and commit. Never delete a probe by hand. For a case collision, preserve the question and use git mv to give the new probe "
-                f"without a golden or passing line a distinct name, updating its function name as needed. The flow will request {area} again.", phase)
+                f"without a golden or passing line a distinct name, updating its function name as needed. The flow will request {area} again.")
+            self.enter("Oracle")
             oracle = None
 
-    def request_goldens(self, phase, areas, refused=None):
+    def request_goldens(self, areas, refused=None):
         if (not isinstance(areas, list) or not all(isinstance(a, str) and re.fullmatch(AREA, a) for a in areas)
                 or len(set(areas)) != len(areas)):
             self.stuck("invalid or duplicate oracle area from the probe author")
+        if refused is None:
+            self.enter("Oracle")
         paths = []
         for area in areas:
-            oracle = self.request_area(phase, area, refused)
+            oracle = self.request_area(area, refused)
             if not oracle:
                 self.stuck("the oracle run gave no answer")
             if oracle["exit"] == 6:
                 self.finish("waiting-for-oracle", "the Mac is unreachable")
             if oracle["exit"] not in (0, 1):
                 self.stuck(f"oracle-refused (exit {oracle['exit']}): {utf16_tail(oracle['tail'])}")
-            committed = self.run(self.wt, f"../../harness/commit-goldens {self.milestone} {area}", phase)
+            committed = self.run(self.wt, f"../../harness/commit-goldens {self.milestone} {area}")
             if not committed or committed["exit"] != 0:
                 tail = utf16_tail(committed["tail"]) if committed else "no answer"
                 self.stuck(f"the goldens of {area} could not be committed: {tail}")
@@ -236,18 +256,17 @@ class Item:
         if paths:
             self.oracle_paths = paths
 
-    def probes(self, findings, phase):
-        authored = self.author("Answer these findings in the probes or the spec memo of the item (repair, add, or say why not), and commit.\n"
-                               + compact(findings), phase)
-        self.request_goldens(phase, authored.get("areas", []))
-        self.require_goldens(phase, self.check_goldens(phase))
-        self.implement("Probes of the item changed and the oracle answered them again. Make the public probes pass, bring the memo in line, and commit.\n"
-                       f"Goal of the item: {self.goal}", phase, after_probes=True)
+    def probes(self, findings):
+        authored = self.author("Answer these findings in the probes or the spec memo of the item (repair, add, or say why not), and commit. "
+                               "Return every Module/Area needing an oracle request in areas.\n" + compact(findings))
+        self.request_goldens(authored.get("areas", []))
+        self.require_goldens(self.check_goldens())
 
-    def implement(self, task, phase, after_probes=False):
+    def implement(self, task):
+        self.enter("Work")
         findings, prompt = [], task
         while True:
-            done = self.steps.agent("nashi-implementer", self.prompt(prompt), phase, f"implementer: {self.item}", WORK)
+            done = self.steps.agent("nashi-implementer", self.prompt(prompt), self.phase, f"implementer: {self.item}", WORK)
             if not isinstance(done, dict) or not isinstance(done.get("summary"), str):
                 self.stuck("the implementer gave no valid answer")
             findings.extend(done.get("probeFindings") or [])
@@ -256,7 +275,7 @@ class Item:
                 break
             if not text(command):
                 self.stuck("invalid capped command")
-            ran = self.run(self.wt, command, phase, as_implementer=True)
+            ran = self.run(self.wt, command, as_implementer=True)
             if ran.get("refusal"):
                 outcome = "refused by the hook, did not run:\n" + ran["refusal"]
             else:
@@ -264,46 +283,44 @@ class Item:
                 outcome = f"{status}\n{ran['tail']}"
             prompt = (f"{task}\nContinue from the previous implementer's work. Use the result below to finish the task and fix any failure. "
                       f"Respect any hook refusal.\nCapped command: {compact(command)}\n{outcome}")
-        if not after_probes and findings:
-            self.probes(findings, phase)
+        return findings
 
     def start(self):
         if not self.args.get("started"):
-            self.steps.phase("Start")
+            self.enter("Start")
             # Check stdout separately before the driver combines it with diagnostics.
             command = (f'worktree=$(harness/item start {self.item}) || '
                        '{ code=$?; echo "$worktree"; exit "$code"; }; '
                        '[[ -n "$worktree" ]] || { echo "no worktree printed"; exit 1; }; '
                        f'[[ "$worktree" == "$PWD/{self.wt}" && ! -L "$worktree" && -f "$worktree/.git" ]] || '
                        f'{{ echo "expected worktree {self.wt}"; exit 1; }}')
-            started = self.run(".", command, "Start")
+            started = self.run(".", command)
             if not started:
                 self.stuck("harness/item start gave no answer")
             if started["exit"] != 0:
                 self.stuck(f"harness/item start failed (exit {started['exit']}): {utf16_tail(started['tail'])}")
-            if not self.run(self.wt, "make build", "Start"):
+            if not self.run(self.wt, "make build"):
                 self.stuck("the first build gave no answer")
 
         initial, refused = self.args.get("initial"), self.args.get("refused")
         if refused:
-            self.request_goldens("Oracle", [self.item], refused)
-        phase = "Oracle" if initial or refused else "Start"
-        self.require_goldens(phase, initial.get("check") if initial else self.check_goldens(phase))
+            self.request_goldens([self.item], refused)
+        self.require_goldens(initial.get("check") if initial else self.check_goldens())
 
-        self.steps.phase("Work")
         if self.kind in ("fuzz", "app"):
+            self.enter("Work")
             match = re.search(r"`([^`]+)`", self.goal)
             if not match:
                 self.stuck("the goal of a fuzz or app item must name its command between backquotes")
-            ran = self.run(self.wt, match[1], "Work")
+            ran = self.run(self.wt, match[1])
             if not ran:
                 self.stuck("the run gave no answer")
             self.planner = dict(item=self.item, exit=ran["exit"], result=ran.get("json") or utf16_tail(ran["tail"], 1500))
         elif not self.args.get("baseline"):
-            self.implement(f"Do the item: implement it in the item worktree and commit.\nGoal of the item: {self.goal}", "Work")
+            return f"Do the item: implement it in the item worktree and commit.\nGoal of the item: {self.goal}"
 
     def review_check(self, command, prefix):
-        ran = self.run(self.wt, command, "Review")
+        ran = self.run(self.wt, command)
         if not ran:
             self.stuck(prefix + "the runner gave no answer")
         if ran["exit"] != 0:
@@ -347,31 +364,31 @@ class Item:
         return remaining
 
     def review(self):
-        self.steps.phase("Review")
+        self.enter("Review")
         self.reviews += 1
         file = f"{self.wt}/conformance/holdout/.review-findings.json"
         review = self.steps.agent("nashi-reviewer",
                                   f"Review the item's diff. Before you answer, write the findings of your answer to {file}, "
                                   f"below the repository root, with the Write tool, as harness/review-findings.md states.\nITEM: {self.item}",
-                                  "Review", f"review {self.reviews}: {self.item}", REVIEW)
+                                  self.phase, f"review {self.reviews}: {self.item}", REVIEW)
         findings = review.get("findings") or []
         must = [(i, f) for i, f in enumerate(findings) if f.get("mustFix")]
         if not must:
-            return
+            return None, []
         # Keep indexes in the complete review, including findings that need no repair.
         held = self.naming_holdout(findings)
         probes = [(i, f) for i, f in must if f.get("where") == "probe" or i in held]
         code = [f for i, f in must if f.get("where") != "probe" and i not in held]
         if self.kind == "fix" and any(f.get("where") == "probe" for _, f in probes):
             probes = self.carrier_findings(probes, held)
-        if probes:
-            self.probes([f for _, f in probes], "Review")
+        task = None
         if code:
-            self.implement("Apply these must-fix review findings and commit. Report under probeFindings any you cannot settle without changing a probe.\n"
-                           + compact(code), "Review")
+            task = ("Apply these must-fix review findings and commit. Report under probeFindings any you cannot settle without changing a probe.\n"
+                    + compact(code))
+        return task, [f for _, f in probes]
 
     def land_answer(self, directory, command):
-        ran = self.run(directory, command, "Land", True)
+        ran = self.run(directory, command, True)
         if ran and ran.get("exit") == 0 and ran.get("output") == ran.get("json"):
             return parsed(ran)
 
@@ -407,9 +424,9 @@ class Item:
             return None
         return None if remaining else answer
 
-    def preland(self, lints):
+    def preland(self):
         """harness/preland-lints.md, version 1. Only a clean lint run opens a landing."""
-        ran = self.run(".", f"harness/preland-lints {self.item}", "Land", True)
+        ran = self.run(".", f"harness/preland-lints {self.item}", True)
         land = parsed(ran)
         if land is None or ran.get("output") != ran.get("json"):
             detail = f"exit {ran['exit']}: {utf16_tail(ran['tail'])}" if ran else "no answer"
@@ -421,38 +438,58 @@ class Item:
         if status == "error" and code == 2 and text(land.get("reason")):
             self.stuck(f"harness/preland-lints: {land['reason']}" + (": " + output if output else ""))
         if status == "failed" and code == 1 and output:
-            signature = self.judge_failure(output)
-            if not signature:
-                self.stuck(f"harness/check-signature gave no valid result for {output}")
-            state = lints.record(signature)
-            if state == "stuck":
-                self.stuck(f"pre-landing lints repeated three times in a row: {output}")
-            self.implement("Lints failed before landing. Read the output below, fix the cause in the item worktree and commit.\n"
-                           f"{output}\n{REPEAT if state == 'warn' else ''}", "Land")
-            return None
+            return code, land
         if status == "passed" and code == 0 and output:
-            ran = self.run(".", f"harness/land {self.item}", "Land")
-            land = parsed(ran)
-            if land is None:
-                self.stuck("harness/land gave no result: " + (utf16_tail(ran["tail"]) if ran else "no answer"))
-        elif code != 1 or status not in ("dirty", "conflict") or not valid_paths(land, self.item):
+            return code, land
+        if code != 1 or status not in ("dirty", "conflict") or not valid_paths(land, self.item):
             self.stuck(f"invalid report from harness/preland-lints (exit {code})")
-        return ran["exit"], land
+        return code, land
+
+    def check_tasks(self, output, origin, state):
+        code, probes = [], []
+        for unit in origin["item"]:
+            (probes if probe_failure(unit) else code).append(unit)
+
+        def prompt(units):
+            task = (f"`make check` failed at landing. Its output is {output}; read it for context. "
+                    f"Fix only the following item failures in the item worktree and commit.\n{compact(units)}")
+            if origin.get("unavailable"):
+                task += f"\nharness/failure-origin could not judge ({origin['unavailable']}). All failures count as the item's."
+            if origin["main"] or origin["varying"]:
+                task += "\nThese failures are not yours. Leave them alone.\n" + compact(dict(main=origin["main"], varying=origin["varying"]))
+            if state == "warn":
+                task += "\n" + REPEAT
+            return task
+
+        task = None
+        if code:
+            task = (prompt(code) + "\nA failure named only by area is of the holdout: fix the behavior the area's memo specifies. "
+                    "Report failures caused by a probe or golden under probeFindings.")
+        return task, [prompt(probes)] if probes else []
 
     def land(self):
-        checks, lints = History(), History()
-        failed_landings = conflicts = 0
-        last_dirty, dirty_warned = None, False
-        retry_varying = None
+        # Only a varying failure retries the same tree without another review.
+        previous_varying = None
         while True:
-            if not retry_varying:
-                self.review()
-            previous_varying, retry_varying = retry_varying, None
-            self.steps.phase("Land")
-            report = self.preland(lints)
-            if not report:
-                continue
-            code, land = report
+            self.enter("Land")
+            code, land = self.preland()
+            if land["status"] == "failed":
+                output = land["output"]
+                signature = self.judge_failure(output)
+                if not signature:
+                    self.stuck(f"harness/check-signature gave no valid result for {output}")
+                state = self.lints.record(signature)
+                if state == "stuck":
+                    self.stuck(f"pre-landing lints repeated three times in a row: {output}")
+                task = ("Lints failed before landing. Read the output below, fix the cause in the item worktree and commit.\n"
+                        f"{output}\n{REPEAT if state == 'warn' else ''}")
+                return task, []
+            if land["status"] == "passed":
+                ran = self.run(".", f"harness/land {self.item}")
+                land = parsed(ran)
+                if land is None:
+                    self.stuck("harness/land gave no result: " + (utf16_tail(ran["tail"]) if ran else "no answer"))
+                code = ran["exit"]
             status = land.get("status", "undefined")
             if status == "merged":
                 self.finish("landed", land["commit"])
@@ -465,17 +502,17 @@ class Item:
                 if self.args.get("baseline"):
                     self.stuck(f"dirty: baseline item {paths}")
                 key = set(land["paths"])
-                if dirty_warned and key == last_dirty:
+                if self.dirty_warned and key == self.last_dirty:
                     self.stuck(f"dirty: same paths three times in a row {paths}")
-                dirty_warned, last_dirty = key == last_dirty, key
+                self.dirty_warned, self.last_dirty = key == self.last_dirty, key
                 task = (f"Landing found uncommitted changes in {paths}. Inspect them in the item worktree. "
                         "Commit work that belongs to the item and drop any unintended changes, leaving the worktree clean.\n"
                         f"Goal of the item: {self.goal}")
-                if dirty_warned:
+                if self.dirty_warned:
                     task += "\n" + REPEAT
             elif status == "conflict" and land.get("protected") is False:
-                conflicts += 1
-                if conflicts > 3:
+                self.conflicts += 1
+                if self.conflicts > 3:
                     self.finish("conflict-limit", "four rebase conflicts in one run")
                 task = (f"Landing stopped at a rebase conflict in {compact(land['paths'])}. In the item worktree run `git rebase main`, "
                         "resolve the conflict by hand keeping both sides' intent, continue the rebase, check that it builds, and leave the worktree clean.")
@@ -491,35 +528,48 @@ class Item:
                 main, varying = origin["main"], origin["varying"]
                 if not origin["item"]:
                     if not main and not previous_varying:
-                        retry_varying = varying
+                        previous_varying = varying
                         continue
                     union = {tuple(unit): unit for unit in (previous_varying or []) + varying}
                     self.planner.update(item=self.item, failures=dict(main=main, varying=list(union.values())))
                     self.finish("blocked", "check also failed on main" if main else "only varying failures on two consecutive landings")
-                state = checks.record(origin["item"])
+                state = self.checks.record(origin["item"])
                 if state == "stuck":
                     self.stuck("check-failed: same failure three times in a row")
-                failed_landings += 1
-                if failed_landings == MAX_FAILED_LANDINGS:
+                self.failed_landings += 1
+                if self.failed_landings == MAX_FAILED_LANDINGS:
                     self.stuck(f"{MAX_FAILED_LANDINGS} failed landings, failed differently each time")
-                task = (f"`make check` failed at landing. Its output is {land['output']}; read it for context. "
-                        f"Fix only the following item failures in the item worktree and commit.\n{compact(origin['item'])}\n"
-                        "A failure named only by area is of the holdout: fix the behavior the area's memo specifies.")
-                if origin.get("unavailable"):
-                    task += f"\nharness/failure-origin could not judge ({origin['unavailable']}). All failures count as the item's."
-                if main or varying:
-                    task += "\nThese failures are not yours. Leave them alone.\n" + compact(dict(main=main, varying=varying))
-                if state == "warn":
-                    task += "\n" + REPEAT
+                return self.check_tasks(land["output"], origin, state)
             else:
                 self.stuck(status + (": " + ", ".join(land["paths"][:5]) if "paths" in land else ""))
-            self.implement(task, "Land")
+            return task, []
+
+    def cycle(self):
+        task, probes = self.start(), []
+        while True:
+            if self.args.get("baseline") and task:
+                probes.append(task)
+                task = None
+            if probes:
+                self.probes(probes)
+                if not self.args.get("baseline"):
+                    # A mixed review needs one implementation after probe repairs.
+                    task = (task + "\n" if task else "") + (
+                        "Make the public probes pass, bring the memo in line, and commit.\n"
+                        f"Goal of the item: {self.goal}")
+            if task:
+                probes = self.implement(task)
+                task = None
+                if probes:
+                    continue
+            task, probes = self.review()
+            if not task and not probes:
+                task, probes = self.land()
 
 
 def flow(args, steps):
     item = Item(args, steps)
     try:
-        item.start()
-        item.land()
+        item.cycle()
     except Finished as end:
         return end.args[0]

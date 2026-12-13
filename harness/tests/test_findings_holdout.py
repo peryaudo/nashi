@@ -87,6 +87,10 @@ class ReviewSteps(Steps):
             raise AssertionError("the reviewer prompt names no findings file to write with the Write tool")
         target = os.path.join(scenario["root"], match[1])
         text = scenario.get("written", json.dumps(findings)) if self.reviews == 1 else json.dumps(findings)
+        if self.reviews > 1:
+            # Record the file before the next review replaces it.
+            with open(target) as f:
+                self.events.append(dict(type="previous-review", findings=json.load(f)))
         try:
             os.unlink(target)
         except FileNotFoundError:
@@ -316,8 +320,9 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
                 checks = [e["command"] for e in out["events"] if "findings-holdout" in (e.get("command") or "")]
                 self.assertEqual(checks, ["../../harness/findings-holdout " + digest_of(findings)])
                 self.assertEqual(len(checks[0]), len("../../harness/findings-holdout ") + 16)
+                self.assertEqual([e["findings"] for e in out["events"] if e["type"] == "previous-review"], [findings])
                 with open(os.path.join(self.wt, FINDINGS_FILE)) as f:
-                    self.assertEqual(json.load(f), findings)
+                    self.assertEqual(json.load(f), [])
 
     def test_a_finding_of_several_kilobytes_naming_a_holdout_probe_is_held_back(self):
         long = dict(FINDINGS[0], problem="the count drifts; " * 400 + "it fails %s at the end" % SECRET)

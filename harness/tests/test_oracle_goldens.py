@@ -175,6 +175,7 @@ class OracleSteps(Steps):
         if role == "nashi-implementer" and scenario.get("cleanWork"):
             return dict(summary="s", probeFindings=[])
         if role == "nashi-reviewer" and scenario.get("review"):
+            scenario["review"] = False  # The next reviewer sees the repair.
             return dict(findings=[dict(file="docs/spec/Foundation/NSSet.md", problem="add coverage",
                                        mustFix=True, where="probe")])
         return super().answer(role, prompt)
@@ -440,7 +441,7 @@ class MissingGoldensTest(unittest.TestCase):
                 routing = reviews + (["../../harness/carrier-areas"] if parked else [])
                 self.assertEqual(steps, start + repair * 2 + [self.work] + batch + repair +
                                  [self.work, "nashi-reviewer"] + routing + batch + repair +
-                                 [self.work, "harness/preland-lints " + self.area, "harness/land " + self.area])
+                                 self.finish)
                 self.assertEqual((result["status"], result["reason"]), ("landed", "abc"))
                 offset = 0 if parked else 1
                 self.assertIn("a probe is wrong", prompts[offset + 2])

@@ -34,8 +34,8 @@ a new streak. Review rounds have no limit.
   keep separate histories of [failure units](check-signature.md).
   A report repeats if it contains all units of the preceding failure
   or equals any set seen earlier for that judge. For a failed landing,
-  only `item` units enter this history. The implementer receives the
-  output path, the units to repair and a separate list to leave alone.
+  only `item` units enter this history. Each worker receives the
+  output path, its units to repair and a separate list to leave alone.
   Eight landings with `item` failures end the run stuck even when the
   failures keep changing.
 - A landing with no `item` failure consumes no attempt and leaves the
