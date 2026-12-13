@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/valid_skipped_hour_in_new_york",
+  "records": [
+    {
+      "key": "calendarZone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "timeZoneGMT",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "179ea3bd2c03a62736c4b1ad2b0c42d4b0c266cc5d94f6624be8ad6d66316931"
+}

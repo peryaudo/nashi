@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/hash_leap_month_false_vs_nil",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f6ab1276aa58a56dd479d587e505ef9d4f73e774d3e6fe7fa818704f08cd21b"
+}

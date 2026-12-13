@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/json_encode_every_field_sorted",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"day\":4,\"dayOfYear\":15,\"era\":1,\"hour\":5,\"isLeapMonth\":false,\"isRepeatedDay\":true,\"minute\":6,\"month\":3,\"nanosecond\":8,\"quarter\":11,\"second\":7,\"weekOfMonth\":12,\"weekOfYear\":13,\"weekday\":9,\"weekdayOrdinal\":10,\"year\":2,\"yearForWeekOfYear\":14}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32536e0a91271fe575bf26754ec5e5eaae0a05a81e891849c9962ac8a8d3e8c7"
+}

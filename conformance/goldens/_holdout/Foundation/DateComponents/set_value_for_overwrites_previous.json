@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/set_value_for_overwrites_previous",
+  "records": [
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "valueDay",
+      "kind": "value",
+      "value": 9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75239873be1ff0d3dfaeb60d0b3e8094cb553deadade4f2a5da6ab203a2bca1a"
+}

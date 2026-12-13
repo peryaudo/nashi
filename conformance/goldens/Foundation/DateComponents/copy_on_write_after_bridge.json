@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/copy_on_write_after_bridge",
+  "records": [
+    {
+      "key": "valueYear",
+      "kind": "value",
+      "value": 2024
+    },
+    {
+      "key": "objectYear",
+      "kind": "value",
+      "value": 1999
+    },
+    {
+      "key": "sourceValueYear",
+      "kind": "value",
+      "value": 2024
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98385f91dfe8cfdbb2e90247ddfa28c6157c25530ffaba05a60789137805a80e"
+}

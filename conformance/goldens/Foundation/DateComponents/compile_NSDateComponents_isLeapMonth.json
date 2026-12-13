@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/compile_NSDateComponents_isLeapMonth",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac6d010c1c7a62b44bdea3e3d107ce3aa2010f2e8af058b6f92a72dac3c96ada"
+}

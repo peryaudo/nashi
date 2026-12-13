@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/date_day_0_and_hour_25",
+  "records": [
+    {
+      "key": "day0",
+      "kind": "value",
+      "value": 730857600.0
+    },
+    {
+      "key": "hour25",
+      "kind": "value",
+      "value": 731034000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e438983d80118a4eaea7f5c4f88e37b1802b9c4dcd05c2263bf1f34c52741158"
+}

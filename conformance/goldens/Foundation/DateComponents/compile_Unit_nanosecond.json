@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/compile_Unit_nanosecond",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c359a9e1be5c3f792e1971b3292a409a39fdd76e8d99f275569df4e24ed01d7"
+}

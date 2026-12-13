@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/compile_DateComponents_description",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b6c86a20edb97bdb846fee9988024d62774e1645ff3cafbadb95f309a299037"
+}

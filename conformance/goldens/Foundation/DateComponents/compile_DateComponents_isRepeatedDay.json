@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/compile_DateComponents_isRepeatedDay",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80df06dfad8fdc68337419bba5285f6c59f6bfa2c20414f7fad3fdc1995634a5"
+}

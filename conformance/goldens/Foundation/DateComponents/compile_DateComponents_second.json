@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/compile_DateComponents_second",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de2a893065f33b452ad3b1718fc665bb2a9d01b14dbcdaeca21475549028e496"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/compile_DateComponents_weekday",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "554439ac4637ebd162c27a1586b12bfd204d8e5d6e931071de22a6da0e649ab7"
+}

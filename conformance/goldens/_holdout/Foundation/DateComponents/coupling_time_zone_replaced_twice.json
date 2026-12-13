@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/coupling_time_zone_replaced_twice",
+  "records": [
+    {
+      "key": "calendarZone",
+      "kind": "value",
+      "value": "Pacific/Auckland"
+    },
+    {
+      "key": "zone",
+      "kind": "value",
+      "value": "Pacific/Auckland"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e283d676326605fd33747caa77c8b2b472a2d36a9f9544c9e3c5055d3c38777"
+}

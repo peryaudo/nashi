@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/compile_NSDateComponents_weekOfYear",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb697cd92f305387b73ae037f4a3259a98887d96516ee8b00d6bb7efbd102005"
+}

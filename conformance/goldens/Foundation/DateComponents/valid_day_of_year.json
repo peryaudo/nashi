@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/valid_day_of_year",
+  "records": [
+    {
+      "key": "y2023d366",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "y2024d366",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "y2023d365",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37ad76babb768d62b0f3a24c97b92d4dbc78103f435c5bf9c3f372f676d6a901"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/json_encode_key_order_unsorted",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": "day,month,year"
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 2024
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee5b64683ad454bbab7808b80d8a166c9d5ec8d9b722512a3003c6041be39910"
+}

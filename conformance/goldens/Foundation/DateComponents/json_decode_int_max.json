@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/json_decode_int_max",
+  "records": [
+    {
+      "key": "year",
+      "kind": "value",
+      "value": "nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f21e1bdc33d647d28e08a528a4fed0d83b5e400cbd430f0e9acca2b149ebc499"
+}

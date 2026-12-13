@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/json_decode_null_value",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": "nil,nil,4,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4887163838d9a4f266e7eaa86feed45b9e5c4eff2794439b65f39a31817ff4af"
+}

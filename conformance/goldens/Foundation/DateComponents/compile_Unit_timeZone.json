@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/compile_Unit_timeZone",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d25d7ac18f0fd72441b05e789c8a5878feb706cb4552ac65ad6fa5dd4fb5ee71"
+}

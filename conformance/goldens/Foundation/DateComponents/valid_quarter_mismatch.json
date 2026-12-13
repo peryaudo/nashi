@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/valid_quarter_mismatch",
+  "records": [
+    {
+      "key": "q2Jan",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "q1Jan",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "414d74c3838ee2aba38ae4f289195fdd9e2b1581cc42d2af3c6eb52f85ee9e5b"
+}

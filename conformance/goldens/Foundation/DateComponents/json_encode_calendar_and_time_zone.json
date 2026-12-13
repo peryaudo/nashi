@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/json_encode_calendar_and_time_zone",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"calendar\":{\"current\":1,\"firstWeekday\":1,\"identifier\":\"gregorian\",\"locale\":{\"current\":0,\"identifier\":\"en_US_POSIX\"},\"minimumDaysInFirstWeek\":1,\"timeZone\":{\"identifier\":\"GMT\"}},\"timeZone\":{\"identifier\":\"GMT\"},\"year\":2024}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e79a6d3367188f7f16b1db53805809c1454da9b1c11ec6b2ee96580666a158a"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/description_empty_and_simple",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "ymd",
+      "kind": "value",
+      "value": "year: 2024 month: 3 day: 10 "
+    },
+    {
+      "key": "debug",
+      "kind": "value",
+      "value": "year: 2024 month: 3 day: 10 "
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccee99d1efc7151c9c356dd2fa982dc3cbc7c5b116b744373836ae8944a50ebd"
+}

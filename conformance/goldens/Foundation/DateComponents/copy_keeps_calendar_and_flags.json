@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/copy_keeps_calendar_and_flags",
+  "records": [
+    {
+      "key": "calendar",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "leap",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nanosecond",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2cfe31fca144ef336a8377a639abd55f2a2968734c4cbb36081784fbef57598"
+}

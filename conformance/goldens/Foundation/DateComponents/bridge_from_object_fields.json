@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/bridge_from_object_fields",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": "nil,2024,nil,nil,5,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil"
+    },
+    {
+      "key": "calendar",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afa79800491325cc2469acff00ac2e1b2173391e2cbcad35432e1deb95c11560"
+}

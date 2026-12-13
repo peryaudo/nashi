@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/hash_repeated_day_and_dictionary_key",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "two"
+    },
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e98dea0bd6764eb87df4480c1cfaf841402641ed5206dfcac40167ddb9866f1"
+}

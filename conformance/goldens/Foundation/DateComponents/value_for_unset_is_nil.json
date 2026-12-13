@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/value_for_unset_is_nil",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": "nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15fd8bc34a3a2d058e84d5f07a6851f1d5652e241d846fb93a31c895e9ce1c42"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/compile_NSDateComponents_date",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d65012880e0e45d56ee620748c46d0882a21e63e20910b44149edb3bdb42c7d"
+}

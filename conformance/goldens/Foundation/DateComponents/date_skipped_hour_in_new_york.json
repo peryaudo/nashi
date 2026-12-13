@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/date_skipped_hour_in_new_york",
+  "records": [
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": 731748600.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "224f182bff49001879d3df701583496f2c6a102e9c6f81377c5026accf7971de"
+}

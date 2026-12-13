@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/compile_NSDateComponents_nanosecond",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fee147c7515917619e8717142365c282d978a6c7f655e22ba9fafffd5628ea4f"
+}

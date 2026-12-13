@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/init_arguments_other_values",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": "0,1,12,31,23,59,58,999999999,nil,nil,nil,nil,nil,nil,nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "302bdc5c5f135277b7d4c34677a1dcdf6e31ea6cd39ecdcfe8b1957d64c39275"
+}

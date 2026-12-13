@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/valid_leap_day_by_year",
+  "records": [
+    {
+      "key": "y2023",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "y2024",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "apr31",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c5ca7324fd8b1f19c24c75f70f2c69ec01745fd685f9bcc7b905f47272ebce5"
+}

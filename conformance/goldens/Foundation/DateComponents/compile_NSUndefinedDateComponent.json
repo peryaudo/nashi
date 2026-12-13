@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/compile_NSUndefinedDateComponent",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2b2d22ba4b3e5e0c9ed84ef288153f00f797400bb4d64f6797d72986ec0cb3a"
+}

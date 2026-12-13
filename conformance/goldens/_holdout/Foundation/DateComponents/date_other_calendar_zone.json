@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/date_other_calendar_zone",
+  "records": [
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": -31654800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3dd85b6a0cb8d9838bb0907c2b235fef828e565a00d3a99d28451a09d298f22c"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/mirror_children_and_style",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": "year,month"
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": "2024,3"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15927538c64c3eebdcd6fe39dce70470cc2d4248dd64d11dd7845e4bc00394c8"
+}

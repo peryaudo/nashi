@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/compile_DateComponents_yearForWeekOfYear",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5bcfc9e6b9455644e186cf68e1a5ba447dc855fe3ac780c73e65b6a41e38dd5"
+}

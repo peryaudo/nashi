@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/property_set_then_clear_with_nil",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": "nil,nil,5,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc41abc09d5f1c10d192659e39c0ec6c77561c7a4a5c945499a06fc120b6f157"
+}

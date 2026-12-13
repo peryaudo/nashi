@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/json_encode_empty_and_simple",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": "{}"
+    },
+    {
+      "key": "ymd",
+      "kind": "value",
+      "value": "{\"day\":10,\"month\":3,\"year\":2024}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1992f6ef7002089d31a9bd60e5e1287a3c3c126ab3f1d268316983df6f004c18"
+}

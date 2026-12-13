@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/valid_without_calendar",
+  "records": [
+    {
+      "key": "isValidDate",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e3f941f8d008cf8f204262ffb1103694127af99ad6c04da8fd5f4071978c6df"
+}

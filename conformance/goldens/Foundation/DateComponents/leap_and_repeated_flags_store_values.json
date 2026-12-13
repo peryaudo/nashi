@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/DateComponents/leap_and_repeated_flags_store_values",
+  "records": [
+    {
+      "key": "leapFalse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "repeatedFalse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "leapTrue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "repeatedTrue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "leapNil",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "repeatedNil",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81eb5eac7c4e5856c54f76dffae505ab80bfa08ccc6b2e8ab31c77e725b9b57f"
+}

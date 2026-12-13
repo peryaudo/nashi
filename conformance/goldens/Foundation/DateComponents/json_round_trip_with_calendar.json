@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/json_round_trip_with_calendar",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calendar",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zone",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8af934b0e8b7a123ee6b4d135f74637ae72cfa45af4cc710f8fb0ffc834003e9"
+}

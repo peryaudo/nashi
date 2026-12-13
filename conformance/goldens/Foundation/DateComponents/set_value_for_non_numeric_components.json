@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponents/set_value_for_non_numeric_components",
+  "records": [
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "leap",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "repeated",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 2024
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05fe617eb17a15795d202d9a456c55dd939d23055c6a87090faa1967b4667d6b"
+}

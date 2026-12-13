@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/archive_xml_of_empty_object",
+  "records": [
+    {
+      "key": "xml",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>$archiver</key>\n\t<string>NSKeyedArchiver</string>\n\t<key>$objects</key>\n\t<array>\n\t\t<string>$null</string>\n\t\t<dict>\n\t\t\t<key>$class</key>\n\t\t\t<dict>\n\t\t\t\t<key>CF$UID</key>\n\t\t\t\t<integer>2</integer>\n\t\t\t</dict>\n\t\t\t<key>NS.leapMonth</key>\n\t\t\t<integer>0</integer>\n\t\t\t<key>NS.repeatedDay</key>\n\t\t\t<false/>\n\t\t</dict>\n\t\t<dict>\n\t\t\t<key>$classes</key>\n\t\t\t<array>\n\t\t\t\t<string>NSDateComponents</string>\n\t\t\t\t<string>NSObject</string>\n\t\t\t</array>\n\t\t\t<key>$classname</key>\n\t\t\t<string>NSDateComponents</string>\n\t\t</dict>\n\t</array>\n\t<key>$top</key>\n\t<dict>\n\t\t<key>root</key>\n\t\t<dict>\n\t\t\t<key>CF$UID</key>\n\t\t\t<integer>1</integer>\n\t\t</dict>\n\t</dict>\n\t<key>$version</key>\n\t<integer>100000</integer>\n</dict>\n</plist>\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ebd5f70a029c8be51a02e2dc4bb9e178a1c2e0ccb00032788077a110835955f"
+}

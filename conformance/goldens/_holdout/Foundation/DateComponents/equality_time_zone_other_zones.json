@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/equality_time_zone_other_zones",
+  "records": [
+    {
+      "key": "sameZone",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherZone",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8382191bbd4cac024956b9c8c84ecb6180552dc1d394c77d3da5ba861ba95e43"
+}

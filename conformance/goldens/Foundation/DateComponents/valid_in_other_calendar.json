@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/valid_in_other_calendar",
+  "records": [
+    {
+      "key": "inGregorian",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inISO",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "argumentOverrides",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63e79e0a6f98b1b1eeee3f0a0e16074832d579b1e8eaafeb1c942d07a53d1c05"
+}

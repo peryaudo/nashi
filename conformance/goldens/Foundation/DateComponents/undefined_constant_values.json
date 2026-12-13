@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponents/undefined_constant_values",
+  "records": [
+    {
+      "key": "undefined",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "undefinedIsIntMax",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "old",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "oldEqualsNew",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4803677ab7b3e684f8c75acf809497987c66aa7587bdab264a723ff4bedef59"
+}

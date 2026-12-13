@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponents/value_for_some_components",
+  "records": [
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "dayOfYear",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab8fea3d20de0b214de7f266e62dbf41b8f457acdf2bcace494f9e93c3bdd6ef"
+}

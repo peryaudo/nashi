@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/equality_identical_fields",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "notEqualOperator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "emptyEqualsEmpty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24bb23272987f7028a48b117ded03a8cb128c23ce1ce6ec791ddcea56009e7d9"
+}

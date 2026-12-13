@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponents/value_for_non_numeric_components",
+  "records": [
+    {
+      "key": "calendar",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "timeZone",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "isLeapMonth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "isRepeatedDay",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8bf3c5293b57ea2b5fdf07ad9073ec6f6a8fb4ef11cf129e5ce90d6fdea68f5"
+}

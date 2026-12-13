@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/date_weekday_only",
+  "records": [
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": -63113817600.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7a19b4a4e7afe59baaf30cf19ef17cd8631730eeb06338cb2472e2c8cebe946"
+}

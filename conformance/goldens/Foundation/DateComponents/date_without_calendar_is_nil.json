@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/date_without_calendar_is_nil",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dateWithZoneOnly",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81c898aa69b3df2471e43cdb26b2bdf00b360acc26d9790e1f310e15df8a09f9"
+}

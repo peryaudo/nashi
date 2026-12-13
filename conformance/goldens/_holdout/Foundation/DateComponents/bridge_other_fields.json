@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/bridge_other_fields",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": "nil,nil,nil,nil,nil,nil,9,nil,nil,nil,2,nil,4,nil,nil"
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": "9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807,3,9223372036854775807,9223372036854775807,9223372036854775807,2,9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "541070dbf71bb2564c2a54c9f0ea1c5e8694a4adfc1791bd1d09ab6e04cca884"
+}

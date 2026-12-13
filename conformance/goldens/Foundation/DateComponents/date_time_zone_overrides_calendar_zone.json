@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/date_time_zone_overrides_calendar_zone",
+  "records": [
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": 731678400.0
+    },
+    {
+      "key": "calendarZoneAfter",
+      "kind": "value",
+      "value": "GMT"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ec356c4842a1cb260db2dce5553932a6a047a8f061213cd7faa9e9736d1e028"
+}

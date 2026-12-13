@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/compile_DateComponents_quarter",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "022af4d3ada8cb20eb23ec079c39738da5ef6bd11c5b12fd62a1d64cd3fb2eca"
+}

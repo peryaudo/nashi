@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponents/bridge_from_object_flags",
+  "records": [
+    {
+      "key": "never",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "repeatedFalse",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15c360fb69826b6b15fef7abbc715b731ce0f125ff982e47c0ae92f515a33394"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/archive_secure_coding_flag",
+  "records": [
+    {
+      "key": "supportsSecureCoding",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "194651cb3e5a956430253920497a5eeea2892aaaf60b94484cfd0434a3005c3b"
+}

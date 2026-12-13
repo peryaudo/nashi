@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/valid_chinese_calendar_leap_month",
+  "records": [
+    {
+      "key": "noFlag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "leapFalse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "leapTrue",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ffe50647e6c3e4de6e7c2e5891d399d9fa25510be87d99b8c9e40cba10c4de0"
+}

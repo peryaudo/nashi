@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/bridge_array_of_values",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "firstYear",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92a1055a5edaae3d48331ba3a09faace7a3417756de7b48d6c0fb1c41f247291"
+}

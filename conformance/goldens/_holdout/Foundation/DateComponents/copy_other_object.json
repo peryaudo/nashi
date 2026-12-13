@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/copy_other_object",
+  "records": [
+    {
+      "key": "copyMonth",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2d3111e2b307a80351f7303b50cd11d027f337f3fb34192b0f417ae7597ceb2"
+}

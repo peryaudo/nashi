@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/archive_round_trip_calendar_and_zone",
+  "records": [
+    {
+      "key": "calendar",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zone",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 2024
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d45cce44cd2b57bb372687ef6db8aa928f492c891a4c096c0a3b8fb41e47fc3"
+}

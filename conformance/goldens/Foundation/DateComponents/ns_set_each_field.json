@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/ns_set_each_field",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63ed79f650e4f1953348406ecb56fe9271ba40dd3ea34688f5c41d3a677d78d9"
+}

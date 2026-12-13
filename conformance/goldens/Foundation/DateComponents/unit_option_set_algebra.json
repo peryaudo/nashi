@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/DateComponents/unit_option_set_algebra",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "notContains",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fromRaw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1dea190a249d0aa0caa386458b17cb8c2ced666f3e15d1b7bc95b2649e0085f9"
+}

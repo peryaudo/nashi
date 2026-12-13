@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/compile_DateComponents_weekOfMonth",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32a787d0c3915bbccd3a52df6d54c83a08fc3b67882210c74dc81a2ca4f943cd"
+}

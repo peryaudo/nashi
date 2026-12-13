@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponents/copy_is_distinct_and_independent",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "originalYear",
+      "kind": "value",
+      "value": 2024
+    },
+    {
+      "key": "copyYear",
+      "kind": "value",
+      "value": 1999
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2b46d44fb65117ce80ed26e6a32198d08a87ebc1ffdbb5391d605e8bc2103c1"
+}

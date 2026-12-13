@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/int_max_by_set_value",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": "nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6eaf4c5c2c2102dcea47cc0942fb053d540691e6ce4a5074fa49c12385eb167b"
+}

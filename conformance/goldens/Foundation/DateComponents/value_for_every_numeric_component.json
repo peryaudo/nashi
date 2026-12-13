@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/value_for_every_numeric_component",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c299a888da1db990d63f2c126925adb3984aaebc528ef9b24c9ea9be654c207f"
+}

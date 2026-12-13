@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/equality_calendar_presence",
+  "records": [
+    {
+      "key": "withVsWithout",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameCalendar",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed73f86234fac231a146355a3e38cd58c3caa2fb5743fc442c8e585ac4526cfe"
+}

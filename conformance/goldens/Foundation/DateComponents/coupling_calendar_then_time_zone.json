@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/DateComponents/coupling_calendar_then_time_zone",
+  "records": [
+    {
+      "key": "afterCalendar",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "afterZoneCalendar",
+      "kind": "value",
+      "value": "America/New_York"
+    },
+    {
+      "key": "afterZoneZone",
+      "kind": "value",
+      "value": "America/New_York"
+    },
+    {
+      "key": "afterNilCalendar",
+      "kind": "value",
+      "value": "America/New_York"
+    },
+    {
+      "key": "afterNilZone",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66fdc8551713ca65162f6e4fab41bcb514b18ed026fcf0b83fc8aee5988f12ec"
+}

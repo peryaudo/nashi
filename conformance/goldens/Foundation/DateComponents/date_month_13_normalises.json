@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/date_month_13_normalises",
+  "records": [
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": 725760000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9365241e7f1db99eab9f122c35b062baf978976153b8fe5190da5a717e0f07a4"
+}

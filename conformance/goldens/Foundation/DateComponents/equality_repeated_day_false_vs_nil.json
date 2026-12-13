@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/equality_repeated_day_false_vs_nil",
+  "records": [
+    {
+      "key": "falseVsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "trueVsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "trueVsFalse",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c67ab5d64a29429c9d4c9f048fc2ca17b141c415c9595fa3d1570694beb596d"
+}

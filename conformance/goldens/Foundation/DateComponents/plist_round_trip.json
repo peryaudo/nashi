@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/plist_round_trip",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "leap",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f485d01704dd1d58711c69a151a6dc4295c8d5049613aeb085fc5ef5dda47491"
+}

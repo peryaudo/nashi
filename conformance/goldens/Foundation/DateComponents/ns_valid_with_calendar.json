@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponents/ns_valid_with_calendar",
+  "records": [
+    {
+      "key": "y2023",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "y2024",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inCalendar",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nano1e9",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c68611b6fcb9b281aa4952f4b37729c8957978be864a9eb6166c82305a4728f7"
+}

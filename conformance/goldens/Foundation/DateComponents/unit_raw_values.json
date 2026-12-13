@@ -1,0 +1,103 @@
+{
+  "probe": "Foundation/DateComponents/unit_raw_values",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "minute",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": 128
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 512
+    },
+    {
+      "key": "weekdayOrdinal",
+      "kind": "value",
+      "value": 1024
+    },
+    {
+      "key": "quarter",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "weekOfMonth",
+      "kind": "value",
+      "value": 4096
+    },
+    {
+      "key": "weekOfYear",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "yearForWeekOfYear",
+      "kind": "value",
+      "value": 16384
+    },
+    {
+      "key": "nanosecond",
+      "kind": "value",
+      "value": 32768
+    },
+    {
+      "key": "dayOfYear",
+      "kind": "value",
+      "value": 65536
+    },
+    {
+      "key": "isRepeatedDay",
+      "kind": "value",
+      "value": 2147483648
+    },
+    {
+      "key": "isLeapMonth",
+      "kind": "value",
+      "value": 1073741824
+    },
+    {
+      "key": "calendar",
+      "kind": "value",
+      "value": 1048576
+    },
+    {
+      "key": "timeZone",
+      "kind": "value",
+      "value": 2097152
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "224befcd26405161842982d7187e372534cfe81d26b8ae6a512d08d297383237"
+}

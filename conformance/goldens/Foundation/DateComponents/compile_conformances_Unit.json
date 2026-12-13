@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/compile_conformances_Unit",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d071b5e1777919e507a20dd104f08b82239f409ea71b77b3ad8365249c28fcd"
+}

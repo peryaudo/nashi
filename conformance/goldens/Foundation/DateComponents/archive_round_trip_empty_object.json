@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponents/archive_round_trip_empty_object",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": "9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807"
+    },
+    {
+      "key": "leap",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "repeated",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calendar",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f368dbcee5e01f6f7798075ce02eb0002eadc9be334bbd94c6e2fd277b9e3f5"
+}

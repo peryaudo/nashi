@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/ns_value_for_component_leap_month_unit",
+  "records": [
+    {
+      "key": "leap",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0055ab4e5b04456f24a243f51d33fa6225fcf2f768ea46278e63f8d20faf3346"
+}

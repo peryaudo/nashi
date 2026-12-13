@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/equality_leap_month_false_vs_nil",
+  "records": [
+    {
+      "key": "falseVsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nilVsFalse",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4639fffa2e8138a9d7cf5524e71187c1ee2432e2bd194279066f0e721fbaa3df"
+}

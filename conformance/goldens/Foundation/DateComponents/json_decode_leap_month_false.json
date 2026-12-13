@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/json_decode_leap_month_false",
+  "records": [
+    {
+      "key": "leap",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsEmpty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89187cdf147c5437798f498b28872777e6b09fb8b80245d766f73d4afb56fd91"
+}

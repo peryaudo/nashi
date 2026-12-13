@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/json_decode_wrong_type",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "typeMismatch:year"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69b23e877f0374264b85c623ddea25ed8acf44f97488ad26039f367317462e9c"
+}

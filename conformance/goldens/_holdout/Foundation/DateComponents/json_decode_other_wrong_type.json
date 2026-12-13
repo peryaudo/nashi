@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/json_decode_other_wrong_type",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "typeMismatch:month"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "444c6a80d50fc859213dc9d15a2fb535b235eab9958874a0481fb6f4f52d8f35"
+}

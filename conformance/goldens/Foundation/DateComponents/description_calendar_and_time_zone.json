@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/description_calendar_and_time_zone",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "calendar: gregorian (gregorian) locale: en_US_POSIX time zone: GMT firstWeekday: 1 minDaysInFirstWeek: 1 timeZone: GMT (0) year: 2024 "
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c16386c16e4feb796a85eecada2632304ea40aeb2d8665c08092c597fc5c526e"
+}

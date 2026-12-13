@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/json_encode_other_fields_sorted",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"hour\":1,\"isLeapMonth\":true,\"minute\":2,\"weekday\":6}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "616208f66270b892d018b3287d97cadbcc24f8136b2286191e5536e423f6b55d"
+}

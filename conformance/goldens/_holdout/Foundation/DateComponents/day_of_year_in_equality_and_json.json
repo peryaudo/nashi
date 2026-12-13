@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/day_of_year_in_equality_and_json",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zeroEqualsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"dayOfYear\":60,\"year\":2024}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e5011065bfd5e54f3dbf9d9ea0c02a641f74876efe23554e6c24493982f5895"
+}

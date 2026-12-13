@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/negative_one_by_set_value",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": "-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9373df7e9bb62980290479a0a423b7c3d80e9e12c62a2d477e0b854debc73ccf"
+}

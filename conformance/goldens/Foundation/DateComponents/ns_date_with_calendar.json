@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/ns_date_with_calendar",
+  "records": [
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": 731678400.0
+    },
+    {
+      "key": "intervalTokyo",
+      "kind": "value",
+      "value": 731646000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef9ba3b973ca109ef1ea265d8828817e52d59dae42f3946b32ce0abed85df7a8"
+}

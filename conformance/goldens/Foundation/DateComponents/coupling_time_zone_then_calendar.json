@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/coupling_time_zone_then_calendar",
+  "records": [
+    {
+      "key": "calendarZone",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "zone",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "localCalendarZone",
+      "kind": "value",
+      "value": "GMT"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "526d4d4dafec1900195b4355a69a509853ee76f6ec9767f16501fb8a3f06b3c7"
+}

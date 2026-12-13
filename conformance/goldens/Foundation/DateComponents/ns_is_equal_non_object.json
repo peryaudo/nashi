@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponents/ns_is_equal_non_object",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "self",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dateComponentsValue",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15296210f8abdbf68d2ee1c64492aa8b74a91375303a1f8149f708103d992bc8"
+}

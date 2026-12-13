@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/archive_round_trip_fields",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": "9223372036854775807,2024,3,10,9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807,1,9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807"
+    },
+    {
+      "key": "leap",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fc7b8d63754eb561628db2e6e25ac9033fb1c7ee3d0cf8134b95e8ad0e5491e"
+}

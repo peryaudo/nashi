@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/ns_date_without_calendar_and_weekday_only",
+  "records": [
+    {
+      "key": "noCalendar",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "weekdayOnly",
+      "kind": "value",
+      "value": -63113817600.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9809d6c65fcc1237c21d9c37e27783e85e124ac5dc7f194b5ab839c77786a8d"
+}

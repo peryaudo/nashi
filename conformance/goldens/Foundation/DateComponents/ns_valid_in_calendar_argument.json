@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/ns_valid_in_calendar_argument",
+  "records": [
+    {
+      "key": "feb30",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "feb29",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6250934713854ace6d06ea372446f7524b42cced921a2e3301555e72bbdf986"
+}

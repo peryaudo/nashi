@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/ns_value_for_component_time_zone_unit",
+  "records": [
+    {
+      "key": "timeZone",
+      "kind": "value",
+      "value": 9223372036854775807
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6c83177f40f54a20aa2ba5e6b3a229d542f89fce303823f7c1258e11693787e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/plist_encode_xml_simple",
+  "records": [
+    {
+      "key": "xml",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>month</key>\n\t<integer>3</integer>\n\t<key>year</key>\n\t<integer>2024</integer>\n</dict>\n</plist>\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2cffeba2a129aa15ca4ec6b3ad6c53006bf1ae4ff7b85a5108617a753cd9da2c"
+}

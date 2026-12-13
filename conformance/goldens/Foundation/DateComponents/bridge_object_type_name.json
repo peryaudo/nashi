@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/bridge_object_type_name",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "NSDateComponents"
+    },
+    {
+      "key": "castBack",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b6e90e16bb254ea5fd828c9e762fbc3d0b9808e81d7a3113f9a60c8235f64bd"
+}

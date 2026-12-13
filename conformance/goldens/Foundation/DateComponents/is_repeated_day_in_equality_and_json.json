@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/DateComponents/is_repeated_day_in_equality_and_json",
+  "records": [
+    {
+      "key": "falseVsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "jsonFalse",
+      "kind": "value",
+      "value": "{\"isRepeatedDay\":false,\"year\":2024}"
+    },
+    {
+      "key": "jsonTrue",
+      "kind": "value",
+      "value": "{\"isRepeatedDay\":true,\"year\":2024}"
+    },
+    {
+      "key": "nsDefault",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsSet",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c736bb25b50ea12dccf3491481ec6eabdd0881ce651bc1b6e37d6ac39e3fb4f0"
+}

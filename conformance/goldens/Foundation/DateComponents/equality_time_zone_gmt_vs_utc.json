@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponents/equality_time_zone_gmt_vs_utc",
+  "records": [
+    {
+      "key": "gmtVsUtc",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gmtVsOffset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gmtVsGmt",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "withVsWithoutZone",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dadd4bc2263b44fc89eed329f099942e58c185d8d3fa725216e61983bbe1832d"
+}

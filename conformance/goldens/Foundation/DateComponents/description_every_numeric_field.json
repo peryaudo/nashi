@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/description_every_numeric_field",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "era: 1 year: 2 month: 3 day: 4 hour: 5 minute: 6 second: 7 nanosecond: 8 weekday: 9 weekdayOrdinal: 10 quarter: 11 weekOfMonth: 12 weekOfYear: 13 dayOfYear: 15 yearForWeekOfYear: 14 isLeapMonth: false isRepeatedDay: true "
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc4faa07e596775e10f6deee0d74ddd56f7c7332d035135fb622136a87cababd"
+}

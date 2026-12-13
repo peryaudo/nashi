@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponents/init_every_argument",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": "1,2024,3,10,4,5,6,7,1,2,1,3,11,2024,nil"
+    },
+    {
+      "key": "timeZone",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "calendarTimeZone",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "isLeapMonth",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a1175054969cef636cf9ed0ee23e43e3462f2446829b994bc685cbc0ef408ca"
+}

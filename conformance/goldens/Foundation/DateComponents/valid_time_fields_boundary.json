@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponents/valid_time_fields_boundary",
+  "records": [
+    {
+      "key": "hour23",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hour24",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "minute60",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "second60",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c74009e7aa9d93c4c7effbcc19ddd8d78aeab9a00b69540f5b8e12eb27d09d20"
+}

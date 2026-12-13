@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/DateComponents/ns_is_equal_pairs",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differs",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "emptyPair",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "leapFalseVsNever",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "leapTrueVsNever",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac108a0447bc5b206b516df1d80d0b007d3d0a1dc2235d166bbaf45c534a7daa"
+}

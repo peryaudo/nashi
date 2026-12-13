@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/valid_in_empty_components",
+  "records": [
+    {
+      "key": "emptyIn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "emptyWithCalendar",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbf7bfad5fa3e286f2713fad1fce63c55a25eab2416391a5150959c6347678c2"
+}

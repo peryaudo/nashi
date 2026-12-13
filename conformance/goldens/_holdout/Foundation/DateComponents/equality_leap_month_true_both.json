@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/equality_leap_month_true_both",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ed11bd3580778375cd3455ef18cc50f7d83b9274e64e1b47776cb067a0d5b64"
+}

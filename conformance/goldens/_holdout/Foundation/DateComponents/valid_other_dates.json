@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/valid_other_dates",
+  "records": [
+    {
+      "key": "dec31",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "month13",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "day0",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f453fd9ef8fdebc009fef87de3895b428e3b7f44b6ebe7d2fd53d593a96c12f4"
+}

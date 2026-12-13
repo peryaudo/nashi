@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/int_max_by_property",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": "nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e571a01114e0c32566612196dffb4dd3dde17f05bdeb03887614cbe9c1993b1"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/DateComponents/ns_coupling_calendar_and_time_zone",
+  "records": [
+    {
+      "key": "afterCalendar",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "afterZoneCalendar",
+      "kind": "value",
+      "value": "America/New_York"
+    },
+    {
+      "key": "afterZoneZone",
+      "kind": "value",
+      "value": "America/New_York"
+    },
+    {
+      "key": "afterNilCalendar",
+      "kind": "value",
+      "value": "America/New_York"
+    },
+    {
+      "key": "afterNilZone",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "orderCalendar",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "orderZone",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3bfcd06126b326ab57bb824699817a4ad5c013fcb256529a00086a5d583fec9"
+}

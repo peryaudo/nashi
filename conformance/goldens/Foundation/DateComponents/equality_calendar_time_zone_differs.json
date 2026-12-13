@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/equality_calendar_time_zone_differs",
+  "records": [
+    {
+      "key": "zoneDiffers",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd6f3e497f2ff468621074dc190b4a259ef722a65b2cdd61986913f47660f134"
+}

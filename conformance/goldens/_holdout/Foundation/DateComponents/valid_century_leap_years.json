@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/valid_century_leap_years",
+  "records": [
+    {
+      "key": "y1900",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "y2000",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b27ee1fc73d0b869096a573802f9b7dee031b88b686127dfd17f2948390190ab"
+}

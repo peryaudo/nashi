@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/compile_conformances_NSDateComponents",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38353bf5c0054661cd1bed21c27cf45dffe83bf844f86ef21405e348fcbd0c39"
+}

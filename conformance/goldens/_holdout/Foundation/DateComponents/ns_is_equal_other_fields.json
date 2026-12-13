@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/ns_is_equal_other_fields",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "minuteZero",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hashEqualAfterDiff",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e1360fd82ebd05fc6643f2df68bf7e284720c6bc1cd02d99b83047c7a77940f"
+}

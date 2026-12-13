@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/compile_Unit_year",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcbefc5e8c5f2e5f7cf54aacf3b320e7ad32ba5bfeebc1afc6be480a7f8d58fa"
+}

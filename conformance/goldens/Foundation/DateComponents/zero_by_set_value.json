@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/zero_by_set_value",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd40826126abfd6407d6c22377f865447dee51bb8e1171c70e70bbb1c1364d00"
+}

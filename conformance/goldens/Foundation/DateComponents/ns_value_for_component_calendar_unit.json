@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/ns_value_for_component_calendar_unit",
+  "records": [
+    {
+      "key": "calendar",
+      "kind": "value",
+      "value": 9223372036854775807
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5abf91186b4113f2bc0663089486051f71407182d7472ee7eab2b850d80651f4"
+}

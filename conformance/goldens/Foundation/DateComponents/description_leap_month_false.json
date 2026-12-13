@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/description_leap_month_false",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "isLeapMonth: false "
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da1bf7ec829d17f1314d71c54bddf4f0a35c3bdb3a4ad454d887b5cf92a4b294"
+}

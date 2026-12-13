@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/valid_weekday_mismatch",
+  "records": [
+    {
+      "key": "sunday",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "monday",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f109c66b274dfd308789fdd3337ad7095a74cfc03b2499b7aba7487a88ba3d55"
+}

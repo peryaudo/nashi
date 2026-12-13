@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponents/equality_one_field_differs",
+  "records": [
+    {
+      "key": "monthDiffers",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extraField",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zeroVsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nanosecondZeroVsNil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2d5b6955cab36440682fab39d04b4d31733a6014588f1822a76ae366310ecd9"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/description_negative_and_large",
+  "records": [
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": "year: -3 day: -1 "
+    },
+    {
+      "key": "large",
+      "kind": "value",
+      "value": "year: 9223372036854775806 "
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": "hour: 0 "
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e535888c5cbebc19d84eb598a8e3e2d9c35c99b7ec25a39c50a9aee0d2aeca0"
+}

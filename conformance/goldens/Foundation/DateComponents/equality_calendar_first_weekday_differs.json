@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/equality_calendar_first_weekday_differs",
+  "records": [
+    {
+      "key": "firstWeekdayDiffers",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e82ac94f6e0a20e71c4b9896d5f54bb846356bd613e0de42500abacec9c9dba1"
+}

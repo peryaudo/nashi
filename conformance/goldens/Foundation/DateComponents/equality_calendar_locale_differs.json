@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/equality_calendar_locale_differs",
+  "records": [
+    {
+      "key": "localeDiffers",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cae59d684a07874979e352aa69b673ed7545689b14614375691b12255005ad97"
+}

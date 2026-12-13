@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/day_of_year_default_and_set",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "set",
+      "kind": "value",
+      "value": 60
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3afab82753a6615d531e120a440a07b09c83827ac80e034b431f21542f430593"
+}

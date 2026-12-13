@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/int_max_by_initializer",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": "nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil"
+    },
+    {
+      "key": "equalsEmpty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbace70b130b71c40b16245001488a4cc9314739006b9eee42e32fd1d07fdfde"
+}

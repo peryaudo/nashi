@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/bridge_to_object_flags_default",
+  "records": [
+    {
+      "key": "leap",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "repeated",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "leapTrue",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f928b824b2c7dfecf077ce6f7513191619afe43409d0793966e6826f5132077b"
+}

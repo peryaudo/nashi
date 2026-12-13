@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/init_partial_arguments",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": "nil,2024,nil,31,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e47e08391d76fab7552890a5dfd31a362793cd556da6494aadd5608c998ef31"
+}

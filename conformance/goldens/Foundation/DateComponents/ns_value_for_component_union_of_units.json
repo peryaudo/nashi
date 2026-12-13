@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/ns_value_for_component_union_of_units",
+  "records": [
+    {
+      "key": "union",
+      "kind": "value",
+      "value": 9223372036854775807
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b6ebd8eb21bbdb172df3a1da0b8221a9f3fe994999cbb90815ac436dbcf5027"
+}

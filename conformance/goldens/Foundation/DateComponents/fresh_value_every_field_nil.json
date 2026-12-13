@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/DateComponents/fresh_value_every_field_nil",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": "nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil"
+    },
+    {
+      "key": "calendar",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "timeZone",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isLeapMonth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "isRepeatedDay",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9db69d7846a871fb5ae26f888b8e3911f2a8dbf5fa0bf6b153de877e60730db6"
+}

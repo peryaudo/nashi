@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/bridge_any_hashable_equals",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97b57f6224d60e28d8bf6884c6cc18dac99ae65654efa62fddc1cea0a5871e3f"
+}

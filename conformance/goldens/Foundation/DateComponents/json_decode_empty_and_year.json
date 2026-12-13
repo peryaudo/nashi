@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/json_decode_empty_and_year",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": "nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil"
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": "nil,2024,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "856a34a9a9d387f596234924c5d458ece2d911e9db808180ef84a6a3b6745303"
+}

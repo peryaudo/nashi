@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/valid_leap_month_in_gregorian",
+  "records": [
+    {
+      "key": "leapTrue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "leapFalse",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2efd6543cdadb0b44e8073a2b837ddc9118cc0e25a7368e1f6a67be02d8a3dd6"
+}

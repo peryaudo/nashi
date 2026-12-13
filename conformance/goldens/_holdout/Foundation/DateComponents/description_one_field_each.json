@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/description_one_field_each",
+  "records": [
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": "hour: 5 "
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": "weekday: 2 "
+    },
+    {
+      "key": "nanosecond",
+      "kind": "value",
+      "value": "nanosecond: 12 "
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6da6998925250a77f7147c886432dd205666539b823d7fd762cd8397558c9a94"
+}

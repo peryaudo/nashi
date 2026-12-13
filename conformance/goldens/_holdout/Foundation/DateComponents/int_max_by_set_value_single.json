@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/int_max_by_set_value_single",
+  "records": [
+    {
+      "key": "month",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 9223372036854775806
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98a9e6384379859b499b69e2f9a4c26e015062d14189b81ae77e882370cfa2e7"
+}

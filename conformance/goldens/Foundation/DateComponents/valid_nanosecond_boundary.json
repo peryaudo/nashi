@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponents/valid_nanosecond_boundary",
+  "records": [
+    {
+      "key": "n999999999",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "n1000000000",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nMinus1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "n0",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "627403dd8e32d5a6ab5662da1301b5b5d0cc116afde5a9bd3dfef235704f007b"
+}
