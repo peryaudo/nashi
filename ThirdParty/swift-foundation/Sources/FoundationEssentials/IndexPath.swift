@@ -356,7 +356,7 @@ public struct IndexPath : Equatable, Hashable, MutableCollection, RandomAccessCo
                 }
             }
         }
-
+        
         var count: Int {
             switch self {
             case .empty:

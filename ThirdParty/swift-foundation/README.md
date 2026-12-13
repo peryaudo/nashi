@@ -590,15 +590,6 @@ shared Linux condition for the cgroup lookup in the remaining platform branch.
 
 Files changed: `Sources/FoundationEssentials/ProcessInfo/ProcessInfo.swift`.
 
-### `index-path-range-replacement`
-
-Use array range replacement to preserve the prefix and suffix for all storage forms,
-including insertion between two nodes and a multi-node replacement of the second node.
-Normalize the resulting storage by its new count (docs/spec/Foundation/IndexPath.md D5,
-U8, and C9).
-
-Files changed: `Sources/FoundationEssentials/IndexPath.swift`.
-
 ### `comparison-result-objc`
 
 Expose the vendored integer enum to Objective-C so the Swift overlay can dispatch
