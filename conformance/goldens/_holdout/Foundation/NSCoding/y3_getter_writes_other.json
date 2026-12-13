@@ -1,0 +1,100 @@
+{
+  "probe": "Foundation/NSCoding/y3_getter_writes_other",
+  "records": [
+    {
+      "key": "log_before_finish",
+      "kind": "value",
+      "value": ["getter", "getter", "encode"]
+    },
+    {
+      "key": "log_after_finish",
+      "kind": "value",
+      "value": ["getter", "getter", "encode"]
+    },
+    {
+      "key": "archive",
+      "kind": "value",
+      "value": {
+        "class_records": [
+          {
+            "classes": ["OracleHost.NSC_y3_getter_writes_other_Node", "NSObject"],
+            "classname": "OracleHost.NSC_y3_getter_writes_other_Node"
+          }
+        ],
+        "objects": [
+          "$null",
+          {
+            "keys": ["$class", "f"],
+            "values": {
+              "$class": "<ref>",
+              "f": 9.0
+            }
+          },
+          {
+            "keys": ["$classes", "$classname"],
+            "values": {
+              "$classes": "<ref>",
+              "$classname": "OracleHost.NSC_y3_getter_writes_other_Node"
+            }
+          }
+        ],
+        "readable": true,
+        "top": {
+          "d": "<ref>",
+          "q": 23.0,
+          "root": "<ref>"
+        },
+        "top_keys": ["d", "q", "root"]
+      }
+    },
+    {
+      "key": "root_is_node",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "root_value",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "top_has_q",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "top_q",
+      "kind": "value",
+      "value": 23
+    },
+    {
+      "key": "top_c",
+      "kind": "value",
+      "value": "root"
+    },
+    {
+      "key": "inits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "init_seen",
+      "kind": "value",
+      "value": {
+        "d": "nil",
+        "f": 9,
+        "has_f": true,
+        "has_q": false,
+        "q": 0
+      }
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "362b8055185eed21bc7024ade0540f817a115372c53430f60a172a0c04f25bb7"
+}
