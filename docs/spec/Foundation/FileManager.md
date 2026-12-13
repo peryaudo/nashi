@@ -472,8 +472,8 @@ Packages
   missing item and the dangling link. The missing item's deletability contradicts B12
   for that case. `access_symlinks_follow` records four true values for both tested links.
 - U16–U17. The path listing includes AppleDouble names, contrary to B13 as stated for both
-  forms. The URL listing excludes them, includes other dot names by default, and marks directory
-  URLs with a trailing slash. The shallow URL listing succeeds with the shallow-enumeration flag.
+  forms. The URL listing excludes the tested regular file with an AppleDouble name, includes
+  other dot names by default, and marks directory URLs with a trailing slash. The shallow URL listing succeeds with the shallow-enumeration flag.
   See `contentsOfDirectory_names`, `contentsOfDirectory_url_form`,
   `contentsOfDirectory_url_skips_hidden` and `contentsOfDirectory_url_skips_subdirectory_descendants`.
   In `contentsOfDirectory_url_missing`, missing and non-directory roots throw Cocoa errors
@@ -561,10 +561,11 @@ Packages
 - U30. `resource_values_missing_item_empty_keys` records nil for `isPackage` for missing
   file URLs with either kind of name, a missing parent, and a path below a regular file.
 - U31. `enumerator_url_appledouble_links` records `._`-prefixed symbolic links to files,
-  a directory and a missing target in both deep and shallow walks, without visiting
-  descendants through the directory link. `enumerator_url_appledouble_fifo` records
-  `._`-prefixed FIFOs with and without a companion in both walks. The prefixed regular file
-  in that probe is omitted.
+  a directory and a missing target in both the URL enumerator and the shallow URL directory
+  listing. The enumerator does not visit descendants through the directory link.
+  `enumerator_url_appledouble_fifo` records `._`-prefixed FIFOs with and without a companion
+  in both APIs. Both omit the tested prefixed regular file. The shallow listing of links
+  and FIFOs contradicts the blanket prefix exclusion in B13.
 
 - U21–U23. `attributes_file_keys`, `attributes_directory_keys` and
   `attributes_symlink_keys` record the same key set, including extension hidden and both file
@@ -655,3 +656,6 @@ After `resource_values_package_suffixes_further` and
 `resource_values_package_suffixes_other` extended the observed package registry, the
 supplied flow run of `make conform FILTER=Foundation/FileManager` exited 0 and reported
 `Foundation/FileManager: public 266/266 PASS` against the Nashi target build.
+
+The supplied target run reported `Foundation/FileManager: public 269/271 PASS (2 FAIL)`.
+Both failures came from the shallow URL listing omitting the links and FIFOs recorded in U31.

@@ -78,7 +78,7 @@ extension FileManager {
         private func appendChildren(of path: String, at depth: Int, root: URL) {
             let directory = path.isEmpty ? root : root.appending(path: path, directoryHint: .isDirectory)
             do {
-                let entries = try manager.directoryEntries(at: directory, options: options, shallowURLListing: false, enumeratingURLs: returnsURLs)
+                let entries = try manager.directoryEntries(at: directory, options: options, returnsURLs: returnsURLs)
                 pending.append(contentsOf: entries.reversed().map { entry in
                     Entry(path: path.isEmpty ? entry.name : path + "/" + entry.name, depth: depth, hint: entry.hint)
                 })
@@ -89,12 +89,12 @@ extension FileManager {
     }
 
     public func contentsOfDirectory(at url: URL, includingPropertiesForKeys keys: [URLResourceKey]?, options mask: DirectoryEnumerationOptions = DirectoryEnumerationOptions(rawValue: 0)) throws -> [URL] {
-        try directoryEntries(at: url, options: mask, shallowURLListing: true).map { entry in
+        try directoryEntries(at: url, options: mask, returnsURLs: true).map { entry in
             url.appending(component: entry.name, directoryHint: entry.hint)
         }
     }
 
-    private func directoryEntries(at url: URL, options: DirectoryEnumerationOptions, shallowURLListing: Bool, enumeratingURLs: Bool = false) throws -> [(name: String, hint: URL.DirectoryHint)] {
+    private func directoryEntries(at url: URL, options: DirectoryEnumerationOptions, returnsURLs: Bool) throws -> [(name: String, hint: URL.DirectoryHint)] {
         guard url.isFileURL else {
             throw CocoaError(.fileReadUnsupportedScheme, userInfo: [NSURLErrorKey: url])
         }
@@ -108,12 +108,11 @@ extension FileManager {
             throw NSError(domain: NSCocoaErrorDomain, code: (error as NSError).code, userInfo: info)
         }
         return names.compactMap { name in
-            if shallowURLListing && name.hasPrefix("._") { return nil }
             if options.contains(.skipsHiddenFiles) && name.hasPrefix(".") { return nil }
             let path = url.appending(component: name).path
             var metadata = stat()
             let fileType = lstat(path, &metadata) == 0 ? metadata.st_mode & S_IFMT : 0
-            if enumeratingURLs && fileType == S_IFREG && name.hasPrefix("._") { return nil }
+            if returnsURLs && fileType == S_IFREG && name.hasPrefix("._") { return nil }
             return (name, fileType == S_IFDIR ? .isDirectory : .notDirectory)
         }
     }
