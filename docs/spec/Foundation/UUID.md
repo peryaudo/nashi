@@ -299,7 +299,7 @@ golden of that text; each is repaired under its id.
   `Foundation/UUID: public 186/186 PASS` against the Nashi target, including the Linux
   compile check for `random(using:)`. The current metadata check verified all 47 documentation
   links against the probe IDs, source hashes, and `compiles: true` records in their public
-  goldens. The latest rerun, `uuid-final-verification`, printed
+  goldens. The latest rerun, `uuid-conform`, printed
   `tools/conform --filter Foundation/UUID` and ended with `state=exited` and `exit=killed`
   before reporting a probe verdict.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
