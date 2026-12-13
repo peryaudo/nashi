@@ -154,8 +154,8 @@ not walk the superclass chain.
 chain **before** calling `copy()` and records it as `chain`, then walks the
 copy and records `copyChain`. Both record
 `__NSMallocBlock__` → `NSBlock` → `NSObject`, and `same` is true. The
-uncopied reference is therefore already a heap block and the copy is the same
-object, as D6 allows for a global block.
+original already has the heap class before the explicit copy. D6 describes
+returning the same pointer when copying a heap block.
 
 `n8_filescope_literal` inspects a noncapturing `@convention(block)` literal
 stored in a Swift file-scope constant. Before calling `copy()`, the chain is
