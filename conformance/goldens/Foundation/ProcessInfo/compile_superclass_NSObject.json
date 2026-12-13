@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_superclass_NSObject",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a5519b37e6d7b85a494116fb0084e25f7ea5c57700401f43bbcf2e6e829c0f9"
+}
