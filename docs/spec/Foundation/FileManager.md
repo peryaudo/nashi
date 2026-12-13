@@ -1076,3 +1076,8 @@ At `913d8c93b`, the FileManager conformance rerun again printed only the
 conform invocation before the harness reported `state=exited` and
 `exit=killed`. The current public suite has no target verdict. Both TypeIndex
 entries match main in key order and values, and the target area is listed.
+
+At `d0d05ab59`, `make conform FILTER=Foundation/FileManager` printed only the
+conform invocation before `harness/long-run wait fm-current-target` reported
+`state=exited` and `exit=killed`. The judge printed no verdict. Both TypeIndex
+entries match main in key order and values, and the target area is listed.
