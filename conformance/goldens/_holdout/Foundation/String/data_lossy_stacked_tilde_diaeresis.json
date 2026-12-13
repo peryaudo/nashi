@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/data_lossy_stacked_tilde_diaeresis",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e5b6e8b24259770224aa95d9b89bea24a3042901b49bab5f33a6734ba020b9e"
+}

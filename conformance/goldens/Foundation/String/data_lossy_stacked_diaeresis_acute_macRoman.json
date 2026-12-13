@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/data_lossy_stacked_diaeresis_acute_macRoman",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebc73e310b9e3eae82979ef0b3524da5dd0a323107a369181c6de9be9cff1ca5"
+}

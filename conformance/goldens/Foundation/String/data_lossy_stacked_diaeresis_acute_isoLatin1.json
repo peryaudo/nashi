@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/data_lossy_stacked_diaeresis_acute_isoLatin1",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbd101a3d74aa67c7e287a33ac5d24456666911f9e3352601feecc0fb39fe44b"
+}
