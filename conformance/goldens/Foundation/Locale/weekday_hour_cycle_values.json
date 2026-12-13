@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Locale/weekday_hour_cycle_values",
+  "records": [
+    {
+      "key": "weekdays",
+      "kind": "value",
+      "value": ["sunday=sun", "monday=mon", "tuesday=tue", "wednesday=wed", "thursday=thu", "friday=fri", "saturday=sat"]
+    },
+    {
+      "key": "cycles",
+      "kind": "value",
+      "value": ["zeroToEleven=h11", "oneToTwelve=h12", "zeroToTwentyThree=h23", "oneToTwentyFour=h24"]
+    },
+    {
+      "key": "weekdayInit",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "identifierTypes",
+      "kind": "value",
+      "value": ["icu", "bcp47", "cldr"]
+    },
+    {
+      "key": "languageCodeTypes",
+      "kind": "value",
+      "value": ["alpha2", "alpha3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f959c60257df8ee54ae228255f77470402af48bccdadcbfa6a67075234304d07"
+}
