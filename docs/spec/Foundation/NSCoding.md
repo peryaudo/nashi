@@ -1716,6 +1716,23 @@ declares, as the `y10a_` and `y15_` probes do.
   memory in proportion to the count, or fail? That probe runs through the oracle's normal
   time limit, so a timeout is also a distinguishable answer.
 
+Probes of Y16 to Y19 (public, under `conformance/probes/Foundation/NSCoding/`, each with a
+holdout twin for some inputs; the oracle writes the goldens, and the answers replace the
+"Unspecified" text above once they are committed):
+
+- Y16: `y16_set`, `y16_mutable_set`, `y16_counted_set`, `y16_null`, `y16_data`,
+  `y16_mutable_data`. A reference is recorded as the object it reaches, and `NS.objects` lists
+  are sorted, so the golden does not depend on set order.
+- Y17: `y17_array_archive`, `y17_array_decode`, `y17_array_decode_with_base`,
+  `y17_dictionary_archive`, `y17_dictionary_decode`, `y17_dictionary_decode_with_base`.
+- Y18: `y18_<input>_keyed` and `y18_<input>_unkeyed` for `set`, `mutable_set`, `counted_set`,
+  `data_empty`, `data`, `mutable_data`, `date_zero` and `date_fraction`. One coder class
+  (`keyed` or not) records both logs; each input and coder is a probe of its own.
+- Y19: `y19_a_set_null_member`, `y19_b_dict_more_keys`, `y19_b_dict_fewer_keys`,
+  `y19_c_counted_negative_distinct`, `y19_c_counted_duplicate_member`, `y19_c_counted_zero`,
+  `y19_c_counted_negative`, `y19_c_counted_int_max`. The counted-set edits assume the keys
+  `NS.count`, `NS.object0` and `NS.count0`; a layout without them records `edit_applied` false.
+
 ## For the implementer
 
 The baseline is followed by the carrier `Foundation/NSCodingSources` (ADR-0055). The base
