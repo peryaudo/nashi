@@ -422,47 +422,26 @@ Earlier areas’ goldens send keys to the root class's getter:
 
 ## Not probed
 
-- G11, U7. Ask for `hidden`, `_hidden` and `plain` on Swift-only stored Int properties
-  `_hidden` and `plain`, with direct access both enabled and disabled. The implementation
-  uses G4 and T2 for ivars with a runtime encoding. Also test G12 with `superclass`.
 - U4. Follow a missing key with `.length` when the override returns a string. B3 predicts
   the string's length.
-- D5. Log both setters for a two-key batch and compare their order with the input
-  dictionary's enumeration order, which Nashi uses. Repeat with an empty dictionary
-  to check that neither setter runs.
-- S1. Repeat `s1_setter_order` with only `_setK:` available. Nashi calls it per T1.
-  The two-setter test establishes which method wins when both exist.
-- S3. Compare `@objc` Bool and Int8 setters with strings "YES" and "42" and the number
-  256. On the x86_64 Nashi target both setters have argument encoding `c`. For strings
-  the implementation uses `boolValue` for that encoding per T4 and S3. For numbers it
-  preserves the signed byte delivered to the setter.
-- O11. Test the average's class, fractional sums, large integers, NaN, both infinities,
-  `Double.greatestFiniteMagnitude` and `Double.leastNonzeroMagnitude`. For now both
-  operations accumulate as Decimal and use NSNumber's decimal conversion (nonfinite
-  inputs and unrepresentable exponents become decimal NaN). For the sum of 2^53 and
-  1, compare `decimalValue`, `description` and `doubleValue`. Nashi preserves the unit
-  in the first two and rounds the double. Only the small integer sum in O11 has an
-  observed class and encoding. Test O12 with an empty minimum and equal extrema.
-- O13–O15, O23. Check distinct order with collisions and repeated runs. The array uses
+- O13, O14, O23. Check distinct order with collisions and repeated runs. The array uses
   NSSet enumeration. Check actual contents after a nil leaf in the ordinary object union
-  (assumed omitted as in O23), and nil in nested unions (O7). O23 uses an empty array.
-- O2. Test `@sum` with no right path on an empty and a nonempty array. The guide
-  requires the path but does not say how the receiver handles its absence.
-- O15, O20–O22. Test `@unionOfSets.self` on an NSArray of sets, including empty sets
-  and repeated values within distinct sets. Nashi visits the outer array in order
-  and uses each set's enumeration order. Compare two different members of one set
-  with equal projected values to check multiplicity within a set. Also test
-  `@distinctUnionOfSets.self` on an NSArray of sets.
-- M4. With both undefined-key hooks, record the calls and the replacement collection
-  for `add` on a set and an ordered-set proxy. Nashi uses the read, edit and write
-  sequence observed for the array. For the array proxy, test insertion at index zero
-  separately. Nashi uses the same read as for an append.
-  Test bulk accessors alone and check identity before and after mutation with only a writable
-  collection ivar. Repeat with a setter and retain each successive value to check
-  that later edits leave earlier values unchanged. The searches follow G2–G4 and M0.
-- M5. The set and ordered-set key-path methods have compile coverage. Repeat M5
-  with an empty set and ordered set at `inner.tags`. Nashi resolves `inner` first
-  and edits its relationship as in M3.
+  (assumed omitted as in O23), and nil in nested unions (O7).
+- O2. Test `@sum` with no right path on an empty and a nonempty array.
+- G12 with `superclass`; bulk accessors alone; identity of proxies across mutations.
+- M5 with an empty set and ordered set at `inner.tags`.
+
+## Probed for the open answers
+
+Public probes now ask these; the oracle goldens settle them:
+
+- G11, U7: `g11_swift_stored_ivars` (Swift-only stored `hidden`, `_under`, `plain`, direct access on and off).
+- D5: `d5_set_values_log` (one setter call per pair, none for an empty dictionary; the log is sorted because dictionary order is not specified).
+- S1: `s1_underscore_only` (only `_setK:` present).
+- S3: `s3_int8_string`, `s3_int8_number` (Int8 and Bool setters with strings and out-of-range numbers).
+- O11: `o11_avg_type`, `o11_sum_large`, `o11_sum_nonfinite` (class and encoding of the average, 2^53 + 1, NaN for nonfinite and extreme inputs).
+- O15: `o15_union_sets_multiplicity` (repeated values within a set, an empty inner set, and the distinct form).
+- M4: `m4_unknown_key_set_proxy`, `m4_unknown_key_ordered_set_proxy` (read-edit-write with both hooks). Earlier set-proxy add calls ended the process, so a crash here is discarded under ADR-0108.
 
 ## Ended the process
 
