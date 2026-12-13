@@ -1631,7 +1631,9 @@ among the large positive multiplicities is 2⁶⁰. Oracle reads at 2²⁹, 2³�
 2⁴⁸, 2⁵⁵, 2⁵⁶, 2⁵⁸ and 2⁵⁹ timed out and were discarded without goldens.
 The largest accepted multiplicity remains unknown. The attempted reads inside
 the bracket exceeded the one-second probe budget, so they establish neither
-acceptance nor rejection. See Y19 under “Not probed” for the target's range
+acceptance nor rejection. No probe can settle the maximum: every read between 2²⁸ and 2⁶⁰ that
+was tried is slower than the budget (R19), so the bracket stays open and no
+further probe is queued for it. See Y19 under “Not probed” for the target's range
 check.
 
 ## Boundaries and interactions of each symbol
