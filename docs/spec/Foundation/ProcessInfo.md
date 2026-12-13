@@ -228,7 +228,6 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   more than 100,000 units across a 0.2 s driven run-loop wait
   (`g5_suffix_counter_or_clock`). The target uses monotonic uptime in microseconds
   and advances by at least one tick per call. The golden bounds the differences.
-- A5 entry. `a5_expiring_entry_gate` waits for the callback's entry signal after the call returns, then opens the gate; it records entry, gate result and entry count (awaiting oracle).
 - G6. The PID field matched the decimal process identifier, had no leading zero,
   and was at least as wide as the decimal identifier (`g6_pid_field_width`).
   The field had zero extra digits over the decimal PID. The short-PID check also
@@ -276,7 +275,9 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   thread (`a5_expiring_thread`). In the gate probe, the callback finished and observed
   the gate opened after the call returned (`a5_expiring_not_synchronous`). The target
   submits this work asynchronously to a concurrent queue, where callback entry can
-  race with the caller's return.
+  race with the caller's return. In `a5_expiring_entry_gate`, the caller observed entry
+  within the wait, the callback observed the gate open and finished, and the recorded
+  entry count was one.
 
 ## Ended the process
 
@@ -301,9 +302,10 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
 - Whether a particular UUID field can repeat on successive reads is unsettled. The target
   generates independent UUIDs, which can share a field. Whole-string uniqueness can be
   checked without requiring every UUID field to change.
-- The gate probe establishes that the callback can wait for the caller to return. Determining
-  whether a worker can enter the callback before the caller returns requires recording callback
-  entry separately from the gate opening.
+- The entry-gate probe waits for the callback's entry signal after the call returns.
+  It establishes entry before the gate opens. To determine whether callback entry can
+  precede the caller's return, a probe would need to record the relative order of those
+  two events.
 - The description of the agent and of an activity token (they hold an address).
 - The values of the identifier, host name, uptime, counts, memory and environment: they differ
   between runs or hosts; only the relations above are probed.
@@ -326,9 +328,9 @@ a foreign object) is probed by `a3_*` and the empty reason of `beginActivity` by
 (`compile_OperatingSystemVersion_equatable|hashable|codable`) and the `ThermalState` switch forms
 (`compile_enum_ThermalState_switch_*`) are public probes.
 
-`conformance/TARGET_AREAS.txt` lists `Foundation/ProcessInfo`. The flow's
-`make conform FILTER=Foundation/ProcessInfo` exited with status 0 and reported
-`Foundation/ProcessInfo: public 107/107 PASS` against the refreshed goldens on the Nashi target.
+`conformance/TARGET_AREAS.txt` lists `Foundation/ProcessInfo`. `make conform
+FILTER=Foundation/ProcessInfo` exited with status 0 and reported
+`Foundation/ProcessInfo: public 108/108 PASS` against the refreshed goldens on the Nashi target.
 
 Holdout: `conformance/holdout/Foundation/ProcessInfo/` holds probes of the shared agent, the
 identifier, the environment, `globallyUniqueString`, the version boundaries, the counts, the thermal
