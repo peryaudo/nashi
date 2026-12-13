@@ -13,7 +13,10 @@ func probe_Foundation_IndexPath_ns_subclass_archive(_ r: Recorder) {
     let objs = (plist?["$objects"] as? [Any]) ?? []
     var classNames: [String] = []
     for x in objs { if let d = x as? [String: Any], let n = d["$classname"] as? String { classNames.append(n) } }
-    r.record("classNames", classNames)
+    let runtimeName = NSStringFromClass(IPSub.self)
+    r.record("classNameMatchesRuntime", classNames.contains(runtimeName))
+    r.record("classNameCount", classNames.count)
+    r.record("classNameEndsWithIPSub", classNames.contains { $0.hasSuffix("IPSub") })
     let back = try? NSKeyedUnarchiver.unarchivedObject(ofClasses: [NSIndexPath.self, IPSub.self], from: data)
     r.record("decoded", back != nil)
     r.record("indexes", (back as? NSIndexPath).map { Array($0 as IndexPath) })
