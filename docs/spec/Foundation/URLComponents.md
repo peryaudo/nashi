@@ -744,7 +744,12 @@ The following gaps include the answers from later runs where a public golden now
   on an object with a host to check the missing-string case. For numeric limits compare
   each port with the input number's `intValue` for 42.75, NaN, both infinities,
   `Double.greatestFiniteMagnitude` and `UInt64.max`. Negative conversions reach the
-  value type's negative-port precondition on the target. These are target choices.
+  value type's negative-port precondition on the target. These are target choices. Public probes `NSURLComponents_members_getters_equal_value`,
+`…_ranges_port`, `…_ranges_non_ascii_host`, `…_setter_invalid_{scheme,user,host}`,
+`…_port_{fraction,nan,infinity,greatest_finite,uint64_max,negative}`, `…_init_encoding_invalid`,
+`…_init_url_resolving_{true,false}`, `compile_NSURLComponents_init_URL_resolvingAgainstBaseURL`,
+`…_url_relativeTo`, `…_ranges_nil_string`, `…_port_identity` and `…_percent_encoded_path_nil` ask
+U31 (a)–(f) on the oracle; the target's answers stay unverified until their goldens exist.
 
 ## Ended the process
 

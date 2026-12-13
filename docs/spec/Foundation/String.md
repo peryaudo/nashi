@@ -512,7 +512,9 @@ documentation permits (PROMPT.md §3):
   ICU-specific syntax such as `(?<=a)b` and template edge cases need comparison.
   Try `(a)` with `$10`, `$2` and `\$1`. The target limits the capture number's width
   to that of the largest group index, substitutes empty text for absent groups and
-  uses backslash to quote the next character. Try `^a` on the final two letters of
+  uses backslash to quote the next character. Public probes `replacing_regex_lookbehind`,
+  `replacing_regex_template_{two_digit_group,absent_group,backslash_dollar,backslash_letter}` and
+  `replacing_regex_range_{caret,dollar}` ask these on the oracle; the choices are unverified until their goldens exist. Try `^a` on the final two letters of
   `baa` to check anchoring to the supplied range.
 - Ranges outside the receiver, for which the `NSString` pages name a range exception.
 - `padding` with an empty pad string when the result is longer, with a start index outside the
