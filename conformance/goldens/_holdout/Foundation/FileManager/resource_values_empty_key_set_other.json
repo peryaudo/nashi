@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/resource_values_empty_key_set_other",
+  "records": [
+    {
+      "key": "x.pkg",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "x.zzz",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19c390da17fba2ce6a394aee5ac8c8664dc3606f5f3b5043960134cc68c7ebf4"
+}

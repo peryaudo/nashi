@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/FileManager/resource_values_symlink_other",
+  "records": [
+    {
+      "key": "shortcut",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "alias.bundle",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "twice",
+      "kind": "value",
+      "value": "false"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2fe83430df2d2a3323602a9c66a1d741f919f9595f66b14db0992a064d8b9c86"
+}

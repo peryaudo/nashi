@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/FileManager/resource_values_package_case_and_files",
+  "records": [
+    {
+      "key": "q.Bundle",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "q.PLUGIN",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "q.Rtfd",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "q.zzz",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "file_f.rtfd",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "file_f.Kext",
+      "kind": "value",
+      "value": "false"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eef3cad07ffc2cdb10ef587a3dc705b33311432384dc0adeb8d8f60056953068"
+}

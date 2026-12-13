@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_package_root_and_case",
+  "records": [
+    {
+      "key": "skipping",
+      "kind": "value",
+      "value": ["A.Plugin", "c.PKG", "d", "d/y", "e.app"]
+    },
+    {
+      "key": "noOption",
+      "kind": "value",
+      "value": ["A.Plugin", "A.Plugin/x", "c.PKG", "c.PKG/z", "d", "d/y", "e.app"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fd8b94608ee77d1b816e813933cfc8a69b2b2d5410828bcb8e05370b1b241e3"
+}

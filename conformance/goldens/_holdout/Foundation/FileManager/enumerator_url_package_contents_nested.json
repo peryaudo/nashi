@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_package_contents_nested",
+  "records": [
+    {
+      "key": "skipping",
+      "kind": "value",
+      "value": ["mid", "mid/m.kext", "mid/n.saver", "mid/o.zzz", "mid/o.zzz/Contents", "mid/o.zzz/Contents/Info.plist"]
+    },
+    {
+      "key": "noOption",
+      "kind": "value",
+      "value": ["mid", "mid/m.kext", "mid/m.kext/Contents", "mid/m.kext/Contents/Info.plist", "mid/n.saver", "mid/n.saver/inside.zzz", "mid/n.saver/inside.zzz/deep", "mid/o.zzz", "mid/o.zzz/Contents", "mid/o.zzz/Contents/Info.plist"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdcbf6823a38deaf49af59241a3de7adc97bad1b12c71c95880feacbe1e8453f"
+}

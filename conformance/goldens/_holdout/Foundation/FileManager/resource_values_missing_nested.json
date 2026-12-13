@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/FileManager/resource_values_missing_nested",
+  "records": [
+    {
+      "key": "void/inner.rtfd_threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "void/inner.rtfd_domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "void/inner.rtfd_code",
+      "kind": "value",
+      "value": 260
+    },
+    {
+      "key": "void/inner.rtfd_underlyingDomain",
+      "kind": "value",
+      "value": "NSPOSIXErrorDomain"
+    },
+    {
+      "key": "void/inner.rtfd_underlyingCode",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "void/inner_threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "void/inner_domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "void/inner_code",
+      "kind": "value",
+      "value": 260
+    },
+    {
+      "key": "void/inner_underlyingDomain",
+      "kind": "value",
+      "value": "NSPOSIXErrorDomain"
+    },
+    {
+      "key": "void/inner_underlyingCode",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f50be31f3d687a18280936c3ec53d0fa72962a0cf5053e7fa96a953123a7dbf0"
+}
