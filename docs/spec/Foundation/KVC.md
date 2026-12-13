@@ -337,9 +337,14 @@ Probe names below are relative to `Foundation/KVC`.
   with that compiler emitted `c` for both native Swift Bool and Int8.
   The five failures returned false where the Boolean number probes above
   recorded true. `s3_bool_computed` trapped on the NSString assignment.
-  Verification of patch 0024 requires the item flow to run `toolchain/build`
-  from this tree, rebuild the target and ProbeKit with the resulting
-  compiler, then run `make conform FILTER=Foundation/KVC`.
+  The repeated area run reported the same result. `toolchain/build --status`
+  reported a successful build, but the compiler named in
+  `.build/nashi-target/flags.json` still emitted `c` for both setters in a
+  direct encoding check. To verify patch 0024, the item flow needs a kept
+  compiler whose `nashi-built.json` records that patch. Rebuild the target
+  and ProbeKit with that compiler, confirm that the setter encodings are `B`
+  for Swift Bool and `c` for Swift Int8, then run
+  `make conform FILTER=Foundation/KVC`.
 - S4. `s4_nil_override` delivers
   the key `i` once and the override sets the integer to −1. S5. `s5_nil_optional` clears
   an optional string. S6. `s6_through_setter` records one didSet for "v" and reads "v".
