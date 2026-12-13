@@ -18,6 +18,7 @@ for the page `https://developer.apple.com/documentation/<path>`).
 | [Log] | https://developer.apple.com/documentation/foundation/nslog(_:_:) |
 | [Logv] | https://developer.apple.com/documentation/foundation/nslogv(_:_:) |
 | [fmtSpec] | https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Strings/Articles/formatSpecifiers.html (not fetched again; summarized in `docs/spec/Foundation/String.md`, "Format initializers") |
+| [stringBridge] | https://github.com/swiftlang/swift-foundation/blob/5fa10afe2b806f979c8a888e8bdeef0b321bf33c/Sources/FoundationEssentials/String/String%2BBridging.swift |
 | [TI] | `docs/spec/Foundation/TypeIndex.md` and its public goldens `Foundation/TypeIndex/compile_NSLog`, `Foundation/TypeIndex/compile_NSLogv` |
 
 ## Scope
@@ -96,17 +97,30 @@ the goal of this item forbids recording it. What a probe can read through public
 - U5. Main-thread requirement: a call from a background `Thread` and from a `DispatchQueue.global()`
   task, waited on with a semaphore; record `true` from each (returns or not).
 - U6. Standard I/O untouched: after `print("x", terminator: "")` into a stdout that `setvbuf`
-  made fully buffered, call `NSLog("y")`; the probe can read only whether its own subsequent
-  `fflush(stdout)` returns 0. Whether the documented "no flush" holds is visible only in the log,
-  so this item records only the return of `fflush` (0 or EOF).
+  made fully buffered, call `NSLog("y")` and record whether the subsequent `fflush(stdout)`
+  returns 0. Separate probes read a fully buffered stream through its pipe after logging
+  and after flushing it.
 
 ## Oracle results
 
 - [TI] With `import Foundation`, a probe that forms the function reference `NSLog(_:_:)` builds
   and runs (`Foundation/TypeIndex/compile_NSLog`, `compiled` = true), and so does one that forms
   `NSLogv(_:_:)` (`Foundation/TypeIndex/compile_NSLogv`, `compiled` = true).
-- The goldens of this area are under `conformance/goldens/Foundation/NSLog/`; they are not yet
-  summarized here.
+- The area compile probes `compile_func_NSLog` and `compile_func_NSLogv` each record
+  `compiled = true`.
+- U1. Every retained `u1_*` probe records `returned = true`, including dynamic width and
+  precision (`u1_width_precision`), both 1,000-character cases, and the 20-argument call.
+- U2. `u2_logv_int`, `u2_logv_no_args`, `u2_logv_object`, `u2_logv_empty_format`, and
+  `u2_logv_mixed` each record `returned = true` and `closure_value = 7`.
+- U3. `u3_once` and `u3_logv` record two description calls each. `u3_twice` records four,
+  and `u3_unused_argument` records zero. `u3_with_locale` records zero plain calls and two
+  locale calls.
+- U4. `u4_concurrent` records 400 returned calls and `u4_concurrent_logv` records 200.
+- U5. `u5_background_thread`, `u5_global_queue`, and `u5_global_queue_logv` each record
+  `returned = true`.
+- U6. `u6_stdout_fflush` records `buffered = true` and `fflush = 0`.
+  `u6_stream_not_flushed` reads zero bytes after logging and one after flushing.
+  `u6_stream_not_flushed_logv` reads zero bytes after logging and seven after flushing.
 
 ## Ended the process
 
@@ -128,13 +142,19 @@ the goal of this item forbids recording it. What a probe can read through public
   simulator's standard error: not readable through public API in a probe, and excluded by the
   goal. Nashi's choice below is not an oracle answer.
 
+- The value passed to `description(withLocale:)`. A class that records whether it received
+  `nil` when logged with `%@` would distinguish it from a locale object.
+- The text selected from a stateful description that returns different strings on successive
+  calls. The goldens record only its call counts.
+
 ## What Nashi does
 
-- Nashi declares both functions in the module Foundation
-  (`Sources/Foundation/NSLog/NSLog.swift`). The goal of the item fixes the output: the formatted
-  line goes to standard error. Following [Logv], the line is a prefix (time stamp and process id)
-  followed by the text filled in by the same rules as `String(format:)`, with a line break added
-  unless the text ends with one; a write is one call so that concurrent calls do not interleave,
-  and nothing is done to C's buffered standard I/O. The exact prefix is Nashi's own, since no
-  golden records it.
-- `NSLog` forwards to `NSLogv` (or to the same formatting) so that both give the same text.
+- [stringBridge] The Swift overlay conforms `String` to `CVarArg`. Nashi passes its
+  bridged NSString to the formatter, so a native string works with `%@`.
+- Both functions use the `String(format:)` formatter and send the resulting UTF-8 message
+  directly to the standard error descriptor. The prefix contains the process ID. A time stamp
+  needs the virtual clock. Concurrent writes are serialized and leave C standard I/O buffers
+  alone. A newline is appended when the formatted message lacks a final LF.
+- Object formatting uses `descriptionWithLocale:` with `nil` when the object implements it
+  and uses its regular description otherwise. Each occurrence takes the second description
+  result. Argument slots are read before calling any description method.
