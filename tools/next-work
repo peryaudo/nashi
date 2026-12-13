@@ -33,12 +33,34 @@ def milestone(lines):
     return max(map(int, done), default=-1) + 1
 
 
+def commit_backlog(text, message):
+    # Never include someone else's pending changes in the commit or its rollback.
+    dirty = subprocess.run(["git", "-C", ROOT, "status", "--porcelain", "--", "BACKLOG.md"],
+                           check=True, stdout=subprocess.PIPE).stdout
+    if dirty:
+        sys.exit("next-work: BACKLOG.md has uncommitted changes")
+    committed = False
+    try:
+        with open(BACKLOG, "w") as f:
+            f.write(text)
+        done = subprocess.run([os.path.join(ROOT, "harness", "commit-main"), "BACKLOG.md", "-m", message])
+        committed = done.returncode == 0
+        return done.returncode
+    finally:
+        if not committed:
+            # A refusal can come before git add or after it, e.g. from a commit hook.
+            subprocess.run(["git", "-C", ROOT, "restore", "--staged", "--worktree", "--", "BACKLOG.md"], check=True)
+
+
 def main():
     args = sys.argv[1:]
     snapshot = args == ["--stdin"]
+    update = args[:1] in (["--done"], ["--stuck"]) and len(args) == (2 if args[0] == "--done" else 3)
     if snapshot:
         lines = sys.stdin.read().split("\n")
     else:
+        if os.path.islink(BACKLOG) or not os.path.isfile(BACKLOG):
+            sys.exit("next-work: BACKLOG.md is missing or not a regular file")
         with open(BACKLOG) as f:
             lines = f.read().split("\n")
     items = []
@@ -46,14 +68,14 @@ def main():
     for index, line in enumerate(lines):
         match = LINE.match(line)
         if not match:
-            if snapshot and re.match(r"^\s*-\s*\[[ xX!*~-]*\]", line):
+            if (snapshot or update) and re.match(r"^\s*-\s*\[[ xX!*~-]*\]", line):
                 sys.exit("next-work: BACKLOG.md:%d: malformed item" % (index + 1))
             continue
-        if snapshot and match.group(3) in seen:
+        if (snapshot or update) and match.group(3) in seen:
             sys.exit("next-work: BACKLOG.md:%d: duplicate item %s" % (index + 1, match.group(3)))
         seen.add(match.group(3))
         items.append((index, match))
-    if args[:1] in (["--done"], ["--stuck"]) and len(args) == (2 if args[0] == "--done" else 3):
+    if update:
         found = [index for index, m in items if m.group(3) == args[1] and m.group(1) != "x"]
         if not found:
             sys.exit("next-work: no open item %s" % args[1])
@@ -61,11 +83,9 @@ def main():
             del lines[found[0]]
         else:
             lines[found[0]] = "- [!]" + STUCK.sub("", lines[found[0]][5:]) + " -- stuck: %s" % " ".join(args[2].split())
-        with open(BACKLOG, "w") as f:
-            f.write("\n".join(lines))
         subject = "[M%d][backlog] %s %s" % (milestone(lines), "Close" if args[0] == "--done" else "Mark stuck", args[1])
         body = "The item landed on main; its line is deleted." if args[0] == "--done" else "The item did not land: %s. Its branch is kept." % args[2]
-        return subprocess.run([os.path.join(ROOT, "harness", "commit-main"), "BACKLOG.md", "-m", subject[:72] + "\n\n" + body]).returncode
+        return commit_backlog("\n".join(lines), subject[:72] + "\n\n" + body)
     limit = int(args[1]) if args[:1] == ["--limit"] and len(args) == 2 else 20
     worktrees = subprocess.run(["git", "-C", ROOT, "worktree", "list", "--porcelain"], check=True, stdout=subprocess.PIPE, text=True).stdout
     running = set(re.findall(r"^branch refs/heads/item/(\S+)$", worktrees, re.M))

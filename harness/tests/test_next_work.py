@@ -3,7 +3,7 @@
 """Tests of tools/next-work, the work queue read from BACKLOG.md, run by `make check` (tools/check).
 
 Each test copies the real tools/next-work into a scratch repository whose harness/commit-main is a
-stand-in that records its arguments, so the queue is driven exactly as the supervisor drives it.
+stand-in that records its arguments and commits the named path.
 """
 import json
 import os
@@ -15,7 +15,11 @@ import unittest
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TOOL = os.path.join(REPO, "tools", "next-work")
 HEADER = "# BACKLOG\n\nInput of `tools/next-work`.\n\n## Completed milestones: M0, M1, M2, M3\n\n"
-COMMIT = "#!/bin/sh\nprintf '%s\\n' \"$@\" > \"$(dirname \"$0\")/../commit-args\"\n"
+COMMIT = """#!/bin/sh
+set -e
+printf '%s\\n' "$@" > "$(dirname "$0")/../commit-args"
+git commit -qm "$3" -- "$1"
+"""
 
 
 class NextWorkTest(unittest.TestCase):
@@ -30,11 +34,15 @@ class NextWorkTest(unittest.TestCase):
         with open(commit, "w") as f:
             f.write(COMMIT)
         os.chmod(commit, 0o755)
-        subprocess.run(["git", "init", "-q", self.dir], check=True)
+        subprocess.run(["git", "init", "-q", "-b", "main", self.dir], check=True)
+        subprocess.run(["git", "config", "user.email", "t@example.invalid"], cwd=self.dir, check=True)
+        subprocess.run(["git", "config", "user.name", "t"], cwd=self.dir, check=True)
 
     def backlog(self, *lines):
         with open(os.path.join(self.dir, "BACKLOG.md"), "w") as f:
             f.write(HEADER + "".join(line + "\n" for line in lines))
+        subprocess.run(["git", "add", "--", "BACKLOG.md"], cwd=self.dir, check=True)
+        subprocess.run(["git", "commit", "-qm", "queue", "--", "BACKLOG.md"], cwd=self.dir, check=True)
 
     def read(self):
         with open(os.path.join(self.dir, "BACKLOG.md")) as f:
@@ -77,6 +85,42 @@ class NextWorkTest(unittest.TestCase):
         done = self.run_tool("--done", "A/none")
         self.assertNotEqual(done.returncode, 0)
         self.assertEqual(self.read(), HEADER + "- [ ] fix A/one -- First.\n")
+        self.assertFalse(os.path.exists(os.path.join(self.dir, "commit-args")))
+
+    def test_update_requires_the_regular_backlog_at_its_exact_path(self):
+        self.backlog("- [ ] fix A/one -- First.")
+        original = self.read()
+        path = os.path.join(self.dir, "BACKLOG.md")
+        os.rename(path, os.path.join(self.dir, "backlog.md"))
+        with open(os.path.join(self.dir, ".BACKLOG.md"), "w") as f:
+            f.write(original)
+        for kind in ("missing", "symlink", "fifo", "directory"):
+            with self.subTest(kind=kind):
+                if kind == "symlink":
+                    os.symlink("backlog.md", path)
+                elif kind == "fifo":
+                    os.unlink(path)
+                    os.mkfifo(path)
+                elif kind == "directory":
+                    os.unlink(path)
+                    os.mkdir(path)
+                failed = subprocess.run(["tools/next-work", "--done", "A/one"], cwd=self.dir,
+                                        capture_output=True, text=True, timeout=5)
+                self.assertEqual((failed.returncode, failed.stderr),
+                                 (1, "next-work: BACKLOG.md is missing or not a regular file\n"))
+        for name in ("backlog.md", ".BACKLOG.md"):
+            with open(os.path.join(self.dir, name)) as f:
+                self.assertEqual(f.read(), original)
+        self.assertFalse(os.path.exists(os.path.join(self.dir, "commit-args")))
+
+    def test_update_refuses_duplicate_or_malformed_lines(self):
+        line = "- [ ] fix A/one -- First."
+        self.backlog(line, line)
+        failed = self.run_tool("--done", "A/one")
+        self.assertEqual((failed.returncode, failed.stderr), (1, "next-work: BACKLOG.md:8: duplicate item A/one\n"))
+        self.backlog(line, "- [ ] fix A/two")
+        failed = self.run_tool("--stuck", "A/one", "blocked")
+        self.assertEqual((failed.returncode, failed.stderr), (1, "next-work: BACKLOG.md:8: malformed item\n"))
         self.assertFalse(os.path.exists(os.path.join(self.dir, "commit-args")))
 
     def test_done_of_a_stuck_item_deletes_it(self):

@@ -753,6 +753,127 @@ class LandingTest(Scratch):
         self.assertEqual(git(self.root, "rev-parse", "main"), before)
         self.assertEqual(self.backlog(), self.planned)
 
+    def test_cleanup_and_push_failures_are_both_reported_after_merge(self):
+        write(Path(self.root, "harness/item"), "#!/bin/sh\nexit 3\n", 0o755)
+        write(Path(self.root, "harness/push-main"), "#!/bin/sh\necho offline >&2\nexit 4\n", 0o755)
+        git(self.root, "commit", "-qm", "fail both steps", "--", "BACKLOG.md", "harness/item", "harness/push-main")
+        code, result = self.land()
+        self.assertEqual((code, result["status"]), (0, "merged"), result)
+        self.assertEqual(result["commit"], git(self.root, "rev-parse", "--short", "main").strip())
+        self.assertEqual(result["warning"], "harness/item abandon exited 3")
+        self.assertEqual(result["push"], "failed: offline")
+
+
+class RecordingTest(Scratch):
+    def setUp(self):
+        super().setUp()
+        self.dispatcher = self.load_script("tools/dispatch")
+        self.dispatcher.write_json(self.dispatcher.path("control.json"), {"paused": True})
+        self.loop = self.dispatcher.Loop()
+        self.run_dir = Path(self.dispatcher.RUNS, ITEM.replace("/", "_"))
+
+    def refuse_once(self):
+        # Refuse after commit-main has staged BACKLOG.md.
+        git(self.root, "config", "core.hooksPath", ".git/hooks")
+        write(Path(self.root, ".git/hooks/pre-commit"), """#!/bin/sh
+if [ ! -e .git/refused ]; then
+    touch .git/refused || exit 2
+    echo "refused once" >&2
+    exit 1
+fi
+""", 0o755)
+
+    def assert_repeatable(self, args, expected):
+        original = git(self.root, "show", "main:BACKLOG.md")
+        self.refuse_once()
+        refused = self.dispatcher.tool("tools/next-work", *args)
+        self.assertNotEqual(refused.returncode, 0)
+        self.assertIn("refused once", refused.stderr.splitlines())
+        self.assertEqual(self.backlog(), original)
+        self.assertEqual(git(self.root, "status", "--porcelain"), "")
+        repeated = self.dispatcher.tool("tools/next-work", *args)
+        self.assertEqual(repeated.returncode, 0, repeated.stderr)
+        self.assertEqual(git(self.root, "show", "main:BACKLOG.md"), expected)
+        self.assertEqual(git(self.root, "status", "--porcelain"), "")
+
+    def test_refused_done_is_clean_and_repeatable(self):
+        self.assert_repeatable(["--done", ITEM], "# Backlog\n\n")
+
+    def test_refused_stuck_is_clean_and_repeatable(self):
+        self.assert_repeatable(["--stuck", ITEM, "blocked"],
+                               "# Backlog\n\n" + LINE.replace("[ ]", "[!]") + " -- stuck: blocked\n")
+
+    def test_refusal_before_staging_restores_only_the_backlog(self):
+        pending = Path(self.root, "pending")
+        pending.write_text("unrelated\n")
+        git(self.root, "add", "--", "pending")
+        refused = self.dispatcher.tool("tools/next-work", "--done", ITEM)
+        self.assertNotEqual(refused.returncode, 0)
+        self.assertIn("commit-main: the root tree is dirty outside the given paths:", refused.stderr.splitlines())
+        self.assertEqual(self.backlog(), git(self.root, "show", "main:BACKLOG.md"))
+        self.assertEqual(git(self.root, "status", "--porcelain"), "A  pending\n")
+        self.assertEqual(git(self.root, "show", ":pending"), "unrelated\n")
+
+    def test_pending_backlog_edits_are_neither_committed_nor_reverted(self):
+        original = self.backlog()
+        backlog = Path(self.root, "BACKLOG.md")
+        backlog.write_text(original + "staged\n")
+        git(self.root, "add", "--", "BACKLOG.md")
+        backlog.write_text(original + "unstaged\n")
+        refused = self.dispatcher.tool("tools/next-work", "--done", ITEM)
+        self.assertNotEqual(refused.returncode, 0)
+        self.assertEqual(self.backlog(), original + "unstaged\n")
+        self.assertEqual(git(self.root, "show", ":BACKLOG.md"), original + "staged\n")
+        self.assertEqual(git(self.root, "show", "main:BACKLOG.md"), original)
+
+    def assert_recorded(self, result):
+        self.loop.tick()
+        self.assertFalse(self.run_dir.exists())
+        archived, = Path(self.dispatcher.HISTORY).glob(self.run_dir.name + ".*/result.json")
+        self.assertEqual(json.loads(archived.read_text()), result)
+        self.assertEqual([(e["item"], e["status"], e["reason"]) for e in self.events() if e["event"] == "item-ended"],
+                         [(ITEM, "landed", result["reason"])])
+        self.assertEqual(git(self.root, "show", "main:BACKLOG.md"), "# Backlog\n\n")
+        self.assertEqual(git(self.root, "status", "--porcelain"), "")
+
+    def test_landed_run_is_retired_on_the_tick_after_a_refusal(self):
+        result = self.flow("fix", ARGS)
+        self.assertEqual(result["status"], "landed", result)
+        write(self.run_dir / "meta.json", json.dumps({"id": ITEM, "flow": "fix"}))
+        self.refuse_once()
+        self.loop.tick()
+        failure, = self.events()
+        self.assertEqual((failure["event"], failure["item"], failure["error"]), ("record-failed", ITEM, "refused once"))
+        self.assertEqual(json.loads((self.run_dir / "result.json").read_text()), result)
+        self.assertEqual(git(self.root, "status", "--porcelain"), "")
+        self.assert_recorded(result)
+
+    def test_failed_abandon_still_pushes_and_records_the_merge(self):
+        root = Path(self.root)
+        (root / "harness/item").rename(root / "harness/real-item")
+        write(root / "harness/item", """#!/bin/sh
+if [ "$1" = abandon ]; then
+    echo "worktree busy" >&2
+    exit 7
+fi
+exec harness/real-item "$@"
+""", 0o755)
+        write(root / "harness/push-main", "#!/bin/sh\ngit rev-parse --short main >> .git/pushed\n", 0o755)
+        git(root, "add", "--", "harness/real-item")
+        git(root, "commit", "-qm", "fail cleanup", "--", "harness/item", "harness/real-item", "harness/push-main")
+        result = self.flow("fix", ARGS)
+        commit = git(root, "rev-parse", "--short", "main").strip()
+        self.assertEqual(git(root, "show", "main:Sources/demo.txt"), "x\n")
+        self.assertEqual((result["status"], result["reason"]), ("landed", commit))
+        self.assertEqual((root / ".git/pushed").read_text().splitlines(), [commit])
+        output = max(self.run_dir.glob(self.run_dir.name + "-*.out"), key=lambda p: int(p.stem.rsplit("-", 1)[1]))
+        line, = output.read_text().splitlines()
+        land = json.loads(line)
+        self.assertEqual((land["status"], land["item"], land["commit"]), ("merged", ITEM, commit))
+        self.assertEqual(land["warning"], "harness/item abandon exited 7: worktree busy")
+        write(self.run_dir / "meta.json", json.dumps({"id": ITEM, "flow": "fix"}))
+        self.assert_recorded(result)
+
 
 class CommittedBacklogTest(Scratch):
     def starts(self):

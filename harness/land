@@ -9,7 +9,8 @@ the worktree and the branch are removed and main is pushed. Prints one JSON line
 {"status", "item", "commit", "phases": {"build_s", "unit_s", "lint_s", "probes_s"}, ...} with
 status merged | dirty | conflict | judge-changed | check-failed | root-dirty; a conflict names
 its "paths" and whether one is "protected" (a path an implementer may not edit or read), a failed
-check the "output" file. Exit status 0 only for merged.
+check the "output" file. A merge can carry a "warning" if cleanup failed and a "push"
+diagnostic if pushing failed. Exit status 0 only for merged.
 """
 import fcntl
 import json
@@ -108,9 +109,24 @@ def main():
         if remaining <= 0:
             return end("root-dirty")
         time.sleep(min(1, remaining))
-    subprocess.run([os.path.join(root, "harness", "item"), "abandon", item], cwd=root, check=True)
-    pushed = subprocess.run([os.path.join(root, "harness", "push-main")], cwd=root, capture_output=True, text=True)
-    return end("merged", **({} if pushed.returncode == 0 else {"push": "failed: " + pushed.stdout.strip()[-200:]}))
+    # The fast-forward is final. Report cleanup and push failures independently.
+    try:
+        cleanup = subprocess.run([os.path.join(root, "harness", "item"), "abandon", item], cwd=root,
+                                 capture_output=True, text=True, errors="replace")
+        if cleanup.returncode:
+            detail = (cleanup.stderr or cleanup.stdout).strip()[-300:]
+            answer["warning"] = f"harness/item abandon exited {cleanup.returncode}: {detail}".rstrip(": ")
+    except OSError as error:
+        answer["warning"] = f"harness/item abandon failed: {error}"
+    try:
+        pushed = subprocess.run([os.path.join(root, "harness", "push-main")], cwd=root,
+                                capture_output=True, text=True, errors="replace")
+        if pushed.returncode:
+            detail = (pushed.stderr or pushed.stdout).strip()[-200:]
+            answer["push"] = "failed: " + (detail or f"exit {pushed.returncode}")
+    except OSError as error:
+        answer["push"] = f"failed: {error}"
+    return end("merged")
 
 
 if __name__ == "__main__":
