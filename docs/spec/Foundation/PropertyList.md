@@ -108,9 +108,14 @@ in the same way.
   classes and their members, `NSDecimalNumber` members and `NSObject.classForKeyedArchiver`
   (2.0, as the standard row of this module). `NSErrorPointer` and `CocoaError.errorCode`
   have no availability recorded: their pages were not read for it in this item.
-- `compile_Stream_PropertyKey` also constructs a key with `init(rawValue:)` from a string.
-  The simulator accepts this call. The inventory lists the type and the memory stream key
-  but lacks this initializer. For `Stream.property(forKey:)`, the oracle rejected the
+- `compile_NSErrorPointer` accepts both `nil` and the address of a variable of type
+  `NSError?` as an `NSErrorPointer`.
+- `compile_Stream_PropertyKey` constructs a key with `init(rawValue: "x")` and assigns
+  it to a nonoptional `Stream.PropertyKey`. The simulator accepts this call. The inventory
+  lists the type and the memory stream key but lacks this initializer. The separate
+  `compile_Stream_PropertyKey_dataWrittenToMemoryStreamKey` confirms the static key's type.
+  Neither probe reads a key's string value (N13).
+- For `Stream.property(forKey:)`, the oracle rejected the
   inventory's `AnyObject?` return type (commit 19c81d7dd) and accepted
   `Any?` in `compile_Stream_property_forKey`. The target follows the latter signature.
 - Out: the members of `CocoaError` and `CocoaError.Code` that name the same codes belong
@@ -904,6 +909,10 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
 - N12. Replace the final zero in `s18_decimal_string_40_digits_fraction` with 9 to
   distinguish rounding from truncation. Nashi uses swift-foundation's Decimal parser
   and description.
+- N13. Record `Stream.PropertyKey.dataWrittenToMemoryStreamKey.rawValue`. After a
+  successful S1 write, compare the bytes returned by `property(forKey:)` for the
+  static key and a key reconstructed from that string. Record whether the result
+  is nil for a key constructed from an unrelated string and for the empty string.
 
 ## Ended the process
 
@@ -985,6 +994,10 @@ The holdout column retains the earlier counts.
   `make conform FILTER=Foundation/PropertyList` on the Nashi target at `0ec27fabb` and
   reported `Foundation/PropertyList: public 716/716 PASS`. This includes all 19 R10
   declarations and the 58 probes that failed to build at the earlier codec stage.
+- After the supporting probes were added, the flow at `c0b58e588` reported
+  `Foundation/PropertyList: public 767/768 PASS (1 FAIL)`. Only
+  `compile_Stream_PropertyKey` failed to build on the target, at the call to
+  `init(rawValue:)`. All S16–S19 probes passed.
 
 ## For the implementer
 
