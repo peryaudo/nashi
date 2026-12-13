@@ -1392,8 +1392,8 @@ and in Y18 also `init(coder:)` ([Cg]).
 [Cg] and [SC] identify adopters. The initializer pages for
 [NSData](https://developer.apple.com/documentation/foundation/nsdata/init(coder:)) and
 [NSDate](https://developer.apple.com/documentation/foundation/nsdate/init(coder:)) give
-declarations only. Y16–Y19 distinguish the fields of a keyed archive from the calls an
-`NSCoder` subclass sees.
+declarations only. Each probe name in Y16–Y19 cites the corresponding public golden
+at `conformance/goldens/Foundation/NSCoding/<probe>.json`.
 
 #### Y16. XML object tables
 
@@ -1405,7 +1405,9 @@ only a `root` reference. The probes count the table entries and follow reference
 leaves the UID indices, set iteration order and numeric storage types open.
 
 Each dictionary root has a `$class` reference. The last column gives `$classes` in order,
-with its first name also the value of `$classname`.
+with its first name also the value of `$classname`. For the input `["a", "a", "b"]` in
+`y16_counted_set`, `NS.count` counts the two distinct members. Each `NS.object<i>`
+reference has a matching `NS.count<i>` giving that member’s multiplicity.
 
 | Public probe | Entries in `$objects` | Root reached, apart from `$class` | Class list |
 |---|---:|---|---|
@@ -1428,7 +1430,8 @@ and a class dictionary. Neither table contains the assigned name.
   `"k"` and 1, and `$classname` of `NSMutableDictionary` with `$classes` of
   `NSMutableDictionary`, `NSDictionary`, `NSObject`.
 
-The reader maps the assigned name back with `setClass(_:forClassName:)`.
+The reader from `NSKeyedUnarchiver(forReadingFrom:)` maps the assigned name back with
+`setClass(_:forClassName:)`.
 `y17_array_decode` and `y17_dictionary_decode` allow the subclass, `NSString` and `NSNumber`
 in `decodeObject(of:forKey:)`. Both get `nil` and reader error 4864 in `NSCocoaErrorDomain`.
 Adding the respective mutable base class gives a mutable result with no error. Neither result
@@ -1464,8 +1467,11 @@ by key or in sequence and replays them to `init(coder:)`. The calls below are in
   `decodeValue(ofObjCType:at:size:)`, type `d`, size 8. The bytes in both directions
   are eight zeros for 0 and `[0, 0, 0, 0, 192, 28, 200, 64]` for 12345.5. All four
   `NSDate` results preserve the exact reference-date interval.
-- The unkeyed set runs ended the process. See Y18(d) under “Ended the process” for
-  the two shorter probes.
+- With `allowsKeyedCoding` false, `y18_set_unkeyed_short_precondition` records a
+  one-member set conforming to `NSCoding` and an empty log before coding.
+  `y18_set_unkeyed_short_array` records `encodeValue i` then `encode(_:) NSTaggedPointerString`
+  for an array containing the same string. See Y18(d) under “Ended the process” for
+  the unkeyed set runs that ended before returning a log.
 
 #### Y19. Reading edited XML archives
 
@@ -1486,7 +1492,7 @@ and leave the result `nil`.
   The returned `NSCountedSet` has `count` 1 and `count(for: "a")` 2, with no error.
 
 The remaining counted-set edits each change one field of the archive of a single
-`"a"`. All give 4864. The localized descriptions start with
+`"a"`. Each read throws error 4864. The localized descriptions start with
 `*** -[NSCountedSet initWithCoder:]: ` and end as follows.
 
 | Public probe | Field and value | Remainder of description |
@@ -1742,9 +1748,16 @@ The carrier's target programs are Coders and Archives. CodingMembers exercises t
 collection and value classes in secure binary and XML archives. The later area item owns the
 target listing as the line `Foundation/NSCodingListing`.
 
-Use Y16 for the archiver's object table and Y18 for calls to an independent coder.
-In particular the set's `NS.objects` list and mutable data's inline `NS.data` in
-the archive differ from the recorder's indexed object keys and `NS.bytes`.
-Y17 distinguishes the archived class from the subclass the caller registered.
-Y19 distinguishes a missing member from a corrupt archive and shows a duplicate
-that decodes successfully.
+- [Y16](#y16-xml-object-tables) gives the archive fields and class lists. The set
+  uses `NS.objects` and mutable data uses inline `NS.data`. The independent keyed
+  recorder in [Y18](#y18-calls-to-a-recording-coder) sees `NS.object.0` for a one-member
+  set and `NS.bytes` for mutable data. Both counted-set probes record `NS.count`,
+  `NS.object0` and `NS.count0`.
+- [Y17](#y17-mutable-collection-subclasses) records `NSMutableArray` and
+  `NSMutableDictionary` as the archived classes. With only the registered subclass,
+  `NSString` and `NSNumber` allowed, the reader returns `nil` and sets error 4864.
+  With the archived class also allowed, it returns a mutable collection without error.
+- [Y19](#y19-reading-edited-xml-archives) records a throw with code 4865 for a null
+  set member. The reader throws with code 4864 for both dictionary length mismatches,
+  `NS.count = -1` and `NS.count0` set to 0, -1 or `Int.max`. The duplicate reference
+  decodes without error to one distinct member with multiplicity 2.
