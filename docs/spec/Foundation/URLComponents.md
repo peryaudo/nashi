@@ -40,7 +40,7 @@ Three more public probes of such a subclass (`NSURLComponents_subclass_convert_i
 process ended without recording values on oracle request 001797124854670-89ec35d2
 ("Ended the process").
 N9 and N10 describe the remaining subclass questions. For U31 the oracle recorded
-14 additional public goldens in `a4a94db20` and six in `8a1644b46`. The latter cover
+14 additional public goldens after the probe rename (A31 a–d, f). The next six cover
 five valid assignments bounding the failures in request 001797128026326-85f7b6ac
 and a call with the `url:` label (A31 b, e). N15 describes the remaining gaps.
 
@@ -567,11 +567,14 @@ the string `https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2F
   end the user at the first `:`. The escaped `http://u:a%3Ab@h` keeps `a%3Ab` as the encoded
   password, decoded `a:b` (`init_string_password_escaped_colon`), and `URL(string:)` gives the
   user `u` and the password `a%3Ab` (`url_password_escaped_colon`).
-- A30 (U30). `NSStringFromClass(_:)` gives `<module>.URLComponentsProbeTopLevelRoot` for a
+- A30 (U30). `Foundation/NSCoding/compile_func_NSStringFromClass` checks the shared
+  declaration in `api-docs/Foundation.json`. The following probes also answer the
+  `NSObject` and top-level Swift class questions in [NSCoding Y13](NSCoding.md).
+  `NSStringFromClass(_:)` gives `<module>.URLComponentsProbeTopLevelRoot` for a
   top-level root class, not mangled (`NSStringFromClass_top_level_class`), and the same
   `Module.Name` form for top-level subclasses of `NSObject` and of `NSURLComponents`
   (`NSStringFromClass_NSObject_subclasses`); `NSObject`, `NSURLComponents` and `NSURLQueryItem`
-  give their own names (`NSStringFromClass_framework_classes`). Every other kind of declaration
+  give their own names (`NSStringFromClass_framework_classes`). Every other kind tested here
   gives the mangled `_Tt` name: `_TtCV<mangledModule>29URLComponentsProbeOuterStruct5Inner` for a
   class nested in a struct (`NSStringFromClass_nested_class`), `_TtCF<mangledModule>60probe_…FC8ProbeKit8RecorderT_L_5Local`
   for a class local to the probe function (`NSStringFromClass_local_class`),
@@ -768,9 +771,9 @@ The following gaps include the answers from later runs where a public golden now
   pointer before masking and record a copied item with name `a b` and value `%2B&`.
   Also compare a bridged item with an empty value to the direct case.
 
-- N15. U31 (e) remains open. The rename in `b04417f24` preserved the `URL:` call in
-  `compile_NSURLComponents_initWithUppercaseURLBase`. Commit `f7d9b0508` changed
-  the label to `url:` before the first golden for that probe (A31 e). Its
+- N15. U31 (e) remains open. Renaming `compile_NSURLComponents_init_URL_resolvingAgainstBaseURL`
+  to `compile_NSURLComponents_initWithUppercaseURLBase` preserved the `URL:` call.
+  A subsequent edit changed the label to `url:` before the first golden for that probe (A31 e). Its
   `source_sha256` matches the revised source. A rejected call would stop the build
   without a golden. To settle the question, record the oracle compiler's response
   to `NSURLComponents(URL: u, resolvingAgainstBaseURL: true)` with
