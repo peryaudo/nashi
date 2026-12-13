@@ -1,0 +1,108 @@
+{
+  "probe": "Foundation/Measurement/nsmeasurement_hash_wide",
+  "records": [
+    {
+      "key": "twoTo32Zero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "twoTo32Zero.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "twoTo63Zero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "twoTo63Zero.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "belowZero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "belowZero.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "belowGap.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "belowGap.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "twoTo64Zero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "twoTo64Zero.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "twoTo64Opposite.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "twoTo64Opposite.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "aboveZero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "aboveZero.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "aboveGap.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "aboveGap.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "twoTo64TwoTo65.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "twoTo64TwoTo65.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "twoTo65Zero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "twoTo65Zero.sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f51dd6c5bf5febfed2bc9b7f8e4e30136602978fd0a082108b1cce285083b35"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/Measurement/nsmeasurement_hash_units_twin",
+  "records": [
+    {
+      "key": "secondsMinutes.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secondsMinutes.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "celsiusSeconds.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "celsiusSeconds.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherConverter.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "otherConverter.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainSymbols.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "plainSymbols.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalUnits.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalUnits.sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "367daec9733a5d3c6690f8a764753487c2a32c293389664d67e37e1db11f75e4"
+}

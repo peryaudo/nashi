@@ -1,0 +1,138 @@
+{
+  "probe": "Foundation/Measurement/nsmeasurement_hash_units",
+  "records": [
+    {
+      "key": "metersFeet.zero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "metersFeet.zero.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "metersFeet.three.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "metersFeet.three.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "metersKilograms.zero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "metersKilograms.zero.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "metersKilograms.three.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "metersKilograms.three.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherConverter.zero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "otherConverter.zero.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherConverter.three.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "otherConverter.three.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainSymbols.zero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "plainSymbols.zero.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainSymbols.three.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "plainSymbols.three.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherClass.zero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "otherClass.zero.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherClass.three.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "otherClass.three.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalUnits.zero.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalUnits.zero.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalUnits.three.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalUnits.three.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameLength.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameLength.sameHash",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e92f851059b572ec193be62bad1c44fad55f826e83898adee619e2898dea72dc"
+}

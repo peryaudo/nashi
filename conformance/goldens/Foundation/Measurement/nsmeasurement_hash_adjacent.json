@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/Measurement/nsmeasurement_hash_adjacent",
+  "records": [
+    {
+      "key": "oneUp.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "oneUp.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "oneDown.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "oneDown.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "halfUp.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "halfUp.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "millionUp.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "millionUp.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "integersApart.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "integersApart.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "largeUp.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "largeUp.sameHash",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb28f08253b60d9b9484d755bdf3454889be4daaaff9f4c3ebc2478a5ba6f6b1"
+}
