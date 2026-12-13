@@ -1,0 +1,32 @@
+{
+  "probe": "Foundation/NSCoding/y3_getter_calls_conditional_after",
+  "records": [
+    {
+      "key": "after_writes",
+      "kind": "value",
+      "value": {
+        "a": 2
+      }
+    },
+    {
+      "key": "after_finish",
+      "kind": "value",
+      "value": {
+        "a": 2
+      }
+    },
+    {
+      "key": "object_count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "top_keys",
+      "kind": "value",
+      "value": ["x", "y"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a096f4c1539525970eb5217bae737f823ae760ab957509a5ea8132964729af1"
+}

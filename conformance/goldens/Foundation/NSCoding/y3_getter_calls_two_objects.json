@@ -1,0 +1,34 @@
+{
+  "probe": "Foundation/NSCoding/y3_getter_calls_two_objects",
+  "records": [
+    {
+      "key": "after_writes",
+      "kind": "value",
+      "value": {
+        "a": 1,
+        "b": 1
+      }
+    },
+    {
+      "key": "after_finish",
+      "kind": "value",
+      "value": {
+        "a": 1,
+        "b": 1
+      }
+    },
+    {
+      "key": "object_count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "top_keys",
+      "kind": "value",
+      "value": ["x", "y"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d1f4ae1aab8d3064ef44e07580f55be780656194e0e4d2e215e55ee4db20abf"
+}

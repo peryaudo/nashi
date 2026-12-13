@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSCoding/y3_getter_table_original_only",
+  "records": [
+    {
+      "key": "class_names",
+      "kind": "value",
+      "value": ["OracleHost.NSC_y3_table_orig_Base"]
+    },
+    {
+      "key": "getter_calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "root_is_node",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "root_is_base",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "root_value",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5ec512c92aa4b5f8aaca22ab693ba4ee7ad09c566c7db251903cccbf76dff90"
+}
