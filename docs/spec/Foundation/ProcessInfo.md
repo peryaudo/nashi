@@ -230,7 +230,9 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   and advances by at least one tick per call. The golden bounds the differences.
 - G6. The PID field matched the decimal process identifier, had no leading zero,
   and was at least as wide as the decimal identifier (`g6_pid_field_width`).
-  The current golden records these relations without recording either width.
+  The field had zero extra digits over the decimal PID. The short-PID check also
+  returned true. It returns true for any PID of at least five digits, so this
+  result leaves the observed PID width unspecified.
 - O1–O4. The pinned runtime reports 26.2.0 and Version 26.2 (Build 23C54)
   (`o1_os_version`, `o2_os_version_string`). Comparison is lexicographic, including
   negative and maximum inputs (`o3_at_least_*`). The default initializer zeroes the
@@ -284,11 +286,9 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   require calling both methods on the simulator (O5).
 - The hostname source requires observing a host whose network name, configured local name
   and gethostname value differ. Measure suffix deltas against elapsed monotonic
-  time over several driven intervals to determine the tick duration. `g6_pid_field_width` now records the field's extra width over the PID's
-  decimal digits and whether a PID below five digits was left unpadded; the
-  values settle padding only if the oracle run's PID is shorter than five digits,
-  which the run does not control. Such a run would distinguish minimum-width-five
-  formatting from plain decimal rendering at those widths.
+  time over several driven intervals to determine the tick duration. To distinguish
+  minimum-width-five formatting from plain decimal rendering, observe
+  `g6_pid_field_width` in a run known to have a PID below 10000.
 - `rangeOfCharacter` anchored, backwards, explicit-range and returned-bounds behavior is covered by
   the public `Foundation/String/rangeOfCharacter_*` probes ([String](String.md)).
 - Whether a particular UUID field can repeat on successive reads is unsettled. The target
