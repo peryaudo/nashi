@@ -535,6 +535,14 @@ split the text
   and give nil anchored. In the other case setting, the decomposed spelling matches
   at 4..<5 both ways, as does the case-sensitive decomposed control
   (`range_regex_equivalent_class_case_setting_inside_grapheme`).
+- Whether, after the precomposed spelling has been searched, the decomposed class still
+  matches the mark on a subject where nothing else can match, in either search order, with
+  and without anchoring, in each case setting:
+  `range_regex_equivalent_class_icu_only_subject`.
+- Whether the spellings show the same order dependence with an explicit locale when a range
+  bound is inside a surrogate pair: `range_regex_explicit_locale_equivalent_class_split_surrogate`
+  uses `en_US`, a lower bound on a trailing surrogate and an upper bound between surrogates,
+  in both orders and both case settings.
 
 `rangeOfCharacter(from:options:range:)` on a slice with split bounds
 - An empty range at the trailing surrogate of a supplementary scalar, with a set holding
@@ -1002,14 +1010,6 @@ documentation permits (PROMPT.md §3):
   known to cause it.
 - `enumerateSubstrings` with `localized`, and mutation of the string during enumeration.
 - `compare` and `range(of:)` with `Locale.current`.
-- For regex `range(of:)` with nil locale, repeat the equivalent class spellings in
-  `range_regex_equivalent_class_range_inside_grapheme` with the decomposed spelling
-  first and a nonempty control between the spellings. Try a subject on which only
-  the ICU-compiled spelling can match after the precomposed pattern has been
-  searched. Nashi falls back to ICU after a Swift Regex compilation failure and
-  records only successful Swift Regex compilations in the cache. The official
-  swift-foundation `String+Comparison.swift` propagates the compilation error from
-  its Swift Regex helper.
 
 ## Probes
 
