@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/DateComponents/archive_decode_leap_month_absent_and_false",
+  "records": [
+    {
+      "key": "absentLeap",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "absentRepeated",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "falseLeap",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "falseRepeated",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "trueLeap",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "trueRepeated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absentEqualsOriginal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "falseEqualsOriginal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absentEqualsFalse",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d69eb6a5413552b9f150c18c9a610f06218340b11542402b3ed0e61a42930f32"
+}

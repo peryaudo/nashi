@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/DateComponents/valid_explicit_false_leap_month_in_leap_month",
+  "records": [
+    {
+      "key": "derivedLeap",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "derivedValid",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "falseValid",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nilValid",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "trueValid",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "falseInCalendar",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2acdd3d883abef47ff1b5ab756f7073dfec6a5c30dd7f807bd8196ae2371a5be"
+}

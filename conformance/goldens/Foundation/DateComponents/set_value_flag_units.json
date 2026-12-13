@@ -1,0 +1,133 @@
+{
+  "probe": "Foundation/DateComponents/set_value_flag_units",
+  "records": [
+    {
+      "key": "unsetLeap",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "unsetRepeated",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "leapProp0",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "repProp0",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "leapValue0",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "repValue0",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "leapProp1",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "repProp1",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "leapValue1",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "repValue1",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "leapProp2",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "repProp2",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "leapValue2",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "repValue2",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "leapProp3",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "repProp3",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "leapValue3",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "repValue3",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "leapProp4",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "repProp4",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "leapValue4",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "repValue4",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "falseLeapValue",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "trueRepValue",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "clearedLeap",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f4116d2b522509687ee49c4eb714534182e49b2e689b0f1dd79bbe760164b6a"
+}

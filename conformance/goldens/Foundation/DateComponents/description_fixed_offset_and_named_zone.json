@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/DateComponents/description_fixed_offset_and_named_zone",
+  "records": [
+    {
+      "key": "plusDescription",
+      "kind": "value",
+      "value": "timeZone: GMT (19800) year: 2024 "
+    },
+    {
+      "key": "plusDebug",
+      "kind": "value",
+      "value": "timeZone: GMT (19800) year: 2024 "
+    },
+    {
+      "key": "plusMirror",
+      "kind": "value",
+      "value": "timeZone=GMT (19800)|year=2024"
+    },
+    {
+      "key": "minusDescription",
+      "kind": "value",
+      "value": "timeZone: GMT (-28800) year: 2024 "
+    },
+    {
+      "key": "minusDebug",
+      "kind": "value",
+      "value": "timeZone: GMT (-28800) year: 2024 "
+    },
+    {
+      "key": "minusMirror",
+      "kind": "value",
+      "value": "timeZone=GMT (-28800)|year=2024"
+    },
+    {
+      "key": "tokyoDescription",
+      "kind": "value",
+      "value": "timeZone: Asia/Tokyo year: 2024 "
+    },
+    {
+      "key": "tokyoDebug",
+      "kind": "value",
+      "value": "timeZone: Asia/Tokyo year: 2024 "
+    },
+    {
+      "key": "tokyoMirror",
+      "kind": "value",
+      "value": "timeZone=Asia/Tokyo|year=2024"
+    },
+    {
+      "key": "newYorkDescription",
+      "kind": "value",
+      "value": "timeZone: America/New_York year: 2024 "
+    },
+    {
+      "key": "newYorkDebug",
+      "kind": "value",
+      "value": "timeZone: America/New_York year: 2024 "
+    },
+    {
+      "key": "newYorkMirror",
+      "kind": "value",
+      "value": "timeZone=America/New_York|year=2024"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d676bafc56259bb1cc6b2ef4f73af6753daea400e3b9d464aee4a68d99a02407"
+}
