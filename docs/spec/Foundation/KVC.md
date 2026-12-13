@@ -311,7 +311,9 @@ Probe names below are relative to `Foundation/KVC`.
   writes 3, 3, 1 for 3, 3.9 and true. `s2_unwrap_string` writes 12 for the string "12".
   `s2_unwrap_double` writes 4.0 and 2.25 for integer and floating-point inputs.
   `s2_unwrap_int_negative` records −2 and −3 after assigning −2.5 and −3.9 to
-  an Int, respectively. Both assignments truncate toward zero.
+  an Int, respectively. Both assignments truncate toward zero. The target
+  passes this probe using the selected integer setter encoding and NSNumber
+  conversion.
 - S3. `s3_bool` gives true, false, true for "YES", "no", 2. `s3_int32_string`
   writes 42 for "42". On a computed Swift Bool, `s3_bool_computed` records true
   and false for "YES" and "no", and `s3_bool_computed_number` records true and
@@ -334,9 +336,10 @@ Probe names below are relative to `Foundation/KVC`.
   The toolchain test in `toolchain/tests/test_stdlib.py` checks the property
   attributes and both accessor encodings for Bool and Int8 on the target.
   A direct check with the kept compiler built through patch 0023 emitted
-  `c` for both types. The latest target judge with that compiler reported
-  168 of 175 passing, five failures on NSNumber-to-Bool conversion and two
-  traps in the Bool setter probes. The focused `PropertyEncodings` test
+  `c` for both types. With the goldens recorded in `4f10a7439`,
+  `make conform FILTER=Foundation/KVC` reported 168 of 175 passing,
+  five failures on NSNumber-to-Bool conversion and two traps when
+  assigning NSString to Bool setters. The focused `PropertyEncodings` test
   stopped at setup because the kept compiler's patch series ends at 0023.
   The item flow needs a kept compiler built with patch 0024 to run that
   test and rebuild the target and ProbeKit before judging the area.
