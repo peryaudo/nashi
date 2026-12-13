@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/g15_access_ivars_string_other",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copied",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "appended",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13aa1e5fd0a627c2330940e8b02a4c00df0de28c0521e02d28e7542b7f75ce01"
+}

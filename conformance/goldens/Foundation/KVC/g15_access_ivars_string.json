@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/KVC/g15_access_ivars_string",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "short_ascii",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "long_ascii",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "non_ascii",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "declared",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a36b98de5ccae10ac579fb7b65e0f4ddbea4750bfbaf24efeb7671e80f92673"
+}
