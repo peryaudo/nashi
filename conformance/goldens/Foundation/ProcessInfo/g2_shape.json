@@ -22,7 +22,7 @@
       "value": true
     },
     {
-      "key": "pid_field_at_least_5",
+      "key": "pid_field_unpadded",
       "kind": "value",
       "value": true
     },
@@ -44,5 +44,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f240ad70dd38221d15b506cbf07551551ab95250f57d647c4bf99c5535a0be5d"
+  "source_sha256": "ff74130d866d78af9b113b2bfa90da5479f4cceb76226b7fcca7d1a14ff92101"
 }

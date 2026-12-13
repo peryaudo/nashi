@@ -2,17 +2,22 @@
   "probe": "Foundation/ProcessInfo/g2_contains_pid",
   "records": [
     {
-      "key": "decimal",
+      "key": "decimal_text",
       "kind": "value",
       "value": true
     },
     {
-      "key": "hex",
+      "key": "hex_text_if_distinguishable",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "no_padding",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "6e590d3100073956cb97148bfd389862e6129bd241378c70e3ad923afb2d3cb1"
+  "source_sha256": "f8367df58e9002a5a152e7dad0e5165784ef7ee1765f183db9a5a0ccebe70f63"
 }

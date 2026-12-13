@@ -7,12 +7,17 @@
       "value": true
     },
     {
-      "key": "changed",
+      "key": "whole_differs",
       "kind": "value",
-      "value": [true, true, true, true, true, false, true]
+      "value": true
+    },
+    {
+      "key": "pid_field_same",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "2cd55ce944c0a2061e2cf7c79b7a12d5637a47624a55870ff9292ddc26fd9952"
+  "source_sha256": "5277901cbcfc4a3680f6e7f3e67ee17c1e9fd11c6e41a2a1e7071576f3079c05"
 }
