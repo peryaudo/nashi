@@ -344,6 +344,11 @@ holdout set.
   `init?(url:resolvingAgainstBaseURL:)` failing where the value's `init?(string:)` fails, the
   latter parsing the URL's `absoluteString` when `resolve` is true and its `relativeString`
   otherwise. A31 records the public observations, including the nil path and port setters.
+  Getter/setter round trips of `encodedHost`, `percentEncodedFragment`, `percentEncodedPassword`
+  and `user`/`password`, each with a `nil` step: `NSURLComponents_members_encoded_host`,
+  `NSURLComponents_members_percent_encoded_fragment`,
+  `NSURLComponents_members_percent_encoded_password`,
+  `NSURLComponents_members_user_password_setters`.
   N15 lists the remaining gaps. These were the questions for the oracle.
   - (a) whether each getter of an object equals the value's member for the same input string
     (inputs: `https://u:p@h.example:8080/a%20b?q=1&r#f`, `mailto:a@b`, `//h/p`, the empty string),

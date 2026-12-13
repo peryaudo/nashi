@@ -325,7 +325,7 @@ Each item is followed by the public probes that record it.
   `replacing_regex_range_dollar` (`aXb`).
 - `replacing_regex_word_boundary` records `\b` at word start and end around ASCII punctuation
   (`ab, cd-ef`), around a non-ASCII letter (`été x`) and around an apostrophe (`it's`); the
-  oracle's golden decides where the boundaries fall. A holdout probe covers word start too.
+  oracle's golden decides where the boundaries fall.
 - With `(a)` matching `a`, `replacing_regex_template_two_digit_group` records `a0` for
   `$10` and `replacing_regex_template_absent_group` records `[]` for `[$2]`.
   `replacing_regex_template_backslash_dollar` records literal `$1` for `\$1`, and
