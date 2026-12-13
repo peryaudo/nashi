@@ -2,32 +2,22 @@
   "probe": "Foundation/ProcessInfo/g6_pid_field_width",
   "records": [
     {
-      "key": "pid_digits",
-      "kind": "value",
-      "value": 5
-    },
-    {
-      "key": "field_width",
-      "kind": "value",
-      "value": 5
-    },
-    {
-      "key": "leading_zero",
-      "kind": "value",
-      "value": false
-    },
-    {
       "key": "field_is_decimal_pid",
       "kind": "value",
       "value": true
     },
     {
-      "key": "padded_to_five",
+      "key": "field_has_leading_zero",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "field_at_least_pid_digits",
       "kind": "value",
       "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "816dae8922630588c58fa74336e3de2a158cd7859c2066c2028ac2c6d7e0c0e4"
+  "source_sha256": "573af2b052840157e17dfde30f2ef8a2d10228d4c10ac980842f781417614254"
 }
