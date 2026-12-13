@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/coding_archive_fields_headers",
+  "records": [
+    {
+      "key": "plain_parsed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secure_parsed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2ff327636ef562847807b22a912be05f7451c77d595b513e0882f833d7ecacc"
+}

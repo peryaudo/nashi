@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/coding_archive_fields_cachePolicy",
+  "records": [
+    {
+      "key": "plain_parsed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secure_parsed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db715e59c28b72446119014c23ce17e54a0ef4173c78f0f8c984365a8c4c5db2"
+}

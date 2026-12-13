@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/coding_archive_fields_default",
+  "records": [
+    {
+      "key": "plain_parsed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secure_parsed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "406380bf2c793d1272f12012682d7c312fb2507beddbe561a94c4f906d26c0e4"
+}

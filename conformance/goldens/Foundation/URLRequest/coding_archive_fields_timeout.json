@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/coding_archive_fields_timeout",
+  "records": [
+    {
+      "key": "plain_parsed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secure_parsed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27b4644bee2430279bd6cf302d61db70811d95b6c14310ea3f9376204c4de922"
+}

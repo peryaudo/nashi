@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/URLRequest/coding_decode_error_toplevel_secure",
+  "records": [
+    {
+      "key": "immutable_archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "immutable_ofClass_threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "immutable_ofClass_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "immutable_topLevel_threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "immutable_topLevel_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable_archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable_ofClass_threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutable_ofClass_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutable_topLevel_threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutable_topLevel_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41ef6e36bd9cade6a54932a2eaeae59e5a1a9150a95bb7b0911ab4a32feaf21b"
+}

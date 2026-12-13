@@ -1,0 +1,228 @@
+{
+  "probe": "Foundation/URLRequest/coding_decode_direct_unarchiver",
+  "records": [
+    {
+      "key": "immutable_plain_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "immutable_plain_isURLRequest",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "immutable_plain_isMutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "immutable_plain_method",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "immutable_plain_hasError",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "immutable_plain_domain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "immutable_plain_code",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "immutable_plain_ofClass_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "immutable_plain_ofClass_method",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "immutable_plain_ofClass_domain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "immutable_plain_ofClass_code",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "immutable_secure_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "immutable_secure_isURLRequest",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "immutable_secure_isMutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "immutable_secure_method",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "immutable_secure_hasError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "immutable_secure_domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "immutable_secure_code",
+      "kind": "value",
+      "value": 4864
+    },
+    {
+      "key": "immutable_secure_ofClass_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "immutable_secure_ofClass_method",
+      "kind": "value",
+      "value": "PUT"
+    },
+    {
+      "key": "immutable_secure_ofClass_domain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "immutable_secure_ofClass_code",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "mutable_plain_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable_plain_isURLRequest",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutable_plain_isMutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutable_plain_method",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "mutable_plain_hasError",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutable_plain_domain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "mutable_plain_code",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "mutable_plain_ofClass_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable_plain_ofClass_method",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "mutable_plain_ofClass_domain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "mutable_plain_ofClass_code",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "mutable_secure_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable_secure_isURLRequest",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutable_secure_isMutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutable_secure_method",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "mutable_secure_hasError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable_secure_domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "mutable_secure_code",
+      "kind": "value",
+      "value": 4864
+    },
+    {
+      "key": "mutable_secure_ofClass_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutable_secure_ofClass_method",
+      "kind": "value",
+      "value": "PUT"
+    },
+    {
+      "key": "mutable_secure_ofClass_domain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "mutable_secure_ofClass_code",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00100ef9b4e177c86172608d6e22cc076359be0f7ca11271598aa6b235b86c4e"
+}
