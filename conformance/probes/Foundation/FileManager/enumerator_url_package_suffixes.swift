@@ -80,7 +80,8 @@ func probe_Foundation_FileManager_enumerator_url_package_suffixes(_ r: Recorder)
     let en = fm.enumerator(at: s.u("t"), includingPropertiesForKeys: nil, options: [.skipsPackageDescendants], errorHandler: nil)
     var seq: [String] = []
     while let u = en?.nextObject() as? URL {
-        seq.append(s.rel(u.path).replacingOccurrences(of: "t/", with: ""))
+        let rel = s.rel(u.path)
+        seq.append(rel.hasPrefix("t/") ? String(rel.dropFirst(2)) : rel)
     }
     let got = Set(seq)
     for n in names {
