@@ -67,17 +67,6 @@ def run_with_tree_cleanup(command, **kwargs):
 args = sys.argv[1:]
 if args[0] == "sandbox":
     command = args[args.index("--") + 1:]
-    if command[1:3] == ["start", "preflight"]:
-        assert os.environ.get("NASHI_AGENT_SESSION") == "1"
-        assert 15 < int(os.environ["NASHI_LONG_RUN_LIMIT_S"]) <= 3600
-        if os.environ["TEST_CASE"] == "preflight-killed":
-            with subprocess.Popen(command, stdout=subprocess.PIPE, text=True) as child:
-                ack = child.stdout.readline()
-                assert ack == "start=ok\\n", ack
-                child.kill()
-                child.wait()
-                print(ack, end="", flush=True)
-            sys.exit(0)
     if "worker" in command:
         assert os.environ.get("NASHI_LONG_RUN_SUPERVISED") == "1"
         assert "-c" in args and 'sandbox_mode="workspace-write"' in args
@@ -441,30 +430,6 @@ class LongRunZombieTest(unittest.TestCase):
 
 
 class AgentLongRunTest(unittest.TestCase):
-    def test_sandbox_preflight_requires_the_detached_run_to_survive(self):
-        with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp)
-            fake = root / "codex"
-            fake.write_text(FAKE_CODEX)
-            fake.chmod(0o755)
-            (root / "claude").symlink_to(fake)
-            for case in ("preflight-live", "preflight-killed"):
-                with self.subTest(case=case):
-                    env = dict(os.environ, PATH=str(root) + os.pathsep + os.environ["PATH"],
-                               NASHI_CODEX_SANDBOX="on", TEST_CASE=case,
-                               NASHI_LONG_RUN_LIMIT_S="invalid")
-                    env.pop("NASHI_AGENT_SESSION", None)
-                    done = subprocess.run([os.path.join(HARNESS, "agent-run"), "--preflight"],
-                                          capture_output=True, env=env, text=True, timeout=20)
-                    if case == "preflight-live":
-                        self.assertEqual((done.returncode, done.stdout, done.stderr), (0, "", ""))
-                    else:
-                        self.assertEqual(done.returncode, 1)
-                        self.assertIn("the run did not survive its starting command", done.stdout)
-                        self.assertIn("state=exited\nexit=killed", done.stdout)
-                        self.assertIn("allow those namespaces", done.stdout)
-                        self.assertIn("set `NASHI_CODEX_SANDBOX=off` in ~/.nashi.env", done.stdout)
-
     def run_case(self, sandbox, case, *, tool_cleanup=False):
         scratch = Path(HARNESS).parent / ".harness"
         scratch.mkdir(exist_ok=True)
@@ -621,6 +586,9 @@ start = re.search(r"First run exactly this command:\\n(.+)", task)[1]
 wait = re.search(r"in a later tool call:\\n(.+)", task)[1]
 assert "sleep 20 &&" in start
 if tool(0, start).returncode == 0 and case != "no-wait":
+    if case == "preflight-killed":
+        pid = int((cwd / ".harness/long-run/codex-session-check/pid").read_text())
+        os.kill(pid, 9)
     result = tool(1, wait)
     assert result.stdout.startswith("state=exited\\n")
     if case == "missing-file":
@@ -727,6 +695,29 @@ class CodexSessionCheckTest(unittest.TestCase):
                 self.assertIn(reason, answer["reason"])
         self.assertEqual(self.sessions.read_text().splitlines(), ["session"] * 6)
         self.assertEqual(list((self.repo / ".harness").iterdir()), [])
+
+    def test_sandbox_preflight_requires_the_detached_run_to_survive(self):
+        for case, code, detail in (
+                ("works", 0, ""),
+                ("preflight-killed", 1, "state=exited\nexit=killed"),
+                ("undetermined", 0, "warning: Codex long-run check undetermined")):
+            with self.subTest(case=case):
+                done = subprocess.run(["harness/agent-run", "--preflight"], cwd=self.repo,
+                                      env=dict(self.env, TEST_CHECK_CASE=case),
+                                      capture_output=True, text=True, timeout=15)
+                self.assertEqual(done.returncode, code, done.stdout + done.stderr)
+                if case == "works":
+                    self.assertEqual((done.stdout, done.stderr), ("", ""))
+                elif case == "preflight-killed":
+                    self.assertIn("Codex long-run check failed", done.stdout)
+                    self.assertIn(detail, done.stdout)
+                    self.assertIn("worker wrapper signal 9", done.stdout)
+                    self.assertIn("transport directory: <transport> uid=", done.stdout)
+                    self.assertIn("mode=0700", done.stdout)
+                else:
+                    self.assertIn(detail, done.stderr)
+                    self.assertIn("usage limit reached", done.stderr)
+        self.assertEqual(self.sessions.read_text().splitlines(), ["session"] * 3)
 
     def test_judge_reports_deadline_failures_with_captured_output(self):
         for case, reason in (("deadline", "Codex exceeded the session deadline"),

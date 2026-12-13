@@ -680,8 +680,8 @@ def start_loop():
         print("dispatch: already running (pid %s)" % pid)
         return 0
     check = tool("harness/agent-run", "--preflight")
+    sys.stderr.write(check.stdout + check.stderr)
     if check.returncode != 0:
-        sys.stderr.write(check.stdout + check.stderr)
         sys.stderr.write("dispatch: not started: a role cannot run on this machine (see above)\n")
         return 1
     os.makedirs(DISPATCH, exist_ok=True)
