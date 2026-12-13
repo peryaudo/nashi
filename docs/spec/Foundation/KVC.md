@@ -428,3 +428,23 @@ No golden of this area exists yet. Earlier areas' goldens send keys to the root 
 
 Everything under "Unspecified" is not probed. The inputs that settle each item are given
 there.
+
+## Ended the process
+
+On the oracle, an uncaught Objective-C exception from KVC ends the host process; Swift cannot
+catch it. Observed calls (receiver: an NSObject subclass or a collection; the calls were last
+in their probe, and the probes are discarded):
+
+- `value(forKey:)` on a receiver with no accessor, ivar or `valueForUndefinedKey:` override,
+  also for the key `""`; likewise `value(forKeyPath:)` with a key path made of `.` only, empty,
+  or with a leading, trailing or doubled dot (the empty segment becomes an undefined key).
+- `setValue(_:forKey:)` for a missing key without a `setValue:forUndefinedKey:` override.
+- `setValue(nil, forKey:)` on a scalar property without a `setNilValueForKey:` override.
+- `value(forKeyPath: "@count")` on a plain object (the operator is read as a key).
+- `value(forKeyPath:)` with an unknown operator, or `@unionOfObjects`-style operators the
+  receiver class does not implement (`NSSet` and `@unionOfSets`): NSInvalidArgumentException.
+
+Precondition (general): the key or operator is not handled by the receiver and no override
+turns the failure into a value. Public probes one step short: the keys that exist, overrides
+of `valueForUndefinedKey:`, `setValue:forUndefinedKey:` and `setNilValueForKey:` (`s4_nil_override`,
+the U and M probes), and operators on collections that support them.
