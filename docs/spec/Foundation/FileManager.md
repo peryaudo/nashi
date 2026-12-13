@@ -1136,3 +1136,8 @@ At `8d4ce55bb`, `harness/long-run wait filemanager` returned
 `make conform FILTER=Foundation/FileManager`. The only output was the
 conform invocation. Both TypeIndex entries matched main in key order and
 values, and the target area was listed once.
+
+At `3c0f144d6`, `harness/long-run wait fm-target-dec13` reported
+`state=exited` and `exit=killed` for
+`make conform FILTER=Foundation/FileManager`. The judge printed only its
+invocation. The target verdict and the package-classification finding remain open.
