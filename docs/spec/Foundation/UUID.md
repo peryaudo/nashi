@@ -271,10 +271,9 @@ golden of that text; each is repaired under its id.
   No probe repair or added probe in this item can close that gap: any call that names the method
   on Darwin under the current pin does not build (K5), and moving the pin is a toolchain switch
   with a re-capture of the goldens (ADR-0037), outside this area.
-  The golden records `compiles` as true whether or not the call was compiled, so its content alone
-  never confirms the signature: the confirmation is that the oracle that made it was pinned to
-  Xcode 26.4 or later. The record cannot name the branch taken, since the Nashi build compiles the
-  call and has to match the golden.
+  Both compiler branches record `compiles: true`. To confirm the signature, check the Xcode
+  version used to build the probe for the oracle run. Confirming runtime behavior also requires
+  an iOS 26.4 or later simulator and the deterministic generator case above.
 
 ## Declarations
 
@@ -298,7 +297,7 @@ golden of that text; each is repaired under its id.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
   not declare the method (K5), so the probe names it on Darwin only under `compiler(>=6.3)`: its
   golden of Xcode 26.3 attests nothing about the signature, which rests on D-random and OSS until
-  an oracle of iOS 26.4 or later compiles it, and its Linux build checks that Nashi declares it. The older
+  an oracle run builds it with the iOS 26.4 SDK or later. The Linux build checks the Nashi declaration. The older
   `compile_random_using` only makes a `UUID()`. `tools/api-coverage` counts the entry as current,
   so a passing guarded probe covers it there without any oracle confirmation of the signature.
 - `NSUUID.init(UUIDBytes:)` and `NSUUID.init(UUIDString:)` name no compile probe, being
