@@ -36,6 +36,7 @@ Fetched 2026-12-12, one page at a time, more than one second apart.
 | [LDh] | apple-oss-distributions/libdispatch, `dispatch/data.h` (fetched 2026-12-13): https://github.com/apple-oss-distributions/libdispatch/blob/main/dispatch/data.h |
 | [DDf] | https://developer.apple.com/documentation/dispatch/dispatch_data_destructor_free |
 | [DDm] | https://developer.apple.com/documentation/dispatch/dispatch_data_destructor_munmap |
+| [SGB] | swiftlang/swift, `lib/SILGen/SILGenBridging.cpp`, `main` branch (fetched 2026-12-13): https://github.com/swiftlang/swift/blob/main/lib/SILGen/SILGenBridging.cpp |
 
 [BPT] and [POC] give no concrete class names. [libclosure] and [ABI] identify the
 storage areas by symbol (`_NSConcreteStackBlock`, `_NSConcreteMallocBlock`,
@@ -362,7 +363,14 @@ constant cannot live there, the Swift constructions of N1–N11 have produced no
 block of that name, and no documented API found here promises to hand a Swift
 caller an uncopied stack block. A framework method might pass one to a method
 that a subclass overrides, but which method does so is undocumented, and the
-answer would describe that framework's internals. The stack pairing therefore
+answer would describe that framework's internals.
+
+The Swift compiler's source is why the Swift constructions give heap blocks.
+`emitFuncToBlock` forms a block on the stack and copies it before handing it on,
+and the thunk through which Objective-C calls an `@objc` method copies each block
+argument before the method's body runs [SGB]. The fetched file is the compiler's
+`main` branch, not necessarily the version the oracle's Xcode ships, so this
+explains N1–N12 and predicts nothing that the goldens do not show. The stack pairing therefore
 has no simulator evidence. The input that would settle it is the class of an
 uncopied Objective-C literal that captures a local variable (D4).
 
