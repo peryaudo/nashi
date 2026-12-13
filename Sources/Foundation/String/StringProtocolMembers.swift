@@ -252,15 +252,21 @@ extension StringProtocol {
     /// The first occurrence of `aString` inside the range, or nil: without a locale as
     /// swift-foundation searches (StringUnlocalizedComparison.swift); with one as the string
     /// class finds it, with the same locale casing as folding; with
-    /// `regularExpression` with grapheme semantics (String memo E3).
+    /// `regularExpression` uses Swift Regex without a locale and ICU with one (String memo Y18).
     public func range<T>(of aString: T, options mask: String.CompareOptions = [], range searchRange: Range<Self.Index>? = nil,
                          locale: Locale? = nil) -> Range<Self.Index>? where T: StringProtocol {
         let units = nashiUnits, wanted = Array(aString.utf16)
         let range = searchRange.map(nashiOffsets) ?? 0..<units.count
         if mask.contains(.regularExpression) {
             // The first match wins even with backwards (String memo E3).
-            guard mask.isSubset(of: [.regularExpression, .caseInsensitive, .anchored, .backwards]) else {
+            guard mask.isSubset(of: [.regularExpression, .caseInsensitive, .anchored, .backwards,
+                                    .diacriticInsensitive, .widthInsensitive]) else {
                 nashiUnimplemented("StringProtocol.range(of:options:range:locale:)")
+            }
+            if locale != nil {
+                let matches = expressionMatches(wanted, in: units, range: range, mask, first: true)
+                guard let match = matches.first, let bounds = match[0] else { return nil }
+                return nashiIndexes(bounds)
             }
             let text = Substring(self)[nashiIndexes(range)]
             guard let regex = try? Regex(String(aString)) else { return nil }

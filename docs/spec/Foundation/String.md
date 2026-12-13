@@ -301,15 +301,20 @@ Each item is followed by the public probes that record it.
 
 `range(of:options:range:locale:)` with `regularExpression`, `anchored`,
 `caseInsensitive` and a folding option on a slice
-- Whether `diacriticInsensitive` or `widthInsensitive` changes the result for
-  accented or full-width text, in an explicit subrange of a slice with a
-  nonzero origin, with a nil and an `en_US` locale
-  (`range_regex_anchored_diacritic_substring`,
-  `range_regex_anchored_width_substring`). Each records the search with and
-  without the extra option, matching forms as controls, and a range that
-  starts before the match. Nashi guards these combinations; the
-  swift-foundation regex branch in `String+Comparison.swift` consults only
-  `anchored` and `caseInsensitive`.
+- Y18. Adding `diacriticInsensitive` or `widthInsensitive` leaves every
+  recorded result unchanged in the anchored case-insensitive searches with
+  nil and `en_US` locales (`range_regex_anchored_diacritic_substring`,
+  `range_regex_anchored_width_substring`). The unaccented pattern on
+  decomposed text gives nil with a nil locale and returns 14..<18 with
+  `en_US`, excluding the combining mark in base-relative UTF-16 units.
+  The other accent and width mismatches give nil. Matching forms give the
+  recorded ranges, and a range starting before the match gives nil.
+  The swift-foundation regex branch in `String+Comparison.swift` consults
+  only `anchored` and `caseInsensitive`.
+- Not probed: anchored case-insensitive regex with both folding flags on
+  a nonzero-origin slice containing decomposed accents and full-width text,
+  or the corresponding unanchored search with a non-nil locale and an
+  explicit subrange.
 
 `rangeOfCharacter(from:options:range:)` on a slice with split bounds
 - With backwards search and split surrogate pairs at both bounds, the lower-pair
