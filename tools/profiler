@@ -7,7 +7,8 @@
 Serves one page on --host (./dev passes 0.0.0.0, so that the human reads it from another machine
 on the network) and the JSON behind it at /api/data. Read-only: it reads the transcripts of
 this repository's sessions (Claude Code's and Codex's), the logs of the flows and /proc, and writes
-only its utilization samples under ~/.cache/nashi-profiler/. When this file changes, the server
+only its utilization samples under ~/.cache/nashi-profiler/. It samples tools/dispatch status --json
+in the background and shares the latest result and its time across pages. When this file changes, the server
 checks that the edit compiles before restarting in place. Open pages reload on their next poll.
 
 Transcripts (DIR, by default ~/.claude/projects/<repo path with "/" and "." replaced by "-">):
@@ -29,7 +30,8 @@ Codex sessions (--codex-dir, by default $CODEX_HOME/sessions or ~/.codex/session
                         Codex counts cached input inside input_tokens: the uncached part is the
                         difference. No cache-expiry event is derived for Codex.
 
-Flow logs (--state-dir, by default harness/state): runs/<slug>/log and history/<slug>.<n>/log, written
+Flow logs and dispatcher state (--state-dir, by default $NASHI_STATE_DIR or harness/state):
+runs/<slug>/log and history/<slug>.<n>/log, written
 by harness/run-flow. Each command from `shell start` to `shell end` counts toward the loop's
 wall clock and its time by category (by COMMANDS), with no agent role. Role percentages use
 only agent time, including older nashi-runner sessions. The driver logs the "phases" seconds
@@ -79,6 +81,8 @@ import glob
 import json
 import os
 import re
+import signal
+import subprocess
 import sys
 import threading
 import time
@@ -92,6 +96,7 @@ VERSION = sha256(SCRIPT.read_bytes()).hexdigest()
 ROOT = str(SCRIPT.parent.parent)
 CACHE = os.path.expanduser("~/.cache/nashi-profiler")
 SAMPLE_S, WINDOW_S, EXPIRY_S, RUNNING_S = 5, 24 * 3600, 300, 360
+DISPATCH_TIMEOUT_S = 10
 CATS = ["llm", "wait", "build", "test", "oracle", "other"]
 TOKEN_KEYS = ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens",
               "cache_creation_1h_tokens")
@@ -470,6 +475,67 @@ class Machine:
                  round(max(r[2] for r in rows[i:i + step]), 1)] for i in range(0, len(rows), step)]
 
 
+def dispatch_status(state):
+    """Read the fields shown on the page (harness/dispatch-status.md, version 1)."""
+    with subprocess.Popen(["tools/dispatch", "status", "--json"], cwd=ROOT,
+                          env=dict(os.environ, NASHI_STATE_DIR=os.path.abspath(state)),
+                          stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                          start_new_session=True) as command:
+        try:
+            out, err = command.communicate(timeout=DISPATCH_TIMEOUT_S)
+        except subprocess.TimeoutExpired:
+            # Stop the load sampler and any other children with the command.
+            os.killpg(command.pid, signal.SIGKILL)
+            raise
+        if command.returncode:
+            detail = (err or out).decode(errors="replace").strip()
+            raise ValueError(f"dispatch status exited {command.returncode}" + (f": {detail}" if detail else ""))
+    return parse_dispatch_status(out)
+
+
+def parse_dispatch_status(out):
+    def unique(pairs):
+        obj = dict(pairs)
+        if len(obj) != len(pairs):
+            raise ValueError("duplicate key in dispatch status")
+        return obj
+
+    def field(obj, key, kind):
+        if not isinstance(obj, dict) or type(obj.get(key)) is not kind:
+            raise ValueError(f"invalid dispatch status field: {key}")
+        if kind is int and abs(obj[key]) >= 2**53:
+            raise ValueError(f"dispatch status integer outside browser precision: {key}")
+        return obj[key]
+
+    answer = json.loads(out, object_pairs_hook=unique)
+    dispatcher = field(answer, "dispatcher", dict)
+    pid = dispatcher.get("pid")
+    if "pid" not in dispatcher or (pid is not None and field(dispatcher, "pid", int) <= 0):
+        raise ValueError("invalid dispatcher pid")
+    paused = field(dispatcher, "paused", bool)
+    load = field(answer, "load", dict)
+    if load:
+        for key in ("cpu_busy", "mem_available_gib"):
+            value = load.get(key)
+            if type(value) not in (float, int) or not 0 <= value < 2**53:
+                raise ValueError(f"invalid load field: {key}")
+        if load["cpu_busy"] > 100 or field(load, "items", int) < 0:
+            raise ValueError("invalid dispatcher load")
+        load = {"cpu_busy": load["cpu_busy"], "mem_available_gib": load["mem_available_gib"],
+                "items": load["items"], "room": field(load, "room", bool)}
+    runs = [{"item": field(r, "item", str), "flow": field(r, "flow", str),
+             "minutes": field(r, "minutes", int), "phase": field(r, "phase", str),
+             "alive": field(r, "alive", bool)} for r in field(answer, "runs", list)]
+    runnable = field(answer, "runnable", list)
+    held = field(answer, "held", dict)
+    stuck = field(answer, "stuck", list)
+    inbox = field(answer, "planner_inbox", int)
+    if inbox < 0 or not all(isinstance(s, str) for s in [*runnable, *held.values(), *stuck]):
+        raise ValueError("invalid dispatcher queue")
+    return {"dispatcher": {"pid": pid, "paused": paused}, "load": load,
+            "runs": runs, "runnable": runnable, "held": held, "stuck_count": len(stuck), "planner_inbox": inbox}
+
+
 class Profiler:
     def __init__(self, projects, codex=None, state=None):
         self.projects, self.codex, self.state = projects, codex, state
@@ -585,6 +651,8 @@ h1{font-size:16px;margin:0 0 4px} h2{font-size:14px;margin:18px 0 6px}
 .name{font-weight:600} .dim{color:#777} .red{color:#c22;font-weight:600}
 table{border-collapse:collapse;margin-top:4px} td,th{padding:1px 8px;text-align:right;font-variant-numeric:tabular-nums}
 th{font-weight:500;color:#555} td:first-child,th:first-child{text-align:left}
+#dispatch-status{overflow-wrap:anywhere;overflow-x:auto}
+#dispatch-status :is(th,td):not(:nth-child(3)){text-align:left}
 .key span{display:inline-block;margin-right:12px} .key i{display:inline-block;width:10px;height:10px;margin-right:4px}
 svg{display:block;width:100%}
 .label{color:#555;margin-top:6px} .label .key span{margin:0 0 0 10px} .model{margin-top:2px} summary{cursor:pointer}
@@ -595,6 +663,8 @@ Time by category also includes commands run directly by the flow. The black tick
 A usage-limit wait of the supervisor that leaves no marker in its transcript cannot be told from idle time and is not counted.</div>
 <h2>Machine utilization (last 24 h; <span style="color:#1f77b4">CPU busy %</span>, <span style="color:#e6862a">memory used %</span>; grey lines: loop starts and ends)</h2>
 <div class="row"><svg id="strip" viewBox="0 0 1000 90" preserveAspectRatio="none" height="90"></svg></div>
+<h2>Dispatcher status</h2>
+<div class="row" id="dispatch-status">Waiting for dispatcher status…</div>
 <h2>Totals</h2>
 <div class="dim">All totals cover the last 24 hours. For work that started earlier, only time inside the window counts.
 Tokens and cost count for requests that started in the window.</div>
@@ -611,7 +681,7 @@ const ROLES={supervisor:"#4c78a8",planner:"#f58518","spec-author":"#54a24b","pro
   implementer:"#e45756",reviewer:"#72b7b2",runner:"#eeca3b"};
 const SPARE=["#ff9da6","#9d755d","#bab0ac","#17becf","#bcbd22"];
 const roleColor=role=>{if(ROLES[role])return ROLES[role];let h=0;for(const c of role)h=(h*31+c.charCodeAt(0))>>>0;return SPARE[h%SPARE.length]};
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function dur(s){s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+" h ":"")+(h||m?m+" min ":"")+s%60+" s"}
 const num=n=>n.toLocaleString("en-US");
 const pct=(v,sum)=>(100*v/sum).toFixed(1)+"%";
@@ -675,6 +745,22 @@ function strip(d){
   const last=d.machine[d.machine.length-1];
   if(last)out+=`<rect x="0" y="0" width="1000" height="90" fill="transparent"><title>now: CPU ${last[1]}%, memory ${last[2]}%</title></rect>`;
   document.getElementById("strip").innerHTML=out}
+function dispatchStatus(sample,now){
+  if(!sample)return "Waiting for dispatcher status…";
+  const age=`<span class="dim"> · updated ${esc(dur(Math.max(0,now-sample.at)))} ago</span>`;
+  if(sample.error)return `<span class="red">${esc(sample.error)}</span>${age}`;
+  const {dispatcher,load,runs,runnable,held,stuck_count,planner_inbox}=sample.status;
+  const state=dispatcher.pid?`running (pid ${esc(dispatcher.pid)})`:'<span class="red">NOT running</span>';
+  const usage=load.room===undefined?'<span class="red">Load unavailable</span>':
+    `Load: CPU ${esc(load.cpu_busy)}% busy · ${esc(load.mem_available_gib)} GiB available · items: ${esc(load.items)} · room: ${load.room?"yes":"no"}`;
+  const rows=runs.map(r=>`<tr><td>${esc(r.item)}</td><td>${esc(r.flow)}</td><td>${esc(r.minutes)}</td><td>${esc(r.phase)}${r.alive?"":' <span class="red">(ended, not yet recorded)</span>'}</td></tr>`).join("");
+  const holds=Object.entries(held).map(([item,until])=>`${esc(item)} (${esc(until)})`).join(", ");
+  return `<div><strong>${state}${dispatcher.paused?", paused":""}</strong>${age}</div>
+    <div>${usage}</div>
+    ${rows?`<table><thead><tr><th>Item</th><th>Flow</th><th>Minutes</th><th>Phase</th></tr></thead><tbody>${rows}</tbody></table>`:"<div>Runs: none</div>"}
+    <div>Runnable: ${runnable.map(esc).join(", ")||"none"}</div>
+    <div>Held: ${holds||"none"}</div>
+    <div>Stuck: ${esc(stuck_count)} · Planner inbox: ${esc(planner_inbox)}</div>`}
 const VERSION="@VERSION@";
 const OPEN=new Set();
 document.addEventListener("toggle",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k!==undefined)e.target.open?OPEN.add(k):OPEN.delete(k)},true);
@@ -682,6 +768,7 @@ async function tick(){
   try{const d=await (await fetch("/api/data")).json();
     if(d.version!==VERSION)return location.reload();
     strip(d);
+    document.getElementById("dispatch-status").innerHTML=dispatchStatus(d.dispatch_status,d.now);
     document.getElementById("total").innerHTML=row(d.total)+row(d.planner)+row(d.console);
     document.getElementById("loops").innerHTML=d.loops.map(row).join("")||'<div class="dim">no loops in the last 24 hours</div>';
   }catch(e){}
@@ -695,6 +782,22 @@ class ProfilerServer(ThreadingHTTPServer):
     seen = VERSION
     pending = False
     next_check = 0
+    sampler = None
+    dispatch_status = None
+
+    def start_sample(self):
+        self.sampler = threading.Thread(target=self.sample, daemon=True)
+        self.sampler.start()
+
+    def sample(self):
+        try:
+            result = {"status": dispatch_status(self.state)}
+        except subprocess.TimeoutExpired:
+            result = {"error": f"dispatch status timed out after {DISPATCH_TIMEOUT_S} s"}
+        except (OSError, ValueError, RecursionError) as error:
+            result = {"error": str(error)}
+        self.dispatch_status = dict(result, at=time.time())
+        self.next_sample = time.monotonic() + SAMPLE_S
 
     def service_actions(self):
         # serve_forever calls this both between requests and on idle polls.
@@ -702,6 +805,13 @@ class ProfilerServer(ThreadingHTTPServer):
         if now < self.next_check:
             return
         self.next_check = now + 0.5
+        if self.sampler is not None:
+            # Only the serving loop starts samples. Even a reload waits for the previous one.
+            if self.sampler.is_alive():
+                return
+            if now >= self.next_sample:
+                self.start_sample()
+                return
         try:
             if not SCRIPT.is_file():
                 return
@@ -733,14 +843,15 @@ def main():
     parser.add_argument("--projects-dir", default=os.path.join(
         os.path.expanduser("~/.claude/projects"), ROOT.replace("/", "-").replace(".", "-")))
     parser.add_argument("--codex-dir", default=os.path.join(os.environ.get("CODEX_HOME") or os.path.expanduser("~/.codex"), "sessions"))
-    parser.add_argument("--state-dir", default=os.path.join(ROOT, "harness", "state"))
+    parser.add_argument("--state-dir", default=os.environ.get("NASHI_STATE_DIR") or os.path.join(ROOT, "harness", "state"))
     args = parser.parse_args()
     profiler = Profiler(args.projects_dir, args.codex_dir, args.state_dir)
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             if self.path == "/api/data":
-                body, kind = json.dumps(profiler.data()).encode(), "application/json"
+                sample = self.server.dispatch_status
+                body, kind = json.dumps(dict(profiler.data(), dispatch_status=sample)).encode(), "application/json"
             elif self.path == "/":
                 body, kind = PAGE.encode(), "text/html; charset=utf-8"
             else:
@@ -756,6 +867,8 @@ def main():
             pass
 
     server = ProfilerServer((args.host, args.port), Handler)
+    server.state = args.state_dir
+    server.start_sample()
     print(f"profiler: http://{args.host}:{args.port}/", flush=True)
     try:
         server.serve_forever()

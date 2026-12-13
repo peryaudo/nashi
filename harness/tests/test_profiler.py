@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Tests of tools/profiler restarts and loop, planner and console totals, run by `make check`.
-The restart tests run a temporary copy with an isolated home. The totals use the worker
+"""Tests of tools/profiler restarts, dispatcher status and totals, run by `make check`.
+The HTTP tests run a temporary copy with an isolated home. The totals use the worker
 sessions harness/agent-run starts (Claude Code's transcripts and Codex's rollout files) and the
 commands harness/run-flow runs itself (its log), each from files written here in the shape the
 programs write them (the Codex lines are cut from a rollout of codex-cli 0.177.1)."""
@@ -14,6 +14,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from http.client import HTTPConnection
 from importlib.machinery import SourceFileLoader
@@ -90,11 +91,11 @@ class ScriptPath(unittest.TestCase):
                     read.assert_called_once_with(script)
 
 
-class Restart(unittest.TestCase):
+class LiveServer(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        home = Path(tmp.name)
+        home = self.home = Path(tmp.name)
         self.script = home / "repo/tools/profiler"
         self.script.parent.mkdir(parents=True)
         self.source = (Path(ROOT) / "tools/profiler").read_text()
@@ -108,13 +109,14 @@ class Restart(unittest.TestCase):
             directory = home / (name + " data")
             directory.mkdir()
             self.argv.extend(["--" + name + "-dir", str(directory)])
-        self.server = subprocess.Popen([sys.executable, *self.argv], cwd=home, env=dict(os.environ, HOME=str(home)),
+
+    def start_server(self):
+        self.server = subprocess.Popen([sys.executable, *self.argv], cwd=self.home, env=dict(os.environ, HOME=str(self.home)),
                                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
         self.addCleanup(self.server.stdout.close)
         self.addCleanup(self.stop)
         self.banner = f"profiler: http://{self.host}:{self.port}/"
         self.assertEqual(self.log_line(), self.banner)
-        self.page, self.version = self.served()
 
     def stop(self):
         self.server.terminate()
@@ -135,6 +137,18 @@ class Restart(unittest.TestCase):
         finally:
             connection.close()
 
+    def run_page(self, page, data, browser):
+        script = page.split("<script>", 1)[1].split("</script>", 1)[0]
+        return subprocess.run(["node", "-e", browser + script], input=data, text=True,
+                              stdout=subprocess.PIPE, check=True, timeout=5).stdout.splitlines()
+
+
+class Restart(LiveServer):
+    def setUp(self):
+        super().setUp()
+        self.start_server()
+        self.page, self.version = self.served()
+
     def served(self):
         page = self.get("/")
         version = json.loads(self.get("/api/data"))["version"]
@@ -150,9 +164,7 @@ const fetch=async path=>({json:async()=>path==="/api/data"?data:null});
 const location={reload(){console.log("reload")}};
 const setTimeout=()=>console.log("poll");
 """
-        script = page.split("<script>", 1)[1].split("</script>", 1)[0]
-        return subprocess.run(["node", "-e", browser + script], input=self.get("/api/data"),
-                              text=True, stdout=subprocess.PIPE, check=True, timeout=5).stdout.splitlines()
+        return self.run_page(page, self.get("/api/data"), browser)
 
     def install_update(self):
         # Make the new page identify the process that actually serves it.
@@ -177,6 +189,169 @@ const setTimeout=()=>console.log("poll");
         self.assertRegex(self.log_line(), r"^profiler: keeping current code: invalid syntax ")
         self.assertEqual(self.served(), (self.page, self.version))
         self.install_update()
+
+
+class DispatcherStatus(LiveServer):
+    # harness/dispatch-status.md, version 1
+    answer = {
+        "dispatcher": {"pid": 712, "paused": True},
+        "load": {"cpu_busy": 3.2, "mem_available_gib": 12, "items": 1, "room": False},
+        "runs": [{"item": 'A/<b>&"', "flow": "fix&", "minutes": 7, "phase": "<script>",
+                  "alive": False, "ended_unrecorded": True, "last": "private log"},
+                 {"item": "B/Live", "flow": "area", "minutes": 12, "phase": "Build",
+                  "alive": True, "ended_unrecorded": False, "last": ""}],
+        "runnable": ["C/<next>", "D/Foo"], "held": {"E/&": "13:45", "F/Bar": "until released"},
+        "stuck": ["one", "two"], "planner_inbox": 3, "events": [{"event": "private event"}],
+    }
+
+    def start_with(self, body):
+        command = self.script.with_name("dispatch")
+        self.calls = command.with_name("calls")
+        command.write_text("""#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+import json, sys, time
+from pathlib import Path
+with Path(__file__).with_name("calls").open("a") as f:
+    print(json.dumps(sys.argv[1:]), file=f)
+""" + body)
+        command.chmod(0o755)
+        self.start_server()
+
+    def data(self):
+        return json.loads(self.get("/api/data"))
+
+    def reply(self, timeout=5, previous=None):
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            data = self.data()
+            sample = data["dispatch_status"]
+            if sample != previous:
+                self.assertTrue(0 < sample["at"] <= data["now"])
+                self.assertEqual(self.calls.read_text().splitlines(), ['["status", "--json"]'] * (2 if previous else 1))
+                return data
+            time.sleep(0.05)
+        self.fail("no dispatcher status")
+
+    def render(self, data):
+        page = self.get("/")
+        self.assertLess(page.index("<h2>Machine utilization"), page.index("<h2>Dispatcher status</h2>"))
+        self.assertLess(page.index("<h2>Dispatcher status</h2>"), page.index("<h2>Totals</h2>"))
+        self.assertIn('id="dispatch-status"', page)
+        browser = """
+const data=JSON.parse(require("fs").readFileSync(0,"utf8")), section={};
+const document={addEventListener(){},getElementById(id){return id==="dispatch-status"?section:{}}};
+let polls=0;
+const fetch=async path=>({json:async()=>path!=="/api/data"?null:polls?data:{...data,dispatch_status:null}});
+const setTimeout=next=>{console.log(JSON.stringify(section.innerHTML));if(++polls===1)next()};
+"""
+        waiting, html = self.run_page(page, json.dumps(data), browser)
+        self.assertEqual(json.loads(waiting), "Waiting for dispatcher status…")
+        return json.loads(html)
+
+    def test_page_uses_command_answer_and_escapes_it(self):
+        self.start_with(f"print({json.dumps(self.answer)!r})")
+        data = self.reply()
+        sample = data["dispatch_status"]
+        expected = dict(self.answer, stuck_count=2, runs=[
+            {k: r[k] for k in ("item", "flow", "minutes", "phase", "alive")} for r in self.answer["runs"]])
+        del expected["events"], expected["stuck"]
+        self.assertEqual(sample["status"], expected)
+        self.assertEqual(self.data()["dispatch_status"], sample)
+        html = self.render(dict(data, now=sample["at"] + 17))
+        for part in ('<span class="dim"> · updated 17 s ago</span>', "<strong>running (pid 712), paused</strong>",
+                     "<div>Load: CPU 3.2% busy · 12 GiB available · items: 1 · room: no</div>",
+                     "<table>", "<th>Item</th><th>Flow</th><th>Minutes</th><th>Phase</th>",
+                     "<tr><td>A/&lt;b&gt;&amp;&quot;</td><td>fix&amp;</td><td>7</td><td>&lt;script&gt; "
+                     '<span class="red">(ended, not yet recorded)</span></td></tr>',
+                     "<tr><td>B/Live</td><td>area</td><td>12</td><td>Build</td></tr>",
+                     "<div>Runnable: C/&lt;next&gt;, D/Foo</div>", "<div>Held: E/&amp; (13:45), F/Bar (until released)</div>",
+                     "<div>Stuck: 2 · Planner inbox: 3</div>"):
+            self.assertIn(part, html)
+        self.assertEqual(html.count("ended, not yet recorded"), 1)
+        self.assertNotIn("<script>", html)
+
+    def test_stopped_dispatcher_still_shows_its_queue(self):
+        answer = dict(self.answer, dispatcher={"pid": None, "paused": False}, runs=[], load={})
+        self.start_with(f"print({json.dumps(answer)!r})")
+        html = self.render(self.reply())
+        self.assertIn('<span class="red">NOT running</span>', html)
+        self.assertIn('<span class="red">Load unavailable</span>', html)
+        self.assertIn("Runs: none</div>", html)
+        self.assertIn("Runnable: C/&lt;next&gt;, D/Foo</div>", html)
+
+    def test_failed_command_carries_exit_and_escaped_diagnostic(self):
+        self.start_with('print("bad <queue>", file=sys.stderr)\nsys.exit(9)')
+        data = self.reply()
+        self.assertEqual(data["dispatch_status"]["error"], "dispatch status exited 9: bad <queue>")
+        self.assertIn('<span class="red">dispatch status exited 9: bad &lt;queue&gt;</span>', self.render(data))
+
+    def test_slow_command_runs_once_without_blocking_requests_and_times_out(self):
+        self.start_with(f"""
+if len(Path(__file__).with_name("calls").read_text().splitlines()) == 1:
+    time.sleep(30)
+print({json.dumps(self.answer)!r})
+""")
+        deadline = time.monotonic() + 5
+        while not self.calls.exists() and time.monotonic() < deadline:
+            time.sleep(0.02)
+        self.assertTrue(self.calls.exists(), "no sample started before the first request")
+        start = time.monotonic()
+        for _ in range(8):
+            self.assertIsNone(self.data()["dispatch_status"])
+        self.assertLess(time.monotonic() - start, 2)
+        data = self.reply(timeout=15)
+        failed = data["dispatch_status"]
+        self.assertEqual(failed["error"], "dispatch status timed out after 10 s")
+        self.assertIn('<span class="red">dispatch status timed out after 10 s</span>', self.render(data))
+        updated = self.reply(timeout=9, previous=failed)["dispatch_status"]
+        self.assertGreaterEqual(updated["at"] - failed["at"], 5)
+        self.assertEqual(updated["status"]["dispatcher"], self.answer["dispatcher"])
+
+    def test_malformed_answer_is_a_failure(self):
+        self.start_with("""print('{"dispatcher": {}, "dispatcher": {}}')""")
+        data = self.reply()
+        self.assertEqual(data["dispatch_status"]["error"], "duplicate key in dispatch status")
+        self.assertIn('<span class="red">duplicate key in dispatch status</span>', self.render(data))
+
+    def test_invalid_status_fields_are_rejected(self):
+        parse = load().parse_dispatch_status
+        for answer in ({}, dict(self.answer, runs=[{}]), dict(self.answer, held=[]),
+                       dict(self.answer, dispatcher={"pid": 0, "paused": False}),
+                       dict(self.answer, planner_inbox=True), dict(self.answer, planner_inbox=-1),
+                       dict(self.answer, planner_inbox=2**53)):
+            with self.subTest(answer=answer), self.assertRaises(ValueError):
+                parse(json.dumps(answer))
+        for key, value in (("cpu_busy", float("nan")), ("cpu_busy", 101), ("mem_available_gib", float("inf")),
+                           ("mem_available_gib", -1), ("items", -1), ("room", 1)):
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                parse(json.dumps(dict(self.answer, load={**self.answer["load"], key: value})))
+
+    def test_only_exact_executable_or_symlink_to_it_can_supply_status(self):
+        module = load()
+        module.ROOT = self.script.parents[1]
+        command = self.script.with_name("dispatch")
+        for name in (".dispatch", "Dispatch"):
+            other = command.with_name(name)
+            other.write_text(f"#!/bin/sh\n# SPDX-License-Identifier: Apache-2.0\necho '{json.dumps(self.answer)}'\n")
+            other.chmod(0o755)
+        for kind in ("missing", "directory", "fifo", "broken link", "non-executable"):
+            with self.subTest(kind=kind):
+                if kind == "directory":
+                    command.mkdir()
+                elif kind == "fifo":
+                    os.mkfifo(command)
+                elif kind == "broken link":
+                    command.symlink_to("missing")
+                elif kind == "non-executable":
+                    command.touch()
+                with self.assertRaises(OSError):
+                    module.dispatch_status(self.home)
+                if command.is_dir():
+                    command.rmdir()
+                else:
+                    command.unlink(missing_ok=True)
+        command.symlink_to("Dispatch")
+        self.assertEqual(module.dispatch_status(self.home)["dispatcher"], self.answer["dispatcher"])
 
 
 class Sources(unittest.TestCase):

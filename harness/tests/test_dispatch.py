@@ -587,6 +587,25 @@ class CommittedBacklogTest(Scratch):
         self.commit_backlog()
         self.assertEqual(self.starts(), [dict(ARGS, milestone=0)])
 
+    def test_status_snapshot_for_profiler(self):
+        # harness/dispatch-status.md, version 1
+        state = Path(self.root, "harness/state")
+        write(state / "dispatch/control.json", '{"paused": true}')
+        write(state / "dispatch/memory.json", json.dumps({"hold": {ITEM: 1e18}}))
+        write(state / "runs/demo/meta.json", '{"id": "A/Ended", "flow": "fix"}')
+        write(state / "runs/demo/log", "t phase Review\nt done\n")
+        load = {"cpu_busy": 14.5, "mem_available_gib": 32, "items": 0, "room": True}
+        write(Path(self.root, "tools/load"), f"#!/bin/sh\necho '{json.dumps(load)}'\n", 0o755)
+        status = self.dispatch("status", "--json")
+        self.assertEqual(status.returncode, 0, status.stderr)
+        self.assertEqual(json.loads(status.stdout), {
+            "dispatcher": {"pid": None, "paused": True}, "load": load,
+            "runs": [{"item": "A/Ended", "flow": "fix", "alive": False, "minutes": 0,
+                      "phase": "Review", "last": "t done", "ended_unrecorded": True}],
+            "runnable": [ITEM], "held": {ITEM: "until released"}, "stuck": [],
+            "planner_inbox": 0, "events": [],
+        })
+
     def test_text_status_prints_committed_stuck_count_inbox_and_last_events(self):
         state = Path(self.root, "harness/state/dispatch")
         events = ['{"event": "dispatcher-started", "pid": 123}', '{"event": "dispatcher-stopped", "pid": 123}']

@@ -512,6 +512,7 @@ def run_loop():
 
 
 def status(as_json):
+    """The JSON snapshot is shared with tools/profiler (harness/dispatch-status.md, version 1)."""
     control = read_json(path("control.json"), {})
     memory = read_json(path("memory.json"), {})
     now = time.time()
