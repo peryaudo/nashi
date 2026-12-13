@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/unit_coder_number_text_symbol_read_twin",
+  "records": [
+    {
+      "key": "integer.symbol",
+      "kind": "value",
+      "value": "-40"
+    },
+    {
+      "key": "integer.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "fraction.symbol",
+      "kind": "value",
+      "value": "0.125"
+    },
+    {
+      "key": "fraction.count",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "109d6390ce84917d91a9192edee5e79bf84a4c6f828ac115ed837b701e5b9af2"
+}

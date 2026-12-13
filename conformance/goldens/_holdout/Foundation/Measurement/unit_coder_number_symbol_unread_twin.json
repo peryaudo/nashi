@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/unit_coder_number_symbol_unread_twin",
+  "records": [
+    {
+      "key": "integer.coefficient",
+      "kind": "value",
+      "value": 12.5
+    },
+    {
+      "key": "integer.base",
+      "kind": "value",
+      "value": 25.0
+    },
+    {
+      "key": "fraction.coefficient",
+      "kind": "value",
+      "value": 12.5
+    },
+    {
+      "key": "fraction.base",
+      "kind": "value",
+      "value": 25.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ecf095b17a102c8495321c1ea7348ca30dee48b64b124d5f84cd0f4ebdd916e"
+}

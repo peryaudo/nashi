@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/unit_coder_number_symbol_unread",
+  "records": [
+    {
+      "key": "integer.coefficient",
+      "kind": "value",
+      "value": 2.5
+    },
+    {
+      "key": "integer.base",
+      "kind": "value",
+      "value": 5.0
+    },
+    {
+      "key": "fraction.coefficient",
+      "kind": "value",
+      "value": 2.5
+    },
+    {
+      "key": "fraction.base",
+      "kind": "value",
+      "value": 5.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "152aa72bd09cb0736b603be73040b5337f3bad62fd7c0f43b010b7cfa51a4df2"
+}

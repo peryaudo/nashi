@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/unit_coder_number_text_symbol_read",
+  "records": [
+    {
+      "key": "integer.symbol",
+      "kind": "value",
+      "value": "7"
+    },
+    {
+      "key": "integer.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "fraction.symbol",
+      "kind": "value",
+      "value": "-2.5"
+    },
+    {
+      "key": "fraction.count",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df529b2c0dc632ab20b1bc8501f26a8ed9e4125c1535a513f51e16d39442ce5f"
+}
