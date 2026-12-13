@@ -25,6 +25,7 @@ in our own words; pages are cited by URL and not quoted. The pinned oracle is iO
 | D-url | https://developer.apple.com/documentation/foundation/url/resourcevalues(forkeys:), …/urlresourcekey, …/urlresourcekey/ispackagekey, …/urlresourcevalues, …/urlresourcevalues/ispackage |
 | D-pkg | https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFBundles/DocumentPackages/DocumentPackages.html (archived, written for the Mac) |
 | D-uttype | https://developer.apple.com/documentation/uniformtypeidentifiers/defining-file-and-data-types-for-your-app |
+| D-uti | https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/UTIRef/Articles/System-DeclaredUniformTypeIdentifiers.html (archived, types of OS X 10.4, updated 2009-11-17) |
 | SF-F | `S/SwiftFileManager.swift`: the public class, `FileAttributeKey`, `FileAttributeType`, `DirectoryEnumerationOptions` outside Apple's framework build |
 | SF-D | `S/SwiftFileManagerDelegate.swift`: the delegate protocol outside the framework build |
 
@@ -718,7 +719,11 @@ Creation-date readback without read permission
   so neither yields the registry. `UTType.types(tag:tagClass:conformingTo:)` returns an array
   of types, but it too starts from a tag the caller gives
   (https://developer.apple.com/documentation/uniformtypeidentifiers/uttype-swift.struct/types(tag:tagclass:conformingto:)),
-  so it lists no extension that was not asked. Probes can only sample extensions
+  so it lists no extension that was not asked. The archived table of system types [D-uti]
+  does pair conformance with extensions, but it covers OS X 10.4 only and says others may
+  declare more. Its package and bundle rows are no substitute: it names `framework` as a
+  bundle type, which the U27 probes record as not a package, and it has none of `mlpackage`,
+  `appex` or `photoslibrary`, which they record as packages. Probes can only sample extensions
   (`resource_values_package_suffixes_further`, `resource_values_package_suffixes_other` and
   `resource_values_package_suffixes_rest` add samples), and extensions form no bounded domain
   that could be recorded whole (R68), so the full registry stays unverified whatever they
