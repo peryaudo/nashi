@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Locale/available_identifiers_pair_counts",
+  "records": [
+    {
+      "key": "swiftCount",
+      "kind": "value",
+      "value": 1040
+    },
+    {
+      "key": "nsCount",
+      "kind": "value",
+      "value": 1040
+    },
+    {
+      "key": "sameOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameSorted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "swiftUnique",
+      "kind": "value",
+      "value": 1040
+    },
+    {
+      "key": "nsUnique",
+      "kind": "value",
+      "value": 1040
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "706ed77a27ec3ffef27d46c73175a1719a594e463c16cbe44808003d3d0da2b3"
+}
