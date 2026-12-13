@@ -321,6 +321,8 @@ Probe names below are relative to Foundation/DateComponents.
   after parsing.
 - U12. `archive_xml_of_year_month_day` records NS.year, NS.month and NS.day as integers,
   NS.leapMonth as integer zero and NS.repeatedDay as a plist boolean.
+  `archive_xml_of_every_numeric_field` records all fifteen numeric fields as plist
+  integers, including `NS.nanosec` for nanosecond and `NS.yearForWOY` for yearForWeekOfYear.
   `archive_round_trip_fields` records equality to the original object with an unset
   repeated-day flag. The decoder leaves the flag unset for an archived false value
   because the archive records unset as false and class equality distinguishes them
@@ -409,8 +411,6 @@ as `NSCalendar.calendarIdentifier`. The compile probes exercise the declarations
 ## Not probed
 
 - Unsupported raw units for the generic class access, with one and several bits set.
-- Inspect an archive with all fifteen numeric fields populated to settle the
-  keys for fields absent from the existing XML samples.
 - Decode a named zone whose supplied TZif data differs from the installed zoneinfo to
   determine whether decoding honors the supplied rules.
 - Check the class-description prefix for empty components and check class hashes across processes.

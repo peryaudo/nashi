@@ -15,13 +15,13 @@ open class NSDateComponents: NSObject, NSCopying, NSSecureCoding {
         ("NS.hour", .hour),
         ("NS.minute", .minute),
         ("NS.second", .second),
-        ("NS.nanosecond", .nanosecond),
+        ("NS.nanosec", .nanosecond),
         ("NS.weekday", .weekday),
         ("NS.weekdayOrdinal", .weekdayOrdinal),
         ("NS.quarter", .quarter),
         ("NS.weekOfMonth", .weekOfMonth),
         ("NS.weekOfYear", .weekOfYear),
-        ("NS.yearForWeekOfYear", .yearForWeekOfYear),
+        ("NS.yearForWOY", .yearForWeekOfYear),
         ("NS.dayOfYear", .dayOfYear),
     ]
 
