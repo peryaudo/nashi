@@ -144,7 +144,11 @@ open class NSKeyedArchiver: NSCoder {
         hierarchy[0] = name
         let reference = KeyedArchiverUID(UInt32(objects.count))
         classReferences[id] = reference
-        objects.append(["$classname": name, "$classes": hierarchy] as NSDictionary)
+        if cls == NSLocalTimeZone.self {
+            objects.append(["$classname": name] as NSDictionary)
+        } else {
+            objects.append(["$classname": name, "$classes": hierarchy] as NSDictionary)
+        }
         return reference
     }
 

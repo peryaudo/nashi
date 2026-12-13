@@ -65,7 +65,7 @@ open class NSDateComponents: NSObject, NSCopying, NSSecureCoding {
             coder.encode(NSCalendar(calendar), forKey: "NS.calendar")
         }
         if let timeZone {
-            coder.encode(NSTimeZone(timeZone), forKey: "NS.timezone")
+            coder.encode(NSTimeZone.archiveObject(for: timeZone), forKey: "NS.timezone")
         }
     }
 
@@ -209,8 +209,9 @@ open class NSDateComponents: NSObject, NSCopying, NSSecureCoding {
         case .weekOfYear: return weekOfYear
         case .yearForWeekOfYear: return yearForWeekOfYear
         case .dayOfYear: return dayOfYear
-        case .isLeapMonth: return isLeapMonth ? 1 : 0
-        case .isRepeatedDay: return isRepeatedDay ? 1 : 0
+        case .isLeapMonth:
+            guard let leapMonth = components.isLeapMonth else { return NSDateComponentUndefined }
+            return leapMonth ? 1 : 0
         default: return NSDateComponentUndefined
         }
     }
@@ -232,8 +233,6 @@ open class NSDateComponents: NSObject, NSCopying, NSSecureCoding {
         case .weekOfYear: weekOfYear = value
         case .yearForWeekOfYear: yearForWeekOfYear = value
         case .dayOfYear: dayOfYear = value
-        case .isLeapMonth: isLeapMonth = value != 0
-        case .isRepeatedDay: isRepeatedDay = value != 0
         default: break
         }
     }

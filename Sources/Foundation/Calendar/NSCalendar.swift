@@ -69,7 +69,7 @@ open class NSCalendar: NSObject, NSCopying, NSSecureCoding {
         if let locale = value.locale {
             coder.encode(NSLocale(localeIdentifier: locale.identifier), forKey: "NS.locale")
         }
-        coder.encode(NSTimeZone(value.timeZone), forKey: "NS.timezone")
+        coder.encode(NSTimeZone.archiveObject(for: value.timeZone), forKey: "NS.timezone")
         coder.encode(value.firstWeekday, forKey: "NS.firstwkdy")
         coder.encode(value.minimumDaysInFirstWeek, forKey: "NS.mindays")
     }

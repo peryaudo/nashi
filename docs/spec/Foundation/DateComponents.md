@@ -270,8 +270,14 @@ Probe names below are relative to Foundation/DateComponents.
   access to the Swift flags and no change when assigning to them through the generic setter.
   The single-unit class probes record access to the
   named integer field. The calendar, time zone and union getter probes return the undefined
-  sentinel, and the calendar and union setter probes record no change. The leap-month getter
-  records 1 for true. `unit_raw_values` records all nineteen values, and
+  sentinel, and the calendar and union setter probes record no change.
+  `ns_set_value_for_component_time_zone_unit` preserves an existing zone and leaves a
+  fresh zone unset. `ns_value_for_component_flags_unset_and_false` records the undefined
+  sentinel for an unset leap-month flag and 0 for explicit false. The leap-month getter
+  records 1 for true. The generic repeated-day getter returns the undefined sentinel
+  for unset, false and true. `ns_set_value_for_component_flag_units` records that assigning
+  -1, 0, 1, 2 or Int.max through either generic flag setter leaves a fresh flag unset.
+  `unit_raw_values` records all nineteen values, and
   `unit_week_raw_value_after_set_week` returns the undefined sentinel for bit 8 even after
   assigning a week through the deprecated method.
 - U6 and U7. `equality_leap_month_false_vs_nil` and `ns_is_equal_pairs` record equality
@@ -323,8 +329,13 @@ Probe names below are relative to Foundation/DateComponents.
   `repeated_day_unset_vs_false_equality` records that explicit false survives JSON
   coding and decodes as unset through keyed archiving.
   `archive_round_trip_fixed_offset_zone` records equality after decoding GMT+0530
-  with an offset of 19800 seconds. `archive_round_trip_autoupdating_zone` records a
-  decoded zone with the current identifier and year 2024.
+  with an offset of 19800 seconds. `archive_xml_fixed_offset_zone` records GMT+0530
+  under NS.name and empty NS.data. `archive_round_trip_autoupdating_zone` records a
+  decoded zone with the current identifier and year 2024. `archive_xml_autoupdating_zone`
+  records an object with only a class reference and a class record containing only
+  the name NSLocalTimeZone. Apple's official swift-foundation
+  [time-zone bridge](https://github.com/swiftlang/swift-foundation/blob/main/Sources/FoundationInternationalization/TimeZone/TimeZone_ObjC.swift)
+  substitutes the local-zone object for an autoupdating time zone when archiving.
   `copy_is_distinct_and_independent` and `copy_keeps_calendar_and_flags` record distinct
   objects and preservation of the sampled values.
   `archive_xml_nested_zone_only` and `archive_xml_nested_calendar_and_zone` record
@@ -382,15 +393,8 @@ from [SFC]. The calendar initializer resolves the identifier to a supported
 `Calendar.Identifier`, and the locale and time-zone accessors use their stored
 value types.
 
-## Added probes awaiting the oracle
-
-The generic class access to the flags is covered by `ns_value_for_component_flags_unset_and_false`
-(unset and false getters of both flag units) and `ns_set_value_for_component_flag_units`
-(set -1, 0, 1, 2 and Int.max; reads the properties, the getters and the bridged value).
-`ns_set_value_for_component_time_zone_unit` sets the time-zone unit. The archived XML of a
-nonzero fixed-offset zone and of the autoupdating zone is recorded by
-`archive_xml_fixed_offset_zone` and `archive_xml_autoupdating_zone`. The memo's chosen answers
-stay provisional until the oracle goldens exist.
+The subsequent run with the five added probes reported `243/246 PASS` before
+the generic flag access and autoupdating-zone archive changes.
 
 ## Not probed
 

@@ -19,6 +19,11 @@ open class NSTimeZone: NSObject, NSSecureCoding {
         super.init()
     }
 
+    internal static func archiveObject(for value: TimeZone) -> NSTimeZone {
+        if value == .autoupdatingCurrent { return NSLocalTimeZone() }
+        return NSTimeZone(value)
+    }
+
     @objc(initWithName:)
     public convenience init?(name tzName: String) {
         guard let zone = TimeZone(identifier: tzName) else { return nil }
@@ -56,5 +61,21 @@ open class NSTimeZone: NSObject, NSSecureCoding {
         set {
             TimeZone._default = newValue
         }
+    }
+}
+
+// The local-zone archive carries its identity entirely in the class record (U12).
+@objc(NSLocalTimeZone)
+internal final class NSLocalTimeZone: NSTimeZone {
+    internal init() {
+        super.init(.autoupdatingCurrent)
+    }
+
+    required init?(coder: NSCoder) {
+        super.init(.autoupdatingCurrent)
+    }
+
+    override func encode(with coder: NSCoder) {
+        // The local zone has no keyed fields.
     }
 }
