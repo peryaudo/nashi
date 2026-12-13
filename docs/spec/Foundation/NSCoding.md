@@ -2244,3 +2244,11 @@ Rechecked for the ten at main `f92c5468a`: in the branch's file, and in the
 file a trial merge (`git merge-tree`) of main with the branch gives, the ten
 entries equal main's in keys, values and order. Main holds the ten
 `Foundation/TypeIndex` compile probes that they name.
+
+In the branch's own file, four other entries (`NSCalendar.Identifier`,
+`NSCalendar.Identifier.gregorian`, `NSCalendar.calendarIdentifier` and
+`NSLocale.localeIdentifier`) stand on another side of the ten than they do in
+main's file. The order of the ten among themselves is main's. The trial merge at
+`f92c5468a` gives main's order for these four as well: it holds every entry of
+main, each with the same fields (nested members compared as entries of their
+own), in main's order. So the branch's listing is left as it is.
