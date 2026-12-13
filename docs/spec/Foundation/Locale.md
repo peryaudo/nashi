@@ -362,6 +362,12 @@ Coding
 - U26. `NSLocale` through `NSKeyedArchiver` with secure coding: the archive's keys and class
   names (`$classes`), the decoded `localeIdentifier`, `NSLocale.supportsSecureCoding`, and
   whether `copy()` returns the same object (`===`).
+  `nslocale_secure_coding_bridged_fixed`, `_bridged_current` and `_bridged_autoupdating` ask the
+  same of `Locale(identifier: "en_GB@calendar=japanese")`, `current` and `autoupdatingCurrent`
+  bridged to `NSLocale`: the value of every archived object, including `$classname` and
+  `$classes`, and whether the decoded locale equals the original, a fixed locale of its
+  identifier, `current` or `autoupdatingCurrent`, which tells whether decoding restores the
+  autoupdating or current kind.
 
 Bridge
 - U27. `Locale(identifier: "fr_FR") as NSLocale`: `localeIdentifier`, class name
