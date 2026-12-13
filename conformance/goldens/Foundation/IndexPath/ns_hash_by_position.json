@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/IndexPath/ns_hash_by_position",
+  "records": [
+    {
+      "key": "onePosition",
+      "kind": "value",
+      "value": [294, 2097190, 17179869222, 140737488355366]
+    },
+    {
+      "key": "firstValues",
+      "kind": "value",
+      "value": [14, 270, 526, 782, 1806, 25614, 256014]
+    },
+    {
+      "key": "lastValues",
+      "kind": "value",
+      "value": [22, 2097174, 4194326, 6291478, 14680086, 209715222, 2097152022]
+    },
+    {
+      "key": "swapped",
+      "kind": "value",
+      "value": [4194582, 2097686]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c76e471898de6bf0912296748a3d83f1a65ffffe368f5e902f61d8146fc62725"
+}

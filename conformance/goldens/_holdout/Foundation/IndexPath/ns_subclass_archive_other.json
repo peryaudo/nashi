@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexPath/ns_subclass_archive_other",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": 4864
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd572f38d37ecab26a0248f5cbb2c3871f75aa07fa648b5850e6bb45d77463f2"
+}

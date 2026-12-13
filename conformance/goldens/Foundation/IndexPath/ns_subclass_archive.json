@@ -7,9 +7,19 @@
       "value": true
     },
     {
-      "key": "classNames",
+      "key": "classNameMatchesRuntime",
       "kind": "value",
-      "value": ["NSMutableData", "_TtCF10OracleHost46probe_Foundation_IndexPath_ns_subclass_archiveFC8ProbeKit8RecorderT_L_5IPSub"]
+      "value": true
+    },
+    {
+      "key": "classNameCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "classNameEndsWithIPSub",
+      "kind": "value",
+      "value": true
     },
     {
       "key": "decoded",
@@ -24,5 +34,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "75d9d52a463a409c029e21bd3ef33606c13930e074171eb7d181a0b6c154d8be"
+  "source_sha256": "4e8e6c76dc83ef317488f678e0469658aed7f984ee7904890b583497efade6f6"
 }

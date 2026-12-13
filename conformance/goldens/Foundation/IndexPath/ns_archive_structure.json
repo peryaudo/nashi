@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/IndexPath/ns_archive_structure",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": {
+        "count": 3,
+        "kinds": ["string", "dict:$class,NSIndexPathLength", "dict:$classes,$classname"],
+        "plistKeys": ["$archiver", "$objects", "$top", "$version"],
+        "topKeys": ["root"]
+      }
+    },
+    {
+      "key": "single",
+      "kind": "value",
+      "value": {
+        "count": 3,
+        "kinds": ["string", "dict:$class,NSIndexPathLength,NSIndexPathValue", "dict:$classes,$classname"],
+        "plistKeys": ["$archiver", "$objects", "$top", "$version"],
+        "topKeys": ["root"]
+      }
+    },
+    {
+      "key": "two",
+      "kind": "value",
+      "value": {
+        "count": 5,
+        "kinds": ["string", "dict:$class,NSIndexPathData,NSIndexPathLength", "dict:$class,NS.data", "dict:$classes,$classname", "dict:$classes,$classname"],
+        "plistKeys": ["$archiver", "$objects", "$top", "$version"],
+        "topKeys": ["root"]
+      }
+    },
+    {
+      "key": "three",
+      "kind": "value",
+      "value": {
+        "count": 5,
+        "kinds": ["string", "dict:$class,NSIndexPathData,NSIndexPathLength", "dict:$class,NS.data", "dict:$classes,$classname", "dict:$classes,$classname"],
+        "plistKeys": ["$archiver", "$objects", "$top", "$version"],
+        "topKeys": ["root"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0743c0d28633dfee25150622a61d98566330a19b0bf7b741c1cbca2c1fe2a4d"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexPath/ns_hash_other_lengths",
+  "records": [
+    {
+      "key": "twos",
+      "kind": "value",
+      "value": [6, 526, 4194838, 34363933214, 281509340643878, 137438953989]
+    },
+    {
+      "key": "mixed",
+      "kind": "value",
+      "value": [154618823966, -481036338943]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8f1c3d5b1e3eddd3c72bf6f2511ed61c27ae84ecbc4b30b8babdb8a1226dea9"
+}

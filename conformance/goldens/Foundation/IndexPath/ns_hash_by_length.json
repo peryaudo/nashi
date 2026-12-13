@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexPath/ns_hash_by_length",
+  "records": [
+    {
+      "key": "zeros",
+      "kind": "value",
+      "value": [6, 14, 22, 30, 38, 5, 6]
+    },
+    {
+      "key": "ones",
+      "kind": "value",
+      "value": [6, 270, 2097430, 17181966622, 140754670321958, 68719476997, 68719476998]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cc0b037ae25841024f58f5c2660dba9b397c076a892d24d73f6c0edfccebf87"
+}

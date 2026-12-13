@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexPath/ns_hash_signed_extremes",
+  "records": [
+    {
+      "key": "single",
+      "kind": "value",
+      "value": [-68719476991, -137438953983, 1, -68719476991, -137438953983]
+    },
+    {
+      "key": "pairWithZero",
+      "kind": "value",
+      "value": [-68719476734, -137438953470, 2, -68719476734, -137438953470]
+    },
+    {
+      "key": "pairFirst",
+      "kind": "value",
+      "value": [-254, -510, 2, -254, -510]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b35d2d28b763ada7fae1282ac41b19b371023215fc728c96652c63a0fe7ff7b2"
+}

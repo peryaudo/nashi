@@ -1,0 +1,39 @@
+{
+  "probe": "Foundation/IndexPath/ns_archive_payload_bytes",
+  "records": [
+    {
+      "key": "single",
+      "kind": "value",
+      "value": {
+        "bytes": [],
+        "classNames": ["NSIndexPath"],
+        "strings": ["$null"]
+      }
+    },
+    {
+      "key": "two",
+      "kind": "value",
+      "value": {
+        "bytes": [
+          [1, 2]
+        ],
+        "classNames": ["NSMutableData", "NSIndexPath"],
+        "strings": ["$null"]
+      }
+    },
+    {
+      "key": "extremes",
+      "kind": "value",
+      "value": {
+        "bytes": [
+          [255, 255, 255, 255, 255, 255, 255, 255, 255, 1, 255, 255, 255, 255, 255, 255, 255, 255, 127]
+        ],
+        "classNames": ["NSMutableData", "NSIndexPath"],
+        "strings": ["$null"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cf1a6c7f51eb08bd616c23236263cc536e2c5a1f9992e58c45db396f1538f99"
+}

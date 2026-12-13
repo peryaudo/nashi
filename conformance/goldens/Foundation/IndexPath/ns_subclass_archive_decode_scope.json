@@ -1,0 +1,108 @@
+{
+  "probe": "Foundation/IndexPath/ns_subclass_archive_decode_scope",
+  "records": [
+    {
+      "key": "plain.archivedNameMatchesRuntime",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain.archivedNameCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "plain.decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain.sameClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain.indexes",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "plain.baseOnlyDecoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "top.archivedNameMatchesRuntime",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "top.archivedNameCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "top.decoded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "top.errorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "top.errorCode",
+      "kind": "value",
+      "value": 4864
+    },
+    {
+      "key": "top.baseOnlyDecoded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "top.baseOnlyErrorCode",
+      "kind": "value",
+      "value": 4864
+    },
+    {
+      "key": "local.archivedNameMatchesRuntime",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "local.archivedNameCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "local.decoded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "local.errorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "local.errorCode",
+      "kind": "value",
+      "value": 4864
+    },
+    {
+      "key": "local.baseOnlyDecoded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "local.baseOnlyErrorCode",
+      "kind": "value",
+      "value": 4864
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74f951f1854f3a0b460a4f79a9f71e2307687a6007318cf3ac0b734d6aeb2c16"
+}
