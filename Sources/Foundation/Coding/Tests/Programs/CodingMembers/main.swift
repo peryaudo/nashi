@@ -38,6 +38,10 @@ for format: PropertyListSerialization.PropertyListFormat in [.binary, .xml] {
     let arrayTable = try table(archive(array, format))
     check(arrayTable.count == 5 && (fields(arrayTable)["NS.objects"] as? NSArray)?.count == 2)
     check(arrayTable[2] as? String == "x" && arrayTable[3] as? Int == 2)
+    // Y16. The object references describe their own table indices.
+    let references = fields(arrayTable)["NS.objects"] as! NSArray
+    check(String(describing: references[0]).hasSuffix("{value = 2}"))
+    check(String(describing: references[1]).hasSuffix("{value = 3}"))
     let back = try roundTrip(array)
     check(back.isEqual(array) && !(back is NSMutableArray))
     check(try roundTrip(NSArray()).count == 0)
@@ -110,6 +114,31 @@ for format: PropertyListSerialization.PropertyListFormat in [.binary, .xml] {
     check(dates.count == 3 && fields(dates)["NS.time"] as? Double == -0.625)
     check((dates[2] as? NSDictionary)?["$classname"] as? String == "NSDate")
     check(try roundTrip(date).timeIntervalSinceReferenceDate == -0.625)
+
+    let calendar = NSCalendar(calendarIdentifier: .gregorian)!
+    calendar.firstWeekday = 4
+    let decoded = try roundTrip(calendar)
+    check(decoded.calendarIdentifier == .gregorian && decoded.firstWeekday == 4)
+    check(try roundTrip(NSLocale(localeIdentifier: "de_DE")).localeIdentifier == "de_DE")
+}
+
+// Y16. Sort nested JSON, preserving boolean, integer and null leaves.
+let tree: [String: Any] = ["z": ["ref": "text"], "a": [NSNumber(value: true), NSNumber(value: UInt64.max), NSNull()]]
+check(JSONSerialization.isValidJSONObject(tree))
+let json = try JSONSerialization.data(withJSONObject: tree, options: [.sortedKeys])
+check(String(decoding: json, as: UTF8.self) == #"{"a":[true,18446744073709551615,null],"z":{"ref":"text"}}"#)
+for invalid: Any in [[Double.nan], [Double.infinity], [-Float.infinity], [1: "value"], "scalar"] {
+    check(!JSONSerialization.isValidJSONObject(invalid))
+}
+
+// Y18. Consume a single layout and advance to the next type.
+"I{Pair=cd}i".withCString { start in
+    var size = 0, alignment = 0
+    let pair = NSGetSizeAndAlignment(start, &size, &alignment)
+    check(size == 4 && alignment == 4 && pair == start + 1)
+    let last = NSGetSizeAndAlignment(pair, &size, &alignment)
+    check(size == 16 && alignment == 8 && String(cString: last) == "i")
+    check(NSGetSizeAndAlignment(last, nil, nil).pointee == 0)
 }
 
 // NSCoding Y10a. A general keyed coder gets indexed fields in call order.
@@ -232,7 +261,7 @@ final class Sequential: NSCoder {
         types.append(name)
         let sizes = ["I": 4, "[3c]": 3, "d": 8, "i": 4]
         words.append(Data(bytes: address, count: sizes[name]!))
-        if name == "i" { afterCount?() }
+        if name == "i" || name == "I" { afterCount?() }
     }
     override func decodeValue(ofObjCType type: UnsafePointer<CChar>, at address: UnsafeMutableRawPointer) {
         precondition(types.removeFirst() == String(cString: type))
@@ -270,6 +299,17 @@ let missing = Sequential()
 NSArray(array: ["x"]).encode(with: missing)
 missing.members[0] = nil
 check(NSArray(coder: missing) == nil && missing.members.isEmpty)
+
+// Y18. Mutating a source set from the first call must leave its snapshot intact.
+for source in [NSSet(array: ["item"]), NSMutableSet(array: ["item"]), NSCountedSet(array: ["item", "item"])] {
+    let writer = Sequential()
+    writer.afterCount = { (source as? NSMutableSet)?.removeAllObjects() }
+    source.encode(with: writer)
+    let counted = source is NSCountedSet
+    check(writer.types == (counted ? ["I", "I"] : ["I"]))
+    check(writer.calls == ["object"] && writer.members.count == 1 && writer.members[0] as? String == "item")
+    check(writer.words == (counted ? [Data([1, 0, 0, 0]), Data([2, 0, 0, 0])] : [Data([1, 0, 0, 0])]))
+}
 
 // NSCoding D19. A back reference shares the instance under initialization.
 let cycle = NSMutableArray()

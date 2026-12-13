@@ -16,7 +16,12 @@ internal func describe(_ object: AnyObject) -> NSString {
         return NSStringFromClass(cls)._bridgeToObjectiveC()
     }
     let address = String(UInt(bitPattern: Unmanaged.passUnretained(object).toOpaque()), radix: 16)
-    return "<\(NSStringFromClass(Swift.type(of: object))): 0x\(address)>"._bridgeToObjectiveC()
+    let identity = "<\(NSStringFromClass(Swift.type(of: object))): 0x\(address)>"
+    // NSCoding.md Y16. A printed reference identifies the object table entry.
+    if let reference = object as? KeyedArchiverUID {
+        return "\(identity) {value = \(reference.value)}"._bridgeToObjectiveC()
+    }
+    return identity._bridgeToObjectiveC()
 }
 
 public func NSStringFromClass(_ aClass: AnyClass) -> String {
