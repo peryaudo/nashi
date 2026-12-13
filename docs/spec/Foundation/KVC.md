@@ -680,20 +680,42 @@ The fresh `make conform FILTER=Foundation/KVC` run (`kvc-final` through
 `harness/long-run`) reported `state=exited` and `exit=killed` with no judge
 output. The M6 results above are oracle observations.
 
+### Remaining conversion inputs (asked 2026-12-13, no oracle answer yet)
+
+S8. These public probes complete the foreign boxes on point and size setters.
+`s8_single_value_to_size`, `s8_range_value_to_size` and `s8_ints_value_to_size` assign a
+one-double box, an NSRange box and a box of two integers to a CGSize property.
+`s8_ints_value_to_point` assigns the two-integer box to a CGPoint property. The NSRange and
+integer fields hold the bit patterns of 1.5 and 2.5, so a byte copy, a numeric conversion
+and zero give different records.
+
+T4. An NSString assigned to each scalar setter: `s3_uint32_string` gives a UInt32
+"3000000000" and `s3_uint_string` gives a UInt "10000000000000000000". Each is above the
+signed range of the same width, which separates signed from unsigned unwrapping.
+`s3_float_string` and `s3_double_string` cover Float and Double. `s3_string_unwrap_selectors`
+records which scalar unwrapping selectors an NSString answers. Int8, UInt8, Int16 and UInt16
+given an NSString ended the process (see "Ended the process"), Int32 and Int have
+`s3_int32_string` and `s2_unwrap_string`, and Bool has `s3_bool`. NSNumber inputs, the nearest
+ones, are in `s3_uint8_number`, `s3_int16_number`, `s3_uint16_number`, `s3_uint32_number`
+and `s3_uint_number`, next to `s3_int8_number`.
+
+The holdout covers part of these behaviors with other inputs
+(`conformance/holdout/Foundation/KVC/`).
+
+On the target, `make conform FILTER=Foundation/KVC` (`kvc-probes`) exited 2. The four
+geometry probes above failed to build, `s3_uint32_string` and `s3_uint_string` trapped, and
+none of the 14 new probes has a golden.
+
 ## Not probed
 
-- S8. Assign a one-double box to a size and a box with two integer fields
-  to a point and a size to settle those conversions.
-
+- S8. A box of another struct assigned to an NSRange or CGRect setter. Nashi reads such a
+  box only if its encoding equals the destination's.
 - U4. Follow a missing key with `.length` when the override returns a string. B3 predicts
   the string's length.
 - O13, O14, O23. Check distinct order with collisions and repeated runs. The array uses
   NSSet enumeration. Check actual contents after a nil leaf in the ordinary object union
   (assumed omitted as in O23), and nil in nested unions (O7).
 - O2. Test `@sum` with no right path on an empty and a nonempty array.
-- T4. Assign an NSString to Objective-C unsigned int and unsigned long long setters.
-  Nashi refuses these conversions based on their matching selectors (`unsignedIntValue`
-  and `unsignedLongLongValue`).
 - O11. Check `@avg.self` on positive and negative inputs around the decimal division
   underflow boundary, with one member and with multiple members.
 - G12 with `superclass`; bulk accessors alone; identity of proxies across mutations.
@@ -720,6 +742,8 @@ repaired in `c641e38d3` have no golden for the failing call.
   assigned to signed or unsigned char or short encodings, whose conversion selectors
   NSString lacks. The diagnostic directly observed here is for `charValue`.
   Probes `s3_int8_string` and `s3_int8_computed_string` were discarded and have no goldens. `s3_int32_string` is one step short (`intValue` exists on NSString).
+  The 16-bit and unsigned 8-bit probes listed under M4 below have the same step short and
+  nearest inputs in "Remaining conversion inputs".
 - O11. `@sum` or `@avg` over doubles that include nonfinite or extreme values (NaN, infinity,
   greatest finite magnitude plus 1) ended the process with `NSDecimalNumberOverflowException`
   from `decimalValue`; no precondition narrower than that is known. Probe `o11_sum_nonfinite`
