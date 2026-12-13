@@ -9,7 +9,7 @@ func probe_Foundation_NSURL_n14_percent_2500_path(_ r: Recorder) {
         return
     }
     r.record("path", n.path)
-    r.record("fileSystemPath", n.fileSystemRepresentation.map { String(cString: $0) })
+    r.record("fileSystemPath", String(cString: n.fileSystemRepresentation))
     var buffer = [UInt8](repeating: 0x7A, count: 32)
     let ok = buffer.withUnsafeMutableBufferPointer { b in
         b.withMemoryRebound(to: CChar.self) { q in n.getFileSystemRepresentation(q.baseAddress!, maxLength: 32) }
