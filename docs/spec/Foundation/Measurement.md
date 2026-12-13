@@ -513,7 +513,8 @@ no compile probe: the members of `Unit`, `Dimension`, `UnitConverter`, `UnitConv
 The documentation also lists `UnitConverterLinear : Sendable`, which was counted as a 70th
 symbol. It is not one: the oracle compiler refuses the conformance (see "Conformances"), and the
 simulator is right over the documentation. It has no `api-docs` entry and no compile probe, since
-a probe that requires it does not build and so can have no golden.
+a probe that requires it does not build and so can have no golden. What the simulator does
+instead has a probe of its own, `unitconverterlinear_sendable_overload`.
 It extends "The units" above and does not repeat it. Every statement is an own-words summary of
 the cited page or golden; nothing is quoted. The probes named here are public probes of this
 area (`conformance/probes/Foundation/Measurement/<name>.swift`); the holdout twins repeat the
@@ -609,6 +610,10 @@ Conformances
   it `nonisolated(unsafe)` does not lift the refusal (diagnostic `SendingRisksDataRace`), so
   `unitconverterlinear_sendable_task` and `unitconverterlinear_sendable_two_tasks` hand the
   converter to their tasks inside an `@unchecked Sendable` holder.
+- The refusal itself is observed by `unitconverterlinear_sendable_overload`, which builds: it
+  offers each type to an unconstrained overload answering `false` and a `Sendable`-constrained
+  one answering `true`, and records which is chosen for `UnitConverterLinear`, `UnitConverter`
+  and, as the control, `Unit`. Its golden is what settles the three values.
 
 ### Oracle answers already recorded
 
