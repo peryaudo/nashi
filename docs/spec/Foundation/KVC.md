@@ -550,9 +550,21 @@ passes are from the saved results.
   `s8_responder_to_range` and `g6_range_set_roundtrip` exercise an NSRange
   setter on the target.
 
+The saved counts are complete: the 11 failures are the five Boolean failures
+and the six geometry build failures, and the two traps are `s3_bool` and
+`s3_bool_computed`.
+
+At main `7c497598f`, `api-docs/Foundation.json` has no entry for `CGPoint`,
+`CGSize` or `CGRect`, and no public probe there uses them. This area adds no
+entry: an inventory entry declares nothing on the target, and the geometry
+types belong to their own areas ([Foundation module boundary](CGFloat.md)).
+The six geometry probes stay as written, since the simulator compiled and
+answered them; they cannot pass until the target declares those types.
+
 The target area is already listed in `conformance/TARGET_AREAS.txt`. The two
 entries shared with main under ADR-0137, `NSKeyValueOperator` and
-`NSObject.setValue(_:forKey:)`, match main in field order and values.
+`NSObject.setValue(_:forKey:)`, match main in field order and values
+(compared with `git show main:api-docs/Foundation.json` at the same commit).
 
 ## Not probed
 
