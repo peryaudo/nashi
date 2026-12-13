@@ -76,13 +76,15 @@ extension String {
             }
             // Flags, width and precision, as text; `*` takes each from the arguments.
             var layout: [UInt8] = []
+            var negativeDynamicWidth = false
             while cursor < bytes.count, "-+ #0'".utf8.contains(bytes[cursor]) {
                 layout.append(bytes[cursor])
                 cursor += 1
             }
             if cursor < bytes.count, bytes[cursor] == UInt8(ascii: "*") {
                 let width = Int32(truncatingIfNeeded: nextArgument()._cVarArgEncoding[0])
-                if width < 0 {
+                negativeDynamicWidth = width < 0
+                if negativeDynamicWidth {
                     layout.append(UInt8(ascii: "-"))
                 }
                 layout.append(contentsOf: String(width.magnitude).utf8)
@@ -144,7 +146,10 @@ extension String {
                 }
             } else if conversionsOfC.contains(conversion) {
                 let word = argument()._cVarArgEncoding[0]
-                if let locale, let localized = localizedNumber(conversion, layout: layout, modifier: modifier, word: word, locale: locale) {
+                if let locale, let localized = localizedNumber(
+                    conversion, layout: layout, negativeDynamicWidth: negativeDynamicWidth,
+                    modifier: modifier, word: word, locale: locale
+                ) {
                     result.append(contentsOf: localized)
                 } else {
                     result.append(contentsOf: printed(conversion, layout: layout, modifier: modifier, word: word, locale: locale))
@@ -251,7 +256,10 @@ extension String {
 
     /// The number of a decimal integer or a decimal or scientific floating-point conversion as
     /// the locale writes it; nil falls back to printf formatting.
-    private static func localizedNumber(_ conversion: UInt8, layout: [UInt8], modifier: [UInt8], word: Int, locale: Locale) -> [UInt8]? {
+    private static func localizedNumber(
+        _ conversion: UInt8, layout: [UInt8], negativeDynamicWidth: Bool,
+        modifier: [UInt8], word: Int, locale: Locale
+    ) -> [UInt8]? {
         let value: LocalizedFormatNumber.NumberValue
         let style: LocalizedFormatNumber.NumberStyle
         switch conversion {
@@ -259,7 +267,7 @@ extension String {
             value = .integer(integer(signed: true, modifier: modifier, word: word))
             style = .decimal
         case UInt8(ascii: "u"):
-            value = .unsigned(UInt64(bitPattern: integer(signed: false, modifier: modifier, word: word)))
+            value = .unsigned(UInt64(bitPattern: integer(signed: true, modifier: modifier, word: word)))
             style = .decimal
         case UInt8(ascii: "f"), UInt8(ascii: "F"), UInt8(ascii: "e"), UInt8(ascii: "E"), UInt8(ascii: "g"), UInt8(ascii: "G"):
             value = .double(Double(bitPattern: UInt64(UInt(bitPattern: word))))
@@ -272,7 +280,10 @@ extension String {
             return nil
         }
         let (flags, width, precision) = formatFields(layout)
-        guard let units = LocalizedFormatNumber.localizedNumber(value, style: style, locale: locale, flags: flags, width: width, precision: precision) else {
+        guard let units = LocalizedFormatNumber.localizedNumber(
+            value, style: style, locale: locale, flags: flags,
+            width: negativeDynamicWidth ? 0 : width, precision: precision
+        ) else {
             return nil
         }
         return Array(String(decoding: units, as: UTF16.self).utf8)

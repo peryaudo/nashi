@@ -526,8 +526,10 @@ Format initializers
   `de_DE` and `fr_FR`. `+` and space on either sign: `format_locale_sign_flags`; negative values
   without a flag: `format_locale_negative_values`; whether a width counts the grouping
   separators, with and without `-`: `format_locale_width`; whether the zeros of the `0` flag are
-  grouped: `format_locale_zero_padding`; a width or precision given by `*`, a negative width
-  among them: `format_locale_star_width`; `#`: `format_locale_alternate_form`.
+  grouped: `format_locale_zero_padding`. In `format_locale_star_width`, a width of 12 passed to
+  `%*d` pads the grouped result and a width of −12 leaves it unpadded in both locales.
+  The explicit `%-12d` in `format_locale_width` pads on the right.
+  `#`: `format_locale_alternate_form`.
 - Precision with a locale, and whether the digits it pads an integer with are grouped:
   `format_locale_integer_precision`; rounding, halves included, of `%f`:
   `format_locale_float_precision`.
@@ -544,8 +546,12 @@ Format initializers
 - The decimal and grouping separators of Swiss French with Latin digits
   (`fr_CH@numbers=latn`), recorded with their scalar values:
   `format_locale_swiss_french_separators`.
-- What `%hhu`, `%hu` and `%u` give for a negative `Int32`, with `en_US` and with a nil locale:
-  `format_locale_unsigned_negative`.
+- The localized unsigned results match sign extension after narrowing, followed by
+  interpretation as an unsigned 64-bit value. `format_locale_unsigned` records
+  `18.446.744.073.414.584.320` for `%u` of `UInt32(4000000000)` in `de_DE`.
+  `format_locale_unsigned_negative` records `18,446,744,073,709,551,615` for each of
+  `%hhu`, `%hu` and `%u` of `Int32(-1)` in `en_US`. With a nil locale it records
+  `255`, `65535` and `4294967295`, respectively.
 - Whether a localized number longer than 768 UTF-16 code units keeps the locale's separator or
   takes the printf text. Apple's
   [CFNumberFormatter.c](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFNumberFormatter.c)
