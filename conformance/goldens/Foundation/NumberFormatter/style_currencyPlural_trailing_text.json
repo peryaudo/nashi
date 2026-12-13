@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/NumberFormatter/style_currencyPlural_trailing_text",
+  "records": [
+    {
+      "key": "de_DE_string",
+      "kind": "value",
+      "value": "12,50 Euro"
+    },
+    {
+      "key": "de_DE_plain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE_trailing",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE_outcome",
+      "kind": "value",
+      "value": "returned"
+    },
+    {
+      "key": "de_DE_object",
+      "kind": "value",
+      "value": 12.5
+    },
+    {
+      "key": "de_DE_range",
+      "kind": "value",
+      "value": [0, 9]
+    },
+    {
+      "key": "fr_FR_string",
+      "kind": "value",
+      "value": "12,50 euros"
+    },
+    {
+      "key": "fr_FR_plain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR_trailing",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR_outcome",
+      "kind": "value",
+      "value": "returned"
+    },
+    {
+      "key": "fr_FR_object",
+      "kind": "value",
+      "value": 12.5
+    },
+    {
+      "key": "fr_FR_range",
+      "kind": "value",
+      "value": [0, 9]
+    },
+    {
+      "key": "pl_PL_string",
+      "kind": "value",
+      "value": "12,50 złotego polskiego"
+    },
+    {
+      "key": "pl_PL_plain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "pl_PL_trailing",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "pl_PL_outcome",
+      "kind": "value",
+      "value": "returned"
+    },
+    {
+      "key": "pl_PL_object",
+      "kind": "value",
+      "value": 12.5
+    },
+    {
+      "key": "pl_PL_range",
+      "kind": "value",
+      "value": [0, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7cdc98fef7a2b94ac231e2c0c9d3d4afd5f5a7f0ee88bf43e2a736b430549e0"
+}

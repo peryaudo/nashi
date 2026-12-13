@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/multiplier_fraction_allowsFloats_false",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "large",
+      "kind": "value",
+      "value": "6004799503160662"
+    },
+    {
+      "key": "six",
+      "kind": "value",
+      "value": "4"
+    },
+    {
+      "key": "seven",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62207cbef66bcad9aadc6a98e64c4e57ec57e219ceadda1a3223b83efb7115d1"
+}

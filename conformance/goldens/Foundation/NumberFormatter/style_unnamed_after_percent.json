@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/style_unnamed_after_percent",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 99
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1,234.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f17e18261ef2ae40ae16d450d16c818407bcbc444cca988d119b8102973f910"
+}

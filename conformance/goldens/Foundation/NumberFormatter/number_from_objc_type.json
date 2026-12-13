@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/number_from_objc_type",
+  "records": [
+    {
+      "key": "integer",
+      "kind": "value",
+      "value": "q"
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "half",
+      "kind": "value",
+      "value": "d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd99f893ff4fa4bd8e9059dfb2b651f8565959f83e6d945e9726489e30271ec7"
+}

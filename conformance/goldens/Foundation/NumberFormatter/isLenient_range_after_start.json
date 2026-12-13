@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/isLenient_range_after_start",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "returned"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 3.25
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [1, 7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f2cbe8c57b2b91a74f62cd22030adc04da66d546ba6b43f93013132d17bb0f1"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/multiplier_int64_min_negative_one",
+  "records": [
+    {
+      "key": "text0",
+      "kind": "value",
+      "value": "-9223372036854775808"
+    },
+    {
+      "key": "double0",
+      "kind": "value",
+      "value": -9.223372036854776e+18
+    },
+    {
+      "key": "text1",
+      "kind": "value",
+      "value": "-9223372036854775808"
+    },
+    {
+      "key": "double1",
+      "kind": "value",
+      "value": -9.223372036854776e+18
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11fc67467bb554a7d5bc1f9db6bcb6945a1336252a08c189ec1574befdb1f33a"
+}

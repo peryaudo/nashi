@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/isLenient_zeroSymbol_surrounding_spaces",
+  "records": [
+    {
+      "key": "spaced",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ef4577542a404907aef4800527eae44942cbb8b7598b5a071f083c8caa0af7b"
+}
