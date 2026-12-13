@@ -272,6 +272,15 @@ probe closes this, because extensions are not a bounded domain (R68); see
 "Not probed". A classification needs a source of type declarations that
 answers for any extension.
 
+The two kinds of declaration differ in what is known of them. An app's own
+declarations have a documented source, the `Info.plist` entries of B24, so an
+implementation can read them once the target has the running app's bundle
+metadata; no probe of this area can check that reading on the oracle. For the
+system's declarations this memo knows of no list in the §2.1.4 sources that is
+complete. Neither URL resource values nor package-skipping enumeration can
+therefore be completed for every directory from probes: where no sourced
+declaration decides an extension, the answer stays an unimplemented operation.
+
 ## Unspecified: confirm with a probe
 
 Each probe makes its own directory below `FileManager.default.temporaryDirectory` (a name fixed by
