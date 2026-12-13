@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/unitconverterlinear_sendable_task",
+  "records": [
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "coefficient",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0feae90477fbbdf6ac5bff323a4de5d3c3f88e941d1fd561e7d0d656e09ca2db"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/unitconverterlinear_sendable_two_tasks",
+  "records": [
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "toBase",
+      "kind": "value",
+      "value": 11.0
+    },
+    {
+      "key": "fromBase",
+      "kind": "value",
+      "value": 2.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3e4d0f48344dbcb79a9a22d19d0c4139779d6cb2a6179f9a148ba41058caaf0"
+}
