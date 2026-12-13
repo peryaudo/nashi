@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/unitconverterlinear_sendable_overload",
+  "records": [
+    {
+      "key": "linear",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "base",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unit",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1729ac7470b5633bee57c55d19b263db724e96d6080d3578b443c9579f5aec5f"
+}
