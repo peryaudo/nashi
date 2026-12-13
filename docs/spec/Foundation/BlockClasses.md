@@ -90,22 +90,18 @@ to `AnyObject` and class lookup compile for a parameterless block.
 
 ## Unspecified by the sources
 
-The N1–N5 chain probes and `n8_chain_global_function` resolve the Swift class
-and its immediate superclass as `__NSMallocBlock__` and `NSBlock`. For the
-capturing case, `n3_identity_copy_capture` records `same = true`. A stack block
-would have produced a distinct copy (D6). For the noncapturing case,
-`n4_identity_copy_nocapture` also records `same = true`. Both global and heap
-blocks can give that result (D6), so the name in `n1_chain_nocapture` is
-essential to identifying the observed class.
+The sources leave the concrete names and immediate superclasses open. The
+[observations below](#observed) establish just one registration. D6 explains
+why the copy probes distinguish the storage cases only in part.
 
-## Boundaries and interactions
+| Storage | What happens on copy (D6) | Simulator evidence |
+|---|---|---|
+| Heap | Same object | In N3 and N4 each copy is identical to its original. Both chain probes give `__NSMallocBlock__` → `NSBlock` → `NSObject`. |
+| Stack | Distinct heap object | `n3_identity_copy_capture` and `n4_identity_copy_nocapture` both record `same = true`. A walk starting at a copy cannot reveal the stack class. |
+| Global | Same object | Identity alone cannot distinguish this from the heap. Both `n1_chain_nocapture` and `n8_chain_global_function` give the heap name. |
 
-- On the target, `toolchain/tests/objc4/blocks.m` checks that passing each class's
-  `class_getName` result to `objc_getClass` recovers the class. For a copied capturing
-  block it also compares `object_getClassName` with the name from N3. These are native
-  runtime checks. The simulator probes read names with `NSStringFromClass`.
-- `Foundation/NSObject` S1–S4 cover descriptions of `NSObject` and test subclasses.
-  None of the block probes records `String(describing: o)`.
+The [stack and global registrations](#stack-and-global-classes) therefore
+still lack names and chains from the simulator.
 
 ## Observed
 
@@ -173,44 +169,21 @@ was its own copy. The copied capturing literal had the same class name as the
 Swift block constructed as in N1. These checks leave the two original names
 unconstrained by the port's placeholder spellings.
 
-The N3 probes inspect a copy of a Swift block. On the target, the native test
-`toolchain/tests/objc4/blocks.m` also exercises the transition that N3 cannot show.
-It checks that a capturing Objective-C literal uses `_NSConcreteStackBlock` before
-`Block_copy` and that the copy uses `_NSConcreteMallocBlock` (D4, D6). It also sends
-`[stack copy]` and checks both classes afterwards. The original still uses the stack
-area and the distinct copy uses the malloc area. The test checks the heap class name
-against `n3_name_copy_capture` and the hierarchy through the root against
-`n3_chain_copy_capture`. The storage symbols identify the classes in that test
-independently of their registered names.
+### Native runtime checks
 
-The same native test inspects a file-scope Objective-C literal before sending
-`copy`. It checks that the original and result both use `_NSConcreteGlobalBlock`
-and are the same object (D4, D6). This exercises a different input from the Swift
-function reference in N8.
+These tests in `toolchain/tests/objc4/` identify each class independently
+of its name by comparing its address with the storage area from D4 or D6.
 
-For each literal before copying and each result of sending `copy`, `checkChain`
-compares `[block class]` with the expected storage area. It sends `+superclass`
-at each step and checks for `NSBlock`, `NSObject`, then `Nil`. These checks exercise
-message dispatch separately from `class_getSuperclass`. Only the heap chain has
-a simulator observation for comparison.
+| Test | What it checks on Linux |
+|---|---|
+| `blocks.m` | Each class can be looked up by its registered name. Both `Block_copy` and a `copy` message give a distinct heap object for a stack literal. The original stays on the stack. The file-scope literal is its own copy. |
+| `blocks.m`, `checkChain` | Before and after the `copy` message, `class` and successive `+superclass` messages agree with the expected storage class, `NSBlock`, `NSObject`, then `Nil`. The heap name and chain are checked against N3. Only the heap chain has simulator coverage. |
+| `blocks_arc.m` | A capturing block returned from a method has the heap name and storage before a `copy` message through `id`. The copy preserves identity and class, and the walk reaches the root (N2–N3). |
+| `blocks_late.m` | With either local or global loader visibility, lookup by `__NSMallocBlock__` after first use recovers the class in the malloc area. |
 
-### Copying a heap block under ARC
-
-In `toolchain/tests/objc4/blocks_arc.m`, a method returns a block that captures
-an object and a multiplier. The test checks its storage and registered name
-before sending `copy` through an `id` reference. It then checks identity, class
-and the superclass chain through the root. This covers the same-object copy
-seen in N3 separately from the stack-to-heap copy above.
-
-### Registration when the Blocks runtime loads later
-
-- In `objc4/blocks_late.m`, after first use of a block, looking up
-  `__NSMallocBlock__` must recover the class of the copied block. The test
-  independently identifies that class by the runtime's `_NSConcreteMallocBlock`
-  storage area, with both local and global loader visibility.
-- The collision test reserves each block class name in a separate process before
-  loading the Blocks runtime. The port must report the occupied class name,
-  which for the heap class is `__NSMallocBlock__`.
+The collision test in `toolchain/tests/test_objc4.py` reserves each registered
+name in a separate process before loading the Blocks runtime. The diagnostic
+must name the occupied class, including `__NSMallocBlock__` for the heap.
 
 ## Not probed
 
@@ -228,15 +201,22 @@ observations of the names and chains for these inputs (D2, D4, D6).
 
 The oracle stages Swift probes and builds with `swiftc` (`oracle/OracleHost/run.py`,
 `staged` and `build_host`). The [BlockLiterals helper](#objective-c-literals-and-copies)
-runs only in framework tests. To use this method on the simulator, both probe
-builds need to compile a helper with `-fblocks -fno-objc-arc` and import its
-declaration into Swift. For both literals, record the original and copied
-chains and copy identity. Check Swift's dynamic type against the class passed
-by Objective-C on each walk. A distinct copy identifies the stack input (D6),
-but if the class changes on entry to Swift, the Swift walk will miss that
-input. The file-scope declaration establishes global storage (D4).
+runs only in framework tests. Using it for probes requires both probe builds
+to compile the helper with `-fblocks -fno-objc-arc` and import its declaration
+into Swift.
+
+For each input, record the complete chain twice in each callback. Start one
+walk at the class obtained by Objective-C before the callback and the other at
+Swift's `type(of: object)`. If bridging changes the class, the first walk
+still gives the name and ancestors seen on the Objective-C side. Record both callbacks
+in order (original, copy) and the helper's identity result. A distinct copy
+identifies the stack input (D6). The file-scope declaration establishes global
+storage (D4).
 
 ### Other areas
+
+`Foundation/NSObject` S1–S4 cover descriptions of `NSObject` and test subclasses.
+None of the block probes records `String(describing: o)`.
 
 The port leaves the garbage-collection areas, including `_NSConcreteAutoBlock`,
 empty because its Blocks runtime does not enable garbage collection
