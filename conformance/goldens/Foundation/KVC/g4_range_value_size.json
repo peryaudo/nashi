@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/KVC/g4_range_value_size",
+  "records": [
+    {
+      "key": "read_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "read_calls",
+      "kind": "value",
+      "value": ["get:size"]
+    },
+    {
+      "key": "write_calls",
+      "kind": "value",
+      "value": ["set:size"]
+    },
+    {
+      "key": "location",
+      "kind": "value",
+      "value": 100000
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 200000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67b2a72b56cad2f91347868ffc2009c76a6bb6802b2f91613d70d9f948e0e826"
+}
