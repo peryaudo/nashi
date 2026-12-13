@@ -255,25 +255,11 @@ golden of that text; each is repaired under its id.
 - The unconditional conversion of a nil `NSUUID` to `UUID` (OSS-bridge force-unwraps it): public
   code reaches it only through a cast of `nil`, which the Swift runtime handles before the
   bridge; settled, if at all, by `(nil as NSUUID?) as! UUID`, which may end the process.
-- The signature of `random(using:)` on iOS, and any use of `NSUUID(UUIDBytes:)` or
-  `NSUUID(UUIDString:)`. No probe text for this area can settle either on the pinned oracle: its
-  compiler refuses all three names (K3, K5), and a guard that hides the call from Darwin records
-  nothing about iOS. The signature needs an oracle with the iOS 26.4 SDK or later, where
-  `compile_random_using_guarded` would have to name the method on Darwin too (under a new probe
-  name, since its golden is already recorded). The two capitalised spellings are unavailable to
-  Swift, so they get no compile probe; `compile_NSUUID_init_capital_bytes` and
-  `compile_NSUUID_init_capital_string` compile the spellings they are renamed to.
-- Review finding, left open: confirming the Apple signature of `random(using:)` takes a public
-  compile probe that calls it on Darwin, built with an iOS 26.4 or later SDK. None is added here.
-  The oracle is Xcode 26.3 with iOS 26.2 (`oracle/ORACLE_ENV.json`, ADR-0003), where such a call
-  does not build (K5), and a probe guarded so that it calls only under a newer compiler would
-  record a golden that attests nothing, as `compile_random_using_guarded` does. When the oracle
-  moves to 26.4 or later, add a probe under a new name that calls it unconditionally inside
-  `#available(iOS 26.4, *)` and point the entry's `compileProbe` at it.
-- Review finding, answered without a probe change: the oracle's compiler rejects
-  `NSUUID(UUIDBytes:)` and `NSUUID(UUIDString:)` (K3). Their `api-docs` entries have `null` iOS
-  availability and no compile probe, and the two `compile_NSUUID_init_capital_*` probes compile
-  the renamed spellings, so there is nothing to repair or add.
+- The iOS signature of `random(using:)` requires a public compile probe that calls it on Darwin
+  inside `#available(iOS 26.4, *)`, using the iOS 26.4 SDK or later. The pinned oracle is
+  Xcode 26.3 with iOS 26.2 (`oracle/ORACLE_ENV.json`, ADR-0003), whose compiler refuses
+  the call (K5). Use a new probe name when that SDK is available and point the entry's
+  `compileProbe` at it.
 
 ## Declarations
 
