@@ -12,6 +12,10 @@
 
 internal import Synchronization
 
+#if canImport(_NashiPropertyListFormat)
+internal import _NashiPropertyListFormat
+#endif
+
 //===----------------------------------------------------------------------===//
 // Plist Encoder
 //===----------------------------------------------------------------------===//
