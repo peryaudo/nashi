@@ -355,8 +355,8 @@ Probe identifiers below are relative to `Foundation/Decimal`.
 - Rounding at scales coarser than the exponent range is asked at −127, −128, −165, −166, −200,
   −32768 and −100000, for ±1, a large value and both finite extremes, into a nonzero
   destination (`nsdecimalround_scale_minus_127`, `…_minus_128`, `…_minus_165`, `…_minus_166`,
-  `…_minus_200`, `…_minus_32768`, `…_minus_100000`; U5). Zero and NaN are asked at
-  `Int.min + 1` (`nsdecimalround_scale_near_int_min_zero_nan`; see E2 and E3).
+  `…_minus_200`, `…_minus_32768`, `…_minus_100000`; U5). Zero and NaN are asked at −100000
+  (`nsdecimalround_scale_minus_100000_zero_nan`; see E2, E3 and E4).
 - The modes with raw values 4, 5 and `UInt.max` stand next to the four named ones on inputs
   that need rounding (`nsdecimalround_unnamed_mode`, `nsdecimalround_unnamed_mode_coarse`,
   `nsdecimaladd_unnamed_mode`, `…subtract…`, `…multiply…`, `…divide…`, `…power…`,
@@ -387,9 +387,9 @@ E2. `NSDecimalRound` at scale `Int.min`.
 - Precondition: the scale is `Int.min`, for a zero or NaN `number` as well as for a nonzero
   one. Which of the values and modes above end the process was not observed, so none narrower
   can be given.
-- Bounded by `nsdecimalround_scale_near_int_min_zero_nan` (one step short, zero and NaN),
+- Bounded by `nsdecimalround_scale_minus_100000_zero_nan` (zero and NaN, a nearer scale),
   `nsdecimalround_scale_minus_200`, `…_minus_32768` and `…_minus_100000` (nonzero values; see
-  E3).
+  E3 and E4).
 
 E3. `NSDecimalRound` of a nonzero value at scales `Int32.min` and `Int.min + 1`.
 - Recorded call (oracle run of 2026-12-13; the probes `nsdecimalround_scale_int32_min` and
@@ -402,8 +402,18 @@ E3. `NSDecimalRound` of a nonzero value at scales `Int32.min` and `Int.min + 1`.
   ever returns. An inference, not an observation: the running time grows with the magnitude
   of the scale.
 - Bounded by `nsdecimalround_scale_minus_200`, `…_minus_32768` and `…_minus_100000` (same
-  values, nearer scales) and `nsdecimalround_scale_near_int_min_zero_nan` (other numbers at
-  `Int.min + 1`).
+  values, nearer scales); for other numbers at `Int.min + 1` see E4.
+
+E4. `NSDecimalRound` of zero or NaN at scale `Int.min + 1`.
+- Recorded call (oracle run of 2026-12-13; the probe
+  `nsdecimalround_scale_near_int_min_zero_nan` was discarded):
+  `NSDecimalRound(&result, &number, Int.min + 1, mode)`, a free function, with `result` holding
+  42 before each call, for `number` zero and then NaN, each with the four named modes. The
+  probe ran past the oracle's limit of 10 seconds, which ended the process.
+- Precondition: the scale is `Int.min + 1` and `number` is zero or NaN. Which of the two
+  values and four modes does not return in time was not observed, so none narrower can be
+  given.
+- Bounded by `nsdecimalround_scale_minus_100000_zero_nan` (same values, a nearer scale).
 
 ## Implementation notes
 
