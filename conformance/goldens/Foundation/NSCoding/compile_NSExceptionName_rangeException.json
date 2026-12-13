@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_NSExceptionName_rangeException",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c38e42c3d5e8978f45e7fd0cbc2f4f967de8e0bb6579b035d79900783641e92f"
+}

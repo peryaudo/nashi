@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_NSExceptionName_invalidArgumentException",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "397567ea4ebb600ab0a3378eb3da420e82464c717ac55dedc01c5ffa7922d828"
+}
