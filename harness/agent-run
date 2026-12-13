@@ -22,7 +22,8 @@ other place names a role's model. The session starts in the root checkout, as ev
                                   sandbox starts. Exit 0 when all can, 1 with the reasons otherwise.
 
 Prints one line: the answer as JSON (the object the schema asks for, or a JSON string). Exit 0 with
-an answer, 1 without one (the reason on stderr), 2 for a bad command line. A step stopped by a usage
+an answer, 1 without one (the reason on stderr), 2 for a bad command line, 75 after a batch of
+limit waits (harness/agent-step.md, version 1). A step stopped by a usage
 limit or an overloaded service waits and is tried again with the same model, never another one.
 With NASHI_RUN_DIR set, one line per step is appended to its steps.jsonl: role, harness, model,
 session, seconds, cost. --print-command prints the command line as JSON and runs nothing.
@@ -35,6 +36,9 @@ import subprocess
 import sys
 import tempfile
 import time
+
+sys.dont_write_bytecode = True
+from flow_common import parse_json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AGENTS = os.path.join(ROOT, ".claude", "agents")
@@ -164,14 +168,22 @@ def child_env(role):
     return env
 
 
+def unreadable(reason, text, record):
+    # Recognize limit notices without forwarding any answer text to the flow.
+    limit = LIMIT.search(text[-400:])
+    return None, reason + (": " + limit[0] if limit else ""), record
+
+
 def run_claude(role, front, schema, task):
     """(answer or None, reason, record) of one try."""
     done = subprocess.run(claude_command(role, front, schema), input=task, capture_output=True, text=True,
                           cwd=ROOT, env=child_env(role), timeout=STEP_CAP_S)
     try:
-        out = json.loads(done.stdout.strip().splitlines()[-1])
-    except (ValueError, IndexError):
-        return None, "exit %d without a result: %s" % (done.returncode, (done.stderr or done.stdout).strip()[-400:]), {}
+        out = parse_json(done.stdout.strip().splitlines()[-1])
+        if not isinstance(out, dict):
+            raise ValueError
+    except (ValueError, IndexError, RecursionError):
+        return unreadable("exit %d without a result" % done.returncode, done.stderr or done.stdout, {})
     record = {"session": out.get("session_id"), "cost_usd": out.get("total_cost_usd"), "turns": out.get("num_turns")}
     if done.returncode != 0 or out.get("is_error"):
         return None, "%s (api status %s): %s" % (out.get("subtype"), out.get("api_error_status"), str(out.get("result"))[-400:]), record
@@ -179,11 +191,11 @@ def run_claude(role, front, schema, task):
         answer = out.get("structured_output")
         if answer is None:
             try:
-                answer = json.loads(out.get("result") or "")
-            except ValueError:
-                return None, "the answer is not of the schema: %s" % str(out.get("result"))[-400:], record
+                answer = parse_json(out.get("result") or "")
+            except (TypeError, ValueError, RecursionError):
+                return unreadable("the answer is not of the schema", str(out.get("result")), record)
         return answer, "", record
-    return str(out.get("result") or ""), "", record
+    return out.get("result"), "", record
 
 
 def run_codex(role, front, body, schema, task):
@@ -216,9 +228,9 @@ def run_codex(role, front, body, schema, task):
             return None, "exit %d: %s" % (done.returncode, " ".join(errors) or (done.stderr or done.stdout).strip()[-400:]), record
         if schema is not None:
             try:
-                return json.loads(text), "", record
-            except ValueError:
-                return None, "the answer is not of the schema: %s" % text[-400:], record
+                return parse_json(text), "", record
+            except (ValueError, RecursionError):
+                return unreadable("the answer is not of the schema", text, record)
         return text, "", record
 
 
@@ -272,6 +284,8 @@ def main():
             answer, reason, record = None, "the session ran past %d hours and was stopped" % (STEP_CAP_S // 3600), {}
         except OSError as error:
             answer, reason, record = None, "the %s command could not be started (%s)" % (harness, error), {}
+        if answer is None and not reason:
+            reason = "missing or null answer"
         note(role, front, record, time.time() - started, answer is not None)
         if answer is not None:
             print(json.dumps(answer))
@@ -280,6 +294,9 @@ def main():
             break
         sys.stderr.write("agent-run: %s waits on a limit (try %d): %s\n" % (role, attempt, reason))
         time.sleep(LIMIT_WAIT_S)
+    else:
+        if LIMIT_TRIES > 0:
+            return os.EX_TEMPFAIL
     sys.stderr.write("agent-run: %s gave no answer: %s\n" % (role, reason))
     return 1
 

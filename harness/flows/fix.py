@@ -21,10 +21,11 @@ WORK = {
     },
     'required': ['summary'],
 }
+FINDING_LOCATIONS = ['code', 'probe', 'other']
 REVIEW = {
     'type': 'object',
     'properties': { 'findings': { 'type': 'array', 'items': { 'type': 'object', 'properties': {
-        'file': { 'type': 'string' }, 'line': { 'type': 'integer' }, 'problem': { 'type': 'string' }, 'mustFix': { 'type': 'boolean' }, 'where': { 'type': 'string', 'enum': ['code', 'probe', 'other'] },
+        'file': { 'type': 'string' }, 'line': { 'type': 'integer' }, 'problem': { 'type': 'string' }, 'mustFix': { 'type': 'boolean' }, 'where': { 'type': 'string', 'enum': FINDING_LOCATIONS },
     }, 'required': ['file', 'problem', 'mustFix', 'where'] } } },
     'required': ['findings'],
 }
@@ -50,6 +51,48 @@ def parsed(ran):
 
 def text(value):
     return isinstance(value, str) and value.strip()
+
+
+def area_error(areas):
+    if not isinstance(areas, list) or not all(isinstance(a, str) and re.fullmatch(AREA, a) for a in areas):
+        return "invalid Module/Area in areas"
+    if len(set(areas)) != len(areas):
+        return "duplicate Module/Area in areas"
+
+
+def work_error(answer):
+    if not isinstance(answer, dict) or not text(answer.get("summary")):
+        return "missing or invalid summary"
+    command = answer.get("cappedCommand", "")
+    if command != "" and (not text(command) or "\0" in command):
+        return "invalid cappedCommand"
+    for key in ("probeFindings", "areas"):
+        values = answer.get(key, [])
+        if not isinstance(values, list) or not all(isinstance(v, str) for v in values):
+            return f"expected an array of strings in {key}"
+
+
+def author_error(answer):
+    if error := work_error(answer):
+        return error
+    return area_error(answer.get("areas", []))
+
+
+def review_error(answer):
+    if not isinstance(answer, dict) or not isinstance(answer.get("findings"), list):
+        return "missing or invalid findings array"
+    for index, finding in enumerate(answer["findings"]):
+        if not isinstance(finding, dict):
+            return f"findings[{index}] must be an object"
+        for key in ("file", "problem"):
+            if not isinstance(finding.get(key), str):
+                return f"findings[{index}].{key} must be a string"
+        if type(finding.get("mustFix")) is not bool:
+            return f"findings[{index}].mustFix must be a boolean"
+        if finding.get("where") not in FINDING_LOCATIONS:
+            return f"invalid or missing findings[{index}].where"
+        if "line" in finding and type(finding["line"]) is not int:
+            return f"findings[{index}].line must be an integer"
 
 
 def oracle_path(ran):
@@ -150,7 +193,7 @@ class Item:
     def author(self, task):
         self.enter("Spec and probes")
         return self.steps.agent("nashi-probe-author", self.prompt(f"{task}\n{QUARANTINED}"),
-                                self.phase, f"probe-author: {self.item}", WORK)
+                                self.phase, f"probe-author: {self.item}", WORK, validate=author_error)
 
     def check_goldens(self):
         return self.run(self.wt, "tools/conform --goldens", True)
@@ -234,8 +277,7 @@ class Item:
             oracle = None
 
     def request_goldens(self, areas, refused=None):
-        if (not isinstance(areas, list) or not all(isinstance(a, str) and re.fullmatch(AREA, a) for a in areas)
-                or len(set(areas)) != len(areas)):
+        if area_error(areas):
             self.stuck("invalid or duplicate oracle area from the probe author")
         if refused is None:
             self.enter("Oracle")
@@ -275,15 +317,12 @@ class Item:
             task += "\nThis is a baseline repair. Write nothing under Sources/."
         findings, prompt = [], task
         while True:
-            done = self.steps.agent("nashi-implementer", self.prompt(prompt), self.phase, f"implementer: {self.item}", WORK)
-            if not isinstance(done, dict) or not isinstance(done.get("summary"), str):
-                self.stuck("the implementer gave no valid answer")
-            findings.extend(done.get("probeFindings") or [])
+            done = self.steps.agent("nashi-implementer", self.prompt(prompt), self.phase, f"implementer: {self.item}",
+                                    WORK, validate=work_error)
+            findings.extend(done.get("probeFindings", []))
             command = done.get("cappedCommand", "")
             if command == "":
                 break
-            if not text(command):
-                self.stuck("invalid capped command")
             ran = self.run(self.wt, command, as_implementer=True)
             if ran.get("refusal"):
                 outcome = "refused by the hook, did not run:\n" + ran["refusal"]
@@ -379,8 +418,8 @@ class Item:
         review = self.steps.agent("nashi-reviewer",
                                   f"Review the item's diff. Before you answer, write the findings of your answer to {file}, "
                                   f"below the repository root, with the Write tool, as harness/review-findings.md states.\nITEM: {self.item}",
-                                  self.phase, f"review {self.reviews}: {self.item}", REVIEW)
-        findings = review.get("findings") or []
+                                  self.phase, f"review {self.reviews}: {self.item}", REVIEW, validate=review_error)
+        findings = review["findings"]
         must = [(i, f) for i, f in enumerate(findings) if f.get("mustFix")]
         if not must:
             return None, []

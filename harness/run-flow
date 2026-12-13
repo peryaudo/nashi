@@ -44,6 +44,24 @@ def elapsed(start):
     return int(time.monotonic() - start + 0.5)
 
 
+def read_answer(out, validate):
+    # agent-run, unlike a shell command, prints only the answer (agent-step.md v1).
+    line = out.removesuffix(b"\n").removesuffix(b"\r")
+    if not line.strip():
+        return None, "empty output"
+    try:
+        if b"\n" in line or b"\r" in line:
+            raise ValueError
+        answer = parse_json(line.decode("utf-8"))
+    except (ValueError, RecursionError):
+        return None, "the answer was not one JSON line"
+    if validate:
+        return answer, validate(answer)
+    if not isinstance(answer, str) or not answer.strip():
+        return None, "expected a non-empty JSON string"
+    return answer, None
+
+
 class Driver:
     def __init__(self, name, item):
         self.name, self.item = name, item
@@ -99,44 +117,52 @@ class Driver:
         if changed:
             raise Stuck("the implementer changed paths it may not change: " + ", ".join(changed[:5]))
 
-    def agent(self, agent_type, task, phase, label, schema=None):
+    def agent(self, agent_type, task, phase, label, schema=None, *, validate=None):
         role = agent_type.removeprefix("nashi-")
         if not re.fullmatch("[a-z][a-z-]*", role):
             raise Stuck(f"a flow step names no role: {agent_type}")
-        before = self.protected_state() if role == "implementer" and self.name != "nightly" else None
-        start = time.monotonic()
-        self.log(f"agent {role} start")
         argv = [AGENT_RUN, role]
         if schema is not None:
             argv.extend(["--schema", compact(schema)])
-        answer, reason = None, "undefined"
+        first = None
+        while True:
+            before = self.protected_state() if role == "implementer" and self.name != "nightly" else None
+            start = time.monotonic()
+            self.log(f"agent {role} start")
+            code, out, err = self.session(argv, task)
+            if code == os.EX_TEMPFAIL:
+                outcome = "waited on a limit"
+            elif code:
+                why = err.decode(errors="replace").strip().split("\n")[-1][-300:]
+                reason = f"exit {code}" + (f": {why}" if why else "")
+                outcome = "no answer: " + reason
+            else:
+                answer, reason = read_answer(out, validate)
+                outcome = "no answer: " + reason if reason else "ok"
+            self.log(f"agent {role} end {elapsed(start)}s {outcome}")
+            if before is not None:
+                self.check_protected(before)
+            if code == os.EX_TEMPFAIL:
+                continue
+            if not reason:
+                return answer
+            if first is not None:
+                raise Stuck(f"the {role} gave no answer twice (first: {first}, second: {reason})")
+            first = reason
+            task = f"The previous session gave no valid answer ({reason}).\n{task}"
+
+    def session(self, argv, task):
         try:
             child = subprocess.Popen(argv, cwd=ROOT, env=self.env, stdin=subprocess.PIPE,
                                      stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         except OSError as error:
-            reason = str(error)
-        else:
-            self.children[child] = child.pid
-            try:
-                out, err = child.communicate(task.encode())
-            finally:
-                del self.children[child]
-            if child.returncode:
-                code = child.returncode if child.returncode > 0 else "null"
-                why = utf16_tail(err.decode(errors="replace"), 2000).strip().split("\n")[-1]
-                reason = f"exit {code}: {why}"
-            else:
-                try:
-                    answer = parse_json(out.strip().split(b"\n")[-1].decode("utf-8"))
-                except ValueError:
-                    reason = "the answer was not one JSON line"
-        outcome = "ok" if answer is not None else "no answer: " + reason
-        self.log(f"agent {role} end {elapsed(start)}s {outcome}")
-        if before is not None:
-            self.check_protected(before)
-        if answer is None:
-            raise Stuck(f"the {role} gave no answer: {reason}")
-        return answer
+            raise Stuck(f"could not start {argv[1]}: {error}") from error
+        self.children[child] = child.pid
+        try:
+            out, err = child.communicate(task.encode())
+        finally:
+            del self.children[child]
+        return child.returncode, out, err
 
     def shell(self, name, directory, command, phase, *, capture=False, as_implementer=False):
         if not as_implementer:

@@ -64,7 +64,7 @@ if turn < len(how.get("turns", [])):
     how = how["turns"][turn]
 if how.get("fail"):
     sys.stderr.write("stand-in: %s fails\n" % role)
-    sys.exit(1)
+    sys.exit(how["fail"])
 item = (re.findall(r"^ITEM: (\S+)$", task, re.M) or [""])[-1]
 wt = os.path.join(root, ".worktrees", item.replace("/", "_"))
 if role == "implementer":
@@ -80,6 +80,9 @@ if role == "implementer":
     if not how.get("uncommitted") and how.get("resolve") != "drop":
         subprocess.run(["git", "-C", wt, "add", "--", path], check=True)
         subprocess.run(["git", "-C", wt, "commit", "-q", "-m", "implement"], check=True)
+if "output" in how:
+    sys.stdout.write(how["output"])
+elif role == "implementer":
     print(json.dumps({"summary": "s", "probeFindings": how.get("probeFindings", []), "cappedCommand": how.get("cappedCommand", "")}))
 elif role == "reviewer":
     if how.get("recordHead"):
@@ -90,7 +93,7 @@ elif role == "reviewer":
         with open(os.path.join(wt, "conformance/holdout/.review-findings.json"), "w") as f:
             json.dump(findings, f)
     print(json.dumps({"findings": findings}))
-elif role == "probe-author":
+elif role == "probe-author" and "--schema" in sys.argv:
     print(json.dumps({"summary": "s", "areas": how.get("areas", [])}))
 elif role == "planner":
     if how.get("add"):
@@ -442,15 +445,149 @@ class RunFlowTest(Scratch):
         self.scenario({"implementer": {"write": "conformance/probes/Foundation/Demo/p.swift"}})
         self.assertEqual(self.flow("fix", args)["status"], "stuck")
 
-    def test_an_agent_without_an_answer_ends_the_run_stuck(self):
+    def assert_retry(self, first, retry, cause):
+        self.assertEqual(retry, dict(first, task=f"The previous session gave no valid answer ({cause}).\n" + first["task"]))
+        self.assertTrue(retry["task"].endswith("\nITEM: " + ITEM))
+
+    def test_missing_answer_keeps_the_commit_and_retries_before_review_and_landing(self):
+        self.scenario({"implementer": {"turns": [{"output": ""}]}})
+        result = self.flow("fix", ARGS)
+        self.assertEqual(result["status"], "landed", result)
+        calls = self.calls()
+        self.assertEqual([c["role"] for c in calls], ["implementer", "implementer", "reviewer"])
+        self.assert_retry(*calls[:2], "empty output")
+        self.assertEqual(git(self.root, "show", "main:Sources/demo.txt"), "x\nx\n")
+        self.assertEqual(git(self.root, "rev-list", "--count", "main", "--", "Sources/demo.txt").strip(), "2")
+
+    def test_two_missing_answers_stop_one_step_with_the_role_and_both_causes(self):
         for role in ("implementer", "reviewer"):
             with self.subTest(role=role):
-                self.scenario({role: {"fail": True}})
+                prior = len(self.calls())
+                self.scenario({role: {"turns": [{"fail": 3}, {"fail": 9}]}})
                 result = self.flow("fix", ARGS)
-                self.assertEqual(result["status"], "stuck", result)
-                self.assertIn("the %s gave no answer" % role, result["reason"])
+                first = f"exit 3: stand-in: {role} fails"
+                second = f"exit 9: stand-in: {role} fails"
+                self.assertEqual((result["status"], result["reason"]),
+                                 ("stuck", f"the {role} gave no answer twice (first: {first}, second: {second})"))
+                calls = self.calls()[prior:]
+                self.assertEqual([c["role"] for c in calls], (["implementer"] if role == "reviewer" else []) + [role, role])
+                self.assert_retry(*calls[-2:], first)
                 self.assertEqual(git(self.root, "log", "--oneline", "main").count("\n"), 1)
                 subprocess.run([os.path.join(self.root, "harness/item"), "abandon", ITEM], cwd=self.root, check=True)
+
+    def test_each_step_even_of_the_same_role_gets_its_own_retry(self):
+        self.scenario({"implementer": {"turns": [{"fail": 1}, {"cappedCommand": "echo done"}, {"fail": 4}]},
+                       "reviewer": {"turns": [{"output": '{"findings":[{"mustFix":false}]}'}]}})
+        result = self.flow("fix", ARGS)
+        self.assertEqual(result["status"], "landed", result)
+        calls = self.calls()
+        self.assertEqual([c["role"] for c in calls], ["implementer"] * 4 + ["reviewer"] * 2)
+        self.assert_retry(*calls[:2], "exit 1: stand-in: implementer fails")
+        self.assert_retry(*calls[2:4], "exit 4: stand-in: implementer fails")
+        self.assertIn("\nexit 0\ndone\n", calls[2]["task"])
+        self.assert_retry(*calls[4:], "findings[0].file must be a string")
+
+    def test_a_protected_edit_stops_either_session_even_without_an_answer(self):
+        probe = "conformance/probes/Foundation/Demo/p.swift"
+        for session in (1, 2):
+            with self.subTest(session=session):
+                prior = len(self.calls())
+                turns = [{"fail": 1}] * (prior + session - 1) + [{"write": probe, "output": ""}]
+                self.scenario({"implementer": {"turns": turns}})
+                result = self.flow("fix", ARGS)
+                self.assertEqual((result["status"], result["reason"]),
+                                 ("stuck", "the implementer changed paths it may not change: " + probe))
+                self.assertEqual([c["role"] for c in self.calls()[prior:]], ["implementer"] * session)
+                self.assertEqual(git(self.root, "show", "main:" + probe), "// probe\n")
+                subprocess.run(["harness/item", "abandon", ITEM], cwd=self.root, check=True)
+
+    def test_malformed_output_and_invalid_work_share_one_retry(self):
+        for raw, issue in (('noise\n{"summary":"s"}\n', "the answer was not one JSON line"),
+                           ('{"summary":"s"}\n\n', "the answer was not one JSON line"),
+                           ('{"summary":"s","summary":"s"}', "the answer was not one JSON line"),
+                           ('{"cappedCommand":"exit 6"}', "missing or invalid summary"),
+                           ('{"summary":" "}', "missing or invalid summary"),
+                           ('{"summary":"s","cappedCommand":false}', "invalid cappedCommand"),
+                           ('{"summary":"s","probeFindings":[1]}', "expected an array of strings in probeFindings")):
+            with self.subTest(raw=raw):
+                prior = len(self.calls())
+                turns = [{}] * prior + [{"output": raw}, {"cappedCommand": "   "}]
+                self.scenario({"implementer": {"turns": turns}})
+                result = self.flow("fix", ARGS)
+                self.assertEqual((result["status"], result["reason"]),
+                                 ("stuck", f"the implementer gave no answer twice (first: {issue}, second: invalid cappedCommand)"))
+                calls = self.calls()[prior:]
+                self.assertEqual([c["role"] for c in calls], ["implementer", "implementer"])
+                self.assert_retry(*calls, issue)
+                subprocess.run(["harness/item", "abandon", ITEM], cwd=self.root, check=True)
+
+    def test_invalid_then_duplicate_author_areas_stop_before_the_oracle(self):
+        self.scenario({"implementer": {"probeFindings": ["missing case"]},
+                       "probe-author": {"turns": [{"areas": [ITEM, "invalid"]}, {"areas": [ITEM, ITEM]}]}})
+        result = self.flow("fix", ARGS)
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", "the probe-author gave no answer twice (first: invalid Module/Area in areas, "
+                          "second: duplicate Module/Area in areas)"))
+        calls = self.calls()
+        self.assertEqual([c["role"] for c in calls], ["implementer", "probe-author", "probe-author"])
+        self.assert_retry(*calls[1:], "invalid Module/Area in areas")
+        self.assertNotIn(" phase Oracle\n", Path(self.root, "harness/state/runs/Foundation_Demo/log").read_text())
+
+    def test_only_the_corrected_answer_can_request_goldens_before_work_resumes(self):
+        write(Path(self.root, "harness/oracle-request"), """#!/bin/sh
+echo "$*" >> "$NASHI_RUN_DIR/requests" || exit 3
+echo '{"id":"job"}'
+""", 0o755)
+        write(Path(self.root, "harness/commit-goldens"), f'#!/bin/sh\n[ "$*" = "4 {ITEM}" ]\n', 0o755)
+        git(self.root, "add", "--", "harness/oracle-request", "harness/commit-goldens")
+        git(self.root, "commit", "-qm", "record requests")
+        self.scenario({"implementer": {"turns": [{"probeFindings": ["coverage"]}]},
+                       "probe-author": {"turns": [{"areas": [ITEM, ITEM]}, {"areas": [ITEM]}]}})
+        result = self.flow("fix", ARGS)
+        self.assertEqual(result["status"], "landed", result)
+        calls = self.calls()
+        self.assertEqual([c["role"] for c in calls], ["implementer", "probe-author", "probe-author", "implementer", "reviewer"])
+        self.assert_retry(*calls[1:3], "duplicate Module/Area in areas")
+        requests = Path(self.root, "harness/state/runs/Foundation_Demo/requests")
+        self.assertEqual(requests.read_text(), f"--area {ITEM}\n")
+
+    def test_limit_waits_before_and_after_a_bad_answer_take_neither_session(self):
+        # harness/agent-step.md v1. Use the real runner with one wait per batch.
+        root = Path(self.root)
+        shutil.copy2(Path(HARNESS, "agent-run"), root / "harness/agent-run")
+        write(root / ".claude/agents/nashi-implementer.md", "---\nmodel: demo\n---\nImplement.\n")
+        write(root / "claude", """#!/usr/bin/env python3
+import json, sys
+with open(".git/tasks", "a+") as log:
+    log.seek(0)
+    index = len(log.readlines())
+    print(json.dumps(sys.stdin.read()), file=log)
+if index in (0, 2):
+    print(json.dumps({"is_error": True, "result": "usage limit" if index == 0 else "overloaded"}))
+else:
+    print(json.dumps({"structured_output": {} if index == 1 else {"summary": "s", "cappedCommand": 7}}))
+""", 0o755)
+        with patch.dict(os.environ, PATH=self.root + os.pathsep + os.environ["PATH"],
+                        NASHI_LIMIT_WAIT_S="0", NASHI_LIMIT_TRIES="1"):
+            result = self.flow("fix", ARGS, timeout=10)
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", "the implementer gave no answer twice (first: missing or invalid summary, "
+                          "second: invalid cappedCommand)"))
+        tasks = [json.loads(line) for line in (root / ".git/tasks").read_text().splitlines()]
+        retry = "The previous session gave no valid answer (missing or invalid summary).\n" + tasks[0]
+        self.assertEqual(tasks, [tasks[0], tasks[0], retry, retry])
+        log = (root / "harness/state/runs/Foundation_Demo/log").read_text()
+        self.assertEqual(log.count(" waited on a limit\n"), 2)
+
+    def test_empty_text_and_malformed_json_share_the_spec_authors_retry(self):
+        self.scenario({"spec-author": {"turns": [{"output": '"  "'}, {"output": "bad"}]}})
+        result = self.flow("area", dict(ARGS, kind="area"))
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", "the spec-author gave no answer twice (first: expected a non-empty JSON string, "
+                          "second: the answer was not one JSON line)"))
+        calls = self.calls()
+        self.assertEqual([c["role"] for c in calls], ["spec-author"] * 2)
+        self.assert_retry(*calls, "expected a non-empty JSON string")
 
     def test_a_command_step_gives_exit_status_json_and_tail(self):
         write(os.path.join(self.root, "tools/nightly"), "#!/bin/sh\necho noise\necho '{\"status\": \"clean\", \"areas\": []}'\n", 0o755)
@@ -518,8 +655,10 @@ echo '{"summary":"ok","extra":NaN}'
 """, 0o755)
         result = self.flow("fix", ARGS)
         self.assertEqual((result["status"], result["reason"]),
-                         ("stuck", "the implementer gave no answer: the answer was not one JSON line"))
+                         ("stuck", "the implementer gave no answer twice (first: the answer was not one JSON line, "
+                          "second: the answer was not one JSON line)"))
         log = Path(self.root, "harness/state/runs/Foundation_Demo/log").read_text()
+        self.assertEqual(log.count(" agent implementer start\n"), 2)
         self.assertNotIn("agent reviewer start", log)
 
     def test_a_parked_fix_checks_first_and_only_the_author_gets_the_full_report(self):
@@ -765,11 +904,14 @@ sys.exit(3)
         self.assertNotIn("5\n6\n7\n", task)
 
     def test_failed_command_cannot_reach_land_if_the_next_session_fails(self):
-        self.scenario({"implementer": {"turns": [{"cappedCommand": "echo broken; exit 13"}, {"fail": True}]}})
+        self.scenario({"implementer": {"turns": [{"cappedCommand": "echo broken; exit 13"}, {"fail": 1}, {"fail": 1}]}})
         result = self.flow("fix", ARGS)
         self.assert_stopped_before_review(result)
-        self.assertEqual([c["role"] for c in self.calls()], ["implementer", "implementer"])
+        self.assertEqual([c["role"] for c in self.calls()], ["implementer"] * 3)
         self.assertIn("exit 13\nbroken\n", self.calls()[1]["task"])
+        self.assertEqual(self.calls()[2]["task"].split("\n", 1)[1], self.calls()[1]["task"])
+        self.assertEqual(result["reason"], "the implementer gave no answer twice (first: exit 1: stand-in: implementer fails, "
+                         "second: exit 1: stand-in: implementer fails)")
 
     def test_five_commands_reach_fresh_implementers_across_probe_repair_before_review_and_landing(self):
         outcomes = [("first", 0), ("second", 7), ("third", 0), ("fourth", 3), ("fifth", 0)]
@@ -2799,6 +2941,7 @@ class AgentRunTest(ScratchDirectory):
         super().setUp()
         os.makedirs(os.path.join(self.root, "harness"))
         shutil.copy2(os.path.join(HARNESS, "agent-run"), os.path.join(self.root, "harness/agent-run"))
+        shutil.copy2(os.path.join(HARNESS, "flow_common.py"), os.path.join(self.root, "harness/flow_common.py"))
         write(os.path.join(self.root, ".claude/agents/nashi-reviewer.md"), "---\nname: nashi-reviewer\nmodel: claude-opus-5-5\n---\n\nReview.\n")
         write(os.path.join(self.root, ".claude/agents/nashi-implementer.md"), "---\nname: nashi-implementer\nmodel: gpt-6.3-astra\nharness: codex\neffort: high\n---\n\nImplement.\n")
         write(os.path.join(self.root, "CLAUDE.md"), "rules\n")
@@ -2826,6 +2969,25 @@ echo '{"result":"reviewed"}'
             self.assertEqual(json.loads(ran.stdout), "reviewed")
         step = json.loads(Path(self.root, "steps.jsonl").read_bytes())
         self.assertEqual((step["role"], step["item"], step["ok"]), ("reviewer", None, True))
+
+    def test_a_duplicate_key_cannot_disappear_when_the_runner_prints_the_answer(self):
+        answer = '{"summary":"private text","summary":"s"}'
+        write(Path(self.root, "claude"), f"""#!/bin/sh
+echo '{{"structured_output":{answer}}}'
+""", 0o755)
+        write(Path(self.root, "codex"), f"""#!/bin/sh
+while [ "$#" -gt 1 ]; do
+    if [ "$1" = -o ]; then echo '{answer}' > "$2"; exit $?; fi
+    shift
+done
+exit 2
+""", 0o755)
+        env = {"PATH": self.root + os.pathsep + os.environ["PATH"]}
+        for role, reason in (("reviewer", "exit 0 without a result"), ("implementer", "the answer is not of the schema")):
+            with self.subTest(role=role):
+                ran = self.run_it(role, "--schema", '{"type":"object"}', stdin="Work.", env=env)
+                self.assertEqual((ran.returncode, ran.stdout, ran.stderr),
+                                 (1, "", f"agent-run: {role} gave no answer: {reason}\n"))
 
     def test_a_claude_role_is_a_session_of_its_definition_that_starts_no_agent(self):
         shown = self.command("reviewer", "--schema", '{"type": "object"}')
@@ -2879,7 +3041,8 @@ echo '{"result":"reviewed"}'
         from importlib.machinery import SourceFileLoader
         loader = SourceFileLoader("agent_run", os.path.join(HARNESS, "agent-run"))
         module = importlib.util.module_from_spec(importlib.util.spec_from_loader("agent_run", loader))
-        loader.exec_module(module)
+        with patch.object(sys, "path", [HARNESS, *sys.path]):
+            loader.exec_module(module)
         schema = {"type": "object", "properties": {"a": {"type": "string"}, "b": {"type": "array", "items": {"type": "object", "properties": {"c": {"type": "integer"}}}}}, "required": ["a"]}
         made = module.strict(schema)
         self.assertEqual(made["required"], ["a", "b"])

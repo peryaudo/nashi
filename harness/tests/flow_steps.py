@@ -31,7 +31,7 @@ class Steps:
     def follow(self, name, args):
         return runpy.run_path(str(self.path.with_name(name + ".py")))["flow"](args, self)
 
-    def agent(self, role, prompt, phase, label, schema=None):
+    def agent(self, role, prompt, phase, label, schema=None, *, validate=None):
         self.events.append(dict(type=role, prompt=prompt))
         return self.answer(role, prompt)
 
