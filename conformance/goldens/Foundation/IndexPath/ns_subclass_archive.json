@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/IndexPath/ns_subclass_archive",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "classNames",
+      "kind": "value",
+      "value": ["NSMutableData", "_TtCF10OracleHost46probe_Foundation_IndexPath_ns_subclass_archiveFC8ProbeKit8RecorderT_L_5IPSub"]
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75d9d52a463a409c029e21bd3ef33606c13930e074171eb7d181a0b6c154d8be"
+}
