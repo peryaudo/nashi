@@ -300,6 +300,12 @@ Lossy `data(using:allowLossyConversion:)` after a successful composition
   `data_lossy_composed_then_sheva_isoLatin1`,
   `data_lossy_composed_then_sheva_windows1252` and
   `data_lossy_composed_then_sheva_macRoman`.
+- When a Latin combining mark (circumflex U+0302) follows the overline or sheva,
+  its effect on the bytes is open: it may be dropped, take a question mark of its
+  own, or make the result `nil`. Ask with the four receiver forms in
+  `data_lossy_composed_outside_latin_isoLatin1`,
+  `data_lossy_composed_outside_latin_windows1252` and
+  `data_lossy_composed_outside_latin_macRoman`.
 
 `range(of:options:range:locale:)` with `regularExpression` on a slice
 - The precomposed pattern matches the decomposed text at base-relative UTF-16
@@ -371,6 +377,15 @@ split the text
   second, in base-relative UTF-16 units. Both negative patterns give nil.
   The positive matches show that the assertion can see the preceding unit
   inside the receiver.
+- Anchored, case-insensitive lookbehinds over two and three preceding UTF-16 units,
+  fixed-width and variable-length, each with a positive or negative lookahead that
+  reads at or past the upper bound, where the lower bound splits a grapheme, with nil
+  and `en_US` locales, on a nonzero-origin slice that holds the whole prefix and on
+  one that starts after its first character:
+  `range_regex_lookbehind_multiunit_lookahead`. The positive and negative pairs give
+  opposite results according to whether the assertions see text outside the search
+  range and outside the slice. The fixed-width and variable-length forms show
+  whether patterns that Swift Regex accepts and rejects see the same context.
 - Anchored, case-insensitive dot and character classes (`[a-z]`, a negated class, a class of
   precomposed letters and `\w`) with nil, `en_US` and `tr_TR` locales on a nonzero-origin
   slice, with no lookaround, in ranges that start on a base letter and end inside its
