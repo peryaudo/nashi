@@ -1990,7 +1990,13 @@ These cases lack direct observations. The inputs that would settle them are name
   2⁵⁶ and 2⁵⁸ likewise timed out and were discarded in `c313e07f8`.
   The public goldens for `y19_g_counted_2p60`, `y19_g_counted_2p61` and
   `y19_g_counted_2p62` record rejection with code 4864 and a nil result.
-  The largest accepted multiplicity remains unknown.
+  The largest accepted multiplicity remains unknown, and no probe can settle
+  it within the one-second budget (R19): every accepted multiplicity above
+  2²⁸ made the oracle's decode run past the limit (2²⁹ through 2⁵⁸ all timed
+  out), while a rejection above the cutoff returns at once. The cutoff lies
+  between 2²⁸ and 2⁶⁰; the probes between them would only repeat discarded
+  timeouts, so none are queued. Implementation accepts what the signed-size
+  rule admits.
   Nashi adds duplicate counts with native overflow checking. For a keyed
   archive it requires the byte size of a run of that many object references
   to fit in a signed native integer. This target choice is consistent with the
