@@ -8,9 +8,8 @@ invalidation, `needsSave`, the delegate), for the protocol `NSUserActivityDelega
 alias `NSUserActivityPersistentIdentifier` and the constant `NSUserActivityTypeBrowsingWeb`
 (BACKLOG.md `## M4`, ADR-0142 Decision 2). Every statement under "Documented behavior" is an
 own-words summary of the cited page; nothing is quoted. "Unspecified: confirm with a probe" lists
-what the pages leave open, each item with the inputs that tell the possible answers apart. No
-golden of this area exists yet, so this memo states no oracle answer; "Oracle answers" stays empty
-until the probe author's probes have goldens.
+what the pages leave open, each item with the inputs that tell the possible answers apart. The
+calls that ended the oracle process are under "Ended the process".
 
 The reference pages describe what the system does with an activity (Handoff, Spotlight, Siri
 suggestions, scene selection), which a headless process without those services cannot show. What
@@ -299,11 +298,26 @@ ordered list of calls seen.
 
 ## Ended the process
 
-None recorded; no probe of this area has run on the oracle.
+Observed on the oracle host, an app whose `Info.plist` has no `NSUserActivityTypes` array
+(the exception of the initializers says so). Each call raised `NSInvalidArgumentException`. The inputs that do not
+end the process are in the goldens under `conformance/goldens/Foundation/NSUserActivity/`.
+
+| Call | Receiver and state | Inputs | Reason the exception gave | Precondition |
+|---|---|---|---|---|
+| `init(activityType:)` | none (initializer); host as above | `""` | no activity type given and no `NSUserActivityTypes` in `Info.plist` | in such an app the type must not be empty |
+| `init()` (deprecated) | none (initializer); host as above | none | the same | the app's `Info.plist` must list `NSUserActivityTypes` |
+| `userInfo` setter | new activity, type `com.example.view`, `userInfo` never set | `["o": NSObject()]`; `["p": Point(x: 4)]` (a Swift struct) | `userInfo` contained an invalid object type | each direct value is of a kind [UI] lists |
+| `addUserInfoEntries(from:)` | the same | `["o": NSObject(), "k": "v"]` | the same | the same |
+| `webpageURL` setter | new activity, type `com.example.view` | `myapp://x`, `file:///tmp/x`, `ftp://example.com/x`, `mailto:someone@example.com`, `example.com/x` (no scheme) | the URL's scheme is not allowed | the scheme is `http` or `https`, in any letter case |
+
+An `NSObject` inside an array value (`["list": [NSObject()]]`) did not end the process
+(`i5_user_info_nested_object`), so the check observed does not reach that element.
 
 ## Oracle answers
 
-None yet. Every item above stays open until a cited golden records its answer.
+U-C1 (empty string), U-C3, U-I5 (direct values) and the rejected schemes of U-W1 are answered
+under "Ended the process". No other golden is summarized here; an item stays open until a cited
+golden records its answer.
 
 ## Not probed
 
@@ -327,8 +341,13 @@ inputs.
   `c4_`, `d0_`, `d1_`, `k1_` to `k4_`, `e1_` to `e4_`, `w1_` to `w4_`, `i1_` to `i7_`, `l1_` to
   `l4_`, `g1_` to `g3_`, `s1_`; `s2_` covers the `NSObject` membership of the class.
 - Each URL scheme of U-W1 and U-W3, each input of U-I5 and each lifecycle sequence of U-L1 is a
-  probe of its own, so one that ends the process costs no other answer. `w1_*_no_scheme` and
-  `w3_*_no_scheme` add a URL without a scheme.
+  probe of its own, so one that ends the process costs no other answer. `w3_*_no_scheme` adds a
+  URL without a scheme.
+- The inputs of "Ended the process" have no probe of their own. Beside them are
+  `c3_info_types_absent`, `c1_type_one_character`, `c1_type_single_space`,
+  `i5_invalid_value_unassigned`, `i5_add_null_url_values`, `w1_webpage_mixed_https`,
+  `w1_webpage_http_opaque` and `w1_webpage_rejected_unassigned`; `init()` itself has only its
+  compile probe.
 - A wait for delegate calls spins the main run loop for 0.8 s, not the 1 s of U-G1, so that the
   probe ends within one second.
 - No probe can trigger `userActivityWasContinued(_:)` or the stream method from the system; the

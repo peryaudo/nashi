@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// U-I5: a Swift struct as a userInfo value.
+// U-I5: NSNull and URL values added with addUserInfoEntries(from:).
 import Foundation
 import ProbeKit
 
@@ -13,10 +13,10 @@ private func keyList(_ d: [AnyHashable: Any]?) -> [String]? {
     }
 }
 
-func probe_Foundation_NSUserActivity_i5_user_info_struct_value(_ r: Recorder) {
+func probe_Foundation_NSUserActivity_i5_add_null_url_values(_ r: Recorder) {
     let a = NSUserActivity(activityType: "com.example.view")
-    struct Point { var x: Int }
-    a.userInfo = ["p": Point(x: 4)]
+    a.addUserInfoEntries(from: ["n": NSNull(), "u": URL(string: "https://example.com/a")!])
     r.record("keys", keyList(a.userInfo))
-    r.record("x", (a.userInfo?["p"] as? Point)?.x)
+    r.record("null", a.userInfo?["n"] is NSNull)
+    r.record("url", (a.userInfo?["u"] as? URL)?.absoluteString)
 }

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// U-I5: a plain object added with addUserInfoEntries(from:).
+// U-I5: userInfo while a dictionary holding a plain object exists and is not assigned.
 import Foundation
 import ProbeKit
 
@@ -13,8 +13,10 @@ private func keyList(_ d: [AnyHashable: Any]?) -> [String]? {
     }
 }
 
-func probe_Foundation_NSUserActivity_i5_add_object_value(_ r: Recorder) {
+func probe_Foundation_NSUserActivity_i5_invalid_value_unassigned(_ r: Recorder) {
     let a = NSUserActivity(activityType: "com.example.view")
-    a.addUserInfoEntries(from: ["o": NSObject(), "k": "v"])
+    a.userInfo = ["k": "v"]
+    let invalid: [AnyHashable: Any] = ["o": NSObject()]
+    r.record("invalidCount", invalid.count)
     r.record("keys", keyList(a.userInfo))
 }
