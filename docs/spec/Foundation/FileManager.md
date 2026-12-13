@@ -906,12 +906,14 @@ for U1–U44. Every behavior probe works only below a directory it makes under
 
 ## State on the target
 
-At `98a5e5951`, `make conform FILTER=Foundation/FileManager` exited with status 2
+At `06c409cfd`, `make conform FILTER=Foundation/FileManager` exited with status 2
 and reported `Foundation/FileManager: public 318/332 PASS (14 TRAP)`. Nine URL
 enumeration probes and five direct resource lookups trapped at
 `URLResourceValues.isPackage`. The judge also reported that it could not open
 the shared compile-failure record lock. The remaining traps depend on the type
-declarations described under "Package classification".
+declarations described under "Package classification". Both TypeIndex entries
+matched `main` in field order and values, and the target area list contained
+`Foundation/FileManager` once.
 
 The public target rerun at `312c8fdc5` exited with status 2 and reproduced
 the verdict at `212dd7ffb`:
