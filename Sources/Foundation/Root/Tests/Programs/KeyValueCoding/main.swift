@@ -1,12 +1,18 @@
 // SPDX-License-Identifier: Apache-2.0
 import Foundation
 
-final class WriteOnly: NSObject {
+class WriteOnly: NSObject {
     var keys: [String] = []
+    var received: [Any?] = []
 
     override func setValue(_ value: Any?, forUndefinedKey key: String) {
         keys.append(key)
+        received.append(value)
     }
+}
+
+final class WithArrayGetter: WriteOnly {
+    @objc var items: NSArray { ["original"] }
 }
 
 final class Scalar: NSObject {
@@ -23,6 +29,9 @@ final class WithSetter: NSObject {
 if let argument = CommandLine.arguments.dropFirst().first {
     switch argument {
     case "read": _ = NSObject().value(forKey: "missing")
+    case "proxyCount": _ = WriteOnly().mutableArrayValue(forKey: "items").count
+    case "proxyAdd": WriteOnly().mutableArrayValue(forKey: "items").add("a")
+    case "proxyInsert": WriteOnly().mutableArrayValue(forKey: "items").insert("a", at: 0)
     case "write": NSObject().setValue("value", forKey: "missing")
     case "nil": Scalar().setValue(nil, forKey: "number")
     case "union": _ = NSSet().value(forKeyPath: "@unionOfSets.self")
@@ -42,12 +51,19 @@ func check(_ holds: Bool, _ message: String) {
     if !holds { print("FAILED: \(message)") }
 }
 
-// M0. No read of a missing key may prevent the undefined-key setter.
-let sink = WriteOnly()
+// M4. A missing array getter fails on use, even with an undefined-key setter.
+let writeOnly = WriteOnly()
+let unreadable = writeOnly.mutableArrayValue(forKey: "items")
+check(writeOnly.keys.isEmpty, "creating a proxy needs neither a read nor a write")
+
+// M0, M4. A readable array without a setter reaches the undefined-key setter.
+let sink = WithArrayGetter()
 sink.mutableArrayValue(forKey: "items").add("a")
 sink.mutableSetValue(forKey: "tags").add("b")
 sink.mutableOrderedSetValue(forKey: "ordered").add("c")
 check(sink.keys == ["items", "tags", "ordered"], "one undefined-key write per mutation")
+check(sink.received.count == 3 && sink.received[0] as? [String] == ["original", "a"],
+      "undefined-key setter receives the edited array")
 
 // M0. A setter takes precedence even when the stored collection is mutable.
 let holder = WithSetter()

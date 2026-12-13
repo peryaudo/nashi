@@ -164,7 +164,7 @@ static id destination(id object, NSString *path, NSString **key) {
     return object;
 }
 
-// A mutation with no accessor may have only the undefined-key setter.
+// M4. Set and ordered-set edits still allow a write-only relationship.
 static id lookup(id object, NSString *key, BOOL reportMissing) {
     if (![key length]) return reportMissing ? [object valueForUndefinedKey:key] : nil;
     SEL names[] = {
@@ -186,7 +186,7 @@ static id lookup(id object, NSString *key, BOOL reportMissing) {
     return reportMissing ? [object valueForUndefinedKey:key] : nil;
 }
 
-id _NashiRelationshipSource(id owner, NSString *key) {
+id _NashiSetRelationshipSource(id owner, NSString *key) {
     Class cls = object_getClass(owner);
     SEL get = @selector(valueForKey:);
     SEL missing = @selector(valueForUndefinedKey:);
