@@ -725,6 +725,10 @@ Change time across a creation-date read
 - U40. `setAttributes_creation_date_then_mode_000` records successful file creation,
   creation-date write, change to mode `0o000`, and attribute read. The date reads
   back as 1,000,000,000 seconds since 1970 and the mode still reads as `0o000`.
+- U41. `setAttributes_creation_date_read_change_time_mode_000` records a successful
+  attribute read at mode `0o000` and a creation date of 1,000,000,000 seconds since
+  1970. The inode change time matches before and after the read, and the control
+  records a change after a subsequent mode change.
 
 ## Not probed
 
@@ -935,3 +939,7 @@ still listed in `conformance/TARGET_AREAS.txt`.
 After the attribute-read review fix, the worker ran `make build` through
 `harness/long-run`. The harness reported `state=exited` and `exit=killed`
 before producing a build result or a public probe verdict.
+
+After the U41 golden was recorded, `make conform FILTER=Foundation/FileManager`
+printed only the `tools/conform` invocation. The harness reported `state=exited`
+and `exit=killed` before the judge printed a verdict.
