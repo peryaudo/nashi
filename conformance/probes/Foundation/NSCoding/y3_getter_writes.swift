@@ -39,8 +39,14 @@ final class NSC_y3_getter_writes_Node: NSObject, NSCoding {
     }
 }
 
+/// The probe host's module name, which differs between hosts, as "<module>".
+private func moduleFree(_ name: String) -> String {
+    let module = String(reflecting: NSC_y3_getter_writes_Node.self).prefix { $0 != "." }
+    return name.hasPrefix(module + ".") ? "<module>" + name.dropFirst(module.count) : name
+}
+
 private func describe(_ v: Any) -> Any {
-    if let s = v as? String { return s }
+    if let s = v as? String { return moduleFree(s) }
     if let n = v as? NSNumber { return n.doubleValue }
     return "<ref>"
 }
@@ -59,7 +65,8 @@ private func summary(_ data: Data) -> [String: Any] {
             for (k, v) in d { m[k] = describe(v) }
             objects.append(["keys": d.keys.sorted(), "values": m])
             if let name = d["$classname"] as? String {
-                classes.append(["classname": name, "classes": (d["$classes"] as? [String]) as Any])
+                classes.append(["classname": moduleFree(name),
+                                "classes": (d["$classes"] as? [String])?.map(moduleFree) as Any])
             }
         } else {
             objects.append(describe(o))

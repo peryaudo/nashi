@@ -25,6 +25,12 @@ final class NSC_y3_substitute_superclass_Node: NSC_y3_substitute_superclass_Base
     }
 }
 
+/// The probe host's module name, which differs between hosts, as "<module>".
+private func moduleFree(_ name: String) -> String {
+    let module = String(reflecting: NSC_y3_substitute_superclass_Node.self).prefix { $0 != "." }
+    return name.hasPrefix(module + ".") ? "<module>" + name.dropFirst(module.count) : name
+}
+
 func probe_Foundation_NSCoding_y3_getter_substitute_superclass(_ r: Recorder) {
     typealias N = NSC_y3_substitute_superclass_Node
     let archiver = NSKeyedArchiver(requiringSecureCoding: false)
@@ -40,7 +46,7 @@ func probe_Foundation_NSCoding_y3_getter_substitute_superclass(_ r: Recorder) {
        let top = plist as? [String: Any] {
         topKeys = (top["$top"] as? [String: Any] ?? [:]).keys.sorted()
         for o in (top["$objects"] as? [Any]) ?? [] {
-            if let d = o as? [String: Any], let n = d["$classname"] as? String { names.append(n) }
+            if let d = o as? [String: Any], let n = d["$classname"] as? String { names.append(moduleFree(n)) }
         }
     }
     r.record("class_names", names)

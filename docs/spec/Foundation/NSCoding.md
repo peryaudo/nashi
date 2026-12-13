@@ -1737,7 +1737,7 @@ These cases lack direct observations. The inputs that would settle them are name
   class, `value` is 5 and `error` is nil.
   Oracle answers of the later public probes (their goldens): `y3_getter_table_original_only` sets a class name for
   the probe class only while the getter answers the superclass: the archive's only `$classname` is the superclass's
-  real name (`OracleHost.NSC_y3_table_orig_Base`), so the original class's table entry is not used; the table is
+  real module-qualified name (recorded as `<module>.NSC_y3_table_orig_Base`), so the original class's table entry is not used; the table is
   looked up for the class the getter answers, and the decoded root is the superclass. The getter-count probes
   (`y3_getter_calls_single`, `_repeated`, `_conditional_after`, `_conditional_before`, `_conditional_only`,
   `_two_objects`) record the getter's count per object: the getter runs once per `encode(_:forKey:)` or
@@ -1746,6 +1746,9 @@ These cases lack direct observations. The inputs that would settle them are name
   (`after_finish` equals `after_writes` in all six). So the second getter call seen in `y3_getter_writes` is the
   reentrant `encodeConditionalObject(self, forKey: "c")`. Implementation order: call the getter on each such
   call, then look up the class-name table for the class it answers.
+  The module part of a class name differs between the probe hosts, so the `y3_getter_*` probes
+  that record `$classname` or `$classes` write it as `<module>` (taken from `String(reflecting:)`
+  of the probe's own class); which class is named is still recorded.
   The public probe `y3_getter_writes` (its holdout twin uses other keys and values):
   - Writing. A probe class `Y3Node: NSObject, NSCoding` with an `Int` field `value` (5). Its
     `encode(with:)` appends `"encode"` to a static log and writes `value` under `"f"`. Its

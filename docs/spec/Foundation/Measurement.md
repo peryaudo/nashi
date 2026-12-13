@@ -449,11 +449,6 @@ implementation may do whatever the documentation permits (PROMPT.md §3):
 - `<` for a pair that "cannot be compared" [<], such as two different plain units or two
   dimensions.
 - Encoding a measurement whose unit has a converter that is not linear.
-- Secure archiving of an app subclass whose Objective-C runtime inherits both
-  `initWithCoder:` and a true `supportsSecureCoding`. The implementation applies the
-  override requirement observed for memberless Swift subclasses. A probe would first verify
-  that the subclass and superclass resolve to the same initializer method, then record
-  the result of secure archive creation.
 
 Equality of plain units across classes, copy identity and `baseUnit()` of the other unit
 subclasses return a value and are recorded: `equal_plain_unit_class`,
@@ -769,6 +764,15 @@ recorded as the hex of `bitPattern` wherever the last bit decides.
   `linear_secure_inherited_support_own_coder`). The user subclass that also overrides
   `supportsSecureCoding` to return true archives successfully
   (`secure_overridden_support_own_coder`).
+- U5 A subclass that shares both `initWithCoder:` and `supportsSecureCoding` with its superclass:
+  a class made with `objc_allocateClassPair` and no added method, given to an instance with
+  `object_setClass` (both public Objective-C runtime functions). Each probe records that the two
+  method implementations are the superclass's and that the instance has the new class, then
+  whether a secure archive is created or the error: for a subclass of an app's `NSSecureCoding`
+  class (`secure_runtime_subclass_coder_base`) and of `Unit` (`unit_secure_runtime_subclass`).
+  `secure_swift_subclass_initializer` records whether a memberless Swift subclass of each shares
+  the initializer. The oracle's goldens of these three answer; where a subclass that shares both
+  methods archives, the override requirement under "Ended the process" does not apply to it.
 - U6 `Sendable`: a unit created on the main thread and read in a `Task.detached` gives the same
   symbol and `===` (`unit_sendable_task`); the same for a converter
   (`unitconverterlinear_sendable_task`); and for a predefined unit read first inside two
@@ -897,8 +901,7 @@ A process that ends gets no golden (PROMPT.md §7.2):
 ## Ended the process
 
 Source: the oracle run `001797182282399-a88b2aa8` of this area. The four public
-`unit_secure_named_*` probes, as first written, ended the oracle host's process with
-`NSInvalidUnarchiveOperationException`; the stack shows it raised while the archiver was encoding.
+`unit_secure_named_*` probes, as first written, ended the oracle host's process.
 
 - Call: `NSKeyedArchiver.encode(_:forKey:)`, on an archiver made with
   `requiringSecureCoding: true`, after `setClassName(_:for:)` for the object's class.
@@ -906,15 +909,17 @@ Source: the oracle run `001797182282399-a88b2aa8` of this area. The four public
   members of its own (`Unit` with symbols "goal" and "point"; `UnitLength` with symbols "cubit"
   and "span" and a linear converter).
 - Precondition: the class of an object given to a secure archiver, when it is a subclass of a
-  secure-coding class that has its own `init?(coder:)` in the Objective-C runtime (the
-  exception's text says a memberless Swift subclass has one), must override
-  `supportsSecureCoding` itself; inheriting true is not enough.
+  secure-coding class that has its own `init?(coder:)` in the Objective-C runtime
+  (`secure_swift_subclass_initializer` asks whether a memberless Swift subclass has one), must override
+  `supportsSecureCoding` itself; inheriting true is not enough. A subclass that adds no
+  initializer of its own in the runtime is a different case (U5,
+  `unit_secure_runtime_subclass`).
 - One step short and nearest inputs: `unit_secure_named_before_encode` (everything up to the
   encode, and the inherited `supportsSecureCoding`), `unit_secure_named_plain_unsecured` and
   `unit_secure_named_dimension_unsecured` (the same kinds of subclass, archived and read with
   secure coding off). The repaired `unit_secure_named_*` probes give the override.
 
-### Declarations (unit members)
+## Declarations (unit members)
 
 No declaration is added: all 70 symbols are already declared in
 `Sources/Foundation/Measurement/Units.swift` and `NSMeasurement.swift` (see "Declarations"
