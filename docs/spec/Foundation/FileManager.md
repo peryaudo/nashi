@@ -282,6 +282,13 @@ complete. Neither URL resource values nor package-skipping enumeration can
 therefore be completed for every directory from probes: where no sourced
 declaration decides an extension, the answer stays an unimplemented operation.
 
+The part that needs no declaration is probed on its own, apart from any directory with an
+extension: `resource_values_is_package_no_extension_or_directory` (regular files named like
+packages, and directories without an extension, one holding `Contents/Info.plist`) and
+`enumerator_url_package_skip_no_candidates` (package skipping over such a tree). Their goldens
+are pending. They check the two prerequisites and do not narrow the open classification of
+directories with an extension.
+
 ## Unspecified: confirm with a probe
 
 Each probe makes its own directory below `FileManager.default.temporaryDirectory` (a name fixed by
