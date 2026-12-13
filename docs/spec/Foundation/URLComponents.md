@@ -609,7 +609,8 @@ The following gaps include the answers from later runs where a public golden now
   open. A probe checking the word of that direct result for zero would settle it.
   The target uses a null reference for the direct result, consistent with A28.
   Public probe `NSURLComponents_subclass_copy_direct_bits_zero` (key `directReferenceBitsAreZero`)
-  now asks this; it awaits the oracle.
+  asked this; on oracle request 001797124854670-89ec35d2 it ended the process and has no
+  golden ("Ended the process").
 - N10. A program's own subclass of `NSURLComponents` without a copy (`final class Sub:
   NSURLComponents {}`, and a `Sub` with a designated `init(tag:)` that calls `super.init()`):
   what the conversion of its object to `URLComponents` (`s as NSURLComponents as URLComponents`)
@@ -624,9 +625,10 @@ The following gaps include the answers from later runs where a public golden now
   7), as the target test program checks. The conversion of either object to `URLComponents` is
   `nashiUnimplemented` in all three conversions: no golden records it, and swift-foundation reads
   such an object's own properties, whose bodies are unimplemented (T4); only an object of
-  `_NSSwiftURLComponents` hands over its value. Settled by a golden of a probe that converts such
-  an object and records `built` before and `converted` after the conversion, or by the oracle
-  job's report of how the retired convert probes stopped.
+  `_NSSwiftURLComponents` hands over its value. Oracle request 001797124854670-89ec35d2 reports
+  that `NSURLComponents_subclass_convert_inherited` and `..._convert_designated` ended the
+  process on an uncaught Objective-C exception before recording; no value of the conversion is
+  recorded ("Ended the process" lists the inputs and bounding probes).
 - N11. A program's own subclass of `NSURLQueryItem` (`final class Sub: NSURLQueryItem {}`, and a
   `Sub` with a designated `init(tag:)` that calls `super.init(name:value:)` and writes the
   required `init?(coder:)`). The oracle's fourth run answered it: the inherited initializer and
@@ -710,8 +712,35 @@ The following gaps include the answers from later runs where a public golden now
 
 ## Ended the process
 
-No call of this area is recorded as ending the oracle host's process: no golden and no report of
-the oracle job in the worktree names a call that stopped. The target ends the process on one
+Oracle request 001797124854670-89ec35d2 ran three public probes of a program's own subclass of
+`NSURLComponents` that each ended the simulator's process before recording anything, so no value
+is recorded for any of their inputs:
+
+- `NSURLComponents_subclass_convert_inherited` (receiver: `final class Sub: NSURLComponents {}`
+  made by `Sub()`; call: `s as NSURLComponents as URLComponents`) and
+  `NSURLComponents_subclass_convert_designated` (receiver: a final `Sub` with a stored `tag` and a
+  designated `init(tag:)` that calls `super.init()`, made by `Sub(tag: 7)`; same call). Each ended
+  on an uncaught Objective-C exception, which Swift code cannot catch. Precondition as far as it
+  is known: converting to `URLComponents` an object of a class the program derives from
+  `NSURLComponents` without overriding its component properties. Bounding probes, which return
+  normally on the oracle: `NSURLComponents_subclass_inherited_init_type`,
+  `NSURLComponents_subclass_designated_init_type` (the objects are built, of exactly `Sub`) and
+  `NSURLComponents_subclass_upcast` (the upcast to `NSURLComponents` returns the receiver). The
+  step that stops is therefore the conversion itself or a read it makes of the object;
+  Unspecified: confirm with a probe whether reading one component property (`s.string`) of such
+  an object, without any conversion, also ends the process (it returns a value, or it stops), and
+  whether a subclass that overrides `string` (and every component property) converts (a value
+  equal to the overrides, or a stop).
+- `NSURLComponents_subclass_copy_direct_bits_zero` (receiver: `final class Sub:
+  NSURLComponents {}` made by `Sub()`; call: `s.copy(with: nil) as AnyObject`, then a load of the
+  first word of the resulting reference). It ended the process with no exception named in the
+  job's detail. Bounding probes, which return normally: the A33 probes, which hold the same
+  copy as `Any` (`NSURLComponents_subclass_copy_any_payload_zero` and the others of A33).
+  Unspecified: confirm with a probe whether the stop comes from the direct `as AnyObject` of the
+  copy (a probe that only makes that cast and records `true` after it: returns, or stops) or from
+  the load of its word. N9 stays open.
+
+No other call of this area is recorded as ending the oracle host's process. The target ends the process on one
 precondition, which [OSS-pin] states and no golden records: the unconditional conversion of a
 `nil` `NSURLQueryItem` to `URLQueryItem` (T1; [OSS-pin] unwraps it by force).
 
@@ -731,9 +760,11 @@ probes and `NSURLComponents_subclass_upcast` (the upcast returns the receiver, s
 The current `NSURLComponents_subclass_copy_class_name` reuses the retired name. It reads
 the class after a conditional cast from `Any`, as described in A33. The companion bits
 probe also examines that conditional cast. The direct reference bits remain open (N9).
-Two new public probes, `NSURLComponents_subclass_convert_inherited` and
-`NSURLComponents_subclass_convert_designated`, ask the conversion again under new names; they await
-the oracle, and N10 stays open until they have goldens. U31 now has one compile probe per member
+Two public probes, `NSURLComponents_subclass_convert_inherited` and
+`NSURLComponents_subclass_convert_designated`, asked the conversion again under new names; on
+oracle request 001797124854670-89ec35d2 both ended the process on an uncaught Objective-C
+exception ("Ended the process"), so the conversion of such an object stops the process on the
+oracle and N10's value questions have no recorded answer. U31 now has one compile probe per member
 (`compile_NSURLComponents_<member>`; the `URL:` spelling shares the `url:` probe, since Swift
 imports both as `url:`) and behavior probes `NSURLComponents_members_getters`, `_setters`,
 `_ranges`, `_init_failable` and `_query_items`; all await the oracle.
