@@ -470,12 +470,11 @@ Earlier areas’ goldens send keys to the root class's getter:
   (assumed omitted as in O23), and nil in nested unions (O7).
 - O2. Test `@sum` with no right path on an empty and a nonempty array.
 - G12 with `superclass`; bulk accessors alone; identity of proxies across mutations.
-- M0. Add to a nil direct ordered-set ivar. For nil direct array ivars, try
-  explicit insertion at index zero and record the relationship afterward.
 - M5 with an empty set and ordered set at `inner.tags`.
-- S3. Assign an NSNumber wrapping 2 to a computed Swift Bool and record the
-  resulting property value. Assign NSString to a computed Swift Int8 in an isolated
-  process to check whether the recorded stored Int8 failure also applies.
+- Added awaiting oracle goldens: `m0_nil_ordered_set_add_ivar` (add to a nil direct
+  ordered-set ivar), `m0_nil_array_insert_ivar` (insert at index zero into a nil direct array
+  ivar), `s3_bool_computed_number_two` (NSNumber 2 to a computed Bool) and
+  `s3_int8_computed_string` (NSString to a computed Int8, alone in its process).
 
 ## Ended the process
 
