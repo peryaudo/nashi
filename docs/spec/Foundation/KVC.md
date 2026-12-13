@@ -523,7 +523,9 @@ excerpt.
   exited 5 during setup with zero tests run because the installed compiler's
   recorded patch series ended at 0023. To verify the branch's patch 0024,
   rebuild the target, ProbeKit and probes with a compiler that includes it,
-  then judge the Boolean and Int8 probes together.
+  then judge the Boolean and Int8 probes together. Changing the conversion
+  for the shared `c` encoding would also change Int8 assignment, whose
+  truncation is recorded by `s3_int8_number`.
 - Geometry setters. The six point, size and rectangle cases in
   `s8_responder_to_*` and `s8_value_to_*` compiled on the simulator with
   `import Foundation`. The target compiler reports that `CGPoint`, `CGSize`
@@ -534,6 +536,10 @@ excerpt.
   probes check the typed conversion message and the value probes check the
   boxed bytes. `s8_responder_to_range` and `g6_range_set_roundtrip` exercise an
   NSRange setter on the target.
+
+The target area is already listed in `conformance/TARGET_AREAS.txt`. The two
+entries shared with main under ADR-0137, `NSKeyValueOperator` and
+`NSObject.setValue(_:forKey:)`, match main in field order and values.
 
 ## Not probed
 
