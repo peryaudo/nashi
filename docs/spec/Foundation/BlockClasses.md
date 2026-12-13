@@ -97,12 +97,12 @@ The public goldens settle the three registered names and their immediate
 superclasses. None of the recorded chains contains an intermediate class
 between a concrete block class and `NSBlock`.
 
-| Registered class | Immediate superclass | Public probe |
-|---|---|---|
-| `__NSMallocBlock__` | `NSBlock` | `n1_chain_nocapture`, `n2_chain_capture`, `n3_chain_copy_capture`, `n4_chain_copy_nocapture` |
-| `__NSStackBlock__` | `NSBlock` | Registered class lookup in `n9_stack_class_lookup` |
-| `__NSGlobalBlock__` | `NSBlock` | Registered class lookup in `n9_global_class_lookup` |
-| `NSBlock` | `NSObject` | `n9_nsblock_class_lookup` |
+| Registered class | Immediate superclass | Name evidence | Chain evidence |
+|---|---|---|---|
+| `__NSMallocBlock__` | `NSBlock` | `n1_name_nocapture`, `n2_name_capture`, `n3_name_copy_capture` | N1–N5 chain probes and `n8_chain_global_function` |
+| `__NSStackBlock__` | `NSBlock` | `n9_stack_class_lookup` | `n9_stack_class_lookup` |
+| `__NSGlobalBlock__` | `NSBlock` | `n9_global_class_lookup` | `n9_global_class_lookup` |
+| `NSBlock` | `NSObject` | `n9_nsblock_class_lookup` | `n9_nsblock_class_lookup` |
 
 The copy identity recorded in N3 and N4 is consistent with either heap or
 global storage under D6. The name and chain probes identify the inspected
