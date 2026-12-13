@@ -339,7 +339,7 @@ holdout set.
   `init?(url:resolvingAgainstBaseURL:)` failing where the value's `init?(string:)` fails, the
   latter parsing the URL's `absoluteString` when `resolve` is true and its `relativeString`
   otherwise. A31 records the public observations, including the nil path and port setters.
-  N15 lists the remaining gaps. The following questions remain open.
+  N15 lists the remaining gaps. These were the questions for the oracle.
   - (a) whether each getter of an object equals the value's member for the same input string
     (inputs: `https://u:p@h.example:8080/a%20b?q=1&r#f`, `mailto:a@b`, `//h/p`, the empty string),
     and `rangeOfHost` and `rangeOfPort` of the first as `location`/`length` pairs, and of a
@@ -595,8 +595,39 @@ the string `https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2F
   - `NSURLComponents_members_query_items` sets the pairs (`a b`, `c&d`) and (`e`, nil).
     It reads `a b=c&d&e` and `a%20b=c%26d&e` as the decoded and encoded queries.
     Both item arrays have two elements.
-  - `compile_NSURLComponents_init_url_resolvingAgainstBaseURL` records compilation of
-    the lower-case `url:` initializer. It does not exercise the separate `URL:` spelling.
+  - (a) `NSURLComponents_members_getters_equal_value` records the input string unchanged
+    for all four U31 (a) inputs. Scheme, user, password, host, path, percent-encoded path,
+    query, fragment and integer port match the value type. For the first input,
+    `NSURLComponents_members_ranges_port` gives host (12,9) and port (22,4).
+    For `https://例え.jp/`, `NSURLComponents_members_ranges_non_ascii_host` gives
+    host (8,14) and path (22,1).
+  - `NSURLComponents_members_ranges_nil_string` sets path `b` on `https://h/a`.
+    The string becomes nil and the path range is (NSNotFound,0). A new object's path
+    has length zero and a location other than NSNotFound.
+    `NSURLComponents_members_percent_encoded_path_nil` clears the encoded path of
+    `https://h/a` and reads an empty encoded path and string `https://h`.
+  - (b) The invalid assignments in U31 (b) ended the process (see "Ended the process",
+    request 001797128026326-85f7b6ac). `NSURLComponents_members_setter_valid_scheme`,
+    `…_setter_valid_user` and `…_setter_valid_host` read back `a1`, `a%20b` and `[::1]`
+    respectively from the scheme, percent-encoded user and percent-encoded host.
+    `NSURLComponents_members_port_zero_step` and `…_port_int64_max_step` read back
+    0 and Int64.max. For 42.75, NaN, positive infinity and Double.greatestFiniteMagnitude,
+    `…_port_fraction`, `…_port_nan`, `…_port_infinity` and `…_port_greatest_finite` record
+    the port's `intValue` as 42, 0, Int64.max and Int64.max respectively.
+  - (c) `NSURLComponents_members_init_encoding_invalid` gets an object for `a b` both
+    with the plain initializer and with `encodingInvalidCharacters: true`. The latter
+    reads `a%20b` as its encoded path.
+  - (d) For `b` relative to `https://h/a/`, `NSURLComponents_members_init_url_resolving_true`
+    reads string `https://h/a/b` and `…_init_url_resolving_false` reads `b`.
+    Starting from components for `b`, `NSURLComponents_members_url_relativeTo` records
+    absolute string `https://h/a/b` and relative string `b` with that base. The plain
+    URL's absolute string is `b`.
+  - (e) `compile_NSURLComponents_init_url_resolvingAgainstBaseURL` binds the lower-case
+    initializer. Despite its name, `compile_NSURLComponents_initWithUppercaseURLBase`
+    also calls `url:` and records a non-nil result for `https://h/a` with resolution on.
+    Neither golden establishes whether the upper-case spelling compiles (N15).
+  - (f) In `NSURLComponents_members_port_identity`, after assigning `NSNumber(value: 80)`
+    the getter returns that same object, two reads are identical and `intValue` is 80.
 - A32 (U32). `description` and `debugDescription` of an `NSObject` subclass instance are the
   same text, `<` the name `NSStringFromClass(_:)` gives (A30) `: 0x` the address `>`, for each
   kind: `<<module>.URLComponentsDescTop: 0x<address>>` for a top-level class,
@@ -733,22 +764,20 @@ The following gaps include the answers from later runs where a public golden now
   pointer before masking and record a copied item with name `a b` and value `%2B&`.
   Also compare a bridged item with an empty value to the direct case.
 
-- N15. A31 leaves the other inputs in U31 (a)–(f) open, including invalid assignments,
-  non-ASCII ranges, the encoding flag, relative resolution, the upper-case initializer
-  spelling and number identity. The target delegates to the value type [OSS-pin] with
-  the path, port and range conversions of [OSS-objc]. Both URL initializer spellings
-  use the same resolution flag. Invalid setters use the value type's validation.
-  To check mutation across bridges, copy a bridged object, change its encoded path and
-  compare the earlier value and copy with a fresh conversion. Set `percentEncodedPath`
-  to nil to check the empty path. Read `rangeOfPath` after setting a relative path
-  on an object with a host to check the missing-string case. For numeric limits compare
-  each port with the input number's `intValue` for 42.75, NaN, both infinities,
-  `Double.greatestFiniteMagnitude` and `UInt64.max`. Negative conversions reach the
-  value type's negative-port precondition on the target. These are target choices. Public probes `NSURLComponents_members_getters_equal_value`,
-`…_ranges_port`, `…_ranges_non_ascii_host`, `…_port_{fraction,nan,infinity,greatest_finite}`, `…_init_encoding_invalid`,
-`…_init_url_resolving_{true,false}`, `compile_NSURLComponents_init_URL_resolvingAgainstBaseURL`,
-`…_url_relativeTo`, `…_ranges_nil_string`, `…_port_identity` and `…_percent_encoded_path_nil` ask
-U31 (a)–(f) on the oracle; the target's answers stay unverified until their goldens exist.
+- N15. U31 (e) remains open. To settle it, compile the call with the argument
+  label `URL:` and record the compiler's response (A31). Both spellings on the
+  target use the same resolution flag. The target delegates to the value type
+  [OSS-pin] with the path, integer port and range conversions of [OSS-objc].
+  - A31 (f) records identity only for an assigned Int. The target reuses an ordinary
+    integer number, boxes other conversions as Int and keeps a stable box for each
+    parsed or bridged port. Compare identity, `objCType` and `doubleValue` across
+    reads and copies after assigning Int64.max, 42.75, a Boolean or an NSNumber
+    subclass overriding `intValue`, and after parsing `https://h:81/`. Check negative
+    infinity separately. Its negative integer conversion trips the target's port
+    precondition, with no oracle observation for that input.
+  - To check mutation across bridges, copy a bridged object, change its encoded path
+    and compare the earlier value and copy with a fresh conversion. For the strict
+    initializer, check `a b` with `encodingInvalidCharacters: false`.
 
 ## Ended the process
 
@@ -983,7 +1012,8 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
   `Sources/Foundation/URLComponents/NSURLComponentsMembers.swift` implements them on the
   concrete class (U31, A31, N15). The concrete object protects its value with a mutex
   [OSS-objc]. Reads, copies and bridges take snapshots. Setters update one field under
-  the lock, reading a supplied number's `intValue` before locking.
+  the lock. The object reads a supplied number's `intValue` before locking and
+  updates the integer and its box together (A31 f, N15).
   - The declarations sit in an extension, so a program's own subclass cannot override them; on
     the oracle they are open members of an Objective-C class. Moving them into the class body
     (as `open`) remains an implementation gap for caller-defined subclasses (N10).

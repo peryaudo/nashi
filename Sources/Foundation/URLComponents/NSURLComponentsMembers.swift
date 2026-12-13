@@ -19,7 +19,7 @@ extension NSURLComponents {
     private convenience init?(parsed: URLComponents?) {
         guard let parsed else { return nil }
         self.init()
-        concrete().set(\.self, parsed)
+        concrete().components = parsed
     }
 
     public convenience init?(string URLString: String) {
@@ -76,8 +76,8 @@ extension NSURLComponents {
     }
 
     public var port: NSNumber? {
-        get { concrete().components.port.map { NSNumber(value: $0) } }
-        set { concrete().set(\.port, newValue?.intValue) }
+        get { concrete().portNumber }
+        set { concrete().portNumber = newValue }
     }
 
     public var query: String? {

@@ -421,3 +421,12 @@ and copies. Nashi's reference accessors write through a key path under the same 
 (`docs/spec/Foundation/URLComponents.md`, U31).
 
 Files changed: `Sources/Foundation/URLComponentsBridging.swift`.
+
+### `url-components-port-identity`
+
+The concrete components object stores the integer port's `NSNumber` alongside its
+value under the same mutex. This preserves the identity of an assigned integer
+across reads while keeping the bridge's integer conversion
+(`docs/spec/Foundation/URLComponents.md`, A31 and N15).
+
+Files changed: `Sources/Foundation/URLComponentsBridging.swift`.

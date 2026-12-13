@@ -74,9 +74,12 @@ if CommandLine.arguments.count == 2 && CommandLine.arguments[1] == "url-init" {
     exit(0)
 }
 
-// U31. Port setters read NSNumber.intValue before applying URLComponents validation.
+// U31. Invalid component assignments end the process after conversion.
 if CommandLine.arguments.count == 2 {
     switch CommandLine.arguments[1] {
+    case "invalid-scheme": NSURLComponents(string: "http://h/")!.scheme = "1a"
+    case "invalid-user": NSURLComponents(string: "http://h/")!.percentEncodedUser = "a b"
+    case "invalid-host": NSURLComponents(string: "http://h/")!.percentEncodedHost = "["
     case "negative-port": NSURLComponents().port = NSNumber(value: -1)
     case "negative-infinity-port": NSURLComponents().port = NSNumber(value: -Double.infinity)
     case "unsigned-overflow-port": NSURLComponents().port = NSNumber(value: UInt64.max)
@@ -174,8 +177,17 @@ check(NSURLComponents(string: "a b", encodingInvalidCharacters: false) == nil, "
 check(NSURLComponents(string: "a b", encodingInvalidCharacters: true)?.percentEncodedPath == "a%20b", "repair a space")
 
 let ports = NSURLComponents()
+let assigned = NSNumber(value: 8443)
+ports.port = assigned
+ports.host = "host"
+check(ports.port === assigned && ports.port === ports.port, "an integer port retains its identity across other edits")
+let saved = ports.copy(with: nil) as! NSURLComponents
 ports.port = NSNumber(value: 42.75)
 check(ports.port?.intValue == 42, "fractional port truncates")
+check(ports.port?.doubleValue == 42 && (ports as URLComponents).port == 42, "object and bridge expose the integer")
+check(saved.port?.intValue == 8443 && (saved as URLComponents).port == 8443, "a copy keeps its port")
+ports.port = nil
+check(ports.port == nil && (ports as URLComponents).port == nil, "clearing the port also clears its box")
 ports.port = NSNumber(value: Double.nan)
 check(ports.port?.intValue == 0, "NaN port uses NSNumber's zero")
 ports.port = NSNumber(value: Double.infinity)

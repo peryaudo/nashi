@@ -13,7 +13,7 @@ private let urlComponentsPrograms = repository.appendingPathComponent("Sources/F
 final class URLComponentsTests: XCTestCase {
     /// A value through its object and back, the copy, a program's own subclass, and items.
     func testConversionsCopiesAndSubclasses() throws {
-        try expectChecks(55, of: try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms))
+        try expectChecks(59, of: try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms))
     }
 
     func testPortRejectsNegativeIntegerConversions() throws {
@@ -24,6 +24,19 @@ final class URLComponentsTests: XCTestCase {
             XCTAssertEqual(ended.output, "", argument)
             XCTAssertTrue(ended.errors.split(separator: "\n").contains {
                 $0.hasSuffix("Fatal error: Attempting to set port with a negative number")
+            }, "\(argument): \(ended.errors)")
+        }
+    }
+
+    func testInvalidComponentAssignmentsEndTheProcess() throws {
+        let program = try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms)
+        for (argument, member) in [("invalid-scheme", "scheme"), ("invalid-user", "percentEncodedUser"),
+                                   ("invalid-host", "percentEncodedHost")] {
+            let ended = try execute([program.path, argument], seconds: 120)
+            XCTAssertTrue(ended.signalled, "\(argument): status \(ended.status)")
+            XCTAssertEqual(ended.output, "", argument)
+            XCTAssertTrue(ended.errors.split(separator: "\n").contains {
+                $0.hasSuffix("Fatal error: Attempting to set \(member) with invalid characters")
             }, "\(argument): \(ended.errors)")
         }
     }

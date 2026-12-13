@@ -20,23 +20,54 @@ internal import Synchronization
 /// The concrete class shared by NSURLComponents.m and the bridge (A27, A28).
 @objc(_NSSwiftURLComponents)
 internal final class _NSSwiftURLComponents: NSURLComponents {
-    private let lock: Mutex<URLComponents>
+    private struct Storage: Sendable {
+        var components: URLComponents
+        var portNumber: NSNumber?
+
+        init(_ components: URLComponents) {
+            self.components = components
+            portNumber = components.port.map { NSNumber(value: $0) }
+        }
+    }
+
+    private let lock: Mutex<Storage>
 
     internal var components: URLComponents {
-        lock.withLock { $0 }
+        get { lock.withLock { $0.components } }
+        set { lock.withLock { $0 = Storage(newValue) } }
+    }
+
+    // Keep an assigned integer box (A31), but snapshot conversions and subclass values
+    // before taking the lock. The bridge and the object must see the same integer.
+    internal var portNumber: NSNumber? {
+        get { lock.withLock { $0.portNumber } }
+        set {
+            let port = newValue?.intValue
+            let box: NSNumber?
+            if let number = newValue, type(of: number) == NSNumber.self,
+               case .integer = number.contents, !number.isBoolean {
+                box = number
+            } else {
+                box = port.map { NSNumber(value: $0) }
+            }
+            lock.withLock {
+                $0.components.port = port
+                $0.portNumber = box
+            }
+        }
     }
 
     internal func set<Field: Sendable>(_ path: WritableKeyPath<URLComponents, Field>, _ value: Field) {
-        lock.withLock { $0[keyPath: path] = value }
+        lock.withLock { $0.components[keyPath: path] = value }
     }
 
     internal init(components: URLComponents) {
-        lock = Mutex(components)
+        lock = Mutex(Storage(components))
         super.init()
     }
 
     override init() {
-        lock = Mutex(URLComponents())
+        lock = Mutex(Storage(URLComponents()))
         super.init()
     }
 
