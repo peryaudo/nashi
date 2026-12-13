@@ -48,7 +48,8 @@ probes described under Target dependencies. Subsequent verification attempts end
 `72611d10a` and the conformance retries through `10430bfce` reported
 `state=exited` and `exit=killed`. A fresh conformance retry at `d4b1ce267`
 printed `tools/conform --filter Foundation/NSCoding` and exited with the same
-status before producing a probe count.
+status before producing a probe count. The retry at `d0268c260` also
+reported `state=exited` and `exit=killed` without a verdict.
 The oracle answers and remaining coverage gaps are recorded in
 [Unspecified](#unspecified-by-the-pages-and-answers-from-public-probes) and
 [Not probed](#not-probed).
