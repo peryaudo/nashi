@@ -235,3 +235,11 @@ The missing observations are tracked in `docs/known-gaps.md`.
 The port leaves the garbage-collection areas, including `_NSConcreteAutoBlock`,
 empty because its Blocks runtime does not enable garbage collection
 (`ThirdParty/objc4/elf/README.md`, “Blocks”).
+
+### Review finding on stack and global observations
+
+The two requested literal probes need Objective-C support in the Swift-only
+oracle build described above. In particular, `n6_names_compare` records only
+equalities, and `n7_arg_block_name` records no superclass chain. Neither fills
+the gap left by N1–N5 and N8. The ELF README keeps both registrations open
+pending the two observations in [Stack and global classes](#stack-and-global-classes).
