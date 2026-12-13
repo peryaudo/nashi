@@ -1141,3 +1141,7 @@ At `3c0f144d6`, `harness/long-run wait fm-target-dec13` reported
 `state=exited` and `exit=killed` for
 `make conform FILTER=Foundation/FileManager`. The judge printed only its
 invocation. The target verdict and the package-classification finding remain open.
+
+At `39b97489f`, `harness/long-run wait filemanager-conform` reported
+`state=exited` and `exit=killed` for `make conform FILTER=Foundation/FileManager`.
+The judge printed only its invocation. The current suite still lacks a target verdict.
