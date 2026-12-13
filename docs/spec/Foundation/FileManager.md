@@ -638,7 +638,9 @@ Creation dates
   `NSURLHasHiddenExtensionKey`. The payload casts to both `[String]` and
   `[URLResourceKey]`. Both scalar casts return false. The Linux implementation
   stores the names as strings. Its Swift `URLResourceKey` struct has no Objective-C
-  bridging, so the resource-key array cast differs.
+  bridging, so the resource-key array cast differs. The Foundation API inventory
+  needs coverage for the resource key's string bridge before the target can
+  expose it. U37 already records both array casts and both scalar casts.
 - U38. The `setAttributes_creation_date_within_upper_limit` and
   `setAttributes_creation_date_within_lower_limit` writes succeed and read back as
   ±9,223,372,036 seconds after rounding. The corresponding `beyond` probes and
@@ -741,3 +743,8 @@ against the Nashi target build. It exited 0 and reported
 After the U37 and U38 goldens were added, the worker's build and conformance
 runs ended with `harness/long-run` reporting `exit=killed`. They printed no
 target verdict.
+
+The subsequent supplied flow run built successfully and reported
+`Foundation/FileManager: public 302/303 PASS (1 FAIL)`. The only failure was
+`setAttributes_extension_hidden_unset_keys`: the resource-key array cast
+returned nil, so the record also omitted `keyCount`.
