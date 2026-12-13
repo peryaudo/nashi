@@ -602,8 +602,10 @@ Conformances
   `UnitConverter` to `Sendable` being unavailable in iOS (marked `@_nonSendable(_assumed)`) and
   the subclass inheriting it. The `api-docs` entry `UnitConverterLinear:Sendable` is removed and
   no probe requires the conformance. For the same reason a converter used in a detached task
-  and again outside it does not compile; the probes that do so declare it
-  `nonisolated(unsafe)`.
+  and again outside it does not compile. Run `001797181035741-24c8ce9a` showed that declaring
+  it `nonisolated(unsafe)` does not lift the refusal (diagnostic `SendingRisksDataRace`), so
+  `unitconverterlinear_sendable_task` and `unitconverterlinear_sendable_two_tasks` hand the
+  converter to their tasks inside an `@unchecked Sendable` holder.
 
 ### Oracle answers already recorded
 
