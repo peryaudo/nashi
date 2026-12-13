@@ -1351,7 +1351,7 @@ if [ -n "$names" ]; then echo "conform: Foundation/Demo: summary; FAILED"; fi
         shutil.copy2(Path(ROOT, suites), self.path / suites)
         write(self.path / "harness/git-hooks/.keep", "")
         write(self.path / "Makefile", "build:\n\t@true\ncheck:\n\t@FULL= tools/check\n")
-        lints = [self.lint, "tools/hook-test", "tools/gen-registry", "tools/clone-apps",
+        lints = ["harness/adr-purpose", self.lint, "tools/hook-test", "tools/gen-registry", "tools/clone-apps",
                  "tools/readme-check", "harness/holdout-names-check"]
         for lint in lints:
             write(self.path / lint, "#!/bin/sh\n# SPDX-License-Identifier: Apache-2.0\nexit 0\n", 0o755)
