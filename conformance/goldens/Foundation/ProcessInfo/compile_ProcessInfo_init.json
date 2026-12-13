@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_ProcessInfo_init",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isShared",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcadfe294ff10a7f2ff14ec0314cebbed1ba0b3560964bd7a631782e370d9520"
+}

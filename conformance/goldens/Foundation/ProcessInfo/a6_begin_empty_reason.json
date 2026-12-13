@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/a6_begin_empty_reason",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "631fc7ab2ec76a2ec5c9e95f32e122525c81810359be4891278a21388b5bb59a"
+}

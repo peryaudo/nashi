@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/a3_end_twice",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "219f2c8c966fca1e6c783b77e7de30865d3b61eb15d08f686f34efb75300c95b"
+}

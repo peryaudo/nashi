@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_enum_ThermalState_switch_unknown_default",
+  "records": [
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["nominal", "fair", "serious", "critical"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29c62c666eedeca612d6726c00de3bec73ec06de9a9f50b32c3ecb76076ddd0b"
+}
