@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/t3_read_only_length_string",
+  "records": [
+    {
+      "key": "undefined",
+      "kind": "value",
+      "value": ["length"]
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 40
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 40
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe7ce9ec711567aa16044f3bb89adc570ac87c0cce06a8f74b987169dbdf7696"
+}

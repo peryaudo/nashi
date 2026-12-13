@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVC/g15_subclass_ivar_mutable_string_other",
+  "records": [
+    {
+      "key": "direct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "read",
+      "kind": "value",
+      "value": 2.5
+    },
+    {
+      "key": "written",
+      "kind": "value",
+      "value": -0.75
+    },
+    {
+      "key": "undefined",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05802aed78ef136fdc99f2247daa21dee5ad4e88045c3cbc04d01b5966d04dda"
+}
