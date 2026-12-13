@@ -282,33 +282,22 @@ complete. Neither URL resource values nor package-skipping enumeration can
 therefore be completed for every directory from probes: where no sourced
 declaration decides an extension, the answer stays an unimplemented operation.
 
-A review finding that classification is incomplete therefore stays open. It waits on two
-inputs, and no probe or golden of this area supplies either:
+Three review findings on this area stay open, since no probe or golden of this area supplies
+what each asks for:
 
-- The system's declarations: a §2.1.4 source that answers for any extension. A further
-  suffix probe would answer only for the extensions it names. Without such a source, the
-  public probes that record the classification of a directory with an extension (the
-  `resource_values_package_suffixes*` and `enumerator_url_package_suffixes*` probes among
-  them) cannot be expected to pass on a target that answers those directories as
-  unimplemented. Their goldens stand as oracle observations.
-- The running app's declarations: the documented form is known (B24). Handing those entries
-  to the target is bundle support in the implementation. Observing their effect on the
-  oracle needs an app build with its own declaration, which is a change of the oracle host
-  (see "Not probed").
+| Finding | What it waits on |
+| --- | --- |
+| A classification that covers extensions beyond the sampled goldens | A §2.1.4 source of the system's type declarations that answers for any extension; none is known. A further suffix probe answers only for the extensions it names. |
+| Paired app builds with and without the `Info.plist` declaration | A `harness/` item that gives one oracle build the declaration (B24); this area can then add a public and a holdout probe comparing a declared with an undeclared extension. |
+| A relaunch between writing and reading a creation date | A `harness/` item that relaunches the oracle host between the two (see "Not probed"). |
 
-The first input is a source to be found, not a probe to be written. The second starts with
-a `harness/` item that gives the oracle host's `Info.plist` the declaration; only then can
-this area add a public and a holdout probe that compare a declared with an undeclared
-extension. No line of `BACKLOG.md` on `main` at `581f87b8f` asks for that `harness/` item
-(checked again 2026-12-13 on the latest review of the three findings), so another pass over this area
-alone cannot close either finding: the item has to be planned first.
-
-The finding that asks for both inputs at once, a permitted source of the system's
-declarations and an oracle app fixture for app-declared packages, gets the same answer. At
-that commit of `main`, `oracle/`, `harness/`, `tools/` and `BACKLOG.md` name none of
-`CFBundleDocumentTypes`, `LSTypeIsPackage`, `UTExportedTypeDeclarations` and
-`UTImportedTypeDeclarations` (searched 2026-12-13), so the fixture does not exist. No probe
-or golden is added, and none needs an oracle request.
+At `main` `070909bde` (checked 2026-12-13), `oracle/`, `harness/`, `tools/` and `BACKLOG.md`
+name neither a package type declaration key nor such a relaunch. Both `harness/` items have
+to be planned before another pass over this area can close their findings. Until then, the
+public probes that record the classification of a directory with an extension (the
+`resource_values_package_suffixes*` and `enumerator_url_package_suffixes*` probes among them)
+cannot be expected to pass on a target that answers those directories as unimplemented. Their
+goldens stand as oracle observations.
 
 `resource_values_is_package_no_extension_or_directory` records `false` for each
 extensionless directory, including the one with `Contents/Info.plist`, and for each
@@ -780,8 +769,7 @@ Change time across a creation-date read
   for it either: `st_birthtimespec` is a member of Darwin's `struct stat` that the Linux
   build of the same probe source does not have. It therefore needs an oracle host that
   relaunches between the write and the read, which is a change of the harness (`oracle/`) and
-  not of this area's probes. No line of `BACKLOG.md` on `main` at `581f87b8f` asks for that
-  change (checked 2026-12-13). Until then, persistence on iOS is unverified.
+  not of this area's probes. Until then, persistence on iOS is unverified.
 - System package extensions beyond the U20 and U27 samples: no public list and
   no enumerating lookup is known. The list of system-declared types
   (https://developer.apple.com/documentation/uniformtypeidentifiers/system-declared-uniform-type-identifiers)
@@ -832,20 +820,10 @@ Change time across a creation-date read
   read 2026-12-13). Settled by: a paired oracle app build that compares a directory with the same
   novel extension with and without the declaration, which needs a change of the oracle host that
   this area's probes cannot make. As of 2026-12-13 the host's app bundle
-  (`bundle` in `oracle/OracleHost/run.py`, on this branch and on `main` at `e09e2f54a`) writes a fixed
+  (`bundle` in `oracle/OracleHost/run.py`, on this branch and on `main` at `070909bde`) writes a fixed
   `Info.plist` with neither `CFBundleDocumentTypes` nor an exported or imported type
   declaration. That change and the search for a type-declaration source above are the two
   open inputs for package classification.
-
-The three findings (system package types, app-declared package types, creation-date
-persistence) were rechecked at `main` `070909bde` on 2026-12-13: `oracle/`, `harness/`,
-`tools/` and `BACKLOG.md` name none of the four package declaration keys and no relaunch.
-The answers here and in "Package classification" stand, with no new probe or golden and no
-oracle request. A later review of the same findings found `main` still at that commit. Each
-finding needs a different input: the system types need a §2.1.4 source, which is not known;
-the app-declared types need a `harness/` item that adds a declaration to the `Info.plist`
-written by `bundle` in `oracle/OracleHost/run.py`; persistence needs a `harness/` item that
-relaunches the host between a write and a read.
 
 ## Probes
 
