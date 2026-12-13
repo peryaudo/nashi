@@ -995,12 +995,17 @@ QUARANTINED; the 27 are the same, and the new probe passes on Linux.
 ## On the target
 
 With 13 more public coding probes, `make conform FILTER=Foundation/NSIndexSet`
-reported **327/331 PASS (4 FAIL)** on the Nashi target. The four failures
-are listed for `Foundation/NSIndexSetCoding` in [Known gaps](../../known-gaps.md).
+first reported **327/331 PASS (4 FAIL)** on the Nashi target. After the
+unkeyed reader began checking for a new error at each field, the same
+command reported **329/331 PASS (2 FAIL)**. Both
+`r5_unkeyed_decode_error_after_count` and `r5_unkeyed_decode_error_mid`
+now pass. The reader keeps the supplied values in both records and leaves
+the error in place. See [Not probed](#not-probed) for a zero field
+accompanied by a new error.
 
-- R5. `r5_unkeyed_decode_error_after_count` and `r5_unkeyed_decode_error_mid`
-  lack the count and ranges on the target. Its unkeyed reader stops when
-  `coder.error` becomes non-nil even when the coder supplied the field.
+The two remaining failures are listed for `Foundation/NSIndexSetCoding`
+in [Known gaps](../../known-gaps.md).
+
 - R8. `r8_negative_length_end_above_64_single` lacks the mutability, count
   and ranges on the target. The decoder rejects a negative length when the
   end exceeds 64. The simulator returns a set with a negative count.
