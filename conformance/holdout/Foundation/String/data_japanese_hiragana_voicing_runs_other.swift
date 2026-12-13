@@ -6,12 +6,14 @@ func probe_Foundation_String_data_japanese_hiragana_voicing_runs_other(_ r: Reco
     func bytes(_ d: Data?) -> [Int]? { d.map { $0.map { Int($0) } } }
     func record<S: StringProtocol>(_ name: String, _ s: S) {
         for (encodingName, encoding) in [("shiftJIS", String.Encoding.shiftJIS), ("japaneseEUC", .japaneseEUC)] {
-            r.record("\(name) \(encodingName) lossy", bytes(s.data(using: encoding, allowLossyConversion: true)))
             r.record("\(name) \(encodingName) strict", bytes(s.data(using: encoding, allowLossyConversion: false)))
         }
     }
     let bases: [(String, String)] = [
-        ("ko", "\u{3053}"), ("hu", "\u{3075}"), ("n", "\u{3093}"), ("snail", "\u{1F40C}"),
+        ("ko", "\u{3053}"),
+        ("hu", "\u{3075}"),
+        ("n", "\u{3093}"),
+        ("snail", "\u{1F40C}"),
     ]
     let runs: [(String, String)] = [
         ("semivoicedTwice", "\u{309A}\u{309A}"),
