@@ -25,7 +25,7 @@ that the documentation site renders
   article and whose path is under `/documentation/foundation`. The walk followed every topic page
   that [F] or another topic page lists in its topic sections. It entered no page of a symbol.
   It reached the 71 pages named under "Topic pages read".
-- [S] The reference page of each of the 333 names below. Its URL is the entry's `url` in
+- [S] The reference page of each of the 330 names below. Its URL is the entry's `url` in
   `api-docs/Foundation.json`. The entry's `declaration` is the Swift declaration on the page,
   with whitespace collapsed. `availability` gives, for each of the seven platforms, the version
   that the page names as the start, and `null` where the page names no version or says the
@@ -39,9 +39,9 @@ that the documentation site renders
   whose declaration begins with `class`, `struct`, `enum`, `protocol`, `typealias` or `func`.
   A nested type counts when a topic page lists it (`Decimal.FormatStyle`, `Decimal.ParseStrategy`,
   `URL.FormatStyle`, `Morphology.Pronoun`, `URLError.NetworkUnavailableReason`).
-- Out, already in `api-docs`: 79 listed names had an entry, by URL or by name, before this item
+- Out, already in `api-docs`: 82 listed names had an entry, by URL or by name, before this item
   (for example `Data`, `URL`, `NSString`, `CharacterSet`, `Timer`, `NSError`). They keep their
-  area.
+  area, including `Stream`, `InputStream`, and `OutputStream` in Foundation/PropertyList.
 - Out, other kinds: global variables and constants (190 listed `var` and `let` names) and the
   three macros `#bundle`, `#Expression` and `#Predicate`. ADR-0131 counts none of them as a
   first name of a row. An item that needs one of them writes its entry.
@@ -50,8 +50,8 @@ that the documentation site renders
   in this index. ADR-0131 already queues `Foundation/URLProtocol` as an area of its own. Any
   other such name gets its entry from the item that implements it.
 
-Counts: 333 entries (166 classes, 51 structures, 16 enumerations, 42 protocols, 8 type aliases,
-50 functions). 268 name an iOS version, and 7 of those are deprecated. 65 name no iOS version
+Counts: 330 entries (163 classes, 51 structures, 16 enumerations, 42 protocols, 8 type aliases,
+50 functions). 265 name an iOS version, and 7 of those are deprecated. 65 name no iOS version
 (macOS-only names such as `NSAppleScript`, `Host`, `NSUserNotification`, `NSPoint`), and those
 have `compileProbe: null`.
 
@@ -475,11 +475,8 @@ version. Its URL is in `api-docs/Foundation.json`.
 <https://developer.apple.com/documentation/foundation/streams-sockets-and-ports>
 
 - `Host` (class, no iOS version listed, deprecated)
-- `InputStream` (class, iOS 2.0)
-- `OutputStream` (class, iOS 2.0)
 - `Pipe` (class, iOS 2.0)
 - `SocketPort` (class, no iOS version listed)
-- `Stream` (class, iOS 2.0)
 - `StreamDelegate` (protocol, iOS 2.0)
 
 ### Foundation Enumerations
@@ -744,5 +741,6 @@ the rest of the domain is not recorded, and the memo states no rule for it beyon
 
 - Public: 321 files `conformance/probes/Foundation/TypeIndex/compile_<name>.swift`. Most record
   `compiled` = true, one per entry with an iOS version; 52 record a printed type name, 7 record
-  runtime presence or version reached.
+  runtime presence or version reached. The current count includes three redundant declaration
+  probes for the stream classes indexed in Foundation/PropertyList.
 - Holdout: files under the protected holdout path.
