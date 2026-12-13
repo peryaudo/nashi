@@ -16,9 +16,12 @@ final class URLComponentsTests: XCTestCase {
         try expectChecks(40, of: try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms))
     }
 
-    func testQueryItemDescriptionIsUnimplemented() throws {
+    func testQueryItemDescriptionIncludesAddressAndFields() throws {
         let program = try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms)
-        try expectUnimplemented("NSURLQueryItem.description", of: program, reaching: "item-description")
+        let ended = try execute([program.path, "item-description"], seconds: 120)
+        XCTAssertTrue(ended.status == 0 && !ended.signalled, "status \(ended.status)")
+        XCTAssertEqual(ended.output, "checks: 5\n")
+        XCTAssertEqual(ended.errors, "")
     }
 
     /// Check the target's null reference representation. The oracle recorded the payload

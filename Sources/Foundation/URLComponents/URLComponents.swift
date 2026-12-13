@@ -38,3 +38,11 @@ open class NSURLQueryItem: NSObject, NSCopying {
         self
     }
 }
+
+/// The concrete item's Objective-C description includes its identity and both fields (A34).
+@_cdecl("_NashiURLQueryItemDescription")
+internal func urlQueryItemDescription(_ object: NSURLQueryItem) -> NSString {
+    let address = UInt(bitPattern: Unmanaged.passUnretained(object).toOpaque())
+    let identity = "<\(NSStringFromClass(type(of: object))) 0x\(String(address, radix: 16))>"
+    return "\(identity) {name = \(object.name), value = \(object.value ?? "(null)")}"._bridgeToObjectiveC()
+}

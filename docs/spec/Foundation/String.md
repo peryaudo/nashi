@@ -313,7 +313,12 @@ Each item is followed by the public probes that record it.
 - An occurrence cut by the search range, and an empty range: `replacing_range_boundary`.
 - With `regularExpression`: template references in the replacement, an expression that matches
   the empty string, and a pattern that does not compile: `replacing_regex_template`,
-  `replacing_regex_empty_match`, `replacing_regex_invalid_pattern`.
+  `replacing_regex_empty_match`, `replacing_regex_invalid_pattern`. The first records
+  `value<-key` for `$2<-$1` and `a[b]c` for `[$0]` around the middle letter.
+  The second gives `-a-b-c-` for `x*` on `abc`, and the third leaves `a(b` unchanged
+  for the invalid pattern `(`. `replacing_regex` replaces each digit run, and
+  `replacing_regex_case_insensitive` replaces all three case variants.
+  `replacing_regex_anchored` replaces the initial run only and preserves `-aaa` intact.
 - Whether `$0` and backslashes in the replacement are literal without `regularExpression`:
   `replacing_template_literal_without_regex`.
 - Canonical equivalence against `literal`, and a target equal to the base of a combining
@@ -503,6 +508,12 @@ A probe that ends the process gets no golden (PROMPT.md §7.2), and a probe may 
 the current locale (PROMPT.md §7.1), so these stay open; the implementation may do whatever the
 documentation permits (PROMPT.md §3):
 
+- The target's `StringProtocol` replacement uses Swift Regex with Unicode scalar matching.
+  ICU-specific syntax such as `(?<=a)b` and template edge cases need comparison.
+  Try `(a)` with `$10`, `$2` and `\$1`. The target limits the capture number's width
+  to that of the largest group index, substitutes empty text for absent groups and
+  uses backslash to quote the next character. Try `^a` on the final two letters of
+  `baa` to check anchoring to the supplied range.
 - Ranges outside the receiver, for which the `NSString` pages name a range exception.
 - `padding` with an empty pad string when the result is longer, with a start index outside the
   pad string, or with a negative length.

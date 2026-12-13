@@ -29,7 +29,7 @@ decides (PROMPT.md §3).
 
 ### M4 oracle coverage
 
-The oracle has run for U1 to U30 and U32 (U31 has no probe yet). Every public probe under
+The oracle has run for U1 to U30, U32 and U34 (U31 has no probe yet). Every public probe under
 `conformance/probes/Foundation/URLComponents/` has a golden under
 `conformance/goldens/Foundation/URLComponents/`, including the conditional casts and the
 class and bits of the resulting optional reference (A33). Six earlier versions of probes
@@ -320,6 +320,10 @@ holdout set.
   `NSObject_description_class_kinds` (records `<kind>Description` and `<kind>DebugDescription`).
   The oracle answered it (A32).
 
+- U34. How does the description of an `NSURLQueryItem` distinguish absent and empty
+  fields, and does a bridged item use the same format? [OSS-objc] defines no description
+  override for the concrete item. The oracle answered the six public cases in A34.
+
 - U31. The members of `NSURLComponents` beyond `init()` and `copy(with:)` (T4). [D-ref-members]
   pairs each with the structure's member of the same name; [OSS-objc] has the object that
   `NSURLComponents()` makes (`_NSSwiftURLComponents`, A28) answer each by its held
@@ -577,6 +581,19 @@ the string `https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2F
   class at `Int` (`NSObject_description_class_kinds`). Implemented by `describe` in
   `Sources/Foundation/Root/Description.swift`, which uses `NSStringFromClass(_:)`.
 
+- A34 (U34). `NSURLQueryItem_description_nonempty_value` records
+  `<_NSSwiftURLQueryItem <addr>> {name = a, value = b}`.
+  The probes replace hexadecimal addresses with `<addr>`. A nil value prints as
+  `(null)` (`NSURLQueryItem_description_nil_value`), while an empty value leaves
+  the space after the equals sign followed immediately by the closing brace
+  (`NSURLQueryItem_description_empty_value`). An empty name leaves the space before
+  the comma in `{name = , value = (null)}` (`NSURLQueryItem_description_empty_name_nil_value`).
+  `URLQueryItem_bridge_to_object_description_nil_value` and
+  `URLQueryItem_bridge_to_object_description_nonempty_value` give the same masked text
+  as direct construction for name `a` with nil and `b`, respectively. The masking uses
+  `StringProtocol.replacingOccurrences` with `.regularExpression` (Foundation/String,
+  `replacing_regex`).
+
 ## Not probed
 
 The following gaps include the answers from later runs where a public golden now exists.
@@ -682,14 +699,11 @@ The following gaps include the answers from later runs where a public golden now
   value's description. The target follows these definitions, subject to N10 for a
   caller's components subclass. Compare independent bridges and copies with `isEqual(_:)`,
   check hash agreement within the process and record the objects' descriptions.
-  [OSS-objc] defines no `description` override for `_NSSwiftURLQueryItem`. The target
-  leaves `NSURLQueryItem.description` unimplemented pending observations for name
-  `"a"` with values `nil`, `""` and `"b"`, constructed directly and by bridging.
-  Probes: `NSURLQueryItem_description_nil_value`, `NSURLQueryItem_description_empty_value`,
-  `NSURLQueryItem_description_nonempty_value`, `NSURLQueryItem_description_empty_name_nil_value`,
-  `URLQueryItem_bridge_to_object_description_nil_value`,
-  `URLQueryItem_bridge_to_object_description_nonempty_value` (addresses masked as `<addr>`); the holdout
-  covers the same behavior with other inputs.
+  A34 settles the masked description of concrete query items. The target uses the
+  object's address in lowercase hexadecimal with a `0x` prefix as in A32, and inserts
+  the fields verbatim. To check these choices, compare the address to the object's
+  pointer before masking and record a copied item with name `a b` and value `%2B&`.
+  Also compare a bridged item with an empty value to the direct case.
 
 ## Ended the process
 
@@ -752,7 +766,7 @@ No public probe replaces the conversion probes; N10 stays open.
   `URLComponents` printed only `checks: 40`. It checked equality and hashing for independent
   objects and copies, as well as the components description. With `item-description` it
   trapped at `NSURLQueryItem.description`.
-  These object checks are Linux results only. N14 lists the missing oracle observations.
+  Those were Linux results before the description probes of A34.
 
 ## On the target (M4)
 

@@ -446,6 +446,14 @@ do {
     let text = "a-a-a"
     same(text.replacingOccurrences(of: "a", with: "b", range: text.index(after: text.startIndex)..<text.endIndex), "a-b-b", "inside a range")
     same(text.dropFirst(2).replacingOccurrences(of: "a", with: "b"), "b-b", "of a Substring")
+    same("K=12 z=3".replacingOccurrences(of: "([a-z])=([0-9]+)", with: "$2:$1", options: [.regularExpression, .caseInsensitive]),
+         "12:K 3:z", "regex captures preserve case")
+    same("aaa-b".replacingOccurrences(of: "a+", with: "[$0]", options: [.regularExpression, .anchored]), "[aaa]-b", "anchored whole match")
+    same("-aa".replacingOccurrences(of: "a+", with: "x", options: [.regularExpression, .anchored]), "-aa", "no prefix match")
+    same("abc".replacingOccurrences(of: "x*", with: "-", options: .regularExpression), "-a-b-c-", "empty matches")
+    same("a(b".replacingOccurrences(of: "(", with: "-", options: .regularExpression), "a(b", "invalid expression")
+    same(text.dropFirst().replacingOccurrences(of: "a+", with: "x", options: .regularExpression,
+                                               range: text.index(text.startIndex, offsetBy: 3)..<text.endIndex), "-a-x", "regex range in substring")
     func place(_ found: Range<String.Index>?, in string: String) -> [Int]? {
         found.map { [string.distance(from: string.startIndex, to: $0.lowerBound), string.distance(from: string.startIndex, to: $0.upperBound)] }
     }

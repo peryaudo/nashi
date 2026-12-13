@@ -7,7 +7,6 @@
 
 #import <Foundation/NSURLComponents.h>
 #import <Foundation/NSString.h>
-#import "../Root/NashiUnimplemented.h"
 #include <objc/runtime.h>
 
 @implementation NSURLComponents
@@ -51,10 +50,12 @@ extern NSString *_NashiURLComponentsDescription(_NSSwiftURLComponents *object);
 @interface _NSSwiftURLQueryItem : NSURLQueryItem
 @end
 
+extern NSString *_NashiURLQueryItemDescription(NSURLQueryItem *object);
+
 @implementation _NSSwiftURLQueryItem (NashiDescription)
 
 - (NSString *)description {
-    NASHI_UNIMPLEMENTED("NSURLQueryItem.description");
+    return _NashiURLQueryItemDescription(self);
 }
 
 @end

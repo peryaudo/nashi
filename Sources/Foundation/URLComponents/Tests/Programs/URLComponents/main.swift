@@ -5,8 +5,8 @@
 // argument `nil-item` it converts a nil NSURLQueryItem, which ends the process; with
 // `subclass-copy` it prints what the copy of an object of its own subclass is; with
 // `subclass-convert`, `tagged-convert`, `subclass-force` or `subclass-conditional` it converts
-// such an object to URLComponents. The latter conversions, `url-init` and `item-description`
-// reach unimplemented members.
+// such an object to URLComponents. The latter conversions and `url-init` reach unimplemented
+// members. With `item-description` it checks the unmasked address as well as both fields.
 
 import Foundation
 
@@ -75,7 +75,18 @@ if CommandLine.arguments.count == 2 && CommandLine.arguments[1] == "url-init" {
 }
 
 if CommandLine.arguments.count == 2 && CommandLine.arguments[1] == "item-description" {
-    print(NSURLQueryItem(name: "x", value: "y").description)
+    func verify(_ item: NSURLQueryItem, _ fields: String) {
+        let address = Unmanaged.passUnretained(item).toOpaque()
+        let hex = String(UInt(bitPattern: address), radix: 16)
+        check(item.description == "<_NSSwiftURLQueryItem 0x\(hex)> {\(fields)}", fields)
+    }
+    verify(NSURLQueryItem(name: "x", value: "y"), "name = x, value = y")
+    verify(NSURLQueryItem(name: "", value: nil), "name = , value = (null)")
+    verify(URLQueryItem(name: "é", value: "") as NSURLQueryItem, "name = é, value = ")
+    let bridged = URLQueryItem(name: "a b", value: "%2B&") as NSURLQueryItem
+    verify(bridged, "name = a b, value = %2B&")
+    verify(bridged.copy(with: nil) as! NSURLQueryItem, "name = a b, value = %2B&")
+    print("checks: \(checks)")
     exit(0)
 }
 
