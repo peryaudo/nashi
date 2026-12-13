@@ -361,8 +361,9 @@ The Nashi target judge reported `218/218 PASS` for the public probes in this are
 - Archive a nonzero fixed-offset time zone and an autoupdating zone to determine the
   keyed name and data. Decode a named zone whose supplied TZif data differs from
   the installed zoneinfo to determine whether decoding honors the supplied rules.
-- Secure and nonsecure decoding of standalone `NSCalendar`, `NSLocale`, and
-  `NSTimeZone` roots, and decoding them as typed fields in another archive.
+- Standalone roots (`archive_standalone_*_root`) and typed fields in another archive
+  (`archive_typed_fields_in_other_archive`) of `NSCalendar`, `NSLocale`, `NSTimeZone`, decoded
+  secure and nonsecure, are probed; goldens pending.
 - Check the class-description prefix for empty components and check class hashes across processes.
 - Check validity with a negative nanosecond at the start of a minute.
 
