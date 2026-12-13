@@ -340,6 +340,10 @@ explicitly; no probe depends on the default locale (PROMPT.md §7.1). The oracle
 - C6. A secure keyed archive of `Asia/Tokyo` with `NS.data` replaced by a string.
   The target validates the type of a present field. The decoded name and offset,
   or the error domain and code, would settle this case.
+- C7. `NSTimeZone(forSecondsFromGMT: Int.min)` has no recorded answer. The target
+  delegates to the value initializer, whose magnitude precondition traps on this
+  input. A separate reference initializer probe would determine whether the call
+  ends the simulator process or returns a zero reference like the U37 inputs.
 
 ## Ended the process
 
@@ -407,6 +411,13 @@ Only what the cited goldens record (R70); everything else is open above.
   transition instant itself, and a search from that instant returns a later transition
   (`transition_edge_spring`, `transition_edge_autumn`, `next_transition_new_york`).
   The search includes standard-offset transitions (`next_transition_offset_change`).
+  The search from 2100-01-01 returns transitions for New York, London and Sydney,
+  and nil for Tokyo, Kolkata and Casablanca (`next_transition_far_future`).
+  For New York, Tokyo and GMT+0100, all recorded default-date value queries and
+  reference properties match their explicit-date forms (`default_date_arguments`,
+  `nstz_property_forms`). The value's next-transition property matches the method
+  for all three zones, and the recorded New York transition is later than the
+  call time (`property_next_transition`).
 - U10–U12. `known_identifiers_whole` records 443 identifiers in order. The seven
   `names_en_us_` goldens record all six styles for every identifier. Fixed offsets have
   localized names, contrary to the expectation from O2. For an explicit US English locale,
@@ -479,9 +490,12 @@ Only what the cited goldens record (R70); everything else is open above.
   `nstz_seconds_below_limit` and `nstz_seconds_int_max` already hold the observed result, as the
   boolean `missing`, reached through the declaration that
   `compile_NSTimeZone_init_forSecondsFromGMT` asks for. So the declaration does not stop the
-  simulator from answering this way; the difference is in the target's initializer. Whether
-  the target can return the same zero reference is a question for the implementation, which
-  this memo does not settle.
+  simulator from answering this way. On the target the initializer is native Swift and
+  must delegate to an initializer that produces an instance. The implementation currently
+  unwraps the failable value initializer at that boundary. Declaring the reference
+  initializer as `init!` would change its Swift result to an optional in contexts with
+  no expected type. Parity requires preserving the recorded nonfailable declaration and
+  reproducing the zero reference at the initializer boundary.
   `api-docs` lists no other initializer or
   factory of the class that takes an offset in seconds. The failable
   `TimeZone(secondsFromGMT:)` answers nil for the same three inputs (`init_seconds_limits`,
