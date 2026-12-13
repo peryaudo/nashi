@@ -1160,13 +1160,14 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   the probe: no public coder other than the keyed ones exists on iOS; group C covers those.
 - X14. A post made from an operation of a serial queue to a block registered with that same
   queue: if the post waits for the queue (A-Q2), it may wait for itself. It would be settled by
-  a probe whose operation records before and after the post, run under the oracle's timeout,
-  recording whether the second record exists. Nashi delivers directly on the current queue
+  `q9_post_from_serial_operation_same_queue`, whose operation records before and after the post, run under the oracle's timeout,
+  recording the order of the records. Nashi delivers directly on the current queue
   to preserve synchronous handling without waiting for the same operation to finish.
 - X15. For a long literal, A-P16 holds the bridge alive. Register with the raw literal,
   drain an autorelease pool, then post the literal to settle the lifetime of a temporary
-  bridge. Compare two notifications carrying that literal and one carrying a separately
-  built copy to settle the same distinction in equality. Nashi keeps only a weak reference
+  bridge. `p17_sender_string_long_literal_lifetime` records the lifetime case and
+  `v13_equal_by_object_string_long_literal` the equality of two notifications carrying that literal and one carrying a separately
+  built copy. Nashi keeps only a weak reference
   for allocated senders and compares the live UTF-8 buffers of repeatedly bridged strings.
   For tagged values, the bounds used for D13 come
   from the Swift LLVM sources cited in
