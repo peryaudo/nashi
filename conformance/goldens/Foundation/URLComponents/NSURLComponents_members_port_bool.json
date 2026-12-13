@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_members_port_bool",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sameAsSet",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameAcrossReads",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "012097614ddd5acc7e1a2e2d0869bc65292f4a4bdf01207b106ab65f689e0ca1"
+}
