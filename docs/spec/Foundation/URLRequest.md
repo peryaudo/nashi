@@ -314,13 +314,14 @@ The overlay's storage and forwarding details are historical implementation detai
 - U36. In both archive modes, a stream alone adds an HTTP section with method GET,
   a header dictionary containing the empty header payload, and a null body slot
   (`coding_archive_fields_body_stream`). The stream itself is lost (U34).
+  Whether a nil stream assignment on a fresh request, or setting and then clearing
+  a stream, leaves an HTTP section is open until the oracle answers
+  `coding_archive_fields_body_stream_nil_fresh` and
+  `coding_archive_fields_body_stream_nil_after_set`, to be compared with the
+  untouched request of `coding_archive_fields_default`. The target currently uses
+  present stream state to decide whether a stream contributes a section.
 
 ## Not probed
-
-- Whether a nil stream assignment on a fresh request, or setting and then clearing
-  a stream, leaves an HTTP section in either coding mode. Compare both archives
-  with an untouched request. The target uses current stream presence to decide
-  whether a stream contributes an HTTP section.
 
 - Cross-decode simulator and target archives for mutable and immutable requests
   in both coding modes to verify wire compatibility.
