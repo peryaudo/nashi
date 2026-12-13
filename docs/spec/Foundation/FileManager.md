@@ -899,3 +899,8 @@ The latest `make conform FILTER=Foundation/FileManager` run, tracked as
 printed no verdict for the current public suite. Both TypeIndex entries were
 rechecked against main, including key order and values, and the target area
 listing was confirmed.
+
+The current worker reran `make conform FILTER=Foundation/FileManager` through
+`harness/long-run`. The wait reported `state=exited` and `exit=killed` after
+printing only the `tools/conform` invocation. The current public suite has no
+verified target verdict.
