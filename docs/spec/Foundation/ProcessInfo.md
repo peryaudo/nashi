@@ -284,9 +284,10 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   require calling both methods on the simulator (O5).
 - The hostname source requires observing a host whose network name, configured local name
   and gethostname value differ. Measure suffix deltas against elapsed monotonic
-  time over several driven intervals to determine the tick duration. The current
-  PID-field golden does not identify the PID width in its oracle run. An oracle
-  run with a PID shorter than five digits would distinguish minimum-width-five
+  time over several driven intervals to determine the tick duration. `g6_pid_field_width` now records the field's extra width over the PID's
+  decimal digits and whether a PID below five digits was left unpadded; the
+  values settle padding only if the oracle run's PID is shorter than five digits,
+  which the run does not control. Such a run would distinguish minimum-width-five
   formatting from plain decimal rendering at those widths.
 - `rangeOfCharacter` anchored, backwards, explicit-range and returned-bounds behavior is covered by
   the public `Foundation/String/rangeOfCharacter_*` probes ([String](String.md)).
