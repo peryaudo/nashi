@@ -1622,8 +1622,9 @@ two distinct members, `"a"` with multiplicity 2 and `"b"` with multiplicity 3.
 This second probe uses different members, so it does not settle how the
 reader combines unequal counts for the same reference.
 
-The largest accepted multiplicity remains unknown. Probes `y19_g_counted_2p29` and `y19_g_counted_2p30` (2²⁹, 2³⁰) bisect between the accepted 2²⁸ and the rejected 2⁶²; their goldens are pending an oracle run. See Y19 under “Not probed”
-for the discarded runs and the target's range check.
+The largest accepted multiplicity remains unknown. Oracle reads at 2²⁹, 2³⁰
+and 2⁴⁸ timed out and were discarded without goldens. See Y19 under
+“Not probed” for the discarded runs and the target's range check.
 
 ## Boundaries and interactions of each symbol
 
@@ -1961,7 +1962,7 @@ These cases lack direct observations. The inputs that would settle them are name
   coder at lengths 7–12 with different ASCII characters. Nashi uses the
   short-string repertoire of [NSString A22](NSString.md) for the Swift bridge
   as well as direct construction. The current Y18 logs omit the dynamic name.
-- Y19. The two high rejections above concern a single multiplicity. Four
+- Y19. The high rejections above concern a single multiplicity. Four
   attempts around the signed and unsigned 32-bit limits were discarded
   in `e37c05afc` after a crash or timeout. The five `y19_e_single_*` probes
   at 2³¹ − 1, 2³¹, 2³² − 1, 2³² + 1 and 2⁴⁰ timed out even though they
@@ -1979,8 +1980,8 @@ These cases lack direct observations. The inputs that would settle them are name
   `y19_g_counted_2p28` has the largest observed multiplicity. The probes
   `y19_g_counted_2p29` and `y19_g_counted_2p30` (536,870,912 and
   1,073,741,824) both timed out on the oracle and were discarded without
-  goldens in `cb03b600e`. The 2⁴⁸ read also timed out and was discarded
-  without a golden in `69dc14b20`. The public golden for
+  goldens in `cb03b600e` and again in `7d6ad60d0`. The 2⁴⁸ read also
+  timed out and was discarded without a golden in `69dc14b20`. The public golden for
   `y19_g_counted_2p62` records rejection at 2⁶² with code 4864 and a nil
   result. The largest accepted multiplicity remains unknown.
   Nashi adds duplicate counts with native overflow checking. For a keyed
