@@ -252,25 +252,25 @@ extension StringProtocol {
     /// The first occurrence of `aString` inside the range, or nil: without a locale as
     /// swift-foundation searches (StringUnlocalizedComparison.swift); with one as the string
     /// class finds it, with the same locale casing as folding; with
-    /// `regularExpression` uses Swift Regex without a locale and ICU with one (String memo Y18).
+    /// `regularExpression` prefers Swift Regex without a locale (String memo Y18).
     public func range<T>(of aString: T, options mask: String.CompareOptions = [], range searchRange: Range<Self.Index>? = nil,
                          locale: Locale? = nil) -> Range<Self.Index>? where T: StringProtocol {
         let units = nashiUnits, wanted = Array(aString.utf16)
         let range = searchRange.map(nashiOffsets) ?? 0..<units.count
         if mask.contains(.regularExpression) {
             // Regex search uses only anchoring and case insensitivity (String memo Y18).
-            if locale != nil {
-                let matches = expressionMatches(wanted, in: units, range: range, mask, first: true)
-                guard let match = matches.first, let bounds = match[0] else { return nil }
-                return nashiIndexes(bounds)
+            if locale == nil, let regex = try? Regex(String(aString)) {
+                let text = Substring(self)[nashiIndexes(range)]
+                let expression = regex.wordBoundaryKind(.simple).ignoresCase(mask.contains(.caseInsensitive))
+                if mask.contains(.anchored) {
+                    return text.prefixMatch(of: expression)?.range
+                }
+                return text.firstMatch(of: expression)?.range
             }
-            let text = Substring(self)[nashiIndexes(range)]
-            guard let regex = try? Regex(String(aString)) else { return nil }
-            let expression = regex.wordBoundaryKind(.simple).ignoresCase(mask.contains(.caseInsensitive))
-            if mask.contains(.anchored) {
-                return text.prefixMatch(of: expression)?.range
-            }
-            return text.firstMatch(of: expression)?.range
+            // ICU can compile lookbehind and search the range with context from the receiver.
+            let matches = expressionMatches(wanted, in: units, range: range, mask, first: true)
+            guard let match = matches.first, let bounds = match[0] else { return nil }
+            return nashiIndexes(bounds)
         }
         guard let locale else {
             let text = Substring(self)[nashiIndexes(range)]
