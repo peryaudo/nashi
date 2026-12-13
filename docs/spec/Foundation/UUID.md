@@ -271,6 +271,8 @@ golden of that text; each is repaired under its id.
   No probe repair or added probe in this item can close that gap: any call that names the method
   on Darwin under the current pin does not build (K5), and moving the pin is a toolchain switch
   with a re-capture of the goldens (ADR-0037), outside this area.
+  The finding was raised again and the pin read again, in this branch and on `main`: it is
+  still Xcode 26.3 with iOS 26.2, so the answer stands and no probe changes.
 
 ## Declarations
 
