@@ -134,6 +134,17 @@ between runs (U7). What a probe can read through public API is:
   `u6_stream_not_flushed` reads zero bytes after logging and one after flushing.
   `u6_stream_not_flushed_logv` reads zero bytes after logging and seven after flushing.
 
+- U7. `u7_stderr_message` and `u7_stderr_logv` both record a write ending in the expected
+  formatted message and LF. `u7_stderr_empty` records no write and zero line feeds. The
+  single and double trailing-newline cases (`u7_stderr_trailing_newline` and
+  `u7_stderr_two_trailing_newlines`) record one and two line feeds respectively.
+  `u7_stderr_newline_argument` records one LF even though the format itself ends in a
+  specifier. This differs from the rule as worded in [Logv]: the final LF in the
+  formatted message is sufficient. `u7_stderr_two_calls` records two lines in call
+  order, and `u7_stderr_concurrent` records 80 lines with 80 whole messages.
+  `u7_stderr_prefix` records the date-time shape described under U7 and an opening
+  bracket followed by the process ID.
+
 ## Ended the process
 
 - `NSLog(String(repeating: "a", count: 10_000))`, the global function (no receiver), a format of
@@ -146,6 +157,8 @@ between runs (U7). What a probe can read through public API is:
 ## Not probed
 
 - A format or filled-in text longer than 1,000 characters.
+- An empty message from a nonempty format. Comparing redirected stderr for `NSLog("%@", "")`
+  with `NSLog("")` would distinguish suppression by message from suppression by format.
 - A format whose specifiers ask for more arguments than are given, or for an argument of another
   type (`NSLog("%@", 5)`, `NSLog("%s", "swift")`, `NSLog("100%")`): C variadic rules make these
   undefined, so a probe may end the process. If one is probed it is bounded by the cases of U1 that
@@ -164,9 +177,10 @@ between runs (U7). What a probe can read through public API is:
 - [stringBridge] The Swift overlay conforms `String` to `CVarArg`. Nashi passes its
   bridged NSString to the formatter, so a native string works with `%@`.
 - Both functions use the `String(format:)` formatter and send the resulting UTF-8 message
-  directly to the standard error descriptor. The prefix contains the process ID. A time stamp
-  needs the virtual clock. Concurrent writes are serialized and leave C standard I/O buffers
-  alone. A newline is appended when the formatted message lacks a final LF.
+  directly to the standard error descriptor. Empty formatted messages produce no write.
+  The prefix contains the process ID and uses the UTC Unix epoch as a fixed timestamp until
+  the runtime provides a virtual clock. Concurrent writes are serialized and leave C standard
+  I/O buffers alone. A newline is appended when the formatted message lacks a final LF.
 - Object formatting uses `descriptionWithLocale:` with `nil` when the object implements it
   and uses its regular description otherwise. Each occurrence takes the second description
   result. Argument slots are read before calling any description method.

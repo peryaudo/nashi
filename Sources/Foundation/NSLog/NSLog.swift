@@ -27,7 +27,9 @@ public func NSLogv(_ format: String, _ args: CVaListPointer) {
 
     let message = String.filled(format, wordAt: { position, _ in words[position] },
                                 describeObject: describeLogObject)
-    let line = "[\(getpid())] " + message + (message.utf8.last == 10 ? "" : "\n")
+    guard !message.isEmpty else { return }
+
+    let line = "\(logTimestamp) [\(getpid())] " + message + (message.utf8.last == 10 ? "" : "\n")
     let bytes = Array(line.utf8)
     logWriteLock.lock()
     defer { logWriteLock.unlock() }
@@ -44,6 +46,8 @@ public func NSLogv(_ format: String, _ args: CVaListPointer) {
     }
 }
 
+// Use the UTC Unix epoch until the runtime provides a virtual clock.
+private let logTimestamp = "1970-01-01 00:00:00"
 private let logWriteLock = NSLock()
 
 /// The target Swift argument list has separate general and floating-point slots on x86-64,
