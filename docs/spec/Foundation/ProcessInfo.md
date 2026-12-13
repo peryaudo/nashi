@@ -340,9 +340,10 @@ dynamic casts in `compile_ThermalState_case_iterable`, `_comparable` and
 `compile_ActivityOptions_case_iterable`, `_comparable`. K5 and K7 ask for a refusal or a
 diagnostic text, which a probe that must build cannot record.
 
-`conformance/TARGET_AREAS.txt` lists `Foundation/ProcessInfo`. `make conform
-FILTER=Foundation/ProcessInfo` previously exited with status 0 and reported
-`Foundation/ProcessInfo: public 109/109 PASS` on the Nashi target before the O5 and K6 probes were added.
+`conformance/TARGET_AREAS.txt` lists `Foundation/ProcessInfo`. The flow ran
+`make conform FILTER=Foundation/ProcessInfo` after the O5 and K6 probes were added.
+The command exited with status 0 and reported `Foundation/ProcessInfo: public 118/118 PASS`
+on the Nashi target.
 
 Holdout: `conformance/holdout/Foundation/ProcessInfo/` holds probes of the shared agent, the
 identifier, the environment, `globallyUniqueString`, the version boundaries, the counts, the thermal
