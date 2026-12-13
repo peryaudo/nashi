@@ -20,5 +20,5 @@ func probe_Foundation_String_padding_start_index_other(_ r: Recorder) {
     }
     r.record("a", "z".padding(toLength: 6, withPad: "xyz", startingAt: 1))
     r.record("b", "z".padding(toLength: 6, withPad: "xyz", startingAt: 0))
-    r.record("c", "z".padding(toLength: 6, withPad: "xyz", startingAt: 3))
+    r.record("c", "z".padding(toLength: 6, withPad: "xyz", startingAt: 2))
 }
