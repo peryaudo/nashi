@@ -404,13 +404,14 @@ The overlay's storage and forwarding details are historical implementation detai
   header payload in both coding modes. Each view uses the spelling from the
   latest append and holds the values in append order, joined by commas. The
   payload wraps the joined value in a single-element array.
+- U44. `coding_archive_header_case_add_return` appends with `X-Key`, `x-key` and `X-Key`,
+  and `coding_archive_header_case_add_return_middle` appends with `X-Key`, `x-key`,
+  `X-KEY` and `x-key`. Each records the spellings and values of the public dictionary,
+  the outer archive dictionary and the decoded header payload in both coding modes.
+  The second sequence separates the latest append (`x-key`) from the latest spelling
+  not used before (`X-KEY`) and from the first spelling (`X-Key`).
 
 ### Not probed
-
-- The archive spelling after appending to a field with a spelling already used
-  earlier in the same append sequence is unmeasured. Append using `X-Key`,
-  `x-key`, and `X-Key` again, then compare the public spelling with both archive
-  spellings.
 
 - No probe decodes bytes actually emitted by the other system, and none can
   under the current probe model. A probe runs on one system at a time. Simulator
