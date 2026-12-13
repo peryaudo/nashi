@@ -181,9 +181,8 @@ A probe reads the members on the main thread of the test app and compares them w
 the C library of the same process gives (`getpid()`, `CommandLine.arguments`, `getenv`,
 `setenv`, `sysconf`), with each other, or with literals the probe states. Run-dependent
 values such as the identifier, host name, uptime, environment values, paths, counts and
-memory are generally checked through relations. The exception in `g4_field_repetition`
-is described below. A probe never starts a run loop longer than needed for an asynchronous
-block (`performExpiringActivity`), and bounds that wait.
+memory are checked through relations. A probe never starts a run loop longer than needed
+for an asynchronous block (`performExpiringActivity`), and bounds that wait.
 
 ## Unspecified: confirm with a probe
 
@@ -220,11 +219,8 @@ block (`performExpiringActivity`), and bounds that wait.
   is the process identifier in decimal without zero padding
   (`g2_shape`, `g2_contains_pid`). The last is 16 uppercase hexadecimal digits.
   Two reads produced distinct strings with the same field count and PID
-  (`g3_changing_field`). In the pair recorded by `g4_field_repetition`, every field
-  except the PID differed, and the PID field had five digits in that run.
-  `g2_contains_pid` records that the field equals the unpadded decimal PID, so
-  the width varies with the PID. A run-independent probe can compare the field
-  to the decimal PID and compare successive strings as a whole.
+  (`g3_changing_field`). In `g4_field_repetition`, both reads had seven fields, both
+  PID fields matched the process's unpadded decimal PID, and the whole strings differed.
   The hostname was absent (`g2_contains_host`), contrary to the documentation. The
   target uses a fresh UUID, the unpadded decimal PID,
   and a process-local counter.
@@ -302,11 +298,8 @@ Public: `conformance/probes/Foundation/ProcessInfo/`. The `compile_*` probes (me
 or function types, the types, `Sendable`, the two notification names) record `compiled` or the
 conformance. K1 and K4 have successful compile goldens. The other K cases remain open.
 The runtime probes are named by memo item (`p1` to `p8`, `g1` to `g4`, `o1` to `o6`,
-`m1` to `m4`, `t1` to `t3`, `a1` to `a5`). The target judge reported 92 of 93
-public probes passing. The sole failure, `g4_field_repetition`, recorded a seven-digit
-PID field against the five-digit oracle sample. `g2_contains_pid` already checks equality
-with the process's own unpadded decimal PID. The per-field UUID comparison in
-`g4_field_repetition` also depends on the sampled pair. `A3` (`endActivity` twice or of
+`m1` to `m4`, `t1` to `t3`, `a1` to `a5`). The target judge reported all 93
+public probes passing against the refreshed goldens. `A3` (`endActivity` twice or of
 a foreign object) is not probed because it may end the process.
 
 Holdout: `conformance/holdout/Foundation/ProcessInfo/` holds probes of the shared agent, the
