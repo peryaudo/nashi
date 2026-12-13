@@ -755,8 +755,9 @@ Conformances
   converts to 1 kg (`linear_init_coefficient_convert`). An `NSMeasurement` initialized with
   2.5 and the predefined meters unit stores 2.5 and exposes the same unit instance
   (`nsmeasurement_init_stores`).
-- `NSMeasurement` preserves the tested negative zero, NaN, positive infinity and least
-  positive subnormal (`nsmeasurement_init_nonfinite`). A copy retains the value and unit
+- `NSMeasurement` preserves the bit patterns of negative zero, positive infinity and the least
+  positive subnormal. The NaN case records only that the result is NaN
+  (`nsmeasurement_init_nonfinite`). A copy retains the value and unit
   object (`nsmeasurement_copy_fields`). A secure archive round trip recovers 7.25 °C with
   the original converter constant bits (`nsmeasurement_coder_round_trip`).
 
@@ -952,7 +953,8 @@ recorded as the hex of `bitPattern` wherever the last bit decides.
 
 - N1 `init(doubleValue:unit:)`, `doubleValue`, `unit`: 2.5 with `UnitLength.meters`:
   `doubleValue`, `unit === UnitLength.meters` (`@NSCopying` and a unit whose copy is itself)
-  (`nsmeasurement_init_stores`); `-0.0`, `.nan`, `.infinity`, `.leastNonzeroMagnitude` (bits)
+  (`nsmeasurement_init_stores`); bit patterns for `-0.0`, `.infinity` and
+  `.leastNonzeroMagnitude`, and classification for `.nan`
   (`nsmeasurement_init_nonfinite`); a plain `Unit` and a user subclass of `Unit` that overrides
   `copy(with:)` to return a new object: whether `unit` is the passed object or that copy
   (`nsmeasurement_unit_copying`).
@@ -1183,6 +1185,11 @@ centigrams and milliseconds. The tables and conversion probes record doubles as 
   predefined unit’s while still returning the archived symbol and converter.
 
 ### Not probed (unit members)
+
+- Preservation of the NaN payload and sign in `NSMeasurement.doubleValue`. A probe could
+  initialize measurements with positive and negative quiet NaNs with distinct payloads and
+  record the returned `bitPattern` for each. `nsmeasurement_init_nonfinite` records all NaNs
+  as `"nan"`.
 
 A process that ends gets no golden (PROMPT.md §7.2):
 - `Dimension.baseUnit()` called on `Dimension` itself, and the two methods of `UnitConverter`
