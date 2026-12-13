@@ -1847,6 +1847,14 @@ The holdout of this area covers the same behaviors as the public probes above; i
 These cases lack direct observations. The inputs that would settle them are named
 (`nashi-implementer.md` R62).
 
+- Y1 (probes added, awaiting the oracle). `y1_file_round_trip`, `y1_file_missing_input`,
+  `y1_file_missing_parent` and `y1_file_malformed_data` use a directory under
+  `NSTemporaryDirectory()` and record only results, never paths. The malformed-data probe may end
+  the process (Y2: `unarchiveObject(with:)` of non-archive data raises); if it does, the oracle
+  result is the record for R64 and the probe is repaired or discarded by its rules.
+- Y19, Y2/D28 limit and flag transitions: no new probe. A multiplicity between 2^28 and 2^60
+  exceeds the one-second budget (R19) on the oracle, so the largest accepted value stays open;
+  the flag-transition cases stay under this list.
 - Y1. `archiveRootObject(_:toFile:)` and `unarchiveObject(withFile:)`: they take a path, and a
   probe may not use absolute paths (`nashi-probe-author.md` R20). They would be settled by a probe
   that writes to and reads from a file in a temporary directory, recording only the results, and by
