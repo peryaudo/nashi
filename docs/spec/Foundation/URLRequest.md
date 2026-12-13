@@ -380,6 +380,11 @@ The overlay's storage and forwarding details are historical implementation detai
 
 ### Not probed
 
+- The case-conflict assignment probes record the field count and accept either
+  input value (U6–U13). Assign a dictionary with two case variants of one
+  name and distinct values, recording the dictionary's iteration order and
+  the exact retained name and value. Repeat with the opposite observed
+  iteration order to distinguish order-dependent selection.
 - No probe passes an actual archive emitted by one system to the other. To
   isolate the foreign archive failure, decode the reconstructed XML with its
   prefix changed to inline integers, keeping all other bytes structurally
