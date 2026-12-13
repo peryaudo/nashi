@@ -518,7 +518,9 @@ behavior groups, not the compile probes of the table below, with other units and
 The documentation also lists `UnitConverterLinear : Sendable`, which was counted as a 70th
 symbol. It is not one: the oracle compiler refuses the conformance (see "Conformances"), and the
 simulator is right over the documentation. It has no `api-docs` entry and no compile probe, since
-a probe that requires it does not build and so can have no golden. So of the 70 symbols the
+a probe that requires it does not build and so can have no golden. A form that builds only by
+silencing the diagnostic would not require the conformance, so none stands in for the compile
+probe. So of the 70 symbols the
 backlog entry counts, 69 have a compile probe, and the refused one can have none. What the
 simulator does instead has goldens: `unitconverterlinear_sendable_overload` (the refusal),
 `unitconverterlinear_sendable_convert`, `unitconverterlinear_sendable_task` and
