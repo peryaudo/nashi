@@ -1,0 +1,218 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalmultiplybypowerof10_unnamed_mode",
+  "records": [
+    {
+      "key": "by3_plain_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "by3_plain_result",
+      "kind": "value",
+      "value": "-1250"
+    },
+    {
+      "key": "by3_down_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "by3_down_result",
+      "kind": "value",
+      "value": "-1250"
+    },
+    {
+      "key": "by3_up_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "by3_up_result",
+      "kind": "value",
+      "value": "-1250"
+    },
+    {
+      "key": "by3_bankers_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "by3_bankers_result",
+      "kind": "value",
+      "value": "-1250"
+    },
+    {
+      "key": "by3_raw4_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "by3_raw4_result",
+      "kind": "value",
+      "value": "-1250"
+    },
+    {
+      "key": "by3_raw5_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "by3_raw5_result",
+      "kind": "value",
+      "value": "-1250"
+    },
+    {
+      "key": "by3_max_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "by3_max_result",
+      "kind": "value",
+      "value": "-1250"
+    },
+    {
+      "key": "by200_plain_error",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "by200_plain_result",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "by200_down_error",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "by200_down_result",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "by200_up_error",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "by200_up_result",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "by200_bankers_error",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "by200_bankers_result",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "by200_raw4_error",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "by200_raw4_result",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "by200_raw5_error",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "by200_raw5_result",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "by200_max_error",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "by200_max_result",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "by-200_plain_error",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "by-200_plain_result",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "by-200_down_error",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "by-200_down_result",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "by-200_up_error",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "by-200_up_result",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "by-200_bankers_error",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "by-200_bankers_result",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "by-200_raw4_error",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "by-200_raw4_result",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "by-200_raw5_error",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "by-200_raw5_result",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "by-200_max_error",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "by-200_max_result",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f47ff0f653f3e802e1ae06898abdba7bb757cf3f244bf6934d07fb5ffb593fbe"
+}

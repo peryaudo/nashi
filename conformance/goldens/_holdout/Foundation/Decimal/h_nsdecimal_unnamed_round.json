@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Decimal/h_nsdecimal_unnamed_round",
+  "records": [
+    {
+      "key": "2.5_raw7",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "2.5_raw100",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "-7.35_raw7",
+      "kind": "value",
+      "value": "-7.3"
+    },
+    {
+      "key": "-7.35_raw100",
+      "kind": "value",
+      "value": "-7.3"
+    },
+    {
+      "key": "0.009_raw7",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "0.009_raw100",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "-4_raw7",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "-4_raw100",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "180a1fce35ca02ffa8ad89ce41092dd875bf24a0146e3e539f0428bba28ea062"
+}

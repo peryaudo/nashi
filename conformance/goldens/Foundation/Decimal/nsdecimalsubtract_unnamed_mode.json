@@ -1,0 +1,223 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalsubtract_unnamed_mode",
+  "records": [
+    {
+      "key": "largest",
+      "kind": "value",
+      "value": "340282366920938463463374607431768211455"
+    },
+    {
+      "key": "-10_plain_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "-10_plain_result",
+      "kind": "value",
+      "value": "340282366920938463463374607431768211460"
+    },
+    {
+      "key": "-10_down_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "-10_down_result",
+      "kind": "value",
+      "value": "340282366920938463463374607431768211460"
+    },
+    {
+      "key": "-10_up_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "-10_up_result",
+      "kind": "value",
+      "value": "340282366920938463463374607431768211460"
+    },
+    {
+      "key": "-10_bankers_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "-10_bankers_result",
+      "kind": "value",
+      "value": "340282366920938463463374607431768211460"
+    },
+    {
+      "key": "-10_raw4_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "-10_raw4_result",
+      "kind": "value",
+      "value": "340282366920938463463374607431768211460"
+    },
+    {
+      "key": "-10_raw5_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "-10_raw5_result",
+      "kind": "value",
+      "value": "340282366920938463463374607431768211460"
+    },
+    {
+      "key": "-10_max_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "-10_max_result",
+      "kind": "value",
+      "value": "340282366920938463463374607431768211460"
+    },
+    {
+      "key": "-12_plain_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "-12_plain_result",
+      "kind": "value",
+      "value": "340282366920938463463374607431768211460"
+    },
+    {
+      "key": "-12_down_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "-12_down_result",
+      "kind": "value",
+      "value": "340282366920938463463374607431768211460"
+    },
+    {
+      "key": "-12_up_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "-12_up_result",
+      "kind": "value",
+      "value": "340282366920938463463374607431768211460"
+    },
+    {
+      "key": "-12_bankers_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "-12_bankers_result",
+      "kind": "value",
+      "value": "340282366920938463463374607431768211460"
+    },
+    {
+      "key": "-12_raw4_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "-12_raw4_result",
+      "kind": "value",
+      "value": "340282366920938463463374607431768211460"
+    },
+    {
+      "key": "-12_raw5_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "-12_raw5_result",
+      "kind": "value",
+      "value": "340282366920938463463374607431768211460"
+    },
+    {
+      "key": "-12_max_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "-12_max_result",
+      "kind": "value",
+      "value": "340282366920938463463374607431768211460"
+    },
+    {
+      "key": "-20_plain_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "-20_plain_result",
+      "kind": "value",
+      "value": "340282366920938463463374607431768211470"
+    },
+    {
+      "key": "-20_down_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "-20_down_result",
+      "kind": "value",
+      "value": "340282366920938463463374607431768211470"
+    },
+    {
+      "key": "-20_up_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "-20_up_result",
+      "kind": "value",
+      "value": "340282366920938463463374607431768211470"
+    },
+    {
+      "key": "-20_bankers_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "-20_bankers_result",
+      "kind": "value",
+      "value": "340282366920938463463374607431768211470"
+    },
+    {
+      "key": "-20_raw4_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "-20_raw4_result",
+      "kind": "value",
+      "value": "340282366920938463463374607431768211470"
+    },
+    {
+      "key": "-20_raw5_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "-20_raw5_result",
+      "kind": "value",
+      "value": "340282366920938463463374607431768211470"
+    },
+    {
+      "key": "-20_max_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "-20_max_result",
+      "kind": "value",
+      "value": "340282366920938463463374607431768211470"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a719b971453dcb9e5866a9029daf5b0ae8473a91a918e9a980800ea988d1235c"
+}

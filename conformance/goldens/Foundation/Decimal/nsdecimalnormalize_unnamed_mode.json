@@ -1,0 +1,568 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalnormalize_unnamed_mode",
+  "records": [
+    {
+      "key": "15_plain_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "15_plain_a",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "15_plain_b",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "15_plain_b_exponent",
+      "kind": "value",
+      "value": 39
+    },
+    {
+      "key": "15_down_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "15_down_a",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "15_down_b",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "15_down_b_exponent",
+      "kind": "value",
+      "value": 39
+    },
+    {
+      "key": "15_up_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "15_up_a",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "15_up_b",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "15_up_b_exponent",
+      "kind": "value",
+      "value": 39
+    },
+    {
+      "key": "15_bankers_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "15_bankers_a",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "15_bankers_b",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "15_bankers_b_exponent",
+      "kind": "value",
+      "value": 39
+    },
+    {
+      "key": "15_raw4_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "15_raw4_a",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "15_raw4_b",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "15_raw4_b_exponent",
+      "kind": "value",
+      "value": 39
+    },
+    {
+      "key": "15_raw5_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "15_raw5_a",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "15_raw5_b",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "15_raw5_b_exponent",
+      "kind": "value",
+      "value": 39
+    },
+    {
+      "key": "15_max_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "15_max_a",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "15_max_b",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "15_max_b_exponent",
+      "kind": "value",
+      "value": 39
+    },
+    {
+      "key": "-15_plain_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "-15_plain_a",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "-15_plain_b",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "-15_plain_b_exponent",
+      "kind": "value",
+      "value": 39
+    },
+    {
+      "key": "-15_down_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "-15_down_a",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "-15_down_b",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "-15_down_b_exponent",
+      "kind": "value",
+      "value": 39
+    },
+    {
+      "key": "-15_up_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "-15_up_a",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "-15_up_b",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "-15_up_b_exponent",
+      "kind": "value",
+      "value": 39
+    },
+    {
+      "key": "-15_bankers_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "-15_bankers_a",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "-15_bankers_b",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "-15_bankers_b_exponent",
+      "kind": "value",
+      "value": 39
+    },
+    {
+      "key": "-15_raw4_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "-15_raw4_a",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "-15_raw4_b",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "-15_raw4_b_exponent",
+      "kind": "value",
+      "value": 39
+    },
+    {
+      "key": "-15_raw5_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "-15_raw5_a",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "-15_raw5_b",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "-15_raw5_b_exponent",
+      "kind": "value",
+      "value": 39
+    },
+    {
+      "key": "-15_max_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "-15_max_a",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "-15_max_b",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "-15_max_b_exponent",
+      "kind": "value",
+      "value": 39
+    },
+    {
+      "key": "25_plain_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "25_plain_a",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "25_plain_b",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "25_plain_b_exponent",
+      "kind": "value",
+      "value": 39
+    },
+    {
+      "key": "25_down_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "25_down_a",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "25_down_b",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "25_down_b_exponent",
+      "kind": "value",
+      "value": 39
+    },
+    {
+      "key": "25_up_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "25_up_a",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "25_up_b",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "25_up_b_exponent",
+      "kind": "value",
+      "value": 39
+    },
+    {
+      "key": "25_bankers_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "25_bankers_a",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "25_bankers_b",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "25_bankers_b_exponent",
+      "kind": "value",
+      "value": 39
+    },
+    {
+      "key": "25_raw4_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "25_raw4_a",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "25_raw4_b",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "25_raw4_b_exponent",
+      "kind": "value",
+      "value": 39
+    },
+    {
+      "key": "25_raw5_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "25_raw5_a",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "25_raw5_b",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "25_raw5_b_exponent",
+      "kind": "value",
+      "value": 39
+    },
+    {
+      "key": "25_max_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "25_max_a",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "25_max_b",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "25_max_b_exponent",
+      "kind": "value",
+      "value": 39
+    },
+    {
+      "key": "17_plain_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "17_plain_a",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "17_plain_b",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "17_plain_b_exponent",
+      "kind": "value",
+      "value": 39
+    },
+    {
+      "key": "17_down_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "17_down_a",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "17_down_b",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "17_down_b_exponent",
+      "kind": "value",
+      "value": 39
+    },
+    {
+      "key": "17_up_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "17_up_a",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "17_up_b",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "17_up_b_exponent",
+      "kind": "value",
+      "value": 39
+    },
+    {
+      "key": "17_bankers_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "17_bankers_a",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "17_bankers_b",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "17_bankers_b_exponent",
+      "kind": "value",
+      "value": 39
+    },
+    {
+      "key": "17_raw4_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "17_raw4_a",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "17_raw4_b",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "17_raw4_b_exponent",
+      "kind": "value",
+      "value": 39
+    },
+    {
+      "key": "17_raw5_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "17_raw5_a",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "17_raw5_b",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "17_raw5_b_exponent",
+      "kind": "value",
+      "value": 39
+    },
+    {
+      "key": "17_max_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "17_max_a",
+      "kind": "value",
+      "value": "1000000000000000000000000000000000000000"
+    },
+    {
+      "key": "17_max_b",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "17_max_b_exponent",
+      "kind": "value",
+      "value": 39
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2abfa801cdc865366c1676b899cf4ba9438ae196a08f61e7ba1d328a0e9f2f1"
+}

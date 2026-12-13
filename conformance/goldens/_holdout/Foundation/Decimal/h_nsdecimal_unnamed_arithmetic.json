@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/Decimal/h_nsdecimal_unnamed_arithmetic",
+  "records": [
+    {
+      "key": "multiply_raw7_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "multiply_raw7",
+      "kind": "value",
+      "value": "5185185185185185185081481481481481481400"
+    },
+    {
+      "key": "divide_raw7_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "divide_raw7",
+      "kind": "value",
+      "value": "0.55555555555555555555555555555555555555"
+    },
+    {
+      "key": "add_raw7_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "add_raw7",
+      "kind": "value",
+      "value": "-40000000000000000000000000000000000000000"
+    },
+    {
+      "key": "normalize_raw7_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "normalize_raw7",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "multiply_raw100_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "multiply_raw100",
+      "kind": "value",
+      "value": "5185185185185185185081481481481481481400"
+    },
+    {
+      "key": "divide_raw100_error",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "divide_raw100",
+      "kind": "value",
+      "value": "0.55555555555555555555555555555555555555"
+    },
+    {
+      "key": "add_raw100_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "add_raw100",
+      "kind": "value",
+      "value": "-40000000000000000000000000000000000000000"
+    },
+    {
+      "key": "normalize_raw100_error",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "normalize_raw100",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79977e79a57ca182ee25c5049b61abc6f2f5e0443d57b1d5df9d89178f584663"
+}
