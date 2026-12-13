@@ -3,8 +3,13 @@
 import Foundation
 import ProbeKit
 
+private final class Del: NSObject, FileManagerDelegate {
+    func fileManager(_ a0: FileManager, shouldRemoveItemAt a1: URL) -> Bool { true }
+}
+
 func probe_Foundation_FileManager_compile_FileManagerDelegate_fileManager_shouldRemoveItemAt(_ r: Recorder) {
-    let f: (any FileManagerDelegate) -> (FileManager, URL) -> Bool = FileManagerDelegate.fileManager(_:shouldRemoveItemAt:)
+    let d = Del()
+    let f: (FileManager, URL) -> Bool = d.fileManager(_:shouldRemoveItemAt:)
     _ = f
     r.record("compiled", true)
 }

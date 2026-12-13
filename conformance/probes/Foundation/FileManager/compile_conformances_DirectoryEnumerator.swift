@@ -4,6 +4,6 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_FileManager_compile_conformances_DirectoryEnumerator(_ r: Recorder) {
-    func need<T: CVarArg & CustomDebugStringConvertible & CustomStringConvertible & Equatable & Hashable & NSFastEnumeration & NSObjectProtocol & Sendable & Sequence>(_: T.Type) -> Bool { true }
+    func need<T: CVarArg & CustomDebugStringConvertible & CustomStringConvertible & Equatable & Hashable & NSFastEnumeration & NSObjectProtocol & Sequence>(_: T.Type) -> Bool { true }
     r.record("conforms", need(FileManager.DirectoryEnumerator.self))
 }

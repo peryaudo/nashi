@@ -3,8 +3,13 @@
 import Foundation
 import ProbeKit
 
+private final class Del: NSObject, FileManagerDelegate {
+    func fileManager(_ a0: FileManager, shouldLinkItemAtPath a1: String, toPath a2: String) -> Bool { true }
+}
+
 func probe_Foundation_FileManager_compile_FileManagerDelegate_fileManager_shouldLinkItemAtPath_toPath(_ r: Recorder) {
-    let f: (any FileManagerDelegate) -> (FileManager, String, String) -> Bool = FileManagerDelegate.fileManager(_:shouldLinkItemAtPath:toPath:)
+    let d = Del()
+    let f: (FileManager, String, String) -> Bool = d.fileManager(_:shouldLinkItemAtPath:toPath:)
     _ = f
     r.record("compiled", true)
 }
