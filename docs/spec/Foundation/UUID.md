@@ -311,8 +311,9 @@ golden of that text; each is repaired under its id.
   `Foundation/UUID: public 186/186 PASS` against the Nashi target, including the Linux compile
   check for `random(using:)`. The reruns at `89c9b7263` and `9f0865a72` reported
   `exit=killed` through `harness/long-run` before the judge issued a verdict.
-  All 47 current entries with Apple documentation URLs still link to existing public
-  compile probes and goldens.
+  The rerun at `54b83ae30` also returned `state=exited` and `exit=killed`, with no
+  judge verdict. All 47 current entries with Apple documentation URLs still link to public
+  compile probes whose goldens match the probe IDs and source hashes.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
   not declare the method (K5), so the probe names it on Darwin only under `compiler(>=6.3)`: its
   golden of Xcode 26.3 attests nothing about the signature, which rests on D-random and OSS until
