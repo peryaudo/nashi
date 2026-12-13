@@ -496,6 +496,13 @@ Errors
   No such rule or source exists in the documentation consulted, and a probe file cannot change
   the app's declarations, so the suffix domain stays sampled by the public suffix probes (the
   sweep probe widens the sample) and the paired app-build probe is not possible here.
+  Review finding (R68): the traps in `skipsPackageDescendants` stand. The suffix domain is
+  open-ended (any name can be a suffix, and the answer depends on the app's type declarations),
+  so no probe can record it whole, and the sampled goldens are evidence of single suffixes, not a
+  rule. Until a general rule or an authoritative complete suffix list is found, the classifier
+  stays unimplemented and those probes stay unimplemented traps; implementing a suffix table
+  from the samples would be overfitting. No probe change is possible: `isPackageKey` is not in
+  the API inventory, and a probe file cannot add declarations to the app build.
 - AppleDouble filtering for symbolic links and other non-directory entries in URL enumeration.
   Compare `._`-prefixed links to files and directories, dangling links, and FIFOs against the
   regular-file and directory cases in `enumerator_url_appledouble`.
