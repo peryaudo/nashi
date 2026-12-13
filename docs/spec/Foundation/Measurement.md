@@ -665,6 +665,9 @@ Conformances
   return NaN for a NaN input in this direction.
 - `converter_from_base_division` records the correctly rounded quotients for 7 divided by 10
   and 7 divided by 3, distinguishing division from multiplication by rounded reciprocals.
+- `converter_from_base_nonfinite` records −0.0 for a −0.0 base value converted to kilometers
+  and −273.15 for the same base value converted to Celsius. Both converters preserve the
+  signs of the tested infinities and return NaN for a NaN base value.
 - The meters converter returns +0.0 when converting −0.0 to the base unit and −0.0 when
   converting it from the base unit. It preserves the least positive subnormal in both directions
   and returns NaN and positive infinity for the corresponding inputs
