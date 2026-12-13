@@ -152,6 +152,10 @@ Nothing here is a statement about Apple's behavior.
 
 ## Oracle observations
 
+- `compile_type_UUID`, `compile_init`, and `compile_init_uuidString` each record
+  `compiles: true` for the value type and its zero-argument and failable string initializers,
+  respectively. The `random_uuid_*` and `parse_*` probes record initializer behavior
+  separately.
 - The public compile probes exercise 46 of the 47 current documentation entries on the
   pinned oracle, including the `ReferenceType` alias. For the remaining entry,
   `UUID.random(using:)`, the golden of `compile_random_using_guarded` records completion
@@ -297,8 +301,6 @@ golden of that text; each is repaired under its id.
 - `Foundation/UUID` appears once in `conformance/TARGET_AREAS.txt`. The last completed
   `make conform FILTER=Foundation/UUID` run reported `Foundation/UUID: public 186/186 PASS`
   against the Nashi target, including the Linux compile check for `random(using:)`.
-  The latest rerun, `uuid-item-conformance`, returned `state=exited` and `exit=killed`
-  from `harness/long-run wait` before the judge issued a verdict.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
   not declare the method (K5), so the probe names it on Darwin only under `compiler(>=6.3)`: its
   golden of Xcode 26.3 attests nothing about the signature, which rests on D-random and OSS until
