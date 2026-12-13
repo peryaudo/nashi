@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/dimension_base_unit_identity",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "temperature",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a3b7931cd070bef767f306336e30e3ffefcdb0f9a9e5d75c5105f7c7ff7240c"
+}

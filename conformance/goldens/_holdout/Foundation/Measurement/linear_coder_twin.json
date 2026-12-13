@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/linear_coder_twin",
+  "records": [
+    {
+      "key": "supports",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "coefficient",
+      "kind": "value",
+      "value": "7ff0000000000000"
+    },
+    {
+      "key": "constant",
+      "kind": "value",
+      "value": "c044400000000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61fe60299a5ad88faa3ceda93acacc4587317af99928024b2c8663c55efb9423"
+}

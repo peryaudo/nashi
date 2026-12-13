@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/Measurement/units_duration_convert_twin",
+  "records": [
+    {
+      "key": "hours.toBase",
+      "kind": "value",
+      "value": "40da5e0000000000"
+    },
+    {
+      "key": "hours.fromBase",
+      "kind": "value",
+      "value": "400b6eeeeeeeeeef"
+    },
+    {
+      "key": "minutes.toBase",
+      "kind": "value",
+      "value": "407c200000000000"
+    },
+    {
+      "key": "minutes.fromBase",
+      "kind": "value",
+      "value": "4069b80000000000"
+    },
+    {
+      "key": "seconds.toBase",
+      "kind": "value",
+      "value": "401e000000000000"
+    },
+    {
+      "key": "seconds.fromBase",
+      "kind": "value",
+      "value": "40c81c8000000000"
+    },
+    {
+      "key": "milliseconds.toBase",
+      "kind": "value",
+      "value": "3f7eb851eb851eb8"
+    },
+    {
+      "key": "milliseconds.fromBase",
+      "kind": "value",
+      "value": "41678bd500000000"
+    },
+    {
+      "key": "microseconds.toBase",
+      "kind": "value",
+      "value": "3edf75104d551d68"
+    },
+    {
+      "key": "microseconds.fromBase",
+      "kind": "value",
+      "value": "4206fe8e02000000"
+    },
+    {
+      "key": "nanoseconds.toBase",
+      "kind": "value",
+      "value": "3e401b2b29a4692c"
+    },
+    {
+      "key": "nanoseconds.fromBase",
+      "kind": "value",
+      "value": "42a67496adf40000"
+    },
+    {
+      "key": "picoseconds.toBase",
+      "kind": "value",
+      "value": "3da07e1fe91b0b70"
+    },
+    {
+      "key": "picoseconds.fromBase",
+      "kind": "value",
+      "value": "4345eddb25e04800"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecd384b5a62a4fe30b7b91adaf465d075f6cc1ac8edf6e62a967f1fff52bedce"
+}

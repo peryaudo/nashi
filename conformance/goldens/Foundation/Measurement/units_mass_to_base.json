@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/Measurement/units_mass_to_base",
+  "records": [
+    {
+      "key": "kilograms",
+      "kind": "value",
+      "value": "4008000000000000"
+    },
+    {
+      "key": "grams",
+      "kind": "value",
+      "value": "3f689374bc6a7efa"
+    },
+    {
+      "key": "decigrams",
+      "kind": "value",
+      "value": "3f33a92a30553262"
+    },
+    {
+      "key": "centigrams",
+      "kind": "value",
+      "value": "3eff75104d551d6a"
+    },
+    {
+      "key": "milligrams",
+      "kind": "value",
+      "value": "3ec92a737110e454"
+    },
+    {
+      "key": "micrograms",
+      "kind": "value",
+      "value": "3e29c511dc3a41e0"
+    },
+    {
+      "key": "nanograms",
+      "kind": "value",
+      "value": "3d8a636641c4df1a"
+    },
+    {
+      "key": "picograms",
+      "kind": "value",
+      "value": "3ceb05876e5b0121"
+    },
+    {
+      "key": "ounces",
+      "kind": "value",
+      "value": "3fb5c5bd0e12e83a"
+    },
+    {
+      "key": "pounds",
+      "kind": "value",
+      "value": "3ff5c5bd0e12e83a"
+    },
+    {
+      "key": "stones",
+      "kind": "value",
+      "value": "40330d05d0fa58f7"
+    },
+    {
+      "key": "metricTons",
+      "kind": "value",
+      "value": "40a7700000000000"
+    },
+    {
+      "key": "shortTons",
+      "kind": "value",
+      "value": "40a5431c28f5c28f"
+    },
+    {
+      "key": "carats",
+      "kind": "value",
+      "value": "3f43a92a30553262"
+    },
+    {
+      "key": "ouncesTroy",
+      "kind": "value",
+      "value": "3fb7e331682ce510"
+    },
+    {
+      "key": "slugs",
+      "kind": "value",
+      "value": "4045e40ebedfa440"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7ae18e79772e756d0643fc51d4a488faeae09301799db5ffbb5cb5711b1c085"
+}

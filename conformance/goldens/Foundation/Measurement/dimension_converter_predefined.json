@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/dimension_converter_predefined",
+  "records": [
+    {
+      "key": "isLinear",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "coefficient",
+      "kind": "value",
+      "value": 1000.0
+    },
+    {
+      "key": "constant",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfa2934be15c83508616e178a1953f1e378e572f3000dcdf40ff0ed70a10278c"
+}

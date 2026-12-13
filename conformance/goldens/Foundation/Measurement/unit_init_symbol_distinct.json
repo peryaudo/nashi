@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/unit_init_symbol_distinct",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebdd32923c0ec19c49788feebc91a458a8651313bd55e38e6c57a95f7682889f"
+}

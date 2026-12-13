@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/nsmeasurement_coder_round_trip",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 7.25
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "°C"
+    },
+    {
+      "key": "constantBits",
+      "kind": "value",
+      "value": "4071126666666666"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f90a33d6a1059cd808305c4bc7b1a4d0d02f8591a27169a4da1d634cd71e568"
+}

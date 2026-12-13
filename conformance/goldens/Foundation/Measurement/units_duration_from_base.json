@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/Measurement/units_duration_from_base",
+  "records": [
+    {
+      "key": "hours",
+      "kind": "value",
+      "value": "3fd1c71c71c71c72"
+    },
+    {
+      "key": "minutes",
+      "kind": "value",
+      "value": "4030aaaaaaaaaaab"
+    },
+    {
+      "key": "seconds",
+      "kind": "value",
+      "value": "408f400000000000"
+    },
+    {
+      "key": "milliseconds",
+      "kind": "value",
+      "value": "412e848000000000"
+    },
+    {
+      "key": "microseconds",
+      "kind": "value",
+      "value": "41cdcd6500000000"
+    },
+    {
+      "key": "nanoseconds",
+      "kind": "value",
+      "value": "426d1a94a1ffffff"
+    },
+    {
+      "key": "picoseconds",
+      "kind": "value",
+      "value": "430c6bf526340000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd3608caac6791af161a6db44a1054459661e1e16244090dc35eae3dbef93055"
+}

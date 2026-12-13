@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/linear_init_zero_coefficient",
+  "records": [
+    {
+      "key": "atConstant",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "above",
+      "kind": "value",
+      "value": "7ff0000000000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a669d55df06c5eacd277ccf9727dd4a25aa2a52636ca4eaf9c397f52386a043"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/converter_to_base_linear",
+  "records": [
+    {
+      "key": "kilometers",
+      "kind": "value",
+      "value": "4097700000000000"
+    },
+    {
+      "key": "fahrenheit",
+      "kind": "value",
+      "value": "407112666666668d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "870b932b407465f3ac99fbb0f1666efb77479223b96bf5bdf3febf562ef4cbf3"
+}

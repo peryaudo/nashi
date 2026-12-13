@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/Measurement/converter_subclass_calls",
+  "records": [
+    {
+      "key": "toB.value",
+      "kind": "value",
+      "value": 0.8
+    },
+    {
+      "key": "toB.calls",
+      "kind": "value",
+      "value": ["a.baseUnitValue 2.0", "b.value 4.0"]
+    },
+    {
+      "key": "toMeters.value",
+      "kind": "value",
+      "value": 4.0
+    },
+    {
+      "key": "toMeters.calls",
+      "kind": "value",
+      "value": ["a.baseUnitValue 2.0"]
+    },
+    {
+      "key": "fromMeters.value",
+      "kind": "value",
+      "value": 4.0
+    },
+    {
+      "key": "fromMeters.calls",
+      "kind": "value",
+      "value": ["b.value 20.0"]
+    },
+    {
+      "key": "less",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "less.calls",
+      "kind": "value",
+      "value": ["a.baseUnitValue 2.0", "b.baseUnitValue 2.0"]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal.calls",
+      "kind": "value",
+      "value": ["a.baseUnitValue 2.0", "b.baseUnitValue 2.0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82bfc92000f19850a22dfaade3632629461e0d997e37bcd3641d69cee3b5cd9a"
+}

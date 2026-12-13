@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Measurement/units_pairwise_twin",
+  "records": [
+    {
+      "key": "yardsToInches",
+      "kind": "value",
+      "value": "405b000000000000"
+    },
+    {
+      "key": "kilometersToMiles",
+      "kind": "value",
+      "value": "4018dad74c556f65"
+    },
+    {
+      "key": "ouncesToGrams",
+      "kind": "value",
+      "value": "4075431a9fbe76c9"
+    },
+    {
+      "key": "minutesToHours",
+      "kind": "value",
+      "value": "3ff8000000000000"
+    },
+    {
+      "key": "fahrenheitToKelvin",
+      "kind": "value",
+      "value": "407f9ed82d82d875"
+    },
+    {
+      "key": "celsiusToFahrenheit",
+      "kind": "value",
+      "value": "4058a66666666527"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e17e48ae2784ea75e3c368af9ce648c8398cca704b5da46f4e86145cfa2e7f1e"
+}

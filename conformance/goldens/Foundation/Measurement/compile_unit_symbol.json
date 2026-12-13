@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_unit_symbol",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bfb17bb849781e10fc23d1c98724cc00ce22c69b11425ea8cedd9ab3f172610"
+}

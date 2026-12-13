@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/compile_nsmeasurement_members",
+  "records": [
+    {
+      "key": "unitWritable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "doubleValueWritable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15b4648c2be4986d717c7245101981885f60728c6d2d37c66407874da03a374b"
+}

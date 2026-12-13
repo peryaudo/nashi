@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/Measurement/units_mass_pairwise",
+  "records": [
+    {
+      "key": "poundsToounces",
+      "kind": "value",
+      "value": "4030000000000000"
+    },
+    {
+      "key": "stonesTopounds",
+      "kind": "value",
+      "value": "402c000093f328be"
+    },
+    {
+      "key": "shortTonsTometricTons",
+      "kind": "value",
+      "value": "3fed07a8d64d7f0e"
+    },
+    {
+      "key": "ouncesTroyTograms",
+      "kind": "value",
+      "value": "403f1a7daa4fca42"
+    },
+    {
+      "key": "caratsTomilligrams",
+      "kind": "value",
+      "value": "4069000000000001"
+    },
+    {
+      "key": "slugsTopounds",
+      "kind": "value",
+      "value": "40401647def31e56"
+    },
+    {
+      "key": "decigramsTocentigrams",
+      "kind": "value",
+      "value": "4024000000000000"
+    },
+    {
+      "key": "microgramsTonanograms",
+      "kind": "value",
+      "value": "408f400000000001"
+    },
+    {
+      "key": "picogramsTonanograms",
+      "kind": "value",
+      "value": "3f50624dd2f1a9fc"
+    },
+    {
+      "key": "kilogramsTopounds",
+      "kind": "value",
+      "value": "4001a31220c537e2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1e0d6267c2a276035ee690c3fa438fc2445cba1ab695b98b1f0bf1f73d0974b"
+}

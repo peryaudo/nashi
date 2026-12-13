@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/linear_coder_nan",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["$class", "NS.coefficient", "NS.constant"]
+    },
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "coefficient",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "constant",
+      "kind": "value",
+      "value": "8000000000000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b7169ea363a91edfd687b028fe0f18f9524042567b5ba42b99903ea042f5420"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/nsmeasurement_coder_classes",
+  "records": [
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "pts"
+    },
+    {
+      "key": "dimension.read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dimension.symbol",
+      "kind": "value",
+      "value": "ft"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e85c854813a39ee77a829d2549ab48e1ee95a26009ca5e76958e0854973d24f9"
+}

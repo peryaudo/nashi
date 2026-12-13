@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Measurement/nsmeasurement_coder_twin",
+  "records": [
+    {
+      "key": "supports",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "full.value",
+      "kind": "value",
+      "value": -3.5
+    },
+    {
+      "key": "full.symbol",
+      "kind": "value",
+      "value": "st"
+    },
+    {
+      "key": "rootOnly.value",
+      "kind": "value",
+      "value": -3.5
+    },
+    {
+      "key": "rootOnly.symbol",
+      "kind": "value",
+      "value": "st"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d36012f0d0ee2881b119f7ca60959262a0691eff7c41c59e02e17ee8fd3e3b24"
+}

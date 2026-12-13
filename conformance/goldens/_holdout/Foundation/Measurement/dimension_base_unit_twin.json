@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/dimension_base_unit_twin",
+  "records": [
+    {
+      "key": "mass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "repeated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "tk"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 22.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efb27a94f246b0a98dea8c54c187763563b37225de4822319028e14f860ed600"
+}

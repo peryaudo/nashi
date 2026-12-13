@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Measurement/unit_coder_plain_round_trip",
+  "records": [
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "pts"
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isUnitClass",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b65173b1606340c28dfe277db9b211c8e66056844436bef557d40ae0d2653bda"
+}

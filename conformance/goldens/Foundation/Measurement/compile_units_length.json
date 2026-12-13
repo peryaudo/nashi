@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_units_length",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 22
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36e400ce9dbc1792b5a430aa38d439433cc3d6676d39afc6adadb6724766562f"
+}

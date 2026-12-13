@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/converter_to_base_fused",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "bc90000000000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "455df3043cd8eec46e2440aaba472cd80237aaae99a85fcddf9812790e8d1b82"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/nsmeasurement_init_stores",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 2.5
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc00fae90a06bc398ff03a9edea63981de98b403befc3f0cda7c72e80d19b7e1"
+}

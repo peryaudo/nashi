@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Measurement/units_duration_pairwise",
+  "records": [
+    {
+      "key": "hoursTominutes",
+      "kind": "value",
+      "value": "404e000000000000"
+    },
+    {
+      "key": "minutesTomilliseconds",
+      "kind": "value",
+      "value": "40ed4c0000000000"
+    },
+    {
+      "key": "millisecondsTomicroseconds",
+      "kind": "value",
+      "value": "408f400000000001"
+    },
+    {
+      "key": "nanosecondsTopicoseconds",
+      "kind": "value",
+      "value": "408f400000000001"
+    },
+    {
+      "key": "secondsTomilliseconds",
+      "kind": "value",
+      "value": "408f400000000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eef227b681b0bec2dbf99dc10a82b77c0c50587bd22852473539777dde639764"
+}

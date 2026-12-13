@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/unit_copy_measurement",
+  "records": [
+    {
+      "key": "isUnit",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unitIsCopy",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unitIsOriginal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c600f0c189223ba519638c7713a0c9435a6a8dbcb8bbee617c854efd187c14fa"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Measurement/linear_init_twin",
+  "records": [
+    {
+      "key": "constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nanEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "atConstant",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "below",
+      "kind": "value",
+      "value": "fff0000000000000"
+    },
+    {
+      "key": "seconds",
+      "kind": "value",
+      "value": 3.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71a3bb0c6c72f571821a20a601cf5253c123816632b2986c256b703c2d607e7e"
+}

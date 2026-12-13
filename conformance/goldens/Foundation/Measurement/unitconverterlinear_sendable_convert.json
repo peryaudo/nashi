@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/unitconverterlinear_sendable_convert",
+  "records": [
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": 7.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77b74f5f82dc241c0fdb3e2ff028d669f1890aefbe35484288a05f6188f3a391"
+}

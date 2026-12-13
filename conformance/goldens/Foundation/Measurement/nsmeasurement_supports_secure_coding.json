@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/nsmeasurement_supports_secure_coding",
+  "records": [
+    {
+      "key": "supports",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89f7fd640c9e81d6e3dabee46c2063c74d191b7c5361a24d1f5c42408e877ce5"
+}

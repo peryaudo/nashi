@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Measurement/nsmeasurement_copy_twin",
+  "records": [
+    {
+      "key": "zone",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 0.75
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "goals"
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db505623746a413ecca4b3e6994a1ae7c183e24378ca27de458e1ae297a19716"
+}

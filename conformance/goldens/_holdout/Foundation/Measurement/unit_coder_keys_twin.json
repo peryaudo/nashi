@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Measurement/unit_coder_keys_twin",
+  "records": [
+    {
+      "key": "custom.keys",
+      "kind": "value",
+      "value": ["$class", "NS.converter", "NS.specifier", "NS.symbol"]
+    },
+    {
+      "key": "custom.specifier",
+      "kind": "value",
+      "value": -1.0
+    },
+    {
+      "key": "plain.keys",
+      "kind": "value",
+      "value": ["$class", "NS.symbol"]
+    },
+    {
+      "key": "plain.specifier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "pounds.keys",
+      "kind": "value",
+      "value": ["$class", "NS.converter", "NS.specifier", "NS.symbol"]
+    },
+    {
+      "key": "pounds.specifier",
+      "kind": "value",
+      "value": 1539.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f5ae698e6e58763035331336212d541fbaaaf052f80eb558c14eeff9f3ff608"
+}

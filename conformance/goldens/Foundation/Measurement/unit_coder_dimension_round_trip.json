@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/Measurement/unit_coder_dimension_round_trip",
+  "records": [
+    {
+      "key": "custom.read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "custom.symbol",
+      "kind": "value",
+      "value": "hand"
+    },
+    {
+      "key": "custom.coefficientBits",
+      "kind": "value",
+      "value": "3fba027525460aa6"
+    },
+    {
+      "key": "custom.constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "custom.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "custom.sameClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fahrenheit.read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fahrenheit.symbol",
+      "kind": "value",
+      "value": "°F"
+    },
+    {
+      "key": "fahrenheit.coefficientBits",
+      "kind": "value",
+      "value": "3fe1c71c71c71c9a"
+    },
+    {
+      "key": "fahrenheit.constantBits",
+      "kind": "value",
+      "value": "406febe93e93e987"
+    },
+    {
+      "key": "fahrenheit.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fahrenheit.sameClass",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4dfa0bc6a3d3012e9d50f18c7c39409a84845438976d8f50be237f74d2563650"
+}

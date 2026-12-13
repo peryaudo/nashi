@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/linear_init_coefficient_convert",
+  "records": [
+    {
+      "key": "kilograms",
+      "kind": "value",
+      "value": 1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36f04233282e9104d080183b80921c2715a7c79588662d771d921d585057d24b"
+}

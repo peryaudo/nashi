@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Measurement/nsmeasurement_isequal",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherUnit",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "converted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a576af15763a8ac66225d5abf3a9f4d8f98c4cb634ba101e54bd18b09b48db6a"
+}

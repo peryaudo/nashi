@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/linear_coder_round_trip",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["$class", "NS.coefficient", "NS.constant"]
+    },
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "coefficient",
+      "kind": "value",
+      "value": "4000000000000000"
+    },
+    {
+      "key": "constant",
+      "kind": "value",
+      "value": "4008000000000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "433d0bcb253d71675c5538ad7ddb004b498b01c2719f309dfdb6d433524a07f6"
+}

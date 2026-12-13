@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/units_temperature_from_base",
+  "records": [
+    {
+      "key": "kelvin",
+      "kind": "value",
+      "value": "408f400000000000"
+    },
+    {
+      "key": "celsius",
+      "kind": "value",
+      "value": "4086b6cccccccccd"
+    },
+    {
+      "key": "fahrenheit",
+      "kind": "value",
+      "value": "4094f151eb851e78"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c9925517914964c7218457e78a81325597f96916d5c3695d2b0eec5c56f7e7c"
+}

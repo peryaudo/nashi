@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_unitconverterlinear_inits",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d1bd58291c3bdde48a9147d2d4a6904039e47fc89f7aada64e9e1ab4d5107f5"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Measurement/unit_coder_predefined",
+  "records": [
+    {
+      "key": "grams.read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "grams.identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "grams.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kilometers.read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kilometers.symbol",
+      "kind": "value",
+      "value": "km"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ed519688423e25c3d35afae472d6d5a4cc83425cd584abe6b293cda14aa0c41"
+}

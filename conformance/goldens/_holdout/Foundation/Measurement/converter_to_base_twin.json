@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Measurement/converter_to_base_twin",
+  "records": [
+    {
+      "key": "feet",
+      "kind": "value",
+      "value": "4001119ce075f6fd"
+    },
+    {
+      "key": "celsius",
+      "kind": "value",
+      "value": "40704a6666666666"
+    },
+    {
+      "key": "negativeZero",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "infinity",
+      "kind": "value",
+      "value": "fff0000000000000"
+    },
+    {
+      "key": "fused",
+      "kind": "value",
+      "value": "3c90000000000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e47decb996a648757b50ab5f170afe0eca978bc4ac038e527cb654c9efd63aa8"
+}

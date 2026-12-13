@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/nsmeasurement_init_nonfinite",
+  "records": [
+    {
+      "key": "negativeZero",
+      "kind": "value",
+      "value": "8000000000000000"
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "infinity",
+      "kind": "value",
+      "value": "7ff0000000000000"
+    },
+    {
+      "key": "tiny",
+      "kind": "value",
+      "value": "1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5109a032c8ff999e36bfd18b0f545db4bfe880f1aab8fb9b4e1736304fec538f"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/compile_unitconverterlinear_properties",
+  "records": [
+    {
+      "key": "coefficientWritable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "constantWritable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a383e7df464d7d4fb2028a63740073a1609b945fe0e20f64a18d8f114a0fb0ba"
+}

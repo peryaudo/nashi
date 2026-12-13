@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/unit_init_symbol_long",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 10000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8245fbd8f82378808a8fbb546f1227b8baaab5435f3afe8be933ad52823fe269"
+}

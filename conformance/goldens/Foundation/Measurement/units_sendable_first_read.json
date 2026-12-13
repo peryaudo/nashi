@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/units_sendable_first_read",
+  "records": [
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matchesMain",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5bae7e339b9048149c41b99ca7225ce4b4a18fde3f5475776303e27988045bf"
+}

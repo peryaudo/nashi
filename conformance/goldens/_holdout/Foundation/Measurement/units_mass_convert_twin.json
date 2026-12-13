@@ -1,0 +1,168 @@
+{
+  "probe": "Foundation/Measurement/units_mass_convert_twin",
+  "records": [
+    {
+      "key": "kilograms.toBase",
+      "kind": "value",
+      "value": "401e000000000000"
+    },
+    {
+      "key": "kilograms.fromBase",
+      "kind": "value",
+      "value": "40c81c8000000000"
+    },
+    {
+      "key": "grams.toBase",
+      "kind": "value",
+      "value": "3f7eb851eb851eb8"
+    },
+    {
+      "key": "grams.fromBase",
+      "kind": "value",
+      "value": "41678bd500000000"
+    },
+    {
+      "key": "decigrams.toBase",
+      "kind": "value",
+      "value": "3f489374bc6a7efa"
+    },
+    {
+      "key": "decigrams.fromBase",
+      "kind": "value",
+      "value": "419d6eca40000000"
+    },
+    {
+      "key": "centigrams.toBase",
+      "kind": "value",
+      "value": "3f13a92a30553262"
+    },
+    {
+      "key": "centigrams.fromBase",
+      "kind": "value",
+      "value": "41d2653e68000000"
+    },
+    {
+      "key": "milligrams.toBase",
+      "kind": "value",
+      "value": "3edf75104d551d68"
+    },
+    {
+      "key": "milligrams.fromBase",
+      "kind": "value",
+      "value": "4206fe8e02000000"
+    },
+    {
+      "key": "micrograms.toBase",
+      "kind": "value",
+      "value": "3e401b2b29a4692c"
+    },
+    {
+      "key": "micrograms.fromBase",
+      "kind": "value",
+      "value": "42a67496adf40000"
+    },
+    {
+      "key": "nanograms.toBase",
+      "kind": "value",
+      "value": "3da07e1fe91b0b70"
+    },
+    {
+      "key": "nanograms.fromBase",
+      "kind": "value",
+      "value": "4345eddb25e04800"
+    },
+    {
+      "key": "picograms.toBase",
+      "kind": "value",
+      "value": "3d00e374a4f8e0b5"
+    },
+    {
+      "key": "picograms.fromBase",
+      "kind": "value",
+      "value": "43e56a4802fd0650"
+    },
+    {
+      "key": "ounces.toBase",
+      "kind": "value",
+      "value": "3fcb372c5197a248"
+    },
+    {
+      "key": "ounces.fromBase",
+      "kind": "value",
+      "value": "411a9405a972331f"
+    },
+    {
+      "key": "pounds.toBase",
+      "kind": "value",
+      "value": "400b372c5197a248"
+    },
+    {
+      "key": "pounds.fromBase",
+      "kind": "value",
+      "value": "40da9405a972331f"
+    },
+    {
+      "key": "stones.toBase",
+      "kind": "value",
+      "value": "4047d0474538ef35"
+    },
+    {
+      "key": "stones.fromBase",
+      "kind": "value",
+      "value": "409e6005d8029beb"
+    },
+    {
+      "key": "metricTons.toBase",
+      "kind": "value",
+      "value": "40bd4c0000000000"
+    },
+    {
+      "key": "metricTons.fromBase",
+      "kind": "value",
+      "value": "4028b0a3d70a3d71"
+    },
+    {
+      "key": "shortTons.toBase",
+      "kind": "value",
+      "value": "40ba93e333333333"
+    },
+    {
+      "key": "shortTons.fromBase",
+      "kind": "value",
+      "value": "402b374f9b8ff6dc"
+    },
+    {
+      "key": "carats.toBase",
+      "kind": "value",
+      "value": "3f589374bc6a7efa"
+    },
+    {
+      "key": "carats.fromBase",
+      "kind": "value",
+      "value": "418d6eca40000000"
+    },
+    {
+      "key": "ouncesTroy.toBase",
+      "kind": "value",
+      "value": "3fcddbfdc2381e54"
+    },
+    {
+      "key": "ouncesTroy.fromBase",
+      "kind": "value",
+      "value": "41183993b3c4d8af"
+    },
+    {
+      "key": "slugs.toBase",
+      "kind": "value",
+      "value": "405b5d126e978d50"
+    },
+    {
+      "key": "slugs.fromBase",
+      "kind": "value",
+      "value": "408a6f360157fbb8"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65dd37c7024c620ec893da5c4ff254fcd2f059ae4edbd5d6540e91b962253f34"
+}

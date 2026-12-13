@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/unit_sendable_task",
+  "records": [
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "pts"
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55388df68ecadd6f77d98e52bf4424276f8e931f38eae05517c7a61f57da59af"
+}

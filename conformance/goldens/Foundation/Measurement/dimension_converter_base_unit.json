@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Measurement/dimension_converter_base_unit",
+  "records": [
+    {
+      "key": "negativeZero.toBase",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "negativeZero.fromBase",
+      "kind": "value",
+      "value": "8000000000000000"
+    },
+    {
+      "key": "nan.toBase",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "nan.fromBase",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "infinity.toBase",
+      "kind": "value",
+      "value": "7ff0000000000000"
+    },
+    {
+      "key": "infinity.fromBase",
+      "kind": "value",
+      "value": "7ff0000000000000"
+    },
+    {
+      "key": "tiny.toBase",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "tiny.fromBase",
+      "kind": "value",
+      "value": "1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd228778b9d1a876aa031556968f65c604993a4301e154f81500557a13fb7f6e"
+}

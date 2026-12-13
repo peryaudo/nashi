@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Measurement/dimension_converter_twin",
+  "records": [
+    {
+      "key": "coefficientBits",
+      "kind": "value",
+      "value": "3f9d07a6bd6e8af8"
+    },
+    {
+      "key": "constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "negativeZero.toBase",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "negativeZero.fromBase",
+      "kind": "value",
+      "value": "8000000000000000"
+    },
+    {
+      "key": "negativeInfinity.toBase",
+      "kind": "value",
+      "value": "fff0000000000000"
+    },
+    {
+      "key": "negativeInfinity.fromBase",
+      "kind": "value",
+      "value": "fff0000000000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3118a2990f643ed959d3834fa3846d4fb995d8ae4dda56b95fbcec8ea58ed66c"
+}

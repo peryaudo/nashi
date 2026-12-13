@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Measurement/units_temperature_convert_twin",
+  "records": [
+    {
+      "key": "kelvin.toBase",
+      "kind": "value",
+      "value": "401e000000000000"
+    },
+    {
+      "key": "kelvin.fromBase",
+      "kind": "value",
+      "value": "40c81c8000000000"
+    },
+    {
+      "key": "celsius.toBase",
+      "kind": "value",
+      "value": "40718a6666666666"
+    },
+    {
+      "key": "celsius.fromBase",
+      "kind": "value",
+      "value": "40c793eccccccccd"
+    },
+    {
+      "key": "fahrenheit.toBase",
+      "kind": "value",
+      "value": "4070389f49f49f6f"
+    },
+    {
+      "key": "fahrenheit.fromBase",
+      "kind": "value",
+      "value": "40d540551eb851bb"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f35c871b4c6c1d001d42d25346e7f97f7ec2f0270babd129b03fefb18638b638"
+}

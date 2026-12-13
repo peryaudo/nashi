@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/linear_init_nan_equal",
+  "records": [
+    {
+      "key": "twoConverters",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameConverter",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d54be7f7ec2723f3d1f698590a082ad354393f8362549119acf69ead8834ca3"
+}

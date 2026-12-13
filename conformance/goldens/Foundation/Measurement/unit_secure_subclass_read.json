@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/Measurement/unit_secure_subclass_read",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4866,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "517c6a3c837cbceefebf28c25c8218e931468694d8f48c1860eab88bb983c2e8"
+}

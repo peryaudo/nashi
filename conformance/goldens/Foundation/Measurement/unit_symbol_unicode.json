@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Measurement/unit_symbol_unicode",
+  "records": [
+    {
+      "key": "scalars0",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "scalars1",
+      "kind": "value",
+      "value": [97, 32, 98, 32, 99]
+    },
+    {
+      "key": "scalars2",
+      "kind": "value",
+      "value": [181]
+    },
+    {
+      "key": "scalars3",
+      "kind": "value",
+      "value": [956]
+    },
+    {
+      "key": "scalars4",
+      "kind": "value",
+      "value": [101, 769]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "713169d9d5d90e9a8d4ef5f9b7a88019a3ee59010f54d530f4f297f7d3f8bf22"
+}

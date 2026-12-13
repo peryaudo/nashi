@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/unit_copy_zone",
+  "records": [
+    {
+      "key": "plainZone",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainCopy",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subclassZone",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subclassCopy",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "027565548049ff67e56d1fed46b5806c0c82f932ce6b3f44845cab8d19a2ce9c"
+}

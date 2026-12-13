@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Measurement/unit_init_symbol_twin",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isSubclass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 6000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a74d743bd123bd0e4c0d94218f9de4da4cddc18c1fa19a8e01e51ba812032b28"
+}

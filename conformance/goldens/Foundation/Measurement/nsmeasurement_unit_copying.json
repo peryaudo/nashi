@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/nsmeasurement_unit_copying",
+  "records": [
+    {
+      "key": "plainIdentical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copierIdentical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copierSymbol",
+      "kind": "value",
+      "value": "cc-copy"
+    },
+    {
+      "key": "secondReadSymbol",
+      "kind": "value",
+      "value": "cc-copy"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95d89c5a434d0965d12d5fc4f4b7edc53238d91df7db0c13f42dd40f796db36f"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/compile_unit_conformances",
+  "records": [
+    {
+      "key": "copying",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secureCoding",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sendable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fabbbbcbc10d08b8dfec6b8d06e6bdfce0a89f73194c928c5832d693e0b82f44"
+}

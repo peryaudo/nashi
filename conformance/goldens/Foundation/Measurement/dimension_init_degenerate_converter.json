@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Measurement/dimension_init_degenerate_converter",
+  "records": [
+    {
+      "key": "zero.into",
+      "kind": "value",
+      "value": "7ff0000000000000"
+    },
+    {
+      "key": "zero.out",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "negative.into",
+      "kind": "value",
+      "value": "bff0000000000000"
+    },
+    {
+      "key": "negative.out",
+      "kind": "value",
+      "value": "bff0000000000000"
+    },
+    {
+      "key": "infinite.into",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "infinite.out",
+      "kind": "value",
+      "value": "7ff0000000000000"
+    },
+    {
+      "key": "nan.into",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "nan.out",
+      "kind": "value",
+      "value": "nan"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "554cdae8745b428f3dd1457714dd30d9200fb1bee2b65e727cf8370abc7cfeb8"
+}

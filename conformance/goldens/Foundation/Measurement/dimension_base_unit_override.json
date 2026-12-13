@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/dimension_base_unit_override",
+  "records": [
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "b"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 31.0
+    },
+    {
+      "key": "differenceSymbol",
+      "kind": "value",
+      "value": "b"
+    },
+    {
+      "key": "differenceValue",
+      "kind": "value",
+      "value": 19.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "724ad6976b8df7eef461ab8df0924871758790039552576918e11940f083365c"
+}

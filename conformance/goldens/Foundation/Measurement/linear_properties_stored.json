@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/Measurement/linear_properties_stored",
+  "records": [
+    {
+      "key": "zero.coefficient",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "zero.constant",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "negativeZero.coefficient",
+      "kind": "value",
+      "value": "8000000000000000"
+    },
+    {
+      "key": "negativeZero.constant",
+      "kind": "value",
+      "value": "8000000000000000"
+    },
+    {
+      "key": "negative.coefficient",
+      "kind": "value",
+      "value": "c004000000000000"
+    },
+    {
+      "key": "negative.constant",
+      "kind": "value",
+      "value": "c004000000000000"
+    },
+    {
+      "key": "infinity.coefficient",
+      "kind": "value",
+      "value": "7ff0000000000000"
+    },
+    {
+      "key": "infinity.constant",
+      "kind": "value",
+      "value": "7ff0000000000000"
+    },
+    {
+      "key": "nan.coefficient",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "nan.constant",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "tiny.coefficient",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "tiny.constant",
+      "kind": "value",
+      "value": "1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4042b7b05df9fa4f46a33f3192276e4fa95c3ab20e4b38117f87ff3a8e4132e7"
+}

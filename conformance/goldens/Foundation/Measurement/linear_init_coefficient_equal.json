@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/linear_init_coefficient_equal",
+  "records": [
+    {
+      "key": "positive.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "positive.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negative.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negative.hashEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "479d676be01e8ef66a92e07d1352699bf5274faff5967c4575ac95d29c63b9f8"
+}

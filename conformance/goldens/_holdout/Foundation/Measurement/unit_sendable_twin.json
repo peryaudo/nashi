@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/unit_sendable_twin",
+  "records": [
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "bag"
+    },
+    {
+      "key": "sameUnit",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 20.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b125021bb68ce696084cabd6757e5fa5866b759bfab422290bed97409fc06045"
+}

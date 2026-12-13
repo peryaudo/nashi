@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/unit_secure_in_array",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["pts", "goal"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1defd5cc242a5e7cb4e9d8ce142834e3a4e44307f2e8ccfc3b172ed994ec10a1"
+}

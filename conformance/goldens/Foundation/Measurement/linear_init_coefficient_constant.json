@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/linear_init_coefficient_constant",
+  "records": [
+    {
+      "key": "constant",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "coefficient",
+      "kind": "value",
+      "value": "4004000000000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9666260e97a1dc3616ddf24ca5b3d4dedc1316f6218b587612983fd66933a837"
+}

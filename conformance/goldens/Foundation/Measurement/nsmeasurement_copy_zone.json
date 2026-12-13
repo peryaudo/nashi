@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/nsmeasurement_copy_zone",
+  "records": [
+    {
+      "key": "zone",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2a91942f3537a62502eafb3fdae4acbabf5b5ed24609ea91a795572d3b43f87"
+}

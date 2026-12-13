@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Measurement/converter_subclass_calls_twin",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["c.baseUnitValue 6.0", "d.value 24.0"]
+    },
+    {
+      "key": "fromBase",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "fromBase.calls",
+      "kind": "value",
+      "value": ["c.value 12.0"]
+    },
+    {
+      "key": "less",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "less.calls",
+      "kind": "value",
+      "value": ["c.baseUnitValue 1.0", "d.baseUnitValue 1.0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89d1711813014152da959263f04c9bedfb8536054f90679a25a4d805619c18e8"
+}

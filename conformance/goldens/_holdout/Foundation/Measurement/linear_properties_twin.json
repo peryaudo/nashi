@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/Measurement/linear_properties_twin",
+  "records": [
+    {
+      "key": "negativeInfinity.coefficient",
+      "kind": "value",
+      "value": "fff0000000000000"
+    },
+    {
+      "key": "negativeInfinity.constant",
+      "kind": "value",
+      "value": "7ff0000000000000"
+    },
+    {
+      "key": "negativeInfinity.again",
+      "kind": "value",
+      "value": "fff0000000000000"
+    },
+    {
+      "key": "huge.coefficient",
+      "kind": "value",
+      "value": "7fefffffffffffff"
+    },
+    {
+      "key": "huge.constant",
+      "kind": "value",
+      "value": "ffefffffffffffff"
+    },
+    {
+      "key": "huge.again",
+      "kind": "value",
+      "value": "7fefffffffffffff"
+    },
+    {
+      "key": "third.coefficient",
+      "kind": "value",
+      "value": "3fd5555555555555"
+    },
+    {
+      "key": "third.constant",
+      "kind": "value",
+      "value": "bfd5555555555555"
+    },
+    {
+      "key": "third.again",
+      "kind": "value",
+      "value": "3fd5555555555555"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6d7d980f0a7f3aa870c4d14b388569f7ebbbe4e400aa437ef6bf168df5c4b46"
+}

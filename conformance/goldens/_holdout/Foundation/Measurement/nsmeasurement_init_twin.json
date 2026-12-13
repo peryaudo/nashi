@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/nsmeasurement_init_twin",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "fff0000000000000"
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copierIdentical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copierSymbol",
+      "kind": "value",
+      "value": "eeee"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a20eb18f7f5f84f631ec3f5c9798fa4100928409ea97620c15b8577b3253e53"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/unit_copy_converter",
+  "records": [
+    {
+      "key": "converterIdentical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa262cfda378cf846cbc6d4b6a1b1114a1ce2a70ae5776b26ceec301c784995e"
+}

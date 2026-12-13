@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/converter_from_base_division",
+  "records": [
+    {
+      "key": "ten",
+      "kind": "value",
+      "value": "3fe6666666666666"
+    },
+    {
+      "key": "three",
+      "kind": "value",
+      "value": "4002aaaaaaaaaaab"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0859ff1a4c5c1a485c8594616444ac426c911268b20ba437d9e5c83b4974063"
+}

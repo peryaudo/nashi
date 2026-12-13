@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/dimension_init_custom_converter",
+  "records": [
+    {
+      "key": "meters",
+      "kind": "value",
+      "value": 9.0
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": 4.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "623168b4a6627038466de558523ac977384bbe68327f7ff29fb3ed0900364dbb"
+}

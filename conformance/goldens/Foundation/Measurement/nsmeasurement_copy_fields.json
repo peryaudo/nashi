@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/nsmeasurement_copy_fields",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": -8.5
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "lb"
+    },
+    {
+      "key": "unitIdentical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbe775e41199a2ab68190051ed7f5ea318b4270aaa64394816189711c40457f5"
+}

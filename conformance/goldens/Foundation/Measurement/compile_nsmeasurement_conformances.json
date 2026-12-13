@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/compile_nsmeasurement_conformances",
+  "records": [
+    {
+      "key": "copying",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secureCoding",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad160075a12398e5218f32729e06f962eb7b878cf96051f115b4716041211065"
+}

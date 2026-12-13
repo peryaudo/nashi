@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/dimension_converter_identity",
+  "records": [
+    {
+      "key": "predefined",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "custom",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b155bf7683a1fd9ed9cc155d71a34c16aafeea1f73b10591c5b3ab37afdd8a7"
+}

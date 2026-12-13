@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_dimension_converter",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a0c7ca0c4a704273a8e645e0b3a35760883b26901bb4ecc1bc52c67e3cefa04"
+}

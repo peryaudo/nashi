@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/linear_init_distinct",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cd9ef94f24d26dda44150a1bd5f25347814da7c121e15e5877a9b9ce63e49e4"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/unit_copy_twin",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "converterIdentical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "measurementUnit",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7bd2fd6902d2e26e03367c7c2cc3df0ddc457fe46761e88329e1fe53e398d37"
+}

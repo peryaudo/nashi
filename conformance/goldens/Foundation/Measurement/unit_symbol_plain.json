@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/unit_symbol_plain",
+  "records": [
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "pts"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da0a5047b050d9ebd147822e8f6b55817e89085f9032549c3c29cd4ec859d252"
+}

@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/Measurement/unit_coder_round_trip_twin",
+  "records": [
+    {
+      "key": "plain.symbol",
+      "kind": "value",
+      "value": "goals"
+    },
+    {
+      "key": "plain.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain.identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "plain.sameClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain.coefficientBits",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "plain.constantBits",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "custom.symbol",
+      "kind": "value",
+      "value": "bag"
+    },
+    {
+      "key": "custom.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "custom.identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "custom.sameClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "custom.coefficientBits",
+      "kind": "value",
+      "value": "4036800000000000"
+    },
+    {
+      "key": "custom.constantBits",
+      "kind": "value",
+      "value": "3fe0000000000000"
+    },
+    {
+      "key": "celsius.symbol",
+      "kind": "value",
+      "value": "°C"
+    },
+    {
+      "key": "celsius.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "celsius.identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "celsius.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "celsius.coefficientBits",
+      "kind": "value",
+      "value": "3ff0000000000000"
+    },
+    {
+      "key": "celsius.constantBits",
+      "kind": "value",
+      "value": "4071126666666666"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7973c711e291aac8d6593c072bfeffb9a96511c6bad2bf117c374398a850b997"
+}

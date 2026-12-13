@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Measurement/converter_from_base_nonfinite",
+  "records": [
+    {
+      "key": "infinity.kilometers",
+      "kind": "value",
+      "value": "7ff0000000000000"
+    },
+    {
+      "key": "infinity.celsius",
+      "kind": "value",
+      "value": "7ff0000000000000"
+    },
+    {
+      "key": "negativeInfinity.kilometers",
+      "kind": "value",
+      "value": "fff0000000000000"
+    },
+    {
+      "key": "negativeInfinity.celsius",
+      "kind": "value",
+      "value": "fff0000000000000"
+    },
+    {
+      "key": "nan.kilometers",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "nan.celsius",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "negativeZero.kilometers",
+      "kind": "value",
+      "value": "8000000000000000"
+    },
+    {
+      "key": "negativeZero.celsius",
+      "kind": "value",
+      "value": "c071126666666666"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d0730be7f3db9593956e37a3ddd2110294ef5d5e911780aa9127e14fa0ace5c"
+}

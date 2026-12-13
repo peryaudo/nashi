@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/unit_symbol_dimension",
+  "records": [
+    {
+      "key": "custom",
+      "kind": "value",
+      "value": "hand"
+    },
+    {
+      "key": "kilometers",
+      "kind": "value",
+      "value": "km"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04285f01a99436913f67359914af238b3bff956177adf74058bf24544d160cbc"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Measurement/unit_symbol_text_twin",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": "goals"
+    },
+    {
+      "key": "dimension",
+      "kind": "value",
+      "value": "fortnight"
+    },
+    {
+      "key": "scalars0",
+      "kind": "value",
+      "value": [32]
+    },
+    {
+      "key": "scalars1",
+      "kind": "value",
+      "value": [8486]
+    },
+    {
+      "key": "scalars2",
+      "kind": "value",
+      "value": [111, 776]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0ea800d898edd8117cab5e726aefcc7f92ec165595882227ab9db72dc855032"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/unit_init_symbol_subclass",
+  "records": [
+    {
+      "key": "isSubclass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "pts"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a27bd5dde21de820d59f5f312524e214e434236ea53afef662822422d7d27c3"
+}

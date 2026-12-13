@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/Measurement/unit_secure_read_twin",
+  "records": [
+    {
+      "key": "subclassSupports",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "massSupports",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4866,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "edcd1b374350633afd2ed24054c5c04d7738586e0f62a5a5f65510d5ce45b860"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/unit_sendable_dimension_task",
+  "records": [
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "hand"
+    },
+    {
+      "key": "meters",
+      "kind": "value",
+      "value": 1.016
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "515aaf9c604195e51b1360cadd612457bbb57547ad573b97b62ad72545e58923"
+}

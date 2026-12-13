@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Measurement/dimension_init_twin",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "twice",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "into",
+      "kind": "value",
+      "value": "4000000000000000"
+    },
+    {
+      "key": "out",
+      "kind": "value",
+      "value": "4000000000000000"
+    },
+    {
+      "key": "cubeToBase",
+      "kind": "value",
+      "value": 64.0
+    },
+    {
+      "key": "cubeFromBase",
+      "kind": "value",
+      "value": 3.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "433542836c621ce33e050bf2e3d027d84fa7e9a264847a49ce40cfabb8292db8"
+}

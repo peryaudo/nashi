@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Measurement/units_temperature_pairwise",
+  "records": [
+    {
+      "key": "minus40CToF",
+      "kind": "value",
+      "value": "c0440000000001e2"
+    },
+    {
+      "key": "zeroFToC",
+      "kind": "value",
+      "value": "c031c71c71c71a28"
+    },
+    {
+      "key": "bodyFToC",
+      "kind": "value",
+      "value": "4042800000000160"
+    },
+    {
+      "key": "zeroCToF",
+      "kind": "value",
+      "value": "403ffffffffffb99"
+    },
+    {
+      "key": "boilCToF",
+      "kind": "value",
+      "value": "406a7fffffffff40"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5b23078c55a18635c371cf1bf82c10f776f5e313f3784ca28b5fb91a0483f16"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/linear_supports_secure_coding",
+  "records": [
+    {
+      "key": "supports",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c11c297bf23f7785642406062725b1469a1e5e0415a97448fdcd26f6781bb7b"
+}

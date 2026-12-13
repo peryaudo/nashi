@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/dimension_init_converter_identity",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "dd"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2167ec9bd4266b8e48181fb20f5f1a8c516ff1f2e6177db505a24823c47b5864"
+}

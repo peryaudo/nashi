@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/linear_properties_repeated",
+  "records": [
+    {
+      "key": "coefficientSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "constantSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "coefficient",
+      "kind": "value",
+      "value": "3fb999999999999a"
+    },
+    {
+      "key": "constant",
+      "kind": "value",
+      "value": "3fd3333333333333"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7987f71549b2d18093d79f8649b355d369a281012fd809bd7f01b13b4d41e8d9"
+}

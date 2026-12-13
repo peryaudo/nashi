@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/linear_properties_through_dimension",
+  "records": [
+    {
+      "key": "coefficient",
+      "kind": "value",
+      "value": "3fe6666666666666"
+    },
+    {
+      "key": "constant",
+      "kind": "value",
+      "value": "c00a000000000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "facf26ee48bb47e8b114f0044263786ab3f7320de0cf6851ea966bfdae19486b"
+}

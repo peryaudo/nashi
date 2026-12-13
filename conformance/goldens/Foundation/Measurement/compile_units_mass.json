@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_units_mass",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 16
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4dad5b4f42205267d87c38ad5e4c8741968f2581a1e1127176a40cef25b2db35"
+}

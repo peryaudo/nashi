@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Measurement/unit_supports_secure_coding",
+  "records": [
+    {
+      "key": "unit",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dimension",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "temperature",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subclass",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "662aaf7442d738005c0604738b02124ed5df0ccb7c61e967b83e94c41965aac1"
+}
