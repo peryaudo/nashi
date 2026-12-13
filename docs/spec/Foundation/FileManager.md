@@ -851,3 +851,7 @@ The last supplied target verdict above remains the latest verdict in this memo.
 After the two package prerequisite goldens were recorded, the worker ran
 `make conform FILTER=Foundation/FileManager` through `harness/long-run`. The wait
 reported `state=exited` and `exit=killed` before the judge printed a verdict.
+
+A repeat run, tracked as `fm-conform`, also returned `state=exited` and
+`exit=killed`. Its only output was `tools/conform --filter Foundation/FileManager`,
+so it supplied no verdict for the current public probes.
