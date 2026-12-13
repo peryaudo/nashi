@@ -925,6 +925,15 @@ were never reached. The target terminates when a nonnegative UTF-16
 range extends past the end of the string. An empty range at the end
 is within bounds.
 
+In a later oracle request the probe `getObjectValue_negative_range_component`
+ended on an uncaught `NSInvalidArgumentException` (`characterAtIndex:` with
+index 18446744073709551615, string length 3) inside `getObjectValue`. Its
+first call used range (-1, 2) of "123" in en_US decimal style; the other
+two ranges (1, -1) and (2, -1, -1 forms) were not reached. The target
+terminates for a range with a negative component. The probe was discarded;
+`getObjectValue_empty_range` and `getObjectValue_range_at_end` are the
+nearest in-bounds inputs.
+
 ## Oracle runs that gave no value
 
 The same request timed out after ten seconds on each of the following
