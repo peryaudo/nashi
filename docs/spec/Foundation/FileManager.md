@@ -1284,3 +1284,9 @@ status 2. All 14 traps named `URLResourceValues.isPackage`. The judge
 completed after reporting that it could not open the shared compile-failure
 record lock. The two TypeIndex entries matched main in key order and values,
 and the target area was listed once.
+
+The target rerun at `d83535364` reported
+`Foundation/FileManager: public 310/324 PASS (14 TRAP)` and exited with
+status 2. Every trap named `URLResourceValues.isPackage`. The shared
+compile-failure record lock could not be opened. Both TypeIndex entries
+matched main in key order and values, and the target area was listed once.
