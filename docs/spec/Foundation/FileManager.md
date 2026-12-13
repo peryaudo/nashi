@@ -915,8 +915,8 @@ The current worker reran `make conform FILTER=Foundation/FileManager` through
 printing only the `tools/conform` invocation. The current public suite has no
 verified target verdict.
 
-The `fm-conform` and `fm-current` reruns each printed only
+The `fm-conform`, `fm-current`, and `filemanager-final` reruns each printed only
 `tools/conform --filter Foundation/FileManager` and ended with `state=exited`
-and `exit=killed`. Neither run produced a target verdict.
+and `exit=killed`. These runs produced no target verdict.
 Both type entries still match main in key order and values, and the area is
 still listed in `conformance/TARGET_AREAS.txt`.
