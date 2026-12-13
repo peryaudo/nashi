@@ -165,14 +165,8 @@ pass `"__NSStackBlock__"`, `"__NSGlobalBlock__"` and `"NSBlock"` to
 | `n9_global_class_lookup` | `__NSGlobalBlock__` → `NSBlock` → `NSObject` |
 | `n9_nsblock_class_lookup` | `NSBlock` → `NSObject` |
 
-Open limit: the dynamic class of an uncopied Objective-C stack or global literal
-is not observed by any probe. The probe build accepts Swift sources only, and
-Swift closures are always heap blocks once they are stored as objects (N1–N5, N8),
-so no public probe can hold such a literal. The stack and global classes are
-established by name lookup and ancestry only; their claim for literals rests
-on D4 and [ABI]. The `blocks.m` entry under the oracle harness list records the
-Objective-C observation, which a future Objective-C-capable probe build would
-move into the public set.
+Direct observation of the dynamic classes of Objective-C literals remains
+under [Not probed](#dynamic-classes-of-objective-c-literals).
 
 ## On the target
 
