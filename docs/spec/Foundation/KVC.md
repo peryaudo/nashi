@@ -524,7 +524,9 @@ assignments to Boolean properties.
   `s3_bool_computed_number_256`, `s3_bool_computed_number_fraction` and
   `s3_bool_computed_number_infinity`. The NSString assignments in `s3_bool`
   and `s3_bool_computed` trap at `NSObject.setValue(_:forKey:)`. These results
-  are consistent with dispatch through the older `c` encoding. The focused check
+  are consistent with dispatch through the older `c` encoding. That route
+  reads `charValue` for NSNumber inputs and rejects NSString conversions.
+  The focused check
   `python3 toolchain/tests/test_stdlib.py PropertyEncodings` still exits 5
   during setup with zero tests run. The installed compiler's recorded patch
   series ends at 0023 and the worktree requires 0024. This setup failure
