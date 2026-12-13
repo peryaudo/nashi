@@ -1,0 +1,32 @@
+{
+  "probe": "Foundation/NSCoding/y19_g_counted_2p61",
+  "records": [
+    {
+      "key": "edit_applied",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain",
+        "localized": "*** -[NSCountedSet initWithCoder:]: cannot store 2305843009213693952 instances of item 'a' in this version"
+      }
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04c745f83106c19d660e0a9a3882a1d88e520d25cc3685ceeb4a68e46b41d102"
+}
