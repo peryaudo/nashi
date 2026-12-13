@@ -668,9 +668,8 @@ Before the move to the target, this was a baseline area (PROMPT.md §7.6). With 
 The oracle's build checks the names and types in the compile probes.
 
 The 26 String failures in the 2026-11-25 baseline in `docs/known-gaps.md` were on the
-toolchain's Foundation. With `Foundation/String` listed in `conformance/TARGET_AREAS.txt`,
-`make conform FILTER=Foundation/String` reported `public 628/628 PASS` on the Nashi target
-on 2026-12-12, including those cases.
+toolchain's Foundation. The target run under “Probes” includes all 26 cases with
+`Foundation/String` listed in `conformance/TARGET_AREAS.txt`.
 
 ### The target (item `Foundation/String`, 2026-12-08)
 
@@ -866,7 +865,15 @@ Answered by the oracle run (public goldens), as the implementation uses them:
 - E8. A format with a locale groups the integer digits and uses the locale's digits and
   separators (`format_locale_integer_grouping`, `format_locale_digits`,
   `format_locale_decimal_separator`), and `%@` of a number uses the locale
-  (`format_locale_object_number`).
+  (`format_locale_object_number`). With `de_DE`, both the argument array and the
+  variadic initializer give `0,50|12` for `%.2f|%d` with 0.5 and 12
+  (`format_locale_arguments_matches_variadic`).
+  - For 1234.5 with `%.2f`, `en_US_POSIX` gives `1234.50`, `de_DE` gives `1.234,50`
+    and `fr_FR` groups with U+202F before `234,50` (`format_locale_decimal_separator`).
+    The same field in `sv_SE` groups with U+00A0. In `es_ES`, 0.5 with `%.3f`
+    gives `0,500` (`format_locale_other_separators_public`).
+  - For 9876543 with `%ld`, `de_AT` gives `9.876.543` and `en_IN` gives `98,76,543`
+    (`format_locale_other_separators_public`).
 - E9. With `reverse: false`, `stripDiacritics` maps `café Zoë` to `cafe Zoe`
   (`applyingTransform_stripDiacritics_basic`), `toXMLHex` maps `aé` to `a&#xE9;`
   (`applyingTransform_toXMLHex_basic`) and `fullwidthToHalfwidth` maps `ＡＢＣ１２３`

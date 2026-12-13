@@ -737,6 +737,19 @@ check(String(format: "[%3$*1$.*2$f]", locale: nil, 7, 2, 3.5) == "[   3.50]", "p
 check(String(format: "[%2$*1$d][%1$d]", arguments: [4, 7]) == "[   7][4]", "reused positional width")
 check(String(format: "[%-05d][%0-5d]", locale: english, 7, 7) == "[7    ][7    ]", "left alignment overrides localized zero padding")
 
+// String.md E8: preserve grouping in positional fields from an argument array.
+// French and Swedish use different nonbreaking spaces.
+for (identifier, expected) in [("fr_FR", "1\u{202F}234,50"), ("sv_SE", "1\u{A0}234,50")] {
+    let locale = Locale(identifier: identifier)
+    let formatted = String(format: "%2$.*1$f", locale: locale, arguments: [2, 1234.5])
+    check(formatted == expected, "fraction grouping in \(identifier)")
+}
+for (identifier, expected) in [("de_AT", "9.876.543"), ("en_IN", "98,76,543")] {
+    let locale = Locale(identifier: identifier)
+    let formatted = String(format: "%1$ld|%1$ld", locale: locale, arguments: [9876543])
+    check(formatted == expected + "|" + expected, "repeated integer grouping in \(identifier)")
+}
+
 // String.md X19: each C field is decoded before appending the next field.
 check(String(format: "[%3c][%-3c][%C]", 0, 0, 0) == "[  ][][\0]", "C terminators and a UTF-16 zero")
 check(String(format: "%c%c", 0xC3, 0xA9) == "\u{C3}\u{A9}", "independent eight-bit character fields")
