@@ -59461,8 +59461,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/published",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_Published"
+      "area": "Foundation/CombineAliases",
+      "compileProbe": "Foundation/CombineAliases/compile_typealias_Published"
     },
     {
       "name": "ObservableObject",
@@ -59479,8 +59479,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/observableobject",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_ObservableObject"
+      "area": "Foundation/CombineAliases",
+      "compileProbe": "Foundation/CombineAliases/compile_typealias_ObservableObject"
     },
     {
       "name": "Bundle",
