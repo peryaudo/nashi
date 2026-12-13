@@ -215,4 +215,7 @@ Coding, copying and types
   relative string and base URL. The reference probes supply this input at initialization.
 - Stream behavior and the old `URL:` initializer spellings remain open (Scope).
 - Archive exchange with the simulator and the reason for the nonsecure decode outcome
-  remain open. Record the archive keys and distinguish a nil decode from a thrown error.
+  remain open. Archive both immutable and mutable requests with secure coding disabled.
+  Decode each archive with secure coding enabled and disabled, record the archive keys,
+  and distinguish a nil decode from a thrown error. The existing nonsecure probe uses a
+  mutable root and `try?`, so both outcomes produce the same records.
