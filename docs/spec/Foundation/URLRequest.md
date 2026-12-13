@@ -202,7 +202,9 @@ Coding, copying and types
   The `coding_decoded_class_of_*` probes preserve mutability. The wrong-root string
   returns nil without throwing (`coding_root_is_string`). The nonsecure probe
   archives successfully and records nil for method and equality
-  (`coding_nonsecure_round_trip`).
+  (`coding_nonsecure_round_trip`). On the target the public judge reports method
+  `PUT` and equality `true` for this probe. The decode outcome on iOS remains
+  unresolved because the probe suppresses errors (see Not probed).
 - U31. Immutable subclass copies preserve identity. Copies of mutable subclasses
   and mutable copies of either subclass produce base mutable references
   (`subclass_ns_copy_class`, `subclass_mut_copy_class`).
