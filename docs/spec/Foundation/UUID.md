@@ -314,7 +314,9 @@ golden of that text; each is repaired under its id.
   revision. The audit verified that each of the 47 linked goldens records `compiles: true`
   and matches the current probe text. The fresh conformance run through `harness/long-run`
   printed the `tools/conform --filter Foundation/UUID` invocation and ended with
-  `state=exited` and `exit=killed` before the judge printed a verdict.
+  `state=exited` and `exit=killed` before the judge printed a verdict. The rerun at
+  `c3a33f5b0` also reported `exit=killed`, with no command output. The implementation,
+  API index, public probes and goldens, and target area list still matched `8b91788bf`.
   At `9a7ac451c`, `tools/api-coverage Foundation` used `conformance/PASSING.txt` and
   reported 53 current UUID symbols, with zero covered in that verdict list.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
