@@ -334,9 +334,12 @@ Probe names below are relative to `Foundation/KVC`.
   The toolchain test in `toolchain/tests/test_stdlib.py` checks the property
   attributes and both accessor encodings for Bool and Int8 on the target.
   A direct check with the kept compiler built through patch 0023 emitted
-  `c` for both types. The test runner requires a kept compiler built with
-  patch 0024. The item flow must rebuild the target and ProbeKit with it
-  before judging the public probes.
+  `c` for both types. The latest target judge with that compiler reported
+  168 of 175 passing, five failures on NSNumber-to-Bool conversion and two
+  traps in the Bool setter probes. The focused `PropertyEncodings` test
+  stopped at setup because the kept compiler's patch series ends at 0023.
+  The item flow needs a kept compiler built with patch 0024 to run that
+  test and rebuild the target and ProbeKit before judging the area.
 - S4. `s4_nil_override` delivers
   the key `i` once and the override sets the integer to −1. S5. `s5_nil_optional` clears
   an optional string. S6. `s6_through_setter` records one didSet for "v" and reads "v".
