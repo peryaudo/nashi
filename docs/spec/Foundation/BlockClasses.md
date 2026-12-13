@@ -273,10 +273,8 @@ mapping directly on the simulator, inspect a literal capturing a local variable
 in its defining scope and a file-scope literal without captures, both before
 copying (D4). This observation requires an Objective-C helper compiled with
 `-fblocks -fno-objc-arc`, as in BlockLiterals. The public probe build accepts
-Swift-only sources (R41), and a Swift closure converted to a block is always
-built as a heap block on the simulator (N8), so no probe can create an original
-stack or global literal. The gap is final for the public and holdout sets; N9 is
-the closest observation available. With such a helper, walk the class obtained in
+Swift-only sources (R41). In N8, both Swift inputs already have the heap class
+at first inspection. With the Objective-C helper, walk the class obtained in
 Objective-C and the Swift dynamic class in the callback, then repeat for the
 copy and record copy identity (D6).
 
