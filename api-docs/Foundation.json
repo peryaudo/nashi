@@ -57472,9 +57472,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/uuid",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_UUID",
-      "membersTranscribed": false
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_type_UUID"
     },
     {
       "name": "NSPoint",
@@ -63649,7 +63648,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/uuid",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_conforms_UUID_Comparable"
     },
     {
       "name": "UUID:CustomDebugStringConvertible",
@@ -63666,7 +63666,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/uuid",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_conforms_UUID_CustomDebugStringConvertible"
     },
     {
       "name": "UUID:CustomReflectable",
@@ -63683,7 +63684,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/uuid",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_conforms_UUID_CustomReflectable"
     },
     {
       "name": "UUID:CustomStringConvertible",
@@ -63700,7 +63702,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/uuid",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_conforms_UUID_CustomStringConvertible"
     },
     {
       "name": "UUID:Decodable",
@@ -63717,7 +63720,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/uuid",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_conforms_UUID_Decodable"
     },
     {
       "name": "UUID:Encodable",
@@ -63734,7 +63738,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/uuid",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_conforms_UUID_Encodable"
     },
     {
       "name": "UUID:Equatable",
@@ -63751,7 +63756,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/uuid",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_conforms_UUID_Equatable"
     },
     {
       "name": "UUID:Hashable",
@@ -63768,7 +63774,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/uuid",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_conforms_UUID_Hashable"
     },
     {
       "name": "UUID:ReferenceConvertible",
@@ -63785,7 +63792,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/uuid",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_conforms_UUID_ReferenceConvertible"
     },
     {
       "name": "UUID:Sendable",
@@ -63802,7 +63810,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/uuid",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_conforms_UUID_Sendable"
     },
     {
       "name": "UUID.init()",
@@ -63819,7 +63828,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/uuid/init()",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_init"
     },
     {
       "name": "UUID.init(uuid:)",
@@ -63836,7 +63846,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/uuid/init(uuid:)",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_init_uuid"
     },
     {
       "name": "UUID.init(uuidString:)",
@@ -63853,7 +63864,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/uuid/init(uuidstring:)",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_init_uuidString"
     },
     {
       "name": "UUID.uuid",
@@ -63870,7 +63882,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/uuid/uuid",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_uuid_property"
     },
     {
       "name": "UUID.uuidString",
@@ -63887,7 +63900,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/uuid/uuidstring",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_uuidString"
     },
     {
       "name": "UUID.random(using:)",
@@ -63922,7 +63936,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/customstringconvertible/description",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_description"
     },
     {
       "name": "UUID.debugDescription",
@@ -63940,7 +63955,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/customdebugstringconvertible/debugdescription",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_debugDescription"
     },
     {
       "name": "UUID.customMirror",
@@ -63958,7 +63974,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/customreflectable/custommirror",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_customMirror"
     },
     {
       "name": "UUID.hash(into:)",
@@ -63976,7 +63993,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_hash_into"
     },
     {
       "name": "UUID.==(_:_:)",
@@ -63994,7 +64012,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_equal"
     },
     {
       "name": "UUID.<(_:_:)",
@@ -64009,7 +64028,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/comparable/<(_:_:)",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_less"
     },
     {
       "name": "UUID.encode(to:)",
@@ -64027,7 +64047,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_encode_to"
     },
     {
       "name": "UUID.init(from:)",
@@ -64045,7 +64066,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_init_from"
     },
     {
       "name": "UUID.ReferenceType",
@@ -64063,7 +64085,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/referenceconvertible/referencetype",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_ReferenceType"
     },
     {
       "name": "UUID._bridgeToObjectiveC()",
@@ -64072,7 +64095,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://github.com/apple/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/UUID.swift",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_bridge_to_object"
     },
     {
       "name": "UUID._forceBridgeFromObjectiveC(_:result:)",
@@ -64081,7 +64105,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://github.com/apple/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/UUID.swift",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_bridge_from_object"
     },
     {
       "name": "UUID._conditionallyBridgeFromObjectiveC(_:result:)",
@@ -64090,7 +64115,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://github.com/apple/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/UUID.swift",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_bridge_conditional"
     },
     {
       "name": "UUID._unconditionallyBridgeFromObjectiveC(_:)",
@@ -64099,7 +64125,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://github.com/apple/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/UUID.swift",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_bridge_unconditional"
     },
     {
       "name": "NSUUID",
@@ -64116,7 +64143,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuuid",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_type_NSUUID"
     },
     {
       "name": "NSUUID:CVarArg",
@@ -64133,7 +64161,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuuid",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_conforms_NSUUID_CVarArg"
     },
     {
       "name": "NSUUID:CustomDebugStringConvertible",
@@ -64150,7 +64179,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuuid",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_conforms_NSUUID_CustomDebugStringConvertible"
     },
     {
       "name": "NSUUID:CustomStringConvertible",
@@ -64167,7 +64197,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuuid",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_conforms_NSUUID_CustomStringConvertible"
     },
     {
       "name": "NSUUID:Equatable",
@@ -64184,7 +64215,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuuid",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_conforms_NSUUID_Equatable"
     },
     {
       "name": "NSUUID:Hashable",
@@ -64201,7 +64233,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuuid",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_conforms_NSUUID_Hashable"
     },
     {
       "name": "NSUUID:NSCoding",
@@ -64218,7 +64251,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuuid",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_conforms_NSUUID_NSCoding"
     },
     {
       "name": "NSUUID:NSCopying",
@@ -64235,7 +64269,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuuid",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_conforms_NSUUID_NSCopying"
     },
     {
       "name": "NSUUID:NSObjectProtocol",
@@ -64252,7 +64287,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuuid",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_conforms_NSUUID_NSObjectProtocol"
     },
     {
       "name": "NSUUID:NSSecureCoding",
@@ -64269,7 +64305,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuuid",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_conforms_NSUUID_NSSecureCoding"
     },
     {
       "name": "NSUUID:Sendable",
@@ -64286,7 +64323,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuuid",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_conforms_NSUUID_Sendable"
     },
     {
       "name": "NSUUID:_HasCustomAnyHashableRepresentation",
@@ -64321,7 +64359,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuuid/init()",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_NSUUID_init"
     },
     {
       "name": "NSUUID.init(uuidString:)",
@@ -64338,7 +64377,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuuid/init(uuidstring:)-8t9n3",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_NSUUID_init_uuidString"
     },
     {
       "name": "NSUUID.init(uuidBytes:)",
@@ -64355,7 +64395,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuuid/init(uuidbytes:)-2p4d5",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_NSUUID_init_uuidBytes"
     },
     {
       "name": "NSUUID.getBytes(_:)",
@@ -64372,7 +64413,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuuid/getbytes(_:)",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_NSUUID_getBytes"
     },
     {
       "name": "NSUUID.uuidString",
@@ -64389,7 +64431,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuuid/uuidstring",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_NSUUID_uuidString"
     },
     {
       "name": "NSUUID.init(UUIDBytes:)",
@@ -64440,7 +64483,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuuid/init(coder:)",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_NSUUID_init_coder_label"
     },
     {
       "name": "NSUUID.compare(_:)",
@@ -64457,7 +64501,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuuid/compare(_:)",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_NSUUID_compare"
     },
     {
       "name": "NSUUID.copy(with:)",
@@ -64475,7 +64520,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_NSUUID_copy_with"
     },
     {
       "name": "NSUUID.encode(with:)",
@@ -64493,7 +64539,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_NSUUID_encode_with"
     },
     {
       "name": "NSUUID.supportsSecureCoding",
@@ -64511,7 +64558,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
-      "area": "Foundation/UUID"
+      "area": "Foundation/UUID",
+      "compileProbe": "Foundation/UUID/compile_NSUUID_supportsSecureCoding"
     },
     {
       "name": "DateComponents.init(calendar:timeZone:era:year:month:day:hour:minute:second:nanosecond:weekday:weekdayOrdinal:quarter:weekOfMonth:weekOfYear:yearForWeekOfYear:)",

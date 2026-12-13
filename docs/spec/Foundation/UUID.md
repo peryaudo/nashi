@@ -247,6 +247,31 @@ repaired under their ids to calls the oracle completes, and no probe asks either
 
 - `UUID` and its conformances are those of the vendored swift-foundation (`FoundationEssentials`);
   `api-docs` lists them under this area with the documentation's URLs.
+- The entry of `struct UUID` is in this area (it was in `Foundation/TypeIndex` until ADR-0142),
+  with the compile probe `compile_type_UUID`; every member of the type that has a page is listed
+  here, so it carries no `membersTranscribed: false`. The probe `Foundation/TypeIndex/compile_UUID`
+  stays where it is.
+- Each entry names the compile probe of this area that uses it: `compile_type_*` for the two
+  types, `compile_conforms_<Type>_<Protocol>` for each conformance, `compile_<member>` or
+  `compile_NSUUID_<member>` for each member (`init(coder:)` by `compile_NSUUID_init_coder_label`),
+  `compile_bridge_*` for the four bridging requirements. Every one of those has a golden recording
+  that it compiles on the oracle.
+- Three entries with a documentation page name no compile probe, and none can pass on the pinned
+  oracle yet:
+  - `UUID.random(using:)`: available from iOS 26.4 (D-random), and the oracle is 26.2. Whether the
+    oracle's SDK declares it at all is Unspecified: confirm with a probe. A compile probe that calls
+    it inside `if #available(iOS 26.4, *)` tells the answers apart: it builds (the SDK declares it)
+    or the compiler refuses the name (it does not). Until then the probe named
+    `compile_random_using` only makes a `UUID()` and says nothing about `random(using:)`, so it is
+    not given as that entry's compile probe.
+  - `NSUUID.init(UUIDBytes:)` and `NSUUID.init(UUIDString:)` (D-ns-synth, K3): whether Swift code
+    may call the capitalised labels is Unspecified: confirm with a probe. A compile probe that
+    calls `NSUUID(UUIDBytes: nil)` and one that calls `NSUUID(UUIDString: "…")` either build
+    (declare them) or are refused (the entries describe a spelling Swift cannot call, and the
+    finding goes to `docs/known-gaps.md`). Not declared until then (`docs/known-gaps.md`).
+- The two entries whose URL is OSS-bridge, `NSUUID:_HasCustomAnyHashableRepresentation` and
+  `NSUUID._toCustomAnyHashable()`, name no compile probe; their behavior is what
+  `bridge_anyhashable_equal`, `bridge_anyhashable_set` and `bridge_anyhashable_payload` record.
 - `Sources/Foundation/UUID/NSUUID.swift` declares `NSUUID` (Objective-C name `NSUUID`) with the
   documented members; `Sources/Foundation/UUID/UUIDBridging.swift` declares
   `UUID: ReferenceConvertible` with the four bridging requirements. The overrides of `isEqual(_:)`,
