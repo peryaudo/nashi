@@ -1037,6 +1037,7 @@ The tables and conversion probes record doubles as bits.
   (whether it equals `3 * coefficient + constant` rounded once)
   (`units_length_to_base`, `units_mass_to_base`, `units_duration_to_base`,
   `units_temperature_to_base`). The length golden records 3000 m from 3 km and 3 m from 3 m.
+  The mass golden records 3 kg from 3 kg and bits `0x3f689374bc6a7efa` kg from 3 g.
   The duration golden records 10800 s from 3 hr and bits `0x3f689374bc6a7efa`
   from 3 ms. The temperature golden records Kelvin results with bits
   `0x4071426666666666` from 3 °C and `0x4070109f49f49f6e` from 3 °F.
@@ -1044,6 +1045,8 @@ The tables and conversion probes record doubles as bits.
   `u` (`(1000 - constant) / coefficient` by true division, or another rounding)
   (`units_length_from_base`, `units_mass_from_base`, `units_duration_from_base`,
   `units_temperature_from_base`). The length golden records 1 km and 1000 m from 1000 m.
+  The mass golden records 1000000 g and bits `0x4197d783ffffffff` for centigrams
+  from 1000 kg. The centigram result is the double immediately below 100000000.
   The duration golden records 1000000 ms and bits `0x426d1a94a1ffffff` for
   nanoseconds. The temperature golden records bits `0x4086b6cccccccccd` for
   Celsius and `0x4094f151eb851e78` for Fahrenheit from 1000 K.
