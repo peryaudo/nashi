@@ -562,10 +562,15 @@ A trailing star denotes every public probe with that prefix.
 | N4 (U26) | The key `"a b"` prints with quotes. A nested dictionary prints four spaces before each brace and eight before its entry `x = 1;`, consistent with [NSDictionary](NSDictionary.md) D36–D37. | `n4_description_key_with_spaces`, `n4_description_nested_dictionary` |
 | N5 (U22) | For values of a Swift class without `Equatable`, the strings compare equal with the same instance and unequal with distinct instances. | `n5_identity_same_instance`, `n5_identity_different_instances` |
 | N6 (U19, L2) | A subclass calls `super.init()` and supplies `string` and one-unit effective ranges. For one value across all four units, default named enumeration visits (0, 4) once and the longest named range at 0 is (0, 4). | `n6_subclass_effective_ranges` |
-| X4 | Adding one attribute at (−1, 0) returns with text `abcdef`. | `x4_add_negative_empty` |
+| X4 | On `abcdef`, adding one attribute at (−1, 0) or (7, 0) returns with text `abcdef`. Both probes record only the text. | `x4_add_negative_empty`, `x4_add_beyond_empty` |
 
 ## Not probed
 
+- X4. The target checks the range even when empty for `setAttributes`,
+  `addAttributes`, `removeAttribute` and replacement with an attributed string,
+  following [MSm]. To test each call separately, use (7, 0) on `abcdef` with
+  `k = 1`, setting or adding `k = 2`, removing `k` or inserting attributed
+  `X`. Record the text and attributes if the call returns.
 - N1 reads the split pair through Swift `string`. The target compares the UTF-16
   units of that string for Q1. To check whether equality distinguishes an isolated
   surrogate from U+FFFD, take the leading half of U+1F600 in plain attributed text
@@ -645,13 +650,11 @@ range. The six bounding probes added after the first run (`x1_attributes_index5`
   empty. Bounded by `s3_substring_empty_at_end` (the range (6, 0)).
 - X4. `deleteCharacters(in: (7, 0))` (probe `x4_delete_beyond_empty`, removed) and
   `replaceCharacters(in: (7, 0), with: "X")` (probe `x4_replace_beyond_empty`, removed).
-  Precondition: for the members that change characters, the location of the range is not
-  beyond the length, even when the range is empty. Bounded by `x4_delete_at_end_empty` and
-  `x4_replace_at_end_empty` (the range (6, 0)). `addAttribute` with the range (7, 0)
-  (`x4_add_beyond_empty`) and (−1, 0) (`x4_add_negative_empty`) returned, so this
-  precondition does not hold for `addAttribute`. For
-  `setAttributes`, `addAttributes`, `removeAttribute` and `replaceCharacters(in:with:)` taking an
-  attributed string the range (7, 0) is not probed; whether it returns stays open.
+  For deletion and replacement with a Swift `String`, the range must start at or
+  before the end even when empty. At (6, 0), deletion left `abcdef`
+  (`x4_delete_at_end_empty`) and replacement gave `abcdefX` (`x4_replace_at_end_empty`).
+  The X4 oracle answers above cover `addAttribute`. See "Not probed" for the other
+  four edits, including replacement with an attributed string.
 - X5. `insert("X", at: -1)` (probe `x5_insert_minus1`, removed). Precondition: the index is not
   negative. Bounded by `x5_insert_index0` (index 0) and `u28_insert_at_length` (index equal to the
   length).
