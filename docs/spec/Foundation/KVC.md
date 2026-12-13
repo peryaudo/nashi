@@ -634,14 +634,18 @@ x = 0 and that y changed from 9 when the box holds a struct with one double fiel
 from the CGSize getter's box. Nashi copies the two double components for a point
 or size and uses a zero point for a box with one double field.
 
+The replacement value of y for the one-double box is not yet observed.
+`s8_single_value_to_point_y` records it directly, for a box holding −2.5 on a point
+initially at (7, 9). The zero y in Nashi stays an assumption until that golden
+exists. If the oracle's repeated runs disagree, the value is not specified.
+
 Before this change, the `kvc-current` target run exited `killed` without probe
 results. After the change, the `kvc-build-geometry` build exited `killed` after
 printing `tools/build`.
 
 ## Not probed
 
-- S8. Record both coordinates after assigning a one-double box to a point initially
-  at (7, 9). Assign a one-double box to a size and a box with two integer fields
+- S8. Assign a one-double box to a size and a box with two integer fields
   to a point and a size to settle those conversions.
 
 - U4. Follow a missing key with `.length` when the override returns a string. B3 predicts
