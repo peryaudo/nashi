@@ -347,8 +347,8 @@ dynamic casts in `compile_ThermalState_case_iterable`, `_comparable` and
 `compile_ActivityOptions_case_iterable`, `_comparable`.
 
 `conformance/TARGET_AREAS.txt` lists `Foundation/ProcessInfo`. The flow ran
-`make conform FILTER=Foundation/ProcessInfo` after the O5 and K6 probes were added.
-The command exited with status 0 and reported `Foundation/ProcessInfo: public 118/118 PASS`
+`make conform FILTER=Foundation/ProcessInfo` with the K5 user-name probe included.
+The command exited with status 0 and reported `Foundation/ProcessInfo: public 119/119 PASS`
 on the Nashi target.
 
 Holdout: `conformance/holdout/Foundation/ProcessInfo/` holds probes of the shared agent, the
