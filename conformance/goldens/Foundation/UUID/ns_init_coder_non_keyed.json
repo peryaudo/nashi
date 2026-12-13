@@ -5,9 +5,14 @@
       "key": "keyed",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "secure",
+      "kind": "value",
+      "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "e63fd54f5237c2e94f95eeecef5597fe54870d3ee7caab9d917c12e461373fce"
+  "source_sha256": "e126e442b8c9f826157e5c34dcfe502f1b0c70168c92c4784caa03a2c72332f6"
 }
