@@ -667,6 +667,16 @@ check(String(data: Data([0x8F, 0xAB, 0xB1]), encoding: .japaneseEUC) == nil, "co
 check("\u{3042}a".lengthOfBytes(using: .japaneseEUC) == 3 && "\u{E9}".lengthOfBytes(using: .japaneseEUC) == 0, "Japanese EUC length")
 check("\u{3042}a".maximumLengthOfBytes(using: .japaneseEUC) == 6 && "".maximumLengthOfBytes(using: .japaneseEUC) == 0, "Japanese EUC maximum length")
 
+// E15: separate the BMP and supplementary scalars so the output locates each substitution.
+let mixedJapanese = "\u{E9}\u{3042}\u{1F600}\u{30A2}"
+for (encoding, expected) in [
+    (String.Encoding.japaneseEUC, Data([0x3F, 0xA4, 0xA2, 0x3F, 0x3F, 0xA5, 0xA2])),
+    (.shiftJIS, Data([0x3F, 0x82, 0xA0, 0x3F, 0x3F, 0x83, 0x41]))
+] {
+    check(mixedJapanese.data(using: encoding) == nil, "strict conversion of mixed text in \(encoding)")
+    check(mixedJapanese.data(using: encoding, allowLossyConversion: true) == expected, "lossy substitutions in \(encoding)")
+}
+
 // String.md E15 and X13: a trail that also reads as ASCII belongs to the preceding lead.
 let mixedEUC: [UInt8] = [0x41, 0xA0, 0x42, 0xA4, 0x22, 0x8E, 0x01, 0x43]
 let decodedEUC = String(data: Data(mixedEUC), encoding: .japaneseEUC)
