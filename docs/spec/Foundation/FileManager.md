@@ -786,7 +786,11 @@ Change time across a creation-date read
   of the sandbox can make.
 - App-declared packages (B24, documentation only). The oracle host's `Info.plist` is fixed, so a
   probe source cannot declare a type: both forms of B24 are `Info.plist` entries of the app
-  [D-pkg, D-uttype]. Settled by: a paired oracle app build that compares a directory with the same
+  [D-pkg, D-uttype]. The runtime initializer of an app-owned type is no substitute:
+  `UTType(exportedAs:conformingTo:)` takes an identifier and a parent type, and no filename
+  extension
+  (https://developer.apple.com/documentation/uniformtypeidentifiers/uttype-swift.struct/init(exportedas:conformingto:),
+  read 2026-12-13). Settled by: a paired oracle app build that compares a directory with the same
   novel extension with and without the declaration, which needs a change of the oracle host that
   this area's probes cannot make. As of 2026-12-13 the host's app bundle
   (`bundle` in `oracle/OracleHost/run.py`, on this branch and on `main` at `13b4daa42`) writes a fixed
