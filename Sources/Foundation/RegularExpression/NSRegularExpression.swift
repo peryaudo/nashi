@@ -140,33 +140,48 @@ open class NSRegularExpression: NSObject, NSCopying, NSSecureCoding, @unchecked 
             text.withUnsafeBufferPointer { buffer in
                 defer { uregex_close(matcher) }
                 uregex_setText(matcher, buffer.baseAddress, textLength, &status)
-                uregex_setRegion64(matcher, Int64(range.location), Int64(NSMaxRange(range)), &status)
+                let regionEnd = Int64(NSMaxRange(range))
+                uregex_setRegion64(matcher, Int64(range.location), regionEnd, &status)
                 uregex_useTransparentBounds(matcher, options.contains(.withTransparentBounds) ? 1 : 0, &status)
                 uregex_useAnchoringBounds(matcher, options.contains(.withoutAnchoringBounds) ? 0 : 1, &status)
+                let anchored = options.contains(.anchored)
                 if options.contains(.reportProgress) {
                     let context = Unmanaged.passUnretained(reporting).toOpaque()
-                    uregex_setFindProgressCallback(matcher, { context, _ in
-                        regexProgress(context)
-                    }, context, &status)
+                    if !anchored {
+                        uregex_setFindProgressCallback(matcher, { context, _ in
+                            regexProgress(context)
+                        }, context, &status)
+                    }
                     uregex_setMatchCallback(matcher, { context, _ in
                         regexProgress(context)
                     }, context, &status)
                 }
 
-                let anchored = options.contains(.anchored)
-                var next = range.location
+                var next = Int64(range.location)
+                var matchedEmpty = false
                 var completion: MatchingFlags = [.completed]
                 while status.rawValue <= 0 {
-                    let found = uregex_findNext(matcher, &status)
+                    let found: Int8
+                    if anchored {
+                        // An empty match leaves no eligible later start. Check the
+                        // terminal boundary for the completion flags.
+                        uregex_setRegion64(matcher, matchedEmpty ? regionEnd : next, regionEnd, &status)
+                        found = uregex_lookingAt64(matcher, -1, &status)
+                    } else {
+                        found = uregex_findNext(matcher, &status)
+                    }
                     if reporting.stopped { return }
                     guard status.rawValue <= 0 else { break }
                     var flags: MatchingFlags = []
                     if uregex_hitEnd(matcher, &status) != 0 { flags.insert(.hitEnd) }
                     if uregex_requireEnd(matcher, &status) != 0 { flags.insert(.requiredEnd) }
-                    completion.formUnion(flags)
-                    guard found != 0 else { break }
+                    if anchored {
+                        completion = flags.union(.completed)
+                    } else {
+                        completion.formUnion(flags)
+                    }
+                    guard found != 0, !matchedEmpty else { break }
 
-                    if anchored && uregex_start64(matcher, 0, &status) != Int64(next) { break }
                     let ranges = (0...captureCount).map { index -> NSRange in
                         let start = Int(uregex_start64(matcher, Int32(index), &status))
                         let end = Int(uregex_end64(matcher, Int32(index), &status))
@@ -175,8 +190,10 @@ open class NSRegularExpression: NSObject, NSCopying, NSSecureCoding, @unchecked 
                     guard status.rawValue <= 0 else { break }
                     reporting.send(regexResult(ranges, self), flags)
                     if reporting.stopped { return }
-                    next = NSMaxRange(ranges[0])
-                    if anchored && ranges[0].length == 0 { break }
+                    if anchored {
+                        next = Int64(NSMaxRange(ranges[0]))
+                        matchedEmpty = ranges[0].length == 0
+                    }
                 }
                 if options.contains(.reportCompletion) {
                     if status.rawValue > 0 { completion.insert(.internalError) }

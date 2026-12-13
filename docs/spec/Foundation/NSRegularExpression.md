@@ -512,7 +512,10 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   `NSPattern` as a reference to a string (`c4_archive_xml`). Both result archives
   store `NSRegularExpression` as an object reference, the whole-match location and length
   as scalar integers, and `NSRangeArray` as a mutable array of boxed ranges in match and
-  capture order. An absent capture is boxed with location `NSNotFound` and length zero
+  capture order. Each `NSValue` box has scalar `NS.special` equal to 4 and object
+  references under `NS.rangeval.length` and `NS.rangeval.location`. Equal boxed
+  components in these archives refer to the same object. An absent capture is boxed
+  with location `NSNotFound` and length zero
   (`r6_result_archive_xml_absent`, `r6_result_archive_xml_present`).
 - K1. A bare expression has zero option bits and finds zero matches on `"abc"`.
   The first-match probe records the absent range (`k1_no_argument_regex_options`,
@@ -527,6 +530,10 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   `m4_anchored_reporting_empty_after`).
 
 ## Not probed
+
+- Anchoring over successive attempts: enumerate `^a` on `"aa"` with `anchored`, and
+  enumerate `(?=b)` on `"ba"` with `anchored` and `reportCompletion` to distinguish
+  the bounds and end flags used after a match.
 
 - Thread safety and long matches: `reportProgress` frequency and `internalError` need inputs
   whose cost cannot be bounded on the oracle; they stay unspecified. What would settle the flag:

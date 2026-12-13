@@ -25,20 +25,46 @@ open class NSTextCheckingResult: NSObject, NSCopying, NSSecureCoding {
     @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
         guard coder.allowsKeyedCoding,
-              let expression = coder.decodeObject(of: NSRegularExpression.self, forKey: "NSRegularExpression"),
-              let data = coder.decodeObject(of: NSData.self, forKey: "NSRanges") else { return nil }
+              let expression = coder.decodeObject(of: NSRegularExpression.self, forKey: "NSRegularExpression") else { return nil }
+        let decodedRanges = coder.containsValue(forKey: "NSRangeArray")
+            ? Self.decodeBoxedRanges(coder) : Self.decodeLegacyRanges(coder)
+        guard let decodedRanges else { return nil }
+        ranges = decodedRanges
+        self.expression = expression
+        super.init()
+    }
+
+    private static func decodeBoxedRanges(_ coder: NSCoder) -> [NSRange]? {
+        guard coder.containsValue(forKey: "NSRangeLocation"),
+              coder.containsValue(forKey: "NSRangeLength"),
+              let boxes = coder.decodeObject(of: [NSArray.self, NSMutableArray.self, NSValue.self], forKey: "NSRangeArray") as? NSArray,
+              boxes.count > 0 else { return nil }
+        let match = NSRange(location: coder.decodeInteger(forKey: "NSRangeLocation"),
+                            length: coder.decodeInteger(forKey: "NSRangeLength"))
+        var ranges: [NSRange] = []
+        ranges.reserveCapacity(boxes.count)
+        for index in 0..<boxes.count {
+            guard let box = boxes.object(at: index) as? NSValue,
+                  let range = box.value(of: NSRange.self) else { return nil }
+            ranges.append(range)
+        }
+        guard ranges[0] == match else { return nil }
+        return ranges
+    }
+
+    private static func decodeLegacyRanges(_ coder: NSCoder) -> [NSRange]? {
+        guard let data = coder.decodeObject(of: NSData.self, forKey: "NSRanges") else { return nil }
         let bytes = data as Data
-        let stride = 2 * MemoryLayout<Int64>.size
+        let componentSize = MemoryLayout<Int64>.size
+        let stride = 2 * componentSize
         guard !bytes.isEmpty, bytes.count.isMultiple(of: stride) else { return nil }
-        self.ranges = bytes.withUnsafeBytes { buffer in
+        return bytes.withUnsafeBytes { buffer in
             Swift.stride(from: 0, to: buffer.count, by: stride).map { index in
                 let location = Int64(littleEndian: buffer.loadUnaligned(fromByteOffset: index, as: Int64.self))
-                let length = Int64(littleEndian: buffer.loadUnaligned(fromByteOffset: index + 8, as: Int64.self))
+                let length = Int64(littleEndian: buffer.loadUnaligned(fromByteOffset: index + componentSize, as: Int64.self))
                 return NSRange(location: Int(location), length: Int(length))
             }
         }
-        self.expression = expression
-        super.init()
     }
 
     open func copy(with zone: NSZone? = nil) -> Any { self }
@@ -48,8 +74,10 @@ open class NSTextCheckingResult: NSObject, NSCopying, NSSecureCoding {
             nashiUnimplemented("NSTextCheckingResult.encode(with:)")
         }
         coder.encode(expression, forKey: "NSRegularExpression")
-        let values = ranges.flatMap { [Int64($0.location).littleEndian, Int64($0.length).littleEndian] }
-        coder.encode(values.withUnsafeBytes { Data($0) } as NSData, forKey: "NSRanges")
+        guard let match = ranges.first else { return }
+        coder.encode(match.location, forKey: "NSRangeLocation")
+        coder.encode(match.length, forKey: "NSRangeLength")
+        coder.encode(NSMutableArray(array: ranges.map(NSValue.init(range:))), forKey: "NSRangeArray")
     }
 
     open class var supportsSecureCoding: Bool { true }
@@ -105,8 +133,11 @@ extension NSTextCheckingResult {
 @available(*, unavailable)
 extension NSTextCheckingResult: @unchecked Sendable {}
 
+@objc(NSRegularExpressionCheckingResult)
+private class RegexCheckingResult: NSTextCheckingResult {}
+
 @objc(NSSimpleRegularExpressionCheckingResult)
-private final class SimpleRegexResult: NSTextCheckingResult {
+private final class SimpleRegexResult: RegexCheckingResult {
     override var description: String {
         let identity = describe(self) as String
         let matchRange = range

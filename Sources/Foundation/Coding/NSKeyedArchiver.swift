@@ -30,6 +30,7 @@ open class NSKeyedArchiver: NSCoder {
     private var objects: [AnyObject] = ["$null" as NSString]
     private var identities: [ObjectIdentifier: KeyedArchiverUID] = [:]
     private var held: [AnyObject] = []
+    private var rangeComponentNumbers: [Int: NSNumber] = [:]
     private var pending: [ObjectIdentifier: [(EncodingScope, NSString, KeyedArchiverUID)]] = [:]
     private var classReferences: [ObjectIdentifier: KeyedArchiverUID] = [:]
     private var destination: NSMutableData?
@@ -200,6 +201,13 @@ open class NSKeyedArchiver: NSCoder {
         if let uid = reference(to: object) {
             scope.fields.setObject(uid, forKey: field)
         }
+    }
+
+    // NSRegularExpression.md R6. Equal boxed range components share an object reference.
+    internal func encodeRangeComponent(_ value: Int, forKey key: String) {
+        let number = rangeComponentNumbers[value] ?? NSNumber(value: value)
+        rangeComponentNumbers[value] = number
+        encode(number, forKey: key)
     }
 
     // NSCoding.md Y10. The list is inline, each member uses the same table as a single object.

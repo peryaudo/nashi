@@ -28,6 +28,14 @@ open class NSValue: NSObject, NSCopying, NSSecureCoding {
     open class var supportsSecureCoding: Bool { true }
 
     public required convenience init?(coder: NSCoder) {
+        // NSRegularExpression.md R6 records the keyed representation of a boxed range.
+        if coder.allowsKeyedCoding && coder.containsValue(forKey: "NS.special") {
+            guard coder.decodeInteger(forKey: "NS.special") == 4,
+                  let length = coder.decodeObject(of: NSNumber.self, forKey: "NS.rangeval.length"),
+                  let location = coder.decodeObject(of: NSNumber.self, forKey: "NS.rangeval.location") else { return nil }
+            self.init(range: NSRange(location: location.intValue, length: length.intValue))
+            return
+        }
         guard let type = coder.decodeObject(of: NSString.self, forKey: "NS.type") as String?,
               let layout = TypeEncoding.layout(of: type), !layout.containsPointer,
               let bytes = coder.decodeObject(of: NSData.self, forKey: "NS.bytes"),
@@ -36,6 +44,18 @@ open class NSValue: NSObject, NSCopying, NSSecureCoding {
     }
 
     open func encode(with coder: NSCoder) {
+        if coder.allowsKeyedCoding && String(cString: encoding) == NSValue.rangeEncoding {
+            let range = rangeValue
+            coder.encode(4, forKey: "NS.special")
+            if let archive = coder as? NSKeyedArchiver {
+                archive.encodeRangeComponent(range.length, forKey: "NS.rangeval.length")
+                archive.encodeRangeComponent(range.location, forKey: "NS.rangeval.location")
+            } else {
+                coder.encode(NSNumber(value: range.length), forKey: "NS.rangeval.length")
+                coder.encode(NSNumber(value: range.location), forKey: "NS.rangeval.location")
+            }
+            return
+        }
         let length = TypeEncoding.codingSize(of: encoding)
         coder.encode(String(cString: encoding), forKey: "NS.type")
         coder.encode(NSData(bytes: storage, length: length), forKey: "NS.bytes")
