@@ -63,7 +63,10 @@ In this area, 135 entries of `api-docs/Foundation.json` with `"area":
   nil, numbers and other objects. The probes use
   [NSDecimalNumber.init(string:)](https://developer.apple.com/documentation/foundation/nsdecimalnumber/init(string:))
   and [NSDecimalNumber.notANumber](https://developer.apple.com/documentation/foundation/nsdecimalnumber/notanumber)
-  to supply decimal inputs.
+  to supply decimal inputs. Four currency probes also call
+  `NSDecimalNumber.multiplying(by:)` to prepare the second input.
+  That arithmetic method is outside the three entries above. The probes
+  record the formatted strings only, without inspecting the product.
 
 Not in this area:
 
@@ -303,6 +306,10 @@ Behavior
 - Integer widths up to `UInt64.max`, booleans, `Float`, and `NSDecimalNumber` beyond `Double`
   precision: `string_from_integer_widths`, `string_from_bool`, `string_from_float`,
   `string_from_decimal_number`, `string_from_decimal_number_nan`.
+- Whether a large decimal retains its fractional part with a maximum of six
+  places in decimal and currency styles, for both signs in currency styles
+  and with an explicit factor in ISO currency. See `decimalNumber_large_fraction_*`
+  and the results under “Precision, patterns and input types”.
 - NaN, the infinities, negative zero, a negative value that rounds to zero, very large and
   very small magnitudes: `string_from_nan`, `string_from_infinities`,
   `string_from_negative_zero`, `string_from_large_double`, `string_from_small_double`.
@@ -368,6 +375,12 @@ Behavior
   `generatesDecimalNumbers_true_parses`, `generatesDecimalNumbers_precision`,
   `generatesDecimalNumbers_false_precision`, `generatesDecimalNumbers_nonfinite`,
   `generatesDecimalNumbers_formatting_unaffected`.
+- For an integer above the consecutive integer range of Double, compare
+  `number(from:)` with the flag on and off and `getObjectValue` with it on.
+  `generatesDecimalNumbers_integer_beyond_double_exact` and
+  `generatesDecimalNumbers_integer_beyond_double_off` record the class
+  check and text. `generatesDecimalNumbers_integer_beyond_double_get_object_value`
+  records success and text.
 
 Locale
 - The locale of a new formatter (recorded as equality with `Locale.current`, never as an
@@ -472,6 +485,10 @@ Multiplier
 - Nonfinite factors on readback and integer formatting (`multiplier_nonfinite`),
   readback alone (the repaired `multiplier_nonfinite_parse`) and overflow
   when dividing a parsed value by a finite factor (`multiplier_scaled_parse_overflow`).
+- How an infinite factor affects floating-point inputs, signed integers
+  and unsigned integers on either side of Int64.max. The probes are
+  `multiplier_infinite_double`, `multiplier_infinite_int64`,
+  `multiplier_infinite_uint64_small` and `multiplier_infinite_uint64_max`.
 
 Format patterns
 - The pattern syntax itself (the iOS pages name none; the macOS-only `format` page points to
@@ -627,7 +644,7 @@ Conformances (no member pages under [NF])
 
 ## Probes
 
-879 public probes, including 160 `combo_*` probes that vary settings together,
+892 public probes, including 160 `combo_*` probes that vary settings together,
 the order of assignment, the locale and the conversion being requested.
 
 - Compile probes (PROMPT.md §7.5 item 2; `api-docs` names each under `compileProbe`): one per
@@ -1327,8 +1344,10 @@ formatted text and a parse of that text.
   parsing enabled in turn.
 - Do the four en_US currency styles above give the same negative text
   for `NSDecimalNumber(string: "-12345678901234567.123456")` with a
-  maximum of six fraction digits? The target uses the signed decimal
-  directly for each style.
+  maximum of six fraction digits? Compare the two constructions on the
+  same formatter, recording each amount's `stringValue` before formatting.
+  The target's Formatters unit program checks the direct string
+  construction for each style.
 - What separates the exact digits in `decimalNumber_large_fraction_decimal_style`
   from the rounded result in `string_from_decimal_number`? Cross the two
   amounts with both maxima (6 and 30) in decimal style. The target uses
