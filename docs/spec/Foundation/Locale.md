@@ -41,9 +41,10 @@ about one page per second. `L` stands for
 
 ## Scope
 
-In this area, 430 entries of `api-docs/Foundation.json` with `"area": "Foundation/Locale"`:
+The `struct Locale` declaration and its compile probe are indexed under `Foundation/TypeIndex`
+(ADR-0137). The `Foundation/Locale` area has 430 entries in `api-docs/Foundation.json`, including:
 
-- the struct `Locale` [L]: every initializer, property and method its topics list, the type
+- the members of `Locale` [L]: every initializer, property and method its topics list, the type
   alias `LanguageDirection`, and its 9 conformances
   (`CustomDebugStringConvertible`, `CustomReflectable`, `CustomStringConvertible`, `Decodable`,
   `Encodable`, `Equatable`, `Hashable`, `ReferenceConvertible`, `Sendable`);
