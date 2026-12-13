@@ -304,21 +304,10 @@ golden of that text; each is repaired under its id.
   `compile_NSUUID_init_coder_label`. Two additional entries with Apple documentation URLs
   describe the unavailable capitalised initializers below. The four bridging requirements with OSS-bridge
   URLs name `compile_bridge_*` probes with goldens.
-- `Foundation/UUID` appears once in `conformance/TARGET_AREAS.txt`. At commit `31de9a9f8`,
-  `make conform FILTER=Foundation/UUID`, run through `harness/long-run`, exited 0 and reported
+- `Foundation/UUID` appears once in `conformance/TARGET_AREAS.txt`.
+  At commit `8b91788bf`, `make conform FILTER=Foundation/UUID` exited 0 and reported
   `Foundation/UUID: public 186/186 PASS` against the Nashi target, including the Linux compile
-  check for `random(using:)`. The UUID declarations, sources, probes, goldens, and target
-  area list are identical to that run. On the rerun from `41f8ed6e7`,
-  `harness/long-run wait uuid-final` reported `state=exited` and `exit=killed`
-  after printing the `tools/conform` invocation and before the judge issued a verdict.
-  The rerun from `b46d87bd0` (`uuid-verify`) also exited with `exit=killed` before
-  a judge verdict. The `uuid-implementer` rerun from `b4501ee07` also exited with
-  `exit=killed` after the `tools/conform` invocation and before a judge verdict.
-  The `uuid-current` rerun from `1ca630a5b` likewise exited with `exit=killed`
-  after printing the `tools/conform` invocation. The judge issued no verdict.
-  All 47 linked public compile probes still match their golden source hashes.
-  The checked-in `conformance/PASSING.txt`
-  contains no UUID area entries, so the completed area run is the recorded target evidence.
+  check for `random(using:)`.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
   not declare the method (K5), so the probe names it on Darwin only under `compiler(>=6.3)`: its
   golden of Xcode 26.3 attests nothing about the signature, which rests on D-random and OSS until
