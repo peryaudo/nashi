@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSObject/r6_selector_names_other",
+  "records": [
+    {
+      "key": "is_equal",
+      "kind": "value",
+      "value": "isEqual:"
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": "copy"
+    },
+    {
+      "key": "perform_with",
+      "kind": "value",
+      "value": "performSelector:withObject:"
+    },
+    {
+      "key": "colons",
+      "kind": "value",
+      "value": "::"
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": "plain"
+    },
+    {
+      "key": "trailing_colon",
+      "kind": "value",
+      "value": "x:"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5ae2845f9807efb360025bac4cd17f213eb883c99d68db45601d4f8e738fafb"
+}
