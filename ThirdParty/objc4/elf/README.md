@@ -263,8 +263,9 @@ clang -target aarch64-nashi-linux-gnu -fuse-ld=lld a.o <dir>/lib/objcrt.o -L <di
 
 **Block class names (2026-12-13).** The simulator gives the chain
 `__NSMallocBlock__` → `NSBlock` → `NSObject` for the Swift blocks with and without
-captures, their copies and the non-escaping case (`Foundation/BlockClasses`, N1–N6 in
-`docs/spec/Foundation/BlockClasses.md`). The port now registers the class in
+captures, their copies and the non-escaping case. A Swift global function converted
+to a block and its identical copy give the same chain (`n8_chain_global_function`,
+`docs/spec/Foundation/BlockClasses.md`, N1–N6 and N8). The port registers the class in
 `_NSConcreteMallocBlock` as `__NSMallocBlock__`. The storage symbol stays unchanged.
 
 Open:

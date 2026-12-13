@@ -57,9 +57,9 @@ in the Swift resource directory so clients load that version of the runtime.
 ## Documented behavior
 
 - D1. Blocks are Objective-C objects, and so they can be stored in collections [POC].
-- D2. A block literal is a structure that lives on the stack, so it lasts only as long as the
-  enclosing scope. Copying it moves it to the heap. `Block_copy` and `Block_release` must be
-  balanced [BPT]. A block property is declared `copy`, and ARC copies blocks where needed [POC].
+- D2. A stack block lasts only as long as the enclosing scope. Copying it moves it to
+  the heap. Each `Block_copy` requires a matching `Block_release` [BPT]. A block property
+  is declared `copy`, and ARC copies blocks where needed [POC].
 - D3. In Swift, a value of a `@convention(block)` function type is a reference to an
   Objective-C block object. It is compatible with `id` [TSPL].
 - D4. In Clang, a capturing literal inside a function starts with the stack area as its
@@ -89,7 +89,8 @@ the following observations for each case.
 - For a copy, also record whether `copy` gave back the same object (`===`).
 
 The capturing cases also record the counter. The block with an argument records its return
-value. No probe records an address.
+value. No probe records an address. `compile_type_block_convention` confirms that the cast
+to `AnyObject` and class lookup compile for a parameterless block.
 
 ## Unspecified by the sources
 
@@ -137,16 +138,19 @@ heap class name against `n3_name_copy_capture` and the hierarchy through the roo
 against `n3_chain_copy_capture`. The storage symbols identify the classes in that
 test independently of their registered names.
 
-### Other observations
+### N7. Block with an argument
 
-`n8_chain_global_function` makes a block from a global function reference, the closest
-Swift input to a literal without captures, and records its chain, its copy's chain and
-whether the copy is the same object. It tests the Swift conversion only and does not
-replace the Objective-C observation below.
-
-`n7_arg_block_name` gives the same name for a block of type
+`n7_arg_block_name` gives `__NSMallocBlock__` for a block of type
 `@convention(block) (Int) -> Int` and records 3 for the call with 2.
-`compile_type_block_convention` confirms that conversion and class lookup compile.
+
+### N8. Global function reference
+
+`n8_chain_global_function` assigns a file-scope Swift function to a
+`@convention(block) () -> Void` variable, casts the block to `AnyObject` and calls
+`copy()`. Both `chain` and `copyChain` record
+`__NSMallocBlock__` → `NSBlock` → `NSObject`, and `same` is true. The function has
+global scope, but the block inspected after conversion has the heap class. Copy
+identity alone would also be consistent with a global block (D6).
 
 ## Not probed
 
@@ -164,9 +168,9 @@ It cannot establish their simulator names or chains. The ELF README therefore le
 `StackBlockClassName` and `GlobalBlockClassName` open. The port still uses their area
 names and makes both direct subclasses of `NSBlock`.
 
-A probe cannot settle this today: the oracle accepts Swift sources only and no public Swift
-API hands out an uncopied Objective-C literal. The question stays open until the oracle can
-build an Objective-C unit; no probe is faked for it. To settle both cases, observe these Objective-C literals on the simulator (D2, D4, D6).
+Neither the non-escaping parameter (N5) nor the global function reference (N8)
+exposes a second class. To settle both cases, observe these Objective-C literals
+on the simulator (D2, D4, D6).
 
 | Literal | When to inspect | Copy identity check |
 |---|---|---|
