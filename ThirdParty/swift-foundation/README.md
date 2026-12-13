@@ -994,11 +994,3 @@ Concrete String retains the scalar conversion in FoundationEssentials. The recei
 behavior is recorded by `data_non_lossy_ascii_receivers` (Foundation/String).
 
 Files changed: `Sources/FoundationEssentials/String/StringProtocol+Essentials.swift`.
-
-### `locale-swiss-french-decimal-symbols`
-
-Use the simulator's Swiss French decimal and grouping separators with Latin
-numbering (Foundation/String memo, X4). Apply user symbol preferences after
-the locale defaults.
-
-Files changed: `Sources/FoundationInternationalization/Locale/Locale_ICU.swift`.

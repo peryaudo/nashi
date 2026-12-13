@@ -1113,6 +1113,7 @@ Swiss French separators with explicit Latin numbering or a region override
   The signed, unsigned and fixed fields use U+2019 for grouping, the fixed
   and scientific fields use a period for the radix, and all three scientific
   fields use uppercase E (`format_locale_grouping_swiss_region_override`).
+  Matching these identifier variants remains part of the locale data gap in X4.
 
 ## Ended the process
 
@@ -1687,9 +1688,9 @@ Oracle results for the target:
   (`format_locale_flags_mixed`). See E8 for `%@` with an `NSNumber`.
   For `fr_CH` and `de_CH`, `%ld|%ld` groups both signs with U+2019
   (`format_locale_integer_grouping_swiss`). Nashi takes separators from
-  `Locale`. The toolchain's ICU data supplies U+202F and a comma for default
-  `fr_CH`. The target uses the simulator's separators for Swiss French with
-  Latin numbering. The probes
+  `Locale`. Nashi uses the toolchain's ICU data, which supplies U+202F and
+  a comma for default `fr_CH`. Matching the simulator requires locale data
+  coverage across languages, regions, and numbering systems. The probes
   `format_locale_swiss_separators_french`, `format_locale_swiss_separators_german`
   and `format_locale_swiss_separators_italian` record both properties and the
   formatted text for each language's default, `arab` and `arabext` numbering.
