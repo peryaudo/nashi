@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/FileManager/fileExists_plain_form",
+  "records": [
+    {
+      "key": "file",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dir",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "link",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff69d3052d117eac68723e84cbe97c9c3cf7c47ece9027a3b49459f7c8346100"
+}

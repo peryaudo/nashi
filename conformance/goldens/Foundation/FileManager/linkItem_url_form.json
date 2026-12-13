@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/FileManager/linkItem_url_form",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9d0fbfd7edd9a3ce54697dbc582bfdb33c78035cb3718a61e610c2651ab50d4"
+}

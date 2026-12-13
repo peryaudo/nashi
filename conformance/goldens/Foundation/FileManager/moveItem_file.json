@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/FileManager/moveItem_file",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "tree",
+      "kind": "value",
+      "value": ["b"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "data"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0c2fa6871ff8baeeddca1db3cf01e78d3feb22b47904a5ec94b23d259b165b7"
+}

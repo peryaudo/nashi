@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/FileManager/copyItem_missing_destination_parent",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "code": 4,
+        "description": "The file “a” doesn’t exist.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSDestinationFilePath", "NSFilePath", "NSSourceFilePathErrorKey", "NSURL", "NSUnderlyingError", "NSUserStringVariant"],
+        "path": "a",
+        "threw": true,
+        "underlyingCode": 2,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "a"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4535cc4390fc2803dfcfc870e909c8c41017488786fb38acec3b73af1de0f34"
+}

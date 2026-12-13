@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/FileManager/moveItem_missing_destination_parent",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "code": 4,
+        "description": "“a” couldn’t be moved to “no” because either the former doesn’t exist, or the folder containing the latter doesn’t exist.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSDestinationFilePath", "NSFilePath", "NSSourceFilePathErrorKey", "NSURL", "NSUnderlyingError", "NSUserStringVariant"],
+        "path": "a",
+        "threw": true,
+        "underlyingCode": 2,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "a"
+      }
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "A"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84113c193c4160000760cd95cc79ed4ad90e3cc2ab987f95005a82df29bdd84b"
+}

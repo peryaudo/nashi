@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/FileManager/removeItem_directory_tree",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "tree",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa432cc019772cc76214628a01d9db6d2eb553f4e2bdf9da837e84eda89b027e"
+}

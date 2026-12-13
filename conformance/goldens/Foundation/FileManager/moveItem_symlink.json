@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/FileManager/moveItem_symlink",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "tree",
+      "kind": "value",
+      "value": ["f", "m"]
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "f"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b30b026865b6ffc5a4660b2a2fc3d76c598721db23922dfe9e3b99e1891b6d45"
+}

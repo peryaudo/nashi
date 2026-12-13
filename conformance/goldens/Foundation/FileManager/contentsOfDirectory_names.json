@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/contentsOfDirectory_names",
+  "records": [
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["._fork", ".hidden", "a", "sub"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60c2cdb758b5423038ce62dd02e2816e12737c6943dc21f324c49fed397be7c9"
+}

@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/FileManager/linkItem_directory",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "tree",
+      "kind": "value",
+      "value": ["d", "d/s", "d/s/b", "e", "e/s", "e/s/b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36464a7ff48d83f73b1b2c96136e778abd388ff465319ea191495bfb49c003df"
+}

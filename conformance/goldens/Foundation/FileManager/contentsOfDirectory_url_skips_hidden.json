@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/contentsOfDirectory_url_skips_hidden",
+  "records": [
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["a", "sub"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0058acc6d175eb114ce779ed76f357dca736530f93662d7f0663dc9d19afe24b"
+}

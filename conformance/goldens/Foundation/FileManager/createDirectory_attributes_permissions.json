@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/createDirectory_attributes_permissions",
+  "records": [
+    {
+      "key": "d700",
+      "kind": "value",
+      "value": 448
+    },
+    {
+      "key": "d750",
+      "kind": "value",
+      "value": 488
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49b19ef301ac431de137f1dcd8d6b19fa37104b39ae9068d80a2748c14e6151a"
+}

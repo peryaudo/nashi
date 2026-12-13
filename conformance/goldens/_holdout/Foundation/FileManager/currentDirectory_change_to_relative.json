@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/FileManager/currentDirectory_change_to_relative",
+  "records": [
+    {
+      "key": "relativeChange",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "w/x"
+    },
+    {
+      "key": "up",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pathUp",
+      "kind": "value",
+      "value": "w"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fccf6ea334b9f719d52efcc82fa08d8e8f3ab6a3342edfc9e7cddedf748d617"
+}

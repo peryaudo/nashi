@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/FileManager/delegate_copy_denied_top",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["copy a -> b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20b5ca0e5541df09c0c2239ab9e5a84354cafb9526281a27bbdf3eec12a98882"
+}

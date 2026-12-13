@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_produces_relative_paths",
+  "records": [
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": ["a", "a/b", "a/b/c.txt"]
+    },
+    {
+      "key": "hasBase",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "base",
+      "kind": "value",
+      "value": ["t", "t", "t"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b02b2156b1054217a91e365f710db8d22e99cfddded6c7770320da7598590c2"
+}

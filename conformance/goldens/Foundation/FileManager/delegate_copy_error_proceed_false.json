@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/FileManager/delegate_copy_error_proceed_false",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "code": 516,
+        "description": "“a” couldn’t be copied to “nashi_FM_delegate_copy_error_proceed_false” because an item with the same name already exists.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSDestinationFilePath", "NSFilePath", "NSSourceFilePathErrorKey", "NSURL", "NSUnderlyingError", "NSUserStringVariant"],
+        "path": "a",
+        "threw": true,
+        "underlyingCode": 17,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "a"
+      }
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["copy a -> b", "copyError 516 a -> b"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "B"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ab64401d927d5755d40eab2d81e88cd02f5a6d29ce76d1ec5670213b3c4165e"
+}

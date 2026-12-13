@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_missing_directory_handler",
+  "records": [
+    {
+      "key": "createdtrue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "callstrue",
+      "kind": "value",
+      "value": ["no 260"]
+    },
+    {
+      "key": "counttrue",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "createdfalse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "callsfalse",
+      "kind": "value",
+      "value": ["no 260"]
+    },
+    {
+      "key": "countfalse",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "noHandlerCreated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noHandlerFirst",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "891aa33a39a435b0a9fc3276341b67492d612671346f5059182150e2f2ee3484"
+}

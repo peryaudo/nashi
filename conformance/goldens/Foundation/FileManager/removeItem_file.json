@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/FileManager/removeItem_file",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c0d850ea720b0875fa53c9f1b8431504f4830c6f1e8b33be7e2e1ac49d94426"
+}

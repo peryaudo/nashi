@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/contents_file",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [97, 98, 99]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "790d5e177da0ccabd764f182a5e680b228d6eff954245f097781e9eade8892d7"
+}

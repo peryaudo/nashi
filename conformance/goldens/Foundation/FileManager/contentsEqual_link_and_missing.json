@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/FileManager/contentsEqual_link_and_missing",
+  "records": [
+    {
+      "key": "linkVsTarget",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linkVsCopy",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bothMissing",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67b5b002a94b660e9d734b7dfe766d7684453601a02e2eef3708735dd2f0e79c"
+}

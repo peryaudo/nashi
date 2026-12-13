@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/FileManager/createSymbolicLink_dangling_text_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "a/b/../c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b1190206826322de40ca4956d7691d8d20787beb318eeccf93023c04eb5734a"
+}

@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/FileManager/delegate_move_both",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["U:move d -> e"]
+    },
+    {
+      "key": "tree",
+      "kind": "value",
+      "value": ["e", "e/s", "e/s/b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21d4930d6d2e653a77f49f908a58dec4e70e1b4ba9a8f2656c092dd66538d15c"
+}

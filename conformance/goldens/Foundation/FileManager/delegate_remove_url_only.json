@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/FileManager/delegate_remove_url_only",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["remove d", "remove d/s", "remove d/s/b"]
+    },
+    {
+      "key": "left",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1e27e494852a3283846a3e578e92eb37492a476ccd6d4d2a70616213e23d23f"
+}

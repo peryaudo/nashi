@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/subpaths_depth3",
+  "records": [
+    {
+      "key": "subpaths",
+      "kind": "value",
+      "value": ["d1", "d1/d2", "d1/d2/f", "d1/g", "l"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9554ac61908e2c16a3a66fbbe4e1ea86b0560d2689b1c64c186446c30094b352"
+}

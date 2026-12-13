@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/default_same_object",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameAsLocal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "159af849497e0333b773ede01563381a14a74f767dbd7ea12c1fd3f653a2c666"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/FileManager/attributes_missing",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "code": 260,
+        "description": "The file “no” couldn’t be opened because there is no such file.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError"],
+        "path": "no",
+        "threw": true,
+        "underlyingCode": 2,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "no"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9621d326689adfbd60afff196f98902bb58200e3c02e38712541ded78183b1df"
+}

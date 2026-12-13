@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/FileManager/access_mode_444",
+  "records": [
+    {
+      "key": "readable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "executable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deletable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "574bb67348e58df14cb7a37e68c80ce4512e4833bcfa7d053e94b010cb5a171f"
+}

@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/FileManager/copyItem_empty_file",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3272422e013e5fb4a08a104af7a6293176b2d694a89849a54a9dd085f0b1cc6f"
+}

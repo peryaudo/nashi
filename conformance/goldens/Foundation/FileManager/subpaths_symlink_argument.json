@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/subpaths_symlink_argument",
+  "records": [
+    {
+      "key": "subpaths",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "of",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c2fd75ce4ea04d998bc694c135193ed870df5987aaeaec1487c001d5d6b4b9b"
+}

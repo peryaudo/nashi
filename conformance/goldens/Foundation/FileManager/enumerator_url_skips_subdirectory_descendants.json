@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_skips_subdirectory_descendants",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sequence",
+      "kind": "value",
+      "value": ["z", "a"]
+    },
+    {
+      "key": "postOrder",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "levels",
+      "kind": "value",
+      "value": [1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fc334bf0a592441b7acaea677e06231b8a9ebf761523b9f419bfc3b17410ec1"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/enumerator_path_level_siblings",
+  "records": [
+    {
+      "key": "levels",
+      "kind": "value",
+      "value": {
+        "d": 1,
+        "d/e": 2,
+        "d/f": 2,
+        "d/f/g": 3
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3aeb99dbee6e589efdada8170a69240c47599e66669447c93c185fe5783f1fdd"
+}

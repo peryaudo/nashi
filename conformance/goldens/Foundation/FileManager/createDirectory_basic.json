@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/FileManager/createDirectory_basic",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isDirectory",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73b0771bd2c56d8486fd461e919cf7fb1e651cb07bb6c63664bf2debc8018aca"
+}

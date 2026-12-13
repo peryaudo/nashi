@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/FileManager/delegate_move_url_only",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["move d -> e"]
+    },
+    {
+      "key": "tree",
+      "kind": "value",
+      "value": ["e", "e/s", "e/s/b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca125cdac5f1aa56f21122c997a11ddc53a5077252a5a30a938fb10797745205"
+}

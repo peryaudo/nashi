@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/contentsOfDirectory_hidden_names_other",
+  "records": [
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["..b", "._c", ".a", ".dir", "b._"]
+    },
+    {
+      "key": "visible",
+      "kind": "value",
+      "value": ["b._"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6439f4e4f90a01972090902c8947044da943d7ed1b662997060833efb7676114"
+}

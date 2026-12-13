@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/subpathsOfDirectory_depth3",
+  "records": [
+    {
+      "key": "subpaths",
+      "kind": "value",
+      "value": ["d1", "d1/d2", "d1/d2/f", "d1/g", "l"]
+    },
+    {
+      "key": "linkContentsListed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa85ce76f1f9dd5def25781cb97a312b365c109042400920491efb39ab41ab0a"
+}

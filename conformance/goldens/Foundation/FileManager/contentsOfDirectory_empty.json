@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/contentsOfDirectory_empty",
+  "records": [
+    {
+      "key": "names",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10b9bfe136b5ab7991f88bb4e6448b8b1e500c60d1db3c9586c2e48663aabc9c"
+}

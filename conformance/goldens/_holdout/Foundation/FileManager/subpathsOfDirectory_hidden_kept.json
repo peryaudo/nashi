@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/subpathsOfDirectory_hidden_kept",
+  "records": [
+    {
+      "key": "subpaths",
+      "kind": "value",
+      "value": [".d", ".d/._x", ".d/y"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85f8c32a64804c947495442491c7ca8fcc602e681fdf5d9a4704e83259fdd816"
+}

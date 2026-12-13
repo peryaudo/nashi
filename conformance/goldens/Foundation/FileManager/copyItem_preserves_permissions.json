@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/copyItem_preserves_permissions",
+  "records": [
+    {
+      "key": "source",
+      "kind": "value",
+      "value": 416
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": 416
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35a4d2aa5079c98df4aabda2d19b04150ffddb971690ef2eaab668020dc6b446"
+}

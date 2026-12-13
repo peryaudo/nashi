@@ -1,0 +1,30 @@
+{
+  "probe": "Foundation/FileManager/createSymbolicLink_basic",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "f"
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "NSFileTypeSymbolicLink"
+    },
+    {
+      "key": "read",
+      "kind": "value",
+      "value": "x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f632a0640cc8887466697f816517825fdf6765c74409c770b9a574fb6682b616"
+}

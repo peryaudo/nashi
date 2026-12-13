@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/FileManager/removeItem_missing",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "code": 4,
+        "description": "“no” couldn’t be removed.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError", "NSUserStringVariant"],
+        "path": "no",
+        "threw": true,
+        "underlyingCode": 2,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "no"
+      }
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": {
+        "code": 4,
+        "description": "“no” couldn’t be removed.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError", "NSUserStringVariant"],
+        "path": "no",
+        "threw": true,
+        "underlyingCode": 2,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "no"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "339d79d009e430ccfd988f333c358654f3eea27c1abb368e0f5ec1eb39358e8d"
+}

@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/FileManager/createDirectory_intermediates_true",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "tree",
+      "kind": "value",
+      "value": ["a", "a/b", "a/b/c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6df6052c1ba54ddf06bcf90251553d545c24b9f29c5741f059e63344536a7fd"
+}

@@ -1,0 +1,35 @@
+{
+  "probe": "Foundation/FileManager/delegate_remove_error_proceed",
+  "records": [
+    {
+      "key": "falseResult",
+      "kind": "value",
+      "value": {
+        "code": 4,
+        "description": "“no” couldn’t be removed.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError", "NSUserStringVariant"],
+        "path": "no",
+        "threw": true,
+        "underlyingCode": 2,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "no"
+      }
+    },
+    {
+      "key": "trueResult",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["remove no", "removeError 4 no", "remove no", "removeError 4 no"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b2ac13f11c191ad74452450b2ec8aa8ff0157146701f078d279830a148f7df3"
+}

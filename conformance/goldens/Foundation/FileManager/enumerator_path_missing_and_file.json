@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/FileManager/enumerator_path_missing_and_file",
+  "records": [
+    {
+      "key": "missingIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "missingFirst",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fileIsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fileFirst",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02ee90fce5861f4542b78eb8fe529d96f677074f7d0f9399bfc4053b65133cd0"
+}

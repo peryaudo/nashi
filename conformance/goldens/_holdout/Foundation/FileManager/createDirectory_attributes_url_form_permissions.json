@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/createDirectory_attributes_url_form_permissions",
+  "records": [
+    {
+      "key": "dir",
+      "kind": "value",
+      "value": 453
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "024b4cc7b9153e3a0b904c81cf26493dec1da8150886ec159dd30ff142c44632"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/FileManager/copyItem_onto_existing_directory",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "code": 516,
+        "description": "“a” couldn’t be copied to “nashi_FM_copyItem_onto_existing_directory” because an item with the same name already exists.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSDestinationFilePath", "NSFilePath", "NSSourceFilePathErrorKey", "NSURL", "NSUnderlyingError", "NSUserStringVariant"],
+        "path": "a",
+        "threw": true,
+        "underlyingCode": 17,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "a"
+      }
+    },
+    {
+      "key": "tree",
+      "kind": "value",
+      "value": ["a", "d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a6b06262f7f4aa503c32c81a066cf43d0c25f92d0de90e4bdc5993b5c68ae19"
+}

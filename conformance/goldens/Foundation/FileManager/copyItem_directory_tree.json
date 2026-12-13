@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/FileManager/copyItem_directory_tree",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "tree",
+      "kind": "value",
+      "value": ["d", "d/.h", "d/s", "d/s/b", "e", "e/.h", "e/s", "e/s/b"]
+    },
+    {
+      "key": "deep",
+      "kind": "value",
+      "value": "2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6da7d71e79b5e789affdfd8edfcbbfde748ea2f33c59c1b34899e6edf7a8c284"
+}

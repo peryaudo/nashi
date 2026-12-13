@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/FileManager/copyItem_missing_source",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "code": 260,
+        "description": "The file “no” couldn’t be opened because there is no such file.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError"],
+        "path": "no",
+        "threw": true,
+        "underlyingCode": 2,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "no"
+      }
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": {
+        "code": 260,
+        "description": "The file “no” couldn’t be opened because there is no such file.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError"],
+        "path": "no",
+        "threw": true,
+        "underlyingCode": 2,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "no"
+      }
+    },
+    {
+      "key": "tree",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81e9738cb4d51af6b68c3c181f10d562cf3c184d53bc32a7ed178c9cf7ccf597"
+}

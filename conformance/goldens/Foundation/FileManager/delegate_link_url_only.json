@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/FileManager/delegate_link_url_only",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["link d -> e", "link d/s -> e/s", "link d/s/b -> e/s/b"]
+    },
+    {
+      "key": "tree",
+      "kind": "value",
+      "value": ["d", "d/s", "d/s/b", "e", "e/s", "e/s/b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65ff73d8c51d96e3e8f5c48c0a12c317d4d2a026f40fc8eacd29deda9b1fc976"
+}

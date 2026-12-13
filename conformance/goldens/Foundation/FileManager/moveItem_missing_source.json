@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/FileManager/moveItem_missing_source",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "code": 4,
+        "description": "“no” couldn’t be moved to “nashi_FM_moveItem_missing_source” because either the former doesn’t exist, or the folder containing the latter doesn’t exist.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSDestinationFilePath", "NSFilePath", "NSSourceFilePathErrorKey", "NSURL", "NSUnderlyingError", "NSUserStringVariant"],
+        "path": "no",
+        "threw": true,
+        "underlyingCode": 2,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "no"
+      }
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": {
+        "code": 4,
+        "description": "“no” couldn’t be moved to “nashi_FM_moveItem_missing_source” because either the former doesn’t exist, or the folder containing the latter doesn’t exist.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSDestinationFilePath", "NSFilePath", "NSSourceFilePathErrorKey", "NSURL", "NSUnderlyingError", "NSUserStringVariant"],
+        "path": "no",
+        "threw": true,
+        "underlyingCode": 2,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "no"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53d24685f26f90ea2d71d9fa39980e361ae3555bc657e954267b5d118d49d3d7"
+}

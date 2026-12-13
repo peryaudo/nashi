@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/delegate_url_forms_call_delegate",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["U:copy a -> b", "U:move b -> c", "U:link c -> e", "U:remove c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22fe1011ca2debfbcf0de9625699518f75980104ea1f9ba45859c25e30142dd5"
+}

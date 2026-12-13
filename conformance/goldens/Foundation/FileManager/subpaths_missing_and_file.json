@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/subpaths_missing_and_file",
+  "records": [
+    {
+      "key": "missingIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "file",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "feae3b32dff6a4b1358ec68db89c211b6a447a437d82dad6d647dbc3d50dcaba"
+}

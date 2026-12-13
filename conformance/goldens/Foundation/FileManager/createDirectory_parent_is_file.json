@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/FileManager/createDirectory_parent_is_file",
+  "records": [
+    {
+      "key": "without",
+      "kind": "value",
+      "value": {
+        "code": 512,
+        "description": "The file “d” couldn’t be saved in the folder “f”.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError"],
+        "path": "f/d",
+        "threw": true,
+        "underlyingCode": 20,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "f/d"
+      }
+    },
+    {
+      "key": "with",
+      "kind": "value",
+      "value": {
+        "code": 512,
+        "description": "The file “f” couldn’t be saved in the folder “nashi_FM_createDirectory_parent_is_file”.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError"],
+        "path": "f",
+        "threw": true,
+        "underlyingCode": 20,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "f"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51b1492a5cf6c2574de8dc1a3fd85ab9093bb0a6000eb2e9f92f1371377b1e32"
+}

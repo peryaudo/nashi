@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/createFile_over_existing_file",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": "new"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14f73b3709cd9425eca93480ba5226421c97d6b6090e3f200a7482dbaaaabf8f"
+}

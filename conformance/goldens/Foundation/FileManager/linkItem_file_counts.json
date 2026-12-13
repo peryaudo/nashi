@@ -1,0 +1,35 @@
+{
+  "probe": "Foundation/FileManager/linkItem_file_counts",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "countA",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "countB",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "sameNode",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7b2694e01fe4b847ebccde0873c4a42fb1b7b75bce77c1fb701b49c4ce1a3a6"
+}

@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/FileManager/setAttributes_modification_date",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 1234567890
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf0b893b2c2dabdae8d83315368aebe2244c411ce0e88e21a997adc568afb864"
+}

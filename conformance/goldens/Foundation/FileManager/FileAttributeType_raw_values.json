@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/FileManager/FileAttributeType_raw_values",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": {
+        "typeBlockSpecial": "NSFileTypeBlockSpecial",
+        "typeCharacterSpecial": "NSFileTypeCharacterSpecial",
+        "typeDirectory": "NSFileTypeDirectory",
+        "typeRegular": "NSFileTypeRegular",
+        "typeSocket": "NSFileTypeSocket",
+        "typeSymbolicLink": "NSFileTypeSymbolicLink",
+        "typeUnknown": "NSFileTypeUnknown"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b79060faa7ea784dafd2ddfb14b474d97e4d982c3a90e27cfa380d62f64e9297"
+}

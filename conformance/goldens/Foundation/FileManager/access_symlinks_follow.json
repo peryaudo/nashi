@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/access_symlinks_follow",
+  "records": [
+    {
+      "key": "toFile",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "toDir",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "433dc56033560a4ba17eea98ceb94e316d42b3c65f397624686280f45fdff490"
+}

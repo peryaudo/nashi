@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/FileManager/linkItem_missing_source",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "code": 260,
+        "description": "The file “no” couldn’t be opened because there is no such file.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError"],
+        "path": "no",
+        "threw": true,
+        "underlyingCode": 2,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "no"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe38104a0950614cbca64a16dae36813485651620595f757d82d589451903b3c"
+}

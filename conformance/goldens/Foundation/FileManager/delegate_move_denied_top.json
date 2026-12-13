@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/FileManager/delegate_move_denied_top",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "tree",
+      "kind": "value",
+      "value": ["a"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["move a -> b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b482068eee4e2aba959cc603dad7d0f7512a69e77476ff510bb15a49635c233f"
+}

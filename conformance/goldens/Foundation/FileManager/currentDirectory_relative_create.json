@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/FileManager/currentDirectory_relative_create",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dirMade",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "listing",
+      "kind": "value",
+      "value": ["made", "sub"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "570f0c9bc3b6056ee88f6b59d8c8bf92820fb19323ebad08f115ea76dcf5996f"
+}

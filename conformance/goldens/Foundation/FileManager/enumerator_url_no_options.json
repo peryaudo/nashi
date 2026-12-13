@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_no_options",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sequence",
+      "kind": "value",
+      "value": ["a", "a/b", "a/b/c.txt"]
+    },
+    {
+      "key": "postOrder",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "levels",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c636cb2111391a39e03dad7c96668af3ca71a5d342f902dcb57a209802fe637"
+}

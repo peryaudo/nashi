@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/FileManager/setAttributes_empty_dictionary",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33c14de4a7b2679cd8c244e07b141eaf10435874a40806e5d1192a64906c679c"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/FileManager/createSymbolicLink_onto_existing",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "code": 516,
+        "description": "The file “a” couldn’t be saved in the folder “nashi_FM_createSymbolicLink_onto_existing” because a file with the same name already exists.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError"],
+        "path": "a",
+        "threw": true,
+        "underlyingCode": 17,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "a"
+      }
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": {
+        "code": 516,
+        "description": "The file “a” couldn’t be saved in the folder “nashi_FM_createSymbolicLink_onto_existing” because a file with the same name already exists.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError"],
+        "path": "a",
+        "threw": true,
+        "underlyingCode": 17,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "a"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ead8f13a1dc4bf270afdc304d78bf7b9ddf32ebd0943cfef71efdd9026eda4b7"
+}

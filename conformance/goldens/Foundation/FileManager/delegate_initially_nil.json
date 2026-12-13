@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/delegate_initially_nil",
+  "records": [
+    {
+      "key": "new",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shared",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcff3c6e1361eb897c05a95d31c2ef637eee752103dbaec3391085c417c1a3f9"
+}

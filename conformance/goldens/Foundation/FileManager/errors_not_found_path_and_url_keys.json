@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/FileManager/errors_not_found_path_and_url_keys",
+  "records": [
+    {
+      "key": "copyPath",
+      "kind": "value",
+      "value": {
+        "code": 260,
+        "description": "The file “no” couldn’t be opened because there is no such file.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError"],
+        "path": "no",
+        "threw": true,
+        "underlyingCode": 2,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "no"
+      }
+    },
+    {
+      "key": "copyURL",
+      "kind": "value",
+      "value": {
+        "code": 260,
+        "description": "The file “no” couldn’t be opened because there is no such file.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError"],
+        "path": "no",
+        "threw": true,
+        "underlyingCode": 2,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "no"
+      }
+    },
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": {
+        "code": 260,
+        "description": "The file “no” couldn’t be opened because there is no such file.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError"],
+        "path": "no",
+        "threw": true,
+        "underlyingCode": 2,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "no"
+      }
+    },
+    {
+      "key": "contentsOfDirectory",
+      "kind": "value",
+      "value": {
+        "code": 260,
+        "description": "The folder “no” doesn’t exist.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError", "NSUserStringVariant"],
+        "path": "no",
+        "threw": true,
+        "underlyingCode": 2,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "no"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3e6177fa4544094d05297b1fc985d427344e48db086b1f05568345f53119f87"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/enumerator_path_skip_descendants",
+  "records": [
+    {
+      "key": "sequence",
+      "kind": "value",
+      "value": ["a"]
+    },
+    {
+      "key": "levels",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c1357b51188b86dbf146ecd1262a04c9e1291c42e91cfd3bce51cd335830418"
+}

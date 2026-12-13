@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/fileExists_trailing_slash",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": {
+        "dirSlash": true,
+        "dirSlashDir": true,
+        "fileSlash": false,
+        "missingSlash": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14a45124de140c8566d86ddb501b0524720d67ce5d8ebdf3c88fc1c242370370"
+}

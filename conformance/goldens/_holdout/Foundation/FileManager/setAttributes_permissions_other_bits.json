@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/setAttributes_permissions_other_bits",
+  "records": [
+    {
+      "key": "755",
+      "kind": "value",
+      "value": 493
+    },
+    {
+      "key": "444",
+      "kind": "value",
+      "value": 292
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1eaede424c3e0c560ee39992d2406170e69726f3738489d543ad0cfbb9c61953"
+}

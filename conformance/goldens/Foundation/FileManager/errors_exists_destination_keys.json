@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/FileManager/errors_exists_destination_keys",
+  "records": [
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": {
+        "code": 516,
+        "description": "“a” couldn’t be copied to “nashi_FM_errors_exists_destination_keys” because an item with the same name already exists.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSDestinationFilePath", "NSFilePath", "NSSourceFilePathErrorKey", "NSURL", "NSUnderlyingError", "NSUserStringVariant"],
+        "path": "a",
+        "threw": true,
+        "underlyingCode": 17,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "a"
+      }
+    },
+    {
+      "key": "move",
+      "kind": "value",
+      "value": {
+        "code": 516,
+        "description": "“a” couldn’t be moved to “nashi_FM_errors_exists_destination_keys” because an item with the same name already exists.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSDestinationFilePath", "NSFilePath", "NSSourceFilePathErrorKey", "NSURL", "NSUnderlyingError", "NSUserStringVariant"],
+        "path": "a",
+        "threw": true,
+        "underlyingCode": 17,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "a"
+      }
+    },
+    {
+      "key": "link",
+      "kind": "value",
+      "value": {
+        "code": 516,
+        "description": "“a” couldn’t be linked to “nashi_FM_errors_exists_destination_keys” because an item with the same name already exists.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSDestinationFilePath", "NSFilePath", "NSSourceFilePathErrorKey", "NSURL", "NSUnderlyingError", "NSUserStringVariant"],
+        "path": "a",
+        "threw": true,
+        "underlyingCode": 17,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "a"
+      }
+    },
+    {
+      "key": "symlink",
+      "kind": "value",
+      "value": {
+        "code": 516,
+        "description": "The file “b” couldn’t be saved in the folder “nashi_FM_errors_exists_destination_keys” because a file with the same name already exists.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError"],
+        "path": "b",
+        "threw": true,
+        "underlyingCode": 17,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "b"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfe786446a121964cca54ada5e91659df8d396097b171134010c06a91576472d"
+}

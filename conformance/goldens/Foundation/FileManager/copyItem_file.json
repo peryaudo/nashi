@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/FileManager/copyItem_file",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "data"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "data"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f48107fe0119d85d4ab100fa3ee5fb864218edc7a2276123c248fa592b98b40a"
+}

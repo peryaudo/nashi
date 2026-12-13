@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/FileManager/currentDirectory_change_failures",
+  "records": [
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "file",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a3a9b70eb002e492b99ec89f6e5619df90b578d18fd0e8a7b6845bcedae1b55"
+}

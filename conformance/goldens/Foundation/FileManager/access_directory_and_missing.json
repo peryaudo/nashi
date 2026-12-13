@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/FileManager/access_directory_and_missing",
+  "records": [
+    {
+      "key": "dir",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": [false, false, false, true]
+    },
+    {
+      "key": "dangling",
+      "kind": "value",
+      "value": [false, false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfdbb9ff93f5f493b8bd3e5ba72283859bfa8bdffe23cb9c76cec05724884f13"
+}

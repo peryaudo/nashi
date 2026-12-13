@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/delegate_shared_instance_unaffected",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "copied",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "670cc91039e7e7c5b8fd9682e54d3c768e9ecb73c6549e015eb5d09bbdee07f2"
+}

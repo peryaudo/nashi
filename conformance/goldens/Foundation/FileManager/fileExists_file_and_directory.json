@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/FileManager/fileExists_file_and_directory",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": {
+        "dir": true,
+        "dirDir": true,
+        "file": true,
+        "fileDir": false,
+        "missing": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bb3db46117da466d402fcb24c1b8c9c82c37b3896c244c8d3b69c5334be1e5c"
+}

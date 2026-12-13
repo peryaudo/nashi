@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/FileManager/delegate_remove_denied_child",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "code": 513,
+        "description": "“d” couldn’t be removed because you don’t have permission to access it.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError", "NSUserStringVariant"],
+        "path": "d",
+        "threw": true,
+        "underlyingCode": 1,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "d"
+      }
+    },
+    {
+      "key": "left",
+      "kind": "value",
+      "value": ["d", "d/s", "d/s/b"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["remove d", "remove d/a", "remove d/s", "removeError 513 d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33b0cc97161eab6aa9d7ebe9d2482aac49ee6edecb28a6accfda62dff908f13d"
+}

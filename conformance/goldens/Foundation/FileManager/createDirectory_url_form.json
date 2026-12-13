@@ -1,0 +1,35 @@
+{
+  "probe": "Foundation/FileManager/createDirectory_url_form",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "tree",
+      "kind": "value",
+      "value": ["x", "x/y"]
+    },
+    {
+      "key": "missingParent",
+      "kind": "value",
+      "value": {
+        "code": 4,
+        "description": "The file “q” doesn’t exist.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError"],
+        "path": "p/q",
+        "threw": true,
+        "underlyingCode": 2,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "p/q"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86833e46e52f9764cd074ea049b609118aaa5f13264e46796ac07a43c09d3fa2"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/FileManager/copyItem_onto_itself",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "code": 516,
+        "description": "“a” couldn’t be copied to “nashi_FM_copyItem_onto_itself” because an item with the same name already exists.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSDestinationFilePath", "NSFilePath", "NSSourceFilePathErrorKey", "NSURL", "NSUnderlyingError", "NSUserStringVariant"],
+        "path": "a",
+        "threw": true,
+        "underlyingCode": 17,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "a"
+      }
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "A"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57be9bea767fc0fc84867b53b7db70102947225deeef8e994273052b319b5ba9"
+}

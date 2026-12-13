@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_skips_hidden",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sequence",
+      "kind": "value",
+      "value": ["a", "a/v"]
+    },
+    {
+      "key": "postOrder",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "levels",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdab592a1f88632744f7219a22fdc645d81abb4bed4011c8d489de12d24fb90d"
+}

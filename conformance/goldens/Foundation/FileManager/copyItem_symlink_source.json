@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/copyItem_symlink_source",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "NSFileTypeSymbolicLink"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "f"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24c53d62ed85d140d3c00aa9d327b2c6d3e917c1126a7b13b25637748766b98b"
+}

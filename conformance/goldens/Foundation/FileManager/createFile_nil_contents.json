@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/FileManager/createFile_nil_contents",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51da6c6f1488443bebbda1d6b8f8a90b16bbe8d09587e8d6a56df7cb47e5c2e5"
+}

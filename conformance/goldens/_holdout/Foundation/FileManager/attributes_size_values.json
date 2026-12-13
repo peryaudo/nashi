@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/attributes_size_values",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "thousand",
+      "kind": "value",
+      "value": 1000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e57668c127a431b3d9b5365beaaa8b2babd9305321dd4477f40608f4516bec2e"
+}

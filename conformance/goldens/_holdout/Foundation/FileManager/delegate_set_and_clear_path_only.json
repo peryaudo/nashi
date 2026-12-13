@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/delegate_set_and_clear_path_only",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isURLClass",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61c697f362394d2852e05236094e9548c80f8c012c181fc5f0a40fe8c25be81c"
+}

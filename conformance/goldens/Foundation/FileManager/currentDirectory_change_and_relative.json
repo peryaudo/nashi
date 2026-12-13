@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/FileManager/currentDirectory_change_and_relative",
+  "records": [
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "."
+    },
+    {
+      "key": "relativeFound",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "relativeMissing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeContents",
+      "kind": "value",
+      "value": [120]
+    },
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea19f6371034da46a9e47885831cdd7d65c921c8e2a13e515bc8a2a05257f601"
+}

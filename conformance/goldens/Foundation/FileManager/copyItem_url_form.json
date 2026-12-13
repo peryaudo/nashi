@@ -1,0 +1,27 @@
+{
+  "probe": "Foundation/FileManager/copyItem_url_form",
+  "records": [
+    {
+      "key": "file",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "dir",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "tree",
+      "kind": "value",
+      "value": ["a", "b", "d", "d/x", "e", "e/x"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "937345ab59be4bea625043b0e13616c8092aec61b43ae6581fcc35abe99d03e8"
+}

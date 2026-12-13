@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/FileManager/delegate_copy_both",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["U:copy d -> e", "U:copy d/s -> e/s", "U:copy d/s/b -> e/s/b"]
+    },
+    {
+      "key": "tree",
+      "kind": "value",
+      "value": ["d", "d/s", "d/s/b", "e", "e/s", "e/s/b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4730277c7f2fd0d80bfc5e1a943c51a7ab2754f1e52032371690dbc1e82ebf6"
+}

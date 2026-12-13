@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/FileManager/moveItem_onto_itself",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "A"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a88cf6f1b491f82170bd30f7a4a2f85bab6336d94ce76c362fc13b512181c24"
+}

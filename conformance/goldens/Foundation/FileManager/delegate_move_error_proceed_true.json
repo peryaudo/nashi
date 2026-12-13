@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/FileManager/delegate_move_error_proceed_true",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["move a -> b", "moveError 516 a -> b"]
+    },
+    {
+      "key": "tree",
+      "kind": "value",
+      "value": ["b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71856fc3e5bff5f98c0977c46b2db10851363812cd5482c182eff25550c46970"
+}

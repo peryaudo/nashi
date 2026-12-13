@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/FileManager/copyItem_symlink_in_tree",
+  "records": [
+    {
+      "key": "tree",
+      "kind": "value",
+      "value": ["d", "d/f", "d/l", "e", "e/f", "e/l"]
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "f"
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "NSFileTypeSymbolicLink"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4dacd2c0fc6991276d0ae1ef64e115b3c0eb72e97ae5af392c76e0e3d4d756ef"
+}

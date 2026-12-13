@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_post_order_two_levels",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sequence",
+      "kind": "value",
+      "value": ["a", "a/f", "a"]
+    },
+    {
+      "key": "postOrder",
+      "kind": "value",
+      "value": [false, false, true]
+    },
+    {
+      "key": "levels",
+      "kind": "value",
+      "value": [1, 2, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ff35c9f39dcc339473973834d08923492cf7c37d17e824dd463c3320f6c8ffc"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/destinationOfSymbolicLink_relative_and_absolute",
+  "records": [
+    {
+      "key": "relative",
+      "kind": "value",
+      "value": "../up/f"
+    },
+    {
+      "key": "absolute",
+      "kind": "value",
+      "value": "f"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa82a3a53bc3fb8ea23680cc81e151ebab2bd69abbc289027a49223c40d6d718"
+}

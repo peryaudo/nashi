@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/FileManager/DirectoryEnumerationOptions_raw_values",
+  "records": [
+    {
+      "key": "skipsSubdirectoryDescendants",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "skipsPackageDescendants",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "skipsHiddenFiles",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "includesDirectoriesPostOrder",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "producesRelativePathURLs",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "union",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "notContains",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "517b7de6c821209f0829b589dc218974bacfc7bb03bbbbe610e37a28cf1c3ab4"
+}

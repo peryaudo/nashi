@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/FileManager/FileAttributeKey_init_forms",
+  "records": [
+    {
+      "key": "unlabeled",
+      "kind": "value",
+      "value": "x"
+    },
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": "x"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unequal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d16112ea73b51460a83c2fe13879048460899c8dbb4dff1132cdc1e0a5f93d5b"
+}

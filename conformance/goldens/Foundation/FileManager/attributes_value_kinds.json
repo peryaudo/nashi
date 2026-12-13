@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/FileManager/attributes_value_kinds",
+  "records": [
+    {
+      "key": "kinds",
+      "kind": "value",
+      "value": {
+        "NSFileCreationDate": "date",
+        "NSFileModificationDate": "date",
+        "NSFileOwnerAccountID": "integer",
+        "NSFileOwnerAccountName": "none",
+        "NSFilePosixPermissions": "integer",
+        "NSFileReferenceCount": "integer",
+        "NSFileSize": "integer",
+        "NSFileSystemFileNumber": "integer",
+        "NSFileType": "string"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a64c22fa9b524bf64f2a28d3bc05e3459db53977a930eb2d29a2519f94c69eb4"
+}

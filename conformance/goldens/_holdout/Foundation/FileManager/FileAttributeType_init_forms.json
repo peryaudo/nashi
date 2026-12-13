@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/FileManager/FileAttributeType_init_forms",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "y"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unequal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03d915e963bf4308ea1bdd16b3506fb6d62bf36d8c1d3479beadf9bd137c3f01"
+}

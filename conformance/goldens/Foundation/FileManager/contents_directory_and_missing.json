@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/contents_directory_and_missing",
+  "records": [
+    {
+      "key": "directory",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "baa72dec7fd088aeaeaa5b691f796261ed2187639234bf4fbec788f123a7dcee"
+}

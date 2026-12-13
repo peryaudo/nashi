@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/FileManager/errors_exists_destination_keys_directory",
+  "records": [
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": {
+        "code": 516,
+        "description": "“d” couldn’t be copied to “nashi_FM_errors_exists_destination_keys_directory” because an item with the same name already exists.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSDestinationFilePath", "NSFilePath", "NSSourceFilePathErrorKey", "NSURL", "NSUnderlyingError", "NSUserStringVariant"],
+        "path": "d",
+        "threw": true,
+        "underlyingCode": 17,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "d"
+      }
+    },
+    {
+      "key": "move",
+      "kind": "value",
+      "value": {
+        "code": 516,
+        "description": "“d” couldn’t be moved to “nashi_FM_errors_exists_destination_keys_directory” because an item with the same name already exists.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSDestinationFilePath", "NSFilePath", "NSSourceFilePathErrorKey", "NSURL", "NSUnderlyingError", "NSUserStringVariant"],
+        "path": "d",
+        "threw": true,
+        "underlyingCode": 17,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "d"
+      }
+    },
+    {
+      "key": "remove",
+      "kind": "value",
+      "value": {
+        "code": 4,
+        "description": "“nothere” couldn’t be removed.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError", "NSUserStringVariant"],
+        "path": "nothere",
+        "threw": true,
+        "underlyingCode": 2,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "nothere"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5024368d4cb7c8b9dee19acabe63e66eb4f30f25fcd4e74a3cdb10a13c7573ab"
+}

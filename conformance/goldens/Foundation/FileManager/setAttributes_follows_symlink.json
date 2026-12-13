@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/setAttributes_follows_symlink",
+  "records": [
+    {
+      "key": "target",
+      "kind": "value",
+      "value": 384
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7c01a705bce651a6b4457303e4522b3010214ee8df5d337a5be8e21864d4404"
+}

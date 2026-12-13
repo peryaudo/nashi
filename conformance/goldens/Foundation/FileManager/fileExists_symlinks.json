@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/FileManager/fileExists_symlinks",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": {
+        "dangling": false,
+        "toDir": true,
+        "toDirDir": true,
+        "toFile": true,
+        "toFileDir": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05302453523e0cdb30f4afbb16ed13037ed664158441623524b2114492251d38"
+}

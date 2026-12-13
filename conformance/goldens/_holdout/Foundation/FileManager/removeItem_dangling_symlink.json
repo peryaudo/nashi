@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/FileManager/removeItem_dangling_symlink",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "tree",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14b84eb50a0c2272c285ee7fecff6a6b8d79b2ea8ea8fced92534fda9bd45f01"
+}

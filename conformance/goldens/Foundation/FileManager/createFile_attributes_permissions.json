@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/createFile_attributes_permissions",
+  "records": [
+    {
+      "key": "given600",
+      "kind": "value",
+      "value": 384
+    },
+    {
+      "key": "default",
+      "kind": "value",
+      "value": 420
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ade1c9e58fde426acf27b70eb832841dbd76d422a551bfb06b28e62a2414843"
+}

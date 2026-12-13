@@ -1,0 +1,30 @@
+{
+  "probe": "Foundation/FileManager/createSymbolicLink_dangling",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "nowhere"
+    },
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "listed",
+      "kind": "value",
+      "value": ["l"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "175d814ae6c6a5413be0aebcef66a62ce7e86d1dfac117342e7acc58a0d82589"
+}

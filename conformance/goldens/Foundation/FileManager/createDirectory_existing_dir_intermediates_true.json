@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/FileManager/createDirectory_existing_dir_intermediates_true",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56905dc543aac47b51243a257fb79a2cd732e72ad83411d349cccaf53867bc11"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/FileManager/attributes_symlink_keys",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSFileAppendOnly", "NSFileCreationDate", "NSFileExtensionHidden", "NSFileGroupOwnerAccountID", "NSFileGroupOwnerAccountName", "NSFileImmutable", "NSFileModificationDate", "NSFileOwnerAccountID", "NSFilePosixPermissions", "NSFileReferenceCount", "NSFileSize", "NSFileSystemFileNumber", "NSFileSystemNumber", "NSFileType"]
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "NSFileTypeSymbolicLink"
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "textLength",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b562da78a1ea834b82c8bcb3dac39b960a698346c87507b5c356250807aad784"
+}

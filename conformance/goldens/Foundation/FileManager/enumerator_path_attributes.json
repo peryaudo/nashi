@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/FileManager/enumerator_path_attributes",
+  "records": [
+    {
+      "key": "directoryAttributesBefore",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "types",
+      "kind": "value",
+      "value": ["a:NSFileTypeDirectory", "a/b:NSFileTypeDirectory", "a/b/c.txt:NSFileTypeRegular"]
+    },
+    {
+      "key": "directoryAttributesAfter",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "directoryType",
+      "kind": "value",
+      "value": "NSFileTypeDirectory"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcacc7469325d230b61b059a07ca6cfa1734a03e86ea21f8d67f276d99fa8685"
+}

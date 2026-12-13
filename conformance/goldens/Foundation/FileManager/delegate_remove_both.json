@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/FileManager/delegate_remove_both",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["U:remove d", "U:remove d/s", "U:remove d/s/b"]
+    },
+    {
+      "key": "left",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a40de357f4d1ee8375dd64e1490b106500c129ab8b0164b7c114be85b9a199d8"
+}

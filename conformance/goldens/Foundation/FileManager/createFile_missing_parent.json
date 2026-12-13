@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/FileManager/createFile_missing_parent",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "parentMade",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "769084363a5108a4478a42090edfe8d070e25f58e7e776c605422673e559da8e"
+}

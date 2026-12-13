@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/FileManager/moveItem_onto_existing_directory",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "code": 516,
+        "description": "“a” couldn’t be moved to “nashi_FM_moveItem_onto_existing_directory” because an item with the same name already exists.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSDestinationFilePath", "NSFilePath", "NSSourceFilePathErrorKey", "NSURL", "NSUnderlyingError", "NSUserStringVariant"],
+        "path": "a",
+        "threw": true,
+        "underlyingCode": 17,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "a"
+      }
+    },
+    {
+      "key": "tree",
+      "kind": "value",
+      "value": ["a", "d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05676f4df3f5d9a6ef4793c42096156ee58ced66459096f0c378dde4b3153fbc"
+}

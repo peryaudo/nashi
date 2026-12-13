@@ -1,0 +1,30 @@
+{
+  "probe": "Foundation/FileManager/subpathsOfDirectory_missing_and_file",
+  "records": [
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": {
+        "code": 260,
+        "description": "The file “no” couldn’t be opened because there is no such file.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError"],
+        "path": "no",
+        "threw": true,
+        "underlyingCode": 2,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "no"
+      }
+    },
+    {
+      "key": "file",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f5eaec81420583aa5ef5edf1e4f300e9ceacf7619ee3e493a8a239d41ec72bb"
+}

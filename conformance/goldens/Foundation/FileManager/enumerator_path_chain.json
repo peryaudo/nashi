@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/enumerator_path_chain",
+  "records": [
+    {
+      "key": "sequence",
+      "kind": "value",
+      "value": ["a", "a/b", "a/b/c.txt"]
+    },
+    {
+      "key": "levels",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "758f1617d460538b49bd9e07c151e7e7a28e547d771e399354ac38c225c9b27e"
+}

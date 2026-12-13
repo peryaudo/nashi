@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/FileManager/fileExists_empty_and_tilde",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tilde",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tildeRoot",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "root",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b691cc1a3450b8275e1728a9513f4d0582dc92fa60384a170385b692b773652a"
+}

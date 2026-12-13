@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/init_distinct_object",
+  "records": [
+    {
+      "key": "distinctFromDefault",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "distinctFromOther",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52738740f37170957153ec924272325933c72229728ee351b5da13f5ad0e2cf8"
+}

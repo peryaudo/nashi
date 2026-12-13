@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/FileManager/contentsOfDirectory_not_a_directory",
+  "records": [
+    {
+      "key": "file",
+      "kind": "value",
+      "value": {
+        "code": 256,
+        "description": "The file “f” couldn’t be opened.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError", "NSUserStringVariant"],
+        "path": "f",
+        "threw": true,
+        "underlyingCode": 20,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "f"
+      }
+    },
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": {
+        "code": 260,
+        "description": "The folder “no” doesn’t exist.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError", "NSUserStringVariant"],
+        "path": "no",
+        "threw": true,
+        "underlyingCode": 2,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "no"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88467a2dda5a378b2615121aff48c26b3cdfd5b11a8fbe53ec026a366f2b260c"
+}

@@ -1,0 +1,27 @@
+{
+  "probe": "Foundation/FileManager/setAttributes_unknown_key",
+  "records": [
+    {
+      "key": "alone",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "mixed",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": 384
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70e620981ca8d557aca0969d6de685129c5c171488d1b78dfbed801316d3346d"
+}

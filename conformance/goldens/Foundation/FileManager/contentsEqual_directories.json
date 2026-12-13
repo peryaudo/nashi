@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/FileManager/contentsEqual_directories",
+  "records": [
+    {
+      "key": "equalTrees",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differ",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extra",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7c2cdd091b139b9c9d0990db883d38e6e2c2291055860b8b6db02cd4de99080"
+}

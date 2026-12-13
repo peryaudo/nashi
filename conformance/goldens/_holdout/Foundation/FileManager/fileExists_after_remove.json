@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/FileManager/fileExists_after_remove",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77913a42894730bffb2a153161087f0595cbf794c806b5d1bbc2dc60abfba1ad"
+}

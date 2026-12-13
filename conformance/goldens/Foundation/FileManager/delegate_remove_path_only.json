@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/FileManager/delegate_remove_path_only",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["remove d", "remove d/s", "remove d/s/b"]
+    },
+    {
+      "key": "left",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c6cc3d0955e2726f7ba270f397b6d48c3387af5d4d632ffcb5090e0fbf855cd"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/FileManager/attributes_type_each",
+  "records": [
+    {
+      "key": "file",
+      "kind": "value",
+      "value": "NSFileTypeRegular"
+    },
+    {
+      "key": "dir",
+      "kind": "value",
+      "value": "NSFileTypeDirectory"
+    },
+    {
+      "key": "link",
+      "kind": "value",
+      "value": "NSFileTypeSymbolicLink"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd22aeff6917c8e66cfa7832e86db4c9ffbf04465cb27a10d9398b811b2852db"
+}

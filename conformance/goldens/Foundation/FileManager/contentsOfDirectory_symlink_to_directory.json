@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/FileManager/contentsOfDirectory_symlink_to_directory",
+  "records": [
+    {
+      "key": "link",
+      "kind": "value",
+      "value": {
+        "code": 260,
+        "description": "The folder “l” doesn’t exist.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError", "NSUserStringVariant"],
+        "path": "l",
+        "threw": true,
+        "underlyingCode": 2,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "l"
+      }
+    },
+    {
+      "key": "names",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dangling",
+      "kind": "value",
+      "value": {
+        "code": 260,
+        "description": "The folder “dangling” doesn’t exist.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError", "NSUserStringVariant"],
+        "path": "dangling",
+        "threw": true,
+        "underlyingCode": 2,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "dangling"
+      }
+    },
+    {
+      "key": "root",
+      "kind": "value",
+      "value": ["dangling", "l"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af937c64d5032f5f75c845c6238ccbc3acea93364120275baeed1c696b4ebdd2"
+}

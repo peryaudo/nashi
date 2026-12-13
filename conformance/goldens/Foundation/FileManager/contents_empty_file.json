@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/contents_empty_file",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07289cd2c26078662a86a86e34239bb190efcb9477434a39e1ca2258b94a5fd0"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/attributes_directory_keys",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSFileAppendOnly", "NSFileCreationDate", "NSFileExtensionHidden", "NSFileGroupOwnerAccountID", "NSFileGroupOwnerAccountName", "NSFileImmutable", "NSFileModificationDate", "NSFileOwnerAccountID", "NSFilePosixPermissions", "NSFileReferenceCount", "NSFileSize", "NSFileSystemFileNumber", "NSFileSystemNumber", "NSFileType"]
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "NSFileTypeDirectory"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad89f75bd7af5c1cb6a16919fe56fc47d7904b3b35290300c844daa7554841c8"
+}

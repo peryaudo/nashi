@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/FileManager/destinationOfSymbolicLink_not_a_link",
+  "records": [
+    {
+      "key": "file",
+      "kind": "value",
+      "value": {
+        "code": 256,
+        "description": "The file “f” couldn’t be opened.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError"],
+        "path": "f",
+        "threw": true,
+        "underlyingCode": 22,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "f"
+      }
+    },
+    {
+      "key": "dir",
+      "kind": "value",
+      "value": {
+        "code": 256,
+        "description": "The file “d” couldn’t be opened.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError"],
+        "path": "d",
+        "threw": true,
+        "underlyingCode": 22,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "d"
+      }
+    },
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": {
+        "code": 260,
+        "description": "The file “no” couldn’t be opened because there is no such file.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError"],
+        "path": "no",
+        "threw": true,
+        "underlyingCode": 2,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "no"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7eba15eccd2a67266f1340762e430fc226aa34f89710b666beeb859afcd58fc"
+}

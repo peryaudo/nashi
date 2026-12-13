@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/createDirectory_default_permissions",
+  "records": [
+    {
+      "key": "dir",
+      "kind": "value",
+      "value": 493
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "530a5ff40d2e6710926ffe4047f1d5e0716517798041ea58196c8425a578d2f6"
+}

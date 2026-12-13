@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/enumerator_path_skip_on_file_is_noop",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c230138afc38675218d1a3fc780f13feec1a84a8cb6f2d06490be6c48ef5be5e"
+}

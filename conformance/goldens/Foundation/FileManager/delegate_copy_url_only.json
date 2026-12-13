@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/FileManager/delegate_copy_url_only",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["copy d -> e", "copy d/s -> e/s", "copy d/s/b -> e/s/b"]
+    },
+    {
+      "key": "tree",
+      "kind": "value",
+      "value": ["d", "d/s", "d/s/b", "e", "e/s", "e/s/b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a045b21e99e63251413a110e058d8b37ad8f817e2bc8a1dc4a0f18896bb49394"
+}

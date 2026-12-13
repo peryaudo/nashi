@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/FileManager/contentsOfDirectory_url_form",
+  "records": [
+    {
+      "key": "names",
+      "kind": "value",
+      "value": [".hidden", "a", "sub"]
+    },
+    {
+      "key": "allFileURLs",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "prefix",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subHasDirectoryPath",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fileHasDirectoryPath",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb130d8cfb764cdb85fc078f24f7a17188640cec1d5e4ac14433f269a164e8f5"
+}

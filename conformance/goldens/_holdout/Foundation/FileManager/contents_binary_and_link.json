@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/contents_binary_and_link",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [0, 255, 10, 13, 128]
+    },
+    {
+      "key": "throughLink",
+      "kind": "value",
+      "value": [0, 255, 10, 13, 128]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "335cabe9c2521510395aca940bdc9742afd22cb7072beae2fa1cf53524f7adc5"
+}

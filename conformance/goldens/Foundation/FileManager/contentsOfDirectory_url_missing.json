@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/FileManager/contentsOfDirectory_url_missing",
+  "records": [
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": {
+        "code": 260,
+        "description": "The file “no” couldn’t be opened because there is no such file.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError"],
+        "path": "no",
+        "threw": true,
+        "underlyingCode": 2,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "no"
+      }
+    },
+    {
+      "key": "file",
+      "kind": "value",
+      "value": {
+        "code": 256,
+        "description": "The file “f” couldn’t be opened.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError"],
+        "path": "f",
+        "threw": true,
+        "underlyingCode": 20,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "f"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65ae1b7ac3f644d99e838345e7808ceeabca46457b2be3d580f862f933ad5050"
+}

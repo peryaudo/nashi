@@ -1,0 +1,22 @@
+{
+  "probe": "Foundation/FileManager/fileExists_dot_components",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": {
+        "dirDot": true,
+        "dirDotDir": true,
+        "dot": true,
+        "dotDir": false,
+        "dotOnly": true,
+        "dotOnlyDir": true,
+        "dotdot": true,
+        "dotdotDir": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb07c7dcf5d248a837115de2bdbf4ad486c4e26b9c11964f6a63ef60d3b3030c"
+}

@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/FileManager/delegate_copy_error_proceed_true",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["copy a -> b", "copyError 516 a -> b"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "B"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "faf51d7c611bd1b32d74509f82705efa209aa4075a7fdb3208720e9387a8d3f4"
+}

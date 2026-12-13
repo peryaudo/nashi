@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/enumerator_path_symlink_not_followed",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "185d8d0e1a3df9af1484f62ffc22c5872682772025400b646cded98f1f9fe976"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_file_start",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb772e9eee2977b0b39fd96a5fbc10d0ba6f26b0289ae6375010e7ec8c704577"
+}

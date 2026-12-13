@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/copyItem_preserves_modification_date",
+  "records": [
+    {
+      "key": "source",
+      "kind": "value",
+      "value": 1000000000
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": 1000000000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f75d6618398ff5e33ba2ef6e99ce5baa7eb3abb280778b000e3d0ce2430ffde4"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/FileManager/contentsEqual_files",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "oneByte",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lengths",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "self",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3e5483376375ffd772a72eda1cf5664c5ffee6f1d25c8afa07e19e7c8948ce1"
+}

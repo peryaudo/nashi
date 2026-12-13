@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/FileManager/FileAttributeKey_raw_values",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": {
+        "appendOnly": "NSFileAppendOnly",
+        "busy": "NSFileBusy",
+        "creationDate": "NSFileCreationDate",
+        "deviceIdentifier": "NSFileDeviceIdentifier",
+        "extensionHidden": "NSFileExtensionHidden",
+        "groupOwnerAccountID": "NSFileGroupOwnerAccountID",
+        "groupOwnerAccountName": "NSFileGroupOwnerAccountName",
+        "hfsCreatorCode": "NSFileHFSCreatorCode",
+        "hfsTypeCode": "NSFileHFSTypeCode",
+        "immutable": "NSFileImmutable",
+        "modificationDate": "NSFileModificationDate",
+        "ownerAccountID": "NSFileOwnerAccountID",
+        "ownerAccountName": "NSFileOwnerAccountName",
+        "posixPermissions": "NSFilePosixPermissions",
+        "protectionKey": "NSFileProtectionKey",
+        "referenceCount": "NSFileReferenceCount",
+        "size": "NSFileSize",
+        "systemFileNumber": "NSFileSystemFileNumber",
+        "systemFreeNodes": "NSFileSystemFreeNodes",
+        "systemFreeSize": "NSFileSystemFreeSize",
+        "systemNodes": "NSFileSystemNodes",
+        "systemNumber": "NSFileSystemNumber",
+        "systemSize": "NSFileSystemSize",
+        "type": "NSFileType"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a99c4f3c36ebfd3f543d93c7fe0aa8daca5d1567784fec858eb40f4ac40692e7"
+}

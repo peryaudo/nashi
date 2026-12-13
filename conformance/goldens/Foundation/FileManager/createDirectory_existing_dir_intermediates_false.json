@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/FileManager/createDirectory_existing_dir_intermediates_false",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "code": 516,
+        "description": "The file “d” couldn’t be saved in the folder “nashi_FM_createDirectory_existing_dir_intermediates_false” because a file with the same name already exists.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError"],
+        "path": "d",
+        "threw": true,
+        "underlyingCode": 17,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "d"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2b1381a6f496c37c41b4c18d8ebfb6423c1676a74a5589efdaa7eed180b80de"
+}

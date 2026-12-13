@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/FileManager/delegate_remove_denied_top",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "left",
+      "kind": "value",
+      "value": ["d", "d/s", "d/s/b"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["remove d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17cac8ae211d8257838a55ca3b598632b9d57b774cc2a27c5d78cf12b8c2cb51"
+}

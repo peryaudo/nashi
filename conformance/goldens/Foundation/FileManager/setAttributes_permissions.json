@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/FileManager/setAttributes_permissions",
+  "records": [
+    {
+      "key": "file",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "fileBits",
+      "kind": "value",
+      "value": 416
+    },
+    {
+      "key": "dirBits",
+      "kind": "value",
+      "value": 448
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0827ede5c99d910b0124690f396f17bfddbe5a3a0b30a6c738291621b834f702"
+}

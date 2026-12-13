@@ -1,0 +1,27 @@
+{
+  "probe": "Foundation/FileManager/removeItem_url_form",
+  "records": [
+    {
+      "key": "file",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "dir",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "tree",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5de9f35652edcc9e31dc4609dfeb470830187579e390febfef9c1d0ea2e7e92c"
+}

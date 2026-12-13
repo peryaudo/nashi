@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/FileManager/delegate_link_denied_top",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "tree",
+      "kind": "value",
+      "value": ["a"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["link a -> b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d888ed3102cb47231c251dd32cec32f7be6114e946422d1711d16f8a97f5817"
+}

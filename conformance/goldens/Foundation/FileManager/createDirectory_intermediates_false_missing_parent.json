@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/FileManager/createDirectory_intermediates_false_missing_parent",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "code": 4,
+        "description": "The file “b” doesn’t exist.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError"],
+        "path": "a/b",
+        "threw": true,
+        "underlyingCode": 2,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "a/b"
+      }
+    },
+    {
+      "key": "tree",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2a3c2b6b85ab45393239d622ec85bc343f3954612737892da3cc3c845ec831e"
+}
