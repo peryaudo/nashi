@@ -203,7 +203,9 @@ that index; `len` is the value of `length`.
   `nil`; its range is the full range over which the named attribute has the same value as at the
   index, or, when the attribute is absent at the index, the full range over which it is absent;
   either is cut down to `rangeLimit` [ASm]. Other attributes do not bound this range: it is
-  about the one name.
+  about the one name. With index 0 in a run covering (0, 2) and a disjoint limit
+  of (4, 2), both L1 and L2 write (0, 0) (`u13_limit_beyond_short_run` and
+  `u13_limit_beyond_short_run_attribute`).
 - L3. Both index and `rangeLimit` must lie within the receiver [ASm].
 - L4. The longest range is found by comparing past the stored range for as long as the values
   stay the same, which is why these members are slower and why `rangeLimit` should be small
@@ -264,6 +266,9 @@ that index; `len` is the value of `length`.
   and attributes [MSm]. Self-insertion can also change attributes after the inserted text. In
   `u29_insert_self`, only the first character of `"ab"` has `k` before insertion at
   index 1. All four characters of `"aabb"` have `k` afterward, including the final b.
+  In `u29_insert_self_three_runs`, the inserted copy of `"abc"` at index 2 has
+  keys `k, j, k` while the original final c retains `i`. The target reads each
+  source run from the receiver as it stands after the preceding edits.
 - M9. `mutableString` is the characters as an `NSMutableString`; the attributed string follows
   the changes made through it and keeps its attributes in step [MSm].
 - M10. `beginEditing()` and `endEditing()` exist for subclasses to group changes; pairs may be
@@ -296,8 +301,11 @@ that index; `len` is the value of `length`.
 The pages say an exception is raised (a range exception unless noted) when:
 
 - X1. the index of `attributes(at:effectiveRange:)` or `attribute(_:at:effectiveRange:)` lies
-  beyond the end of the characters [ASm]; contradicted by `x1_attributes_empty_index0`: index 0
-  of an empty string returned;
+  beyond the end of the characters [ASm]. At index 0 of an empty string the oracle
+  contradicts this bound. Dictionary lookup returns an empty dictionary with or
+  without a range pointer (`u14_empty_text_pointer_attributes`, `x1_attributes_empty_index0`).
+  Named lookup with a range pointer returns nil (`u14_empty_text_pointer_attribute`).
+  Both supplied pointers receive (0, 0).
 - X2. the index, or any part of `rangeLimit`, of either `longestEffectiveRange` member lies
   beyond the end [ASm];
 - X3. any part of the range of `attributedSubstring(from:)` lies beyond the end [ASm];
@@ -439,8 +447,8 @@ are keys made with made-up raw values, and `"abcdef"` has length 6 under every c
   the new characters have no attribute (they bring their own, which is none) or inherit `k`.
   And `insert(_:at:)` at `len` (the same as `append(_:)` if allowed), `append(_:)` of an empty
   attributed string, `setAttributedString(_:)` of an empty one (length 0).
-- U29. Use the receiver as its own argument in M8. Append or insert `"ab"` at
-  index 1, then separately insert `"abc"` with three distinct runs at index 2.
+- U29. Use the receiver as its own argument in M8. Append `"ab"` to itself or
+  insert it into itself at index 1. Separately insert `"abc"` with three distinct runs at index 2.
   Compare the text and attributes at each index to check whether insertion
   preserves the original attributes.
 - U30. O2: `rawValue` of the two constants (2 and 1048576 if iOS agrees with [SCF]); that
@@ -644,10 +652,11 @@ now has an entry under `Foundation/Bridge` in `api-docs/Foundation.json` and a
 target declaration. The target also freezes `EnumerationOptions` so that clients
 can use its single `UInt` across the module boundary.
 
-With the area listed in `conformance/TARGET_AREAS.txt`, the flow reran
-`make conform FILTER=Foundation/NSAttributedString` against the Nashi target.
-It reported `Foundation/NSAttributedString: public 321/321 PASS`, including the
-four compile probes that name `NSRangePointer`.
+With the area listed in `conformance/TARGET_AREAS.txt`, the Nashi target passed
+the original 321 probes, including the four compile probes that name `NSRangePointer`.
+After the oracle recorded ten more probes for U13, U14, U24, U26 and U29,
+`make conform FILTER=Foundation/NSAttributedString` reported
+`Foundation/NSAttributedString: public 331/331 PASS` against the Nashi target.
 
 ## A domain to be recorded whole
 
