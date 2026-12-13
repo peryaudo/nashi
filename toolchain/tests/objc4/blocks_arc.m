@@ -102,6 +102,20 @@ int main(void)
         // As an object: in a variable of type id, as a message's argument, in another block.
         id anything = times;
         CHECK([anything isKindOfClass:objc_getClass("NSBlock")]);
+
+        // Compare an escaped block and its copy with Foundation/BlockClasses N2 and N3.
+        Class cls = object_getClass(anything);
+        CHECK(cls == (__bridge Class)(void *)_NSConcreteMallocBlock);
+        CHECK_STR(class_getName(cls), "__NSMallocBlock__");
+        id copied = [anything copy];
+        CHECK(copied == anything);
+        CHECK([copied class] == cls);
+        Class base = [cls superclass];
+        CHECK(base == objc_getClass("NSBlock"));
+        CHECK([base superclass] == [NSObject class]);
+        CHECK([[base superclass] superclass] == Nil);
+        copied = nil;
+
         id back = [button performSelector:@selector(run:) withObject:anything];
         CHECK(back == anything);
         IntBlock twice = ^(int x) { return times(times(x)); };

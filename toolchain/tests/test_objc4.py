@@ -546,7 +546,7 @@ class Blocks(Case):
     def test_under_arc_a_method_keeps_a_block_it_was_passed_and_the_block_what_it_captured(self):
         for variant in VARIANTS:
             with self.subTest(variant=variant):
-                self.runs(self.program(variant, "blocks_arc", ["blocks_arc.m"], ["-fobjc-arc"]), "blocks_arc", 29)
+                self.runs(self.program(variant, "blocks_arc", ["blocks_arc.m"], ["-fobjc-arc"]), "blocks_arc", 36)
 
     def test_without_a_blocks_runtime_a_block_is_called_and_copying_one_aborts_naming_what_is_missing(self):
         for variant in VARIANTS:

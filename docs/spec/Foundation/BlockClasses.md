@@ -179,6 +179,14 @@ at each step and checks for `NSBlock`, `NSObject`, then `Nil`. These checks exer
 message dispatch separately from `class_getSuperclass`. Only the heap chain has
 a simulator observation for comparison.
 
+### Copying a heap block under ARC
+
+In `toolchain/tests/objc4/blocks_arc.m`, a method returns a block that captures
+an object and a multiplier. The test checks its storage and registered name
+before sending `copy` through an `id` reference. It then checks identity, class
+and the superclass chain through the root. This covers the same-object copy
+seen in N3 separately from the stack-to-heap copy above.
+
 ### Registration when the Blocks runtime loads later
 
 - In `objc4/blocks_late.m`, after first use of a block, looking up
