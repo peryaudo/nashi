@@ -77,7 +77,7 @@ The conformances come from `NSObject`. The delegate is weak and its three Object
 requirements are optional. The deprecated zero-argument initializer remains an unimplemented
 declaration until the target has main-bundle metadata lookup.
 
-Before the probes of U-E5, U-E6 and U-G4 were added, the target judge reported 183 of 184 public probes passing. The oracle golden for
+With the probes of U-E5, U-E6 and U-G4 included, the target judge reported 202 of 203 public probes passing. The oracle golden for
 `c3_info_types_absent` records `absent: true`. On the Nashi target the probe fails to compile
 with `cannot find 'Bundle' in scope` at `Bundle.main.object(forInfoDictionaryKey:)`.
 That lookup belongs to the queued area `Foundation/Bundle`.
