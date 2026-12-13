@@ -321,9 +321,9 @@ Removing, copying, moving, linking
   (R68).
 - U10. `moveItem` of a file onto itself and `copyItem` of a file onto itself: error or not, and
   which code?
-- U11. `copyItem` of a directory: are the permission bits and the modification date of the copy
-  those of the source (compared with each other, not recorded as values)? Is a symbolic link
-  inside the tree copied as a link with the same text?
+- U11. `copyItem`: are the permission bits and the modification date of the copy those of the
+  source, for a regular file and for a directory, at the top and below it? Is a symbolic link
+  inside a copied tree copied as a link with the same text?
 - U12. `linkItem` of a file: `referenceCount` of both names after the link (2 each?) and equal
   `systemFileNumber` (compared, not recorded). `linkItem` of a directory: does it succeed (B9) or
   throw, and with which code?
@@ -454,8 +454,11 @@ Packages
   `destinationOfSymbolicLink_not_a_link` records Cocoa 256 with POSIX 22 for an existing
   non-link, and Cocoa 260 with POSIX 2 for a missing item.
   `moveItem_onto_itself` succeeds and `copyItem_onto_itself` throws Cocoa 516.
-- U11. `copyItem_preserves_permissions` and `copyItem_preserves_modification_date` record
-  equal modes and modification times. `copyItem_symlink_in_tree` records the copied link.
+- U11. For a regular file, `copyItem_preserves_permissions` and
+  `copyItem_preserves_modification_date` record equal modes and modification times. They say
+  nothing about a directory: that answer is what the goldens of
+  `copyItem_directory_permissions` and `copyItem_directory_modification_date` record for the
+  copied directory and its subdirectory. `copyItem_symlink_in_tree` records the copied link.
 - U12. `linkItem_file_counts` records a reference count of two for both names and equal
   file numbers. `linkItem_directory` records success and both directory trees, including
   the nested file in each tree.
