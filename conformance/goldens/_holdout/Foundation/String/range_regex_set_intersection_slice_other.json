@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/String/range_regex_set_intersection_slice_other",
+  "records": [
+    {
+      "key": "beforeMark literalLetter",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "beforeMark lettersInGreek",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "beforeMark lettersInBasicLatin",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "beforeMark lettersInLineBreak",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "afterMark literalLetter",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterMark lettersInGreek",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "afterMark lettersInBasicLatin",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterMark lettersInLineBreak",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "oneFurther literalLetter",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "oneFurther lettersInGreek",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "oneFurther lettersInBasicLatin",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "oneFurther lettersInLineBreak",
+      "kind": "value",
+      "value": [4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c9c12d481aaf4902603a4e1e4bd70292375b012c87f9af48f43dd5b36155c30"
+}
