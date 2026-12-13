@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/URLRequest/coding_archive_header_case_adds_then_set_other",
+  "records": [
+    {
+      "key": "publicKeys",
+      "kind": "value",
+      "value": ["X-TRACE-ID"]
+    },
+    {
+      "key": "publicValues",
+      "kind": "value",
+      "value": ["3"]
+    },
+    {
+      "key": "binary_plain_outerKeys",
+      "kind": "value",
+      "value": ["X-TRACE-ID"]
+    },
+    {
+      "key": "binary_plain_outerValues",
+      "kind": "value",
+      "value": ["3"]
+    },
+    {
+      "key": "binary_plain_payloadKeys",
+      "kind": "value",
+      "value": ["X-TRACE-ID"]
+    },
+    {
+      "key": "binary_plain_payloadValues",
+      "kind": "value",
+      "value": ["[3]"]
+    },
+    {
+      "key": "xml_plain_outerKeys",
+      "kind": "value",
+      "value": ["X-TRACE-ID"]
+    },
+    {
+      "key": "xml_plain_outerValues",
+      "kind": "value",
+      "value": ["3"]
+    },
+    {
+      "key": "xml_plain_payloadKeys",
+      "kind": "value",
+      "value": ["X-TRACE-ID"]
+    },
+    {
+      "key": "xml_plain_payloadValues",
+      "kind": "value",
+      "value": ["[3]"]
+    },
+    {
+      "key": "binary_secure_outerKeys",
+      "kind": "value",
+      "value": ["X-TRACE-ID"]
+    },
+    {
+      "key": "binary_secure_outerValues",
+      "kind": "value",
+      "value": ["3"]
+    },
+    {
+      "key": "binary_secure_payloadKeys",
+      "kind": "value",
+      "value": ["X-TRACE-ID"]
+    },
+    {
+      "key": "binary_secure_payloadValues",
+      "kind": "value",
+      "value": ["[3]"]
+    },
+    {
+      "key": "xml_secure_outerKeys",
+      "kind": "value",
+      "value": ["X-TRACE-ID"]
+    },
+    {
+      "key": "xml_secure_outerValues",
+      "kind": "value",
+      "value": ["3"]
+    },
+    {
+      "key": "xml_secure_payloadKeys",
+      "kind": "value",
+      "value": ["X-TRACE-ID"]
+    },
+    {
+      "key": "xml_secure_payloadValues",
+      "kind": "value",
+      "value": ["[3]"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a204dd67b23c365eaea4db5ffcb44876394ced3728dbfc07bcce65c65098773"
+}

@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/URLRequest/coding_archive_header_case_matched_accept_body",
+  "records": [
+    {
+      "key": "publicKeys",
+      "kind": "value",
+      "value": ["Accept"]
+    },
+    {
+      "key": "publicValues",
+      "kind": "value",
+      "value": ["a,b"]
+    },
+    {
+      "key": "binary_plain_outerKeys",
+      "kind": "value",
+      "value": ["Accept"]
+    },
+    {
+      "key": "binary_plain_outerValues",
+      "kind": "value",
+      "value": ["a,b"]
+    },
+    {
+      "key": "binary_plain_payloadKeys",
+      "kind": "value",
+      "value": ["Accept"]
+    },
+    {
+      "key": "binary_plain_payloadValues",
+      "kind": "value",
+      "value": ["[a,b]"]
+    },
+    {
+      "key": "xml_plain_outerKeys",
+      "kind": "value",
+      "value": ["Accept"]
+    },
+    {
+      "key": "xml_plain_outerValues",
+      "kind": "value",
+      "value": ["a,b"]
+    },
+    {
+      "key": "xml_plain_payloadKeys",
+      "kind": "value",
+      "value": ["Accept"]
+    },
+    {
+      "key": "xml_plain_payloadValues",
+      "kind": "value",
+      "value": ["[a,b]"]
+    },
+    {
+      "key": "binary_secure_outerKeys",
+      "kind": "value",
+      "value": ["Accept"]
+    },
+    {
+      "key": "binary_secure_outerValues",
+      "kind": "value",
+      "value": ["a,b"]
+    },
+    {
+      "key": "binary_secure_payloadKeys",
+      "kind": "value",
+      "value": ["Accept"]
+    },
+    {
+      "key": "binary_secure_payloadValues",
+      "kind": "value",
+      "value": ["[a,b]"]
+    },
+    {
+      "key": "xml_secure_outerKeys",
+      "kind": "value",
+      "value": ["Accept"]
+    },
+    {
+      "key": "xml_secure_outerValues",
+      "kind": "value",
+      "value": ["a,b"]
+    },
+    {
+      "key": "xml_secure_payloadKeys",
+      "kind": "value",
+      "value": ["Accept"]
+    },
+    {
+      "key": "xml_secure_payloadValues",
+      "kind": "value",
+      "value": ["[a,b]"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86d63b0ddbc5b610061aced150f764500be387f9f82d41c84b50c8ee63872e5e"
+}

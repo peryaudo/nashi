@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/URLRequest/coding_archive_header_case_adds_then_set_accept",
+  "records": [
+    {
+      "key": "publicKeys",
+      "kind": "value",
+      "value": ["Accept"]
+    },
+    {
+      "key": "publicValues",
+      "kind": "value",
+      "value": ["c"]
+    },
+    {
+      "key": "binary_plain_outerKeys",
+      "kind": "value",
+      "value": ["Accept"]
+    },
+    {
+      "key": "binary_plain_outerValues",
+      "kind": "value",
+      "value": ["c"]
+    },
+    {
+      "key": "binary_plain_payloadKeys",
+      "kind": "value",
+      "value": ["Accept"]
+    },
+    {
+      "key": "binary_plain_payloadValues",
+      "kind": "value",
+      "value": ["[c]"]
+    },
+    {
+      "key": "xml_plain_outerKeys",
+      "kind": "value",
+      "value": ["Accept"]
+    },
+    {
+      "key": "xml_plain_outerValues",
+      "kind": "value",
+      "value": ["c"]
+    },
+    {
+      "key": "xml_plain_payloadKeys",
+      "kind": "value",
+      "value": ["Accept"]
+    },
+    {
+      "key": "xml_plain_payloadValues",
+      "kind": "value",
+      "value": ["[c]"]
+    },
+    {
+      "key": "binary_secure_outerKeys",
+      "kind": "value",
+      "value": ["Accept"]
+    },
+    {
+      "key": "binary_secure_outerValues",
+      "kind": "value",
+      "value": ["c"]
+    },
+    {
+      "key": "binary_secure_payloadKeys",
+      "kind": "value",
+      "value": ["Accept"]
+    },
+    {
+      "key": "binary_secure_payloadValues",
+      "kind": "value",
+      "value": ["[c]"]
+    },
+    {
+      "key": "xml_secure_outerKeys",
+      "kind": "value",
+      "value": ["Accept"]
+    },
+    {
+      "key": "xml_secure_outerValues",
+      "kind": "value",
+      "value": ["c"]
+    },
+    {
+      "key": "xml_secure_payloadKeys",
+      "kind": "value",
+      "value": ["Accept"]
+    },
+    {
+      "key": "xml_secure_payloadValues",
+      "kind": "value",
+      "value": ["[c]"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01a911725620b8cbb92715f7d23a1352a799316a19b362ef5f02f06dd4a90618"
+}

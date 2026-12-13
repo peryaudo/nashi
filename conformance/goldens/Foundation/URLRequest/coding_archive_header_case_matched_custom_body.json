@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/URLRequest/coding_archive_header_case_matched_custom_body",
+  "records": [
+    {
+      "key": "publicKeys",
+      "kind": "value",
+      "value": ["x-key"]
+    },
+    {
+      "key": "publicValues",
+      "kind": "value",
+      "value": ["a,b"]
+    },
+    {
+      "key": "binary_plain_outerKeys",
+      "kind": "value",
+      "value": ["x-key"]
+    },
+    {
+      "key": "binary_plain_outerValues",
+      "kind": "value",
+      "value": ["a,b"]
+    },
+    {
+      "key": "binary_plain_payloadKeys",
+      "kind": "value",
+      "value": ["x-key"]
+    },
+    {
+      "key": "binary_plain_payloadValues",
+      "kind": "value",
+      "value": ["[a,b]"]
+    },
+    {
+      "key": "xml_plain_outerKeys",
+      "kind": "value",
+      "value": ["x-key"]
+    },
+    {
+      "key": "xml_plain_outerValues",
+      "kind": "value",
+      "value": ["a,b"]
+    },
+    {
+      "key": "xml_plain_payloadKeys",
+      "kind": "value",
+      "value": ["x-key"]
+    },
+    {
+      "key": "xml_plain_payloadValues",
+      "kind": "value",
+      "value": ["[a,b]"]
+    },
+    {
+      "key": "binary_secure_outerKeys",
+      "kind": "value",
+      "value": ["x-key"]
+    },
+    {
+      "key": "binary_secure_outerValues",
+      "kind": "value",
+      "value": ["a,b"]
+    },
+    {
+      "key": "binary_secure_payloadKeys",
+      "kind": "value",
+      "value": ["x-key"]
+    },
+    {
+      "key": "binary_secure_payloadValues",
+      "kind": "value",
+      "value": ["[a,b]"]
+    },
+    {
+      "key": "xml_secure_outerKeys",
+      "kind": "value",
+      "value": ["x-key"]
+    },
+    {
+      "key": "xml_secure_outerValues",
+      "kind": "value",
+      "value": ["a,b"]
+    },
+    {
+      "key": "xml_secure_payloadKeys",
+      "kind": "value",
+      "value": ["x-key"]
+    },
+    {
+      "key": "xml_secure_payloadValues",
+      "kind": "value",
+      "value": ["[a,b]"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de6f9a4bd30cd0dfebf2fd1ad9cbdf3c10b1663e5a68fded68fb235b36e7d088"
+}

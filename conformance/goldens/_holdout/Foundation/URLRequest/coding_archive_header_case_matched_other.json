@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/URLRequest/coding_archive_header_case_matched_other",
+  "records": [
+    {
+      "key": "publicKeys",
+      "kind": "value",
+      "value": ["Content-Type", "x-trace-id"]
+    },
+    {
+      "key": "publicValues",
+      "kind": "value",
+      "value": ["1,2", "t"]
+    },
+    {
+      "key": "binary_plain_outerKeys",
+      "kind": "value",
+      "value": ["Content-Type", "x-trace-id"]
+    },
+    {
+      "key": "binary_plain_outerValues",
+      "kind": "value",
+      "value": ["1,2", "t"]
+    },
+    {
+      "key": "binary_plain_payloadKeys",
+      "kind": "value",
+      "value": ["Content-Type", "x-trace-id"]
+    },
+    {
+      "key": "binary_plain_payloadValues",
+      "kind": "value",
+      "value": ["[1,2]", "[t]"]
+    },
+    {
+      "key": "xml_plain_outerKeys",
+      "kind": "value",
+      "value": ["Content-Type", "x-trace-id"]
+    },
+    {
+      "key": "xml_plain_outerValues",
+      "kind": "value",
+      "value": ["1,2", "t"]
+    },
+    {
+      "key": "xml_plain_payloadKeys",
+      "kind": "value",
+      "value": ["Content-Type", "x-trace-id"]
+    },
+    {
+      "key": "xml_plain_payloadValues",
+      "kind": "value",
+      "value": ["[1,2]", "[t]"]
+    },
+    {
+      "key": "binary_secure_outerKeys",
+      "kind": "value",
+      "value": ["Content-Type", "x-trace-id"]
+    },
+    {
+      "key": "binary_secure_outerValues",
+      "kind": "value",
+      "value": ["1,2", "t"]
+    },
+    {
+      "key": "binary_secure_payloadKeys",
+      "kind": "value",
+      "value": ["Content-Type", "x-trace-id"]
+    },
+    {
+      "key": "binary_secure_payloadValues",
+      "kind": "value",
+      "value": ["[1,2]", "[t]"]
+    },
+    {
+      "key": "xml_secure_outerKeys",
+      "kind": "value",
+      "value": ["Content-Type", "x-trace-id"]
+    },
+    {
+      "key": "xml_secure_outerValues",
+      "kind": "value",
+      "value": ["1,2", "t"]
+    },
+    {
+      "key": "xml_secure_payloadKeys",
+      "kind": "value",
+      "value": ["Content-Type", "x-trace-id"]
+    },
+    {
+      "key": "xml_secure_payloadValues",
+      "kind": "value",
+      "value": ["[1,2]", "[t]"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12c925e6b2cb574f287a2e399af0b5d736a64276f5326f9d7f6efac7f39c44d9"
+}
