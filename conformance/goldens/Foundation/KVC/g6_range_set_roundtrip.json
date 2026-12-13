@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVC/g6_range_set_roundtrip",
+  "records": [
+    {
+      "key": "location",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "back_location",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "back_length",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b91faa8211666aa5993896eecf3207122ef0717bf04dc0deecbaa2bcd4269faa"
+}
