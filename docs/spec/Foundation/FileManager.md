@@ -1217,3 +1217,9 @@ in key order and values, and the area was listed once.
 At `3dddd8322`, `filemanager-current` printed only
 `tools/conform --filter Foundation/FileManager` before `harness/long-run wait`
 reported `state=exited` and `exit=killed`. The judge returned no target verdict.
+
+At `cbb6df3b2`, the `fm-conform` run of
+`make conform FILTER=Foundation/FileManager` printed only its conform
+invocation. The long-run harness returned `state=exited` and `exit=killed`.
+The judge returned no target verdict. Both TypeIndex entries matched main in
+key order and values, and the target area was listed once.
