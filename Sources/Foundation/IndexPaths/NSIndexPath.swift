@@ -58,7 +58,7 @@ open class NSIndexPath: NSObject, NSCopying, NSSecureCoding, SharedInstanceIniti
     }
 
     @objc(initWithCoder:)
-    public required convenience init?(coder: NSCoder) {
+    public required init?(coder: NSCoder) {
         guard coder.allowsKeyedCoding,
               let data = coder.decodeObject(of: NSData.self, forKey: "NS.indexes"),
               coder.error == nil,
@@ -70,7 +70,8 @@ open class NSIndexPath: NSObject, NSCopying, NSSecureCoding, SharedInstanceIniti
         let indexes = stride(from: 0, to: bytes.count, by: MemoryLayout<Int64>.size).lazy.map { offset in
             Int(Int64(littleEndian: bytes.loadUnaligned(fromByteOffset: offset, as: Int64.self)))
         }
-        self.init(path: IndexPath(indexes: indexes))
+        path = IndexPath(indexes: indexes)
+        super.init()
     }
 
     @objc open var length: Int {
