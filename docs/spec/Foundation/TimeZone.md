@@ -332,6 +332,16 @@ explicitly; no probe depends on the default locale (PROMPT.md §7.1). The oracle
   `NSTimeZone` itself, a further subclass of the caller's class, or the class that the same call
   on `NSTimeZone` makes (`nstz_seconds_subclass_type`). [NTZ.*] does not say; O12 describes only
   the calls on `NSTimeZone`.
+- U42. The text after `time zone:` in the `description` of a Gregorian `Calendar`
+  (locale `en_US_POSIX`) assigned `TimeZone(secondsFromGMT: 0)`, `.gmt`, the zones of the
+  identifiers `GMT`, `UTC` and `GMT+0`, and `TimeZone(abbreviation: "GMT")`, with the
+  identifier and own description of the zone read back. Settles whether the calendar prints
+  `GMT` or the zone's description (`GMT (0)`), and whether that depends on the initializer
+  (`calendar_description_zero_offset_zones`).
+- U43. A secure keyed archive of `Asia/Tokyo` whose `NS.data` refers to the name string instead
+  of data: the decoded name and offset at J, nil, or the error's domain and code. Settles whether
+  a present `NS.data` of the wrong type is rejected or ignored
+  (`unarchive_known_name_data_string`).
 
 ## Not probed
 
@@ -342,13 +352,6 @@ explicitly; no probe depends on the default locale (PROMPT.md §7.1). The oracle
 - C4. Behavior after the system zone changes while the process runs (`autoupdatingCurrent`
   following it, the cached `system`, the change notification): the oracle cannot change the
   simulator's zone during a probe.
-- C5. Whether Calendar prints `GMT` for a zone created with
-  `TimeZone(secondsFromGMT: 0)`. The target formats zero-offset GMT text the
-  same way regardless of that zone's constructor. A calendar description with
-  its time zone assigned this value would settle the case.
-- C6. A secure keyed archive of `Asia/Tokyo` with `NS.data` replaced by a string.
-  The target validates the type of a present field. The decoded name and offset,
-  or the error domain and code, would settle this case.
 
 ## Ended the process
 
