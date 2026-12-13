@@ -92,6 +92,22 @@ letters and digits becomes `_`, with none at the ends. Examples:
 
 ## Not probed
 
+- Six names have no compile probe, because the oracle's SDK cannot build them: `NSArchiver`,
+  `NSUnarchiver` and `NSRealMemoryAvailable()` (the oracle's first build of the compile probes
+  did not build them: they are unavailable to iOS code), and `ProgressManager`, `ProgressReporter`
+  and `Subprogress` (iOS 27.0 names, above the oracle's iOS version, U4). Their `compileProbe` in
+  `api-docs` is null. The oracle records no compiler diagnostic in a golden, so U1 and U2 are
+  settled for these six only by the build failure, which is the evidence that they are not
+  writable. The files `compile_NSArchiver`, `compile_NSUnarchiver`, `compile_ProgressManager`,
+  `compile_ProgressReporter`, `compile_Subprogress` and `compile_NSRealMemoryAvailable` (public) and
+  `compile_ProgressManager_other` (holdout) are runtime-presence probes of the name, not compile
+  probes. They look the class up by name (`NSClassFromString`), or the symbol (`dlsym`) for the
+  function. `Subprogress` is a struct, so its lookup can only answer false and tells nothing; its
+  golden (`present` false) is kept only because a golden is never removed.
+  Oracle observation, from the goldens: `NSClassFromString` finds `NSArchiver` and `NSUnarchiver`
+  (`present` true) and does not find `ProgressManager` or `ProgressReporter` (`present` false). The
+  `NSRealMemoryAvailable` probe was rewritten after that and awaits a new golden.
+
 - The 65 names without an iOS version. No probe can build them for the simulator, and the oracle
   could record only that the build failed. Inputs that would settle the question: a probe that
   writes the name, whose golden then holds the compiler diagnostic.
