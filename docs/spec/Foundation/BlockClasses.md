@@ -27,6 +27,8 @@ Fetched 2026-12-12, one page at a time, more than one second apart.
 | [objc4t] | apple-oss-distributions/objc4, `test/cacheflush-constant.m`: https://github.com/apple-oss-distributions/objc4/blob/main/test/cacheflush-constant.m |
 | [FcS] | https://developer.apple.com/documentation/foundation/nsstringfromclass(_:) |
 | [Osup] | https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass() |
+| [Bh] | apple-oss-distributions/libclosure, `Block.h` (fetched 2026-12-13): https://github.com/apple-oss-distributions/libclosure/blob/main/Block.h |
+| [msz] | `malloc_size(3)` manual page (fetched 2026-12-13): https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/malloc_size.3.html |
 
 [BPT] and [POC] give no concrete class names. [libclosure] and [ABI] identify the
 storage areas by symbol (`_NSConcreteStackBlock`, `_NSConcreteMallocBlock`,
@@ -103,6 +105,13 @@ N11 takes the object without that cast. A Swift closure is passed to a
 implementation of an `@objc` method of a probe class, which receives the argument as
 `AnyObject` and reads its class inside the call, before any `copy` message. The sources
 do not say whether Swift copies such a block before the call.
+
+N12 asks which storage holds a block object of the named class, without naming a runtime
+symbol. It takes the object as N1 and N2 do, before any `copy` message, and records its class
+name and `allocated`: whether `malloc_size` of its address is nonzero [msz]. The control
+`classObjectAllocated` asks the same of the `NSObject` class object, which is static data. On
+Linux the probe cannot use `malloc_size` and records instead that the address lies in no
+loaded image (`dladdr`).
 
 ## Unspecified by the sources
 
@@ -222,26 +231,33 @@ of Objective-C literals (D4) remains under
 ## On the target
 
 The ELF registration in `ThirdParty/objc4/elf/objc-blocks-elf.mm` pairs each
-Blocks runtime storage symbol with the corresponding observed class name.
+Blocks runtime storage symbol with a class name the simulator has registered.
+The simulator evidence for the pairing differs from row to row.
 
-| Storage symbol | Registered name | How the simulator observed the class |
-|---|---|---|
-| `_NSConcreteStackBlock` | `__NSStackBlock__` | Registered class lookup in `n9_stack_class_lookup` |
-| `_NSConcreteMallocBlock` | `__NSMallocBlock__` | Dynamic class of Swift block objects in `n1_name_nocapture`, `n2_name_capture`, and `n3_name_copy_capture` |
-| `_NSConcreteGlobalBlock` | `__NSGlobalBlock__` | Registered class lookup in `n9_global_class_lookup` |
+| Storage symbol | Registered name | Simulator evidence for the name | Simulator evidence for the pairing with the storage area |
+|---|---|---|---|
+| `_NSConcreteStackBlock` | `__NSStackBlock__` | `n9_stack_class_lookup` | None. Inferred from the name |
+| `_NSConcreteMallocBlock` | `__NSMallocBlock__` | `n1_name_nocapture`, `n2_name_capture`, `n3_name_copy_capture` | `allocated` in `n12_heap_storage_capture` and `n12_heap_storage_nocapture` |
+| `_NSConcreteGlobalBlock` | `__NSGlobalBlock__` | `n9_global_class_lookup` | None. Inferred from the name |
+
+N9 shows that classes of the stack and global names exist under `NSBlock`. It
+does not show which blocks have them. See
+[Pairing of the stack and global names](#pairing-of-the-stack-and-global-names).
 
 Registration uses `NSBlock` as the immediate superclass for all three,
 following the superclass chains above. D4 and D6 identify the storage
 areas by their roles in construction and copying. The simulator records
 the heap name on Swift objects, including the file-scope Swift literal
 before copying in `n8_filescope_literal`. N9 confirms the registered stack
-and global names and ancestry by class lookup. The Linux BlockLiterals test below checks
+and global names and ancestry by class lookup. Giving the stack name to the
+stack area and the global name to the global area is Nashi's inference from
+the names. The Linux BlockLiterals test below checks
 which registered classes the original Objective-C literals and their copies use. The
-native runtime checks also compare each class address with its storage area, verifying
-the symbol-to-class pairing on Linux.
+native runtime checks also compare each class address with its storage area. They
+verify that Linux does what the table says, not that the simulator does.
 
-`make conform FILTER=Foundation/BlockClasses` judged the Nashi target and
-reported `Foundation/BlockClasses: public 29/29 PASS`.
+Before N12 was added, `make conform FILTER=Foundation/BlockClasses` judged the
+Nashi target and reported `Foundation/BlockClasses: public 29/29 PASS`.
 
 ### Objective-C literals and copies
 
@@ -289,6 +305,24 @@ must name the occupied class, including `__NSMallocBlock__` for the heap.
 
 ## Not probed
 
+### Pairing of the stack and global names
+
+A Swift program could compare the address of each runtime area with the class
+that `NSClassFromString` returns, for example after `dlsym`. No probe does this,
+because the areas are not public API and probes call public APIs only.
+`_NSConcreteStackBlock` and `_NSConcreteGlobalBlock` appear in `Block.h` with a
+comment reserving them for the compiler [Bh]. `_NSConcreteMallocBlock` is not
+declared there. Its appearance in Apple's OSS lets Nashi implement it, but does
+not make it an API a probe may call (PROMPT.md §2.3a).
+
+The public route is to inspect a block that lives in the area. N12 does this for
+the heap. For the stack and global areas, the Swift constructions of N1–N11 have
+produced no block of either name, and the sources name no documented API that
+promises to hand one back. The two pairings therefore have no simulator evidence.
+The inputs that would settle them are the Objective-C literals below: the class
+of an uncopied capturing literal for the stack, and of a file-scope literal for
+the global area (D4).
+
 ### Dynamic classes of Objective-C literals
 
 N9 measures class registrations and ancestry. The Swift observations in N1–N5,
@@ -300,8 +334,9 @@ copying (D4). This observation requires an Objective-C helper compiled with
 helper: `harness/oracle-request` takes only `<name>.swift` files as probes.
 A Swift literal does not stand in for the Objective-C one, since both inputs
 of N8 already have the heap class at first inspection. The N9 name lookups are
-therefore the simulator evidence for the stack and global classes, and the
-Linux BlockLiterals test checks the pairing on the target. N11 reads a
+therefore the only simulator evidence for the stack and global classes, and it
+covers their names and ancestry. The Linux BlockLiterals test checks the target
+against the inferred pairing. N11 reads a
 Swift-built block before any copy message, which needs no helper, but it
 is not an Objective-C literal either. Should the oracle
 come to build Objective-C helpers, walk the class obtained in Objective-C and
