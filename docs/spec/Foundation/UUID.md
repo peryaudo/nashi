@@ -302,9 +302,10 @@ golden of that text; each is repaired under its id.
 - `Foundation/UUID` appears once in `conformance/TARGET_AREAS.txt`.
   At commit `8b91788bf`, `make conform FILTER=Foundation/UUID` exited 0 and reported
   `Foundation/UUID: public 186/186 PASS` against the Nashi target, including the Linux compile
-  check for `random(using:)`. At `09d89e97d`, the rerun of `make conform FILTER=Foundation/UUID`
-  again ended with `harness/long-run wait uuid-conform` reporting `state=exited` and `exit=killed`
-  after printing the `tools/conform --filter Foundation/UUID` invocation. It produced no judge
+  check for `random(using:)`. The reruns at `09d89e97d` and `699c56c61`
+  ended with `harness/long-run wait uuid-conform` reporting `state=exited` and
+  `exit=killed` after printing the `tools/conform --filter Foundation/UUID`
+  invocation. Neither run produced a judge
   verdict. The API index, public probe sources, goldens, target area list, Nashi UUID sources,
   and vendored swift-foundation match the passing revision.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
