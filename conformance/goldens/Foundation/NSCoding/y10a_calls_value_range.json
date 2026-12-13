@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/y10a_calls_value_range",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["encode(Int) NS.special 4", "encode(_:forKey:) NS.rangeval.length NSNumber", "encode(_:forKey:) NS.rangeval.location NSNumber"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d03efa909b4830393764a5a638646db4502b3b4605733a1f329b20fd52ac6886"
+}

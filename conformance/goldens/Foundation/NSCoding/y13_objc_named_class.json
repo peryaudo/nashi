@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/y13_objc_named_class",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSCProbeNamedY13R2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "749d22aaa30a59b1053e44f78d4f6a49bf627f8704c2d46da4a7334490793a0a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/y10a_calls_mutable_string",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["encodeBytes NS.bytes 3 [97, 98, 99]"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a410fdc8e11440bbe354cc446dbb165f64b5a68531980a609682fd23891b1f8"
+}

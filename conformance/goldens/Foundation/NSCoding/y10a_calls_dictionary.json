@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/y10a_calls_dictionary",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["encode(_:forKey:) NS.key.0 NSString", "encode(_:forKey:) NS.object.0 NSNumber"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9d98b48ebe55959e76b9c5767b1fa4be09fecb711ac84ef261576a13149fb57"
+}

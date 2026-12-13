@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/y10a_calls_error",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["encode(Int) NSCode 7", "encode(_:forKey:) NSDomain NSString", "encode(_:forKey:) NSUserInfo NSDictionary"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9a6f7ce679b155b590ed1bc4b9b6fab0b5c31fb35a10c0c4a9d4a2c3bb158eb"
+}
