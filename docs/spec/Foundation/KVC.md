@@ -91,6 +91,9 @@ the constants. See the oracle answers below for the cases exercised.
   Array and ordered-set edits share the indexed mutation search. All three mutable
   proxies copy the current collection for a setter and edit a direct ivar in place.
   An insertion into a nil array or set ivar installs a new mutable collection.
+  For direct object writes, Nashi uses the stored property's strong ownership
+  attribute when the declaring class has no strong ivar layout. The Nashi
+  compiler emits this combination for Swift properties such as those in M0.
   Without mutation accessors, a setter or a usable ivar, all three proxies read
   the current value through `value(forKey:)` before sending the edited copy to
   the undefined-key setter (M4).
@@ -311,7 +314,10 @@ Probe names below are relative to `Foundation/KVC`.
   and false for "YES" and "no", and `s3_bool_computed_number` records true and
   false for 1 and 0. The Nashi compiler gives computed Bool and Int8 properties
   identical Objective-C property and method type encodings. The stored-field
-  lookup used by KVC cannot distinguish these computed properties.
+  lookup used by KVC can distinguish stored properties. Computed Swift Bool
+  assignments from NSString currently trap on the Nashi target. Supporting
+  this conversion while preserving the Int8 behavior requires distinct type
+  information from the toolchain.
   `s3_int8_number` writes 100, −7 and 0 for NSNumber inputs
   100, −7 and 256. See "Ended the process" for NSString assigned to Int8.
 - S4. `s4_nil_override` delivers
@@ -465,6 +471,9 @@ Earlier areas’ goldens send keys to the root class's getter:
 - M0. Add to a nil direct ordered-set ivar. For nil direct array ivars, try
   explicit insertion at index zero and record the relationship afterward.
 - M5 with an empty set and ordered set at `inner.tags`.
+- S3. Assign an NSNumber wrapping 2 to a computed Swift Bool and record the
+  resulting property value. Assign NSString to a computed Swift Int8 in an isolated
+  process to check whether the recorded stored Int8 failure also applies.
 
 ## Ended the process
 

@@ -76,6 +76,39 @@ static void *address(id object, Ivar ivar) {
     return (char *)object + ivar_getOffset(ivar);
 }
 
+// Swift classes can describe strong stored properties without an ivar layout.
+void _NashiSetKeyObjectIvar(id object, Ivar ivar, id value) {
+    const char *name = ivar_getName(ivar);
+    for (Class cls = object_getClass(object); cls; cls = class_getSuperclass(cls)) {
+        Class parent = class_getSuperclass(cls);
+        if (parent && class_getInstanceVariable(parent, name) == ivar) continue;
+        if (class_getInstanceVariable(cls, name) != ivar || class_getIvarLayout(cls)) break;
+
+        unsigned int count;
+        objc_property_t *properties = class_copyPropertyList(cls, &count);
+        BOOL strong = NO;
+        for (unsigned int index = 0; index < count && !strong; index++) {
+            char *storage = property_copyAttributeValue(properties[index], "V");
+            if (storage && strcmp(storage, name) == 0) {
+                char *ownership = property_copyAttributeValue(properties[index], "&");
+                strong = ownership != NULL;
+                free(ownership);
+            }
+            free(storage);
+        }
+        free(properties);
+        if (strong) {
+            id *slot = address(object, ivar);
+            id previous = *slot;
+            *slot = [value retain];
+            [previous release];
+            return;
+        }
+        break;
+    }
+    object_setIvarWithStrongDefault(object, ivar, value);
+}
+
 // Structures with the calling conventions of ranges and geometry values.
 typedef struct { double x, y; } Pair;
 typedef struct { Pair origin, size; } Rect;
@@ -124,7 +157,8 @@ static _Bool storedBool(id object, NSString *key, Method method, Ivar ivar) {
 
 static void writeValue(id object, NSString *key, id value, Method method, Ivar ivar, const char *type) {
     if (*type == '@' || *type == '#') {
-        if (ivar) object_setIvarWithStrongDefault(object, ivar, value);
+        if (ivar && *type == '@') _NashiSetKeyObjectIvar(object, ivar, value);
+        else if (ivar) object_setIvarWithStrongDefault(object, ivar, value);
         else ((void (*)(id, SEL, id))method_getImplementation(method))(object, method_getName(method), value);
         return;
     }

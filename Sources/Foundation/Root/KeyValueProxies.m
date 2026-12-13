@@ -8,6 +8,7 @@
 #import <objc/runtime.h>
 
 extern SEL _NashiKeySelector(NSString *, const char *, _Bool, const char *);
+extern void _NashiSetKeyObjectIvar(id, Ivar, id);
 
 @interface NSIndexSet : NSObject
 - (instancetype)initWithIndex:(NSUInteger)index;
@@ -141,7 +142,7 @@ void _NashiEditRelationship(id owner, NSString *key, NSUInteger index, id object
         } else if (!object) [target removeObjectAtIndex:index];
         else if (replace) [target replaceObjectAtIndex:index withObject:object];
         else [target insertObject:object atIndex:index];
-        if (initializeArray) object_setIvarWithStrongDefault(owner, storage, target);
+        if (initializeArray) _NashiSetKeyObjectIvar(owner, storage, target);
         finishMutation(owner, key, setter, target);
         return;
     }
@@ -264,7 +265,7 @@ id _NashiMutableArray(id owner, NSString *key) {
     if (!set) NASHI_UNIMPLEMENTED(api);
     if (adding) [set addObject:object];
     else [set removeObject:object];
-    if (initializeSet) object_setIvarWithStrongDefault(owner, storage, set);
+    if (initializeSet) _NashiSetKeyObjectIvar(owner, storage, set);
     finishMutation(owner, key, setter, set);
 }
 @end
