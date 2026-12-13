@@ -84,15 +84,21 @@ Not in this area:
   `description`) and `NSKeyedArchiver`/`NSKeyedUnarchiver`: used as inputs to observe the
   conformances, declared by their own areas.
 - Key-value coding belongs to Foundation/KVC. The public probe
-  `style_unnamed_after_percent` calls `setValue(_:forKey:)` on the formatter.
-  The Foundation API inventory lists that method only for NSMutableDictionary,
-  NSArray and NSSet. The target cannot compile this call until the inherited
-  setter is available. Apple's [accessor search rules](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/KeyValueCoding/SearchImplementation.html)
-  make `setNumberStyle:` the first setter the inherited method looks for
-  with this key. The target exposes the existing `numberStyle` property
-  to Objective-C for that lookup. The Formatters unit program calls both
-  scalar accessors through `method(for:)`. This checks the style change
-  independently of KVC's search and conversion of the boxed value.
+  `style_unnamed_after_percent` needs the inherited
+  [NSObject.setValue(_:forKey:)](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setvalue(_:forkey:)).
+  Its Swift signature is `func setValue(_ value: Any?, forKey key: String)`.
+  The Foundation inventory has entries for NSMutableDictionary, NSArray
+  and NSSet only. The target needs the NSObject entry and declaration
+  before it can compile this call. A compile probe can bind the method
+  on an NSObject instance to `(Any?, String) -> Void`.
+  Apple's [accessor search rules](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/KeyValueCoding/SearchImplementation.html)
+  make `setNumberStyle:` the first setter to try for this key. The
+  [scalar conversion rules](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/KeyValueCoding/DataTypes.html)
+  use the accessor's argument type to extract a number from the box.
+  On the target, the Formatters unit program checks the Objective-C
+  argument and return encodings of the style setter and getter against
+  `Q` (unsigned 64-bit, see NSNumber.md D5 and T2) and calls both through
+  `method(for:)`. These checks leave lookup by key and unboxing to KVC.
   The public control `style_direct_unnamed_99_after_percent` uses Swift
   assignment with the same locale, initial style and input. Both oracle
   runs record raw value 99 and "1,234.5" on the first conversion. Only
@@ -922,6 +928,19 @@ The names below use the abbreviations in the public probe index above.
 - `combo_currencyCode_set_then_style_changed` sets SEK before selecting
   plural currency. In en_US, 2 gives "2.00 US dollars". Switching the
   same formatter to accounting gives "(SEK 3.50)" for -3.5.
+- In `combo_percentSymbol_fr_FR_style_none`, the custom symbol "pct"
+  gives "30 pct" for 0.3 in fr_FR percent style and still reads "pct"
+  after switching to decimal. In `combo_minusSign_set_percent_currency`,
+  setting "neg " in en_US percent style gives "neg 30%" for -0.3 and
+  "neg $3.00" for -3 after switching to currency.
+  `combo_zeroSymbol_percent_scientific` sets "none" before selecting a
+  style and writes it for zero in percent and -0.0 in scientific.
+- In `combo_formattingContext_spellOut_de_DE`, spelling out 21 gives
+  "Ein­und­zwanzig" at the beginning of a sentence and "ein­und­zwanzig"
+  in the middle, dynamic and standalone contexts. Both words contain
+  U+00AD on each side of "und". In `combo_formattingContext_ordinal_decimal`,
+  beginning-of-sentence context gives "1,234.5" in en_US decimal style
+  and "3rd" for 3 after switching to ordinal.
 - `combo_numberStyle_significant_flag_survives` enables significant
   digits with a maximum of two before switching to percent. The flag
   remains true and 0.12345 gives "12%". In decimal style,
@@ -1017,6 +1036,13 @@ The names below use the abbreviations in the public probe index above.
   set before the width, `combo_padding_position_before_width` writes
   "12.5___ kg". With width ten set before the character,
   `combo_formatWidth_width_before_character` writes "~~~~~~12,5" in fr_FR.
+- `combo_locale_set_get_en_IN_currency` writes "₹1,23,45,678.50" for
+  12345678.5 and reads that value back. In hi_IN decimal style,
+  `combo_secondaryGroupingSize_hi_IN_set` sets the secondary size to
+  three, reads three for both sizes and writes "123,456,789".
+  In de_DE with no style selected, enabling grouping gives a size of
+  three and "1.234.568" for 1234567.891
+  (`combo_usesGroupingSeparator_true_none_de_DE`).
 - The four `combo_padding_*_percent_affixes` probes set the affixes,
   pad character, width and position in that order in fr_FR. For 0.5
   and -0.5 each inserts nine asterisks at the requested position.
@@ -1140,13 +1166,22 @@ formatted text and a parse of that text.
 - In en_IN does an explicit primary grouping size preserve the locale's
   secondary size after changing styles? Compare 12345678 in decimal
   and currency with grouping disabled and reenabled.
+- With percent and per mille symbols set to different strings, does
+  clearing just the per mille symbol restore the locale's symbol in a
+  per mille pattern? In fr_FR currency, clear a custom currency grouping
+  separator while retaining a custom decimal grouping separator. Which
+  one formats and parses 12345.5 after a switch to decimal and back?
+  In percent style, does clearing an explicit positive suffix restore
+  the percent suffix when a custom percent symbol is still set?
+- In de_DE, does setting beginning-of-sentence context before switching
+  from decimal to spell-out capitalize 21 as it does when set after
+  the switch? Compare the same text after copying and after changing
+  the context on the original. Does either form parse in both contexts?
 - With a custom negative prefix and both infinity strings set, how
   does currency style write and parse each infinity? For a partial
   parse, compare `number(from:)` and `getObjectValue` on "25% tail"
   with percent style, bounds, decimal generation and integer-only
   parsing enabled in turn.
-
-
 - Compare the same large fractional NSDecimalNumber across decimal,
   currency, accounting, ISO and plural currency styles, with and without
   a multiplier. The target passes the exact digits to ICU for unscaled

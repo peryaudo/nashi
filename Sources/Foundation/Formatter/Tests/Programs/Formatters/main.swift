@@ -7,6 +7,7 @@
 // test states. With an argument it reaches the call the argument names and must not come back.
 
 import Foundation
+import ObjectiveC
 
 nonisolated(unsafe) var checks = 0
 
@@ -291,6 +292,13 @@ do {
     f.numberStyle = .percent
     let setter = #selector(setter: NumberFormatter.numberStyle)
     let getter = #selector(getter: NumberFormatter.numberStyle)
+    // KVC needs the scalar type in the method metadata even when calling the
+    // implementation with a statically chosen signature would work.
+    let argument = method_copyArgumentType(class_getInstanceMethod(NumberFormatter.self, setter)!, 2)!
+    let result = method_copyReturnType(class_getInstanceMethod(NumberFormatter.self, getter)!)
+    defer { free(argument); free(result) }
+    check(String(cString: argument) == "Q", "setNumberStyle: takes an unsigned 64-bit integer")
+    check(String(cString: result) == "Q", "numberStyle returns an unsigned 64-bit integer")
     typealias SetStyle = @convention(c) (AnyObject, Selector, UInt) -> Void
     typealias GetStyle = @convention(c) (AnyObject, Selector) -> UInt
     let setStyle = unsafeBitCast(f.method(for: setter)!, to: SetStyle.self)
