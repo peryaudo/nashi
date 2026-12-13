@@ -1011,3 +1011,7 @@ Foundation/FileManager` before the harness reported `state=exited` and
 output and exit. At `b7385cf2c`, `filemanager-resume` printed the same
 invocation and also exited with `exit=killed`. The current suite has no
 target verdict.
+
+At `bea273d6f`, `fm-public-verify` printed only the conform invocation.
+The harness reported `state=exited` and `exit=killed` before the judge
+returned a verdict.
