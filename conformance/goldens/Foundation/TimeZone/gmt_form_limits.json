@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/TimeZone/gmt_form_limits",
+  "records": [
+    {
+      "key": "GMT+18.identifier",
+      "kind": "value",
+      "value": "GMT+1800"
+    },
+    {
+      "key": "GMT+18.offset",
+      "kind": "value",
+      "value": 64800
+    },
+    {
+      "key": "GMT+1800.identifier",
+      "kind": "value",
+      "value": "GMT+1800"
+    },
+    {
+      "key": "GMT+1800.offset",
+      "kind": "value",
+      "value": 64800
+    },
+    {
+      "key": "GMT+1801.identifier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "GMT+1801.offset",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "GMT+19.identifier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "GMT+19.offset",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "858829431145fa7cfa5db70464bbee4274c526d929911ca6315dbd828ce72c47"
+}

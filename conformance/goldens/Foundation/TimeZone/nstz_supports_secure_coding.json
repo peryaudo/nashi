@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TimeZone/nstz_supports_secure_coding",
+  "records": [
+    {
+      "key": "supports",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "422784c948835a9db23f612e0e7e0dff26a40738467e3552962b97600b278877"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/TimeZone/unarchive_renamed_zone",
+  "records": [
+    {
+      "key": "nameFound",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "Europe/London"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d29a37c2095e7a569166c22713e4c7f16ca547bf6b177105875ac6830dea1900"
+}

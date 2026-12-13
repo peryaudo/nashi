@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/TimeZone/init_seconds_int_max",
+  "records": [
+    {
+      "key": "9223372036854775807.identifier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "9223372036854775807.offset",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "9223372036854775807.abbreviation",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "158540bb3785dc19cb86e150301be649e986878a11828c6576e759846c52e569"
+}

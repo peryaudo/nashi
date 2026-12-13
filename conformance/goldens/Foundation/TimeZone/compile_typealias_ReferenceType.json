@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TimeZone/compile_typealias_ReferenceType",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7bda49143babc4220fc278ff860941b98ca1e1fcd7afba79fd3a13c47cd93855"
+}

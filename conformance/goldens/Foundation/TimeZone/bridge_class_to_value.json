@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/TimeZone/bridge_class_to_value",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": 32400
+    },
+    {
+      "key": "equalsNamed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eda1ae70e3d58ec6b8895bbc20c2d670a0a83b827f8380f1dc8f2217ed034d8e"
+}

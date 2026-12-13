@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TimeZone/compile_NSTimeZone_local",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e58c3047a77aa150e9b639c255e33fd5f87c05f604105196c7e1a5c69a90b7c5"
+}

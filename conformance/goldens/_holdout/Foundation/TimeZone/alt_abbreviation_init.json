@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/TimeZone/alt_abbreviation_init",
+  "records": [
+    {
+      "key": "CET",
+      "kind": "value",
+      "value": "Europe/Paris"
+    },
+    {
+      "key": "class.CET",
+      "kind": "value",
+      "value": "Europe/Paris"
+    },
+    {
+      "key": "IST",
+      "kind": "value",
+      "value": "Asia/Kolkata"
+    },
+    {
+      "key": "class.IST",
+      "kind": "value",
+      "value": "Asia/Kolkata"
+    },
+    {
+      "key": "BST",
+      "kind": "value",
+      "value": "Europe/London"
+    },
+    {
+      "key": "class.BST",
+      "kind": "value",
+      "value": "Europe/London"
+    },
+    {
+      "key": "HKT",
+      "kind": "value",
+      "value": "Asia/Hong_Kong"
+    },
+    {
+      "key": "class.HKT",
+      "kind": "value",
+      "value": "Asia/Hong_Kong"
+    },
+    {
+      "key": "Gmt",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "class.Gmt",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "XYZ",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "class.XYZ",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "GMT-03:00",
+      "kind": "value",
+      "value": "GMT-0300"
+    },
+    {
+      "key": "class.GMT-03:00",
+      "kind": "value",
+      "value": "GMT-0300"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6698ae1459069432b038e6b74eb668dda9c7e8381f03d6155426d04367bc841b"
+}

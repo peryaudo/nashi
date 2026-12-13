@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/TimeZone/nstz_data_header",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tzif",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4dd39115cb4c04cea5fd33a7a0aff7cfc0017e2030d779c8dfcd84488d5c5735"
+}

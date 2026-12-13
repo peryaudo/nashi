@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/TimeZone/init_identifier_unknown_names",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": " Asia/Tokyo",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "Asia/Tokyo ",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "Mars/Olympus",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a081de700a50f0529fd90c5bca5b880a3c57e2c113ecd9c6aa93e8abdcf39e6"
+}

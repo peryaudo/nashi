@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TimeZone/compile_knownTimeZoneIdentifiers",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46e0cb82f4f4cd89a8e74135742d630d544b9d100cc51e8dfca4939f52c08467"
+}

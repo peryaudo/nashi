@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/TimeZone/alt_archive_autoupdating",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["$null", "GMT"]
+    },
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["GMT", "GMT"]
+    },
+    {
+      "key": "firstAutoupdating",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9430a3bedff687984b6bd43a407e8bd03eab371a59a8a49a814ad36e3c40ecd1"
+}

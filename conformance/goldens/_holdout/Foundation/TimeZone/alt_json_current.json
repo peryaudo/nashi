@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/TimeZone/alt_json_current",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"first\":{\"autoupdating\":true,\"identifier\":\"GMT\"},\"second\":{\"identifier\":\"GMT\"}}"
+    },
+    {
+      "key": "firstAutoupdating",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondIdentifier",
+      "kind": "value",
+      "value": "GMT"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "769233f3409e55d19e91d9b0bfc4cc8d1bc8edaa3d418543febfdd3abd1aabcc"
+}

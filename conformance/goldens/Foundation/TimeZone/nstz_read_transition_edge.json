@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/TimeZone/nstz_read_transition_edge",
+  "records": [
+    {
+      "key": "763196399.offset",
+      "kind": "value",
+      "value": -18000
+    },
+    {
+      "key": "763196399.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "763196399.daylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "763196399.next",
+      "kind": "value",
+      "value": 763196400.0
+    },
+    {
+      "key": "763196400.offset",
+      "kind": "value",
+      "value": -14400
+    },
+    {
+      "key": "763196400.daylight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "763196400.daylightOffset",
+      "kind": "value",
+      "value": 3600.0
+    },
+    {
+      "key": "763196400.next",
+      "kind": "value",
+      "value": 783756000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14d9e93b14c735cd31081dd17f71f06a7fd422a72eaf729fe152d2f15f0b0370"
+}

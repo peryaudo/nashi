@@ -1,0 +1,83 @@
+{
+  "probe": "Foundation/TimeZone/text_offset_zones",
+  "records": [
+    {
+      "key": "west.description",
+      "kind": "value",
+      "value": "GMT (-18000)"
+    },
+    {
+      "key": "west.debugDescription",
+      "kind": "value",
+      "value": "GMT (-18000)"
+    },
+    {
+      "key": "west.describing",
+      "kind": "value",
+      "value": "GMT (-18000)"
+    },
+    {
+      "key": "west.reflecting",
+      "kind": "value",
+      "value": "GMT (-18000)"
+    },
+    {
+      "key": "west.interpolated",
+      "kind": "value",
+      "value": "GMT (-18000)"
+    },
+    {
+      "key": "oneSecond.description",
+      "kind": "value",
+      "value": "GMT (3601)"
+    },
+    {
+      "key": "oneSecond.debugDescription",
+      "kind": "value",
+      "value": "GMT (3601)"
+    },
+    {
+      "key": "oneSecond.describing",
+      "kind": "value",
+      "value": "GMT (3601)"
+    },
+    {
+      "key": "oneSecond.reflecting",
+      "kind": "value",
+      "value": "GMT (3601)"
+    },
+    {
+      "key": "oneSecond.interpolated",
+      "kind": "value",
+      "value": "GMT (3601)"
+    },
+    {
+      "key": "identifier0530.description",
+      "kind": "value",
+      "value": "GMT+0530"
+    },
+    {
+      "key": "identifier0530.debugDescription",
+      "kind": "value",
+      "value": "GMT+0530"
+    },
+    {
+      "key": "identifier0530.describing",
+      "kind": "value",
+      "value": "GMT+0530"
+    },
+    {
+      "key": "identifier0530.reflecting",
+      "kind": "value",
+      "value": "GMT+0530"
+    },
+    {
+      "key": "identifier0530.interpolated",
+      "kind": "value",
+      "value": "GMT+0530"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90adb6a3bedcd58a2a215f672413c7eb211f2c5b2c019f5a71d67a7b7ff1ea4e"
+}

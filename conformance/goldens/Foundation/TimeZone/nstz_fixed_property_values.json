@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/TimeZone/nstz_fixed_property_values",
+  "records": [
+    {
+      "key": "abbreviation",
+      "kind": "value",
+      "value": "GMT-4:30"
+    },
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": -16200
+    },
+    {
+      "key": "daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "daylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "next",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04ae059ef59e7c5809256649f42ba720cf02dc9d4d4a3ef0ffccf0be742c2d17"
+}

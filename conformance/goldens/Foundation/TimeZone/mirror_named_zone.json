@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/TimeZone/mirror_named_zone",
+  "records": [
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "struct"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["identifier", "tz", "abbreviation", "secondsFromGMT", "isDaylightSavingTime"]
+    },
+    {
+      "key": "value.identifier",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "value.abbreviation",
+      "kind": "value",
+      "value": "Optional(\"GMT+9\")"
+    },
+    {
+      "key": "value.secondsFromGMT",
+      "kind": "value",
+      "value": "32400"
+    },
+    {
+      "key": "value.isDaylightSavingTime",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "customCount",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28bfc64587cdc4994d3ec2333702dd6fdb57b6341fc741e90eff0df5f3841c47"
+}

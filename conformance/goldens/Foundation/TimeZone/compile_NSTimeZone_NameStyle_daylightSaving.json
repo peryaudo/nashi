@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TimeZone/compile_NSTimeZone_NameStyle_daylightSaving",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9070b0fae8dd719942f77be8614ba3c27ad212f8fb09f4db212a19d49b8219e4"
+}

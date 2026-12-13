@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/TimeZone/alt_zone_samples",
+  "records": [
+    {
+      "key": "Africa/Cairo.offsets",
+      "kind": "value",
+      "value": [7200, 10800]
+    },
+    {
+      "key": "Africa/Cairo.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+3"]
+    },
+    {
+      "key": "Africa/Cairo.names",
+      "kind": "value",
+      "value": ["Eastern European Standard Time", "Eastern European Time"]
+    },
+    {
+      "key": "America/Phoenix.offsets",
+      "kind": "value",
+      "value": [-25200, -25200]
+    },
+    {
+      "key": "America/Phoenix.abbreviations",
+      "kind": "value",
+      "value": ["MST", "MST"]
+    },
+    {
+      "key": "America/Phoenix.names",
+      "kind": "value",
+      "value": ["Mountain Standard Time", "Mountain Standard Time"]
+    },
+    {
+      "key": "Asia/Gaza.offsets",
+      "kind": "value",
+      "value": [7200, 10800]
+    },
+    {
+      "key": "Asia/Gaza.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+3"]
+    },
+    {
+      "key": "Asia/Gaza.names",
+      "kind": "value",
+      "value": ["Eastern European Standard Time", "Eastern European Time"]
+    },
+    {
+      "key": "Australia/Eucla.offsets",
+      "kind": "value",
+      "value": [31500, 31500]
+    },
+    {
+      "key": "Australia/Eucla.abbreviations",
+      "kind": "value",
+      "value": ["GMT+8:45", "GMT+8:45"]
+    },
+    {
+      "key": "Australia/Eucla.names",
+      "kind": "value",
+      "value": ["Australian Central Western Standard Time", "Australian Central Western Standard Time"]
+    },
+    {
+      "key": "Europe/Lisbon.offsets",
+      "kind": "value",
+      "value": [0, 3600]
+    },
+    {
+      "key": "Europe/Lisbon.abbreviations",
+      "kind": "value",
+      "value": ["GMT", "GMT+1"]
+    },
+    {
+      "key": "Europe/Lisbon.names",
+      "kind": "value",
+      "value": ["Western European Standard Time", "Western European Time"]
+    },
+    {
+      "key": "Pacific/Kiritimati.offsets",
+      "kind": "value",
+      "value": [50400, 50400]
+    },
+    {
+      "key": "Pacific/Kiritimati.abbreviations",
+      "kind": "value",
+      "value": ["GMT+14", "GMT+14"]
+    },
+    {
+      "key": "Pacific/Kiritimati.names",
+      "kind": "value",
+      "value": ["Line Islands Time", "Line Islands Time"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "457830655b081296131b7de6695578e4c9c1054874b8ac480f643974d9ebceec"
+}

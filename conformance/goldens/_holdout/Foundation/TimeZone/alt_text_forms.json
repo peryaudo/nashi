@@ -1,0 +1,83 @@
+{
+  "probe": "Foundation/TimeZone/alt_text_forms",
+  "records": [
+    {
+      "key": "paris.description",
+      "kind": "value",
+      "value": "Europe/Paris"
+    },
+    {
+      "key": "paris.debugDescription",
+      "kind": "value",
+      "value": "Europe/Paris"
+    },
+    {
+      "key": "paris.reflecting",
+      "kind": "value",
+      "value": "Europe/Paris"
+    },
+    {
+      "key": "jst.description",
+      "kind": "value",
+      "value": "JST"
+    },
+    {
+      "key": "jst.debugDescription",
+      "kind": "value",
+      "value": "JST"
+    },
+    {
+      "key": "jst.reflecting",
+      "kind": "value",
+      "value": "JST"
+    },
+    {
+      "key": "negative.description",
+      "kind": "value",
+      "value": "GMT-0700"
+    },
+    {
+      "key": "negative.debugDescription",
+      "kind": "value",
+      "value": "GMT-0700"
+    },
+    {
+      "key": "negative.reflecting",
+      "kind": "value",
+      "value": "GMT-0700"
+    },
+    {
+      "key": "odd.description",
+      "kind": "value",
+      "value": "GMT (-90)"
+    },
+    {
+      "key": "odd.debugDescription",
+      "kind": "value",
+      "value": "GMT (-90)"
+    },
+    {
+      "key": "odd.reflecting",
+      "kind": "value",
+      "value": "GMT (-90)"
+    },
+    {
+      "key": "large.description",
+      "kind": "value",
+      "value": "GMT (50400)"
+    },
+    {
+      "key": "large.debugDescription",
+      "kind": "value",
+      "value": "GMT (50400)"
+    },
+    {
+      "key": "large.reflecting",
+      "kind": "value",
+      "value": "GMT (50400)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "477cecd7d6ea8070c087d0588766f484b32104a9dcb80c88f4ab9ec833defeac"
+}

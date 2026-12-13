@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/TimeZone/nstz_abbreviation_absent",
+  "records": [
+    {
+      "key": "ZZZ.name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ZZZ.offset",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "pst.name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "pst.offset",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty.name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty.offset",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "GMT+9.name",
+      "kind": "value",
+      "value": "GMT+0900"
+    },
+    {
+      "key": "GMT+9.offset",
+      "kind": "value",
+      "value": 32400
+    },
+    {
+      "key": "UTC+0530.name",
+      "kind": "value",
+      "value": "GMT+0530"
+    },
+    {
+      "key": "UTC+0530.offset",
+      "kind": "value",
+      "value": 19800
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc7c79d0b70efb78a1908245bc54a131793858c1a25361860ac3f7393d148f82"
+}

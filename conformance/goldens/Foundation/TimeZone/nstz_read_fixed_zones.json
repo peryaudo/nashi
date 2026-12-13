@@ -1,0 +1,83 @@
+{
+  "probe": "Foundation/TimeZone/nstz_read_fixed_zones",
+  "records": [
+    {
+      "key": "3600.offset",
+      "kind": "value",
+      "value": 3600
+    },
+    {
+      "key": "3600.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "3600.daylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "3600.abbreviation",
+      "kind": "value",
+      "value": "GMT+1"
+    },
+    {
+      "key": "3600.next",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "-12600.offset",
+      "kind": "value",
+      "value": -12600
+    },
+    {
+      "key": "-12600.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "-12600.daylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "-12600.abbreviation",
+      "kind": "value",
+      "value": "GMT-3:30"
+    },
+    {
+      "key": "-12600.next",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "0.offset",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "0.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.daylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "0.abbreviation",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "0.next",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d3d3a7f1ceb0ce374835826dacf11961e37286400248acca8d79b5adca54687"
+}

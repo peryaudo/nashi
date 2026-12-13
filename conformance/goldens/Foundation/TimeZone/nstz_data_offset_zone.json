@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TimeZone/nstz_data_offset_zone",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb42e203ecdfa7cac5042d0e699c4a8d6b9c9b1a45f8663aa7cb0340f5a2d5c6"
+}

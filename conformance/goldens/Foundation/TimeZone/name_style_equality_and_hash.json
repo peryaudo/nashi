@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/TimeZone/name_style_equality_and_hash",
+  "records": [
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "different",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "187b5f230aea963a091d614842ba902ec93233c1375c0ffdef5303819b43723c"
+}

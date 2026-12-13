@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/TimeZone/bridge_casts_from_any",
+  "records": [
+    {
+      "key": "valueAsClass",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "valueAsValue",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "objectAsClass",
+      "kind": "value",
+      "value": "Europe/London"
+    },
+    {
+      "key": "objectAsValue",
+      "kind": "value",
+      "value": "Europe/London"
+    },
+    {
+      "key": "stringAsValue",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0c50ee9b7ccd441287d7e5a98d114e89359f4aab7223f1d2c7892c8fe02b150"
+}

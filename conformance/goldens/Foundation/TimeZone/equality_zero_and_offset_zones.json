@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/TimeZone/equality_zero_and_offset_zones",
+  "records": [
+    {
+      "key": "gmtUtc.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gmtUtc.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gmtSeconds.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gmtSeconds.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gmtStatic.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gmtStatic.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hourSeconds.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hourSeconds.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hourOneMore.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hourOneMore.hash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6a851984e099ab51837facb45ffa1f008494293ee13607a1a7a4d5f6508d984"
+}

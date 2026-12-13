@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/TimeZone/abbreviation_dictionary_returned_copy",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zone",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32cddcbdbb97ed65d0b6902ce2b94d7d690576344e162f228062242bdf80eb81"
+}

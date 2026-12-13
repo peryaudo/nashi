@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/TimeZone/reset_system_zone",
+  "records": [
+    {
+      "key": "system",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "equalsBefore",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be86a1fe0b230cfe81c78042eba256c1cdf9ca1b78866af829942564007f9b19"
+}

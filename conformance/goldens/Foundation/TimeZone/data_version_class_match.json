@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/TimeZone/data_version_class_match",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "946ffd9a615b3e16ed4f45cdb8f3856d3306562e37b332edf91cc25c40e772b2"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/TimeZone/alt_copy_and_isequal",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "JST"
+    },
+    {
+      "key": "copyEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyValue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "different",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "described",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d1821ae00e12c723e830d4b7eb897474698a4dbb424c4d425352d6082b7c024"
+}

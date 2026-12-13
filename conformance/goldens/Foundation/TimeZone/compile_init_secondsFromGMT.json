@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TimeZone/compile_init_secondsFromGMT",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "604da20c19d58955fd6abe8bd9afb50edcc16be6c3c25b6943c946217d480092"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/TimeZone/nstz_description_offset_zones",
+  "records": [
+    {
+      "key": "west.description",
+      "kind": "value",
+      "value": "GMT-0330 (GMT-3:30) offset -12600"
+    },
+    {
+      "key": "west.debugDescription",
+      "kind": "value",
+      "value": "GMT-0330 (GMT-3:30) offset -12600"
+    },
+    {
+      "key": "zero.description",
+      "kind": "value",
+      "value": "GMT (GMT) offset 0"
+    },
+    {
+      "key": "zero.debugDescription",
+      "kind": "value",
+      "value": "GMT (GMT) offset 0"
+    },
+    {
+      "key": "kolkata.description",
+      "kind": "value",
+      "value": "Asia/Kolkata (GMT+5:30) offset 19800"
+    },
+    {
+      "key": "kolkata.debugDescription",
+      "kind": "value",
+      "value": "Asia/Kolkata (GMT+5:30) offset 19800"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ca8579a5c0a8eafb146db9e4b3baf1fa790852fe7eb3242ad23124e155873d6"
+}

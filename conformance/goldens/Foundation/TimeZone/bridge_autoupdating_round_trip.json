@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/TimeZone/bridge_autoupdating_round_trip",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "local",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "localValue",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "801c25b7db8f08ce0b7a3a7934f49dda122c15f5acda6445926f9b3b5a33b8e1"
+}

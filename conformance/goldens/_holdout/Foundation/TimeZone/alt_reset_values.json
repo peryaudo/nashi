@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/TimeZone/alt_reset_values",
+  "records": [
+    {
+      "key": "beforeEquals",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "autoEquals",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e8ea18d71301b388f9cafb7d531abdd9904e33850fcf774b28bfbc403af5eb1"
+}

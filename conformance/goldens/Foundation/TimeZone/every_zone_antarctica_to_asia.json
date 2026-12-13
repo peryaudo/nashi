@@ -1,0 +1,1123 @@
+{
+  "probe": "Foundation/TimeZone/every_zone_antarctica_to_asia",
+  "records": [
+    {
+      "key": "Antarctica/Casey.offsets",
+      "kind": "value",
+      "value": [28800, 28800]
+    },
+    {
+      "key": "Antarctica/Casey.abbreviations",
+      "kind": "value",
+      "value": ["GMT+8", "GMT+8"]
+    },
+    {
+      "key": "Antarctica/Davis.offsets",
+      "kind": "value",
+      "value": [25200, 25200]
+    },
+    {
+      "key": "Antarctica/Davis.abbreviations",
+      "kind": "value",
+      "value": ["GMT+7", "GMT+7"]
+    },
+    {
+      "key": "Antarctica/DumontDUrville.offsets",
+      "kind": "value",
+      "value": [36000, 36000]
+    },
+    {
+      "key": "Antarctica/DumontDUrville.abbreviations",
+      "kind": "value",
+      "value": ["GMT+10", "GMT+10"]
+    },
+    {
+      "key": "Antarctica/Macquarie.offsets",
+      "kind": "value",
+      "value": [39600, 36000]
+    },
+    {
+      "key": "Antarctica/Macquarie.abbreviations",
+      "kind": "value",
+      "value": ["GMT+11", "GMT+10"]
+    },
+    {
+      "key": "Antarctica/Mawson.offsets",
+      "kind": "value",
+      "value": [18000, 18000]
+    },
+    {
+      "key": "Antarctica/Mawson.abbreviations",
+      "kind": "value",
+      "value": ["GMT+5", "GMT+5"]
+    },
+    {
+      "key": "Antarctica/McMurdo.offsets",
+      "kind": "value",
+      "value": [46800, 43200]
+    },
+    {
+      "key": "Antarctica/McMurdo.abbreviations",
+      "kind": "value",
+      "value": ["GMT+13", "GMT+12"]
+    },
+    {
+      "key": "Antarctica/Palmer.offsets",
+      "kind": "value",
+      "value": [-10800, -10800]
+    },
+    {
+      "key": "Antarctica/Palmer.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3", "GMT-3"]
+    },
+    {
+      "key": "Antarctica/Rothera.offsets",
+      "kind": "value",
+      "value": [-10800, -10800]
+    },
+    {
+      "key": "Antarctica/Rothera.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3", "GMT-3"]
+    },
+    {
+      "key": "Antarctica/South_Pole.offsets",
+      "kind": "value",
+      "value": [46800, 43200]
+    },
+    {
+      "key": "Antarctica/South_Pole.abbreviations",
+      "kind": "value",
+      "value": ["GMT+13", "GMT+12"]
+    },
+    {
+      "key": "Antarctica/Syowa.offsets",
+      "kind": "value",
+      "value": [10800, 10800]
+    },
+    {
+      "key": "Antarctica/Syowa.abbreviations",
+      "kind": "value",
+      "value": ["GMT+3", "GMT+3"]
+    },
+    {
+      "key": "Antarctica/Troll.offsets",
+      "kind": "value",
+      "value": [0, 7200]
+    },
+    {
+      "key": "Antarctica/Troll.abbreviations",
+      "kind": "value",
+      "value": ["GMT", "GMT+2"]
+    },
+    {
+      "key": "Antarctica/Vostok.offsets",
+      "kind": "value",
+      "value": [18000, 18000]
+    },
+    {
+      "key": "Antarctica/Vostok.abbreviations",
+      "kind": "value",
+      "value": ["GMT+5", "GMT+5"]
+    },
+    {
+      "key": "Arctic/Longyearbyen.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Arctic/Longyearbyen.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Asia/Aden.offsets",
+      "kind": "value",
+      "value": [10800, 10800]
+    },
+    {
+      "key": "Asia/Aden.abbreviations",
+      "kind": "value",
+      "value": ["GMT+3", "GMT+3"]
+    },
+    {
+      "key": "Asia/Almaty.offsets",
+      "kind": "value",
+      "value": [18000, 18000]
+    },
+    {
+      "key": "Asia/Almaty.abbreviations",
+      "kind": "value",
+      "value": ["GMT+5", "GMT+5"]
+    },
+    {
+      "key": "Asia/Amman.offsets",
+      "kind": "value",
+      "value": [10800, 10800]
+    },
+    {
+      "key": "Asia/Amman.abbreviations",
+      "kind": "value",
+      "value": ["GMT+3", "GMT+3"]
+    },
+    {
+      "key": "Asia/Anadyr.offsets",
+      "kind": "value",
+      "value": [43200, 43200]
+    },
+    {
+      "key": "Asia/Anadyr.abbreviations",
+      "kind": "value",
+      "value": ["GMT+12", "GMT+12"]
+    },
+    {
+      "key": "Asia/Aqtau.offsets",
+      "kind": "value",
+      "value": [18000, 18000]
+    },
+    {
+      "key": "Asia/Aqtau.abbreviations",
+      "kind": "value",
+      "value": ["GMT+5", "GMT+5"]
+    },
+    {
+      "key": "Asia/Aqtobe.offsets",
+      "kind": "value",
+      "value": [18000, 18000]
+    },
+    {
+      "key": "Asia/Aqtobe.abbreviations",
+      "kind": "value",
+      "value": ["GMT+5", "GMT+5"]
+    },
+    {
+      "key": "Asia/Ashgabat.offsets",
+      "kind": "value",
+      "value": [18000, 18000]
+    },
+    {
+      "key": "Asia/Ashgabat.abbreviations",
+      "kind": "value",
+      "value": ["GMT+5", "GMT+5"]
+    },
+    {
+      "key": "Asia/Atyrau.offsets",
+      "kind": "value",
+      "value": [18000, 18000]
+    },
+    {
+      "key": "Asia/Atyrau.abbreviations",
+      "kind": "value",
+      "value": ["GMT+5", "GMT+5"]
+    },
+    {
+      "key": "Asia/Baghdad.offsets",
+      "kind": "value",
+      "value": [10800, 10800]
+    },
+    {
+      "key": "Asia/Baghdad.abbreviations",
+      "kind": "value",
+      "value": ["GMT+3", "GMT+3"]
+    },
+    {
+      "key": "Asia/Bahrain.offsets",
+      "kind": "value",
+      "value": [10800, 10800]
+    },
+    {
+      "key": "Asia/Bahrain.abbreviations",
+      "kind": "value",
+      "value": ["GMT+3", "GMT+3"]
+    },
+    {
+      "key": "Asia/Baku.offsets",
+      "kind": "value",
+      "value": [14400, 14400]
+    },
+    {
+      "key": "Asia/Baku.abbreviations",
+      "kind": "value",
+      "value": ["GMT+4", "GMT+4"]
+    },
+    {
+      "key": "Asia/Bangkok.offsets",
+      "kind": "value",
+      "value": [25200, 25200]
+    },
+    {
+      "key": "Asia/Bangkok.abbreviations",
+      "kind": "value",
+      "value": ["GMT+7", "GMT+7"]
+    },
+    {
+      "key": "Asia/Barnaul.offsets",
+      "kind": "value",
+      "value": [25200, 25200]
+    },
+    {
+      "key": "Asia/Barnaul.abbreviations",
+      "kind": "value",
+      "value": ["GMT+7", "GMT+7"]
+    },
+    {
+      "key": "Asia/Beirut.offsets",
+      "kind": "value",
+      "value": [7200, 10800]
+    },
+    {
+      "key": "Asia/Beirut.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+3"]
+    },
+    {
+      "key": "Asia/Bishkek.offsets",
+      "kind": "value",
+      "value": [21600, 21600]
+    },
+    {
+      "key": "Asia/Bishkek.abbreviations",
+      "kind": "value",
+      "value": ["GMT+6", "GMT+6"]
+    },
+    {
+      "key": "Asia/Brunei.offsets",
+      "kind": "value",
+      "value": [28800, 28800]
+    },
+    {
+      "key": "Asia/Brunei.abbreviations",
+      "kind": "value",
+      "value": ["GMT+8", "GMT+8"]
+    },
+    {
+      "key": "Asia/Calcutta.offsets",
+      "kind": "value",
+      "value": [19800, 19800]
+    },
+    {
+      "key": "Asia/Calcutta.abbreviations",
+      "kind": "value",
+      "value": ["GMT+5:30", "GMT+5:30"]
+    },
+    {
+      "key": "Asia/Chita.offsets",
+      "kind": "value",
+      "value": [32400, 32400]
+    },
+    {
+      "key": "Asia/Chita.abbreviations",
+      "kind": "value",
+      "value": ["GMT+9", "GMT+9"]
+    },
+    {
+      "key": "Asia/Choibalsan.offsets",
+      "kind": "value",
+      "value": [28800, 28800]
+    },
+    {
+      "key": "Asia/Choibalsan.abbreviations",
+      "kind": "value",
+      "value": ["GMT+8", "GMT+8"]
+    },
+    {
+      "key": "Asia/Chongqing.offsets",
+      "kind": "value",
+      "value": [28800, 28800]
+    },
+    {
+      "key": "Asia/Chongqing.abbreviations",
+      "kind": "value",
+      "value": ["GMT+8", "GMT+8"]
+    },
+    {
+      "key": "Asia/Colombo.offsets",
+      "kind": "value",
+      "value": [19800, 19800]
+    },
+    {
+      "key": "Asia/Colombo.abbreviations",
+      "kind": "value",
+      "value": ["GMT+5:30", "GMT+5:30"]
+    },
+    {
+      "key": "Asia/Damascus.offsets",
+      "kind": "value",
+      "value": [10800, 10800]
+    },
+    {
+      "key": "Asia/Damascus.abbreviations",
+      "kind": "value",
+      "value": ["GMT+3", "GMT+3"]
+    },
+    {
+      "key": "Asia/Dhaka.offsets",
+      "kind": "value",
+      "value": [21600, 21600]
+    },
+    {
+      "key": "Asia/Dhaka.abbreviations",
+      "kind": "value",
+      "value": ["GMT+6", "GMT+6"]
+    },
+    {
+      "key": "Asia/Dili.offsets",
+      "kind": "value",
+      "value": [32400, 32400]
+    },
+    {
+      "key": "Asia/Dili.abbreviations",
+      "kind": "value",
+      "value": ["GMT+9", "GMT+9"]
+    },
+    {
+      "key": "Asia/Dubai.offsets",
+      "kind": "value",
+      "value": [14400, 14400]
+    },
+    {
+      "key": "Asia/Dubai.abbreviations",
+      "kind": "value",
+      "value": ["GMT+4", "GMT+4"]
+    },
+    {
+      "key": "Asia/Dushanbe.offsets",
+      "kind": "value",
+      "value": [18000, 18000]
+    },
+    {
+      "key": "Asia/Dushanbe.abbreviations",
+      "kind": "value",
+      "value": ["GMT+5", "GMT+5"]
+    },
+    {
+      "key": "Asia/Famagusta.offsets",
+      "kind": "value",
+      "value": [7200, 10800]
+    },
+    {
+      "key": "Asia/Famagusta.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+3"]
+    },
+    {
+      "key": "Asia/Gaza.offsets",
+      "kind": "value",
+      "value": [7200, 10800]
+    },
+    {
+      "key": "Asia/Gaza.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+3"]
+    },
+    {
+      "key": "Asia/Harbin.offsets",
+      "kind": "value",
+      "value": [28800, 28800]
+    },
+    {
+      "key": "Asia/Harbin.abbreviations",
+      "kind": "value",
+      "value": ["GMT+8", "GMT+8"]
+    },
+    {
+      "key": "Asia/Hebron.offsets",
+      "kind": "value",
+      "value": [7200, 10800]
+    },
+    {
+      "key": "Asia/Hebron.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+3"]
+    },
+    {
+      "key": "Asia/Ho_Chi_Minh.offsets",
+      "kind": "value",
+      "value": [25200, 25200]
+    },
+    {
+      "key": "Asia/Ho_Chi_Minh.abbreviations",
+      "kind": "value",
+      "value": ["GMT+7", "GMT+7"]
+    },
+    {
+      "key": "Asia/Hong_Kong.offsets",
+      "kind": "value",
+      "value": [28800, 28800]
+    },
+    {
+      "key": "Asia/Hong_Kong.abbreviations",
+      "kind": "value",
+      "value": ["GMT+8", "GMT+8"]
+    },
+    {
+      "key": "Asia/Hovd.offsets",
+      "kind": "value",
+      "value": [25200, 25200]
+    },
+    {
+      "key": "Asia/Hovd.abbreviations",
+      "kind": "value",
+      "value": ["GMT+7", "GMT+7"]
+    },
+    {
+      "key": "Asia/Irkutsk.offsets",
+      "kind": "value",
+      "value": [28800, 28800]
+    },
+    {
+      "key": "Asia/Irkutsk.abbreviations",
+      "kind": "value",
+      "value": ["GMT+8", "GMT+8"]
+    },
+    {
+      "key": "Asia/Jakarta.offsets",
+      "kind": "value",
+      "value": [25200, 25200]
+    },
+    {
+      "key": "Asia/Jakarta.abbreviations",
+      "kind": "value",
+      "value": ["GMT+7", "GMT+7"]
+    },
+    {
+      "key": "Asia/Jayapura.offsets",
+      "kind": "value",
+      "value": [32400, 32400]
+    },
+    {
+      "key": "Asia/Jayapura.abbreviations",
+      "kind": "value",
+      "value": ["GMT+9", "GMT+9"]
+    },
+    {
+      "key": "Asia/Jerusalem.offsets",
+      "kind": "value",
+      "value": [7200, 10800]
+    },
+    {
+      "key": "Asia/Jerusalem.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+3"]
+    },
+    {
+      "key": "Asia/Kabul.offsets",
+      "kind": "value",
+      "value": [16200, 16200]
+    },
+    {
+      "key": "Asia/Kabul.abbreviations",
+      "kind": "value",
+      "value": ["GMT+4:30", "GMT+4:30"]
+    },
+    {
+      "key": "Asia/Kamchatka.offsets",
+      "kind": "value",
+      "value": [43200, 43200]
+    },
+    {
+      "key": "Asia/Kamchatka.abbreviations",
+      "kind": "value",
+      "value": ["GMT+12", "GMT+12"]
+    },
+    {
+      "key": "Asia/Karachi.offsets",
+      "kind": "value",
+      "value": [18000, 18000]
+    },
+    {
+      "key": "Asia/Karachi.abbreviations",
+      "kind": "value",
+      "value": ["GMT+5", "GMT+5"]
+    },
+    {
+      "key": "Asia/Kashgar.offsets",
+      "kind": "value",
+      "value": [21600, 21600]
+    },
+    {
+      "key": "Asia/Kashgar.abbreviations",
+      "kind": "value",
+      "value": ["GMT+6", "GMT+6"]
+    },
+    {
+      "key": "Asia/Kathmandu.offsets",
+      "kind": "value",
+      "value": [20700, 20700]
+    },
+    {
+      "key": "Asia/Kathmandu.abbreviations",
+      "kind": "value",
+      "value": ["GMT+5:45", "GMT+5:45"]
+    },
+    {
+      "key": "Asia/Katmandu.offsets",
+      "kind": "value",
+      "value": [20700, 20700]
+    },
+    {
+      "key": "Asia/Katmandu.abbreviations",
+      "kind": "value",
+      "value": ["GMT+5:45", "GMT+5:45"]
+    },
+    {
+      "key": "Asia/Khandyga.offsets",
+      "kind": "value",
+      "value": [32400, 32400]
+    },
+    {
+      "key": "Asia/Khandyga.abbreviations",
+      "kind": "value",
+      "value": ["GMT+9", "GMT+9"]
+    },
+    {
+      "key": "Asia/Krasnoyarsk.offsets",
+      "kind": "value",
+      "value": [25200, 25200]
+    },
+    {
+      "key": "Asia/Krasnoyarsk.abbreviations",
+      "kind": "value",
+      "value": ["GMT+7", "GMT+7"]
+    },
+    {
+      "key": "Asia/Kuala_Lumpur.offsets",
+      "kind": "value",
+      "value": [28800, 28800]
+    },
+    {
+      "key": "Asia/Kuala_Lumpur.abbreviations",
+      "kind": "value",
+      "value": ["GMT+8", "GMT+8"]
+    },
+    {
+      "key": "Asia/Kuching.offsets",
+      "kind": "value",
+      "value": [28800, 28800]
+    },
+    {
+      "key": "Asia/Kuching.abbreviations",
+      "kind": "value",
+      "value": ["GMT+8", "GMT+8"]
+    },
+    {
+      "key": "Asia/Kuwait.offsets",
+      "kind": "value",
+      "value": [10800, 10800]
+    },
+    {
+      "key": "Asia/Kuwait.abbreviations",
+      "kind": "value",
+      "value": ["GMT+3", "GMT+3"]
+    },
+    {
+      "key": "Asia/Macau.offsets",
+      "kind": "value",
+      "value": [28800, 28800]
+    },
+    {
+      "key": "Asia/Macau.abbreviations",
+      "kind": "value",
+      "value": ["GMT+8", "GMT+8"]
+    },
+    {
+      "key": "Asia/Magadan.offsets",
+      "kind": "value",
+      "value": [39600, 39600]
+    },
+    {
+      "key": "Asia/Magadan.abbreviations",
+      "kind": "value",
+      "value": ["GMT+11", "GMT+11"]
+    },
+    {
+      "key": "Asia/Makassar.offsets",
+      "kind": "value",
+      "value": [28800, 28800]
+    },
+    {
+      "key": "Asia/Makassar.abbreviations",
+      "kind": "value",
+      "value": ["GMT+8", "GMT+8"]
+    },
+    {
+      "key": "Asia/Manila.offsets",
+      "kind": "value",
+      "value": [28800, 28800]
+    },
+    {
+      "key": "Asia/Manila.abbreviations",
+      "kind": "value",
+      "value": ["GMT+8", "GMT+8"]
+    },
+    {
+      "key": "Asia/Muscat.offsets",
+      "kind": "value",
+      "value": [14400, 14400]
+    },
+    {
+      "key": "Asia/Muscat.abbreviations",
+      "kind": "value",
+      "value": ["GMT+4", "GMT+4"]
+    },
+    {
+      "key": "Asia/Nicosia.offsets",
+      "kind": "value",
+      "value": [7200, 10800]
+    },
+    {
+      "key": "Asia/Nicosia.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+3"]
+    },
+    {
+      "key": "Asia/Novokuznetsk.offsets",
+      "kind": "value",
+      "value": [25200, 25200]
+    },
+    {
+      "key": "Asia/Novokuznetsk.abbreviations",
+      "kind": "value",
+      "value": ["GMT+7", "GMT+7"]
+    },
+    {
+      "key": "Asia/Novosibirsk.offsets",
+      "kind": "value",
+      "value": [25200, 25200]
+    },
+    {
+      "key": "Asia/Novosibirsk.abbreviations",
+      "kind": "value",
+      "value": ["GMT+7", "GMT+7"]
+    },
+    {
+      "key": "Asia/Omsk.offsets",
+      "kind": "value",
+      "value": [21600, 21600]
+    },
+    {
+      "key": "Asia/Omsk.abbreviations",
+      "kind": "value",
+      "value": ["GMT+6", "GMT+6"]
+    },
+    {
+      "key": "Asia/Oral.offsets",
+      "kind": "value",
+      "value": [18000, 18000]
+    },
+    {
+      "key": "Asia/Oral.abbreviations",
+      "kind": "value",
+      "value": ["GMT+5", "GMT+5"]
+    },
+    {
+      "key": "Asia/Phnom_Penh.offsets",
+      "kind": "value",
+      "value": [25200, 25200]
+    },
+    {
+      "key": "Asia/Phnom_Penh.abbreviations",
+      "kind": "value",
+      "value": ["GMT+7", "GMT+7"]
+    },
+    {
+      "key": "Asia/Pontianak.offsets",
+      "kind": "value",
+      "value": [25200, 25200]
+    },
+    {
+      "key": "Asia/Pontianak.abbreviations",
+      "kind": "value",
+      "value": ["GMT+7", "GMT+7"]
+    },
+    {
+      "key": "Asia/Pyongyang.offsets",
+      "kind": "value",
+      "value": [32400, 32400]
+    },
+    {
+      "key": "Asia/Pyongyang.abbreviations",
+      "kind": "value",
+      "value": ["GMT+9", "GMT+9"]
+    },
+    {
+      "key": "Asia/Qatar.offsets",
+      "kind": "value",
+      "value": [10800, 10800]
+    },
+    {
+      "key": "Asia/Qatar.abbreviations",
+      "kind": "value",
+      "value": ["GMT+3", "GMT+3"]
+    },
+    {
+      "key": "Asia/Qostanay.offsets",
+      "kind": "value",
+      "value": [18000, 18000]
+    },
+    {
+      "key": "Asia/Qostanay.abbreviations",
+      "kind": "value",
+      "value": ["GMT+5", "GMT+5"]
+    },
+    {
+      "key": "Asia/Qyzylorda.offsets",
+      "kind": "value",
+      "value": [18000, 18000]
+    },
+    {
+      "key": "Asia/Qyzylorda.abbreviations",
+      "kind": "value",
+      "value": ["GMT+5", "GMT+5"]
+    },
+    {
+      "key": "Asia/Rangoon.offsets",
+      "kind": "value",
+      "value": [23400, 23400]
+    },
+    {
+      "key": "Asia/Rangoon.abbreviations",
+      "kind": "value",
+      "value": ["GMT+6:30", "GMT+6:30"]
+    },
+    {
+      "key": "Asia/Riyadh.offsets",
+      "kind": "value",
+      "value": [10800, 10800]
+    },
+    {
+      "key": "Asia/Riyadh.abbreviations",
+      "kind": "value",
+      "value": ["GMT+3", "GMT+3"]
+    },
+    {
+      "key": "Asia/Sakhalin.offsets",
+      "kind": "value",
+      "value": [39600, 39600]
+    },
+    {
+      "key": "Asia/Sakhalin.abbreviations",
+      "kind": "value",
+      "value": ["GMT+11", "GMT+11"]
+    },
+    {
+      "key": "Asia/Samarkand.offsets",
+      "kind": "value",
+      "value": [18000, 18000]
+    },
+    {
+      "key": "Asia/Samarkand.abbreviations",
+      "kind": "value",
+      "value": ["GMT+5", "GMT+5"]
+    },
+    {
+      "key": "Asia/Seoul.offsets",
+      "kind": "value",
+      "value": [32400, 32400]
+    },
+    {
+      "key": "Asia/Seoul.abbreviations",
+      "kind": "value",
+      "value": ["GMT+9", "GMT+9"]
+    },
+    {
+      "key": "Asia/Shanghai.offsets",
+      "kind": "value",
+      "value": [28800, 28800]
+    },
+    {
+      "key": "Asia/Shanghai.abbreviations",
+      "kind": "value",
+      "value": ["GMT+8", "GMT+8"]
+    },
+    {
+      "key": "Asia/Singapore.offsets",
+      "kind": "value",
+      "value": [28800, 28800]
+    },
+    {
+      "key": "Asia/Singapore.abbreviations",
+      "kind": "value",
+      "value": ["GMT+8", "GMT+8"]
+    },
+    {
+      "key": "Asia/Srednekolymsk.offsets",
+      "kind": "value",
+      "value": [39600, 39600]
+    },
+    {
+      "key": "Asia/Srednekolymsk.abbreviations",
+      "kind": "value",
+      "value": ["GMT+11", "GMT+11"]
+    },
+    {
+      "key": "Asia/Taipei.offsets",
+      "kind": "value",
+      "value": [28800, 28800]
+    },
+    {
+      "key": "Asia/Taipei.abbreviations",
+      "kind": "value",
+      "value": ["GMT+8", "GMT+8"]
+    },
+    {
+      "key": "Asia/Tashkent.offsets",
+      "kind": "value",
+      "value": [18000, 18000]
+    },
+    {
+      "key": "Asia/Tashkent.abbreviations",
+      "kind": "value",
+      "value": ["GMT+5", "GMT+5"]
+    },
+    {
+      "key": "Asia/Tbilisi.offsets",
+      "kind": "value",
+      "value": [14400, 14400]
+    },
+    {
+      "key": "Asia/Tbilisi.abbreviations",
+      "kind": "value",
+      "value": ["GMT+4", "GMT+4"]
+    },
+    {
+      "key": "Asia/Tehran.offsets",
+      "kind": "value",
+      "value": [12600, 12600]
+    },
+    {
+      "key": "Asia/Tehran.abbreviations",
+      "kind": "value",
+      "value": ["GMT+3:30", "GMT+3:30"]
+    },
+    {
+      "key": "Asia/Thimphu.offsets",
+      "kind": "value",
+      "value": [21600, 21600]
+    },
+    {
+      "key": "Asia/Thimphu.abbreviations",
+      "kind": "value",
+      "value": ["GMT+6", "GMT+6"]
+    },
+    {
+      "key": "Asia/Tokyo.offsets",
+      "kind": "value",
+      "value": [32400, 32400]
+    },
+    {
+      "key": "Asia/Tokyo.abbreviations",
+      "kind": "value",
+      "value": ["GMT+9", "GMT+9"]
+    },
+    {
+      "key": "Asia/Tomsk.offsets",
+      "kind": "value",
+      "value": [25200, 25200]
+    },
+    {
+      "key": "Asia/Tomsk.abbreviations",
+      "kind": "value",
+      "value": ["GMT+7", "GMT+7"]
+    },
+    {
+      "key": "Asia/Ulaanbaatar.offsets",
+      "kind": "value",
+      "value": [28800, 28800]
+    },
+    {
+      "key": "Asia/Ulaanbaatar.abbreviations",
+      "kind": "value",
+      "value": ["GMT+8", "GMT+8"]
+    },
+    {
+      "key": "Asia/Urumqi.offsets",
+      "kind": "value",
+      "value": [21600, 21600]
+    },
+    {
+      "key": "Asia/Urumqi.abbreviations",
+      "kind": "value",
+      "value": ["GMT+6", "GMT+6"]
+    },
+    {
+      "key": "Asia/Ust-Nera.offsets",
+      "kind": "value",
+      "value": [36000, 36000]
+    },
+    {
+      "key": "Asia/Ust-Nera.abbreviations",
+      "kind": "value",
+      "value": ["GMT+10", "GMT+10"]
+    },
+    {
+      "key": "Asia/Vientiane.offsets",
+      "kind": "value",
+      "value": [25200, 25200]
+    },
+    {
+      "key": "Asia/Vientiane.abbreviations",
+      "kind": "value",
+      "value": ["GMT+7", "GMT+7"]
+    },
+    {
+      "key": "Asia/Vladivostok.offsets",
+      "kind": "value",
+      "value": [36000, 36000]
+    },
+    {
+      "key": "Asia/Vladivostok.abbreviations",
+      "kind": "value",
+      "value": ["GMT+10", "GMT+10"]
+    },
+    {
+      "key": "Asia/Yakutsk.offsets",
+      "kind": "value",
+      "value": [32400, 32400]
+    },
+    {
+      "key": "Asia/Yakutsk.abbreviations",
+      "kind": "value",
+      "value": ["GMT+9", "GMT+9"]
+    },
+    {
+      "key": "Asia/Yangon.offsets",
+      "kind": "value",
+      "value": [23400, 23400]
+    },
+    {
+      "key": "Asia/Yangon.abbreviations",
+      "kind": "value",
+      "value": ["GMT+6:30", "GMT+6:30"]
+    },
+    {
+      "key": "Asia/Yekaterinburg.offsets",
+      "kind": "value",
+      "value": [18000, 18000]
+    },
+    {
+      "key": "Asia/Yekaterinburg.abbreviations",
+      "kind": "value",
+      "value": ["GMT+5", "GMT+5"]
+    },
+    {
+      "key": "Asia/Yerevan.offsets",
+      "kind": "value",
+      "value": [14400, 14400]
+    },
+    {
+      "key": "Asia/Yerevan.abbreviations",
+      "kind": "value",
+      "value": ["GMT+4", "GMT+4"]
+    },
+    {
+      "key": "Atlantic/Azores.offsets",
+      "kind": "value",
+      "value": [-3600, 0]
+    },
+    {
+      "key": "Atlantic/Azores.abbreviations",
+      "kind": "value",
+      "value": ["GMT-1", "GMT"]
+    },
+    {
+      "key": "Atlantic/Bermuda.offsets",
+      "kind": "value",
+      "value": [-14400, -10800]
+    },
+    {
+      "key": "Atlantic/Bermuda.abbreviations",
+      "kind": "value",
+      "value": ["AST", "ADT"]
+    },
+    {
+      "key": "Atlantic/Canary.offsets",
+      "kind": "value",
+      "value": [0, 3600]
+    },
+    {
+      "key": "Atlantic/Canary.abbreviations",
+      "kind": "value",
+      "value": ["GMT", "GMT+1"]
+    },
+    {
+      "key": "Atlantic/Cape_Verde.offsets",
+      "kind": "value",
+      "value": [-3600, -3600]
+    },
+    {
+      "key": "Atlantic/Cape_Verde.abbreviations",
+      "kind": "value",
+      "value": ["GMT-1", "GMT-1"]
+    },
+    {
+      "key": "Atlantic/Faroe.offsets",
+      "kind": "value",
+      "value": [0, 3600]
+    },
+    {
+      "key": "Atlantic/Faroe.abbreviations",
+      "kind": "value",
+      "value": ["GMT", "GMT+1"]
+    },
+    {
+      "key": "Atlantic/Madeira.offsets",
+      "kind": "value",
+      "value": [0, 3600]
+    },
+    {
+      "key": "Atlantic/Madeira.abbreviations",
+      "kind": "value",
+      "value": ["GMT", "GMT+1"]
+    },
+    {
+      "key": "Atlantic/Reykjavik.offsets",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "Atlantic/Reykjavik.abbreviations",
+      "kind": "value",
+      "value": ["GMT", "GMT"]
+    },
+    {
+      "key": "Atlantic/South_Georgia.offsets",
+      "kind": "value",
+      "value": [-7200, -7200]
+    },
+    {
+      "key": "Atlantic/South_Georgia.abbreviations",
+      "kind": "value",
+      "value": ["GMT-2", "GMT-2"]
+    },
+    {
+      "key": "Atlantic/St_Helena.offsets",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "Atlantic/St_Helena.abbreviations",
+      "kind": "value",
+      "value": ["GMT", "GMT"]
+    },
+    {
+      "key": "Atlantic/Stanley.offsets",
+      "kind": "value",
+      "value": [-10800, -10800]
+    },
+    {
+      "key": "Atlantic/Stanley.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3", "GMT-3"]
+    },
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12de5776a4eef7b24c5cd9098f172edc991d56a6e8d107051a4d2eb101904e41"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/TimeZone/gmt_static_values",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "abbreviation",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "daylight",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5583ac1971f85701055e25900bcffa1b5da0346d87e360be31b02080530219fd"
+}

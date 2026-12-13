@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/TimeZone/names_zero_and_offset_zones",
+  "records": [
+    {
+      "key": "GMT.en_US",
+      "kind": "value",
+      "value": ["Greenwich Mean Time", "GMT", "Greenwich Mean Time", "GMT", "Greenwich Mean Time", "GMT"]
+    },
+    {
+      "key": "GMT.ja_JP",
+      "kind": "value",
+      "value": ["グリニッジ標準時", "GMT", "グリニッジ標準時", "GMT", "グリニッジ標準時", "GMT"]
+    },
+    {
+      "key": "GMT.none",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT", "GMT", "GMT", "GMT"]
+    },
+    {
+      "key": "UTC.en_US",
+      "kind": "value",
+      "value": ["Greenwich Mean Time", "GMT", "GMT", "GMT", "Greenwich Mean Time", "GMT"]
+    },
+    {
+      "key": "UTC.ja_JP",
+      "kind": "value",
+      "value": ["グリニッジ標準時", "GMT", "GMT", "GMT", "グリニッジ標準時", "GMT"]
+    },
+    {
+      "key": "UTC.none",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT", "GMT", "GMT", "GMT"]
+    },
+    {
+      "key": "identifier0530.en_US",
+      "kind": "value",
+      "value": ["GMT+05:30", "GMT+5:30", "GMT+05:30", "GMT+5:30", "GMT+05:30", "GMT+5:30"]
+    },
+    {
+      "key": "identifier0530.ja_JP",
+      "kind": "value",
+      "value": ["GMT+05:30", "GMT+5:30", "GMT+05:30", "GMT+5:30", "GMT+05:30", "GMT+5:30"]
+    },
+    {
+      "key": "identifier0530.none",
+      "kind": "value",
+      "value": ["GMT+05:30", "GMT+5:30", "GMT+05:30", "GMT+5:30", "GMT+05:30", "GMT+5:30"]
+    },
+    {
+      "key": "seconds19800.en_US",
+      "kind": "value",
+      "value": ["GMT+05:30", "GMT+5:30", "GMT+05:30", "GMT+5:30", "GMT+05:30", "GMT+5:30"]
+    },
+    {
+      "key": "seconds19800.ja_JP",
+      "kind": "value",
+      "value": ["GMT+05:30", "GMT+5:30", "GMT+05:30", "GMT+5:30", "GMT+05:30", "GMT+5:30"]
+    },
+    {
+      "key": "seconds19800.none",
+      "kind": "value",
+      "value": ["GMT+05:30", "GMT+5:30", "GMT+05:30", "GMT+5:30", "GMT+05:30", "GMT+5:30"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3aac613c0f0580b5ff69508e1865fea8aababca648c5b2e6752d6975ee8cb9b"
+}

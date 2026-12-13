@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/TimeZone/init_identifier_aliases",
+  "records": [
+    {
+      "key": "Asia/Calcutta",
+      "kind": "value",
+      "value": "Asia/Calcutta"
+    },
+    {
+      "key": "Asia/Kolkata",
+      "kind": "value",
+      "value": "Asia/Kolkata"
+    },
+    {
+      "key": "US/Eastern",
+      "kind": "value",
+      "value": "US/Eastern"
+    },
+    {
+      "key": "Europe/Kiev",
+      "kind": "value",
+      "value": "Europe/Kiev"
+    },
+    {
+      "key": "Europe/Kyiv",
+      "kind": "value",
+      "value": "Europe/Kyiv"
+    },
+    {
+      "key": "America/Buenos_Aires",
+      "kind": "value",
+      "value": "America/Buenos_Aires"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d65a5009905f7b04382185dd0d74e73d89a3fc1de16c652e93b755c43a99fb7"
+}

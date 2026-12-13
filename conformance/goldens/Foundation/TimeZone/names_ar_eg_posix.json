@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/TimeZone/names_ar_eg_posix",
+  "records": [
+    {
+      "key": "America/New_York.ar_EG",
+      "kind": "value",
+      "value": ["التوقيت الرسمي الشرقي لأمريكا الشمالية", "غرينتش-٥", "التوقيت الصيفي الشرقي لأمريكا الشمالية", "غرينتش-٤", "التوقيت الشرقي لأمريكا الشمالية", "توقيت نيويورك"]
+    },
+    {
+      "key": "America/New_York.en_US_POSIX",
+      "kind": "value",
+      "value": ["Eastern Standard Time", "EST", "Eastern Daylight Time", "EDT", "Eastern Time", "ET"]
+    },
+    {
+      "key": "Europe/London.ar_EG",
+      "kind": "value",
+      "value": ["غرينتش", "غرينتش", "توقيت بريطانيا الصيفي", "غرينتش+١", "توقيت المملكة المتحدة", "توقيت المملكة المتحدة"]
+    },
+    {
+      "key": "Europe/London.en_US_POSIX",
+      "kind": "value",
+      "value": ["GMT", "GMT", "British Summer Time", "GMT+1", "United Kingdom Time", "United Kingdom Time"]
+    },
+    {
+      "key": "Asia/Tokyo.ar_EG",
+      "kind": "value",
+      "value": ["توقيت اليابان الرسمي", "غرينتش+٩", "توقيت اليابان الصيفي", "غرينتش+٩", "توقيت اليابان الرسمي", "توقيت اليابان"]
+    },
+    {
+      "key": "Asia/Tokyo.en_US_POSIX",
+      "kind": "value",
+      "value": ["Japan Standard Time", "GMT+9", "Japan Daylight Time", "GMT+9", "Japan Standard Time", "Japan Time"]
+    },
+    {
+      "key": "Asia/Kolkata.ar_EG",
+      "kind": "value",
+      "value": ["توقيت الهند", "غرينتش+٥:٣٠", "غرينتش+٠٥:٣٠", "غرينتش+٥:٣٠", "توقيت الهند", "توقيت الهند"]
+    },
+    {
+      "key": "Asia/Kolkata.en_US_POSIX",
+      "kind": "value",
+      "value": ["India Standard Time", "GMT+5:30", "GMT+05:30", "GMT+5:30", "India Standard Time", "India Time"]
+    },
+    {
+      "key": "Australia/Lord_Howe.ar_EG",
+      "kind": "value",
+      "value": ["توقيت لورد هاو الرسمي", "غرينتش+١٠:٣٠", "التوقيت الصيفي للورد هاو", "غرينتش+١١", "توقيت لورد هاو", "توقيت لورد هاو"]
+    },
+    {
+      "key": "Australia/Lord_Howe.en_US_POSIX",
+      "kind": "value",
+      "value": ["Lord Howe Standard Time", "GMT+10:30", "Lord Howe Daylight Time", "GMT+11", "Lord Howe Time", "Lord Howe Time"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "380a8db83f3e3737244bd8a0b7df82955e1fc808760ff3f40c2266c333986afd"
+}

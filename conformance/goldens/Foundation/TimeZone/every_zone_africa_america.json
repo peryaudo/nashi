@@ -1,0 +1,2063 @@
+{
+  "probe": "Foundation/TimeZone/every_zone_africa_america",
+  "records": [
+    {
+      "key": "Africa/Abidjan.offsets",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "Africa/Abidjan.abbreviations",
+      "kind": "value",
+      "value": ["GMT", "GMT"]
+    },
+    {
+      "key": "Africa/Accra.offsets",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "Africa/Accra.abbreviations",
+      "kind": "value",
+      "value": ["GMT", "GMT"]
+    },
+    {
+      "key": "Africa/Addis_Ababa.offsets",
+      "kind": "value",
+      "value": [10800, 10800]
+    },
+    {
+      "key": "Africa/Addis_Ababa.abbreviations",
+      "kind": "value",
+      "value": ["GMT+3", "GMT+3"]
+    },
+    {
+      "key": "Africa/Algiers.offsets",
+      "kind": "value",
+      "value": [3600, 3600]
+    },
+    {
+      "key": "Africa/Algiers.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+1"]
+    },
+    {
+      "key": "Africa/Asmara.offsets",
+      "kind": "value",
+      "value": [10800, 10800]
+    },
+    {
+      "key": "Africa/Asmara.abbreviations",
+      "kind": "value",
+      "value": ["GMT+3", "GMT+3"]
+    },
+    {
+      "key": "Africa/Bamako.offsets",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "Africa/Bamako.abbreviations",
+      "kind": "value",
+      "value": ["GMT", "GMT"]
+    },
+    {
+      "key": "Africa/Bangui.offsets",
+      "kind": "value",
+      "value": [3600, 3600]
+    },
+    {
+      "key": "Africa/Bangui.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+1"]
+    },
+    {
+      "key": "Africa/Banjul.offsets",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "Africa/Banjul.abbreviations",
+      "kind": "value",
+      "value": ["GMT", "GMT"]
+    },
+    {
+      "key": "Africa/Bissau.offsets",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "Africa/Bissau.abbreviations",
+      "kind": "value",
+      "value": ["GMT", "GMT"]
+    },
+    {
+      "key": "Africa/Blantyre.offsets",
+      "kind": "value",
+      "value": [7200, 7200]
+    },
+    {
+      "key": "Africa/Blantyre.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+2"]
+    },
+    {
+      "key": "Africa/Brazzaville.offsets",
+      "kind": "value",
+      "value": [3600, 3600]
+    },
+    {
+      "key": "Africa/Brazzaville.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+1"]
+    },
+    {
+      "key": "Africa/Bujumbura.offsets",
+      "kind": "value",
+      "value": [7200, 7200]
+    },
+    {
+      "key": "Africa/Bujumbura.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+2"]
+    },
+    {
+      "key": "Africa/Cairo.offsets",
+      "kind": "value",
+      "value": [7200, 10800]
+    },
+    {
+      "key": "Africa/Cairo.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+3"]
+    },
+    {
+      "key": "Africa/Casablanca.offsets",
+      "kind": "value",
+      "value": [3600, 3600]
+    },
+    {
+      "key": "Africa/Casablanca.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+1"]
+    },
+    {
+      "key": "Africa/Ceuta.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Africa/Ceuta.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Africa/Conakry.offsets",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "Africa/Conakry.abbreviations",
+      "kind": "value",
+      "value": ["GMT", "GMT"]
+    },
+    {
+      "key": "Africa/Dakar.offsets",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "Africa/Dakar.abbreviations",
+      "kind": "value",
+      "value": ["GMT", "GMT"]
+    },
+    {
+      "key": "Africa/Dar_es_Salaam.offsets",
+      "kind": "value",
+      "value": [10800, 10800]
+    },
+    {
+      "key": "Africa/Dar_es_Salaam.abbreviations",
+      "kind": "value",
+      "value": ["GMT+3", "GMT+3"]
+    },
+    {
+      "key": "Africa/Djibouti.offsets",
+      "kind": "value",
+      "value": [10800, 10800]
+    },
+    {
+      "key": "Africa/Djibouti.abbreviations",
+      "kind": "value",
+      "value": ["GMT+3", "GMT+3"]
+    },
+    {
+      "key": "Africa/Douala.offsets",
+      "kind": "value",
+      "value": [3600, 3600]
+    },
+    {
+      "key": "Africa/Douala.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+1"]
+    },
+    {
+      "key": "Africa/El_Aaiun.offsets",
+      "kind": "value",
+      "value": [3600, 3600]
+    },
+    {
+      "key": "Africa/El_Aaiun.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+1"]
+    },
+    {
+      "key": "Africa/Freetown.offsets",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "Africa/Freetown.abbreviations",
+      "kind": "value",
+      "value": ["GMT", "GMT"]
+    },
+    {
+      "key": "Africa/Gaborone.offsets",
+      "kind": "value",
+      "value": [7200, 7200]
+    },
+    {
+      "key": "Africa/Gaborone.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+2"]
+    },
+    {
+      "key": "Africa/Harare.offsets",
+      "kind": "value",
+      "value": [7200, 7200]
+    },
+    {
+      "key": "Africa/Harare.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+2"]
+    },
+    {
+      "key": "Africa/Johannesburg.offsets",
+      "kind": "value",
+      "value": [7200, 7200]
+    },
+    {
+      "key": "Africa/Johannesburg.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+2"]
+    },
+    {
+      "key": "Africa/Juba.offsets",
+      "kind": "value",
+      "value": [7200, 7200]
+    },
+    {
+      "key": "Africa/Juba.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+2"]
+    },
+    {
+      "key": "Africa/Kampala.offsets",
+      "kind": "value",
+      "value": [10800, 10800]
+    },
+    {
+      "key": "Africa/Kampala.abbreviations",
+      "kind": "value",
+      "value": ["GMT+3", "GMT+3"]
+    },
+    {
+      "key": "Africa/Khartoum.offsets",
+      "kind": "value",
+      "value": [7200, 7200]
+    },
+    {
+      "key": "Africa/Khartoum.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+2"]
+    },
+    {
+      "key": "Africa/Kigali.offsets",
+      "kind": "value",
+      "value": [7200, 7200]
+    },
+    {
+      "key": "Africa/Kigali.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+2"]
+    },
+    {
+      "key": "Africa/Kinshasa.offsets",
+      "kind": "value",
+      "value": [3600, 3600]
+    },
+    {
+      "key": "Africa/Kinshasa.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+1"]
+    },
+    {
+      "key": "Africa/Lagos.offsets",
+      "kind": "value",
+      "value": [3600, 3600]
+    },
+    {
+      "key": "Africa/Lagos.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+1"]
+    },
+    {
+      "key": "Africa/Libreville.offsets",
+      "kind": "value",
+      "value": [3600, 3600]
+    },
+    {
+      "key": "Africa/Libreville.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+1"]
+    },
+    {
+      "key": "Africa/Lome.offsets",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "Africa/Lome.abbreviations",
+      "kind": "value",
+      "value": ["GMT", "GMT"]
+    },
+    {
+      "key": "Africa/Luanda.offsets",
+      "kind": "value",
+      "value": [3600, 3600]
+    },
+    {
+      "key": "Africa/Luanda.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+1"]
+    },
+    {
+      "key": "Africa/Lubumbashi.offsets",
+      "kind": "value",
+      "value": [7200, 7200]
+    },
+    {
+      "key": "Africa/Lubumbashi.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+2"]
+    },
+    {
+      "key": "Africa/Lusaka.offsets",
+      "kind": "value",
+      "value": [7200, 7200]
+    },
+    {
+      "key": "Africa/Lusaka.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+2"]
+    },
+    {
+      "key": "Africa/Malabo.offsets",
+      "kind": "value",
+      "value": [3600, 3600]
+    },
+    {
+      "key": "Africa/Malabo.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+1"]
+    },
+    {
+      "key": "Africa/Maputo.offsets",
+      "kind": "value",
+      "value": [7200, 7200]
+    },
+    {
+      "key": "Africa/Maputo.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+2"]
+    },
+    {
+      "key": "Africa/Maseru.offsets",
+      "kind": "value",
+      "value": [7200, 7200]
+    },
+    {
+      "key": "Africa/Maseru.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+2"]
+    },
+    {
+      "key": "Africa/Mbabane.offsets",
+      "kind": "value",
+      "value": [7200, 7200]
+    },
+    {
+      "key": "Africa/Mbabane.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+2"]
+    },
+    {
+      "key": "Africa/Mogadishu.offsets",
+      "kind": "value",
+      "value": [10800, 10800]
+    },
+    {
+      "key": "Africa/Mogadishu.abbreviations",
+      "kind": "value",
+      "value": ["GMT+3", "GMT+3"]
+    },
+    {
+      "key": "Africa/Monrovia.offsets",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "Africa/Monrovia.abbreviations",
+      "kind": "value",
+      "value": ["GMT", "GMT"]
+    },
+    {
+      "key": "Africa/Nairobi.offsets",
+      "kind": "value",
+      "value": [10800, 10800]
+    },
+    {
+      "key": "Africa/Nairobi.abbreviations",
+      "kind": "value",
+      "value": ["GMT+3", "GMT+3"]
+    },
+    {
+      "key": "Africa/Ndjamena.offsets",
+      "kind": "value",
+      "value": [3600, 3600]
+    },
+    {
+      "key": "Africa/Ndjamena.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+1"]
+    },
+    {
+      "key": "Africa/Niamey.offsets",
+      "kind": "value",
+      "value": [3600, 3600]
+    },
+    {
+      "key": "Africa/Niamey.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+1"]
+    },
+    {
+      "key": "Africa/Nouakchott.offsets",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "Africa/Nouakchott.abbreviations",
+      "kind": "value",
+      "value": ["GMT", "GMT"]
+    },
+    {
+      "key": "Africa/Ouagadougou.offsets",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "Africa/Ouagadougou.abbreviations",
+      "kind": "value",
+      "value": ["GMT", "GMT"]
+    },
+    {
+      "key": "Africa/Porto-Novo.offsets",
+      "kind": "value",
+      "value": [3600, 3600]
+    },
+    {
+      "key": "Africa/Porto-Novo.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+1"]
+    },
+    {
+      "key": "Africa/Sao_Tome.offsets",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "Africa/Sao_Tome.abbreviations",
+      "kind": "value",
+      "value": ["GMT", "GMT"]
+    },
+    {
+      "key": "Africa/Tripoli.offsets",
+      "kind": "value",
+      "value": [7200, 7200]
+    },
+    {
+      "key": "Africa/Tripoli.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+2"]
+    },
+    {
+      "key": "Africa/Tunis.offsets",
+      "kind": "value",
+      "value": [3600, 3600]
+    },
+    {
+      "key": "Africa/Tunis.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+1"]
+    },
+    {
+      "key": "Africa/Windhoek.offsets",
+      "kind": "value",
+      "value": [7200, 7200]
+    },
+    {
+      "key": "Africa/Windhoek.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+2"]
+    },
+    {
+      "key": "America/Adak.offsets",
+      "kind": "value",
+      "value": [-36000, -32400]
+    },
+    {
+      "key": "America/Adak.abbreviations",
+      "kind": "value",
+      "value": ["HAST", "HADT"]
+    },
+    {
+      "key": "America/Anchorage.offsets",
+      "kind": "value",
+      "value": [-32400, -28800]
+    },
+    {
+      "key": "America/Anchorage.abbreviations",
+      "kind": "value",
+      "value": ["AKST", "AKDT"]
+    },
+    {
+      "key": "America/Anguilla.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/Anguilla.abbreviations",
+      "kind": "value",
+      "value": ["AST", "AST"]
+    },
+    {
+      "key": "America/Antigua.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/Antigua.abbreviations",
+      "kind": "value",
+      "value": ["AST", "AST"]
+    },
+    {
+      "key": "America/Araguaina.offsets",
+      "kind": "value",
+      "value": [-10800, -10800]
+    },
+    {
+      "key": "America/Araguaina.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3", "GMT-3"]
+    },
+    {
+      "key": "America/Argentina/Buenos_Aires.offsets",
+      "kind": "value",
+      "value": [-10800, -10800]
+    },
+    {
+      "key": "America/Argentina/Buenos_Aires.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3", "GMT-3"]
+    },
+    {
+      "key": "America/Argentina/Catamarca.offsets",
+      "kind": "value",
+      "value": [-10800, -10800]
+    },
+    {
+      "key": "America/Argentina/Catamarca.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3", "GMT-3"]
+    },
+    {
+      "key": "America/Argentina/Cordoba.offsets",
+      "kind": "value",
+      "value": [-10800, -10800]
+    },
+    {
+      "key": "America/Argentina/Cordoba.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3", "GMT-3"]
+    },
+    {
+      "key": "America/Argentina/Jujuy.offsets",
+      "kind": "value",
+      "value": [-10800, -10800]
+    },
+    {
+      "key": "America/Argentina/Jujuy.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3", "GMT-3"]
+    },
+    {
+      "key": "America/Argentina/La_Rioja.offsets",
+      "kind": "value",
+      "value": [-10800, -10800]
+    },
+    {
+      "key": "America/Argentina/La_Rioja.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3", "GMT-3"]
+    },
+    {
+      "key": "America/Argentina/Mendoza.offsets",
+      "kind": "value",
+      "value": [-10800, -10800]
+    },
+    {
+      "key": "America/Argentina/Mendoza.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3", "GMT-3"]
+    },
+    {
+      "key": "America/Argentina/Rio_Gallegos.offsets",
+      "kind": "value",
+      "value": [-10800, -10800]
+    },
+    {
+      "key": "America/Argentina/Rio_Gallegos.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3", "GMT-3"]
+    },
+    {
+      "key": "America/Argentina/Salta.offsets",
+      "kind": "value",
+      "value": [-10800, -10800]
+    },
+    {
+      "key": "America/Argentina/Salta.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3", "GMT-3"]
+    },
+    {
+      "key": "America/Argentina/San_Juan.offsets",
+      "kind": "value",
+      "value": [-10800, -10800]
+    },
+    {
+      "key": "America/Argentina/San_Juan.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3", "GMT-3"]
+    },
+    {
+      "key": "America/Argentina/San_Luis.offsets",
+      "kind": "value",
+      "value": [-10800, -10800]
+    },
+    {
+      "key": "America/Argentina/San_Luis.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3", "GMT-3"]
+    },
+    {
+      "key": "America/Argentina/Tucuman.offsets",
+      "kind": "value",
+      "value": [-10800, -10800]
+    },
+    {
+      "key": "America/Argentina/Tucuman.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3", "GMT-3"]
+    },
+    {
+      "key": "America/Argentina/Ushuaia.offsets",
+      "kind": "value",
+      "value": [-10800, -10800]
+    },
+    {
+      "key": "America/Argentina/Ushuaia.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3", "GMT-3"]
+    },
+    {
+      "key": "America/Aruba.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/Aruba.abbreviations",
+      "kind": "value",
+      "value": ["AST", "AST"]
+    },
+    {
+      "key": "America/Asuncion.offsets",
+      "kind": "value",
+      "value": [-10800, -10800]
+    },
+    {
+      "key": "America/Asuncion.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3", "GMT-3"]
+    },
+    {
+      "key": "America/Atikokan.offsets",
+      "kind": "value",
+      "value": [-18000, -18000]
+    },
+    {
+      "key": "America/Atikokan.abbreviations",
+      "kind": "value",
+      "value": ["EST", "EST"]
+    },
+    {
+      "key": "America/Bahia.offsets",
+      "kind": "value",
+      "value": [-10800, -10800]
+    },
+    {
+      "key": "America/Bahia.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3", "GMT-3"]
+    },
+    {
+      "key": "America/Bahia_Banderas.offsets",
+      "kind": "value",
+      "value": [-21600, -21600]
+    },
+    {
+      "key": "America/Bahia_Banderas.abbreviations",
+      "kind": "value",
+      "value": ["CST", "CST"]
+    },
+    {
+      "key": "America/Barbados.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/Barbados.abbreviations",
+      "kind": "value",
+      "value": ["AST", "AST"]
+    },
+    {
+      "key": "America/Belem.offsets",
+      "kind": "value",
+      "value": [-10800, -10800]
+    },
+    {
+      "key": "America/Belem.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3", "GMT-3"]
+    },
+    {
+      "key": "America/Belize.offsets",
+      "kind": "value",
+      "value": [-21600, -21600]
+    },
+    {
+      "key": "America/Belize.abbreviations",
+      "kind": "value",
+      "value": ["CST", "CST"]
+    },
+    {
+      "key": "America/Blanc-Sablon.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/Blanc-Sablon.abbreviations",
+      "kind": "value",
+      "value": ["AST", "AST"]
+    },
+    {
+      "key": "America/Boa_Vista.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/Boa_Vista.abbreviations",
+      "kind": "value",
+      "value": ["GMT-4", "GMT-4"]
+    },
+    {
+      "key": "America/Bogota.offsets",
+      "kind": "value",
+      "value": [-18000, -18000]
+    },
+    {
+      "key": "America/Bogota.abbreviations",
+      "kind": "value",
+      "value": ["GMT-5", "GMT-5"]
+    },
+    {
+      "key": "America/Boise.offsets",
+      "kind": "value",
+      "value": [-25200, -21600]
+    },
+    {
+      "key": "America/Boise.abbreviations",
+      "kind": "value",
+      "value": ["MST", "MDT"]
+    },
+    {
+      "key": "America/Cambridge_Bay.offsets",
+      "kind": "value",
+      "value": [-25200, -21600]
+    },
+    {
+      "key": "America/Cambridge_Bay.abbreviations",
+      "kind": "value",
+      "value": ["MST", "MDT"]
+    },
+    {
+      "key": "America/Campo_Grande.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/Campo_Grande.abbreviations",
+      "kind": "value",
+      "value": ["GMT-4", "GMT-4"]
+    },
+    {
+      "key": "America/Cancun.offsets",
+      "kind": "value",
+      "value": [-18000, -18000]
+    },
+    {
+      "key": "America/Cancun.abbreviations",
+      "kind": "value",
+      "value": ["EST", "EST"]
+    },
+    {
+      "key": "America/Caracas.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/Caracas.abbreviations",
+      "kind": "value",
+      "value": ["GMT-4", "GMT-4"]
+    },
+    {
+      "key": "America/Cayenne.offsets",
+      "kind": "value",
+      "value": [-10800, -10800]
+    },
+    {
+      "key": "America/Cayenne.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3", "GMT-3"]
+    },
+    {
+      "key": "America/Cayman.offsets",
+      "kind": "value",
+      "value": [-18000, -18000]
+    },
+    {
+      "key": "America/Cayman.abbreviations",
+      "kind": "value",
+      "value": ["EST", "EST"]
+    },
+    {
+      "key": "America/Chicago.offsets",
+      "kind": "value",
+      "value": [-21600, -18000]
+    },
+    {
+      "key": "America/Chicago.abbreviations",
+      "kind": "value",
+      "value": ["CST", "CDT"]
+    },
+    {
+      "key": "America/Chihuahua.offsets",
+      "kind": "value",
+      "value": [-21600, -21600]
+    },
+    {
+      "key": "America/Chihuahua.abbreviations",
+      "kind": "value",
+      "value": ["CST", "CST"]
+    },
+    {
+      "key": "America/Ciudad_Juarez.offsets",
+      "kind": "value",
+      "value": [-25200, -21600]
+    },
+    {
+      "key": "America/Ciudad_Juarez.abbreviations",
+      "kind": "value",
+      "value": ["MST", "MDT"]
+    },
+    {
+      "key": "America/Costa_Rica.offsets",
+      "kind": "value",
+      "value": [-21600, -21600]
+    },
+    {
+      "key": "America/Costa_Rica.abbreviations",
+      "kind": "value",
+      "value": ["CST", "CST"]
+    },
+    {
+      "key": "America/Coyhaique.offsets",
+      "kind": "value",
+      "value": [-10800, -10800]
+    },
+    {
+      "key": "America/Coyhaique.abbreviations",
+      "kind": "value",
+      "value": ["GMT-4", "GMT-4"]
+    },
+    {
+      "key": "America/Creston.offsets",
+      "kind": "value",
+      "value": [-25200, -25200]
+    },
+    {
+      "key": "America/Creston.abbreviations",
+      "kind": "value",
+      "value": ["MST", "MST"]
+    },
+    {
+      "key": "America/Cuiaba.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/Cuiaba.abbreviations",
+      "kind": "value",
+      "value": ["GMT-4", "GMT-4"]
+    },
+    {
+      "key": "America/Curacao.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/Curacao.abbreviations",
+      "kind": "value",
+      "value": ["AST", "AST"]
+    },
+    {
+      "key": "America/Danmarkshavn.offsets",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "America/Danmarkshavn.abbreviations",
+      "kind": "value",
+      "value": ["GMT", "GMT"]
+    },
+    {
+      "key": "America/Dawson.offsets",
+      "kind": "value",
+      "value": [-25200, -25200]
+    },
+    {
+      "key": "America/Dawson.abbreviations",
+      "kind": "value",
+      "value": ["GMT-7", "GMT-7"]
+    },
+    {
+      "key": "America/Dawson_Creek.offsets",
+      "kind": "value",
+      "value": [-25200, -25200]
+    },
+    {
+      "key": "America/Dawson_Creek.abbreviations",
+      "kind": "value",
+      "value": ["MST", "MST"]
+    },
+    {
+      "key": "America/Denver.offsets",
+      "kind": "value",
+      "value": [-25200, -21600]
+    },
+    {
+      "key": "America/Denver.abbreviations",
+      "kind": "value",
+      "value": ["MST", "MDT"]
+    },
+    {
+      "key": "America/Detroit.offsets",
+      "kind": "value",
+      "value": [-18000, -14400]
+    },
+    {
+      "key": "America/Detroit.abbreviations",
+      "kind": "value",
+      "value": ["EST", "EDT"]
+    },
+    {
+      "key": "America/Dominica.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/Dominica.abbreviations",
+      "kind": "value",
+      "value": ["AST", "AST"]
+    },
+    {
+      "key": "America/Edmonton.offsets",
+      "kind": "value",
+      "value": [-25200, -21600]
+    },
+    {
+      "key": "America/Edmonton.abbreviations",
+      "kind": "value",
+      "value": ["MST", "MDT"]
+    },
+    {
+      "key": "America/Eirunepe.offsets",
+      "kind": "value",
+      "value": [-18000, -18000]
+    },
+    {
+      "key": "America/Eirunepe.abbreviations",
+      "kind": "value",
+      "value": ["GMT-5", "GMT-5"]
+    },
+    {
+      "key": "America/El_Salvador.offsets",
+      "kind": "value",
+      "value": [-21600, -21600]
+    },
+    {
+      "key": "America/El_Salvador.abbreviations",
+      "kind": "value",
+      "value": ["CST", "CST"]
+    },
+    {
+      "key": "America/Fort_Nelson.offsets",
+      "kind": "value",
+      "value": [-25200, -25200]
+    },
+    {
+      "key": "America/Fort_Nelson.abbreviations",
+      "kind": "value",
+      "value": ["MST", "MST"]
+    },
+    {
+      "key": "America/Fortaleza.offsets",
+      "kind": "value",
+      "value": [-10800, -10800]
+    },
+    {
+      "key": "America/Fortaleza.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3", "GMT-3"]
+    },
+    {
+      "key": "America/Glace_Bay.offsets",
+      "kind": "value",
+      "value": [-14400, -10800]
+    },
+    {
+      "key": "America/Glace_Bay.abbreviations",
+      "kind": "value",
+      "value": ["AST", "ADT"]
+    },
+    {
+      "key": "America/Godthab.offsets",
+      "kind": "value",
+      "value": [-7200, -3600]
+    },
+    {
+      "key": "America/Godthab.abbreviations",
+      "kind": "value",
+      "value": ["GMT-2", "GMT-1"]
+    },
+    {
+      "key": "America/Goose_Bay.offsets",
+      "kind": "value",
+      "value": [-14400, -10800]
+    },
+    {
+      "key": "America/Goose_Bay.abbreviations",
+      "kind": "value",
+      "value": ["AST", "ADT"]
+    },
+    {
+      "key": "America/Grand_Turk.offsets",
+      "kind": "value",
+      "value": [-18000, -14400]
+    },
+    {
+      "key": "America/Grand_Turk.abbreviations",
+      "kind": "value",
+      "value": ["EST", "EDT"]
+    },
+    {
+      "key": "America/Grenada.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/Grenada.abbreviations",
+      "kind": "value",
+      "value": ["AST", "AST"]
+    },
+    {
+      "key": "America/Guadeloupe.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/Guadeloupe.abbreviations",
+      "kind": "value",
+      "value": ["AST", "AST"]
+    },
+    {
+      "key": "America/Guatemala.offsets",
+      "kind": "value",
+      "value": [-21600, -21600]
+    },
+    {
+      "key": "America/Guatemala.abbreviations",
+      "kind": "value",
+      "value": ["CST", "CST"]
+    },
+    {
+      "key": "America/Guayaquil.offsets",
+      "kind": "value",
+      "value": [-18000, -18000]
+    },
+    {
+      "key": "America/Guayaquil.abbreviations",
+      "kind": "value",
+      "value": ["GMT-5", "GMT-5"]
+    },
+    {
+      "key": "America/Guyana.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/Guyana.abbreviations",
+      "kind": "value",
+      "value": ["GMT-4", "GMT-4"]
+    },
+    {
+      "key": "America/Halifax.offsets",
+      "kind": "value",
+      "value": [-14400, -10800]
+    },
+    {
+      "key": "America/Halifax.abbreviations",
+      "kind": "value",
+      "value": ["AST", "ADT"]
+    },
+    {
+      "key": "America/Havana.offsets",
+      "kind": "value",
+      "value": [-18000, -14400]
+    },
+    {
+      "key": "America/Havana.abbreviations",
+      "kind": "value",
+      "value": ["GMT-5", "GMT-4"]
+    },
+    {
+      "key": "America/Hermosillo.offsets",
+      "kind": "value",
+      "value": [-25200, -25200]
+    },
+    {
+      "key": "America/Hermosillo.abbreviations",
+      "kind": "value",
+      "value": ["GMT-7", "GMT-7"]
+    },
+    {
+      "key": "America/Indiana/Indianapolis.offsets",
+      "kind": "value",
+      "value": [-18000, -14400]
+    },
+    {
+      "key": "America/Indiana/Indianapolis.abbreviations",
+      "kind": "value",
+      "value": ["EST", "EDT"]
+    },
+    {
+      "key": "America/Indiana/Knox.offsets",
+      "kind": "value",
+      "value": [-21600, -18000]
+    },
+    {
+      "key": "America/Indiana/Knox.abbreviations",
+      "kind": "value",
+      "value": ["CST", "CDT"]
+    },
+    {
+      "key": "America/Indiana/Marengo.offsets",
+      "kind": "value",
+      "value": [-18000, -14400]
+    },
+    {
+      "key": "America/Indiana/Marengo.abbreviations",
+      "kind": "value",
+      "value": ["EST", "EDT"]
+    },
+    {
+      "key": "America/Indiana/Petersburg.offsets",
+      "kind": "value",
+      "value": [-18000, -14400]
+    },
+    {
+      "key": "America/Indiana/Petersburg.abbreviations",
+      "kind": "value",
+      "value": ["EST", "EDT"]
+    },
+    {
+      "key": "America/Indiana/Tell_City.offsets",
+      "kind": "value",
+      "value": [-21600, -18000]
+    },
+    {
+      "key": "America/Indiana/Tell_City.abbreviations",
+      "kind": "value",
+      "value": ["CST", "CDT"]
+    },
+    {
+      "key": "America/Indiana/Vevay.offsets",
+      "kind": "value",
+      "value": [-18000, -14400]
+    },
+    {
+      "key": "America/Indiana/Vevay.abbreviations",
+      "kind": "value",
+      "value": ["EST", "EDT"]
+    },
+    {
+      "key": "America/Indiana/Vincennes.offsets",
+      "kind": "value",
+      "value": [-18000, -14400]
+    },
+    {
+      "key": "America/Indiana/Vincennes.abbreviations",
+      "kind": "value",
+      "value": ["EST", "EDT"]
+    },
+    {
+      "key": "America/Indiana/Winamac.offsets",
+      "kind": "value",
+      "value": [-18000, -14400]
+    },
+    {
+      "key": "America/Indiana/Winamac.abbreviations",
+      "kind": "value",
+      "value": ["EST", "EDT"]
+    },
+    {
+      "key": "America/Inuvik.offsets",
+      "kind": "value",
+      "value": [-25200, -21600]
+    },
+    {
+      "key": "America/Inuvik.abbreviations",
+      "kind": "value",
+      "value": ["MST", "MDT"]
+    },
+    {
+      "key": "America/Iqaluit.offsets",
+      "kind": "value",
+      "value": [-18000, -14400]
+    },
+    {
+      "key": "America/Iqaluit.abbreviations",
+      "kind": "value",
+      "value": ["EST", "EDT"]
+    },
+    {
+      "key": "America/Jamaica.offsets",
+      "kind": "value",
+      "value": [-18000, -18000]
+    },
+    {
+      "key": "America/Jamaica.abbreviations",
+      "kind": "value",
+      "value": ["EST", "EST"]
+    },
+    {
+      "key": "America/Juneau.offsets",
+      "kind": "value",
+      "value": [-32400, -28800]
+    },
+    {
+      "key": "America/Juneau.abbreviations",
+      "kind": "value",
+      "value": ["AKST", "AKDT"]
+    },
+    {
+      "key": "America/Kentucky/Louisville.offsets",
+      "kind": "value",
+      "value": [-18000, -14400]
+    },
+    {
+      "key": "America/Kentucky/Louisville.abbreviations",
+      "kind": "value",
+      "value": ["EST", "EDT"]
+    },
+    {
+      "key": "America/Kentucky/Monticello.offsets",
+      "kind": "value",
+      "value": [-18000, -14400]
+    },
+    {
+      "key": "America/Kentucky/Monticello.abbreviations",
+      "kind": "value",
+      "value": ["EST", "EDT"]
+    },
+    {
+      "key": "America/Kralendijk.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/Kralendijk.abbreviations",
+      "kind": "value",
+      "value": ["AST", "AST"]
+    },
+    {
+      "key": "America/La_Paz.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/La_Paz.abbreviations",
+      "kind": "value",
+      "value": ["GMT-4", "GMT-4"]
+    },
+    {
+      "key": "America/Lima.offsets",
+      "kind": "value",
+      "value": [-18000, -18000]
+    },
+    {
+      "key": "America/Lima.abbreviations",
+      "kind": "value",
+      "value": ["GMT-5", "GMT-5"]
+    },
+    {
+      "key": "America/Los_Angeles.offsets",
+      "kind": "value",
+      "value": [-28800, -25200]
+    },
+    {
+      "key": "America/Los_Angeles.abbreviations",
+      "kind": "value",
+      "value": ["PST", "PDT"]
+    },
+    {
+      "key": "America/Lower_Princes.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/Lower_Princes.abbreviations",
+      "kind": "value",
+      "value": ["AST", "AST"]
+    },
+    {
+      "key": "America/Maceio.offsets",
+      "kind": "value",
+      "value": [-10800, -10800]
+    },
+    {
+      "key": "America/Maceio.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3", "GMT-3"]
+    },
+    {
+      "key": "America/Managua.offsets",
+      "kind": "value",
+      "value": [-21600, -21600]
+    },
+    {
+      "key": "America/Managua.abbreviations",
+      "kind": "value",
+      "value": ["CST", "CST"]
+    },
+    {
+      "key": "America/Manaus.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/Manaus.abbreviations",
+      "kind": "value",
+      "value": ["GMT-4", "GMT-4"]
+    },
+    {
+      "key": "America/Marigot.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/Marigot.abbreviations",
+      "kind": "value",
+      "value": ["AST", "AST"]
+    },
+    {
+      "key": "America/Martinique.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/Martinique.abbreviations",
+      "kind": "value",
+      "value": ["AST", "AST"]
+    },
+    {
+      "key": "America/Matamoros.offsets",
+      "kind": "value",
+      "value": [-21600, -18000]
+    },
+    {
+      "key": "America/Matamoros.abbreviations",
+      "kind": "value",
+      "value": ["CST", "CDT"]
+    },
+    {
+      "key": "America/Mazatlan.offsets",
+      "kind": "value",
+      "value": [-25200, -25200]
+    },
+    {
+      "key": "America/Mazatlan.abbreviations",
+      "kind": "value",
+      "value": ["GMT-7", "GMT-7"]
+    },
+    {
+      "key": "America/Menominee.offsets",
+      "kind": "value",
+      "value": [-21600, -18000]
+    },
+    {
+      "key": "America/Menominee.abbreviations",
+      "kind": "value",
+      "value": ["CST", "CDT"]
+    },
+    {
+      "key": "America/Merida.offsets",
+      "kind": "value",
+      "value": [-21600, -21600]
+    },
+    {
+      "key": "America/Merida.abbreviations",
+      "kind": "value",
+      "value": ["CST", "CST"]
+    },
+    {
+      "key": "America/Metlakatla.offsets",
+      "kind": "value",
+      "value": [-32400, -28800]
+    },
+    {
+      "key": "America/Metlakatla.abbreviations",
+      "kind": "value",
+      "value": ["AKST", "AKDT"]
+    },
+    {
+      "key": "America/Mexico_City.offsets",
+      "kind": "value",
+      "value": [-21600, -21600]
+    },
+    {
+      "key": "America/Mexico_City.abbreviations",
+      "kind": "value",
+      "value": ["CST", "CST"]
+    },
+    {
+      "key": "America/Miquelon.offsets",
+      "kind": "value",
+      "value": [-10800, -7200]
+    },
+    {
+      "key": "America/Miquelon.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3", "GMT-2"]
+    },
+    {
+      "key": "America/Moncton.offsets",
+      "kind": "value",
+      "value": [-14400, -10800]
+    },
+    {
+      "key": "America/Moncton.abbreviations",
+      "kind": "value",
+      "value": ["AST", "ADT"]
+    },
+    {
+      "key": "America/Monterrey.offsets",
+      "kind": "value",
+      "value": [-21600, -21600]
+    },
+    {
+      "key": "America/Monterrey.abbreviations",
+      "kind": "value",
+      "value": ["CST", "CST"]
+    },
+    {
+      "key": "America/Montevideo.offsets",
+      "kind": "value",
+      "value": [-10800, -10800]
+    },
+    {
+      "key": "America/Montevideo.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3", "GMT-3"]
+    },
+    {
+      "key": "America/Montreal.offsets",
+      "kind": "value",
+      "value": [-18000, -14400]
+    },
+    {
+      "key": "America/Montreal.abbreviations",
+      "kind": "value",
+      "value": ["EST", "EDT"]
+    },
+    {
+      "key": "America/Montserrat.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/Montserrat.abbreviations",
+      "kind": "value",
+      "value": ["AST", "AST"]
+    },
+    {
+      "key": "America/Nassau.offsets",
+      "kind": "value",
+      "value": [-18000, -14400]
+    },
+    {
+      "key": "America/Nassau.abbreviations",
+      "kind": "value",
+      "value": ["EST", "EDT"]
+    },
+    {
+      "key": "America/New_York.offsets",
+      "kind": "value",
+      "value": [-18000, -14400]
+    },
+    {
+      "key": "America/New_York.abbreviations",
+      "kind": "value",
+      "value": ["EST", "EDT"]
+    },
+    {
+      "key": "America/Nipigon.offsets",
+      "kind": "value",
+      "value": [-18000, -14400]
+    },
+    {
+      "key": "America/Nipigon.abbreviations",
+      "kind": "value",
+      "value": ["EST", "EDT"]
+    },
+    {
+      "key": "America/Nome.offsets",
+      "kind": "value",
+      "value": [-32400, -28800]
+    },
+    {
+      "key": "America/Nome.abbreviations",
+      "kind": "value",
+      "value": ["AKST", "AKDT"]
+    },
+    {
+      "key": "America/Noronha.offsets",
+      "kind": "value",
+      "value": [-7200, -7200]
+    },
+    {
+      "key": "America/Noronha.abbreviations",
+      "kind": "value",
+      "value": ["GMT-2", "GMT-2"]
+    },
+    {
+      "key": "America/North_Dakota/Beulah.offsets",
+      "kind": "value",
+      "value": [-21600, -18000]
+    },
+    {
+      "key": "America/North_Dakota/Beulah.abbreviations",
+      "kind": "value",
+      "value": ["CST", "CDT"]
+    },
+    {
+      "key": "America/North_Dakota/Center.offsets",
+      "kind": "value",
+      "value": [-21600, -18000]
+    },
+    {
+      "key": "America/North_Dakota/Center.abbreviations",
+      "kind": "value",
+      "value": ["CST", "CDT"]
+    },
+    {
+      "key": "America/North_Dakota/New_Salem.offsets",
+      "kind": "value",
+      "value": [-21600, -18000]
+    },
+    {
+      "key": "America/North_Dakota/New_Salem.abbreviations",
+      "kind": "value",
+      "value": ["CST", "CDT"]
+    },
+    {
+      "key": "America/Nuuk.offsets",
+      "kind": "value",
+      "value": [-7200, -3600]
+    },
+    {
+      "key": "America/Nuuk.abbreviations",
+      "kind": "value",
+      "value": ["GMT-2", "GMT-1"]
+    },
+    {
+      "key": "America/Ojinaga.offsets",
+      "kind": "value",
+      "value": [-21600, -18000]
+    },
+    {
+      "key": "America/Ojinaga.abbreviations",
+      "kind": "value",
+      "value": ["CST", "CDT"]
+    },
+    {
+      "key": "America/Panama.offsets",
+      "kind": "value",
+      "value": [-18000, -18000]
+    },
+    {
+      "key": "America/Panama.abbreviations",
+      "kind": "value",
+      "value": ["EST", "EST"]
+    },
+    {
+      "key": "America/Pangnirtung.offsets",
+      "kind": "value",
+      "value": [-18000, -14400]
+    },
+    {
+      "key": "America/Pangnirtung.abbreviations",
+      "kind": "value",
+      "value": ["EST", "EDT"]
+    },
+    {
+      "key": "America/Paramaribo.offsets",
+      "kind": "value",
+      "value": [-10800, -10800]
+    },
+    {
+      "key": "America/Paramaribo.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3", "GMT-3"]
+    },
+    {
+      "key": "America/Phoenix.offsets",
+      "kind": "value",
+      "value": [-25200, -25200]
+    },
+    {
+      "key": "America/Phoenix.abbreviations",
+      "kind": "value",
+      "value": ["MST", "MST"]
+    },
+    {
+      "key": "America/Port-au-Prince.offsets",
+      "kind": "value",
+      "value": [-18000, -14400]
+    },
+    {
+      "key": "America/Port-au-Prince.abbreviations",
+      "kind": "value",
+      "value": ["EST", "EDT"]
+    },
+    {
+      "key": "America/Port_of_Spain.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/Port_of_Spain.abbreviations",
+      "kind": "value",
+      "value": ["AST", "AST"]
+    },
+    {
+      "key": "America/Porto_Velho.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/Porto_Velho.abbreviations",
+      "kind": "value",
+      "value": ["GMT-4", "GMT-4"]
+    },
+    {
+      "key": "America/Puerto_Rico.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/Puerto_Rico.abbreviations",
+      "kind": "value",
+      "value": ["AST", "AST"]
+    },
+    {
+      "key": "America/Punta_Arenas.offsets",
+      "kind": "value",
+      "value": [-10800, -10800]
+    },
+    {
+      "key": "America/Punta_Arenas.abbreviations",
+      "kind": "value",
+      "value": ["GMT-4", "GMT-4"]
+    },
+    {
+      "key": "America/Rainy_River.offsets",
+      "kind": "value",
+      "value": [-21600, -18000]
+    },
+    {
+      "key": "America/Rainy_River.abbreviations",
+      "kind": "value",
+      "value": ["CST", "CDT"]
+    },
+    {
+      "key": "America/Rankin_Inlet.offsets",
+      "kind": "value",
+      "value": [-21600, -18000]
+    },
+    {
+      "key": "America/Rankin_Inlet.abbreviations",
+      "kind": "value",
+      "value": ["CST", "CDT"]
+    },
+    {
+      "key": "America/Recife.offsets",
+      "kind": "value",
+      "value": [-10800, -10800]
+    },
+    {
+      "key": "America/Recife.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3", "GMT-3"]
+    },
+    {
+      "key": "America/Regina.offsets",
+      "kind": "value",
+      "value": [-21600, -21600]
+    },
+    {
+      "key": "America/Regina.abbreviations",
+      "kind": "value",
+      "value": ["CST", "CST"]
+    },
+    {
+      "key": "America/Resolute.offsets",
+      "kind": "value",
+      "value": [-21600, -18000]
+    },
+    {
+      "key": "America/Resolute.abbreviations",
+      "kind": "value",
+      "value": ["CST", "CDT"]
+    },
+    {
+      "key": "America/Rio_Branco.offsets",
+      "kind": "value",
+      "value": [-18000, -18000]
+    },
+    {
+      "key": "America/Rio_Branco.abbreviations",
+      "kind": "value",
+      "value": ["GMT-5", "GMT-5"]
+    },
+    {
+      "key": "America/Santa_Isabel.offsets",
+      "kind": "value",
+      "value": [-28800, -25200]
+    },
+    {
+      "key": "America/Santa_Isabel.abbreviations",
+      "kind": "value",
+      "value": ["PST", "PDT"]
+    },
+    {
+      "key": "America/Santarem.offsets",
+      "kind": "value",
+      "value": [-10800, -10800]
+    },
+    {
+      "key": "America/Santarem.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3", "GMT-3"]
+    },
+    {
+      "key": "America/Santiago.offsets",
+      "kind": "value",
+      "value": [-10800, -14400]
+    },
+    {
+      "key": "America/Santiago.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3", "GMT-4"]
+    },
+    {
+      "key": "America/Santo_Domingo.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/Santo_Domingo.abbreviations",
+      "kind": "value",
+      "value": ["AST", "AST"]
+    },
+    {
+      "key": "America/Sao_Paulo.offsets",
+      "kind": "value",
+      "value": [-10800, -10800]
+    },
+    {
+      "key": "America/Sao_Paulo.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3", "GMT-3"]
+    },
+    {
+      "key": "America/Scoresbysund.offsets",
+      "kind": "value",
+      "value": [-7200, -3600]
+    },
+    {
+      "key": "America/Scoresbysund.abbreviations",
+      "kind": "value",
+      "value": ["GMT-2", "GMT-1"]
+    },
+    {
+      "key": "America/Shiprock.offsets",
+      "kind": "value",
+      "value": [-25200, -21600]
+    },
+    {
+      "key": "America/Shiprock.abbreviations",
+      "kind": "value",
+      "value": ["MST", "MDT"]
+    },
+    {
+      "key": "America/Sitka.offsets",
+      "kind": "value",
+      "value": [-32400, -28800]
+    },
+    {
+      "key": "America/Sitka.abbreviations",
+      "kind": "value",
+      "value": ["AKST", "AKDT"]
+    },
+    {
+      "key": "America/St_Barthelemy.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/St_Barthelemy.abbreviations",
+      "kind": "value",
+      "value": ["AST", "AST"]
+    },
+    {
+      "key": "America/St_Johns.offsets",
+      "kind": "value",
+      "value": [-12600, -9000]
+    },
+    {
+      "key": "America/St_Johns.abbreviations",
+      "kind": "value",
+      "value": ["GMT-3:30", "GMT-2:30"]
+    },
+    {
+      "key": "America/St_Kitts.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/St_Kitts.abbreviations",
+      "kind": "value",
+      "value": ["AST", "AST"]
+    },
+    {
+      "key": "America/St_Lucia.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/St_Lucia.abbreviations",
+      "kind": "value",
+      "value": ["AST", "AST"]
+    },
+    {
+      "key": "America/St_Thomas.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/St_Thomas.abbreviations",
+      "kind": "value",
+      "value": ["AST", "AST"]
+    },
+    {
+      "key": "America/St_Vincent.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/St_Vincent.abbreviations",
+      "kind": "value",
+      "value": ["AST", "AST"]
+    },
+    {
+      "key": "America/Swift_Current.offsets",
+      "kind": "value",
+      "value": [-21600, -21600]
+    },
+    {
+      "key": "America/Swift_Current.abbreviations",
+      "kind": "value",
+      "value": ["CST", "CST"]
+    },
+    {
+      "key": "America/Tegucigalpa.offsets",
+      "kind": "value",
+      "value": [-21600, -21600]
+    },
+    {
+      "key": "America/Tegucigalpa.abbreviations",
+      "kind": "value",
+      "value": ["CST", "CST"]
+    },
+    {
+      "key": "America/Thule.offsets",
+      "kind": "value",
+      "value": [-14400, -10800]
+    },
+    {
+      "key": "America/Thule.abbreviations",
+      "kind": "value",
+      "value": ["AST", "ADT"]
+    },
+    {
+      "key": "America/Thunder_Bay.offsets",
+      "kind": "value",
+      "value": [-18000, -14400]
+    },
+    {
+      "key": "America/Thunder_Bay.abbreviations",
+      "kind": "value",
+      "value": ["EST", "EDT"]
+    },
+    {
+      "key": "America/Tijuana.offsets",
+      "kind": "value",
+      "value": [-28800, -25200]
+    },
+    {
+      "key": "America/Tijuana.abbreviations",
+      "kind": "value",
+      "value": ["PST", "PDT"]
+    },
+    {
+      "key": "America/Toronto.offsets",
+      "kind": "value",
+      "value": [-18000, -14400]
+    },
+    {
+      "key": "America/Toronto.abbreviations",
+      "kind": "value",
+      "value": ["EST", "EDT"]
+    },
+    {
+      "key": "America/Tortola.offsets",
+      "kind": "value",
+      "value": [-14400, -14400]
+    },
+    {
+      "key": "America/Tortola.abbreviations",
+      "kind": "value",
+      "value": ["AST", "AST"]
+    },
+    {
+      "key": "America/Vancouver.offsets",
+      "kind": "value",
+      "value": [-28800, -25200]
+    },
+    {
+      "key": "America/Vancouver.abbreviations",
+      "kind": "value",
+      "value": ["PST", "PDT"]
+    },
+    {
+      "key": "America/Whitehorse.offsets",
+      "kind": "value",
+      "value": [-25200, -25200]
+    },
+    {
+      "key": "America/Whitehorse.abbreviations",
+      "kind": "value",
+      "value": ["GMT-7", "GMT-7"]
+    },
+    {
+      "key": "America/Winnipeg.offsets",
+      "kind": "value",
+      "value": [-21600, -18000]
+    },
+    {
+      "key": "America/Winnipeg.abbreviations",
+      "kind": "value",
+      "value": ["CST", "CDT"]
+    },
+    {
+      "key": "America/Yakutat.offsets",
+      "kind": "value",
+      "value": [-32400, -28800]
+    },
+    {
+      "key": "America/Yakutat.abbreviations",
+      "kind": "value",
+      "value": ["AKST", "AKDT"]
+    },
+    {
+      "key": "America/Yellowknife.offsets",
+      "kind": "value",
+      "value": [-25200, -21600]
+    },
+    {
+      "key": "America/Yellowknife.abbreviations",
+      "kind": "value",
+      "value": ["MST", "MDT"]
+    },
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1445dbe6e02ec33b8a261c0f61d05addd5c01348c72122c37a2343f69e870622"
+}

@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/TimeZone/next_transition_distant_past",
+  "records": [
+    {
+      "key": "America/New_York.-3187296000",
+      "kind": "value",
+      "value": -2611587600.0
+    },
+    {
+      "key": "Europe/London.-3187296000",
+      "kind": "value",
+      "value": -2670271200.0
+    },
+    {
+      "key": "Australia/Sydney.-3187296000",
+      "kind": "value",
+      "value": -2650867200.0
+    },
+    {
+      "key": "Asia/Tokyo.-3187296000",
+      "kind": "value",
+      "value": -1662109200.0
+    },
+    {
+      "key": "Asia/Kolkata.-3187296000",
+      "kind": "value",
+      "value": -2998012870.0
+    },
+    {
+      "key": "Pacific/Chatham.-3187296000",
+      "kind": "value",
+      "value": -1735733700.0
+    },
+    {
+      "key": "America/St_Johns.-3187296000",
+      "kind": "value",
+      "value": -2642437748.0
+    },
+    {
+      "key": "Australia/Lord_Howe.-3187296000",
+      "kind": "value",
+      "value": -626090400.0
+    },
+    {
+      "key": "Antarctica/Troll.-3187296000",
+      "kind": "value",
+      "value": 133578000.0
+    },
+    {
+      "key": "Europe/Dublin.-3187296000",
+      "kind": "value",
+      "value": -2670269679.0
+    },
+    {
+      "key": "Africa/Casablanca.-3187296000",
+      "kind": "value",
+      "value": -2751319780.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b1051f01bb6e3dd1249578af089a195e3ead11b36fe913ae3befbb006f3da0f"
+}

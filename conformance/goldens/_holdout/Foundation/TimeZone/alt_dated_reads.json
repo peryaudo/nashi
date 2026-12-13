@@ -1,0 +1,328 @@
+{
+  "probe": "Foundation/TimeZone/alt_dated_reads",
+  "records": [
+    {
+      "key": "America/Chicago.a.offset",
+      "kind": "value",
+      "value": -18000
+    },
+    {
+      "key": "America/Chicago.a.daylight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "America/Chicago.a.daylightOffset",
+      "kind": "value",
+      "value": 3600.0
+    },
+    {
+      "key": "America/Chicago.a.abbreviation",
+      "kind": "value",
+      "value": "CDT"
+    },
+    {
+      "key": "America/Chicago.a.classOffset",
+      "kind": "value",
+      "value": -18000
+    },
+    {
+      "key": "America/Chicago.a.classAbbreviation",
+      "kind": "value",
+      "value": "CDT"
+    },
+    {
+      "key": "America/Chicago.a.classDaylight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "America/Chicago.a.classDaylightOffset",
+      "kind": "value",
+      "value": 3600.0
+    },
+    {
+      "key": "America/Chicago.b.offset",
+      "kind": "value",
+      "value": -18000
+    },
+    {
+      "key": "America/Chicago.b.daylight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "America/Chicago.b.daylightOffset",
+      "kind": "value",
+      "value": 3600.0
+    },
+    {
+      "key": "America/Chicago.b.abbreviation",
+      "kind": "value",
+      "value": "CDT"
+    },
+    {
+      "key": "America/Chicago.b.classOffset",
+      "kind": "value",
+      "value": -18000
+    },
+    {
+      "key": "America/Chicago.b.classAbbreviation",
+      "kind": "value",
+      "value": "CDT"
+    },
+    {
+      "key": "America/Chicago.b.classDaylight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "America/Chicago.b.classDaylightOffset",
+      "kind": "value",
+      "value": 3600.0
+    },
+    {
+      "key": "Europe/Berlin.a.offset",
+      "kind": "value",
+      "value": 7200
+    },
+    {
+      "key": "Europe/Berlin.a.daylight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Europe/Berlin.a.daylightOffset",
+      "kind": "value",
+      "value": 3600.0
+    },
+    {
+      "key": "Europe/Berlin.a.abbreviation",
+      "kind": "value",
+      "value": "GMT+2"
+    },
+    {
+      "key": "Europe/Berlin.a.classOffset",
+      "kind": "value",
+      "value": 7200
+    },
+    {
+      "key": "Europe/Berlin.a.classAbbreviation",
+      "kind": "value",
+      "value": "GMT+2"
+    },
+    {
+      "key": "Europe/Berlin.a.classDaylight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Europe/Berlin.a.classDaylightOffset",
+      "kind": "value",
+      "value": 3600.0
+    },
+    {
+      "key": "Europe/Berlin.b.offset",
+      "kind": "value",
+      "value": 7200
+    },
+    {
+      "key": "Europe/Berlin.b.daylight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Europe/Berlin.b.daylightOffset",
+      "kind": "value",
+      "value": 3600.0
+    },
+    {
+      "key": "Europe/Berlin.b.abbreviation",
+      "kind": "value",
+      "value": "GMT+2"
+    },
+    {
+      "key": "Europe/Berlin.b.classOffset",
+      "kind": "value",
+      "value": 7200
+    },
+    {
+      "key": "Europe/Berlin.b.classAbbreviation",
+      "kind": "value",
+      "value": "GMT+2"
+    },
+    {
+      "key": "Europe/Berlin.b.classDaylight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Europe/Berlin.b.classDaylightOffset",
+      "kind": "value",
+      "value": 3600.0
+    },
+    {
+      "key": "Pacific/Auckland.a.offset",
+      "kind": "value",
+      "value": 43200
+    },
+    {
+      "key": "Pacific/Auckland.a.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Pacific/Auckland.a.daylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "Pacific/Auckland.a.abbreviation",
+      "kind": "value",
+      "value": "GMT+12"
+    },
+    {
+      "key": "Pacific/Auckland.a.classOffset",
+      "kind": "value",
+      "value": 43200
+    },
+    {
+      "key": "Pacific/Auckland.a.classAbbreviation",
+      "kind": "value",
+      "value": "GMT+12"
+    },
+    {
+      "key": "Pacific/Auckland.a.classDaylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Pacific/Auckland.a.classDaylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "Pacific/Auckland.b.offset",
+      "kind": "value",
+      "value": 43200
+    },
+    {
+      "key": "Pacific/Auckland.b.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Pacific/Auckland.b.daylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "Pacific/Auckland.b.abbreviation",
+      "kind": "value",
+      "value": "GMT+12"
+    },
+    {
+      "key": "Pacific/Auckland.b.classOffset",
+      "kind": "value",
+      "value": 43200
+    },
+    {
+      "key": "Pacific/Auckland.b.classAbbreviation",
+      "kind": "value",
+      "value": "GMT+12"
+    },
+    {
+      "key": "Pacific/Auckland.b.classDaylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Pacific/Auckland.b.classDaylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "Asia/Kathmandu.a.offset",
+      "kind": "value",
+      "value": 20700
+    },
+    {
+      "key": "Asia/Kathmandu.a.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Asia/Kathmandu.a.daylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "Asia/Kathmandu.a.abbreviation",
+      "kind": "value",
+      "value": "GMT+5:45"
+    },
+    {
+      "key": "Asia/Kathmandu.a.classOffset",
+      "kind": "value",
+      "value": 20700
+    },
+    {
+      "key": "Asia/Kathmandu.a.classAbbreviation",
+      "kind": "value",
+      "value": "GMT+5:45"
+    },
+    {
+      "key": "Asia/Kathmandu.a.classDaylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Asia/Kathmandu.a.classDaylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "Asia/Kathmandu.b.offset",
+      "kind": "value",
+      "value": 20700
+    },
+    {
+      "key": "Asia/Kathmandu.b.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Asia/Kathmandu.b.daylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "Asia/Kathmandu.b.abbreviation",
+      "kind": "value",
+      "value": "GMT+5:45"
+    },
+    {
+      "key": "Asia/Kathmandu.b.classOffset",
+      "kind": "value",
+      "value": 20700
+    },
+    {
+      "key": "Asia/Kathmandu.b.classAbbreviation",
+      "kind": "value",
+      "value": "GMT+5:45"
+    },
+    {
+      "key": "Asia/Kathmandu.b.classDaylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Asia/Kathmandu.b.classDaylightOffset",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55d6836cbf8c843c1f1471293f40615dd1960c0a4f2fa75e41d1b231add0abc2"
+}

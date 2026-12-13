@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/TimeZone/default_set_leaves_local_and_system",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "local",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "system",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "autoupdating",
+      "kind": "value",
+      "value": "GMT"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d87e2cffceba9e826416605ce005462a8b1bf7dbee25588ff4c1dbf5643714f9"
+}

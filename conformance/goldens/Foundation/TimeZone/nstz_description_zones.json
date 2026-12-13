@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/TimeZone/nstz_description_zones",
+  "records": [
+    {
+      "key": "tokyo.description",
+      "kind": "value",
+      "value": "Asia/Tokyo (GMT+9) offset 32400"
+    },
+    {
+      "key": "tokyo.debugDescription",
+      "kind": "value",
+      "value": "Asia/Tokyo (GMT+9) offset 32400"
+    },
+    {
+      "key": "hour.description",
+      "kind": "value",
+      "value": "GMT+0100 (GMT+1) offset 3600"
+    },
+    {
+      "key": "hour.debugDescription",
+      "kind": "value",
+      "value": "GMT+0100 (GMT+1) offset 3600"
+    },
+    {
+      "key": "gmt.description",
+      "kind": "value",
+      "value": "GMT (GMT) offset 0"
+    },
+    {
+      "key": "gmt.debugDescription",
+      "kind": "value",
+      "value": "GMT (GMT) offset 0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1cf31be446bdcaef30c99edc74a5f3fcaa4762946c3f58a6f17ed9423399e48"
+}

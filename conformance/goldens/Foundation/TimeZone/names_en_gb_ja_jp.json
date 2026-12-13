@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/TimeZone/names_en_gb_ja_jp",
+  "records": [
+    {
+      "key": "America/New_York.en_GB",
+      "kind": "value",
+      "value": ["Eastern Standard Time", "GMT-5", "Eastern Daylight Time", "GMT-4", "Eastern Time", "New York Time"]
+    },
+    {
+      "key": "America/New_York.ja_JP",
+      "kind": "value",
+      "value": ["アメリカ東部標準時", "GMT-5", "アメリカ東部夏時間", "GMT-4", "アメリカ東部時間", "ニューヨーク時間"]
+    },
+    {
+      "key": "Europe/London.en_GB",
+      "kind": "value",
+      "value": ["GMT", "GMT", "British Summer Time", "BST", "United Kingdom Time", "United Kingdom Time"]
+    },
+    {
+      "key": "Europe/London.ja_JP",
+      "kind": "value",
+      "value": ["GMT", "GMT", "英国夏時間", "GMT+1", "イギリス時間", "イギリス時間"]
+    },
+    {
+      "key": "Asia/Tokyo.en_GB",
+      "kind": "value",
+      "value": ["Japan Standard Time", "GMT+9", "Japan Daylight Time", "GMT+9", "Japan Standard Time", "Japan Time"]
+    },
+    {
+      "key": "Asia/Tokyo.ja_JP",
+      "kind": "value",
+      "value": ["日本標準時", "JST", "日本夏時間", "JDT", "日本標準時", "JST"]
+    },
+    {
+      "key": "Asia/Kolkata.en_GB",
+      "kind": "value",
+      "value": ["India Standard Time", "GMT+5:30", "GMT+05:30", "GMT+5:30", "India Standard Time", "India Time"]
+    },
+    {
+      "key": "Asia/Kolkata.ja_JP",
+      "kind": "value",
+      "value": ["インド標準時", "GMT+5:30", "GMT+05:30", "GMT+5:30", "インド標準時", "インド時間"]
+    },
+    {
+      "key": "Australia/Lord_Howe.en_GB",
+      "kind": "value",
+      "value": ["Lord Howe Standard Time", "GMT+10:30", "Lord Howe Daylight Time", "GMT+11", "Lord Howe Time", "Lord Howe Time"]
+    },
+    {
+      "key": "Australia/Lord_Howe.ja_JP",
+      "kind": "value",
+      "value": ["ロードハウ標準時", "GMT+10:30", "ロードハウ夏時間", "GMT+11", "ロードハウ時間", "ロードハウ時間"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2abd237ed13fcf4f304d87b87aa502c90b65051d95cdbb4c81d63685802281a"
+}

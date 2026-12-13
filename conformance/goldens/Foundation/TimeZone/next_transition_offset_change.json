@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TimeZone/next_transition_offset_change",
+  "records": [
+    {
+      "key": "Europe/Moscow.315532800",
+      "kind": "value",
+      "value": 322873200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5ad8d479c286cf04c3626f869bc7b9786e917ce4582cae412c3a76455ebfc55"
+}

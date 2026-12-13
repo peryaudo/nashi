@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/TimeZone/alt_class_text",
+  "records": [
+    {
+      "key": "paris.description",
+      "kind": "value",
+      "value": "Atlantic/Reykjavik (GMT) offset 0"
+    },
+    {
+      "key": "paris.debugDescription",
+      "kind": "value",
+      "value": "Atlantic/Reykjavik (GMT) offset 0"
+    },
+    {
+      "key": "negative.description",
+      "kind": "value",
+      "value": "GMT-0930 (GMT-9:30) offset -34200"
+    },
+    {
+      "key": "negative.debugDescription",
+      "kind": "value",
+      "value": "GMT-0930 (GMT-9:30) offset -34200"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c2ea0bb53ea332b71751aebf1e9d6f9a8265f29c56b38acd46691062890867c"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/TimeZone/gmt_form_zero",
+  "records": [
+    {
+      "key": "GMT-0.identifier",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "GMT-0.offset",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "GMT+0.identifier",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "GMT+0.offset",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "GMT+00:00.identifier",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "GMT+00:00.offset",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "UTC+5.identifier",
+      "kind": "value",
+      "value": "GMT+0500"
+    },
+    {
+      "key": "UTC+5.offset",
+      "kind": "value",
+      "value": 18000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2bfccda7b5467aa45345c5cc8849de018b6023292bfac5be840d77030ee383c1"
+}

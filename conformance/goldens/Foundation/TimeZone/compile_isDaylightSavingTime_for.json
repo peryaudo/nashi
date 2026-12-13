@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TimeZone/compile_isDaylightSavingTime_for",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9f217962c61f207ed2367e645d60290538d9ee81c759cdb50555ac61fbe32bc"
+}

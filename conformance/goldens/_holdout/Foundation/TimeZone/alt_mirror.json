@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/TimeZone/alt_mirror",
+  "records": [
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "struct"
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["identifier", "tz", "abbreviation", "secondsFromGMT", "isDaylightSavingTime"]
+    },
+    {
+      "key": "value.identifier",
+      "kind": "value",
+      "value": "Asia/Kathmandu"
+    },
+    {
+      "key": "value.abbreviation",
+      "kind": "value",
+      "value": "Optional(\"GMT+5:45\")"
+    },
+    {
+      "key": "value.secondsFromGMT",
+      "kind": "value",
+      "value": "20700"
+    },
+    {
+      "key": "value.isDaylightSavingTime",
+      "kind": "value",
+      "value": "false"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e8b3e0c02e0a6aa21d108879bf4f542f6e771b57924fe05be03b2944393d956"
+}

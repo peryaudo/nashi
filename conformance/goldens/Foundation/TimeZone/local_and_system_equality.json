@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/TimeZone/local_and_system_equality",
+  "records": [
+    {
+      "key": "localAuto",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemCurrent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "localSystem",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "localAutoHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemCurrentHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64a65350f8b900dc021be2a38df72178888f50fcb4596a862c193065791849c6"
+}

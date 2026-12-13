@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TimeZone/compile_nextDaylightSavingTimeTransition_after",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce7ca3b324589b787b82b75369e5d5eaefcff452eda0f8fbf385effb6c6ab580"
+}

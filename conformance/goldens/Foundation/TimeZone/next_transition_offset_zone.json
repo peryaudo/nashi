@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TimeZone/next_transition_offset_zone",
+  "records": [
+    {
+      "key": "next",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "975101a2efb8429198ff49746b6b08d14c6a27848605c2e62a789e127ae17dfc"
+}

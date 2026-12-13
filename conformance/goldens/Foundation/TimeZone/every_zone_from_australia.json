@@ -1,0 +1,1283 @@
+{
+  "probe": "Foundation/TimeZone/every_zone_from_australia",
+  "records": [
+    {
+      "key": "Australia/Adelaide.offsets",
+      "kind": "value",
+      "value": [37800, 34200]
+    },
+    {
+      "key": "Australia/Adelaide.abbreviations",
+      "kind": "value",
+      "value": ["GMT+10:30", "GMT+9:30"]
+    },
+    {
+      "key": "Australia/Brisbane.offsets",
+      "kind": "value",
+      "value": [36000, 36000]
+    },
+    {
+      "key": "Australia/Brisbane.abbreviations",
+      "kind": "value",
+      "value": ["GMT+10", "GMT+10"]
+    },
+    {
+      "key": "Australia/Broken_Hill.offsets",
+      "kind": "value",
+      "value": [37800, 34200]
+    },
+    {
+      "key": "Australia/Broken_Hill.abbreviations",
+      "kind": "value",
+      "value": ["GMT+10:30", "GMT+9:30"]
+    },
+    {
+      "key": "Australia/Currie.offsets",
+      "kind": "value",
+      "value": [39600, 36000]
+    },
+    {
+      "key": "Australia/Currie.abbreviations",
+      "kind": "value",
+      "value": ["GMT+11", "GMT+10"]
+    },
+    {
+      "key": "Australia/Darwin.offsets",
+      "kind": "value",
+      "value": [34200, 34200]
+    },
+    {
+      "key": "Australia/Darwin.abbreviations",
+      "kind": "value",
+      "value": ["GMT+9:30", "GMT+9:30"]
+    },
+    {
+      "key": "Australia/Eucla.offsets",
+      "kind": "value",
+      "value": [31500, 31500]
+    },
+    {
+      "key": "Australia/Eucla.abbreviations",
+      "kind": "value",
+      "value": ["GMT+8:45", "GMT+8:45"]
+    },
+    {
+      "key": "Australia/Hobart.offsets",
+      "kind": "value",
+      "value": [39600, 36000]
+    },
+    {
+      "key": "Australia/Hobart.abbreviations",
+      "kind": "value",
+      "value": ["GMT+11", "GMT+10"]
+    },
+    {
+      "key": "Australia/Lindeman.offsets",
+      "kind": "value",
+      "value": [36000, 36000]
+    },
+    {
+      "key": "Australia/Lindeman.abbreviations",
+      "kind": "value",
+      "value": ["GMT+10", "GMT+10"]
+    },
+    {
+      "key": "Australia/Lord_Howe.offsets",
+      "kind": "value",
+      "value": [39600, 37800]
+    },
+    {
+      "key": "Australia/Lord_Howe.abbreviations",
+      "kind": "value",
+      "value": ["GMT+11", "GMT+10:30"]
+    },
+    {
+      "key": "Australia/Melbourne.offsets",
+      "kind": "value",
+      "value": [39600, 36000]
+    },
+    {
+      "key": "Australia/Melbourne.abbreviations",
+      "kind": "value",
+      "value": ["GMT+11", "GMT+10"]
+    },
+    {
+      "key": "Australia/Perth.offsets",
+      "kind": "value",
+      "value": [28800, 28800]
+    },
+    {
+      "key": "Australia/Perth.abbreviations",
+      "kind": "value",
+      "value": ["GMT+8", "GMT+8"]
+    },
+    {
+      "key": "Australia/Sydney.offsets",
+      "kind": "value",
+      "value": [39600, 36000]
+    },
+    {
+      "key": "Australia/Sydney.abbreviations",
+      "kind": "value",
+      "value": ["GMT+11", "GMT+10"]
+    },
+    {
+      "key": "Europe/Amsterdam.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Amsterdam.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/Andorra.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Andorra.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/Astrakhan.offsets",
+      "kind": "value",
+      "value": [14400, 14400]
+    },
+    {
+      "key": "Europe/Astrakhan.abbreviations",
+      "kind": "value",
+      "value": ["GMT+4", "GMT+4"]
+    },
+    {
+      "key": "Europe/Athens.offsets",
+      "kind": "value",
+      "value": [7200, 10800]
+    },
+    {
+      "key": "Europe/Athens.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+3"]
+    },
+    {
+      "key": "Europe/Belgrade.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Belgrade.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/Berlin.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Berlin.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/Bratislava.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Bratislava.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/Brussels.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Brussels.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/Bucharest.offsets",
+      "kind": "value",
+      "value": [7200, 10800]
+    },
+    {
+      "key": "Europe/Bucharest.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+3"]
+    },
+    {
+      "key": "Europe/Budapest.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Budapest.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/Busingen.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Busingen.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/Chisinau.offsets",
+      "kind": "value",
+      "value": [7200, 10800]
+    },
+    {
+      "key": "Europe/Chisinau.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+3"]
+    },
+    {
+      "key": "Europe/Copenhagen.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Copenhagen.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/Dublin.offsets",
+      "kind": "value",
+      "value": [0, 3600]
+    },
+    {
+      "key": "Europe/Dublin.abbreviations",
+      "kind": "value",
+      "value": ["GMT", "GMT+1"]
+    },
+    {
+      "key": "Europe/Gibraltar.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Gibraltar.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/Guernsey.offsets",
+      "kind": "value",
+      "value": [0, 3600]
+    },
+    {
+      "key": "Europe/Guernsey.abbreviations",
+      "kind": "value",
+      "value": ["GMT", "GMT+1"]
+    },
+    {
+      "key": "Europe/Helsinki.offsets",
+      "kind": "value",
+      "value": [7200, 10800]
+    },
+    {
+      "key": "Europe/Helsinki.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+3"]
+    },
+    {
+      "key": "Europe/Isle_of_Man.offsets",
+      "kind": "value",
+      "value": [0, 3600]
+    },
+    {
+      "key": "Europe/Isle_of_Man.abbreviations",
+      "kind": "value",
+      "value": ["GMT", "GMT+1"]
+    },
+    {
+      "key": "Europe/Istanbul.offsets",
+      "kind": "value",
+      "value": [10800, 10800]
+    },
+    {
+      "key": "Europe/Istanbul.abbreviations",
+      "kind": "value",
+      "value": ["GMT+3", "GMT+3"]
+    },
+    {
+      "key": "Europe/Jersey.offsets",
+      "kind": "value",
+      "value": [0, 3600]
+    },
+    {
+      "key": "Europe/Jersey.abbreviations",
+      "kind": "value",
+      "value": ["GMT", "GMT+1"]
+    },
+    {
+      "key": "Europe/Kaliningrad.offsets",
+      "kind": "value",
+      "value": [7200, 7200]
+    },
+    {
+      "key": "Europe/Kaliningrad.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+2"]
+    },
+    {
+      "key": "Europe/Kiev.offsets",
+      "kind": "value",
+      "value": [7200, 10800]
+    },
+    {
+      "key": "Europe/Kiev.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+3"]
+    },
+    {
+      "key": "Europe/Kirov.offsets",
+      "kind": "value",
+      "value": [10800, 10800]
+    },
+    {
+      "key": "Europe/Kirov.abbreviations",
+      "kind": "value",
+      "value": ["GMT+3", "GMT+3"]
+    },
+    {
+      "key": "Europe/Kyiv.offsets",
+      "kind": "value",
+      "value": [7200, 10800]
+    },
+    {
+      "key": "Europe/Kyiv.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+3"]
+    },
+    {
+      "key": "Europe/Lisbon.offsets",
+      "kind": "value",
+      "value": [0, 3600]
+    },
+    {
+      "key": "Europe/Lisbon.abbreviations",
+      "kind": "value",
+      "value": ["GMT", "GMT+1"]
+    },
+    {
+      "key": "Europe/Ljubljana.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Ljubljana.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/London.offsets",
+      "kind": "value",
+      "value": [0, 3600]
+    },
+    {
+      "key": "Europe/London.abbreviations",
+      "kind": "value",
+      "value": ["GMT", "GMT+1"]
+    },
+    {
+      "key": "Europe/Luxembourg.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Luxembourg.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/Madrid.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Madrid.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/Malta.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Malta.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/Mariehamn.offsets",
+      "kind": "value",
+      "value": [7200, 10800]
+    },
+    {
+      "key": "Europe/Mariehamn.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+3"]
+    },
+    {
+      "key": "Europe/Minsk.offsets",
+      "kind": "value",
+      "value": [10800, 10800]
+    },
+    {
+      "key": "Europe/Minsk.abbreviations",
+      "kind": "value",
+      "value": ["GMT+3", "GMT+3"]
+    },
+    {
+      "key": "Europe/Monaco.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Monaco.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/Moscow.offsets",
+      "kind": "value",
+      "value": [10800, 10800]
+    },
+    {
+      "key": "Europe/Moscow.abbreviations",
+      "kind": "value",
+      "value": ["GMT+3", "GMT+3"]
+    },
+    {
+      "key": "Europe/Oslo.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Oslo.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/Paris.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Paris.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/Podgorica.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Podgorica.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/Prague.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Prague.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/Riga.offsets",
+      "kind": "value",
+      "value": [7200, 10800]
+    },
+    {
+      "key": "Europe/Riga.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+3"]
+    },
+    {
+      "key": "Europe/Rome.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Rome.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/Samara.offsets",
+      "kind": "value",
+      "value": [14400, 14400]
+    },
+    {
+      "key": "Europe/Samara.abbreviations",
+      "kind": "value",
+      "value": ["GMT+4", "GMT+4"]
+    },
+    {
+      "key": "Europe/San_Marino.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/San_Marino.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/Sarajevo.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Sarajevo.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/Saratov.offsets",
+      "kind": "value",
+      "value": [14400, 14400]
+    },
+    {
+      "key": "Europe/Saratov.abbreviations",
+      "kind": "value",
+      "value": ["GMT+4", "GMT+4"]
+    },
+    {
+      "key": "Europe/Simferopol.offsets",
+      "kind": "value",
+      "value": [10800, 10800]
+    },
+    {
+      "key": "Europe/Simferopol.abbreviations",
+      "kind": "value",
+      "value": ["GMT+3", "GMT+3"]
+    },
+    {
+      "key": "Europe/Skopje.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Skopje.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/Sofia.offsets",
+      "kind": "value",
+      "value": [7200, 10800]
+    },
+    {
+      "key": "Europe/Sofia.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+3"]
+    },
+    {
+      "key": "Europe/Stockholm.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Stockholm.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/Tallinn.offsets",
+      "kind": "value",
+      "value": [7200, 10800]
+    },
+    {
+      "key": "Europe/Tallinn.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+3"]
+    },
+    {
+      "key": "Europe/Tirane.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Tirane.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/Ulyanovsk.offsets",
+      "kind": "value",
+      "value": [14400, 14400]
+    },
+    {
+      "key": "Europe/Ulyanovsk.abbreviations",
+      "kind": "value",
+      "value": ["GMT+4", "GMT+4"]
+    },
+    {
+      "key": "Europe/Uzhgorod.offsets",
+      "kind": "value",
+      "value": [7200, 10800]
+    },
+    {
+      "key": "Europe/Uzhgorod.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+3"]
+    },
+    {
+      "key": "Europe/Vaduz.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Vaduz.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/Vatican.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Vatican.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/Vienna.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Vienna.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/Vilnius.offsets",
+      "kind": "value",
+      "value": [7200, 10800]
+    },
+    {
+      "key": "Europe/Vilnius.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+3"]
+    },
+    {
+      "key": "Europe/Volgograd.offsets",
+      "kind": "value",
+      "value": [10800, 10800]
+    },
+    {
+      "key": "Europe/Volgograd.abbreviations",
+      "kind": "value",
+      "value": ["GMT+3", "GMT+3"]
+    },
+    {
+      "key": "Europe/Warsaw.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Warsaw.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/Zagreb.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Zagreb.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "Europe/Zaporozhye.offsets",
+      "kind": "value",
+      "value": [7200, 10800]
+    },
+    {
+      "key": "Europe/Zaporozhye.abbreviations",
+      "kind": "value",
+      "value": ["GMT+2", "GMT+3"]
+    },
+    {
+      "key": "Europe/Zurich.offsets",
+      "kind": "value",
+      "value": [3600, 7200]
+    },
+    {
+      "key": "Europe/Zurich.abbreviations",
+      "kind": "value",
+      "value": ["GMT+1", "GMT+2"]
+    },
+    {
+      "key": "GMT.offsets",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "GMT.abbreviations",
+      "kind": "value",
+      "value": ["GMT", "GMT"]
+    },
+    {
+      "key": "Indian/Antananarivo.offsets",
+      "kind": "value",
+      "value": [10800, 10800]
+    },
+    {
+      "key": "Indian/Antananarivo.abbreviations",
+      "kind": "value",
+      "value": ["GMT+3", "GMT+3"]
+    },
+    {
+      "key": "Indian/Chagos.offsets",
+      "kind": "value",
+      "value": [21600, 21600]
+    },
+    {
+      "key": "Indian/Chagos.abbreviations",
+      "kind": "value",
+      "value": ["GMT+6", "GMT+6"]
+    },
+    {
+      "key": "Indian/Christmas.offsets",
+      "kind": "value",
+      "value": [25200, 25200]
+    },
+    {
+      "key": "Indian/Christmas.abbreviations",
+      "kind": "value",
+      "value": ["GMT+7", "GMT+7"]
+    },
+    {
+      "key": "Indian/Cocos.offsets",
+      "kind": "value",
+      "value": [23400, 23400]
+    },
+    {
+      "key": "Indian/Cocos.abbreviations",
+      "kind": "value",
+      "value": ["GMT+6:30", "GMT+6:30"]
+    },
+    {
+      "key": "Indian/Comoro.offsets",
+      "kind": "value",
+      "value": [10800, 10800]
+    },
+    {
+      "key": "Indian/Comoro.abbreviations",
+      "kind": "value",
+      "value": ["GMT+3", "GMT+3"]
+    },
+    {
+      "key": "Indian/Kerguelen.offsets",
+      "kind": "value",
+      "value": [18000, 18000]
+    },
+    {
+      "key": "Indian/Kerguelen.abbreviations",
+      "kind": "value",
+      "value": ["GMT+5", "GMT+5"]
+    },
+    {
+      "key": "Indian/Mahe.offsets",
+      "kind": "value",
+      "value": [14400, 14400]
+    },
+    {
+      "key": "Indian/Mahe.abbreviations",
+      "kind": "value",
+      "value": ["GMT+4", "GMT+4"]
+    },
+    {
+      "key": "Indian/Maldives.offsets",
+      "kind": "value",
+      "value": [18000, 18000]
+    },
+    {
+      "key": "Indian/Maldives.abbreviations",
+      "kind": "value",
+      "value": ["GMT+5", "GMT+5"]
+    },
+    {
+      "key": "Indian/Mauritius.offsets",
+      "kind": "value",
+      "value": [14400, 14400]
+    },
+    {
+      "key": "Indian/Mauritius.abbreviations",
+      "kind": "value",
+      "value": ["GMT+4", "GMT+4"]
+    },
+    {
+      "key": "Indian/Mayotte.offsets",
+      "kind": "value",
+      "value": [10800, 10800]
+    },
+    {
+      "key": "Indian/Mayotte.abbreviations",
+      "kind": "value",
+      "value": ["GMT+3", "GMT+3"]
+    },
+    {
+      "key": "Indian/Reunion.offsets",
+      "kind": "value",
+      "value": [14400, 14400]
+    },
+    {
+      "key": "Indian/Reunion.abbreviations",
+      "kind": "value",
+      "value": ["GMT+4", "GMT+4"]
+    },
+    {
+      "key": "Pacific/Apia.offsets",
+      "kind": "value",
+      "value": [46800, 46800]
+    },
+    {
+      "key": "Pacific/Apia.abbreviations",
+      "kind": "value",
+      "value": ["GMT+13", "GMT+13"]
+    },
+    {
+      "key": "Pacific/Auckland.offsets",
+      "kind": "value",
+      "value": [46800, 43200]
+    },
+    {
+      "key": "Pacific/Auckland.abbreviations",
+      "kind": "value",
+      "value": ["GMT+13", "GMT+12"]
+    },
+    {
+      "key": "Pacific/Bougainville.offsets",
+      "kind": "value",
+      "value": [39600, 39600]
+    },
+    {
+      "key": "Pacific/Bougainville.abbreviations",
+      "kind": "value",
+      "value": ["GMT+11", "GMT+11"]
+    },
+    {
+      "key": "Pacific/Chatham.offsets",
+      "kind": "value",
+      "value": [49500, 45900]
+    },
+    {
+      "key": "Pacific/Chatham.abbreviations",
+      "kind": "value",
+      "value": ["GMT+13:45", "GMT+12:45"]
+    },
+    {
+      "key": "Pacific/Chuuk.offsets",
+      "kind": "value",
+      "value": [36000, 36000]
+    },
+    {
+      "key": "Pacific/Chuuk.abbreviations",
+      "kind": "value",
+      "value": ["GMT+10", "GMT+10"]
+    },
+    {
+      "key": "Pacific/Easter.offsets",
+      "kind": "value",
+      "value": [-18000, -21600]
+    },
+    {
+      "key": "Pacific/Easter.abbreviations",
+      "kind": "value",
+      "value": ["GMT-5", "GMT-6"]
+    },
+    {
+      "key": "Pacific/Efate.offsets",
+      "kind": "value",
+      "value": [39600, 39600]
+    },
+    {
+      "key": "Pacific/Efate.abbreviations",
+      "kind": "value",
+      "value": ["GMT+11", "GMT+11"]
+    },
+    {
+      "key": "Pacific/Enderbury.offsets",
+      "kind": "value",
+      "value": [46800, 46800]
+    },
+    {
+      "key": "Pacific/Enderbury.abbreviations",
+      "kind": "value",
+      "value": ["GMT+13", "GMT+13"]
+    },
+    {
+      "key": "Pacific/Fakaofo.offsets",
+      "kind": "value",
+      "value": [46800, 46800]
+    },
+    {
+      "key": "Pacific/Fakaofo.abbreviations",
+      "kind": "value",
+      "value": ["GMT+13", "GMT+13"]
+    },
+    {
+      "key": "Pacific/Fiji.offsets",
+      "kind": "value",
+      "value": [43200, 43200]
+    },
+    {
+      "key": "Pacific/Fiji.abbreviations",
+      "kind": "value",
+      "value": ["GMT+12", "GMT+12"]
+    },
+    {
+      "key": "Pacific/Funafuti.offsets",
+      "kind": "value",
+      "value": [43200, 43200]
+    },
+    {
+      "key": "Pacific/Funafuti.abbreviations",
+      "kind": "value",
+      "value": ["GMT+12", "GMT+12"]
+    },
+    {
+      "key": "Pacific/Galapagos.offsets",
+      "kind": "value",
+      "value": [-21600, -21600]
+    },
+    {
+      "key": "Pacific/Galapagos.abbreviations",
+      "kind": "value",
+      "value": ["GMT-6", "GMT-6"]
+    },
+    {
+      "key": "Pacific/Gambier.offsets",
+      "kind": "value",
+      "value": [-32400, -32400]
+    },
+    {
+      "key": "Pacific/Gambier.abbreviations",
+      "kind": "value",
+      "value": ["GMT-9", "GMT-9"]
+    },
+    {
+      "key": "Pacific/Guadalcanal.offsets",
+      "kind": "value",
+      "value": [39600, 39600]
+    },
+    {
+      "key": "Pacific/Guadalcanal.abbreviations",
+      "kind": "value",
+      "value": ["GMT+11", "GMT+11"]
+    },
+    {
+      "key": "Pacific/Guam.offsets",
+      "kind": "value",
+      "value": [36000, 36000]
+    },
+    {
+      "key": "Pacific/Guam.abbreviations",
+      "kind": "value",
+      "value": ["GMT+10", "GMT+10"]
+    },
+    {
+      "key": "Pacific/Honolulu.offsets",
+      "kind": "value",
+      "value": [-36000, -36000]
+    },
+    {
+      "key": "Pacific/Honolulu.abbreviations",
+      "kind": "value",
+      "value": ["HST", "HST"]
+    },
+    {
+      "key": "Pacific/Johnston.offsets",
+      "kind": "value",
+      "value": [-36000, -36000]
+    },
+    {
+      "key": "Pacific/Johnston.abbreviations",
+      "kind": "value",
+      "value": ["HST", "HST"]
+    },
+    {
+      "key": "Pacific/Kanton.offsets",
+      "kind": "value",
+      "value": [46800, 46800]
+    },
+    {
+      "key": "Pacific/Kanton.abbreviations",
+      "kind": "value",
+      "value": ["GMT+13", "GMT+13"]
+    },
+    {
+      "key": "Pacific/Kiritimati.offsets",
+      "kind": "value",
+      "value": [50400, 50400]
+    },
+    {
+      "key": "Pacific/Kiritimati.abbreviations",
+      "kind": "value",
+      "value": ["GMT+14", "GMT+14"]
+    },
+    {
+      "key": "Pacific/Kosrae.offsets",
+      "kind": "value",
+      "value": [39600, 39600]
+    },
+    {
+      "key": "Pacific/Kosrae.abbreviations",
+      "kind": "value",
+      "value": ["GMT+11", "GMT+11"]
+    },
+    {
+      "key": "Pacific/Kwajalein.offsets",
+      "kind": "value",
+      "value": [43200, 43200]
+    },
+    {
+      "key": "Pacific/Kwajalein.abbreviations",
+      "kind": "value",
+      "value": ["GMT+12", "GMT+12"]
+    },
+    {
+      "key": "Pacific/Majuro.offsets",
+      "kind": "value",
+      "value": [43200, 43200]
+    },
+    {
+      "key": "Pacific/Majuro.abbreviations",
+      "kind": "value",
+      "value": ["GMT+12", "GMT+12"]
+    },
+    {
+      "key": "Pacific/Marquesas.offsets",
+      "kind": "value",
+      "value": [-34200, -34200]
+    },
+    {
+      "key": "Pacific/Marquesas.abbreviations",
+      "kind": "value",
+      "value": ["GMT-9:30", "GMT-9:30"]
+    },
+    {
+      "key": "Pacific/Midway.offsets",
+      "kind": "value",
+      "value": [-39600, -39600]
+    },
+    {
+      "key": "Pacific/Midway.abbreviations",
+      "kind": "value",
+      "value": ["GMT-11", "GMT-11"]
+    },
+    {
+      "key": "Pacific/Nauru.offsets",
+      "kind": "value",
+      "value": [43200, 43200]
+    },
+    {
+      "key": "Pacific/Nauru.abbreviations",
+      "kind": "value",
+      "value": ["GMT+12", "GMT+12"]
+    },
+    {
+      "key": "Pacific/Niue.offsets",
+      "kind": "value",
+      "value": [-39600, -39600]
+    },
+    {
+      "key": "Pacific/Niue.abbreviations",
+      "kind": "value",
+      "value": ["GMT-11", "GMT-11"]
+    },
+    {
+      "key": "Pacific/Norfolk.offsets",
+      "kind": "value",
+      "value": [43200, 39600]
+    },
+    {
+      "key": "Pacific/Norfolk.abbreviations",
+      "kind": "value",
+      "value": ["GMT+12", "GMT+11"]
+    },
+    {
+      "key": "Pacific/Noumea.offsets",
+      "kind": "value",
+      "value": [39600, 39600]
+    },
+    {
+      "key": "Pacific/Noumea.abbreviations",
+      "kind": "value",
+      "value": ["GMT+11", "GMT+11"]
+    },
+    {
+      "key": "Pacific/Pago_Pago.offsets",
+      "kind": "value",
+      "value": [-39600, -39600]
+    },
+    {
+      "key": "Pacific/Pago_Pago.abbreviations",
+      "kind": "value",
+      "value": ["GMT-11", "GMT-11"]
+    },
+    {
+      "key": "Pacific/Palau.offsets",
+      "kind": "value",
+      "value": [32400, 32400]
+    },
+    {
+      "key": "Pacific/Palau.abbreviations",
+      "kind": "value",
+      "value": ["GMT+9", "GMT+9"]
+    },
+    {
+      "key": "Pacific/Pitcairn.offsets",
+      "kind": "value",
+      "value": [-28800, -28800]
+    },
+    {
+      "key": "Pacific/Pitcairn.abbreviations",
+      "kind": "value",
+      "value": ["GMT-8", "GMT-8"]
+    },
+    {
+      "key": "Pacific/Pohnpei.offsets",
+      "kind": "value",
+      "value": [39600, 39600]
+    },
+    {
+      "key": "Pacific/Pohnpei.abbreviations",
+      "kind": "value",
+      "value": ["GMT+11", "GMT+11"]
+    },
+    {
+      "key": "Pacific/Ponape.offsets",
+      "kind": "value",
+      "value": [39600, 39600]
+    },
+    {
+      "key": "Pacific/Ponape.abbreviations",
+      "kind": "value",
+      "value": ["GMT+11", "GMT+11"]
+    },
+    {
+      "key": "Pacific/Port_Moresby.offsets",
+      "kind": "value",
+      "value": [36000, 36000]
+    },
+    {
+      "key": "Pacific/Port_Moresby.abbreviations",
+      "kind": "value",
+      "value": ["GMT+10", "GMT+10"]
+    },
+    {
+      "key": "Pacific/Rarotonga.offsets",
+      "kind": "value",
+      "value": [-36000, -36000]
+    },
+    {
+      "key": "Pacific/Rarotonga.abbreviations",
+      "kind": "value",
+      "value": ["GMT-10", "GMT-10"]
+    },
+    {
+      "key": "Pacific/Saipan.offsets",
+      "kind": "value",
+      "value": [36000, 36000]
+    },
+    {
+      "key": "Pacific/Saipan.abbreviations",
+      "kind": "value",
+      "value": ["GMT+10", "GMT+10"]
+    },
+    {
+      "key": "Pacific/Tahiti.offsets",
+      "kind": "value",
+      "value": [-36000, -36000]
+    },
+    {
+      "key": "Pacific/Tahiti.abbreviations",
+      "kind": "value",
+      "value": ["GMT-10", "GMT-10"]
+    },
+    {
+      "key": "Pacific/Tarawa.offsets",
+      "kind": "value",
+      "value": [43200, 43200]
+    },
+    {
+      "key": "Pacific/Tarawa.abbreviations",
+      "kind": "value",
+      "value": ["GMT+12", "GMT+12"]
+    },
+    {
+      "key": "Pacific/Tongatapu.offsets",
+      "kind": "value",
+      "value": [46800, 46800]
+    },
+    {
+      "key": "Pacific/Tongatapu.abbreviations",
+      "kind": "value",
+      "value": ["GMT+13", "GMT+13"]
+    },
+    {
+      "key": "Pacific/Truk.offsets",
+      "kind": "value",
+      "value": [36000, 36000]
+    },
+    {
+      "key": "Pacific/Truk.abbreviations",
+      "kind": "value",
+      "value": ["GMT+10", "GMT+10"]
+    },
+    {
+      "key": "Pacific/Wake.offsets",
+      "kind": "value",
+      "value": [43200, 43200]
+    },
+    {
+      "key": "Pacific/Wake.abbreviations",
+      "kind": "value",
+      "value": ["GMT+12", "GMT+12"]
+    },
+    {
+      "key": "Pacific/Wallis.offsets",
+      "kind": "value",
+      "value": [43200, 43200]
+    },
+    {
+      "key": "Pacific/Wallis.abbreviations",
+      "kind": "value",
+      "value": ["GMT+12", "GMT+12"]
+    },
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3b7dee237605ac59d7011aa3985aa3b299009c94f138fbd81892d2dc4fe9002"
+}

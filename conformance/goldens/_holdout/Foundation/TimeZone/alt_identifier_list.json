@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/TimeZone/alt_identifier_list",
+  "records": [
+    {
+      "key": "Asia/Saigon",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Asia/Ho_Chi_Minh",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "America/Godthab",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "America/Nuuk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Etc/UTC",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Japan",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Europe/Paris",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "classCount",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "749a642233cb73ca5bb9d38a89f4d75f78ce97e648b22066cfa2a95d3fd7c370"
+}

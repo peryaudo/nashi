@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/TimeZone/alt_class_name_init",
+  "records": [
+    {
+      "key": "Europe/Paris.name",
+      "kind": "value",
+      "value": "Europe/Paris"
+    },
+    {
+      "key": "Europe/Paris.offset",
+      "kind": "value",
+      "value": 7200
+    },
+    {
+      "key": "Europe/Paris.withData",
+      "kind": "value",
+      "value": "Europe/Paris"
+    },
+    {
+      "key": "Asia/Rangoon.name",
+      "kind": "value",
+      "value": "Asia/Rangoon"
+    },
+    {
+      "key": "Asia/Rangoon.offset",
+      "kind": "value",
+      "value": 23400
+    },
+    {
+      "key": "Asia/Rangoon.withData",
+      "kind": "value",
+      "value": "Asia/Rangoon"
+    },
+    {
+      "key": "GMT-07:00.name",
+      "kind": "value",
+      "value": "GMT-0700"
+    },
+    {
+      "key": "GMT-07:00.offset",
+      "kind": "value",
+      "value": -25200
+    },
+    {
+      "key": "GMT-07:00.withData",
+      "kind": "value",
+      "value": "GMT-0700"
+    },
+    {
+      "key": "Europe/Atlantis.name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "Europe/Atlantis.offset",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "Europe/Atlantis.withData",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ab6132f1f17fc567c5668c44c66785c3d3ffb55fd9e622c058afb4df4a913ae"
+}

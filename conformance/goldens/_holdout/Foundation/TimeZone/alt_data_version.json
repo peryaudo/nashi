@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/TimeZone/alt_data_version",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "startsWithCentury",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6bbc9d4751c42817f1b252eca4eb34a85d1fbfaf93315210cd06e33458e850b0"
+}

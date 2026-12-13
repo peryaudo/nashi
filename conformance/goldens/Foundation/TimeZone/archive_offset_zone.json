@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/TimeZone/archive_offset_zone",
+  "records": [
+    {
+      "key": "xml",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>$archiver</key>\n\t<string>NSKeyedArchiver</string>\n\t<key>$objects</key>\n\t<array>\n\t\t<string>$null</string>\n\t\t<dict>\n\t\t\t<key>$class</key>\n\t\t\t<dict>\n\t\t\t\t<key>CF$UID</key>\n\t\t\t\t<integer>4</integer>\n\t\t\t</dict>\n\t\t\t<key>NS.data</key>\n\t\t\t<dict>\n\t\t\t\t<key>CF$UID</key>\n\t\t\t\t<integer>3</integer>\n\t\t\t</dict>\n\t\t\t<key>NS.name</key>\n\t\t\t<dict>\n\t\t\t\t<key>CF$UID</key>\n\t\t\t\t<integer>2</integer>\n\t\t\t</dict>\n\t\t</dict>\n\t\t<string>GMT-0100</string>\n\t\t<data>empty</data>\n\t\t<dict>\n\t\t\t<key>$classes</key>\n\t\t\t<array>\n\t\t\t\t<string>NSTimeZone</string>\n\t\t\t\t<string>NSObject</string>\n\t\t\t</array>\n\t\t\t<key>$classname</key>\n\t\t\t<string>NSTimeZone</string>\n\t\t</dict>\n\t</array>\n\t<key>$top</key>\n\t<dict>\n\t\t<key>root</key>\n\t\t<dict>\n\t\t\t<key>CF$UID</key>\n\t\t\t<integer>1</integer>\n\t\t</dict>\n\t</dict>\n\t<key>$version</key>\n\t<integer>100000</integer>\n</dict>\n</plist>\n"
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "GMT-0100"
+    },
+    {
+      "key": "equalsOriginal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsAutoupdating",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a58d4e08e88f6bea36c94df325d42019b825652c386407eb155adf5216191fa"
+}

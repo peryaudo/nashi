@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/TimeZone/name_style_init_raw_value",
+  "records": [
+    {
+      "key": "-1",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "5",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "6",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "7",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6f3a26b11762604e634e7bbbb44728520430e22ba224c9912ad7542e551e199"
+}

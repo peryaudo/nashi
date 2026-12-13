@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/TimeZone/text_current_zones",
+  "records": [
+    {
+      "key": "current.description",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "current.debugDescription",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "current.describing",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "current.reflecting",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "current.interpolated",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "autoupdating.description",
+      "kind": "value",
+      "value": "autoupdating GMT"
+    },
+    {
+      "key": "autoupdating.debugDescription",
+      "kind": "value",
+      "value": "autoupdating GMT"
+    },
+    {
+      "key": "autoupdating.describing",
+      "kind": "value",
+      "value": "autoupdating GMT"
+    },
+    {
+      "key": "autoupdating.reflecting",
+      "kind": "value",
+      "value": "autoupdating GMT"
+    },
+    {
+      "key": "autoupdating.interpolated",
+      "kind": "value",
+      "value": "autoupdating GMT"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcffec89fceadb964d5b666a90efb82cfc98a129ce5d2f92183af246a92c2f85"
+}

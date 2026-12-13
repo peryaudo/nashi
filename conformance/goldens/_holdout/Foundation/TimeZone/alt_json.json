@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/TimeZone/alt_json",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[{\"identifier\":\"Europe\\/Paris\"},{\"identifier\":\"GMT-0545\"},{\"identifier\":\"JST\"}]"
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": ["Europe/Paris", "GMT-0545", "JST"]
+    },
+    {
+      "key": "alias",
+      "kind": "value",
+      "value": ["US/Pacific"]
+    },
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": "dataCorrupted"
+    },
+    {
+      "key": "lower.path",
+      "kind": "value",
+      "value": ["Index 0"]
+    },
+    {
+      "key": "flagNumber",
+      "kind": "value",
+      "value": "typeMismatch"
+    },
+    {
+      "key": "flagNumber.path",
+      "kind": "value",
+      "value": ["Index 0", "autoupdating"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "107c3b2902d2b3b0dd880ef7945b02624f1af3ef454dfa5acecda9f1e127f869"
+}

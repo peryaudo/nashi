@@ -1,0 +1,108 @@
+{
+  "probe": "Foundation/TimeZone/alt_equality",
+  "records": [
+    {
+      "key": "Etc/UTC|GMT.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Etc/UTC|GMT.hash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Etc/UTC|GMT.classEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Etc/UTC|GMT.classHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Asia/Saigon|Asia/Ho_Chi_Minh.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Asia/Saigon|Asia/Ho_Chi_Minh.hash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Asia/Saigon|Asia/Ho_Chi_Minh.classEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Asia/Saigon|Asia/Ho_Chi_Minh.classHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "JST|Asia/Tokyo.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "JST|Asia/Tokyo.hash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "JST|Asia/Tokyo.classEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "JST|Asia/Tokyo.classHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "GMT-7|GMT-0700.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "GMT-7|GMT-0700.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "GMT-7|GMT-0700.classEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "GMT-7|GMT-0700.classHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Europe/Paris|Europe/Paris.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Europe/Paris|Europe/Paris.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Europe/Paris|Europe/Paris.classEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Europe/Paris|Europe/Paris.classHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6614ce0e20eabd398d91ec7b8b5717eff7d333ccfb9c529a9a262d96500581b2"
+}

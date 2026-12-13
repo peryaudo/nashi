@@ -1,0 +1,83 @@
+{
+  "probe": "Foundation/TimeZone/nstz_property_forms",
+  "records": [
+    {
+      "key": "America/New_York.abbreviation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "America/New_York.offset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "America/New_York.daylight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "America/New_York.daylightOffset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "America/New_York.next",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Asia/Tokyo.abbreviation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Asia/Tokyo.offset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Asia/Tokyo.daylight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Asia/Tokyo.daylightOffset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Asia/Tokyo.next",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "GMT+0100.abbreviation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "GMT+0100.offset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "GMT+0100.daylight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "GMT+0100.daylightOffset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "GMT+0100.next",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5404bad7bd556a363515b787815fa248f1599bc317e7b3ee6088a573c47b61af"
+}

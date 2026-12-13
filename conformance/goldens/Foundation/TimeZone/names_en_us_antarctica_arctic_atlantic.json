@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/TimeZone/names_en_us_antarctica_arctic_atlantic",
+  "records": [
+    {
+      "key": "Antarctica/Casey",
+      "kind": "value",
+      "value": ["Australian Western Standard Time", "GMT+8", "Australian Western Daylight Time", "GMT+8", "Australian Western Standard Time", "Casey Time"]
+    },
+    {
+      "key": "Antarctica/Davis",
+      "kind": "value",
+      "value": ["Davis Time", "GMT+7", "GMT+07:00", "GMT+7", "Davis Time", "Davis Time"]
+    },
+    {
+      "key": "Antarctica/DumontDUrville",
+      "kind": "value",
+      "value": ["Dumont-d’Urville Time", "GMT+10", "GMT+10:00", "GMT+10", "Dumont-d’Urville Time", "Dumont d’Urville Time"]
+    },
+    {
+      "key": "Antarctica/Macquarie",
+      "kind": "value",
+      "value": ["Australian Eastern Standard Time", "GMT+10", "Australian Eastern Daylight Time", "GMT+11", "Eastern Australia Time", "Macquarie Time"]
+    },
+    {
+      "key": "Antarctica/Mawson",
+      "kind": "value",
+      "value": ["Mawson Time", "GMT+5", "GMT+05:00", "GMT+5", "Mawson Time", "Mawson Time"]
+    },
+    {
+      "key": "Antarctica/McMurdo",
+      "kind": "value",
+      "value": ["New Zealand Standard Time", "GMT+12", "New Zealand Daylight Time", "GMT+13", "New Zealand Time", "McMurdo Time"]
+    },
+    {
+      "key": "Antarctica/Palmer",
+      "kind": "value",
+      "value": ["GMT-03:00", "GMT-3", "GMT-03:00", "GMT-3", "Palmer Time", "Palmer Time"]
+    },
+    {
+      "key": "Antarctica/Rothera",
+      "kind": "value",
+      "value": ["Rothera Time", "GMT-3", "GMT-03:00", "GMT-3", "Rothera Time", "Rothera Time"]
+    },
+    {
+      "key": "Antarctica/South_Pole",
+      "kind": "value",
+      "value": ["New Zealand Standard Time", "GMT+12", "New Zealand Daylight Time", "GMT+13", "New Zealand Time", "McMurdo Time"]
+    },
+    {
+      "key": "Antarctica/Syowa",
+      "kind": "value",
+      "value": ["Syowa Time", "GMT+3", "GMT+03:00", "GMT+3", "Syowa Time", "Syowa Time"]
+    },
+    {
+      "key": "Antarctica/Troll",
+      "kind": "value",
+      "value": ["Greenwich Mean Time", "GMT", "GMT+02:00", "GMT+2", "Troll Time", "Troll Time"]
+    },
+    {
+      "key": "Antarctica/Vostok",
+      "kind": "value",
+      "value": ["Vostok Time", "GMT+5", "GMT+05:00", "GMT+5", "Vostok Time", "Vostok Time"]
+    },
+    {
+      "key": "Arctic/Longyearbyen",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Svalbard & Jan Mayen Time"]
+    },
+    {
+      "key": "Atlantic/Azores",
+      "kind": "value",
+      "value": ["Azores Standard Time", "GMT-1", "Azores Summer Time", "GMT", "Azores Time", "Azores Time"]
+    },
+    {
+      "key": "Atlantic/Bermuda",
+      "kind": "value",
+      "value": ["Atlantic Standard Time", "AST", "Atlantic Daylight Time", "ADT", "Atlantic Time", "AT"]
+    },
+    {
+      "key": "Atlantic/Canary",
+      "kind": "value",
+      "value": ["Western European Standard Time", "GMT", "Western European Summer Time", "GMT+1", "Western European Time", "Canary Time"]
+    },
+    {
+      "key": "Atlantic/Cape_Verde",
+      "kind": "value",
+      "value": ["Cape Verde Standard Time", "GMT-1", "Cape Verde Summer Time", "GMT-1", "Cape Verde Standard Time", "Cape Verde Time"]
+    },
+    {
+      "key": "Atlantic/Faroe",
+      "kind": "value",
+      "value": ["Western European Standard Time", "GMT", "Western European Summer Time", "GMT+1", "Western European Time", "Faroe Islands Time"]
+    },
+    {
+      "key": "Atlantic/Madeira",
+      "kind": "value",
+      "value": ["Western European Standard Time", "GMT", "Western European Summer Time", "GMT+1", "Western European Time", "Madeira Time"]
+    },
+    {
+      "key": "Atlantic/Reykjavik",
+      "kind": "value",
+      "value": ["Greenwich Mean Time", "GMT", "GMT", "GMT", "Greenwich Mean Time", "GMT"]
+    },
+    {
+      "key": "Atlantic/South_Georgia",
+      "kind": "value",
+      "value": ["South Georgia Time", "GMT-2", "GMT-02:00", "GMT-2", "South Georgia Time", "So. Georgia & So. Sandwich Isl. Time"]
+    },
+    {
+      "key": "Atlantic/St_Helena",
+      "kind": "value",
+      "value": ["Greenwich Mean Time", "GMT", "GMT", "GMT", "Greenwich Mean Time", "GMT"]
+    },
+    {
+      "key": "Atlantic/Stanley",
+      "kind": "value",
+      "value": ["Falkland Islands Standard Time", "GMT-3", "Falkland Islands Summer Time", "GMT-3", "Falkland Islands Standard Time", "Falkland Islands Time"]
+    },
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3dbb47bff5b092e488e29b1d1b01991984b1553a1dc7aeda4fb1a499a5f807fd"
+}

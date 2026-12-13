@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/TimeZone/names_fr_fr_de_de",
+  "records": [
+    {
+      "key": "America/New_York.fr_FR",
+      "kind": "value",
+      "value": ["heure normale de l’Est nord-américain", "UTC−5", "heure d’été de l’Est nord-américain", "UTC−4", "heure de l’Est nord-américain", "heure : New York"]
+    },
+    {
+      "key": "America/New_York.de_DE",
+      "kind": "value",
+      "value": ["Nordamerikanische Ostküsten-Normalzeit", "GMT-5", "Nordamerikanische Ostküsten-Sommerzeit", "GMT-4", "Nordamerikanische Ostküstenzeit", "New York (Ortszeit)"]
+    },
+    {
+      "key": "Europe/London.fr_FR",
+      "kind": "value",
+      "value": ["UTC", "UTC", "heure d’été britannique", "UTC+1", "heure : Royaume-Uni", "heure : Royaume-Uni"]
+    },
+    {
+      "key": "Europe/London.de_DE",
+      "kind": "value",
+      "value": ["GMT", "GMT", "Britische Sommerzeit", "GMT+1", "Vereinigtes Königreich (Ortszeit)", "Vereinigtes Königreich (Ortszeit)"]
+    },
+    {
+      "key": "Asia/Tokyo.fr_FR",
+      "kind": "value",
+      "value": ["heure normale du Japon", "UTC+9", "heure d’été du Japon", "UTC+9", "heure normale du Japon", "heure : Japon"]
+    },
+    {
+      "key": "Asia/Tokyo.de_DE",
+      "kind": "value",
+      "value": ["Japanische Normalzeit", "GMT+9", "Japanische Sommerzeit", "GMT+9", "Japanische Normalzeit", "Japan (Ortszeit)"]
+    },
+    {
+      "key": "Asia/Kolkata.fr_FR",
+      "kind": "value",
+      "value": ["heure de l’Inde", "UTC+5:30", "UTC+05:30", "UTC+5:30", "heure de l’Inde", "heure : Inde"]
+    },
+    {
+      "key": "Asia/Kolkata.de_DE",
+      "kind": "value",
+      "value": ["Indische Normalzeit", "GMT+5:30", "GMT+05:30", "GMT+5:30", "Indische Normalzeit", "Indien (Ortszeit)"]
+    },
+    {
+      "key": "Australia/Lord_Howe.fr_FR",
+      "kind": "value",
+      "value": ["heure normale de Lord Howe", "UTC+10:30", "heure d’été de Lord Howe", "UTC+11", "heure de Lord Howe", "heure : Lord Howe"]
+    },
+    {
+      "key": "Australia/Lord_Howe.de_DE",
+      "kind": "value",
+      "value": ["Lord-Howe-Normalzeit", "GMT+10:30", "Lord-Howe-Sommerzeit", "GMT+11", "Lord-Howe-Zeit", "Lord Howe (Ortszeit)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "286db076df336ea6304982024c9759c53dde64eba730f17b837a4ef1dd7d2b01"
+}

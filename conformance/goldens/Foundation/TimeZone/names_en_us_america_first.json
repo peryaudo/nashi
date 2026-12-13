@@ -1,0 +1,438 @@
+{
+  "probe": "Foundation/TimeZone/names_en_us_america_first",
+  "records": [
+    {
+      "key": "America/Adak",
+      "kind": "value",
+      "value": ["Hawaii-Aleutian Standard Time", "HAST", "Hawaii-Aleutian Daylight Time", "HADT", "Hawaii-Aleutian Time", "HAT"]
+    },
+    {
+      "key": "America/Anchorage",
+      "kind": "value",
+      "value": ["Alaska Standard Time", "AKST", "Alaska Daylight Time", "AKDT", "Alaska Time", "AKT"]
+    },
+    {
+      "key": "America/Anguilla",
+      "kind": "value",
+      "value": ["Atlantic Standard Time", "AST", "Atlantic Daylight Time", "ADT", "Atlantic Standard Time", "AST"]
+    },
+    {
+      "key": "America/Antigua",
+      "kind": "value",
+      "value": ["Atlantic Standard Time", "AST", "Atlantic Daylight Time", "ADT", "Atlantic Standard Time", "AST"]
+    },
+    {
+      "key": "America/Araguaina",
+      "kind": "value",
+      "value": ["Brasilia Standard Time", "GMT-3", "Brasilia Summer Time", "GMT-3", "Brasilia Standard Time", "Araguaina Time"]
+    },
+    {
+      "key": "America/Argentina/Buenos_Aires",
+      "kind": "value",
+      "value": ["Argentina Standard Time", "GMT-3", "Argentina Summer Time", "GMT-3", "Argentina Standard Time", "Buenos Aires Time"]
+    },
+    {
+      "key": "America/Argentina/Catamarca",
+      "kind": "value",
+      "value": ["Argentina Standard Time", "GMT-3", "Argentina Summer Time", "GMT-3", "Argentina Standard Time", "Catamarca Time"]
+    },
+    {
+      "key": "America/Argentina/Cordoba",
+      "kind": "value",
+      "value": ["Argentina Standard Time", "GMT-3", "Argentina Summer Time", "GMT-3", "Argentina Standard Time", "Cordoba Time"]
+    },
+    {
+      "key": "America/Argentina/Jujuy",
+      "kind": "value",
+      "value": ["Argentina Standard Time", "GMT-3", "Argentina Summer Time", "GMT-3", "Argentina Standard Time", "Jujuy Time"]
+    },
+    {
+      "key": "America/Argentina/La_Rioja",
+      "kind": "value",
+      "value": ["Argentina Standard Time", "GMT-3", "Argentina Summer Time", "GMT-3", "Argentina Standard Time", "La Rioja Time"]
+    },
+    {
+      "key": "America/Argentina/Mendoza",
+      "kind": "value",
+      "value": ["Argentina Standard Time", "GMT-3", "Argentina Summer Time", "GMT-3", "Argentina Standard Time", "Mendoza Time"]
+    },
+    {
+      "key": "America/Argentina/Rio_Gallegos",
+      "kind": "value",
+      "value": ["Argentina Standard Time", "GMT-3", "Argentina Summer Time", "GMT-3", "Argentina Standard Time", "Rio Gallegos Time"]
+    },
+    {
+      "key": "America/Argentina/Salta",
+      "kind": "value",
+      "value": ["Argentina Standard Time", "GMT-3", "Argentina Summer Time", "GMT-3", "Argentina Standard Time", "Salta Time"]
+    },
+    {
+      "key": "America/Argentina/San_Juan",
+      "kind": "value",
+      "value": ["Argentina Standard Time", "GMT-3", "Argentina Summer Time", "GMT-3", "Argentina Standard Time", "San Juan Time"]
+    },
+    {
+      "key": "America/Argentina/San_Luis",
+      "kind": "value",
+      "value": ["Argentina Standard Time", "GMT-3", "Argentina Summer Time", "GMT-3", "Argentina Standard Time", "San Luis Time"]
+    },
+    {
+      "key": "America/Argentina/Tucuman",
+      "kind": "value",
+      "value": ["Argentina Standard Time", "GMT-3", "Argentina Summer Time", "GMT-3", "Argentina Standard Time", "Tucuman Time"]
+    },
+    {
+      "key": "America/Argentina/Ushuaia",
+      "kind": "value",
+      "value": ["Argentina Standard Time", "GMT-3", "Argentina Summer Time", "GMT-3", "Argentina Standard Time", "Ushuaia Time"]
+    },
+    {
+      "key": "America/Aruba",
+      "kind": "value",
+      "value": ["Atlantic Standard Time", "AST", "Atlantic Daylight Time", "ADT", "Atlantic Standard Time", "AST"]
+    },
+    {
+      "key": "America/Asuncion",
+      "kind": "value",
+      "value": ["Paraguay Standard Time", "GMT-3", "Paraguay Summer Time", "GMT-3", "Paraguay Standard Time", "Paraguay Time"]
+    },
+    {
+      "key": "America/Atikokan",
+      "kind": "value",
+      "value": ["Eastern Standard Time", "EST", "Eastern Daylight Time", "EDT", "Eastern Standard Time", "EST"]
+    },
+    {
+      "key": "America/Bahia",
+      "kind": "value",
+      "value": ["Brasilia Standard Time", "GMT-3", "Brasilia Summer Time", "GMT-3", "Brasilia Standard Time", "Bahia Time"]
+    },
+    {
+      "key": "America/Bahia_Banderas",
+      "kind": "value",
+      "value": ["Central Standard Time", "CST", "Central Daylight Time", "CDT", "Central Standard Time", "CST"]
+    },
+    {
+      "key": "America/Barbados",
+      "kind": "value",
+      "value": ["Atlantic Standard Time", "AST", "Atlantic Daylight Time", "ADT", "Atlantic Standard Time", "AST"]
+    },
+    {
+      "key": "America/Belem",
+      "kind": "value",
+      "value": ["Brasilia Standard Time", "GMT-3", "Brasilia Summer Time", "GMT-3", "Brasilia Standard Time", "Belem Time"]
+    },
+    {
+      "key": "America/Belize",
+      "kind": "value",
+      "value": ["Central Standard Time", "CST", "Central Daylight Time", "CDT", "Central Standard Time", "CST"]
+    },
+    {
+      "key": "America/Blanc-Sablon",
+      "kind": "value",
+      "value": ["Atlantic Standard Time", "AST", "Atlantic Daylight Time", "ADT", "Atlantic Standard Time", "AST"]
+    },
+    {
+      "key": "America/Boa_Vista",
+      "kind": "value",
+      "value": ["Amazon Standard Time", "GMT-4", "Amazon Summer Time", "GMT-4", "Amazon Standard Time", "Boa Vista Time"]
+    },
+    {
+      "key": "America/Bogota",
+      "kind": "value",
+      "value": ["Colombia Standard Time", "GMT-5", "Colombia Summer Time", "GMT-5", "Colombia Standard Time", "Colombia Time"]
+    },
+    {
+      "key": "America/Boise",
+      "kind": "value",
+      "value": ["Mountain Standard Time", "MST", "Mountain Daylight Time", "MDT", "Mountain Time", "MT"]
+    },
+    {
+      "key": "America/Cambridge_Bay",
+      "kind": "value",
+      "value": ["Mountain Standard Time", "MST", "Mountain Daylight Time", "MDT", "Mountain Time", "MT"]
+    },
+    {
+      "key": "America/Campo_Grande",
+      "kind": "value",
+      "value": ["Amazon Standard Time", "GMT-4", "Amazon Summer Time", "GMT-4", "Amazon Standard Time", "Campo Grande Time"]
+    },
+    {
+      "key": "America/Cancun",
+      "kind": "value",
+      "value": ["Eastern Standard Time", "EST", "Eastern Daylight Time", "EDT", "Eastern Standard Time", "EST"]
+    },
+    {
+      "key": "America/Caracas",
+      "kind": "value",
+      "value": ["Venezuela Time", "GMT-4", "GMT-04:00", "GMT-4", "Venezuela Time", "Venezuela Time"]
+    },
+    {
+      "key": "America/Cayenne",
+      "kind": "value",
+      "value": ["French Guiana Time", "GMT-3", "GMT-03:00", "GMT-3", "French Guiana Time", "French Guiana Time"]
+    },
+    {
+      "key": "America/Cayman",
+      "kind": "value",
+      "value": ["Eastern Standard Time", "EST", "Eastern Daylight Time", "EDT", "Eastern Standard Time", "EST"]
+    },
+    {
+      "key": "America/Chicago",
+      "kind": "value",
+      "value": ["Central Standard Time", "CST", "Central Daylight Time", "CDT", "Central Time", "CT"]
+    },
+    {
+      "key": "America/Chihuahua",
+      "kind": "value",
+      "value": ["Central Standard Time", "CST", "Central Daylight Time", "CDT", "Central Standard Time", "CST"]
+    },
+    {
+      "key": "America/Ciudad_Juarez",
+      "kind": "value",
+      "value": ["Mountain Standard Time", "MST", "Mountain Daylight Time", "MDT", "Mountain Time", "MT"]
+    },
+    {
+      "key": "America/Costa_Rica",
+      "kind": "value",
+      "value": ["Central Standard Time", "CST", "Central Daylight Time", "CDT", "Central Standard Time", "CST"]
+    },
+    {
+      "key": "America/Coyhaique",
+      "kind": "value",
+      "value": ["Chile Standard Time", "GMT-4", "Chile Summer Time", "GMT-4", "Chile Time", "Coyhaique Time"]
+    },
+    {
+      "key": "America/Creston",
+      "kind": "value",
+      "value": ["Mountain Standard Time", "MST", "Mountain Daylight Time", "MDT", "Mountain Standard Time", "MST"]
+    },
+    {
+      "key": "America/Cuiaba",
+      "kind": "value",
+      "value": ["Amazon Standard Time", "GMT-4", "Amazon Summer Time", "GMT-4", "Amazon Standard Time", "Cuiaba Time"]
+    },
+    {
+      "key": "America/Curacao",
+      "kind": "value",
+      "value": ["Atlantic Standard Time", "AST", "Atlantic Daylight Time", "ADT", "Atlantic Standard Time", "AST"]
+    },
+    {
+      "key": "America/Danmarkshavn",
+      "kind": "value",
+      "value": ["Greenwich Mean Time", "GMT", "GMT", "GMT", "Greenwich Mean Time", "GMT"]
+    },
+    {
+      "key": "America/Dawson",
+      "kind": "value",
+      "value": ["Yukon Time", "GMT-7", "GMT-07:00", "GMT-7", "Yukon Time", "Dawson Time"]
+    },
+    {
+      "key": "America/Dawson_Creek",
+      "kind": "value",
+      "value": ["Mountain Standard Time", "MST", "Mountain Daylight Time", "MDT", "Mountain Standard Time", "MST"]
+    },
+    {
+      "key": "America/Denver",
+      "kind": "value",
+      "value": ["Mountain Standard Time", "MST", "Mountain Daylight Time", "MDT", "Mountain Time", "MT"]
+    },
+    {
+      "key": "America/Detroit",
+      "kind": "value",
+      "value": ["Eastern Standard Time", "EST", "Eastern Daylight Time", "EDT", "Eastern Time", "ET"]
+    },
+    {
+      "key": "America/Dominica",
+      "kind": "value",
+      "value": ["Atlantic Standard Time", "AST", "Atlantic Daylight Time", "ADT", "Atlantic Standard Time", "AST"]
+    },
+    {
+      "key": "America/Edmonton",
+      "kind": "value",
+      "value": ["Mountain Standard Time", "MST", "Mountain Daylight Time", "MDT", "Mountain Time (Canada)", "MT (Canada)"]
+    },
+    {
+      "key": "America/Eirunepe",
+      "kind": "value",
+      "value": ["Acre Standard Time", "GMT-5", "Acre Summer Time", "GMT-5", "Acre Standard Time", "Eirunepe Time"]
+    },
+    {
+      "key": "America/El_Salvador",
+      "kind": "value",
+      "value": ["Central Standard Time", "CST", "Central Daylight Time", "CDT", "Central Standard Time", "CST"]
+    },
+    {
+      "key": "America/Fort_Nelson",
+      "kind": "value",
+      "value": ["Mountain Standard Time", "MST", "Mountain Daylight Time", "MDT", "Mountain Standard Time", "MST"]
+    },
+    {
+      "key": "America/Fortaleza",
+      "kind": "value",
+      "value": ["Brasilia Standard Time", "GMT-3", "Brasilia Summer Time", "GMT-3", "Brasilia Standard Time", "Fortaleza Time"]
+    },
+    {
+      "key": "America/Glace_Bay",
+      "kind": "value",
+      "value": ["Atlantic Standard Time", "AST", "Atlantic Daylight Time", "ADT", "Atlantic Time", "AT"]
+    },
+    {
+      "key": "America/Godthab",
+      "kind": "value",
+      "value": ["Greenland Standard Time", "GMT-2", "Greenland Summer Time", "GMT-1", "Greenland Time", "Nuuk Time"]
+    },
+    {
+      "key": "America/Goose_Bay",
+      "kind": "value",
+      "value": ["Atlantic Standard Time", "AST", "Atlantic Daylight Time", "ADT", "Atlantic Time", "AT"]
+    },
+    {
+      "key": "America/Grand_Turk",
+      "kind": "value",
+      "value": ["Eastern Standard Time", "EST", "Eastern Daylight Time", "EDT", "Eastern Time", "ET"]
+    },
+    {
+      "key": "America/Grenada",
+      "kind": "value",
+      "value": ["Atlantic Standard Time", "AST", "Atlantic Daylight Time", "ADT", "Atlantic Standard Time", "AST"]
+    },
+    {
+      "key": "America/Guadeloupe",
+      "kind": "value",
+      "value": ["Atlantic Standard Time", "AST", "Atlantic Daylight Time", "ADT", "Atlantic Standard Time", "AST"]
+    },
+    {
+      "key": "America/Guatemala",
+      "kind": "value",
+      "value": ["Central Standard Time", "CST", "Central Daylight Time", "CDT", "Central Standard Time", "CST"]
+    },
+    {
+      "key": "America/Guayaquil",
+      "kind": "value",
+      "value": ["Ecuador Time", "GMT-5", "GMT-05:00", "GMT-5", "Ecuador Time", "Ecuador Time"]
+    },
+    {
+      "key": "America/Guyana",
+      "kind": "value",
+      "value": ["Guyana Time", "GMT-4", "GMT-04:00", "GMT-4", "Guyana Time", "Guyana Time"]
+    },
+    {
+      "key": "America/Halifax",
+      "kind": "value",
+      "value": ["Atlantic Standard Time", "AST", "Atlantic Daylight Time", "ADT", "Atlantic Time", "AT"]
+    },
+    {
+      "key": "America/Havana",
+      "kind": "value",
+      "value": ["Cuba Standard Time", "GMT-5", "Cuba Daylight Time", "GMT-4", "Cuba Time", "Cuba Time"]
+    },
+    {
+      "key": "America/Hermosillo",
+      "kind": "value",
+      "value": ["Mexican Pacific Standard Time", "GMT-7", "Mexican Pacific Daylight Time", "GMT-7", "Mexican Pacific Standard Time", "Hermosillo Time"]
+    },
+    {
+      "key": "America/Indiana/Indianapolis",
+      "kind": "value",
+      "value": ["Eastern Standard Time", "EST", "Eastern Daylight Time", "EDT", "Eastern Time", "ET"]
+    },
+    {
+      "key": "America/Indiana/Knox",
+      "kind": "value",
+      "value": ["Central Standard Time", "CST", "Central Daylight Time", "CDT", "Central Time", "CT"]
+    },
+    {
+      "key": "America/Indiana/Marengo",
+      "kind": "value",
+      "value": ["Eastern Standard Time", "EST", "Eastern Daylight Time", "EDT", "Eastern Time", "ET"]
+    },
+    {
+      "key": "America/Indiana/Petersburg",
+      "kind": "value",
+      "value": ["Eastern Standard Time", "EST", "Eastern Daylight Time", "EDT", "Eastern Time", "ET"]
+    },
+    {
+      "key": "America/Indiana/Tell_City",
+      "kind": "value",
+      "value": ["Central Standard Time", "CST", "Central Daylight Time", "CDT", "Central Time", "CT"]
+    },
+    {
+      "key": "America/Indiana/Vevay",
+      "kind": "value",
+      "value": ["Eastern Standard Time", "EST", "Eastern Daylight Time", "EDT", "Eastern Time", "ET"]
+    },
+    {
+      "key": "America/Indiana/Vincennes",
+      "kind": "value",
+      "value": ["Eastern Standard Time", "EST", "Eastern Daylight Time", "EDT", "Eastern Time", "ET"]
+    },
+    {
+      "key": "America/Indiana/Winamac",
+      "kind": "value",
+      "value": ["Eastern Standard Time", "EST", "Eastern Daylight Time", "EDT", "Eastern Time", "ET"]
+    },
+    {
+      "key": "America/Inuvik",
+      "kind": "value",
+      "value": ["Mountain Standard Time", "MST", "Mountain Daylight Time", "MDT", "Mountain Time (Inuvik)", "MT (Inuvik)"]
+    },
+    {
+      "key": "America/Iqaluit",
+      "kind": "value",
+      "value": ["Eastern Standard Time", "EST", "Eastern Daylight Time", "EDT", "Eastern Time", "ET"]
+    },
+    {
+      "key": "America/Jamaica",
+      "kind": "value",
+      "value": ["Eastern Standard Time", "EST", "Eastern Daylight Time", "EDT", "Eastern Standard Time", "EST"]
+    },
+    {
+      "key": "America/Juneau",
+      "kind": "value",
+      "value": ["Alaska Standard Time", "AKST", "Alaska Daylight Time", "AKDT", "Alaska Time", "AKT"]
+    },
+    {
+      "key": "America/Kentucky/Louisville",
+      "kind": "value",
+      "value": ["Eastern Standard Time", "EST", "Eastern Daylight Time", "EDT", "Eastern Time", "ET"]
+    },
+    {
+      "key": "America/Kentucky/Monticello",
+      "kind": "value",
+      "value": ["Eastern Standard Time", "EST", "Eastern Daylight Time", "EDT", "Eastern Time", "ET"]
+    },
+    {
+      "key": "America/Kralendijk",
+      "kind": "value",
+      "value": ["Atlantic Standard Time", "AST", "Atlantic Daylight Time", "ADT", "Atlantic Standard Time", "AST"]
+    },
+    {
+      "key": "America/La_Paz",
+      "kind": "value",
+      "value": ["Bolivia Time", "GMT-4", "GMT-04:00", "GMT-4", "Bolivia Time", "Bolivia Time"]
+    },
+    {
+      "key": "America/Lima",
+      "kind": "value",
+      "value": ["Peru Standard Time", "GMT-5", "Peru Summer Time", "GMT-5", "Peru Standard Time", "Peru Time"]
+    },
+    {
+      "key": "America/Los_Angeles",
+      "kind": "value",
+      "value": ["Pacific Standard Time", "PST", "Pacific Daylight Time", "PDT", "Pacific Time", "PT"]
+    },
+    {
+      "key": "America/Lower_Princes",
+      "kind": "value",
+      "value": ["Atlantic Standard Time", "AST", "Atlantic Daylight Time", "ADT", "Atlantic Standard Time", "AST"]
+    },
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "963925f60795df23c0de75dde7703f4f600c1825e9cb0b627d5ec497e7e3824a"
+}

@@ -1,0 +1,108 @@
+{
+  "probe": "Foundation/TimeZone/text_zero_zones",
+  "records": [
+    {
+      "key": "gmt.description",
+      "kind": "value",
+      "value": "GMT (0)"
+    },
+    {
+      "key": "gmt.debugDescription",
+      "kind": "value",
+      "value": "GMT (0)"
+    },
+    {
+      "key": "gmt.describing",
+      "kind": "value",
+      "value": "GMT (0)"
+    },
+    {
+      "key": "gmt.reflecting",
+      "kind": "value",
+      "value": "GMT (0)"
+    },
+    {
+      "key": "gmt.interpolated",
+      "kind": "value",
+      "value": "GMT (0)"
+    },
+    {
+      "key": "utc.description",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "utc.debugDescription",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "utc.describing",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "utc.reflecting",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "utc.interpolated",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "static.description",
+      "kind": "value",
+      "value": "GMT (0)"
+    },
+    {
+      "key": "static.debugDescription",
+      "kind": "value",
+      "value": "GMT (0)"
+    },
+    {
+      "key": "static.describing",
+      "kind": "value",
+      "value": "GMT (0)"
+    },
+    {
+      "key": "static.reflecting",
+      "kind": "value",
+      "value": "GMT (0)"
+    },
+    {
+      "key": "static.interpolated",
+      "kind": "value",
+      "value": "GMT (0)"
+    },
+    {
+      "key": "seconds0.description",
+      "kind": "value",
+      "value": "GMT (0)"
+    },
+    {
+      "key": "seconds0.debugDescription",
+      "kind": "value",
+      "value": "GMT (0)"
+    },
+    {
+      "key": "seconds0.describing",
+      "kind": "value",
+      "value": "GMT (0)"
+    },
+    {
+      "key": "seconds0.reflecting",
+      "kind": "value",
+      "value": "GMT (0)"
+    },
+    {
+      "key": "seconds0.interpolated",
+      "kind": "value",
+      "value": "GMT (0)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62f0a5b96cc7d7e339e320e58e32da1a2bc8b5a6faa00250ce16497a81e451d0"
+}

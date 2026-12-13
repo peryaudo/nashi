@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/TimeZone/gmt_form_minutes",
+  "records": [
+    {
+      "key": "GMT+8:30.identifier",
+      "kind": "value",
+      "value": "GMT+0830"
+    },
+    {
+      "key": "GMT+8:30.offset",
+      "kind": "value",
+      "value": 30600
+    },
+    {
+      "key": "GMT+8.30.identifier",
+      "kind": "value",
+      "value": "GMT+0830"
+    },
+    {
+      "key": "GMT+8.30.offset",
+      "kind": "value",
+      "value": 30600
+    },
+    {
+      "key": "UTC-0330.identifier",
+      "kind": "value",
+      "value": "GMT-0330"
+    },
+    {
+      "key": "UTC-0330.offset",
+      "kind": "value",
+      "value": -12600
+    },
+    {
+      "key": "GMT+123.identifier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "GMT+123.offset",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e068766d0196e033695604e71f0083e4b6ce1fff4776df7e8833188dd641f9d"
+}

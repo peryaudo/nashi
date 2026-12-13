@@ -1,0 +1,263 @@
+{
+  "probe": "Foundation/TimeZone/nstz_abbreviation_every_key",
+  "records": [
+    {
+      "key": "ADT",
+      "kind": "value",
+      "value": "America/Halifax"
+    },
+    {
+      "key": "AKDT",
+      "kind": "value",
+      "value": "America/Juneau"
+    },
+    {
+      "key": "AKST",
+      "kind": "value",
+      "value": "America/Juneau"
+    },
+    {
+      "key": "ART",
+      "kind": "value",
+      "value": "America/Argentina/Buenos_Aires"
+    },
+    {
+      "key": "AST",
+      "kind": "value",
+      "value": "America/Halifax"
+    },
+    {
+      "key": "BDT",
+      "kind": "value",
+      "value": "Asia/Dhaka"
+    },
+    {
+      "key": "BRST",
+      "kind": "value",
+      "value": "America/Sao_Paulo"
+    },
+    {
+      "key": "BRT",
+      "kind": "value",
+      "value": "America/Sao_Paulo"
+    },
+    {
+      "key": "BST",
+      "kind": "value",
+      "value": "Europe/London"
+    },
+    {
+      "key": "CAT",
+      "kind": "value",
+      "value": "Africa/Harare"
+    },
+    {
+      "key": "CDT",
+      "kind": "value",
+      "value": "America/Chicago"
+    },
+    {
+      "key": "CEST",
+      "kind": "value",
+      "value": "Europe/Paris"
+    },
+    {
+      "key": "CET",
+      "kind": "value",
+      "value": "Europe/Paris"
+    },
+    {
+      "key": "CLST",
+      "kind": "value",
+      "value": "America/Santiago"
+    },
+    {
+      "key": "CLT",
+      "kind": "value",
+      "value": "America/Santiago"
+    },
+    {
+      "key": "COT",
+      "kind": "value",
+      "value": "America/Bogota"
+    },
+    {
+      "key": "CST",
+      "kind": "value",
+      "value": "America/Chicago"
+    },
+    {
+      "key": "EAT",
+      "kind": "value",
+      "value": "Africa/Addis_Ababa"
+    },
+    {
+      "key": "EDT",
+      "kind": "value",
+      "value": "America/New_York"
+    },
+    {
+      "key": "EEST",
+      "kind": "value",
+      "value": "Europe/Athens"
+    },
+    {
+      "key": "EET",
+      "kind": "value",
+      "value": "Europe/Athens"
+    },
+    {
+      "key": "EST",
+      "kind": "value",
+      "value": "America/New_York"
+    },
+    {
+      "key": "GMT",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "GST",
+      "kind": "value",
+      "value": "Asia/Dubai"
+    },
+    {
+      "key": "HKT",
+      "kind": "value",
+      "value": "Asia/Hong_Kong"
+    },
+    {
+      "key": "HST",
+      "kind": "value",
+      "value": "Pacific/Honolulu"
+    },
+    {
+      "key": "ICT",
+      "kind": "value",
+      "value": "Asia/Bangkok"
+    },
+    {
+      "key": "IRST",
+      "kind": "value",
+      "value": "Asia/Tehran"
+    },
+    {
+      "key": "IST",
+      "kind": "value",
+      "value": "Asia/Kolkata"
+    },
+    {
+      "key": "JST",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "KST",
+      "kind": "value",
+      "value": "Asia/Seoul"
+    },
+    {
+      "key": "MDT",
+      "kind": "value",
+      "value": "America/Denver"
+    },
+    {
+      "key": "MSD",
+      "kind": "value",
+      "value": "Europe/Moscow"
+    },
+    {
+      "key": "MSK",
+      "kind": "value",
+      "value": "Europe/Moscow"
+    },
+    {
+      "key": "MST",
+      "kind": "value",
+      "value": "America/Phoenix"
+    },
+    {
+      "key": "NDT",
+      "kind": "value",
+      "value": "America/St_Johns"
+    },
+    {
+      "key": "NST",
+      "kind": "value",
+      "value": "America/St_Johns"
+    },
+    {
+      "key": "NZDT",
+      "kind": "value",
+      "value": "Pacific/Auckland"
+    },
+    {
+      "key": "NZST",
+      "kind": "value",
+      "value": "Pacific/Auckland"
+    },
+    {
+      "key": "PDT",
+      "kind": "value",
+      "value": "America/Los_Angeles"
+    },
+    {
+      "key": "PET",
+      "kind": "value",
+      "value": "America/Lima"
+    },
+    {
+      "key": "PHT",
+      "kind": "value",
+      "value": "Asia/Manila"
+    },
+    {
+      "key": "PKT",
+      "kind": "value",
+      "value": "Asia/Karachi"
+    },
+    {
+      "key": "PST",
+      "kind": "value",
+      "value": "America/Los_Angeles"
+    },
+    {
+      "key": "SGT",
+      "kind": "value",
+      "value": "Asia/Singapore"
+    },
+    {
+      "key": "TRT",
+      "kind": "value",
+      "value": "Europe/Istanbul"
+    },
+    {
+      "key": "UTC",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "WAT",
+      "kind": "value",
+      "value": "Africa/Lagos"
+    },
+    {
+      "key": "WEST",
+      "kind": "value",
+      "value": "Europe/Lisbon"
+    },
+    {
+      "key": "WET",
+      "kind": "value",
+      "value": "Europe/Lisbon"
+    },
+    {
+      "key": "WIT",
+      "kind": "value",
+      "value": "Asia/Jakarta"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8786fc9ec337df76c1daa80cfdd50ee2abc3664b54f47988c95b18ccd3518179"
+}

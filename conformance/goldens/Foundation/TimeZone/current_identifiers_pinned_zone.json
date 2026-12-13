@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/TimeZone/current_identifiers_pinned_zone",
+  "records": [
+    {
+      "key": "current.identifier",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "current.offset",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "autoupdating.identifier",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "autoupdating.offset",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "system.identifier",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "system.offset",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "local.identifier",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "local.offset",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "default.identifier",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "default.offset",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d4c336c22c3fed8becbe7c596768e4c11c1ca545a5097c4f87cf10f784688d5"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/TimeZone/nstz_names_en_us",
+  "records": [
+    {
+      "key": "America/New_York.names",
+      "kind": "value",
+      "value": ["Eastern Standard Time", "EST", "Eastern Daylight Time", "EDT", "Eastern Time", "ET"]
+    },
+    {
+      "key": "America/New_York.sameAsStruct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Europe/London.names",
+      "kind": "value",
+      "value": ["GMT", "GMT", "British Summer Time", "GMT+1", "United Kingdom Time", "United Kingdom Time"]
+    },
+    {
+      "key": "Europe/London.sameAsStruct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Asia/Tokyo.names",
+      "kind": "value",
+      "value": ["Japan Standard Time", "GMT+9", "Japan Daylight Time", "GMT+9", "Japan Standard Time", "Japan Time"]
+    },
+    {
+      "key": "Asia/Tokyo.sameAsStruct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Asia/Kolkata.names",
+      "kind": "value",
+      "value": ["India Standard Time", "GMT+5:30", "GMT+05:30", "GMT+5:30", "India Standard Time", "India Time"]
+    },
+    {
+      "key": "Asia/Kolkata.sameAsStruct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Australia/Lord_Howe.names",
+      "kind": "value",
+      "value": ["Lord Howe Standard Time", "GMT+10:30", "Lord Howe Daylight Time", "GMT+11", "Lord Howe Time", "Lord Howe Time"]
+    },
+    {
+      "key": "Australia/Lord_Howe.sameAsStruct",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94cf7faaef16d99ca7ae01d3b6fa3e134d171aa11087a3250dc6dba6da8b0030"
+}

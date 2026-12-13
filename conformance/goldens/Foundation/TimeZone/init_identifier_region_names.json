@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/TimeZone/init_identifier_region_names",
+  "records": [
+    {
+      "key": "America/New_York",
+      "kind": "value",
+      "value": "America/New_York"
+    },
+    {
+      "key": "Asia/Tokyo",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "America/Argentina/Buenos_Aires",
+      "kind": "value",
+      "value": "America/Argentina/Buenos_Aires"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c95f8c7272e17361a22b5ea16d34f39f184c67e89953c51b3cece68899ab02f1"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/TimeZone/alt_transition_search",
+  "records": [
+    {
+      "key": "America/Sao_Paulo",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "class.America/Sao_Paulo",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "Asia/Kathmandu",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "class.Asia/Kathmandu",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "Pacific/Apia",
+      "kind": "value",
+      "value": 323445600.0
+    },
+    {
+      "key": "class.Pacific/Apia",
+      "kind": "value",
+      "value": 323445600.0
+    },
+    {
+      "key": "Pacific/Auckland",
+      "kind": "value",
+      "value": 3605695200.0
+    },
+    {
+      "key": "class.Pacific/Auckland",
+      "kind": "value",
+      "value": 3605695200.0
+    },
+    {
+      "key": "Europe/Paris",
+      "kind": "value",
+      "value": -2834266161.0
+    },
+    {
+      "key": "class.Europe/Paris",
+      "kind": "value",
+      "value": -2834266161.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f072f3698b55b96b6d74ce4b22d76390b72ca26052e9fd8a3235a9a9d7f659d6"
+}

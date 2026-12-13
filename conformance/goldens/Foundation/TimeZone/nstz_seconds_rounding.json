@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/TimeZone/nstz_seconds_rounding",
+  "records": [
+    {
+      "key": "0.name",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "0.offset",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "29.name",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "29.offset",
+      "kind": "value",
+      "value": 29
+    },
+    {
+      "key": "30.name",
+      "kind": "value",
+      "value": "GMT+0001"
+    },
+    {
+      "key": "30.offset",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "3630.name",
+      "kind": "value",
+      "value": "GMT+0101"
+    },
+    {
+      "key": "3630.offset",
+      "kind": "value",
+      "value": 3630
+    },
+    {
+      "key": "19800.name",
+      "kind": "value",
+      "value": "GMT+0530"
+    },
+    {
+      "key": "19800.offset",
+      "kind": "value",
+      "value": 19800
+    },
+    {
+      "key": "-12600.name",
+      "kind": "value",
+      "value": "GMT-0330"
+    },
+    {
+      "key": "-12600.offset",
+      "kind": "value",
+      "value": -12600
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "693ee38d55024b12ecf17f001589c639f29ee88cd2281ed688ad57b45d91526e"
+}

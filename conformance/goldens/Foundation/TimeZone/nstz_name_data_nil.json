@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/TimeZone/nstz_name_data_nil",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": 32400
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "344f6d9974a12acb54e1c1f124b1de681f8ac6ac431c7674dacf9601a1ee6b19"
+}

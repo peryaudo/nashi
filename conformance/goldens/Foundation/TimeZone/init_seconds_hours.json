@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/TimeZone/init_seconds_hours",
+  "records": [
+    {
+      "key": "3599.identifier",
+      "kind": "value",
+      "value": "GMT+0100"
+    },
+    {
+      "key": "3599.offset",
+      "kind": "value",
+      "value": 3599
+    },
+    {
+      "key": "3599.abbreviation",
+      "kind": "value",
+      "value": "GMT+1"
+    },
+    {
+      "key": "3600.identifier",
+      "kind": "value",
+      "value": "GMT+0100"
+    },
+    {
+      "key": "3600.offset",
+      "kind": "value",
+      "value": 3600
+    },
+    {
+      "key": "3600.abbreviation",
+      "kind": "value",
+      "value": "GMT+1"
+    },
+    {
+      "key": "3630.identifier",
+      "kind": "value",
+      "value": "GMT+0101"
+    },
+    {
+      "key": "3630.offset",
+      "kind": "value",
+      "value": 3630
+    },
+    {
+      "key": "3630.abbreviation",
+      "kind": "value",
+      "value": "GMT+1:01"
+    },
+    {
+      "key": "19800.identifier",
+      "kind": "value",
+      "value": "GMT+0530"
+    },
+    {
+      "key": "19800.offset",
+      "kind": "value",
+      "value": 19800
+    },
+    {
+      "key": "19800.abbreviation",
+      "kind": "value",
+      "value": "GMT+5:30"
+    },
+    {
+      "key": "-12600.identifier",
+      "kind": "value",
+      "value": "GMT-0330"
+    },
+    {
+      "key": "-12600.offset",
+      "kind": "value",
+      "value": -12600
+    },
+    {
+      "key": "-12600.abbreviation",
+      "kind": "value",
+      "value": "GMT-3:30"
+    },
+    {
+      "key": "45900.identifier",
+      "kind": "value",
+      "value": "GMT+1245"
+    },
+    {
+      "key": "45900.offset",
+      "kind": "value",
+      "value": 45900
+    },
+    {
+      "key": "45900.abbreviation",
+      "kind": "value",
+      "value": "GMT+12:45"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86c5f324f50ced4bc51e7f04aa4c58f851e4973df46f76b830554164535ee874"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TimeZone/compile_hash_into",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "316af88e4bb171a452ff7a1db2814f9d8e400c70a8f32baab3611de00e472826"
+}

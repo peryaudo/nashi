@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/TimeZone/alt_dictionary_entries",
+  "records": [
+    {
+      "key": "CDT",
+      "kind": "value",
+      "value": "America/Chicago"
+    },
+    {
+      "key": "class.CDT",
+      "kind": "value",
+      "value": "America/Chicago"
+    },
+    {
+      "key": "HST",
+      "kind": "value",
+      "value": "Pacific/Honolulu"
+    },
+    {
+      "key": "class.HST",
+      "kind": "value",
+      "value": "Pacific/Honolulu"
+    },
+    {
+      "key": "MSK",
+      "kind": "value",
+      "value": "Europe/Moscow"
+    },
+    {
+      "key": "class.MSK",
+      "kind": "value",
+      "value": "Europe/Moscow"
+    },
+    {
+      "key": "NZST",
+      "kind": "value",
+      "value": "Pacific/Auckland"
+    },
+    {
+      "key": "class.NZST",
+      "kind": "value",
+      "value": "Pacific/Auckland"
+    },
+    {
+      "key": "SGT",
+      "kind": "value",
+      "value": "Asia/Singapore"
+    },
+    {
+      "key": "class.SGT",
+      "kind": "value",
+      "value": "Asia/Singapore"
+    },
+    {
+      "key": "WET",
+      "kind": "value",
+      "value": "Europe/Lisbon"
+    },
+    {
+      "key": "class.WET",
+      "kind": "value",
+      "value": "Europe/Lisbon"
+    },
+    {
+      "key": "XYZ",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "class.XYZ",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8344bb69b0287369c5e23c875c055520581083adddd7a7ed38afd473251b04ff"
+}

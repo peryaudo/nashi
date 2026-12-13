@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/TimeZone/alt_name_style",
+  "records": [
+    {
+      "key": "-9223372036854775808",
+      "kind": "value",
+      "value": -9223372036854775808
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "100",
+      "kind": "value",
+      "value": 100
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abc8ed1449d0143a319b34228dbdcde006219b729fcc15e48878682270b73331"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/TimeZone/init_identifier_utc_gmt_names",
+  "records": [
+    {
+      "key": "Etc/UTC",
+      "kind": "value",
+      "value": "Etc/UTC"
+    },
+    {
+      "key": "Etc/GMT+5",
+      "kind": "value",
+      "value": "Etc/GMT+5"
+    },
+    {
+      "key": "UTC",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "GMT",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "Z",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ddad8dd3f29b98118da488e868d9918dd5fa83823aa886864d6a105a4456185"
+}

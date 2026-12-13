@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/TimeZone/nstz_data_zero_zones",
+  "records": [
+    {
+      "key": "GMT.empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "GMT.tzif",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "UTC.empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "UTC.tzif",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5c1ea862548a1629efa26ea19fd6becd64f47f481fe47f65a91d617f66a2349"
+}

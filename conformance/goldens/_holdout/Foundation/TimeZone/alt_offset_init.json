@@ -1,0 +1,113 @@
+{
+  "probe": "Foundation/TimeZone/alt_offset_init",
+  "records": [
+    {
+      "key": "-29.identifier",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "-29.offset",
+      "kind": "value",
+      "value": -29
+    },
+    {
+      "key": "-29.abbreviation",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "-30.identifier",
+      "kind": "value",
+      "value": "GMT-0001"
+    },
+    {
+      "key": "-30.offset",
+      "kind": "value",
+      "value": -30
+    },
+    {
+      "key": "-30.abbreviation",
+      "kind": "value",
+      "value": "GMT-0:01"
+    },
+    {
+      "key": "-61.identifier",
+      "kind": "value",
+      "value": "GMT-0001"
+    },
+    {
+      "key": "-61.offset",
+      "kind": "value",
+      "value": -61
+    },
+    {
+      "key": "-61.abbreviation",
+      "kind": "value",
+      "value": "GMT-0:01"
+    },
+    {
+      "key": "-3599.identifier",
+      "kind": "value",
+      "value": "GMT-0100"
+    },
+    {
+      "key": "-3599.offset",
+      "kind": "value",
+      "value": -3599
+    },
+    {
+      "key": "-3599.abbreviation",
+      "kind": "value",
+      "value": "GMT-1"
+    },
+    {
+      "key": "-20700.identifier",
+      "kind": "value",
+      "value": "GMT-0545"
+    },
+    {
+      "key": "-20700.offset",
+      "kind": "value",
+      "value": -20700
+    },
+    {
+      "key": "-20700.abbreviation",
+      "kind": "value",
+      "value": "GMT-5:45"
+    },
+    {
+      "key": "-64770.identifier",
+      "kind": "value",
+      "value": "GMT-1800"
+    },
+    {
+      "key": "-64770.offset",
+      "kind": "value",
+      "value": -64770
+    },
+    {
+      "key": "-64770.abbreviation",
+      "kind": "value",
+      "value": "GMT-18"
+    },
+    {
+      "key": "-90000.identifier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "-90000.offset",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "-90000.abbreviation",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f518ba61da867883efcce6052a83863d336844e0364962b4f33c1ce3e89deae0"
+}

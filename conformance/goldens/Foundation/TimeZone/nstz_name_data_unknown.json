@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/TimeZone/nstz_name_data_unknown",
+  "records": [
+    {
+      "key": "unknownWithData",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "unknownWithoutData",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "514190aa20038c58db41f9db313aac681b566e922e063cb9fc93d81b7106ad65"
+}

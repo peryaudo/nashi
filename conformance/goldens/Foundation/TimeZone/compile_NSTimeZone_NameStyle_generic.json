@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TimeZone/compile_NSTimeZone_NameStyle_generic",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cd018f5eeaa44ec1a9fb117f1ef9e625e2ea05e3c9dd22a82c43313e7dc3e98"
+}

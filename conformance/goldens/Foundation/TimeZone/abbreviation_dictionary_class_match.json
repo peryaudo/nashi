@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TimeZone/abbreviation_dictionary_class_match",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae57deeaf9002bf0b653ded70aad34b5c89a703c5806068f19a085ba22f507d8"
+}

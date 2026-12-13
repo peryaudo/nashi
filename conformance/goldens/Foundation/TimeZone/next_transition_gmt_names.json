@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/TimeZone/next_transition_gmt_names",
+  "records": [
+    {
+      "key": "GMT.758635200",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "UTC.758635200",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "GMT+0100.758635200",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a97383649c3b30da3f8295d9b064324dc36f430dbbd547a9ce4a217db0ea3c2"
+}

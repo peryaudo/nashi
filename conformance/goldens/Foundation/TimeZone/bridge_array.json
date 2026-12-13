@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/TimeZone/bridge_array",
+  "records": [
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["Asia/Tokyo", "GMT+0100"]
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": ["Asia/Tokyo", "GMT+0100"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7907b030d975123725b149d1dff008e6e693a21b5802075711c491c4f80b1a6c"
+}

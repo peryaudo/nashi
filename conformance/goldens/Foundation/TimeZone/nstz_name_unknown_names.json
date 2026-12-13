@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/TimeZone/nstz_name_unknown_names",
+  "records": [
+    {
+      "key": "empty.name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty.offset",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": " Asia/Tokyo.name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": " Asia/Tokyo.offset",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "Mars/Olympus.name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "Mars/Olympus.offset",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "asia/tokyo.name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "asia/tokyo.offset",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f782da5a67236cb82dd06c5ae6ccdf1d40c6806409b8d19113a31dcc8e167de"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/TimeZone/json_encode_current_zones",
+  "records": [
+    {
+      "key": "autoupdating",
+      "kind": "value",
+      "value": "{\"autoupdating\":true,\"identifier\":\"GMT\"}"
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": "{\"identifier\":\"GMT\"}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8651d0f9541752eb9dbbef530c82ae14934724910d91ad240cf84580e162ccea"
+}

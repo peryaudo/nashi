@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TimeZone/name_style_alias_type",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afdfa27ff7db9ecaea581a1db5a94bceb70e713a4d0513ad44ef3c01ecb2ef7d"
+}

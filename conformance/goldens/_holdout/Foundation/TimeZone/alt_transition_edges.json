@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/TimeZone/alt_transition_edges",
+  "records": [
+    {
+      "key": "764125199.offset",
+      "kind": "value",
+      "value": 3600
+    },
+    {
+      "key": "764125199.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "764125199.next",
+      "kind": "value",
+      "value": 764989200.0
+    },
+    {
+      "key": "764125200.offset",
+      "kind": "value",
+      "value": 3600
+    },
+    {
+      "key": "764125200.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "764125200.next",
+      "kind": "value",
+      "value": 764989200.0
+    },
+    {
+      "key": "782869199.offset",
+      "kind": "value",
+      "value": 7200
+    },
+    {
+      "key": "782869199.daylight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "782869199.next",
+      "kind": "value",
+      "value": 783133200.0
+    },
+    {
+      "key": "782869200.offset",
+      "kind": "value",
+      "value": 7200
+    },
+    {
+      "key": "782869200.daylight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "782869200.next",
+      "kind": "value",
+      "value": 783133200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e5351b66c7d8cbc7c79b15295767437a431da4af243518c13950a56ed9dade1"
+}

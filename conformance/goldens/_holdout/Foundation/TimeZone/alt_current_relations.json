@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/TimeZone/alt_current_relations",
+  "records": [
+    {
+      "key": "autoIdentifier",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "autoEqualsSystem",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "localEqualsCurrent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "defaultEqualsCurrent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72d0db92444e00e4d5d0aa10c22ad1644c902811851e8011c856ef7e2f2f40fb"
+}

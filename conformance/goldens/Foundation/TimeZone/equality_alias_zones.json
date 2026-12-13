@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/TimeZone/equality_alias_zones",
+  "records": [
+    {
+      "key": "calcutta.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calcutta.hash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "eastern.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "eastern.hash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pacific.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pacific.hash",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f68147f2c5c98661a778ba06d0af533a94b3d44f82250ba273b553c0e0945eb2"
+}

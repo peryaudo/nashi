@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/TimeZone/transition_edge_autumn",
+  "records": [
+    {
+      "key": "783755999.offset",
+      "kind": "value",
+      "value": -14400
+    },
+    {
+      "key": "783755999.daylight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "783755999.abbreviation",
+      "kind": "value",
+      "value": "EDT"
+    },
+    {
+      "key": "783756000.offset",
+      "kind": "value",
+      "value": -18000
+    },
+    {
+      "key": "783756000.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "783756000.abbreviation",
+      "kind": "value",
+      "value": "EST"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "693f28f4dfc91996d3ee88f80be970e3b8440fa5b95d0edfb39916a6d9d520c0"
+}

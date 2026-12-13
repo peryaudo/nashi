@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/TimeZone/alt_archive",
+  "records": [
+    {
+      "key": "paris.strings",
+      "kind": "value",
+      "value": ["$null", "Europe/Paris"]
+    },
+    {
+      "key": "paris.name",
+      "kind": "value",
+      "value": "Europe/Paris"
+    },
+    {
+      "key": "paris.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "offset.strings",
+      "kind": "value",
+      "value": ["$null", "GMT+0545"]
+    },
+    {
+      "key": "offset.name",
+      "kind": "value",
+      "value": "GMT+0545"
+    },
+    {
+      "key": "offset.equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "970477b52c06cd8157268d7f69c1391030b7b46cff10bd9208c3e82b27695895"
+}

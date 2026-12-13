@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/TimeZone/nstz_copy_named",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe98130b671873a848f0c32ca04e1bdfe72b99d2999231d214ba290dbce683f2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TimeZone/compile_NSTimeZone_daylightSavingTimeOffset_for",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1958a48d530123fc053dcf60b9f1b4dfc9ee9f7669efeb543e15633c4ca2d6b7"
+}

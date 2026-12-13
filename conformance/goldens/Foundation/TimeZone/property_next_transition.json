@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/TimeZone/property_next_transition",
+  "records": [
+    {
+      "key": "America/New_York.matchesMethod",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "America/New_York.laterThanNow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Asia/Tokyo.matchesMethod",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Asia/Tokyo.laterThanNow",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "GMT+0100.matchesMethod",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "GMT+0100.laterThanNow",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00d4711e86305641e0b4a88b1b8ad7167235353aabbcd7c686508cd7c41b5a97"
+}

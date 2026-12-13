@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/TimeZone/json_decode_known",
+  "records": [
+    {
+      "key": "tokyo.identifier",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "tokyo.autoupdating",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "gmtForm.identifier",
+      "kind": "value",
+      "value": "GMT+0800"
+    },
+    {
+      "key": "gmtForm.autoupdating",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49026f873cf749ef4d4fc33f22f8e0bf1c232f39073385f22b35939e1a6bc29e"
+}

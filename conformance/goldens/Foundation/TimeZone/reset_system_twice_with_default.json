@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/TimeZone/reset_system_twice_with_default",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": "Europe/London"
+    },
+    {
+      "key": "system",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "local",
+      "kind": "value",
+      "value": "GMT"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd2b458d887de131da9c14857e9afe2ddbd75a7d08ab291f4ac84b7275dd3d2d"
+}

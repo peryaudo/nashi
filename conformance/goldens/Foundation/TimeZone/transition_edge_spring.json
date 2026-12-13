@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/TimeZone/transition_edge_spring",
+  "records": [
+    {
+      "key": "763196399.offset",
+      "kind": "value",
+      "value": -18000
+    },
+    {
+      "key": "763196399.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "763196399.abbreviation",
+      "kind": "value",
+      "value": "EST"
+    },
+    {
+      "key": "763196400.offset",
+      "kind": "value",
+      "value": -14400
+    },
+    {
+      "key": "763196400.daylight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "763196400.abbreviation",
+      "kind": "value",
+      "value": "EDT"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94b21bebfd4fae6b4f9af488861e1f435b1d5879089e25426a27619873cb1177"
+}

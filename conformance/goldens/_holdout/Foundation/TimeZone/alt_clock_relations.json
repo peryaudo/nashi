@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/TimeZone/alt_clock_relations",
+  "records": [
+    {
+      "key": "Europe/Berlin.offset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Europe/Berlin.abbreviation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Europe/Berlin.next",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Asia/Kathmandu.offset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Asia/Kathmandu.abbreviation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Asia/Kathmandu.next",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d82081d7cb2d1dde5d2d0db2e61ea777afea22f188c0a592ef42a39fe3a9ba42"
+}

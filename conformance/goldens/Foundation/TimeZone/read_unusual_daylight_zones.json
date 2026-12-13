@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/TimeZone/read_unusual_daylight_zones",
+  "records": [
+    {
+      "key": "Antarctica/Troll.j.offset",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "Antarctica/Troll.j.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Antarctica/Troll.j.daylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "Antarctica/Troll.j.abbreviation",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "Antarctica/Troll.s.offset",
+      "kind": "value",
+      "value": 7200
+    },
+    {
+      "key": "Antarctica/Troll.s.daylight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Antarctica/Troll.s.daylightOffset",
+      "kind": "value",
+      "value": 7200.0
+    },
+    {
+      "key": "Antarctica/Troll.s.abbreviation",
+      "kind": "value",
+      "value": "GMT+2"
+    },
+    {
+      "key": "Europe/Dublin.j.offset",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "Europe/Dublin.j.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Europe/Dublin.j.daylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "Europe/Dublin.j.abbreviation",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "Europe/Dublin.s.offset",
+      "kind": "value",
+      "value": 3600
+    },
+    {
+      "key": "Europe/Dublin.s.daylight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Europe/Dublin.s.daylightOffset",
+      "kind": "value",
+      "value": 3600.0
+    },
+    {
+      "key": "Europe/Dublin.s.abbreviation",
+      "kind": "value",
+      "value": "GMT+1"
+    },
+    {
+      "key": "Africa/Casablanca.j.offset",
+      "kind": "value",
+      "value": 3600
+    },
+    {
+      "key": "Africa/Casablanca.j.daylight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Africa/Casablanca.j.daylightOffset",
+      "kind": "value",
+      "value": 3600.0
+    },
+    {
+      "key": "Africa/Casablanca.j.abbreviation",
+      "kind": "value",
+      "value": "GMT+1"
+    },
+    {
+      "key": "Africa/Casablanca.s.offset",
+      "kind": "value",
+      "value": 3600
+    },
+    {
+      "key": "Africa/Casablanca.s.daylight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Africa/Casablanca.s.daylightOffset",
+      "kind": "value",
+      "value": 3600.0
+    },
+    {
+      "key": "Africa/Casablanca.s.abbreviation",
+      "kind": "value",
+      "value": "GMT+1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88111ddaf4be5962853762583b6bc89f3fc0546cd36aa2040877eb3aea20920a"
+}

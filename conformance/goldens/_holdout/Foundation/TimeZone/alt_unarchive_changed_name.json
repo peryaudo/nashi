@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/TimeZone/alt_unarchive_changed_name",
+  "records": [
+    {
+      "key": "supports",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unknown.errorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "unknown.errorCode",
+      "kind": "value",
+      "value": 4865
+    },
+    {
+      "key": "offset.name",
+      "kind": "value",
+      "value": "GMT-0700"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92340e5397f7aae7c98f4b4e65b7214cacfcde8dcb7fd0ad33441b1f7be8657b"
+}

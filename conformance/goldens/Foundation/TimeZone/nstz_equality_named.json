@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/TimeZone/nstz_equality_named",
+  "records": [
+    {
+      "key": "itself.isEqualTo",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itself.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itself.operator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itself.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second.isEqualTo",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second.operator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "japan.isEqualTo",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "japan.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "japan.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "japan.hash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "seoul.isEqualTo",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "seoul.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "seoul.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "seoul.hash",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89dd9c7fe82e3f0f08fc7f9abb316ff39ad2a45ac472283512949b74cfb25764"
+}

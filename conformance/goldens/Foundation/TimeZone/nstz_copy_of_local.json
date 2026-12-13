@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/TimeZone/nstz_copy_of_local",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "equalsAutoupdating",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b1afff8cd0781814cc359f041a41d233c65b07d749a5635276f1de36d08a3f6"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/TimeZone/json_decode_wrong_shape",
+  "records": [
+    {
+      "key": "missing.error",
+      "kind": "value",
+      "value": "keyNotFound:identifier"
+    },
+    {
+      "key": "missing.path",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "number.error",
+      "kind": "value",
+      "value": "typeMismatch"
+    },
+    {
+      "key": "number.path",
+      "kind": "value",
+      "value": ["identifier"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05647ed606da2e65d3a16827efdf14acda6fac0e4e8247ed13e69c075d92f48e"
+}

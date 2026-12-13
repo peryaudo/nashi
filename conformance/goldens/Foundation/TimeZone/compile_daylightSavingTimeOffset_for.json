@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TimeZone/compile_daylightSavingTimeOffset_for",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bda6b2caf33904b90cce64a393fb2f07434d5bb2336c509dfd96a5b28f73f119"
+}

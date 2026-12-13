@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/TimeZone/alt_default_zone",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": "GMT-0500"
+    },
+    {
+      "key": "local",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "system",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "autoupdating",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "systemIsCurrent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2526720c675d88428e666d3cde00a8e1d58f6eef24039a3f17ba167b9e71306"
+}

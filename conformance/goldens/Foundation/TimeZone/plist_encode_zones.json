@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/TimeZone/plist_encode_zones",
+  "records": [
+    {
+      "key": "tokyo",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>identifier</key>\n\t<string>Asia/Tokyo</string>\n</dict>\n</plist>\n"
+    },
+    {
+      "key": "autoupdating",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>autoupdating</key>\n\t<true/>\n\t<key>identifier</key>\n\t<string>GMT</string>\n</dict>\n</plist>\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92def877dadeafbab174dc309c293b8a9edf24e9dc0f9c8d2dc269725f62cbbd"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TimeZone/nstz_coder_round_trip_direct",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "Europe/London"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32f92e36c9c61719870265fea627823dc95217244faf19587d832aacd007be9e"
+}

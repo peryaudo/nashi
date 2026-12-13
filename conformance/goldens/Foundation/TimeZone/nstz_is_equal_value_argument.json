@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/TimeZone/nstz_is_equal_value_argument",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "anyValue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "other",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nilObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eebce58ede45a9037ae4e4266b20821ba68d9ff2e2e75c94bc650a23d87b6b7d"
+}

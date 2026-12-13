@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/TimeZone/nstz_name_gmt_forms",
+  "records": [
+    {
+      "key": "GMT+8.name",
+      "kind": "value",
+      "value": "GMT+0800"
+    },
+    {
+      "key": "GMT+8.offset",
+      "kind": "value",
+      "value": 28800
+    },
+    {
+      "key": "GMT+08:30.name",
+      "kind": "value",
+      "value": "GMT+0830"
+    },
+    {
+      "key": "GMT+08:30.offset",
+      "kind": "value",
+      "value": 30600
+    },
+    {
+      "key": "UTC.name",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "UTC.offset",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "GMT.name",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "GMT.offset",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "GMT+19.name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "GMT+19.offset",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fcc0d4086dcf564c6c07828c30611507dc9bfb51ffc4c1bc0b465f574499f8c"
+}

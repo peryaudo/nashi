@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/TimeZone/alt_gmt_text_form",
+  "records": [
+    {
+      "key": "GMT-7.identifier",
+      "kind": "value",
+      "value": "GMT-0700"
+    },
+    {
+      "key": "GMT-7.offset",
+      "kind": "value",
+      "value": -25200
+    },
+    {
+      "key": "UTC+09:45.identifier",
+      "kind": "value",
+      "value": "GMT+0945"
+    },
+    {
+      "key": "UTC+09:45.offset",
+      "kind": "value",
+      "value": 35100
+    },
+    {
+      "key": "GMT-1800.identifier",
+      "kind": "value",
+      "value": "GMT-1800"
+    },
+    {
+      "key": "GMT-1800.offset",
+      "kind": "value",
+      "value": -64800
+    },
+    {
+      "key": "GMT-1830.identifier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "GMT-1830.offset",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "GMT+5.45.identifier",
+      "kind": "value",
+      "value": "GMT+0545"
+    },
+    {
+      "key": "GMT+5.45.offset",
+      "kind": "value",
+      "value": 20700
+    },
+    {
+      "key": "UTC+99.identifier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "UTC+99.offset",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e27ec5cf8d743e0ad1f198d0566c09c8e58670a1bd9c2a7b35452be488b2d2d"
+}

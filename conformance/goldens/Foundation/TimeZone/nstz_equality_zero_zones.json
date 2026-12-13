@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/TimeZone/nstz_equality_zero_zones",
+  "records": [
+    {
+      "key": "gmt.isEqualTo",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gmt.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gmt.operator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gmt.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "utc.isEqualTo",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "utc.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "utc.operator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "utc.hash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40962c37bde6a05944017cb2d0c27f6d4968aee3e8bfd16948e90422d2a35c6f"
+}

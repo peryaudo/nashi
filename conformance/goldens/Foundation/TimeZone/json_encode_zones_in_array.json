@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TimeZone/json_encode_zones_in_array",
+  "records": [
+    {
+      "key": "array",
+      "kind": "value",
+      "value": "[{\"identifier\":\"Asia\\/Tokyo\"},{\"autoupdating\":true,\"identifier\":\"GMT\"}]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ed3e2fe1480854f0cbe281e95553985440963b36fb767419d46d4b8bb929f88"
+}

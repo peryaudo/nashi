@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/TimeZone/alt_bridge",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "GMT-0545"
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cast",
+      "kind": "value",
+      "value": "GMT-0545"
+    },
+    {
+      "key": "hashableEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashableDifferent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "509fa85e85ca86e77a43000f8d3809f5fa28d575b01aa1ca3a8e920243b6b62f"
+}

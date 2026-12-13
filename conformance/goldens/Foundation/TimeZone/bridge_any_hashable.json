@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/TimeZone/bridge_any_hashable",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "debf4c6858da25f8b4561ea200db2214bb3b524bd5ddc70eed76ba5ac529020b"
+}

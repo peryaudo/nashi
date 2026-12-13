@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/TimeZone/nstz_description_as_object",
+  "records": [
+    {
+      "key": "describing",
+      "kind": "value",
+      "value": "Asia/Tokyo (GMT+9) offset 32400"
+    },
+    {
+      "key": "reflecting",
+      "kind": "value",
+      "value": "Asia/Tokyo (GMT+9) offset 32400"
+    },
+    {
+      "key": "interpolated",
+      "kind": "value",
+      "value": "Asia/Tokyo (GMT+9) offset 32400"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "171ebb0ba07f709345119e5d20fac7e1304a3c4b06986e013d5ff831f02720aa"
+}

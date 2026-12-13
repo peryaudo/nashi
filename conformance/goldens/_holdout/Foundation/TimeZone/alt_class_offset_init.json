@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/TimeZone/alt_class_offset_init",
+  "records": [
+    {
+      "key": "-30.name",
+      "kind": "value",
+      "value": "GMT-0001"
+    },
+    {
+      "key": "-30.offset",
+      "kind": "value",
+      "value": -30
+    },
+    {
+      "key": "-30.abbreviation",
+      "kind": "value",
+      "value": "GMT-0:01"
+    },
+    {
+      "key": "-30.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "-30.daylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "-30.next",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "-3630.name",
+      "kind": "value",
+      "value": "GMT-0101"
+    },
+    {
+      "key": "-3630.offset",
+      "kind": "value",
+      "value": -3630
+    },
+    {
+      "key": "-3630.abbreviation",
+      "kind": "value",
+      "value": "GMT-1:01"
+    },
+    {
+      "key": "-3630.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "-3630.daylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "-3630.next",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "20700.name",
+      "kind": "value",
+      "value": "GMT+0545"
+    },
+    {
+      "key": "20700.offset",
+      "kind": "value",
+      "value": 20700
+    },
+    {
+      "key": "20700.abbreviation",
+      "kind": "value",
+      "value": "GMT+5:45"
+    },
+    {
+      "key": "20700.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "20700.daylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "20700.next",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "-43200.name",
+      "kind": "value",
+      "value": "GMT-1200"
+    },
+    {
+      "key": "-43200.offset",
+      "kind": "value",
+      "value": -43200
+    },
+    {
+      "key": "-43200.abbreviation",
+      "kind": "value",
+      "value": "GMT-12"
+    },
+    {
+      "key": "-43200.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "-43200.daylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "-43200.next",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "252e6745f3139fb829c60b80d7ca367d82e91d99bf6b52764262759988db9002"
+}

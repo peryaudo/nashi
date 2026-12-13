@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/TimeZone/data_version_shape",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "yearDigits",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lettersAfter",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c08616ab144694c48bcbec8047fd619f3d9bce94e5ac562e8334ce5e6ed502f"
+}

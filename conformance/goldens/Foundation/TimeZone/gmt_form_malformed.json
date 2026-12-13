@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/TimeZone/gmt_form_malformed",
+  "records": [
+    {
+      "key": "GMT+0860.identifier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "GMT+0860.offset",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "GMT+.identifier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "GMT+.offset",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "GMT8.identifier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "GMT8.offset",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "GMT+08:0.identifier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "GMT+08:0.offset",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "gmt+8.identifier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "gmt+8.offset",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "644b22459e90a7d8301a91e2848033d8f89db893e895f7990822e65fcc43de6e"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/TimeZone/alt_identifier_lookup",
+  "records": [
+    {
+      "key": "Europe/Paris",
+      "kind": "value",
+      "value": "Europe/Paris"
+    },
+    {
+      "key": "Asia/Rangoon",
+      "kind": "value",
+      "value": "Asia/Rangoon"
+    },
+    {
+      "key": "US/Pacific",
+      "kind": "value",
+      "value": "US/Pacific"
+    },
+    {
+      "key": "Etc/GMT-9",
+      "kind": "value",
+      "value": "Etc/GMT-9"
+    },
+    {
+      "key": "Etc/Zulu",
+      "kind": "value",
+      "value": "Etc/Zulu"
+    },
+    {
+      "key": "MST7MDT",
+      "kind": "value",
+      "value": "MST7MDT"
+    },
+    {
+      "key": "Europe/Atlantis",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f1611125e26c95c90fbd9be2763604cc2ef952c7b29884589b7172636afe7f2"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/TimeZone/init_abbreviation_gmt_forms",
+  "records": [
+    {
+      "key": "GMT+9",
+      "kind": "value",
+      "value": "GMT+0900"
+    },
+    {
+      "key": "UTC+0530",
+      "kind": "value",
+      "value": "GMT+0530"
+    },
+    {
+      "key": "GMT",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "UTC",
+      "kind": "value",
+      "value": "GMT"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3bf21fd2bd6097458b5f99752f53740991dc6eb7786ab8d440e981a5eaac9d5"
+}

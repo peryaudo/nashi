@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/TimeZone/abbreviation_dictionary_set",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "keptPST",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "zoneQQQ",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "zonePST",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "classReadBack",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "classCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "classZoneQQQ",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a92539ccdaa29c2ab9fbb9611c0c1fefead8c2945d64a2fb746414bc0c996f6"
+}

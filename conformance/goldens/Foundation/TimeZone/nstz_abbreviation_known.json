@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/TimeZone/nstz_abbreviation_known",
+  "records": [
+    {
+      "key": "PST.name",
+      "kind": "value",
+      "value": "America/Los_Angeles"
+    },
+    {
+      "key": "PST.offset",
+      "kind": "value",
+      "value": -28800
+    },
+    {
+      "key": "JST.name",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "JST.offset",
+      "kind": "value",
+      "value": 32400
+    },
+    {
+      "key": "EST.name",
+      "kind": "value",
+      "value": "America/New_York"
+    },
+    {
+      "key": "EST.offset",
+      "kind": "value",
+      "value": -18000
+    },
+    {
+      "key": "GMT.name",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "GMT.offset",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "UTC.name",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "UTC.offset",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac3f8272b141e91bef821d5cef566bb67b6d959535e405097be2938685b6c303"
+}

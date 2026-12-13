@@ -1,0 +1,168 @@
+{
+  "probe": "Foundation/TimeZone/read_north_zones",
+  "records": [
+    {
+      "key": "America/New_York.j.offset",
+      "kind": "value",
+      "value": -18000
+    },
+    {
+      "key": "America/New_York.j.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "America/New_York.j.daylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "America/New_York.j.abbreviation",
+      "kind": "value",
+      "value": "EST"
+    },
+    {
+      "key": "America/New_York.s.offset",
+      "kind": "value",
+      "value": -14400
+    },
+    {
+      "key": "America/New_York.s.daylight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "America/New_York.s.daylightOffset",
+      "kind": "value",
+      "value": 3600.0
+    },
+    {
+      "key": "America/New_York.s.abbreviation",
+      "kind": "value",
+      "value": "EDT"
+    },
+    {
+      "key": "Europe/London.j.offset",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "Europe/London.j.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Europe/London.j.daylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "Europe/London.j.abbreviation",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "Europe/London.s.offset",
+      "kind": "value",
+      "value": 3600
+    },
+    {
+      "key": "Europe/London.s.daylight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Europe/London.s.daylightOffset",
+      "kind": "value",
+      "value": 3600.0
+    },
+    {
+      "key": "Europe/London.s.abbreviation",
+      "kind": "value",
+      "value": "GMT+1"
+    },
+    {
+      "key": "Asia/Tokyo.j.offset",
+      "kind": "value",
+      "value": 32400
+    },
+    {
+      "key": "Asia/Tokyo.j.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Asia/Tokyo.j.daylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "Asia/Tokyo.j.abbreviation",
+      "kind": "value",
+      "value": "GMT+9"
+    },
+    {
+      "key": "Asia/Tokyo.s.offset",
+      "kind": "value",
+      "value": 32400
+    },
+    {
+      "key": "Asia/Tokyo.s.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Asia/Tokyo.s.daylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "Asia/Tokyo.s.abbreviation",
+      "kind": "value",
+      "value": "GMT+9"
+    },
+    {
+      "key": "Asia/Kolkata.j.offset",
+      "kind": "value",
+      "value": 19800
+    },
+    {
+      "key": "Asia/Kolkata.j.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Asia/Kolkata.j.daylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "Asia/Kolkata.j.abbreviation",
+      "kind": "value",
+      "value": "GMT+5:30"
+    },
+    {
+      "key": "Asia/Kolkata.s.offset",
+      "kind": "value",
+      "value": 19800
+    },
+    {
+      "key": "Asia/Kolkata.s.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Asia/Kolkata.s.daylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "Asia/Kolkata.s.abbreviation",
+      "kind": "value",
+      "value": "GMT+5:30"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55c570878b2f5035011b1b5fe2623fab075dc50e5e876658e3926780bf414149"
+}

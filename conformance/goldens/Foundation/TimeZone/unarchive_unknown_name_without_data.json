@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/TimeZone/unarchive_unknown_name_without_data",
+  "records": [
+    {
+      "key": "nameFound",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": 4865
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c22991755b60ed5beb6deef44eedd1c736630d825df8ea42f7a52d82c84e3c3"
+}

@@ -1,0 +1,453 @@
+{
+  "probe": "Foundation/TimeZone/names_en_us_asia",
+  "records": [
+    {
+      "key": "Asia/Aden",
+      "kind": "value",
+      "value": ["Arabian Standard Time", "GMT+3", "Arabian Daylight Time", "GMT+3", "Arabian Standard Time", "Yemen Time"]
+    },
+    {
+      "key": "Asia/Almaty",
+      "kind": "value",
+      "value": ["Kazakhstan Time", "GMT+5", "GMT+05:00", "GMT+5", "Kazakhstan Time", "Almaty Time"]
+    },
+    {
+      "key": "Asia/Amman",
+      "kind": "value",
+      "value": ["GMT+03:00", "GMT+3", "GMT+03:00", "GMT+3", "Jordan Time", "Jordan Time"]
+    },
+    {
+      "key": "Asia/Anadyr",
+      "kind": "value",
+      "value": ["Petropavlovsk-Kamchatski Standard Time", "GMT+12", "Petropavlovsk-Kamchatski Summer Time", "GMT+12", "Petropavlovsk-Kamchatski Standard Time", "Anadyr Time"]
+    },
+    {
+      "key": "Asia/Aqtau",
+      "kind": "value",
+      "value": ["Kazakhstan Time", "GMT+5", "GMT+05:00", "GMT+5", "Kazakhstan Time", "Aqtau Time"]
+    },
+    {
+      "key": "Asia/Aqtobe",
+      "kind": "value",
+      "value": ["Kazakhstan Time", "GMT+5", "GMT+05:00", "GMT+5", "Kazakhstan Time", "Aqtobe Time"]
+    },
+    {
+      "key": "Asia/Ashgabat",
+      "kind": "value",
+      "value": ["Turkmenistan Standard Time", "GMT+5", "Turkmenistan Summer Time", "GMT+5", "Turkmenistan Standard Time", "Turkmenistan Time"]
+    },
+    {
+      "key": "Asia/Atyrau",
+      "kind": "value",
+      "value": ["Kazakhstan Time", "GMT+5", "GMT+05:00", "GMT+5", "Kazakhstan Time", "Atyrau Time"]
+    },
+    {
+      "key": "Asia/Baghdad",
+      "kind": "value",
+      "value": ["Arabian Standard Time", "GMT+3", "Arabian Daylight Time", "GMT+3", "Arabian Standard Time", "Iraq Time"]
+    },
+    {
+      "key": "Asia/Bahrain",
+      "kind": "value",
+      "value": ["Arabian Standard Time", "GMT+3", "Arabian Daylight Time", "GMT+3", "Arabian Standard Time", "Bahrain Time"]
+    },
+    {
+      "key": "Asia/Baku",
+      "kind": "value",
+      "value": ["Azerbaijan Standard Time", "GMT+4", "Azerbaijan Summer Time", "GMT+4", "Azerbaijan Standard Time", "Azerbaijan Time"]
+    },
+    {
+      "key": "Asia/Bangkok",
+      "kind": "value",
+      "value": ["Indochina Time", "GMT+7", "GMT+07:00", "GMT+7", "Indochina Time", "Thailand Time"]
+    },
+    {
+      "key": "Asia/Barnaul",
+      "kind": "value",
+      "value": ["Krasnoyarsk Standard Time", "GMT+7", "Krasnoyarsk Summer Time", "GMT+7", "Krasnoyarsk Standard Time", "Barnaul Time"]
+    },
+    {
+      "key": "Asia/Beirut",
+      "kind": "value",
+      "value": ["Eastern European Standard Time", "GMT+2", "Eastern European Summer Time", "GMT+3", "Eastern European Time", "Lebanon Time"]
+    },
+    {
+      "key": "Asia/Bishkek",
+      "kind": "value",
+      "value": ["Kyrgyzstan Time", "GMT+6", "GMT+06:00", "GMT+6", "Kyrgyzstan Time", "Kyrgyzstan Time"]
+    },
+    {
+      "key": "Asia/Brunei",
+      "kind": "value",
+      "value": ["Brunei Darussalam Time", "GMT+8", "GMT+08:00", "GMT+8", "Brunei Darussalam Time", "Brunei Time"]
+    },
+    {
+      "key": "Asia/Calcutta",
+      "kind": "value",
+      "value": ["India Standard Time", "GMT+5:30", "GMT+05:30", "GMT+5:30", "India Standard Time", "India Time"]
+    },
+    {
+      "key": "Asia/Chita",
+      "kind": "value",
+      "value": ["Yakutsk Standard Time", "GMT+9", "Yakutsk Summer Time", "GMT+9", "Yakutsk Standard Time", "Chita Time"]
+    },
+    {
+      "key": "Asia/Choibalsan",
+      "kind": "value",
+      "value": ["Ulaanbaatar Standard Time", "GMT+8", "Ulaanbaatar Summer Time", "GMT+8", "Ulaanbaatar Standard Time", "Ulaanbaatar Time"]
+    },
+    {
+      "key": "Asia/Chongqing",
+      "kind": "value",
+      "value": ["China Standard Time", "GMT+8", "China Daylight Time", "GMT+8", "China Standard Time", "China mainland Time"]
+    },
+    {
+      "key": "Asia/Colombo",
+      "kind": "value",
+      "value": ["India Standard Time", "GMT+5:30", "GMT+05:30", "GMT+5:30", "India Standard Time", "Sri Lanka Time"]
+    },
+    {
+      "key": "Asia/Damascus",
+      "kind": "value",
+      "value": ["GMT+03:00", "GMT+3", "GMT+03:00", "GMT+3", "Syria Time", "Syria Time"]
+    },
+    {
+      "key": "Asia/Dhaka",
+      "kind": "value",
+      "value": ["Bangladesh Standard Time", "GMT+6", "Bangladesh Summer Time", "GMT+6", "Bangladesh Standard Time", "Bangladesh Time"]
+    },
+    {
+      "key": "Asia/Dili",
+      "kind": "value",
+      "value": ["East Timor Time", "GMT+9", "GMT+09:00", "GMT+9", "East Timor Time", "Timor-Leste Time"]
+    },
+    {
+      "key": "Asia/Dubai",
+      "kind": "value",
+      "value": ["Gulf Standard Time", "GMT+4", "GMT+04:00", "GMT+4", "Gulf Standard Time", "United Arab Emirates Time"]
+    },
+    {
+      "key": "Asia/Dushanbe",
+      "kind": "value",
+      "value": ["Tajikistan Time", "GMT+5", "GMT+05:00", "GMT+5", "Tajikistan Time", "Tajikistan Time"]
+    },
+    {
+      "key": "Asia/Famagusta",
+      "kind": "value",
+      "value": ["Eastern European Standard Time", "GMT+2", "Eastern European Summer Time", "GMT+3", "Eastern European Time", "Famagusta Time"]
+    },
+    {
+      "key": "Asia/Gaza",
+      "kind": "value",
+      "value": ["Eastern European Standard Time", "GMT+2", "Eastern European Summer Time", "GMT+3", "Eastern European Time", "Gaza Time"]
+    },
+    {
+      "key": "Asia/Harbin",
+      "kind": "value",
+      "value": ["China Standard Time", "GMT+8", "China Daylight Time", "GMT+8", "China Standard Time", "China mainland Time"]
+    },
+    {
+      "key": "Asia/Hebron",
+      "kind": "value",
+      "value": ["Eastern European Standard Time", "GMT+2", "Eastern European Summer Time", "GMT+3", "Eastern European Time", "Hebron Time"]
+    },
+    {
+      "key": "Asia/Ho_Chi_Minh",
+      "kind": "value",
+      "value": ["Indochina Time", "GMT+7", "GMT+07:00", "GMT+7", "Indochina Time", "Vietnam Time"]
+    },
+    {
+      "key": "Asia/Hong_Kong",
+      "kind": "value",
+      "value": ["Hong Kong Standard Time", "GMT+8", "Hong Kong Summer Time", "GMT+8", "Hong Kong Standard Time", "Hong Kong Time"]
+    },
+    {
+      "key": "Asia/Hovd",
+      "kind": "value",
+      "value": ["Hovd Standard Time", "GMT+7", "Hovd Summer Time", "GMT+7", "Hovd Standard Time", "Hovd Time"]
+    },
+    {
+      "key": "Asia/Irkutsk",
+      "kind": "value",
+      "value": ["Irkutsk Standard Time", "GMT+8", "Irkutsk Summer Time", "GMT+8", "Irkutsk Standard Time", "Irkutsk Time"]
+    },
+    {
+      "key": "Asia/Jakarta",
+      "kind": "value",
+      "value": ["Western Indonesia Time", "GMT+7", "GMT+07:00", "GMT+7", "Western Indonesia Time", "Jakarta Time"]
+    },
+    {
+      "key": "Asia/Jayapura",
+      "kind": "value",
+      "value": ["Eastern Indonesia Time", "GMT+9", "GMT+09:00", "GMT+9", "Eastern Indonesia Time", "Jayapura Time"]
+    },
+    {
+      "key": "Asia/Jerusalem",
+      "kind": "value",
+      "value": ["Israel Standard Time", "GMT+2", "Israel Daylight Time", "GMT+3", "Israel Time", "Israel Time"]
+    },
+    {
+      "key": "Asia/Kabul",
+      "kind": "value",
+      "value": ["Afghanistan Time", "GMT+4:30", "GMT+04:30", "GMT+4:30", "Afghanistan Time", "Afghanistan Time"]
+    },
+    {
+      "key": "Asia/Kamchatka",
+      "kind": "value",
+      "value": ["Petropavlovsk-Kamchatski Standard Time", "GMT+12", "Petropavlovsk-Kamchatski Summer Time", "GMT+12", "Petropavlovsk-Kamchatski Standard Time", "Kamchatka Time"]
+    },
+    {
+      "key": "Asia/Karachi",
+      "kind": "value",
+      "value": ["Pakistan Standard Time", "GMT+5", "Pakistan Summer Time", "GMT+5", "Pakistan Standard Time", "Pakistan Time"]
+    },
+    {
+      "key": "Asia/Kashgar",
+      "kind": "value",
+      "value": ["GMT+06:00", "GMT+6", "GMT+06:00", "GMT+6", "Urumqi Time", "Urumqi Time"]
+    },
+    {
+      "key": "Asia/Kathmandu",
+      "kind": "value",
+      "value": ["Nepal Time", "GMT+5:45", "GMT+05:45", "GMT+5:45", "Nepal Time", "Nepal Time"]
+    },
+    {
+      "key": "Asia/Katmandu",
+      "kind": "value",
+      "value": ["Nepal Time", "GMT+5:45", "GMT+05:45", "GMT+5:45", "Nepal Time", "Nepal Time"]
+    },
+    {
+      "key": "Asia/Khandyga",
+      "kind": "value",
+      "value": ["Yakutsk Standard Time", "GMT+9", "Yakutsk Summer Time", "GMT+9", "Yakutsk Standard Time", "Khandyga Time"]
+    },
+    {
+      "key": "Asia/Krasnoyarsk",
+      "kind": "value",
+      "value": ["Krasnoyarsk Standard Time", "GMT+7", "Krasnoyarsk Summer Time", "GMT+7", "Krasnoyarsk Standard Time", "Krasnoyarsk Time"]
+    },
+    {
+      "key": "Asia/Kuala_Lumpur",
+      "kind": "value",
+      "value": ["Malaysia Time", "GMT+8", "GMT+08:00", "GMT+8", "Malaysia Time", "Malaysia Time"]
+    },
+    {
+      "key": "Asia/Kuching",
+      "kind": "value",
+      "value": ["Malaysia Time", "GMT+8", "GMT+08:00", "GMT+8", "Malaysia Time", "Kuching Time"]
+    },
+    {
+      "key": "Asia/Kuwait",
+      "kind": "value",
+      "value": ["Arabian Standard Time", "GMT+3", "Arabian Daylight Time", "GMT+3", "Arabian Standard Time", "Kuwait Time"]
+    },
+    {
+      "key": "Asia/Macau",
+      "kind": "value",
+      "value": ["China Standard Time", "GMT+8", "China Daylight Time", "GMT+8", "China Standard Time", "Macao Time"]
+    },
+    {
+      "key": "Asia/Magadan",
+      "kind": "value",
+      "value": ["Magadan Standard Time", "GMT+11", "Magadan Summer Time", "GMT+11", "Magadan Standard Time", "Magadan Time"]
+    },
+    {
+      "key": "Asia/Makassar",
+      "kind": "value",
+      "value": ["Central Indonesia Time", "GMT+8", "GMT+08:00", "GMT+8", "Central Indonesia Time", "Makassar Time"]
+    },
+    {
+      "key": "Asia/Manila",
+      "kind": "value",
+      "value": ["Philippine Standard Time", "GMT+8", "Philippine Summer Time", "GMT+8", "Philippine Standard Time", "Philippines Time"]
+    },
+    {
+      "key": "Asia/Muscat",
+      "kind": "value",
+      "value": ["Gulf Standard Time", "GMT+4", "GMT+04:00", "GMT+4", "Gulf Standard Time", "Oman Time"]
+    },
+    {
+      "key": "Asia/Nicosia",
+      "kind": "value",
+      "value": ["Eastern European Standard Time", "GMT+2", "Eastern European Summer Time", "GMT+3", "Eastern European Time", "Nicosia Time"]
+    },
+    {
+      "key": "Asia/Novokuznetsk",
+      "kind": "value",
+      "value": ["Krasnoyarsk Standard Time", "GMT+7", "Krasnoyarsk Summer Time", "GMT+7", "Krasnoyarsk Standard Time", "Novokuznetsk Time"]
+    },
+    {
+      "key": "Asia/Novosibirsk",
+      "kind": "value",
+      "value": ["Krasnoyarsk Standard Time", "GMT+7", "Krasnoyarsk Summer Time", "GMT+7", "Krasnoyarsk Standard Time", "Novosibirsk Time"]
+    },
+    {
+      "key": "Asia/Omsk",
+      "kind": "value",
+      "value": ["Omsk Standard Time", "GMT+6", "Omsk Summer Time", "GMT+6", "Omsk Standard Time", "Omsk Time"]
+    },
+    {
+      "key": "Asia/Oral",
+      "kind": "value",
+      "value": ["Kazakhstan Time", "GMT+5", "GMT+05:00", "GMT+5", "Kazakhstan Time", "Oral Time"]
+    },
+    {
+      "key": "Asia/Phnom_Penh",
+      "kind": "value",
+      "value": ["Indochina Time", "GMT+7", "GMT+07:00", "GMT+7", "Indochina Time", "Cambodia Time"]
+    },
+    {
+      "key": "Asia/Pontianak",
+      "kind": "value",
+      "value": ["Western Indonesia Time", "GMT+7", "GMT+07:00", "GMT+7", "Western Indonesia Time", "Pontianak Time"]
+    },
+    {
+      "key": "Asia/Pyongyang",
+      "kind": "value",
+      "value": ["Korean Standard Time", "GMT+9", "Korean Daylight Time", "GMT+9", "Korean Standard Time", "North Korea Time"]
+    },
+    {
+      "key": "Asia/Qatar",
+      "kind": "value",
+      "value": ["Arabian Standard Time", "GMT+3", "Arabian Daylight Time", "GMT+3", "Arabian Standard Time", "Qatar Time"]
+    },
+    {
+      "key": "Asia/Qostanay",
+      "kind": "value",
+      "value": ["Kazakhstan Time", "GMT+5", "GMT+05:00", "GMT+5", "Kazakhstan Time", "Kostanay Time"]
+    },
+    {
+      "key": "Asia/Qyzylorda",
+      "kind": "value",
+      "value": ["Kazakhstan Time", "GMT+5", "GMT+05:00", "GMT+5", "Kazakhstan Time", "Qyzylorda Time"]
+    },
+    {
+      "key": "Asia/Rangoon",
+      "kind": "value",
+      "value": ["Myanmar Time", "GMT+6:30", "GMT+06:30", "GMT+6:30", "Myanmar Time", "Myanmar (Burma) Time"]
+    },
+    {
+      "key": "Asia/Riyadh",
+      "kind": "value",
+      "value": ["Arabian Standard Time", "GMT+3", "Arabian Daylight Time", "GMT+3", "Arabian Standard Time", "Saudi Arabia Time"]
+    },
+    {
+      "key": "Asia/Sakhalin",
+      "kind": "value",
+      "value": ["Magadan Standard Time", "GMT+11", "Magadan Summer Time", "GMT+11", "Magadan Standard Time", "Sakhalin Time"]
+    },
+    {
+      "key": "Asia/Samarkand",
+      "kind": "value",
+      "value": ["Uzbekistan Standard Time", "GMT+5", "Uzbekistan Summer Time", "GMT+5", "Uzbekistan Standard Time", "Samarkand Time"]
+    },
+    {
+      "key": "Asia/Seoul",
+      "kind": "value",
+      "value": ["Korean Standard Time", "GMT+9", "Korean Daylight Time", "GMT+9", "Korean Standard Time", "South Korea Time"]
+    },
+    {
+      "key": "Asia/Shanghai",
+      "kind": "value",
+      "value": ["China Standard Time", "GMT+8", "China Daylight Time", "GMT+8", "China Standard Time", "China mainland Time"]
+    },
+    {
+      "key": "Asia/Singapore",
+      "kind": "value",
+      "value": ["Singapore Standard Time", "GMT+8", "GMT+08:00", "GMT+8", "Singapore Standard Time", "Singapore Time"]
+    },
+    {
+      "key": "Asia/Srednekolymsk",
+      "kind": "value",
+      "value": ["Magadan Standard Time", "GMT+11", "Magadan Summer Time", "GMT+11", "Magadan Standard Time", "Srednekolymsk Time"]
+    },
+    {
+      "key": "Asia/Taipei",
+      "kind": "value",
+      "value": ["Taipei Standard Time", "GMT+8", "Taipei Daylight Time", "GMT+8", "Taipei Standard Time", "Taiwan Time"]
+    },
+    {
+      "key": "Asia/Tashkent",
+      "kind": "value",
+      "value": ["Uzbekistan Standard Time", "GMT+5", "Uzbekistan Summer Time", "GMT+5", "Uzbekistan Standard Time", "Uzbekistan Time"]
+    },
+    {
+      "key": "Asia/Tbilisi",
+      "kind": "value",
+      "value": ["Georgia Standard Time", "GMT+4", "Georgia Summer Time", "GMT+4", "Georgia Standard Time", "Georgia Time"]
+    },
+    {
+      "key": "Asia/Tehran",
+      "kind": "value",
+      "value": ["Iran Standard Time", "GMT+3:30", "Iran Daylight Time", "GMT+3:30", "Iran Standard Time", "Iran Time"]
+    },
+    {
+      "key": "Asia/Thimphu",
+      "kind": "value",
+      "value": ["Bhutan Time", "GMT+6", "GMT+06:00", "GMT+6", "Bhutan Time", "Bhutan Time"]
+    },
+    {
+      "key": "Asia/Tokyo",
+      "kind": "value",
+      "value": ["Japan Standard Time", "GMT+9", "Japan Daylight Time", "GMT+9", "Japan Standard Time", "Japan Time"]
+    },
+    {
+      "key": "Asia/Tomsk",
+      "kind": "value",
+      "value": ["Krasnoyarsk Standard Time", "GMT+7", "Krasnoyarsk Summer Time", "GMT+7", "Krasnoyarsk Standard Time", "Tomsk Time"]
+    },
+    {
+      "key": "Asia/Ulaanbaatar",
+      "kind": "value",
+      "value": ["Ulaanbaatar Standard Time", "GMT+8", "Ulaanbaatar Summer Time", "GMT+8", "Ulaanbaatar Standard Time", "Ulaanbaatar Time"]
+    },
+    {
+      "key": "Asia/Urumqi",
+      "kind": "value",
+      "value": ["GMT+06:00", "GMT+6", "GMT+06:00", "GMT+6", "Urumqi Time", "Urumqi Time"]
+    },
+    {
+      "key": "Asia/Ust-Nera",
+      "kind": "value",
+      "value": ["Vladivostok Standard Time", "GMT+10", "Vladivostok Summer Time", "GMT+10", "Vladivostok Standard Time", "Ust-Nera Time"]
+    },
+    {
+      "key": "Asia/Vientiane",
+      "kind": "value",
+      "value": ["Indochina Time", "GMT+7", "GMT+07:00", "GMT+7", "Indochina Time", "Laos Time"]
+    },
+    {
+      "key": "Asia/Vladivostok",
+      "kind": "value",
+      "value": ["Vladivostok Standard Time", "GMT+10", "Vladivostok Summer Time", "GMT+10", "Vladivostok Standard Time", "Vladivostok Time"]
+    },
+    {
+      "key": "Asia/Yakutsk",
+      "kind": "value",
+      "value": ["Yakutsk Standard Time", "GMT+9", "Yakutsk Summer Time", "GMT+9", "Yakutsk Standard Time", "Yakutsk Time"]
+    },
+    {
+      "key": "Asia/Yangon",
+      "kind": "value",
+      "value": ["Myanmar Time", "GMT+6:30", "GMT+06:30", "GMT+6:30", "Myanmar Time", "Myanmar (Burma) Time"]
+    },
+    {
+      "key": "Asia/Yekaterinburg",
+      "kind": "value",
+      "value": ["Yekaterinburg Standard Time", "GMT+5", "Yekaterinburg Summer Time", "GMT+5", "Yekaterinburg Standard Time", "Yekaterinburg Time"]
+    },
+    {
+      "key": "Asia/Yerevan",
+      "kind": "value",
+      "value": ["Armenia Standard Time", "GMT+4", "Armenia Summer Time", "GMT+4", "Armenia Standard Time", "Armenia Time"]
+    },
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a55531cceefcb6787451757cf2cc731573cafd1e4252acc621beda45bb0b2060"
+}

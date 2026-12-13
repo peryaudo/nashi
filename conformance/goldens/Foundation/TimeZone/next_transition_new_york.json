@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/TimeZone/next_transition_new_york",
+  "records": [
+    {
+      "key": "America/New_York.758635200",
+      "kind": "value",
+      "value": 763196400.0
+    },
+    {
+      "key": "America/New_York.763196399",
+      "kind": "value",
+      "value": 763196400.0
+    },
+    {
+      "key": "America/New_York.763196400",
+      "kind": "value",
+      "value": 783756000.0
+    },
+    {
+      "key": "America/New_York.783756000",
+      "kind": "value",
+      "value": 794646000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6299c617427771ca7a5130909f6ba732cb3f64fb8e4c3ccd5498c0a56602bc24"
+}

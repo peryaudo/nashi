@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/TimeZone/current_equality_with_autoupdating",
+  "records": [
+    {
+      "key": "currentItself",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "autoItself",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "currentAuto",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "autoNamed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "currentHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "autoHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b23f586113364a207407a58918a6b76af265ca958a1537034035e39cfb671baa"
+}

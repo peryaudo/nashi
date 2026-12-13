@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/TimeZone/next_transition_after_january",
+  "records": [
+    {
+      "key": "Australia/Sydney.758635200",
+      "kind": "value",
+      "value": 765561600.0
+    },
+    {
+      "key": "Asia/Tokyo.758635200",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "Asia/Kolkata.758635200",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8e1630bbcca0a4f53b96f3de0bfccfab29f71d2ddbb8882b5790bdcaf95e08e"
+}

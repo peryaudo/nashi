@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/TimeZone/nstz_read_dated_zones",
+  "records": [
+    {
+      "key": "America/New_York.j.offset",
+      "kind": "value",
+      "value": -18000
+    },
+    {
+      "key": "America/New_York.j.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "America/New_York.j.daylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "America/New_York.j.abbreviation",
+      "kind": "value",
+      "value": "EST"
+    },
+    {
+      "key": "America/New_York.s.offset",
+      "kind": "value",
+      "value": -14400
+    },
+    {
+      "key": "America/New_York.s.daylight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "America/New_York.s.daylightOffset",
+      "kind": "value",
+      "value": 3600.0
+    },
+    {
+      "key": "America/New_York.s.abbreviation",
+      "kind": "value",
+      "value": "EDT"
+    },
+    {
+      "key": "Australia/Sydney.j.offset",
+      "kind": "value",
+      "value": 39600
+    },
+    {
+      "key": "Australia/Sydney.j.daylight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Australia/Sydney.j.daylightOffset",
+      "kind": "value",
+      "value": 3600.0
+    },
+    {
+      "key": "Australia/Sydney.j.abbreviation",
+      "kind": "value",
+      "value": "GMT+11"
+    },
+    {
+      "key": "Australia/Sydney.s.offset",
+      "kind": "value",
+      "value": 36000
+    },
+    {
+      "key": "Australia/Sydney.s.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Australia/Sydney.s.daylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "Australia/Sydney.s.abbreviation",
+      "kind": "value",
+      "value": "GMT+10"
+    },
+    {
+      "key": "Europe/Dublin.j.offset",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "Europe/Dublin.j.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Europe/Dublin.j.daylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "Europe/Dublin.j.abbreviation",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "Europe/Dublin.s.offset",
+      "kind": "value",
+      "value": 3600
+    },
+    {
+      "key": "Europe/Dublin.s.daylight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Europe/Dublin.s.daylightOffset",
+      "kind": "value",
+      "value": 3600.0
+    },
+    {
+      "key": "Europe/Dublin.s.abbreviation",
+      "kind": "value",
+      "value": "GMT+1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06db7d7f60f88d130a717ce819c430e01c0c272e4af49c22372cad6b21bb664d"
+}

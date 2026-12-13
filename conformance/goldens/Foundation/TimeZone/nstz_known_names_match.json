@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/TimeZone/nstz_known_names_match",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 443
+    },
+    {
+      "key": "sameAsStruct",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "169c727c2d8647a2d2e733921959c639cc0dd16ac6cd19fed55af0bd647a788f"
+}

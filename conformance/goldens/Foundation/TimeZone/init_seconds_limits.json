@@ -1,0 +1,83 @@
+{
+  "probe": "Foundation/TimeZone/init_seconds_limits",
+  "records": [
+    {
+      "key": "64799.identifier",
+      "kind": "value",
+      "value": "GMT+1800"
+    },
+    {
+      "key": "64799.offset",
+      "kind": "value",
+      "value": 64799
+    },
+    {
+      "key": "64799.abbreviation",
+      "kind": "value",
+      "value": "GMT+18"
+    },
+    {
+      "key": "64800.identifier",
+      "kind": "value",
+      "value": "GMT+1800"
+    },
+    {
+      "key": "64800.offset",
+      "kind": "value",
+      "value": 64800
+    },
+    {
+      "key": "64800.abbreviation",
+      "kind": "value",
+      "value": "GMT+18"
+    },
+    {
+      "key": "64801.identifier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "64801.offset",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "64801.abbreviation",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "-64800.identifier",
+      "kind": "value",
+      "value": "GMT-1800"
+    },
+    {
+      "key": "-64800.offset",
+      "kind": "value",
+      "value": -64800
+    },
+    {
+      "key": "-64800.abbreviation",
+      "kind": "value",
+      "value": "GMT-18"
+    },
+    {
+      "key": "-64801.identifier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "-64801.offset",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "-64801.abbreviation",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "958137ba221f96533bd9ab127e4038ba6e70982af0b58914f8e8d10fecc0029f"
+}

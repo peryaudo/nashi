@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TimeZone/name_style_raw_values",
+  "records": [
+    {
+      "key": "rawValues",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09e1504fbbb3f868d018c052c7de04263f9267740fbfab4d8a02b3385dc09968"
+}

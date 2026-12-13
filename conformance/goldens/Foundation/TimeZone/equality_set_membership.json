@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/TimeZone/equality_set_membership",
+  "records": [
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "tokyoNotSeoul",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41ea6a8cd732c35ba6550233f7169ff794eb1216871248cff0279740a2c13db8"
+}

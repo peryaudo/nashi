@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/TimeZone/mirror_autoupdating_zone",
+  "records": [
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "struct"
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["identifier", "tz", "abbreviation", "secondsFromGMT", "isDaylightSavingTime"]
+    },
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "GMT"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "791c943f835b8cd1f805ffe3c825a73c07e5c251a1e1aeea97cd6b2d1745b286"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/TimeZone/nstz_name_regions_and_aliases",
+  "records": [
+    {
+      "key": "America/New_York.name",
+      "kind": "value",
+      "value": "America/New_York"
+    },
+    {
+      "key": "America/New_York.offset",
+      "kind": "value",
+      "value": -18000
+    },
+    {
+      "key": "Asia/Tokyo.name",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "Asia/Tokyo.offset",
+      "kind": "value",
+      "value": 32400
+    },
+    {
+      "key": "Asia/Calcutta.name",
+      "kind": "value",
+      "value": "Asia/Calcutta"
+    },
+    {
+      "key": "Asia/Calcutta.offset",
+      "kind": "value",
+      "value": 19800
+    },
+    {
+      "key": "US/Eastern.name",
+      "kind": "value",
+      "value": "US/Eastern"
+    },
+    {
+      "key": "US/Eastern.offset",
+      "kind": "value",
+      "value": -18000
+    },
+    {
+      "key": "Europe/Kyiv.name",
+      "kind": "value",
+      "value": "Europe/Kyiv"
+    },
+    {
+      "key": "Europe/Kyiv.offset",
+      "kind": "value",
+      "value": 7200
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19dea9ba72624a06bc25f68bed5b74ac0776a8d969d4825bd6b112143c13a7a4"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/TimeZone/json_encode_zones",
+  "records": [
+    {
+      "key": "tokyo",
+      "kind": "value",
+      "value": "{\"identifier\":\"Asia\\/Tokyo\"}"
+    },
+    {
+      "key": "gmt",
+      "kind": "value",
+      "value": "{\"identifier\":\"GMT\"}"
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": "{\"identifier\":\"GMT+0100\"}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae75e0a10c5c8eadcd51c602c9045cb5da27d5e386c33d3f18a9b3c6567ca368"
+}

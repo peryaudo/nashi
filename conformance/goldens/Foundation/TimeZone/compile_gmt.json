@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TimeZone/compile_gmt",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fec1a43d58cc0597c2102c1bc4ecc36852fef5d42a915193255640336ee62763"
+}

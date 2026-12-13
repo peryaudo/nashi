@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/TimeZone/init_abbreviation_absent",
+  "records": [
+    {
+      "key": "gmt",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "pst",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ZZZ",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2baaddfa827afa46b70fee1f3169f86a2337032765e248ee44ff6fa4b2fdba5a"
+}

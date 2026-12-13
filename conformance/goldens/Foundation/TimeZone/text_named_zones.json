@@ -1,0 +1,83 @@
+{
+  "probe": "Foundation/TimeZone/text_named_zones",
+  "records": [
+    {
+      "key": "tokyo.description",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "tokyo.debugDescription",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "tokyo.describing",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "tokyo.reflecting",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "tokyo.interpolated",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "newYork.description",
+      "kind": "value",
+      "value": "America/New_York"
+    },
+    {
+      "key": "newYork.debugDescription",
+      "kind": "value",
+      "value": "America/New_York"
+    },
+    {
+      "key": "newYork.describing",
+      "kind": "value",
+      "value": "America/New_York"
+    },
+    {
+      "key": "newYork.reflecting",
+      "kind": "value",
+      "value": "America/New_York"
+    },
+    {
+      "key": "newYork.interpolated",
+      "kind": "value",
+      "value": "America/New_York"
+    },
+    {
+      "key": "pst.description",
+      "kind": "value",
+      "value": "PST"
+    },
+    {
+      "key": "pst.debugDescription",
+      "kind": "value",
+      "value": "PST"
+    },
+    {
+      "key": "pst.describing",
+      "kind": "value",
+      "value": "PST"
+    },
+    {
+      "key": "pst.reflecting",
+      "kind": "value",
+      "value": "PST"
+    },
+    {
+      "key": "pst.interpolated",
+      "kind": "value",
+      "value": "PST"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aebd02740297c3a72b663e9336878c2c9027dcf1406ea51f33dfda6e68881a96"
+}

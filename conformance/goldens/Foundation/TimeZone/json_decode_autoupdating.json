@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/TimeZone/json_decode_autoupdating",
+  "records": [
+    {
+      "key": "flagOnly.identifier",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "flagOnly.autoupdating",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "flagTrue.identifier",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "flagTrue.autoupdating",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "flagFalse.identifier",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "flagFalse.autoupdating",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5567245930be1eef134dd53af835548fbad4f5f3d3b64b6ba0116daa959106b"
+}

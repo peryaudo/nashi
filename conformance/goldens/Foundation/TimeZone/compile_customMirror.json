@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TimeZone/compile_customMirror",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8793b4af9619425e96a1823d62d9e6d87355c63425f4a35e8cec4e6ba93a3061"
+}

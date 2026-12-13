@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/TimeZone/json_decode_unknown",
+  "records": [
+    {
+      "key": "nowhere.error",
+      "kind": "value",
+      "value": "dataCorrupted"
+    },
+    {
+      "key": "nowhere.path",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.error",
+      "kind": "value",
+      "value": "dataCorrupted"
+    },
+    {
+      "key": "empty.path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1eb81be3388ecd0cebd20a936affa800cfbfe222d4084e601520972a9ad6fbad"
+}

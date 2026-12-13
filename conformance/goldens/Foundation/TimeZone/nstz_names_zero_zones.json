@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/TimeZone/nstz_names_zero_zones",
+  "records": [
+    {
+      "key": "GMT.names",
+      "kind": "value",
+      "value": ["Greenwich Mean Time", "GMT", "GMT", "GMT", "Greenwich Mean Time", "GMT"]
+    },
+    {
+      "key": "GMT.sameAsStruct",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "UTC.names",
+      "kind": "value",
+      "value": ["Greenwich Mean Time", "GMT", "GMT", "GMT", "Greenwich Mean Time", "GMT"]
+    },
+    {
+      "key": "UTC.sameAsStruct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "GMT+0530.names",
+      "kind": "value",
+      "value": ["GMT+05:30", "GMT+5:30", "GMT+05:30", "GMT+5:30", "GMT+05:30", "GMT+5:30"]
+    },
+    {
+      "key": "GMT+0530.sameAsStruct",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4137fd42bd2e8f7e7eec272912b1b0385876d312d2f04bae84438d7dd1574c04"
+}

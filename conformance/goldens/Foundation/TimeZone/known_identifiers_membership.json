@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/TimeZone/known_identifiers_membership",
+  "records": [
+    {
+      "key": "UTC",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "GMT",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Asia/Calcutta",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Asia/Kolkata",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Europe/Kiev",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Europe/Kyiv",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "US/Eastern",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c4b608546f95ada60eab6f6356aa5d7a30892a4a196a400acaa7a0f38e01c1e"
+}

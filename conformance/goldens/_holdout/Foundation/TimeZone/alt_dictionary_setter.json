@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/TimeZone/alt_dictionary_setter",
+  "records": [
+    {
+      "key": "zonePST",
+      "kind": "value",
+      "value": "Europe/Paris"
+    },
+    {
+      "key": "zoneUnknown",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zoneJST",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "classPST",
+      "kind": "value",
+      "value": "Europe/Paris"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc37aaca51059f61cec6f18b55636c4bfb24dd7962e3befab73c4caa9dae07f8"
+}

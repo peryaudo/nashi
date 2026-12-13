@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/TimeZone/alt_static_gmt",
+  "records": [
+    {
+      "key": "equalsSecondsZero",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "next",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "heure moyenne de Greenwich"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3dc486528abe1d0325be0a604ef5f58c0737fd459756174203e0761516abd1b"
+}

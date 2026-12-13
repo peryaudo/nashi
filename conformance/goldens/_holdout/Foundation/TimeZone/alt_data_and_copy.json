@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/TimeZone/alt_data_and_copy",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tzif",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "offsetCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "Europe/Paris"
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b972bb4181ec509c0efc9bb6c0570f22474635f5c5b976f4fa733f555fa41e5"
+}

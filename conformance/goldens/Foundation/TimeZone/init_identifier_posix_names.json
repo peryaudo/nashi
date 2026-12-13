@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/TimeZone/init_identifier_posix_names",
+  "records": [
+    {
+      "key": "EST",
+      "kind": "value",
+      "value": "EST"
+    },
+    {
+      "key": "EST5EDT",
+      "kind": "value",
+      "value": "EST5EDT"
+    },
+    {
+      "key": "CST6CDT",
+      "kind": "value",
+      "value": "CST6CDT"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f704b52245e194aab3caf9d4b3f814304f914a46f3543cf7a9f6d651e6de19bc"
+}

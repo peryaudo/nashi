@@ -1,0 +1,168 @@
+{
+  "probe": "Foundation/TimeZone/read_south_and_half_hour_zones",
+  "records": [
+    {
+      "key": "Australia/Sydney.j.offset",
+      "kind": "value",
+      "value": 39600
+    },
+    {
+      "key": "Australia/Sydney.j.daylight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Australia/Sydney.j.daylightOffset",
+      "kind": "value",
+      "value": 3600.0
+    },
+    {
+      "key": "Australia/Sydney.j.abbreviation",
+      "kind": "value",
+      "value": "GMT+11"
+    },
+    {
+      "key": "Australia/Sydney.s.offset",
+      "kind": "value",
+      "value": 36000
+    },
+    {
+      "key": "Australia/Sydney.s.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Australia/Sydney.s.daylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "Australia/Sydney.s.abbreviation",
+      "kind": "value",
+      "value": "GMT+10"
+    },
+    {
+      "key": "Pacific/Chatham.j.offset",
+      "kind": "value",
+      "value": 49500
+    },
+    {
+      "key": "Pacific/Chatham.j.daylight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Pacific/Chatham.j.daylightOffset",
+      "kind": "value",
+      "value": 3600.0
+    },
+    {
+      "key": "Pacific/Chatham.j.abbreviation",
+      "kind": "value",
+      "value": "GMT+13:45"
+    },
+    {
+      "key": "Pacific/Chatham.s.offset",
+      "kind": "value",
+      "value": 45900
+    },
+    {
+      "key": "Pacific/Chatham.s.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Pacific/Chatham.s.daylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "Pacific/Chatham.s.abbreviation",
+      "kind": "value",
+      "value": "GMT+12:45"
+    },
+    {
+      "key": "America/St_Johns.j.offset",
+      "kind": "value",
+      "value": -12600
+    },
+    {
+      "key": "America/St_Johns.j.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "America/St_Johns.j.daylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "America/St_Johns.j.abbreviation",
+      "kind": "value",
+      "value": "GMT-3:30"
+    },
+    {
+      "key": "America/St_Johns.s.offset",
+      "kind": "value",
+      "value": -9000
+    },
+    {
+      "key": "America/St_Johns.s.daylight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "America/St_Johns.s.daylightOffset",
+      "kind": "value",
+      "value": 3600.0
+    },
+    {
+      "key": "America/St_Johns.s.abbreviation",
+      "kind": "value",
+      "value": "GMT-2:30"
+    },
+    {
+      "key": "Australia/Lord_Howe.j.offset",
+      "kind": "value",
+      "value": 39600
+    },
+    {
+      "key": "Australia/Lord_Howe.j.daylight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Australia/Lord_Howe.j.daylightOffset",
+      "kind": "value",
+      "value": 1800.0
+    },
+    {
+      "key": "Australia/Lord_Howe.j.abbreviation",
+      "kind": "value",
+      "value": "GMT+11"
+    },
+    {
+      "key": "Australia/Lord_Howe.s.offset",
+      "kind": "value",
+      "value": 37800
+    },
+    {
+      "key": "Australia/Lord_Howe.s.daylight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Australia/Lord_Howe.s.daylightOffset",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "Australia/Lord_Howe.s.abbreviation",
+      "kind": "value",
+      "value": "GMT+10:30"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "993d83f8224a618d0f78f3ca80de65ec97f281603194c51e604d207c10b04d67"
+}

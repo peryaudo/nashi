@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/TimeZone/json_round_trip",
+  "records": [
+    {
+      "key": "America/New_York.identifier",
+      "kind": "value",
+      "value": "America/New_York"
+    },
+    {
+      "key": "America/New_York.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "GMT+0530.identifier",
+      "kind": "value",
+      "value": "GMT+0530"
+    },
+    {
+      "key": "GMT+0530.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "UTC.identifier",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "UTC.equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "379ee91b8c09ffc9f35e895492f3391b59f4d947e8f057eb0da771ca20929ae8"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/TimeZone/abbreviation_dictionary_set_through_class",
+  "records": [
+    {
+      "key": "classReadBack",
+      "kind": "value",
+      "value": "Europe/London"
+    },
+    {
+      "key": "classCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "structReadBack",
+      "kind": "value",
+      "value": "Europe/London"
+    },
+    {
+      "key": "structZone",
+      "kind": "value",
+      "value": "Europe/London"
+    },
+    {
+      "key": "classZone",
+      "kind": "value",
+      "value": "Europe/London"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4ce657db29d2b5ac684e25c7af51b7fef42825446467789cd018851bc6fcdb0"
+}

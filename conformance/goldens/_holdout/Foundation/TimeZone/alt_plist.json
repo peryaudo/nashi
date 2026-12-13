@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TimeZone/alt_plist",
+  "records": [
+    {
+      "key": "xml",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<dict>\n\t\t<key>identifier</key>\n\t\t<string>GMT-0545</string>\n\t</dict>\n\t<dict>\n\t\t<key>identifier</key>\n\t\t<string>Europe/Paris</string>\n\t</dict>\n</array>\n</plist>\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c62f3477735507bfb4f77706ef4e2ad24697b7bd00872ec51f8f9804d15548ca"
+}

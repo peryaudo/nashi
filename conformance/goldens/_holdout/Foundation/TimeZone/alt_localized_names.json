@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/TimeZone/alt_localized_names",
+  "records": [
+    {
+      "key": "America/Chicago.es_ES",
+      "kind": "value",
+      "value": ["hora estándar central", "GMT-6", "hora de verano central", "GMT-5", "hora central", "hora de Chicago"]
+    },
+    {
+      "key": "class.America/Chicago.es_ES",
+      "kind": "value",
+      "value": ["hora estándar central", "GMT-6", "hora de verano central", "GMT-5", "hora central", "hora de Chicago"]
+    },
+    {
+      "key": "America/Chicago.zh_CN",
+      "kind": "value",
+      "value": ["北美中部标准时间", "GMT-6", "北美中部夏令时间", "GMT-5", "北美中部时间", "芝加哥时间"]
+    },
+    {
+      "key": "class.America/Chicago.zh_CN",
+      "kind": "value",
+      "value": ["北美中部标准时间", "GMT-6", "北美中部夏令时间", "GMT-5", "北美中部时间", "芝加哥时间"]
+    },
+    {
+      "key": "America/Chicago.en_AU",
+      "kind": "value",
+      "value": ["Central Standard Time", "GMT-6", "Central Daylight Time", "GMT-5", "Central Time", "Chicago Time"]
+    },
+    {
+      "key": "class.America/Chicago.en_AU",
+      "kind": "value",
+      "value": ["Central Standard Time", "GMT-6", "Central Daylight Time", "GMT-5", "Central Time", "Chicago Time"]
+    },
+    {
+      "key": "Europe/Berlin.es_ES",
+      "kind": "value",
+      "value": ["hora estándar de Europa central", "CET", "hora de verano de Europa central", "CEST", "hora de Europa central", "CET"]
+    },
+    {
+      "key": "class.Europe/Berlin.es_ES",
+      "kind": "value",
+      "value": ["hora estándar de Europa central", "CET", "hora de verano de Europa central", "CEST", "hora de Europa central", "CET"]
+    },
+    {
+      "key": "Europe/Berlin.zh_CN",
+      "kind": "value",
+      "value": ["中欧标准时间", "GMT+1", "中欧夏令时间", "GMT+2", "中欧时间", "德国时间"]
+    },
+    {
+      "key": "class.Europe/Berlin.zh_CN",
+      "kind": "value",
+      "value": ["中欧标准时间", "GMT+1", "中欧夏令时间", "GMT+2", "中欧时间", "德国时间"]
+    },
+    {
+      "key": "Europe/Berlin.en_AU",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Germany Time"]
+    },
+    {
+      "key": "class.Europe/Berlin.en_AU",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Germany Time"]
+    },
+    {
+      "key": "Asia/Kathmandu.es_ES",
+      "kind": "value",
+      "value": ["hora de Nepal", "GMT+5:45", "GMT+05:45", "GMT+5:45", "hora de Nepal", "hora de Nepal"]
+    },
+    {
+      "key": "class.Asia/Kathmandu.es_ES",
+      "kind": "value",
+      "value": ["hora de Nepal", "GMT+5:45", "GMT+05:45", "GMT+5:45", "hora de Nepal", "hora de Nepal"]
+    },
+    {
+      "key": "Asia/Kathmandu.zh_CN",
+      "kind": "value",
+      "value": ["尼泊尔时间", "GMT+5:45", "GMT+05:45", "GMT+5:45", "尼泊尔时间", "尼泊尔时间"]
+    },
+    {
+      "key": "class.Asia/Kathmandu.zh_CN",
+      "kind": "value",
+      "value": ["尼泊尔时间", "GMT+5:45", "GMT+05:45", "GMT+5:45", "尼泊尔时间", "尼泊尔时间"]
+    },
+    {
+      "key": "Asia/Kathmandu.en_AU",
+      "kind": "value",
+      "value": ["Nepal Time", "GMT+5:45", "GMT+05:45", "GMT+5:45", "Nepal Time", "Nepal Time"]
+    },
+    {
+      "key": "class.Asia/Kathmandu.en_AU",
+      "kind": "value",
+      "value": ["Nepal Time", "GMT+5:45", "GMT+05:45", "GMT+5:45", "Nepal Time", "Nepal Time"]
+    },
+    {
+      "key": "GMT.es_ES",
+      "kind": "value",
+      "value": ["hora del meridiano de Greenwich", "GMT", "hora del meridiano de Greenwich", "GMT", "hora del meridiano de Greenwich", "GMT"]
+    },
+    {
+      "key": "class.GMT.es_ES",
+      "kind": "value",
+      "value": ["hora del meridiano de Greenwich", "GMT", "GMT", "GMT", "hora del meridiano de Greenwich", "GMT"]
+    },
+    {
+      "key": "GMT.zh_CN",
+      "kind": "value",
+      "value": ["格林尼治标准时间", "GMT", "格林尼治标准时间", "GMT", "格林尼治标准时间", "GMT"]
+    },
+    {
+      "key": "class.GMT.zh_CN",
+      "kind": "value",
+      "value": ["格林尼治标准时间", "GMT", "GMT", "GMT", "格林尼治标准时间", "GMT"]
+    },
+    {
+      "key": "GMT.en_AU",
+      "kind": "value",
+      "value": ["Greenwich Mean Time", "GMT", "Greenwich Mean Time", "GMT", "Greenwich Mean Time", "GMT"]
+    },
+    {
+      "key": "class.GMT.en_AU",
+      "kind": "value",
+      "value": ["Greenwich Mean Time", "GMT", "GMT", "GMT", "Greenwich Mean Time", "GMT"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66af1548d06b5c640a1f333ee8d7be16f9154dd91e3c77163242b61a53f2ea84"
+}

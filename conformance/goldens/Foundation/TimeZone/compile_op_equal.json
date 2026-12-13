@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TimeZone/compile_op_equal",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a2a8d90c594ef55fa59ad67f64ed7aaed861389a575156ae894a42e7072aab5"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TimeZone/data_version_stable",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13ae26bcb7e9d0166b90b301b2a93eaf75723b8b8ac809d0b06f0e08a045943a"
+}
