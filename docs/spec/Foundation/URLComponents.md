@@ -648,30 +648,24 @@ The following gaps include the answers from later runs where a public golden now
   allocating the head itself gives an object of the Swift subclass `_NSSwiftURLComponents`,
   which holds the value and copies it, and the head's `copyWithZone:` returns nil. A program's
   call of `copy(with:)` is then the imported Objective-C method, and the compiler bridges its
-  result as it does on iOS: as `Any` through `_bridgeAnyObjectToAny`, and `as AnyObject` straight
-  from the call as the null reference itself, so every is-check of A28 is false on the target.
+  result on the target through `_bridgeAnyObjectToAny` for `Any`. A direct `as AnyObject` on
+  the target gives the null reference itself, consistent with the failed type checks in A28.
+  Those checks do not determine the reference bits on iOS (N9).
   On the target the `as? AnyObject` of the `Any` gives the runtime's placeholder of an absent
   value, `NSNull` (`stdlib/public/stubs/OptionalBridgingHelper.mm` of the same repository);
   which object it is on the oracle is not recorded (N9).
 
-- N13. The conversion of an object of a program's own subclass of `NSURLQueryItem` to
-  `URLQueryItem` (`Sub(name:value:) as NSURLQueryItem as URLQueryItem`), not covered by N11,
-  which covers the initializers and the copy. It is not known whether the value comes from the
-  stored name and value or from the `name` and `value` properties the subclass overrides, and
-  whether the conversion ends the host's process as the conversion in N10 is suspected to.
-  Public probes: `NSURLQueryItem_subclass_convert_fields` (plain subclass: name, value, equality
-  with a plain item), `NSURLQueryItem_subclass_convert_nil_value`, and
-  `NSURLQueryItem_subclass_override_convert` (a subclass overriding `name` and `value`: the
-  recorded name tells stored from overridden apart). Steps short of the conversion, recording
-  `built` before it: `NSURLQueryItem_subclass_convert_built` and
-  `NSURLQueryItem_subclass_override_built`. The oracle's sixth run answered it: the conversion
-  returns (every convert probe records `converted`); a plain subclass converts to its name and
-  value, equal to the plain item (`NSURLQueryItem_subclass_convert_fields`: `n`, `v`), a `nil`
-  value staying `nil` (`NSURLQueryItem_subclass_convert_nil_value`); a subclass overriding
-  `name` and `value` converts to what the overrides return, not to the stored text
-  (`NSURLQueryItem_subclass_override_convert`: `over-n`, `over-v`, equal to
-  `URLQueryItem(name: "over-n", value: "over-v")`). Implemented: the three conversions from
-  `NSURLQueryItem` build the item from the object's `name` and `value` properties.
+- N13. The oracle's sixth run established that converting a caller's subclass of
+  `NSURLQueryItem` to `URLQueryItem` reads the subclass's `name` and `value` overrides.
+  Before conversion, `NSURLQueryItem_subclass_convert_built` confirms that upcasting
+  preserves identity and `NSURLQueryItem_subclass_override_built` records the overridden
+  fields. All three conversion probes record `converted: true`.
+  A plain subclass converts to an item equal to `URLQueryItem(name: "n", value: "v")`
+  (`NSURLQueryItem_subclass_convert_fields`) and preserves a `nil` value
+  (`NSURLQueryItem_subclass_convert_nil_value`). The subclass in
+  `NSURLQueryItem_subclass_override_convert` receives the same `"n"` and `"v"` at initialization
+  and converts to an item equal to `URLQueryItem(name: "over-n", value: "over-v")`.
+  All three target bridges from `NSURLQueryItem` read the object's properties.
 
 - N12. A class with an `@objc(Name)` attribute, by `NSStringFromClass(_:)`: the Linux toolchain
   has no Objective-C interop and rejects `@objc`, so no probe source builds on both (R41).
@@ -725,8 +719,11 @@ No public probe replaces the conversion probes; N10 stays open.
   against an implementation of the same API; it is not an oracle observation and no value from it
   is recorded here.
 - One probe did not build in that run: `compile_URLQueryItem_reference_type` (the toolchain's
-  Foundation has no `URLQueryItem.ReferenceType`). D-item lists the conformance, so the probe
-  stays and the oracle decides.
+  Foundation has no `URLQueryItem.ReferenceType`). D-item lists the conformance and the
+  oracle records `compiled: true`.
+- On 2026-12-12 `make conform FILTER=Foundation/URLComponents` reported
+  `Foundation/URLComponents: public 327/327 PASS` against the Nashi target. This includes
+  the reference type (T1), both user and password setters (T2) and the conditional cast (A33).
 
 ## On the target (M4)
 
@@ -786,10 +783,9 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
     port), a `nil` object converts to an empty `URLComponents`, and a query item converts by name
     and value. A27 records the round trips and dynamic casts. N10 covers the remaining
     question about converting a caller's own subclass.
-  - Implemented (cycle of the item `Foundation/URLComponents`): an `_NSSwiftURLComponents` holds a
-    `URLComponents` and an `NSURLQueryItem` a `URLQueryItem`; the conversions hand over that value,
-    so an object always converts back to the value it was made from. `NSURLComponents()`,
-    `NSURLQueryItem(name:value:)`, a copy and a conversion make objects of the subclasses
+  - On the target, `_NSSwiftURLComponents` returns its stored `URLComponents` on conversion.
+    `NSURLQueryItem` stores a `URLQueryItem` and converts through its accessors (N13).
+    `NSURLComponents()`, `NSURLQueryItem(name:value:)`, a copy and a conversion make objects of the subclasses
     `_NSSwiftURLComponents` and `_NSSwiftURLQueryItem`, under those Objective-C names (A26 to
     A28): allocating the Objective-C head `NSURLComponents` itself gives an object of
     `_NSSwiftURLComponents`, which holds the value (A33); `init(name:value:)` is the designated
@@ -799,9 +795,8 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
     `_Tt` name (A30). A program's own subclass gets an object of its own
     class from the inherited initializer and from a designated initializer of its own. The target models the copy of such an
     `NSURLComponents` subclass as a null reference (A33). The copy of such a subclass of `NSURLQueryItem`
-    is the receiver (N11). A conversion of an `NSURLQueryItem` reads its `name` and `value`
-    properties, so a subclass's overrides decide the item (N13). Ended the process: the unconditional
-    conversion of a `nil` `NSURLQueryItem` to `URLQueryItem` ([OSS-pin] unwraps it by force).
+    is the receiver (N11). The unconditional conversion of a `nil` `NSURLQueryItem` to
+    `URLQueryItem` ends the process on the target ([OSS-pin] unwraps it by force).
     T4 covers the other members of `NSURLComponents`.
   - `NSURL` is declared only by name so that the probes of N9 can test a copy with `is NSURL`
     (`Sources/Foundation/URLComponents/ReferenceClassNames.swift`). The page

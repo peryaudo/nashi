@@ -2,8 +2,8 @@
 
 // Tests of NSURLComponents, NSURLQueryItem and the conversions of URLComponents and URLQueryItem
 // on the Nashi target (Sources/Foundation/URLComponents), beside the probes of
-// Foundation/URLComponents: what the spec memo names as unobserved (N6 to N7) and the call that
-// ends the process. They share the one build of the modules (FrameworkBuild.swift).
+// Foundation/URLComponents. These also cover target behavior beyond the oracle observations
+// (memo N9 and N10) and the call that ends the process. They share one build (FrameworkBuild.swift).
 
 import Foundation
 import XCTest
@@ -16,8 +16,8 @@ final class URLComponentsTests: XCTestCase {
         try expectChecks(27, of: try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms))
     }
 
-    /// The copy of an object of a program's own subclass is a null reference: as `Any` a nil
-    /// `AnyObject?`, taken as `AnyObject` the null reference itself, of no class (A33).
+    /// Check the target's null reference representation. The oracle recorded the payload
+    /// and casts (A33) but did not measure the direct AnyObject reference bits (N9).
     func testSubclassCopyIsANullReference() throws {
         let program = try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms)
         let ended = try execute([program.path, "subclass-copy"], seconds: 120)
