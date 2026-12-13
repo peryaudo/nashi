@@ -265,36 +265,48 @@ private func setCreationDateAttribute(_ date: Date, at representation: UnsafePoi
                 throw CocoaError.errorWithFilePath(path, errno: writeError, reading: false)
             }
 
-            // Linux requires write permission even for the owner to change a user xattr.
-            let fd = open(representation, O_PATH | O_CLOEXEC)
-            guard fd >= 0 else {
-                throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
-            }
-            defer { close(fd) }
-            var item = stat()
-            guard fstat(fd, &item) == 0 else {
-                throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
-            }
-            let mode = item.st_mode & 0o7777
-            guard item.st_uid == geteuid(), mode & S_IWUSR == 0 else {
-                throw CocoaError.errorWithFilePath(path, errno: writeError, reading: false)
-            }
-            // Resolve through the descriptor so a rename cannot redirect either chmod.
-            let pinnedPath = "/proc/self/fd/\(fd)"
-            guard chmod(pinnedPath, mode | S_IWUSR) == 0 else {
-                throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
-            }
-            let result = setxattr(pinnedPath, key, bytes.baseAddress, bytes.count, 0)
-            let attributeError = errno
-            guard chmod(pinnedPath, mode) == 0 else {
-                throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
-            }
-            if result != 0 {
-                throw CocoaError.errorWithFilePath(path, errno: attributeError, reading: false)
+            try withCreationDatePermission(at: representation, path: path, reading: false) { pinnedPath in
+                if setxattr(pinnedPath, key, bytes.baseAddress, bytes.count, 0) != 0 {
+                    throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
+                }
             }
         }
     }
 }
+
+private func withCreationDatePermission<Value>(
+    at representation: UnsafePointer<CChar>, path: String, reading: Bool,
+    perform operation: (UnsafePointer<CChar>) throws -> Value
+) throws -> Value {
+    let permission = reading ? S_IRUSR : S_IWUSR
+    let fd = open(representation, O_PATH | O_CLOEXEC | (reading ? O_NOFOLLOW : 0))
+    guard fd >= 0 else {
+        throw CocoaError.errorWithFilePath(path, errno: errno, reading: reading)
+    }
+    defer { close(fd) }
+    var item = stat()
+    guard fstat(fd, &item) == 0 else {
+        throw CocoaError.errorWithFilePath(path, errno: errno, reading: reading)
+    }
+    let mode = item.st_mode & 0o7777
+    guard item.st_uid == geteuid(), (item.st_mode & S_IFMT) != S_IFLNK else {
+        throw CocoaError.errorWithFilePath(path, errno: EACCES, reading: reading)
+    }
+
+    // Pin the item while granting and restoring the permission required by Linux user xattrs.
+    return try "/proc/self/fd/\(fd)".withCString { pinnedPath in
+        guard mode & permission == 0 else { return try operation(pinnedPath) }
+        guard chmod(pinnedPath, mode | permission) == 0 else {
+            throw CocoaError.errorWithFilePath(path, errno: errno, reading: reading)
+        }
+        let result = Result { try operation(pinnedPath) }
+        guard chmod(pinnedPath, mode) == 0 else {
+            throw CocoaError.errorWithFilePath(path, errno: errno, reading: reading)
+        }
+        return try result.get()
+    }
+}
+
 #endif
 
 extension _FileManagerImpl {
@@ -727,8 +739,14 @@ extension _FileManagerImpl {
                 try _extendedAttribute($0, at: fsRep, followSymlinks: false)
             }
             attributes[.extensionHidden] = _writeFileAttributePrimitive(hidden?.first == 1)
-            let storedDate = try? creationDateAttribute.withCString {
-                try _extendedAttribute($0, at: fsRep, followSymlinks: false)
+            let storedDate = try? creationDateAttribute.withCString { key in
+                do {
+                    return try _extendedAttribute(key, at: fsRep, followSymlinks: false)
+                } catch let error as CocoaError where error.code == .fileReadNoPermission {
+                    return try withCreationDatePermission(at: fsRep, path: path, reading: true) {
+                        try _extendedAttribute(key, at: $0, followSymlinks: true)
+                    }
+                }
             }
             if let storedDate,
                let seconds = Double(String(decoding: storedDate, as: UTF8.self)), seconds.isFinite {

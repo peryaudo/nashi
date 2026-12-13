@@ -619,7 +619,8 @@ Packages
   error contradicts B18's statement that refusals are ignored.
 
 - U35. `setAttributes_creation_date_mode_000` records a successful creation date write,
-  a readback of the new date, and an unchanged mode of `0o000`.
+  a readback of 1,000,000,000 seconds since 1970 through `attributesOfItem(atPath:)`,
+  and a mode of `0o000` before and after the write and readback.
 - U36. After seeding an earlier date on a writable file, the creation date write succeeds
   and reads back as 0 seconds since 1970 for NaN, 9,223,372,037 for positive infinity and
   −9,223,372,037 for negative infinity. See `setAttributes_creation_date_nan`,

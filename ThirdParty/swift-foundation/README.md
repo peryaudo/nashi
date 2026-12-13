@@ -892,3 +892,11 @@ write permission, even when the owner lacks read access. Normalize nonfinite
 creation dates to the observed timestamp values.
 
 Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.
+
+### `file-manager-creation-date-readback`
+
+Match FileManager memo U35 when Linux denies xattr reads on an item with no
+read permission. Reuse the pinned-item permission retry for creation-date
+reads and restore the original mode afterward.
+
+Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.
