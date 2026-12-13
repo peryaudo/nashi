@@ -90,8 +90,7 @@ The target re-exports the vendored ProcessInfo and OperatingSystemVersion. The f
 inherits from NSObject, retains a shared process agent, and exposes the live environment and
 original command-line arguments. The latter has mutable version components as documented.
 The Foundation extension supplies the iOS flags, thermal and power properties, notifications
-and activity APIs. The deprecated operating system queries remain declared and unimplemented
-pending O5.
+and activity APIs, including the deprecated operating system queries (O5).
 
 ### Not in this area
 
@@ -194,8 +193,6 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
 
 - K5. Whether `ProcessInfo.processInfo.userName` compiles for iOS: refused as unavailable is what
   the pages lead to.
-- K6. Whether `ThermalState` and `ActivityOptions` are `CaseIterable` / `Comparable`: the pages do
-  not list them; a probe using `ThermalState.allCases` and one using `<` compile or are refused.
 - K7. Whether `operatingSystem()` warns as deprecated (the diagnostic text is the answer).
 
 ## Oracle results and implementation
@@ -210,6 +207,10 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
 - K4. Both version initializers compile (`compile_OperatingSystemVersion_init`).
   All three components can be reassigned and read back
   (`compile_OperatingSystemVersion_mutable`).
+
+- K6. Dynamic casts to `CaseIterable` and `Comparable` report false for both types
+  (`compile_ThermalState_case_iterable`, `compile_ThermalState_comparable`,
+  `compile_ActivityOptions_case_iterable`, `compile_ActivityOptions_comparable`).
 
 - P1, P3–P6. The shared object retains its identity across reads
   (`p1_shared_identity*`). Arguments equal the Swift command line (`p3_arguments_equal_commandline`).
@@ -245,6 +246,9 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   negative and maximum inputs (`o3_at_least_*`). The default initializer zeroes the
   components. The memberwise initializer preserves its inputs and the description uses the
   NSOperatingSystemVersion spelling (`o4_version_*`).
+- O5. The pinned runtime returns the Mach constant 5 and the name `NSMACHOperatingSystem`
+  (`o5_operating_system`, `o5_operating_system_name`). Both values survive renaming the
+  process (`o5_operating_system_after_rename`). The target exposes the same Mach identity.
 - O6. The hostname was nonempty, contained no whitespace or newlines, and matched a
   second read (`o6_hostname_stable`). The target retains the vendored hostname lookup.
   The Swift character-set search returns nil when no scalar matches, as documented in
@@ -294,9 +298,8 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
 
 ## Not probed
 
-- The compile probes establish the member types and Sendable conformances. The remaining availability, conformance and
-  deprecated OS diagnostic questions are K5–K7. The deprecated OS return values
-  require calling both methods on the simulator (O5).
+- The compile probes establish the member types and Sendable conformances. The remaining availability and deprecated OS
+  diagnostic questions are K5 and K7.
 - The hostname source requires observing a host whose network name, configured local name
   and gethostname value differ. Measure suffix deltas against elapsed monotonic
   time over several driven intervals to determine the tick duration. To distinguish
@@ -335,12 +338,11 @@ a foreign object) is probed by `a3_*` and the empty reason of `beginActivity` by
 O5 is probed by `o5_*` and `compile_operatingSystem`, `compile_operatingSystemName`; K6 by
 dynamic casts in `compile_ThermalState_case_iterable`, `_comparable` and
 `compile_ActivityOptions_case_iterable`, `_comparable`. K5 and K7 ask for a refusal or a
-diagnostic text, which a probe that must build cannot record. The O5 and K6 probes are newer
-than the goldens and the judge result below.
+diagnostic text, which a probe that must build cannot record.
 
 `conformance/TARGET_AREAS.txt` lists `Foundation/ProcessInfo`. `make conform
-FILTER=Foundation/ProcessInfo` exited with status 0 and reported
-`Foundation/ProcessInfo: public 109/109 PASS` against the refreshed goldens on the Nashi target.
+FILTER=Foundation/ProcessInfo` previously exited with status 0 and reported
+`Foundation/ProcessInfo: public 109/109 PASS` on the Nashi target before the O5 and K6 probes were added.
 
 Holdout: `conformance/holdout/Foundation/ProcessInfo/` holds probes of the shared agent, the
 identifier, the environment, `globallyUniqueString`, the version boundaries, the counts, the thermal

@@ -8,7 +8,6 @@ import Dispatch
 import ObjectiveC
 internal import Synchronization
 import FoundationEssentials
-internal import NashiRuntime
 
 extension ProcessInfo {
     public var isMacCatalystApp: Bool {
@@ -24,14 +23,15 @@ extension ProcessInfo {
         false
     }
 
+    // Legacy Mach identity reported by the pinned iOS runtime (memo O5).
     @available(iOS, introduced: 2.0, deprecated: 8.0)
     public func operatingSystem() -> Int {
-        nashiUnimplemented("ProcessInfo.operatingSystem()")
+        5
     }
 
     @available(iOS, introduced: 2.0, deprecated: 8.0)
     public func operatingSystemName() -> String {
-        nashiUnimplemented("ProcessInfo.operatingSystemName()")
+        "NSMACHOperatingSystem"
     }
 
     public var thermalState: ProcessInfo.ThermalState {
