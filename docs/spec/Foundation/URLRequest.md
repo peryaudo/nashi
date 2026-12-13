@@ -406,10 +406,11 @@ The overlay's storage and forwarding details are historical implementation detai
   payload wraps the joined value in a single-element array.
 - U44. `coding_archive_header_case_add_return` appends with `X-Key`, `x-key` and `X-Key`,
   and `coding_archive_header_case_add_return_middle` appends with `X-Key`, `x-key`,
-  `X-KEY` and `x-key`. Each records the spellings and values of the public dictionary,
-  the outer archive dictionary and the decoded header payload in both coding modes.
-  The second sequence separates the latest append (`x-key`) from the latest spelling
-  not used before (`X-KEY`) and from the first spelling (`X-Key`).
+  `X-KEY` and `x-key`. In both probes the latest append supplies the spelling for
+  the public dictionary, the outer archive dictionary and the decoded header
+  payload in both coding modes. The first sequence records `X-Key` with `a,b,c`.
+  The second records `x-key` with `a,b,c,d`. The payload wraps each joined value
+  in a single-element array.
 
 ### Not probed
 
