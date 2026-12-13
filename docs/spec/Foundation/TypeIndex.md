@@ -115,10 +115,22 @@ observation): a class bridged to an Objective-C class prints its Objective-C nam
 `NSBundle`, `Progress` prints `NSProgress`, `FileManager` prints `NSFileManager`); `Decimal`, the
 imported C structure `NSDecimal` renamed in Swift, prints its C name (`NSDecimal`), while
 `Locale`, `IndexPath`, `DateInterval` and `AttributedString` print their Swift names; a nested
-type prints without its parent (`Decimal.FormatStyle`); a Swift-only type prints its Swift name.
+type prints without its parent (`Decimal.FormatStyle`); the non-generic Swift-only types
+listed below print their Swift names.
 Swift-only enumerations and imported enumerations with unchanged names print those names. The
 public `compile_ComparisonResult_name` golden records `NSComparisonResult` for the imported
 enumeration `ComparisonResult`. Other renamed imported enumerations are outside that observation.
+
+The public goldens record these generic forms:
+
+- `compile_Predicate_name` records `Predicate<Pack{Int}>` for `Predicate<Int>`, displaying
+  the parameter pack as `Pack{Int}`.
+- `compile_SortDescriptor_name` and `compile_KeyPathComparator_name` record
+  `SortDescriptor<Int>` and `KeyPathComparator<String>`, respectively, displaying their
+  generic arguments.
+- `compile_NSCache_name` records `NSCache` for the Objective-C class
+  `NSCache<NSString, NSString>`, omitting its generic arguments.
+
 Public probes (`compile_<Name>_name`, key `name`), by category: bridged classes `Bundle`,
 `FileManager`, `Progress`, `ByteCountFormatter`, `DateComponentsFormatter`; classes whose Swift
 name has the NS prefix `NSExpression`, `NSOrderedSet`; bridged structures `Locale`, `IndexPath`,
