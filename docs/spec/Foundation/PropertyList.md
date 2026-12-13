@@ -1124,6 +1124,9 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
   CP869 80/88/EF and controls 1A/1C/7F on each page. The full mapping comes
   from the toolchain's IBM converters with the three ASCII control values
   preserved. The public DOS probes in N22 settle only the bytes listed there.
+  Probes `n22_<page>_<byte>` (N24 header) now cover CP437 E6/1A/1C/7F, CP851 B7/B8/1A,
+  CP852 AA/7F, CP864 25/D7/F1 and CP869 80/88; the holdout files cover the rest of
+  the list. Their goldens decide between ICU and the previous decoder.
 
 ## Ended the process
 
