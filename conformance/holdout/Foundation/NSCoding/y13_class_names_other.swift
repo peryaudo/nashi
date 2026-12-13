@@ -32,6 +32,15 @@ func probe_Foundation_NSCoding_y13_class_names_other(_ r: Recorder) {
     let nestedName = NSStringFromClass(NSC_y13_class_names_Holder.Leaf.self)
     var nestedInfo = split(nestedName)
     nestedInfo["prefix"] = nil
+    let reflected = String(reflecting: NSC_y13_class_names_Holder.Leaf.self)
+    let module = reflected.firstIndex(of: ".").map { String(reflected[reflected.startIndex..<$0]) } ?? reflected
+    let moduleToken = "\(module.count)\(module)"
+    if nestedName.hasPrefix("_Tt"), let range = nestedName.range(of: moduleToken) {
+        nestedInfo["after_first_dot"] = String(nestedName[nestedName.startIndex..<range.lowerBound]) + "<module>" + String(nestedName[range.upperBound...])
+        nestedInfo["module_token_found"] = true
+    } else {
+        nestedInfo["module_token_found"] = false
+    }
     r.record("nested", nestedInfo)
     r.record("nested_module_matches", moduleMatches(nestedName, NSC_y13_class_names_Holder.Leaf.self))
 }
