@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/y18_set_unkeyed_short_precondition",
+  "records": [
+    {
+      "key": "allows_keyed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba3816476dd9cc569c2f182ec7adc625ef78a1e521eed54cb6a3e4de13d07dfc"
+}
