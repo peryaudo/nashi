@@ -481,5 +481,7 @@ described in `url-reference-storage`. The `AnyHashable` conversion of `NSURLComp
 from `Sources/FoundationEssentials/URL/URLComponents.swift` takes a snapshot
 through the existing components bridge.
 
-Files added: `Sources/Foundation/URLBridging.swift`.
-Files changed: `Sources/Foundation/URLComponentsBridging.swift`.
+Files changed: none.
+
+Files added: `Sources/Foundation/URLBridging.swift`,
+`Sources/Foundation/URLComponentsBridging.swift`.
