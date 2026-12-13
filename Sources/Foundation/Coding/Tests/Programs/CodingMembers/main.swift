@@ -220,9 +220,12 @@ check(wide?.count == 1 && wide?.count(for: "member") == 2 * half)
 let merged = try readCounted(half + 1)!
 check(merged.count == 1 && merged.count(for: "member") == 2 * half + 1)
 for format: PropertyListSerialization.PropertyListFormat in [.binary, .xml] {
-    let encoded = fields(try table(archive(merged, format)))
+    let data = archive(merged, format)
+    let encoded = fields(try table(data))
     check(encoded["NS.count"] as? Int == 1 && encoded["NS.count0"] as? Int == 2 * half + 1)
     check(encoded["NS.object1"] == nil && encoded["NS.count1"] == nil)
+    let restored = try NSKeyedUnarchiver.unarchivedObject(ofClass: NSCountedSet.self, from: data)
+    check(restored?.count == 1 && restored?.count(for: "member") == 2 * half + 1)
 }
 
 // A large declared size still reads the first record. Stop at its invalid multiplicity.
@@ -238,7 +241,10 @@ do {
 }
 record["NS.count"] = 2
 record["NS.count0"] = 2
-for count in [-2, 0, Int.max - 1, Int.max] {
+// Y19 (Not probed). The target checks the byte size of the merged run.
+let maxRun = Int(UInt.max / UInt(MemoryLayout<AnyObject>.stride))
+check(try readCounted(maxRun - 2)?.count(for: "member") == maxRun)
+for count in [Int.min, -2, 0, maxRun - 1, maxRun + 1, Int.max - 1, Int.max] {
     do {
         _ = try readCounted(count)
         fatalError("accepted invalid archive counter")

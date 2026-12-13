@@ -262,9 +262,15 @@ open class NSKeyedUnarchiver: NSCoder {
         guard let mapped: AnyClass = self.class(forClassName: name) ?? Self.class(forClassName: name) else {
             return objc_lookUpClass(name)
         }
-        // Y15. A name substitution alone does not authorize an NSError subclass.
+        // Y15. For a name-only substitution, require the error subclass to
+        // declare secure coding itself. accepts(_:) checks the returned flag.
         if secure, mapped is NSError.Type, mapped != NSError.self,
-           info.object(forKey: "$classes") == nil { return nil }
+           info.object(forKey: "$classes") == nil {
+            let support = sel_registerName("supportsSecureCoding")
+            if class_getClassMethod(mapped, support) == class_getClassMethod(NSError.self, support) {
+                return nil
+            }
+        }
         return mapped
     }
 

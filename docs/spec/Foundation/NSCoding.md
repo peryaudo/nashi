@@ -447,8 +447,9 @@ statement about Apple's behavior.
   the identity of decoded immutable strings and numbers is not recorded, except where an item asks
   for it by name.
 - **The probe's own classes.** Custom coding classes generally inherit from `NSObject` and
-  adopt `NSSecureCoding` or `NSCoding`. Y15 and Y17 exercise subclasses that inherit their coding
-  methods. The Swift module name can differ between platforms. Y13 checks it against
+  adopt `NSSecureCoding` or `NSCoding`. Y15 and Y17 exercise inherited coding methods.
+  Y15 also exercises overrides on string and error subclasses.
+  The Swift module name can differ between platforms. Y13 checks it against
   `String(reflecting:)` for the top-level class and replaces the module token in the nested
   name. Where an archive needs a fixed name, the probe sets it with the instance method
   `setClassName(_:for:)` of its archiver. For example, `y15_error_archive` records the mapped
@@ -1424,7 +1425,7 @@ and in Y18 also `init(coder:)` ([Cg]).
   `y14_decode_minus_1e300`, `y14_decode_infinity`, `y14_decode_minus_infinity` and
   `y14_decode_nan` report `1e+300`, `-1e+300`, `inf`, `-inf` and `nan` respectively as text.
   None of the six reads throws.
-- Y15. Each application subclass uses inherited coding methods. The writer sets a fixed
+- Y15. In the first group each application subclass inherits the coding methods. The writer sets a fixed
   name for the subclass with `setClassName(_:for:)` and archives the root without requiring
   secure coding. The secure reader maps that name back with `setClass(_:forClassName:)`
   and calls `decodeObject(of:forKey:)` with the subclass, `NSString` and `NSNumber` allowed.
@@ -1446,6 +1447,21 @@ and in Y18 also `init(coder:)` ([Cg]).
     domain `"probe.y15"` and a class dictionary with only `$classname` equal to the mapped
     name `"probe.y15.error.Sub"`. `y15_error_decode` returns `nil` with error 4864.
   - Construction of the `NSNumber` subclass ended the process before archiving (see below).
+
+  Both `y15_h_` probes override the class property `supportsSecureCoding` to return
+  true. Both require secure coding on write and read and allow the subclass and
+  its base class on read.
+
+  - `y15_h_error_subclass_secure` writes an `NSError` subclass under a new name
+    without error. With no mapping back, the reader returns nil and reports an
+    error. After mapping the name to the subclass on a fresh reader, the result
+    is an instance of that subclass with code 9 and the reader reports no error.
+    The probe records only the presence of an error on the first read.
+  - `y15_h_string_subclass_secure` overrides `encode(with:)` and `init(coder:)`
+    as well as `length` and `character(at:)`. With no name mapping and with
+    matching mappings on both sides, the result is an `NSString` with value
+    `"hello"` outside the application subclass. Neither writer nor reader
+    reports an error. The probe does not record which coding methods ran.
 
   A separate probe, `y15_error_empty_user_info`, securely round-trips
   `NSError` itself. With nil, empty and one-entry user info, the decoded
@@ -1551,11 +1567,11 @@ by key or in sequence and replays them to `init(coder:)`. The calls below are in
 
 #### Y19. Reading edited XML archives
 
-Each of the nine edit probes archives a root with secure coding on, edits the mutable property list,
+Each edit probe archives a root with secure coding on, edits the mutable property list,
 serializes it again as XML and calls `unarchivedObject(ofClasses:from:)` allowing
 `NSSet`, `NSCountedSet`, `NSDictionary`, `NSString` and `NSNumber`. Every edit applied.
-Only the duplicate member succeeds. The other eight reads throw in `NSCocoaErrorDomain`
-and leave the result `nil`.
+Three reads succeed. The other eight throw in `NSCocoaErrorDomain` and leave
+the result `nil`.
 
 - `y19_a_set_null_member` replaces the sole reference in `NS.objects` by UID 0.
   Error 4865 has the description “The data couldn’t be read because it is missing.”
@@ -1566,6 +1582,9 @@ and leave the result `nil`.
 - `y19_c_counted_duplicate_member` starts with one `"a"`, sets `NS.count` to 2 and
   copies the first member reference and multiplicity to `NS.object1` and `NS.count1`.
   The returned `NSCountedSet` has `count` 1 and `count(for: "a")` 2, with no error.
+- `y19_g_counted_1e6` and `y19_g_counted_2p24` set `NS.count0` to 1,000,000
+  and 16,777,216 respectively. Both reads return an `NSCountedSet` without
+  error. Each contains just `"a"` and reports the edited multiplicity exactly.
 
 The remaining counted-set edits each change one field of the archive of a single
 `"a"`. Each read throws error 4864. The localized description names the
@@ -1586,10 +1605,8 @@ two distinct members, `"a"` with multiplicity 2 and `"b"` with multiplicity 3.
 This second probe uses different members, so it does not settle how the
 reader combines unequal counts for the same reference.
 
-The largest multiplicity a read accepts is still unknown: the probes at 2^31 to 2^40
-timed out and were discarded. The bounded `y19_g_counted_1e6` and `y19_g_counted_2p24`
-(and a holdout probe at another value) record whether a multiplicity of that size
-decodes and what `count(for:)` returns; none is awaiting a golden yet.
+The largest accepted multiplicity remains unknown. See Y19 under “Not probed”
+for the discarded runs and the target's range check.
 
 ## Boundaries and interactions of each symbol
 
@@ -1681,10 +1698,7 @@ inputs; the probes named take the place of the one that ended.
   writes in `y15_string_archive` and `y15_error_archive` used a nonsecure
   writer. These comparisons do not isolate a new coder precondition or give
   a result for either class mapping on read.
-- Y15 (replacement). `y15_h_string_subclass_secure` and `y15_h_error_subclass_secure`
-  repeat the two discarded round trips with the subclass coding spelled out
-  (an `NSString` subclass that encodes and decodes its own key, an `NSError`
-  subclass that declares `supportsSecureCoding`). Their results are not yet recorded.
+  The two `y15_h_` probes above complete with explicit secure coding overrides.
 - Y18(d). The combined `encode(with:)` and `init(coder:)` runs for `NSSet`, `NSMutableSet`
   and `NSCountedSet` with an unkeyed recording coder ended the oracle process
   (`y18_set_unkeyed`, `y18_mutable_set_unkeyed` and `y18_counted_set_unkeyed`,
@@ -1944,17 +1958,20 @@ These cases lack direct observations. The inputs that would settle them are name
   error from an error on the first record.
   For `NS.count0`, the keyed coder uses Int64 (Y18). The `I` in Y18(d)
   applies only to unkeyed writes. Neither observation establishes a limit
-  on an individual field in a keyed archive. The Nashi target's
-  `CodingMembers` test merges 2³¹ and 2³¹ + 1 for the same member and
-  checks that binary and XML each contain one field with 2³² + 1.
-  Rereading either archive on Nashi fails with 4864 because the
-  `NSKeyedUnarchiver` path still requires each multiplicity to fit UInt32.
-  The table in `NSSet.m` stores a native word per member. Neither storage
-  nor the two high rejections in Y19 justify the UInt32 check.
-  Establishing a limit needs a bounded way to observe a successful read
-  and rejection of the next integer. A successful single-field read of
-  2³² would already rule out the current field width.
-  For duplicate references Nashi adds counts with native overflow checking.
+  on an individual field in a keyed archive. Of the successful reads,
+  `y19_g_counted_2p24` has the largest observed multiplicity.
+  Nashi adds duplicate counts with native overflow checking. For a keyed
+  archive it requires the merged multiplicity to be representable as a run
+  of object references, using the byte-size check of `NSSet.m`'s
+  `objectsOf` for `init(array:)` ([NSSet C11](NSSet.md)). The table
+  stores one counter and never allocates the run. This is a target choice.
+  The same check applies to a single field and a merged count so that
+  writing the merged set leaves a readable archive. The `CodingMembers`
+  test merges 2³¹ and 2³¹ + 1, then writes and reads back a single
+  multiplicity of 2³² + 1 in binary and XML.
+  Establishing the simulator limit needs a bounded read at the largest
+  accepted count and the next integer. A single-field read at 2³² would
+  distinguish the target choice from an unsigned 32-bit limit.
   Try counts 2 and 3 on the same reference and compare the result with a
   single field holding 5. On success, archive the merged set again and
   read it back to check both directions.
@@ -1982,11 +1999,15 @@ These cases lack direct observations. The inputs that would settle them are name
 - Y15. Try string subclasses that inherit `character(at:)` unchanged and
   archive them both with and without a name mapping. Nashi keeps the
   subclass when its inherited storage can be initialized directly.
-  Try an error subclass that explicitly supports secure coding with no
-  mapping, with a mapped name but no replacement on the reader, and with
-  a replacement and a recorded superclass list. In secure mode Nashi rejects
-  a substituted error subclass when the archive gives only a name. Y15 did not isolate the cause
-  of that failure. Inspect the `NSUserInfo` references for nil and empty
+  Compare `y15_error_decode` and `y15_h_error_subclass_secure` with the
+  same nonsecure writer and the same allowed classes, varying only the
+  override of `supportsSecureCoding`. Then vary whether the reader also
+  allows `NSError`. The existing probes change all three conditions.
+  For a name-only substitution in secure mode Nashi requires an error
+  subclass to override the base class's secure coding declaration and
+  return true. Also try an explicit override without a mapping and a
+  substitution with a recorded superclass list.
+  Inspect the `NSUserInfo` references for nil and empty
   dictionaries in the archives from `y15_error_empty_user_info`. Nashi
   writes a null reference for both.
 - Y18. Record the base `encode(_:)` of data and `decodeData()` with only

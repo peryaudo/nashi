@@ -111,6 +111,9 @@ internal func decodeCountedSet(_ coder: NSCoder, _ set: NSCountedSet) -> Bool {
     guard size >= 0 else {
         return invalid("cannot decode set with \(size) elements in this version")
     }
+    // NSCoding.md Y19 (Not probed). Check the merged run as in NSSet.m's
+    // objectsOf, without allocating a buffer of repeated references.
+    let maxRun = Int(UInt.max / UInt(MemoryLayout<AnyObject>.stride))
     for index in 0..<size {
         let memberKey = "NS.object\(index)", countKey = "NS.count\(index)"
         guard coder.containsValue(forKey: memberKey), coder.containsValue(forKey: countKey),
@@ -121,8 +124,7 @@ internal func decodeCountedSet(_ coder: NSCoder, _ set: NSCountedSet) -> Bool {
         let existing = set.count(for: object)
         guard archive != nil || existing == 0 else { return false }
         let (total, overflow) = existing.addingReportingOverflow(Int(count))
-        // Y19: the upper bound on an individual archive field still needs an oracle run.
-        guard count > 0, !overflow, archive == nil || UInt32(exactly: count) != nil else {
+        guard count > 0, !overflow, archive == nil || total <= maxRun else {
             return invalid("cannot store \(count) instances of item '\(object)' in this version")
         }
         guard insertCountedMember(set, object as AnyObject, total) else { return false }

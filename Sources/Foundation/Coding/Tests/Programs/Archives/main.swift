@@ -100,6 +100,12 @@ struct Problem: CustomNSError {
 
 // D1, D14, Y15 and Measurement.md U13–U14.
 final class AppError: NSError, @unchecked Sendable {}
+final class SecureError: NSError, @unchecked Sendable {
+    override class var supportsSecureCoding: Bool { true }
+}
+final class InsecureError: NSError, @unchecked Sendable {
+    override class var supportsSecureCoding: Bool { false }
+}
 class AppNumber: NSNumber, @unchecked Sendable {
     required init?(coder: NSCoder) {
         guard let value = NSNumber(coder: coder) else { return nil }
@@ -155,6 +161,20 @@ final class AppDictionary: NSDictionary {
 }
 
 check(try roundTrip(AppError(domain: "app", code: 41)).code == 41)
+// Y15. Substitution must still honor the class's secure coding flag.
+let errorWriter = NSKeyedArchiver(requiringSecureCoding: true)
+errorWriter.setClassName("renamed", for: SecureError.self)
+errorWriter.encode(SecureError(domain: "archive", code: 37), forKey: "failure")
+let errorData = errorWriter.encodedData
+let errorReader = try NSKeyedUnarchiver(forReadingFrom: errorData)
+errorReader.setClass(SecureError.self, forClassName: "renamed")
+let restoredError = errorReader.decodeObject(of: NSError.self, forKey: "failure")
+check(restoredError is SecureError && restoredError?.code == 37 && errorReader.error == nil)
+let refusingReader = try NSKeyedUnarchiver(forReadingFrom: errorData)
+refusingReader.setClass(InsecureError.self, forClassName: "renamed")
+check(refusingReader.decodeObject(of: NSError.self, forKey: "failure") == nil
+      && (refusingReader.error as NSError?)?.code == NSCoderReadCorruptError)
+expectError(NSCoderInvalidValueError) { try archive(InsecureError(domain: "archive", code: 37)) }
 
 func inheritedClusterRoundTrip<T: NSObject & NSCoding>(_ object: NSObject, as base: T.Type) throws -> T {
     check(object.classForCoder == base)

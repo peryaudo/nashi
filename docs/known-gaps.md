@@ -48,10 +48,15 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
     reported `public 553/553 PASS`, including Y16–Y19 and the new unit specifiers.
   - 2026-12-13 The flow's `harness/limited make conform FILTER=Foundation/NSCoding`
     reported `public 558/558 PASS` on the Nashi target. [Y19](spec/Foundation/NSCoding.md#y19-reading-edited-xml-archives)
-    still lacks a boundary for a single archived multiplicity. Nashi can merge
-    duplicates to a total above `UInt32.max` but rejects that total as a single
-    field on reread. The two high rejections only establish failures at `Int.max - 1`
-    and `Int.max`.
+    still lacks a boundary for a single archived multiplicity. At that point
+    Nashi could merge duplicates to a total above `UInt32.max` but rejected that
+    total as a single field on reread.
+  - 2026-12-13 With the rebuilt target Foundation module and the public ProbeHost,
+    `tools/conform --filter Foundation/NSCoding --results .build/coding-review/results2 --no-write`
+    reported `public 562/562 PASS`. Both secure subclass probes and both bounded
+    multiplicity probes pass. The target now reads back merged counts above
+    `UInt32.max` in binary and XML. The upper limit and the effect of the secure
+    coding override alone remain open in [Y19 and Y15](spec/Foundation/NSCoding.md#not-probed).
 - 2026-12-08 `Foundation/PropertyList` (baseline; 697 public and 177 holdout probe files, goldens of item commit e8c400a3c): 248 public probes are FAIL or TRAP on Linux against the toolchain's Foundation, by the first letter of the memo item: compile 7, b 4, e 3, l 17, m 21, o 23, p 70, q 30, r 23, s 17, t 8, v 1, w 23, x 1 (`compile` the stream writer, the two obsolete methods, `NSPropertyListErrorMinimum` and `NSPropertyListErrorMaximum`, the `BitwiseCopyable` conformances; 133 differ from the golden only in the error's `localizedDescription`). The target run in `Foundation/PropertyListListing` below resolves these baseline failures.
 - 2026-12-12 `Foundation/ValueClasses` (listed on the target).
   `harness/limited make conform FILTER=Foundation/ValueClasses` reported

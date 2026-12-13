@@ -5,10 +5,10 @@
 import FoundationEssentials
 
 extension NSString {
-    // docs/spec/Foundation/NSCoding.md K5.
-    public class var supportsSecureCoding: Bool { true }
+    // docs/spec/Foundation/NSCoding.md K5, Y15.
+    @objc open class var supportsSecureCoding: Bool { true }
 
-    public func encode(with coder: NSCoder) {
+    @objc(encodeWithCoder:) open func encode(with coder: NSCoder) {
         // Y10 and Y10a. Only the keyed archiver stores a string inline.
         if let archive = coder as? NSKeyedArchiver {
             archive.encodeInlineString(NSString(characters: units, length: units.count), forKey: "NS.string")
@@ -31,8 +31,8 @@ internal func decodeString(_ coder: NSCoder) -> NSString? {
 }
 
 extension NSError {
-    // docs/spec/Foundation/NSCoding.md K5.
-    public class var supportsSecureCoding: Bool { true }
+    // docs/spec/Foundation/NSCoding.md K5, Y15.
+    @objc open class var supportsSecureCoding: Bool { true }
 
     public func encode(with coder: NSCoder) {
         coder.encode(code, forKey: "NSCode")
