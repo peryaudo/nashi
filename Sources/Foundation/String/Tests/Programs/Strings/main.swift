@@ -774,6 +774,16 @@ for (identifier, expected) in [("de_AT", "9.876.543"), ("en_IN", "98,76,543")] {
     check(formatted == expected + "|" + expected, "repeated integer grouping in \(identifier)")
 }
 
+// String.md E11: a locale sign-extends the narrowed value before formatting it as unsigned.
+let unsignedFields = "%hhu|%hu|%u"
+let signBits: [any CVarArg] = [Int32(128), Int32(32768), Int32.min]
+check(String(format: unsignedFields, locale: english, arguments: signBits)
+      == "18,446,744,073,709,551,488|18,446,744,073,709,518,848|18,446,744,071,562,067,968", "localized unsigned sign bits")
+check(String(format: unsignedFields, locale: nil, arguments: signBits)
+      == "128|32768|2147483648", "unsigned sign bits without a locale")
+check(String(format: unsignedFields, locale: english, Int32(127), Int32(32767), Int32.max)
+      == "127|32,767|2,147,483,647", "localized unsigned values below the sign bits")
+
 // String.md X19: each C field is decoded before appending the next field.
 check(String(format: "[%3c][%-3c][%C]", 0, 0, 0) == "[  ][][\0]", "C terminators and a UTF-16 zero")
 check(String(format: "%c%c", 0xC3, 0xA9) == "\u{C3}\u{A9}", "independent eight-bit character fields")

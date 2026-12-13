@@ -1116,6 +1116,10 @@ assumes least, and the probe that would settle it:
   from `前éあ😀ア後`. For `trv_TW` and `azb_IR`, check case-insensitive folding of
   `II\u{307}` sliced from `😀II\u{307}!` and the range of `ıi` in that slice.
 
+- X22. Nashi applies E11 when narrowing a positive argument sets the sign bit.
+  Check `%hhu|%hu|%u` with the Int32 arguments 128, 32768 and Int32.min, then
+  127, 32767 and Int32.max, with `en_US` and nil locale.
+
 Unspecified: confirm with a probe (target declarations; probes named per item):
 
 - Y1. The raw values of the eight `NSString.EnumerationOptions` constants: Nashi takes those of
