@@ -410,6 +410,12 @@ Errors
   `.appex`, `.bundle`, `.plugin`, and `.rtfd` entries without their children, and the
   `.framework`, `.xcodeproj`, and `.txt` entries with their children. The refreshed golden
   records `e.txt/inner` after the probe corrected its path-prefix stripping.
+  `enumerator_url_package_suffixes_more` records the whole classification over thirty-two
+  suffixes (common bundle and package suffixes, case variants, non-package look-alikes) so a rule
+  can be read from it, not a list.
+  `enumerator_url_appledouble` records the URL enumerator over `._v`, `._dir/`, `.plain` and
+  nested `._w` with no options, with hidden skipping and with the shallow option; it settles
+  whether AppleDouble names are skipped by `enumerator(at:)` (U16 against B13).
 
 - U21–U23. `attributes_file_keys`, `attributes_directory_keys` and
   `attributes_symlink_keys` record the same key set, including extension hidden and both file
@@ -428,8 +434,8 @@ Errors
 - Moving across volumes (B7) needs a source and destination on different volumes; the simulator
   sandbox offers one volume under the temporary directory, so no probe can make the case.
   Settled by: nothing a probe of the sandbox can make.
-- Package classification beyond the suffixes observed in U20 needs directories with
-  additional suffixes and a child in each.
+- Package classification beyond the suffixes of `enumerator_url_package_suffixes_more`.
+  Settled by: `enumerator_url_package_suffixes_more`.
 
 ## Probes
 
