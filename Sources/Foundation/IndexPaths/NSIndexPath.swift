@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // The reference form and Swift bridge described in docs/spec/Foundation/IndexPath.md.
+// The non-public bridge and custom AnyHashable members come from Apple's
+// swift-foundation repository, Sources/FoundationEssentials/IndexPath.swift.
 
 import ObjectiveC
 import FoundationEssentials
