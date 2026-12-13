@@ -116,6 +116,17 @@ between runs (U7). What a probe can read through public API is:
   written and the number of line feeds. The empty-format case alone cannot tell
   two rules apart: if only an empty format suppresses output these write a line, and if an empty
   filled-in message does they write nothing.
+- U8. What `%@` prints and what it passes. An object whose `description` returns a different
+  marker on each call (`call-1;`, `call-2;`, ...) is logged once, twice in one call and once
+  through `NSLogv`, and one whose `description(withLocale:)` does so is logged once: each probe
+  records the call count and the call indices found in the captured text, in order. An object
+  whose `description(withLocale:)` notes its argument is logged by `NSLog` and, twice, by
+  `NSLogv`: each probe records how many calls received `nil` and how many an `NSLocale`.
+- U9. The rest of the prefix, as shape only. The number of fraction digits after the seconds (0
+  for none) and whether an offset sign or a space comes next; whether the process name or a space
+  stands right before `[`; whether `:` and digits follow the process id, then `] ` and the
+  message; and whether that field stays the same for two calls on one thread and differs for a
+  call on another thread. An `NSLogv` call records its fields too.
 
 ## Oracle results
 
@@ -168,13 +179,10 @@ between runs (U7). What a probe can read through public API is:
   undefined, so a probe may end the process. If one is probed it is bounded by the cases of U1 that
   return, and only "returned" or "the process ended" is recorded.
 - The values of the time stamp and the process id, the fraction of a second and time zone of the
-  stamp, and the rest of the prefix: they differ between runs or hosts, and the goal excludes the
-  line. U7 asks only for the shape named there. Nashi's choice below is not an oracle answer.
-
-- The value passed to `description(withLocale:)`. A class that records whether it received
-  `nil` when logged with `%@` would distinguish it from a locale object.
-- The text selected from a stateful description that returns different strings on successive
-  calls. The goldens record only its call counts.
+  stamp, and the values of any further field: they differ between runs or hosts, and the goal
+  excludes the line. U7 and U9 ask only for the shapes named there.
+- U8 and U9 have probes and no golden yet. What Nashi does below for the prefix, the locale
+  argument and the printed description result is not an oracle answer until they have one.
 
 ## What Nashi does
 
