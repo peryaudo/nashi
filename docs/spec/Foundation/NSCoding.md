@@ -1430,8 +1430,8 @@ and a class dictionary. Neither table contains the assigned name.
 
 The reader maps the assigned name back with `setClass(_:forClassName:)`.
 `y17_array_decode` and `y17_dictionary_decode` allow the subclass, `NSString` and `NSNumber`
-in `decodeObject(of:forKey:)`. Both get `nil` and reader error 4864. Adding the respective
-mutable base class gives a mutable result with no error in both cases. Neither result
+in `decodeObject(of:forKey:)`. Both get `nil` and reader error 4864 in `NSCocoaErrorDomain`.
+Adding the respective mutable base class gives a mutable result with no error. Neither result
 is an instance of the application subclass. `y17_array_decode_with_base` gets two elements
 in order, 1 and `"a"`. `y17_dictionary_decode_with_base` gets the single entry `"k": 1`.
 
@@ -1457,9 +1457,10 @@ by key or in sequence and replays them to `init(coder:)`. The calls below are in
 - With those same inputs, `y18_data_empty_unkeyed`, `y18_data_unkeyed` and
   `y18_mutable_data_unkeyed` each log one `encode(_:)` with `Data` and one `decodeData()`.
   All six data results preserve the bytes and mutability of their inputs.
-- `y18_date_zero_keyed` and `y18_date_fraction_keyed` encode one `Double` under `NS.time`
-  and read it with `decodeDouble(forKey:)`. `y18_date_zero_unkeyed` and
-  `y18_date_fraction_unkeyed` each log one `encodeValue(ofObjCType:at:)` and one
+- `y18_date_zero_keyed` and `y18_date_fraction_keyed` encode `Double` values 0.0 and 12345.5
+  respectively under `NS.time` and read them with `decodeDouble(forKey:)`.
+  `y18_date_zero_unkeyed` and `y18_date_fraction_unkeyed` each log one
+  `encodeValue(ofObjCType:at:)` and one
   `decodeValue(ofObjCType:at:size:)`, type `d`, size 8. The bytes in both directions
   are eight zeros for 0 and `[0, 0, 0, 0, 192, 28, 200, 64]` for 12345.5. All four
   `NSDate` results preserve the exact reference-date interval.
