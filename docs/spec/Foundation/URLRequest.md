@@ -411,12 +411,12 @@ The overlay's storage and forwarding details are historical implementation detai
   payload in both coding modes. The first sequence records `X-Key` with `a,b,c`.
   The second records `x-key` with `a,b,c,d`. The payload wraps each joined value
   in a single-element array.
-- U45. U39 covers a set after one append.
-  `coding_archive_header_case_set_after_appends` sets `X-Key` to `a`, appends `b` as
-  `x-key` and `c` as `X-KEY`, then sets `x-Key` to `d`. The original set, the latest
-  append and the final set each use a different spelling, so the recorded keys tell
-  which one the public dictionary, the outer archive dictionary and the decoded
-  header payload use in both coding modes.
+- U45. `coding_archive_header_case_set_after_appends` sets `X-Key` to `a`,
+  appends `b` as `x-key` and `c` as `X-KEY`, then sets `x-Key` to `d`.
+  The final set supplies `x-Key` in the public dictionary, the outer archive
+  dictionary and the decoded header payload in both coding modes. The public
+  and outer dictionaries hold `d`, and the payload holds `[d]`. U39 records
+  that a set after one differently cased append preserves the original spelling.
 
 ### Not probed
 
