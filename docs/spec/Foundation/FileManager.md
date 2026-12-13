@@ -1266,3 +1266,7 @@ After `make build` succeeded, the target judge reported
 `URLResourceValues.isPackage`, including the U42 package post-order probe.
 The creation-date probes and the two U42 probes that call the skip methods
 completed without a reported failure.
+
+The public-area rerun at `25e20520f` also reported
+`Foundation/FileManager: public 310/324 PASS (14 TRAP)` and exited with
+status 2. Its trap diagnostics all named `URLResourceValues.isPackage`.
