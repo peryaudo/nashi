@@ -295,10 +295,10 @@ golden of that text; each is repaired under its id.
   describe the unavailable capitalised initializers below. The four bridging requirements with OSS-bridge
   URLs name `compile_bridge_*` probes with goldens.
 - `Foundation/UUID` appears once in `conformance/TARGET_AREAS.txt`. The conformance judge
-  exited 0 and reported `Foundation/UUID: public 186/186 PASS` against the Nashi target after
-  building and running the area with `make conform FILTER=Foundation/UUID`. This includes
+  last completed with exit 0 and reported `Foundation/UUID: public 186/186 PASS` against
+  the Nashi target after running `make conform FILTER=Foundation/UUID`. This includes
   the Linux compile check for `random(using:)`.
-  The `uuid-verify` rerun of `make conform FILTER=Foundation/UUID` through
+  The latest `uuid-verify` rerun of `make conform FILTER=Foundation/UUID` through
   `harness/long-run` returned `state=exited` and `exit=killed`. Its only output was
   `tools/conform --filter Foundation/UUID`, so the rerun produced no judge verdict.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
