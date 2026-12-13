@@ -1201,3 +1201,8 @@ At `cbb6df3b2`, the `fm-conform` run of
 invocation. The long-run harness returned `state=exited` and `exit=killed`.
 The judge returned no target verdict. Both TypeIndex entries matched main in
 key order and values, and the target area was listed once.
+
+At `e4195d754`, `make conform FILTER=Foundation/FileManager` printed only
+`tools/conform --filter Foundation/FileManager`. The long-run harness
+reported `state=exited` and `exit=killed` before the judge returned a
+verdict.
