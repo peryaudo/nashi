@@ -17,9 +17,8 @@ area refused some spellings at build time ("What the oracle's build refused") an
 process on some calls ("Ended the process"); every other probe of that run has a golden, and the
 goldens are the answers of the items whose probes they are. The statements that rest on an
 observation are those two sections, and every sentence that says "the oracle answered",
-"Answer" or names a golden (in K1 to K5, C4, C8, G5, G12, G13, M3, E2, E3, E8, F4 to F7, F9, T4,
-T13, S3, S7, S8, S9 and B7); everything
-else rests on the cited pages. Where the memo names what the oracle found for another area
+"Answer" or names a golden (in K1 to K5, C4, C8, C10, G5, G12, G13, M3, E2, E3, E8, F1 to F11,
+T4, T13, S3, S7, S8, S9, B7, R1, R2 and X3). Everything else rests on the cited pages. Where the memo names what the oracle found for another area
 (`Foundation/NSArray`), that is a fact about that area's classes only and a reason to keep a
 case apart, not an answer. Where a documented statement and a golden disagree, the golden
 decides (PROMPT.md §3), and the statement is then marked so.
@@ -617,6 +616,9 @@ are in "What the oracle's build refused".
 - C10. The inherited initializers on the subclass: `NSMutableData(bytes:length:)`,
   `NSMutableData(data:)` and `NSMutableData(contentsOfFile:)` each answer an object that
   `is NSMutableData` and that `append` extends.
+  The goldens `c10_inherited_bytes_length`, `c10_inherited_data` and
+  `c10_inherited_contents_of_file` all report a mutable object with bytes 1, 2, 3, 4
+  after the append.
 
 ### G: reading data
 
@@ -829,13 +831,23 @@ said.
   the directory listing (one name: no auxiliary file is left, D29), and
   `NSData(contentsOfFile:)` of the path: its bytes. The same with `write(to:atomically:)` and
   a file URL, read back with `NSData(contentsOf:)`.
+  The four `f1_write_to_{file,url}_atomically_{false,true}` goldens all give
+  `true`, list only `f` and read back 1, 2, 3, 4, 5.
 - F2. An empty object written: the file exists with size 0 and reads back as a non-`nil`
   object of length 0, or as `nil`.
+  The goldens `f2_write_empty_atomically_false` and `f2_write_empty_atomically_true` both
+  succeed, record size 0 and read a non-nil object of length 0.
 - F3. Writing 2 bytes over a file of 5, with and without the atomic flag: the file then holds
   2 bytes.
+  The goldens `f3_overwrite_atomically_false` and `f3_overwrite_atomically_true` both return
+  `true`, read back just 8, 9 and list only `f`.
 - F4. A destination whose directory does not exist: `write(toFile:atomically:)` answers
   `false` for both flags; `write(toFile:options:)` throws: domain and code, and those of the
   underlying error. A destination that is an existing directory: the same readings.
+  The goldens `f4_missing_dir_atomically_{false,true}` and `f4_is_directory_atomically_{false,true}`
+  all return `false`. With either option choice, `f4_missing_dir_options_{no_option,atomic}`
+  report `NSCocoaErrorDomain` 4 with underlying `NSPOSIXErrorDomain` 2, and
+  `f4_is_directory_options_{no_option,atomic}` report 512 with underlying 21 in those domains.
   Answer for `.withoutOverwriting` into a missing directory: it throws `NSCocoaErrorDomain` 4
   with the underlying `NSPOSIXErrorDomain` 2, and the path reads back as `nil` (golden
   `f4_missing_dir_options_without_overwriting`).
@@ -864,6 +876,11 @@ said.
   the forms with `options` throw: domain and code, and those of the underlying error.
   Reading a directory: the same readings. Reading with the empty path `""`: `nil`, and what
   the throwing form throws.
+  The goldens `f6_read_missing_{file,url}`, `f6_read_directory_{file,url}` and
+  `f6_read_empty_path_file` all return `nil`. Their `_options` counterparts throw
+  `NSCocoaErrorDomain` errors. For a missing file the code is 260 with underlying
+  `NSPOSIXErrorDomain` 2. For a directory it is 256 with underlying `NSPOSIXErrorDomain` 21.
+  For the empty path it is 258 with no recorded underlying domain or code.
   Answer for the throwing form on a missing file in a missing directory, with no option and
   with `.alwaysMapped`, and on a missing file with `.alwaysMapped` and with `.mappedIfSafe`:
   each throws `NSCocoaErrorDomain` 260 with the underlying `NSPOSIXErrorDomain` 2 (goldens
@@ -873,6 +890,9 @@ said.
 - F7. The reading options: `.mappedIfSafe`, `.alwaysMapped`, `.uncached`, and the first two
   together, on a file of 5 bytes and on a file of 100000 bytes: the bytes equal those
   written (length, first and last byte, sum).
+  The goldens `f7_{mapped_if_safe,always_mapped,uncached,mapped_both}_{5,100000}` all read
+  the original length and compare equal to the input. These readings do not distinguish
+  a mapping from a copy.
   Answer for `init(contentsOf:options:)` with a file URL: with no option, `.mappedIfSafe`,
   `.alwaysMapped` and `.uncached`, each alone, a file of 5 bytes reads back whole (goldens
   `f7_url_read_default_5`, `f7_url_read_mapped_if_safe_5`, `f7_url_read_always_mapped_5`,
@@ -883,18 +903,26 @@ said.
   `f7_url_write_then_read`).
 - F8. What is read is immutable or not: `NSData(contentsOfFile:)` cast with
   `as? NSMutableData` is `nil`, or not; `NSMutableData(contentsOfFile:)` is mutable (C10).
+  The golden `f8_read_is_immutable` records a non-nil object that fails the mutable type
+  check. In `f8_mutable_read_is_mutable` the cast succeeds and appending 4 gives 1, 2, 3, 4.
 - F9. The protection options on a missing file, each alone: `noFileProtection`,
   `completeFileProtection`, `completeFileProtectionUnlessOpen`,
   `completeFileProtectionUntilFirstUserAuthentication`,
   `completeFileProtectionWhenUserInactive`: the write succeeds and reads back, or throws
   (domain and code).
+  The goldens `f9_no_file_protection`, `f9_complete_file_protection` and its
+  `_unless_open`, `_until_first_user_authentication` and `_when_user_inactive` variants
+  all write without throwing and read back 1, 2, 3. N8 covers protection on a locked device.
   Answer for `completeFileProtection` with `.atomic` onto a missing file: written, the bytes
   1, 2, 3 read back (golden `f9_complete_file_protection_with_atomic`); into a missing
   directory: it throws `NSCocoaErrorDomain` 4 with the underlying `NSPOSIXErrorDomain` 2 and
   the path reads back as `nil` (golden `f9_complete_file_protection_missing_dir`).
 - F10. An `NSMutableData` written, then changed: the file keeps the bytes written.
+  The golden `f10_mutable_written_then_changed` records a successful write and reads back 1, 2, 3.
 - F11. The deprecated mapped-file members (K5): both read a file of 5 bytes; both answer
   `nil` for a missing file.
+  The goldens `f11_mapped_file_class` and `f11_mapped_file_init` both read 1, 2, 3, 4, 5.
+  Both `_missing` variants report `nil`.
 - The errors: each failure has a domain and a code no page gives and no rule generates; this
   group records them for the kinds of failure named (missing directory, destination is a
   directory, destination exists, missing file, directory read, empty path) and for no other.
@@ -1122,6 +1150,7 @@ immutable data representations and “Not probed” for the mutable data field.
   interval: found.
 - X3. A chain: bytes to `NSMutableData`, append, `subdata`, Base64 text, decode, write, read,
   `isEqual(to:)` with the `subdata`: true.
+  The golden `x3_chain` records `AgMEBQ==`, a successful write and equal data after the read.
 - X4. Two dates made through the 1970 initializer and the reference initializer for the same
   moment (978307200 and 0): `isEqual(to:)`, `compare(_:)`, equal hashes.
 
