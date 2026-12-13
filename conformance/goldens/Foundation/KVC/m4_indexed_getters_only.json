@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/m4_indexed_getters_only",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 20
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4f6dfd79e2a58ee724d1e926b6a73b2670862d99bb2eb65f8150c2a592365fc"
+}

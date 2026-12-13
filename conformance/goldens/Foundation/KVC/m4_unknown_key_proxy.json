@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/KVC/m4_unknown_key_proxy",
+  "records": [
+    {
+      "key": "count_before",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "count_after",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "backing",
+      "kind": "value",
+      "value": ["x"]
+    },
+    {
+      "key": "log_has_get",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log_has_set",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c14a682cc7bfcf787a544a5e65adff09f6195f1def383e48735579b99fe4ccb"
+}

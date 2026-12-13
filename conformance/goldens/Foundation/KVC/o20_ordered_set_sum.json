@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/o20_ordered_set_sum",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": 7.0
+    },
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "932e200ece23690a33413b848b60b106fb529e02c8cc3a805ce33989e85e421a"
+}

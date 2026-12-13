@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/o23_distinct_union_nil",
+  "records": [
+    {
+      "key": "is_array",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ceec6e460eed481428494ebf6db3c0fd10cd7f1dae3963e7359d52e278290e65"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/o23_nested_union_nil",
+  "records": [
+    {
+      "key": "is_array",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0930f15df47abe417ed4b09ca5c37988977de4b9a0ec91768171c9b26463e66a"
+}
