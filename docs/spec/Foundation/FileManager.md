@@ -1525,3 +1525,11 @@ At `566ce03fe`, the target judge reported `Foundation/FileManager: public
 enumeration probes and five direct resource lookups trapped at
 `URLResourceValues.isPackage`. The judge could not open the shared
 compile-failure record lock. The target list contains the area once.
+
+The public judge at `c6c1a46c6` reported
+`Foundation/FileManager: public 318/332 PASS (14 TRAP)` and exited with
+status 2. The diagnostics name `URLResourceValues.isPackage` for ten URL
+enumeration probes and four direct resource-value probes. The shared
+compile-failure record lock could not be opened. Both TypeIndex entries
+match main in field order and values, and the target list includes
+`Foundation/FileManager` once.
