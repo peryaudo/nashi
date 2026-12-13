@@ -165,6 +165,9 @@ pass `"__NSStackBlock__"`, `"__NSGlobalBlock__"` and `"NSBlock"` to
 | `n9_global_class_lookup` | `__NSGlobalBlock__` → `NSBlock` → `NSObject` |
 | `n9_nsblock_class_lookup` | `NSBlock` → `NSObject` |
 
+All three walks reached `NSObject` and ended when `superclass()` returned
+`nil`. A failed cast to `NSObject.Type` would have recorded `<not NSObject>`.
+
 Direct observation of the dynamic classes of Objective-C literals remains
 under [Not probed](#dynamic-classes-of-objective-c-literals).
 
