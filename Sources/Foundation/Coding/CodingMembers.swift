@@ -67,9 +67,11 @@ extension NSArray {
 
     public func encode(with coder: NSCoder) {
         if !coder.allowsKeyedCoding {
+            // Y18, D6. Snapshot before the coder can mutate the source.
             var size = Int32(count)
+            let members = (0..<Int(size)).map { object(at: $0) }
             coder.encodeValue(ofObjCType: "i", at: &size)
-            for index in 0..<Int(size) { coder.encode(object(at: index)) }
+            for member in members { coder.encode(member) }
             return
         }
         encodeMembers(with: coder)
@@ -89,6 +91,21 @@ extension NSArray {
 
 @_cdecl("_NashiDecodeArray")
 internal func decodeArray(_ coder: NSCoder) -> NSArray? {
+    if coder.allowsKeyedCoding { return decodeKeyedMembers(coder) }
+    // D6, Y18. Read the count before requesting any of the sequential objects.
+    var size: Int32 = 0
+    coder.decodeValue(ofObjCType: "i", at: &size, size: MemoryLayout<Int32>.size)
+    guard coder.error == nil, size >= 0 else { return nil }
+    var objects: [Any] = []
+    for _ in 0..<size {
+        guard let member = coder.decodeObject(), coder.error == nil else { return nil }
+        objects.append(member)
+    }
+    return NSArray(array: objects)
+}
+
+@_cdecl("_NashiDecodeKeyedMembers")
+internal func decodeKeyedMembers(_ coder: NSCoder) -> NSArray? {
     if let archive = coder as? NSKeyedUnarchiver {
         guard let members = archive.decodeReferences(forKey: "NS.objects") else { return nil }
         return NSArray(array: members)

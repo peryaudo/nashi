@@ -16,7 +16,7 @@ final class CodingTests: XCTestCase {
     }
 
     func testSecureCodingMembersInBinaryAndXML() throws {
-        try expectChecks(103, of: try FrameworkBuild.made().program("CodingMembers", in: codingPrograms))
+        try expectChecks(110, of: try FrameworkBuild.made().program("CodingMembers", in: codingPrograms))
     }
 
     func testKeyedValueMethodsRejectPointers() throws {

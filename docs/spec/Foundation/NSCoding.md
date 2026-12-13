@@ -1853,8 +1853,13 @@ These cases lack direct observations. The inputs that would settle them are name
 - Y18. Record the base `encode(_:)` of data and `decodeData()` with only
   the sequential value methods overridden. Nashi uses the byte primitives
   for that fallback. For the unkeyed array, record the bytes of the first
-  call for an empty and a two-member array. Nashi writes the count as an
-  Int32. The short probe establishes the type code alone.
+  call for an empty and a two-member array. Replay both through
+  `init(coder:)`, then try a negative count and a nil member. Also try
+  clearing a mutable array in the count encoder. Nashi
+  snapshots the members before encoding the Int32 count, pairs the
+  sized value decoder with sequential object reads (D6), and rejects
+  negative counts and nil members. The short probe establishes the
+  count's type code alone.
 - Y19. Nashi uses unsigned 32-bit counts for the keyed archive and adds
   multiplicities for equal members with overflow checking. The precise
   bound and the unequal-count case need the observations above. Replay

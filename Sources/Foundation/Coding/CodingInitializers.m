@@ -5,6 +5,7 @@
 extern NSString *_NashiDecodeString(NSCoder *);
 extern NSError *_NashiDecodeError(NSCoder *);
 extern NSArray *_NashiDecodeArray(NSCoder *);
+extern NSArray *_NashiDecodeKeyedMembers(NSCoder *);
 extern NSDictionary *_NashiDecodeDictionary(NSCoder *);
 extern _Bool _NashiDecodeCountedSet(NSCoder *, NSCountedSet *);
 
@@ -50,7 +51,7 @@ extern _Bool _NashiDecodeCountedSet(NSCoder *, NSCountedSet *);
         self = [self init];
         if (self && _NashiDecodeCountedSet(coder, (NSCountedSet *)self)) return self;
     } else {
-        NSArray *members = _NashiDecodeArray(coder);
+        NSArray *members = _NashiDecodeKeyedMembers(coder);
         if (members) return [self initWithArray:members];
     }
     [self release];

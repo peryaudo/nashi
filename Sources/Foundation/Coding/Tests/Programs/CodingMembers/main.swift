@@ -195,11 +195,22 @@ for count in [-2, 0, Int.max] {
     }
 }
 
-// NSCoding D6. Keyless data and dates pair the sequential primitives.
+// NSCoding D6, Y18. Keyless arrays, data and dates pair the sequential primitives.
 final class Sequential: NSCoder {
     var types: [String] = []
     var words: [Data] = []
     var calls: [String] = []
+    var members: [Any?] = []
+    var afterCount: (() -> Void)?
+
+    override func encode(_ object: Any?) {
+        calls.append("object")
+        members.append(object)
+    }
+    override func decodeObject() -> Any? {
+        calls.append("read object")
+        return members.removeFirst()
+    }
 
     // Y18. Use the byte primitives for the data payload and record the outer calls too.
     override func encode(_ data: Data) {
@@ -219,8 +230,9 @@ final class Sequential: NSCoder {
     override func encodeValue(ofObjCType type: UnsafePointer<CChar>, at address: UnsafeRawPointer) {
         let name = String(cString: type)
         types.append(name)
-        let sizes = ["I": 4, "[3c]": 3, "d": 8]
+        let sizes = ["I": 4, "[3c]": 3, "d": 8, "i": 4]
         words.append(Data(bytes: address, count: sizes[name]!))
+        if name == "i" { afterCount?() }
     }
     override func decodeValue(ofObjCType type: UnsafePointer<CChar>, at address: UnsafeMutableRawPointer) {
         precondition(types.removeFirst() == String(cString: type))
@@ -237,6 +249,27 @@ check(NSMutableData(coder: sequential)?.isEqual(to: payload) == true)
 check(NSDate(coder: sequential)?.timeIntervalSinceReferenceDate == -3.25)
 check(sequential.words.isEmpty)
 check(sequential.calls == ["data", "read data", "read d 8"])
+
+let arrays = Sequential()
+let changingArray = NSMutableArray(array: ["first", 2])
+arrays.afterCount = { changingArray.removeAllObjects() }
+changingArray.encode(with: arrays)
+check(changingArray.count == 0 && arrays.types == ["i"])
+let restoredArray = NSMutableArray(coder: arrays)
+check(restoredArray?.isEqual(to: ["first", 2]) == true)
+check(arrays.calls == ["object", "object", "read i 4", "read object", "read object"])
+check(arrays.members.isEmpty && arrays.words.isEmpty)
+let empty = Sequential()
+NSArray().encode(with: empty)
+check(NSArray(coder: empty)?.count == 0 && empty.calls == ["read i 4"])
+let malformed = Sequential()
+var negative: Int32 = -1
+malformed.encodeValue(ofObjCType: "i", at: &negative)
+check(NSArray(coder: malformed) == nil && malformed.calls == ["read i 4"])
+let missing = Sequential()
+NSArray(array: ["x"]).encode(with: missing)
+missing.members[0] = nil
+check(NSArray(coder: missing) == nil && missing.members.isEmpty)
 
 // NSCoding D19. A back reference shares the instance under initialization.
 let cycle = NSMutableArray()
