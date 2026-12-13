@@ -1074,6 +1074,21 @@ pairwise probes exercise selected pairs. All three groups record doubles as bits
   own class threw the same 4866 error (`secure_kept_class_cluster`). The controls support
   applying the initializer check to the selected archive class. The UUID probe uses
   the declaration and API catalog entry from `Foundation/UUID`.
+- U13 `NSObject` and both tested app-defined classes report their own class for both
+  properties (`classforcoder_default`). The tested cluster instances report their public
+  class through `classForCoder` (`classforcoder_cluster`). The app-defined subclass that
+  overrides `classForCoder` and its child both archive and decode as the selected base
+  class with the stored count of 7 (`classforcoder_override_archive`). Both properties
+  report the Foundation base class for the runtime subclasses of `NSString`,
+  `NSMutableString`, `NSData`, `NSMutableData`, `NSSet`, `NSMutableSet` and `NSNumber`.
+  Both report the runtime subclass itself for `NSCountedSet`
+  (`classforcoder_app_string_subclass`, `classforcoder_app_data_subclass`,
+  `classforcoder_app_set_subclass`, `classforcoder_app_number_subclass`).
+- U14 Both controls select the replacement class and throw `NSCocoaErrorDomain` 4866.
+  The receiver's class reports true in both. The replacement reports false in
+  `secure_replaced_class_unsupported` and inherits true with its own decoder in
+  `secure_replaced_class_own_decoder`. Together with U12, these results support applying
+  both secure-coding checks to the class selected for archiving.
 - U9 A meters archive rewritten through property-list serialization with the specifier left
   untouched decodes a separate meters-shaped object and re-encodes 1280.0. Removing the field
   still decodes a separate meters-shaped object and re-encodes 0.0. Assigning the field any of
