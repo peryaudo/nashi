@@ -59,6 +59,8 @@ open class NSIndexSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
         }
         let word = MemoryLayout<Int>.size
         guard coder.error == nil, let bytes, length >= word else { return nil }
+        // The decoded buffer belongs to the coder (NSCoding.md D26).
+        defer { withExtendedLifetime(coder) {} }
         func read(_ offset: Int) -> Int {
             Int(littleEndian: bytes.loadUnaligned(fromByteOffset: offset, as: Int.self))
         }

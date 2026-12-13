@@ -219,6 +219,8 @@ do {
 final class RangeCoder: NSCoder {
     var buffer: UnsafeMutableRawPointer?
     var count = 0
+    var failure: (any Error)?
+    override var error: (any Error)? { failure }
     deinit { buffer?.deallocate() }
 
     override func encodeBytes(_ bytes: UnsafeRawPointer?, length: Int) {
@@ -241,9 +243,17 @@ do {
     wide.encode(with: coder)
     check(NSIndexSet(coder: coder)?.isEqual(wide) == true, "unkeyed wide set")
     check(NSMutableIndexSet(coder: coder)?.isEqual(wide) == true, "inherited unkeyed initializer")
+    coder.failure = NSError(domain: "RangeCoder", code: 1)
+    check(NSIndexSet(coder: coder) == nil, "an error invalidates even a complete record")
+    coder.failure = nil
     coder.count -= 1
     check(NSIndexSet(coder: coder) == nil, "truncated pair")
+    for length in [Int.min, -1, 0, MemoryLayout<Int>.size - 1] {
+        coder.count = length
+        check(NSIndexSet(coder: coder) == nil, "invalid record length: \(length)")
+    }
     let invalid = [[-1], [1], [1, 3, 3], [1, 3, 2], [2, 0, 4, 3, 6],
+                   [2, 0, 4, 4, 6], [2, 4, 6, 0, 2],
                    [1, Int.min, 0], [2, Int.min, -1, 0, 1]]
     for words in invalid {
         words.map { $0.littleEndian }.withUnsafeBytes { coder.encodeBytes($0.baseAddress, length: $0.count) }

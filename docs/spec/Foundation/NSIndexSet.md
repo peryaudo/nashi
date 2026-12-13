@@ -616,8 +616,9 @@ statement about Apple's behavior.
   recording coders for an empty set and two disjoint ranges. Nashi writes the range count
   and pairs of lower and exclusive upper bounds as little-endian integers, using
   `NS.ranges` when keyed. It returns nil for incomplete data, non-maximal or unordered
-  ranges and unrepresentable counts. Feed those records back through a custom decoder to
-  settle rejection. Archive a mutable set and add an index after decoding to check the
+  ranges and unrepresentable counts. Feed those records back through a custom decoder
+  and supply a complete record with a non-nil coder error to settle rejection.
+  Archive a mutable set and add an index after decoding to check the
   assumption that it remains mutable.
 - Key-value coding and observing of an index set: not declared for these classes.
 - Subclasses of either class: forbidden [IS], [MIS].
@@ -833,11 +834,20 @@ QUARANTINED; the 27 are the same, and the new probe passes on Linux.
 As of 2026-12-12, `NSIndexSet` implements `init(coder:)` and `encode(with:)` and
 `NSMutableIndexSet` inherits them. The golden of `Foundation/NSCoding/r9_indexset` records
 successful secure archiving of `IndexSet([1, 2, 5])`, no throw or error on decoding with
-`[NSIndexSet.self]` and the indexes [1, 2, 5]. The target IndexSets test program printed
-4,868 checks including that round trip. A trial listing still produced a build failure
-and ratchet violation for `compile_NSIndexSet_getIndexes_maxCount_inIndexRange`.
-`api-docs/Foundation.json` uses `NSRangePointer` in the signature but lacks the alias
-entry required by §7.5 before the target may expose it.
+`[NSIndexSet.self]` and the indexes [1, 2, 5]. The decoder keeps the coder alive
+while reading its buffer (NSCoding D26). The rebuilt target's IndexSets program
+printed 4,875 checks, including that round trip and rejection of short records,
+adjacent or unordered ranges and coder errors.
+
+The trial listing produced a build failure and ratchet violation for
+`compile_NSIndexSet_getIndexes_maxCount_inIndexRange`. Its golden records
+`compiled = true` for a function taking `NSRangePointer?` as its last parameter.
+Type-checking all 283 public probe files together on the rebuilt target reported
+one error, the missing type `NSRangePointer` in that probe.
+`api-docs/Foundation.json` uses the name in the signature but lacks the
+alias entry required by §7.5 before the target may expose it. Until that entry
+and declaration are added, the unlisted area still tests the toolchain's
+Foundation (255 of 283 PASS, 27 FAIL and 1 QUARANTINED on 2026-12-12).
 
 ### Earlier target trials (2026-12-08)
 
