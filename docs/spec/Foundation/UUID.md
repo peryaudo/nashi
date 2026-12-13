@@ -303,6 +303,9 @@ golden of that text; each is repaired under its id.
   before a judge verdict. The long-run harness reported `state=exited` and `exit=killed` after
   printing `tools/conform --filter Foundation/UUID`. A separate coverage check verified
   the recorded source hashes for all 47 linked compile probes.
+  The rerun at `48afe372b` also exited as `killed` before a verdict. At that revision,
+  all 47 current documentation entries still linked to public compile probes whose
+  source hashes matched their goldens.
   The API index, public probe sources, goldens, target area list, Nashi UUID sources,
   and vendored swift-foundation match the passing revision.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
