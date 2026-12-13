@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/BlockClasses/n11_chain_noescape_arg_nocapture",
+  "records": [
+    {
+      "key": "chain",
+      "kind": "value",
+      "value": ["__NSMallocBlock__", "NSBlock", "NSObject"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47782a79a78cfe3da945b035360b2efb32c5fe20d2bb3aad044289ae42c781a7"
+}

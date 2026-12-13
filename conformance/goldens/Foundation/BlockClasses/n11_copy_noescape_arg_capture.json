@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/BlockClasses/n11_copy_noescape_arg_capture",
+  "records": [
+    {
+      "key": "copyChain",
+      "kind": "value",
+      "value": ["__NSMallocBlock__", "NSBlock", "NSObject"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "n",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cad5f80b7513d5b0f11b10d78881e57b3d16699e55ab27f3ca13bbcde78d017"
+}
