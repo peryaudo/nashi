@@ -414,8 +414,10 @@ Errors
   tested, children are omitted under `.app`, `.App`, `.BUNDLE`, `.rtfd`, `.pages`,
   `.numbers`, `.key`, `.xpc`, `.kext`, `.prefPane`, `.saver`, `.dSYM`,
   `.photoslibrary`, `.APPEX`, `.mdimporter`, `.qlgenerator`, and `.wdgt`. Children are
-  visited under the other tested names, including `.app.bak`. Package classification remains
-  unimplemented on the target pending a source-backed rule.
+  visited under the other tested names, including `.app.bak`. These observations cover
+  the directories made by the probes. The target traps when it would descend into a
+  directory with `skipsPackageDescendants` enabled. The public judge reports traps in
+  all three package enumeration probes.
   In `enumerator_url_appledouble`, the URL enumerator skips `._v` and nested `._w` but
   includes the directory `._dir` and visits its child by default. Hidden skipping also excludes
   `._dir`, its child, and `.plain`. Shallow enumeration includes `._dir` and `.plain`.
@@ -438,8 +440,11 @@ Errors
   sandbox offers one volume under the temporary directory, so no probe can make the case.
   Settled by: nothing a probe of the sandbox can make.
 - The basis for package classification and the classification of other directory names.
-  Compare directories with the same name and different package metadata, including an extension
-  declared as a package by the probe app.
+  Compare otherwise identical directory trees with and without package metadata. Probe
+  the same novel suffix in app builds with and without a public declaration of that
+  suffix as a package. Record `isPackageKey` and whether the enumerator visits the child
+  with package skipping enabled. A general rule or a complete source for the suffix
+  domain is still needed.
 - AppleDouble filtering for symbolic links and other non-directory entries in URL enumeration.
   Compare `._`-prefixed links to files and directories, dangling links, and FIFOs against the
   regular-file and directory cases in `enumerator_url_appledouble`.
