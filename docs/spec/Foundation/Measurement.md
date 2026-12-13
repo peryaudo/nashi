@@ -529,9 +529,6 @@ holdout twin. The public golden records `false` for both `UnitConverterLinear` a
 `UnitConverter`, with `true` for the `Unit` control. An official simulator release that
 accepts the constrained check would reopen the catalog decision.
 
-The 69 supported symbols have positive compile coverage. The overload probe and its golden
-cover the absence of the 70th conformance.
-
 The three detached-task probes exercise conversion and property access through unchecked
 holders. Those outcomes are behavior coverage for the converter APIs. The overload probe
 and the compiler diagnostics under "Conformances" are the evidence for Sendable availability.
@@ -1249,8 +1246,10 @@ uncaught `NSInvalidArgumentException` (the number does not respond to `length`).
 
 ## Declarations (unit members)
 
-No declaration is added: all 69 symbols are already declared in
-`Sources/Foundation/Measurement/Units.swift` and `NSMeasurement.swift` (see "Declarations"
-above). The compiler diagnostic under "Conformances" asks that `UnitConverter`, and with it
-`UnitConverterLinear`, not be usable as `Sendable` (an unavailable conformance). The probes U3, C7 and N3 check `init?(coder:)` against the archive keys listed under
-"Oracle answers already recorded". The `api-docs` entries name the compile probes of the table.
+All 69 supported symbols are declared in `Sources/Foundation/Measurement/Units.swift` and
+`NSMeasurement.swift`. The `api-docs` entries name the compile probes in the table.
+`UnitConverter` declares its `Sendable` conformance unavailable, which also applies to
+`UnitConverterLinear`. This matches both the constrained compiler diagnostic and the overload
+selection recorded by `unitconverterlinear_sendable_overload`.
+The keyed decoding probes U3, C7 and N3 exercise the archive keys listed under
+"Oracle answers already recorded".
