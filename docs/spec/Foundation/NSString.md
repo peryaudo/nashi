@@ -216,6 +216,8 @@ here (D1 to D6, D60) and is probed in this area like that of the 148. The types
   entry only. `localizedStringWithFormat(_:_:)` was added to the area by ADR-0142 (D78 to D80,
   H7 to H12) because applications call it; only what a probe can record without depending on
   the current locale is in scope.
+  The `String: CVarArg` conformance its calls need (D81) and the reverse of `NSRange.init(_:in:)`,
+  `Range.init?(_:in:)` (D82), are in the area for the same probes.
 - `padding(toLength:withPad:startingAt:)`, `commonPrefix(with:options:)`,
   `folding(options:locale:)`, the four normalization properties, `applyingTransform(_:reverse:)`,
   `enumerateLines(_:)`, `enumerateSubstrings(in:options:using:)`, `lineRange(for:)`,
@@ -641,6 +643,21 @@ source, [OvlR] and [Std], so PROMPT.md §2.3a lets the area declare it, and no l
   matching argument. The directives themselves are those of `String(format:)`, which
   `Foundation/String` covers; this area records only that the method agrees with it on
   locale-free input (H9).
+
+### The two members the H probes need
+
+- D81. Foundation gives the Swift `String` the `CVarArg` conformance, so a `String` can be
+  passed where a variadic list of `CVarArg` is taken ([Str] lists the conformance; the
+  overlay declares it in
+  https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/String.swift).
+- D82. `Range<String.Index>` has a failable initializer from an `NSRange` and the string it
+  indexes, in one form taking a `String`
+  (https://developer.apple.com/documentation/swift/range/init(_:in:)-5cclx, iOS 8.0) and one
+  generic over `StringProtocol`
+  (https://developer.apple.com/documentation/swift/range/init(_:in:)-5qfor, iOS 13.0). Both pages
+  have declarations only. The open-source overlay [OvlR] counts the offsets in the target's
+  `utf16` view and returns `nil` for `NSNotFound` or a bound it cannot place; the simulator
+  decides the edge cases (H13 to H16).
 
 ### Bridging
 
@@ -1298,9 +1315,7 @@ current locale (PROMPT.md §7.1): its formats hold only literal text, `%@` with 
   `{0, 2}` in `h5_upper_inside_pair`.
 - H6. Agreement with the round trip: for `s` = `"a😀b"` and the range `r` of H2's `i..<j`,
   the oracle records `Range(NSRange(r, in: s), in: s) == r` as true in `h6_round_trip`.
-  The target cannot build this probe because it lacks the reverse conversion from
-  `NSRange` to `Range<String.Index>`. The Foundation API inventory has no entry for that
-  initializer.
+  The initializer of the reverse conversion is D82.
 - H7. `NSString.localizedStringWithFormat("%@ and %@", "a", "b")` as a `String`: `"a and b"`.
 - H8. Positional and percent directives: format `"%2$@-%1$@ 100%%"` with `"x"`, `"y"`: `"y-x
   100%"`, recorded in `h8_positional_percent`.
@@ -1315,10 +1330,16 @@ current locale (PROMPT.md §7.1): its formats hold only literal text, `%@` with 
   (`h11_extra_argument`).
 - H12. Text beyond ASCII in the format and in an argument: format `"é%@"` with `"😀"` gives the
   units `[0xE9, 0xD83D, 0xDE00]` in `h12_beyond_ascii`.
-
-The public H7–H9 and H12 probes that pass Swift `String` arguments to a variadic
-`CVarArg` parameter fail to build on the target. The Foundation API inventory has no entry
-for the `String: CVarArg` conformance used by those calls.
+- H13. `Range(n, in: s)` for `s` = `"a😀b"`, recorded as `null` or as the UTF-16 offsets of the
+  two bounds: `n` = `{1, 2}` (the pair), `{4, 0}` (the empty range at the end) and `{3, 2}`
+  (past the end). The open answers: a range past the end is `nil` or is clamped to `{3, 1}`.
+- H14. `n` = `{NSNotFound, 0}` on `"abc"`: `null`, or a trap or a range (the probe records
+  whether the result is `nil`).
+- H15. A bound inside a surrogate pair, `n` = `{0, 2}` and `{2, 2}` on `"a😀b"`: `nil`, a range
+  that keeps the UTF-16 boundary (offsets `[0, 2]`, `[2, 4]`), or one rounded to a `Character`.
+- H16. A `Substring` target (the generic initializer): `s` = `"hello 😀 world"`, `sub` the part
+  from offset 6, `n` = `{0, 2}`: the substring of `sub` by the result is `"😀"` if the offsets
+  count from `sub`'s start, and `"he"` if from the start of `s`.
 
 ### A: asked after the run
 
@@ -1782,6 +1803,8 @@ above. A conformance without behavior of its own is covered when it builds.
 | `CharacterSet.whitespaces`, `whitespacesAndNewlines` | D74, T6 | A19 (each documented member, the newline characters) | T6, X9 |
 | `CharacterSet.decimalDigits`, `letters` | D74, A19 | A19 (digits and letters that are not of the category, beyond the basic plane) | A19 (through `rangeOfCharacter(from:)`) |
 | `NSRange.init(_:in:)` | D75, D76, H1, H2 | H1 (empty string, whole string), H3 (a cluster of several scalars), H5 (inside a pair), N30 | H4 (`Substring`), H6 (`Range.init?(_:in:)`, `substring(with:)`) |
+| `Range.init?(_:in:)` (both forms) | D82, H6, H13 | H13 (empty at the end, past the end), H14, H15 | H16 (`Substring`), H6 (`NSRange.init(_:in:)`) |
+| `String: CVarArg` | D81, H7 | H12 (beyond ASCII), H11 | H8, H9 (`String(format:)`) |
 | `NSString.localizedStringWithFormat(_:_:)` | D78, D79, H7, H8 | H11 (empty format, extra argument), H12 (beyond ASCII), N31 | H9 (`String(format:)`), H10 (`NSMutableString`) |
 
 The items of A extend the rows of the members they name: A1 `init()`; A2 to A5, A23 to A25 the

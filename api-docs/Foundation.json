@@ -69874,6 +69874,62 @@
       "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSRange.swift",
       "area": "Foundation/NSString",
       "compileProbe": "Foundation/NSString/compile_range_init_region_in"
+    },
+    {
+      "name": "String:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension String : CVarArg",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string",
+      "area": "Foundation/NSString",
+      "compileProbe": "Foundation/NSString/compile_string_conforms_cvararg"
+    },
+    {
+      "name": "Range.init(_:in:)",
+      "kind": "init",
+      "declaration": "init?(_ range: NSRange, in string: String)",
+      "where": "Bound == String.Index",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/range/init(_:in:)-5cclx",
+      "area": "Foundation/NSString",
+      "compileProbe": "Foundation/NSString/compile_range_init_nsrange_in_string"
+    },
+    {
+      "name": "Range.init(_:in:)",
+      "kind": "init",
+      "declaration": "init?<S>(_ range: NSRange, in string: S) where S : StringProtocol",
+      "where": "Bound == String.Index",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/range/init(_:in:)-5qfor",
+      "area": "Foundation/NSString",
+      "compileProbe": "Foundation/NSString/compile_range_init_nsrange_in_substring"
     }
   ]
 }
