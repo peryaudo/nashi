@@ -431,7 +431,9 @@ Probe IDs below refer to the public goldens in
   Expressions compare by pattern and options and copy by identity
   (`c3_equal_same`, `c3_equal_options`, `c3_equal_pattern`, `c3_copy_identity`).
   The secure keyed archive keeps the pattern and flags under `NSPattern` and
-  `NSOptions` (`c4_archive_roundtrip`, `c4_archive_keys`, `c4_supports_secure_coding`).
+  `NSOptions` (`c4_archive_roundtrip`, `c4_archive_keys`). Both
+  `NSRegularExpression` and `NSTextCheckingResult` report support for secure coding
+  (`c4_supports_secure_coding`).
   The expression description ends with its pattern and hex options. The simple
   result description adds its range and expression (`c5_description`,
   `c5_debug_description`, `c5_result_description`).

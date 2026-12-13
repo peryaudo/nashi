@@ -63,6 +63,7 @@ open class NSTextCheckingResult: NSObject, NSCopying, NSSecureCoding {
         coder.encode(NSMutableArray(array: ranges.map(NSValue.init(range:))), forKey: "NSRangeArray")
     }
 
+    // docs/spec/Foundation/NSRegularExpression.md, C4 (c4_supports_secure_coding).
     open class var supportsSecureCoding: Bool { true }
     open var range: NSRange {
         precondition(expression != nil, "An abstract NSTextCheckingResult has no range")

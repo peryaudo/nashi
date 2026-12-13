@@ -82,6 +82,7 @@ open class NSRegularExpression: NSObject, NSCopying, NSSecureCoding, @unchecked 
         coder.encode(Int(bitPattern: options.rawValue), forKey: "NSOptions")
     }
 
+    // docs/spec/Foundation/NSRegularExpression.md, C4 (c4_supports_secure_coding).
     open class var supportsSecureCoding: Bool { true }
     open var pattern: String { originalPattern }
     open var options: Options { originalOptions }
