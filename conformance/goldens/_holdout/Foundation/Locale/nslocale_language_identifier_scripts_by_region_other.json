@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Locale/nslocale_language_identifier_scripts_by_region_other",
+  "records": [
+    {
+      "key": "i:sd_Deva_IN",
+      "kind": "value",
+      "value": ["sd-Deva-IN", "Deva"]
+    },
+    {
+      "key": "i:sd_Arab_PK",
+      "kind": "value",
+      "value": ["sd-Arab-PK", "Arab"]
+    },
+    {
+      "key": "i:az_Cyrl_RU",
+      "kind": "value",
+      "value": ["az-Cyrl-RU", "Cyrl"]
+    },
+    {
+      "key": "i:sr_Latn_BA",
+      "kind": "value",
+      "value": ["sr-Latn-BA", "Latn"]
+    },
+    {
+      "key": "i:zh_Hant_SG",
+      "kind": "value",
+      "value": ["zh-Hant-SG", "Hant"]
+    },
+    {
+      "key": "i:zh_Hans_MO",
+      "kind": "value",
+      "value": ["zh-Hans-MO", "Hans"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f228cbdfc1d03501d0e5db3ccb596047a77830b54478fc029c1d426a52f5d2bf"
+}

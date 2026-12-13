@@ -1,0 +1,248 @@
+{
+  "probe": "Foundation/Locale/canonical_legacy_aliases_with_scripts",
+  "records": [
+    {
+      "key": "c:mo_RO",
+      "kind": "value",
+      "value": "mo_RO"
+    },
+    {
+      "key": "l:mo_RO",
+      "kind": "value",
+      "value": "mo-RO"
+    },
+    {
+      "key": "nc:mo_RO",
+      "kind": "value",
+      "value": "mo_RO"
+    },
+    {
+      "key": "nl:mo_RO",
+      "kind": "value",
+      "value": "mo-RO"
+    },
+    {
+      "key": "c:mo_Latn_MD",
+      "kind": "value",
+      "value": "mo_MD"
+    },
+    {
+      "key": "l:mo_Latn_MD",
+      "kind": "value",
+      "value": "mo-MD"
+    },
+    {
+      "key": "nc:mo_Latn_MD",
+      "kind": "value",
+      "value": "mo_MD"
+    },
+    {
+      "key": "nl:mo_Latn_MD",
+      "kind": "value",
+      "value": "mo-MD"
+    },
+    {
+      "key": "c:mo_Cyrl_MD",
+      "kind": "value",
+      "value": "mo-Cyrl_MD"
+    },
+    {
+      "key": "l:mo_Cyrl_MD",
+      "kind": "value",
+      "value": "mo-Cyrl-MD"
+    },
+    {
+      "key": "nc:mo_Cyrl_MD",
+      "kind": "value",
+      "value": "mo-Cyrl_MD"
+    },
+    {
+      "key": "nl:mo_Cyrl_MD",
+      "kind": "value",
+      "value": "mo-Cyrl-MD"
+    },
+    {
+      "key": "c:in_Latn_ID",
+      "kind": "value",
+      "value": "id_ID"
+    },
+    {
+      "key": "l:in_Latn_ID",
+      "kind": "value",
+      "value": "id-ID"
+    },
+    {
+      "key": "nc:in_Latn_ID",
+      "kind": "value",
+      "value": "id_ID"
+    },
+    {
+      "key": "nl:in_Latn_ID",
+      "kind": "value",
+      "value": "id-ID"
+    },
+    {
+      "key": "c:in-Latn-SG",
+      "kind": "value",
+      "value": "id-SG"
+    },
+    {
+      "key": "l:in-Latn-SG",
+      "kind": "value",
+      "value": "id-SG"
+    },
+    {
+      "key": "nc:in-Latn-SG",
+      "kind": "value",
+      "value": "id-SG"
+    },
+    {
+      "key": "nl:in-Latn-SG",
+      "kind": "value",
+      "value": "id-SG"
+    },
+    {
+      "key": "c:jw_Latn_ID",
+      "kind": "value",
+      "value": "jv-Latn_ID"
+    },
+    {
+      "key": "l:jw_Latn_ID",
+      "kind": "value",
+      "value": "jv-Latn-ID"
+    },
+    {
+      "key": "nc:jw_Latn_ID",
+      "kind": "value",
+      "value": "jv-Latn_ID"
+    },
+    {
+      "key": "nl:jw_Latn_ID",
+      "kind": "value",
+      "value": "jv-Latn-ID"
+    },
+    {
+      "key": "c:jw_US",
+      "kind": "value",
+      "value": "jv_US"
+    },
+    {
+      "key": "l:jw_US",
+      "kind": "value",
+      "value": "jv-US"
+    },
+    {
+      "key": "nc:jw_US",
+      "kind": "value",
+      "value": "jv_US"
+    },
+    {
+      "key": "nl:jw_US",
+      "kind": "value",
+      "value": "jv-US"
+    },
+    {
+      "key": "c:tl_US",
+      "kind": "value",
+      "value": "fil_US"
+    },
+    {
+      "key": "l:tl_US",
+      "kind": "value",
+      "value": "fil-US"
+    },
+    {
+      "key": "nc:tl_US",
+      "kind": "value",
+      "value": "fil_US"
+    },
+    {
+      "key": "nl:tl_US",
+      "kind": "value",
+      "value": "fil-US"
+    },
+    {
+      "key": "c:tl_Latn_PH",
+      "kind": "value",
+      "value": "fil_PH"
+    },
+    {
+      "key": "l:tl_Latn_PH",
+      "kind": "value",
+      "value": "fil-PH"
+    },
+    {
+      "key": "nc:tl_Latn_PH",
+      "kind": "value",
+      "value": "fil_PH"
+    },
+    {
+      "key": "nl:tl_Latn_PH",
+      "kind": "value",
+      "value": "fil-PH"
+    },
+    {
+      "key": "c:iw_Hebr_IL",
+      "kind": "value",
+      "value": "he_IL"
+    },
+    {
+      "key": "l:iw_Hebr_IL",
+      "kind": "value",
+      "value": "he-IL"
+    },
+    {
+      "key": "nc:iw_Hebr_IL",
+      "kind": "value",
+      "value": "he_IL"
+    },
+    {
+      "key": "nl:iw_Hebr_IL",
+      "kind": "value",
+      "value": "he-IL"
+    },
+    {
+      "key": "c:no_Latn_NO",
+      "kind": "value",
+      "value": "nb_NO"
+    },
+    {
+      "key": "l:no_Latn_NO",
+      "kind": "value",
+      "value": "nb-NO"
+    },
+    {
+      "key": "nc:no_Latn_NO",
+      "kind": "value",
+      "value": "nb_NO"
+    },
+    {
+      "key": "nl:no_Latn_NO",
+      "kind": "value",
+      "value": "nb-NO"
+    },
+    {
+      "key": "c:no-Latn-SE",
+      "kind": "value",
+      "value": "no-Latn-SE"
+    },
+    {
+      "key": "l:no-Latn-SE",
+      "kind": "value",
+      "value": "no-Latn-SE"
+    },
+    {
+      "key": "nc:no-Latn-SE",
+      "kind": "value",
+      "value": "no-Latn-SE"
+    },
+    {
+      "key": "nl:no-Latn-SE",
+      "kind": "value",
+      "value": "no-Latn-SE"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f659b32f45dd470c570aae74546fa868de38abf5e52c1a14c4474c9492d06c26"
+}

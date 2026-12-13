@@ -1,0 +1,268 @@
+{
+  "probe": "Foundation/Locale/canonical_cmn_regions_and_scripts",
+  "records": [
+    {
+      "key": "c:cmn",
+      "kind": "value",
+      "value": "zh"
+    },
+    {
+      "key": "l:cmn",
+      "kind": "value",
+      "value": "zh"
+    },
+    {
+      "key": "nc:cmn",
+      "kind": "value",
+      "value": "zh"
+    },
+    {
+      "key": "nl:cmn",
+      "kind": "value",
+      "value": "zh"
+    },
+    {
+      "key": "c:cmn_CN",
+      "kind": "value",
+      "value": "zh_CN"
+    },
+    {
+      "key": "l:cmn_CN",
+      "kind": "value",
+      "value": "zh-Hans"
+    },
+    {
+      "key": "nc:cmn_CN",
+      "kind": "value",
+      "value": "zh_CN"
+    },
+    {
+      "key": "nl:cmn_CN",
+      "kind": "value",
+      "value": "zh-Hans"
+    },
+    {
+      "key": "c:cmn-CN",
+      "kind": "value",
+      "value": "zh-CN"
+    },
+    {
+      "key": "l:cmn-CN",
+      "kind": "value",
+      "value": "zh-CN"
+    },
+    {
+      "key": "nc:cmn-CN",
+      "kind": "value",
+      "value": "zh-CN"
+    },
+    {
+      "key": "nl:cmn-CN",
+      "kind": "value",
+      "value": "zh-CN"
+    },
+    {
+      "key": "c:cmn_HK",
+      "kind": "value",
+      "value": "zh_HK"
+    },
+    {
+      "key": "l:cmn_HK",
+      "kind": "value",
+      "value": "zh-HK"
+    },
+    {
+      "key": "nc:cmn_HK",
+      "kind": "value",
+      "value": "zh_HK"
+    },
+    {
+      "key": "nl:cmn_HK",
+      "kind": "value",
+      "value": "zh-HK"
+    },
+    {
+      "key": "c:cmn-TW",
+      "kind": "value",
+      "value": "zh-TW"
+    },
+    {
+      "key": "l:cmn-TW",
+      "kind": "value",
+      "value": "zh-TW"
+    },
+    {
+      "key": "nc:cmn-TW",
+      "kind": "value",
+      "value": "zh-TW"
+    },
+    {
+      "key": "nl:cmn-TW",
+      "kind": "value",
+      "value": "zh-TW"
+    },
+    {
+      "key": "c:cmn_US",
+      "kind": "value",
+      "value": "zh_US"
+    },
+    {
+      "key": "l:cmn_US",
+      "kind": "value",
+      "value": "zh-US"
+    },
+    {
+      "key": "nc:cmn_US",
+      "kind": "value",
+      "value": "zh_US"
+    },
+    {
+      "key": "nl:cmn_US",
+      "kind": "value",
+      "value": "zh-US"
+    },
+    {
+      "key": "c:cmn_Hans",
+      "kind": "value",
+      "value": "zh-Hans"
+    },
+    {
+      "key": "l:cmn_Hans",
+      "kind": "value",
+      "value": "zh-Hans"
+    },
+    {
+      "key": "nc:cmn_Hans",
+      "kind": "value",
+      "value": "zh-Hans"
+    },
+    {
+      "key": "nl:cmn_Hans",
+      "kind": "value",
+      "value": "zh-Hans"
+    },
+    {
+      "key": "c:cmn_Hant",
+      "kind": "value",
+      "value": "zh-Hant"
+    },
+    {
+      "key": "l:cmn_Hant",
+      "kind": "value",
+      "value": "zh-Hant"
+    },
+    {
+      "key": "nc:cmn_Hant",
+      "kind": "value",
+      "value": "zh-Hant"
+    },
+    {
+      "key": "nl:cmn_Hant",
+      "kind": "value",
+      "value": "zh-Hant"
+    },
+    {
+      "key": "c:cmn_Hans_CN",
+      "kind": "value",
+      "value": "zh_CN"
+    },
+    {
+      "key": "l:cmn_Hans_CN",
+      "kind": "value",
+      "value": "zh-Hans-CN"
+    },
+    {
+      "key": "nc:cmn_Hans_CN",
+      "kind": "value",
+      "value": "zh_CN"
+    },
+    {
+      "key": "nl:cmn_Hans_CN",
+      "kind": "value",
+      "value": "zh-Hans-CN"
+    },
+    {
+      "key": "c:cmn_Hant_CN",
+      "kind": "value",
+      "value": "zh-Hant_CN"
+    },
+    {
+      "key": "l:cmn_Hant_CN",
+      "kind": "value",
+      "value": "zh-Hant-CN"
+    },
+    {
+      "key": "nc:cmn_Hant_CN",
+      "kind": "value",
+      "value": "zh-Hant_CN"
+    },
+    {
+      "key": "nl:cmn_Hant_CN",
+      "kind": "value",
+      "value": "zh-Hant-CN"
+    },
+    {
+      "key": "c:cmn_Hans_TW",
+      "kind": "value",
+      "value": "zh-Hans_TW"
+    },
+    {
+      "key": "l:cmn_Hans_TW",
+      "kind": "value",
+      "value": "zh-Hans-TW"
+    },
+    {
+      "key": "nc:cmn_Hans_TW",
+      "kind": "value",
+      "value": "zh-Hans_TW"
+    },
+    {
+      "key": "nl:cmn_Hans_TW",
+      "kind": "value",
+      "value": "zh-Hans-TW"
+    },
+    {
+      "key": "c:cmn-Hant-TW",
+      "kind": "value",
+      "value": "zh-Hant-TW"
+    },
+    {
+      "key": "l:cmn-Hant-TW",
+      "kind": "value",
+      "value": "zh-Hant-TW"
+    },
+    {
+      "key": "nc:cmn-Hant-TW",
+      "kind": "value",
+      "value": "zh-Hant-TW"
+    },
+    {
+      "key": "nl:cmn-Hant-TW",
+      "kind": "value",
+      "value": "zh-Hant-TW"
+    },
+    {
+      "key": "c:cmn_Hant_HK",
+      "kind": "value",
+      "value": "zh_HK"
+    },
+    {
+      "key": "l:cmn_Hant_HK",
+      "kind": "value",
+      "value": "zh-Hant-HK"
+    },
+    {
+      "key": "nc:cmn_Hant_HK",
+      "kind": "value",
+      "value": "zh_HK"
+    },
+    {
+      "key": "nl:cmn_Hant_HK",
+      "kind": "value",
+      "value": "zh-Hant-HK"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72daff1e41ff0067c566c421020c5a13db2320dcfc276c3100749a0ff4fa5aa2"
+}

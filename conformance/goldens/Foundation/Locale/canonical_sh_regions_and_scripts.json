@@ -1,0 +1,248 @@
+{
+  "probe": "Foundation/Locale/canonical_sh_regions_and_scripts",
+  "records": [
+    {
+      "key": "c:sh_ME",
+      "kind": "value",
+      "value": "sh_ME"
+    },
+    {
+      "key": "l:sh_ME",
+      "kind": "value",
+      "value": "sh-ME"
+    },
+    {
+      "key": "nc:sh_ME",
+      "kind": "value",
+      "value": "sh_ME"
+    },
+    {
+      "key": "nl:sh_ME",
+      "kind": "value",
+      "value": "sh-ME"
+    },
+    {
+      "key": "c:sh_XK",
+      "kind": "value",
+      "value": "sh_XK"
+    },
+    {
+      "key": "l:sh_XK",
+      "kind": "value",
+      "value": "sh-XK"
+    },
+    {
+      "key": "nc:sh_XK",
+      "kind": "value",
+      "value": "sh_XK"
+    },
+    {
+      "key": "nl:sh_XK",
+      "kind": "value",
+      "value": "sh-XK"
+    },
+    {
+      "key": "c:sh_CS",
+      "kind": "value",
+      "value": "sr_RS"
+    },
+    {
+      "key": "l:sh_CS",
+      "kind": "value",
+      "value": "sr-RS"
+    },
+    {
+      "key": "nc:sh_CS",
+      "kind": "value",
+      "value": "sr_RS"
+    },
+    {
+      "key": "nl:sh_CS",
+      "kind": "value",
+      "value": "sr-RS"
+    },
+    {
+      "key": "c:sh_YU",
+      "kind": "value",
+      "value": "sr_RS"
+    },
+    {
+      "key": "l:sh_YU",
+      "kind": "value",
+      "value": "sr-RS"
+    },
+    {
+      "key": "nc:sh_YU",
+      "kind": "value",
+      "value": "sr_RS"
+    },
+    {
+      "key": "nl:sh_YU",
+      "kind": "value",
+      "value": "sr-RS"
+    },
+    {
+      "key": "c:sh_US",
+      "kind": "value",
+      "value": "sh_US"
+    },
+    {
+      "key": "l:sh_US",
+      "kind": "value",
+      "value": "sh-US"
+    },
+    {
+      "key": "nc:sh_US",
+      "kind": "value",
+      "value": "sh_US"
+    },
+    {
+      "key": "nl:sh_US",
+      "kind": "value",
+      "value": "sh-US"
+    },
+    {
+      "key": "c:sh_Latn",
+      "kind": "value",
+      "value": "sh-Latn"
+    },
+    {
+      "key": "l:sh_Latn",
+      "kind": "value",
+      "value": "sh-Latn"
+    },
+    {
+      "key": "nc:sh_Latn",
+      "kind": "value",
+      "value": "sh-Latn"
+    },
+    {
+      "key": "nl:sh_Latn",
+      "kind": "value",
+      "value": "sh-Latn"
+    },
+    {
+      "key": "c:sh_Cyrl",
+      "kind": "value",
+      "value": "sh-Cyrl"
+    },
+    {
+      "key": "l:sh_Cyrl",
+      "kind": "value",
+      "value": "sh-Cyrl"
+    },
+    {
+      "key": "nc:sh_Cyrl",
+      "kind": "value",
+      "value": "sh-Cyrl"
+    },
+    {
+      "key": "nl:sh_Cyrl",
+      "kind": "value",
+      "value": "sh-Cyrl"
+    },
+    {
+      "key": "c:sh_Latn_RS",
+      "kind": "value",
+      "value": "sr-Latn_RS"
+    },
+    {
+      "key": "l:sh_Latn_RS",
+      "kind": "value",
+      "value": "sr-Latn-RS"
+    },
+    {
+      "key": "nc:sh_Latn_RS",
+      "kind": "value",
+      "value": "sr-Latn_RS"
+    },
+    {
+      "key": "nl:sh_Latn_RS",
+      "kind": "value",
+      "value": "sr-Latn-RS"
+    },
+    {
+      "key": "c:sh-Latn-RS",
+      "kind": "value",
+      "value": "sr-Latn-RS"
+    },
+    {
+      "key": "l:sh-Latn-RS",
+      "kind": "value",
+      "value": "sr-Latn-RS"
+    },
+    {
+      "key": "nc:sh-Latn-RS",
+      "kind": "value",
+      "value": "sr-Latn-RS"
+    },
+    {
+      "key": "nl:sh-Latn-RS",
+      "kind": "value",
+      "value": "sr-Latn-RS"
+    },
+    {
+      "key": "c:sh_Cyrl_RS",
+      "kind": "value",
+      "value": "sr_RS"
+    },
+    {
+      "key": "l:sh_Cyrl_RS",
+      "kind": "value",
+      "value": "sr-RS"
+    },
+    {
+      "key": "nc:sh_Cyrl_RS",
+      "kind": "value",
+      "value": "sr_RS"
+    },
+    {
+      "key": "nl:sh_Cyrl_RS",
+      "kind": "value",
+      "value": "sr-RS"
+    },
+    {
+      "key": "c:sh_Latn_BA",
+      "kind": "value",
+      "value": "sh-Latn_BA"
+    },
+    {
+      "key": "l:sh_Latn_BA",
+      "kind": "value",
+      "value": "sh-Latn-BA"
+    },
+    {
+      "key": "nc:sh_Latn_BA",
+      "kind": "value",
+      "value": "sh-Latn_BA"
+    },
+    {
+      "key": "nl:sh_Latn_BA",
+      "kind": "value",
+      "value": "sh-Latn-BA"
+    },
+    {
+      "key": "c:sh-Cyrl-BA",
+      "kind": "value",
+      "value": "sh-Cyrl-BA"
+    },
+    {
+      "key": "l:sh-Cyrl-BA",
+      "kind": "value",
+      "value": "sh-Cyrl-BA"
+    },
+    {
+      "key": "nc:sh-Cyrl-BA",
+      "kind": "value",
+      "value": "sh-Cyrl-BA"
+    },
+    {
+      "key": "nl:sh-Cyrl-BA",
+      "kind": "value",
+      "value": "sh-Cyrl-BA"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fd034c76f02c53877fa0ff37b75c783f8513185428977e37ceda21bbe2baeb8"
+}

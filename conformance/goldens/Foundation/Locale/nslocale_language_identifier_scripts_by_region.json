@@ -1,0 +1,103 @@
+{
+  "probe": "Foundation/Locale/nslocale_language_identifier_scripts_by_region",
+  "records": [
+    {
+      "key": "i:pa_Guru_IN",
+      "kind": "value",
+      "value": ["pa-IN", "nil"]
+    },
+    {
+      "key": "i:pa_Arab_IN",
+      "kind": "value",
+      "value": ["pa-Arab-IN", "Arab"]
+    },
+    {
+      "key": "i:pa-Arab-PK",
+      "kind": "value",
+      "value": ["pa-Arab-PK", "Arab"]
+    },
+    {
+      "key": "i:pa_Guru_PK",
+      "kind": "value",
+      "value": ["pa-PK", "nil"]
+    },
+    {
+      "key": "i:az_Arab_IR",
+      "kind": "value",
+      "value": ["az-Arab-IR", "Arab"]
+    },
+    {
+      "key": "i:az-Arab-IR",
+      "kind": "value",
+      "value": ["az-Arab-IR", "Arab"]
+    },
+    {
+      "key": "i:az_Latn_IR",
+      "kind": "value",
+      "value": ["az-IR", "nil"]
+    },
+    {
+      "key": "i:az_Latn_AZ",
+      "kind": "value",
+      "value": ["az-AZ", "nil"]
+    },
+    {
+      "key": "i:sr_Latn_ME",
+      "kind": "value",
+      "value": ["sr-Latn-ME", "Latn"]
+    },
+    {
+      "key": "i:sr_Cyrl_ME",
+      "kind": "value",
+      "value": ["sr-ME", "nil"]
+    },
+    {
+      "key": "i:sr_Cyrl_BA",
+      "kind": "value",
+      "value": ["sr-BA", "nil"]
+    },
+    {
+      "key": "i:uz_Latn_AF",
+      "kind": "value",
+      "value": ["uz-AF", "nil"]
+    },
+    {
+      "key": "i:uz_Cyrl_UZ",
+      "kind": "value",
+      "value": ["uz-Cyrl-UZ", "Cyrl"]
+    },
+    {
+      "key": "i:uz_Latn_UZ",
+      "kind": "value",
+      "value": ["uz-UZ", "nil"]
+    },
+    {
+      "key": "i:zh_Hans_CN",
+      "kind": "value",
+      "value": ["zh-CN", "nil"]
+    },
+    {
+      "key": "i:zh-Hans-CN",
+      "kind": "value",
+      "value": ["zh-CN", "Hans"]
+    },
+    {
+      "key": "i:zh_Hant_MO",
+      "kind": "value",
+      "value": ["zh-MO", "nil"]
+    },
+    {
+      "key": "i:zh_Hans_TW",
+      "kind": "value",
+      "value": ["zh-Hans-TW", "Hans"]
+    },
+    {
+      "key": "i:zh_Hant_CN",
+      "kind": "value",
+      "value": ["zh-Hant-CN", "Hant"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79481c05a63d0fb49a2f844821b4e9fb9cf8a3fbae8825ae6b542c09f362a004"
+}
