@@ -305,7 +305,8 @@ golden of that text; each is repaired under its id.
   area list are identical to that run. From `f3da87cbd`, both the regular rerun and
   `NASHI_CONFORM_SERIAL=1 make conform FILTER=Foundation/UUID` echoed the judge command.
   For both runs, `harness/long-run wait` reported `state=exited` and `exit=killed`
-  before a judge verdict appeared.
+  before a judge verdict appeared. The rerun from `933e0ca27` likewise echoed
+  `tools/conform --filter Foundation/UUID` and exited with `exit=killed` before a verdict.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
   not declare the method (K5), so the probe names it on Darwin only under `compiler(>=6.3)`: its
   golden of Xcode 26.3 attests nothing about the signature, which rests on D-random and OSS until
