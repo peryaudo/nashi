@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
-// The symbol of a unit securely read from an archive whose NS.symbol is a number.
+// The symbol of a unit securely read from an archive whose NS.symbol is text that spells a number.
 // The input archive is written by a stand-in class under the archive name NSUnitMass, so that
 // its fields are chosen freely.
 import Foundation
 import ProbeKit
 
-final class MeasurementNumberSymbolReadTwin: NSObject, NSCoding {
+final class MeasurementNumberTextSymbolReadTwin: NSObject, NSCoding {
     let symbol: NSObject
     init(symbol: NSObject) {
         self.symbol = symbol
@@ -19,19 +19,15 @@ final class MeasurementNumberSymbolReadTwin: NSObject, NSCoding {
     }
 }
 
-/// The unit that a secure read gives for a forged archive with this symbol field.
-private func forgedUnit(_ symbol: NSObject) throws -> UnitMass? {
-    let archiver = NSKeyedArchiver(requiringSecureCoding: false)
-    archiver.setClassName("NSUnitMass", for: MeasurementNumberSymbolReadTwin.self)
-    archiver.encode(MeasurementNumberSymbolReadTwin(symbol: symbol), forKey: NSKeyedArchiveRootObjectKey)
-    archiver.finishEncoding()
-    let classes: [AnyClass] = [UnitMass.self, UnitConverterLinear.self]
-    return try NSKeyedUnarchiver.unarchivedObject(ofClasses: classes, from: archiver.encodedData) as? UnitMass
-}
-
 private func read(_ r: Recorder, _ label: String, symbol: NSObject) {
+    let archiver = NSKeyedArchiver(requiringSecureCoding: false)
+    archiver.setClassName("NSUnitMass", for: MeasurementNumberTextSymbolReadTwin.self)
+    archiver.encode(MeasurementNumberTextSymbolReadTwin(symbol: symbol), forKey: NSKeyedArchiveRootObjectKey)
+    archiver.finishEncoding()
     do {
-        guard let unit = try forgedUnit(symbol) else {
+        let classes: [AnyClass] = [UnitMass.self, UnitConverterLinear.self]
+        let decoded = try NSKeyedUnarchiver.unarchivedObject(ofClasses: classes, from: archiver.encodedData)
+        guard let unit = decoded as? UnitMass else {
             r.record(label + ".isNil", true)
             return
         }
@@ -44,8 +40,7 @@ private func read(_ r: Recorder, _ label: String, symbol: NSObject) {
     }
 }
 
-func probe_Foundation_Measurement_unit_coder_number_symbol_read_twin(_ r: Recorder) {
-    read(r, "string", symbol: "sack" as NSString)
-    read(r, "integer", symbol: NSNumber(value: -40))
-    read(r, "fraction", symbol: NSNumber(value: 0.125))
+func probe_Foundation_Measurement_unit_coder_number_text_symbol_read_twin(_ r: Recorder) {
+    read(r, "integer", symbol: "-40" as NSString)
+    read(r, "fraction", symbol: "0.125" as NSString)
 }

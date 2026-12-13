@@ -1182,13 +1182,15 @@ it returns a non-nil `UnitLength` (`unit_coder_number_symbol`). The fixtures wri
 a custom root under the class name `NSUnitLength` with a linear converter and
 an integer specifier.
 
-Unspecified: the returned unit's `symbol`, and the type and value of the symbol field
-when that unit is archived again. `unit_coder_number_symbol_read` reads `symbol`, and
-`unit_coder_number_symbol_rearchive` archives the unit again and reads the field through a
-stand-in class, each for integer 7 and fractional −2.5 symbol fields beside a string control.
-The two are separate so that a failure in reading the property does not hide the archived
-field. The holdout repeats both with other unit classes and values. No golden is recorded
-yet. Nashi uses the number's `stringValue` for the unit's Swift string property.
+The returned unit keeps the number as its symbol field: archiving it again writes an integer
+7 as an integer and a fractional −2.5 as a floating-point number, and a string control as
+the string (`unit_coder_number_symbol_rearchive`). Reading `symbol` from a unit with a
+numeric field ends the process (see "Ended the process"), so no string value exists to
+match. `unit_coder_number_symbol_unread` reads the decoded unit's converter without reading
+`symbol`, and `unit_coder_number_text_symbol_read` reads `symbol` where the field is a string
+spelling a number. The holdout covers the rearchived field, the converter and the
+number-spelling strings with another unit class and values. Nashi stops the process when
+`symbol` is read from a unit with a numeric field, and keeps the field for re-archiving.
 
 ## Ended the process
 
@@ -1210,6 +1212,20 @@ Source: the oracle run `001797182282399-a88b2aa8` of this area. The four public
   encode, and the inherited `supportsSecureCoding`), `unit_secure_named_plain_unsecured` and
   `unit_secure_named_dimension_unsecured` (the same kinds of subclass, archived and read with
   secure coding off). The repaired `unit_secure_named_*` probes give the override.
+
+Source: the oracle result `001797202436734-d03bf066`. The public
+`unit_coder_number_symbol_read`, now discarded, ended the oracle host's process with an
+uncaught `NSInvalidArgumentException` (the number does not respond to `length`).
+
+- Call: the `symbol` getter of `Unit`.
+- Object and state: a `UnitLength` returned by `NSKeyedUnarchiver.unarchivedObject` from an
+  archive with an `NSNumber` as `NS.symbol` (integer 7 and −2.5 after a string control), a
+  linear converter of coefficient 2.5 and an integer specifier.
+- Precondition: the archived `NS.symbol` of a unit whose `symbol` is read must be a string.
+- One step short and nearest inputs: `unit_coder_number_symbol_unread` (the same unit, its
+  converter only), `unit_coder_number_symbol` (decoding alone),
+  `unit_coder_number_symbol_rearchive` (archived again) and
+  `unit_coder_number_text_symbol_read` (strings spelling the numbers).
 
 ## Declarations (unit members)
 
