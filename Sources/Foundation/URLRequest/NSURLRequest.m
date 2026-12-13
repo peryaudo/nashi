@@ -2,7 +2,7 @@
 
 #import <Foundation/NSURLRequest.h>
 
-extern id _NashiCreateRequestState(id url, NSUInteger policy, double timeout);
+extern id _NashiCreateRequestState(NSURL *url, NSUInteger policy, double timeout);
 extern id _NashiCopyRequestState(NSURLRequest *request);
 extern id _NashiDecodeRequestState(NSCoder *coder);
 extern NSString *_NashiRequestMethod(NSURLRequest *request);
@@ -17,11 +17,11 @@ extern NSString *_NashiRequestDescription(NSURLRequest *request);
     return [self initWithRequestState:_NashiCreateRequestState(nil, NSURLRequestUseProtocolCachePolicy, 60)];
 }
 
-- (instancetype)initWithURL:(id)URL {
+- (instancetype)initWithURL:(NSURL *)URL {
     return [self initWithURL:URL cachePolicy:NSURLRequestUseProtocolCachePolicy timeoutInterval:60];
 }
 
-- (instancetype)initWithURL:(id)URL cachePolicy:(NSURLRequestCachePolicy)policy timeoutInterval:(double)timeout {
+- (instancetype)initWithURL:(NSURL *)URL cachePolicy:(NSURLRequestCachePolicy)policy timeoutInterval:(double)timeout {
     self = [super init];
     if (self) _requestState = [_NashiCreateRequestState(URL, policy, timeout) retain];
     return self;

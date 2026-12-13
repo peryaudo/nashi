@@ -12,6 +12,7 @@
 #include <Foundation/NSObject.h>
 #include <Foundation/NSString.h>
 #include <Foundation/NSCoder.h>
+#include <Foundation/NSURL.h>
 
 #if defined(__OBJC__)
 
@@ -53,9 +54,9 @@ OBJC_VISIBLE
     id _requestState;
 }
 
-- (nonnull instancetype)initWithURL:(nonnull id)URL
+- (nonnull instancetype)initWithURL:(nonnull NSURL *)URL
     __attribute__((swift_name("init(url:)")));
-- (nonnull instancetype)initWithURL:(nonnull id)URL cachePolicy:(NSURLRequestCachePolicy)policy timeoutInterval:(double)timeout
+- (nonnull instancetype)initWithURL:(nonnull NSURL *)URL cachePolicy:(NSURLRequestCachePolicy)policy timeoutInterval:(double)timeout
     __attribute__((swift_name("init(url:cachePolicy:timeoutInterval:)"), objc_designated_initializer));
 - (nonnull instancetype)initWithRequestState:(nonnull id)state
     __attribute__((swift_private, objc_designated_initializer));

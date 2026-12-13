@@ -1,15 +1,60 @@
 // SPDX-License-Identifier: Apache-2.0
-// NSObject's Swift description sends these messages (NSURL.md T1-T5, X5).
-#import <Foundation/NSString.h>
+// https://developer.apple.com/documentation/foundation/nsurl
+// See docs/spec/Foundation/NSURL.md.
 
-#pragma clang diagnostic ignored "-Wobjc-protocol-method-implementation"
+#import <Foundation/NSURL.h>
 
-@interface NSURL : NSObject
-@end
-
+extern id _NashiURLStringStorage(NSString *string, NSURL *base);
+extern id _NashiURLDecodedStorage(NSCoder *coder);
 extern NSString *_NashiURLDescription(NSURL *url);
+extern _Bool _NashiURLsEqual(NSURL *lhs, NSURL *rhs);
+extern NSUInteger _NashiURLHash(NSURL *url);
 
-@implementation NSURL (NashiDescription)
+@implementation NSURL
+
+- (instancetype)init {
+    return [self initWithString:@"" relativeToURL:nil];
+}
+
+- (instancetype)initWithString:(NSString *)string relativeToURL:(NSURL *)base {
+    self = [super init];
+    if (self) {
+        _urlStorage = [_NashiURLStringStorage(string, base) retain];
+        if (!_urlStorage) {
+            [self release];
+            return nil;
+        }
+    }
+    return self;
+}
+
+- (instancetype)initWithCoder:(NSCoder *)coder {
+    self = [super init];
+    if (self) {
+        _urlStorage = [_NashiURLDecodedStorage(coder) retain];
+        if (!_urlStorage) {
+            [self release];
+            return nil;
+        }
+    }
+    return self;
+}
+
+- (instancetype)initWithNashiURLStorage:(id)storage {
+    self = [super init];
+    if (self) _urlStorage = [storage retain];
+    return self;
+}
+
+- (void)dealloc {
+    [_urlStorage release];
+    [super dealloc];
+}
+
+- (id)nashiURLStorage {
+    return _urlStorage;
+}
+
 - (NSString *)description {
     return _NashiURLDescription(self);
 }
@@ -17,4 +62,17 @@ extern NSString *_NashiURLDescription(NSURL *url);
 - (NSString *)debugDescription {
     return _NashiURLDescription(self);
 }
+
+- (BOOL)isEqual:(id)object {
+    return [object isKindOfClass:[NSURL class]] && _NashiURLsEqual(self, object);
+}
+
+- (NSUInteger)hash {
+    return _NashiURLHash(self);
+}
+
+- (id)copyWithZone:(NSZone *)zone {
+    return [self retain];
+}
+
 @end

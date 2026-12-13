@@ -173,8 +173,8 @@ extension NSURLRequest: _HasCustomAnyHashableRepresentation {
 }
 
 @_cdecl("_NashiCreateRequestState")
-internal func createRequestState(_ url: AnyObject?, _ policy: UInt, _ timeout: Double) -> AnyObject {
-    RequestStorage(RequestState(url: url as? URL, cachePolicy: NSURLRequest.CachePolicy(rawValue: policy)!, timeoutInterval: timeout))
+internal func createRequestState(_ url: NSURL?, _ policy: UInt, _ timeout: Double) -> AnyObject {
+    RequestStorage(RequestState(url: url?.bridgedValue, cachePolicy: NSURLRequest.CachePolicy(rawValue: policy)!, timeoutInterval: timeout))
 }
 
 extension NSURLRequest {

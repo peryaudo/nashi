@@ -19,4 +19,20 @@ final class URLTests: XCTestCase {
     func testTheChangedRulesHold() throws {
         try expectChecks(176, of: try FrameworkBuild.made().program("URLs", in: urlPrograms))
     }
+
+    func testURLRequestInitializersInferURL() throws {
+        let ended = try FrameworkBuild.made().typeCheck(
+            """
+            import Foundation
+
+            _ = NSURLRequest(url: .init(string: "https://example.com")!)
+            _ = NSURLRequest(url: .init(string: "https://example.com")!,
+                             cachePolicy: .returnCacheDataDontLoad, timeoutInterval: 3)
+            _ = NSMutableURLRequest(url: .init(string: "https://example.com")!)
+            _ = NSMutableURLRequest(url: .init(string: "https://example.com")!,
+                                    cachePolicy: .returnCacheDataDontLoad, timeoutInterval: 3)
+            """, name: "URLRequestInitializers")
+        XCTAssertFalse(ended.signalled, ended.everything)
+        XCTAssertEqual(ended.status, 0, ended.everything)
+    }
 }

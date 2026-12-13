@@ -81,8 +81,9 @@ Creating (D-type, D-member `urlrequest/init(url:cachepolicy:timeoutinterval:)`,
 
 - I1. `URLRequest(url:)` defaults the cache policy to `.useProtocolCachePolicy` and the timeout
   to 60.0 seconds. Both can be passed explicitly.
-- I2. `NSURLRequest(url:)` uses the same two defaults. The three-argument initializer takes
-  all three values.
+- I2. Both `NSURLRequest` initializers take a Swift `URL`. `NSURLRequest(url:)` uses the same
+  two defaults. A subclass can call the three-argument initializer from its designated initializer
+  (`subclass_super_init_designated`).
 
 Method (D-member `…/httpmethod` of all three types)
 
