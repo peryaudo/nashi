@@ -16,9 +16,10 @@ results used by the target. Where documentation and the oracle disagree, the ora
 
 The area is listed in `conformance/TARGET_AREAS.txt`. Its implementation is in
 `Sources/Foundation/AttributedString/`. The four range out-parameters in A1, A4, L1
-and L2 use `NSRangePointer?`. The bridge declares the alias in `Foundation/NSRange.h`
-(https://developer.apple.com/documentation/foundation/nsrangepointer). The public
-compile probes for those four methods name the alias in their function types.
+and L2 use [`NSRangePointer`](https://developer.apple.com/documentation/foundation/nsrangepointer)
+as an optional pointer. `Sources/Foundation/IndexSets/NSIndexSet.swift` declares the Swift
+typealias and `Foundation/NSRange.h` declares the C typedef. The public compile probes
+for those four methods name the alias in their function types.
 
 By the item's goal the area names no archiver (nothing is archived or unarchived, see
 "Out of scope"), no key-value coding, no key constant of `NSAttributedString.Key` (those belong
@@ -656,9 +657,10 @@ range. The six bounding probes added after the first run (`x1_attributes_index5`
 On 2026-12-08, `make conform FILTER=Foundation/NSAttributedString` against the
 toolchain's Foundation [SCF] reported 306 of 321 public probes passing. The first
 target build lacked `NSRangePointer` for the four compile probes above. The alias
-now has an entry under `Foundation/Bridge` in `api-docs/Foundation.json` and a
-target declaration. The target also freezes `EnumerationOptions` so that clients
-can use its single `UInt` across the module boundary.
+now has an entry under `Foundation/NSIndexSet` in `api-docs/Foundation.json`,
+covered by `Foundation/NSIndexSet/compile_typealias_NSRangePointer`. The target
+also freezes `EnumerationOptions` so that clients can use its single `UInt`
+across the module boundary.
 
 With the area listed in `conformance/TARGET_AREAS.txt`, the Nashi target passed
 the original 321 probes, including the four compile probes that name `NSRangePointer`.
