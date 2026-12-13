@@ -579,9 +579,13 @@ entries shared with main under ADR-0137, `NSKeyValueOperator` and
 - T4. Assign an NSString to Objective-C unsigned int and unsigned long long setters.
   Nashi refuses these conversions based on their matching selectors (`unsignedIntValue`
   and `unsignedLongLongValue`).
-- S8. Assign nil or a pointer-sized NSValue to a pointer, selector or C string
-  property with both the nil-value and undefined-key hooks overridden. Nashi retains
-  its existing nil hook and NSValue byte extraction for those inputs.
+- S8. Assign nil, an NSNumber or a pointer-sized NSValue to pointer, selector and C
+  string destinations, covering setters and direct ivar access. Override both hooks
+  and record which hook runs and whether the destination changes. Nashi uses the
+  nil-value hook for nil and the undefined-key hook for every nonnil assignment.
+  Read initialized nonnull values of these types using `value(forKey:)` through
+  getters and direct ivar access. Record the returned type and value or the failure.
+  Nashi reports these reads as unimplemented.
   Assign a geometry box with a different encoding of the same size to a geometry
   setter to check whether the conversion compares encodings or accepts the bytes.
 - O11. Check `@avg.self` on positive and negative inputs around the decimal division

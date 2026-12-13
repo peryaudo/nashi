@@ -112,7 +112,12 @@ void _NashiSetKeyObjectIvar(id object, Ivar ivar, id value) {
 typedef struct { double x, y; } Pair;
 typedef struct { Pair origin, size; } Rect;
 
+static BOOL isPointerEncoding(const char *type) {
+    return *type == '^' || *type == ':' || *type == '*';
+}
+
 static id readValue(id object, Method method, Ivar ivar, const char *type) {
+    if (isPointerEncoding(type)) NASHI_UNIMPLEMENTED("NSObject.value(forKey:)");
     if (*type == '@' || *type == '#') {
         if (ivar) return object_getIvar(object, ivar);
         return ((id (*)(id, SEL))method_getImplementation(method))(object, method_getName(method));
@@ -129,7 +134,6 @@ static id readValue(id object, Method method, Ivar ivar, const char *type) {
     if (strcmp(type, @encode(NSRange)) == 0 || strcmp(type, "{_NSRange=QQ}") == 0) VALUE(NSRange);
     if (strcmp(type, "{CGPoint=dd}") == 0 || strcmp(type, "{CGSize=dd}") == 0) VALUE(Pair);
     if (strcmp(type, "{CGRect={CGPoint=dd}{CGSize=dd}}") == 0) VALUE(Rect);
-    if (*type == '^' || *type == ':' || *type == '*') VALUE(void *);
 #undef VALUE
 #undef READ
     NASHI_UNIMPLEMENTED("NSObject.value(forKey:)");
@@ -144,6 +148,11 @@ static void writeValue(id object, NSString *key, id value, Method method, Ivar i
     }
     if (!value) {
         [object setNilValueForKey:key];
+        return;
+    }
+    // S8. These encodings use the undefined-key setter for non-nil inputs.
+    if (isPointerEncoding(type)) {
+        [object setValue:value forUndefinedKey:key];
         return;
     }
 #define WRITE(T, v) do { \
@@ -180,15 +189,6 @@ static void writeValue(id object, NSString *key, id value, Method method, Ivar i
     if (strcmp(type, "{CGSize=dd}") == 0) STRUCTURE(Pair, "sizeValue", YES);
     if (strcmp(type, "{CGRect={CGPoint=dd}{CGSize=dd}}") == 0) STRUCTURE(Rect, "rectValue", YES);
 #undef STRUCTURE
-    if (*type == '^' || *type == ':' || *type == '*') {
-        if ([value isKindOfClass:[NSString class]]) {
-            [object setValue:value forUndefinedKey:key];
-            return;
-        }
-        void *item;
-        [(NSValue *)value getValue:&item size:sizeof item];
-        WRITE(void *, item);
-    }
 #undef WRITE
     NASHI_UNIMPLEMENTED("NSObject.setValue(_:forKey:)");
 }
