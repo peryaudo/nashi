@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/s8_size_value_to_point",
+  "records": [
+    {
+      "key": "same_encoding",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "x",
+      "kind": "value",
+      "value": 1.5
+    },
+    {
+      "key": "y",
+      "kind": "value",
+      "value": -2.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1668abb9a1e75a188dc930e40243d7413109c78e70399851a4e0a875f7b46420"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/s8_range_value_to_point_other",
+  "records": [
+    {
+      "key": "x",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "y",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acded6c91d24164c76996de46098b6d2809234869fb773483d55c5cb86231245"
+}
