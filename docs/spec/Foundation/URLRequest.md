@@ -359,8 +359,9 @@ The overlay's storage and forwarding details are historical implementation detai
   entry. Positions 12 and 13 share a real64 zero, distinct from the integer zero
   at position 11. The layout and sharing are recorded in
   `coding_archive_binary_table_nonsecure` and `coding_archive_binary_table_secure`.
-  In `coding_archive_binary_table_equal_values`, the method, header value and
-  cookie partition string share an entry. Equal URL strings share an entry, and
+  In `coding_archive_binary_table_equal_values`, the header value and cookie
+  partition string share an entry. The equal method string has a separate entry.
+  Equal URL strings share an entry, and
   the two URL objects have distinct entries. The cache policy and the HTTP
   section's integer have distinct entries despite the same value. The body data
   has its own entry even though its bytes spell the method.

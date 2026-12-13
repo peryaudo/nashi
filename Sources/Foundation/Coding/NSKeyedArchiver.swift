@@ -214,7 +214,7 @@ open class NSKeyedArchiver: NSCoder {
         return reference
     }
 
-    private func store(_ value: Any?, at key: String, conditional: Bool = false) {
+    private func store(_ value: Any?, at key: String, conditional: Bool = false, shareString: Bool = true) {
         precondition(finished == nil)
         let field = key as NSString
         guard let value else {
@@ -232,7 +232,7 @@ open class NSKeyedArchiver: NSCoder {
             scope.fields.setObject(placeholder, forKey: field)
             return
         }
-        if let uid = reference(to: object, codingClass: cls) {
+        if let uid = reference(to: object, codingClass: cls, shareString: shareString) {
             scope.fields.setObject(uid, forKey: field)
         }
     }
@@ -275,6 +275,10 @@ open class NSKeyedArchiver: NSCoder {
         encode()
     }
 
+    internal func encodeUnsharedString(_ value: String, forKey key: String?) {
+        store(NSString(string: value), at: key.map(escaped) ?? scope.next(), shareString: false)
+    }
+
     // Measurement.md U5 and U12. Check initializer ownership on the app class
     // named by the archive, since that is the class the decoder will instantiate.
     private static func supportsSecureArchive(_ object: AnyObject, codingClass cls: AnyClass) -> Bool {
@@ -308,7 +312,7 @@ open class NSKeyedArchiver: NSCoder {
         (object as? NSObject)?.classForKeyedArchiver ?? defaultCodingClass(object)
     }
 
-    private func reference(to object: AnyObject, codingClass: AnyClass) -> KeyedArchiverUID? {
+    private func reference(to object: AnyObject, codingClass: AnyClass, shareString: Bool = true) -> KeyedArchiverUID? {
         let id = ObjectIdentifier(object)
         if let known = identities[id] { return known }
         guard let coding = object as? NSCoding,
@@ -322,7 +326,7 @@ open class NSKeyedArchiver: NSCoder {
         // can be leaves. Check the storage class before applying coding substitutions.
         let cls: AnyClass = storageCodingClass(object)
         let stringBytes: Data?
-        if sharedStrings != nil, cls == NSString.self, let string = object as? NSString {
+        if shareString, sharedStrings != nil, cls == NSString.self, let string = object as? NSString {
             stringBytes = Data((string as String).utf8)
         } else {
             stringBytes = nil

@@ -108,13 +108,20 @@ private func encodeRequestArchive(_ state: RequestState, with coder: NSKeyedArch
                           forKey: archiveHeaderPayloadKey as NSString)
         properties += [nil, NSNumber(value: Int64(2)), state.httpMethod, headers, state.httpBody, nil]
     }
-    if coder.requiresSecureCoding {
-        for (index, property) in properties.enumerated() {
-            coder.encode(property, forKey: securePropertyPrefix + String(index))
+    for (index, property) in properties.enumerated() {
+        let key = coder.requiresSecureCoding ? securePropertyPrefix + String(index) : nil
+        // URLRequest.md U38. The HTTP method has a separate reference from shared strings.
+        if index == 18, let method = property as? String {
+            coder.encodeUnsharedString(method, forKey: key)
+        } else if let key {
+            coder.encode(property, forKey: key)
+        } else {
+            coder.encode(property)
         }
+    }
+    if coder.requiresSecureCoding {
         coder.encode(nil, forKey: "__nsurlrequest_proto_props")
     } else {
-        for property in properties { coder.encode(property) }
         coder.encode(nil as Any?)
     }
     for key in falseArchiveFields { coder.encode(false, forKey: key) }
