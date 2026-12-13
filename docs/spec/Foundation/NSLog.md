@@ -161,6 +161,18 @@ between runs (U7). What a probe can read through public API is:
   order, and `u7_stderr_concurrent` records 80 lines with 80 whole messages.
   `u7_stderr_prefix` records the date-time shape described under U7 and an opening
   bracket followed by the process ID.
+- U8. `u8_printed_once`, `u8_printed_logv`, and `u8_printed_localized` each record two
+  calls and only the second result in the message. `u8_printed_twice` records four calls
+  and the third and fourth results, in that order, for two occurrences of the same object.
+  `u8_locale_argument` records two calls with `nil` and none with an `NSLocale`.
+  `u8_locale_argument_logv` records four calls with `nil` and none with an `NSLocale`.
+- U9. `u9_prefix_fraction` records three fraction digits followed by a space.
+  `u9_prefix_process_name` records the process name immediately before the opening bracket.
+  `u9_prefix_thread_id` records a colon and digits after the process ID, then the closing
+  bracket, a space, and the message. `u9_prefix_two_threads` finds the field on all three
+  lines, with the same value on one thread and a different value on another.
+  `u9_prefix_logv` records a point after the seconds, the name before the bracket, a colon
+  after the process ID, and the closing bracket and message at the end.
 
 ## Ended the process
 
@@ -181,8 +193,8 @@ between runs (U7). What a probe can read through public API is:
 - The values of the time stamp and the process id, the fraction of a second and time zone of the
   stamp, and the values of any further field: they differ between runs or hosts, and the goal
   excludes the line. U7 and U9 ask only for the shapes named there.
-- U8 and U9 have probes and no golden yet. What Nashi does below for the prefix, the locale
-  argument and the printed description result is not an oracle answer until they have one.
+- The order of description calls across distinct objects in one format. An input with two
+  objects that append their identities to a shared call history would settle the order.
 
 ## What Nashi does
 
@@ -191,9 +203,11 @@ between runs (U7). What a probe can read through public API is:
 - Both functions use the `String(format:)` formatter and send the resulting UTF-8 message
   directly to the standard error descriptor. Empty formatted messages produce no write, as
   observed in U7 for an empty format and for `%@` with empty text.
-  The prefix contains the process ID and uses the UTC Unix epoch as a fixed timestamp until
-  the runtime provides a virtual clock. Concurrent writes are serialized and leave C standard
-  I/O buffers alone. A newline is appended when the formatted message lacks a final LF.
+  The prefix uses the UTC Unix epoch with three fractional digits until the runtime provides
+  a virtual clock. It then includes the process name and the bracketed process ID and POSIX
+  thread identifier separated by a colon. Concurrent writes are serialized and leave C
+  standard I/O buffers alone. A newline is appended when the formatted message lacks a final LF.
 - Object formatting uses `descriptionWithLocale:` with `nil` when the object implements it
-  and uses its regular description otherwise. Each occurrence takes the second description
-  result. Argument slots are read before calling any description method.
+  and uses its regular description otherwise. Argument slots are read before calling any
+  description method. One pass calls the description of each object occurrence in format
+  order. The formatting pass calls each description again and uses those results.

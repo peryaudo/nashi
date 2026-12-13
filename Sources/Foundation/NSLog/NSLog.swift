@@ -3,6 +3,7 @@
 // https://developer.apple.com/documentation/foundation/nslog(_:_:)
 // https://developer.apple.com/documentation/foundation/nslogv(_:_:)
 
+import FoundationEssentials
 import Glibc
 import ObjectiveC
 
@@ -11,9 +12,13 @@ public func NSLog(_ format: String, _ args: any CVarArg...) {
 }
 
 public func NSLogv(_ format: String, _ args: CVaListPointer) {
-    var kinds: [Int: Bool] = [:]
-    _ = String.filled(format, wordAt: { position, floating in
-        kinds[position] = floating
+    var kinds: [Int: String.FormatArgument] = [:]
+    var objectPositions: [Int] = []
+    _ = String.filled(format, wordAt: { position, kind in
+        kinds[position] = kind
+        if kind == .object {
+            objectPositions.append(position)
+        }
         return nil
     }, describeObject: describeLogObject)
 
@@ -21,15 +26,21 @@ public func NSLogv(_ format: String, _ args: CVaListPointer) {
     if let last = kinds.keys.max() {
         var reader = LogArguments(args)
         for position in 0...last {
-            words.append(reader.next(floating: kinds[position] == true))
+            words.append(reader.next(floating: kinds[position] == .floating))
         }
     }
 
+    // The description pass visits all object occurrences before the pass that supplies the text.
+    for position in objectPositions {
+        _ = describeLogObject(words[position])
+    }
     let message = String.filled(format, wordAt: { position, _ in words[position] },
                                 describeObject: describeLogObject)
     guard !message.isEmpty else { return }
 
-    let line = "\(logTimestamp) [\(getpid())] " + message + (message.utf8.last == 10 ? "" : "\n")
+    let processName = ProcessInfo.processInfo.processName
+    let prefix = "\(logTimestamp) \(processName)[\(getpid()):\(pthread_self())] "
+    let line = prefix + message + (message.utf8.last == 10 ? "" : "\n")
     let bytes = Array(line.utf8)
     logWriteLock.lock()
     defer { logWriteLock.unlock() }
@@ -47,7 +58,7 @@ public func NSLogv(_ format: String, _ args: CVaListPointer) {
 }
 
 // Use the UTC Unix epoch until the runtime provides a virtual clock.
-private let logTimestamp = "1970-01-01 00:00:00"
+private let logTimestamp = "1970-01-01 00:00:00.000"
 private let logWriteLock = NSLock()
 
 /// Read a copy of the ABI's argument cursors.
@@ -120,11 +131,9 @@ private func describeLogObject(_ word: Int) -> String {
         let object = Unmanaged<AnyObject>.fromOpaque(reference).takeUnretainedValue()
         let selector = NSSelectorFromString("descriptionWithLocale:")
         if let object = object as? NSObject, object.responds(to: selector) {
-            _ = object.perform(selector, with: nil)
             guard let result = object.perform(selector, with: nil) else { return "(null)" }
             return String(result.takeUnretainedValue() as! NSString)
         }
     }
-    _ = String.description(ofObjectAt: word)
     return String.description(ofObjectAt: word)
 }
