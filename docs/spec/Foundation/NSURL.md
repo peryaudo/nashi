@@ -17,10 +17,9 @@ where an item compares the two types. Where a documented statement and a golden 
 golden decides, and the statement is then marked so.
 
 The area started as a baseline and now runs on the target.
-No probe of this area names an archiver
-(`NSKeyedArchiver`, `NSKeyedUnarchiver`) or key-value coding (`value(forKey:)`,
-`setValue(_:forKey:)`, key paths given as strings): archiving a URL is item R9 of
-`docs/spec/Foundation/NSCoding.md`, and key-value coding is `Foundation/KVC`.
+N11 checks the keys in a secure archive. Item R9 of
+`docs/spec/Foundation/NSCoding.md` covers the URL round trip through an archive.
+Key-value coding belongs to `Foundation/KVC`.
 
 The pages say how a URL is made of a string and an optional base, which RFC the parser follows,
 which accessors remove percent-encoding and which do not, that `path` and `relativePath` drop a
@@ -161,8 +160,8 @@ that the oracle's build refused (K2, "What the oracle's build refused").
 - `URL` itself: `Foundation/URL`. Here it appears as the type of bases and results and as the
   other side of the bridge. `Data`, `NSNumber` and `NSString` appear as the types of arguments
   and results.
-- Archiving (`init(coder:)` beyond its declaration, `encode(with:)`, `supportsSecureCoding`):
-  `Foundation/NSCoding`. Key-value coding: `Foundation/KVC`.
+- Secure coding support and decoding a URL from an archive belong to
+  `Foundation/NSCoding`. Key-value coding belongs to `Foundation/KVC`.
 - `CFURL` and toll-free bridging [NU]: Core Foundation.
 - Loading the contents of a URL: `URLSession` and the initializers of other classes that take a
   URL.
@@ -374,7 +373,8 @@ statement about Apple's behavior.
   cannot catch, or trap. Each such call is alone in its probe, made after every other value of
   the case has been recorded. A case that ends the oracle's process is recorded under "Ended
   the process" by its precondition and its bounding probes only.
-- **No archiver and no key-value coding** in any probe of the area (see the head of the memo).
+- **Archive keys.** N11 reads the archive as a property list and records the sorted keys
+  of each dictionary with a `$class` entry in `$objects`.
 - **Building on Linux.** A baseline probe is built on Linux against the toolchain's Foundation
   ([CF]), which may lack or spell differently some members (`init(string:encodingInvalidCharacters:)`,
   the return types of the factory methods, `customPlaygroundQuickLook`); that is found by
@@ -443,6 +443,15 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
   Answer: all five build (`k5_` probes); both conditional casts give a non-`nil` value.
 - K6. Whether `NSURL()` (the inherited `init()`) builds; if it does, C8 runs it.
   Answer: it builds (`k6_init_builds`), so C8 runs.
+
+### N11. Secure archive keys
+
+Archiving `b/c` relative to `https://example.com/a/` produces two object
+dictionaries with a `$class` entry (`n11_archive_keys`). Archiving
+`https://example.com/a/b` without a base produces one
+(`n11_archive_keys_no_base`). Every such dictionary has exactly the keys
+`$class`, `NS.base` and `NS.relative`. The probes establish that `NS.base`
+is present even without a base. They do not record its stored value.
 
 ### C: creating from a string
 
@@ -819,6 +828,12 @@ bytes, including a space and 0xFF. String input gives the encoded relative text
   `dataRepresentation` keeps the input bytes (`n12_data_bad_authority`,
   `n12_data_bad_authority_port`). The first result is unchanged with a base
   of `http://nashi.example/dir/` (`n12_data_bad_authority_with_base`).
+  For `http://host:port:99/`, the scheme is `http`, the host is `host`,
+  the port is `nil` and the path is `/` (`n12_data_port_nonnumeric_parts`).
+  Given the bytes of `//[invalid/path` and the base `http://example.com/`,
+  the absolute data initializer and the class method each yield
+  `http://[invalid/path` for both `relativeString` and `absoluteString`
+  (`n12_data_invalid_network_reference`).
   The bytes 61 20 62 E9 (hex) give `a%20b%C3%A9` for both strings and
   come back unchanged as data (`n12_data_space_bytes`).
 - N13. For each file path below, the bytes from `URL(filePath:)` and from
@@ -893,9 +908,10 @@ the receiver for all three kinds (`q1_*` through `q7_*`).
   and the base are equal).
 - Q4. A `URL` of the same text passed as `Any` compares equal (`q4_url_as_any`).
   An `NSString` made from that text compares unequal (`q4_nsstring`), as do
-  an `NSDate` at the Unix epoch (`q4_components`, whose name is older than its content),
-  an `NSURLComponents` of the same text (`q4_urlcomponents_object`), nil and a plain object
-  (`q4_nil`, `q4_nsobject`).
+  an `NSDate` at the Unix epoch (`q4_components`), nil and a plain object
+  (`q4_nil`, `q4_nsobject`). In `q4_urlcomponents_object`, the `NSURL` compares
+  unequal to an `NSURLComponents` made from the same text, even though
+  `URLComponents.url` equals the `NSURL` bridged to `URL`.
 - Q5. `hash`: equal for every pair of Q1; for each pair of Q2 and Q3 whether the two hashes are
   equal (S3 predicts equal hashes for the pairs of Q3 that share the relative string, equal or
   not); stable across two readings; `Set<NSURL>` of the pairs (its count); `NSURL` as a
@@ -1060,8 +1076,8 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | the three data creators, `dataRepresentation` | E1 | E3, N12 | E2, X1, B1, N13 |
 | `init(scheme:host:path:)` | X2 | X2 (`nil`, empty) | X2 (against the file initializer) |
 | `absoluteString`, `absoluteURL`, `baseURL`, `relativeString` | P11 | P12, C1 | C5, B1 |
-| `relativePath`, `path` | P3 | P1, P4 | P5, B8 |
-| `scheme`, `port`, `host`, `user`, `password`, `query`, `fragment` | P1 (a) | P1 (b, c), P8, P9 | P2, P5, B8 |
+| `relativePath`, `path` | P3 | P1, P4, N12 | P5, B8 |
+| `scheme`, `port`, `host`, `user`, `password`, `query`, `fragment` | P1 (a) | P1 (b, c), P8, P9, N12 | P2, P5, B8 |
 | `parameterString` | P6 | P6 (`nil`) | P6 (`path`) |
 | `resourceSpecifier` | P7 | P7 (no scheme) | P7 (with `scheme`) |
 | `lastPathComponent`, `pathComponents`, `pathExtension` | P10 | P1 (b), P10 (root) | P2, P6 |
@@ -1075,6 +1091,7 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | `description`, `debugDescription`, the two description conformances | T1, T3 | T4 | T2, T5, X5 |
 | the conformances `CVarArg`, `Sendable`, `SendableMetatype`, `NSObjectProtocol` | K4 | K4 | X5, B5 |
 | `init(coder:)`, the conformances `NSCoding`, `NSSecureCoding` | K1 | none here | `Foundation/NSCoding` R9 |
+| `encode(with:)` | N11 | N11 (no base) | `Foundation/NSCoding` R9 |
 | the six `relativeToURL:` spellings | K2 | none | none |
 | `customPlaygroundQuickLook` | K3 | none | none |
 | the bridge `URL as NSURL`, `NSURL as URL` | B1, B3 | B9, B11, N13 | B2, B4 to B8, B10, B12, N14 |
@@ -1104,19 +1121,14 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 - N7. Strings of extreme length (megabytes) through any creator, and any timing.
 - N8. `customPlaygroundQuickLook`: its value is a case of a deprecated standard-library enum
   that holds the URL's text; only K3 builds it.
-- N9. Archiving and key-value coding of an `NSURL`: other areas (the head of the memo).
+- N9. Key-value coding of an `NSURL` belongs to `Foundation/KVC`.
 - N10. `NSURL` as a `CVarArg` beyond `%@` (X5): the area that takes the format members.
 
-- N11. The archive keys are read from the archive's property list by `n11_archive_keys` (a
-  relative URL with a base) and `n11_archive_keys_no_base`. Nashi uses `NS.base` and
-  `NS.relative`. To check initializer inheritance beyond B12, pass a keyed reader of those
-  fields to an empty subclass's `init(coder:)` and bridge the result. Nashi initializes the
-  subclass with the same URL storage as the base class.
-- N12 (host, port, path). `n12_data_port_nonnumeric_parts` reads `host`, `port`, `path` and `scheme` of the
-  data URL for `http://host:port:99/`; `n12_data_invalid_network_reference` resolves the bytes of
-  `//[invalid/path` against `http://example.com/` with both absolute data creators. Nashi uses the
-  component ranges from [SF] `URL_Parsing.swift` before validation, treats a nonnumeric port as
-  absent and lets the network reference inherit the scheme as in [SF] `URL_Resolution.swift`.
+- Beyond N11, a recording coder could check the values passed for `NS.base` and
+  `NS.relative` with and without a base. Nashi encodes the optional base and
+  the relative string. To check initializer inheritance beyond B12, pass a keyed
+  reader of those fields to an empty subclass's `init(coder:)` and bridge the
+  result. Nashi initializes the subclass with the same URL storage as the base class.
 - For the embedded NUL file path in F8, only `absoluteString` is observed.
   Read `relativeString` and `path` on the same object to check those fields.
 
@@ -1164,7 +1176,7 @@ behavior. The counts are the probe author's to add.
   same item as a public probe with other inputs, and no item is observed by the holdout alone.
   The whole-domain arrays (C3, F8, A1, X2) are public; a holdout probe of those items uses
   another surrounding text than the public one.
-- No probe depends on time, locale, the network, an archiver or key-value coding.
+- No probe depends on time, locale, the network or key-value coding.
 - Written: 632 public probes after the fourth run (the 17 of U+0000, the non-ASCII extensions
   and the F10 and F11 domains named in F8 and A4 added to the 615 below); 615 after the third
   run (the 23 of A4, X2 and B9 named in their items added to the 592 below). Before it, 592 public probes, the 68 compile probes and 524 others (9 of them the compile
@@ -1180,12 +1192,11 @@ behavior. The counts are the probe author's to add.
 
 The next oracle run kept the same 632 public probes. `b1_file` now records
 both byte arrays alongside their equality (B1). Despite its name,
-`q4_components` now compares the URL with an `NSDate` (Q4). The separate
-target test comparing a URL with its components follows S6 and [SF]
-`URLComponents_ObjC.swift`.
+`q4_components` now compares the URL with an `NSDate` (Q4).
 
-The latest run adds four N12, four N13 and three N14 probes for a total of
-643 public probes.
+Four N12, four N13 and three N14 probes brought the total to 643.
+The latest run adds two N11 probes, two more N12 probes and
+`q4_urlcomponents_object`, bringing the total to 648 public probes.
 
 ## On the target
 
@@ -1195,9 +1206,13 @@ The latest run adds four N12, four N13 and three N14 probes for a total of
 `Sources/Foundation/ValueTypes/Essentials/NSURLSupport.swift` shares the
 vendored parser, file representation routines, resolver and value storage
 (ThirdParty/swift-foundation/README.md, `url-reference-storage`).
+For malformed data URLs (N12), it uses the component ranges from [SF]
+`URL_Parsing.swift` before validation and resolves network references
+with [SF] `URL_Resolution.swift`. The target test comparing a URL with
+its components follows Q4, S6 and [SF] `URLComponents_ObjC.swift`.
 
 The coding members live in `Sources/Foundation/URL/NSURL.swift`. In
 `Foundation/NSCoding`, `k5_secure_coding_types` and `k5_supports_secure_coding`
 record true for `NSURL`. In `r9_url_relative` the secure archive of a relative
 `URL` decodes as an `NSURL` with a base, relative text `b/c` and absolute text
-`https://example.com/a/b/c`. The archive keys remain unobserved (N11).
+`https://example.com/a/b/c`. N11 records the archive keys with and without a base.
