@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/y10a_calls_string_nonascii",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["encodeBytes NS.bytes 8 [99, 97, 102, 195, 169, 32, 195, 188]"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "133cddcf0aaaf0d2dd737fb98ff95d9317489699430e6beaacfec0e86b9e34cc"
+}

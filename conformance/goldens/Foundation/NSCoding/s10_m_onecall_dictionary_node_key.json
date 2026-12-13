@@ -1,0 +1,46 @@
+{
+  "probe": "Foundation/NSCoding/s10_m_onecall_dictionary_node_key",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "error_text",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "debug": "value for key 'NS.keys' was of unexpected class '<module>.NSC_s10_m_onecall_dictionary_node_key_Node' (0x?).\nAllowed classes are:\n {(\n    \"'NSDictionary' (0x?)\",\n    \"'NSString' (0x?)\"\n)}",
+        "domain": "NSCocoaErrorDomain",
+        "localized": "The data couldn’t be read because it isn’t in the correct format."
+      }
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": "<nil>"
+    },
+    {
+      "key": "node_inits",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f1aadec8e58370b5beec5f20689c615d9980b836ed552c872dcfba661fdbace"
+}

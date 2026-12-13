@@ -19,7 +19,6 @@
       "kind": "value",
       "value": {
         "code": 4864,
-        "debug": "*** -[NSKeyedUnarchiver _initForReadingFromData:error:throwLegacyExceptions:]: data is corrupt or archive is missing key components or object is too large to decode",
         "domain": "NSCocoaErrorDomain",
         "localized": "The data couldn’t be read because it isn’t in the correct format."
       }
@@ -32,5 +31,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "e5f87479611758e7dbc2ed7508fee806b38a5d5a3207a344b0af4535314bc369"
+  "source_sha256": "e6b062994c332d4e8644c54dd30025d25e929a32c280388cec6d863c3e47a69f"
 }

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSCoding/x8_version_unarchiver_classes",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "v_NSString",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "v_NSArray",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "v_NSNumber",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "v_NSDictionary",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "v_NSData",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "877140e5f3864b1895368e28dadc798c853b98f6a241ef8f9d8243322bd420ee"
+}

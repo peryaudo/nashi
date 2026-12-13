@@ -2,6 +2,11 @@
   "probe": "Foundation/NSCoding/y12_e_root_integer",
   "records": [
     {
+      "key": "edit_applied",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "threw",
       "kind": "value",
       "value": true
@@ -19,7 +24,6 @@
       "kind": "value",
       "value": {
         "code": 4865,
-        "debug": "requested key: 'root'",
         "domain": "NSCocoaErrorDomain",
         "localized": "The data couldn’t be read because it is missing."
       }
@@ -32,5 +36,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "5fef8a38c6acfb7f86c81c5f7b4ab9be380a902280a7442209cf0754eaa93ba0"
+  "source_sha256": "b7a6150254a79b029accd277d495196a75ec086a436dfa8157ca99c7cdb7610b"
 }

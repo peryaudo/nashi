@@ -19,7 +19,7 @@
       "kind": "value",
       "value": {
         "code": 4864,
-        "debug": "value for key 'NS.objects' was of unexpected class '<module>.NSC_s10_i_onecall_array_node_Node' (0x?) [/Users/tetsui/Library/Developer/CoreSimulator/Devices/BECC05C4-0A20-4BCA-B59C-E6E3E4CFD443/data/Containers/Bundle/Application/58E8DA76-3D36-437D-B262-31BA3CD14300/<module>.app].\nAllowed classes are:\n {(\n    \"'NSString' (0x?) [/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/Foundation.framework]\",\n    \"'NSArray' (0x?) [/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/CoreFoundation.framework]\"\n)}",
+        "debug": "value for key 'NS.objects' was of unexpected class '<module>.NSC_s10_i_onecall_array_node_Node' (0x?).\nAllowed classes are:\n {(\n    \"'NSString' (0x?)\",\n    \"'NSArray' (0x?)\"\n)}",
         "domain": "NSCocoaErrorDomain",
         "localized": "The data couldn’t be read because it isn’t in the correct format."
       }
@@ -42,5 +42,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "6bf6b5f13c4116c2e4605f28a37d7b5abfe22190fe54da8aa3aa5d867cfa05f6"
+  "source_sha256": "5e5aa191e9ca877beeb5706893debc310a50e7cff3de61aa2a3258193b87e879"
 }

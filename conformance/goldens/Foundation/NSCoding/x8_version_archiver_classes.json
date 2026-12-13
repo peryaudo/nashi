@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/x8_version_archiver_classes",
+  "records": [
+    {
+      "key": "v_NSString",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "v_NSArray",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "v_NSNumber",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "v_NSDictionary",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "v_NSData",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bba9c395ea73acdee5ae158c8b829ffc1ed9bf2535c82b41b7b26267a8b8ec98"
+}
