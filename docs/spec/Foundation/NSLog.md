@@ -192,6 +192,9 @@ between runs (U7). What a probe can read through public API is:
   `a3, b4`. `u10_two_objects_positional` records `b, a, b, a` and prints `b3, a4`,
   following the order of specifiers in the format. `u10_two_objects_logv` records
   `y, x, y, x` and prints `y3, x4`.
+- U11. `u11_stamp_zone` (Asia/Kathmandu) and `u11_stamp_zone_logv` (Pacific/Marquesas)
+  both record that the configured zone took effect and that the stamp's hour and minute
+  matched local time. Both record that the stamp did not match UTC.
 
 ## Ended the process
 
@@ -217,11 +220,11 @@ between runs (U7). What a probe can read through public API is:
 
 - [stringBridge] The Swift overlay conforms `String` to `CVarArg`. Nashi passes its
   bridged NSString to the formatter, so a native string works with `%@`.
-- Both functions use the `String(format:)` formatter and send the resulting UTF-8 message
-  directly to the standard error descriptor. Empty formatted messages produce no write, as
-  observed in U7 for an empty format and for `%@` with empty text.
-  The prefix formats the call time from `Date()` in UTC as `yyyy-MM-dd HH:mm:ss.SSS`; the choice
-  of UTC has no golden behind it yet (U11), and the U11 goldens decide it.
+- Both functions use the formatting machinery shared with `String(format:)` and send the
+  resulting UTF-8 message directly to the standard error descriptor. Empty formatted messages
+  produce no write, as observed in U7 for an empty format and for `%@` with empty text.
+  The prefix formats the call time from `Date()` in the process's local zone as
+  `yyyy-MM-dd HH:mm:ss.SSS` (U9, U11).
   It then includes the process name and the bracketed process ID and POSIX
   thread identifier separated by a colon. Concurrent writes are serialized and leave C
   standard I/O buffers alone. A newline is appended when the formatted message lacks a final LF.

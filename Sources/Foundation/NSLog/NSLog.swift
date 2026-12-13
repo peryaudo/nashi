@@ -40,7 +40,7 @@ public func NSLogv(_ format: String, _ args: CVaListPointer) {
     guard !message.isEmpty else { return }
 
     let processName = ProcessInfo.processInfo.processName
-    let prefix = "\(logDateFormatter.string(from: timestamp)) \(processName)[\(getpid()):\(pthread_self())] "
+    let prefix = "\(logTimestamp(timestamp)) \(processName)[\(getpid()):\(pthread_self())] "
     let line = prefix + message + (message.utf8.last == 10 ? "" : "\n")
     let bytes = Array(line.utf8)
     logWriteLock.lock()
@@ -58,14 +58,25 @@ public func NSLogv(_ format: String, _ args: CVaListPointer) {
     }
 }
 
-private let logDateFormatter: DateFormatter = {
-    let formatter = DateFormatter()
-    formatter.locale = Locale(identifier: "en_US_POSIX")
-    formatter.calendar = Calendar(identifier: .gregorian)
-    formatter.timeZone = TimeZone(secondsFromGMT: 0)
-    formatter.dateFormat = "yyyy-MM-dd HH:mm:ss.SSS"
-    return formatter
-}()
+// The process's local zone supplies the date and time fields (U11).
+private func logTimestamp(_ date: Date) -> String {
+    let interval = date.timeIntervalSince1970
+    let wholeSeconds = interval.rounded(.down)
+    var seconds = time_t(wholeSeconds)
+    var local = tm()
+    var buffer = [CChar](repeating: 0, count: 64)
+    let count = withUnsafeMutablePointer(to: &local) { parts in
+        guard localtime_r(&seconds, parts) != nil else { return 0 }
+        return strftime(&buffer, buffer.count, "%Y-%m-%d %H:%M:%S", parts)
+    }
+    precondition(count > 0, "NSLog timestamp is outside the supported date range")
+    let milliseconds = Int((interval - wholeSeconds) * 1_000)
+    let fraction = String(milliseconds)
+    let padding = String(repeating: "0", count: 3 - fraction.count)
+    let dateTime = String(decoding: buffer.prefix(count).map(UInt8.init(bitPattern:)), as: UTF8.self)
+    return dateTime + "." + padding + fraction
+}
+
 private let logWriteLock = NSLock()
 
 /// Read a copy of the ABI's argument cursors.
