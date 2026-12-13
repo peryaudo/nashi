@@ -15,14 +15,22 @@ extension NSDecimalNumber {
 }
 
 extension NSLocale {
-    public struct Key: Hashable, Sendable {
-        fileprivate let rawValue: String
+    public struct Key: RawRepresentable, Hashable, Sendable {
+        public let rawValue: String
 
-        fileprivate init(rawValue: String) {
+        public init(rawValue: String) {
             self.rawValue = rawValue
         }
 
-        public static let decimalSeparator = Key(rawValue: "kCFLocaleDecimalSeparator")
+        public static let decimalSeparator = Key(rawValue: "kCFLocaleDecimalSeparatorKey")
+    }
+}
+
+// Foundation/Decimal/nsdecimalstring_dictionary_typed_and_raw_value records
+// that the typed key and its raw string address the same AnyHashable entry.
+@_spi(Nashi) extension NSLocale.Key: _HasCustomAnyHashableRepresentation {
+    public func _toCustomAnyHashable() -> AnyHashable? {
+        AnyHashable(rawValue)
     }
 }
 
@@ -124,7 +132,6 @@ public func NSDecimalString(_ dcm: UnsafePointer<Decimal>, _ locale: Any?) -> St
     if let dictionary = locale as? [AnyHashable: Any] {
         let key = NSLocale.Key.decimalSeparator
         let separator = (dictionary[key] as? String)
-            ?? (dictionary[key.rawValue] as? String)
             ?? (dictionary["NSDecimalSeparator"] as? String)
         if let separator {
             return dcm.pointee._toString(withDecimalSeparator: separator)

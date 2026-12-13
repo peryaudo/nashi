@@ -284,8 +284,15 @@ Probe identifiers below are relative to `Foundation/Decimal`.
   supplied by Locale, NSLocale or a dictionary with either separator key
   (`nsdecimalstring_de_DE`, `nsdecimalstring_nslocale`,
   `nsdecimalstring_dictionary_locale_key`, `nsdecimalstring_dictionary_string_key`).
-  When both dictionary keys are present, `NSLocale.Key.decimalSeparator`
-  wins (`nsdecimalstring_dictionary_both_keys`). For −0.5, an empty
+  The raw value of `NSLocale.Key.decimalSeparator` is `kCFLocaleDecimalSeparatorKey`.
+  Rebuilding the key from that string yields an equal key, and the typed key and
+  raw string address the same entry in an AnyHashable dictionary
+  (`locale_key_rawValue_decimalSeparator`, `locale_key_rawValue_equality`,
+  `nsdecimalstring_dictionary_typed_and_raw_value`).
+  That entry takes precedence over the legacy `NSDecimalSeparator` string
+  (`nsdecimalstring_dictionary_both_keys`,
+  `nsdecimalstring_dictionary_raw_value_and_legacy`,
+  `nsdecimalstring_dictionary_three_keys`). For −0.5, an empty
   separator gives `-05` and the separator `<>` appears in reverse order
   as `-0><5`
   (`nsdecimalstring_dictionary_locale_key_lengths`).
@@ -356,6 +363,10 @@ Probe identifiers below are relative to `Foundation/Decimal`.
   (`advanced_by_values`, `distance_to_values`, `negate_zero_and_nan`).
 
 ## Not probed
+
+- The separator key and its raw string share an AnyHashable representation.
+  Compare a custom key made with `NSLocale.Key(rawValue: "custom")` against
+  `AnyHashable("custom")` to verify this for other raw values.
 
 - Round zero and NaN at scale −1 and −127 in each named mode and record the
   exponent. The target preserves their original representation at these scales.
