@@ -11,6 +11,7 @@ func probe_Foundation_ProcessInfo_compile_enum_ThermalState_switch_exhaustive(_ 
         case .fair: codes.append(1)
         case .serious: codes.append(2)
         case .critical: codes.append(3)
+        @unknown default: codes.append(-1)
         }
     }
     r.record("codes", codes)
