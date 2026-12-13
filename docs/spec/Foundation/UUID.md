@@ -281,9 +281,12 @@ golden of that text; each is repaired under its id.
   not declare the method (K5), so the probe names it only where Darwin cannot be imported: its
   golden attests nothing about the signature, which rests on D-random and OSS until an oracle of
   iOS 26.4 or later compiles it, and its Linux build checks that Nashi declares it. The older
-  `compile_random_using` only makes a `UUID()`.
+  `compile_random_using` only makes a `UUID()`. `tools/api-coverage` counts the entry as current,
+  so a passing guarded probe covers it there without any oracle confirmation of the signature.
 - `NSUUID.init(UUIDBytes:)` and `NSUUID.init(UUIDString:)` name no compile probe, being
-  unavailable to Swift (K3).
+  unavailable to Swift (K3). Their `availability.iOS` is `null`, so `tools/api-coverage` does not
+  count them as current; a link to a probe of the renamed spelling would attest a declaration
+  the probe never names.
 - The two entries whose URL is OSS-bridge, `NSUUID:_HasCustomAnyHashableRepresentation` and
   `NSUUID._toCustomAnyHashable()`, name no compile probe; their behavior is what
   `bridge_anyhashable_equal`, `bridge_anyhashable_set` and `bridge_anyhashable_payload` record.
