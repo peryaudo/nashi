@@ -264,10 +264,10 @@ The rule Nashi implements, for `skipsPackageDescendants` and `isPackage` alike:
 4. The system's declarations: no page this memo read lists them all, and the lookups it knows take
    a type identifier or a tag, so no probe can ask for the whole set. Nashi's registry is the
    extensions observed as packages in the enumeration and resource value goldens (U20 and U27):
-   `app`, `appex`, `band`, `bundle`, `dext`, `dist`, `dsym`, `fs`,
+   `app`, `appex`, `band`, `bundle`, `dext`, `dist`, `dsym`, `fs`, `gbproj`,
    `imovielibrary`, `kext`, `key`, `key-tef`, `kth`, `lpdf`, `mdimporter`, `menu`,
    `mlpackage`, `mpkg`, `nmbtemplate`, `numbers`, `numbers-tef`, `pages`, `pages-tef`, `photoslibrary`,
-   `pkg`, `pkpass`, `plugin`, `ppp`, `prefpane`, `qlgenerator`, `rtfd`, `saver`,
+   `pkg`, `pkpass`, `plugin`, `ppp`, `prefpane`, `pvt`, `qlgenerator`, `rtfd`, `saver`,
    `scptd`, `service`, `slidesaver`, `systemextension`, `template`, `theater`, `wdgt`, `webplugin`,
    `xpc`.
    The target checks membership in
@@ -548,11 +548,23 @@ Packages
   `resource_values_package_suffixes_other` records true for `dext`, `dist`, `fs`,
   `kth`, `mlpackage`, `nmbtemplate` and `webplugin`, and false for the remaining
   extensions it tests.
+  `resource_values_package_suffixes_rest` records true for `gbproj` and `pvt` and false
+  for every other extension it tests.
 - U28. `resource_values_empty_key_set` records nil for both a directory with a package
   extension and a plain directory. `resource_values_missing_item` records Cocoa 260 with
   POSIX 2 underneath, both with and without a package extension. `resource_values_symlink`
   records false for a link to a package, a package-named link to a plain directory, and a
   dangling package-named link.
+
+- U29. `resource_values_non_file_url` records nil for `isPackage` with both key sets
+  for HTTP and custom schemes, including an HTTP URL whose path names an existing package.
+- U30. `resource_values_missing_item_empty_keys` records nil for `isPackage` for missing
+  file URLs with either kind of name, a missing parent, and a path below a regular file.
+- U31. `enumerator_url_appledouble_links` records `._`-prefixed symbolic links to files,
+  a directory and a missing target in both deep and shallow walks, without visiting
+  descendants through the directory link. `enumerator_url_appledouble_fifo` records
+  `._`-prefixed FIFOs with and without a companion in both walks. The prefixed regular file
+  in that probe is omitted.
 
 - U21–U23. `attributes_file_keys`, `attributes_directory_keys` and
   `attributes_symlink_keys` record the same key set, including extension hidden and both file
@@ -588,6 +600,9 @@ Packages
   `resource_values_package_suffixes_rest` add samples), and extensions form no bounded domain
   that could be recorded whole (R68), so the full registry stays unverified whatever they
   record. Settled by: an observation of each further extension.
+- AppleDouble filtering for sockets and device nodes in URL enumeration. Settled by: a
+  walk containing a `._`-prefixed entry of each type alongside a plain entry of the same type,
+  where the sandbox permits creating them.
 - App-declared packages (B24, documentation only). The oracle host's `Info.plist` is fixed, so a
   probe source cannot declare a type: both forms of B24 are `Info.plist` entries of the app
   [D-pkg, D-uttype]. Settled by: a paired oracle app build that compares a directory with the same

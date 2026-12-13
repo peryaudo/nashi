@@ -112,9 +112,9 @@ extension FileManager {
             if options.contains(.skipsHiddenFiles) && name.hasPrefix(".") { return nil }
             let path = url.appending(component: name).path
             var metadata = stat()
-            let directory = lstat(path, &metadata) == 0 && metadata.st_mode & S_IFMT == S_IFDIR
-            if enumeratingURLs && !directory && name.hasPrefix("._") { return nil }
-            return (name, directory ? .isDirectory : .notDirectory)
+            let fileType = lstat(path, &metadata) == 0 ? metadata.st_mode & S_IFMT : 0
+            if enumeratingURLs && fileType == S_IFREG && name.hasPrefix("._") { return nil }
+            return (name, fileType == S_IFDIR ? .isDirectory : .notDirectory)
         }
     }
 
@@ -152,10 +152,7 @@ public struct URLResourceValues {
 extension URL {
     // https://developer.apple.com/documentation/foundation/url/resourcevalues(forkeys:)
     public func resourceValues(forKeys keys: Set<URLResourceKey>) throws -> URLResourceValues {
-        guard keys.contains(.isPackageKey) else { return URLResourceValues() }
-        guard isFileURL else {
-            throw CocoaError(.fileReadUnsupportedScheme, userInfo: [NSURLErrorKey: self])
-        }
+        guard isFileURL, keys.contains(.isPackageKey) else { return URLResourceValues() }
         let attributes = try FileManager.default.attributesOfItem(atPath: path)
         let isDirectory = attributes[.type] as? String == FileAttributeType.typeDirectory.rawValue
         return URLResourceValues(isPackage: isDirectory && hasSystemPackageExtension)
@@ -167,10 +164,10 @@ extension URL {
 
     // The iOS 26.2 package declarations observed in the FileManager memo.
     private static let systemPackageExtensions: Set<String> = [
-        "app", "appex", "band", "bundle", "dext", "dist", "dsym", "fs",
+        "app", "appex", "band", "bundle", "dext", "dist", "dsym", "fs", "gbproj",
         "imovielibrary", "kext", "key", "key-tef", "kth", "lpdf", "mdimporter", "menu",
         "mlpackage", "mpkg", "nmbtemplate", "numbers", "numbers-tef", "pages", "pages-tef", "photoslibrary",
-        "pkg", "pkpass", "plugin", "ppp", "prefpane", "qlgenerator", "rtfd", "saver",
+        "pkg", "pkpass", "plugin", "ppp", "prefpane", "pvt", "qlgenerator", "rtfd", "saver",
         "scptd", "service", "slidesaver", "systemextension", "template", "theater", "wdgt", "webplugin",
         "xpc",
     ]
