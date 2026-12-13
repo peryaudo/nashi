@@ -1484,7 +1484,7 @@ enumeration. The judge could not open the shared compile-failure record lock.
 Both TypeIndex entries match main in field order and values, and the target
 area list contains `Foundation/FileManager` once.
 
-The target judge at `c1a348bdb` exited with status 2 and reported
+The target judges at `c1a348bdb` and `d3b86a45b` exited with status 2 and reported
 `Foundation/FileManager: public 318/332 PASS (14 TRAP)`. Nine URL enumeration
 probes and five URL resource-value probes trapped at `URLResourceValues.isPackage`.
 The shared compile-failure record lock could not be opened. Both TypeIndex
