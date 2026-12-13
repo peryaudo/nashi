@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/m4_unknown_key_ordered_set_proxy",
+  "records": [
+    {
+      "key": "backing",
+      "kind": "value",
+      "value": ["x"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["get:zzz", "get:zzz", "set:zzz"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1df27a83436c2df1ec5ea144013b2582d372677114d1cf5ff200bccb14df1c70"
+}

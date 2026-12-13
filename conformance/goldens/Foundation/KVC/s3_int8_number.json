@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/s3_int8_number",
+  "records": [
+    {
+      "key": "from_100",
+      "kind": "value",
+      "value": 100
+    },
+    {
+      "key": "from_minus7",
+      "kind": "value",
+      "value": -7
+    },
+    {
+      "key": "from_256",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f365e6bb902753756c991ba92732c8496d31d82d206f986f5fe8436f52ce94e1"
+}

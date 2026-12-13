@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/s1_underscore_only",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["_setK"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "688eaf94b691dcbd2c197c2ab3cbb337392c952a878a25615180ca63c92b9cb9"
+}

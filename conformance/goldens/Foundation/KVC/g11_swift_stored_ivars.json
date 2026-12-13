@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/KVC/g11_swift_stored_ivars",
+  "records": [
+    {
+      "key": "hidden",
+      "kind": "value",
+      "value": "undefined"
+    },
+    {
+      "key": "under",
+      "kind": "value",
+      "value": "undefined"
+    },
+    {
+      "key": "under_no_prefix",
+      "kind": "value",
+      "value": "undefined"
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": "undefined"
+    },
+    {
+      "key": "off_hidden",
+      "kind": "value",
+      "value": "undefined"
+    },
+    {
+      "key": "off_under",
+      "kind": "value",
+      "value": "undefined"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f94c981942018fc69c921181502ca4ab37af531d670b784954879d19ae75788"
+}

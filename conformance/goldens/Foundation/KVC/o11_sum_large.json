@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/o11_sum_large",
+  "records": [
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": "9007199254740993"
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "9007199254740993"
+    },
+    {
+      "key": "double_minus_2^53",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e45f1df445ed7df6261c172d8a8900632f09457bcb2fe475f37c977a6c8ac04"
+}

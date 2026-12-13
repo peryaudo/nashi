@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVC/o11_avg_type",
+  "records": [
+    {
+      "key": "frac_type",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "frac_value",
+      "kind": "value",
+      "value": 2.333333
+    },
+    {
+      "key": "whole_type",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "whole_value",
+      "kind": "value",
+      "value": 3.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36fbf99cbe2e7a3dd0ce2fb47a17332d769756db4077df203775bbcdcbca98c2"
+}

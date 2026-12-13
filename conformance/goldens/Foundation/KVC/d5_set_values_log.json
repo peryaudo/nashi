@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/d5_set_values_log",
+  "records": [
+    {
+      "key": "empty_log",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sorted_log",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe325f49bf051a5baf9cd42b1d3b8f2006a43188706c0fedb0f7b6b163b4f1b3"
+}
