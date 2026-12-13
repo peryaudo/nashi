@@ -4,13 +4,12 @@
 For the noncapturing, capturing and copied capturing Swift blocks, N1–N3
 record `__NSMallocBlock__` from `NSStringFromClass(type(of:))` and walk
 `__NSMallocBlock__` → `NSBlock` → `NSObject`. N4–N5 record the same name
-and chain. N8 records the chain before copying, and for the global function
-reference also the chain of the copy, which is the same. It does so for a
-Swift global function reference and for a Swift file-scope block literal. N10 records `__NSMallocBlock__` before and after copying
-capturing, noncapturing and file-scope Swift blocks.
-The N9 class lookups record
-`__NSStackBlock__` and `__NSGlobalBlock__` directly below `NSBlock` and
-confirm the base chain `NSBlock` → `NSObject`.
+and chain. In N8, both the global function reference and the file-scope
+Swift block literal have this chain before copying. The copy of the global
+function reference has the same chain. N10 records `__NSMallocBlock__`
+before and after copying local and file-scope Swift literals, with and without
+captures. The N9 lookups show `__NSStackBlock__` and `__NSGlobalBlock__`
+as direct subclasses of `NSBlock`, which inherits from `NSObject`.
 
 ## Sources
 
