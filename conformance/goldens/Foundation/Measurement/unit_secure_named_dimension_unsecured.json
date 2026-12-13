@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Measurement/unit_secure_named_dimension_unsecured",
+  "records": [
+    {
+      "key": "archiveError",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "readError",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "rod"
+    },
+    {
+      "key": "isSubclass",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61be44b0787ad862e357a2a3e8dfdf037cdad13507fe055f62825be516b3d2a3"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Measurement/unit_secure_named_dimension_superclass",
+  "records": [
+    {
+      "key": "archiveError",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "readError",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "span"
+    },
+    {
+      "key": "isSubclass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isSuperclass",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de84d842fa03f3161b84f2fa774439498873a26433d3d97822cbb1efd575b1f2"
+}

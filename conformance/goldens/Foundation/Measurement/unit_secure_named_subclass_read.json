@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Measurement/unit_secure_named_subclass_read",
+  "records": [
+    {
+      "key": "archiveError",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "readError",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "goal"
+    },
+    {
+      "key": "isSubclass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isSuperclass",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f84c3f5d8acb3ad698aed6fac6847bcbcb40f0a38b4010168511268427d8f54"
+}

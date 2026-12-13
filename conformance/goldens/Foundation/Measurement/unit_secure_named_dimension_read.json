@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Measurement/unit_secure_named_dimension_read",
+  "records": [
+    {
+      "key": "archiveError",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "readError",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "cubit"
+    },
+    {
+      "key": "isSubclass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isSuperclass",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "995124df1977d2136b8da7c48c3fd3687430083e0eb095c78b25bcc5225ac013"
+}

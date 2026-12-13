@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/unit_secure_named_before_encode",
+  "records": [
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "mark"
+    },
+    {
+      "key": "subclassSupports",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "requiresSecureCoding",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "archiveError",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f4d0c90d9f596b770f136c2d41be704a0ba8addb95ff003e67e643585a0b28a"
+}

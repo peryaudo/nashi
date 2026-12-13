@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Measurement/unit_secure_named_plain_unsecured",
+  "records": [
+    {
+      "key": "archiveError",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "readError",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "tally"
+    },
+    {
+      "key": "isSubclass",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d75c807e6db40788fb5de530a3d32f0a417ac25873bc90b34272416985675c78"
+}
