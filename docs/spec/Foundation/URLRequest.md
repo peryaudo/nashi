@@ -482,6 +482,20 @@ The overlay's storage and forwarding details are historical implementation detai
   cleared bit. When the marker is false, re-encoding keeps a set bit 2. The
   fresh immutable case in U47 records both fields clear.
 
+  Six further public probes ask how the two fields propagate past a direct
+  decode. Their answers are not yet stated here; take them from their goldens.
+  Four store a cleared marker with bit 2 set, a cleared marker with bit 2
+  clear, or a set marker with bit 2 clear, decode, and encode the result after
+  one operation: `mutableCopy()` on the decoded immutable request
+  (`coding_coder_keyed_state_mutable_copy`), bridging it through `URLRequest`
+  and back (`coding_coder_keyed_state_bridge`), setting the timeout on a
+  decoded mutable request (`coding_coder_keyed_state_setter_mutable`) and
+  setting the timeout on the bridged struct
+  (`coding_coder_keyed_state_setter_struct`). Two encode a fresh immutable
+  request before and after bridging through `URLRequest` and back
+  (`coding_coder_keyed_state_fresh_bridge`) or `mutableCopy()`
+  (`coding_coder_keyed_state_fresh_mutable_copy`).
+
 ### Not probed
 
 - The UID probes mask both addresses. The target uses the UID object address
