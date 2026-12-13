@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/Locale/canonical_bytes_after_nul",
+  "records": [
+    {
+      "key": "i0",
+      "kind": "value",
+      "value": ["EN_us\\0\\u{00E9}", "", "", "", ""]
+    },
+    {
+      "key": "i1",
+      "kind": "value",
+      "value": ["EN_us\\0FR\\u{0080}", "", "", "", ""]
+    },
+    {
+      "key": "i2",
+      "kind": "value",
+      "value": ["iw_IL\\0\\u{65E5}\\u{672C}", "", "", "", ""]
+    },
+    {
+      "key": "i3",
+      "kind": "value",
+      "value": ["EN_us@currency=usd\\0\\u{00E9}", "", "", "", ""]
+    },
+    {
+      "key": "i4",
+      "kind": "value",
+      "value": ["English\\0\\u{FF21}", "", "", "", ""]
+    },
+    {
+      "key": "i5",
+      "kind": "value",
+      "value": ["EN_us\\0\\u{00E9}\\0x", "", "", "", ""]
+    },
+    {
+      "key": "i6",
+      "kind": "value",
+      "value": ["EN_us\\0\\0\\u{00E9}", "", "", "", ""]
+    },
+    {
+      "key": "i7",
+      "kind": "value",
+      "value": ["\\0\\u{00E9}", "", "", "", ""]
+    },
+    {
+      "key": "i8",
+      "kind": "value",
+      "value": ["EN_us\\u{00E9}\\0", "", "", "", ""]
+    },
+    {
+      "key": "i9",
+      "kind": "value",
+      "value": ["EN_us\\0\\u{7F}", "en_US", "en-US", "en_US", "en-US"]
+    },
+    {
+      "key": "i10",
+      "kind": "value",
+      "value": ["EN_us\\0aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "", "", "", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2220a15017675e81997e6eaa3c455133fe081159c897af04537501e78733705b"
+}

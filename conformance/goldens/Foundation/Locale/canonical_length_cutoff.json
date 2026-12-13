@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/Locale/canonical_length_cutoff",
+  "records": [
+    {
+      "key": "h0-f0",
+      "kind": "value",
+      "value": ["257...1000 "]
+    },
+    {
+      "key": "h0-f1",
+      "kind": "value",
+      "value": ["257...1000 "]
+    },
+    {
+      "key": "h0-f2",
+      "kind": "value",
+      "value": ["257...1000 "]
+    },
+    {
+      "key": "h0-f3",
+      "kind": "value",
+      "value": ["257...1000 "]
+    },
+    {
+      "key": "h1-f0",
+      "kind": "value",
+      "value": ["257...1000 "]
+    },
+    {
+      "key": "h1-f1",
+      "kind": "value",
+      "value": ["257...1000 "]
+    },
+    {
+      "key": "h1-f2",
+      "kind": "value",
+      "value": ["257...1000 "]
+    },
+    {
+      "key": "h1-f3",
+      "kind": "value",
+      "value": ["257...1000 "]
+    },
+    {
+      "key": "h2-f0",
+      "kind": "value",
+      "value": ["257...1000 "]
+    },
+    {
+      "key": "h2-f1",
+      "kind": "value",
+      "value": ["257...1000 "]
+    },
+    {
+      "key": "h2-f2",
+      "kind": "value",
+      "value": ["257...1000 "]
+    },
+    {
+      "key": "h2-f3",
+      "kind": "value",
+      "value": ["257...1000 "]
+    },
+    {
+      "key": "h3-f0",
+      "kind": "value",
+      "value": ["257...1000 "]
+    },
+    {
+      "key": "h3-f1",
+      "kind": "value",
+      "value": ["257...1000 "]
+    },
+    {
+      "key": "h3-f2",
+      "kind": "value",
+      "value": ["257...1000 "]
+    },
+    {
+      "key": "h3-f3",
+      "kind": "value",
+      "value": ["257...1000 "]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "711dc02db2f6ea1cca325a687732f426e474ade544f619d70cc3a748ac1a7719"
+}
