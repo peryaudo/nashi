@@ -3463,6 +3463,164 @@ subprocess.Popen([sys.executable, "-c", "import time; time.sleep(0.25)"])
         self.assertEqual(len(step["descendant_waits"]), 4)
         self.assertIs(step["ok"], False)
 
+    def planner_session_fixture(self):
+        root = Path(self.root)
+        write(root / ".claude/agents/nashi-planner.md", "---\nmodel: demo\neffort: high\n---\nPlan.\n")
+        write(root / "claude", """#!/usr/bin/env python3
+import json, sys
+from pathlib import Path
+
+args = sys.argv[1:]
+task = sys.stdin.read()
+session = args[args.index("--resume") + 1] if "--resume" in args else None
+with Path("calls.jsonl").open("a") as stream:
+    print(json.dumps({"args": args, "task": task}), file=stream)
+if session and task == "refused":
+    sys.exit("No conversation found with session ID: " + session)
+if task == "always-refused":
+    sys.exit("No conversation found")
+if session and task in ("limit", "context", "api"):
+    error, status = {
+        "limit": ("Usage limit reached", 429),
+        "context": ("context_length_exceeded", 400),
+        "api": ("Internal server error", 500),
+    }[task]
+    print(json.dumps({"is_error": True, "result": error,
+                      "api_error_status": status, "session_id": "error-session"}))
+    sys.exit(1)
+if session and task == "different":
+    session = "unexpected-session"
+print(json.dumps({"session_id": session or task + "-session", "result": task}))
+""", 0o755)
+        self.planner_state = root / "harness/state/planner-session"
+        self.planner_env = {"PATH": self.root + os.pathsep + os.environ["PATH"],
+                            "NASHI_LIMIT_TRIES": "1", "NASHI_LIMIT_WAIT_S": "0"}
+
+    def planner_records(self, filename):
+        return [json.loads(line) for line in Path(self.root, filename).read_text().splitlines()]
+
+    def plan(self, task, *args):
+        return self.run_it("planner", *args, stdin=task, env=self.planner_env)
+
+    def test_planner_saves_session_and_resumes_with_the_new_task(self):
+        self.planner_session_fixture()
+        first = self.plan("first")
+        self.assertEqual((first.returncode, json.loads(first.stdout)), (0, "first"), first.stderr)
+        self.assertEqual(self.planner_state.read_text(), "first-session\n")
+        shown = self.run_it("--show", "planner", env=self.planner_env)
+        self.assertEqual(shown.returncode, 0, shown.stderr)
+        first_call, = self.planner_records("calls.jsonl")
+        self.assertEqual(first_call["task"], "first")
+        self.assertNotIn("--resume", first_call["args"])
+        expected = first_call["args"] + ["--resume", "first-session"]
+        self.assertEqual(json.loads(shown.stdout)["command"], ["claude", *expected])
+        second = self.plan("second")
+        self.assertEqual((second.returncode, json.loads(second.stdout)), (0, "second"), second.stderr)
+        self.assertEqual(self.planner_records("calls.jsonl"), [first_call, {"args": expected, "task": "second"}])
+        self.assertEqual(self.planner_state.read_text(), "first-session\n")
+        first_step, second_step = self.planner_records("steps.jsonl")
+        self.assertEqual(first_step["session_mode"], "fresh")
+        self.assertNotIn("fresh_reason", first_step)
+        self.assertEqual(second_step["session_mode"], "resumed")
+
+    def test_planner_replaces_an_unusable_session_once_with_the_same_task(self):
+        self.planner_session_fixture()
+        first = self.plan("first")
+        self.assertEqual(first.returncode, 0, first.stderr)
+        for task, reason in (
+            ("refused", "Claude refused the stored session id"),
+            ("different", "Claude returned a result from a different or unidentified session"),
+            ("context", "Claude exhausted the session context"),
+        ):
+            with self.subTest(task=task):
+                previous = self.planner_state.read_text().strip()
+                before = self.planner_records("calls.jsonl")
+                steps_before = self.planner_records("steps.jsonl")
+                reran = self.plan(task)
+                self.assertEqual((reran.returncode, json.loads(reran.stdout)), (0, task), reran.stderr)
+                self.assertEqual(self.planner_state.read_text(), task + "-session\n")
+                fresh = before[0]["args"]
+                self.assertEqual(self.planner_records("calls.jsonl")[len(before):], [
+                    {"args": fresh + ["--resume", previous], "task": task},
+                    {"args": fresh, "task": task},
+                ])
+                step, = self.planner_records("steps.jsonl")[len(steps_before):]
+                self.assertEqual((step["session_mode"], step["fresh_reason"], step["session"]),
+                                 ("fresh", reason, task + "-session"))
+
+    def test_planner_keeps_session_on_limit_and_other_api_errors(self):
+        self.planner_session_fixture()
+        first = self.plan("first")
+        self.assertEqual(first.returncode, 0, first.stderr)
+        limited = self.plan("limit")
+        self.assertEqual((limited.returncode, limited.stdout), (75, ""), limited.stderr)
+        failed = self.plan("api")
+        self.assertEqual((failed.returncode, failed.stdout), (1, ""), failed.stderr)
+        self.assertEqual(self.planner_state.read_text(), "first-session\n")
+        first_call, limit_call, api_call = self.planner_records("calls.jsonl")
+        expected = first_call["args"] + ["--resume", "first-session"]
+        self.assertEqual(limit_call, {"args": expected, "task": "limit"})
+        self.assertEqual(api_call, {"args": expected, "task": "api"})
+        _, limited_step, failed_step = self.planner_records("steps.jsonl")
+        for step in (limited_step, failed_step):
+            self.assertEqual(step["session_mode"], "resumed")
+            self.assertNotIn("fresh_reason", step)
+
+    def test_failed_fresh_attempt_keeps_the_id_and_ends_the_step(self):
+        self.planner_session_fixture()
+        first = self.plan("first")
+        self.assertEqual(first.returncode, 0, first.stderr)
+        failed = self.plan("always-refused")
+        self.assertEqual((failed.returncode, failed.stdout), (1, ""), failed.stderr)
+        first_call, resumed, fresh = self.planner_records("calls.jsonl")
+        self.assertEqual(resumed, {"args": first_call["args"] + ["--resume", "first-session"],
+                                   "task": "always-refused"})
+        self.assertEqual(fresh, {"args": first_call["args"], "task": "always-refused"})
+        self.assertEqual(self.planner_state.read_text(), "first-session\n")
+        _, step = self.planner_records("steps.jsonl")
+        self.assertEqual((step["ok"], step["session_mode"], step["fresh_reason"]),
+                         (False, "fresh", "Claude refused the stored session id"))
+
+    def test_other_role_ignores_the_planner_state_file(self):
+        self.planner_session_fixture()
+        write(self.planner_state, "malformed session file\n")
+        ran = self.run_it("reviewer", stdin="review", env=self.planner_env)
+        self.assertEqual((ran.returncode, json.loads(ran.stdout)), (0, "review"), ran.stderr)
+        call, = self.planner_records("calls.jsonl")
+        self.assertNotIn("--resume", call["args"])
+        self.assertEqual(self.planner_state.read_text(), "malformed session file\n")
+        step, = self.planner_records("steps.jsonl")
+        self.assertNotIn("session_mode", step)
+
+    def test_planner_fails_closed_on_invalid_state_entries(self):
+        self.planner_session_fixture()
+        path = self.planner_state
+        path.parent.mkdir()
+        target = path.with_name(".other-session")
+        write(target, "other-session\n")
+        invalid_entries = (
+            ("symlink", lambda: path.symlink_to(target), path.unlink, "expected a regular file"),
+            ("FIFO", lambda: os.mkfifo(path), path.unlink, "expected a regular file"),
+            ("directory", path.mkdir, path.rmdir, "expected a regular file"),
+            ("multiple ids", lambda: path.write_text("one\ntwo\n"), path.unlink, "invalid session id"),
+            ("empty", path.touch, path.unlink, "invalid session id"),
+        )
+        for kind, create, remove, diagnostic in invalid_entries:
+            with self.subTest(kind=kind):
+                create()
+                ran = self.plan("first")
+                self.assertEqual((ran.returncode, ran.stdout), (1, ""), ran.stderr)
+                self.assertIn(diagnostic, ran.stderr)
+                self.assertFalse(Path(self.root, "calls.jsonl").exists())
+                remove()
+        write(path.with_name("Planner-session"), "different-case\n")
+        ran = self.plan("first")
+        self.assertEqual(ran.returncode, 0, ran.stderr)
+        call, = self.planner_records("calls.jsonl")
+        self.assertNotIn("--resume", call["args"])
+        self.assertEqual(path.read_text(), "first-session\n")
+        self.assertEqual(target.read_text(), "other-session\n")
+
     def claude_turns(self, script, *, item=None):
         root = Path(self.root)
         write(root / ".claude/agents/nashi-planner.md", "---\nmodel: demo\neffort: high\n---\nPlan.\n")

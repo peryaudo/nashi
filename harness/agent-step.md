@@ -13,13 +13,30 @@ bad arguments. Exit 143 reports a stopped session. Exit 75 means every session i
 a usage limit or service overload and the runner has already waited.
 The driver repeats the same invocation and task on 75.
 
-For a missing or invalid answer the driver gives that step one fresh
-session, adding a sentence identifying the failure just before the
+For a missing or invalid answer the driver retries that step,
+adding a sentence identifying the failure just before the
 final `ITEM:` line.
+
+The Claude planner keeps its last successful session id in the ignored
+`harness/state/planner-session` file. Each invocation uses `claude -p`
+with the usual flags, adds `--resume <id>` when there is a saved id, and
+sends the new task on stdin. If Claude refuses the id, returns a result
+from a different session or without a session id, or exhausts the
+session's context, the runner tries the same task once in a fresh
+session within the same time cap. An answer saves the id atomically.
+Usage limits, other API errors, the cap and signals leave the saved id
+in place. If the fresh attempt hits a usage limit, the runner waits and
+returns 75 so the caller can retry. Other roles never use the file.
+
+Planner records in `steps.jsonl` include `session_mode` with value
+`resumed` or `fresh`. A fallback also records `fresh_reason`.
+`harness/agent-run --show planner` prints the initial command it would
+run, including any `--resume` argument, without launching Claude.
+
 Each session leads its own process group. If its leader exits while
 descendants are still running, the runner waits for them to exit,
 including descendants in separate groups. It then resumes the recorded
-Codex session with the observed process exit statuses and item worktree
+Claude or Codex session with the observed process exit statuses and item worktree
 state, and uses the continued answer. The runner also gives Codex one
 continuation for a stopped rebase, merge, cherry-pick or revert that it
 finds after a turn without live descendants. There are at most three

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Runs one agent step as a fresh session of its role's harness and prints its answer.
+"""Runs one agent step in its role's harness and prints its answer.
 
   harness/agent-run <role> [--schema <JSON Schema>] [--print-command]     (the task on stdin)
 
@@ -29,7 +29,8 @@ limit or an overloaded service waits and is tried again with the same model, nev
 If a session answers while its commands are still running, the step waits and resumes that session
 with their results. The wait and continuations share the step's time cap.
 With NASHI_RUN_DIR set, one line per step is appended to its steps.jsonl: role, harness, model,
-session, seconds, cost. --print-command prints the command line as JSON and runs nothing.
+session, seconds, cost. The Claude planner resumes its last successful session.
+--show (also --print-command) prints the command line as JSON and runs nothing.
 """
 import ctypes
 import json
@@ -58,6 +59,16 @@ CODEX_HOOK = os.path.join(ROOT, ".claude", "hooks", "codex.py")
 # What a worker session may not start: another agent, a workflow, a scheduled job.
 CLAUDE_DISALLOWED = "Agent,Task,Workflow,CronCreate,RemoteTrigger"
 LIMIT = re.compile(r"usage limit|rate.?limit|limit reached|hit your limit|overloaded|too many requests|\b(429|529|503)\b|quota", re.I)
+SESSION_REFUSED = re.compile(
+    r"no (?:conversation|session) found|(?:invalid|unknown) (?:conversation|session)(?: id)?"
+    r"|(?:conversation|session)(?: id)? (?:not found|does not exist|cannot be resumed)"
+    r"|(?:cannot|could not|failed to|unable to) (?:find|resume) (?:the |this )?(?:conversation|session)",
+    re.I)
+CONTEXT_EXHAUSTED = re.compile(
+    r"context[_ ](?:length[_ ]exceeded|window (?:is )?(?:full|exceeded))"
+    r"|(?:exceeds?|exceeded) (?:the |its )?(?:model's )?(?:maximum )?context (?:window|length)"
+    r"|(?:prompt|conversation) is too long",
+    re.I)
 LIMIT_WAIT_S = int(os.environ.get("NASHI_LIMIT_WAIT_S", "600"))
 LIMIT_TRIES = int(os.environ.get("NASHI_LIMIT_TRIES", "72"))  # twelve hours of ten-minute waits
 try:
@@ -255,6 +266,64 @@ class ContinuationFailed(Exception):
     pass
 
 
+class PlannerSessionLost(Exception):
+    pass
+
+
+def planner_session_path():
+    return Path(ROOT, "harness", "state", "planner-session")
+
+
+def valid_session_id(session):
+    return isinstance(session, str) and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]*", session) is not None
+
+
+def read_planner_session():
+    path = planner_session_path()
+    try:
+        metadata = path.lstat()
+    except FileNotFoundError:
+        return None
+    if not S_ISREG(metadata.st_mode):
+        raise ValueError(f"expected a regular file at {path}")
+    session = path.read_text(encoding="utf-8").removesuffix("\n")
+    if not valid_session_id(session):
+        raise ValueError(f"invalid session id in {path}")
+    return session
+
+
+def save_planner_session(session):
+    path = planner_session_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as stream:
+        temporary = Path(stream.name)
+        try:
+            stream.write(session + "\n")
+            stream.close()
+            temporary.replace(path)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+
+def planner_session_loss(done, answer, reason, record, session):
+    if done.returncode < 0:
+        return None
+    if answer is not None:
+        if record.get("session") != session:
+            return "Claude returned a result from a different or unidentified session"
+        return None
+    diagnostics = [done.stderr, reason]
+    if not done.stdout.lstrip().startswith(("{", "[")):
+        diagnostics.append(done.stdout)
+    if any(LIMIT.search(detail) for detail in diagnostics):
+        return None
+    if any(CONTEXT_EXHAUSTED.search(detail) for detail in diagnostics):
+        return "Claude exhausted the session context"
+    if any(SESSION_REFUSED.search(detail) for detail in diagnostics):
+        return "Claude refused the stored session id"
+    return None
+
+
 def start_long_run(request, role, deadline, sandboxed):
     if (not isinstance(request, list) or len(request) < 3
             or any(not isinstance(arg, str) or "\0" in arg for arg in request)):
@@ -429,7 +498,8 @@ def claude_answer(done, schema):
         return unreadable("exit %d without a result" % done.returncode, done.stdout, {}, done.stderr)
     record = {"session": out.get("session_id"), "cost_usd": out.get("total_cost_usd"), "turns": out.get("num_turns")}
     if done.returncode != 0 or out.get("is_error"):
-        return None, "%s (api status %s): %s" % (out.get("subtype"), out.get("api_error_status"), str(out.get("result"))[-400:]), record
+        detail = out.get("result") or out.get("errors")
+        return None, "%s (api status %s): %s" % (out.get("subtype"), out.get("api_error_status"), str(detail)[-400:]), record
     if schema is not None:
         answer = out.get("structured_output")
         if answer is None:
@@ -441,14 +511,18 @@ def claude_answer(done, schema):
     return out.get("result"), "", record
 
 
-def run_claude(role, front, schema, task, cleanup, deadline):
-    session = None
+def run_claude(role, front, schema, task, cleanup, deadline, saved_session=None):
+    session = saved_session
     prompt = task
     for turn in range(MAX_CONTINUATIONS + 1):
         command = claude_command(role, front, schema, session)
         done, results, waited = run_session(command, prompt, role, cleanup, deadline)
         answer, reason, record = claude_answer(done, schema)
         reported_session = record.get("session")
+        if saved_session is not None:
+            loss = planner_session_loss(done, answer, reason, record, saved_session)
+            if loss:
+                raise PlannerSessionLost(loss)
         if turn:
             if reported_session is not None and reported_session != session:
                 raise ContinuationFailed("Claude resumed a different session")
@@ -636,8 +710,8 @@ def main():
     args = sys.argv[1:]
     if args == ["--preflight"]:
         return preflight()
-    show = "--print-command" in args
-    args = [a for a in args if a != "--print-command"]
+    show = any(a in ("--show", "--print-command") for a in args)
+    args = [a for a in args if a not in ("--show", "--print-command")]
     schema = None
     if len(args) == 3 and args[1] == "--schema":
         try:
@@ -646,28 +720,52 @@ def main():
             sys.exit("agent-run: --schema is not JSON")
         args = args[:1]
     if len(args) != 1 or not re.match(r"^[a-z][a-z-]*$", args[0]):
-        sys.stderr.write("usage: harness/agent-run <role> [--schema <JSON Schema>] [--print-command]   (the task on stdin)\n")
+        sys.stderr.write("usage: harness/agent-run <role> [--schema <JSON Schema>] [--show]   (the task on stdin)\n")
         return 2
     role = args[0]
     front, body = definition(role)
     harness = front.get("harness", "claude")
     if harness not in ("claude", "codex"):
         sys.exit("agent-run: the definition of %s names the harness %s; it is claude or codex" % (role, harness))
+    keep_session = role == "planner" and harness == "claude"
+    try:
+        saved_session = read_planner_session() if keep_session else None
+    except (OSError, ValueError) as error:
+        sys.exit(f"agent-run: cannot read planner session ({error})")
     if show:
-        command = claude_command(role, front, schema) if harness == "claude" else codex_command(role, front, "<schema file>" if schema is not None else None, "<answer file>")
+        command = claude_command(role, front, schema, saved_session) if harness == "claude" else codex_command(role, front, "<schema file>" if schema is not None else None, "<answer file>")
         print(json.dumps({"harness": harness, "model": front["model"], "cwd": ROOT, "env": {"NASHI_ROLE": role}, "command": command}))
         return 0
     task = sys.stdin.read()
     if not task.strip():
         sys.exit("agent-run: no task on stdin")
     reason = "not run"
+    session_mode = {}
+    if keep_session:
+        session_mode["session_mode"] = "resumed" if saved_session else "fresh"
     for attempt in range(1, LIMIT_TRIES + 1):
         started = time.time()
         deadline = time.monotonic() + STEP_CAP_S
-        cleanup = {}
+        cleanup = dict(session_mode)
+        replacing_session = False
         try:
             if harness == "claude":
-                answer, reason, record = run_claude(role, front, schema, task, cleanup, deadline)
+                try:
+                    answer, reason, record = run_claude(role, front, schema, task, cleanup, deadline, saved_session)
+                except PlannerSessionLost as error:
+                    session_mode = dict(session_mode="fresh", fresh_reason=str(error))
+                    cleanup.update(session_mode)
+                    cleanup.pop("session", None)
+                    replacing_session = True
+                    answer, reason, record = run_claude(role, front, schema, task, cleanup, deadline)
+                if keep_session and answer is not None:
+                    session = record.get("session")
+                    if isinstance(answer, str) and not answer.strip():
+                        answer, reason = None, "empty answer"
+                    elif not valid_session_id(session):
+                        answer, reason = None, "Claude answered without a valid planner session id"
+                    else:
+                        save_planner_session(session)
             else:
                 answer, reason, record = run_codex(role, front, body, schema, task, cleanup, deadline)
         except SessionStopped:
@@ -693,6 +791,8 @@ def main():
             break
         sys.stderr.write("agent-run: %s waits on a limit (try %d): %s\n" % (role, attempt, reason))
         time.sleep(LIMIT_WAIT_S)
+        if replacing_session:
+            return os.EX_TEMPFAIL
     else:
         if LIMIT_TRIES > 0:
             return os.EX_TEMPFAIL
