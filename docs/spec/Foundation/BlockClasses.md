@@ -278,6 +278,11 @@ at first inspection. With the Objective-C helper, walk the class obtained in
 Objective-C and the Swift dynamic class in the callback, then repeat for the
 copy and record copy identity (D6).
 
+Review findings on this gap are answered by this entry and not by a probe: Swift
+never sees an uncopied stack or global literal, and the probe build takes no
+Objective-C source, so no probe in this area can observe it. N9 stays the
+coverage (class lookup of the stack and global names and their chains).
+
 ### Other areas
 
 `Foundation/NSObject` S1–S4 cover descriptions of `NSObject` and test subclasses.
