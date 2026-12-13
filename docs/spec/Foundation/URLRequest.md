@@ -251,12 +251,12 @@ The overlay's storage and forwarding details are historical implementation detai
 - Assign a relative URL with a base to an existing mutable reference and record its
   relative string and base URL. The reference probes supply this input at initialization.
 - Stream behavior and the old `URL:` initializer spellings remain open (Scope).
-- Archive a request with each access flag, attribution, network service type,
-  cookie handling, cookie partition and main document URL changed individually
-  to resolve the corresponding wire fields and scalar types. The target uses
-  its own fields for nondefault service type and cookie handling.
-- Archive explicitly set default timeouts and policies, absent and empty headers,
-  duplicate header values, and a header named `__hhaa__` to distinguish explicit
-  state from default values and settle how header arrays are represented.
+- Archive probes `coding_archive_fields_<property>` now cover each access flag, attribution,
+  network service type, cookie handling, cookie partition, main document URL, pipelining,
+  explicit default timeout, policy and method, empty and repeated header values, a header
+  named `__hhaa__`, and an empty body. Their goldens come from the oracle; until then the
+  wire fields for those properties stay unresolved and the target uses its own fields.
 - Cross-decode simulator and target archives for mutable and immutable requests
-  in both coding modes to verify wire compatibility.
+  in both coding modes to verify wire compatibility. A probe cannot embed simulator archive
+  bytes without copying oracle output into source, so this waits for the golden fields.
+- Body-stream behavior waits for `InputStream` support (Scope).
