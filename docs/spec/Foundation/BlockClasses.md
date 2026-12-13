@@ -14,7 +14,9 @@ records the heap class in the receiving method for both non-escaping block
 arguments and the same object after copying each one. N12 records that both
 local Swift block objects are malloc allocations before an explicit copy. N13
 records the global class and chain for both Dispatch destructor constants,
-and the same chain and object identity after copying the FREE constant.
+and the same chain and object identity after copying the FREE constant. N14
+records the stack class on a Swift-generated Objective-C completion handler
+and the heap class on its distinct copy.
 
 ## Sources
 
@@ -156,7 +158,7 @@ between a concrete block class and `NSBlock`.
 | Registered class | Immediate superclass | Name evidence | Chain evidence |
 |---|---|---|---|
 | `__NSMallocBlock__` | `NSBlock` | `n1_name_nocapture`, `n2_name_capture`, `n3_name_copy_capture` | `n1_chain_nocapture`, `n2_chain_capture`, `n3_chain_copy_capture`, `n4_chain_copy_nocapture`, `n5_chain_nonescaping`, `n8_chain_global_function`, `n8_filescope_literal` |
-| `__NSStackBlock__` | `NSBlock` | `n9_stack_class_lookup` | `n9_stack_class_lookup` |
+| `__NSStackBlock__` | `NSBlock` | `n9_stack_class_lookup` | `n9_stack_class_lookup`, `n14_chain_uncopied_block` |
 | `__NSGlobalBlock__` | `NSBlock` | `n9_global_class_lookup` | `n9_global_class_lookup`, `n13_chain_dispatch_destructor_free`, `n13_chain_dispatch_destructor_munmap`, `n13_copy_dispatch_destructor_free` |
 | `NSBlock` | `NSObject` | `n9_nsblock_class_lookup` | `n9_nsblock_class_lookup` |
 
@@ -166,10 +168,10 @@ Swift objects as `__NSMallocBlock__`. N12 confirms malloc storage for the
 uncopied local capturing and noncapturing Swift blocks. In particular, N1 records the heap
 class before any explicit copy. D4 describes Clang literals and does not
 conflict with that observation of a Swift block. N9 establishes the ancestry of the
-stack and global classes by name lookup. Which class an uncopied stack block has is asked by
-N14: `__NSStackBlock__` in `n14_chain_uncopied_block`, with a distinct heap copy in
-`n14_copy_uncopied_block`, pairs the name with stack storage; `__NSMallocBlock__` with an
-identical copy means that Swift had copied the block first.
+stack and global classes by name lookup. N14 settles which class Swift's
+uncopied completion handler has in this call. `n14_chain_uncopied_block`
+records the stack chain, and `n14_copy_uncopied_block` records a distinct
+heap copy, consistent with D6.
 
 ## Observed
 
@@ -282,6 +284,14 @@ both record `found = true` and the chain
 for the copy, and `same = true`. These observations agree with the global
 literal construction in D4 and D9 and the copy identity in D6.
 
+### N14. Swift completion handler received by an Objective-C method
+
+`n14_chain_uncopied_block` records
+`__NSStackBlock__` → `NSBlock` → `NSObject`.
+`n14_copy_uncopied_block` records
+`__NSMallocBlock__` → `NSBlock` → `NSObject` for the copy and
+`same = false`. Both probes record `added = true` and `finished = true`.
+
 ## On the target
 
 The ELF registration in `ThirdParty/objc4/elf/objc-blocks-elf.mm` pairs each
@@ -290,18 +300,16 @@ The simulator evidence for the pairing differs from row to row.
 
 | Storage symbol | Registered name | Simulator evidence for the name | Simulator evidence for the pairing with the storage area |
 |---|---|---|---|
-| `_NSConcreteStackBlock` | `__NSStackBlock__` | `n9_stack_class_lookup` | Asked by `n14_chain_uncopied_block` and `n14_copy_uncopied_block` |
+| `_NSConcreteStackBlock` | `__NSStackBlock__` | `n9_stack_class_lookup` | `chain` in `n14_chain_uncopied_block`, distinct heap copy in `n14_copy_uncopied_block` (D6) |
 | `_NSConcreteMallocBlock` | `__NSMallocBlock__` | `n1_name_nocapture`, `n2_name_capture`, `n3_name_copy_capture` | `allocated` in `n12_heap_storage_capture` and `n12_heap_storage_nocapture` |
 | `_NSConcreteGlobalBlock` | `__NSGlobalBlock__` | `n9_global_class_lookup` | `chain` in `n13_chain_dispatch_destructor_free` and `n13_chain_dispatch_destructor_munmap`, literals of this area by D4 and D9 |
 
 The ELF runtime registers all three classes directly under `NSBlock`, matching
-the chains in N1–N5, N9 and N13. The two N12 probes record heap allocation for
-Swift blocks with and without captures. The N13 chain probes identify the global
-class on two file-scope Dispatch literals (D4 and D9). Nashi assigns the stack
-class to the stack area based on its registered name and the storage role
-described in D4 and D6. The N14 goldens hold the simulator's answer for a block
-that Swift hands to an Objective-C method. The Linux checks below verify the
-assignments on the Nashi target.
+the chains in N1–N5, N9, N13 and N14. N12 records heap allocation for
+Swift blocks with and without captures. N13 identifies the global class
+on two file-scope Dispatch literals (D4 and D9). N14 identifies the stack
+class through the distinct heap copy of Swift's completion handler (D6).
+The Linux checks below verify the assignments on the Nashi target.
 
 `make conform FILTER=Foundation/BlockClasses` judged the Nashi target
 and reported `Foundation/BlockClasses: public 34/34 PASS` through N13.

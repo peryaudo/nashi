@@ -239,7 +239,9 @@ static bool findBlocksRuntime(const Scopes &scopes, BlocksRuntime &found)
 // n3_chain_copy_capture record the heap class and its ancestry on Swift
 // objects. n9_stack_class_lookup and n9_global_class_lookup record the
 // stack and global chains by class lookup. N13 observes the global class on
-// Dispatch destructor constants. All three inherit directly from NSBlock.
+// Dispatch destructor constants. N14 observes the stack class on a Swift
+// completion handler and the heap class on its distinct copy.
+// All three inherit directly from NSBlock.
 // The storage area symbols follow the Block ABI and libclosure (memo D4 and D6).
 static const char * const StackBlockClassName = "__NSStackBlock__";
 static const char * const MallocBlockClassName = "__NSMallocBlock__";

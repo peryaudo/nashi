@@ -272,8 +272,9 @@ N10 records the heap name before and after copying local and file-scope Swift
 block literals. N12 records malloc storage for the local Swift blocks with and
 without captures before an explicit copy. N13 records the global chain for
 both Dispatch destructor constants and confirms that copying the FREE constant
-preserves its identity. The stack area mapping is inferred from the N9 class
-name. The storage symbols retain their `_NSConcrete…Block` names.
+preserves its identity. N14 records the stack chain on a Swift completion
+handler delivered to an Objective-C method and the heap chain on its distinct
+copy. The storage symbols retain their `_NSConcrete…Block` names.
 The Linux BlockLiterals test checks the dynamic classes and chains of stack
 and global Objective-C literals and their copies. The remaining simulator
 coverage for Objective-C literals is tracked in the [spec memo](../../../docs/spec/Foundation/BlockClasses.md#dynamic-classes-of-objective-c-literals).
