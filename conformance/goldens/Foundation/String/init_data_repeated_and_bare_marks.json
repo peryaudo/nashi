@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/init_data_repeated_and_bare_marks",
+  "records": [
+    {
+      "key": "utf8MarkThenNul",
+      "kind": "value",
+      "value": ["0"]
+    },
+    {
+      "key": "utf8TwoMarks",
+      "kind": "value",
+      "value": ["feff"]
+    },
+    {
+      "key": "utf32BigMarkOnly",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68dd4d13a9263112f3513334e6221d1441afd87dcbf6906c81d64d99125212c9"
+}

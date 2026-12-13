@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/compare_forced_ordering_upper_receiver",
+  "records": [
+    {
+      "key": "upperFirst",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "oneLetter",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "insensitiveOnly",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8ed39126608095a224d6a5e0f35989beb726aea9ba83423b2eba7576176b1e3"
+}

@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/String/enumerateSubstrings_reverse_lines_unterminated",
+  "records": [
+    {
+      "key": "substrings",
+      "kind": "value",
+      "value": ["end", "mid", "top"]
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [9, 12],
+        [5, 8],
+        [0, 3]
+      ]
+    },
+    {
+      "key": "enclosing",
+      "kind": "value",
+      "value": [
+        [9, 12],
+        [5, 9],
+        [0, 5]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a381ce93c177f66e898e37638e4930ec8a480371b7b9c02c54bc6e9bc4ee00ec"
+}

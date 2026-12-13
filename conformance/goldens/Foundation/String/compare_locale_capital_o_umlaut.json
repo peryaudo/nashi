@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/compare_locale_capital_o_umlaut",
+  "records": [
+    {
+      "key": "noLocale",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "swedish",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "german",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca85cf6f5bd14768eab7538b42de8a93590c069d16a2b107a6f7b119bbab06b9"
+}

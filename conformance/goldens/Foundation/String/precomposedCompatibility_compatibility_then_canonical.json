@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/precomposedCompatibility_compatibility_then_canonical",
+  "records": [
+    {
+      "key": "digraph",
+      "kind": "value",
+      "value": ["44", "17d"]
+    },
+    {
+      "key": "dialytikaTonos",
+      "kind": "value",
+      "value": ["20", "308", "301"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c324a73df2d949e3698fc96729fcf5eeaed74a46543815e9a53006fb65c486b6"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/format_locale_integer_grouping_swiss",
+  "records": [
+    {
+      "key": "german",
+      "kind": "value",
+      "value": "1’234’567’890|-54’321"
+    },
+    {
+      "key": "french",
+      "kind": "value",
+      "value": "1’234’567’890|-54’321"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94f730b35a1682e42b620bd52e5afcc1a2d4abe3279a8f7834389688ed28f651"
+}

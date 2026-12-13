@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/canBeConverted_japanese_euc_symbols",
+  "records": [
+    {
+      "key": "won",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tradeMark",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kanji",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4da72caf6edd91d875a70be3bff0859e5ad876e637cd3c54ec3d401e5c24707"
+}

@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/String/enumerateLines_crlf_lf_cr_nel_interleaved",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": [
+        ["6d"],
+        ["6e"],
+        ["6f"],
+        ["70"],
+        ["71"],
+        [],
+        ["73"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec89a4d0d5e092d444083e232fb1d9f9c248831fa002eee90ce11a691b8660b2"
+}

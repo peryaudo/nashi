@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/init_data_ascii_control_edges",
+  "records": [
+    {
+      "key": "controls",
+      "kind": "value",
+      "value": ["7f", "1", "0"]
+    },
+    {
+      "key": "highFirst",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79f0cc6fc57d96abebf186771b13609cffb4d708ed89714389473131fcd4bf72"
+}

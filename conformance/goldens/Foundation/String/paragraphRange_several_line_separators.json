@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/paragraphRange_several_line_separators",
+  "records": [
+    {
+      "key": "paragraph",
+      "kind": "value",
+      "value": [0, 8]
+    },
+    {
+      "key": "line",
+      "kind": "value",
+      "value": [4, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1492f5f69d6b0da171d69be52f28b2021ba4fe3037a39dde56db29fb3093d88"
+}

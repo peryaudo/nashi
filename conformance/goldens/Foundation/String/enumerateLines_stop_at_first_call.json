@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/enumerateLines_stop_at_first_call",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["red"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a78987e940e29c3cb541fc34d24ad849a76ddbb6e9ba939a57ae2fc2d8028715"
+}

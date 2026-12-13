@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/enumerateSubstrings_reverse_words_stop_at_first",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["west"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f7c829721684420255433784e8c2582c6d35dda8fda86d5acad7f11132cb424"
+}

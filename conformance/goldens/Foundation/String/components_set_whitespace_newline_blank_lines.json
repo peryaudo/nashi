@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/components_set_whitespace_newline_blank_lines",
+  "records": [
+    {
+      "key": "parts",
+      "kind": "value",
+      "value": ["k", "", "", "", "", "", "m", "n", "", "z"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c93198ae91d490457c221c45286751f4e3c9306cfe6d342d68640b6f58b0b46c"
+}

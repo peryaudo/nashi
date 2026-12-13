@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/init_bytes_truncated_four_byte_utf8",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ac834d3c778982be18bb00e0f939bf4a57a1cae35f42b39d87f737fbe3a88a3"
+}

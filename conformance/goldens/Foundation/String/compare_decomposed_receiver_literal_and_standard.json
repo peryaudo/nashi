@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/compare_decomposed_receiver_literal_and_standard",
+  "records": [
+    {
+      "key": "standard",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "literal",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ec57e4e010bf24d38acad90c1cc47a11848514ec6220a7db4435c59b78600de"
+}

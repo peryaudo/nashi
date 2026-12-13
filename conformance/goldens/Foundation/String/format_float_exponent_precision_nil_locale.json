@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/format_float_exponent_precision_nil_locale",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "6.02e+23|-4.5600e-06|3e+22|0.00e+00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a26f1b7a0f3cb095cc5e25ad9e826f2f8db9802e4a53d4bcc7b931e85aed0c02"
+}

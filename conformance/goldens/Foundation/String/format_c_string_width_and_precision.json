@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/format_c_string_width_and_precision",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "[     prec][prec     ]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f57972964388f37ac5e879ebb67be9bfbab58be2822d81efe7de50d3c3773d00"
+}

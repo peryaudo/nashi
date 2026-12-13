@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/format_locale_arguments_object_and_floats",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "-2,250 cm 1.234.567,5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57da9d51a19c7d1713c61ae14bf90a83e05d2dcab4e731e7157179c57b1f5fe2"
+}
