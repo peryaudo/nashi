@@ -19,7 +19,8 @@ compile probes and S16–S19 in 2d06dc5c9 and 2e22cb05c. The 15 direct stream pr
 were answered in c193122e0. The four additional compile probes and three direct stream
 probes for property keys and available space were answered in 8dc153b77. The S18 negative
 fraction probe was answered in 321bc87e1. The S6 binary failure and five more direct
-stream probes were answered in fb8b23719 and N16–N18 in e1303f6e7. All these goldens are under
+stream probes were answered in fb8b23719, N16–N18 in e1303f6e7 and N22 in cd637fadd.
+All these goldens are under
 `conformance/goldens/Foundation/PropertyList/`. A statement of this memo is an oracle answer
 only where it names the golden it rests on, and every other item stays a question that those
 goldens answer probe by probe (`nashi-spec-author.md` R70). Where a page or the open source and a
@@ -617,7 +618,7 @@ recorded only through reading back (B8).
     encoding error with the original spelling. The two failure groups report Cocoa 3840
     and leave the format at binary.
 
-  S16 and N16 below extend the declaration checks to non-ASCII bytes. N16 also
+  S16, N16 and N22 extend the declaration checks to non-ASCII bytes. N16 also
   compares ASCII and non-ASCII input under the same ISO-8859-12 declaration.
 
 ### P. The XML parser
@@ -1230,6 +1231,10 @@ The holdout column retains the earlier counts.
   Nashi target and reported `Foundation/PropertyList: public 832/832 PASS`. The
   35 new probes cover legacy XML encodings (N16), unmarked UTF-16 (N17) and
   binary object references for floating-point and Swift Decimal values (N18).
+- At `10a850caa`, the flow ran `make conform FILTER=Foundation/PropertyList` on the
+  Nashi target and reported `Foundation/PropertyList: public 911/911 PASS`.
+  The 79 N22 probes cover 58 successful XML reads and 21 errors. The target
+  rejects all six inputs that the simulator rejects and the pinned Linux reader accepts.
 
 ## For the implementer
 
