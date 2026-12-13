@@ -426,7 +426,7 @@ Errors
   Settled by: nothing a probe of the sandbox can make.
 - The package check recognizes the observed `.app` suffix. Enumerating directories with
   `.APP`, `.bundle`, or other package suffixes and a child in each would settle additional
-  classifications.
+  classifications. Settled by: `enumerator_url_package_suffixes`.
 
 ## Probes
 
