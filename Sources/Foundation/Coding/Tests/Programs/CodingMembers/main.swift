@@ -1,0 +1,192 @@
+// SPDX-License-Identifier: Apache-2.0
+// NSArray and NSDictionary R1-R4, NSSet R1-R6, ValueClasses R1-R2, NSCoding Y10 and Y14.
+import Foundation
+
+var checks = 0
+func check(_ value: Bool, line: Int = #line) {
+    precondition(value, "check at line \(line)")
+    checks += 1
+}
+
+func archive(_ object: Any, _ format: PropertyListSerialization.PropertyListFormat) -> Data {
+    let writer = NSKeyedArchiver(requiringSecureCoding: true)
+    writer.outputFormat = format
+    writer.encode(object, forKey: NSKeyedArchiveRootObjectKey)
+    return writer.encodedData
+}
+
+func table(_ data: Data) throws -> NSArray {
+    let plist = try PropertyListSerialization.propertyList(from: data, format: nil) as! NSDictionary
+    return plist.object(forKey: "$objects") as! NSArray
+}
+
+func fields(_ objects: NSArray) -> NSDictionary { objects[1] as! NSDictionary }
+
+for cls: NSSecureCoding.Type in [NSArray.self, NSMutableArray.self, NSDictionary.self, NSMutableDictionary.self,
+                                NSSet.self, NSMutableSet.self, NSCountedSet.self, NSNull.self,
+                                NSData.self, NSMutableData.self, NSDate.self] {
+    check(cls.supportsSecureCoding)
+}
+
+for format: PropertyListSerialization.PropertyListFormat in [.binary, .xml] {
+    func roundTrip<T: NSObject & NSSecureCoding>(_ object: T) throws -> T {
+        let data = archive(object, format)
+        return try NSKeyedUnarchiver.unarchivedObject(ofClass: T.self, from: data)!
+    }
+
+    let array = NSArray(array: ["x", 2])
+    let arrayTable = try table(archive(array, format))
+    check(arrayTable.count == 5 && (fields(arrayTable)["NS.objects"] as? NSArray)?.count == 2)
+    check(arrayTable[2] as? String == "x" && arrayTable[3] as? Int == 2)
+    let back = try roundTrip(array)
+    check(back.isEqual(array) && !(back is NSMutableArray))
+    check(try roundTrip(NSArray()).count == 0)
+    let mutable = try roundTrip(NSMutableArray())
+    mutable.add("y")
+    check(mutable.count == 1 && mutable[0] as? String == "y")
+    let nested = try roundTrip(NSArray(array: [mutable, mutable]))
+    check(!(nested is NSMutableArray) && nested[0] is NSMutableArray)
+    check(nested[0] as AnyObject === nested[1] as AnyObject)
+
+    let dictionary = NSDictionary(dictionary: ["k": 7, "s": "text"])
+    let dictFields = fields(try table(archive(dictionary, format)))
+    check((dictFields["NS.keys"] as? NSArray)?.count == 2 && (dictFields["NS.objects"] as? NSArray)?.count == 2)
+    let restored = try roundTrip(dictionary)
+    check(restored.isEqual(dictionary) && !(restored is NSMutableDictionary))
+    let changing = try roundTrip(NSMutableDictionary(dictionary: ["n": 1]))
+    changing.setObject(3, forKey: "s" as NSString)
+    check(changing["s"] as? Int == 3 && changing["n"] as? Int == 1)
+
+    check(try roundTrip(NSNull()) === NSNull())
+    let set = NSSet(array: ["q", "x", 4])
+    let members = try roundTrip(set)
+    check(members.isEqual(set) && !(members is NSMutableSet))
+    check(try roundTrip(NSSet()).count == 0)
+    check(try roundTrip(NSSet(object: "only")).contains("only"))
+    let nulls = archive(NSSet(array: ["value", NSNull()]), format)
+    let both = try NSKeyedUnarchiver.unarchivedObject(ofClasses: [NSSet.self, NSNull.self, NSString.self], from: nulls) as! NSSet
+    check(both.count == 2 && both.contains(NSNull()))
+    do {
+        _ = try NSKeyedUnarchiver.unarchivedObject(ofClass: NSSet.self, from: nulls)
+        fatalError("unlisted null accepted")
+    } catch {
+        check((error as NSError).domain == NSCocoaErrorDomain && (error as NSError).code == NSCoderReadCorruptError)
+    }
+
+    let editable = NSMutableSet(array: ["x", "y"])
+    let edit = try roundTrip(editable)
+    edit.remove("x")
+    check(edit.count == 1 && edit.contains("y"))
+    check(try NSKeyedUnarchiver.unarchivedObject(ofClass: NSSet.self, from: archive(editable, format)) is NSMutableSet)
+    let counted = NSCountedSet(array: ["a", "a", "b", "a"])
+    let counts = try roundTrip(counted)
+    check(counts.count == 2 && counts.count(for: "a") == 3 && counts.count(for: "b") == 1)
+    counts.remove("a")
+    check(counts.count(for: "a") == 2)
+    let asSet = try NSKeyedUnarchiver.unarchivedObject(ofClass: NSSet.self, from: archive(counted, format))
+    check((asSet as? NSCountedSet)?.count(for: "a") == 3)
+
+    for bytes in [Data(), Data([0, 255, 2, 3, 4])] {
+        let source = NSData(data: bytes)
+        let objects = try table(archive(source, format))
+        check(objects.count == 2 && objects[1] as? Data == bytes)
+        check(try roundTrip(source).isEqual(to: bytes))
+        let buffer = try roundTrip(NSMutableData(data: bytes))
+        check(buffer.isEqual(to: bytes))
+        buffer.append([8] as [UInt8], length: 1)
+        check(buffer.isEqual(to: bytes + Data([8])))
+
+        // A root NSData is a leaf. Also drive its coding methods directly.
+        let writer = NSKeyedArchiver(requiringSecureCoding: true)
+        writer.outputFormat = format
+        source.encode(with: writer)
+        let reader = try NSKeyedUnarchiver(forReadingFrom: writer.encodedData)
+        check(NSData(coder: reader)?.isEqual(to: bytes) == true && reader.error == nil)
+        reader.finishDecoding()
+    }
+
+    let date = NSDate(timeIntervalSinceReferenceDate: -0.625)
+    let dates = try table(archive(date, format))
+    check(dates.count == 3 && fields(dates)["NS.time"] as? Double == -0.625)
+    check((dates[2] as? NSDictionary)?["$classname"] as? String == "NSDate")
+    check(try roundTrip(date).timeIntervalSinceReferenceDate == -0.625)
+}
+
+// NSCoding Y10a. A general keyed coder gets indexed fields in call order.
+final class Fields: NSCoder {
+    var keys: [String] = []
+    var objects: [String: Any] = [:]
+    var integers: [String: Int] = [:]
+    override var allowsKeyedCoding: Bool { true }
+    override func containsValue(forKey key: String) -> Bool { objects[key] != nil || integers[key] != nil }
+    override func encode(_ object: Any?, forKey key: String) {
+        keys.append(key)
+        objects[key] = object
+    }
+    override func encode(_ value: Int, forKey key: String) { integers[key] = value }
+    override func decodeObject(forKey key: String) -> Any? { objects[key] }
+    override func decodeInteger(forKey key: String) -> Int { integers[key] ?? 0 }
+}
+
+let list = Fields()
+let values = NSArray(array: [42, "z"])
+values.encode(with: list)
+check(list.keys == ["NS.object.0", "NS.object.1"])
+check(NSArray(coder: list)?.isEqual(values) == true)
+let pairs = Fields()
+let pair = NSDictionary(dictionary: ["entry": 9])
+pair.encode(with: pairs)
+check(pairs.keys == ["NS.key.0", "NS.object.0"])
+check(NSDictionary(coder: pairs)?.isEqual(pair) == true)
+
+let counters = Fields()
+NSCountedSet(array: ["p", "p"]).encode(with: counters)
+check(counters.keys == ["NS.object0"] && counters.integers == ["NS.count": 1, "NS.count0": 2])
+counters.integers["NS.count0"] = Int.max
+check(NSCountedSet(coder: counters)?.count(for: "p") == Int.max)
+for invalid in [0, -1] {
+    counters.integers["NS.count0"] = invalid
+    check(NSCountedSet(coder: counters) == nil)
+}
+counters.integers = ["NS.count": -1]
+check(NSCountedSet(coder: counters) == nil)
+counters.integers = ["NS.count": 2, "NS.count0": 1, "NS.count1": 1]
+check(NSCountedSet(coder: counters) == nil)
+counters.objects["NS.object1"] = "p"
+check(NSCountedSet(coder: counters) == nil)
+
+// NSCoding D6. Keyless data and dates pair the sequential primitives.
+final class Sequential: NSCoder {
+    var types: [String] = []
+    var words: [Data] = []
+    override func encodeValue(ofObjCType type: UnsafePointer<CChar>, at address: UnsafeRawPointer) {
+        let name = String(cString: type)
+        types.append(name)
+        let sizes = ["I": 4, "[3c]": 3, "d": 8]
+        words.append(Data(bytes: address, count: sizes[name]!))
+    }
+    override func decodeValue(ofObjCType type: UnsafePointer<CChar>, at address: UnsafeMutableRawPointer) {
+        precondition(types.removeFirst() == String(cString: type))
+        let word = words.removeFirst()
+        word.copyBytes(to: address.assumingMemoryBound(to: UInt8.self), count: word.count)
+    }
+}
+let sequential = Sequential()
+let payload = Data([5, 0, 9])
+NSData(data: payload).encode(with: sequential)
+NSDate(timeIntervalSinceReferenceDate: -3.25).encode(with: sequential)
+check(sequential.types == ["I", "[3c]", "d"])
+check(NSMutableData(coder: sequential)?.isEqual(to: payload) == true)
+check(NSDate(coder: sequential)?.timeIntervalSinceReferenceDate == -3.25)
+check(sequential.words.isEmpty)
+
+// NSCoding D19. A back reference shares the instance under initialization.
+let cycle = NSMutableArray()
+cycle.add(cycle)
+let cyclicData = archive(cycle, .binary)
+cycle.removeAllObjects()
+let decodedCycle = try NSKeyedUnarchiver.unarchivedObject(ofClass: NSMutableArray.self, from: cyclicData)!
+check(decodedCycle.count == 1 && decodedCycle[0] as AnyObject === decodedCycle)
+decodedCycle.removeAllObjects()
+
+print("checks: \(checks)")

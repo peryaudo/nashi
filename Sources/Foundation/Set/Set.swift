@@ -4,11 +4,9 @@
 // passing a test, and the conformances of NSNull. `init(objects:)`, the array literal, the class as a
 // Sequence, the mirror and NSSet's representation as AnyHashable are in
 // ThirdParty/swift-overlay/Sources/Foundation/CollectionMembers.swift; the rest of the classes is
-// NSSet.m and NSNull.m. `init(coder:)` and `encode(with:)` trap until
-// the archivers are (Foundation/NSCoding); NSMutableSet and NSCountedSet inherit NSSet's.
+// NSSet.m and NSNull.m. CodingInitializers.m initializes the class clusters.
 
 import ObjectiveC
-internal import NashiRuntime
 
 extension NSSet {
     /// D11: the members of the other set as the objects they are, without a conversion through
@@ -30,7 +28,17 @@ extension NSSet: NSSecureCoding {
 
     @objc(encodeWithCoder:)
     public func encode(with coder: NSCoder) {
-        nashiUnimplemented("NSSet.encode(with:)")
+        // NSSet.md R1-R5 and NSCoding.md [CL]. Snapshot before calling the coder.
+        if let counted = self as? NSCountedSet {
+            let entries = allObjects.map { ($0, counted.count(for: $0)) }
+            coder.encode(entries.count, forKey: "NS.count")
+            for (index, entry) in entries.enumerated() {
+                coder.encode(entry.0, forKey: "NS.object\(index)")
+                coder.encode(entry.1, forKey: "NS.count\(index)")
+            }
+        } else {
+            NSArray(array: allObjects).encode(with: coder)
+        }
     }
 }
 
@@ -65,6 +73,22 @@ extension NSNull: NSSecureCoding, @unchecked Sendable {
 
     @objc(encodeWithCoder:)
     public func encode(with coder: NSCoder) {
-        nashiUnimplemented("NSNull.encode(with:)")
+        // NSSet.md R6 and NSCoding.md [CL]: the singleton has no instance fields.
     }
+}
+
+// Insert one distinct member with its stored multiplicity, without expanding it into copies.
+@_silgen_name("_NashiInsertCountedMember")
+private func insertCountedMember(_ set: NSCountedSet, _ member: AnyObject, _ count: Int) -> Bool
+
+@_cdecl("_NashiDecodeCountedSet")
+internal func decodeCountedSet(_ coder: NSCoder, _ set: NSCountedSet) -> Bool {
+    let size = coder.decodeInteger(forKey: "NS.count")
+    guard size >= 0, coder.error == nil else { return false }
+    for index in 0..<size {
+        guard let object = decodeMember(coder, forKey: "NS.object\(index)") else { return false }
+        let count = coder.decodeInteger(forKey: "NS.count\(index)")
+        guard count > 0, coder.error == nil, insertCountedMember(set, object as AnyObject, count) else { return false }
+    }
+    return true
 }

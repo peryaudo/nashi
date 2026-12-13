@@ -218,6 +218,25 @@ open class NSKeyedUnarchiver: NSCoder {
 
     open override func decodeObject(forKey key: String) -> Any? {
         guard let value = field(key) else { return nil }
+        return resolve(value)
+    }
+
+    // Y10, S10. Resolve every reference under the enclosing allowed-class list.
+    internal func decodeReferences(forKey key: String) -> [Any]? {
+        guard error == nil else { return nil }
+        guard let list = field(key) as? NSArray else { return corrupt(nil) }
+        var members: [Any] = []
+        for item in list {
+            guard let object = resolve(item), error == nil else {
+                if error == nil { failWithError(codingError()) }
+                return nil
+            }
+            members.append(object)
+        }
+        return members
+    }
+
+    private func resolve(_ value: Any) -> Any? {
         guard let uid = value as? KeyedArchiverUID else { return corrupt(nil) }
         let index = Int(uid.value)
         if index == 0 { return nil }

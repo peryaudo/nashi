@@ -54,12 +54,26 @@ open class NSDate: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
 
     @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
-        nashiUnimplemented("NSDate.init(coder:)")
+        // NSCoding.md Y14. The interval is a real, including nonfinite values.
+        if coder.allowsKeyedCoding {
+            interval = coder.decodeDouble(forKey: "NS.time")
+        } else {
+            var seconds = 0.0
+            coder.decodeValue(ofObjCType: "d", at: &seconds)
+            interval = seconds
+        }
+        guard coder.error == nil else { return nil }
+        super.init()
     }
 
     @objc(encodeWithCoder:)
     open func encode(with coder: NSCoder) {
-        nashiUnimplemented("NSDate.encode(with:)")
+        var seconds = timeIntervalSinceReferenceDate
+        if coder.allowsKeyedCoding {
+            coder.encode(seconds, forKey: "NS.time")
+        } else {
+            coder.encodeValue(ofObjCType: "d", at: &seconds)
+        }
     }
 
     /// True (docs/spec/Foundation/ValueClasses.md, R1).

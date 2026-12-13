@@ -111,7 +111,7 @@ if CommandLine.arguments.count > 1 {
     case "mutable-init-coder": _ = NSMutableSet(coder: NSCoder())
     case "counted-init-coder": _ = NSCountedSet(coder: NSCoder())
     case "encode-with": set(["a"]).encode(with: NSCoder())
-    case "null-init-coder": _ = NSNull(coder: NSCoder())
+    case "null-init-coder": precondition(NSNull(coder: NSCoder()) === NSNull())
     case "null-encode-with": NSNull().encode(with: NSCoder())
     default: break
     }

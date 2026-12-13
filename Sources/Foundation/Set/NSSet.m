@@ -100,16 +100,16 @@ static NSUInteger counterAt(const NashiTable *table, NSUInteger bucket) {
     return (NSUInteger)(uintptr_t)table->values[bucket];
 }
 
-// Adds the object with the counter 1 unless an equal one is a member; whether it was added.
+// Adds the object with its counter unless an equal one is a member; whether it was added.
 // The table is searched again when retaining the object changed it.
-static BOOL addAbsent(NashiTable *table, id object) {
+static BOOL insertAbsent(NashiTable *table, id object, NSUInteger count, BOOL fillsBuckets) {
     for (;;) {
         NashiTablePlace place;
         if (_NashiTableFind(table, object, &place) != NSNotFound) {
             return NO;
         }
         [object retain];
-        if (_NashiSetTableInsert(table, &place, object, (void *)(uintptr_t)1, YES)) {
+        if (_NashiSetTableInsert(table, &place, object, (void *)(uintptr_t)count, fillsBuckets)) {
             return YES;
         }
         [object release];
@@ -121,7 +121,7 @@ static BOOL addMember(NashiTable *table, id object, const char *api) {
     if (object == nil) {
         NASHI_UNIMPLEMENTED(api);
     }
-    return addAbsent(table, object);
+    return insertAbsent(table, object, 1, YES);
 }
 
 // Raises the counter of an equal member, or adds the object with the counter 1, searching again
@@ -813,7 +813,7 @@ static NSSet *adding(NSSet *set, const id *others, NSUInteger otherCount) {
     if (object == nil) {
         NASHI_UNIMPLEMENTED("NSMutableSet.add(_:)");
     }
-    if (addAbsent(&_table, object)) {
+    if (insertAbsent(&_table, object, 1, YES)) {
         _mutations++;
     }
 }
@@ -966,6 +966,13 @@ static NSCountedSet *countedCopy(const NashiTable *table) {
     _NashiTableCopy(&copy->_table, table);
     retainKeys(&copy->_table);
     return copy;
+}
+
+// NSSet.md R3. Archive entries must be distinct and have a positive counter.
+_Bool _NashiInsertCountedMember(NSCountedSet *set, id object, NSInteger count) {
+    if (!insertAbsent(&set->_table, object, count, NO)) return 0;
+    set->_mutations++;
+    return 1;
 }
 
 @implementation NSCountedSet

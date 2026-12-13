@@ -21,23 +21,35 @@ final class SetTests: XCTestCase {
         try expectChecks(247, of: try FrameworkBuild.made().program("Sets", in: setPrograms))
     }
 
-    /// The primitive members no subclass overrides, a negative capacity, a nil member, the
-    /// key-value coding of the root class and the coding members, which wait for the archivers
-    /// (Foundation/NSCoding), are unimplemented and say so.
+    /// The primitive members no subclass overrides, a negative capacity, a nil member and the
+    /// key-value coding of the root class are unimplemented and say so.
     func testWhatWaitsForAnotherAreaIsUnimplemented() throws {
         let program = try FrameworkBuild.made().program("Sets", in: setPrograms)
         for (argument, api) in [("bare-count", "NSSet.count"), ("bare-member", "NSSet.member(_:)"), ("bare-enumerator", "NSSet.objectEnumerator()"),
                                 ("bare-init", "NSSet.init(objects:count:)"), ("bare-add", "NSMutableSet.add(_:)"), ("bare-remove", "NSMutableSet.remove(_:)"),
                                 ("capacity", "NSMutableSet.init(capacity:)"), ("counted-capacity", "NSCountedSet.init(capacity:)"),
                                 ("nil-member", "NSSet.init(objects:count:)"), ("value-at", "NSObject.value(forKey:)"),
-                                ("value-of-string", "NSObject.value(forKey:)"), ("set-value-of-string", "NSObject.setValue(_:forKey:)"),
-                                ("init-coder", "NSSet.init(coder:)"), ("mutable-init-coder", "NSSet.init(coder:)"), ("counted-init-coder", "NSSet.init(coder:)"),
-                                ("encode-with", "NSSet.encode(with:)"), ("null-init-coder", "NSNull.init(coder:)"), ("null-encode-with", "NSNull.encode(with:)")] {
+                                ("value-of-string", "NSObject.value(forKey:)"), ("set-value-of-string", "NSObject.setValue(_:forKey:)")] {
             try expectUnimplemented(api, of: program, reaching: argument)
         }
         let ended = try execute([program.path, "nothing"], seconds: 120)
         XCTAssertEqual(ended.output, "returned from nothing\n")
         XCTAssertEqual(ended.status, 0)
+    }
+
+    func testCodingMembersUsePrimitivesOnlyForStoredState() throws {
+        let program = try FrameworkBuild.made().program("Sets", in: setPrograms)
+        for argument in ["init-coder", "mutable-init-coder"] {
+            try expectAbstractCoder("containsValue(forKey:)", of: program, reaching: argument)
+        }
+        try expectAbstractCoder("decodeInt64(forKey:)", of: program, reaching: "counted-init-coder")
+        try expectAbstractCoder("encode(_:forKey:)", of: program, reaching: "encode-with")
+        for argument in ["null-init-coder", "null-encode-with"] {
+            let ended = try execute([program.path, argument], seconds: 120)
+            XCTAssertEqual(ended.status, 0)
+            XCTAssertEqual(ended.output, "returned from \(argument)\n")
+            XCTAssertEqual(ended.errors, "")
+        }
     }
 
     /// The declarations have the Swift types of the pages, and what the pages make impossible

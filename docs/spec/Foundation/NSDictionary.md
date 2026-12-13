@@ -792,6 +792,13 @@ fact of the compiler, not of the pages, and the compiler decides what source can
 - R4. `NSDictionary(coder:)` reached through `unarchivedDictionary(ofKeyClass: NSString.self,
   objectClass: NSNumber.self, from:)` of the archive of `{"a": 1}`: the count and the value.
 
+In `r1_round_trip` and `r2_mutable_kept` both reads yield equal dictionaries.
+The latter result is mutable even though the reader names only the base dictionary
+class. In `r3_disallowed_class` omitting the number class still gives a nonnil
+result without throwing. In `r4_unarchivedDictionary` the count and the value
+are both 1. See [NSCoding](NSCoding.md) K5, Y10, Y10a and Y15 for secure support,
+the keys and the archived classes.
+
 ### O: the option sets and the enumerator class
 
 - O1. `rawValue` of `NSEnumerationOptions.concurrent`, `.reverse`, `NSSortOptions.concurrent`,

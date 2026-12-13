@@ -140,12 +140,33 @@ open class NSData: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
 
     @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
-        nashiUnimplemented("NSData.init(coder:)")
+        // ValueClasses.md R2, NSCoding.md [CL]. Copy while the coder owns the buffer.
+        super.init()
+        var length = 0
+        let buffer: UnsafeRawPointer?
+        if coder.allowsKeyedCoding {
+            guard let bytes = coder.decodeBytes(forKey: "NS.data", returnedLength: &length) else { return nil }
+            buffer = UnsafeRawPointer(bytes)
+        } else {
+            buffer = UnsafeRawPointer(coder.decodeBytes(withReturnedLength: &length))
+        }
+        guard length >= 0, buffer != nil || length == 0, coder.error == nil else { return nil }
+        keepCopy(of: buffer, length)
     }
 
     @objc(encodeWithCoder:)
     open func encode(with coder: NSCoder) {
-        nashiUnimplemented("NSData.encode(with:)")
+        // A nil pointer would encode a nil reference instead of empty data.
+        var empty: UInt8 = 0
+        let size = length
+        withUnsafePointer(to: &empty) { start in
+            let buffer = size == 0 ? start : bytes.assumingMemoryBound(to: UInt8.self)
+            if coder.allowsKeyedCoding {
+                coder.encodeBytes(buffer, length: size, forKey: "NS.data")
+            } else {
+                coder.encodeBytes(buffer, length: size)
+            }
+        }
     }
 
     /// True for both classes (docs/spec/Foundation/ValueClasses.md, R1).

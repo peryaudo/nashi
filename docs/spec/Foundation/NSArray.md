@@ -1387,6 +1387,14 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   An archive of an array holding a string, unarchived allowing only `NSArray`: whether it threw,
   and `domain` and `code` if so.
 
+In `r1_archive_immutable` and `r2_archive_mutable`, both reads yield equal arrays
+and only the second is mutable. In `r2_archive_nested_mutable` the outer array is
+immutable and the inner one mutable. In `r3_archive_empty_immutable` and
+`r3_archive_empty_mutable` both counts are zero and each keeps its mutability.
+Both classes report true in `r4_supports_secure_coding`. The read allowing only
+the array class does not throw in `r4_unarchive_only_nsarray`. See
+[NSCoding](NSCoding.md) Y10, Y10a and Y15 for the keys and archived classes.
+
 ### O: the option set
 
 - O1. The raw values of `NSBinarySearchingOptions.firstEqual`, `.lastEqual` and

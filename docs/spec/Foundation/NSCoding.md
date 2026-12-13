@@ -56,6 +56,7 @@ pages named. The exact URL of each symbol is in `api-docs/Foundation.json` under
 
 | Tag | Source |
 |---|---|
+| [CL] | https://github.com/swiftlang/swift-corelibs-foundation/tree/swift-6.4.3-RELEASE (observations of the official Swift 6.4.3 Linux release on 2026-12-12, separate from the simulator) |
 | [Cg] | https://developer.apple.com/documentation/foundation/nscoding (overview, conforming types) and its two member pages `init(coder:)`, `encode(with:)` |
 | [SC] | https://developer.apple.com/documentation/foundation/nssecurecoding (overview, conforming types) and its member page `supportssecurecoding` |
 | [Co] | https://developer.apple.com/documentation/foundation/nscoder (the lists of members and conformances, inherited by) |
@@ -1605,11 +1606,36 @@ These cases lack direct observations. The inputs that would settle them are name
   also try `decodeObject(of:forKey:)` with only that subclass allowed. In particular,
   the string results above leave open what happens when `NSString` is omitted.
 
+### Collection and value coding members
+
+- Inspect the XML object tables of a set of strings, a mutable singleton set,
+  a counted set of `a`, `a`, `b`, null and two bytes of mutable data on the simulator.
+  The round trips in NSSet R1–R6 and ValueClasses R2 do not expose the fields.
+  Nashi follows the tables read with `PropertyListSerialization` from secure XML
+  archives made by [CL]. Plain and mutable sets have an inline `NS.objects` list of
+  references. Counted sets have a distinct-member count `NS.count` and pairs
+  `NS.object0`, `NS.count0`, etc. Null has just a class reference. Mutable data
+  has an inline byte string `NS.data`.
+- Pass a recording coder to both coding methods for the same inputs, empty data and
+  a fractional date, with and without keyed coding. For custom keyed coders Nashi
+  pairs the Y10a indexed calls with indexed reads and uses the same scheme for
+  ordinary sets. It uses the archive fields above for counted sets and data, and
+  Y14 for dates. A recording coder on [CL] saw sequential bytes from data even
+  with keys enabled. Nashi pairs sequential bytes only on a keyless coder, where
+  dates use a double (D6). Collections use keyed primitives (D3).
+- For malformed input, try a null member reference, an unequal number of keys
+  and values, a negative distinct count, duplicate counted members and zero or
+  negative multiplicities. Nashi rejects these inputs. Try a count of `Int.max`
+  for one member to distinguish storing the counter from expanding the set.
+- Repeat Y15 with mutable array and dictionary subclasses. Nashi uses the
+  corresponding mutable cluster class as for the immutable classes in Y15.
+
 ## For the implementer
 
 The baseline is followed by the carrier `Foundation/NSCodingSources` (ADR-0055). The base
 declarations live with Formatter in FoundationEssentials. The keyed coders use the existing
 property-list implementation, including its binary and XML UID support (the adaptations of
 Apple's swift-corelibs-foundation in `CFBinaryPList.swift` and `CFPropertyList*.swift`).
-The carrier's target programs are Coders and Archives. The later area item owns the
+The carrier's target programs are Coders and Archives. CodingMembers exercises the
+collection and value classes in secure binary and XML archives. The later area item owns the
 target listing as the line `Foundation/NSCodingListing`.

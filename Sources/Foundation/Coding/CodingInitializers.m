@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 // Required initializers of imported classes (NSCoding.md R1, R2, R6, R11).
 #import <Foundation/NSCoder.h>
-#import "../Root/NashiUnimplemented.h"
 
 extern NSString *_NashiDecodeString(NSCoder *);
 extern NSError *_NashiDecodeError(NSCoder *);
 extern NSArray *_NashiDecodeArray(NSCoder *);
 extern NSDictionary *_NashiDecodeDictionary(NSCoder *);
+extern _Bool _NashiDecodeCountedSet(NSCoder *, NSCountedSet *);
 
 @implementation NSString (NSCoding)
 - (instancetype)initWithCoder:(NSCoder *)coder {
@@ -44,18 +44,23 @@ extern NSDictionary *_NashiDecodeDictionary(NSCoder *);
 }
 @end
 
-// The unimplemented initializers never return to initialize self.
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wobjc-designated-initializers"
 @implementation NSSet (NSCoding)
 - (instancetype)initWithCoder:(NSCoder *)coder {
-    NASHI_UNIMPLEMENTED("NSSet.init(coder:)");
+    if ([self isKindOfClass:[NSCountedSet class]]) {
+        self = [self init];
+        if (self && _NashiDecodeCountedSet(coder, (NSCountedSet *)self)) return self;
+    } else {
+        NSArray *members = _NashiDecodeArray(coder);
+        if (members) return [self initWithArray:members];
+    }
+    [self release];
+    return nil;
 }
 @end
 
 @implementation NSNull (NSCoding)
 - (instancetype)initWithCoder:(NSCoder *)coder {
-    NASHI_UNIMPLEMENTED("NSNull.init(coder:)");
+    // NSSet.md D46, R6. Allocation already returned the singleton.
+    return [self init];
 }
 @end
-#pragma clang diagnostic pop

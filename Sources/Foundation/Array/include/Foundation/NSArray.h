@@ -10,8 +10,7 @@
 // the members that take a block, an IndexSet, a Comparator or Data, the members the pages give
 // only to Swift (`init(arrayLiteral:)`, `init(objects:)`, `init(array:)` of an NSArray,
 // `makeIterator()`), the members that need NSString's path and text members, the members
-// that write and read property-list files, and `init(coder:)`, which waits for a class the target
-// lacks.
+// that write and read property-list files. The coding members are in Sources/Foundation/Coding.
 //
 // The option set of the binary search is declared from
 // https://developer.apple.com/documentation/foundation/nsbinarysearchingoptions; Swift imports

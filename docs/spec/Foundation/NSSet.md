@@ -536,7 +536,8 @@ run answered".
   `m.setSet(["a"])` build with literals; whether passing an `NSSet` variable to them builds
   without a cast, with `as Set<AnyHashable>`, or only with `as!`.
 - K11. Whether `NSSet.supportsSecureCoding` and `NSNull.supportsSecureCoding` build and what
-  each answers (a `Bool`).
+  each answers (a `Bool`). Both report true (`k11_supports_secure_coding_nsset`,
+  `k11_supports_secure_coding_nsnull`).
 
 ### C: creating
 
@@ -912,6 +913,19 @@ run answered".
   `unarchivedObject(ofClass: NSNull.self, from:)`: "is nil"; whether the result is `===` to
   `NSNull()` (D46). An `NSSet` holding `NSNull()` and a string, round trip with `NSNull.self`
   among the classes: the count and whether it `contains(NSNull())`.
+
+The secure archives succeed in all these cases.
+
+- `r1_round_trip_mixed` gives an equal immutable set and `r1_round_trip_empty`
+  gives count zero. Both `r2_mutable_source_allow_nsmutableset` and
+  `r2_mutable_source_allow_nsset` give mutable sets of count two.
+- `r3_counted_allowed` gives a counted set of two members with counters 3 and 1.
+  `r3_counted_only_nsset` also returns a counted set of two members.
+- `r4_numbers_not_allowed` returns a nonnil result without throwing.
+  `r5_unarchive_of_class` returns two members, `a` and `b`.
+- `r6_null_round_trip` returns the identical singleton. `r6_set_with_null` returns
+  a set of count two containing null. See [NSCoding](NSCoding.md) under
+  “Not probed” for the choice of archive fields.
 
 ### Z: NSNull
 

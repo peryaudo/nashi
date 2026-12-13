@@ -46,11 +46,26 @@ internal func decodeError(_ coder: NSCoder) -> NSError? {
     return NSError(domain: domain as String, code: code, userInfo: info)
 }
 
+// D2, D9. NSKeyedUnarchiver keeps the enclosing allowed classes active as it
+// resolves references. Give another secure coder that same list explicitly.
+internal func decodeMember(_ coder: NSCoder, forKey key: String) -> Any? {
+    if coder.requiresSecureCoding && !(coder is NSKeyedUnarchiver) {
+        let allowed: [AnyClass]? = coder.allowedClasses?.compactMap { $0.base as? AnyClass }
+        return coder.decodeObject(of: allowed, forKey: key)
+    }
+    return coder.decodeObject(forKey: key)
+}
+
 extension NSArray {
     // docs/spec/Foundation/NSCoding.md K5.
     public class var supportsSecureCoding: Bool { true }
 
     public func encode(with coder: NSCoder) {
+        if let archive = coder as? NSKeyedArchiver {
+            archive.encodeReferences((0..<count).map { object(at: $0) }, forKey: "NS.objects")
+            return
+        }
+        // NSCoding.md Y10a: other keyed coders see indexed calls.
         for index in 0..<count {
             coder.encode(object(at: index), forKey: "NS.object.\(index)")
         }
@@ -59,11 +74,16 @@ extension NSArray {
 
 @_cdecl("_NashiDecodeArray")
 internal func decodeArray(_ coder: NSCoder) -> NSArray? {
+    if let archive = coder as? NSKeyedUnarchiver {
+        guard let members = archive.decodeReferences(forKey: "NS.objects") else { return nil }
+        return NSArray(array: members)
+    }
     var objects: [Any] = []
     while coder.containsValue(forKey: "NS.object.\(objects.count)") {
-        guard let item = coder.decodeObject(forKey: "NS.object.\(objects.count)") else { return nil }
+        guard let item = decodeMember(coder, forKey: "NS.object.\(objects.count)") else { return nil }
         objects.append(item)
     }
+    guard coder.error == nil else { return nil }
     return NSArray(array: objects)
 }
 
@@ -72,6 +92,12 @@ extension NSDictionary {
     public class var supportsSecureCoding: Bool { true }
 
     public func encode(with coder: NSCoder) {
+        if let archive = coder as? NSKeyedArchiver {
+            let entries = Array(self)
+            archive.encodeReferences(entries.map { $0.key }, forKey: "NS.keys")
+            archive.encodeReferences(entries.map { $0.value }, forKey: "NS.objects")
+            return
+        }
         for (index, entry) in enumerated() {
             coder.encode(entry.key, forKey: "NS.key.\(index)")
             coder.encode(entry.value, forKey: "NS.object.\(index)")
@@ -81,13 +107,23 @@ extension NSDictionary {
 
 @_cdecl("_NashiDecodeDictionary")
 internal func decodeDictionary(_ coder: NSCoder) -> NSDictionary? {
+    if let archive = coder as? NSKeyedUnarchiver {
+        guard let keys = archive.decodeReferences(forKey: "NS.keys") as? [any NSCopying],
+              let values = archive.decodeReferences(forKey: "NS.objects"),
+              keys.count == values.count else {
+            if coder.error == nil { coder.failWithError(codingError()) }
+            return nil
+        }
+        return NSDictionary(objects: values, forKeys: keys)
+    }
     var keys: [any NSCopying] = []
     var values: [Any] = []
     while coder.containsValue(forKey: "NS.key.\(keys.count)") {
-        guard let key = coder.decodeObject(forKey: "NS.key.\(keys.count)") as? NSCopying,
-              let value = coder.decodeObject(forKey: "NS.object.\(keys.count)") else { return nil }
+        guard let key = decodeMember(coder, forKey: "NS.key.\(keys.count)") as? NSCopying,
+              let value = decodeMember(coder, forKey: "NS.object.\(keys.count)") else { return nil }
         keys.append(key)
         values.append(value)
     }
+    guard coder.error == nil else { return nil }
     return NSDictionary(objects: values, forKeys: keys)
 }

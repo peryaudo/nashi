@@ -98,7 +98,7 @@ struct Problem: CustomNSError {
     var errorUserInfo: [String: Any] { ["key": "message"] }
 }
 
-// D1, D14, Y15. Inheriting a coding implementation preserves the application class.
+// D1, D14, Y15. Check which inherited encoders preserve the application class.
 final class AppError: NSError, @unchecked Sendable {}
 final class AppNumber: NSNumber, @unchecked Sendable {
     required init?(coder: NSCoder) {
@@ -140,8 +140,20 @@ check(try roundTrip(AppError(domain: "app", code: 41)).code == 41)
 check(try roundTrip(AppNumber(value: UInt64.max)).uint64Value == UInt64.max)
 check(try roundTrip(AppMutableString(string: "text")) as String == "text")
 check(try roundTrip(EmptyString()).length == 0)
-check(try roundTrip(AppArray(array: ["item"])).firstObject as? String == "item")
-check(try roundTrip(AppDictionary(dictionary: ["key": 8])).object(forKey: "key") as? Int == 8)
+// Y15. The archived collection class is the base. Mapping it back exercises the
+// inherited initializers of the application classes with the same contents.
+func inheritedCollection<T: NSObject & NSSecureCoding>(_ object: T, base: AnyClass) throws -> T {
+    let data = try archive(object)
+    expectError(NSCoderReadCorruptError) {
+        try NSKeyedUnarchiver.unarchivedObject(ofClass: T.self, from: data)
+    }
+    let reader = try NSKeyedUnarchiver(forReadingFrom: data)
+    reader.setClass(T.self, forClassName: NSStringFromClass(base))
+    defer { reader.finishDecoding() }
+    return reader.decodeObject(of: T.self, forKey: NSKeyedArchiveRootObjectKey)!
+}
+check(try inheritedCollection(AppArray(array: ["item"]), base: NSArray.self).firstObject as? String == "item")
+check(try inheritedCollection(AppDictionary(dictionary: ["key": 8]), base: NSDictionary.self).object(forKey: "key") as? Int == 8)
 
 let a = Node("a")
 let b = Node("b")

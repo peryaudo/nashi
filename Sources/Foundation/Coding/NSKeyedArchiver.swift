@@ -145,12 +145,13 @@ open class NSKeyedArchiver: NSCoder {
     // private bases in swiftlang/swift stdlib/public/stubs/SwiftNativeNSXXXBase.mm.gyb.
     private func archiveClass(_ object: AnyObject) -> AnyClass {
         let cls: AnyClass = type(of: object)
+        // Y15: inherited collection coding describes the cluster, even for an app subclass.
+        if object is NSArray { return object is NSMutableArray ? NSMutableArray.self : NSArray.self }
+        if object is NSDictionary { return object is NSMutableDictionary ? NSMutableDictionary.self : NSDictionary.self }
         switch String(cString: class_getName(cls)) {
         case "_NashiUTF16String": return NSString.self
-        case "_NashiObjectArray": return NSArray.self
-        case "_NashiMutableObjectArray": return NSMutableArray.self
-        case "_NashiDictionary": return NSDictionary.self
-        case "_NashiMutableDictionary": return NSMutableDictionary.self
+        case "_NashiSet", "_NashiSingleObjectSet": return NSSet.self
+        case "_NashiMutableSet": return NSMutableSet.self
         case "__SwiftNativeNSError": return NSError.self
         default: break
         }
@@ -158,8 +159,7 @@ open class NSKeyedArchiver: NSCoder {
         while let base = parent {
             switch String(cString: class_getName(base)) {
             case "__SwiftNativeNSStringBase": return NSString.self
-            case "__SwiftNativeNSArrayBase": return NSArray.self
-            case "__SwiftNativeNSDictionaryBase": return NSDictionary.self
+            case "__SwiftNativeNSSetBase": return NSSet.self
             default: parent = class_getSuperclass(base)
             }
         }
@@ -175,27 +175,42 @@ open class NSKeyedArchiver: NSCoder {
         }
         let object = value as AnyObject
         let id = ObjectIdentifier(object)
-        if let known = identities[id] {
-            scope.fields.setObject(known, forKey: field)
-            return
-        }
-        held.append(object)
-        if conditional {
+        if conditional && identities[id] == nil {
+            held.append(object)
             let placeholder = KeyedArchiverUID(0)
             pending[id, default: []].append((scope, field, placeholder))
             scope.fields.setObject(placeholder, forKey: field)
             return
         }
+        if let uid = reference(to: object) {
+            scope.fields.setObject(uid, forKey: field)
+        }
+    }
+
+    // NSCoding.md Y10. The list is inline, each member uses the same table as a single object.
+    internal func encodeReferences(_ members: [Any], forKey key: String) {
+        precondition(finished == nil)
+        var references: [KeyedArchiverUID] = []
+        for member in members {
+            guard let uid = reference(to: member as AnyObject) else { return }
+            references.append(uid)
+        }
+        put(NSArray(array: references), at: key)
+    }
+
+    private func reference(to object: AnyObject) -> KeyedArchiverUID? {
+        let id = ObjectIdentifier(object)
+        if let known = identities[id] { return known }
+        held.append(object)
         guard let coding = object as? NSCoding,
               !secure || (type(of: object) as? NSSecureCoding.Type)?.supportsSecureCoding == true else {
             guard throwsOnFailure else { fatalError("Object does not support the requested coding") }
             encodingFailure = codingError(NSCoderInvalidValueError)
-            return
+            return nil
         }
 
         let reference = KeyedArchiverUID(UInt32(objects.count))
         identities[id] = reference
-        scope.fields.setObject(reference, forKey: field)
         for (owner, key, placeholder) in pending.removeValue(forKey: id) ?? [] {
             if owner.fields.object(forKey: key) as AnyObject? === placeholder {
                 owner.fields.setObject(reference, forKey: key)
@@ -205,10 +220,10 @@ open class NSKeyedArchiver: NSCoder {
         // R1, R4, R9 and PropertyList.md D2. Only the built-in immutable
         // values can be leaves. Frozen strings use NSMutableString (NSString.md O-M).
         let cls: AnyClass = archiveClass(object)
-        if cls == NSString.self || cls == NSNumber.self || cls == NSData.self || cls == NSDate.self ||
+        if cls == NSString.self || cls == NSNumber.self || cls == NSData.self ||
             (cls == NSMutableString.self && object.copy() as AnyObject === object) {
             objects.append(object)
-            return
+            return reference
         }
         // Publish both the reference and the new scope before calling the object's encoder.
         let parent = scope
@@ -217,6 +232,7 @@ open class NSKeyedArchiver: NSCoder {
         coding.encode(with: self)
         scope.fields.setObject(classReference(cls), forKey: "$class" as NSString)
         scope = parent
+        return reference
     }
 
     private func escaped(_ key: String) -> String {

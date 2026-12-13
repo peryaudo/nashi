@@ -1096,6 +1096,12 @@ With the default zone set to `Asia/Tokyo` (see "Means of observation").
   `is NSMutableData` and can be appended to), an `NSDate` of 0.5 (the interval, exactly).
   The archive's bytes are not recorded here.
 
+All three report true in `r1_supports_secure_coding`. Both `r2_nsdata_5` and
+`r2_nsdata_0` return nonnil objects with the original bytes. In `r2_nsmutabledata`
+the mutable result holds 1, 2, 3 and appending 4 gives 1, 2, 3, 4. The result in
+`r2_nsdate_0_5` is exactly 0.5. See [NSCoding](NSCoding.md) Y14 for date and
+immutable data representations and “Not probed” for the mutable data field.
+
 ### X: together
 
 - X1. An `NSData` as a dictionary key: two distinct objects of equal bytes set in an
@@ -1348,8 +1354,8 @@ Not a statement about Apple's behavior.
 
 - The area is a baseline area until `Foundation/ValueClassesListing` lists it. The classes are on
   the target since `Foundation/ValueClassesSources` (`Sources/Foundation/Data/`,
-  `Sources/Foundation/Date/`); `init(coder:)` and `encode(with:)` trap as unimplemented until the
-  coding members come (ADR-0055). What the probes still lack there is in `docs/known-gaps.md`.
+  `Sources/Foundation/Date/`). `Foundation/CodingMembers` implements the coding methods
+  (ADR-0055). What the probes still lack there is in `docs/known-gaps.md`.
 - `NSMutableData.init(capacity:)` and `init(length:)` are designated initializers, as their
   pages show them (without `convenience`), so a subclass can chain to them; the class therefore
   overrides every initializer of `NSData`, which a subclass of it inherits in turn.

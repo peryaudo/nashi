@@ -12,7 +12,11 @@ final class CodingTests: XCTestCase {
     }
 
     func testObjectGraphsClassChecksAndCodingMembers() throws {
-        try expectChecks(65, of: try FrameworkBuild.made().program("Archives", in: codingPrograms))
+        try expectChecks(67, of: try FrameworkBuild.made().program("Archives", in: codingPrograms))
+    }
+
+    func testSecureCodingMembersInBinaryAndXML() throws {
+        try expectChecks(95, of: try FrameworkBuild.made().program("CodingMembers", in: codingPrograms))
     }
 
     func testKeyedValueMethodsRejectPointers() throws {
@@ -39,5 +43,18 @@ final class CodingTests: XCTestCase {
         XCTAssertEqual(normal.status, 0)
         XCTAssertEqual(normal.output, "returned from nothing\n")
         XCTAssertEqual(normal.errors, "")
+    }
+}
+
+extension XCTestCase {
+    // NSCoding.md D4-D5. Each entry point must now reach the coder's own primitive.
+    func expectAbstractCoder(_ primitive: String, of program: URL, reaching argument: String,
+                             file: StaticString = #filePath, line: UInt = #line) throws {
+        let ended = try execute([program.path, argument], seconds: 120)
+        XCTAssertTrue(ended.signalled, argument, file: file, line: line)
+        XCTAssertEqual(ended.output, "", argument, file: file, line: line)
+        XCTAssertTrue(ended.errors.contains("Fatal error: NSCoder.\(primitive) must be overridden by a concrete coder\n"),
+                      "\(argument): \(ended.errors)", file: file, line: line)
+        XCTAssertFalse(ended.errors.contains("unimplemented API"), argument, file: file, line: line)
     }
 }

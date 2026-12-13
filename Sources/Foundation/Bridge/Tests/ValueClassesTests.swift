@@ -56,16 +56,18 @@ final class ValueClassesTests: XCTestCase {
         try expectEnds(try FrameworkBuild.made().program("Dates", in: datePrograms), [("subclass-forwards", abstract), ("subclass-forwards-1970", abstract)])
     }
 
-    /// The coding members are declared and trap as unimplemented until the archivers are
-    /// (Foundation/NSCoding); so does a locale that is none.
-    func testUnimplementedMembersTrap() throws {
+    func testCodingMembersReachAbstractCoderPrimitives() throws {
         let data = try FrameworkBuild.made().program("DataObjects", in: dataPrograms)
-        try expectUnimplemented("NSData.init(coder:)", of: data, reaching: "init-coder")
-        try expectUnimplemented("NSData.init(coder:)", of: data, reaching: "mutable-init-coder")
-        try expectUnimplemented("NSData.encode(with:)", of: data, reaching: "encode-with")
         let dates = try FrameworkBuild.made().program("Dates", in: datePrograms)
-        try expectUnimplemented("NSDate.init(coder:)", of: dates, reaching: "init-coder")
-        try expectUnimplemented("NSDate.encode(with:)", of: dates, reaching: "encode-with")
+        for program in [data, dates] {
+            try expectAbstractCoder("decodeValue(ofObjCType:at:)", of: program, reaching: "init-coder")
+            try expectAbstractCoder("encodeValue(ofObjCType:at:)", of: program, reaching: "encode-with")
+        }
+        try expectAbstractCoder("decodeValue(ofObjCType:at:)", of: data, reaching: "mutable-init-coder")
+    }
+
+    func testUnimplementedMembersTrap() throws {
+        let dates = try FrameworkBuild.made().program("Dates", in: datePrograms)
         try expectUnimplemented("NSDate.description(with:)", of: dates, reaching: "description-dictionary")
     }
 }
