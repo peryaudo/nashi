@@ -302,7 +302,7 @@ golden of that text; each is repaired under its id.
 - `Foundation/UUID` appears once in `conformance/TARGET_AREAS.txt`.
   At commit `8b91788bf`, `make conform FILTER=Foundation/UUID` exited 0 and reported
   `Foundation/UUID: public 186/186 PASS` against the Nashi target, including the Linux compile
-  check for `random(using:)`. Reruns from `5b1924a02`, `71217d18d`, and `4f1c989c1`
+  check for `random(using:)`. Reruns through `42adc9827`
   returned `state=exited` and `exit=killed` from `harness/long-run` before the judge issued
   a verdict. The latest rerun printed only the `tools/conform --filter Foundation/UUID`
   invocation. The API index, public probe sources, goldens, target area list, and UUID
