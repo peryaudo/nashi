@@ -198,6 +198,11 @@ must name the occupied class, including `__NSMallocBlock__` for the heap.
 
 ### Stack and global classes
 
+The public goldens settle one of the three ELF registrations: N1–N5 and N8
+record `__NSMallocBlock__` directly below `NSBlock`. Closing the remaining
+README point requires the original, pre-copy Objective-C class chains for both
+storage kinds below. Swift copy identity alone cannot supply those chains.
+
 The ELF port currently registers both classes under their storage symbols
 directly below `NSBlock`. The native tests check the chains on Linux. The two
 registrations in `ThirdParty/objc4/elf/objc-blocks-elf.mm` still need simulator
