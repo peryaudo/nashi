@@ -15,9 +15,19 @@
       "key": "field_at_least_pid_digits",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "field_extra_width_over_pid_digits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "short_pid_field_unpadded",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "573af2b052840157e17dfde30f2ef8a2d10228d4c10ac980842f781417614254"
+  "source_sha256": "c5e53f8ecd03488d2ff8707487733edef621dc96acc88f035eb1c1c8fd68f61c"
 }
