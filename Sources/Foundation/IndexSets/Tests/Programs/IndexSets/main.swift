@@ -342,7 +342,12 @@ for bytes in invalid { try checkCorrupt(2, bytes: bytes) }
 final class SequentialCoder: NSCoder {
     var fields: [UInt32] = []
     var offset = 0
+    var failures: [NSError] = []
     override var decodingFailurePolicy: DecodingFailurePolicy { .setErrorAndReturn }
+    override func failWithError(_ error: any Error) {
+        failures.append(error as NSError)
+        super.failWithError(error)
+    }
     override func encodeValue(ofObjCType type: UnsafePointer<CChar>, at addr: UnsafeRawPointer) {
         precondition(String(cString: type) == "I")
         fields.append(addr.load(as: UInt32.self))
@@ -368,10 +373,27 @@ do {
     let wide = SequentialCoder()
     NSIndexSet(index: Int(UInt32.max) + 1).encode(with: wide)
     check(wide.fields == [1, 0, 1], "unkeyed fields hold the low 32 bits")
+    let previous = NSError(domain: "SequentialCoder", code: 1)
+    wide.failWithError(previous)
+    check(NSIndexSet(coder: wide).map(ranges) == [[0, 1]] && wide.offset == 3 &&
+          wide.failures.count == 1 && wide.error as NSError? === previous,
+          "an earlier failure permits a complete unkeyed record including a zero location")
+    let missingCount = SequentialCoder()
+    check(NSIndexSet(coder: missingCount) == nil && missingCount.failures.count == 1 &&
+          missingCount.failures.first === (missingCount.error as NSError?), "missing count reported once")
     let truncated = SequentialCoder()
     truncated.fields = [UInt32.max, 1]
     check(NSIndexSet(coder: truncated) == nil && truncated.offset == 2 &&
           (truncated.error as NSError?)?.code == NSCoderReadCorruptError, "stop at a missing unkeyed field")
+    check(truncated.failures.count == 1 && truncated.failures.first === (truncated.error as NSError?),
+          "the coder's failure for the missing length is the only report")
+    let incomplete = SequentialCoder()
+    incomplete.fields = [1]
+    incomplete.failWithError(previous)
+    check(NSIndexSet(coder: incomplete) == nil && incomplete.offset == 1 && incomplete.failures.count == 2 &&
+          incomplete.failures.last === (incomplete.error as NSError?) &&
+          incomplete.failures.last?.code == NSCoderReadCorruptError,
+          "a missing location replaces a previous error once")
     source.removeAllIndexes()
     source.add(in: R(-6, 9))
     check(ranges(source) == [[58, 6]], "negative range inserted into one word")

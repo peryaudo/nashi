@@ -48,28 +48,40 @@ open class NSIndexSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
     // docs/spec/Foundation/NSCoding.md D2 (NSSecureCoding).
     open class var supportsSecureCoding: Bool { true }
 
-    // NSIndexSet.md R7–R9. Secure decoders need the permitted class for the
-    // nested object. The base coder forwards the request to decodeObject(forKey:).
+    // NSIndexSet.md R5, R7–R9.
     @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
-        guard let decoded = NSIndexSet.decodeRanges(coder) else {
-            coder.failWithError(codingError())
+        let decoded: [Range<Int>]?
+        var missingField = false
+        if coder.allowsKeyedCoding {
+            decoded = NSIndexSet.decodeKeyedRanges(coder)
+        } else {
+            func read() -> Int? {
+                let previous = coder.error as NSError?
+                var field: UInt32 = 0
+                coder.decodeValue(ofObjCType: "I", at: &field, size: MemoryLayout<UInt32>.size)
+                // R5 supplies values even alongside a new error. A failed
+                // read leaves zero under setErrorAndReturn (NSCoding D11).
+                if field == 0, let error = coder.error as NSError?, error !== previous {
+                    missingField = true
+                    return nil
+                }
+                return Int(field)
+            }
+            guard let count = read() else { return nil }
+            decoded = NSIndexSet.decodeRanges(count: count, read: read)
+        }
+        guard let decoded else {
+            if !missingField { coder.failWithError(codingError()) }
             return nil
         }
         ranges = decoded
         super.init()
     }
 
-    private static func decodeRanges(_ coder: NSCoder) -> [Range<Int>]? {
-        if !coder.allowsKeyedCoding {
-            func read() -> Int? {
-                var field: UInt32 = 0
-                coder.decodeValue(ofObjCType: "I", at: &field, size: MemoryLayout<UInt32>.size)
-                return coder.error == nil ? Int(field) : nil
-            }
-            guard let count = read() else { return nil }
-            return decodeRanges(count: count, read: read)
-        }
+    // Secure decoders need the permitted class for the nested object.
+    // The base coder forwards the request to decodeObject(forKey:).
+    private static func decodeKeyedRanges(_ coder: NSCoder) -> [Range<Int>]? {
         let count = coder.decodeInteger(forKey: "NSRangeCount")
         if count <= 0 { return [] }
         if count == 1 {

@@ -668,10 +668,15 @@ Objective-C type and value. The keyed decoder logs requests and calls to
   -1), check the ranges before archiving, then decode and call `add(2)`.
   To check the packed form, record the keyed encoding of a set enumerating
   (-3, 1) and (128, 1). Nashi packs locations by bit pattern.
-- R5. The two [unkeyed error probes](#archive-fields-and-malformed-records-observed)
-  supply every field. To distinguish a missing field from an error accompanying
-  a value, supply only [1, 40] and report an error without writing a length.
-  The target rejects the incomplete record.
+- R5, R9. The two [unkeyed error probes](#archive-fields-and-malformed-records-observed)
+  supply every field. Try [1, 0, 3] with an error already set before the count,
+  then with a new error on the zero location. Also try [1, 40] with a new
+  error and no write for the length. Record the result and failure calls.
+  Nashi keeps a complete record with an earlier error. The unkeyed read
+  has no return value, so a zero written alongside a new error is
+  indistinguishable from an unwritten field. Nashi treats both as a failed
+  read (NSCoding D11) and leaves the coder's error in place without another
+  failure call.
 - R8. Only `r8_negative_length_data` exercises a packed negative length.
   Try two ranges with (12, -4), (66, -1) or (0, -1) first and (128, 1)
   second, each record separately. The three count-one data cases below never
