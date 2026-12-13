@@ -789,6 +789,10 @@ Each records one value (a probe that records nothing stops the run). `api-docs` 
 | `compile_unitconverterlinear_conformances` | `UnitConverterLinear:NSSecureCoding` | as above |
 | `compile_nsmeasurement_conformances` | `NSMeasurement:NSCopying`, `NSMeasurement:NSSecureCoding` | as above |
 
+The rows above name 69 symbols: 15 initializers, properties and methods, the 48 predefined
+units and 6 conformances. `UnitConverterLinear:Sendable` has no row, for the reason given at
+the head of "Members of the unit classes".
+
 ### Behavior probes for details left unspecified in the documentation
 
 Each item describes the inputs and what the public probe measures. The recorded results
