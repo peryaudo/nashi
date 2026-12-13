@@ -310,6 +310,9 @@ requirements of the protocol (`retain`, `release`, `autorelease`, `retainCount`,
 - S5. Class side: `NSObject.description()` (expected `"NSObject"` by D6),
   `NSObject.debugDescription()`, `Sub.description()` compared with `NSStringFromClass(Sub.self)`,
   and `Sub.debugDescription()` compared with `Sub.description()`.
+- S6. For a subclass overriding only the class method `description()`, record both class
+  methods' results and whether the inherited `debugDescription()` returns the override's
+  text as D7 suggests.
 
 ### C: class tests
 
@@ -458,6 +461,8 @@ omit the `.json` suffix.
   interpolating match the default format and reflecting gives `G`.
 - S5. `s5_class_description` gets NSObject for both root class methods. The subclass's two
   answers equal its `NSStringFromClass` name.
+- S6. In `s6_class_description_override`, the subclass's `description()` and inherited
+  `debugDescription()` both return `S6-custom-class-text`, confirming D7 for the class methods.
 
 ### Class tests
 
@@ -539,7 +544,5 @@ Each case is left out on purpose. The inputs that would settle it are named.
   class for the echoed string and Y4's actual copy call are absent from those goldens.
 - N9. An embedded NUL in `"NSObject\0suffix"` or `"name\0suffix"` would distinguish a
   rejected or preserved name from the UTF-8 C string prefix used by the runtime calls here.
-  The subclass overriding only the class method `description()` is now probed by S6, which
-  records whether the inherited class `debugDescription()` follows that override as in D7.
 - N10. For the description-only subclass in S4, recording `String(reflecting: d)`
   directly would distinguish `D` (consistent with S3) from any other nondefault text.
