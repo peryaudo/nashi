@@ -492,27 +492,16 @@ Errors
 - Moving across volumes (B7) needs a source and destination on different volumes; the simulator
   sandbox offers one volume under the temporary directory, so no probe can make the case.
   Settled by: nothing a probe of the sandbox can make.
-- Package classification beyond the observed directories. All package goldens use one
-  oracle app configuration. `enumerator_url_package_metadata` shows that adding
-  `Contents/Info.plist` leaves descent unchanged for the tested `.app`, suffixless,
-  and `.zzqpkg` directories. A paired oracle app build could test the same novel
-  suffix with and without a public document-type declaration marking it as a package.
-  That comparison requires app configuration outside the probe source. If URL resource
-  values enter the API inventory, the paired test could also record `isPackageKey`
-  alongside descent. The paired result would settle that suffix under both configurations.
-  Implementing package skipping for arbitrary directories still requires a general
-  classification rule or authoritative data covering the default classifier and its
-  handling of app declarations (R68). The consulted sources and public goldens leave
-  that coverage unresolved, so the enumerator traps when it needs package classification.
-  The eight package-descendant probes record individual cases. A larger suffix sweep would
-  still leave the default classification unresolved under R68. A probe source cannot declare
-  document types because the oracle build fixes the app's Info.plist. The paired build would
-  answer whether that declaration changes descent for the chosen suffix. The default
-  classifier needs its own authoritative rule or a complete registry for the target, with
-  the rules for looking up entries and applying app declarations.
-  `resource_values_is_package_key` records `isPackageKey` for nine sampled directory suffixes and a
-  regular file under the default oracle configuration; it adds data but no general rule.
-  The paired declaration build cannot be made from probe source, so that comparison stays open.
+- Package classification beyond the observed directories. The default classifier needs
+  a general rule or a complete authoritative registry for the target, including its
+  lookup and app declaration rules (R68). The public probes sample suffixes under one
+  oracle app configuration. The enumerator traps when descent requires this unresolved
+  classification.
+- App-declared packages. A paired oracle app build could compare descent into a directory
+  with the same novel suffix before and after declaring that suffix as a package in a
+  public document-type declaration. The oracle build fixes the app's Info.plist, so a
+  probe source alone cannot make that comparison. When URL resource values enter the
+  API inventory, the paired build could also compare `isPackageKey` in both configurations.
 - AppleDouble filtering for symbolic links and other non-directory entries in URL enumeration.
   Compare `._`-prefixed links to files and directories, dangling links, and FIFOs against the
   regular-file and directory cases in `enumerator_url_appledouble`.
@@ -548,10 +537,12 @@ additional suffix probes brought the public suite to 254 probes. The supplied fl
 `Foundation/FileManager: public 246/254 PASS (8 TRAP)`. The previous implementer's target
 run reported the same verdict. Each trap reported
 `unimplemented: "FileManager.DirectoryEnumerationOptions.skipsPackageDescendants"`.
-The eight affected probes are `enumerator_url_package_metadata`,
-`enumerator_url_package_root_and_nested`, `enumerator_url_package_suffixes`,
-`enumerator_url_package_suffixes_extra`, `enumerator_url_package_suffixes_more`,
-`enumerator_url_package_suffixes_sweep`, `enumerator_url_package_suffixes_wide`, and
-`enumerator_url_skips_package_descendants`. Their oracle results describe individual
-cases in one app configuration. The evidence needed for a general classifier is
-listed under "Not probed".
+The latest supplied flow run exited 2 and reported
+`Foundation/FileManager: public 246/255 PASS (1 FAIL, 8 TRAP)`.
+The new failure, `resource_values_is_package_key`, is a target build error. The
+probe calls `URL.resourceValues(forKeys:)`, `URLResourceKey.isPackageKey`, and
+`URLResourceValues.isPackage`, which the Foundation API inventory does not list.
+Its oracle golden records true for the directories `bare.app`, `UPPER.APP`,
+`x.bundle`, and `x.rtfd`. It records false for the directories `plain`,
+`meta.txt`, `novel.zzqpkg`, `x.framework`, and `x.xcodeproj`, and for the
+regular file `file.app`.
