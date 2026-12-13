@@ -3,7 +3,7 @@
 import Foundation
 import ProbeKit
 
-final class NSC_x8_version_recording_coder_Coder: NSCoder {
+final class NSCr2_x8_version_recording_coder_Coder: NSCoder {
     override func encode(_ object: Any?) {}
     override func encode(_ object: Any?, forKey key: String) {}
     override func encodeValue(ofObjCType type: UnsafePointer<CChar>, at addr: UnsafeRawPointer) {}
@@ -11,7 +11,7 @@ final class NSC_x8_version_recording_coder_Coder: NSCoder {
 }
 
 func probe_Foundation_NSCoding_x8_version_recording_coder(_ r: Recorder) {
-    let c = NSC_x8_version_recording_coder_Coder()
+    let c = NSCr2_x8_version_recording_coder_Coder()
     let known = c.version(forClassName: "NSString")
     r.record("known", known)
     r.record("known_is_notfound", known == NSNotFound)

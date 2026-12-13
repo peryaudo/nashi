@@ -3,9 +3,9 @@
 import Foundation
 import ProbeKit
 
-@objc(NSCProbeNamedY13)
-final class NSC_y13_objc_named_class_Named: NSObject {}
+@objc(NSCProbeNamedY13R2)
+final class NSCr2_y13_objc_named_class_Named: NSObject {}
 
 func probe_Foundation_NSCoding_y13_objc_named_class(_ r: Recorder) {
-    r.record("name", NSStringFromClass(NSC_y13_objc_named_class_Named.self))
+    r.record("name", NSStringFromClass(NSCr2_y13_objc_named_class_Named.self))
 }
