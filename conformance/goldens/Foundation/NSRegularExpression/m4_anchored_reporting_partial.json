@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSRegularExpression/m4_anchored_reporting_partial",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        ["{0, 2}", "0"],
+        ["nil", "6"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e50b37a95bf250ca71d39f84f40346cfe27f68f80aa89f6d908f9cf1e71701e9"
+}
