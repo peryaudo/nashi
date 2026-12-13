@@ -1,0 +1,158 @@
+{
+  "probe": "Foundation/String/range_regex_lookbehind_variable_length",
+  "records": [
+    {
+      "key": "nil sliceHoldsQX optional",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil sliceHoldsQX notOptional",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceHoldsQX alternation",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil sliceHoldsQX notAlternation",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceHoldsQX unbounded",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceHoldsX optional",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil sliceHoldsX notOptional",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceHoldsX alternation",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceHoldsX notAlternation",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil sliceHoldsX unbounded",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceStartsAtA optional",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceStartsAtA notOptional",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil sliceStartsAtA alternation",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceStartsAtA notAlternation",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil sliceStartsAtA unbounded",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceHoldsQX optional",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US sliceHoldsQX notOptional",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceHoldsQX alternation",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US sliceHoldsQX notAlternation",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceHoldsQX unbounded",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceHoldsX optional",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US sliceHoldsX notOptional",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceHoldsX alternation",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceHoldsX notAlternation",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US sliceHoldsX unbounded",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceStartsAtA optional",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceStartsAtA notOptional",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US sliceStartsAtA alternation",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceStartsAtA notAlternation",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US sliceStartsAtA unbounded",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fddeea1fbe2b63e52beb6d62f52f4d7859be15526fac8194ec6e31be0fcbabe6"
+}

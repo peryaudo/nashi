@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_surrogate_receiver_in_pair_other",
+  "records": [
+    {
+      "key": "adjacent receiverStart",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "adjacent lowerPair",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "adjacent upperPair",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "adjacent others",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "separated receiverStart",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "separated lowerPair",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "separated upperPair",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "separated others",
+      "kind": "value",
+      "value": [3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5545bf236766adef8d32bb475169942374a364811452d7d41bd5c9000ea30675"
+}

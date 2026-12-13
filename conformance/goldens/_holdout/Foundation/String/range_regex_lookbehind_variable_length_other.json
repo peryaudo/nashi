@@ -1,0 +1,158 @@
+{
+  "probe": "Foundation/String/range_regex_lookbehind_variable_length_other",
+  "records": [
+    {
+      "key": "nil whole counted",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "nil whole notCounted",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil whole alternation",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "nil whole notAlternation",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil whole unbounded",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil partial counted",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "nil partial notCounted",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil partial alternation",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil partial notAlternation",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "nil partial unbounded",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil none counted",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil none notCounted",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "nil none alternation",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil none notAlternation",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "nil none unbounded",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR whole counted",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "fr_FR whole notCounted",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR whole alternation",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "fr_FR whole notAlternation",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR whole unbounded",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR partial counted",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "fr_FR partial notCounted",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR partial alternation",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR partial notAlternation",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "fr_FR partial unbounded",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR none counted",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR none notCounted",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "fr_FR none alternation",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fr_FR none notAlternation",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "fr_FR none unbounded",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77368f0cb93741bd7c54bdc06e7b895b9b860c0d0b326e926bdb65e4706aeb7c"
+}
