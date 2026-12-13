@@ -322,6 +322,13 @@ ordered list of calls seen.
   With a delegate, `needsSave` read immediately after the first `becomeCurrent()` of a new
   activity, in the default state and after `needsSave = true`: `false`, or `true`
   (`g4_first_activation_default_read`, `g4_first_activation_dirty_read`).
+  Before the first spin, `needsSave` read immediately after `resignCurrent()`, `invalidate()` or
+  another activity becoming current, each following a default first activation or an explicit
+  `needsSave = true` before it: `false`, or `true` (`g4_pending_resign_*_read`,
+  `g4_pending_invalidate_*_read`, `g4_pending_replace_*_read`). The same read after two
+  `becomeCurrent()` calls, with an explicit request or without a delegate: `false`, or `true`
+  (`g4_pending_current_twice_dirty_read`, `g4_pending_current_twice_no_delegate`). No golden
+  holds these eight reads yet.
 
 ### S: description
 
@@ -426,10 +433,6 @@ app's `Info.plist` has no `NSUserActivityTypes` array.
 
 ## Not probed
 
-- Read `needsSave` before a run-loop spin directly after resignation, invalidation, or
-  replacement by another current activity, starting from a default first activation and
-  from an explicitly requested save. Repeat `becomeCurrent()` with an explicit request
-  or without a delegate and read the flag before the spin.
 - Set an expiration date with NaN or infinite reference intervals to test readback.
 - Supply NSUserActivityTypes in the app bundle to observe the deprecated initializer and
   to check the explicit empty type when the key is present.
