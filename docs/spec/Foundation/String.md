@@ -522,6 +522,21 @@ Format initializers
 - Rounding of halves, and the text of NaN, the infinities, and negative zero:
   `format_float_rounding`, `format_float_special_values`.
 - A `Float` argument: `format_float_single_precision`.
+- What the flags, width and precision give together with a locale's separators. Each probe asks
+  `de_DE` and `fr_FR`. `+` and space on either sign: `format_locale_sign_flags`; negative values
+  without a flag: `format_locale_negative_values`; whether a width counts the grouping
+  separators, with and without `-`: `format_locale_width`; whether the zeros of the `0` flag are
+  grouped: `format_locale_zero_padding`; a width or precision given by `*`, a negative width
+  among them: `format_locale_star_width`; `#`: `format_locale_alternate_form`.
+- Precision with a locale, and whether the digits it pads an integer with are grouped:
+  `format_locale_integer_precision`; rounding, halves included, of `%f`:
+  `format_locale_float_precision`.
+- `%e`, `%E`, `%g` and `%G` with a locale (the separator, the exponent's form, the switch between
+  the two forms): `format_locale_exponent`, `format_locale_general`; NaN, the infinities and
+  negative zero: `format_locale_special_values`.
+- Whether `%u` and the length modifiers group, and whether `h` and `hh` still truncate:
+  `format_locale_unsigned`, `format_locale_length_modifiers`; `%x`, `%X`, `%o`, `%c` and `%C`
+  under a locale: `format_locale_hex_octal_character`.
 - `%s` with a width and a precision: `format_c_string`.
 
 ## Not probed
@@ -549,7 +564,7 @@ documentation permits (PROMPT.md §3):
 
 ## Probes
 
-The public set has 506 probes. Every one of the 41 entries has one compile
+The public set has 520 probes. Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
 of `StringProtocol` is bound to a function type or key path on `String` and on `Substring`,
 with a `Substring` argument where the declaration is generic over the argument, which only a

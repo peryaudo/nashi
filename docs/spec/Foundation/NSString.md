@@ -1296,8 +1296,10 @@ as "Means of observation" says. No probe of `localizedStringWithFormat(_:_:)` ma
 current locale (PROMPT.md §7.1): its formats hold only literal text, `%@` with `String` or
 `NSString` arguments, `%%`, and positional `%n$@`, whose output no locale changes by D79. Whether
 `%d` is also free of the locale (digits other than ASCII in some locales) is not asked; see N31.
-H19 to H22 also use `%@` with an object of the probe's own, whose descriptions do not read the
-locale they are given and only say whether there was one.
+H19 to H24 also use `%@` with an object of the probe's own, whose descriptions do not read the
+locale they are given and only say whether there was one. H23 and H24 call `String(format:)`
+with no locale and with a `nil` one; by [fmt] the first names no locale, and neither object
+reads one.
 
 - H1. `NSRange(s.startIndex..<s.endIndex, in: s)` and `NSRange(s.startIndex..., in: s)` for
   `s` = `""`, `"abc"`, `"e\u{301}x"` (a combining mark), `"a😀b"` (a pair of surrogates),
@@ -1379,6 +1381,13 @@ locale they are given and only say whether there was one.
   `h22_array_subclass_description_method`, showing that the formatter calls
   `description(withLocale:)` with a non-nil locale on the array argument itself. H18 and H21
   record ordinary descriptions for the individual number and custom object inside an array.
+- H23. Which description method `%@` asks when there is no locale: the object of H19 through
+  `String(format:)` (recorded as `format`) and `String(format:locale:_:)` with `nil`
+  (`nilLocale`) in `h23_object_description_without_locale`. `"plain"` means `description`;
+  `"nilLocale"` means `descriptionWithLocale:` with `nil`.
+- H24. The same two calls on the array subclass of H22, in
+  `h24_array_subclass_without_locale`: `"plain"`, `"nilLocale"` and `"indentNilLocale"` tell the
+  three methods apart. H18's array cannot, since its text is the same either way.
 
 ### A: asked after the run
 
@@ -1844,7 +1853,7 @@ above. A conformance without behavior of its own is covered when it builds.
 | `NSRange.init(_:in:)` | D75, D76, H1, H2 | H1 (empty string, whole string), H3 (a cluster of several scalars), H5 (inside a pair), N30 | H4 (`Substring`), H6 (`Range.init?(_:in:)`, `substring(with:)`) |
 | `Range.init?(_:in:)` (both forms) | D82, H6, H13 | H13 (empty at the end, past the end), H14, H15, H17 (zero fields; a negative field ends the process) | H16 (`Substring`), H6 (`NSRange.init(_:in:)`) |
 | `String: CVarArg` | D81, H7 | H12 (beyond ASCII), H11 | H8, H9 (`String(format:)`) |
-| `NSString.localizedStringWithFormat(_:_:)` | D78, D79, H7, H8, H19 | H11 (empty format, extra argument), H12 (beyond ASCII), H20 (no locale-aware description), H21 (element of an array), H22 (array subclass), N31 | H9 (`String(format:)`), H10 (`NSMutableString`), H18 (explicit locale) |
+| `NSString.localizedStringWithFormat(_:_:)` | D78, D79, H7, H8, H19 | H11 (empty format, extra argument), H12 (beyond ASCII), H20 (no locale-aware description), H21 (element of an array), H22 (array subclass), N31 | H9 (`String(format:)`), H10 (`NSMutableString`), H18 (explicit locale), H23 and H24 (no locale) |
 
 The items of A extend the rows of the members they name: A1 `init()`; A2 to A5, A23 to A25 the
 initializers from bytes and data, `data(using:allowLossyConversion:)` and
