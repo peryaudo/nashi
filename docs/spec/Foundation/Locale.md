@@ -424,8 +424,10 @@ All probe names in this section are under `Foundation/Locale`.
   code is nil for `en_US`, `fr_FR` and `ja_JP`. `nslocale_object_for_key`
   records a Calendar, a Boolean metric flag, a measurement-system string, and a CharacterSet
   for the corresponding keys. `nslocale_key_raw_values` records the raw key spellings.
-  `nslocale_language_identifier_scripts` records explicit scripts in `zh-Hans-HK`,
-  `sr-Latn-RS`, `uz-Arab-AF`, and `zh-Hant`. It records `en-US` and a nil
+  `nslocale_language_identifier_scripts` records `zh-Hans-HK`, `sr-Latn-RS`,
+  `uz-Arab-AF`, and `zh-Hant` for initializer inputs `zh_Hans_HK`, `sr_Latn_RS`,
+  `uz_Arab_AF`, and `zh_Hant`, respectively, with each script also returned by
+  `scriptCode`. It records `en-US` and a nil
   script code for `en_Latn_US` and `en_US_POSIX`. The target derives the script
   code from the initializer input when available, before locale canonicalization
   can remove the script. For the language identifier, it uses legacy language
