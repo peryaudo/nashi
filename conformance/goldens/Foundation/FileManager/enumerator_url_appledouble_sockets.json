@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_appledouble_sockets",
+  "records": [
+    {
+      "key": "made",
+      "kind": "value",
+      "value": [true, true, true, true, true]
+    },
+    {
+      "key": "walk",
+      "kind": "value",
+      "value": ["._orphan", "._v", "sock", "sub", "sub/._inner", "sub/inner", "v"]
+    },
+    {
+      "key": "shallow",
+      "kind": "value",
+      "value": ["._orphan", "._v", "sock", "sub", "v"]
+    },
+    {
+      "key": "shallow_sub",
+      "kind": "value",
+      "value": ["sub/._inner", "sub/inner"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ba883c2d84d71ffb4bd26df2449af9b37a88034755868afb18b96aeb97a7169"
+}

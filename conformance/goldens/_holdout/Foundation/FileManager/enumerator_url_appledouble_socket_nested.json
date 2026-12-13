@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_appledouble_socket_nested",
+  "records": [
+    {
+      "key": "made",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "walk",
+      "kind": "value",
+      "value": ["._box", "box", "box/._alone", "box/._note", "box/note", "box/port"]
+    },
+    {
+      "key": "shallow",
+      "kind": "value",
+      "value": ["._box", "box"]
+    },
+    {
+      "key": "shallow_sub",
+      "kind": "value",
+      "value": ["box/._alone", "box/._note", "box/note", "box/port"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9728b6fb4c8edaeef4d1065bb6c37b7026df57bfda28321dd793087779b68cf"
+}
