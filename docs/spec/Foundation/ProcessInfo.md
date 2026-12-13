@@ -36,6 +36,8 @@ notification names), or by the inputs of the probe.
   .../processinfo/enablesuddentermination(), .../processinfo/disableautomatictermination(_:),
   .../processinfo/enableautomatictermination(_:),
   .../processinfo/automaticterminationsupportenabled
+- Apple's OSS implementation of the string and the user name (swift-foundation, read 2026-12-13):
+  https://github.com/swiftlang/swift-foundation/blob/main/Sources/FoundationEssentials/ProcessInfo/ProcessInfo.swift
 - Host: .../processinfo/hostname, .../processinfo/operatingsystemversionstring,
   .../processinfo/operatingsystemversion, .../processinfo/isoperatingsystematleast(_:),
   .../processinfo/operatingsystem(), .../processinfo/operatingsystemname()
@@ -117,6 +119,11 @@ and `ProcessInfo.ThermalStateDidChangeMessage` (iOS 26.0, the typed messages of
 - `globallyUniqueString` is made of the host name, the process identifier and a time stamp, so
   that it is unique on the network; each read makes a new string, and a counter keeps the
   strings of one process apart.
+- In Apple's OSS implementation (swift-foundation, `ProcessInfo.swift`) the string is a UUID, the
+  process identifier and 16 upper-case hexadecimal digits of a monotonic clock
+  (`mach_absolute_time()` on Darwin), joined by hyphens. The identifier is interpolated as a
+  plain decimal number, with no padding. It holds no host name. The fields G1–G6 observe on the
+  simulator have this shape.
 - `processIdentifier` is the process's identifier.
 - `processName` is the process's name; it is used for the defaults and in error messages and
   does not identify the process. It can be set; the page warns that setting it is not thread
@@ -138,7 +145,7 @@ and `ProcessInfo.ThermalStateDidChangeMessage` (iOS 26.0, the typed messages of
   the three values. The components are the major, minor and update numbers (10, 9 and 3 of
   10.9.3).
 - `operatingSystem()` answers a constant for the system (on macOS the Mach constant);
-  `operatingSystemName()` its name. Both are deprecated.
+  `operatingSystemName()` its name. Both are deprecated since iOS 8.0.
 
 ### Machine
 
@@ -191,9 +198,11 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
 
 ### K: what the compiler decides (compile probes)
 
-- K5. Whether `ProcessInfo.processInfo.userName` compiles for iOS: refused as unavailable is what
-  the pages lead to.
-- K7. Whether `operatingSystem()` warns as deprecated (the diagnostic text is the answer).
+- K5. Whether `ProcessInfo.processInfo.userName` is usable on iOS: the pages lead to not. A probe
+  declares its own `userName` of another type in a protocol extension; overload resolution takes
+  that one only when the class's member is unavailable or absent (`k5_user_name_resolution`, with
+  `processName` as the control). The two cases are not told apart; either way source that needs
+  the class's `String` does not build.
 
 ## Oracle results and implementation
 
@@ -238,9 +247,11 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   The field had zero extra digits over the decimal PID. The short-PID check also
   returned true. It returns true for any PID of at least five digits, so this
   result leaves formatting for shorter PIDs unspecified.
-  Minimum-width-five padding versus plain decimal is settled only by a run whose PID is
-  below 10000; a probe cannot choose its PID and recording the PID width would make the
-  golden run-dependent, so the question stays open and no probe is added.
+  An observation that tells minimum-width-five padding from plain decimal needs a run whose PID
+  is below 10000; a probe cannot choose its PID and recording the PID width would make the
+  golden run-dependent, so no probe is added. The answer is taken from Apple's OSS
+  implementation, which writes the identifier unpadded ("Process information"); no
+  observation contradicts it.
 - O1–O4. The pinned runtime reports 26.2.0 and Version 26.2 (Build 23C54)
   (`o1_os_version`, `o2_os_version_string`). Comparison is lexicographic, including
   negative and maximum inputs (`o3_at_least_*`). The default initializer zeroes the
@@ -298,13 +309,13 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
 
 ## Not probed
 
-- The compile probes establish the member types and Sendable conformances. The remaining availability and deprecated OS
-  diagnostic questions are K5 and K7.
+- The compile probes establish the member types and Sendable conformances.
+- The deprecation warning of `operatingSystem()` and `operatingSystemName()`: a warning changes
+  neither whether source builds nor what it does, and a golden holds no compiler diagnostic. The
+  deprecation is taken from the pages and recorded in `api-docs`.
 - The hostname source requires observing a host whose network name, configured local name
   and gethostname value differ. Measure suffix deltas against elapsed monotonic
-  time over several driven intervals to determine the tick duration. To distinguish
-  minimum-width-five formatting from plain decimal rendering, observe
-  `g6_pid_field_width` in a run known to have a PID below 10000.
+  time over several driven intervals to determine the tick duration.
 - `rangeOfCharacter` anchored, backwards, explicit-range and returned-bounds behavior is covered by
   the public `Foundation/String/rangeOfCharacter_*` probes ([String](String.md)).
 - Whether a particular UUID field can repeat on successive reads is unsettled. The target
@@ -329,7 +340,8 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
 
 Public: `conformance/probes/Foundation/ProcessInfo/`. The `compile_*` probes (members as key paths
 or function types, the types, `Sendable`, the two notification names) record `compiled` or the
-conformance. K1–K4 have successful compile goldens. K5 and K7 remain open.
+conformance. K1–K4 have successful compile goldens. K5 is probed by
+`k5_user_name_resolution`.
 The runtime probes are named by memo item (`p1` to `p8`, `g1` to `g6`, `o1` to `o6`,
 `m1` to `m4`, `t1` to `t3`, `a1` to `a6`). `A3` (`endActivity` twice or of
 a foreign object) is probed by `a3_*` and the empty reason of `beginActivity` by `a6_*`. K2 (`compile_ProcessInfo_init`), K3
@@ -337,8 +349,7 @@ a foreign object) is probed by `a3_*` and the empty reason of `beginActivity` by
 (`compile_enum_ThermalState_switch_*`) are public probes.
 O5 is probed by `o5_*` and `compile_operatingSystem`, `compile_operatingSystemName`; K6 by
 dynamic casts in `compile_ThermalState_case_iterable`, `_comparable` and
-`compile_ActivityOptions_case_iterable`, `_comparable`. K5 and K7 ask for a refusal or a
-diagnostic text, which a probe that must build cannot record.
+`compile_ActivityOptions_case_iterable`, `_comparable`.
 
 `conformance/TARGET_AREAS.txt` lists `Foundation/ProcessInfo`. The flow ran
 `make conform FILTER=Foundation/ProcessInfo` after the O5 and K6 probes were added.
