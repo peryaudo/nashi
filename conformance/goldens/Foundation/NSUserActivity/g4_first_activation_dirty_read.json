@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUserActivity/g4_first_activation_dirty_read",
+  "records": [
+    {
+      "key": "needs_save",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["willSave"]
+    },
+    {
+      "key": "needs_save_after_spin",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92243702795c301385e5b7cb12d1ab6a73e247025d8827176ca9e0415812c04d"
+}
