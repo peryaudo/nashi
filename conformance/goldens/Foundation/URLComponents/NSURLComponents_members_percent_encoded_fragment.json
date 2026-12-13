@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_members_percent_encoded_fragment",
+  "records": [
+    {
+      "key": "get",
+      "kind": "value",
+      "value": "a%20b"
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": "a b"
+    },
+    {
+      "key": "set",
+      "kind": "value",
+      "value": "x%2Fy"
+    },
+    {
+      "key": "fragmentAfter",
+      "kind": "value",
+      "value": "x/y"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "https://h/p#x%2Fy"
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "stringNil",
+      "kind": "value",
+      "value": "https://h/p"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cbb53df3a965e3cb3daa7d3f1fd83c15b4fe499b23a9fb904ca8792159a4277"
+}

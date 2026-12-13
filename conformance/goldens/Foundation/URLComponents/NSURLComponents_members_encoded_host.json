@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_members_encoded_host",
+  "records": [
+    {
+      "key": "get",
+      "kind": "value",
+      "value": "h.example"
+    },
+    {
+      "key": "set",
+      "kind": "value",
+      "value": "xn--r8jz45g.jp"
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "例え.jp"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "https://xn--r8jz45g.jp/p"
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "stringNil",
+      "kind": "value",
+      "value": "https:/p"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e329abbbd9ef40f61cba602ceebe61556a0b5fe7fa5f97a7ece3161a08fe0112"
+}
