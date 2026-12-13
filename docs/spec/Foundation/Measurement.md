@@ -373,8 +373,8 @@ Hashing (no member pages)
 - Whether measurements that compare equal hash alike, with the same unit, across units of one
   dimension, and for plain units with equal symbols: `hash_equal_same_unit`,
   `hash_equal_mixed_units`, `hash_non_dimension`, and through `Set` and `Dictionary`:
-  `hash_set_dedup`, `hash_dictionary_key`. Only equality of hash values is recorded, never a
-  hash value, which differs from run to run.
+  `hash_set_dedup`, `hash_dictionary_key`. These record only equality, never a `hashValue`,
+  which is seeded and differs from run to run. N8 below asks for `NSMeasurement`'s raw `hash`.
 
 Coding (no member pages)
 - The keys and nesting an encoder is given, for a dimension, a plain unit, and a converter with
@@ -937,6 +937,9 @@ recorded as the hex of `bitPattern` wherever the last bit decides.
   feet, meters and kilograms, meters and a same-symbol length unit of another converter, two
   plain symbols, a plain unit and meters of one symbol, and two equal plain units; also 1 km
   against 1000 m (`nsmeasurement_hash_units`).
+- N8 How `NSMeasurement`'s `hash` mixes the whole and fractional parts of an amount: the raw
+  `hash` as a decimal string for 0, 1, 0.5, 1.5, 2, 0.25, 2.25, 0.1, 1000000 and 1000000.5 and
+  their negatives, with one shared meters unit (`nsmeasurement_hash_values`).
 - U11 The U8 question for two more class clusters, a secure archive with
   `archivedData(withRootObject:requiringSecureCoding:)` and the inherited
   `supportsSecureCoding`: an `NSData` subclass that declares `init(coder:)`
@@ -1028,11 +1031,6 @@ pairwise probes exercise selected pairs. All three groups record doubles as bits
   immediately above 10 (`units_mass_centigrams_convert`).
 
 ### Not probed (unit members)
-
-- The exact `NSMeasurement` hash and how it mixes fractional and integral components.
-  Nashi hashes the absolute amount by combining the whole part modulo 2⁶⁴ with a
-  64-bit fixed-point fraction. Compare raw hash values for 0, 1, 0.5 and 1.5 and their
-  negatives, with one shared unit, to distinguish this choice from other mixes.
 
 A process that ends gets no golden (PROMPT.md §7.2):
 - `Dimension.baseUnit()` called on `Dimension` itself, and the two methods of `UnitConverter`
