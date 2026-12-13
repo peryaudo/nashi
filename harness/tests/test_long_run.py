@@ -11,7 +11,10 @@ import glob
 import json
 import os
 import re
+import runpy
 import select
+import shlex
+import shutil
 import signal
 import subprocess
 import sys
@@ -20,6 +23,8 @@ import time
 import unittest
 from contextlib import contextmanager
 from pathlib import Path
+
+from flow_steps import Steps
 
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LONG_RUN = os.path.join(HARNESS, "long-run")
@@ -544,6 +549,213 @@ class AgentLongRunTest(unittest.TestCase):
             for case in ("wait", "early", "deadline"):
                 with self.subTest(sandbox=sandbox, case=case):
                     self.run_case(sandbox, case, tool_cleanup=True)
+
+
+CHECK_CODEX = """#!/usr/bin/env python3
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import subprocess
+import sys
+
+args = sys.argv[1:]
+case = os.environ["TEST_CHECK_CASE"]
+if args[0] == "sandbox":
+    if case == "fails":
+        sys.exit("test sandbox lost the worker")
+    command = args[args.index("--") + 1:]
+    os.execvp(command[0], command)
+
+root = Path(os.environ["TEST_CHECK_ROOT"])
+assert args[0] == "exec" and args[args.index("-s") + 1] == "workspace-write"
+assert args[args.index("-m") + 1] == "test-implementer-model"
+assert "--output-schema" in args and "--json" in args
+assert "NASHI_ITEM" not in os.environ
+assert os.environ["NASHI_ROLE"] == "implementer"
+assert Path(os.environ["NASHI_LONG_RUN_SOCKET"]).is_socket()
+cwd = Path.cwd()
+assert cwd == Path(args[args.index("-C") + 1])
+assert cwd.parent == root / ".harness" and (cwd / ".git").is_dir()
+hook = root / ".claude/hooks/codex.py"
+assert any(str(hook) in arg for arg in args)
+with (root / "test-sessions").open("a") as sessions:
+    sessions.write("session\\n")
+task = sys.stdin.read()
+
+def event(kind, **fields):
+    print(json.dumps(dict(type=kind, **fields)), flush=True)
+
+if case == "undetermined":
+    event("turn.failed", error={"message": "usage limit reached"})
+    sys.exit(1)
+
+def tool(index, command):
+    words = shlex.split(command)
+    assert Path(words[0]) == root / "harness/long-run"
+    checked = subprocess.run([sys.executable, hook], input=json.dumps(dict(
+        cwd=str(cwd), tool_name="exec_command", tool_input={"command": command})),
+        text=True, capture_output=True)
+    if checked.returncode:
+        raise RuntimeError(checked.stderr)
+    result = subprocess.run(words, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=8)
+    event("item.completed", item=dict(id=f"item_{index}", type="command_execution",
+          command=shlex.join(["/bin/bash", "-lc", command]), aggregated_output=result.stdout,
+          exit_code=result.returncode))
+    return result
+
+start = re.search(r"First run exactly this command:\\n(.+)", task)[1]
+wait = re.search(r"in a later tool call:\\n(.+)", task)[1]
+assert "sleep 20 &&" in start
+if tool(0, start).returncode == 0 and case != "no-wait":
+    result = tool(1, wait)
+    assert result.stdout.startswith("state=exited\\n")
+    if case == "missing-file":
+        (cwd / ".harness/long-run/codex-session-check/exit").unlink()
+event("item.completed", item={"type": "agent_message", "text": "This prose is not evidence of success or failure."})
+event("turn.completed")
+"""
+
+
+class CheckFlowSteps(Steps):
+    def __init__(self, repo, env, *, rebase=False):
+        super().__init__(Path(HARNESS, "flows/fix.py"))
+        self.repo, self.env, self.rebase = repo, env, rebase
+
+    def branch_changes(self, directory, paths):
+        if directory != ".worktrees/harness_fixture":
+            raise AssertionError(directory)
+        driver = runpy.run_path(str(Path(HARNESS, "run-flow")))["Driver"]
+        return driver.branch_changes(self.repo, paths)
+
+    def answer(self, role, prompt):
+        if role == "nashi-implementer":
+            self.implementers += 1
+            return {"summary": "implemented"}
+        return super().answer(role, prompt)
+
+    def command(self, directory, command):
+        if command.startswith(("git ", "harness/agent-run ")):
+            if directory != ".worktrees/harness_fixture":
+                raise AssertionError(directory)
+            done = subprocess.run(shlex.split(command), cwd=self.repo, env=self.env,
+                                  capture_output=True, text=True, timeout=15)
+            output = (done.stdout + done.stderr).rstrip()
+            return dict(exit=done.returncode, output=output, json=output, tail=output)
+        if self.rebase and command.startswith("harness/preland-lints "):
+            self.rebase = False
+            subprocess.run(["git", "commit", "--allow-empty", "-qm", "new commit from preland"],
+                           cwd=self.repo, env=self.env, check=True, timeout=5)
+        return super().command(directory, command)
+
+
+class CodexSessionCheckTest(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.repo = Path(temp.name)
+        self.sessions = self.repo / "test-sessions"
+        for path in ("harness/agent-run", "harness/long-run", "harness/long_run_client.py",
+                     "harness/long_run_worker.py", "harness/flow_common.py", "harness/flows/fix.py",
+                     ".claude/hooks/codex.py", ".claude/hooks/pretool.py", "CLAUDE.md"):
+            target = self.repo / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(Path(HARNESS).parent / path, target)
+        definition = self.repo / ".claude/agents/nashi-implementer.md"
+        definition.parent.mkdir()
+        definition.write_text("---\nmodel: test-implementer-model\nharness: codex\n---\nTest definition.\n")
+        bindir = self.repo / "bin"
+        bindir.mkdir()
+        codex = bindir / "codex"
+        codex.write_text(CHECK_CODEX)
+        codex.chmod(0o755)
+        sleep = bindir / "sleep"
+        sleep.write_text('#!/bin/sh\nif [ "$1" = 20 ]; then exec /bin/sleep 0.2; fi\nexec /bin/sleep "$@"\n')
+        sleep.chmod(0o755)
+        self.env = dict(os.environ, PATH=str(bindir) + os.pathsep + os.environ["PATH"],
+                        NASHI_CODEX_SANDBOX="on", NASHI_ITEM="harness/fixture",
+                        NASHI_AGENT_STEP_CAP_S="10", TEST_CHECK_ROOT=str(self.repo),
+                        GIT_AUTHOR_NAME="Test", GIT_AUTHOR_EMAIL="test@example.invalid",
+                        GIT_COMMITTER_NAME="Test", GIT_COMMITTER_EMAIL="test@example.invalid")
+        self.git("init", "-qb", "main")
+        self.git("add", "--", "harness", ".claude", "CLAUDE.md")
+        self.git("commit", "-qm", "base")
+        self.git("switch", "-qc", "item/harness_fixture")
+
+    def git(self, *args):
+        subprocess.run(["git", *args], cwd=self.repo, env=self.env, check=True, capture_output=True, timeout=5)
+
+    def check(self, case):
+        result = subprocess.run(["harness/agent-run", "--check-long-run"], cwd=self.repo,
+                                env=dict(self.env, TEST_CHECK_CASE=case), capture_output=True, text=True, timeout=15)
+        self.assertEqual(result.stderr, "")
+        self.assertEqual(len(result.stdout.splitlines()), 1)
+        return result.returncode, json.loads(result.stdout)
+
+    def test_judge_requires_tool_output_and_run_files(self):
+        for case, code, status, reason in (
+                ("works", 0, "works", "agreed with the run's exit status"),
+                ("fails", 1, "fails", "test sandbox lost the worker"),
+                ("undetermined", 75, "undetermined", "usage limit reached"),
+                ("no-wait", 1, "fails", "No successful start and later completed wait"),
+                ("missing-file", 1, "fails", "missing or invalid long-run exit file")):
+            with self.subTest(case=case):
+                actual_code, answer = self.check(case)
+                self.assertEqual((actual_code, answer["status"]), (code, status), answer)
+                self.assertEqual(set(answer), {"status", "reason"})
+                self.assertIn(reason, answer["reason"])
+        self.assertEqual(self.sessions.read_text().splitlines(), ["session"] * 5)
+        self.assertEqual(list((self.repo / ".harness").iterdir()), [])
+
+    def flow_case(self, case, *, watched=True, rebase=False):
+        path = "harness/long_run_client.py" if watched else "unrelated.txt"
+        with (self.repo / path).open("a") as stream:
+            stream.write("# fixture branch change\n")
+        self.git("add", "--", path)
+        self.git("commit", "-qm", "branch edit")
+        steps = CheckFlowSteps(self.repo, dict(self.env, TEST_CHECK_CASE=case), rebase=rebase)
+        return steps.run(dict(id="harness/fixture", kind="fix", goal="test", milestone=4, started=True))
+
+    def test_flow_judges_the_branch_before_review_and_rechecks_after_preland_rebase(self):
+        run = self.flow_case("works", rebase=True)
+        events = [event.get("command", event["type"]) for event in run["events"]]
+        self.assertEqual(run["result"]["status"], "landed")
+        check = "harness/agent-run --check-long-run"
+        first, second = [index for index, event in enumerate(events) if event == check]
+        self.assertLess(first, events.index("nashi-reviewer"))
+        self.assertLess(events.index("harness/preland-lints harness/fixture"), second)
+        self.assertLess(second, events.index("harness/land harness/fixture"))
+        self.assertEqual(self.sessions.read_text().splitlines(), ["session", "session"])
+
+    def test_flow_retries_the_same_failure_twice_then_sticks(self):
+        run = self.flow_case("fails")
+        self.assertEqual(run["result"]["status"], "stuck")
+        self.assertIn("three times in a row", run["result"]["reason"])
+        prompts = [event["prompt"] for event in run["events"] if event["type"] == "nashi-implementer"]
+        self.assertEqual(len(prompts), 3)
+        self.assertIn("test sandbox lost the worker", prompts[1])
+        self.assertIn("This failure repeated.", prompts[2])
+        self.assert_no_review_or_land(run)
+        self.assertEqual(self.sessions.read_text().splitlines(), ["session"] * 3)
+
+    def test_flow_blocks_on_undetermined(self):
+        run = self.flow_case("undetermined")
+        self.assertEqual(run["result"]["status"], "blocked")
+        self.assertIn("usage limit reached", run["result"]["reason"])
+        self.assert_no_review_or_land(run)
+        self.assertEqual(self.sessions.read_text().splitlines(), ["session"])
+
+    def test_flow_does_not_start_a_session_for_unrelated_changes(self):
+        run = self.flow_case("fails", watched=False)
+        self.assertEqual(run["result"]["status"], "landed")
+        self.assertFalse(self.sessions.exists())
+        self.assertNotIn("harness/agent-run --check-long-run",
+                         [event.get("command") for event in run["events"]])
+
+    def assert_no_review_or_land(self, run):
+        self.assertNotIn("nashi-reviewer", [event["type"] for event in run["events"]])
+        self.assertNotIn("harness/land harness/fixture", [event.get("command") for event in run["events"]])
 
 
 if __name__ == "__main__":

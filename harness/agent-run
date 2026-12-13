@@ -22,6 +22,16 @@ other place names a role's model. The session starts in the root checkout, as ev
                                   sandbox starts and a detached long-run survives. Exit 0 when
                                   all can, 1 with the reasons otherwise.
 
+  harness/agent-run --check-long-run   runs one Codex implementer session in a scratch Git
+                                      directory under .harness/, using this checkout's hook,
+                                      long-run scripts and supervisor and the active sandbox
+                                      setting. It judges start and later wait tool output and
+                                      the run's files, and prints one JSON line {status, reason}.
+                                      Exit 0 for works, 1 for fails, 75 for undetermined.
+                                      The fix flow gates review and landing on this check for
+                                      branches changing its long-run dependency paths
+                                      (harness/item-result.md, ADR-0151).
+
 Prints one line: the answer as JSON (the object the schema asks for, or a JSON string). Exit 0 with
 an answer, 1 without one (the reason on stderr), 2 for a bad command line, 75 after a batch of
 limit waits (harness/agent-step.md, version 1). A step stopped by a usage
@@ -33,6 +43,7 @@ session, seconds, cost. The Claude planner resumes its last successful session.
 --show (also --print-command) prints the command line as JSON and runs nothing.
 """
 import ctypes
+from contextlib import contextmanager
 import json
 import os
 import re
@@ -207,10 +218,10 @@ def claude_command(role, front, schema, session=None):
     return command
 
 
-def codex_command(role, front, schema_file, answer_file, session=None):
+def codex_command(role, front, schema_file, answer_file, session=None, *, cwd=ROOT):
     hook = 'hooks.PreToolUse=[{matcher="*",hooks=[{type="command",command=%s,timeout=60}]}]' % json.dumps(
         "python3 " + json.dumps(CODEX_HOOK))
-    command = ["codex", "exec", "-C", ROOT]
+    command = ["codex", "exec", "-C", cwd]
     sandbox = codex_sandbox()
     if sandbox:
         command += ["-s", "workspace-write"]
@@ -326,18 +337,20 @@ def check_planner_session_loss(done, answer, reason, record):
         raise PlannerSessionLost("Claude refused the stored session id")
 
 
-def start_long_run(request, role, deadline, sandboxed):
+def start_long_run(request, role, deadline, sandboxed, scratch=None):
     if (not isinstance(request, list) or len(request) < 3
             or any(not isinstance(arg, str) or "\0" in arg for arg in request)):
         raise ValueError("invalid long-run start request")
     cwd, name, *args = request
-    worktree = (item_worktree() or Path(ROOT)).resolve()
+    worktree = (scratch or item_worktree() or Path(ROOT)).resolve()
     cwd = Path(cwd).resolve(strict=True)
     if not cwd.is_relative_to(worktree):
         raise ValueError("long-run must start inside the item worktree")
     script = os.path.join(ROOT, "harness", "long-run")
     env = child_env(role)
     env.pop(SOCKET_ENV, None)
+    if scratch is not None:
+        env.pop("NASHI_ITEM", None)
     env["NASHI_LONG_RUN_SUPERVISED"] = "1"
     checked = args
     if len(args) == 1 and " " in args[0] and not (cwd / args[0]).exists():
@@ -383,7 +396,7 @@ def launch_long_run(command, cwd, env, deadline):
     return child, (1, "", "long-run: timed out waiting for the command to start\n")
 
 
-def serve_long_run(listener, role, deadline, sandboxed):
+def serve_long_run(listener, role, deadline, sandboxed, scratch=None):
     try:
         connection, _ = listener.accept()
     except BlockingIOError:
@@ -394,7 +407,7 @@ def serve_long_run(listener, role, deadline, sandboxed):
             request = connection.recv(MAX_REQUEST + 1)
             if not request or len(request) > MAX_REQUEST:
                 raise ValueError("invalid long-run request size")
-            result = start_long_run(parse_json(request), role, min(deadline, time.monotonic() + 15), sandboxed)
+            result = start_long_run(parse_json(request), role, min(deadline, time.monotonic() + 15), sandboxed, scratch)
         except (OSError, ValueError, RecursionError, subprocess.SubprocessError, ContinuationFailed) as error:
             result = (1, "", f"long-run: {error}\n")
         try:
@@ -412,7 +425,7 @@ def enable_subreaper():
         raise OSError(error, os.strerror(error))
 
 
-def run_session(command, task, role, cleanup, deadline, listener=None):
+def run_session(command, task, role, cleanup, deadline, listener=None, *, scratch=None):
     enable_subreaper()
     if time.monotonic() >= deadline:
         raise subprocess.TimeoutExpired(command, STEP_CAP_S)
@@ -432,10 +445,12 @@ def run_session(command, task, role, cleanup, deadline, listener=None):
             stdin.write(task)
             stdin.seek(0)
             env = child_env(role)
+            if scratch is not None:
+                env.pop("NASHI_ITEM", None)
             if listener is not None:
                 env[SOCKET_ENV] = listener.getsockname()
             child = subprocess.Popen(command, stdin=stdin, stdout=stdout, stderr=stderr,
-                                     cwd=ROOT, env=env, start_new_session=True)
+                                     cwd=scratch or ROOT, env=env, start_new_session=True)
             sandboxed = "--dangerously-bypass-approvals-and-sandbox" not in command
             try:
                 while child.poll() is None and not stopped:
@@ -445,7 +460,7 @@ def run_session(command, task, role, cleanup, deadline, listener=None):
                     if listener is None:
                         time.sleep(min(0.05, remaining))
                     elif select.select([listener], [], [], min(0.05, remaining))[0]:
-                        serve_long_run(listener, role, deadline, sandboxed)
+                        serve_long_run(listener, role, deadline, sandboxed, scratch)
             finally:
                 if child.returncode is None:
                     child.kill()
@@ -645,7 +660,8 @@ def codex_answer(done, answer_file, schema):
     return text, "", record
 
 
-def run_codex(role, front, body, schema, task, cleanup, deadline):
+@contextmanager
+def codex_files(schema):
     with (tempfile.TemporaryDirectory(prefix="nashi-agent-") as tmp,
           socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as listener):
         listener.bind(os.path.join(tmp, "long-run.sock"))
@@ -656,6 +672,11 @@ def run_codex(role, front, body, schema, task, cleanup, deadline):
             schema_file = os.path.join(tmp, "schema.json")
             with open(schema_file, "w") as f:
                 json.dump(strict(schema), f)
+        yield tmp, listener, schema_file
+
+
+def run_codex(role, front, body, schema, task, cleanup, deadline):
+    with codex_files(schema) as (tmp, listener, schema_file):
         session = None
         conflict_continued = False
         continuations = []
@@ -696,6 +717,137 @@ def run_codex(role, front, body, schema, task, cleanup, deadline):
             cleanup["continuations"] = continuations
 
 
+CHECK_NAME = "codex-session-check"
+CHECK_TOKEN = "nashi-codex-long-run-complete"
+CHECK_PAYLOAD = f"sleep 20 && echo {CHECK_TOKEN} && exit 7"
+CHECK_EXIT = {"works": 0, "fails": 1, "undetermined": 75}
+CHECK_EXTERNAL = re.compile(
+    r"unauthorized|authentication|invalid api key|not logged in|connection (?:refused|reset)"
+    r"|failed to connect|stream disconnected|model .*not (?:found|available)", re.I)
+
+
+def check_command(command):
+    """Codex may print a shell wrapper around the tool's command."""
+    words = shlex.split(command)
+    if len(words) == 3 and Path(words[0]).name in ("bash", "sh") and words[1] in ("-c", "-lc"):
+        words = shlex.split(words[2])
+    return words
+
+
+def check_long_run_evidence(done, scratch, script):
+    """Read Codex command_execution events and the long-run files. Ignore the answer."""
+    started = waited = finished = False
+    seen = set()
+    outputs, errors, invalid = [], [], []
+    for line in done.stdout.splitlines():
+        try:
+            event = parse_json(line)
+        except ValueError:
+            invalid.append(line)
+            continue
+        if not isinstance(event, dict) or not isinstance(event.get("type"), str):
+            raise ValueError("invalid Codex event")
+        kind = event["type"]
+        if kind in ("error", "turn.failed"):
+            errors.append(json.dumps(event))
+        if kind == "turn.completed":
+            finished = True
+        if kind != "item.completed":
+            continue
+        item = event.get("item")
+        if not isinstance(item, dict) or not isinstance(item.get("type"), str):
+            raise ValueError("invalid Codex item")
+        if item["type"] != "command_execution":
+            continue
+        ident, command, output, code = (item.get(key) for key in ("id", "command", "aggregated_output", "exit_code"))
+        if not all(isinstance(value, str) for value in (ident, command, output)) or not ident or ident in seen:
+            raise ValueError("invalid or duplicate Codex command event")
+        seen.add(ident)
+        words = check_command(command)
+        if len(words) < 3 or words[0] != str(script) or words[2] != CHECK_NAME:
+            continue
+        outputs.append(f"{words[1]} (exit {code}): {output.strip() or '(no output)'}")
+        if type(code) is not int or code != 0:
+            continue
+        if words[1:] == ["start", CHECK_NAME, "bash", "-c", CHECK_PAYLOAD] and output.splitlines() == ["start=ok"]:
+            started = True
+        if started and words[1:] == ["wait", CHECK_NAME, "5"] and output.splitlines() == [
+                "state=exited", "exit=7", CHECK_TOKEN]:
+            waited = True
+
+    plain = [line for line in invalid if not line.lstrip().startswith(("{", "["))]
+    service = "\n".join([*errors, done.stderr, *plain]).strip()
+    if not waited and (LIMIT.search(service) or CHECK_EXTERNAL.search(service)):
+        return "undetermined", service[-1000:]
+    if not finished and not outputs and done.returncode and service:
+        # Some launch failures are plain diagnostics rather than JSON events.
+        return "undetermined", f"Codex exited {done.returncode}: {service[-1000:]}"
+    if invalid or not done.stdout.strip():
+        return "fails", "Codex did not emit a readable event stream"
+
+    if not waited:
+        detail = ("\n".join(outputs) or service)[-2000:]
+        return "fails", "No successful start and later completed wait in Codex tool output" + (f"\n{detail}" if detail else "")
+
+    run = scratch / ".harness" / "long-run" / CHECK_NAME
+    for directory in (run.parent.parent, run.parent, run):
+        if directory.is_symlink() or not directory.is_dir():
+            return "fails", f"missing or invalid run directory {directory.relative_to(scratch)}"
+    for name, expected in (("exit", b"7\n"), ("out", f"{CHECK_TOKEN}\n".encode())):
+        path = run / name
+        if path.is_symlink() or not path.is_file():
+            return "fails", f"missing or invalid long-run {name} file"
+        try:
+            with path.open("rb") as stream:
+                if stream.read(len(expected) + 1) != expected:
+                    return "fails", f"unexpected contents in long-run {name} file"
+        except OSError as error:
+            return "fails", f"could not read long-run {name} file: {error.strerror}"
+    return "works", "Codex start and later wait agreed with the run's exit status and output"
+
+
+def run_long_run_check(scratch):
+    from flows.fix import WORK
+
+    role = "implementer"
+    front, _ = definition(role)
+    script = Path(ROOT, "harness", "long-run")
+    start = shlex.join([str(script), "start", CHECK_NAME, "bash", "-c", CHECK_PAYLOAD])
+    wait = shlex.join([str(script), "wait", CHECK_NAME, "5"])
+    task = codex_task(role, "Your only assignment is the fixed check below. It has no item branch or commit.",
+                      f"Use separate shell tool calls, each with working directory {scratch}.\n"
+                      f"First run exactly this command:\n{start}\n"
+                      f"Then run exactly this command in a later tool call:\n{wait}\n"
+                      "Repeat the wait in later calls while it prints state=running. "
+                      "Stop on state=exited or if either command fails. Do not write files yourself or retry start. "
+                      "Give a brief summary with empty probeFindings, areas and cappedCommand.")
+    subprocess.run(["git", "init", "-q"], cwd=scratch, check=True, timeout=10, capture_output=True, text=True)
+    with codex_files(WORK) as (tmp, listener, schema_file):
+        command = codex_command(role, front, schema_file, os.path.join(tmp, "answer-0"), cwd=scratch)
+        done, _, _ = run_session(command, task, role, {}, time.monotonic() + min(STEP_CAP_S, 200),
+                                 listener, scratch=scratch)
+        status, reason = check_long_run_evidence(done, scratch, script)
+        return status, reason.replace(tmp, "<transport>")
+
+
+def check_long_run():
+    parent = Path(ROOT, ".harness")
+    try:
+        parent.mkdir(exist_ok=True)
+        if parent.is_symlink():
+            raise OSError(".harness must be a directory in this checkout")
+        with tempfile.TemporaryDirectory(dir=parent, prefix="codex-session-check-") as directory:
+            try:
+                status, reason = run_long_run_check(Path(directory))
+            except (ValueError, RecursionError) as error:
+                status, reason = "fails", f"invalid Codex judge input: {error}"
+            reason = reason.replace(directory, "<scratch>")
+    except (OSError, subprocess.SubprocessError, SessionStopped, SystemExit) as error:
+        status, reason = "undetermined", f"could not complete the Codex session check: {error}"
+    print(json.dumps(dict(status=status, reason=reason)))
+    return CHECK_EXIT[status]
+
+
 def note(role, front, record, seconds, ok):
     run_dir = os.environ.get("NASHI_RUN_DIR")
     if not run_dir:
@@ -713,6 +865,8 @@ def main():
     args = sys.argv[1:]
     if args == ["--preflight"]:
         return preflight()
+    if args == ["--check-long-run"]:
+        return check_long_run()
     show = any(a in ("--show", "--print-command") for a in args)
     args = [a for a in args if a not in ("--show", "--print-command")]
     schema = None

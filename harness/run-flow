@@ -77,6 +77,20 @@ class Driver:
         with (self.run_dir / "log").open("a", encoding="utf-8", errors="backslashreplace") as log:
             log.write(f"{stamp} {text}\n")
 
+    @staticmethod
+    def branch_changes(directory, paths):
+        """Whether the committed branch diff from main touches any of these paths."""
+        command = ["git", "diff", "--quiet", "--no-ext-diff", "main...HEAD", "--", *paths]
+        try:
+            done = subprocess.run(command, cwd=ROOT / directory, capture_output=True,
+                                  text=True, errors="replace", timeout=10)
+        except (OSError, subprocess.TimeoutExpired) as error:
+            raise Stuck(f"could not compare the item branch with main: {error}") from error
+        if done.returncode not in (0, 1):
+            raise Stuck(f"git diff could not compare the item branch with main (exit {done.returncode}): "
+                        + utf16_tail(done.stderr.strip()))
+        return done.returncode == 1
+
     def stop(self, signum, frame):
         sessions = tuple(self.sessions)
         for pid in [*self.children.values(), *(child.pid for child in sessions)]:

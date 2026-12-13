@@ -21,6 +21,9 @@ class Steps:
     def phase(self, title):
         pass
 
+    def branch_changes(self, directory, paths):
+        return False
+
     def parallel(self, *tasks):
         return [task() for task in tasks]
 

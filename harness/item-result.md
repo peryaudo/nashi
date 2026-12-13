@@ -14,8 +14,8 @@ An optional `forPlanner` object goes to the planner's inbox.
   starting with `root-dirty` follows the missing-result rule below.
 - `waiting-for-oracle` parks the branch for an hour.
 - `blocked` parks the branch for an hour, leaves the line `[ ]` and keeps
-  the missing-result count unchanged. The planner receives
-  `forPlanner.failures` with the redacted `main` and `varying` arrays from
+  the missing-result count unchanged. For landing check failures the planner
+  receives `forPlanner.failures` with the redacted `main` and `varying` arrays from
   [failure origin](failure-origin.md). On a retry, varying units from
   both landings appear once each. Other planner fields are preserved.
 - `conflict-limit` means a fourth editable conflict stopped the run
@@ -66,6 +66,30 @@ after probe-only repairs. Explicit code findings, lint failures,
 editable conflicts and check failures assigned to Work still go to the
 implementer for repair, with instructions to leave `Sources/` alone.
 Review runs again before landing.
+
+## Codex long-run check (ADR-0151)
+
+After every implementer step, the fix flow checks the committed branch diff
+from the merge base with main. If it changes any path in `LONG_RUN_PATHS`
+(`harness/long-run`, `harness/long_run_client.py`,
+`harness/long_run_worker.py`, `harness/agent-run`, or `.claude/hooks/codex.py`),
+the flow runs the item worktree's `harness/agent-run --check-long-run`
+before review. With no changes in those paths, it starts no check session.
+For a branch that changes those paths, the commit sent to `harness/land`
+must have a `works` result, including after a rebase by pre-landing lints.
+
+The command starts one Codex implementer session in a scratch Git directory
+under `.harness/`, using the checkout's hook, long-run scripts and supervisor,
+the implementer's model and the active sandbox setting. The fixed task starts a
+roughly twenty-second command that prints a token and exits 7, then waits in
+later tool calls. The judge reads the command events and run files and prints
+one JSON line with string fields `status` and `reason`.
+
+- `works` (exit 0) allows review and landing for the checked commit.
+- `fails` (exit 1) returns the printed result to the implementer for repair.
+  The same failure three times in a row ends the run `stuck`.
+- `undetermined` (exit 75) means an external cause such as a usage limit or a
+  missing program prevented a verdict. The run ends `blocked`.
 
 ## Missing results across runs
 
