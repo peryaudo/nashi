@@ -150,6 +150,13 @@ extension URLComponents: ReferenceConvertible {
     }
 }
 
+extension NSURLComponents: _HasCustomAnyHashableRepresentation {
+    @nonobjc
+    public func _toCustomAnyHashable() -> AnyHashable? {
+        AnyHashable(self as URLComponents)
+    }
+}
+
 extension URLQueryItem: ReferenceConvertible {
     public typealias ReferenceType = NSURLQueryItem
 

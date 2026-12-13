@@ -182,7 +182,9 @@ THIRD_PARTY_NOTICES.md:
   and Sources/FoundationEssentials/String/BuiltInUnicodeScalarSet.swift,
   for the canonical decomposition of a string (StringNormalization.swift of
   the same directory); Sources/FoundationEssentials/Date.swift, for the
-  bridging of Date (DateBridging.swift of the same directory); and
+  bridging of Date (DateBridging.swift of the same directory);
+  Sources/FoundationEssentials/URL/URL.swift, for the URL bridge
+  (URLBridging.swift of the same directory); and
   Sources/FoundationEssentials/URL/URLComponents.swift and
   Sources/FoundationEssentials/URL/URLComponents_ObjC.swift, for the
   bridges of URLComponents and URLQueryItem and their concrete classes

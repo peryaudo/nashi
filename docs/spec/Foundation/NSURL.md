@@ -157,7 +157,7 @@ that the oracle's build refused (K2, "What the oracle's build refused").
   `appendingPathExtension(for:)` (types of UniformTypeIdentifiers).
 - File reference URLs: `isFileReferenceURL()`, `fileReferenceURL()`, `filePathURL` [NUx]. `URL`
   has no such members, and a file reference names a file by an identifier of the volume.
-- `NSURLComponents` and `NSURLQueryItem`: entries of `Foundation/URLComponents`, type level only.
+- `NSURLComponents` and `NSURLQueryItem` belong to `Foundation/URLComponents`.
 - `URL` itself: `Foundation/URL`. Here it appears as the type of bases and results and as the
   other side of the bridge. `Data`, `NSNumber` and `NSString` appear as the types of arguments
   and results.
@@ -1189,7 +1189,9 @@ The latest run adds four N12, four N13 and three N14 probes for a total of
 
 ## On the target
 
-`Sources/Foundation/URL/` supplies the class and bridge. The extension in
+`Sources/Foundation/URL/` supplies the class. The bridges for `URL` and
+`URLComponents` live in `ThirdParty/swift-foundation/Sources/Foundation/`
+(`URLBridging.swift` and `URLComponentsBridging.swift`). The extension in
 `Sources/Foundation/ValueTypes/Essentials/NSURLSupport.swift` shares the
 vendored parser, file representation routines, resolver and value storage
 (ThirdParty/swift-foundation/README.md, `url-reference-storage`).

@@ -472,3 +472,14 @@ Make the component parsing step visible inside FoundationEssentials so
 that fails URL validation (docs/spec/Foundation/NSURL.md N12).
 
 Files changed: `Sources/FoundationEssentials/URL/URL_Parsing.swift`.
+
+### `url-bridging`
+
+The Foundation module builds the URL bridge from the framework-only section of
+`Sources/FoundationEssentials/URL/URL.swift`, using Nashi's `NSURL` and the cache
+described in `url-reference-storage`. The `AnyHashable` conversion of `NSURLComponents`
+from `Sources/FoundationEssentials/URL/URLComponents.swift` takes a snapshot
+through the existing components bridge.
+
+Files added: `Sources/Foundation/URLBridging.swift`.
+Files changed: `Sources/Foundation/URLComponentsBridging.swift`.

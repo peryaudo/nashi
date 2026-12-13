@@ -98,7 +98,8 @@ not set:
    and it forms a key path without reading it.
 2. `URL: ReferenceConvertible`, `URL.ReferenceType` and the class `NSURL` are inside the same
    condition [SF-U]. Nashi declares the class in `Sources/Foundation/URL/NSURL.swift`
-   and the conformance, type alias and bridge in `Sources/Foundation/URL/URLBridging.swift`.
+   and the conformance, type alias and bridge in
+   `ThirdParty/swift-foundation/Sources/Foundation/URLBridging.swift`.
    `compile_URL_reference_type` checks the conformance and assigns `URL.ReferenceType.self`
    to a variable of type `NSURL.Type`. See `NSURL.md` B1–B12 for the bridge observations.
 
