@@ -289,6 +289,32 @@ Format initializers [fmt], [fmtArgs], [fmtLoc], [fmtLocArgs], [fmtSpec]
 
 Each item is followed by the public probes that record it.
 
+`range(of:options:range:locale:)` with `regularExpression` on a slice
+- Inside an explicit subrange of a nonzero-origin `Substring` over decomposed é, which UTF-16
+  bounds does a precomposed pattern give, in the same or the other letter case, with
+  `caseInsensitive` and `anchored` separately and together? Does a range starting one
+  character early make the anchored forms miss?
+  (`range_regex_substring_precomposed_pattern`)
+- Which bounds does a dot give for that grapheme, alone, after a literal prefix and before a
+  following character, under the same four option sets?
+  (`range_regex_substring_dot_grapheme`)
+  The swift-foundation regex branch in `String+Comparison.swift` uses Swift Regex.
+
+`rangeOfCharacter(from:options:range:)` on a slice with split bounds
+- With both bounds splitting surrogate pairs and `backwards` without `anchored`, what is found
+  for a set holding only the lower pair, only the upper pair, or everything but an absent-here
+  letter, with the pairs adjacent and with BMP letters between them?
+  (`rangeOfCharacter_surrogate_both_ends_backwards`)
+- With the lower bound inside a pair, the upper bound inside the grapheme that the pair's
+  scalar forms with combining marks, and `[.anchored, .backwards]`, is the pair or a mark
+  returned? (`rangeOfCharacter_surrogate_start_grapheme_end`)
+
+`lengthOfBytes(using: .nonLossyASCII)`
+- How does the count compare with the bytes of strict and lossy `data(using:)` for concrete
+  `String`, a nonzero-origin `Substring` and both through a generic `StringProtocol` call,
+  on Latin-1, BMP, backslash and supplementary input?
+  (`lengthOfBytes_non_lossy_ascii_receivers`)
+
 `capitalized`
 - The simulator splits more words than [cap] suggests. It gives `Well-Known`, `A.B`,
   `Foo_Bar`, `Either/Or` and `(Inside) [Bracket]`, but `It's O'neil`
@@ -681,10 +707,6 @@ documentation permits (PROMPT.md §3):
 - For both methods, try `a+` on `aa á ａ a+` with `regularExpression` and each of `literal`,
   `diacriticInsensitive`, `widthInsensitive`, `numeric` and `forcedOrdering` separately.
   Also try `backwards` for replacement. Nashi leaves these combinations unimplemented.
-- With `regularExpression`, does an anchored, case-insensitive search still match a
-  precomposed literal against its decomposed spelling inside an explicit subrange of a
-  nonzero-origin slice? The public canonical-equivalence probe uses the whole receiver,
-  and the public subrange options probe uses ASCII. See the regex search results above.
 - Ranges outside the receiver, for which the `NSString` pages name a range exception.
 - `padding` with an empty pad string when the result is longer, with a start index outside the
   pad string, or with a negative length.
@@ -1153,11 +1175,9 @@ assumes least, and the probe that would settle it:
   in swift-corelibs-foundation's `Sources/CoreFoundation/CFStringEncodings.c` at
   swift-6.4.3-RELEASE. Printable ASCII, tab, LF and CR cost one byte, except a backslash
   costs two. The remaining UTF-16 units cost four below 256 and six otherwise, including
-  each surrogate. Check `lengthOfBytes` on `"a\u{E9}\u{3042}\\\u{1F600}"`.
-  Compare the byte count with strict and lossy `data(using:allowLossyConversion:)`
-  for concrete `String`, a nonzero-origin `Substring`, and both passed through a
-  generic `StringProtocol` function. Y11 and Y16 record the conversion bytes for
-  related inputs. They leave the byte count for those receiver forms open.
+  each surrogate. Y11 and Y16 record the conversion bytes for related inputs. The byte
+  count for each receiver form is asked by `lengthOfBytes_non_lossy_ascii_receivers`
+  (see "Unspecified").
   Other encodings outside the list above remain unimplemented.
 - X5. For supplementary marks Nashi steps back by whole scalars within the
   comparison range. Check `"z\u{1D165}a"` from UTF-16 offset 1 against
