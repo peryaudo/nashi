@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexPath/ns_hash_repeatable",
+  "records": [
+    {
+      "key": "repeat",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "equalObjects",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2dcef7aba50022b13461fc2d950537b8e9b3c70832708151dfa23c2aedc90a0"
+}
