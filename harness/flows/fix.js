@@ -1,7 +1,7 @@
 export const meta = {
   name: 'fix',
   description: 'One fix, fuzz or app item: build, implement (or run), review, apply findings, land',
-  whenToUse: 'BACKLOG items of kind fix, fuzz or app. args: {id, kind, goal, milestone}. Returns {status: landed|stuck|waiting-for-oracle, item, branch, reason, forPlanner?}. The area workflow runs it for its implement-review-land part.',
+  whenToUse: 'BACKLOG items of kind fix, fuzz or app. args: {id, kind, goal, milestone}. Returns {status: landed|stuck|waiting-for-oracle|conflict-limit, item, branch, reason, forPlanner?} (harness/item-result.md, version 1). The area workflow runs it for its implement-review-land part.',
   phases: [{ title: 'Start' }, { title: 'Work' }, { title: 'Review' }, { title: 'Land' }],
 }
 
@@ -195,7 +195,10 @@ if (kind === 'fuzz' || kind === 'app') {
   if (ended) return ended
 }
 
-for (let attempt = 1; attempt <= 2; attempt++) {
+// Review every resolution on the same attempt, with a separate limit per run (ADR-0105).
+let attempt = 1
+let conflicts = 0
+for (;;) {
   phase('Review')
   const review = await agent(`Review the item's diff. Before you answer, write the findings of your answer to ${FINDINGS_FILE}, below the repository root, with the Write tool, as harness/review-findings.md states.\nITEM: ${id}`,
     { agentType: 'nashi-reviewer', schema: REVIEW, phase: 'Review', label: `review ${attempt}: ${id}` })
@@ -237,11 +240,17 @@ for (let attempt = 1; attempt <= 2; attempt++) {
   const land = ran && parsed(ran)
   if (!land) return result('stuck', `harness/land gave no result: ${ran ? ran.tail.slice(-300) : 'no answer'}`)
   if (land.status === 'merged') return result('landed', land.commit)
-  const retry = land.status === 'check-failed' || (land.status === 'conflict' && !land.protected)
-  if (!retry) return result('stuck', `${land.status}${land.paths ? ': ' + land.paths.slice(0, 5).join(', ') : ''}`)
-  if (attempt === 2) return result('stuck', `two review and land attempts failed, the last with ${land.status}`)
-  const ended = await implement(land.status === 'conflict'
-    ? `Landing stopped at a rebase conflict in ${JSON.stringify(land.paths)}. In the item worktree run \`git rebase main\`, resolve the conflict by hand keeping both sides' intent, continue the rebase, check that it builds, and leave the worktree clean.`
-    : `\`make check\` failed at landing. Its output is ${land.output}; read the end of it, fix the cause in the item worktree and commit. A failure named only by area is of the holdout: fix the behavior the area's memo specifies.`, 'Land')
+  let task
+  if (land.status === 'conflict' && land.protected === false) {
+    if (++conflicts > 3) return result('conflict-limit', 'four rebase conflicts in one run')
+    task = `Landing stopped at a rebase conflict in ${JSON.stringify(land.paths)}. In the item worktree run \`git rebase main\`, resolve the conflict by hand keeping both sides' intent, continue the rebase, check that it builds, and leave the worktree clean.`
+  } else if (land.status === 'check-failed') {
+    if (attempt === 2) return result('stuck', `two review and land attempts failed, the last with ${land.status}`)
+    attempt++
+    task = `\`make check\` failed at landing. Its output is ${land.output}; read the end of it, fix the cause in the item worktree and commit. A failure named only by area is of the holdout: fix the behavior the area's memo specifies.`
+  } else {
+    return result('stuck', `${land.status}${land.paths ? ': ' + land.paths.slice(0, 5).join(', ') : ''}`)
+  }
+  const ended = await implement(task, 'Land')
   if (ended) return ended
 }

@@ -506,6 +506,119 @@ sys.exit(3)
         self.assertLess(log.index(" agent reviewer end "), log.index(f" shell start [.] harness/land {ITEM}\n"))
 
 
+class FixConflictTest(Scratch):
+    """Exercise the item result contract (harness/item-result.md, version 1)."""
+    kind = "fix"
+    check = {"status": "check-failed", "output": "failed-check.out"}
+    conflict = {"status": "conflict", "paths": ["Sources/demo.txt"], "protected": False}
+
+    def setUp(self):
+        super().setUp()
+        root = Path(self.root)
+        self.line = LINE.replace(" fix ", f" {self.kind} ")
+        (root / "BACKLOG.md").write_text("# Backlog\n\n" + self.line + "\n")
+        write(root / "harness/oracle-request", "#!/bin/sh\necho '{\"id\":\"job\"}'\n", 0o755)
+        write(root / "harness/commit-goldens", "#!/bin/sh\nexit 0\n", 0o755)
+        # Inject only the failures. Once exhausted, let the real land merge the item.
+        (root / "harness/land").rename(root / "harness/real-land")
+        write(root / "harness/land", """#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+import json, os, sys
+from pathlib import Path
+path = Path(".git/land-failures")
+failures = json.loads(path.read_text())
+if not failures:
+    os.execv("harness/real-land", ["harness/real-land", *sys.argv[1:]])
+failure = failures.pop(0)
+path.write_text(json.dumps(failures))
+print(json.dumps(failure))
+sys.exit(1)
+""", 0o755)
+        git(self.root, "add", "--", "BACKLOG.md", "harness")
+        git(self.root, "commit", "-qm", "script landing failures", "--", "BACKLOG.md", "harness")
+        self.dispatcher = self.load_script("tools/dispatch")
+        self.run_dir = Path(self.dispatcher.RUNS, ITEM.replace("/", "_"))
+
+    def run_item(self, failures):
+        path = Path(self.root, ".git/land-failures")
+        path.write_text(json.dumps(failures))
+        result = self.flow(self.kind, dict(ARGS, kind=self.kind))
+        self.assertEqual(json.loads(path.read_text()), [], result)
+        write(self.run_dir / "meta.json", json.dumps({"id": ITEM, "flow": self.kind}))
+        return result
+
+    def assert_rounds(self, count):
+        steps = [line.split(" ", 1)[1] for line in (self.run_dir / "log").read_text().splitlines()]
+        round_steps = ["agent implementer start", "agent reviewer start", f"shell start [.] harness/land {ITEM}"]
+        self.assertEqual([step for step in steps if step in round_steps], round_steps * count)
+        return [c["task"] for c in self.calls() if c["role"] == "implementer"]
+
+    def tick(self, now):
+        with patch.object(self.dispatcher.time, "time", return_value=now), \
+                patch.object(self.dispatcher, "start", return_value=123) as start:
+            self.dispatcher.Loop().tick()
+        return [call.args[2] for call in start.call_args_list]
+
+    def test_check_failure_then_conflict_is_reviewed_again_and_lands(self):
+        result = self.run_item([self.check, self.conflict])
+        self.assertEqual(result["status"], "landed", result)
+        _, repair, resolve = self.assert_rounds(3)
+        self.assertIn("Its output is failed-check.out;", repair)
+        self.assertIn('rebase conflict in ["Sources/demo.txt"]', resolve)
+        self.assertIn("run `git rebase main`", resolve)
+        self.assertEqual(git(self.root, "show", "main:Sources/demo.txt"), "x\n" * 3)
+
+    def test_fourth_conflict_parks_and_requeues_without_counting_a_missing_result(self):
+        result = self.run_item([self.conflict] * 4)
+        self.assertEqual(result["status"], "conflict-limit", result)
+        tasks = self.assert_rounds(4)
+        self.assertEqual([task.count("run `git rebase main`") for task in tasks], [0, 1, 1, 1])
+        d = self.dispatcher
+        d.RETRY_HOLD_S = 30
+        fails = {ITEM: d.RUNS_WITHOUT_RESULT - 1}
+        d.write_json(d.path("memory.json"), {"fails": fails})
+        self.assertEqual(self.tick(1000), [])
+        self.assertEqual([(e["item"], e["status"]) for e in self.events() if e["event"] == "item-ended"],
+                         [(ITEM, "requeued")])
+        self.assertEqual(self.backlog(), "# Backlog\n\n" + self.line + "\n")
+        self.assertFalse(Path(self.root, ".worktrees", self.run_dir.name).exists())
+        self.assertEqual(git(self.root, "show", f"item/{self.run_dir.name}:Sources/demo.txt"), "x\n" * 4)
+        until = 1000 + d.RETRY_HOLD_S
+        self.assertEqual(d.Loop().memory["fails"], fails)
+        self.assertEqual(d.Loop().memory["hold"], {ITEM: until})
+        self.assertEqual(self.tick(until - 1), [])
+        command, = self.tick(until)
+        driver, flow, args = command
+        self.assertEqual((driver, flow), (os.path.join(self.root, "harness/run-flow"), self.kind))
+        resumed = self.flow(flow, json.loads(args))
+        self.assertEqual((resumed["item"], resumed["status"]), (ITEM, "landed"), resumed)
+        self.assertEqual(git(self.root, "show", "main:Sources/demo.txt"), "x\n" * 5)
+
+    def test_two_check_failures_still_mark_the_item_stuck(self):
+        result = self.run_item([self.check, self.check])
+        self.assertEqual(result["status"], "stuck", result)
+        self.assert_rounds(2)
+        self.tick(1000)
+        reason = "two review and land attempts failed, the last with check-failed"
+        self.assertIn(self.line.replace("[ ]", "[!]") + " -- stuck: " + reason, self.backlog().splitlines())
+
+    def test_resolving_conflicts_does_not_erase_the_first_failed_check(self):
+        result = self.run_item([self.check] + [self.conflict] * 3 + [self.check])
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", "two review and land attempts failed, the last with check-failed"))
+        self.assert_rounds(5)
+
+    def test_protected_conflict_is_stuck_even_after_three_resolutions(self):
+        protected = dict(self.conflict, protected=True, paths=["api-docs/Demo.json"])
+        result = self.run_item([self.conflict] * 3 + [protected])
+        self.assertEqual((result["status"], result["reason"]), ("stuck", "conflict: api-docs/Demo.json"))
+        self.assert_rounds(4)
+
+
+class AreaConflictTest(FixConflictTest):
+    kind = "area"
+
+
 class LandingTest(Scratch):
     def setUp(self):
         super().setUp()
@@ -839,6 +952,19 @@ exit 3
 
 
 class DispatchTest(Scratch):
+    def test_failed_park_leaves_the_conflict_result_pending(self):
+        dispatcher = self.load_script("tools/dispatch")
+        loop = dispatcher.Loop()
+        run = {"meta": {"flow": "fix", "id": ITEM}, "result": {"status": "conflict-limit", "item": ITEM}}
+        failed = subprocess.CompletedProcess(["harness/item", "park", ITEM], 1, "", "worktree busy\n")
+        with patch.object(dispatcher, "tool", return_value=failed) as tool:
+            self.assertFalse(loop.record(ITEM.replace("/", "_"), run))
+        tool.assert_called_once_with("harness/item", "park", ITEM)
+        event, = self.events()
+        self.assertEqual((event["event"], event["item"], event["error"]),
+                         ("record-failed", ITEM, "harness/item park exited 1: worktree busy"))
+        self.assertEqual((loop.memory["fails"], loop.memory["hold"]), ({}, {}))
+
     def test_cleanup_reaps_a_writing_flow_and_its_detached_child_before_removal(self):
         write(os.path.join(self.root, "harness/run-flow"), """#!/usr/bin/env python3
 import os, signal, time

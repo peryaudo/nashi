@@ -16,9 +16,10 @@ every tick, so it can be stopped and started at any time.
   tools/dispatch events [-n N]    the last N events (default 20), one JSON line each
 
 A tick (every NASHI_DISPATCH_TICK_S seconds, default 20):
- 1. Record every run that ended, from the one JSON line its flow returned (harness/run-flow):
+ 1. Record every run that ended, from the one JSON line its flow returned (harness/item-result.md, version 1):
     landed -> tools/next-work --done; stuck -> harness/item park and tools/next-work --stuck;
-    waiting-for-oracle -> park, and the item is held for an hour; root-dirty at landing, or no
+    waiting-for-oracle -> park for an hour; conflict-limit -> park for the five-minute retry hold
+    and leave the failure count unchanged (ADR-0105); root-dirty at landing, or no
     result for this item -> park, the item stays queued and is held for five minutes, and after three
     such runs in a row it is marked stuck. What a result carries for the planner goes to its inbox.
     Nothing is recorded while the planner runs, since both write BACKLOG.md.
@@ -246,15 +247,21 @@ class Loop:
                 return False
             self.memory["fails"].pop(item, None)
         else:
-            tool("harness/item", "park", item)
+            parked = tool("harness/item", "park", item)
+            if parked.returncode != 0:
+                detail = (parked.stderr or parked.stdout).strip()[-300:]
+                self.once("record:" + item, "record-failed", item=item,
+                          error=f"harness/item park exited {parked.returncode}: {detail}")
+                return False
             retry = status not in ("stuck", "waiting-for-oracle") or reason.startswith("root-dirty")
             if status == "waiting-for-oracle":
                 self.memory["hold"][item] = time.time() + ORACLE_HOLD_S
             elif retry:
-                fails = self.memory["fails"][item] = self.memory["fails"].get(item, 0) + 1
                 self.memory["hold"][item] = time.time() + RETRY_HOLD_S
-                if fails >= RUNS_WITHOUT_RESULT:
-                    retry, reason = False, "%d runs in a row ended without landing or a verdict, the last with: %s" % (fails, reason)
+                if status != "conflict-limit":
+                    fails = self.memory["fails"][item] = self.memory["fails"].get(item, 0) + 1
+                    if fails >= RUNS_WITHOUT_RESULT:
+                        retry, reason = False, "%d runs in a row ended without landing or a verdict, the last with: %s" % (fails, reason)
             if status != "waiting-for-oracle" and not retry:
                 marked = tool("tools/next-work", "--stuck", item, reason[:400] or "no reason given")
                 if marked.returncode != 0:
