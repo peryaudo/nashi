@@ -613,7 +613,8 @@ Conformances
 - The refusal itself is observed by `unitconverterlinear_sendable_overload`, which builds: it
   offers each type to an unconstrained overload answering `false` and a `Sendable`-constrained
   one answering `true`, and records which is chosen for `UnitConverterLinear`, `UnitConverter`
-  and, as the control, `Unit`. Its golden is what settles the three values.
+  and, as the control, `Unit`. The golden records `false` for both converter classes and
+  `true` for `Unit`.
 
 ### Oracle answers already recorded
 
@@ -683,6 +684,39 @@ Conformances
   measurements and matching hashes for equal amounts paired with equal units, including
   separate plain units of the same symbol. Measurements in different units compare unequal
   even when the amounts represent the same converted quantity.
+
+- Repeated reads return the same converter for the custom and predefined dimensions tested
+  (`dimension_converter_identity`). The square/square-root converter gives 9 m for 3 custom
+  units and 4 custom units for 16 m (`dimension_init_custom_converter`). Converting 1 m into
+  units of coefficient zero, −1, infinity and NaN gives positive infinity, −1, +0.0 and NaN,
+  respectively. Converting 1 of each custom unit to meters gives +0.0, −1, positive infinity
+  and NaN (`dimension_init_degenerate_converter`).
+- Repeated base-unit calls return the same object for each predefined dimension
+  (`dimension_base_unit_repeated`). With the custom base-unit override, addition and
+  subtraction return 31 and 19 in unit `b` (`dimension_base_unit_override`).
+- A custom-to-custom conversion logs the source's forward call followed by the destination's
+  reverse call. The custom-to-meters conversion logs the source's forward call. The
+  meters-to-custom conversion logs the destination's reverse call with argument 20.
+  Both comparisons log the two custom converters' forward calls in operand order
+  (`converter_subclass_calls`).
+- Linear converters preserve the tested signed zeros, finite values, infinity, NaN and
+  subnormal in both properties (`linear_properties_stored`). Repeated reads give the
+  same bits, and reading through a dimension returns the stored values
+  (`linear_properties_repeated`, `linear_properties_through_dimension`). The one-argument
+  initializer stores +0.0 and compares equal, with matching hashes, to converters made with
+  either signed zero constant (`linear_init_coefficient_constant`,
+  `linear_init_coefficient_equal`). Distinct equal finite converters have matching hashes.
+  Two separate converters with NaN coefficients compare unequal, and a NaN converter compares
+  equal to itself (`linear_init_distinct`, `linear_init_nan_equal`). A zero coefficient with
+  constant 5 gives NaN for reverse input 5 and positive infinity for input 6
+  (`linear_init_zero_coefficient`).
+- A secure linear converter archive carries `NS.coefficient` and `NS.constant`. The round
+  trips recover coefficient 2 and constant 3 in one case, and a NaN coefficient and negative
+  zero constant in the other (`linear_coder_round_trip`, `linear_coder_nan`).
+- `NSMeasurement` preserves the tested negative zero, NaN, positive infinity and least
+  positive subnormal (`nsmeasurement_init_nonfinite`). A copy retains the value and unit
+  object (`nsmeasurement_copy_fields`). A secure archive round trip recovers 7.25 °C with
+  the original converter constant bits (`nsmeasurement_coder_round_trip`).
 
 ### Compile probes (unit members)
 
