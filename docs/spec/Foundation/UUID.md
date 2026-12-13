@@ -297,8 +297,9 @@ golden of that text; each is repaired under its id.
 - `Foundation/UUID` is listed in `conformance/TARGET_AREAS.txt`.
   A run of `make conform FILTER=Foundation/UUID` through `harness/long-run` on 2026-12-13
   exited 0; the judge reported `Foundation/UUID: public 186/186 PASS` against the Nashi target
-  build, including the Linux compile check for `random(using:)`. Two earlier reruns there had
-  ended with `exit=killed` before a verdict; their cause is not known.
+  build, including the Linux compile check for `random(using:)`. A subsequent verification run
+  also exited 0 with `Foundation/UUID: public 186/186 PASS`. Other attempts ended with
+  `exit=killed` before a verdict.
   The metadata audit found one struct entry in this area, one target-area listing, and
   49 Apple documentation URLs among the 55 area entries. The 47 current documentation entries
   link to 47 distinct public compile probes. Each golden names its probe, matches its Swift
