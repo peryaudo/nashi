@@ -1,0 +1,133 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_package_suffixes_extra",
+  "records": [
+    {
+      "key": "descends_a.pkg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_b.mpkg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_c.scptd",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_d.sparsebundle",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_e.band",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_f.logicx",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_g.pbxproj",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_h.nib",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_i.storyboardc",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_j.momd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_k.mom",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_l.docset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_m.action",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_n.workflow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_o.service",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_p.wdgt",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_q.zzqpkg",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_r.zzqpkg2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_s.APPLICATION",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_t.theme",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_u.colorPicker",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_v.lpdf",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_w.textbundle",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x.mlmodelc",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dirs_listed",
+      "kind": "value",
+      "value": 24
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64461edadb429f77c7b82c8cb175b9a35c7a328cd215225a4023f3bd5c968b1b"
+}
