@@ -236,14 +236,6 @@ open class NSDateComponents: NSObject, NSCopying, NSSecureCoding {
         default: break
         }
     }
-
-    @available(iOS, introduced: 2.0, deprecated: 7.0)
-    open func week() -> Int { weekOfYear }
-
-    @available(iOS, introduced: 2.0, deprecated: 7.0)
-    open func setWeek(_ v: Int) {
-        weekOfYear = v
-    }
 }
 
 extension NSDateComponents: _HasCustomAnyHashableRepresentation {

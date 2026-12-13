@@ -468,9 +468,8 @@ Declarations of this unit:
   `copy(with:)`, the overrides `isEqual(_:)` and `hash`, `calendar`, `timeZone`, the fifteen
   `Int` fields, `isLeapMonth`, `isRepeatedDay`, `date`, `isValidDate`, `isValidDate(in:)`,
   `value(forComponent:)`, `setValue(_:forComponent:)`; and the globals
-  `NSDateComponentUndefined` and `NSUndefinedDateComponent`. `week()` and `setWeek(_:)` are
-  not part of the surface: a program that calls them does not build on iOS (U14), so the
-  target must offer no callable declaration of them.
+  `NSDateComponentUndefined` and `NSUndefinedDateComponent`. Nashi omits `week()` and
+  `setWeek(_:)` because the iOS oracle refused both Swift calls (U14).
 - `Sources/Foundation/DateComponents/CalendarUnit.swift`: `NSCalendar.Unit`, an `OptionSet` and
   `Sendable` structure with `rawValue`, `init(rawValue:)` and its nineteen current members.
 
