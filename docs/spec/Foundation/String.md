@@ -1195,6 +1195,21 @@ assumes least, and the probe that would settle it:
   and `fr-CH-u-nu-arab` with `%ld` at 12345 to distinguish the grouping
   convention from numbering-system-specific behavior.
 
+- Does `rangeOfCharacter(from:options:range:)` find anything when an explicit
+  UTF-16 range cuts a surrogate pair? Use a `Substring` of `x🧭by`, a range
+  covering only the trailing surrogate and `b`, and the inverted set of `b`.
+  Check forward anchoring and then backwards anchoring, recording base-relative
+  UTF-16 offsets or nil. Nashi searches the sliced code units through `NSString`.
+  The framework branch of swift-foundation's `StringProtocol+Essentials.swift`
+  slices first and searches the Unicode scalar view in `String+Comparison.swift`.
+- Does lossy `data(using: .ascii)` produce the same bytes on a concrete `String`,
+  a `Substring`, and a value passed through a generic `StringProtocol` function?
+  Compare all three on a slice containing ASCII, precomposed and decomposed
+  letters, and a supplementary scalar. In `StringProtocol+Essentials.swift`,
+  swift-foundation's framework branch sends the protocol call through `NSString`,
+  while its concrete `String` path substitutes per scalar. The non-framework
+  protocol path used by Nashi forwards to the concrete `String` implementation.
+
 Oracle results for the target:
 
 - X4. The locale formatting probes confirm the reading of `__CFStringFormatLocalizedNumber`.
