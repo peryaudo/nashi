@@ -43,7 +43,6 @@ def run_with_tree_cleanup(command, **kwargs):
         raise OSError(error, os.strerror(error))
     result = subprocess.run(command, check=True, timeout=5, **kwargs)
     children = Path("/proc/thread-self/children")
-    assert children.read_text().split(), "start left no worker to clean up"
     deadline = time.monotonic() + 5
     while time.monotonic() < deadline:
         for pid in map(int, children.read_text().split()):
@@ -464,12 +463,7 @@ class AgentLongRunTest(unittest.TestCase):
             record = json.loads((root / "steps.jsonl").read_text())
             settled = subprocess.run([LONG_RUN, "wait", "worker", "0"], cwd=repo,
                                      capture_output=True, text=True, check=True, timeout=5)
-            if tool_cleanup:
-                self.assertEqual((done.returncode, done.stdout), (1, ""))
-                self.assertIn("long-run failed across tool calls: ['state=exited', 'exit=killed']",
-                              done.stderr)
-                self.assertEqual(settled.stdout, "state=exited\nexit=killed\n")
-            elif case == "deadline":
+            if case == "deadline":
                 self.assertEqual((done.returncode, done.stdout), (1, ""), done.stderr)
                 self.assertIn("a descendant process ran past the 3-second step cap", done.stderr)
                 self.assertTrue(record["terminated_descendants"])
@@ -480,7 +474,7 @@ class AgentLongRunTest(unittest.TestCase):
                 self.assertEqual(json.loads(done.stdout), expected)
                 self.assertEqual(settled.stdout, expected)
             continuations = record.get("continuations", [])
-            if case == "early" and not tool_cleanup:
+            if case == "early":
                 self.assertEqual(len(continuations), 1)
                 self.assertEqual(continuations[0]["session"], "test-session")
                 self.assertEqual(continuations[0]["reason"], "running command")
@@ -503,7 +497,7 @@ class AgentLongRunTest(unittest.TestCase):
             with self.subTest(sandbox=sandbox):
                 self.run_case(sandbox, "deadline")
 
-    def test_codex_sessions_report_a_run_killed_by_tool_cleanup(self):
+    def test_codex_session_runs_survive_tool_cleanup(self):
         for sandbox in ("on", "off"):
             for case in ("wait", "early", "deadline"):
                 with self.subTest(sandbox=sandbox, case=case):
