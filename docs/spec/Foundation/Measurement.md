@@ -505,12 +505,15 @@ the units" states. No probe ended the process.
 
 ## Members of the unit classes
 
-Added 2026-12-13 for the 70 symbols of this area in `api-docs/Foundation.json` that had
+Added 2026-12-13 for the 69 symbols of this area in `api-docs/Foundation.json` that had
 no compile probe: the members of `Unit`, `Dimension`, `UnitConverter`, `UnitConverterLinear`,
 `NSMeasurement`, the 48 predefined units of `UnitLength`, `UnitMass`, `UnitDuration` and
 `UnitTemperature`, and the conformances `Unit : NSCopying, NSSecureCoding, Sendable`,
-`UnitConverterLinear : NSSecureCoding, Sendable`, `NSMeasurement : NSCopying, NSSecureCoding`
-(69 remain: the oracle refused `UnitConverterLinear : Sendable`, see "Conformances").
+`UnitConverterLinear : NSSecureCoding`, `NSMeasurement : NSCopying, NSSecureCoding`.
+The documentation also lists `UnitConverterLinear : Sendable`, which was counted as a 70th
+symbol. It is not one: the oracle compiler refuses the conformance (see "Conformances"), and the
+simulator is right over the documentation. It has no `api-docs` entry and no compile probe, since
+a probe that requires it does not build and so can have no golden.
 It extends "The units" above and does not repeat it. Every statement is an own-words summary of
 the cited page or golden; nothing is quoted. The probes named here are public probes of this
 area (`conformance/probes/Foundation/Measurement/<name>.swift`); the holdout twins repeat the
@@ -920,7 +923,7 @@ Source: the oracle run `001797182282399-a88b2aa8` of this area. The four public
 
 ## Declarations (unit members)
 
-No declaration is added: all 70 symbols are already declared in
+No declaration is added: all 69 symbols are already declared in
 `Sources/Foundation/Measurement/Units.swift` and `NSMeasurement.swift` (see "Declarations"
 above). The compiler diagnostic under "Conformances" asks that `UnitConverter`, and with it
 `UnitConverterLinear`, not be usable as `Sendable` (an unavailable conformance). The probes U3, C7 and N3 check `init?(coder:)` against the archive keys listed under
