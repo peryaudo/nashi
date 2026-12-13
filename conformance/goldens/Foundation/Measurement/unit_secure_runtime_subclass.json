@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/unit_secure_runtime_subclass",
+  "records": [
+    {
+      "key": "sameInitializer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameSupportsGetter",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isRuntimeClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d73934d3ff5a8b92dd363364f133cbf820d49ef9b0a2d8f50376a07dce3e5f07"
+}

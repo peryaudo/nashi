@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/secure_runtime_subclass_converter",
+  "records": [
+    {
+      "key": "sameInitializer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameSupportsGetter",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isRuntimeClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b081395239e9372187fbac45f46e32b862ddd47d6fa17fc07101e6e79404b306"
+}
