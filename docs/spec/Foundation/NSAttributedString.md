@@ -261,7 +261,9 @@ that index; `len` is the value of `length`.
 - M8. `insert(_:at:)` puts the characters and attributes of the argument at the index; what was
   at the index and after moves up by the argument's length [MSm]. `append(_:)` adds them at the
   end [MSm]. `setAttributedString(_:)` replaces the whole content with the argument's characters
-  and attributes [MSm].
+  and attributes [MSm]. Self-insertion can also change attributes after the inserted text. In
+  `u29_insert_self`, only the first character of `"ab"` has `k` before insertion at
+  index 1. All four characters of `"aabb"` have `k` afterward, including the final b.
 - M9. `mutableString` is the characters as an `NSMutableString`; the attributed string follows
   the changes made through it and keeps its attributes in step [MSm].
 - M10. `beginEditing()` and `endEditing()` exist for subclasses to group changes; pairs may be
@@ -324,7 +326,7 @@ are keys made with made-up raw values, and `"abcdef"` has length 6 under every c
   bytes. A second input, `e` followed by U+0301, separates characters (1) from scalars and
   UTF-16 units (2). The same strings then show whether a range may split a surrogate pair:
   record `attributedSubstring(from:)` of location 1, length 1 of the first string (its `length`
-  and whether its `string` compares equal to anything well-formed), or that the process ended.
+  and the UTF-16 count of its `string`), or that the process ended.
 - U2. C2 with `nil` against an empty dictionary against C1: record `isEqual(to:)` between each
   pair, and the count of `attributes(at: 0, effectiveRange:)` for each (0 in all three if they
   are the same thing).
@@ -539,7 +541,10 @@ A trailing star denotes every public probe with that prefix.
   The target test program `AttributedStrings` checks these choices.
 - Repeat U6 with an immutable receiver to check preservation of mutability.
   Read the actual unit of the split substring to check preservation of an unpaired surrogate.
-- Try an effective range pointer at index zero of empty text. The target uses (0, 0).
+- Repeat `u7_swift_int` and `u7_swift_string` with casts to `NSNumber` and `NSString`.
+  The target stores the Swift values and lets the bridge handle those casts.
+- At index zero of empty text, try a non-nil effective range pointer with both
+  lookups. The target returns an empty dictionary or a missing value and writes (0, 0).
   For the other empty-range edits at length plus one listed under X4, it uses the
   documented bounds. Test a negative location with an empty range separately.
 - The target intersects the maximal run with the limit. Try a limit entirely beyond
@@ -605,11 +610,11 @@ golden.
 
 - X1. `attributes(at: 6, effectiveRange: nil)` (probe `x1_attributes_at_length`, removed) and
   `attribute(k, at: 6, effectiveRange: nil)` (probe `x1_attribute_at_length`, removed).
-  Precondition: the index is less than the length; an index equal to the length is beyond the
-  end. Bounded by `x1_attributes_index5` and `x1_attribute_index5` (index 5).
-  `x1_attributes_empty_index0` (index 0 of an empty string, equal to its length) returned all
-  the same, so the precondition holds for a non-empty receiver only; for an empty one none
-  can be given from these inputs.
+  For a non-empty receiver the index must be less than the length.
+  Bounded by `x1_attributes_index5` and `x1_attribute_index5` (index 5).
+  `x1_attributes_empty_index0` returned a dictionary with zero entries at index 0 of
+  an empty string. That probe passes a nil range pointer and checks only the
+  dictionary lookup.
 - X1. `attributes(at: -1, effectiveRange: nil)` (probe `x1_attributes_index_minus1`, removed).
   Precondition: the index is not negative. Bounded by `x1_attributes_index0` (index 0).
 - X2. `attributes(at: 6, longestEffectiveRange:in: (0, 6))` (probe `x2_index_at_length`,
@@ -644,6 +649,11 @@ now has an entry under `Foundation/Bridge` in `api-docs/Foundation.json` and a
 target declaration. The target also freezes `EnumerationOptions` so that clients
 can use its single `UInt` across the module boundary.
 
+With the area listed in `conformance/TARGET_AREAS.txt`, the flow reran
+`make conform FILTER=Foundation/NSAttributedString` against the Nashi target.
+It reported `Foundation/NSAttributedString: public 321/321 PASS`, including the
+four compile probes that name `NSRangePointer`.
+
 ## A domain to be recorded whole
 
 No member of this area answers with one datum per point of a domain that no rule generates
@@ -676,7 +686,7 @@ item (`u27`) means every probe whose name begins with it.
 | `isEqual(to:)`, `:Equatable`, `:Hashable` (both classes) | `q1_equal_same_content`, `u24_hash_equal_strings` | `q1_both_empty` | `u22`, `u23_double_equals`, `u24_hash_with_without_attribute` |
 | `:NSCopying`, `:NSMutableCopying` (both classes) | `u25_mutable_copy_class`, `u25_copy_mutable_class` | `u3_empty_with_attributes_mutable_copy` | `u25_copy_mutable_independent`, `u25_mutable_copy_independent` |
 | `Key`, `init(_:)`, `init(rawValue:)`, `rawValue`, `:Equatable`, `:Hashable`, `:RawRepresentable` | `k1` | `k2_raw_value_unicode`, `u38_empty_key`, `u38_normalization`, `u38_case` | `u38_init_vs_rawvalue_equal`, `u41`, `u40`, `u39` |
-| `Key:Sendable`, `Key:SendableMetatype`, the same two of `NSMutableAttributedString` and of `EnumerationOptions`, `EnumerationOptions:BitwiseCopyable` | compile probe only: no behavior beyond the conformance | | |
+| `Key:Sendable`, `Key:SendableMetatype`, the same two of `EnumerationOptions`, `EnumerationOptions:BitwiseCopyable`, `NSMutableAttributedString:SendableMetatype` | compile probe only: no behavior beyond the conformance | | |
 | `EnumerationOptions`, `reverse`, `longestEffectiveRangeNotRequired`, `init(rawValue:)`, `rawValue`, `:OptionSet`, `:SetAlgebra`, `:ExpressibleByArrayLiteral`, `:Equatable`, `:RawRepresentable` | `o1_contains`, `o1_union` | `o1_empty`, `u30` | `e3_reverse_attributes`, `u19_not_required_attribute` |
 | `NSMutableAttributedString` (the class) | `c1_mutable_init_string_cells`, `c2_mutable_init_attributes`, `c3_mutable_init_attributed` | `u27_into_empty` | `u22_immutable_vs_mutable`, `u6_substring_class` |
 | `mutableString` | `m9_mutable_string_text` | `u35_mutable_string_set_empty` | `m9_mutable_string_append`, `m9_mutable_string_keeps_attributes`, `u35` |
@@ -716,8 +726,7 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   `u1_substring_splits_pair`. The cells that ended the process have no probe now; "Ended the
   process" names the removed probes and the probes that bound each case (`x1_attributes_index5`,
   `x1_attribute_index5`, `x1_attributes_index0`, `x2_index5_limit_whole`,
-  `x4_replace_at_end_empty`, `x5_insert_index0` were added for that; their goldens are
-recorded). The column "Returns" is
+  `x4_replace_at_end_empty`, `x5_insert_index0` were added for that). The column "Returns" is
   held by `a1_attributes_last_index`, `l1_longest_last_index`, `s3_substring_empty_at_end`,
   `x4_whole_range_returns`, `u28_insert_at_length` and `u17_enumerate_whole`. The cells of the
   column "Ends the process (documented)" have no probe: the pages say each raises, and a probe
