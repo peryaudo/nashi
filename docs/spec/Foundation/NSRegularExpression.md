@@ -257,6 +257,13 @@ process ended. Patterns that may backtrack heavily run on bounded input under
   whether `options.rawValue` reads them back.
 - E4. Whether a malformed pattern with `ignoreMetacharacters` (`(`) compiles (documented: it is
   a literal) and matches `"a(b"` at `{1, 1}`.
+- E5. What `description` and `localizedFailureReason` of the error of a malformed pattern read
+  (`e5_error_description_open_paren`, `e5_error_description_lone_star`): the reason is nil or a
+  text, and the description repeats the localized text and the user info or not.
+- E6. What `localizedDescription`, `localizedFailureReason` and `description` of an `NSError`
+  made with `NSCocoaErrorDomain`, code 2048 and a numeric `NSInvalidValue` read: the number is
+  put into the text (`e6_invalid_value_integer` with 1234567, which also tells grouped digits
+  from plain ones; `e6_invalid_value_double` with 2.5) or the text is one that names no value.
 
 ### C: creating and reading back
 
@@ -547,11 +554,6 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
 
 ## Not probed
 
-- Invalid pattern error text beyond `localizedDescription`: catch the error thrown for `(`,
-  cast it to `NSError`, and record `description` and `localizedFailureReason`. The implementation
-  uses the same domain text for all three accessors. A Cocoa error 2048 constructed with a numeric
-  `NSInvalidValue` would settle how non-string values are handled. The implementation uses the
-  generic text for those values.
 - Thread safety and long matches: `reportProgress` frequency and `internalError` need inputs
   whose cost cannot be bounded on the oracle; they stay unspecified. What would settle the flag:
   a pattern ICU stops with a stack or time limit (for example `(a|a)*b` on a few thousand `a`)
