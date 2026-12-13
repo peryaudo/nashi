@@ -694,6 +694,115 @@ sys.exit(3)
         self.assertLess(log.index(" agent reviewer end "), log.index(f" shell start [.] harness/land {ITEM}\n"))
 
 
+class CheckSignatureTest(unittest.TestCase):
+    """harness/check-signature.md, version 1. Read reports from a synthetic worktree."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.report = self.root / "check.out"
+        (self.root / "conformance/probes").mkdir(parents=True)
+        (self.root / "conformance/holdout").mkdir()
+
+    def run_signature(self, path):
+        return subprocess.run([os.path.join(HARNESS, "check-signature"), path], cwd=self.root,
+                              text=True, capture_output=True, timeout=5)
+
+    def check(self, records):
+        text = "".join(f"$ {command}\n{body}\nmake check: FAILED (status 1): {command}\n"
+                       for command, body in records)
+        return text + "make check: FAILED: " + "; ".join(command for command, _ in records) + "\n"
+
+    def assert_units(self, units, path=None):
+        ran = self.run_signature(path or self.report)
+        self.assertEqual((ran.returncode, ran.stderr), (0, ""))
+        line, = ran.stdout.splitlines()
+        self.assertEqual(json.loads(line), {"units": sorted(units)})
+
+    def assert_invalid(self, path):
+        ran = self.run_signature(path)
+        self.assertEqual((ran.returncode, ran.stdout), (2, ""))
+        self.assertRegex(ran.stderr, r"^check-signature: [^\n]+\n$")
+
+    def test_each_failed_command_contributes_units_and_the_next_report_replaces_them(self):
+        conform = "tools/conform --changed Demo"
+        tests = "python3 harness/tests/suite.py"
+        unit = "conformance/ProbeKit/check-suites Suite"
+        reports = [(conform, "RATCHET Demo/One/alpha is listed in PASSING.txt and is now FAIL\n"
+                             "RATCHET a holdout probe of Demo/Two that passed no longer passes\n"
+                             "OVERFIT Demo/Three: different rates\nconform: Demo/One: summary; FAILED\n"
+                             "FAIL regression Demo/1-case.x"),
+                   (tests, "FAIL: test_x (Suite.test_x)\nERROR: test_y (Suite.test_y)\nRan 5 tests in 0.2s"),
+                   (unit, "Test Case 'Suite.testOne' failed (0.04 seconds)\n"
+                          "tests.swift:3: error: Suite.testOne : failed\ncheck-suites: the suite Other did not pass"),
+                   ("tools/build --build-tests", "build failed"),
+                   ("tools/conform --target-areas", "conform: conformance/TARGET_AREAS.txt no longer lists Demo/Lost, "
+                                                    "which it held in commit abc\nDemo/Current")]
+        self.report.write_text(self.check(reports))
+        self.assert_units([[conform, "Demo/One/alpha"], [conform, "Demo/Two"], [conform, "Demo/Three"],
+                           [conform, "Demo/1-case.x"], [tests, "test_x (Suite.test_x)"], [tests, "test_y (Suite.test_y)"],
+                           [unit, "Suite.testOne"], [unit, "Other"], ["tools/build --build-tests"],
+                           ["tools/conform --target-areas", "Demo/Lost"]])
+        self.report.write_text(self.check([("tools/conform --goldens", "NO_GOLDEN Demo/One/p: stale")]))
+        self.assert_units([["tools/conform --goldens", "Demo/One/p"]])
+
+    def test_lint_lines_are_distinct_and_only_failed_commands_count(self):
+        body = "license-check: first\nlicense-check: second\nlicense-check: first"
+        self.report.write_text(f"$ {LINTS[0]} (exit 0)\nignored\n$ {LINTS[1]} (exit 1)\n{body}\n"
+                               f"$ {LINTS[2]} (exit 1)\n\n")
+        expected = [[LINTS[1], "license-check: first"], [LINTS[1], "license-check: second"], [LINTS[2]]]
+        self.assert_units(expected)
+        self.report.write_text(self.check([(LINTS[1], body), (LINTS[2], "")]))
+        self.assert_units(expected)
+
+    def test_sensitive_fields_are_stable_digests_and_malformed_input_is_never_echoed(self):
+        write(self.root / HELD, "")
+        name = Path(HELD).stem.upper()
+        command, line = "run " + name, "FAIL: " + name
+        digest = lambda value: "sha256:" + hashlib.sha256(value.encode()).hexdigest()
+        self.report.write_text(self.check([(command, line), (LINTS[1], HELD)]))
+        self.assert_units([[digest(command), digest(name)], [LINTS[1], digest(HELD)]])
+        self.report.write_text(f"$ {command}\n{line}\nmake check: FAILED: {command}\n")
+        ran = self.run_signature(self.report)
+        self.assertEqual((ran.returncode, ran.stdout, ran.stderr),
+                         (2, "", "check-signature: failure summary disagrees with command results\n"))
+
+    def test_malformed_incomplete_and_duplicate_results_have_no_signature(self):
+        valid = self.check([("cmd", "")])
+        lint = "".join(f"$ {command} (exit 0)\n\n" for command in LINTS)
+        for report in ("", "noise\n", valid[:-1], valid + valid, valid.replace("cmd", "bad\0cmd"),
+                       valid.replace("status 1", "status 0"), valid.replace(": cmd\n", ": other\n", 1),
+                       self.check([("cmd", "one"), ("cmd", "two")]), lint, lint.replace("exit 0", "exit 2"),
+                       "$ lint (exit 1)\n", lint.replace(LINTS[0], LINTS[1]).replace("exit 0", "exit 1")):
+            with self.subTest(report=report):
+                self.report.write_text(report)
+                self.assert_invalid(self.report)
+        self.report.write_bytes(b"\xff\n")
+        self.assert_invalid(self.report)
+
+    def test_only_explicit_regular_report_is_read(self):
+        self.assert_invalid(self.report)
+        for filename in (".check.out", "CHECK.OUT"):
+            path = self.root / filename
+            path.write_text(self.check([(filename, "")]))
+            self.assert_units([[filename]], path)
+        self.assert_invalid(self.report)
+        self.report.symlink_to(self.root / "CHECK.OUT")
+        self.assert_invalid(self.report)
+        directory = self.root / "directory.out"
+        directory.mkdir()
+        self.assert_invalid(directory)
+        fifo = self.root / "fifo.out"
+        os.mkfifo(fifo)
+        self.assert_invalid(fifo)
+        link = self.root / "link"
+        link.symlink_to(self.root)
+        self.assert_invalid(link / "CHECK.OUT")
+        (self.root / "conformance/probes").rmdir()
+        self.assert_invalid(self.root / "CHECK.OUT")
+
+
 class FixConflictTest(Scratch):
     """Exercise the item result contract (harness/item-result.md, version 1)."""
     kind = "fix"
@@ -955,6 +1064,27 @@ echo '{"units":[["command"],["command"]]}'
         self.assertEqual((result["status"], result["reason"]),
                          ("stuck", "harness/check-signature gave no valid result for the failed landing"))
         self.assert_rounds(1)
+
+    def test_a_command_cannot_count_both_alone_and_with_a_detail(self):
+        write(Path(self.root, "harness/check-signature"), """#!/bin/sh
+echo '{"units":[["command"],["command","detail"]]}'
+""", 0o755)
+        result = self.run_item([self.check])
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", "harness/check-signature gave no valid result for the failed landing"))
+        self.assert_rounds(1)
+
+    def test_signature_exit_failure_stops_even_with_units_after_a_lint_failure(self):
+        write(Path(self.root, LINTS[0]), "#!/bin/sh\nexit 1\n", 0o755)
+        git(self.root, "commit", "-qm", "fail lint", "--", LINTS[0])
+        write(Path(self.root, "harness/check-signature"), """#!/bin/sh
+echo '{"units":[["command"]]}'
+exit 2
+""", 0o755)
+        reason = self.assert_lint_stopped()
+        report, = self.run_dir.glob("*.judge.out")
+        output = json.loads(report.with_name(report.name.replace(".judge.out", ".out")).read_text())["output"]
+        self.assertEqual(reason, "harness/check-signature gave no valid result for " + output)
 
     def test_resolving_conflicts_does_not_erase_the_first_failed_check(self):
         result = self.run_item([self.check] + [self.conflict] * 3 + [self.check] * 2)

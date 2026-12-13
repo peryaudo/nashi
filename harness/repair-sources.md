@@ -23,9 +23,11 @@ Staged and working tree edits do not affect these ids.
 
 The label after the single space is the public probe id (`Module/Area/name`)
 or just `Module/Area` for a holdout probe. No holdout name leaves the command.
-The flow stops if any key repeats across a single repair. Otherwise each
-new report goes to a fresh probe author with the latest oracle results.
-There is no limit on repair rounds (ADR-0115, ADR-0118).
+Each report goes to a fresh probe author with the latest oracle results.
+When a key repeats across one repair, the next author gets its label
+and must change the probe, discard it where allowed, or explain why
+neither is possible. The flow stops when a key persists across two
+consecutive repairs. There is no limit on repair rounds (ADR-0122).
 
 An invalid invocation, an unreadable tree, no missing probes or a missing
 regular source file in HEAD gives a diagnostic on stderr, no stdout and a

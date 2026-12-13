@@ -28,7 +28,8 @@ COMMIT = "../../harness/commit-goldens "
 CHECK = "tools/conform --goldens"
 SOURCES = "../../harness/repair-sources"
 HEAD = "git rev-parse --verify HEAD"
-DIFF = "git diff --quiet --no-ext-diff BEFORE AFTER -- conformance/probes conformance/holdout"
+DIFF = ("git diff --quiet --no-ext-diff BEFORE AFTER -- "
+        "conformance/probes/Foundation/NSSet conformance/holdout/Foundation/NSSet")
 
 # Runs one workflow script with stand-ins and prints {events, result} as one JSON line.
 # SCENARIO: {oracleExit, commitExit, areas}. Every agent call is an event; a runner's event is its command and DIR.
@@ -55,8 +56,14 @@ function commitRepair() {
     if (!requests || change === set) fs.appendFileSync(path.join(dir, set + '.swift'), set)
   }
   fs.appendFileSync('memo', 'unrelated')
+  if (scenario.otherArea) {
+    const other = 'conformance/probes/Foundation/NSSetOther'
+    fs.mkdirSync(other, { recursive: true })
+    fs.appendFileSync(path.join(other, 'other.swift'), 'changed')
+  }
   git('add', '--', 'conformance', 'memo')
-  git('commit', '-q', '-m', 'author')
+  if (requests && scenario.staged) git('commit', '-q', '-m', 'author', '--', 'memo')
+  else git('commit', '-q', '-m', 'author')
   if (requests && scenario.staged) {
     fs.appendFileSync('conformance/probes/Foundation/NSSet/probes.swift', 'staged')
     git('add', '--', 'conformance')
@@ -262,6 +269,8 @@ class MissingGoldensTest(unittest.TestCase):
     work = "nashi-implementer"
     finish = [work, "nashi-reviewer", "harness/preland-lints " + area, "harness/land " + area]
     request = [ORACLE + area, COMMIT + "4 " + area, CHECK]
+    warning = ("The previous repair changed nothing of this failure. Each named probe must be changed, "
+               "discarded with `tools/conform --discard` when allowed below, or answered with the reason it cannot be.")
 
     def run_item(self, kind, missing, **options):
         scenario = dict(oracleExit=1, commitExit=0, areas=[self.area], follow=True,
@@ -301,24 +310,45 @@ class MissingGoldensTest(unittest.TestCase):
                         self.assertIn("Never delete a probe by hand", prompt)
                         self.assertIn("tools/conform --discard", prompt)
 
-    def test_second_refusal_after_only_memo_commit_and_staged_probe_stops(self):
+    def test_third_refusal_after_only_memo_commits_and_staged_probe_stops(self):
         for kind in ("area", "fix"):
             with self.subTest(kind=kind):
-                result, steps, prompts = self.run_item(kind, [], exits=[2, 2], staged=True)
-                self.assertEqual(steps, [self.author, ORACLE + self.area, HEAD] * 2 + [DIFF])
-                self.assertEqual(len(prompts), 2)
+                result, steps, prompts = self.run_item(kind, [], exits=[2] * 3, staged=True)
+                attempt = [self.author, ORACLE + self.area, HEAD]
+                self.assertEqual(steps, attempt + (attempt + [DIFF]) * 2)
+                self.assertEqual(len(prompts), 3)
+                self.assertNotIn(self.warning, prompts[1])
+                self.assertIn(self.warning, prompts[2].splitlines())
+                self.assertIn("oracle/results/conformance/holdout/job-2.json", prompts[2].splitlines())
                 self.assertEqual((result["status"], result["reason"]),
                                  ("stuck", "oracle refused Foundation/NSSet again, committed probe trees unchanged"))
 
-    def test_no_commit_gets_one_retry_and_respects_the_next_status(self):
+    def test_no_commit_retries_refusals_and_respects_the_next_status(self):
         for kind in ("area", "fix"):
             for exit_code, status in ((2, "stuck"), (3, "stuck"), (4, "stuck"), (5, "stuck"), (6, "waiting-for-oracle")):
                 with self.subTest(kind=kind, exit=exit_code):
-                    result, steps, prompts = self.run_item(kind, [], exits=[2, exit_code], noCommit=True)
-                    self.assertEqual(steps, [self.author, ORACLE + self.area, HEAD, self.author, ORACLE + self.area]
-                                     + ([HEAD, DIFF] if exit_code == 2 else []))
-                    self.assertEqual(len(prompts), 2)
+                    result, steps, prompts = self.run_item(kind, [], exits=[2, exit_code, 2], noCommit=True)
+                    attempt = [self.author, ORACLE + self.area]
+                    extra = [HEAD, DIFF] + attempt + [HEAD, DIFF] if exit_code == 2 else []
+                    self.assertEqual(steps, attempt + [HEAD] + attempt + extra)
+                    self.assertEqual(len(prompts), 3 if exit_code == 2 else 2)
                     self.assertEqual(result["status"], status)
+
+    def test_committed_change_after_warning_starts_a_new_refusal_streak(self):
+        result, steps, prompts = self.run_item("fix", [False], exits=[2, 2, 2, 2, 0],
+                                               repairs=[None, "probes", None, "holdout"])
+        attempt = [self.author, ORACLE + self.area, HEAD]
+        self.assertEqual(steps, attempt + (attempt + [DIFF]) * 3 + [self.author] + self.request + self.finish)
+        self.assertEqual([self.warning in prompt for prompt in prompts], [False, False, True, False, True])
+        self.assertEqual(result["status"], "landed")
+
+    def test_commits_in_another_area_do_not_repair_a_refusal(self):
+        result, steps, prompts = self.run_item("fix", [], exits=[2] * 3, otherArea=True)
+        attempt = [self.author, ORACLE + self.area, HEAD]
+        self.assertEqual(steps, attempt + (attempt + [DIFF]) * 2)
+        self.assertEqual([self.warning in prompt for prompt in prompts], [False, False, True])
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", "oracle refused Foundation/NSSet again, committed probe trees unchanged"))
 
     def test_fix_retries_only_the_refused_area_and_keeps_the_accepted_results(self):
         other = "Foundation/NSArray"
@@ -455,21 +485,27 @@ class MissingGoldensTest(unittest.TestCase):
         for kind in ("area", "fix"):
             with self.subTest(kind=kind):
                 # After one productive repair only the other area's probe changes.
-                companion = dict(area="Foundation/NSSetOther", sources=["a", "b", "c"])
-                missing = [{"same": "s"}] + [{"same": "s", "sibling": "new"}] * 2
+                companion = dict(area="Foundation/NSSetOther", sources=["a", "b", "c", "d"])
+                missing = [{"same": "s"}] + [{"same": "s", "sibling": "new"}] * 3
                 result, steps, prompts = self.run_item(kind, missing, companion=companion,
                                                        dirty="conformance/probes/Foundation/NSSet/same.swift")
-                self.assertEqual(steps, ([self.author] + self.request + [SOURCES]) * 3)
+                self.assertEqual(steps, ([self.author] + self.request + [SOURCES]) * 4)
                 self.assert_repair(prompts[1], 1, 1, ["same"])
                 self.assert_repair(prompts[2], 2, 2, ["same", "sibling"])
+                self.assert_repair(prompts[3], 3, 3, ["same", "sibling"])
+                self.assertNotIn(self.warning, prompts[2])
+                self.assertIn(self.warning + " Repeated: Foundation/NSSet/same, Foundation/NSSet/sibling", prompts[3].splitlines())
                 self.assert_unchanged(result, self.area + "/same")
 
     def test_distinct_holdout_probes_in_one_area_each_get_their_own_repair(self):
-        missing = [{"scratch_one": "a"}, {"scratch_two": "a"}, {"scratch_two": "a"}]
+        missing = [{"scratch_one": "a"}] + [{"scratch_two": "a"}] * 3
         result, steps, prompts = self.run_item("area", missing, held=True)
-        self.assertEqual(steps, ([self.author] + self.request + [SOURCES]) * 3)
-        for i in (1, 2):
+        self.assertEqual(steps, ([self.author] + self.request + [SOURCES]) * 4)
+        for i in (1, 2, 3):
             self.assert_repair(prompts[i], i, i)
+        self.assertNotIn(self.warning, prompts[2])
+        self.assertIn(self.warning + " Repeated: " + self.area, prompts[3].splitlines())
+        self.assertNotIn("scratch_two", prompts[3])
         self.assert_unchanged(result, self.area)
 
     def test_no_repair_on_a_failed_empty_malformed_or_duplicate_source_report(self):
@@ -487,11 +523,14 @@ class MissingGoldensTest(unittest.TestCase):
             with self.subTest(kind=kind):
                 # In area the first author always triggers the item's own oracle request.
                 initial = kind == "area"
-                result, steps, prompts = self.run_item(kind, [False] * initial + [{"same": "a"}] * 2, cleanWork=False,
-                                                       replies=[[self.area]] * initial + [[], []])
+                result, steps, prompts = self.run_item(kind, [False] * initial + [{"same": "a"}] * 3, cleanWork=False,
+                                                       replies=[[self.area]] * initial + [[]] * 3)
                 before = [self.author] + self.request + [self.work] if initial else []
-                self.assertEqual(steps, before + [self.author, CHECK, SOURCES] * 2)
-                self.assert_repair(prompts[-1], 1 + initial, int(initial), ["same"])
+                self.assertEqual(steps, before + [self.author, CHECK, SOURCES] * 3)
+                self.assert_repair(prompts[-2], 1 + initial, int(initial), ["same"])
+                self.assert_repair(prompts[-1], 2 + initial, int(initial), ["same"])
+                self.assertNotIn(self.warning, prompts[-2])
+                self.assertIn(self.warning + " Repeated: " + self.area + "/same", prompts[-1].splitlines())
                 self.assert_unchanged(result, self.area + "/same")
 
     def test_complete_batch_is_checked_once_after_all_commits_without_repair(self):

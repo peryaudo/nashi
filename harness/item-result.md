@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 # Item flow result, version 1
 
 `harness/run-flow` prints the result of `area` or `fix` as one JSON object
@@ -16,6 +17,33 @@ An optional `forPlanner` object goes to the planner's inbox.
   (ADR-0105). The dispatcher parks the branch, records `requeued` and leaves
   the backlog line and missing-result count unchanged. The next run can
   start after the normal retry hold with a fresh conflict count.
+
+## Repeated failures within one run (ADR-0122)
+
+Each repair gets a fresh worker. On the second occurrence the prompt
+says the previous repair changed nothing of that failure. A third
+consecutive occurrence ends the run `stuck`. A changed failure starts
+a new streak. Review rounds have no limit.
+
+- [Landing](land-result.md) and [pre-landing lints](preland-lints.md)
+  keep separate histories of [failure units](check-signature.md).
+  A report repeats if it contains all units of the preceding failure
+  or equals any set seen earlier for that judge. The implementer
+  receives the output path. Eight `check-failed` landings also end the
+  run stuck when failures keep changing. No ninth landing starts.
+- Editable `dirty` reports go to the implementer. Compare the exact
+  path sets from both commands, ignoring order.
+- For each probe missing a golden, compare its [repair key](repair-sources.md).
+  For an oracle refusal, compare the two committed probe trees of the
+  refused area. After one unchanged repair the next probe author must
+  change each named probe, discard it with `tools/conform --discard`
+  where allowed, or explain why neither is possible.
+
+Invalid command results, protected edits by an implementer, protected
+conflicts or dirty paths, dirty baseline items and `judge-changed` still
+stop the run immediately.
+
+## Missing results across runs
 
 A missing or mismatched result or an unknown status counts toward the
 three-run limit. The dispatcher parks the branch and retries after the

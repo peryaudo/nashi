@@ -13,11 +13,13 @@ individual untracked files that Git does not ignore. The boolean
 `api-docs/` and paths restricted by the root hook for that item. Holdout
 paths stop at the area directory and queue paths at the queue directory.
 
-`harness/flows/fix.js` checks the dirty report before passing the paths to
-a fresh implementer. Each of the first two editable reports in a run
-returns to review on the same attempt (ADR-0106). Protected changes, a
-third report or a baseline item without an implementer stop the run with
-the paths in the reason. An invalid report stops the run without a retry.
+`harness/flows/fix.js` compares the set of paths across editable dirty
+reports from both landing and pre-landing lints (ADR-0122). A new set
+goes to a fresh implementer, then back to review. The second consecutive
+report of the same set goes to another implementer with a warning that
+the previous repair changed nothing. The third stops the run with the
+paths in the reason. Protected changes and dirty baseline items stop
+immediately with the paths. Invalid reports stop without a retry.
 `harness/tests/test_dispatch.py` exercises both sides for area and fix items.
 
 `conflict` carries the conflicting `paths` and a `protected` flag.
@@ -25,3 +27,12 @@ the paths in the reason. An invalid report stops the run without a retry.
 `output` file. `root-dirty` refers to the root checkout and follows
 the retry rule in `harness/item-result.md`. A successful merge may
 include a cleanup `warning` or a failed `push` diagnostic.
+
+For `check-failed`, the flow reads [failure units](check-signature.md)
+from `output`. A failure repeats if all units of the preceding failed
+check fail again or the set equals any earlier set from a failed check
+in this run. Each failure goes to a fresh implementer and review,
+with a warning on the first repeat. A second consecutive repeat stops
+the run as stuck. The eighth failed check also stops the run, even
+when failures keep changing. A conflict preserves the check history.
+Protected conflicts and `judge-changed` still stop immediately.

@@ -279,10 +279,9 @@ function judgeHistory() {
   const seen = new Set()
   let previous
   let warned = false
-  return units => {
-    const current = new Set(units.map(unit => JSON.stringify(unit)))
+  return current => {
     const key = JSON.stringify([...current].sort())
-    const repeat = seen.has(key) || (previous && [...previous].every(unit => current.has(unit)))
+    const repeat = seen.has(key) || (previous !== undefined && [...previous].every(unit => current.has(unit)))
     seen.add(key)
     previous = current
     if (repeat && warned) return 'stuck'
@@ -298,10 +297,19 @@ async function judgeFailure(file, history) {
   const ran = await run(wt, `../../harness/check-signature ${quoted}`, 'Land', true)
   if (ran?.exit !== 0 || ran.output !== ran.json) return null
   const units = parsed(ran)?.units
-  if (!Array.isArray(units) || !units.length || !units.every(unit => Array.isArray(unit) &&
-      [1, 2].includes(unit.length) && unit.every(s => typeof s === 'string' && s.trim() && !s.includes('\0'))) ||
-      new Set(units.map(unit => JSON.stringify(unit))).size !== units.length) return null
-  return history(units)
+  if (!Array.isArray(units) || !units.length) return null
+  const current = new Set()
+  const widths = new Map()
+  for (const unit of units) {
+    if (!Array.isArray(unit) || ![1, 2].includes(unit.length) ||
+        !unit.every(s => typeof s === 'string' && s.trim() && !s.includes('\0'))) return null
+    // A command counts alone only when it named no failing detail.
+    const [command] = unit
+    if (widths.has(command) && widths.get(command) !== unit.length) return null
+    widths.set(command, unit.length)
+    current.add(JSON.stringify(unit))
+  }
+  return current.size === units.length ? history(current) : null
 }
 
 const MAX_FAILED_LANDINGS = 8
