@@ -336,6 +336,13 @@ Probe names below are relative to Foundation/DateComponents.
   record round trips through their properties, and both copy-on-write probes record
   independence after mutation.
 
+## Target conformance
+
+The Nashi target judge reported 217 of 218 public probes passing, with one quarantined.
+`class_description_of_components` records the descriptions of an `NSDateComponents`
+and a `DateComponents` with year 2024 and month 3. The quarantine records that three
+oracle runs disagreed, so the class description remains unresolved.
+
 ## Not probed
 
 - Record the component description and mirror child for a nonzero fixed offset and a
@@ -349,7 +356,8 @@ Probe names below are relative to Foundation/DateComponents.
 - Archive a nonzero fixed-offset time zone and an autoupdating zone to determine the
   keyed name and data. Decode a named zone whose supplied TZif data differs from
   the installed zoneinfo to determine whether decoding honors the supplied rules.
-- Check class description with empty and populated components and class hashes across processes.
+- Establish a reproducible class-description observation for empty and populated components.
+  Check class hashes across processes.
 - Check validity with a negative nanosecond at the start of a minute and an explicitly false
   leap-month flag in an actual leap month.
 
