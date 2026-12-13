@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/s3_bool_computed_number_two",
+  "records": [
+    {
+      "key": "from_2",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c783d6f4fe27153cc9c8bb6daffd5d90323578a227d485b3c17aef332dd2bc58"
+}
