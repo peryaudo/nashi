@@ -181,6 +181,9 @@ func compareText(_ text1: StringUnits, _ text2: StringUnits, _ flags: Comparison
     var aligned = (0, 0)
     var forcedAt = (0, 0), numericEquivalence = false
     while index1 < length1 && index2 < length2 {
+        if buffer1.isEmpty && buffer2.isEmpty {
+            aligned = (index1, index2)
+        }
         var character1: UInt32, character2: UInt32
         if buffer1.isEmpty {
             character1 = text1.at(index1)
@@ -235,7 +238,7 @@ func compareText(_ text1: StringUnits, _ text2: StringUnits, _ flags: Comparison
             }
             if character1 < 0x80 && character2 < 0x80 {
                 if let localized {
-                    return localized(index1, index2)
+                    return localized(aligned.0, aligned.1)
                 }
                 if !flags.caseInsensitive {
                     return character1 < character2 ? -1 : 1
@@ -315,9 +318,6 @@ func compareText(_ text1: StringUnits, _ text2: StringUnits, _ flags: Comparison
         }
         if buffer2.isEmpty {
             index2 += used2
-        }
-        if buffer1.isEmpty && buffer2.isEmpty {
-            aligned = (index1, index2)
         }
     }
     if flags.diacriticInsensitive {

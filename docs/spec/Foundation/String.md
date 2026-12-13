@@ -1024,7 +1024,9 @@ assumes least, and the probe that would settle it:
   `caseInsensitive`, `diacriticInsensitive`, `numeric` and `forcedOrdering` with a locale in
   `compare_locale_case_insensitive`, `compare_locale_diacritic_insensitive`,
   `compare_locale_numeric` and `compare_locale_forced_ordering`. Their goldens are the oracle's;
-  the reading passes all but the last, which E17 settles.
+  the reading passes all but the last, which E17 settles. For supplementary
+  marks Nashi steps back by whole scalars within the comparison range.
+  Check `"z\u{1D165}a"` from UTF-16 offset 1 against `"\u{1D165}b"` in `en_US`.
 - X6. `enumerateSubstrings` with `localized` uses `Locale.current` for the boundaries of words
   and sentences; kinds other than the five declared trap.
 - X7. `newlines` holds U+000A to U+000D, U+0085, U+2028 and U+2029 (`isNewline` of
@@ -1052,6 +1054,10 @@ assumes least, and the probe that would settle it:
   fold buffers were last empty, as `CFStringCompareWithOptionsAndLocale` in
   `CFString.c` does before X5's backward extension. Check `côté` against `cote` in
   both directions and `fîle2` against `file10` with and without `numeric` in `en_US`.
+  The same rule applies to an ASCII difference during an expansion and to
+  the first difference after equal numeric runs. Check `zß` against `zst`
+  with `caseInsensitive`, and `ß7é` against `ss07è` adding `numeric`, in both
+  directions in `en_US`.
 - X17. Following the format parser and `__CFStringAppendFormatCore` in
   swift-corelibs-foundation's `Sources/CoreFoundation/CFString.c` at
   swift-6.4.3-RELEASE, Nashi assembles UTF-16 fields before decoding them.

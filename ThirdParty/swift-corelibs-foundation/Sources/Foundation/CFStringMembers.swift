@@ -236,25 +236,14 @@ extension String {
 /// `index`: the character before it, and before that every mark or punctuation character
 /// outside the CJK blocks (__extendLocationBackward in CFStringUtilities.c).
 func localizedStart(_ units: [UInt16], _ index: Int, from lowerBound: Int) -> Int {
-    guard index > lowerBound else {
-        return index
-    }
-    var location = index - 1
+    var location = index
     while location > lowerBound {
-        let current = units[location]
-        let value: UInt32
-        let step: Int
-        if isLowSurrogate(UInt32(current)) && location - 1 >= lowerBound && isHighSurrogate(UInt32(units[location - 1])) {
-            value = scalarOfPair(UInt32(units[location - 1]), UInt32(current))
-            step = 2
-        } else {
-            value = UInt32(current)
-            step = 1
-        }
+        guard location - lowerBound > 1 else { return lowerBound }
+        let (value, step) = scalar(in: units, before: location)
+        location -= step
         guard isMark(value) || isPunctuation(value), !(value >= 0x2E80 && value < 0xAC00) else {
             break
         }
-        location -= step
     }
     return location
 }

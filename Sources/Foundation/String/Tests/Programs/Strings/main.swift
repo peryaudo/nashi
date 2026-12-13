@@ -701,6 +701,17 @@ check("cote".compare("côté", locale: english) == .orderedAscending, "accent in
 check("fîle2".compare("file10", locale: english) == .orderedDescending, "difference after an accent")
 check("fîle2".compare("file10", options: .numeric, locale: english) == .orderedAscending, "numeric difference after an accent")
 
+// String.md X16: the second s of a folded sharp s still belongs to the same source scalar.
+check("zß".compare("zst", options: .caseInsensitive, locale: english) == .orderedAscending, "ASCII difference during a receiver fold")
+check("zst".compare("zß", options: .caseInsensitive, locale: english) == .orderedDescending, "ASCII difference during an argument fold")
+check("ß7é".compare("ss07è", options: [.caseInsensitive, .numeric], locale: english) == .orderedAscending, "collation after equal digit runs")
+check("ss07è".compare("ß7é", options: [.caseInsensitive, .numeric], locale: english) == .orderedDescending, "reverse collation after equal digit runs")
+
+// X5: a supplementary mark can occupy the first two units of the comparison range.
+let marked = "z\u{1D165}a"
+let markStart = marked.unicodeScalars.index(after: marked.startIndex)
+check(marked.compare("\u{1D165}b", range: markStart..<marked.endIndex, locale: english) == .orderedAscending, "collation stays inside the range at a supplementary mark")
+
 // String.md X14: a match must not leave the emoji modifier behind.
 let hand = "\u{1F44B}", modified = hand + "\u{1F3FD}"
 check(modified.range(of: hand, locale: english) == nil, "localized search for a base emoji")
