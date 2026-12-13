@@ -1,0 +1,51 @@
+{
+  "probe": "Foundation/IndexPath/ns_subclass_archive_inherited_secure",
+  "records": [
+    {
+      "key": "secure.archived",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secure.errorCode",
+      "kind": "value",
+      "value": 4866
+    },
+    {
+      "key": "nonsecure.archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nonsecure.classes",
+      "kind": "value",
+      "value": [
+        ["NSMutableData", "NSData", "NSObject"],
+        ["SecLeaf", "SecIntermediate", "NSIndexPath", "NSObject"]
+      ]
+    },
+    {
+      "key": "nonsecure.both.decoded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nonsecure.both.errorCode",
+      "kind": "value",
+      "value": 4864
+    },
+    {
+      "key": "nonsecure.ownOnly.decoded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nonsecure.ownOnly.errorCode",
+      "kind": "value",
+      "value": 4864
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49cb7524e13b11c3d1ac6d91d274798355c7391f2066ac0187ecb6f65ae8294b"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/IndexPath/ns_identity_middle_lengths",
+  "records": [
+    {
+      "key": "ascending.5",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zeros.5",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ascending.6",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zeros.6",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ascending.7",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zeros.7",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ascending.8",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zeros.8",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ascending.9",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zeros.9",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b27de85be3390b54cc78e318c9e46bcd98096fe254c53a300e9756454f566c4d"
+}

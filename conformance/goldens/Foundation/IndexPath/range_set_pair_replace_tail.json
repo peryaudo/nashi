@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexPath/range_set_pair_replace_tail",
+  "records": [
+    {
+      "key": "replaceWithTwo",
+      "kind": "value",
+      "value": [1, 7, 8]
+    },
+    {
+      "key": "replaceWithThree",
+      "kind": "value",
+      "value": [1, 7, 8, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71f0cab75c8af5b6b7dee308fdc2f0243b496e0da8f5c41cb75356420fca9972"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/IndexPath/range_set_short_paths",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "singleAppend",
+      "kind": "value",
+      "value": [5, 6, 7]
+    },
+    {
+      "key": "singleReplace",
+      "kind": "value",
+      "value": [6, 7, 8]
+    },
+    {
+      "key": "pairHead",
+      "kind": "value",
+      "value": [7, 8, 2]
+    },
+    {
+      "key": "pairEnd",
+      "kind": "value",
+      "value": [1, 2, 7, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba16674bf1df98cf20178729bcc79e77ca5ec38e11cd28ff86a104fc9e27dc5c"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexPath/ns_identity_middle_other_inputs",
+  "records": [
+    {
+      "key": "six",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "eight",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c32d02d093037ba8866104bd2070276ae12a19546bbf1c4fd4ba2d89719151b"
+}

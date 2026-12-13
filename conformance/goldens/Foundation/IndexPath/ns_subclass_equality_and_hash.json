@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/IndexPath/ns_subclass_equality_and_hash",
+  "records": [
+    {
+      "key": "small.baseEqualsSub",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "small.subEqualsBase",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "small.operator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "small.hashesEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "large.baseEqualsSub",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "large.subEqualsBase",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "large.operator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "large.hashesEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a06919ebeb584a44828d5bf476d3d5f36be1e38f624a526d868ea8677cd362f3"
+}

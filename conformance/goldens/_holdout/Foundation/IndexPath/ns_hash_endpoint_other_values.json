@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexPath/ns_hash_endpoint_other_values",
+  "records": [
+    {
+      "key": "sameBits",
+      "kind": "value",
+      "value": [1374389534725, 1374389534725, 2748779069445]
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": [-2303995, -343597383675, -343599687675]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b47c1958158a6fb8d58b92341611c64c0633d7b7d8f0e77ea3212db237ce8ee"
+}

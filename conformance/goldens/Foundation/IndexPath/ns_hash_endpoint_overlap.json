@@ -1,0 +1,83 @@
+{
+  "probe": "Foundation/IndexPath/ns_hash_endpoint_overlap",
+  "records": [
+    {
+      "key": "sameBit.2",
+      "kind": "value",
+      "value": [68719476738, 2097174, 137438953474]
+    },
+    {
+      "key": "twoBits.2",
+      "kind": "value",
+      "value": [206158430210, 2097174, 274877906946]
+    },
+    {
+      "key": "minusOne.2",
+      "kind": "value",
+      "value": [-254, -68719476734, -68719476990]
+    },
+    {
+      "key": "max.2",
+      "kind": "value",
+      "value": [-254, -68719476734, -68719476990]
+    },
+    {
+      "key": "farApart.2",
+      "kind": "value",
+      "value": [281474976710658, 2147483670, 351843720888322]
+    },
+    {
+      "key": "sameBit.3",
+      "kind": "value",
+      "value": [68719476739, 17179869214, 137438953475]
+    },
+    {
+      "key": "twoBits.3",
+      "kind": "value",
+      "value": [206158430211, 17179869214, 274877906947]
+    },
+    {
+      "key": "minusOne.3",
+      "kind": "value",
+      "value": [-253, -68719476733, -68719476989]
+    },
+    {
+      "key": "max.3",
+      "kind": "value",
+      "value": [-253, -68719476733, -68719476989]
+    },
+    {
+      "key": "farApart.3",
+      "kind": "value",
+      "value": [281474976710659, 17592186044446, 351843720888323]
+    },
+    {
+      "key": "sameBit.7",
+      "kind": "value",
+      "value": [68719476743, 68719476743, 137438953479]
+    },
+    {
+      "key": "twoBits.7",
+      "kind": "value",
+      "value": [206158430215, 68719476743, 274877906951]
+    },
+    {
+      "key": "minusOne.7",
+      "kind": "value",
+      "value": [-249, -68719476729, -68719476985]
+    },
+    {
+      "key": "max.7",
+      "kind": "value",
+      "value": [-249, -68719476729, -68719476985]
+    },
+    {
+      "key": "farApart.7",
+      "kind": "value",
+      "value": [281474976710663, 70368744177671, 351843720888327]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4a1055ea31050957cfea3b0b1f3d8ca9b3fc7540c17a36e47a8e2faa7bcfe80"
+}
