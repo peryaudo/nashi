@@ -1,0 +1,374 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Foundation/FileManager
+
+Spec memo for the area `Foundation/FileManager` (PROMPT.md §7.6 step 2). It covers the class
+`FileManager` as an app uses it on items of its own sandbox: the shared instance, creating,
+copying, moving, linking and removing items, the existence and access tests, the contents of a
+directory and the deep enumerator, the attributes of an item, the contents of a file, the current
+directory, the errors the throwing members throw, and the delegate. Everything below is a summary
+in our own words; pages are cited by URL and not quoted. The pinned oracle is iOS 26.2
+(`oracle/ORACLE_ENV.json`).
+
+No golden of this area exists yet: every statement about the simulator below is either what a page
+says or an open question for a probe. Nothing is stated as an oracle answer (R70); the section
+"Observed" is to be written from the goldens once the oracle has run the probes.
+
+## Sources
+
+| Tag | Source |
+|---|---|
+| D-type | https://developer.apple.com/documentation/foundation/filemanager (topics, inheritance from `NSObject`, the conformances) |
+| D-member | `https://developer.apple.com/documentation/foundation/filemanager/<member>`, one page per member; the exact URLs are the `url` fields of the area's entries in `api-docs/Foundation.json` |
+| D-enum | https://developer.apple.com/documentation/foundation/filemanager/directoryenumerator and its six member pages |
+| D-opt | https://developer.apple.com/documentation/foundation/filemanager/directoryenumerationoptions and its member pages |
+| D-del | https://developer.apple.com/documentation/foundation/filemanagerdelegate and its sixteen method pages |
+| D-key | https://developer.apple.com/documentation/foundation/fileattributekey and its member pages |
+| D-ftype | https://developer.apple.com/documentation/foundation/fileattributetype and its member pages |
+| D-err | https://developer.apple.com/documentation/foundation/cocoaerror/code (the names of the file error codes; not fetched for this memo, cited as the place the codes are named) |
+| SF | Apple's official OSS, swift-foundation at the tag `swift-6.4.3-RELEASE` (commit `5fa10afe`), read 2026-12-13 in the pinned copy `ThirdParty/swift-foundation`; `S/` stands for `https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/FileManager/` |
+| SF-F | `S/SwiftFileManager.swift`: the public class, `FileAttributeKey`, `FileAttributeType`, `DirectoryEnumerationOptions` outside Apple's framework build |
+| SF-D | `S/SwiftFileManagerDelegate.swift`: the delegate protocol outside the framework build |
+
+The pages were fetched on 2026-12-13, one at a time with more than a second between requests, in
+their JSON form under `https://developer.apple.com/tutorials/data/documentation/...`; 102 pages
+were read (the class, the 34 members of the scope, the four supporting types, the protocol, and
+their 62 member pages). [SF] was read only for its public declarations, for "What Nashi declares".
+
+## Scope
+
+- In (137 `api-docs` entries, area `Foundation/FileManager`):
+  - `FileManager` with the conformances D-type lists (`CVarArg`, `CustomDebugStringConvertible`,
+    `CustomStringConvertible`, `Equatable`, `Hashable`, `NSObjectProtocol`);
+  - `default`, `delegate`, `currentDirectoryPath`, `changeCurrentDirectoryPath(_:)`;
+  - creating: `createDirectory(at:withIntermediateDirectories:attributes:)`,
+    `createDirectory(atPath:withIntermediateDirectories:attributes:)`,
+    `createFile(atPath:contents:attributes:)`;
+  - removing, copying, moving: `removeItem(at:)`, `removeItem(atPath:)`, `copyItem(at:to:)`,
+    `copyItem(atPath:toPath:)`, `moveItem(at:to:)`, `moveItem(atPath:toPath:)`;
+  - links: `createSymbolicLink(at:withDestinationURL:)`,
+    `createSymbolicLink(atPath:withDestinationPath:)`, `linkItem(at:to:)`,
+    `linkItem(atPath:toPath:)`, `destinationOfSymbolicLink(atPath:)`;
+  - tests: `fileExists(atPath:)`, `fileExists(atPath:isDirectory:)`, `isReadableFile(atPath:)`,
+    `isWritableFile(atPath:)`, `isExecutableFile(atPath:)`, `isDeletableFile(atPath:)`;
+  - contents of directories: `contentsOfDirectory(at:includingPropertiesForKeys:options:)`,
+    `contentsOfDirectory(atPath:)`, `subpathsOfDirectory(atPath:)`, `subpaths(atPath:)`,
+    `enumerator(at:includingPropertiesForKeys:options:errorHandler:)`, `enumerator(atPath:)`;
+  - attributes and contents: `attributesOfItem(atPath:)`, `setAttributes(_:ofItemAtPath:)`,
+    `contents(atPath:)`, `contentsEqual(atPath:andPath:)`;
+  - `FileManager.DirectoryEnumerator` (subclass of `NSEnumerator`) with `directoryAttributes`,
+    `fileAttributes`, `level`, `skipDescendents()`, `skipDescendants()`,
+    `isEnumeratingDirectoryPostOrder` and the ten conformances D-enum lists;
+  - `FileManager.DirectoryEnumerationOptions` with `init(rawValue:)`, the five options and its
+    conformances;
+  - `FileManagerDelegate` (refining `NSObjectProtocol`) with its sixteen optional methods;
+  - `FileAttributeKey` (`init(_:)`, `init(rawValue:)`, 24 keys) and `FileAttributeType`
+    (`init(rawValue:)`, 7 values), with their conformances.
+- The conformance groups have one compile probe per type (`compile_conformances_<Type>`); every
+  other entry has its own (`compile_<member>`, `compile_type_<Type>`), as the `compileProbe`
+  fields name.
+- Out, with no entry here:
+  - the sandbox layout: `urls(for:in:)`, `url(for:in:appropriateFor:create:)`,
+    `temporaryDirectory`, `homeDirectoryForCurrentUser`, `homeDirectory(forUser:)`,
+    `containerURL(forSecurityApplicationGroupIdentifier:)`, `NSHomeDirectory()`,
+    `NSTemporaryDirectory()`, `NSSearchPathForDirectoriesInDomains`, `SearchPathDirectory`,
+    `SearchPathDomainMask`: the area `Foundation/SandboxDirectories`. Probes of this area still
+    call `temporaryDirectory` (or `NSTemporaryDirectory()`) to find a place to work, and never
+    record its value;
+  - iCloud, file provider, volumes and unmounting, HFS type codes, trashing and replacing items
+    (`trashItem`, `replaceItemAt`, `ItemReplacementOptions`), `getRelationship`,
+    `URLRelationship`, display names (`displayName(atPath:)`, `componentsToDisplay(forPath:)`),
+    `attributesOfFileSystem(forPath:)`, `fileSystemRepresentation(withPath:)`,
+    `string(withFileSystemRepresentation:length:)`, `FileProtectionType`, `URLFileProtection`,
+    `init(authorization:)` and the deprecated members of D-type: none of them is named by the
+    goal, and the file system attributes and protection classes of the simulator's host volume
+    say nothing about a device;
+  - `CocoaError` and its codes, and the `NSError` keys (`NSFilePathErrorKey`,
+    `NSUnderlyingErrorKey`, the domains): the areas of errors (`docs/spec/Foundation/NSError.md`
+    holds the keys and the domains). Probes here read a thrown error as `NSError` (domain, code,
+    the keys of `userInfo`) and do not need the names of `CocoaError.Code`;
+  - the `NSDictionary` accessors of attribute dictionaries (`fileSize()` and the rest):
+    `Foundation/NSDictionary`;
+  - `URLResourceKey` and resource values of URLs: no area yet. The two members that take
+    `includingPropertiesForKeys:` are probed only with `nil` and `[]`.
+
+## What Nashi declares
+
+Where the target stands. `import Foundation` on the target gives the `FileManager` of
+swift-foundation, exported from `FoundationEssentials` (ADR-0041). Read from [SF-F] and [SF-D],
+outside the condition that names Apple's framework build (which the target does not set):
+
+1. Declared there and named the same: `default`, `delegate`, `currentDirectoryPath`,
+   `changeCurrentDirectoryPath(_:)`, both `createDirectory` forms, `createFile`, the six
+   remove/copy/move members, the four link members, both `createSymbolicLink` forms,
+   `destinationOfSymbolicLink(atPath:)`, `fileExists(atPath:)`, the four `is…File` tests,
+   `contentsOfDirectory(atPath:)`, `subpathsOfDirectory(atPath:)`, `attributesOfItem(atPath:)`,
+   `setAttributes(_:ofItemAtPath:)`, `contents(atPath:)`, `contentsEqual(atPath:andPath:)`,
+   `FileAttributeKey` with every key and both initializers, `FileAttributeType` with every value,
+   `DirectoryEnumerationOptions` with every option (raw values 1, 2, 4, 8, 16 in the order of
+   D-opt), and the protocol `FileManagerDelegate` with the sixteen methods.
+2. Not declared there, and declared by Nashi in
+   `Sources/Foundation/FileManager/FileManagerEnumeration.swift` as an extension of the exported
+   class, every body `nashiUnimplemented("<name>")`:
+   `contentsOfDirectory(at:includingPropertiesForKeys:options:)`,
+   `enumerator(at:includingPropertiesForKeys:options:errorHandler:)`, `enumerator(atPath:)`,
+   `subpaths(atPath:)`, `fileExists(atPath:isDirectory:)` with the pointer to `ObjCBool` that
+   D-member declares, and the class `FileManager.DirectoryEnumerator` (an `NSEnumerator` subclass,
+   `@unchecked Sendable` as D-enum lists `Sendable`) with its six members. `URLResourceKey` is an
+   empty structure in [SF] on the target; the declarations take it as it is.
+3. Declared there in a different shape, which the implementer settles (ADR-0099 allows the
+   vendored type to be corrected):
+   - the class does not inherit from `NSObject` [SF-F], so the conformances D-type lists
+     (`NSObjectProtocol`, `CVarArg`, `Hashable` and the rest) are missing, and `FileManager()`
+     is the class's own `init()`;
+   - `fileExists(atPath:isDirectory:)` takes `inout Bool` [SF-F]; the pointer form of point 2 is
+     added beside it, so `var isDir: ObjCBool = false` with `&isDir` reaches the declared form.
+     The `inout Bool` overload is a public symbol D-member does not have;
+   - `delegate` is `weak` [SF-F] where D-member declares `unowned(unsafe)`;
+   - `FileManagerDelegate` refines `AnyObject` and `Sendable` and gives the methods default
+     bodies in an extension [SF-D], where D-del has it refine `NSObjectProtocol` with optional
+     methods. A probe's delegate is an `NSObject` subclass that implements only some methods;
+   - `FileAttributeKey` and `FileAttributeType` are Swift structures with raw values of the form
+     `NSFile…` [SF-F]; D-key and D-ftype do not state the raw values (U22).
+
+## Availability and deprecation
+
+- `FileManager`, `default`, the path forms of every operation, `DirectoryEnumerator`,
+  `directoryAttributes`, `fileAttributes`, `skipDescendents()`, `FileManagerDelegate` and its path
+  methods, `FileAttributeKey` and `FileAttributeType` with their members: iOS 2.0, except
+  `FileAttributeKey.protectionKey` (iOS 4.0).
+- The URL forms (`removeItem(at:)`, `copyItem(at:to:)`, `moveItem(at:to:)`, `linkItem(at:to:)`,
+  `contentsOfDirectory(at:…)`), `DirectoryEnumerator.level`, `skipDescendants()`,
+  `DirectoryEnumerationOptions` with its first three options and the URL methods of the delegate:
+  iOS 4.0. `createDirectory(at:…)` and `createSymbolicLink(at:withDestinationURL:)`: iOS 5.0.
+  `enumerator(at:…)`: iOS 8.0. `includesDirectoriesPostOrder`, `producesRelativePathURLs` and
+  `isEnumeratingDirectoryPostOrder`: iOS 13.0.
+- No entry of the scope is deprecated. [D-member, each page]
+
+## Behavior the documentation states
+
+The shared instance and the delegate
+- B1. `default` is always the same object. A client that wants a delegate is told to make its own
+  instance instead. [D-member `default`]
+- B2. `delegate` is `nil` until set; setting one on the shared instance is discouraged.
+  [D-member `delegate`]
+
+Creating
+- B3. `createDirectory` with intermediates creates every missing parent; without, it fails when a
+  parent is missing. The path form also fails when a component of the path is a file. With
+  attributes `nil`, permissions follow the process's umask, the owner is the effective user and
+  the group is that of the parent. The URL form needs the current directory set before a relative
+  URL is made. [D-member, both forms]
+- B4. `createFile` returns `true` on success, and also when the item already exists; an existing
+  file is overwritten with the new contents when the process may write it. Attributes `nil` gives
+  the same defaults as B3. [D-member]
+
+Removing, copying, moving
+- B5. `removeItem` removes a directory with all its contents. Before each item the delegate's
+  should-remove method is asked (the URL form preferred, the path form when the URL form is not
+  implemented); `false` keeps the item and, for a directory, its children. On an error the
+  should-proceed method may be asked. [D-member, D-del]
+- B6. `copyItem` copies a directory with all its contents, hidden files included. An existing
+  item at the destination makes it stop with an error. A source whose last component is a
+  symbolic link copies the link itself. The delegate's should-copy is asked once per item (the
+  directory and each item in it); `false` stops the items of the operation; should-proceed
+  defaults to `false`, and `true` ignores the error and goes on. [D-member, D-del]
+- B7. `moveItem` moves a directory with its contents; an existing destination is an error; a
+  link is moved and its target stays. The delegate is asked once, for the item moved only. When
+  should-proceed returns `true` after an error, the source is removed as though the move had
+  succeeded. Across volumes the move is a copy then a removal, with the delegate calls of both.
+  [D-member, D-del]
+
+Links
+- B8. `createSymbolicLink` does not resolve the destination, so it may name a missing item; a
+  link at the final component of the link's own path is not followed. [D-member]
+- B9. `linkItem` makes hard links; for a directory source it makes a new directory and links the
+  items in it; symbolic links in the source are copied, not hard-linked. The delegate is asked as
+  in B6 with the link methods. [D-member, D-del]
+- B10. `destinationOfSymbolicLink` returns the link's text, and a relative link's text stays
+  relative. [D-member]
+
+Tests
+- B11. `fileExists` follows a symbolic link at the final component and answers for its target; a
+  path that starts with `~` answers `false` unless expanded first; an item it cannot reach answers
+  `false`. The `isDirectory` form sets `true` for a directory or a link to one; its value for a
+  missing item is left undefined. [D-member, both forms]
+- B12. `isReadableFile`, `isWritableFile`, `isExecutableFile` follow links and use the real user
+  and group; `isDeletableFile` does not follow a final link, needs write access to the parent or
+  ownership of the item, and for a directory every item below. All four answer `false` when the
+  item cannot be found. [D-member, each]
+
+Contents of directories
+- B13. `contentsOfDirectory` (both forms) is shallow, does not follow links, leaves out `.`, `..`
+  and names starting with `._`, keeps other hidden names, returns an empty array for an empty
+  directory, and has no defined order. The URL form accepts only `skipsHiddenFiles` among the
+  options; `nil` keys ask for a default set of prefetched values, `[]` for none. [D-member]
+- B14. `subpathsOfDirectory` and `subpaths` are deep and skip `.` and `..` at each level;
+  `subpaths` follows a link given as its path and returns `nil` on failure. [D-member]
+- B15. The enumerators are deep, cross mount points, and do not follow links to directories.
+  Given a file instead of a directory, the enumerator exists and yields nothing. Paths of
+  `enumerator(atPath:)` are relative to the starting directory. The URL form's error handler
+  returns whether to go on, and a missing handler means go on. [D-member, D-enum]
+- B16. `level` counts from 0 at the starting directory; `skipDescendants()` and
+  `skipDescendents()` are the same, skipping the subdirectory returned last.
+  `fileAttributes` describes the item returned last and `directoryAttributes` the starting
+  directory. The options: `skipsSubdirectoryDescendants` gives a shallow enumeration,
+  `skipsPackageDescendants` treats packages as files, `skipsHiddenFiles` skips hidden items;
+  the pages of `includesDirectoriesPostOrder` and `producesRelativePathURLs` carry no description
+  of their own. [D-enum, D-opt]
+
+Attributes and contents
+- B17. `attributesOfItem` describes the item itself; for a link, the type is
+  `typeSymbolicLink`. `size` holds an unsigned 64-bit number of bytes, `posixPermissions` a
+  number for the permission bits, `type` a string among the `FileAttributeType` values.
+  [D-member, D-key]
+- B18. `setAttributes` sets any subset of twelve keys (busy, creation date, extension hidden,
+  group and owner by ID and by name, HFS codes, immutable, modification date, POSIX
+  permissions); it follows a final link; it tries every change and ignores refusals; the HFS
+  codes apply to files only. [D-member]
+- B19. `contents(atPath:)` returns `nil` for a directory or any error. [D-member]
+- B20. `contentsEqual` compares directories by their listings, recursively, and files by
+  identity, size and bytes; links are compared as links. [D-member]
+
+Current directory
+- B21. `currentDirectoryPath` and `changeCurrentDirectoryPath(_:)` are those of the process;
+  the change returns `true` on success. [D-member]
+
+Errors
+- B22. The throwing members throw in Swift where Objective-C returns `nil` or `NO`; no page names
+  the domain, the code or the `userInfo` of any failure. The codes have names under D-err.
+
+## Unspecified: confirm with a probe
+
+Each probe makes its own directory below `FileManager.default.temporaryDirectory` (a name fixed by
+the probe, removed first if it is left from an earlier run), works only below it, removes it at the
+end, and records every path relative to that directory (the prefix replaced by a fixed token), so
+that no container path, user name, inode, date or size of a directory enters a golden. Order-free
+results (B13) are recorded sorted, and the unsorted order is not recorded.
+
+The shared instance and the delegate
+- U1. Is `FileManager.default === FileManager.default`, and is `FileManager()` a different
+  object? (`true`/`false` each.)
+- U2. Which delegate methods are called, in which order and with which arguments, for: removing a
+  directory `d` holding `a` and `d/s/b`; copying the same tree; moving it; linking it; when the
+  delegate implements (a) only the URL methods, (b) only the path methods, (c) both. Answers: the
+  sequence of (method, relative source, relative destination). In (c), is the path method ever
+  called?
+- U3. When should-remove returns `false` for one child, does `removeItem` throw, and what is left?
+  When should-copy returns `false` for the top item, does `copyItem` throw, and does the
+  destination exist? Same for should-move and should-link.
+- U4. For a copy to an existing destination, is should-proceed-after-error called, with which
+  error code, and does returning `true` make `copyItem` return without throwing, and with which
+  content at the destination?
+
+Creating
+- U5. `createDirectory(atPath:withIntermediateDirectories: true)` on an existing directory: no
+  error, or an error (domain, code)? With `false`: same question. On an existing file: same.
+- U6. `createDirectory` without intermediates under a missing parent, and under a parent that is
+  a file: domain, code, `userInfo` keys, and the code of `NSUnderlyingErrorKey` if present.
+- U7. The permission bits of a directory and of a file created with attributes `nil`, and with
+  `[.posixPermissions: 0o700]` (resp. `0o600`): the value of `posixPermissions` read back, as a
+  number in octal.
+- U8. `createFile` with `contents: nil`: does the file exist and is its size 0? `createFile` over
+  an existing file: return value and new contents. `createFile` under a missing parent and over
+  an existing directory: return value.
+
+Removing, copying, moving, linking
+- U9. `removeItem` of a missing item; `copyItem` from a missing source; `copyItem` and `moveItem`
+  onto an existing file and onto an existing directory; `moveItem` from a missing source;
+  `linkItem` onto an existing item; `createSymbolicLink` onto an existing item;
+  `destinationOfSymbolicLink` of a regular file and of a missing item: for each, the thrown
+  error's domain, code, the keys of `userInfo`, whether `NSFilePathErrorKey` (or `NSURL` for the
+  URL forms) holds the source or the destination (relative), and the underlying error's domain and
+  code. The `localizedDescription` of each of these errors is a datum per code with no rule that
+  generates it: the probes must record it for every code that occurs, whole, with the path masked
+  (R68).
+- U10. `moveItem` of a file onto itself and `copyItem` of a file onto itself: error or not, and
+  which code?
+- U11. `copyItem` of a directory: are the permission bits and the modification date of the copy
+  those of the source (compared with each other, not recorded as values)? Is a symbolic link
+  inside the tree copied as a link with the same text?
+- U12. `linkItem` of a file: `referenceCount` of both names after the link (2 each?) and equal
+  `systemFileNumber` (compared, not recorded). `linkItem` of a directory: does it succeed (B9) or
+  throw, and with which code?
+- U13. `removeItem` of a symbolic link to a directory: is the link removed and the target kept?
+
+Tests
+- U14. `fileExists(atPath:)` and the `isDirectory` form for: a file, a directory, a link to a
+  file, a link to a directory, a dangling link, a missing item, the empty string, a path with a
+  trailing slash naming a file, a path starting with `~/`. Answers: the Booleans, and the
+  `isDirectory` value where it is defined.
+- U15. The four `is…File` tests for a file with mode `0o644`, `0o000`, `0o755`, a directory, a
+  missing item and a dangling link.
+
+Contents of directories
+- U16. `contentsOfDirectory(atPath:)` of a directory holding `a`, `.hidden`, `._fork`, `sub/`:
+  the set of names. Of a file, of a missing item, of a link to a directory: error (domain, code,
+  underlying code) or result.
+- U17. `contentsOfDirectory(at:includingPropertiesForKeys: nil, options: [])` of the same
+  directory: the set of last path components, whether each URL is a file URL, whether a
+  directory's URL has a trailing slash (`hasDirectoryPath`), and whether the URLs' paths start with
+  the given URL's path. With `.skipsHiddenFiles`: the set. With `.skipsSubdirectoryDescendants`:
+  error or result.
+- U18. `subpathsOfDirectory(atPath:)` and `subpaths(atPath:)` of a tree of depth 3 with a link to
+  a directory inside: the sorted list; whether the link's contents are listed; `subpaths` of a
+  missing item (`nil`?) and of a file.
+- U19. `enumerator(atPath:)`: the sequence of relative paths for a tree in which every directory
+  holds one entry (so that the order is determined), with `level` after each; after
+  `skipDescendants()` on the first directory, the sequence; `fileAttributes[.type]` and
+  `directoryAttributes` being `nil` or not; `enumerator(atPath:)` of a missing item (`nil` or an
+  empty enumerator?) and of a file.
+- U20. `enumerator(at:…)` with each option alone (`skipsSubdirectoryDescendants`,
+  `skipsHiddenFiles`, `includesDirectoriesPostOrder`, `producesRelativePathURLs`) on the same
+  tree: the sequence (relative paths), `isEnumeratingDirectoryPostOrder` after each item, and for
+  `producesRelativePathURLs` the `relativePath` and whether `baseURL` is set. For a missing
+  directory: is the error handler called, with which URL and code, and what does the sequence
+  hold when it returns `true` and `false`?
+
+Attributes and contents
+- U21. The keys present in `attributesOfItem` of a file, a directory and a symbolic link (the
+  sorted raw values), the value of `type` for each, `size` of a file of 5 bytes and of the link
+  (the length of its text?), and the dynamic type of each value (number, string, date).
+- U22. The raw values of every `FileAttributeKey` and `FileAttributeType` constant of the scope
+  (U22), and of `FileAttributeKey("x")` and `FileAttributeKey(rawValue: "x")`.
+- U23. `setAttributes([.posixPermissions: 0o640])` then `attributesOfItem`: the bits read back;
+  `setAttributes([.modificationDate: <fixed date>])`: the date read back, to the second;
+  `setAttributes` on a missing item: error domain and code; with an unknown key only: error or
+  not.
+- U24. `contents(atPath:)` of a file of known bytes, of an empty file, of a directory, of a
+  missing item. `contentsEqual` for two equal files, two files differing in one byte, a file and
+  itself, two equal trees, a link and its target.
+
+Current directory
+- U25. After `changeCurrentDirectoryPath(<probe dir>)`, does `currentDirectoryPath` equal the
+  probe dir (masked), and does `fileExists(atPath: "a")` find a file `a` there? The return value
+  for a missing directory and for a file. The probe restores the previous directory.
+
+Errors
+- U26. For every failure in U5–U25 that throws: is the thrown value bridged to an `NSError` of
+  `NSCocoaErrorDomain`, or of `NSPOSIXErrorDomain` directly? This is answered by U9's records.
+
+## Observed
+
+None yet: no golden of this area exists.
+
+## Not probed
+
+- `isExecutableFile` and `isDeletableFile` on items of other owners, `setAttributes` of owner and
+  group, `.immutable` and `.appendOnly`: the simulator's process owns every item it makes; items
+  owned by others are outside its sandbox. Settled by: nothing a probe of the sandbox can make.
+- `moveItem` across volumes (B7): the sandbox is on one volume.
+- The order of `contentsOfDirectory` and of an enumerator in a directory of more than one entry:
+  undefined by D-member, and would record a property of the host file system.
+- `skipsPackageDescendants`: needs a package type, which the file system of a probe cannot mark
+  without other frameworks; a directory named `x.app` with one entry would settle whether a
+  name alone makes a package.
+
+## Probes
+
+The probe author writes the compile probes the `compileProbe` fields name, and behavior probes
+for U1–U26. Every behavior probe works only below a directory it makes under
+`FileManager.default.temporaryDirectory` and masks that prefix in what it records.
+
+## State on the target
+
+Not yet listed in `conformance/TARGET_AREAS.txt`.
