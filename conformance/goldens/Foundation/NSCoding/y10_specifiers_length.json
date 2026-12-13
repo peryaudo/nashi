@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/NSCoding/y10_specifiers_length",
+  "records": [
+    {
+      "key": "megameters",
+      "kind": "value",
+      "value": [-1.0, 1000000.0, 0.0]
+    },
+    {
+      "key": "hectometers",
+      "kind": "value",
+      "value": [-1.0, 100.0, 0.0]
+    },
+    {
+      "key": "decameters",
+      "kind": "value",
+      "value": [-1.0, 10.0, 0.0]
+    },
+    {
+      "key": "decimeters",
+      "kind": "value",
+      "value": [1290.0, 0.1, 0.0]
+    },
+    {
+      "key": "millimeters",
+      "kind": "value",
+      "value": [1283.0, 0.001, 0.0]
+    },
+    {
+      "key": "micrometers",
+      "kind": "value",
+      "value": [1291.0, 0.000001, 0.0]
+    },
+    {
+      "key": "nanometers",
+      "kind": "value",
+      "value": [1292.0, 0.0, 0.0]
+    },
+    {
+      "key": "picometers",
+      "kind": "value",
+      "value": [1284.0, 0.0, 0.0]
+    },
+    {
+      "key": "inches",
+      "kind": "value",
+      "value": [1286.0, 0.0254, 0.0]
+    },
+    {
+      "key": "feet",
+      "kind": "value",
+      "value": [1285.0, 0.3048, 0.0]
+    },
+    {
+      "key": "yards",
+      "kind": "value",
+      "value": [1288.0, 0.9144, 0.0]
+    },
+    {
+      "key": "scandinavianMiles",
+      "kind": "value",
+      "value": [1298.0, 10000.0, 0.0]
+    },
+    {
+      "key": "lightyears",
+      "kind": "value",
+      "value": [1289.0, 9.4607304725808e+15, 0.0]
+    },
+    {
+      "key": "nauticalMiles",
+      "kind": "value",
+      "value": [1293.0, 1852.0, 0.0]
+    },
+    {
+      "key": "fathoms",
+      "kind": "value",
+      "value": [1294.0, 1.8288, 0.0]
+    },
+    {
+      "key": "furlongs",
+      "kind": "value",
+      "value": [1295.0, 201.168, 0.0]
+    },
+    {
+      "key": "astronomicalUnits",
+      "kind": "value",
+      "value": [1296.0, 149597870700.0, 0.0]
+    },
+    {
+      "key": "parsecs",
+      "kind": "value",
+      "value": [1297.0, 3.085677581491367e+16, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d2d81789929a6cb7da7882babe54f022698b388a7add336719b26416be209ac"
+}

@@ -4,10 +4,10 @@
     {
       "key": "log",
       "kind": "value",
-      "value": ["encodeValue I", "encode(_:) NSTaggedPointerString"]
+      "value": ["encodeValue I", "encode(_:) NSString a"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "781c46883378eaff555ebc361e19c5947db8def8ce603a54086a22750be25a17"
+  "source_sha256": "bf93af78003982fa600bdaf9679e0aeeb8b1c5bf0005b1a4ea15b8fa874375a5"
 }

@@ -37,8 +37,8 @@
         },
         {
           "dict": {
-            "$classes": ["OracleHost.NSCy10_Custom", "NSDimension", "NSUnit", "NSObject"],
-            "$classname": "OracleHost.NSCy10_Custom"
+            "$classes": ["<module>.NSCy10_Custom", "NSDimension", "NSUnit", "NSObject"],
+            "$classname": "<module>.NSCy10_Custom"
           }
         },
         {
@@ -85,8 +85,8 @@
         },
         {
           "dict": {
-            "$classes": ["OracleHost.NSCy10_Custom", "NSDimension", "NSUnit", "NSObject"],
-            "$classname": "OracleHost.NSCy10_Custom"
+            "$classes": ["<module>.NSCy10_Custom", "NSDimension", "NSUnit", "NSObject"],
+            "$classname": "<module>.NSCy10_Custom"
           }
         },
         {
@@ -100,5 +100,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "2ba268e095253d7cc0de0381b01a6d7bf484b212adb2678ab78414edbb7f9b95"
+  "source_sha256": "d31cf5156c3d68ed7d01858743de7a83154f0b7f4051474b951657ebf955ac88"
 }

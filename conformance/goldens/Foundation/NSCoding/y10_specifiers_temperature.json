@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/y10_specifiers_temperature",
+  "records": [
+    {
+      "key": "fahrenheit",
+      "kind": "value",
+      "value": [2561.0, 0.555556, 255.372222]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b9b763d882967f28074399e836f73837c4f57109f2dfa1cc2afd343e7792f94"
+}

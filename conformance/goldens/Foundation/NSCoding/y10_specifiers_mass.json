@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/NSCoding/y10_specifiers_mass",
+  "records": [
+    {
+      "key": "decigrams",
+      "kind": "value",
+      "value": [-1.0, 0.0001, 0.0]
+    },
+    {
+      "key": "centigrams",
+      "kind": "value",
+      "value": [-1.0, 0.00001, 0.0]
+    },
+    {
+      "key": "milligrams",
+      "kind": "value",
+      "value": [1542.0, 0.000001, 0.0]
+    },
+    {
+      "key": "micrograms",
+      "kind": "value",
+      "value": [1541.0, 0.0, 0.0]
+    },
+    {
+      "key": "nanograms",
+      "kind": "value",
+      "value": [-1.0, 0.0, 0.0]
+    },
+    {
+      "key": "picograms",
+      "kind": "value",
+      "value": [-1.0, 0.0, 0.0]
+    },
+    {
+      "key": "ounces",
+      "kind": "value",
+      "value": [1538.0, 0.028349, 0.0]
+    },
+    {
+      "key": "pounds",
+      "kind": "value",
+      "value": [1539.0, 0.453592, 0.0]
+    },
+    {
+      "key": "stones",
+      "kind": "value",
+      "value": [1540.0, 6.35029, 0.0]
+    },
+    {
+      "key": "metricTons",
+      "kind": "value",
+      "value": [1543.0, 1000.0, 0.0]
+    },
+    {
+      "key": "shortTons",
+      "kind": "value",
+      "value": [1544.0, 907.185, 0.0]
+    },
+    {
+      "key": "carats",
+      "kind": "value",
+      "value": [1545.0, 0.0002, 0.0]
+    },
+    {
+      "key": "ouncesTroy",
+      "kind": "value",
+      "value": [1546.0, 0.031103, 0.0]
+    },
+    {
+      "key": "slugs",
+      "kind": "value",
+      "value": [-1.0, 14.5939, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7dbe024e92a4a4ad1085c3fe6748829c9595452a15f23a5c9ffa30aa8d5b111d"
+}

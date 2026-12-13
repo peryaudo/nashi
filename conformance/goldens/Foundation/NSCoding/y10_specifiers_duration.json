@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/y10_specifiers_duration",
+  "records": [
+    {
+      "key": "hours",
+      "kind": "value",
+      "value": [1028.0, 3600.0, 0.0]
+    },
+    {
+      "key": "milliseconds",
+      "kind": "value",
+      "value": [1031.0, 0.001, 0.0]
+    },
+    {
+      "key": "microseconds",
+      "kind": "value",
+      "value": [1032.0, 0.000001, 0.0]
+    },
+    {
+      "key": "nanoseconds",
+      "kind": "value",
+      "value": [1033.0, 0.0, 0.0]
+    },
+    {
+      "key": "picoseconds",
+      "kind": "value",
+      "value": [-1.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ed48547f98e43fa967dde0af2fc020386d79e54bd2ca8c337b154bb24b4410f"
+}
