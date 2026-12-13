@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/PropertyList/n22_euckr_b0_alone",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 3840
+    },
+    {
+      "key": "is_xml",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_binary",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec97e312e8acb278b2ce92a32cdfc09e62e28f7a5dcbce939211448724c02917"
+}

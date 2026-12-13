@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/n22_iso8859_15_80",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [128]
+    },
+    {
+      "key": "is_xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_binary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d53b2852892d2da5ce9099f66d54ce71f34e4bf27d8d3c7cf86dd99b221004b"
+}

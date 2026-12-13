@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/n22_xmacgreek_ff",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [173]
+    },
+    {
+      "key": "is_xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_binary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a142b8ca5ae44d7bec5f6489f7d8d50e148d5a31ebb44f3c8cc36388c3881de7"
+}

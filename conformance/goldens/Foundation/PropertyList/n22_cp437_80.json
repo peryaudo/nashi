@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/n22_cp437_80",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [199]
+    },
+    {
+      "key": "is_xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_binary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6aeee1b8fe9968cd18b6ecbf99fa21c43bcd543fa485fde94345aea8a535fe53"
+}

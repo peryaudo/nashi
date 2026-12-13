@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/n22_xmacturkish_f5",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [63648]
+    },
+    {
+      "key": "is_xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_binary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "598cd2b32ad70bc1caf5be4b3e70f3983b4fb6f9b3913f9a0287ee240a35108b"
+}

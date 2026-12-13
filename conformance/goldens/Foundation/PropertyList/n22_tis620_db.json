@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/PropertyList/n22_tis620_db",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 3840
+    },
+    {
+      "key": "is_xml",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_binary",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3ff2e0066150e868aa62b2075d33e89babf48925a2e2c2607b7ec0a328eb5f0"
+}

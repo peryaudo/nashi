@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/PropertyList/n22_xmacroman_80",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 3840
+    },
+    {
+      "key": "is_xml",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_binary",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ce60c4dd1763548f4bc5375652b905850a8fb5335645580f5f9be11ac3a6611"
+}

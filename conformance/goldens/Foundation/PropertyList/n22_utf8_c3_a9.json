@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/n22_utf8_c3_a9",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [233]
+    },
+    {
+      "key": "is_xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_binary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed52713153e15210efcdf6f57b2b48fa19f26e28e0a808d375dec33d44ddd32e"
+}

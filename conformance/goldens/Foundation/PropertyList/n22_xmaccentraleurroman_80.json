@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/n22_xmaccentraleurroman_80",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [196]
+    },
+    {
+      "key": "is_xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_binary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae4dc4d4faef23c4391968aa1de25ab3088e16940632a344b325fe86faa19555"
+}

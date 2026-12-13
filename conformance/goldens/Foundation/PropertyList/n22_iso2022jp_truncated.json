@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/PropertyList/n22_iso2022jp_truncated",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 3840
+    },
+    {
+      "key": "is_xml",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_binary",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6c2d15b1e71fffbbe58c7672bf2e56dfa5de876cf96cf2c9bdd44bee7d76a9a"
+}

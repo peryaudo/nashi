@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/n22_windows1253_80",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [8364]
+    },
+    {
+      "key": "is_xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_binary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99449db2ac0c736477d05c06d32a3b222d53ec679d5d5fd3765c5d5cfedf5c1c"
+}

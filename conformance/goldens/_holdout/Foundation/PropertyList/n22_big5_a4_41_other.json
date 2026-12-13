@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/n22_big5_a4_41_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [20057]
+    },
+    {
+      "key": "is_xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_binary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74824f4500d87b57590c09ef35112d351c2f14f75ace7752a439c95cb780772e"
+}

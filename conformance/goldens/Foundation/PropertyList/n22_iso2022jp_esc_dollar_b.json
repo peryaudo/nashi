@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/n22_iso2022jp_esc_dollar_b",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [12354]
+    },
+    {
+      "key": "is_xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_binary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9172853cfa9913cb85e453bedd87dc6ecbe64e486b4fd2cad5759d6e40beec7"
+}

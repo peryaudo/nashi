@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/n22_gb18030_81_30_81_30",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [128]
+    },
+    {
+      "key": "is_xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_binary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f51b2f78061955567fdbe75e22b996dab13831f10b6bd78fb2b90d392d57adfa"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/n22_windows1257_81",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [129]
+    },
+    {
+      "key": "is_xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_binary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1634ea2442da95f355b8dd61a613fdb89b27e0046d8fd07feedcefa58c565c1c"
+}

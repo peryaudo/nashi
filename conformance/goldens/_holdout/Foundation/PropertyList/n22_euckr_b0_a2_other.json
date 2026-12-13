@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/n22_euckr_b0_a2_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [44033]
+    },
+    {
+      "key": "is_xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_binary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d92393e5f6d25fc61c7643fc9f3a05879711389f7d8a5377f949c28389a0567d"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/n22_xmaccyrillic_80",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [1040]
+    },
+    {
+      "key": "is_xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_binary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0501c8cc9e6801f9abea327286cc703eaca2ebb798cff6737dbb6bab3aedcffc"
+}

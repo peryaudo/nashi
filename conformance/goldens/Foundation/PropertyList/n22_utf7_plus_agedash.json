@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/n22_utf7_plus_agedash",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [97]
+    },
+    {
+      "key": "is_xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_binary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "566757bb9ccb2284846726a0caf4afe1958cff1618f1990f38164014ebd4367c"
+}

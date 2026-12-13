@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/n22_cp850_80",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [199]
+    },
+    {
+      "key": "is_xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_binary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da39169fc52b2e0de604614bb7eb37427c92983069ea6955bcf8f03ea0241d32"
+}

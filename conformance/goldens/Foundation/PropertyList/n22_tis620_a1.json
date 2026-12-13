@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/n22_tis620_a1",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [3585]
+    },
+    {
+      "key": "is_xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_binary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e90a6278ac182c960b24ff4b0aa9a5ea24d50d1006f3b52b9674b2730ac3a89"
+}

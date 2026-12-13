@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/n22_usascii_41",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [65]
+    },
+    {
+      "key": "is_xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_binary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0edf64219250df69863c9b1dd1277a7163bf6c00851340c88562e84071c71fa"
+}

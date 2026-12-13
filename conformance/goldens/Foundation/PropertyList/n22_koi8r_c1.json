@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/n22_koi8r_c1",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [1072]
+    },
+    {
+      "key": "is_xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_binary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b099c6cec619a77f7d9c54e35a867b422bc01a5ca994f6c5ff8facc584474ec4"
+}

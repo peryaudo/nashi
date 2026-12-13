@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/n22_gbk_b0_a1",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [21834]
+    },
+    {
+      "key": "is_xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_binary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39a439af03bbb38abbb0c3ef89028e9671a6cf3dfcda26da3391926648e3906b"
+}
