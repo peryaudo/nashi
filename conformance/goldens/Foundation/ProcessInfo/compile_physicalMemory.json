@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_physicalMemory",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7324ca81756b1a8edb57fc9d4b96b149435c015afce3c3affb42c8f91a52e85"
+}

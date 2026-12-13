@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_ActivityOptions_optionset",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e134a37ebbdef543540479ec0a6cdc1fb0ed5c15f673829222e40d290879440c"
+}

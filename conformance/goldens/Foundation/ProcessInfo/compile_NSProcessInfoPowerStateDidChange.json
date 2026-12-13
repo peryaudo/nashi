@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_NSProcessInfoPowerStateDidChange",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08048658c1a455805fcdd3db7b77a7bb2f322cb54071c7f6a1d3d600bfb0ae37"
+}

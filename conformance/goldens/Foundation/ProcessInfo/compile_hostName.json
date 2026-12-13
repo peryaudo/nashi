@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_hostName",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa3f16c7f528dbb7053bc9ca041272889f508d8ece83f4a90532977f2d888970"
+}

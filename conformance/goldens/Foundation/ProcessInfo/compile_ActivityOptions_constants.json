@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_ActivityOptions_constants",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8dde8d337a6252e9a67c444af66a58417e5ecf5b9cc0dd5216ac05433ede97a"
+}

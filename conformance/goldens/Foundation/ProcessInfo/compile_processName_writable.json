@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_processName_writable",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d4739d441060db199feb8ac0b9eda19e263215db0618c30b63adfdf766cf4d4"
+}

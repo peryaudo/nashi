@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_OperatingSystemVersion_patchVersion",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f4f221ad7768705c3781a6ac31fdef0ca30b0e8fff02374c388be564025ceef"
+}

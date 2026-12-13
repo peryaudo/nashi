@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/g2_contains_host",
+  "records": [
+    {
+      "key": "contains_host",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea7103adddae797cefe08082050c8dd156e5110eeffd73134746e5a3cc90ace9"
+}

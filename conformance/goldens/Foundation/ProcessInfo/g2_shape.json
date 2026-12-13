@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ProcessInfo/g2_shape",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "lengths",
+      "kind": "value",
+      "value": [8, 4, 4, 4, 12, 5, 16]
+    },
+    {
+      "key": "upper_hex",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d121ea2c13f0474bba34dc35bb42e88ab1adbf9d39fffb4129d13a61301f5793"
+}

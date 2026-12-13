@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_systemUptime",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8df214b11b2c51967d83cf8a13d5fe00a7f17f4b4b87da86fc895a6a77f4448a"
+}

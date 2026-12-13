@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/h_at_least_edges",
+  "records": [
+    {
+      "key": "patch_minus_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "minor_plus_1_patch_max",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec83cd71a691b5c0aefe6fe28e69255b732e25764f1177297c748216c54e05d5"
+}

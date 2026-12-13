@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/p4_name_nonempty",
+  "records": [
+    {
+      "key": "nonempty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ff7a5ca5366c4d3f075360b27c11556710cc181f3aeda041322c952341ee922"
+}

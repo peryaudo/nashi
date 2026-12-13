@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/a1_option_raw_values",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": ["1099511627776", "1048576", "16384", "32768", "16777215", "15728639", "1095233437695", "255", "1095216660480", "70368744177664", "35184372088832"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a3dc4a5478a1fd314be557147af1773749df15a37aef32ab15959314963325d"
+}

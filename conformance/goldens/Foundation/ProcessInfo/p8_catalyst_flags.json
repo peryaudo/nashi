@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ProcessInfo/p8_catalyst_flags",
+  "records": [
+    {
+      "key": "isMacCatalystApp",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isiOSAppOnMac",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isiOSAppOnVision",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad92a61dce9099fc4dc35168fb8f9b38f5a618ec70f6457bd8272e5867a2a340"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_enum_ThermalState",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "272aa111c1045b6c6abf74ad739f88e5aa39c3f29076b06b2df3897f78700bb1"
+}

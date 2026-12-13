@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_isiOSAppOnVision",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae4db115a7654be38079bd41df844481abb5e5b9d7866f04dd5f9681806e474d"
+}

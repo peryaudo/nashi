@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/a4_perform_user_initiated",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9dcb7097c1a986d7a098c175e962423c11de474b36eee2bc7bc51579d18c01ea"
+}

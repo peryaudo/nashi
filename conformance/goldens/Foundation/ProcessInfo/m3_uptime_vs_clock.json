@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/m3_uptime_vs_clock",
+  "records": [
+    {
+      "key": "close",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f5ea38e729e6e0c838e7a4ac2311a87272db801d68e1400ccd5d0fdaac2b214"
+}

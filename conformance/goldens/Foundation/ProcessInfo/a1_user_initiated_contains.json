@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/ProcessInfo/a1_user_initiated_contains",
+  "records": [
+    {
+      "key": "idle_system_sleep",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sudden",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "automatic",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "allowing_equals_minus",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de06cc428ddda1f6d359cc8f4fd699da6b2d882a0cfeed0d5443c7929e82bb19"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/o1_os_version",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [26, 2, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e9bacaef7cf7b923f986990627428a4d5eacae040ef538dc840a854697567fe"
+}

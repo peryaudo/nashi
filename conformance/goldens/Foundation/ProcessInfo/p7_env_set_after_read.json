@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/p7_env_set_after_read",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "two"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6128233223f53d7d5be43a576b9ce988ee17d9b6cbce8943997d457d63cad2f"
+}

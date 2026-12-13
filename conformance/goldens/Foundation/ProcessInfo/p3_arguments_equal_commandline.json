@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/p3_arguments_equal_commandline",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdd68d5eae916ace716a71f11180833efe3727512a6ea5d9b831b6ba1378ae6b"
+}

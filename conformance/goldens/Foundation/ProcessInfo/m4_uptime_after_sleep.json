@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/m4_uptime_after_sleep",
+  "records": [
+    {
+      "key": "at_least_0_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "at_most_1",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9ca2304f660ea1e33d23fe51aab12b0a9be194111ce0449d0b9515b9bbbbf18"
+}

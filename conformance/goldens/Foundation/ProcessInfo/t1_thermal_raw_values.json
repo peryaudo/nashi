@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/t1_thermal_raw_values",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": [0, 1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68b95c29915b48b4ae737055bf038634218212ad8563ca5f1f6ea750030a692f"
+}

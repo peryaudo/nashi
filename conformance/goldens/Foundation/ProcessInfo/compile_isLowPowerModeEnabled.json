@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_isLowPowerModeEnabled",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "633957e6415fb642bea5673506276124e014583d7d5bb6f2ce5237ed4aa763cc"
+}

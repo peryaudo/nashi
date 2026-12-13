@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/h_counts",
+  "records": [
+    {
+      "key": "processor_ge_1",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c68eac1f8003974f4e217feef87f2f62c9473181d035ce385bd91d2ba0c0908e"
+}

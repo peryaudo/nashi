@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/p4_name_vs_arguments0",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "857d12a48885276178a27a0958960628bacab3835c656a977bee4c3ce978d0f6"
+}

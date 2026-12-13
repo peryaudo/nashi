@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/m1_counts_sysconf",
+  "records": [
+    {
+      "key": "processor",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "active",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3177e1a197fa032e6d326280c38384dec4a2106e7fd6ab2ca91abec92e3cf3d1"
+}

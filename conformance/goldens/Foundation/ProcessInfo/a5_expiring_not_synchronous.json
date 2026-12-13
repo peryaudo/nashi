@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/a5_expiring_not_synchronous",
+  "records": [
+    {
+      "key": "ran_at_return",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30a6a232b9ba92eb7c0d3dd745dd13acc9a4b32aed92809ebd3c10d9f439a724"
+}

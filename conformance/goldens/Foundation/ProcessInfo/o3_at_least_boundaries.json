@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/ProcessInfo/o3_at_least_boundaries",
+  "records": [
+    {
+      "key": "patch_plus_1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "minor_plus_1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "major_plus_1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "major_minus_1_minor_99",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be09ba06be2b7c5281605b8f267c819f4ef56c53a6bdfc51d66b2f08e8736692"
+}

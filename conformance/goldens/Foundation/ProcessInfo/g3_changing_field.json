@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/g3_changing_field",
+  "records": [
+    {
+      "key": "fields_equal_count",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": [true, true, true, true, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2cd55ce944c0a2061e2cf7c79b7a12d5637a47624a55870ff9292ddc26fd9952"
+}

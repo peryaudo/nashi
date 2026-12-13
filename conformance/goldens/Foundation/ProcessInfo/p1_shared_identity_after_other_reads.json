@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/p1_shared_identity_after_other_reads",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8515ca6176c30f03b8c1d6d536feb246713a2aeadacaaab6be0b1e59e697a773"
+}

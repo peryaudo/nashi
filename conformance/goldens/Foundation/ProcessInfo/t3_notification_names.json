@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/t3_notification_names",
+  "records": [
+    {
+      "key": "thermal",
+      "kind": "value",
+      "value": "NSProcessInfoThermalStateDidChangeNotification"
+    },
+    {
+      "key": "power",
+      "kind": "value",
+      "value": "NSProcessInfoPowerStateDidChangeNotification"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbd913368d53d0289645945a2a9574ece8969a5b96b8c246537fea74b6d8f0ee"
+}

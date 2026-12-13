@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/m3_uptime_monotonic",
+  "records": [
+    {
+      "key": "positive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "non_decreasing",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3468b1601478e76d7ab38ceb1041695e0f69ea70e54244eb4d3fc9928610f603"
+}

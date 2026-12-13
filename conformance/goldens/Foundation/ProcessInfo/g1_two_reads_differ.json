@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/g1_two_reads_differ",
+  "records": [
+    {
+      "key": "differ",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c98fb5788cfb950c1b2f5c8506559467f627fd7e5ba9b1ff3419e5b0a1572ff6"
+}

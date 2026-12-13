@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_ThermalState_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3df5b169ea4ac0285e3d56abb95cb1ebaa1bc655b354309ce00441f9cb032c9f"
+}

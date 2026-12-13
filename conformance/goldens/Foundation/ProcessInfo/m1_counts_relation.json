@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/m1_counts_relation",
+  "records": [
+    {
+      "key": "count_ge_active",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "active_ge_1",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab87c56985c54de956c97f6746a0de8b1b217e65d757fc2a17b074d58a962aa3"
+}

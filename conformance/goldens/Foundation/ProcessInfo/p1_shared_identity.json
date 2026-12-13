@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/p1_shared_identity",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e32554d05926e30bd237791e91675daa27a9b4c2769f97caa9de9e282662d17c"
+}

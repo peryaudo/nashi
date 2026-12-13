@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_isiOSAppOnMac",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1af88e96ae6f7d354896dfd58ca6560c3976b5cc7d8a4f1a7309564dec1a901b"
+}

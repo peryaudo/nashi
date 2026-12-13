@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_conforms_OperatingSystemVersion_sendable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b005ab844347cd63839721a3f623ac7741d9fa7b4ddc41b37691af1d2c2f59b2"
+}

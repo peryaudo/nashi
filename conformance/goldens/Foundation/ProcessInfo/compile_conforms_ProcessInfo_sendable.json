@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_conforms_ProcessInfo_sendable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1abad0175bb5a4dba80e004e14c2535735b44aab0865e88efb42cccdc9cedee5"
+}

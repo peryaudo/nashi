@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/h_option_union",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "1099511628031"
+    },
+    {
+      "key": "has_background",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7d894f1b3aa90f131d084ce6b2d6da7a606132bf1ed9efbf02db722d077d960"
+}

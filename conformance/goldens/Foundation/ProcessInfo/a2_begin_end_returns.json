@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/a2_begin_end_returns",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00e49330f04fb945868d2504c33e5127d84982c5be211a06344efbd32fafc4f7"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/h_version_memberwise",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [26, 0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52ff1624da91a2532deb1f96f7b40f79fa7bab7c1fa652f2e38fe953efb0a4ac"
+}

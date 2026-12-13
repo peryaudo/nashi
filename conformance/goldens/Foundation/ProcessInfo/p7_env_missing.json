@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/p7_env_missing",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fc519091332e11b06fe6767e4fe155395298b6ff52621b7de5907c12b656ea6"
+}

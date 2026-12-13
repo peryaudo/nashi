@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_isOperatingSystemAtLeast",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "233193e679e5337645f9c98b10df61f50c9a9f91973397e206cf872734de49f4"
+}

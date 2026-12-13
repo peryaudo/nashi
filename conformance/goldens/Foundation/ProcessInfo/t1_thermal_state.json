@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/t1_thermal_state",
+  "records": [
+    {
+      "key": "nominal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d7ce8b30551ec86e3bdad48a183e48652d9350141d4caa640f4d7520fbc5320"
+}

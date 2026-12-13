@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/t2_low_power",
+  "records": [
+    {
+      "key": "enabled",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "953c7e89c8a3d3b4903617e493b4f94742c1ffb2af322a0c489be49730c2f7e3"
+}

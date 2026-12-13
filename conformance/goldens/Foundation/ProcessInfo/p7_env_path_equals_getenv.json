@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/p7_env_path_equals_getenv",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd2c7e836e97f107af4f022e87fba334aca3c0ab44a060c95bfa86cb038af68f"
+}

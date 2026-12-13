@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/h_perform_nested",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["outer", "inner"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb7b7c9153a558e3eae58197fd667a5e87c53d16d2e9f7d04fd6ff017db6c619"
+}

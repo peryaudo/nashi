@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/m2_memory",
+  "records": [
+    {
+      "key": "positive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "multiple_of_page",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "731cb1b659a4dbc8fd12d42d6079d3b51449157cbe0d9647ba87141c5d525fc3"
+}

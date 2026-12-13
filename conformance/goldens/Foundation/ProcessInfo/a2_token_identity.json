@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/a2_token_identity",
+  "records": [
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "_NSActivityAssertion"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7aae923ff38d8500aca3127808fe2f7bef458deea9d6d739f22af3e1dfd0043c"
+}

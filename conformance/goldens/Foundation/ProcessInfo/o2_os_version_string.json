@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/o2_os_version_string",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "Version 26.2 (Build 23C54)"
+    },
+    {
+      "key": "prefix_version",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a787df722bb520f6f1fdff97196f360256bf9ed6b6215407ba402a15d491bb1"
+}

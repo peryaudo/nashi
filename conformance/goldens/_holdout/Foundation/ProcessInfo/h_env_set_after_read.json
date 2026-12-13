@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/h_env_set_after_read",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f95753e4f2a27e1c675ecac3335ec26f86a523d15c4cd5656a6462574e79ee88"
+}

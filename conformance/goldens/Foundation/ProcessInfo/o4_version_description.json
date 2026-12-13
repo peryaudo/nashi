@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/o4_version_description",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "NSOperatingSystemVersion(majorVersion: 1, minorVersion: 2, patchVersion: 3)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d15fca289c0189249db405b4e87c9cd233ab71567ee71376e7da83d117b567f"
+}

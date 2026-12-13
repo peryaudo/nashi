@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_performExpiringActivity",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff64c8e4b23a09dbabe5a967cd2b2fcecf2f885fdfd77120ac9c16b3ea553cf1"
+}

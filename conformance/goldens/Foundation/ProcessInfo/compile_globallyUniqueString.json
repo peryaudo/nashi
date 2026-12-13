@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_globallyUniqueString",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98c7924eaa2f476726478607e1247c4f0ac49c8c3b6b51f3a2212593a0d7152a"
+}

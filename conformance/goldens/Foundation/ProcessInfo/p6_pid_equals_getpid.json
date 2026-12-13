@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/p6_pid_equals_getpid",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fad967bd23373849ceca7e27c136b9bf8c65906d59a720aad759f5c01daba342"
+}

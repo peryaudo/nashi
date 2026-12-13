@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/a5_expiring_thread",
+  "records": [
+    {
+      "key": "on_main",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea0da5a5dc89573273a47e286a0511262f88d53aa9d4a69f58c4610c41e6e369"
+}

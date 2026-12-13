@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/o4_version_memberwise",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [10, 9, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f041a00e15d87caddf151b4804ffde5310faf939a6c12ab9e96972665a2d7fa"
+}

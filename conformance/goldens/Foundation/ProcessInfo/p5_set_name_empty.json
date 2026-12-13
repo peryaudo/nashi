@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/p5_set_name_empty",
+  "records": [
+    {
+      "key": "read",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26c28040f52fa65df231d9c42be1dc092cced9ee8d02f07674b0fea7d812fc09"
+}

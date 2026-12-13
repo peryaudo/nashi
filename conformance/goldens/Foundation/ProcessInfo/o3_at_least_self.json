@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/o3_at_least_self",
+  "records": [
+    {
+      "key": "self",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d59a084172d85c9b61857e9fc9e70edbe0f34be6896eaac2a042f16609ca825"
+}

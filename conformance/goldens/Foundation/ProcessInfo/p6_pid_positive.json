@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/p6_pid_positive",
+  "records": [
+    {
+      "key": "positive",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "534bc8ad6235401a5a3bb0f59d48fc654a9bb37740c6651207925a6c9b0d4cd0"
+}

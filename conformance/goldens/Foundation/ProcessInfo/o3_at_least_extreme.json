@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ProcessInfo/o3_at_least_extreme",
+  "records": [
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "int_max",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "minor_negative_major_current",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3bdf4f737f0208939b839cf2f617f88a753a8ed0eff81efa2e525d5b7215f2a"
+}

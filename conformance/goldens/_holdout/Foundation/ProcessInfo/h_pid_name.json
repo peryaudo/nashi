@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/h_pid_name",
+  "records": [
+    {
+      "key": "pid_matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "343384f72eb0bb5d9f1a764d7e6f72110e8d17d51a3c98c08164cf2502a3dba6"
+}

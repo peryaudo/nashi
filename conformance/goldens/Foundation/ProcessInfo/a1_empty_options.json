@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/a1_empty_options",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cedad625c7e5094c7f7352b0033551182e3c75d93e9a1d0c018047b7c5c3e33c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_class_ProcessInfo",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "395d3fa0eb8090879495b33ad9d6f7ba4df8a25e222d71ebeea8a0a247465e42"
+}

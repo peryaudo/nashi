@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/h_unique_strings_three",
+  "records": [
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bca7626709b0b41bf5f97e5afdcc221a166b57d64692ab07fe2c94e3ba6c552b"
+}

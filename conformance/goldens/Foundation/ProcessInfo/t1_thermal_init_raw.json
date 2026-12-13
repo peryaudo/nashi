@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/t1_thermal_init_raw",
+  "records": [
+    {
+      "key": "cases",
+      "kind": "value",
+      "value": [-1, 0, 1, 2, 3, 4, 9223372036854775807]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "021f96edcc9cc852dbf1d7c04ca6b7ac13afbf003653294ec81ea25a848b6949"
+}

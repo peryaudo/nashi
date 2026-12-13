@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/a4_perform_sync",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "same_thread",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98b3cb273a5f61cc98aee6a32c41de770e5357bcc1a46746c9fae46c42566394"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/p3_arguments_nonempty",
+  "records": [
+    {
+      "key": "nonempty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first_nonempty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebe18b03a44df5d675963ba3b56dfceed6132b9f849887193fa3af627da5995f"
+}

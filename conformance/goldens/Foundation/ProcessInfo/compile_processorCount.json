@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_processorCount",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "edec9c73de0da334728964b004465d093018ac89d2d8980f3f59452c3d345429"
+}
