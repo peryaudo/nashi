@@ -5,8 +5,7 @@
 // members and the oracle's answers (docs/spec/Foundation/NSIndexSet.md; each item named below
 // is one of that memo). The selectors are those of the Objective-C side of the
 // same pages; the members that take a block have none, as in NSDictionary. `description` is
-// added in IndexSetSupport.m, since Swift cannot override the root class's. `init(coder:)`
-// and `encode(with:)` trap until the archivers are (Foundation/NSCoding). The class as a Sequence,
+// added in IndexSetSupport.m, since Swift cannot override the root class's. The class as a Sequence,
 // with NSIndexSetIterator, is in ThirdParty/swift-overlay/Sources/Foundation/IndexSetMembers.swift.
 //
 // A set is held as its maximal ranges, ascending. Indexes are compared as signed integers: a
@@ -15,7 +14,6 @@
 
 import ObjectiveC
 import FoundationEssentials
-internal import NashiRuntime
 
 @objc(NSIndexSet)
 open class NSIndexSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
@@ -47,14 +45,55 @@ open class NSIndexSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
     // docs/spec/Foundation/NSCoding.md D2 (NSSecureCoding).
     open class var supportsSecureCoding: Bool { true }
 
+    // NSCoding.md D6, D7, R9. Store a range count and pairs of bounds, without nested objects.
+    private static let rangesKey = "NS.ranges"
+
     @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
-        nashiUnimplemented("NSIndexSet.init(coder:)")
+        var length = 0
+        let bytes: UnsafeRawPointer?
+        if coder.allowsKeyedCoding {
+            bytes = coder.decodeBytes(forKey: NSIndexSet.rangesKey, returnedLength: &length).map(UnsafeRawPointer.init)
+        } else {
+            bytes = coder.decodeBytes(withReturnedLength: &length).map(UnsafeRawPointer.init)
+        }
+        let word = MemoryLayout<Int>.size
+        guard coder.error == nil, let bytes, length >= word else { return nil }
+        func read(_ offset: Int) -> Int {
+            Int(littleEndian: bytes.loadUnaligned(fromByteOffset: offset, as: Int.self))
+        }
+        let pair = 2 * word
+        guard (length - word).isMultiple(of: pair), read(0) == (length - word) / pair else { return nil }
+
+        var decoded: [Range<Int>] = []
+        var total = 0
+        for offset in stride(from: word, to: length, by: pair) {
+            let lower = read(offset)
+            let upper = read(offset + word)
+            let (size, overflow) = upper.subtractingReportingOverflow(lower)
+            guard !overflow, size > 0, total <= Int.max - size else { return nil }
+            if let previous = decoded.last, previous.upperBound >= lower { return nil }
+            decoded.append(lower..<upper)
+            total += size
+        }
+        ranges = decoded
+        super.init()
     }
 
     @objc(encodeWithCoder:)
     open func encode(with coder: NSCoder) {
-        nashiUnimplemented("NSIndexSet.encode(with:)")
+        var words = [ranges.count.littleEndian]
+        for range in ranges {
+            words.append(range.lowerBound.littleEndian)
+            words.append(range.upperBound.littleEndian)
+        }
+        words.withUnsafeBytes { buffer in
+            if coder.allowsKeyedCoding {
+                coder.encodeBytes(buffer.bindMemory(to: UInt8.self).baseAddress, length: buffer.count, forKey: NSIndexSet.rangesKey)
+            } else {
+                coder.encodeBytes(buffer.baseAddress, length: buffer.count)
+            }
+        }
     }
 
     @objc(initWithIndex:)
