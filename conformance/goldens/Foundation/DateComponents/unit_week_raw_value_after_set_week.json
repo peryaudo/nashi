@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/unit_week_raw_value_after_set_week",
+  "records": [
+    {
+      "key": "weekOfYear",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "rawWeekUnit",
+      "kind": "value",
+      "value": 9223372036854775807
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71a09fc4912e68b2229467debef070dc291f922462cfa79a8d408fac5938aa3f"
+}

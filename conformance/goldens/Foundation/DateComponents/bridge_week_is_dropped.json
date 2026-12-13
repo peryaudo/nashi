@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/bridge_week_is_dropped",
+  "records": [
+    {
+      "key": "weekOfYear",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "weekOfMonth",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf14017b6fdd99714861b2a3cf112a6b14c510e2504b733c4ca96be4c50f22d6"
+}

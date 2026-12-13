@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/week_with_year_date",
+  "records": [
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": 725760000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f1a47b647ead23d3ef0060dc24ff275cfbfbd250f51eb5179f5e316aee9c97b"
+}

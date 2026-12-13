@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/week_default_and_set",
+  "records": [
+    {
+      "key": "fresh",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "afterSet",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "weekOfMonth",
+      "kind": "value",
+      "value": 9223372036854775807
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6f4ac4fad8721b3560e14ebea3b28e83e0fd12001a9cc89cf10cf515b68aef2"
+}

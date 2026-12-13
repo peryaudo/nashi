@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/DateComponents/ns_fresh_object_fields",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": "9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807,9223372036854775807"
+    },
+    {
+      "key": "isLeapMonth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isRepeatedDay",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calendar",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "timeZone",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "date",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9cd871f1d5a0448b8924181befadcc5f851976a0c334cc0b38c181070d90a2d1"
+}
