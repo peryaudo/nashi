@@ -76,7 +76,8 @@ The Objective-C selectors named below are the `externalID` fields of those pages
 - `init?(uuidString:)` parses the text form, example `E621E1F8-C36C-495A-93FC-0C247A3E6E5F`,
   and gives nil when the text is not a valid representation (D-init-string). Which texts are
   valid is not stated beyond the example (P1–P20).
-- `uuid` gives the 16 bytes (D-uuid). It is read-only in Swift (`{ get }`).
+- `uuid` gives the 16 bytes (D-uuid). It is read-only in Swift (`{ get }`); the oracle's
+  compiler refuses an assignment to it (see "Answers to the probe change of commit 06c83add4").
 - `uuidString` gives the text form, with an upper-case example (D-string).
 - `random(using:)` makes a random UUID from the given generator; it is available from iOS 26.4
   (D-random), later than the oracle's 26.2.
@@ -197,13 +198,40 @@ Nothing here is a statement about Apple's behavior.
   `compile_NSUUID_init_coder_label` compile the lower-case Swift initializer labels.
   `compile_uuid_property_setter` reads `uuid` as a 16-byte tuple.
 
+### Answers to the probe change of commit 06c83add4
+
+The oracle answered two probe texts of that commit; neither answer is a golden (a compile
+refusal and an ended process record none), so they are cited by the probe text at 06c83add4 and
+the oracle's answer to it as the item record of `Foundation/UUID` states it. Both probes are
+repaired under their ids to calls the oracle completes, and no probe asks either question again.
+
+- K4, `UUID.uuid` is get-only. `compile_uuid_property_setter` at 06c83add4 declared
+  `var u = UUID()` and assigned a 16-byte tuple to `u.uuid`; the oracle's compiler refused the
+  assignment, so the probe did not build. This agrees with D-uuid (`{ get }`). A Nashi `UUID`
+  whose `uuid` has a setter accepts code the oracle refuses and must lose the setter (ADR-0099).
+  The diagnostic text is not recorded.
+- `NSUUID(coder:)` with a non-keyed coder ends the process. `ns_init_coder_non_keyed` at
+  06c83add4 used an `NSCoder` subclass whose `allowsKeyedCoding` is false and whose
+  `decodeBytes(forKey:returnedLength:)` returns nil, recorded `allowsKeyedCoding` (false), then
+  called `NSUUID(coder:)`: the process ended with an uncaught `NSInvalidUnarchiveOperationException`
+  before the result was recorded. Precondition: the coder does not allow keyed coding and yields
+  no bytes. Bounding probes: `ns_init_coder_non_keyed` (golden: the coder reports `false`, no
+  call), and `ns_init_coder_missing_bytes`, `ns_init_coder_short_bytes`,
+  `ns_init_coder_long_bytes` (a keyed archive without proper bytes gives no object, the process
+  continues). So a missing byte entry under keyed coding gives no object, while a non-keyed coder
+  ends the process; a Nashi `NSUUID.init?(coder:)` that returns nil for a non-keyed coder differs
+  from the oracle.
+
 ## Not probed
 
-- K3–K5. Call `NSUUID(UUIDBytes:)` or `NSUUID(UUIDString:)`, assign to `uuid`, and compile
-  `random(using:)` with and without a guard. `compile_random_using` only exercises `UUID()`.
-- Call `NSUUID(coder:)` with an `NSCoder` whose `allowsKeyedCoding` is false and observe
-  whether initialization fails or ends the process. `ns_init_coder_non_keyed` only observes
-  the coder's `allowsKeyedCoding`. Nashi returns nil for a non-keyed coder.
+- K3, K5. Call `NSUUID(UUIDBytes:)` or `NSUUID(UUIDString:)`, and compile `random(using:)`
+  with and without a guard. `compile_random_using` only exercises `UUID()`. (K4, assigning to
+  `uuid`, is answered above; no probe asks it again.)
+- `NSUUID(coder:)` with a non-keyed coder that does yield 16 bytes from
+  `decodeBytes(forKey:returnedLength:)`, or from the non-keyed `decodeBytes(withReturnedLength:)`:
+  whether that also ends the process or gives an object. Unspecified: confirm with a probe — but
+  only by a run that may end the process, alone in its probe; the answers to tell apart are
+  "process ends", "nil", "object with those bytes".
 
 - `random(using:)` at run time: the oracle (iOS 26.2) lacks it. Settled by a run on iOS 26.4 or
   later with a deterministic generator (for example one that returns a fixed sequence of
