@@ -1007,4 +1007,5 @@ way. The judge printed no verdict for these runs.
 
 At `ef9485f5e`, `fm-verify` printed only `tools/conform --filter
 Foundation/FileManager` before the harness reported `state=exited` and
-`exit=killed`. The current suite has no target verdict.
+`exit=killed`. The `filemanager-public` run at `cd1d3fa1c` had the same
+output and exit. The current suite has no target verdict.
