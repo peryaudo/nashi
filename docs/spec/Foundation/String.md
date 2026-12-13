@@ -402,6 +402,14 @@ split the text
   returns 8..<9 in that case and 5..<6 otherwise. These are base-relative UTF-16
   offsets.
 
+- Unanchored, case-insensitive lookbehind combined with lookahead, each positive and
+  negative, with a nil locale, forward and `backwards`, in a range whose first candidate
+  has its preceding letter before the lower bound and whose last candidate has its
+  following letter at the upper bound, on a slice that holds both letters and on one
+  equal to the range: `range_regex_lookaround_both_bounds_unanchored`. The patterns use
+  a variable-length lookbehind or an ICU set intersection, to reach patterns that Swift
+  Regex rejects.
+
 `rangeOfCharacter(from:options:range:)` on a slice with split bounds
 - With backwards search and split surrogate pairs at both bounds, the lower-pair
   set matches 3..<5 and the upper-pair set gives nil in both inputs. The inverted
@@ -436,6 +444,10 @@ split the text
   between the marks, it matches 2..<4 forwards and 5..<6 backwards. The marks-only
   set gives nil at the first upper bound and matches 5..<6 in both directions at
   the second.
+- Unanchored search, forward and `backwards`, on a slice that holds a whole surrogate
+  pair, with the lower bound at the leading and at the trailing surrogate, the upper bound
+  just after the pair or two letters further, and a set of the supplementary scalar and its
+  inverse: `rangeOfCharacter_surrogate_lower_bound_unanchored`.
 
 `lengthOfBytes(using: .nonLossyASCII)`
 - All four receiver forms count 25 bytes for the mixed ASCII, Latin-1, BMP,
