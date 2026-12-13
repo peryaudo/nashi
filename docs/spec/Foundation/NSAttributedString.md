@@ -10,19 +10,15 @@ deleting, inserting and appending characters; `isEqual(to:)`), for the option se
 `NSAttributedString.Key` as a type (its two initializers, its raw value, its conformances)
 (PROMPT.md §7.6 step 2).
 
-Every statement under "Documented behavior" is an own-words summary of the cited source; nothing
-is quoted. "Unspecified" marks what the sources do not say; each such item states the inputs that
-make the open answers differ and the value that tells them apart. The only oracle observations
-written here are those of "What the oracle's build refused" and "Ended the process" (the
-oracle's first run of this area), and the documented statements the goldens contradict, each marked
-"contradicted by" with the probe whose golden shows it; every other answer is in the golden of
-the probe that observes it and is not restated here (`nashi-spec-author.md` R70). Where a documented
-statement and a golden disagree, the golden decides.
+The documented behavior summarizes the cited sources. Each U item under "Unspecified"
+gives the inputs that distinguish the possible answers. "Oracle answers" records the
+results used by the target. Where documentation and the oracle disagree, the oracle decides.
 
-This is a baseline area (PROMPT.md §7.6 "Baseline areas"): the area is not listed in
-`conformance/TARGET_AREAS.txt`, so the unit is this memo, the `api-docs` entries, the probes and
-their goldens, and nothing under `Sources/`. No declaration is written for it; the declarations
-with `nashiUnimplemented` bodies belong to the later `area` item that implements and lists it.
+The implementation is in `Sources/Foundation/AttributedString/`. The four range
+out-parameters use `UnsafeMutablePointer<NSRange>?`, as in the target's `NSIndexSet`.
+The public compile probes for A1, A4, L1 and L2 explicitly name `NSRangePointer`.
+The target lacks that alias and `api-docs/Foundation.json` lacks an entry for it.
+The area remains on the baseline until those probes can build on the target.
 
 By the item's goal the area names no archiver (nothing is archived or unarchived, see
 "Out of scope"), no key-value coding, no key constant of `NSAttributedString.Key` (those belong
@@ -316,15 +312,10 @@ The pages say an exception is raised (a range exception unless noted) when:
 The pages of the two enumeration members name no exception (U17). See "Ends the process" for
 how a probe treats X1 to X5.
 
-## Unspecified: confirm with a probe
+## Unspecified by the pages
 
-Each item below has public probes (named under "Boundaries and interactions of each symbol")
-with goldens from the oracle's runs; the answers are in those goldens and are not restated here
-(`nashi-spec-author.md` R70). This baseline item writes nothing under `Sources/` and so uses no
-answer; the later `area` item that implements the area states each answer it uses with its probe
-(R63). Each item gives the inputs and the recorded value that tell the open answers apart. In the
-inputs, `k` and `j` are keys made with made-up raw values, and a string written `"abcdef"` has `len`
-6 under every candidate unit.
+The public probes below distinguish the alternatives in each item. In the inputs, `k` and `j`
+are keys made with made-up raw values, and `"abcdef"` has length 6 under every candidate unit.
 
 ### Characters and creation
 
@@ -489,6 +480,75 @@ inputs, `k` and `j` are keys made with made-up raw values, and a string written 
   public casts are used; the pages say nothing of how keys cross to Objective-C.
 - U41. A dictionary with two keys of the same raw value made by the two initializers has one
   entry (follows from K1).
+
+## Oracle answers
+
+Names identify the public goldens in `conformance/goldens/Foundation/NSAttributedString/`.
+A trailing star denotes every public probe with that prefix.
+
+| Item | Observed result | Public probes |
+|---|---|---|
+| U1 | UTF-16 lengths 4 and 2, attribute at unit 3. Splitting the pair yields length 1 and one UTF-16 unit. | `u1_*` |
+| U2 | Nil, empty and omitted compare equal. Both explicit arguments yield zero entries. | `u2_nil_empty_*` |
+| U3 | Insertion into initially empty text has no attributes, directly or after a mutable copy. | `u3_empty_with_attributes_mutable*` |
+| U4 | The copy retains the original text and attributes. | `u4_copy_of_mutable_snapshot` |
+| U5 | The saved string still reads abcd. | `u5_string_value_after_change` |
+| U6 | The mutable receiver gives a mutable substring. The run moves to (1, 2) and the whole substring compares equal. | `u6_substring_*` |
+| U7 | The object retains identity. Swift casts recover the integer, string and structure member. | `u7_object_identity`, `u7_swift_*` |
+| U8 | The plain dictionary is empty and its range is (0, 6). | `u8_plain_*` |
+| U9 | Both effective ranges and the longest cover (0, 4) after the two additions. | `u9_neighbours_*` |
+| U10 | The missing name gives nil over (0, 1) for the effective range and (0, 4) for the longest. | `u10_absent_*` |
+| U11 | Both halves join for equal mutable strings, equal Swift structures and numerically equal integer and floating-point objects. | `u11_equal_*`, `u11_number_int_double` |
+| U12 | The name spans (0, 4) and the dictionary spans (0, 1). | `u12_attribute_vs_attributes` |
+| U13 | The outside limit yields (2, 2), the empty limit at the index (2, 0) and the empty limit at the end (0, 0). | `u13_limit_*`, `x2_limit_empty_at_end` |
+| U14 | The pointer receives (0, 3) for the missing value and (0, 6) at the last index. | `u14_range_*` |
+| U15 | Both absent stretches trigger calls with nil, as does the entire plain range. | `u15_enumerate_absent_*` |
+| U16 | Empty ranges make no calls. | `u16_empty_*` |
+| U17 | Whole range gives one call, empty ranges at and beyond the end none. Nonempty overrun ended the process as recorded below. | `u17_enumerate_*` |
+| U18 | Reverse visits lower locations in descending order and honors stop after one call. | `u18_reverse_*`, `e3_reverse_*` |
+| U19 | With the option the adjacent equal halves produce one call each for name and dictionary. On U12's input the default gives one for the name and three for dictionaries. | `u19_*` |
+| U20 | Both enumerations clip to (2, 2). | `u20_cut_*` |
+| U21 | The next location after deletion is 0, after lengthening 4. Both walks make three calls. Deletion leaves cdef. | `u21_*` |
+| U22 | Equality holds across edit histories, mutability, equal mutable string values and equal integer and floating-point numbers. | `u22_*` |
+| U23 | Both equality operations accept equal attributed strings. Plain strings, a number and nil compare unequal. | `u23_*` |
+| U24 | Hashes agree for equal strings and for the same text with and without an attribute. | `u24_hash_*` |
+| U25 | The immutable copy of immutable text is identical. A mutable receiver gives an independent immutable copy. Mutable copies tested are mutable, equal at creation and independent. | `u25_copy_*`, `u25_mutable_copy_*` |
+| U26 | Empty text prints nothing. Each stretch prints its text, an opening brace and newline, four spaces and `key = value;` plus newline per entry, then a closing brace. Keys print j then k. The next stretch follows immediately. Plain and single-key debug texts match descriptions. | `u26_description_*`, `u26_debug_description_*` |
+| U27 | At the start insertion takes the first attributes, between runs and at the end the preceding ones, into empty text none. Replacement across runs inherits the first. Empty replacement leaves the outside cells. | `u27_*` |
+| U28 | A plain attributed argument carries no attributes. Insertion at length appends. Empty append preserves equality and setting empty gives length zero. | `u28_*` |
+| U29 | Self-append gives abab with k on offsets 0 and 2. Self-insertion at 1 gives aabb with k on all four units. | `u29_append_self`, `u29_insert_self` |
+| U30 | Reverse is 2, the longest-range option is 1048576, empty is 0 and raw 5 survives unchanged. | `u30_raw_*` |
+| U31 | Setting nil clears the range and compares equal to setting an empty dictionary. | `u31_set_nil*` |
+| U32 | All four attribute edits leave cells unchanged on both empty ranges. | `u32_*` |
+| U33 | Existing values change only inside the range. The other key survives. Adding an empty dictionary leaves cells unchanged. | `u33_*` |
+| U34 | Removing an absent name preserves cells. Removing the distinguishing name gives (0, 4) for both ranges. | `u34_remove_*` |
+| U35 | Views are distinct. Inserted and replacement units take k, deletion leaves k then j, clearing gives length zero and the appended character is immediately visible. | `u35_mutable_string_*`, `u35_string_follows_at_once` |
+| U36 | Edits are visible before ending. Nested calls and an unmatched end return with the recorded attributes. | `u36_*` |
+| U37 | The saved dictionary still has only k with value 1. | `u37_kept_dictionary` |
+| U38 | Same raw values compare and hash alike across initializers. Case and different names distinguish keys. The empty key works. Both spellings of é compare equal as keys but lookup with the decomposed spelling misses the composed name. | `u38_*` |
+| U39 | Describing and interpolating k give `NSAttributedStringKey(_rawValue: k)`. Reflection prefixes it with `__C.` | `u39_*` |
+| U40 | The object is an equal NSString and the reverse cast recovers the raw value. | `u40_key_as_anyobject`, `u40_nsstring_as_key` |
+| U41 | One dictionary entry remains and the attributes contain the later value. | `u41_dictionary_one_entry`, `u41_attributes_one_entry` |
+
+## Not probed
+
+- Repeat U6 with an immutable receiver to check preservation of mutability.
+  Read the actual unit of the split substring to check preservation of an unpaired surrogate.
+- Try an effective range pointer at index zero of empty text. The target uses (0, 0).
+  For the other empty-range edits at length plus one listed under X4, it uses the
+  documented bounds. Test a negative location with an empty range separately.
+- The target intersects the maximal run with the limit. Try a limit entirely beyond
+  a short first run to distinguish an empty intersection from a range at the limit.
+- Compare equal-length different texts for hash equality. The target hashes UTF-16
+  content. Compare composed and decomposed text directly for literal equality.
+  Try three unsorted keys and a string value containing spaces to check the target's
+  ascending order and plain value formatting.
+- For self-insertion, the target reads the source runs after plain insertion and
+  copies each effective run starting within the original length. Insert a string
+  with three distinct runs into itself at the second boundary to test this order.
+- Compare two different non-Equatable Swift values and two references to one Swift
+  class instance. The target uses identity where neither object nor Swift value
+  equality is available.
 
 ## What the oracle's build refused
 
