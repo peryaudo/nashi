@@ -118,7 +118,14 @@ extension Locale {
             "kk-Cyrl-KZ", "bg-Cyrl-BG", "sl-Latn-SI", "lt-Latn-LT", "bn-Beng-BD",
             "gu-Gujr-IN", "hi-Deva-IN", "kn-Knda-IN", "ml-Mlym-IN", "mr-Deva-IN",
             "or-Orya-IN", "pa-Guru-IN", "ta-Taml-IN", "te-Telu-IN", "ur-Aran-PK",
-        ].map { Language(components: Components(identifier: $0)) }
+        ].map { identifier in
+            let subtags = identifier.split(separator: "-")
+            return Language(
+                languageCode: Locale.LanguageCode(String(subtags[0])),
+                script: Locale.Script(String(subtags[1])),
+                region: Locale.Region(String(subtags[2]))
+            )
+        }
 #endif
         
 

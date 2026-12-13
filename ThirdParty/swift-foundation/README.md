@@ -818,7 +818,8 @@ Files changed: `Sources/FoundationEssentials/Locale/Locale.swift`,
 ### `locale-system-languages`
 
 Use the full ordered product-localization list recorded on the pinned oracle.
-Construct language components from its maximal identifiers and use the existing
-ICU operations for identifier conversion (Foundation/Locale memo, U6).
+Construct language components directly from the language, script and region
+subtags in the recorded maximal identifiers. FoundationEssentials builds without
+the ICU-backed identifier initializer (Foundation/Locale memo, U6).
 
 Files changed: `Sources/FoundationEssentials/Locale/Locale+Language.swift`.
