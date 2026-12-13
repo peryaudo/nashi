@@ -94,13 +94,14 @@ func probe_Foundation_FileManager_setAttributes_extension_hidden_unset_keys(_ r:
     } catch {
         let value = (error as NSError).userInfo["NSURLKeysOfUnsetValuesKey"]
         seen = ["threw": true, "present": value != nil]
-        if let names = value as? [String] {
-            seen["names"] = names.sorted()
-        } else if let keys = value as? [URLResourceKey] {
-            seen["names"] = keys.map(\.rawValue).sorted()
-        } else if let name = value as? String {
-            seen["single"] = name
-        }
+        let strings = value as? [String]
+        let keys = value as? [URLResourceKey]
+        seen["castsToStrings"] = strings != nil
+        seen["castsToResourceKeys"] = keys != nil
+        seen["castsToString"] = value is String
+        seen["castsToResourceKey"] = value is URLResourceKey
+        if let strings { seen["names"] = strings.sorted() }
+        if let keys { seen["keyCount"] = keys.count }
     }
     r.record("unsetKeys", seen)
 }

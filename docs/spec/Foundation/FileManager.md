@@ -407,6 +407,15 @@ Packages
   out a `._`-prefixed Unix domain socket, with or without a companion, at the top of the
   walk or below it? See `enumerator_url_appledouble_sockets`.
 
+Creation dates
+- U38. Which finite creation dates does `setAttributes` keep, and what reads back for one
+  outside them: the date written, a limit, or an error? The U36 readbacks suggest a signed
+  64-bit nanosecond range around 1970 (inference). See
+  `setAttributes_creation_date_within_upper_limit` and `..._within_lower_limit` (±9,223,372,036 s),
+  `..._beyond_upper_limit` and `..._beyond_lower_limit` (±9,223,372,038 s), and
+  `..._far_future` and `..._far_past` (±1e19 s). Holdout probes observe the same behavior with
+  other inputs.
+
 ## Observed
 
 - U1. The shared instance has stable identity and a separately initialized manager is distinct.
@@ -626,23 +635,13 @@ Packages
   −9,223,372,037 for negative infinity. See `setAttributes_creation_date_nan`,
   `setAttributes_creation_date_positive_infinity` and `setAttributes_creation_date_negative_infinity`.
 - U37. `setAttributes_extension_hidden_unset_keys` records an error with
-  `NSURLKeysOfUnsetValuesKey` present and `names` equal to `["NSURLHasHiddenExtensionKey"]`.
-  The probe records the same `names` array for a string array and for an array of
-  `URLResourceKey` values mapped through `rawValue`, so the golden leaves the payload type
-  unspecified.
-  The Linux probe build requires `URLResourceKey.rawValue`. The Foundation API inventory
-  lists `URLResourceKey` and `isPackageKey` but omits `rawValue`, so U37 needs API coverage
-  before the probe can verify the error on Linux.
+  `NSURLKeysOfUnsetValuesKey` present and `names` equal to `["NSURLHasHiddenExtensionKey"]`
+  (the golden of the earlier probe source, which normalized the payload before recording).
+  The probe now records separately whether the value casts to `[String]`, `[URLResourceKey]`,
+  `String` or `URLResourceKey`, and takes `names` from the string-array cast; it uses no
+  `URLResourceKey` member outside the API inventory. The cast results await the next oracle run.
 
 ## Not probed
-
-- The concrete payload type for `NSURLKeysOfUnsetValuesKey` on the rejected extension visibility
-  write in U37. Repeat the read-only file case and record which cast succeeds before converting
-  the keys to names.
-
-- Finite creation dates near or beyond the signed nanosecond limits inferred from U36.
-  Settled by setting finite dates immediately inside and outside both limits and reading
-  back the dates and errors.
 
 - `isExecutableFile` and `isDeletableFile` on items of other owners, `setAttributes` of owner and
   group, `.immutable` and `.appendOnly`: the simulator's process owns every item it makes; items
@@ -670,7 +669,7 @@ Packages
 ## Probes
 
 The probe author writes the compile probes the `compileProbe` fields name, and behavior probes
-for U1–U37. Every behavior probe works only below a directory it makes under
+for U1–U38. Every behavior probe works only below a directory it makes under
 `FileManager.default.temporaryDirectory` and masks that prefix in what it records.
 
 ## State on the target
