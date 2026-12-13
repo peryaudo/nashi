@@ -252,6 +252,8 @@ Swift-only sources (R41). With that helper, walk the class obtained in
 Objective-C and the Swift dynamic class in the callback, then repeat for the
 copy and record copy identity (D6).
 
+`n8_filescope_literal` records a Swift file-scope block constant before copying; it is not an Objective-C literal and does not close this gap.
+
 Gap: Swift always yields a heap block when a `@convention(block)` closure is
 converted, so no Swift-only probe can observe a stack or a global storage
 block. The pairing of the stack and global storage symbols with
