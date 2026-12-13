@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSCoding/y15_i_override_insecure_reader",
+  "records": [
+    {
+      "key": "archive_error",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "got",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "is_subclass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_code",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdc14864341f4f35cee2e7623a805151eebf98670354082fa369dab12b990d4d"
+}

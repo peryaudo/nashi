@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSCoding/y15_i_plain_sub_only",
+  "records": [
+    {
+      "key": "archive_error",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "got",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "is_subclass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error_code",
+      "kind": "value",
+      "value": 4864
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa617e4a86dd0834bab552713655e9efeb66a150c5009e6ea4567cd644764461"
+}

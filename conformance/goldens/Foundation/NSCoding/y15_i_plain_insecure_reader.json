@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSCoding/y15_i_plain_insecure_reader",
+  "records": [
+    {
+      "key": "archive_error",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "got",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "is_subclass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_code",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2169885baa6df621e6652a09b3f935e3e2b76ae90fe7695c1eea1cfee7761253"
+}

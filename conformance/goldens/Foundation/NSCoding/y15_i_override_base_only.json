@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSCoding/y15_i_override_base_only",
+  "records": [
+    {
+      "key": "archive_error",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "got",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "is_subclass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_code",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a475835d6cdee18f2b6c69c9685c9c52c60b4a6c09895865c773266dd6fd6733"
+}
