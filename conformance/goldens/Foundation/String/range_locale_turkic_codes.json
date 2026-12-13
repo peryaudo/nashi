@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/String/range_locale_turkic_codes",
+  "records": [
+    {
+      "key": "tr",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "trv_TW",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "azb_IR",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "az",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "tk",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae59283446e1006531c9851e7a5663c1ffa67ea5910df8161626f25f99cc5c15"
+}

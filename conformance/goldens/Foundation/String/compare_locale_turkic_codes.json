@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/String/compare_locale_turkic_codes",
+  "records": [
+    {
+      "key": "tr",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "trv_TW",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "azb_IR",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "az",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tk",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01ebf6151b662388cb32113a247af67c735d3f42bb030d392169defd4612d880"
+}
