@@ -4,10 +4,15 @@
     {
       "key": "registered",
       "kind": "value",
-      "value": false
+      "value": true
+    },
+    {
+      "key": "chain",
+      "kind": "value",
+      "value": ["__NSStackBlock__", "NSBlock", "NSObject"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "fc4b6b41fd70e1e49b6a000698cdb217b872e4f722c76988e9d354758f9366c3"
+  "source_sha256": "3601d9e9d7807f25e93928036ddac1a5ae9e31122a5b4d464ff18818d2a21557"
 }
