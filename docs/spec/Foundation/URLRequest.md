@@ -476,7 +476,11 @@ The overlay's storage and forwarding details are historical implementation detai
   `coding_coder_keyed_replay_marker_cleared_mutable`,
   `coding_coder_keyed_replay_flag_cleared`,
   `coding_coder_keyed_replay_marker_set` and
-  `coding_coder_keyed_replay_flag_set`. Their goldens hold the observed values.
+  `coding_coder_keyed_replay_flag_set`. The re-encoded marker keeps the decoded
+  value, including a cleared marker when decoding into the mutable class. When
+  the marker is true, re-encoding sets bit 2 even if the decoder supplied a
+  cleared bit. When the marker is false, re-encoding keeps a set bit 2. The
+  fresh immutable case in U47 records both fields clear.
 
 ### Not probed
 

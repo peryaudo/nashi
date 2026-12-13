@@ -85,7 +85,9 @@ private func encodeRequestArchive(_ state: RequestState, isMutable: Bool, with c
             coder.encodeValue(ofObjCType: "i", at: &value)
         }
     }
-    var flags = (state.archivedBaseFlag ?? isMutable) ? RequestArchiveFlag.base : 0
+    let requestMarker = state.archivedRequestMarker ?? isMutable
+    let baseFlag = requestMarker || (state.archivedBaseFlag ?? false)
+    var flags = baseFlag ? RequestArchiveFlag.base : 0
     if !state.httpShouldHandleCookies { flags |= RequestArchiveFlag.cookiesDisabled }
     if !state.allowsCellularAccess { flags |= RequestArchiveFlag.cellularDisabled }
     if state.explicitPipelining != nil { flags |= RequestArchiveFlag.pipelining }
@@ -93,7 +95,7 @@ private func encodeRequestArchive(_ state: RequestState, isMutable: Bool, with c
     if state.hasExplicitTimeout { flags |= RequestArchiveFlag.explicitTimeout }
     let zeroTime = NSNumber(value: 0.0)
     var properties: [Any?] = [
-        boolean(state.archivedRequestMarker ?? isMutable), state.url?.absoluteURL, NSNumber(value: state.timeoutInterval),
+        boolean(requestMarker), state.url?.absoluteURL, NSNumber(value: state.timeoutInterval),
         number(Int64(bitPattern: UInt64(state.cachePolicy.rawValue))), state.mainDocumentURL,
         boolean(state.httpShouldHandleCookies), number(flags), nil, nil, boolean(state.allowsCellularAccess),
         boolean(false), number(0), zeroTime, zeroTime,
