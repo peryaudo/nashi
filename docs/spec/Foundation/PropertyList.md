@@ -974,6 +974,9 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
   an open stream and, for a fixed buffer, unused capacity.
 - N15. Try a zero-length write after a successful write on memory and fixed-buffer
   outputs. Nashi applies the observed end status to both and keeps earlier bytes.
+  Public probes: `t_write_zero_after_write_memory`, `t_write_zero_after_write_buffer`,
+  `t_has_space_zero_capacity` (N14), `t_read_zero_after_partial` and
+  `t_read_nonpositive_file_input`; the N10 fallback is `s6_binary_stream_failure_without_error`.
   Read with `Int.min` after a partial read and try nonpositive lengths on an open
   file input. Nashi treats all nonpositive read lengths alike on open inputs.
 
