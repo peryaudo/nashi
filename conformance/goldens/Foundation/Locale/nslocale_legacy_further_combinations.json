@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/Locale/nslocale_legacy_further_combinations",
+  "records": [
+    {
+      "key": "i:sh-Cyrl-CS",
+      "kind": "value",
+      "value": ["sr-RS", "sr-RS", "sr", "nil", "RS"]
+    },
+    {
+      "key": "i:sh_Cyrl_CS",
+      "kind": "value",
+      "value": ["sr_RS", "sr-RS", "sr", "nil", "RS"]
+    },
+    {
+      "key": "i:sh-Latn-CS",
+      "kind": "value",
+      "value": ["sr-Latn-RS", "sr-Latn-RS", "sr", "Latn", "RS"]
+    },
+    {
+      "key": "i:no-Latn-NO",
+      "kind": "value",
+      "value": ["no-Latn-NO", "no-Latn-NO", "no", "Latn", "NO"]
+    },
+    {
+      "key": "i:no-Cyrl-NO",
+      "kind": "value",
+      "value": ["no-Cyrl-NO", "no-Cyrl-NO", "no", "Cyrl", "NO"]
+    },
+    {
+      "key": "i:id-Latn-SG",
+      "kind": "value",
+      "value": ["id-SG", "id-SG", "id", "nil", "SG"]
+    },
+    {
+      "key": "i:id_Latn_SG",
+      "kind": "value",
+      "value": ["id_SG", "id-SG", "id", "nil", "SG"]
+    },
+    {
+      "key": "i:id-Latn-ID",
+      "kind": "value",
+      "value": ["id-ID", "id-ID", "id", "nil", "ID"]
+    },
+    {
+      "key": "i:iw-Latn-IL",
+      "kind": "value",
+      "value": ["he-Latn-IL", "he-Latn-IL", "he", "Latn", "IL"]
+    },
+    {
+      "key": "i:tl-Latn-PH",
+      "kind": "value",
+      "value": ["fil-PH", "fil-PH", "fil", "nil", "PH"]
+    },
+    {
+      "key": "i:jw-Latn-SG",
+      "kind": "value",
+      "value": ["jv-Latn-SG", "jv-Latn-SG", "jv", "Latn", "SG"]
+    },
+    {
+      "key": "i:mo-Latn-RO",
+      "kind": "value",
+      "value": ["mo-RO", "ro-RO", "mo", "nil", "RO"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d55549c51411e76030ddd424cff7a5a6f8b6d8bd083addd3d394f3893dcfea1"
+}

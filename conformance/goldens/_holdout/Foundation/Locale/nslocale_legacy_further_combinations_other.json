@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Locale/nslocale_legacy_further_combinations_other",
+  "records": [
+    {
+      "key": "i:sh-Cyrl-YU",
+      "kind": "value",
+      "value": ["sr-RS", "sr-RS", "sr", "nil", "RS"]
+    },
+    {
+      "key": "i:sh_Latn_YU",
+      "kind": "value",
+      "value": ["sr-Latn_RS", "sr-Latn-RS", "sr", "Latn", "RS"]
+    },
+    {
+      "key": "i:no_Latn_DK",
+      "kind": "value",
+      "value": ["nb_DK", "nb-DK", "nb", "nil", "DK"]
+    },
+    {
+      "key": "i:no-Latn-SJ",
+      "kind": "value",
+      "value": ["no-Latn-SJ", "no-Latn-SJ", "no", "Latn", "SJ"]
+    },
+    {
+      "key": "i:id-Latn-MY",
+      "kind": "value",
+      "value": ["id-MY", "id-MY", "id", "nil", "MY"]
+    },
+    {
+      "key": "i:iw-Hebr-US",
+      "kind": "value",
+      "value": ["he-US", "he-US", "he", "nil", "US"]
+    },
+    {
+      "key": "i:jw-Latn-ID",
+      "kind": "value",
+      "value": ["jv-Latn-ID", "jv-Latn-ID", "jv", "Latn", "ID"]
+    },
+    {
+      "key": "i:mo-Cyrl-RO",
+      "kind": "value",
+      "value": ["mo-Cyrl-RO", "ro-Cyrl-RO", "mo", "Cyrl", "RO"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75bc853d55b837971138cae2d33ff1b9a15d7a8f99e8e9720b20be47f801ff1a"
+}
