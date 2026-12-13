@@ -477,8 +477,7 @@ Earlier areas’ goldens send keys to the root class's getter:
   NSSet enumeration. Check actual contents after a nil leaf in the ordinary object union
   (assumed omitted as in O23), and nil in nested unions (O7).
 - O2. Test `@sum` with no right path on an empty and a nonempty array.
-- O11. Test `@sum.self` and `@avg.self` on a collection containing only
-  `Double.leastNonzeroMagnitude` to determine how decimal conversion handles underflow.
+- O11 (answered by o11_sum_least_nonzero and o11_avg_least_nonzero, awaiting oracle).
 - G12 with `superclass`; bulk accessors alone; identity of proxies across mutations.
 - M5 with an empty set and ordered set at `inner.tags`.
 
