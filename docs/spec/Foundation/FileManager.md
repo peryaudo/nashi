@@ -786,3 +786,7 @@ After the resource-key bridge and fractional date changes, the worker ran
 `make build` and `make conform FILTER=Foundation/FileManager` through
 `harness/long-run`. Both commands ended with `exit=killed` before printing a
 target verdict.
+
+After the creation-date permission fallback changes, another
+`make conform FILTER=Foundation/FileManager` run through `harness/long-run`
+ended with `exit=killed` before the judge printed a verdict.
