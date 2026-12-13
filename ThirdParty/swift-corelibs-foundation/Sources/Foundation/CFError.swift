@@ -122,8 +122,10 @@ extension NSError {
             if key == NSUnderlyingErrorKey, let underlying = value as? any Error {
                 let error = underlying as NSError
                 entries.append("\(key)=\(ErrorText.address(of: error)) {\(error.describe(depth: depth + 1))}")
+            } else if key == "NSInvalidValue", domain == NSCocoaErrorDomain, code == 2048 {
+                entries.append("\(key)=\(ErrorText.invalidFormattingValue(value))")
             } else {
-                entries.append("\(key)=\(ErrorText.userInfoValue(value))")
+                entries.append("\(key)=\(ErrorText.of(value))")
             }
         }
         return result + " UserInfo={" + entries.joined(separator: ", ") + "}"

@@ -630,6 +630,10 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
 
 ## Not probed
 
+- Scope of the E6 numeric spellings in user info. Nashi applies them to the
+  invalid value of a Cocoa formatting error. Compare descriptions with Boolean,
+  infinite Double, and fractional Float values under another key at code 2048,
+  and under `NSInvalidValue` at code 2049 or in a custom domain.
 - Matching input longer than `Int32.max` UTF-16 code units. A bounded oracle run with
   `Int32.max + 1` copies of `a`, pattern `a`, and a range covering the first code unit
   would show whether enumeration delivers a match and completion with `.reportCompletion`.

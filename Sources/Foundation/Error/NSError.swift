@@ -187,8 +187,8 @@ internal enum ErrorText {
         return String(describing: value)
     }
 
-    // Numeric user-info values use the spellings observed in NSRegularExpression.md, E6.
-    static func userInfoValue(_ value: Any) -> String {
+    // Cocoa formatting errors use the spellings observed in NSRegularExpression.md, E6.
+    static func invalidFormattingValue(_ value: Any) -> String {
         if let number = value as? NSNumber {
             if number.isBoolean { return String(number.boolValue) }
             let scalar = number.doubleValue
