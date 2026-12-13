@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Selector spelling, collection operators and constants (docs/spec/Foundation/KVC.md).
 
+@_spi(Reflection) import Swift
 import ObjectiveC
 import FoundationEssentials
 internal import NashiRuntime
@@ -12,6 +13,17 @@ internal func keySelector(_ key: NSString, _ prefix: UnsafePointer<CChar>, _ cap
     let name = key as String
     let stem = capitalize ? name.prefix(1).uppercased() + name.dropFirst() : name
     return Selector(String(cString: prefix) + stem + String(cString: suffix))
+}
+
+@_cdecl("_NashiKeyIsStoredBool")
+internal func keyIsStoredBool(_ object: NSObject, _ offset: Int) -> Bool {
+    var isBool = false
+    _ = _forEachField(of: type(of: object), options: [.classType, .ignoreUnknown]) { _, fieldOffset, type, _ in
+        guard fieldOffset == offset else { return true }
+        isBool = type == Bool.self
+        return false
+    }
+    return isBool
 }
 
 // T4. NSString's conversions are Swift members here.
@@ -104,11 +116,10 @@ internal func keyOperator(_ collection: NSObject, _ key: NSString, _ path: NSStr
         return NSArray(array: unique.allObjects)
     case .unionOfArraysKeyValueOperator, .distinctUnionOfArraysKeyValueOperator,
          .unionOfSetsKeyValueOperator, .distinctUnionOfSetsKeyValueOperator:
-        // O15. Both set operators traverse inner sets. Only the distinct
-        // form takes an outer set and returns a set.
-        let returnsSet = op == .distinctUnionOfSetsKeyValueOperator
-        let innerSets = returnsSet || op == .unionOfSetsKeyValueOperator
-        guard returnsSet ? collection is NSSet : collection is NSArray else {
+        // O15. Deduplicate each inner set's projection before combining sets.
+        let distinctSets = op == .distinctUnionOfSetsKeyValueOperator
+        let innerSets = distinctSets || op == .unionOfSetsKeyValueOperator
+        guard collection is NSArray || (distinctSets && collection is NSSet) else {
             nashiUnimplemented("NSObject.value(forKeyPath:)")
         }
         var values: [Any] = []
@@ -116,10 +127,11 @@ internal func keyOperator(_ collection: NSObject, _ key: NSString, _ path: NSStr
             // O15 projects a key on each inner member. O23 also permits
             // a key naming an array on each outer member.
             if innerSets ? member is NSSet : member is NSArray {
-                for element in elements(member as! NSObject) {
+                let projected = elements(member as! NSObject).map { element in
                     guard let value = project(element) else { nashiUnimplemented("NSObject.value(forKeyPath:)") }
-                    values.append(value)
+                    return value
                 }
+                values.append(contentsOf: innerSets ? NSSet(array: projected).allObjects : projected)
             } else if !innerSets, let array = project(member) as? NSArray {
                 values.append(contentsOf: array)
             } else {
@@ -130,7 +142,7 @@ internal func keyOperator(_ collection: NSObject, _ key: NSString, _ path: NSStr
             return NSArray(array: values)
         }
         let unique = NSSet(array: values)
-        if returnsSet { return unique }
+        if distinctSets { return unique }
         return NSArray(array: unique.allObjects)
     default:
         nashiUnimplemented("NSObject.value(forKeyPath:)")
@@ -181,15 +193,15 @@ private final class OrderedRelationship: NSMutableOrderedSet {
         nashiUnimplemented("OrderedRelationship.init(arrayLiteral:)")
     }
 
-    private var current: NSOrderedSet { owner.value(forKey: key) as! NSOrderedSet }
+    private var current: NSOrderedSet {
+        guard let relationship = owner.value(forKey: key) as? NSOrderedSet else {
+            nashiUnimplemented("NSObject.mutableOrderedSetValue(forKey:)")
+        }
+        return relationship
+    }
     override var count: Int { current.count }
     override func object(at idx: Int) -> Any { current.object(at: idx) }
     override func index(of object: Any) -> Int { current.index(of: object) }
-
-    override func add(_ object: Any) {
-        editRelationship(owner, key as NSString, 0, object as AnyObject, false, true,
-                         "NSObject.mutableOrderedSetValue(forKey:)")
-    }
 
     override func insert(_ object: Any, at idx: Int) {
         editRelationship(owner, key as NSString, idx, object as AnyObject, false, false,

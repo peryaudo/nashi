@@ -359,6 +359,10 @@ Probe names below are relative to `Foundation/KVC`.
   Neither golden establishes enumeration order. With projected duplicates and an
   empty inner set, `o15_union_sets_multiplicity` records sorted values
   ["a", "a", "b"] for the ordinary union and ["a", "b"] for the distinct union.
+  Nashi deduplicates the projection of each inner set before concatenating the
+  projections. The distinct union also accepts an NSArray of sets and removes
+  duplicates across those projections. The multiplicity probe does not record
+  the distinct result's class on an NSArray receiver.
 - O16. After `items`, count gives 3 and sum gives 7 (`o16_left_path_count`,
   `o16_left_path_sum`). O19. `o19_set_count`, `o19_set_sum`, `o19_set_max` give 3, 6, 3.
   For `@distinctUnionOfObjects.name` on an NSSet with names "a", "a", "b",
@@ -442,6 +446,12 @@ Earlier areas’ goldens send keys to the root class's getter:
   (assumed omitted as in O23), and nil in nested unions (O7).
 - O2. Test `@sum` with no right path on an empty and a nonempty array.
 - G12 with `superclass`; bulk accessors alone; identity of proxies across mutations.
+- S3. Repeat the string assignments from `s3_bool` with a computed Swift Bool
+  property and with an Objective-C BOOL property encoded as signed char.
+  Nashi uses the Swift field type when the Objective-C metadata identifies a
+  backing field and diagnoses NSString assignment to an ambiguous char encoding.
+- O15. Record the distinct union's result class on an NSArray of sets, and vary
+  the position of the empty set in `o15_union_sets_multiplicity`.
 - M5 with an empty set and ordered set at `inner.tags`.
 
 - M0. Call `removeLastObject()` on an empty mutable array proxy backed by a
