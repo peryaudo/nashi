@@ -389,11 +389,21 @@ Packages
   extension? See `resource_values_package_suffixes` and `resource_values_is_package_key`.
   `resource_values_package_suffixes_further` asks `isPackage` for further candidate extensions;
   each `true` it records belongs in the registry of "Package classification".
-  `resource_values_package_suffixes_other` samples more in the same way.
+  `resource_values_package_suffixes_other` and `resource_values_package_suffixes_rest` sample
+  more in the same way.
 - U28. `resourceValues(forKeys:)` of a missing item: error (domain, code, underlying) or `nil`?
   With an empty key set: is `isPackage` `nil`? Of a symbolic link: does the name of the link or of
   the target decide? See `resource_values_missing_item`, `resource_values_empty_key_set` and
   `resource_values_symlink`.
+- U29. `resourceValues(forKeys:)` of a URL that is not a file URL, with `[]` and with
+  `[.isPackageKey]`: a throw, `nil`, or a Boolean, and does a path naming an existing package
+  matter? See `resource_values_non_file_url`.
+- U30. `resourceValues(forKeys: [])` of a missing file URL: does it throw as with
+  `[.isPackageKey]`, or return with `isPackage` `nil`? See
+  `resource_values_missing_item_empty_keys`.
+- U31. Does URL enumeration leave out a `._`-prefixed symbolic link (to a file, a directory or
+  nothing, with or without a companion) or FIFO as it does a regular file? See
+  `enumerator_url_appledouble_links` and `enumerator_url_appledouble_fifo`.
 
 ## Observed
 
@@ -574,23 +584,20 @@ Packages
   Settled by: nothing a probe of the sandbox can make.
 - System package extensions outside the registry of "Package classification": no public list and
   no enumerating lookup is known. Probes can only sample extensions
-  (`resource_values_package_suffixes_further` and `resource_values_package_suffixes_other` add
-  samples), so the full registry stays unverified whatever they record. Settled by: an observation of each further extension.
+  (`resource_values_package_suffixes_further`, `resource_values_package_suffixes_other` and
+  `resource_values_package_suffixes_rest` add samples), and extensions form no bounded domain
+  that could be recorded whole (R68), so the full registry stays unverified whatever they
+  record. Settled by: an observation of each further extension.
 - App-declared packages (B24, documentation only). The oracle host's `Info.plist` is fixed, so a
   probe source cannot declare a type: both forms of B24 are `Info.plist` entries of the app
   [D-pkg, D-uttype]. Settled by: a paired oracle app build that compares a directory with the same
   novel extension with and without the declaration, which needs a change of the oracle host that
   this area's probes cannot make.
-- Resource values for non-file URLs and for an empty key set on a missing item. Compare a
-  non-file URL and a missing file URL with `[]` and `[.isPackageKey]`.
-- AppleDouble filtering for symbolic links and other non-directory entries in URL enumeration.
-  Compare `._`-prefixed links to files and directories, dangling links, and FIFOs against the
-  regular-file and directory cases in `enumerator_url_appledouble`.
 
 ## Probes
 
 The probe author writes the compile probes the `compileProbe` fields name, and behavior probes
-for U1–U28. Every behavior probe works only below a directory it makes under
+for U1–U31. Every behavior probe works only below a directory it makes under
 `FileManager.default.temporaryDirectory` and masks that prefix in what it records.
 
 ## State on the target
