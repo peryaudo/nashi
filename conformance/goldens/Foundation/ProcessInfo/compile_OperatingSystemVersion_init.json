@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_OperatingSystemVersion_init",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50afa50eb31762dfd78c8d5294eb0cd59f612f2beb610e63e115b529fe592b67"
+}

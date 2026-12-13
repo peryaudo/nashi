@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_OperatingSystemVersion_mutable",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [4, 5, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30a227c509f81310d9040f7c6cb6b41bd5c1b43ba50cce3cb8d7abf5a95bec90"
+}

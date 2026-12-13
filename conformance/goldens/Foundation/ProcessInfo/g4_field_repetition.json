@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ProcessInfo/g4_field_repetition",
+  "records": [
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": [7, 7]
+    },
+    {
+      "key": "field_same",
+      "kind": "value",
+      "value": [false, false, false, false, false, true, false]
+    },
+    {
+      "key": "pid_field_length",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dae422c8bf901085479dec7498a5e1e4be3572695b383d900aca8de00790dc8f"
+}
