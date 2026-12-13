@@ -907,18 +907,20 @@ Each through `archivedData(withRootObject:requiringSecureCoding: true)` and
   Observed in `r11_array_of_objects`, `r11_array_without_number`, `r11_dictionary`,
   `r11_dictionary_classes`. Both array reads preserve the numbers. The dictionary reads preserve
   keys and values, including a mixture of strings and numbers.
-- R12. A nested array `[[1], [2, 3]]` read with `unarchivedArrayOfObjects(ofClass:
-  NSNumber.self, from:)` (whose elements are arrays, not numbers): threw or `nil`, domain and
-  code. And `unarchivedArrayOfObjects(ofClasses: [NSArray.self, NSNumber.self], from:)`: the
-  nested values.
-  Observed in `r12_nested_as_numbers`, `r12_nested_classes`. Both typed array readers throw 4864 for
-  the nested array, including when NSArray is in the element list.
-  The class-list array reader also throws 4864 for `[["a": 1]]` (`r12_nested_a`),
-  `[[["a": 1]]]` (`r12_nested_b`) and `[[[1]]]` (`r12_nested_c`). The class-list dictionary
-  reader with string keys throws 4864 for `["k": [1]]` (`r12_nested_d`), `["k": ["j": 1]]`
-  (`r12_nested_e`), `["k": [[1]]]` (`r12_nested_f`) and `["k": ["j": ["i": 1]]]`
-  (`r12_nested_g`). In each case the element list includes the nested container and leaf
-  classes. Neither depth yielded a result.
+- R12. The array probes call `unarchivedArrayOfObjects(ofClasses:from:)`. The dictionary
+  probes call `unarchivedDictionary(keysOfClasses:objectsOfClasses:from:)` with `NSString`
+  keys. Each call throws `NSCocoaErrorDomain` 4864 even though the lists include the
+  nested container and leaf classes. Depth counts containers inside the root.
+
+  | Root | One level | Two levels |
+  |---|---|---|
+  | Array | `[[1], [2, 3]]` (`r12_nested_classes`) | `[[[1]]]` (`r12_nested_c`) |
+  | Array | `[["a": 1]]` (`r12_nested_a`) | `[[["a": 1]]]` (`r12_nested_b`) |
+  | Dictionary | `["k": [1]]` (`r12_nested_d`) | `["k": [[1]]]` (`r12_nested_f`) |
+  | Dictionary | `["k": ["j": 1]]` (`r12_nested_e`) | `["k": ["j": ["i": 1]]]` (`r12_nested_g`) |
+
+  The single-class call `unarchivedArrayOfObjects(ofClass: NSNumber.self, from:)` also
+  throws 4864 for `[[1], [2, 3]]` (`r12_nested_as_numbers`).
 - R13. An `NSArray` root read with `unarchivedDictionary(ofKeyClass: NSString.self, objectClass:
   NSNumber.self, from:)`: threw or `nil`, domain and code.
   Observed in `r13_array_as_dictionary`, `r13_dictionary_wrong_value`. An array as dictionary throws
@@ -1298,7 +1300,9 @@ The archive probes read the property list with `PropertyListSerialization` (see
 
   - (a) `y12_a_unlisted_node` reads an application object with `decodeObject(forKey:)`,
     without an allowed list. It returns `nil` with error 4864 and zero initializations.
-    Compare the string read in S5.
+    In `f7_forkey_node` the initializer also never runs, but `decodeTopLevelObject(forKey:)`
+    throws 4864 and leaves the reader's `error` at `nil`. The unchecked string read in S5
+    succeeds.
   - (b) `y12_b_second_class` reads a key allowing `Node`, then the same key allowing
     `NSString`. The first succeeds without error, the second returns `nil` with 4864.
     The initializer runs once in total.
@@ -1306,11 +1310,13 @@ The archive probes read the property list with `PropertyListSerialization` (see
     mapped to `Node`, reading `a` succeeds. After remapping to `Node2`, reading `b` allowing
     `Node2` gives `nil` and 4864. Reading `b` again allowing `Node` also gives `nil` and
     4864, with the first error already present. Neither read returns the first instance.
-    `Node` initializes once and `Node2` never initializes.
+    `Node` initializes once and `Node2` never initializes. The last read cannot establish
+    whether the original class would succeed before the error (D11).
   - (d) In `y12_d_failing_twice`, `init(coder:)` calls `failWithError(_:)` and returns an
     instance. The first `decodeTopLevelObject(of:forKey:)` throws the supplied error
     (domain `probe.y12`, code 9). The second call for that key returns an object without
-    throwing. The initializer ran only once across both calls.
+    throwing. The initializer ran only once across both calls. The probe records the
+    errors caught by the caller and leaves the unarchiver's `error` property unobserved.
   - (e) The probes edit a binary archive of `"abc"`, serialize again and call
     `unarchivedObject(ofClass: NSString.self, from:)`. Error text is recorded as in S10.
     - `y12_e_objects_replaced` puts `"x"` in place of `$objects`. It throws
@@ -1329,7 +1335,9 @@ The archive probes read the property list with `PropertyListSerialization` (see
   `y13_objc_named_class` returns the explicit Objective-C name `NSCProbeNamedY13R2`.
   In `y13_exception_names` the raw values of `NSExceptionName.invalidArgumentException`
   and `.rangeException` are `NSInvalidArgumentException` and `NSRangeException`.
-- Y14. Both binary and XML archives have the Y10 archiver, version and root reference.
+- Y14. The object-table probes bridge Swift `Date` to `NSDate` and `Data` to `NSData`
+  before archiving with secure coding on. Both binary and XML archives have the Y10
+  archiver, version and root reference.
   In `y14_date_binary` and `y14_date_xml`, `$objects` holds `"$null"`, a dictionary with
   a `$class` reference and `NS.time` 12345.5, then the `NSDate` class dictionary with
   `$classes` equal to `["NSDate", "NSObject"]`. In `y14_data_binary` and `y14_data_xml` the
@@ -1347,7 +1355,8 @@ The archive probes read the property list with `PropertyListSerialization` (see
   - `y15_string_archive` and `y15_mutable_string_archive` have the Y10 string leaf and
     `NSMutableString` dictionary respectively. Neither names the subclass.
     `y15_string_decode` and `y15_mutable_string_decode` return a string `"abc"` of length 3
-    without error. Neither result is an instance of the application subclass.
+    without error. Neither result is an instance of the application subclass. Both reads
+    explicitly allow `NSString` alongside the subclass.
   - `y15_array_archive` and `y15_dictionary_archive` name `NSArray` and `NSDictionary`,
     respectively, each followed by `NSObject` in `$classes`. `y15_array_decode` and
     `y15_dictionary_decode` both return `nil` with error 4864.
@@ -1512,7 +1521,7 @@ the documented answer as the expected one (S1, S2, F3, F5, F7, P10, R3, R11) are
 
 ## Holdout coverage
 
-Eight holdout probes were added from the behaviors the holdout did not cover (A6, A10, C1, K2, F10, F12, X3, Y11), each with other inputs than its public probe (R27, R60). They have no golden until the oracle runs; the protected account is under `conformance/goldens/_holdout/`.
+The separate coverage account is under `conformance/goldens/_holdout/`.
 
 ## Not probed
 
@@ -1558,6 +1567,9 @@ These cases lack direct observations. The inputs that would settle them are name
 - S10. For `unarchivedDictionary(keysOfClasses:objectsOfClasses:from:)`, try `[Node: "v"]`
   and `["k": 1]` with only `NSString` in each list. Record the values, throw, error text
   and node initialization count as in S10(d,e). R13 uses a different overload.
+- Y12(c). Repeat `y12_c_remapped_class` on a fresh reader with the two reads of `b`
+  reversed. Record identity, the error after each read and both initialization counts
+  to isolate the effect of changing the class mapping.
 - Y12(e). Verify the edits in the serialized input before decoding. `y12_e_null_replaced`
   edits only if a mutable array cast succeeds and the array is nonempty.
   `y12_e_root_integer` edits only if `$top` casts to a mutable dictionary. Neither golden
@@ -1565,7 +1577,9 @@ These cases lack direct observations. The inputs that would settle them are name
   `$top.root` in the respective probes to confirm the string `"y"` and the integer 99.
 - Y15. Archive a concrete `NSNumber` subclass that implements the primitives needed for
   construction and inherits the encoder. Record the class dictionary and the result,
-  `objCType`, value and error on reading with the Y15 class list.
+  `objCType`, value and error on reading with the Y15 class list. For each Y15 subclass,
+  also try `decodeObject(of:forKey:)` with only that subclass allowed. In particular,
+  the string results above leave open what happens when `NSString` is omitted.
 
 ## For the implementer
 
