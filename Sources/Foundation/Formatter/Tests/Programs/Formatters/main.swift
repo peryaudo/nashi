@@ -193,6 +193,29 @@ do {
     }
 }
 
+// NumberFormatter.md, large decimal currency amounts. Keep the fractional
+// digits beyond Double precision through the choice of sign and affixes.
+do {
+    let positive = NSDecimalNumber(string: "9007199254740993.012567")
+    let negative = NSDecimalNumber(string: "-9007199254740993.012567")
+    let digits = "9,007,199,254,740,993.012567"
+    let plural = "9,007,199,254,740,993.01 US dollars"
+    let cases: [(NumberFormatter.Style, String, String)] = [
+        (.currency, "$" + digits, "-$" + digits),
+        (.currencyAccounting, "$" + digits, "($" + digits + ")"),
+        (.currencyISOCode, "USD\u{a0}" + digits, "-USD\u{a0}" + digits),
+        (.currencyPlural, plural, "-" + plural),
+    ]
+    for (style, credit, debit) in cases {
+        let f = NumberFormatter()
+        f.locale = Locale(identifier: "en_US")
+        f.numberStyle = style
+        f.maximumFractionDigits = 6
+        check(f.string(from: positive) == credit, "positive decimal in \(style)")
+        check(f.string(from: negative) == debit, "negative decimal in \(style)")
+    }
+}
+
 // NumberFormatter.md, Core Foundation scaling and decimal parsing.
 do {
     let f = NumberFormatter()

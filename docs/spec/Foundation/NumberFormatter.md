@@ -1046,6 +1046,8 @@ The names below use the abbreviations in the public probe index above.
   `decimalNumber_large_fraction_currencyISOCode` uses "USD " and "-USD ".
   `decimalNumber_large_fraction_currencyPlural` writes
   "12,345,678,901,234,567.12 US dollars" and prefixes "-" for the negative.
+  All four currency probes construct the negative amount by multiplying
+  the positive decimal by -1 before calling `string(from:)`.
   In `decimalNumber_large_fraction_multiplier_currency` the ISO style
   with a factor of two gives "USD 24,691,357,802,469,134.246912".
 - In `combo_string_from_integer_widths_currency` the de_DE currency
@@ -1323,6 +1325,10 @@ formatted text and a parse of that text.
   parse, compare `number(from:)` and `getObjectValue` on "25% tail"
   with percent style, bounds, decimal generation and integer-only
   parsing enabled in turn.
+- Do the four en_US currency styles above give the same negative text
+  for `NSDecimalNumber(string: "-12345678901234567.123456")` with a
+  maximum of six fraction digits? The target uses the signed decimal
+  directly for each style.
 - What separates the exact digits in `decimalNumber_large_fraction_decimal_style`
   from the rounded result in `string_from_decimal_number`? Cross the two
   amounts with both maxima (6 and 30) in decimal style. The target uses
