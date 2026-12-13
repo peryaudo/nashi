@@ -482,27 +482,18 @@ Errors
 - Moving across volumes (B7) needs a source and destination on different volumes; the simulator
   sandbox offers one volume under the temporary directory, so no probe can make the case.
   Settled by: nothing a probe of the sandbox can make.
-- Package classification beyond the observed directories. Compare the same novel
-  suffix in probe app builds with and without a public document-type declaration
-  marking it as a package. Record whether the enumerator visits its child with package
-  skipping enabled. That needs a probe app build with the declaration, which the probe
-  files cannot supply. Recording `isPackageKey` requires URL resource values in the
-  API inventory. The existing probes cover `Contents/Info.plist` and package roots.
-  The public goldens record descent in the fixed app build. In particular, the
-  `.zzqpkg` cases test the presence of `Contents/Info.plist`, while no case varies the app's
-  document-type declarations. A paired app-build probe could settle the effect of a declaration
-  on that suffix. It would still take a general rule or a complete authoritative source for
-  the default suffix domain to implement package classification under R68.
-  No such rule or source exists in the documentation consulted, and a probe file cannot change
-  the app's declarations, so the suffix domain stays sampled by the public suffix probes (the
-  sweep probe widens the sample) and the paired app-build probe is not possible here.
-  Review finding (R68): the traps in `skipsPackageDescendants` stand. The suffix domain is
-  open-ended (any name can be a suffix, and the answer depends on the app's type declarations),
-  so no probe can record it whole, and the sampled goldens are evidence of single suffixes, not a
-  rule. Until a general rule or an authoritative complete suffix list is found, the classifier
-  stays unimplemented and those probes stay unimplemented traps; implementing a suffix table
-  from the samples would be overfitting. No probe change is possible: `isPackageKey` is not in
-  the API inventory, and a probe file cannot add declarations to the app build.
+- Package classification beyond the observed directories. All package goldens use one
+  oracle app configuration. `enumerator_url_package_metadata` shows that adding
+  `Contents/Info.plist` leaves descent unchanged for the tested `.app`, suffixless,
+  and `.zzqpkg` directories. A paired oracle app build could test the same novel
+  suffix with and without a public document-type declaration marking it as a package.
+  That comparison requires app configuration outside the probe source. If URL resource
+  values enter the API inventory, the paired test could also record `isPackageKey`
+  alongside descent. The paired result would settle that suffix under both configurations.
+  Implementing package skipping for arbitrary directories still requires a general
+  classification rule or authoritative data covering the default classifier and its
+  handling of app declarations (R68). The consulted sources and public goldens leave
+  that coverage unresolved, so the enumerator traps when it needs package classification.
 - AppleDouble filtering for symbolic links and other non-directory entries in URL enumeration.
   Compare `._`-prefixed links to files and directories, dangling links, and FIFOs against the
   regular-file and directory cases in `enumerator_url_appledouble`.
