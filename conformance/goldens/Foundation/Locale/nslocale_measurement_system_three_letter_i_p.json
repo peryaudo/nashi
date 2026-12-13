@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/Locale/nslocale_measurement_system_three_letter_i_p",
+  "records": [
+    {
+      "key": "metricCount",
+      "kind": "value",
+      "value": 5296
+    },
+    {
+      "key": "others",
+      "kind": "value",
+      "value": {
+        "U.K.": ["int", "jkm", "jmn", "kac", "kjp", "kkh", "ksw", "kvl", "kvq", "kvt", "kvy", "kxf", "kxk", "kyu", "lpn", "lsi", "lzn", "mhx", "mnw", "mwq", "mwt", "mya", "nlq", "npg", "nqq", "nqy", "nrn", "ntx", "nun", "obr", "oco", "omx", "owl", "pce", "pdu", "pld", "pll", "prk", "pwo", "pyx", "pyy", "pzn"],
+        "U.S.": ["iml", "ing", "iow", "ipk", "kee", "kic", "kio", "kjq", "kju", "kla", "klu", "koy", "kpe", "kqo", "krb", "krn", "krw", "ksk", "kss", "ktw", "kuu", "kyh", "kyl", "lir", "lkt", "lmw", "lom", "lou", "lui", "lut", "mev", "mez", "mhq", "mia", "mik", "mjd", "mjy", "mnr", "mod", "mov", "mrc", "mus", "mww", "myh", "mzj", "nav", "ncz", "nez", "nmu", "nnt", "nok", "nsq", "nsz", "obi", "oma", "ood", "osa", "oub", "pao", "par", "paw", "pdc", "peb", "peq", "pim", "pmw", "pom", "poo", "pot", "puy"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a184c49b6ab23a80805b763d7a4c5f08e779a7c46071de0a0d9340162510c3af"
+}

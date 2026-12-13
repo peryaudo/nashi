@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/Locale/nslocale_measurement_system_two_letter_languages",
+  "records": [
+    {
+      "key": "metricCount",
+      "kind": "value",
+      "value": 669
+    },
+    {
+      "key": "others",
+      "kind": "value",
+      "value": {
+        "U.K.": ["cy", "gd", "kw", "my"],
+        "U.S.": ["en", "ik", "nv"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1db77ea98cd8acf564fb94b016a64a1c8c251214ea513c8265f857799302c83"
+}

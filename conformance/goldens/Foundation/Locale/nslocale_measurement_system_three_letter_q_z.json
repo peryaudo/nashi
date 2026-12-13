@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/Locale/nslocale_measurement_system_three_letter_q_z",
+  "records": [
+    {
+      "key": "metricCount",
+      "kind": "value",
+      "value": 6671
+    },
+    {
+      "key": "others",
+      "kind": "value",
+      "value": {
+        "U.K.": ["raw", "rbb", "rhg", "ril", "rki", "rme", "rmw", "rtc", "sco", "sez", "shn", "tco", "tcp", "tjl", "tlq", "trl", "tvn", "ukk", "umn", "wel", "weu", "wlm", "xpi", "zkd", "zyp"],
+        "U.S.": ["qua", "qui", "qun", "qwt", "qyp", "sac", "see", "ser", "shh", "sht", "sis", "sjw", "ska", "skd", "slh", "sln", "sno", "spo", "taa", "tau", "tcb", "tew", "tfn", "til", "tix", "tja", "tli", "tol", "tow", "tqn", "tqw", "tub", "tun", "tuu", "twa", "twf", "uma", "umu", "und", "unm", "ute", "vai", "veo", "waa", "wac", "wam", "was", "wic", "win", "wiy", "wnw", "wyn", "xaw", "xch", "xnt", "xpe", "xpq", "yak", "yok", "yuc", "yuf", "yum", "yur", "zun"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afbc83e94ef36723e55276e8219c86d5feebe82908964f30657992529fbb6c1f"
+}

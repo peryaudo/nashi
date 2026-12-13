@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/Locale/nslocale_measurement_system_unknown_measure",
+  "records": [
+    {
+      "key": "i:en_US@measure=unknown",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:en_GB@measure=unknown",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:fr_FR@measure=unknown",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:my_MM@measure=xyz",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:en@measure=unknown",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:@measure=unknown",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:en_US@measure=uksystem",
+      "kind": "value",
+      "value": ["U.K.", "U.K."]
+    },
+    {
+      "key": "i:en_US@measure=METRIC",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:en_US@measure=U.K.",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:en_GB@measure=us",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:en_US@measure=",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:en_US@ms=unknown",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:en_GB@ms=unknown",
+      "kind": "value",
+      "value": ["U.K.", "U.K."]
+    },
+    {
+      "key": "i:en_US@measure=unknown;rg=gbzzzz",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:en_GB@measure=unknown;ms=ussystem",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:fr_FR@measure=ussystem;ms=unknown",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b748548d0c4f906caa7c9236ef0458fe15022e446b920168bda962bebbc61894"
+}

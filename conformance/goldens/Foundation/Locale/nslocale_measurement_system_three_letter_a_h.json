@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/Locale/nslocale_measurement_system_three_letter_a_h",
+  "records": [
+    {
+      "key": "metricCount",
+      "kind": "value",
+      "value": 5296
+    },
+    {
+      "key": "others",
+      "kind": "value",
+      "value": {
+        "U.K.": ["ahk", "ang", "anl", "blk", "bur", "bwe", "cbl", "cek", "cey", "cfm", "ckn", "clj", "clt", "cmr", "cnb", "cnh", "cnk", "cnw", "cnx", "cor", "csh", "csj", "csv", "csy", "ctd", "cth", "cym", "czt", "dao", "dnu", "dnv", "eky", "enm", "ghc", "ghk", "gla", "hlt", "hpo"],
+        "U.S.": ["aaq", "acv", "aht", "akz", "ale", "apj", "apk", "apl", "apm", "apw", "ari", "arp", "ase", "ats", "atw", "blh", "bsq", "bza", "cad", "cea", "chh", "chl", "chn", "cho", "chr", "chy", "cic", "ciw", "cjh", "cku", "clm", "col", "com", "coq", "crd", "cro", "crz", "csm", "css", "cst", "csz", "ctc", "ctm", "cup", "dak", "dee", "del", "ems", "eng", "esi", "esk", "ess", "esu", "eya", "fla", "frc", "gbo", "gec", "ggb", "glr", "gol", "grb", "grj", "grv", "gry", "gul", "haa", "haw", "hid", "hnj", "hoi", "hop", "hup", "hwc"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cd4c0637aece920cac05d49bd2bfafdb13cb2a5249d5a9f009928058f8c8e15"
+}
