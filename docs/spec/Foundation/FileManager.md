@@ -1491,7 +1491,8 @@ The shared compile-failure record lock could not be opened. Both TypeIndex
 entries match main in key order and values, and `Foundation/FileManager`
 appears once in the target list.
 
-The public judge at `0282f4eee` confirmed 318/332 PASS (14 TRAP), exit 2.
+The public judges at `0282f4eee` and `3bbc794a5` each reported
+`Foundation/FileManager: public 318/332 PASS (14 TRAP)` and exited with status 2.
 Nine enumeration probes and five direct resource-value probes trapped at
 `URLResourceValues.isPackage`. The judge could not open the shared
 compile-failure record lock. Both TypeIndex entries match `main` at
