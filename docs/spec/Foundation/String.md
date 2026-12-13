@@ -370,11 +370,16 @@ split the text
 - Case-insensitive `\b` and `\B` before and after a match whose neighboring letters are
   outside the search range, unanchored and anchored, with nil and `en_US` locales, on a
   slice that holds those letters and on one equal to the range:
-  `range_regex_word_boundary_context_slice`.
+  `range_regex_word_boundary_context_slice`. In both locales and with either
+  anchoring choice, both boundary patterns match at base-relative UTF-16
+  offsets 4..<6 and both non-boundary patterns give nil. The results are the
+  same whether the receiver holds the adjacent letters or equals the range.
 - Unanchored, case-insensitive `a(?=x)` and `a(?!x)`, forward and `backwards`, with nil
   and `en_US` locales, where the range ends before the `x` of the last candidate, on a
   slice that holds the `x` and on one that ends with the range:
-  `range_regex_lookahead_unanchored_outside_range`.
+  `range_regex_lookahead_unanchored_outside_range`. The positive assertion
+  gives nil and the negative assertion matches at base-relative UTF-16
+  offsets 3..<4 in every recorded search.
 
 - Anchored, case-insensitive ICU set intersection combined with lookbehind, lookahead or
   both, with a nil locale on a nonzero-origin slice, in ranges that start on a base letter
@@ -442,8 +447,15 @@ split the text
 - With a search range that starts at a trailing surrogate and ends inside the following
   decomposed grapheme, after its base or between its two marks, a set holding the
   supplementary scalar and the base, and its inverse, each searched forward, anchored,
-  backwards and both: `rangeOfCharacter_surrogate_start_base_end`. Nashi repairs the split
-  surrogate bound before scanning the UTF-16 range. The vendored swift-foundation
+  backwards and both: `rangeOfCharacter_surrogate_start_base_end`. The
+  scalar-and-base set matches 4..<5 in either unanchored direction, gives nil
+  when anchored forwards, and matches 4..<5 when anchored backwards only
+  if the range ends just after the base. The inverse matches 2..<4 in
+  both forward searches. In a backwards search the inverse matches 5..<6
+  with either anchoring choice when the range ends between the marks. When
+  the range ends just after the base, it matches 2..<4 unanchored and
+  gives nil anchored. Offsets are base-relative UTF-16.
+  The vendored swift-foundation
   `StringProtocol+Essentials.swift` path slices first and searches the resulting scalar view.
 - A receiver requested from the trailing surrogate of the lower pair, searched anchored
   and backwards in a range from there to inside the upper pair, with adjacent pairs and
