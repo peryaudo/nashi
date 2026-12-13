@@ -53,8 +53,8 @@ conformance attempt produced no probe count. A fresh conformance run at
 `dc4affda7` also exited with `exit=killed` after printing the `tools/conform`
 invocation, before reporting a probe count. A retry at `ac1d49043` also
 reported `state=exited` and `exit=killed` after printing only the
-`tools/conform` invocation. The last reported public pass count remains
-597/597 from the earlier target run.
+`tools/conform` invocation. The retry at `79d88d0f8` had the same outcome.
+The last reported public pass count remains 597/597 from the earlier target run.
 The oracle answers and remaining coverage gaps are recorded in
 [Unspecified](#unspecified-by-the-pages-and-answers-from-public-probes) and
 [Not probed](#not-probed).
