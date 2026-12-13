@@ -95,9 +95,19 @@
       "key": "dataEqual",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "url_data",
+      "kind": "value",
+      "value": [102, 105, 108, 101, 58, 47, 47, 47, 110, 97, 115, 104, 105, 47, 97, 32, 98]
+    },
+    {
+      "key": "nsurl_data",
+      "kind": "value",
+      "value": [102, 105, 108, 101, 58, 47, 47, 47, 110, 97, 115, 104, 105, 47, 97, 37, 50, 48, 98]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "0c77b4f8d04e759c24558a192e3d2a8ca1a0fa3c88edaeb6e48f84482cd2b1ea"
+  "source_sha256": "7488020866160000ddced2be00a9cf5851d282ccc742ea835b7fd78612aaaa22"
 }
