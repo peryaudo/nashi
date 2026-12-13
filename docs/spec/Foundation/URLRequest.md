@@ -163,6 +163,9 @@ Coding, copying and types
   creates an empty dictionary (`header_set_nil_on_absent_struct`). Contrary to a
   replacement reading of H5, assignment merges dictionaries, and assigning nil leaves
   the fields in place (`header_assign_replaces_struct`, `header_assign_nil_struct`).
+  Assigning two spellings of the same field produces one entry whose value is one of the
+  inputs (`header_assign_case_conflict_count_mut`, `header_assign_case_conflict_count_struct`).
+  Those probes leave the winner unspecified. The target processes entries in sorted key order.
 - U14–U16. The `httpMethod_set_*_struct` probes show uppercasing of lowercase POST and
   the tested accented letter, with empty strings and trailing spaces preserved.
   `httpMethod_struct_nil` resets to GET. The `url_relative_kept_*` probes show that
@@ -200,31 +203,32 @@ Coding, copying and types
 - U28–U30. The `coding_round_trip_*` probes preserve tested properties except
   pipelining. The relative URL reads back absolute and empty data remains present.
   The `coding_decoded_class_of_*` probes preserve mutability. The wrong-root string
-  returns nil without throwing (`coding_root_is_string`). The nonsecure probe
-  archives successfully and records nil for method and equality
-  (`coding_nonsecure_round_trip`). On the target the public judge reports method
-  `PUT` and equality `true` for this probe. The decode outcome on iOS remains
-  unresolved because the probe suppresses errors (see Not probed).
+  returns nil without throwing (`coding_root_is_string`).
+- The archive probes for both mutable and immutable requests distinguish the two
+  decoding entry points. For an archive written with secure coding enabled,
+  `unarchiveTopLevelObjectWithData` returns nil and `unarchivedObject(ofClass:from:)`
+  returns a request with method `PUT` (`coding_archive_immutable_secure`,
+  `coding_archive_mutable_secure`). For an archive written with secure coding
+  disabled, the first call returns a request with method `PUT` and the second
+  throws (`coding_archive_immutable_nonsecure`, `coding_archive_mutable_nonsecure`).
+  The latter result accounts for the nil method and equality recorded through
+  `try?` in `coding_nonsecure_round_trip`.
+- `coding_archive_keys_nonsecure` records a single top key, `root`, and three
+  class names in the archive object table: `NSMutableURLRequest`,
+  `NSMutableDictionary` and `NSURL`. The probe records a union of 62 keys across
+  the object table. It does not associate any of those keys with an object or value.
 - U31. Immutable subclass copies preserve identity. Copies of mutable subclasses
   and mutable copies of either subclass produce base mutable references
   (`subclass_ns_copy_class`, `subclass_mut_copy_class`).
 
 ## Not probed
 
-- U8. The original case-conflict probes were quarantined (three oracle runs disagreed, so the winning
-  entry is not stable) and discarded. `header_assign_case_conflict_count_{mut,struct}` record only the
-  count, lowercased keys and value membership, which do not depend on entry order. Old text: the case-conflict dictionary probes have no golden. Assign
-  `["X-A": "1", "x-a": "2"]` and record the dictionary and both lookups. The
-  implementation processes dictionary entries in sorted key order.
 - Assign a relative URL with a base to an existing mutable reference and record its
   relative string and base URL. The reference probes supply this input at initialization.
 - Stream behavior and the old `URL:` initializer spellings remain open (Scope).
-- Archive exchange with the simulator and the reason for the nonsecure decode outcome
-  remain open. Archive both immutable and mutable requests with secure coding disabled.
-  Decode each archive with secure coding enabled and disabled, record the archive keys,
-  and distinguish a nil decode from a thrown error. The existing nonsecure probe uses a
-  mutable root and `try?`, so both outcomes produce the same records.
-
-- Archive probes `coding_archive_{mutable,immutable}_{secure,nonsecure}` and
-  `coding_archive_keys_nonsecure` separate nil decodes from thrown errors and record the archive keys.
-- `httpBodyStream` stays unprobed: the target has no `InputStream` (a gap in the target, not in the probes).
+- The request archive layout and the reason for the decoding difference remain open.
+  For each secure-coding setting, record the request object's own keys, value types and
+  referenced payloads for a default request and for requests varying one public property
+  at a time. Record the NSError domain and code for the thrown decode and the decoded
+  result from a configured `NSKeyedUnarchiver`. These inputs would show how public
+  property values map to each archive and where the two decoding paths diverge.
