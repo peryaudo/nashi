@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/NSURLQueryItem_description_other_inputs",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "<_NSSwiftURLQueryItem <addr>> {name = key one, value = v&1}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5038be7cc9c9f36f9ade419ffa080057b719c300581cd8d7e335160ed71c9c27"
+}

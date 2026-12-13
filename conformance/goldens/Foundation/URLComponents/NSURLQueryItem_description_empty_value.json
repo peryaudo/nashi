@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/NSURLQueryItem_description_empty_value",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "<_NSSwiftURLQueryItem <addr>> {name = a, value = }"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbdeacbee8d70cdebb21e225d793c0716f552c70ce3d31544b7a8bbbf44b8230"
+}
