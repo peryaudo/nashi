@@ -324,23 +324,6 @@ explicitly; no probe depends on the default locale (PROMPT.md §7.1). The oracle
 - U36. Bridging `autoupdatingCurrent` to `NSTimeZone` and back: `==` `autoupdatingCurrent`.
   `NSTimeZone.local as TimeZone == TimeZone.autoupdatingCurrent`.
 
-### Gaps left by the first oracle run
-
-- U37. `NSTimeZone(forSecondsFromGMT:)` outside the range, one probe each for 64801, -64801 and
-  `Int.max`: the initializer is not failable and O2 makes no zone for these, so the probe records
-  whether the reference is missing and, if not, `name` and `secondsFromGMT(for: J)`. An answer
-  may instead end the process (then "Ended the process" takes it). Probes
-  `nstz_seconds_above_limit`, `nstz_seconds_below_limit`, `nstz_seconds_int_max`; one step short:
-  `nstz_seconds_limits`.
-- U38. `NSTimeZone.description` in daylight saving time (D21): the text after
-  `<name> (<abbreviation>) offset <seconds>`. The zone is whichever of `America/New_York` and
-  `Australia/Sydney` is in daylight saving time now; their daylight periods together cover the
-  year, so the recorded text does not depend on the clock. `prefixMatches` false settles that the
-  daylight form has another layout. Probe `nstz_description_daylight`.
-- U39. Decoding a secure keyed archive of `NSTimeZone(name: "Asia/Tokyo")` with the `NS.data` key
-  and its value removed (not merely emptied): name and offset at J, or the error's domain and
-  code. Probe `unarchive_known_name_data_omitted`.
-
 ## Not probed
 
 - C2. `NSTimeZone(name:)` and `init(name:data:)` with nil: [NTZ.*] says an invalid-argument
@@ -350,6 +333,9 @@ explicitly; no probe depends on the default locale (PROMPT.md §7.1). The oracle
 - C4. Behavior after the system zone changes while the process runs (`autoupdatingCurrent`
   following it, the cached `system`, the change notification): the oracle cannot change the
   simulator's zone during a probe.
+- C5. A secure keyed archive of `Asia/Tokyo` with `NS.data` replaced by a string.
+  The target validates the type of a present field. The decoded name and offset,
+  or the error domain and code, would settle this case.
 
 ## Ended the process
 
@@ -363,8 +349,8 @@ host's process and has no golden; it is discarded (R64 of `.claude/agents/nashi-
   That this is the cause is an inference from the neighbouring answers, not an observation: nil
   comes back for `-64801` (golden `Foundation/TimeZone/init_seconds_limits`) and for `Int.max`
   (golden `Foundation/TimeZone/init_seconds_int_max`).
-- Bounding probes: `init_seconds_int_min_neighbor` (`Int.min + 1`, one step short),
-  `init_seconds_limits` and `init_seconds_int_max`.
+- Bounding probes: `init_seconds_int_min_neighbor` records nil for `Int.min + 1`.
+  The other bounds are recorded in `init_seconds_limits` and `init_seconds_int_max`.
 
 ## Oracle answers
 
@@ -459,6 +445,16 @@ Only what the cited goldens record (R70); everything else is open above.
   The bridge preserves the autoupdating identity and gives the same AnyHashable
   representation as the Swift value (`bridge_autoupdating_round_trip`, `bridge_any_hashable`).
 
+- U37. The reference initializer preserves the exact offset for 64799, 64800 and -64800
+  (`nstz_seconds_limits`). For 64801, -64801 and `Int.max`, the probes observed a zero
+  reference bit pattern through the nonfailable Swift signature
+  (`nstz_seconds_above_limit`, `nstz_seconds_below_limit`, `nstz_seconds_int_max`).
+- U38. The reference description in daylight saving time adds ` (Daylight)` after the
+  offset. The debug description matches (`nstz_description_daylight`).
+- U39. A secure archive with `NS.name` set to `Asia/Tokyo` and no `NS.data` key decodes
+  as `Asia/Tokyo` with an offset of 32400 seconds on January 15, 2025
+  (`unarchive_known_name_data_omitted`).
+
 ## On the target
 
 - The vendored `TimeZone` uses the oracle's whole ordered identifier list and complete
@@ -467,6 +463,9 @@ Only what the cited goldens record (R70); everything else is open above.
 - `NSTimeZone` delegates date-based queries to its Swift value. Its opaque data comes
   from the target zoneinfo files, and its secure coding preserves the local-zone
   archive representation.
+- The nonfailable Swift reference initializer traps on an out-of-range offset. Swift
+  requires a valid object for this signature, while U37 observes a zero reference
+  bit pattern at the Objective-C boundary.
 - Nashi declares `NSTimeZone.NameStyle` as an alias of the vendored enum, so both names
   reach the same type. It uses a raw-value representation to preserve unknown cases.
 - The target's default locale is `en_001`. For this default, time-zone abbreviations use

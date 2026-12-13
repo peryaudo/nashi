@@ -46,9 +46,13 @@ open class NSTimeZone: NSObject, NSSecureCoding, NSCopying, @unchecked Sendable 
     @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
         guard let name = coder.decodeObject(of: NSString.self, forKey: "NS.name"),
-              let zone = TimeZone(identifier: name as String),
-              coder.decodeObject(of: NSData.self, forKey: "NS.data") != nil
+              let zone = TimeZone(identifier: name as String)
         else { return nil }
+        // The archive may omit NS.data (docs/spec/Foundation/TimeZone.md, U39).
+        if coder.containsValue(forKey: "NS.data"),
+           coder.decodeObject(of: NSData.self, forKey: "NS.data") == nil {
+            return nil
+        }
         value = zone
         super.init()
     }
