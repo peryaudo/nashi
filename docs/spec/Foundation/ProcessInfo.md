@@ -228,6 +228,7 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   more than 100,000 units across a 0.2 s driven run-loop wait
   (`g5_suffix_counter_or_clock`). The target uses monotonic uptime in microseconds
   and advances by at least one tick per call. The golden bounds the differences.
+- A5 entry. `a5_expiring_entry_gate` waits for the callback's entry signal after the call returns, then opens the gate; it records entry, gate result and entry count (awaiting oracle).
 - G6. The PID field matched the decimal process identifier, had no leading zero,
   and was at least as wide as the decimal identifier (`g6_pid_field_width`).
   The field had zero extra digits over the decimal PID. The short-PID check also
