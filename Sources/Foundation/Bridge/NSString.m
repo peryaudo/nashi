@@ -31,26 +31,28 @@ static BOOL holds(NSUInteger length, NSRange range) {
 
 @interface _NashiUTF16String : NSString {
   @package
-    NSUInteger _utf16Count;
+    NSUInteger _length;
     unichar *_characters;
 }
 @end
 
 @implementation _NashiUTF16String
 
++ (BOOL)accessInstanceVariablesDirectly { return NO; }
+
 - (NSUInteger)length {
-    return _utf16Count;
+    return _length;
 }
 
 - (unichar)characterAtIndex:(NSUInteger)index {
-    if (index >= _utf16Count) {
+    if (index >= _length) {
         NASHI_UNIMPLEMENTED("NSString.character(at:)");
     }
     return _characters[index];
 }
 
 - (void)getCharacters:(unichar *)buffer range:(NSRange)range {
-    if (!holds(_utf16Count, range)) {
+    if (!holds(_length, range)) {
         NASHI_UNIMPLEMENTED("NSString.getCharacters(_:range:)");
     }
     if (range.length > 0) {
@@ -121,7 +123,7 @@ NSString *_NashiShortStringCreate(const unichar *characters, NSUInteger length) 
             abort();
         }
         memcpy(string->_characters, characters, length * sizeof(unichar));
-        string->_utf16Count = length;
+        string->_length = length;
     }
     return string;
 }

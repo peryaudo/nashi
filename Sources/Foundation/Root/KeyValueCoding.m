@@ -44,6 +44,19 @@ SCALARS(DECLARE)
 #undef DECLARE
 @end
 
+// Make NSString's Swift conversions available to Objective-C callers of KVC.
+@implementation NSString (NashiKeyScalarConversions)
+#define STRING_SCALAR(code, T, getter) \
+    - (T)getter { return [(NSNumber *)_NashiKeyNumber(self, code) getter]; }
+STRING_SCALAR('B', _Bool, boolValue)
+STRING_SCALAR('i', int, intValue)
+STRING_SCALAR('I', unsigned int, unsignedIntValue)
+STRING_SCALAR('q', long long, longLongValue)
+STRING_SCALAR('f', float, floatValue)
+STRING_SCALAR('d', double, doubleValue)
+#undef STRING_SCALAR
+@end
+
 NSInteger _NashiCompareKeyValues(id a, id b) {
     return ((NSInteger (*)(id, SEL, id))objc_msgSend)(a, sel_registerName("compare:"), b);
 }
@@ -123,20 +136,18 @@ static BOOL unboxGeometry(NSValue *value, const char *type, void *bytes, NSUInte
         [value getValue:bytes size:size];
         return YES;
     }
-    BOOL point = strcmp(type, "{CGPoint=dd}") == 0;
-    if (!point && strcmp(type, "{CGSize=dd}") != 0) return NO;
+    if (strcmp(type, "{CGPoint=dd}") != 0 && strcmp(type, "{CGSize=dd}") != 0) return NO;
 
-    // S8. Point and size can use the components of a two-double structure.
+    // S8. A foreign struct converts to a point or size by its field encoding.
+    source = typeOf(source);
     const char *fields = *source == '{' ? strchr(source, '=') : NULL;
-    if (fields && strcmp(fields, "=dd}") == 0) {
+    if (!fields) return NO;
+    if (strcmp(fields, "=dd}") == 0) {
         [value getValue:bytes size:size];
         return YES;
     }
-    if (point && (isRangeEncoding(source) || (fields && strcmp(fields, "=d}") == 0))) {
-        *(Pair *)bytes = (Pair){0, 0};
-        return YES;
-    }
-    return NO;
+    *(Pair *)bytes = (Pair){0, 0};
+    return YES;
 }
 
 static BOOL isPointerEncoding(const char *type) {
@@ -187,11 +198,8 @@ static void writeValue(id object, NSString *key, id value, Method method, Ivar i
     else ((void (*)(id, SEL, T))method_getImplementation(method))(object, method_getName(method), (v)); \
     return; \
 } while (0)
-// S3, T4. NSString conversion applies only to scalar destinations.
-#define UNBOX(code, T, name, getter) case code: { \
-    id scalar = [value isKindOfClass:[NSString class]] ? _NashiKeyNumber(value, code) : value; \
-    WRITE(T, [(NSNumber *)scalar getter]); \
-}
+// S3, T4. Scalars use the corresponding unwrapping selector.
+#define UNBOX(code, T, name, getter) case code: WRITE(T, [(NSNumber *)value getter]);
     switch (*type) {
         SCALARS(UNBOX)
     }

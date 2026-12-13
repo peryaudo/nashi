@@ -355,8 +355,17 @@ Probe names below are relative to `Foundation/KVC`.
   structure's return convention.
   The `s8_value_to_point`, `s8_value_to_size` and `s8_value_to_rect` goldens also
   show that NSValue boxed with the encoding obtained from the destination's getter
-  supplies the assigned bytes. When the typed accessor is unavailable, Nashi
-  reads the bytes only if the NSValue encoding equals the destination encoding.
+  supplies the assigned bytes.
+- S8. For a differently encoded box, `s8_size_value_to_point`, `s8_point_value_to_size`
+  and `s8_pair_value_to_point` each preserve both double components. The
+  `s8_range_value_to_point`, `s8_range_value_to_size`, `s8_ints_value_to_point` and
+  `s8_ints_value_to_size` goldens each give two zeros even though the source words
+  hold nonzero double bit patterns. A box with one double gives two zeros in
+  `s8_single_value_to_size`. For points, `s8_single_value_to_point` records x = 0 and
+  a change from the old y, and `s8_single_value_to_point_y` records y = 0.
+  When no typed conversion selector is available, Nashi copies an exact encoding
+  match. For point and size, it also copies a foreign struct encoded with two
+  double fields and uses zero for foreign structs with other field encodings.
 - S8. `s8_string_to_pointer`, `s8_string_to_selector` and `s8_string_to_cstring`
   each record a single call to `setValue(_:forUndefinedKey:)` for the property key and
   an unchanged, nonnil property. The selector also differs from the one spelled
@@ -646,72 +655,38 @@ A fresh `make conform FILTER=Foundation/KVC` run through `harness/long-run`
 exited `killed` after invoking `tools/conform --filter Foundation/KVC`.
 It printed no probe results.
 
-### Same-size struct boxes on a CGPoint setter
+### Scalar string conversions
 
-S8. `s8_range_value_to_point` assigns an NSRange box whose words are the bit
-patterns for 1.5 and 2.5. The oracle records (0, 0) after assignment to the
-CGPoint property. `s8_size_value_to_point` records (1.5, −2) from a CGSize box
-and confirms that the box has a different encoding from the CGPoint getter's
-box. KVC handles both conversions when the box supplies no `pointValue` method.
+T4. `s3_string_unwrap_selectors` records that NSString answers `boolValue`, `intValue`,
+`unsignedIntValue`, `longLongValue`, `floatValue` and `doubleValue` among the selectors
+queried. It records false for `charValue`, `unsignedCharValue`, `shortValue`,
+`unsignedShortValue`, `longValue`, `unsignedLongValue` and `unsignedLongLongValue`.
+`s3_uint32_string` stores 3000000000 from the same decimal string. `s3_uint_responder`
+stores 10000000000000000000 from a receiver answering `unsignedLongLongValue`.
+`s3_int_string_above_range` stores 9223372036854775807 from "10000000000000000000".
+`s3_float_string` and `s3_double_string` store 2.25 and −0.125 respectively.
+Assigning an NSString to a UInt setter ended the process (see "Ended the process").
 
-The fresh `make conform FILTER=Foundation/KVC` run (`kvc-verify`) ended with
-`state=exited` and `exit=killed`. It printed no judge output. The two new geometry
-results are oracle records.
+### Review verification
 
-### Other struct boxes on a geometry setter
-
-S8. `s8_pair_value_to_point` records (1.5, −2) when a CGPoint setter receives a
-box of another struct with two double fields. `s8_single_value_to_point` records
-x = 0 and that y changed from 9 when the box holds a struct with one double field.
-`s8_point_value_to_size` records (1.5, −2) and confirms a different box encoding
-from the CGSize getter's box. Nashi copies the two double components for a point
-or size and uses a zero point for a box with one double field.
-
-The `s8_single_value_to_point_y` golden records y = 0 for a box holding −2.5
-assigned to a point initially at (7, 9). Together the two one-double probes
-record both components of the zero point for that conversion.
-
-The `kvc-conform` target run exited `killed` after printing the
-`tools/conform` invocation. It produced no probe verdicts.
-
-### Ordered-set lookup verification
-
-The fresh `make conform FILTER=Foundation/KVC` run (`kvc-final` through
-`harness/long-run`) reported `state=exited` and `exit=killed` with no judge
-output. The M6 results above are oracle observations.
-
-### Remaining conversion inputs (asked 2026-12-13, no oracle answer yet)
-
-S8. These public probes complete the foreign boxes on point and size setters.
-`s8_single_value_to_size`, `s8_range_value_to_size` and `s8_ints_value_to_size` assign a
-one-double box, an NSRange box and a box of two integers to a CGSize property.
-`s8_ints_value_to_point` assigns the two-integer box to a CGPoint property. The NSRange and
-integer fields hold the bit patterns of 1.5 and 2.5, so a byte copy, a numeric conversion
-and zero give different records.
-
-T4. An NSString assigned to each scalar setter: `s3_uint32_string` gives a UInt32
-"3000000000", above the signed range of the same width, which separates signed from unsigned
-unwrapping. A UInt given an NSString ended the process (see "Ended the process");
-`s3_uint_responder` gives a UInt an object answering `unsignedLongLongValue`, and
-`s3_int_string_above_range` gives an Int "10000000000000000000".
-`s3_float_string` and `s3_double_string` cover Float and Double. `s3_string_unwrap_selectors`
-records which scalar unwrapping selectors an NSString answers. Int8, UInt8, Int16 and UInt16
-given an NSString ended the process (see "Ended the process"), Int32 and Int have
-`s3_int32_string` and `s2_unwrap_string`, and Bool has `s3_bool`. NSNumber inputs, the nearest
-ones, are in `s3_uint8_number`, `s3_int16_number`, `s3_uint16_number`, `s3_uint32_number`
-and `s3_uint_number`, next to `s3_int8_number`.
-
-The holdout covers part of these behaviors with other inputs
-(`conformance/holdout/Foundation/KVC/`).
-
-On the target, `make conform FILTER=Foundation/KVC` (`kvc-probes`) exited 2. The four
-geometry probes above failed to build, `s3_uint32_string` and `s3_uint_string` trapped, and
-none of the 14 new probes has a golden.
+Both `make build` and `make conform FILTER=Foundation/KVC` returned
+`state=exited` and `exit=killed` through `harness/long-run`, after printing their
+tool invocations. The conformance run produced no probe verdicts.
 
 ## Not probed
 
-- S8. A box of another struct assigned to an NSRange or CGRect setter. Nashi reads such a
-  box only if its encoding equals the destination's.
+- S8. Assign a two-double box with field names in its encoding, or a scalar NSValue
+  box, to both a CGPoint and a CGSize setter. The current foreign-struct rule
+  requires the plain two-double field encoding to copy the bytes.
+- T4. Assign NSString values "-1", "4294967296" and "18446744073709551616" to a UInt32
+  setter to settle signed text and overflow behavior. Nashi narrows its existing
+  signed string conversion to 32 bits.
+- G4, T2. Query direct ivar access on each concrete string class. Nashi opts its
+  two concrete string storage classes out to protect their backing storage.
+
+- S8. A box of another struct assigned to an NSRange or CGRect setter. For CGRect, Nashi
+  requires an exact encoding match when the typed accessor is unavailable. For
+  NSRange, it uses the typed accessor.
 - U4. Follow a missing key with `.length` when the override returns a string. B3 predicts
   the string's length.
 - O13, O14, O23. Check distinct order with collisions and repeated runs. The array uses

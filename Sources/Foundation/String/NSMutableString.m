@@ -21,12 +21,14 @@
 @end
 
 @implementation NSMutableString {
-    NSUInteger _utf16Count;
+    NSUInteger _length;
     NSUInteger _capacity;
     unichar *_characters;
     BOOL _frozen;
     BOOL _wide;
 }
+
++ (BOOL)accessInstanceVariablesDirectly { return NO; }
 
 - (instancetype)init {
     return [super init];
@@ -42,18 +44,18 @@
 }
 
 - (NSUInteger)length {
-    return _utf16Count;
+    return _length;
 }
 
 - (unichar)characterAtIndex:(NSUInteger)index {
-    if (index >= _utf16Count) {
+    if (index >= _length) {
         NASHI_UNIMPLEMENTED("NSString.character(at:)");
     }
     return _characters[index];
 }
 
 - (void)getCharacters:(unichar *)buffer range:(NSRange)range {
-    if (range.location > _utf16Count || range.length > _utf16Count - range.location) {
+    if (range.location > _length || range.length > _length - range.location) {
         NASHI_UNIMPLEMENTED("NSString.getCharacters(_:range:)");
     }
     if (range.length > 0) {
@@ -65,17 +67,17 @@
     if (_frozen) {
         return [self retain];
     }
-    return _NashiStringCreate(_characters, _utf16Count);
+    return _NashiStringCreate(_characters, _length);
 }
 
 // Replaces `range`, which the caller has checked, with `count` code units that are not part of
 // the receiver's own storage.
 - (void)_nashiReplace:(NSRange)range with:(const unichar *)characters count:(NSUInteger)count {
-    NSUInteger tail = _utf16Count - range.location - range.length;
-    if (count > range.length && count - range.length > (SIZE_MAX / sizeof(unichar)) - _utf16Count) {
+    NSUInteger tail = _length - range.location - range.length;
+    if (count > range.length && count - range.length > (SIZE_MAX / sizeof(unichar)) - _length) {
         abort();
     }
-    NSUInteger length = _utf16Count - range.length + count;
+    NSUInteger length = _length - range.length + count;
     if (length > _capacity) {
         NSUInteger capacity = _capacity < 8 ? 8 : _capacity;
         while (capacity < length) {
@@ -97,14 +99,14 @@
     for (NSUInteger index = 0; index < count && !_wide; index++) {
         _wide = characters[index] > 0x7F;
     }
-    _utf16Count = length;
+    _length = length;
 }
 
 - (void)replaceCharactersInRange:(NSRange)range withString:(NSString *)aString {
     if (_frozen) {
         NASHI_UNIMPLEMENTED("NSMutableString.replaceCharacters(in:with:)");
     }
-    if (range.location > _utf16Count || range.length > _utf16Count - range.location) {
+    if (range.location > _length || range.length > _length - range.location) {
         NASHI_UNIMPLEMENTED("NSMutableString.replaceCharacters(in:with:)");
     }
     NSUInteger count = [aString length];
@@ -120,11 +122,11 @@
 }
 
 - (void)appendString:(NSString *)aString {
-    [self replaceCharactersInRange:(NSRange){_utf16Count, 0} withString:aString];
+    [self replaceCharactersInRange:(NSRange){_length, 0} withString:aString];
 }
 
 - (void)insertString:(NSString *)aString atIndex:(NSUInteger)loc {
-    if (loc > _utf16Count) {
+    if (loc > _length) {
         NASHI_UNIMPLEMENTED("NSMutableString.insert(_:at:)");
     }
     [self replaceCharactersInRange:(NSRange){loc, 0} withString:aString];
@@ -134,14 +136,14 @@
     if (_frozen) {
         NASHI_UNIMPLEMENTED("NSMutableString.deleteCharacters(in:)");
     }
-    if (range.location > _utf16Count || range.length > _utf16Count - range.location) {
+    if (range.location > _length || range.length > _length - range.location) {
         NASHI_UNIMPLEMENTED("NSMutableString.deleteCharacters(in:)");
     }
     [self _nashiReplace:range with:NULL count:0];
 }
 
 - (void)setString:(NSString *)aString {
-    [self replaceCharactersInRange:(NSRange){0, _utf16Count} withString:aString];
+    [self replaceCharactersInRange:(NSRange){0, _length} withString:aString];
 }
 
 BOOL _NashiStringFill(NSString *string, const unichar *characters, NSUInteger length) {
@@ -152,7 +154,7 @@ BOOL _NashiStringFill(NSString *string, const unichar *characters, NSUInteger le
     if (mutable->_frozen) {
         return NO;
     }
-    [mutable _nashiReplace:(NSRange){0, mutable->_utf16Count} with:characters count:length];
+    [mutable _nashiReplace:(NSRange){0, mutable->_length} with:characters count:length];
     return YES;
 }
 
