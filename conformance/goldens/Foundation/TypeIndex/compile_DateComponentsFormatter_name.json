@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_DateComponentsFormatter_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSDateComponentsFormatter"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc6b9ff7700d54b2fe271d171600f9d589ff367b4e560eb1601c8f1e523ef940"
+}

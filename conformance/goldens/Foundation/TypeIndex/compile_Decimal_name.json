@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Decimal_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSDecimal"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8051d092872c928a310a66d0286bedf0fa86b15033edf9d4b06f727fb5c7cf3"
+}

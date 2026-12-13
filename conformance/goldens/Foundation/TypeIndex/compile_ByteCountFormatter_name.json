@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_ByteCountFormatter_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSByteCountFormatter"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e82d28088866f998a020b24877bfb05edfd1159164149b48e1859a7da044e2e"
+}

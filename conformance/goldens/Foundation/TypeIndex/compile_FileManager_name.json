@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_FileManager_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSFileManager"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da9d5a883ec04af76e199d9990d729752cc06395ae1eec2d97182d84903a1e75"
+}

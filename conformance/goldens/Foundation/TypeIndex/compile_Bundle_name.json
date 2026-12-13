@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Bundle_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSBundle"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f984b275b00fd2d5e011bf1b2b0d39b8653a1cf70062add943bd472bfa74e188"
+}
