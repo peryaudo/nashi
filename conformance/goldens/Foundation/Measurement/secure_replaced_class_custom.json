@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/secure_replaced_class_custom",
+  "records": [
+    {
+      "key": "archiverClassIsBase",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subclassSupports",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a841625183d042039dc0019c056861ee8fc9ea719c4d971f2ab47f1b7cf7ea19"
+}

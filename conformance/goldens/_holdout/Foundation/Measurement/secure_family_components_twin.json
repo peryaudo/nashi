@@ -1,0 +1,36 @@
+{
+  "probe": "Foundation/Measurement/secure_family_components_twin",
+  "records": [
+    {
+      "key": "ownInitializer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subclassSupports",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "archiverClassIsOwn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "archiverClassIsBase",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4866,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc1868689f1d9ea3e75d549c85984330ca9dd23daaf061253c585f129b05d022"
+}

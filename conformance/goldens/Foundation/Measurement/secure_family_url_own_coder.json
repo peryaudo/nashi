@@ -1,0 +1,36 @@
+{
+  "probe": "Foundation/Measurement/secure_family_url_own_coder",
+  "records": [
+    {
+      "key": "ownInitializer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subclassSupports",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "archiverClassIsOwn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "archiverClassIsBase",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4866,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9a2526b24d38834dc1d90d9e18c6d0408a500b68369291f6633f6a8af75c7d7"
+}

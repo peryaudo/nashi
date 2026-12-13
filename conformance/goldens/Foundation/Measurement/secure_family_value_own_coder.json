@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Measurement/secure_family_value_own_coder",
+  "records": [
+    {
+      "key": "ownInitializer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subclassSupports",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "archiverClassIsOwn",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "archiverClassIsBase",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c293ad5932d7dcd2c7a6fc537354ef419286835ba2172be216f46319e16d2939"
+}

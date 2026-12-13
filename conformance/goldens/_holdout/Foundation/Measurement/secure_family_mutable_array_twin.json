@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Measurement/secure_family_mutable_array_twin",
+  "records": [
+    {
+      "key": "ownInitializer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subclassSupports",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "archiverClassIsOwn",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "archiverClassIsBase",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4220ea9af6da1aa905aac5b471ebb5950deb1cd727fdbd32b08076b6a5fdffa5"
+}

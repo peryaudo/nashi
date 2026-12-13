@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/Measurement/secure_kept_class_cluster",
+  "records": [
+    {
+      "key": "archiverClassIsOwn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subclassSupports",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4866,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32d406ecd088b72b997e1714e9acbdaf779eb7245f1a87c053e897cf662ea2d4"
+}
