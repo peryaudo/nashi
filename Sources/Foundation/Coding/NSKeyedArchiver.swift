@@ -198,7 +198,7 @@ open class NSKeyedArchiver: NSCoder {
         }
         let object = value as AnyObject
         // NSCoding.md Y3. The getter runs in the caller's scope on every write.
-        let cls = Self.codingClass(object)
+        let cls: AnyClass = Self.codingClass(object)
         let id = ObjectIdentifier(object)
         if conditional && identities[id] == nil {
             held.append(object)
