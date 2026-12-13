@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/style_direct_unnamed_99_after_percent",
+  "records": [
+    {
+      "key": "constructed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 99
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1,234.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7366ae4b833977ecf070dc12c541d5b1a79b16eeb2d26cfa4c8ddf2cfac8971"
+}

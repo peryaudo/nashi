@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/negativeFormat_percent_parse_negative_only",
+  "records": [
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": -0.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ee484899d379137101316f0a8c86849477b35a7bdd01f37a692e5687ce0efe2"
+}

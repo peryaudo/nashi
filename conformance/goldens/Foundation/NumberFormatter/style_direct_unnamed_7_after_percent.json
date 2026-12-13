@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/style_direct_unnamed_7_after_percent",
+  "records": [
+    {
+      "key": "constructed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "20:34"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70a6f201059080ff438bbc184636f4182645fc8c08e43445375e46244ea5e8c4"
+}

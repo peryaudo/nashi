@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/style_direct_unnamed_4096_after_percent",
+  "records": [
+    {
+      "key": "constructed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 4096
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1,234.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a0a231e24fb486af19703493a34449919126e13a760d348b28567d3b6625684"
+}
