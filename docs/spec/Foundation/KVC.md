@@ -603,6 +603,10 @@ Neither finding is settled by a probe change, so the probe sources and goldens s
 Both are prerequisites of this area's target run that lie outside the KVC inventory. Until
 both exist, the public probes that depend on them cannot pass.
 
+A fresh `make conform FILTER=Foundation/KVC` run through `harness/long-run`
+exited `killed` after invoking `tools/conform --filter Foundation/KVC`.
+It printed no probe results.
+
 ## Not probed
 
 - U4. Follow a missing key with `.length` when the override returns a string. B3 predicts
