@@ -1,8 +1,9 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Foundation/BlockClasses
 
-The Swift block probes N1–N5 and N8 record
-`__NSMallocBlock__` → `NSBlock` → `NSObject`. The N9 class lookups record
+The Swift block probes N1–N5 record
+`__NSMallocBlock__` → `NSBlock` → `NSObject`. N8 records the same chain
+for both references after copying. The N9 class lookups record
 `__NSStackBlock__` and `__NSGlobalBlock__` directly below `NSBlock` and
 confirm the base chain `NSBlock` → `NSObject`.
 
@@ -36,6 +37,7 @@ records this. A Swift program reaches the classes only through the documented me
 has:
 
 - `NSStringFromClass(_:)` [FcS], which stays in `Foundation/NSCoding`.
+- `NSClassFromString(_:)`, used for the class lookups in N9.
 - `NSObject.superclass()` [Osup], which stays in `Foundation/NSObject`.
 - `type(of:)` and `unsafeBitCast(_:to:)` from the Swift standard library.
 
