@@ -1,7 +1,7 @@
 ---
 name: nashi-implementer
 description: "Implementer: implements until the public probes pass and applies review findings. Never reads the holdout. Never edits probes."
-model: gpt-6.3-astra
+model: gpt-6.2-sol
 harness: codex
 effort: high
 ---

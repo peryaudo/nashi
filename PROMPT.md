@@ -190,7 +190,7 @@ Each role's model is written in exactly one place, the `model:` field of its def
 | `nashi-spec-author` | Opus 5.5 | Reads official documentation; writes the spec memo, `api-docs` entries and API declarations. Never reads implementation code |
 | `nashi-reviewer` | Opus 5.5 | The one adversarial reviewer of an item. Reads only `git diff main...item/<slug> -- . ':!conformance/goldens'`, assumes it is wrong, lists defects and §2.3 violations. Never fixes |
 | `nashi-probe-author` | Sonnet 5.5 | Writes public and holdout probes and compile probes from the memo; repairs probes the oracle rejected; answers findings in probes. Never reads implementation code |
-| `nashi-implementer` | GPT-6.3-Astra (Codex) | Implements and applies review findings. Never reads the holdout. Never edits probes |
+| `nashi-implementer` | GPT-6.2-Sol (Codex) | Implements and applies review findings. Never reads the holdout. Never edits probes |
 | `nashi-supervisor` | Opus 5.5 | The human's console (§4.6) |
 
 Each role's standing instructions are in its agent definition, so the system prompt is the same for every task of that role; agents are not told to read sections of this file as a first step. Task-specific content goes at the end of the first user message, which ends with the fixed line `ITEM: <id>`. Nothing volatile (dates, progress, counters) goes into `CLAUDE.md`, an agent definition, or the start of a task message.

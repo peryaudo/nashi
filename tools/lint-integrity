@@ -87,12 +87,12 @@ REQUIRED_DENY = [
 ]
 FABLE, OPUS, SONNET, HAIKU = "claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"
 AVAILABLE_MODELS = [FABLE, OPUS, SONNET, HAIKU]
-ASTRA = "gpt-6.3-astra"  # run by Codex, not Claude Code: no part of the settings' list
+SOL = "gpt-6.2-sol"  # run by Codex, not Claude Code: no part of the settings' list
 # The models of PROMPT.md §4, which the human chose. Each role's is written in one place, the
 # model: field of its agent definition, and is this.
 REQUIRED_MODELS = {
     "nashi-planner": FABLE, "nashi-spec-author": OPUS, "nashi-reviewer": OPUS,
-    "nashi-probe-author": SONNET, "nashi-implementer": ASTRA, "nashi-supervisor": OPUS,
+    "nashi-probe-author": SONNET, "nashi-implementer": SOL, "nashi-supervisor": OPUS,
 }
 # The harness of each role that does not run in Claude Code (`harness:` of its definition, read by
 # harness/agent-run); a role not named here has no such line.
