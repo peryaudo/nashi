@@ -180,7 +180,9 @@ The overlay's storage and forwarding details are historical implementation detai
   `header_add_crlf_existing_*`, `header_add_cr_existing_*`, `header_add_lf_existing_*`)
   and dictionary assignment (`header_assign_crlf_absent_*`,
   `header_assign_crlf_existing_*`, `header_assign_bare_cr_lf_*`). The golden of each
-  is the statement of what that path does. Setting nil for an absent field
+  is the statement of what that path does. On a fresh request, setting a value with a bare CR
+  or appending a value with CRLF leaves an empty header dictionary
+  (`header_value_with_cr_*` and `header_add_crlf_absent_*`). Setting nil for an absent field
   creates an empty dictionary (`header_set_nil_on_absent_struct`). Contrary to a
   replacement reading of H5, assignment merges dictionaries, and assigning nil leaves
   the fields in place (`header_assign_replaces_struct`, `header_assign_nil_struct`).

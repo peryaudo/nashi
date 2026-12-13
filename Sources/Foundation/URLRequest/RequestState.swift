@@ -67,6 +67,7 @@ internal struct RequestState: Sendable {
     }
 
     mutating func setHeader(_ value: String?, for field: String) {
+        if allHTTPHeaderFields == nil { allHTTPHeaderFields = [:] }
         if let value, value.utf8.contains(where: { $0 == 10 || $0 == 13 }) { return }
         let folded = field.lowercased()
         let name = appendedHeaderNames[folded] ?? field
@@ -81,12 +82,12 @@ internal struct RequestState: Sendable {
     private mutating func storeHeader(_ value: String?, for field: String, archiveName: String? = nil) {
         let existing = headerKey(for: field)
         appendedHeaderNames[field.lowercased()] = archiveName
-        if allHTTPHeaderFields == nil { allHTTPHeaderFields = [:] }
         if let existing { allHTTPHeaderFields?.removeValue(forKey: existing) }
         allHTTPHeaderFields?[field] = value
     }
 
     mutating func addHeader(_ value: String, for field: String) {
+        if allHTTPHeaderFields == nil { allHTTPHeaderFields = [:] }
         guard !value.utf8.contains(where: { $0 == 10 || $0 == 13 }) else { return }
         let combined = self.value(for: field).map { $0 + "," + value } ?? value
         let previousWasSet = setHeaderNames.remove(field.lowercased()) != nil
