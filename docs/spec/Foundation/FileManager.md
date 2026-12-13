@@ -418,6 +418,12 @@ URL resource keys as strings
   `..._to_strings` and `..._scalar`, and `compile_URLResourceKey_bridge`. A holdout probe
   observes the same behavior with other inputs.
 
+Creation-date readback without read permission
+- U40. A creation date is set on a writable file, which then loses its read permission: does
+  `attributesOfItem(atPath:)` still return that date, another date or none, or fail, and does
+  the read leave the new mode in place? See `setAttributes_creation_date_then_mode_000`. A
+  holdout probe observes the same behavior with other inputs.
+
 ## Observed
 
 - U1. The shared instance has stable identity and a separately initialized manager is distinct.
@@ -683,9 +689,6 @@ URL resource keys as strings
   for it either: `st_birthtimespec` is a member of Darwin's `struct stat` that the Linux
   build of the same probe source does not have. It therefore needs an oracle host that
   relaunches between the write and the read. Until then, persistence on iOS is unverified.
-- Creation-date readback after removing read permissions. Settled by:
-  set a date on a writable file, change the mode to `0o000`, and record
-  the date and mode returned by `attributesOfItem(atPath:)`.
 - System package extensions beyond the U20 and U27 samples: no public list and
   no enumerating lookup is known. The list of system-declared types
   (https://developer.apple.com/documentation/uniformtypeidentifiers/system-declared-uniform-type-identifiers)
@@ -711,7 +714,7 @@ URL resource keys as strings
 ## Probes
 
 The probe author writes the compile probes the `compileProbe` fields name, and behavior probes
-for U1–U39. Every behavior probe works only below a directory it makes under
+for U1–U40. Every behavior probe works only below a directory it makes under
 `FileManager.default.temporaryDirectory` and masks that prefix in what it records.
 
 ## State on the target
