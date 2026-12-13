@@ -389,10 +389,10 @@ the probes themselves are the probe author's stage.
   `unarchiveObject(withFile:)` returns `nil` when no file is at the path [KUm].
 - D28. Once secure coding is on for an unarchiver, setting `requiresSecureCoding` to `false`
   raises; with it on, decoding a class that does not adopt `NSSecureCoding` raises (under the
-  policy that raises) [KUm `requiressecurecoding`]. The simulator allows turning off the
-  initial secure default before reading (Foundation/NotificationCenter `c1_archive_keyed`
-  and `c3_archive_no_object` both do so and decode successfully). See “Where the goldens contradict the pages”
-  for Y10b.
+  policy that raises) [KUm `requiressecurecoding`]. S11, Y10b and the
+  Foundation/NotificationCenter probes `c1_archive_keyed` and `c3_archive_no_object`
+  record successful decoding after turning off the initial secure default.
+  See “Where the goldens contradict the pages” for the transitions in S11.
 - D29. `finishDecoding()` ends the decoding; after it nothing more can be decoded [KUm]. The guide
   calls it before the unarchiver is released [G-Cr].
 - D30. `unarchivedObject(ofClass:from:)` and both `unarchivedObject(ofClasses:from:)` decode the
@@ -1845,10 +1845,12 @@ the documented answer as the expected one (S1, S2, F3, F5, F7, P10, R3, R11) are
 - D11, F5: `error` is not the first error met. Two `failWithError(_:)` calls in one
   `init(coder:)` (codes 42 and 43) leave `error` with code 43, the second, and a later
   `decodeInteger(forKey:)` of a key holding 5 answers 0 (`f5_fail_twice`).
-- D28, S6, Y10b. `s6_secure_defaults` records that `init(forReadingFrom:)` starts
-  with secure coding on. In `y10b_encodable_scalar_roundtrip` assigning false
-  immediately after this initializer returns normally. The probe records the
-  decoded values but does not read the flag back.
+- D28, S6, S11, Y10b. Before decoding starts, assigning `false` turns secure coding
+  off even after an explicit assignment of `true` on either initializer
+  (`s11_e_true_then_false`, `s11_h_with_true_then_false`). A keyed integer read returns 1
+  and preserves each initializer's default (`s11_f_read_flag`, `s11_k_with_read_flag`)
+  or an explicit setting of `true` (`s11_m_true_then_read`, `s11_l_with_true_then_read`).
+  After decoding starts the setter raises as described under “Ended the process”.
 - D30, F3: `unarchiveTopLevelObjectWithData(_:)` does not throw for data that is not an archive:
   for the empty input and for the ASCII bytes `"hello"` it returns `nil` without a throw
   (`f3_empty`, `f3_ascii`).
@@ -1898,7 +1900,10 @@ These cases lack direct observations. The inputs that would settle them are name
   `s11_b_false_fresh_decode`, `s11_e_true_then_false`, `s11_h_with_true_then_false`); after a
   keyed read, assigning it ends the process (see “Ended the process”). Assigning `false`, the
   initial value, after a read on a reader from `init(forReadingWith:)` has no observation; the
-  precondition there covers it.
+  precondition there covers it. Whether a presence check alone starts decoding is open.
+  Call `containsValue(forKey:)` on a fresh reader holding an integer under that key,
+  then assign `requiresSecureCoding = false` and read it back. The implementation
+  treats a presence check as a lookup.
 - Y2. The documented exceptions (D15, D25, D27): `unarchiveObject(with:)` and
   `init(forReadingWith:)` with data that is not an archive, a secure archiver asked
   to encode an object of a class that does not adopt `NSSecureCoding` with `encode(_:forKey:)`, a

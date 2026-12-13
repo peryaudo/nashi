@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// docs/spec/Foundation/NSCoding.md D23-D32, F1-F12, O3-O7, S1-S9.
+// docs/spec/Foundation/NSCoding.md D23-D32, F1-F12, O3-O7, S1-S11.
 // References index the archive's object table. Each initialization gets its own key space.
 
 import FoundationEssentials
@@ -23,11 +23,8 @@ open class NSKeyedUnarchiver: NSCoder {
     private var scope: DecodingScope
     private var decoded: [Int: Result<AnyObject?, any Error>] = [:]
     private var allowed: [AnyClass]?
-    // D28, S6 and Y10b. A fresh reader's secure default can be changed
-    // before secure coding is explicitly required or used for a read.
-    private enum Security { case initial, required, disabled }
-    private var security = Security.initial
-    private var secure: Bool { security != .disabled }
+    private var secure = true
+    private var startedDecoding = false
     private var finished = false
     private let empty = UnsafeMutablePointer<UInt8>.allocate(capacity: 1)
 
@@ -56,7 +53,7 @@ open class NSKeyedUnarchiver: NSCoder {
 
     private convenience init(legacyData data: Data) throws {
         try self.init(forReadingFrom: data)
-        security = .disabled
+        secure = false
         returningErrors = false
     }
 
@@ -72,8 +69,9 @@ open class NSKeyedUnarchiver: NSCoder {
     open override var requiresSecureCoding: Bool {
         get { secure }
         set {
-            precondition(security != .required || newValue)
-            security = newValue ? .required : .disabled
+            // S11. Even assigning the current value is forbidden after decoding starts.
+            precondition(!startedDecoding, "Cannot change secure coding after decoding has started")
+            secure = newValue
         }
     }
 
@@ -110,8 +108,12 @@ open class NSKeyedUnarchiver: NSCoder {
     }
 
     private func field(_ key: String) -> Any? {
+        startedDecoding = true
+        return lookupField(key)
+    }
+
+    private func lookupField(_ key: String) -> Any? {
         precondition(!finished)
-        if security == .initial { security = .required }
         guard error == nil else {
             scope.interrupted = true
             return nil
@@ -120,7 +122,7 @@ open class NSKeyedUnarchiver: NSCoder {
     }
 
     open override func containsValue(forKey key: String) -> Bool {
-        field(key) != nil
+        lookupField(key) != nil
     }
 
     private func corrupt<T>(_ fallback: T) -> T {
@@ -467,7 +469,7 @@ extension NSKeyedUnarchiver {
     @available(iOS, introduced: 9.0, deprecated: 12.0)
     @nonobjc public class func unarchiveTopLevelObjectWithData(_ data: Data) throws -> Any? {
         guard let reader = try? NSKeyedUnarchiver(forReadingFrom: data) else { return nil }
-        reader.security = .disabled
+        reader.secure = false
         defer { reader.finishDecoding() }
         return try reader.decodeTopLevelObject(forKey: NSKeyedArchiveRootObjectKey)
     }
