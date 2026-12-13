@@ -46,7 +46,7 @@ At `56c694375`, fresh runs of `make conform FILTER=Foundation/NSCoding` and
 `make build` through `harness/long-run` each reported `state=exited` and
 `exit=killed` after printing their tool invocation. The conformance run
 produced no probe count. Subsequent NSCoding conformance reruns through
-`b7f92b280` likewise reported `state=exited` and `exit=killed` without a probe count.
+`f744a260c` likewise reported `state=exited` and `exit=killed` without a probe count.
 The last reported public pass count remains 597/597 from the earlier target run.
 The oracle answers and remaining coverage gaps are recorded in
 [Unspecified](#unspecified-by-the-pages-and-answers-from-public-probes) and
