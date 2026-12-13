@@ -412,3 +412,12 @@ description from that file is reached through an Objective-C category in Nashi's
 Files changed: none.
 
 Files added: `Sources/Foundation/URLComponentsBridging.swift`.
+
+### `url-components-mutable-storage`
+
+The concrete components object now uses the mutex from
+`Sources/FoundationEssentials/URL/URLComponents_ObjC.swift`. Its snapshots serve the bridge
+and copies. Nashi's reference accessors write through a key path under the same lock
+(`docs/spec/Foundation/URLComponents.md`, U31).
+
+Files changed: `Sources/Foundation/URLComponentsBridging.swift`.

@@ -1,94 +1,108 @@
 // SPDX-License-Identifier: Apache-2.0
 // The initializers and properties of NSURLComponents, declared from
 // https://developer.apple.com/documentation/foundation/nsurlcomponents and its member pages
-// (docs/spec/Foundation/URLComponents.md, T4). Not implemented yet.
+// (docs/spec/Foundation/URLComponents.md, T4, U31 and A31).
 
 import ObjectiveC
 import FoundationEssentials
 internal import NashiRuntime
 
 extension NSURLComponents {
+    // Only the concrete class allocated by the Objective-C head has component storage (N10).
+    private func concrete(_ member: String = #function) -> _NSSwiftURLComponents {
+        guard let object = self as? _NSSwiftURLComponents else {
+            nashiUnimplemented("NSURLComponents.\(member)")
+        }
+        return object
+    }
+
+    private convenience init?(parsed: URLComponents?) {
+        guard let parsed else { return nil }
+        self.init()
+        concrete().set(\.self, parsed)
+    }
+
     public convenience init?(string URLString: String) {
-        nashiUnimplemented("NSURLComponents.init(string:)")
+        self.init(parsed: URLComponents(string: URLString))
     }
 
     public convenience init?(string URLString: String, encodingInvalidCharacters: Bool) {
-        nashiUnimplemented("NSURLComponents.init(string:encodingInvalidCharacters:)")
+        self.init(parsed: URLComponents(string: URLString, encodingInvalidCharacters: encodingInvalidCharacters))
     }
 
     public convenience init?(url: URL, resolvingAgainstBaseURL resolve: Bool) {
-        nashiUnimplemented("NSURLComponents.init(url:resolvingAgainstBaseURL:)")
+        self.init(parsed: URLComponents(url: url, resolvingAgainstBaseURL: resolve))
     }
 
     public convenience init?(URL url: URL, resolvingAgainstBaseURL resolve: Bool) {
-        nashiUnimplemented("NSURLComponents.init(URL:resolvingAgainstBaseURL:)")
+        self.init(url: url, resolvingAgainstBaseURL: resolve)
     }
 
     public var string: String? {
-        nashiUnimplemented("NSURLComponents.string")
+        concrete().components.string
     }
 
     public var url: URL? {
-        nashiUnimplemented("NSURLComponents.url")
+        concrete().components.url
     }
 
     public func url(relativeTo baseURL: URL?) -> URL? {
-        nashiUnimplemented("NSURLComponents.url(relativeTo:)")
+        concrete().components.url(relativeTo: baseURL)
     }
 
     public var fragment: String? {
-        get { nashiUnimplemented("NSURLComponents.fragment") }
-        set { nashiUnimplemented("NSURLComponents.fragment") }
+        get { concrete().components.fragment }
+        set { concrete().set(\.fragment, newValue) }
     }
 
     public var host: String? {
-        get { nashiUnimplemented("NSURLComponents.host") }
-        set { nashiUnimplemented("NSURLComponents.host") }
+        get { concrete().components.host }
+        set { concrete().set(\.host, newValue) }
     }
 
     public var encodedHost: String? {
-        get { nashiUnimplemented("NSURLComponents.encodedHost") }
-        set { nashiUnimplemented("NSURLComponents.encodedHost") }
+        get { concrete().components.encodedHost }
+        set { concrete().set(\.encodedHost, newValue) }
     }
 
     public var password: String? {
-        get { nashiUnimplemented("NSURLComponents.password") }
-        set { nashiUnimplemented("NSURLComponents.password") }
+        get { concrete().components.password }
+        set { concrete().set(\.password, newValue) }
     }
 
     public var path: String? {
-        get { nashiUnimplemented("NSURLComponents.path") }
-        set { nashiUnimplemented("NSURLComponents.path") }
+        get { concrete().components.path }
+        set { concrete().set(\.path, newValue ?? "") }
     }
 
     public var port: NSNumber? {
-        get { nashiUnimplemented("NSURLComponents.port") }
-        set { nashiUnimplemented("NSURLComponents.port") }
+        get { concrete().components.port.map { NSNumber(value: $0) } }
+        set { concrete().set(\.port, newValue?.intValue) }
     }
 
     public var query: String? {
-        get { nashiUnimplemented("NSURLComponents.query") }
-        set { nashiUnimplemented("NSURLComponents.query") }
+        get { concrete().components.query }
+        set { concrete().set(\.query, newValue) }
     }
 
     public var queryItems: [URLQueryItem]? {
-        get { nashiUnimplemented("NSURLComponents.queryItems") }
-        set { nashiUnimplemented("NSURLComponents.queryItems") }
+        get { concrete().components.queryItems }
+        set { concrete().set(\.queryItems, newValue) }
     }
 
     public var scheme: String? {
-        get { nashiUnimplemented("NSURLComponents.scheme") }
-        set { nashiUnimplemented("NSURLComponents.scheme") }
+        get { concrete().components.scheme }
+        set { concrete().set(\.scheme, newValue) }
     }
 
     public var user: String? {
-        get { nashiUnimplemented("NSURLComponents.user") }
-        set { nashiUnimplemented("NSURLComponents.user") }
+        get { concrete().components.user }
+        set { concrete().set(\.user, newValue) }
     }
 
     public var percentEncodedFragment: String? {
-        get { nashiUnimplemented("NSURLComponents.percentEncodedFragment") }
-        set { nashiUnimplemented("NSURLComponents.percentEncodedFragment") }
+        get { concrete().components.percentEncodedFragment }
+        set { concrete().set(\.percentEncodedFragment, newValue) }
     }
 
     @available(iOS, deprecated: 27.3)
@@ -98,64 +112,74 @@ extension NSURLComponents {
     @available(visionOS, deprecated: 27.3)
     @available(macCatalyst, deprecated: 27.3)
     public var percentEncodedHost: String? {
-        get { nashiUnimplemented("NSURLComponents.percentEncodedHost") }
-        set { nashiUnimplemented("NSURLComponents.percentEncodedHost") }
+        get { concrete().components.percentEncodedHost }
+        set { concrete().set(\.percentEncodedHost, newValue) }
     }
 
     public var percentEncodedPassword: String? {
-        get { nashiUnimplemented("NSURLComponents.percentEncodedPassword") }
-        set { nashiUnimplemented("NSURLComponents.percentEncodedPassword") }
+        get { concrete().components.percentEncodedPassword }
+        set { concrete().set(\.percentEncodedPassword, newValue) }
     }
 
     public var percentEncodedPath: String? {
-        get { nashiUnimplemented("NSURLComponents.percentEncodedPath") }
-        set { nashiUnimplemented("NSURLComponents.percentEncodedPath") }
+        get { concrete().components.percentEncodedPath }
+        set { concrete().set(\.percentEncodedPath, newValue ?? "") }
     }
 
     public var percentEncodedQuery: String? {
-        get { nashiUnimplemented("NSURLComponents.percentEncodedQuery") }
-        set { nashiUnimplemented("NSURLComponents.percentEncodedQuery") }
+        get { concrete().components.percentEncodedQuery }
+        set { concrete().set(\.percentEncodedQuery, newValue) }
     }
 
     public var percentEncodedUser: String? {
-        get { nashiUnimplemented("NSURLComponents.percentEncodedUser") }
-        set { nashiUnimplemented("NSURLComponents.percentEncodedUser") }
+        get { concrete().components.percentEncodedUser }
+        set { concrete().set(\.percentEncodedUser, newValue) }
     }
 
     public var percentEncodedQueryItems: [URLQueryItem]? {
-        get { nashiUnimplemented("NSURLComponents.percentEncodedQueryItems") }
-        set { nashiUnimplemented("NSURLComponents.percentEncodedQueryItems") }
+        get { concrete().components.percentEncodedQueryItems }
+        set { concrete().set(\.percentEncodedQueryItems, newValue) }
+    }
+
+    // Take the indices and their string from the same snapshot.
+    private func range(_ path: KeyPath<URLComponents, Range<String.Index>?>, member: String = #function) -> NSRange {
+        let snapshot = concrete(member).components
+        guard let text = snapshot.string, let bounds = snapshot[keyPath: path] else {
+            return NSRange(location: NSNotFound, length: 0)
+        }
+        let start = bounds.lowerBound.utf16Offset(in: text)
+        return NSRange(location: start, length: bounds.upperBound.utf16Offset(in: text) - start)
     }
 
     public var rangeOfFragment: NSRange {
-        nashiUnimplemented("NSURLComponents.rangeOfFragment")
+        range(\.rangeOfFragment)
     }
 
     public var rangeOfHost: NSRange {
-        nashiUnimplemented("NSURLComponents.rangeOfHost")
+        range(\.rangeOfHost)
     }
 
     public var rangeOfPassword: NSRange {
-        nashiUnimplemented("NSURLComponents.rangeOfPassword")
+        range(\.rangeOfPassword)
     }
 
     public var rangeOfPath: NSRange {
-        nashiUnimplemented("NSURLComponents.rangeOfPath")
+        range(\.rangeOfPath)
     }
 
     public var rangeOfPort: NSRange {
-        nashiUnimplemented("NSURLComponents.rangeOfPort")
+        range(\.rangeOfPort)
     }
 
     public var rangeOfQuery: NSRange {
-        nashiUnimplemented("NSURLComponents.rangeOfQuery")
+        range(\.rangeOfQuery)
     }
 
     public var rangeOfScheme: NSRange {
-        nashiUnimplemented("NSURLComponents.rangeOfScheme")
+        range(\.rangeOfScheme)
     }
 
     public var rangeOfUser: NSRange {
-        nashiUnimplemented("NSURLComponents.rangeOfUser")
+        range(\.rangeOfUser)
     }
 }

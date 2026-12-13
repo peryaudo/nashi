@@ -29,7 +29,7 @@ decides (PROMPT.md §3).
 
 ### M4 oracle coverage
 
-The oracle has run for U1 to U30, U32 and U34 (U31 has no probe yet). Every public probe under
+The oracle has run for U1 to U32 and U34 (A31 covers part of U31). Every public probe under
 `conformance/probes/Foundation/URLComponents/` has a golden under
 `conformance/goldens/Foundation/URLComponents/`, including the conditional casts and the
 class and bits of the resulting optional reference (A33) and the masked descriptions of
@@ -63,7 +63,7 @@ public golden records is under "Not probed".
 - M4 also covers the reference types `NSURLComponents` and `NSURLQueryItem`, their initializers
   `init()` and `init(name:value:)` respectively, copying, the query item's `name` and `value`,
   and conversions to and from the structures (T1). The other `NSURLComponents` members have
-  declarations in `api-docs` and on the target but no probes yet (U31, T4). Coding for
+  compile and behavior probes (U31, A31 and T4). Coding for
   `NSURLQueryItem` remains out of scope (`membersTranscribed: false`).
 - `URL` itself is the area `Foundation/URL`. Probes here use `URL(string:)`,
   `URL(string:relativeTo:)`, `absoluteString`, `relativeString`, `relativePath`, and `baseURL` only
@@ -337,7 +337,8 @@ holdout set.
   `{NSNotFound, 0}` when `string` or the range is `nil`, and `init?(string:)` and
   `init?(url:resolvingAgainstBaseURL:)` failing where the value's `init?(string:)` fails, the
   latter parsing the URL's `absoluteString` when `resolve` is true and its `relativeString`
-  otherwise. None of it is observed. Unspecified: confirm with a probe:
+  otherwise. A31 records the public observations, including the nil path and port setters.
+  N15 lists the remaining gaps. The following questions remain open.
   - (a) whether each getter of an object equals the value's member for the same input string
     (inputs: `https://u:p@h.example:8080/a%20b?q=1&r#f`, `mailto:a@b`, `//h/p`, the empty string),
     and `rangeOfHost` and `rangeOfPort` of the first as `location`/`length` pairs, and of a
@@ -576,6 +577,25 @@ the string `https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2F
   goldens agree with `copySwiftV1DemangledName` of Apple's objc4
   (https://github.com/apple-oss-distributions/objc4, runtime/objc-runtime-new.mm), which reads
   only the `_TtC<module><class>` form of a top-level class as `Module.Class`.
+- A31 (U31). The public probes of concrete `NSURLComponents` objects record the following.
+  - `NSURLComponents_members_getters` parses
+    `https://u:p@example.com:8080/a/b?x=1&y=2#frag`. Both `string` and the URL's
+    `absoluteString` equal the input. The scheme is `https`, user `u`, password `p`, host
+    `example.com`, integer port 8080, path `/a/b`, query `x=1&y=2` and fragment `frag`.
+  - `NSURLComponents_members_ranges` uses the same text with query `x=1`. In that component
+    order the location and length pairs are (0,5), (8,1), (10,1), (12,11), (24,4),
+    (28,4), (33,3) and (37,4). A new object's host range has location `NSNotFound`
+    (recorded as −1) and length 0.
+  - `NSURLComponents_members_init_failable` gets nil for `http://a b`. With the URL
+    `https://example.com/x?y=1` and resolution off it reads host `example.com` and query `y=1`.
+  - `NSURLComponents_members_setters` builds `http://example.org:81/p%20q?a=b#f`
+    with path `/p q`. The encoded path is `/p%20q` and the integer port is 81.
+    Assigning nil clears the port and makes the path read as an empty string.
+  - `NSURLComponents_members_query_items` sets the pairs (`a b`, `c&d`) and (`e`, nil).
+    It reads `a b=c&d&e` and `a%20b=c%26d&e` as the decoded and encoded queries.
+    Both item arrays have two elements.
+  - `compile_NSURLComponents_init_url_resolvingAgainstBaseURL` records compilation of
+    the lower-case `url:` initializer. It does not exercise the separate `URL:` spelling.
 - A32 (U32). `description` and `debugDescription` of an `NSObject` subclass instance are the
   same text, `<` the name `NSStringFromClass(_:)` gives (A30) `: 0x` the address `>`, for each
   kind: `<<module>.URLComponentsDescTop: 0x<address>>` for a top-level class,
@@ -604,8 +624,7 @@ The following gaps include the answers from later runs where a public golden now
 
 - N1 to N4 are now the items U22 to U25, which the oracle run answered (A22 to A25).
 - N5. The units of the ranges when `string` is not ASCII; no input is known that makes it so.
-- N6 to N8 are now the items U27 to U29 (A27 to A29). The members of `NSURLComponents` that
-  T4 transcribes have no probe and no golden: U31.
+- N6 to N8 are now the items U27 to U29 (A27 to A29). A31 covers the concrete object members of T4.
 - N9. For `final class Sub: NSURLComponents {}`, A33 answers the class and zero-bit
   questions for the conditional cast from `Any`. Whether a direct
   `let object = Sub().copy(with: nil) as AnyObject` has zero reference bits on iOS remains
@@ -627,7 +646,7 @@ The following gaps include the answers from later runs where a public golden now
   that calls `super.init()` keeps its object and its stored properties (the target's `tag` reads
   7), as the target test program checks. The conversion of either object to `URLComponents` is
   `nashiUnimplemented` in all three conversions: no golden records it, and swift-foundation reads
-  such an object's own properties, whose bodies are unimplemented (T4); only an object of
+  such an object's own properties, which have no storage on this subclass (T4). Only an object of
   `_NSSwiftURLComponents` hands over its value. Oracle request 001797124854670-89ec35d2 reports
   that `NSURLComponents_subclass_convert_inherited` and `..._convert_designated` ended the
   process on an uncaught Objective-C exception before recording; no value of the conversion is
@@ -713,6 +732,19 @@ The following gaps include the answers from later runs where a public golden now
   pointer before masking and record a copied item with name `a b` and value `%2B&`.
   Also compare a bridged item with an empty value to the direct case.
 
+- N15. A31 leaves the other inputs in U31 (a)–(f) open, including invalid assignments,
+  non-ASCII ranges, the encoding flag, relative resolution, the upper-case initializer
+  spelling and number identity. The target delegates to the value type [OSS-pin] with
+  the path, port and range conversions of [OSS-objc]. Both URL initializer spellings
+  use the same resolution flag. Invalid setters use the value type's validation.
+  To check mutation across bridges, copy a bridged object, change its encoded path and
+  compare the earlier value and copy with a fresh conversion. Set `percentEncodedPath`
+  to nil to check the empty path. Read `rangeOfPath` after setting a relative path
+  on an object with a host to check the missing-string case. For numeric limits compare
+  each port with the input number's `intValue` for 42.75, NaN, both infinities,
+  `Double.greatestFiniteMagnitude` and `UInt64.max`. Negative conversions reach the
+  value type's negative-port precondition on the target. These are target choices.
+
 ## Ended the process
 
 Oracle request 001797124854670-89ec35d2 ran three public probes of a program's own subclass of
@@ -743,9 +775,9 @@ is recorded for any of their inputs:
   copy (a probe that only makes that cast and records `true` after it: returns, or stops) or from
   the load of its word. N9 stays open.
 
-No other call of this area is recorded as ending the oracle host's process. The target ends the process on one
-precondition, which [OSS-pin] states and no golden records: the unconditional conversion of a
-`nil` `NSURLQueryItem` to `URLQueryItem` (T1; [OSS-pin] unwraps it by force).
+No other call of this area is recorded as ending the oracle host's process. The target also
+stops on unconditional conversion of a nil `NSURLQueryItem` to `URLQueryItem` (T1).
+[OSS-pin] unwraps it by force. No golden records that conversion.
 
 ## Retired probes
 
@@ -767,10 +799,7 @@ Two public probes, `NSURLComponents_subclass_convert_inherited` and
 `NSURLComponents_subclass_convert_designated`, asked the conversion again under new names; on
 oracle request 001797124854670-89ec35d2 both ended the process on an uncaught Objective-C
 exception ("Ended the process"), so the conversion of such an object stops the process on the
-oracle and N10's value questions have no recorded answer. U31 now has one compile probe per member
-(`compile_NSURLComponents_<member>`; the `URL:` spelling shares the `url:` probe, since Swift
-imports both as `url:`) and behavior probes `NSURLComponents_members_getters`, `_setters`,
-`_ranges`, `_init_failable` and `_query_items`; all await the oracle.
+oracle and N10's value questions have no recorded answer. A31 records the U31 behavior probes.
 
 ## Probes
 
@@ -928,13 +957,14 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
   `url_password_unescaped_colon` and `url_password_escaped_colon` of this area judge that change
   in public probes (A29). Listing `Foundation/URL` belongs to that area's own item.
 - T4. The initializers and properties of `NSURLComponents` ([D-ref-members]) are transcribed
-  into `api-docs` (32 entries, each with `compileProbe` null until its compile probe exists) and
-  declared in `Sources/Foundation/URLComponents/NSURLComponentsMembers.swift` in an extension of
-  the class, every body `nashiUnimplemented("NSURLComponents.<member>")`. Their behavior is U31.
-  Notes for the implementer:
+  into `api-docs` (32 entries, 31 compile probes). The extension in
+  `Sources/Foundation/URLComponents/NSURLComponentsMembers.swift` implements them on the
+  concrete class (U31, A31, N15). The concrete object protects its value with a mutex
+  [OSS-objc]. Reads, copies and bridges take snapshots. Setters update one field under
+  the lock, reading a supplied number's `intValue` before locking.
   - The declarations sit in an extension, so a program's own subclass cannot override them; on
     the oracle they are open members of an Objective-C class. Moving them into the class body
-    (as `open`) is the implementer's, together with their bodies.
+    (as `open`) remains an implementation gap for caller-defined subclasses (N10).
   - The initializers are declared `convenience`; [D-ref-members] does not say which are
     designated, except that it lists one `init(URL:resolvingAgainstBaseURL:)` page as
     `convenience`. With `init()` the one designated initializer (A28, N10), a subclass that writes

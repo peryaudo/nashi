@@ -74,6 +74,16 @@ if CommandLine.arguments.count == 2 && CommandLine.arguments[1] == "url-init" {
     exit(0)
 }
 
+// U31. Port setters read NSNumber.intValue before applying URLComponents validation.
+if CommandLine.arguments.count == 2 {
+    switch CommandLine.arguments[1] {
+    case "negative-port": NSURLComponents().port = NSNumber(value: -1)
+    case "negative-infinity-port": NSURLComponents().port = NSNumber(value: -Double.infinity)
+    case "unsigned-overflow-port": NSURLComponents().port = NSNumber(value: UInt64.max)
+    default: break
+    }
+}
+
 if CommandLine.arguments.count == 2 && CommandLine.arguments[1] == "item-description" {
     func verify(_ item: NSURLQueryItem, _ fields: String) {
         let address = Unmanaged.passUnretained(item).toOpaque()
@@ -140,6 +150,38 @@ check(URLComponents._conditionallyBridgeFromObjectiveC(object, result: &conditio
 var forced: URLComponents?
 URLComponents._forceBridgeFromObjectiveC(object, result: &forced)
 check(forced == value, "the forced conversion")
+
+// The mutable object, a prior bridge and a copy have independent component values.
+object.percentEncodedPath = "/some%20text"
+check(object.path == "/some text", "the encoded setter updates the decoded path")
+check((object as URLComponents).percentEncodedPath == "/some%20text", "a new bridge sees mutations")
+check((copied as URLComponents) == value && forced == value, "the copy and earlier bridge keep their values")
+copied.percentEncodedPath = nil
+check(copied.path == "" && object.path == "/some text", "clearing the copy's path leaves the original alone")
+object.percentEncodedQueryItems = [URLQueryItem(name: "a%26b", value: "%3D")]
+check(object.queryItems == [URLQueryItem(name: "a&b", value: "=")], "encoded query items decode")
+object.path = "relative"
+let missing = object.rangeOfPath
+check(object.string == nil && missing.location == NSNotFound && missing.length == 0, "no range without a string")
+
+let base = URL(string: "https://host/a/")!
+let relative = URL(string: "b", relativeTo: base)!
+let unresolved = NSURLComponents(url: relative, resolvingAgainstBaseURL: false)!
+check(unresolved.string == "b", "keep a relative reference")
+check(unresolved.url(relativeTo: base)?.absoluteString == "https://host/a/b", "resolve against a supplied base")
+check(NSURLComponents(url: relative, resolvingAgainstBaseURL: true)?.string == "https://host/a/b", "resolve at construction")
+check(NSURLComponents(string: "a b", encodingInvalidCharacters: false) == nil, "strict parsing rejects a space")
+check(NSURLComponents(string: "a b", encodingInvalidCharacters: true)?.percentEncodedPath == "a%20b", "repair a space")
+
+let ports = NSURLComponents()
+ports.port = NSNumber(value: 42.75)
+check(ports.port?.intValue == 42, "fractional port truncates")
+ports.port = NSNumber(value: Double.nan)
+check(ports.port?.intValue == 0, "NaN port uses NSNumber's zero")
+ports.port = NSNumber(value: Double.infinity)
+check(ports.port?.intValue == Int.max, "infinite port saturates")
+ports.port = NSNumber(value: Double.greatestFiniteMagnitude)
+check(ports.port?.intValue == Int.max, "large finite port saturates")
 
 // A program's own subclass gets an object of its class; its conversion is not implemented.
 let own = OwnComponents()

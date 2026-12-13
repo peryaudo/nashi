@@ -9,25 +9,34 @@
 // Sources/FoundationEssentials/URL/URLComponents.swift (the two bridges) and
 // Sources/FoundationEssentials/URL/URLComponents_ObjC.swift (their concrete classes).
 // Changed by Nashi to build in Foundation with Nashi's base classes,
-// immutable component storage, query item storage in the base class and
+// query item storage in the base class and
 // description dispatch in NSURLComponents.m. See docs/spec/Foundation/URLComponents.md, T1 and N14.
 
 import ObjectiveC
 import FoundationEssentials
 internal import NashiRuntime
+internal import Synchronization
 
 /// The concrete class shared by NSURLComponents.m and the bridge (A27, A28).
 @objc(_NSSwiftURLComponents)
 internal final class _NSSwiftURLComponents: NSURLComponents {
-    internal let components: URLComponents
+    private let lock: Mutex<URLComponents>
+
+    internal var components: URLComponents {
+        lock.withLock { $0 }
+    }
+
+    internal func set<Field: Sendable>(_ path: WritableKeyPath<URLComponents, Field>, _ value: Field) {
+        lock.withLock { $0[keyPath: path] = value }
+    }
 
     internal init(components: URLComponents) {
-        self.components = components
+        lock = Mutex(components)
         super.init()
     }
 
     override init() {
-        components = URLComponents()
+        lock = Mutex(URLComponents())
         super.init()
     }
 
