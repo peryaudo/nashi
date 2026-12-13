@@ -882,9 +882,10 @@ so it supplied no verdict for the current public probes.
 The next worker run, tracked as `filemanager`, also reported `state=exited`
 and `exit=killed` before the target judge printed a verdict.
 
-The latest `make conform FILTER=Foundation/FileManager` run also ended with
-`state=exited` and `exit=killed` after printing only the command invocation.
-The current public suite still has no verified target verdict.
+The latest rerun, tracked as `filemanager-verify`, printed only
+`tools/conform --filter Foundation/FileManager` before `harness/long-run wait`
+reported `state=exited` and `exit=killed`. The current public suite still has
+no verified target verdict.
 
 The kept branch's API index still differs from main for `FileManager` and
 `FileManagerDelegate`. Main has one entry for each type, while the kept branch
