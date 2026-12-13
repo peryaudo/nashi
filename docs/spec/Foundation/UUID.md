@@ -298,12 +298,10 @@ golden of that text; each is repaired under its id.
   `compile_NSUUID_init_coder_label`. Two additional entries with Apple documentation URLs
   describe the unavailable capitalised initializers below. The four bridging requirements with OSS-bridge
   URLs name `compile_bridge_*` probes with goldens.
-- `Foundation/UUID` appears once in `conformance/TARGET_AREAS.txt`. The last completed
-  `make conform FILTER=Foundation/UUID` run reported `Foundation/UUID: public 186/186 PASS`
-  against the Nashi target, including the Linux compile check for `random(using:)`.
-  Subsequent reruns produced no new verdict. The latest `harness/long-run start` for
-  `make conform FILTER=Foundation/UUID` reported `start=ok`, and the first
-  `harness/long-run wait uuid-conform` reported `state=exited` and `exit=killed`.
+- `Foundation/UUID` appears once in `conformance/TARGET_AREAS.txt`. At commit `31de9a9f8`,
+  `make conform FILTER=Foundation/UUID`, run through `harness/long-run`, exited 0 and reported
+  `Foundation/UUID: public 186/186 PASS` against the Nashi target, including the Linux compile
+  check for `random(using:)`. This says nothing about the Apple signature (below).
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
   not declare the method (K5), so the probe names it on Darwin only under `compiler(>=6.3)`: its
   golden of Xcode 26.3 attests nothing about the signature, which rests on D-random and OSS until
