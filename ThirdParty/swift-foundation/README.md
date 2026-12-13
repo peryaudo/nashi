@@ -658,3 +658,10 @@ Use the upstream Calendar formatting, which prints the stored time zone's
 description. The `Foundation/TimeZone/calendar_description_zero_offset_zones`
 golden records the distinctions between zero-offset zone representations after
 the calendar changes zones.
+
+DateComponents uses the same calendar formatter with the identifier for a
+nested zero-offset fixed zone, as recorded by
+`Foundation/DateComponents/description_calendar_and_time_zone`.
+
+Files changed: `Sources/FoundationEssentials/Calendar/Calendar.swift` and
+`Sources/FoundationEssentials/Calendar/DateComponents.swift`.

@@ -353,6 +353,10 @@ explicitly; no probe depends on the default locale (PROMPT.md §7.1). The oracle
   following it, the cached `system`, the change notification): the oracle cannot change the
   simulator's zone during a probe.
 
+- C5. The calendar field of DateComponents has no comparison across the U42
+  initializers. Assign each U42 calendar to DateComponents and print it with
+  and without an explicit DateComponents time zone to settle that formatting.
+
 ## Ended the process
 
 Source: the oracle run `001797200144790-1988b3ed` of this area. One public probe ended the oracle
@@ -518,7 +522,7 @@ Only what the cited goldens record (R70); everything else is open above.
   standard style, a seasonal zone whose ICU long standard name is Greenwich Mean Time
   uses the short localized name. The London goldens show this in `names_ar_eg_posix`,
   `names_en_gb_ja_jp`, and `names_fr_fr_de_de`.
-- Calendar descriptions use the stored time zone's description. An assignment of an
-  equal time zone retains the previous value, so assigning GMT directly under the
-  pinned zone can keep the current zone text `GMT`. A change from another zone
-  stores the new value and uses its text (U42).
+- Standalone Calendar descriptions use the stored time zone's description (U42).
+  For a nested calendar with a fixed zero-offset zone, DateComponents uses the
+  zone identifier in the calendar field, as recorded by
+  `Foundation/DateComponents/description_calendar_and_time_zone`.
