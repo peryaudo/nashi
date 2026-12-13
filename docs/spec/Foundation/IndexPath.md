@@ -229,6 +229,33 @@ Each item names the inputs whose answers settle it. Paths are written as their i
   `NSIndexPath` cast `as? [IndexPath]`: succeeds, values.
 - U34. `String(describing:)` of a bridged `NSIndexPath` against U18's text: identical or not.
 
+### Identity, secure coding, malformed archives and signed descriptions
+
+- U35. `===` between two separate `init(indexes:length:)` calls with equal indexes: three, four,
+  ten and a hundred nodes; `[8191]`, `[8192]`, `[8192, 1]`, `[1, 8192]`, `[8192, 8192]`, three
+  nodes of 1048576 and `[1 << 32]`; `[-1]`, `[-1, -2]`, `[Int.min]`, `[Int.max]`,
+  `[Int.min, Int.max]`, `[1, -1, 1]`. Shared or not, per input. Probes `ns_identity_long_paths`,
+  `ns_identity_large_indexes`, `ns_identity_signed_extremes`.
+- U36. A path unarchived while its original is alive, for `[]`, `[5]`, `[1, 2]`, `[1, 2, 3]`,
+  three nodes of 8192 and `[-1, Int.min]`: the same object or a fresh equal one. Probe
+  `ns_identity_decoded_against_live`.
+- U37. `===` between a base instance and a subclass instance, and between two subclass
+  instances, all of `[1, 2]`. Probe `ns_identity_base_and_subclass`.
+- U38. Secure archiving of a subclass that overrides `supportsSecureCoding` (returning true) and
+  `init(coder:)`: archived or the error code, what decoding gives, and how often the override of
+  `init(coder:)` runs. Probe `ns_subclass_archive_secure_coding_declared`.
+- U39. Unarchiving hand-written XML keyed archives of `NSIndexPath` that have a negative
+  `NSIndexPathLength`; lack the value, the data, the length or some of the indexes; end inside a
+  variable-length integer; hold one wider than 64 bits; or have bytes after the last index:
+  the decoded path, or the error domain and code. Each probe includes a control archive. Probes
+  `ns_decode_negative_count`, `ns_decode_missing_value`, `ns_decode_truncated_varint`,
+  `ns_decode_overflowing_varint`, `ns_decode_trailing_bytes`.
+- U40. The XML element written under `NSIndexPathValue` for one-node paths of -1, `Int.min` and
+  `Int.max`, and the index decoded from it: signed or unsigned. Probe
+  `ns_archive_negative_singleton`.
+- U41. `description` and `debugDescription` of `[-1]` and `[Int.min, Int.max]`: signed decimals,
+  unsigned ones or another form. Probe `ns_description_signed_indexes`.
+
 ## Not probed
 
 - C1. One-node subscript get or set at a position outside `0..<count` (for example `[1, 2][2]`,
@@ -247,23 +274,10 @@ Each item names the inputs whose answers settle it. Paths are written as their i
   decoder's own error, belonging to `Foundation/JSONDecoder`; not probed here.
 - C6. Vary large first and last indexes together to distinguish how their contributions
   combine when their shifted fields overlap. Compare equal base and subclass instances.
-- C7. The three identity pairs in U22 establish sharing for those inputs. Compare separate
-  constructions of longer paths and signed extremes, a base instance and a subclass instance
-  with the same indexes, and a decoded `[1, 2]` against its live original. The implementation
-  shares live base-class paths by value, initializes subclasses separately, and decodes into a
-  fresh object.
 - C8. Construct a custom unkeyed coder that records the type encodings and values passed by
   `encode(with:)`. Decode through a matching reader to determine whether unkeyed archives work.
 - C9. For a two-node path, insert at `1..<1` and replace `1..<2` with a path of two or more nodes.
   These cases extend the range replacement coverage of U8.
-- C10. Try secure archiving of a subclass that explicitly overrides
-  `supportsSecureCoding` to return true. Use a custom keyed coder to determine
-  where inherited coding rejects the subclass.
-- C11. Decode malformed keyed archives with negative counts, missing values, truncated or
-  overflowing variable-length integers, and extra trailing bytes to determine the error
-  for each. Archive a negative singleton to check the signed scalar representation.
-- C12. Describe `NSIndexPath(index: -1)` and a path containing both `Int.min` and
-  `Int.max` to check how the reference description renders signed indexes.
 
 ## Oracle answers
 
