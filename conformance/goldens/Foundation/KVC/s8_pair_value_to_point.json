@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/s8_pair_value_to_point",
+  "records": [
+    {
+      "key": "x",
+      "kind": "value",
+      "value": 1.5
+    },
+    {
+      "key": "y",
+      "kind": "value",
+      "value": -2.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d0842dc8fbded06c8f267bc60bb69ecc3736dacb2f968e728fc2b240532b18f"
+}
