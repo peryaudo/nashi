@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CombineMemberLookup/map",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "Combine.Publishers.Map<Combine.Published<Swift.Int>.Publisher, Swift.Int>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36481b531dc0e1dd3f836bccddd5a2a01be3140ee3ea44679609ddf396cac947"
+}

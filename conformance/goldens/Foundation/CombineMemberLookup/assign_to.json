@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CombineMemberLookup/assign_to",
+  "records": [
+    {
+      "key": "mirror",
+      "kind": "value",
+      "value": [4, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b8533f373848d9fd6ae4d51a402e9557e0419463c788cd4624a927c6119a537"
+}

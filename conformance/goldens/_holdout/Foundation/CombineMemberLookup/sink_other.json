@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CombineMemberLookup/sink_other",
+  "records": [
+    {
+      "key": "titles",
+      "kind": "value",
+      "value": ["draft", "final", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8875acddaf1d3ce03401a467c8cebefd130e2d90307a5e49b3eed256a1998ff1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CombineMemberLookup/sink",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [3, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1014907ef470d051dd5a18aa7c7d1cdac9f3aa922af893f8a28b33035e3741d"
+}
