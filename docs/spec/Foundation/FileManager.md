@@ -671,6 +671,10 @@ Creation-date readback without read permission
   casts to its own type and fails the cast to a string array.
   `URLResourceKey_bridge_scalar` records failure for both scalar casts.
 
+- U40. `setAttributes_creation_date_then_mode_000` records successful file creation,
+  creation-date write, change to mode `0o000`, and attribute read. The date reads
+  back as 1,000,000,000 seconds since 1970 and the mode still reads as `0o000`.
+
 ## Not probed
 
 - `isExecutableFile` and `isDeletableFile` on items of other owners, `setAttributes` of owner and
