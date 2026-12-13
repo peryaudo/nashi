@@ -375,9 +375,9 @@ Errors
 - U12. `linkItem_file_counts` records a reference count of two for both names and equal
   file numbers. `linkItem_directory` records success and both directory trees, including
   the nested file in each tree.
-- U13. `removeItem_symlink_to_directory` records success and an empty tree. The setup
-  attempts to write the target's child without creating its parent directory, so this
-  golden does not establish that removal preserves an existing target.
+- U13. `removeItem_symlink_to_directory` creates a directory and its child, then removes
+  a symbolic link to the directory. The refreshed golden records success, a remaining
+  tree of `d` and `d/a`, and unchanged child contents (`x`).
 - U14. The pointer form reports files and links to files as non-directories and directories
   and links to directories as directories. A dangling link or missing item returns false.
   The empty string and unexpanded tilde forms return false. A trailing slash succeeds for a
@@ -465,9 +465,6 @@ Errors
 
 ## Not probed
 
-- Removal of a symbolic link to an existing directory (U13). Create the target directory
-  and its child, verify both exist before calling `removeItem` on the link, then record
-  the remaining tree.
 - `isExecutableFile` and `isDeletableFile` on items of other owners, `setAttributes` of owner and
   group, `.immutable` and `.appendOnly`: the simulator's process owns every item it makes; items
   owned by others are outside its sandbox. Settled by: nothing a probe of the sandbox can make.
@@ -528,7 +525,3 @@ The flow's `make conform FILTER=Foundation/FileManager` exited 2. It reported
 `enumerator_url_skips_package_descendants`. These probes observe descent for particular
 directories in the oracle app. Implementing classification for arbitrary directories requires
 a general rule or a complete authoritative source for the suffix domain (R68).
-
-Review answer (symbolic-link removal): `removeItem_symlink_to_directory` now creates the target
-directory and its child before linking, and records that both survive removal of the link.
-The package-classification finding stays answered above: no general rule is observable from probe files.
