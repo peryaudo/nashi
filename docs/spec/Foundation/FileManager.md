@@ -887,7 +887,10 @@ The latest rerun, tracked as `filemanager-verify`, printed only
 reported `state=exited` and `exit=killed`. The current public suite still has
 no verified target verdict.
 
-The kept branch's API index still differs from main for `FileManager` and
-`FileManagerDelegate`. Main has one entry for each type, while the kept branch
-has 73 and 18 entries respectively, counting members and conformances.
-ADR-0137 assigns the reconciliation to the spec author before landing.
+The API index entries of the types `FileManager` and `FileManagerDelegate` are
+the same as main's, so the reconciliation of ADR-0137 is done. The branch's
+further entries for their members and conformances are this area's own additions.
+A rebase of the branch onto main `092113d47`, rehearsed in a throwaway clone with
+the repository's merge drivers, ended without a conflict and left every entry of
+main's `api-docs/Foundation.json` unchanged, with one entry for each of the two
+types. The rehearsal ran no build or probe.
