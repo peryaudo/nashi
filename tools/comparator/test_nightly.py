@@ -8,6 +8,7 @@ import io
 import itertools
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -177,25 +178,56 @@ class Record(Case):
         self.assertEqual(self.tree.listed(), [])
         self.assertEqual(self.tree.listed(HOLDOUT), ["M/A/" + SECRET])
 
-    def run_nightly(self):
+    def run_nightly(self, completed=None):
         done = self.conform()
         command = nightly()
         out = io.StringIO()
+        run = subprocess.run
         with tempfile.TemporaryDirectory() as root, mock.patch.object(command, "ROOT", root), \
                 mock.patch.object(command, "subprocess") as process, mock.patch.object(command, "git", return_value="123456789"), \
                 mock.patch.object(sys, "argv", ["nightly", "2026-12-12"]), contextlib.redirect_stdout(out):
             for path in command.RECORD:
                 os.makedirs(os.path.dirname(os.path.join(root, path)), exist_ok=True)
             backlog = os.path.join(root, "BACKLOG.md")
-            self.tree.write(backlog, "- [ ] existing\n")
+            header = "" if completed is None else f"## Completed milestones: M{completed}\n"
+            self.tree.write(backlog, header + "- [ ] existing\n")
+
+            def git(*args):
+                return run(["git", *args], cwd=root, env=git_env(root), check=True,
+                           capture_output=True, text=True).stdout
+
+            if completed is not None:
+                git("init", "-q", "-b", "main")
+                git("config", "core.hooksPath", ".git/hooks")
+                hook = os.path.join(os.path.dirname(NIGHTLY), "..", "harness", "git-hooks", "commit-msg")
+                shutil.copy2(hook, os.path.join(root, ".git", "hooks", "commit-msg"))
+
+            def run_step(args, **kwargs):
+                if args == done.args:
+                    return done
+                if completed is not None and args[0] == os.path.join(root, "harness", "commit-main"):
+                    git("add", "--", "BACKLOG.md")
+                    git("commit", "-qm", args[-1], "--", "BACKLOG.md")
+                return subprocess.CompletedProcess(args, 0)
+
             process.check_output.return_value = self.tree.root
-            process.run.side_effect = lambda args, **kw: done if args == done.args else subprocess.CompletedProcess(args, 0)
+            process.run.side_effect = run_step
             self.assertEqual(command.main(), 0)
             process.run.assert_any_call(done.args, cwd=self.tree.root, capture_output=True, text=True)
+            if completed is not None:
+                subject = git("log", "-1", "--format=%s").rstrip("\n")
+                self.assertEqual(subject, "[M0][nightly] Record the full run of 2026-12-12")
+                self.assertLessEqual(len(subject), 72)
+                body = git("log", "-1", "--format=%b").splitlines()
+                self.assertIn("Nightly date: 2026-12-12", body)
+                self.assertIn(f"Milestone: M{int(completed) + 1}", body)
             with open(backlog) as f:
                 lines = f.read().splitlines()
             self.assertNotIn(SECRET, out.getvalue() + str(lines))
             return json.loads(out.getvalue()), lines
+
+    def test_nightly_commit_subject_fits_with_an_oversized_milestone(self):
+        self.run_nightly(completed="9" * 80)
 
     def test_nightly_reports_varying_areas_without_a_regression_item_even_if_the_full_run_passed(self):
         self.probe("M/A/" + SECRET, "PPF", True, HOLDOUT)

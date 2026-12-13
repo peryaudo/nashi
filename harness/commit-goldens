@@ -18,4 +18,14 @@ done
 [ ${#paths[@]} -gt 0 ] || exit 0
 git add -A -- "${paths[@]}"
 git diff --cached --quiet -- "${paths[@]}" && exit 0
-git commit -q -m "[M$1][conformance] Record the goldens of $2" -m "The oracle answered the probes of the area." -- "${paths[@]}"
+subject="[M$1][conformance] Record the goldens of $2"
+if (( ${#subject} > 72 )); then
+  subject="[M$1][conformance] Record the goldens"
+fi
+# Preserve an oversized milestone in the body.
+if (( ${#subject} > 72 )); then
+  subject="[M0][conformance] Record the goldens"
+fi
+git commit -q -m "$subject" -m "The oracle answered the probes of the area.
+Area: $2
+Milestone: M$1" -- "${paths[@]}"

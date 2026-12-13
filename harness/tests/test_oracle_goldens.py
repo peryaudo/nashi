@@ -826,6 +826,30 @@ class CommitGoldensScriptTest(unittest.TestCase):
     def head(self):
         return self.git("rev-parse", "HEAD").strip()
 
+    def test_commit_subject_fits_with_the_real_hook(self):
+        self.git("config", "core.hooksPath", ".git/hooks")
+        shutil.copy2(os.path.join(HARNESS, "git-hooks", "commit-msg"),
+                     os.path.join(self.repo, ".git", "hooks", "commit-msg"))
+        long_number = "9" * 80
+        for number, area, subject in (
+            ("4", "Foundation/NSSet", "[M4][conformance] Record the goldens of Foundation/NSSet"),
+            ("4", "Foundation/DateComponentsFormatter", "[M4][conformance] Record the goldens"),
+            ("4", "Foundation/" + "A" * 189, "[M4][conformance] Record the goldens"),
+            (long_number, "Foundation/NSSet", "[M0][conformance] Record the goldens"),
+        ):
+            with self.subTest(number=number, area=area):
+                self.write(f"conformance/goldens/{area}/a.json", number + "\n")
+                before = self.head()
+                ran = self.commit_goldens(number, area)
+                self.assertEqual(ran.returncode, 0, ran.stderr)
+                self.assertNotEqual(self.head(), before)
+                actual = self.git("log", "-1", "--format=%s").rstrip("\n")
+                self.assertEqual(actual, subject)
+                self.assertLessEqual(len(actual), 72)
+                body = self.git("log", "-1", "--format=%b").splitlines()
+                self.assertIn(f"Area: {area}", body)
+                self.assertIn(f"Milestone: M{number}", body)
+
     def test_goldens_and_quarantine_are_committed_and_nothing_else(self):
         self.write("conformance/goldens/Foundation/NSSet/a.json", "{}\n")
         self.write("conformance/quarantine.txt", "x\n")

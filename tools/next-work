@@ -83,9 +83,15 @@ def main():
             del lines[found[0]]
         else:
             lines[found[0]] = "- [!]" + STUCK.sub("", lines[found[0]][5:]) + " -- stuck: %s" % " ".join(args[2].split())
-        subject = "[M%d][backlog] %s %s" % (milestone(lines), "Close" if args[0] == "--done" else "Mark stuck", args[1])
+        number = milestone(lines)
+        action = "Close" if args[0] == "--done" else "Mark stuck"
+        subject = f"[M{number}][backlog] {action} {args[1]}"
+        if len(subject) > 72 or subject.endswith("."):
+            subject = f"[M{number}][backlog] {action} item"
+        if len(subject) > 72:
+            subject = f"[M0][backlog] {action} item"
         body = "The item landed on main; its line is deleted." if args[0] == "--done" else "The item did not land: %s. Its branch is kept." % args[2]
-        return commit_backlog("\n".join(lines), subject[:72] + "\n\n" + body)
+        return commit_backlog("\n".join(lines), f"{subject}\n\nBacklog item: {args[1]}\nMilestone: M{number}\n{body}")
     limit = int(args[1]) if args[:1] == ["--limit"] and len(args) == 2 else 20
     worktrees = subprocess.run(["git", "-C", ROOT, "worktree", "list", "--porcelain"], check=True, stdout=subprocess.PIPE, text=True).stdout
     running = set(re.findall(r"^branch refs/heads/item/(\S+)$", worktrees, re.M))

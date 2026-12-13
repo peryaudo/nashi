@@ -87,6 +87,40 @@ class NextWorkTest(unittest.TestCase):
         self.assertEqual(self.read(), HEADER + "- [ ] fix A/one -- First.\n")
         self.assertFalse(os.path.exists(os.path.join(self.dir, "commit-args")))
 
+    def test_update_subject_fits_with_the_real_hook(self):
+        hook = os.path.join("harness", "git-hooks", "commit-msg")
+        for option, action, extra in (("--done", "Close", ()), ("--stuck", "Mark stuck", ("blocked",))):
+            for item, completed in (("A/one", "3"), ("A/" + "a" * 32, "3"),
+                                    ("A/" + "a" * 198, "3"), ("A/one", "9" * 80)):
+                with self.subTest(option=option, item=item, completed=completed):
+                    backlog = os.path.join(self.dir, "BACKLOG.md")
+                    with open(backlog, "w") as f:
+                        f.write(HEADER.replace("M0, M1, M2, M3", f"M{completed}"))
+                        f.write(f"- [ ] fix {item} -- First.\n")
+                    self.git("config", "core.hooksPath", ".git/hooks")
+                    self.git("add", "--", "BACKLOG.md")
+                    self.git("commit", "-qm", "[M4][backlog] Set up queue", "-m", "Test an update.", "--", "BACKLOG.md")
+                    shutil.copy2(os.path.join(REPO, hook), os.path.join(self.dir, ".git", "hooks", "commit-msg"))
+                    before = self.git("rev-parse", "HEAD")
+                    result = self.run_tool(option, item, *extra)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertNotEqual(self.git("rev-parse", "HEAD"), before)
+                    expected = f"[M4][backlog] {action} {item}"
+                    if len(item) == 200:
+                        expected = f"[M4][backlog] {action} item"
+                    if len(completed) == 80:
+                        expected = f"[M0][backlog] {action} item"
+                    subject = self.git("log", "-1", "--format=%s").rstrip("\n")
+                    self.assertEqual(subject, expected)
+                    self.assertLessEqual(len(subject), 72)
+                    body = self.git("log", "-1", "--format=%b").splitlines()
+                    self.assertIn(f"Backlog item: {item}", body)
+                    self.assertIn(f"Milestone: M{int(completed) + 1}", body)
+
+    def git(self, *args):
+        return subprocess.run(["git", *args], cwd=self.dir,
+                              capture_output=True, text=True, check=True).stdout
+
     def test_update_requires_the_regular_backlog_at_its_exact_path(self):
         self.backlog("- [ ] fix A/one -- First.")
         original = self.read()

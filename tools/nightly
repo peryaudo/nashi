@@ -102,8 +102,12 @@ def main():
         paths.append("README.md")
         with open(os.path.join(ROOT, "BACKLOG.md")) as f:
             done = re.findall(r"M(\d+)", next((line for line in f if line.startswith("## Completed milestones:")), ""))
-        message = "[M%d][nightly] Record the full run of %s\n\nEvery public and holdout probe ran on %s. %s" % (
-            max(map(int, done), default=-1) + 1, sys.argv[1], commit[:8],
+        number = max(map(int, done), default=-1) + 1
+        subject = f"[M{number}][nightly] Record the full run of {sys.argv[1]}"
+        if len(subject) > 72:
+            subject = f"[M0][nightly] Record the full run of {sys.argv[1]}"
+        message = "%s\n\nNightly date: %s\nMilestone: M%d\nEvery public and holdout probe ran on %s. %s" % (
+            subject, sys.argv[1], number, commit[:8],
             "Listed probes regressed in %s; their lines are removed and a fix item heads the backlog." % ", ".join(regressed) if regressed else "No listed probe regressed.")
         if subprocess.run([os.path.join(ROOT, "harness", "commit-main")] + paths + ["-m", message], cwd=ROOT).returncode != 0:
             sys.exit("nightly: harness/commit-main failed")
