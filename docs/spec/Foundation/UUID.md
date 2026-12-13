@@ -305,10 +305,11 @@ golden of that text; each is repaired under its id.
   `Foundation/UUID: public 186/186 PASS` against the Nashi target, including the Linux compile
   check for `random(using:)`. Reruns at `9a7ac451c` and `b93294c51` ended before a judge verdict.
   The long-run harness printed `state=exited` and `exit=killed` after
-  `tools/conform --filter Foundation/UUID` on both reruns and again at `1f8a33119`.
-  The most recent rerun produced no judge verdict. At `b93294c51`, all 47 linked public compile probes
-  had goldens with matching probe IDs and source hashes and a single `compiles: true` record. The API index, public probe sources, goldens, target
-  area list, Nashi UUID sources, and vendored swift-foundation match the passing revision.
+  `tools/conform --filter Foundation/UUID` on both reruns and again at `1f8a33119` and
+  `25fe8aaa9`. The latest attempt produced no judge verdict. At `25fe8aaa9`, all 47 linked
+  public compile probes had goldens with matching probe IDs and source hashes and a single
+  `compiles: true` record. The API index, public probe sources, goldens, target area list,
+  Nashi UUID sources, and vendored swift-foundation match the passing revision.
   At `9a7ac451c`, `tools/api-coverage Foundation` used `conformance/PASSING.txt` and
   reported 53 current UUID symbols, with zero covered in that verdict list.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
