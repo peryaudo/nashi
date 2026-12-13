@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_FileManagerDelegate_fileManager_shouldProceedAfterError_removingItemAt",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b27a925675bc8b46aa40d2f4c57e7c6cd1e9264de17a20e3e9bc6f01f07225b6"
+}

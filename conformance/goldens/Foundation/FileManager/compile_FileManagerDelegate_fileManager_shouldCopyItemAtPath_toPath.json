@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_FileManagerDelegate_fileManager_shouldCopyItemAtPath_toPath",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99cfd07b6511b2a89d5482e89842f54331d2fcb6b471b35ad67b9c6fc84f842b"
+}

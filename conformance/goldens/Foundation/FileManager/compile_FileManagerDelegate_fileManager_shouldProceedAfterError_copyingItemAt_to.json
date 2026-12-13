@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_FileManagerDelegate_fileManager_shouldProceedAfterError_copyingItemAt_to",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ba2910d82aefeae85551f528b3a41c2ba5f91c532fcbe2ddd71f336f986049d"
+}

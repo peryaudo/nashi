@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_FileManagerDelegate_fileManager_shouldProceedAfterError_linkingItemAtPath_toPath",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65efa9e65e85b94ee4383f9f8d0231f89a020c8b4efc23770a36e14a3c78769b"
+}

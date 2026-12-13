@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_FileManagerDelegate_fileManager_shouldRemoveItemAt",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c35ad7ca9f8d45dd2293b5528b96c2fa2aa17194931ab55afaabbb1c33361e19"
+}
