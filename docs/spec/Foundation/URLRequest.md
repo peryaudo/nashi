@@ -352,15 +352,28 @@ The overlay's storage and forwarding details are historical implementation detai
   decoded payload, where the comma-joined value is one array element. The public
   header dictionary follows the latest spelling as recorded in U6–U13.
 
+### Binary object table, header spellings and foreign archives
+
+These public probes await their goldens, so nothing is stated here about their results.
+
+- `coding_archive_binary_table_nonsecure`, `…_secure` and `…_equal_values` read the bytes of a
+  binary archive. They record the size of the object table, every field of the request with its
+  scalar type (boolean, integer, or 32 or 64 bit real) or the reference it holds, and every entry
+  reached from it. Entries are numbered by first use in a walk ordered by key, so two fields that
+  show one number share one entry, and the order of the table is not compared. An inline value
+  has no number. The first two have the inputs of the 19-entry observation (method `PUT`). The
+  third gives several properties equal values.
+- `coding_archive_header_case_set_twice`, `…_add_repeated` and `…_set_after_add` record the
+  outer header dictionary and the decoded `__hhaa__` payload after the same field is written under
+  differently cased names.
+- `coding_foreign_archive_nonsecure` and `…_secure` decode an XML archive that the probe itself
+  writes out, built from the field names, types and values of the `coding_wire_graph_mutable_*`
+  goldens. Both systems read the same bytes, so the result shows what each makes of an archive of
+  that shape. Which named fields are stored inline is an assumption of the probe, which the
+  binary table probes observe.
+
 ### Not probed
 
-- Cross-system decoding would require supplying a secure and a nonsecure
-  archive of the same request to the other system and comparing the decoded
-  properties or errors. The wire graphs compare the archives as written.
-- The target shares integral zero and one among numerically equal positional
-  flags and fixed zero values when writing binary archives. To determine the
-  simulator's binary scalar types and UID sharing, record the object table,
-  scalar types, and reference indices for a mutable request with
-  `httpMethod = "PUT"` and otherwise default properties at an HTTPS URL.
-- Archive a header set twice with different casing and a header appended more
-  than once with different casing. Record the outer dictionary and payload keys.
+- No probe hands the bytes that one system's archiver wrote to the other system. The foreign
+  archive probes above read a reconstruction, which does not carry the other archiver's table
+  order, sharing of entries or header payload bytes.
