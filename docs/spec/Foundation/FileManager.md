@@ -583,7 +583,10 @@ Packages
   `setAttributes_creation_date` and `setAttributes_modification_date` read back the date
   assigned. `setAttributes_follows_symlink` observes the mode change on the target. A missing
   item with permission attributes throws Cocoa 4 with POSIX 2 in `setAttributes_missing_item`.
-  `setAttributes_unknown_key` succeeds and applies a known permission attribute in the same call.
+  `setAttributes_permissions` records modes `0o640` for the file and `0o700` for the directory.
+  `setAttributes_unknown_key` succeeds with an unknown key alone and applies the known
+  permission attribute when both keys are supplied. The missing-item error limits B18's
+  statement that refusals are ignored.
 
 - U24. `contents_file` records the file's bytes, and `contents_empty_file` records non-nil
   data with zero bytes. `contents_directory_and_missing` records nil for both inputs.
@@ -598,6 +601,14 @@ Packages
 
 ## Not probed
 
+- `setAttributes` of `.hfsCreatorCode`, `.hfsTypeCode`, and `.busy`. Set each key
+  separately on a regular file in the temporary directory and record the result and
+  attribute readback. The target retains the vendored `featureUnsupported` error.
+- Setting `.extensionHidden` and refusal of creation-date or extension-visibility
+  changes. Set `.extensionHidden` to true and false on a writable file and read it back.
+  On a file with mode `0o444`, try each metadata change separately and record the
+  result and attribute readback. The target propagates failures of its extended
+  attribute writes as file-write errors.
 - `isExecutableFile` and `isDeletableFile` on items of other owners, `setAttributes` of owner and
   group, `.immutable` and `.appendOnly`: the simulator's process owns every item it makes; items
   owned by others are outside its sandbox. Settled by: nothing a probe of the sandbox can make.

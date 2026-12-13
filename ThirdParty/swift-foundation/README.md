@@ -866,3 +866,11 @@ Files changed: `Sources/FoundationEssentials/FileManager/SwiftFileManager.swift`
 Give the target's URL resource key identity and expose the documented package key.
 
 Files changed: `Sources/FoundationEssentials/URL/URL.swift`.
+
+### `file-manager-metadata-write-errors`
+
+Keep the vendored catalog attribute handling for keys other than the creation date
+and extension visibility. Report extended attribute write failures through the
+existing file-write error conversion.
+
+Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.

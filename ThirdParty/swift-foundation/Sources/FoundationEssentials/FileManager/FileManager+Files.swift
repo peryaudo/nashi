@@ -910,18 +910,6 @@ extension _FileManagerImpl {
             guard stat(fileSystemRepresentation, &item) == 0 else {
                 throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
             }
-            if let date = attributes[.creationDate] as? Date, date.timeIntervalSince1970.isFinite {
-                let value = Data(String(date.timeIntervalSince1970).utf8)
-                _ = creationDateAttribute.withCString { key in
-                    value.withUnsafeBytes { setxattr(fileSystemRepresentation, key, $0.baseAddress, $0.count, 0) }
-                }
-            }
-            if let hidden = _readFileAttributePrimitive(attributes[.extensionHidden], as: Bool.self) {
-                var value: UInt8 = hidden ? 1 : 0
-                _ = extensionHiddenAttribute.withCString { key in
-                    setxattr(fileSystemRepresentation, key, &value, 1, 0)
-                }
-            }
             #endif
 
             // Use Result instead of throwing var to avoid compiler hang (rdar://119035093)
@@ -1009,7 +997,27 @@ extension _FileManagerImpl {
                 #endif
             }
             
-            #if !(os(iOS) && canImport(Glibc))
+            #if os(iOS) && canImport(Glibc)
+            try Self._setCatInfoAttributes(attributes.filter { $0.key != .creationDate && $0.key != .extensionHidden }, path: path)
+            if let date = attributes[.creationDate] as? Date, date.timeIntervalSince1970.isFinite {
+                let value = Data(String(date.timeIntervalSince1970).utf8)
+                try creationDateAttribute.withCString { key in
+                    try value.withUnsafeBytes { bytes in
+                        if setxattr(fileSystemRepresentation, key, bytes.baseAddress, bytes.count, 0) != 0 {
+                            throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
+                        }
+                    }
+                }
+            }
+            if let hidden = _readFileAttributePrimitive(attributes[.extensionHidden], as: Bool.self) {
+                var value: UInt8 = hidden ? 1 : 0
+                try extensionHiddenAttribute.withCString { key in
+                    if setxattr(fileSystemRepresentation, key, &value, 1, 0) != 0 {
+                        throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
+                    }
+                }
+            }
+            #else
             try Self._setCatInfoAttributes(attributes, path: path)
             #endif
             
