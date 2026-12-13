@@ -540,30 +540,15 @@ judge reported `Foundation/FileManager: public 247/247 PASS`. The flow reran
 `make conform FILTER=Foundation/FileManager` against the corrected package-suffix golden.
 It exited 0 and again reported `Foundation/FileManager: public 247/247 PASS`.
 After the sampled suffix classifier was removed and the package metadata golden refreshed,
-the target judge reported `Foundation/FileManager: public 246/251 PASS (5 TRAP)`.
-The flow's `make conform FILTER=Foundation/FileManager` exited 2. It reported
-`unimplemented: "FileManager.DirectoryEnumerationOptions.skipsPackageDescendants"` in
-`enumerator_url_package_metadata`, `enumerator_url_package_root_and_nested`,
-`enumerator_url_package_suffixes`, `enumerator_url_package_suffixes_more`, and
-`enumerator_url_skips_package_descendants`. These probes observe descent for particular
-directories in the oracle app. Implementing classification for arbitrary directories requires
-a general rule or a complete authoritative source for the suffix domain (R68).
-
-The latest flow run of `make conform FILTER=Foundation/FileManager` exited 2 and
-reported `Foundation/FileManager: public 246/252 PASS (6 TRAP)`. The new
-`enumerator_url_package_suffixes_extra` probe traps at the same unimplemented
-package-classification check as the five probes above.
-
-The subsequent flow run of `make conform FILTER=Foundation/FileManager` exited 2 and
-reported `Foundation/FileManager: public 246/253 PASS (7 TRAP)`. The wide suffix
-probe reaches the same unimplemented package classification as the preceding six.
-The suffix goldens provide observations for individual extensions in the oracle app.
-R68 requires a complete authoritative suffix domain or a general classification rule.
-
-The flow's latest `make conform FILTER=Foundation/FileManager` exited 2 and reported
-`Foundation/FileManager: public 246/254 PASS (8 TRAP)`. The sweep probe and the seven
-preceding package probes all reached the unimplemented package-classification check.
-
-The implementer's target run of `make conform FILTER=Foundation/FileManager` also exited 2
-and reported `Foundation/FileManager: public 246/254 PASS (8 TRAP)`. All eight traps
-reported `FileManager.DirectoryEnumerationOptions.skipsPackageDescendants` as unimplemented.
+additional suffix probes brought the public suite to 254 probes. The supplied flow run of
+`make conform FILTER=Foundation/FileManager` exited 2 and reported
+`Foundation/FileManager: public 246/254 PASS (8 TRAP)`. The previous implementer's target
+run reported the same verdict. Each trap reported
+`unimplemented: "FileManager.DirectoryEnumerationOptions.skipsPackageDescendants"`.
+The eight affected probes are `enumerator_url_package_metadata`,
+`enumerator_url_package_root_and_nested`, `enumerator_url_package_suffixes`,
+`enumerator_url_package_suffixes_extra`, `enumerator_url_package_suffixes_more`,
+`enumerator_url_package_suffixes_sweep`, `enumerator_url_package_suffixes_wide`, and
+`enumerator_url_skips_package_descendants`. Their oracle results describe individual
+cases in one app configuration. The evidence needed for a general classifier is
+listed under "Not probed".
