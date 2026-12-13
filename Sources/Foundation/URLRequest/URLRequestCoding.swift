@@ -32,13 +32,13 @@ extension NSURLRequest: NSSecureCoding {
 // URLRequest.md U33. URL request archives have separate positional layouts.
 private let securePropertyPrefix = "__nsurlrequest_proto_prop_obj_"
 
-private let zeroArchiveFields = [
-    "allowOnlyPartitionedCookies", "allowPrivateAccessTokensForThirdParty", "allowedProtocolTypes",
+private let falseArchiveFields = [
+    "allowOnlyPartitionedCookies", "allowPrivateAccessTokensForThirdParty",
     "blockTrackers", "failInsecureLoadWithHTTPSDNSRecord", "ignoreHSTS", "isWebSearchContent",
-    "knownTracker", "payloadTransmissionTimeout", "preventHSTSStorage", "privacyProxyFailClosed",
+    "knownTracker", "preventHSTSStorage", "privacyProxyFailClosed",
     "privacyProxyFailClosedForUnreachableHosts", "privacyProxyFailClosedForUnreachableNonMainHosts",
     "privacyProxyStrictFailClosed", "prohibitPrivacyProxy", "requiresShortConnectionTimeout",
-    "schemeWasUpgradedDueToDynamicHSTS", "startTimeoutTime", "unsafeAllowedInEarlyData",
+    "schemeWasUpgradedDueToDynamicHSTS", "unsafeAllowedInEarlyData",
     "useEnhancedPrivacyMode"
 ]
 
@@ -46,9 +46,12 @@ private let archiveFlags: [(String, WritableKeyPath<RequestState, Bool>, Bool, I
     ("allowsExpensiveNetworkAccess", \.allowsExpensiveNetworkAccess, true, 2),
     ("allowsConstrainedNetworkAccess", \.allowsConstrainedNetworkAccess, true, 2),
     ("allowsUCA", \.allowsUltraConstrainedNetworkAccess, false, 1),
-    ("assumesHTTP3Capable", \.assumesHTTP3Capable, false, 1),
     ("requiresDNSSECValidation", \.requiresDNSSECValidation, false, 1),
-    ("allowsPersistentDNS", \.allowsPersistentDNS, false, 1)
+]
+
+private let archiveBooleanFlags: [(String, WritableKeyPath<RequestState, Bool>)] = [
+    ("assumesHTTP3Capable", \.assumesHTTP3Capable),
+    ("allowsPersistentDNS", \.allowsPersistentDNS)
 ]
 
 private let archiveHeaderPayloadKey = "__hhaa__"
@@ -82,11 +85,12 @@ private func encodeRequestArchive(_ state: RequestState, with coder: NSKeyedArch
     if state.explicitPipelining != nil { flags |= RequestArchiveFlag.pipelining }
     if state.hasExplicitCachePolicy { flags |= RequestArchiveFlag.explicitCachePolicy }
     if state.hasExplicitTimeout { flags |= RequestArchiveFlag.explicitTimeout }
+    let zeroTime = NSNumber(value: 0.0)
     var properties: [Any?] = [
-        number(1), state.url?.absoluteURL, NSNumber(value: state.timeoutInterval),
+        NSNumber(value: true), state.url?.absoluteURL, NSNumber(value: state.timeoutInterval),
         number(Int64(bitPattern: UInt64(state.cachePolicy.rawValue))), state.mainDocumentURL,
-        number(state.httpShouldHandleCookies ? 1 : 0), number(flags), nil, nil, number(state.allowsCellularAccess ? 1 : 0),
-        number(0), number(0), number(0), number(0),
+        NSNumber(value: state.httpShouldHandleCookies), number(flags), nil, nil, NSNumber(value: state.allowsCellularAccess),
+        NSNumber(value: false), number(0), zeroTime, zeroTime,
         number(Int64(bitPattern: UInt64(state.networkServiceType.rawValue))), number(-1)
     ]
     if hasHTTPProperties {
@@ -110,7 +114,10 @@ private func encodeRequestArchive(_ state: RequestState, with coder: NSKeyedArch
         for property in properties { coder.encode(property) }
         coder.encode(nil as Any?)
     }
-    for key in zeroArchiveFields { coder.encode(Int64(0), forKey: key) }
+    for key in falseArchiveFields { coder.encode(false, forKey: key) }
+    for key in ["payloadTransmissionTimeout", "startTimeoutTime"] { coder.encode(0.0, forKey: key) }
+    coder.encode(Int64(0), forKey: "allowedProtocolTypes")
+    for (key, property) in archiveBooleanFlags { coder.encode(state[keyPath: property], forKey: key) }
     for key in ["boundInterfaceIdentifier", "contentDispositionEncodingFallbackArray", "trackerContext"] {
         coder.encode(nil, forKey: key)
     }
@@ -170,6 +177,9 @@ private func decodeRequestArchive(_ coder: NSKeyedUnarchiver) -> RequestStorage?
     state.attribution = NSURLRequest.Attribution(rawValue: UInt(truncatingIfNeeded: coder.decodeInt64(forKey: "attribution")))!
     for (key, property, initial, _) in archiveFlags {
         state[keyPath: property] = (coder.decodeInt64(forKey: key) == 0) == initial
+    }
+    for (key, property) in archiveBooleanFlags {
+        state[keyPath: property] = coder.decodeBooleanOrInteger(forKey: key)
     }
     if coder.containsValue(forKey: "NS.networkServiceType") {
         state.networkServiceType = NSURLRequest.NetworkServiceType(rawValue: UInt(truncatingIfNeeded: coder.decodeInt64(forKey: "NS.networkServiceType")))!

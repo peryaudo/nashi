@@ -135,6 +135,16 @@ open class NSKeyedUnarchiver: NSCoder {
     open override func decodeDouble(forKey key: String) -> Double { number(key, .real)?.doubleValue ?? 0 }
     open override func decodeInt64(forKey key: String) -> Int64 { number(key, .integer)?.int64Value ?? 0 }
 
+    // URLRequest archives previously used integers for these boolean fields.
+    internal func decodeBooleanOrInteger(forKey key: String) -> Bool {
+        guard let value = field(key) else { return false }
+        guard let number = value as? NSNumber else { return corrupt(false) }
+        switch number.contents {
+        case .integer, .unsigned: return number.boolValue
+        case .float, .double: return corrupt(false)
+        }
+    }
+
     // P8. The conversion result is returned even when the overflow stops later reads.
     open override func decodeInt32(forKey key: String) -> Int32 {
         let n = decodeInt64(forKey: key)

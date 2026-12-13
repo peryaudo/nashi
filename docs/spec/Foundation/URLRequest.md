@@ -341,11 +341,13 @@ The overlay's storage and forwarding details are historical implementation detai
 
   The four wire graphs record a `NSMutableURLRequest` class record with
   `NSURLRequest` and `NSObject` in its class chain, including for the object
-  obtained through `copy()`. The leading positional value and the cookie and
-  cellular values are XML booleans. The two positions immediately before the
-  network service type are XML reals. The named `assumesHTTP3Capable` and
-  `allowsPersistentDNS` fields are booleans in these samples, while the named
-  `allowsExpensiveNetworkAccess` field is an integer. The `Accept` header
+  obtained through `copy()`. Positional fields 0, 5, 9 and 10
+  are XML booleans. Positions 2, 12 and 13 are XML reals, and position 11
+  is an integer. The named `assumesHTTP3Capable` and `allowsPersistentDNS`
+  fields are booleans. The named access fields for expensive, constrained
+  and ultra-constrained networks, `allowedProtocolTypes` and
+  `requiresDNSSECValidation` are integers. Both `payloadTransmissionTimeout`
+  and `startTimeoutTime` are reals. The `Accept` header
   appears as one array element containing the comma-joined value in the
   decoded header payload.
 
