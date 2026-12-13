@@ -56,6 +56,7 @@ has:
 - `NSClassFromString(_:)`, used for the class lookups in N9.
 - `NSObject.superclass()` [Osup], which stays in `Foundation/NSObject`.
 - `type(of:)` and `unsafeBitCast(_:to:)` from the Swift standard library.
+- `class_addMethod(_:_:_:_:)` of the Objective-C runtime, used in N14.
 
 The probes of this area use these members, and they need no new declaration.
 
@@ -135,6 +136,17 @@ constant [LDh]; the object read is the value of the public constant. The probes 
 `found` and the chain, and the copy probe records the chain of the copy and copy identity
 (D6). N13 has public chain probes for both constants and a public copy probe for `FREE`.
 
+N14 takes a block that no conversion by the probe has touched. An `@objc` protocol declared
+by the probe has an `async` requirement, and calling it makes Swift build the block that the
+Objective-C method receives as its completion handler. The probe adds that method to an
+`NSObject` subclass with `class_addMethod`, as a `@convention(c)` function whose block parameter
+is a raw pointer, so that no thunk copies the block on the way in. The function takes the
+pointer as `AnyObject`. `n14_chain_uncopied_block` records the chain before any `copy` message.
+`n14_copy_uncopied_block` records the chain of the copy and whether it is the same object; by
+D6 only a stack block gives a distinct one. Each function then calls the handler, and `finished`
+records that the awaiting task resumed. The sources do not say whether Swift copies this block
+before the call.
+
 ## Unspecified by the sources
 
 The public goldens settle the three registered names and their immediate
@@ -154,7 +166,10 @@ Swift objects as `__NSMallocBlock__`. N12 confirms malloc storage for the
 uncopied local capturing and noncapturing Swift blocks. In particular, N1 records the heap
 class before any explicit copy. D4 describes Clang literals and does not
 conflict with that observation of a Swift block. N9 establishes the ancestry of the
-stack and global classes by name lookup.
+stack and global classes by name lookup. Which class an uncopied stack block has is asked by
+N14: `__NSStackBlock__` in `n14_chain_uncopied_block`, with a distinct heap copy in
+`n14_copy_uncopied_block`, pairs the name with stack storage; `__NSMallocBlock__` with an
+identical copy means that Swift had copied the block first.
 
 ## Observed
 
@@ -275,7 +290,7 @@ The simulator evidence for the pairing differs from row to row.
 
 | Storage symbol | Registered name | Simulator evidence for the name | Simulator evidence for the pairing with the storage area |
 |---|---|---|---|
-| `_NSConcreteStackBlock` | `__NSStackBlock__` | `n9_stack_class_lookup` | None. Inferred from the name |
+| `_NSConcreteStackBlock` | `__NSStackBlock__` | `n9_stack_class_lookup` | Asked by `n14_chain_uncopied_block` and `n14_copy_uncopied_block` |
 | `_NSConcreteMallocBlock` | `__NSMallocBlock__` | `n1_name_nocapture`, `n2_name_capture`, `n3_name_copy_capture` | `allocated` in `n12_heap_storage_capture` and `n12_heap_storage_nocapture` |
 | `_NSConcreteGlobalBlock` | `__NSGlobalBlock__` | `n9_global_class_lookup` | `chain` in `n13_chain_dispatch_destructor_free` and `n13_chain_dispatch_destructor_munmap`, literals of this area by D4 and D9 |
 
@@ -284,9 +299,9 @@ the chains in N1–N5, N9 and N13. The two N12 probes record heap allocation for
 Swift blocks with and without captures. The N13 chain probes identify the global
 class on two file-scope Dispatch literals (D4 and D9). Nashi assigns the stack
 class to the stack area based on its registered name and the storage role
-described in D4 and D6. Direct simulator coverage for this assignment is listed
-under [Pairing of the stack name](#pairing-of-the-stack-name). The Linux checks
-below verify the assignments on the Nashi target.
+described in D4 and D6. The N14 goldens hold the simulator's answer for a block
+that Swift hands to an Objective-C method. The Linux checks below verify the
+assignments on the Nashi target.
 
 `make conform FILTER=Foundation/BlockClasses` judged the Nashi target
 and reported `Foundation/BlockClasses: public 34/34 PASS` through N13.
@@ -338,7 +353,7 @@ must name the occupied class, including `__NSMallocBlock__` for the heap.
 
 ## Not probed
 
-### Pairing of the stack name
+### Addresses of the runtime areas
 
 A Swift program could compare the address of each runtime area with the class
 that `NSClassFromString` returns, for example after `dlsym`. No probe does this,
@@ -346,24 +361,18 @@ because the areas are not public API and probes call public APIs only.
 `_NSConcreteStackBlock` and `_NSConcreteGlobalBlock` appear in `Block.h` with a
 comment reserving them for the compiler [Bh]. `_NSConcreteMallocBlock` is not
 declared there. Its appearance in Apple's OSS lets Nashi implement it, but does
-not make it an API a probe may call (PROMPT.md §2.3a).
+not make it an API a probe may call (PROMPT.md §2.3a). The probes instead
+inspect blocks that live in an area: N12 for the heap, N13 for the global area
+and N14 for the stack.
 
-The public route is to inspect a block that lives in the area. N12 does this for
-the heap and N13 for the global area. No such route is known for the stack. A
-constant cannot live there, the Swift constructions of N1–N11 have produced no
-block of that name, and no documented API found here promises to hand a Swift
-caller an uncopied stack block. A framework method might pass one to a method
-that a subclass overrides, but which method does so is undocumented, and the
-answer would describe that framework's internals.
-
-The Swift compiler's source is why the Swift constructions give heap blocks.
-`emitFuncToBlock` forms a block on the stack and copies it before handing it on,
-and the thunk through which Objective-C calls an `@objc` method copies each block
-argument before the method's body runs [SGB]. The fetched file is the compiler's
-`main` branch, not necessarily the version the oracle's Xcode ships, so this
-explains N1–N12 and predicts nothing that the goldens do not show. The stack pairing therefore
-has no simulator evidence. The input that would settle it is the class of an
-uncopied Objective-C literal that captures a local variable (D4).
+The Swift compiler's source is why the Swift constructions of N1–N11 give heap
+blocks. `emitFuncToBlock` forms a block on the stack and copies it before handing
+it on, and the thunk through which Objective-C calls an `@objc` method copies each
+block argument before the method's body runs [SGB]. The fetched file is the
+compiler's `main` branch, not necessarily the version the oracle's Xcode ships,
+so this explains N1–N12 and predicts nothing that the goldens do not show. N14
+avoids both steps: its block is not converted from a function value, and its
+method has no thunk.
 
 ### Dynamic classes of Objective-C literals
 
@@ -376,10 +385,8 @@ requires an Objective-C helper compiled with
 `-fblocks -fno-objc-arc`, as in BlockLiterals. A probe cannot carry that
 helper: `harness/oracle-request` takes only `<name>.swift` files as probes.
 A Swift literal does not stand in for the Objective-C one, since both inputs
-of N8 already have the heap class at first inspection. The N9 name lookups are
-therefore the only simulator evidence for the stack class, and they cover its
-name and ancestry. The Linux BlockLiterals test checks the target
-against the inferred pairing. N11 reads a
+of N8 already have the heap class at first inspection. The Linux BlockLiterals
+test checks the target against the pairing. N11 reads a
 Swift-built block before any copy message, which needs no helper, but it
 is not an Objective-C literal either. Should the oracle
 come to build Objective-C helpers, walk the class obtained in Objective-C and
