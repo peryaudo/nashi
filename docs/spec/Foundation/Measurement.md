@@ -930,6 +930,13 @@ recorded as the hex of `bitPattern` wherever the last bit decides.
   zero, its negation, its double and `leastNormalMagnitude`, and that against its negation
   (`nsmeasurement_hash_subnormal`); each infinity and NaN against zero, `+infinity` against
   `-infinity` and against NaN (`nsmeasurement_hash_nonfinite`).
+- N7 `hash` beyond N6, each pair recording `isEqual` and whether the hashes match. With one
+  meters unit, 1, 0.5, 1000000, 2⁵³ and 2⁶² against a neighboring `Double`, 1 on both sides
+  (`nsmeasurement_hash_adjacent`); 2³², 2⁶³, 2⁶⁴, its neighbors and 2⁶⁵ against zero, 2048,
+  4096, −2⁶⁴ and each other (`nsmeasurement_hash_wide`). One amount, 0 or 3, with meters and
+  feet, meters and kilograms, meters and a same-symbol length unit of another converter, two
+  plain symbols, a plain unit and meters of one symbol, and two equal plain units; also 1 km
+  against 1000 m (`nsmeasurement_hash_units`).
 - U11 The U8 question for two more class clusters, a secure archive with
   `archivedData(withRootObject:requiringSecureCoding:)` and the inherited
   `supportsSecureCoding`: an `NSData` subclass that declares `init(coder:)`
@@ -1016,11 +1023,10 @@ pairwise probes exercise selected pairs. All three groups record doubles as bits
 
 ### Not probed (unit members)
 
-- The `NSMeasurement` hash beyond the pairs in N4–N6. Nashi combines the unit hash with
+- The `NSMeasurement` hash beyond the pairs in N4–N7. Nashi combines the unit hash with
   the existing numeric hash derived from Apple's open-source CoreFoundation (`CFNumber.c`).
-  The recorded collisions and distinctions are consistent with that choice. Compare hashes
-  for 1 and `Double(1).nextUp`, zero and powers of two around 2⁶⁴, and measurements of the same amount
-  with unequal units to distinguish numeric precision, wrapping and unit contributions.
+  The collisions and distinctions recorded for N4–N6 are consistent with that choice; the N7
+  goldens decide numeric precision, wrapping and the unit's contribution for their pairs.
 
 A process that ends gets no golden (PROMPT.md §7.2):
 - `Dimension.baseUnit()` called on `Dimension` itself, and the two methods of `UnitConverter`
