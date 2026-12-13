@@ -27,10 +27,10 @@ Fetched 2026-12-12, one page at a time, more than one second apart.
 | [FcS] | https://developer.apple.com/documentation/foundation/nsstringfromclass(_:) |
 | [Osup] | https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass() |
 
-No developer.apple.com page names a class of blocks. [BPT] and [POC] name none. [libclosure]
-and [ABI] name only the runtime's data symbols (`_NSConcreteStackBlock`,
-`_NSConcreteMallocBlock`, `_NSConcreteGlobalBlock`), not the names of classes. [objc4t] is the
-only official source that names `NSBlock`.
+[BPT] and [POC] give no concrete class names. [libclosure] and [ABI] identify the
+storage areas by symbol (`_NSConcreteStackBlock`, `_NSConcreteMallocBlock`,
+`_NSConcreteGlobalBlock`). [objc4t] names the base class `NSBlock`. The registered names
+of the concrete classes remain unspecified by these sources.
 
 ## Scope
 
@@ -83,11 +83,9 @@ the probes use `let o = unsafeBitCast(b, to: AnyObject.self)` (D3). Separate pro
 the following observations for each case.
 
 - `NSStringFromClass(type(of: o))`.
-- The chain: start with `c = type(of: o)` and repeatedly take
-  `(c as? NSObject.Type)?.superclass()`. Record `NSStringFromClass` of each class until the
-  result is `nil`. If a class in the chain is not an `NSObject.Type`, record the marker
-  `"<not NSObject>"` and stop. The chain then ends at the last class that is, and no other API is
-  used.
+- For the chain, start with `c = type(of: o)` and append `NSStringFromClass(c)` before
+  casting `c` to `NSObject.Type`. If the cast fails, append `"<not NSObject>"` after that
+  name and stop. Otherwise repeat with the result of `superclass()` until it returns `nil`.
 - For a copy, also record whether `copy` gave back the same object (`===`).
 
 The capturing cases also record the counter. The block with an argument records its return
@@ -112,9 +110,10 @@ heap from global. The class names and chains below settle what Swift exposes.
 ### N1–N6. Names, superclass chains and copy identity
 
 Each pair of public probes below gives the name `__NSMallocBlock__` and the complete chain
-`__NSMallocBlock__` → `NSBlock` → `NSObject`. This answers N6 for the heap class.
-There is no intervening class. These observations concern the Swift object at the point of
-inspection. They do not establish where the original literal was stored (D4–D5).
+`__NSMallocBlock__` → `NSBlock` → `NSObject`. All five chains end without the failure
+marker, so the walk reached a `nil` superclass at `NSObject`. The heap class inherits
+directly from `NSBlock` (N6). These observations concern the Swift object at the point
+of inspection. They do not establish where the original literal was stored (D4–D5).
 
 | Swift input | Name probe | Chain probe | Identity after copying |
 |---|---|---|---|
