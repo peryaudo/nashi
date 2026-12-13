@@ -1629,7 +1629,11 @@ reader combines unequal counts for the same reference.
 The largest observed successful read is 2²⁸. The smallest observed rejection
 among the large positive multiplicities is 2⁶⁰. Oracle reads at 2²⁹, 2³⁰,
 2⁴⁸, 2⁵⁵, 2⁵⁶, 2⁵⁸ and 2⁵⁹ timed out and were discarded without goldens.
-The exact limit remains unknown. See Y19 under “Not probed” for the target's
+The exact limit remains unknown and no probe can settle it: every multiplicity
+from 2²⁹ up to 2⁵⁹ made the oracle read run past the one-second probe budget
+(the read apparently works through the count), so a probe there is discarded
+without a golden and asking it again, as 2⁵⁹, gives the same timeout. The
+accepted 2²⁸ and rejected 2⁶⁰ goldens stay as the bracket. See Y19 under “Not probed” for the target's
 range check.
 
 ## Boundaries and interactions of each symbol
