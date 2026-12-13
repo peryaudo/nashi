@@ -49,7 +49,9 @@ printed `tools/conform --filter Foundation/NSCoding` and exited with the same
 status before producing a probe count. The retry at `d0268c260` also
 reported `state=exited` and `exit=killed` without a verdict. The retry at
 `f20aa313e` printed the filter command and reported the same exit status
-before producing a probe count.
+before producing a probe count. The retry at `505f363f4` also printed the
+filter command, then returned `state=exited` and `exit=killed` with no
+probe verdict.
 The oracle answers and remaining coverage gaps are recorded in
 [Unspecified](#unspecified-by-the-pages-and-answers-from-public-probes) and
 [Not probed](#not-probed).
