@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/format_locale_grouping_swiss_numbering_override",
+  "records": [
+    {
+      "key": "integer",
+      "kind": "value",
+      "value": "؜-٤٬٠٠٥٬٠٠٦"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa271952f8dfa29db595dc9a20a9ed2017c740f6e8cf2bfdde75b5f65dd7d7d7"
+}

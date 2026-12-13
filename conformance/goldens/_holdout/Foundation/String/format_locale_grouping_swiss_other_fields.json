@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/format_locale_grouping_swiss_other_fields",
+  "records": [
+    {
+      "key": "unsigned",
+      "kind": "value",
+      "value": "7’654’321"
+    },
+    {
+      "key": "fixed",
+      "kind": "value",
+      "value": "[     98’765.125]"
+    },
+    {
+      "key": "general",
+      "kind": "value",
+      "value": "7’654’321.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "584454a4816b14cead4501ca0a0c391147dfdbda352ddbe0008cbbe744d9d887"
+}

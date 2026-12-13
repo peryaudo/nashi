@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/format_locale_grouping_swiss_arabic_numbering",
+  "records": [
+    {
+      "key": "integer",
+      "kind": "value",
+      "value": "١٢٬٣٤٥|؜-٩٬٨٧٦٬٥٤٣"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa7830d0dd48fbee5a12c348c751c07312870703a36b0a741f1e45fe0c9d83ad"
+}

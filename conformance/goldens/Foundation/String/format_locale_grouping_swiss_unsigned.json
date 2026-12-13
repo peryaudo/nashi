@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/format_locale_grouping_swiss_unsigned",
+  "records": [
+    {
+      "key": "narrow",
+      "kind": "value",
+      "value": "12’345|18’446’744’073’414’584’320"
+    },
+    {
+      "key": "long",
+      "kind": "value",
+      "value": "1’234’567|9’876’543’210"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67a43ebf84e28e849174233a42cd089146d6a1a24e0ec82d4e50aa0042168619"
+}

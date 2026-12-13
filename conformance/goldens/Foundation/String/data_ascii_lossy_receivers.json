@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/data_ascii_lossy_receivers",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": [97, 255, 101, 255, 255, 122]
+    },
+    {
+      "key": "substring",
+      "kind": "value",
+      "value": [97, 101, 101, 63, 63, 122]
+    },
+    {
+      "key": "genericString",
+      "kind": "value",
+      "value": [97, 101, 101, 63, 63, 122]
+    },
+    {
+      "key": "genericSubstring",
+      "kind": "value",
+      "value": [97, 101, 101, 63, 63, 122]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b10401277f27fcc5efedf391d693349595213feb7872dbf06ac52fa4afc06ca"
+}

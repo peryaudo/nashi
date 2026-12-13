@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/format_locale_grouping_swiss_general",
+  "records": [
+    {
+      "key": "integral",
+      "kind": "value",
+      "value": "12’345"
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": "-1’234’567.25|1’234.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a7bfafa01b297272665cec4a9fdd0d2eb97a4d88d99bd8312a5f10c6c4b103d"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_surrogate_start_anchored",
+  "records": [
+    {
+      "key": "inverted",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "scalar",
+      "kind": "value",
+      "value": [2, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4812fa2071816633cbe5dfa87a03591d6fb2896b88b99d8e539b74a4cd3d27e3"
+}
