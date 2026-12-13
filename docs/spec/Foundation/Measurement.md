@@ -652,7 +652,8 @@ Conformances
 - `isEqual` of units and of linear converters (`equal_length_*`, `equal_plain_unit_*`).
 - Keyed archive of `NSMeasurement(doubleValue: 1.5, unit: UnitLength.meters)`, secure coding off
   (`y10_archive_measurement`): the measurement's dictionary has `NS.value` (a real) and `NS.unit`;
-  the unit's has `NS.symbol`, `NS.converter` and `NS.specifier` (1280.0 for meters); the
+  the unit's has `NS.symbol`, `NS.converter` and `NS.specifier` (1280 for meters,
+  confirmed as a binary plist integer by `unit_coder_reread_specifier_type`); the
   converter's has `NS.coefficient` and `NS.constant` (reals); the class chains are
   `NSMeasurement, NSObject`, `NSUnitLength, NSDimension, NSUnit, NSObject` and
   `NSUnitConverterLinear, NSUnitConverter, NSObject`. For 7.5 g (`y10_archive_measurement_mass`)
@@ -1169,7 +1170,10 @@ The tables and conversion probes record doubles as bits.
   0, 1280, 1536 and 9999 all decode as separate meters-shaped objects and re-encode
   the supplied integer (`unit_coder_reread_specifier_type`). The numeric values reported
   by U7 and U9 leave the plist scalar type unspecified. U10 directly compares the same
-  value encoded as an integer and as a real.
+  value encoded as an integer and as a real. For the meters archive in U9, the
+  matched 1280 controls isolate the effect of the scalar type. The other accepted
+  integers show that the decoder can preserve a specifier different from the
+  predefined unit’s while still returning the archived symbol and converter.
 
 ### Not probed (unit members)
 
