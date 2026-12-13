@@ -1707,8 +1707,18 @@ These cases lack direct observations. The inputs that would settle them are name
   [CKA] says only that a subclass overrides it to have its instances archived as if they were
   of the class it returns, that a `nil` answer is ignored and that the archiver's class-name
   tables win over it; it says nothing of when the archiver calls the getter, how often, or what
-  happens when the getter itself writes through that archiver. No golden records any of this
-  for the substitution cases (public probes `y3_getter_substitute_superclass`, `y3_getter_answers_nil`, `y3_getter_class_table_wins`: the getter answers a superclass, `nil`, or the archiver's `setClassName` table is set; the archive's `$classname`s and the decoded class are recorded), and bounded by `y3_getter_writes_nothing` and `y3_getter_writes_field_only` (the getter writes nothing / only `"g"`). The golden of `y3_getter_writes` is an oracle answer; the others await their goldens.
+  happens when the getter itself writes through that archiver. Oracle answers (goldens of the six public probes):
+  `y3_getter_writes` records that the getter runs twice before `encode(with:)` and `finishEncoding()` adds nothing
+  (log `["getter","getter","encode"]` both times); the getter's `"g"` and `"c"` land in `$top`, not in the object's
+  dictionary; `"c"` is kept and decodes at the top level to the root; `init(coder:)` runs once and sees neither key
+  (`has_g` false, `c` nil); `$classname` is the probe class's own name with `$classes` `[name, "NSObject"]`.
+  `y3_getter_substitute_superclass`: `getter_calls` is 1 and the archive records the superclass, so the decoded root is
+  the superclass. `y3_getter_answers_nil` (class kept, nil ignored), `y3_getter_writes_nothing` and
+  `y3_getter_writes_field_only` (`"g"` in `$top`) are bounded by the same goldens.
+  `y3_getter_class_table_wins` maps both the probe class and the class its getter answers (superclass) to different
+  names in `setClassName`, and the reader maps both back; its archive's `$classname` tells which table entry the
+  archiver consulted (the substituted class's, the original's, or neither). Its earlier golden mapped only the probe
+  class, never consulted, and equalled the superclass probe's; it is stale and awaits a new oracle answer.
   The public probe `y3_getter_writes` (its holdout twin uses other keys and values):
   - Writing. A probe class `Y3Node: NSObject, NSCoding` with an `Int` field `value` (5). Its
     `encode(with:)` appends `"encode"` to a static log and writes `value` under `"f"`. Its
@@ -1731,26 +1741,15 @@ These cases lack direct observations. The inputs that would settle them are name
     "root")` (its class, by `is Y3Node`, and `value`), `containsValue(forKey:)` and
     `decodeInteger(forKey:)` of `"g"`, whether the top-level `decodeObject(forKey: "c")` is
     `nil`, the root (`===`) or another object, the `init(coder:)` count and `error`.
-  Unspecified: confirm with a probe. Each point has answers the records above tell apart:
-  - (a) When the getter runs: the log before `finishEncoding()` is `["getter", "encode"]`,
-    `["encode", "getter"]`, either of these with further `"getter"` entries, or `["encode"]`
-    (the getter is not called for this object); and whether `finishEncoding()` adds entries.
-  - (b) Where the getter's `"g"` lands: in `$top`, in the dictionary that holds `"f"` (the
-    object's fields), in another dictionary of `$objects`, or nowhere.
-  - (c) Where the conditional `"c"` lands, by the same four places, and whether it is kept
-    (`<ref>`) or left out because the getter ran before the object counted as encoded; on
-    reading, whether it resolves to the instance being built, to `nil`, or to a second object,
-    and whether `init(coder:)` runs once or more.
-  - (d) The class record of the object's dictionary: `$classname` is `"NSString"` (the getter's
-    answer) or the probe class's name, and its `$classes` list (`["NSString", "NSObject"]` or
-    another).
-  - (e) Whether the process ends (R64, R66): an earlier version of the probe whose getter
-    returned `NSString.self` for the probe-class instance ended the oracle host (the archiver
-    sent `NSString` selectors to the node); its probe was changed to return the node's own
-    class. Precondition for the end: the getter answers a class that cannot encode the
-    object. Bounded by `y3_getter_writes_nothing` and `y3_getter_writes_field_only` (own-class
-    getter that writes nothing / only `"g"`) and by the superclass probe above, which answers a
-    class that can encode it.
+  Settled by the golden of `y3_getter_writes` (see above): (a) `["getter","getter","encode"]`, no change at
+  `finishEncoding()`; (b) `"g"` in `$top`; (c) `"c"` in `$top`, kept, resolving to the root, `init(coder:)` once;
+  (d) `$classname` is the probe class's own name, `$classes` `[name, "NSObject"]`. The getter returns
+  `type(of: self)`, so only the probe class or a class other than it could be recorded here, never `NSString`.
+  (e) Process end (R64, R66): an earlier version whose getter returned `NSString.self` for the probe-class
+  instance ended the oracle host (the archiver sent `NSString` selectors to the node); it now returns the node's own
+  class. Precondition: the getter answers a class that cannot encode the object. Bounded by
+  `y3_getter_writes_nothing` and `y3_getter_writes_field_only` (own-class getter) and by the superclass probe
+  (a class that can encode it).
   D14 is answered for these reentrant writes by the golden of `y3_getter_writes`.
 - Y4. Coding from several threads at once: no page says whether a coder may be shared. It would
   be settled by two threads encoding into one archiver.

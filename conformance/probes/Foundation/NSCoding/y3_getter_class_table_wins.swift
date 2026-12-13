@@ -29,7 +29,8 @@ func probe_Foundation_NSCoding_y3_getter_class_table_wins(_ r: Recorder) {
     typealias N = NSC_y3_class_table_wins_Node
     let archiver = NSKeyedArchiver(requiringSecureCoding: false)
     N.archiver = archiver
-    if "table" == "table" { archiver.setClassName("probe.y3.named", for: N.self) }
+    archiver.setClassName("probe.y3.node_named", for: N.self)
+    archiver.setClassName("probe.y3.base_named", for: NSC_y3_class_table_wins_Base.self)
     archiver.encode(N(), forKey: "root")
     archiver.finishEncoding()
     N.archiver = nil
@@ -48,7 +49,8 @@ func probe_Foundation_NSCoding_y3_getter_class_table_wins(_ r: Recorder) {
     r.record("getter_calls", N.calls)
     guard let reader = try? NSKeyedUnarchiver(forReadingFrom: data) else { r.record("reader", false); return }
     reader.requiresSecureCoding = false
-    if "table" == "table" { reader.setClass(N.self, forClassName: "probe.y3.named") }
+    reader.setClass(N.self, forClassName: "probe.y3.node_named")
+    reader.setClass(NSC_y3_class_table_wins_Base.self, forClassName: "probe.y3.base_named")
     let root = reader.decodeObject(forKey: "root")
     r.record("root_is_node", root is N)
     r.record("root_is_base", root is NSC_y3_class_table_wins_Base)
