@@ -41815,6 +41815,24 @@
       "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_indexGreaterThanIndex"
     },
     {
+      "name": "NSRangePointer",
+      "kind": "typealias",
+      "declaration": "typealias NSRangePointer = UnsafeMutablePointer<NSRange>",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsrangepointer",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_typealias_NSRangePointer"
+    },
+    {
       "name": "NSIndexSet.getIndexes(_:maxCount:inIndexRange:)",
       "kind": "method",
       "declaration": "func getIndexes(_ indexBuffer: UnsafeMutablePointer<Int>, maxCount bufferSize: Int, inIndexRange range: NSRangePointer?) -> Int",

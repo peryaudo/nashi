@@ -20,8 +20,8 @@ iterator and the bridge are now implemented under `Sources/Foundation/IndexSets/
 and the public probes (see "On the target"), so that `Foundation/IndexSet` can declare
 `ReferenceConvertible` and is judged on the target again. `Foundation/NSIndexSet` itself is still
 not listed in `conformance/TARGET_AREAS.txt`: its probes are built with the official toolchain,
-and the getIndexes compile probe still needs the API entry for `NSRangePointer` on the
-target. Both classes now implement coding (see "On the target").
+and the getIndexes compile probe needed the API entry for `NSRangePointer`, which
+`api-docs/Foundation.json` now has (`compile_typealias_NSRangePointer`). Both classes now implement coding (see "On the target").
 
 The reference pages say that an index set holds distinct non-negative integers below
 `NSNotFound`, kept sorted as ranges, that the class must not be subclassed, which initializers
@@ -163,7 +163,9 @@ they do; no entry moves.
   refused `Sendable` for both index set classes (K5). The `NSMutableIndexSet` entry for
   `SendableMetatype` remains.
 - [IS] lists `Copyable` and `Escapable`; neither is an entry, as in the earlier areas.
-- `NSEnumerationOptions`, `NSRange`, `NSRangePointer`, `NSNotFound`, `ObjCBool`, `NSCoder` and
+- `NSRangePointer` is an entry of this area (a typealias of `UnsafeMutablePointer<NSRange>`,
+  compile probe `compile_typealias_NSRangePointer`) because `getIndexes` takes it.
+- `NSEnumerationOptions`, `NSRange`, `NSNotFound`, `ObjCBool`, `NSCoder` and
   `IndexSet` are used as the types of parameters and results and are not entries of this area.
 
 ### Not in this area
@@ -956,3 +958,10 @@ spells `NSRangePointer?` again; the target not declaring that alias is a gap of 
   golden disagrees, the golden decides.
 - `Foundation/IndexSet` declares `ReferenceConvertible` and `ReferenceType`
   (`docs/spec/Foundation/IndexSet.md`, "Declarations").
+
+### Archive fields and malformed records (open)
+
+No public probe of this area records archive fields or the enumeration of adjacent, overlapping
+or unordered range records: an area probe may call only public API, and the simulator exposes
+the archive records only through a custom coder, which belongs to `Foundation/NSCoding`. Those
+observations stay with that area; the claims about [CL] above are not simulator facts.
