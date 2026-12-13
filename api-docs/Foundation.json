@@ -57267,7 +57267,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal",
       "area": "Foundation/Decimal",
-      "compileProbe": "Foundation/TypeIndex/compile_Decimal"
+      "compileProbe": "Foundation/Decimal/compile_type_Decimal"
     },
     {
       "name": "DataProtocol",
@@ -71237,7 +71237,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_conforms_AdditiveArithmetic"
     },
     {
       "name": "Decimal:Comparable",
@@ -71254,7 +71255,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_conforms_Comparable"
     },
     {
       "name": "Decimal:CustomStringConvertible",
@@ -71271,7 +71273,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_conforms_CustomStringConvertible"
     },
     {
       "name": "Decimal:Decodable",
@@ -71288,7 +71291,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_conforms_Decodable"
     },
     {
       "name": "Decimal:Encodable",
@@ -71305,7 +71309,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_conforms_Encodable"
     },
     {
       "name": "Decimal:Equatable",
@@ -71322,7 +71327,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_conforms_Equatable"
     },
     {
       "name": "Decimal:ExpressibleByFloatLiteral",
@@ -71339,7 +71345,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_conforms_ExpressibleByFloatLiteral"
     },
     {
       "name": "Decimal:ExpressibleByIntegerLiteral",
@@ -71356,7 +71363,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_conforms_ExpressibleByIntegerLiteral"
     },
     {
       "name": "Decimal:Hashable",
@@ -71373,7 +71381,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_conforms_Hashable"
     },
     {
       "name": "Decimal:Numeric",
@@ -71390,7 +71399,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_conforms_Numeric"
     },
     {
       "name": "Decimal:Sendable",
@@ -71407,7 +71417,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_conforms_Sendable"
     },
     {
       "name": "Decimal:SignedNumeric",
@@ -71424,7 +71435,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_conforms_SignedNumeric"
     },
     {
       "name": "Decimal:Strideable",
@@ -71441,7 +71453,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_conforms_Strideable"
     },
     {
       "name": "Decimal.init()",
@@ -71458,7 +71471,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/init()",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_init_empty"
     },
     {
       "name": "Decimal.init(sign:exponent:significand:)",
@@ -71475,7 +71489,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/init(sign:exponent:significand:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_init_sign_exponent_significand"
     },
     {
       "name": "Decimal.init(_:)",
@@ -71492,7 +71507,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/init(_:)-6wgru",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_init_Double"
     },
     {
       "name": "Decimal.init(floatLiteral:)",
@@ -71509,7 +71525,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/init(floatliteral:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_init_floatLiteral"
     },
     {
       "name": "Decimal.init(exactly:)",
@@ -71526,7 +71543,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/init(exactly:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_init_exactly"
     },
     {
       "name": "Decimal.init(_:)",
@@ -71543,7 +71561,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/init(_:)-2tcho",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_init_Int"
     },
     {
       "name": "Decimal.init(_:)",
@@ -71560,7 +71579,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/init(_:)-4gk29",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_init_Int8"
     },
     {
       "name": "Decimal.init(_:)",
@@ -71577,7 +71597,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/init(_:)-5aznh",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_init_Int16"
     },
     {
       "name": "Decimal.init(_:)",
@@ -71594,7 +71615,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/init(_:)-7dmlc",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_init_Int32"
     },
     {
       "name": "Decimal.init(_:)",
@@ -71611,7 +71633,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/init(_:)-7a033",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_init_Int64"
     },
     {
       "name": "Decimal.init(integerLiteral:)",
@@ -71628,7 +71651,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/init(integerliteral:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_init_integerLiteral"
     },
     {
       "name": "Decimal.init(_:)",
@@ -71645,7 +71669,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/init(_:)-2lxxy",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_init_UInt"
     },
     {
       "name": "Decimal.init(_:)",
@@ -71662,7 +71687,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/init(_:)-4gbgq",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_init_UInt8"
     },
     {
       "name": "Decimal.init(_:)",
@@ -71679,7 +71705,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/init(_:)-9lio1",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_init_UInt16"
     },
     {
       "name": "Decimal.init(_:)",
@@ -71696,7 +71723,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/init(_:)-9okou",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_init_UInt32"
     },
     {
       "name": "Decimal.init(_:)",
@@ -71713,7 +71741,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/init(_:)-43cx6",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_init_UInt64"
     },
     {
       "name": "Decimal.init(signOf:magnitudeOf:)",
@@ -71730,7 +71759,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/init(signof:magnitudeof:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_init_signOf_magnitudeOf"
     },
     {
       "name": "Decimal.init(string:locale:)",
@@ -71747,7 +71777,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/init(string:locale:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_init_string_locale"
     },
     {
       "name": "Decimal.RoundingMode",
@@ -71764,7 +71795,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/roundingmode",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_typealias_RoundingMode"
     },
     {
       "name": "Decimal.CalculationError",
@@ -71781,7 +71813,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/calculationerror",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_typealias_CalculationError"
     },
     {
       "name": "Decimal.sign",
@@ -71798,7 +71831,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/sign",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_property_sign"
     },
     {
       "name": "Decimal.exponent",
@@ -71815,7 +71849,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/exponent",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_property_exponent"
     },
     {
       "name": "Decimal.significand",
@@ -71832,7 +71867,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/significand",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_property_significand"
     },
     {
       "name": "Decimal.magnitude",
@@ -71849,7 +71885,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/magnitude",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_property_magnitude"
     },
     {
       "name": "Decimal.floatingPointClass",
@@ -71866,7 +71903,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/floatingpointclass",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_property_floatingPointClass"
     },
     {
       "name": "Decimal.isCanonical",
@@ -71883,7 +71921,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/iscanonical",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_property_isCanonical"
     },
     {
       "name": "Decimal.isFinite",
@@ -71900,7 +71939,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/isfinite",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_property_isFinite"
     },
     {
       "name": "Decimal.isInfinite",
@@ -71917,7 +71957,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/isinfinite",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_property_isInfinite"
     },
     {
       "name": "Decimal.isNaN",
@@ -71934,7 +71975,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/isnan",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_property_isNaN"
     },
     {
       "name": "Decimal.isNormal",
@@ -71951,7 +71993,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/isnormal",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_property_isNormal"
     },
     {
       "name": "Decimal.isSignMinus",
@@ -71968,7 +72011,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/issignminus",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_property_isSignMinus"
     },
     {
       "name": "Decimal.isSignaling",
@@ -71985,7 +72029,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/issignaling",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_property_isSignaling"
     },
     {
       "name": "Decimal.isSignalingNaN",
@@ -72002,7 +72047,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/issignalingnan",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_property_isSignalingNaN"
     },
     {
       "name": "Decimal.isSubnormal",
@@ -72019,7 +72065,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/issubnormal",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_property_isSubnormal"
     },
     {
       "name": "Decimal.isZero",
@@ -72036,7 +72083,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/iszero",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_property_isZero"
     },
     {
       "name": "Decimal.nextDown",
@@ -72053,7 +72101,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/nextdown",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_property_nextDown"
     },
     {
       "name": "Decimal.nextUp",
@@ -72070,7 +72119,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/nextup",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_property_nextUp"
     },
     {
       "name": "Decimal.ulp",
@@ -72087,7 +72137,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/ulp",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_property_ulp"
     },
     {
       "name": "Decimal.greatestFiniteMagnitude",
@@ -72104,7 +72155,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/greatestfinitemagnitude",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_static_greatestFiniteMagnitude"
     },
     {
       "name": "Decimal.leastFiniteMagnitude",
@@ -72121,7 +72173,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/leastfinitemagnitude",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_static_leastFiniteMagnitude"
     },
     {
       "name": "Decimal.leastNonzeroMagnitude",
@@ -72138,7 +72191,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/leastnonzeromagnitude",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_static_leastNonzeroMagnitude"
     },
     {
       "name": "Decimal.leastNormalMagnitude",
@@ -72155,7 +72209,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/leastnormalmagnitude",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_static_leastNormalMagnitude"
     },
     {
       "name": "Decimal.pi",
@@ -72172,7 +72227,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/pi",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_static_pi"
     },
     {
       "name": "Decimal.nan",
@@ -72189,7 +72245,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/nan",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_static_nan"
     },
     {
       "name": "Decimal.quietNaN",
@@ -72206,7 +72263,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/quietnan",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_static_quietNaN"
     },
     {
       "name": "Decimal.radix",
@@ -72223,7 +72281,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/radix",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_static_radix"
     },
     {
       "name": "Decimal.isEqual(to:)",
@@ -72240,7 +72299,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/isequal(to:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_isEqual"
     },
     {
       "name": "Decimal.isLess(than:)",
@@ -72257,7 +72317,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/isless(than:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_isLess"
     },
     {
       "name": "Decimal.isLessThanOrEqualTo(_:)",
@@ -72274,7 +72335,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/islessthanorequalto(_:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_isLessThanOrEqualTo"
     },
     {
       "name": "Decimal.isTotallyOrdered(belowOrEqualTo:)",
@@ -72291,7 +72353,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/istotallyordered(beloworequalto:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_isTotallyOrdered"
     },
     {
       "name": "Decimal.distance(to:)",
@@ -72308,7 +72371,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/distance(to:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_distance"
     },
     {
       "name": "Decimal.advanced(by:)",
@@ -72325,7 +72389,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/advanced(by:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_advanced"
     },
     {
       "name": "Decimal.negate()",
@@ -72342,7 +72407,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/negate()",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_negate"
     },
     {
       "name": "Decimal.+(_:_:)",
@@ -72359,7 +72425,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/+(_:_:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_operator_add"
     },
     {
       "name": "Decimal.+=(_:_:)",
@@ -72376,7 +72443,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/+=(_:_:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_operator_add_assign"
     },
     {
       "name": "Decimal.-(_:_:)",
@@ -72393,7 +72461,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/-(_:_:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_operator_subtract"
     },
     {
       "name": "Decimal.-=(_:_:)",
@@ -72410,7 +72479,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/-=(_:_:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_operator_subtract_assign"
     },
     {
       "name": "Decimal.*(_:_:)",
@@ -72427,7 +72497,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/*(_:_:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_operator_multiply"
     },
     {
       "name": "Decimal.*=(_:_:)",
@@ -72444,7 +72515,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/*=(_:_:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_operator_multiply_assign"
     },
     {
       "name": "Decimal./(_:_:)",
@@ -72461,7 +72533,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/_(_:_:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_operator_divide"
     },
     {
       "name": "Decimal./=(_:_:)",
@@ -72478,7 +72551,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal/_=(_:_:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_operator_divide_assign"
     },
     {
       "name": "Decimal.description",
@@ -72496,7 +72570,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/customstringconvertible/description",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_property_description"
     },
     {
       "name": "Decimal.hash(into:)",
@@ -72514,7 +72589,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_hash_into"
     },
     {
       "name": "Decimal.==(_:_:)",
@@ -72532,7 +72608,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_operator_equal"
     },
     {
       "name": "Decimal.<(_:_:)",
@@ -72550,7 +72627,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/comparable/<(_:_:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_operator_less"
     },
     {
       "name": "Decimal.encode(to:)",
@@ -72568,7 +72646,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_encode_to"
     },
     {
       "name": "Decimal.init(from:)",
@@ -72586,7 +72665,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_init_from"
     },
     {
       "name": "Decimal._bridgeToObjectiveC()",
@@ -72595,7 +72675,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift-foundation/blob/5fa10afe2b806f979c8a888e8bdeef0b321bf33c/Sources/FoundationEssentials/Decimal/Decimal+Compatibility.swift",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_bridge_to_object"
     },
     {
       "name": "Decimal._forceBridgeFromObjectiveC(_:result:)",
@@ -72604,7 +72685,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift-foundation/blob/5fa10afe2b806f979c8a888e8bdeef0b321bf33c/Sources/FoundationEssentials/Decimal/Decimal+Compatibility.swift",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_bridge_forced"
     },
     {
       "name": "Decimal._conditionallyBridgeFromObjectiveC(_:result:)",
@@ -72613,7 +72695,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift-foundation/blob/5fa10afe2b806f979c8a888e8bdeef0b321bf33c/Sources/FoundationEssentials/Decimal/Decimal+Compatibility.swift",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_bridge_conditional"
     },
     {
       "name": "Decimal._unconditionallyBridgeFromObjectiveC(_:)",
@@ -72622,7 +72705,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift-foundation/blob/5fa10afe2b806f979c8a888e8bdeef0b321bf33c/Sources/FoundationEssentials/Decimal/Decimal+Compatibility.swift",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_bridge_unconditional"
     },
     {
       "name": "NSDecimalCopy(_:_:)",
@@ -72639,7 +72723,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalcopy(_:_:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_NSDecimalCopy"
     },
     {
       "name": "NSDecimalCompact(_:)",
@@ -72656,7 +72741,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalcompact(_:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_NSDecimalCompact"
     },
     {
       "name": "NSDecimalAdd(_:_:_:_:)",
@@ -72673,7 +72759,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimaladd(_:_:_:_:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_NSDecimalAdd"
     },
     {
       "name": "NSDecimalSubtract(_:_:_:_:)",
@@ -72690,7 +72777,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalsubtract(_:_:_:_:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_NSDecimalSubtract"
     },
     {
       "name": "NSDecimalMultiply(_:_:_:_:)",
@@ -72707,7 +72795,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalmultiply(_:_:_:_:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_NSDecimalMultiply"
     },
     {
       "name": "NSDecimalDivide(_:_:_:_:)",
@@ -72724,7 +72813,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimaldivide(_:_:_:_:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_NSDecimalDivide"
     },
     {
       "name": "NSDecimalPower(_:_:_:_:)",
@@ -72741,7 +72831,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalpower(_:_:_:_:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_NSDecimalPower"
     },
     {
       "name": "NSDecimalMultiplyByPowerOf10(_:_:_:_:)",
@@ -72758,7 +72849,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalmultiplybypowerof10(_:_:_:_:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_NSDecimalMultiplyByPowerOf10"
     },
     {
       "name": "NSDecimalRound(_:_:_:_:)",
@@ -72775,7 +72867,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalround(_:_:_:_:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_NSDecimalRound"
     },
     {
       "name": "NSDecimalNormalize(_:_:_:)",
@@ -72792,7 +72885,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalnormalize(_:_:_:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_NSDecimalNormalize"
     },
     {
       "name": "NSDecimalCompare(_:_:)",
@@ -72809,7 +72903,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalcompare(_:_:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_NSDecimalCompare"
     },
     {
       "name": "NSDecimalString(_:_:)",
@@ -72826,7 +72921,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalstring(_:_:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_NSDecimalString"
     },
     {
       "name": "pow(_:_:)",
@@ -72843,7 +72939,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/pow(_:_:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_pow"
     },
     {
       "name": "NSDecimalMaxSize",
@@ -72860,7 +72957,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalmaxsize",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_NSDecimalMaxSize"
     },
     {
       "name": "NSDecimalNoScale",
@@ -72877,7 +72975,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalnoscale",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_NSDecimalNoScale"
     },
     {
       "name": "NSDecimalNumber.RoundingMode",
@@ -72894,7 +72993,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/roundingmode",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_enum_RoundingMode"
     },
     {
       "name": "NSDecimalNumber.RoundingMode.plain",
@@ -72911,7 +73011,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/roundingmode/plain",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_case_RoundingMode_plain"
     },
     {
       "name": "NSDecimalNumber.RoundingMode.down",
@@ -72928,7 +73029,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/roundingmode/down",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_case_RoundingMode_down"
     },
     {
       "name": "NSDecimalNumber.RoundingMode.up",
@@ -72945,7 +73047,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/roundingmode/up",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_case_RoundingMode_up"
     },
     {
       "name": "NSDecimalNumber.RoundingMode.bankers",
@@ -72962,7 +73065,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/roundingmode/bankers",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_case_RoundingMode_bankers"
     },
     {
       "name": "NSDecimalNumber.RoundingMode.init(rawValue:)",
@@ -72979,7 +73083,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/roundingmode/init(rawvalue:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_enum_RoundingMode_init_rawValue"
     },
     {
       "name": "NSDecimalNumber.CalculationError",
@@ -72996,7 +73101,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/calculationerror",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_enum_CalculationError"
     },
     {
       "name": "NSDecimalNumber.CalculationError.noError",
@@ -73013,7 +73119,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/calculationerror/noerror",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_case_CalculationError_noError"
     },
     {
       "name": "NSDecimalNumber.CalculationError.lossOfPrecision",
@@ -73030,7 +73137,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/calculationerror/lossofprecision",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_case_CalculationError_lossOfPrecision"
     },
     {
       "name": "NSDecimalNumber.CalculationError.overflow",
@@ -73047,7 +73155,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/calculationerror/overflow",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_case_CalculationError_overflow"
     },
     {
       "name": "NSDecimalNumber.CalculationError.underflow",
@@ -73064,7 +73173,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/calculationerror/underflow",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_case_CalculationError_underflow"
     },
     {
       "name": "NSDecimalNumber.CalculationError.divideByZero",
@@ -73081,7 +73191,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/calculationerror/dividebyzero",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_case_CalculationError_divideByZero"
     },
     {
       "name": "NSDecimalNumber.CalculationError.init(rawValue:)",
@@ -73098,7 +73209,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/calculationerror/init(rawvalue:)",
-      "area": "Foundation/Decimal"
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_enum_CalculationError_init_rawValue"
     }
   ]
 }

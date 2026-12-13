@@ -294,7 +294,7 @@ Each item names inputs and the answers that tell the open readings apart.
   (`RoundingMode`, `NSRoundingMode` or another).
 - U14 `pow`: `pow(Decimal(2), 10)`, `pow(Decimal(2), -1)` (0.5 or NaN), `pow(Decimal(0), 0)`,
   `pow(Decimal(10), 200)` (NaN or a value).
-- U15 `init?(exactly:)`: `UInt64.max`, `Int64.min`, `Int8(-1)`, and an `Int128` of 10³⁹ and of
+- U15 `init?(exactly:)`: `UInt64.max`, `Int64.min`, `Int8(-1)`, and an `Int128` of 10³⁸ and a `UInt128` of
   2¹²⁸−1 (nil or a value).
 - U16 the integer initializers at their extremes: `Decimal(Int64.min)`, `Decimal(UInt64.max)`,
   `Decimal(Int8.min)` descriptions.
