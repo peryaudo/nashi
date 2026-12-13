@@ -17,6 +17,6 @@ final class URLTests: XCTestCase {
     /// escapes, deleting, extensions, hints, standardizing, undecodable text, file system text
     /// and the canonical decomposition, plus NSURL bridging, equality and secure coding.
     func testTheChangedRulesHold() throws {
-        try expectChecks(171, of: try FrameworkBuild.made().program("URLs", in: urlPrograms))
+        try expectChecks(176, of: try FrameworkBuild.made().program("URLs", in: urlPrograms))
     }
 }

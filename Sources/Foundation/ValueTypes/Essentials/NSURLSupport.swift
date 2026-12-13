@@ -33,12 +33,15 @@ extension URL {
             self = parsed
             return
         }
-        // E3, N12. Preserve otherwise unparseable text as a relative path segment.
-        let text = String(data: referenceData, encoding: .utf8) ?? String(data: referenceData, encoding: .isoLatin1)!
-        let segment = URLComponentAllowedMask(rawValue: URLComponentAllowedMask.pathFirstSegment.rawValue
-                                               & URLComponentAllowedMask.pathNoSlash.rawValue)
-        let path = URLEncoder.percentEncode(string: text, component: segment, skipAlreadyEncoded: false)
-        self.init(referenceString: path, base: base)!
+        // E3, N12. Split the original text without validation so a scheme still
+        // overrides the base even when the authority is malformed.
+        let utf8 = String(data: referenceData, encoding: .utf8)
+        var text = utf8 ?? String(data: referenceData, encoding: .isoLatin1)!
+        var info = _URLInfo(string: text)
+        var flags: _URLFlags = utf8 == nil ? [.hasNonUTF8Encoding] : []
+        text.withUTF8 { URL.parse(UTF8.self, buffer: $0, into: &info, flags: &flags) }
+        info.flags = flags
+        self.init(_URL(info: info, relativeTo: base))
     }
 
     package init(referencePath: UnsafePointer<CChar>, directory: Bool, base: URL?) {
@@ -66,7 +69,8 @@ extension URL {
 
     package var referencePort: Int32? {
         if !_url.hasAuthority { return baseURL?.referencePort }
-        guard let digits = _url._info.portString, !digits.isEmpty else { return nil }
+        guard let digits = _url._info.portString, !digits.isEmpty,
+              digits.utf8.allSatisfy(isASCIIDigit) else { return nil }
         return Int32(digits) ?? .max
     }
 

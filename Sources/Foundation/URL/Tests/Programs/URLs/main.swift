@@ -223,6 +223,18 @@ check(decoded.relativeString == withPort.relativeString && decoded.baseURL == wi
 check(decoded.port?.intValue == 8123 && decoded.port === decoded.port, "the decoded URL retains its inherited port")
 check((decoded as URL) as NSURL === decoded, "bridging preserves the decoded subclass instance")
 
+// NSURL.md N12. A malformed authority in data still belongs to its own scheme.
+let malformed = "https://files.example:bad:80/folder?q=1"
+let bytes = Data(malformed.utf8)
+let fromBytes = NSURL(dataRepresentation: bytes, relativeTo: onFirst.baseURL)
+check(fromBytes.relativeString == malformed, "malformed authority keeps its text")
+check(fromBytes.absoluteString == malformed, "malformed absolute URL ignores the base")
+check(fromBytes.dataRepresentation == bytes, "malformed authority keeps its bytes")
+check(fromBytes.port == nil, "a nonnumeric port is absent")
+let networkPath = Data("//[invalid/path".utf8)
+let resolved = NSURL.absoluteURL(withDataRepresentation: networkPath, relativeTo: onFirst.baseURL)
+check(resolved.absoluteString == "http://[invalid/path", "a network path in data inherits the scheme")
+
 // NSURL.md G2-G3. An escaped percent sign does not introduce another escape.
 let literal = NSURL(fileURLWithPath: "/folder/%00", isDirectory: false)
 check(String(cString: literal.fileSystemRepresentation) == "/folder/%00", "literal percent followed by zeros")

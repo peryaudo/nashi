@@ -53,7 +53,7 @@ reference pages were read as the page data the documentation site renders
 | [WFT] | https://developer.apple.com/documentation/swift/working-with-foundation-types (the table of bridged value types, casting with `as`) |
 | [RC] | https://developer.apple.com/documentation/foundation/referenceconvertible |
 | [RFC] | RFC 3986, which [NU] names as the grammar since iOS 17: https://www.rfc-editor.org/rfc/rfc3986 |
-| [SF] | Apple's open source swift-foundation, release `swift-6.4.3-RELEASE`, commit `5fa10afe2b806f979c8a888e8bdeef0b321bf33c` (Apache-2.0 with the Swift exception; the copy vendored under `ThirdParty/swift-foundation/`): https://github.com/swiftlang/swift-foundation, files `Sources/FoundationEssentials/URL/URL.swift`, `URL_Swift.swift`, `URL_Bridge.swift`, `URL_Impl.swift`, `URL_Info.swift`, `URLComponents.swift`, `URLComponents_ObjC.swift` |
+| [SF] | Apple's open source swift-foundation, release `swift-6.4.3-RELEASE`, commit `5fa10afe2b806f979c8a888e8bdeef0b321bf33c` (Apache-2.0 with the Swift exception; the copy vendored under `ThirdParty/swift-foundation/`): https://github.com/swiftlang/swift-foundation, files `Sources/FoundationEssentials/URL/URL.swift`, `URL_Swift.swift`, `URL_Bridge.swift`, `URL_Impl.swift`, `URL_Info.swift`, `URL_Parsing.swift`, `URL_Resolution.swift`, `URLComponents.swift`, `URLComponents_ObjC.swift` |
 | [CF] | Apple's open source swift-corelibs-foundation, release `swift-6.4.3-RELEASE`, commit `8ddfb630bbb581f71fba5960a821dbbd9215a70e` (Apache-2.0 with the Swift exception): https://github.com/swiftlang/swift-corelibs-foundation, file `Sources/Foundation/NSURL.swift` |
 | [U] | `docs/spec/Foundation/URL.md`, the memo of the value type; its items are named `URL.md` U1 to U27 |
 
@@ -814,6 +814,19 @@ bytes, including a space and 0xFF. String input gives the encoded relative text
   base, the base's text as `absoluteString`. The byte 0xFF and the UTF-8 of `\u{E9}` come back
   in `relativeString` as `%C3%BF` and `%C3%A9`, while `dataRepresentation` keeps the bytes
   given.
+- N12. For the bytes of `http://[` and `http://host:port:99/`, both
+  `relativeString` and `absoluteString` keep the exact input text, and
+  `dataRepresentation` keeps the input bytes (`n12_data_bad_authority`,
+  `n12_data_bad_authority_port`). The first result is unchanged with a base
+  of `http://nashi.example/dir/` (`n12_data_bad_authority_with_base`).
+  The bytes 61 20 62 E9 (hex) give `a%20b%C3%A9` for both strings and
+  come back unchanged as data (`n12_data_space_bytes`).
+- N13. The file path value's bytes keep a literal percent sign, a literal
+  `%20`, and the decomposed UTF-8 of `é`, respectively. The bridged class
+  and the value made from the absolute string both give the encoded bytes
+  with `%25`, `%2520` and `e%CC%81` (`n13_file_percent`,
+  `n13_file_encoded_string`, `n13_file_nonascii`). A string-created value
+  also keeps `%25` and `%C3%A9` as written (`n13_string_percent_encoded`).
 
 ### G: file system representation
 
@@ -842,6 +855,11 @@ leaves the buffer untouched (`g2_*`). The four space-path readings agree
 - G4. Agreement: the string from `fileSystemRepresentation`, from
   `getFileSystemRepresentation`, from `path`, and from `URL.withUnsafeFileSystemRepresentation`
   for the URL of G1 (four strings).
+- N14. A length of −1 returns false and leaves every buffer byte untouched
+  (`n14_negative_maxlength`). Both the literal file name `a%00` and URL text
+  ending in `a%2500` give the path `/nashi/a%00`. The method succeeds and writes
+  that path, one terminator and nothing further (`n14_literal_percent00_file`,
+  `n14_percent_2500_path`). The latter also reads that path from the property.
 
 ### Q: equality, hash, copying
 
@@ -1084,20 +1102,14 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   To check initializer inheritance beyond B12, pass a keyed reader of those
   fields to an empty subclass's `init(coder:)` and bridge the result. Nashi
   initializes the subclass with the same URL storage as the base class.
-- N12. (Probed: `n12_*`.) Try malformed authority bytes such as `http://[` in the data initializer
-  to distinguish a repaired path from a rejected representation. Read the
-  relative string and bytes as well as the absolute string. Nashi treats text
-  rejected by the URL parser as a single encoded path segment. For the embedded
-  NUL file path in F8, only absoluteString is observed.
-- N13. (Probed: `n13_*`.) To check whether the byte difference in `b1_file` extends beyond
-  spaces, record both byte arrays for a file path with a literal percent sign
-  and a non-ASCII letter, and for the same encoded URL constructed from a string.
-  Nashi follows D15 for the class
-  and uses the original path bytes for the value, as [SF] URL_Impl.swift
-  and URL_Info.swift do for a path encoded by the string parser.
-- N14. (Probed: `n14_*`.) For G2 and G3, try a negative buffer capacity with a sentinel byte
-  and a path ending in `%2500`. Nashi treats a nonpositive capacity as zero
-  and decodes the percent sign once, leaving a literal `%00` in the file name.
+- Beyond N12, read `host`, `port` and `path` on the data URL for
+  `http://host:port:99/` and resolve the bytes of `//[invalid/path` against
+  `http://example.com/` with the absolute data creators. Nashi uses the component
+  ranges from [SF] `URL_Parsing.swift` before validation, treats a nonnumeric
+  port as absent and lets the network reference inherit the scheme as in
+  [SF] `URL_Resolution.swift`.
+- For the embedded NUL file path in F8, only `absoluteString` is observed.
+  Read `relativeString` and `path` on the same object to check those fields.
 
 ## Ended the process
 
@@ -1157,11 +1169,14 @@ behavior. The counts are the probe author's to add.
   with `/` or `file:`) and otherwise records only that it is. A force-unwrapped creator that
   gives `nil` records `unwrapped_<name>: false` and ends the probe.
 
-The latest oracle run kept the same 632 public probes. `b1_file` now records
+The next oracle run kept the same 632 public probes. `b1_file` now records
 both byte arrays alongside their equality (B1). Despite its name,
 `q4_components` now compares the URL with an `NSDate` (Q4). The separate
 target test comparing a URL with its components follows S6 and [SF]
 `URLComponents_ObjC.swift`.
+
+The latest run adds four N12, four N13 and three N14 probes for a total of
+643 public probes.
 
 ## On the target
 

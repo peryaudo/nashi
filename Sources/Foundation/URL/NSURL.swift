@@ -140,6 +140,9 @@ open class NSURL: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     open var absoluteURL: URL? {
         guard let absoluteString else { return nil }
         if baseURL == nil { return bridgedValue }
+        if storage.originalBytes != nil {
+            return URL(referenceData: Data(absoluteString.utf8), base: nil)
+        }
         return URL(referenceString: absoluteString, base: nil)
     }
 

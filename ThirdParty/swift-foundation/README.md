@@ -464,3 +464,11 @@ data representation can recover the original path while the reference
 uses the encoded relative text (docs/spec/Foundation/NSURL.md B1, N13).
 
 Files changed: `Sources/FoundationEssentials/URL/URL_Info.swift`.
+
+### `url-data-components`
+
+Make the component parsing step visible inside FoundationEssentials so
+`NSURLSupport.swift` can preserve the text and scheme of a data representation
+that fails URL validation (docs/spec/Foundation/NSURL.md N12).
+
+Files changed: `Sources/FoundationEssentials/URL/URL_Parsing.swift`.

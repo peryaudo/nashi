@@ -282,7 +282,8 @@ extension __CFBigURLImpl: _URLParseable {
 
 extension URL {
 
-    private static func parse<T: _URLEncoding, Impl: _URLParseable>(
+    // Nashi: NSURL's data initializer also needs component ranges when validation fails.
+    internal static func parse<T: _URLEncoding, Impl: _URLParseable>(
         _ type: T.Type,
         buffer: UnsafeBufferPointer<T.CodeUnit>,
         into impl: UnsafeMutablePointer<Impl>,
