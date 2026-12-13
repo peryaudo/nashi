@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/TimeZone/alt_unarchive_without_data_key",
+  "records": [
+    {
+      "key": "keyFound",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "keyLeft",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "America/St_Johns"
+    },
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": -12600
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21d4ba77e729a15e97d6b4b4306cb1eb2adf3a232fdc963c796bacb8bfe0a635"
+}

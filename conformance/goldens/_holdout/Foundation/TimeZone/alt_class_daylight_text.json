@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/TimeZone/alt_class_daylight_text",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "prefixMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "suffix",
+      "kind": "value",
+      "value": " (Daylight)"
+    },
+    {
+      "key": "debugSame",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dea1f1c2be7b15fdd73333b77718b5176959a26a632086c96cb3e917c5b9a411"
+}

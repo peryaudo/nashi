@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TimeZone/nstz_seconds_int_max",
+  "records": [
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3317033e43d8f6aededf304a19f2b4eb7ec83f5e5e41aa3550a0088f29ca29dd"
+}

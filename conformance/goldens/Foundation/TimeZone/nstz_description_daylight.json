@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/TimeZone/nstz_description_daylight",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "prefixMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "suffix",
+      "kind": "value",
+      "value": " (Daylight)"
+    },
+    {
+      "key": "debugSame",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c93824e505dd51955b4e437e9bb081d404ff91a49f59fb366fa2ffc47b713fb0"
+}

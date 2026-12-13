@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TimeZone/nstz_seconds_below_limit",
+  "records": [
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "238142436ea76d1b87bbaa8dcb6f657c6b381df5839adaee80f8bc526c8007c1"
+}
