@@ -51,7 +51,7 @@ The job remains outstanding until its queue entry leaves.
    with `.` are left out. Anything else that is neither a directory nor a regular file of at most
    16 MiB (a symbolic link, a FIFO), on the way to these or below them, refuses the job. The bytes
    read are the bytes hashed and the bytes sent.
-2. Settles from the cache every probe that has run before with this source in this environment.
+2. Replays the answers that still apply under "Cache" below.
 3. For the rest: asks the Mac whether an earlier run is still going (then the job waits, as it
    does while the Mac is unreachable), puts the tree at `$ORACLE_REPO_DIR/tree`, runs
    `tree/oracle/run.sh --root tree --out out --work work`, takes the report from its standard
@@ -78,10 +78,19 @@ The job remains outstanding until its queue entry leaves.
 ## Cache
 
 Results are cached by probe id, the SHA-256 of the probe source, and the SHA-256 of the bytes of
-`ORACLE_ENV.json`; the same thing is never run twice (PROMPT.md §4.5). The statuses `golden`,
+`ORACLE_ENV.json` (PROMPT.md §4.5). The statuses `golden`,
 `quarantined`, `build_error`, `crash`, and `timeout` are cached; `error` is not, and neither is a
 probe with a screenshot that could not be uploaded, so that asking again captures it again. A
 cached result is written into the worktree that asks exactly as a new one is.
+
+Only a `build_error` entry also stores `area_sha256`. Another file in the same module can cause
+the error (ADR-0118), so replay requires an exact match for every public and holdout probe in
+the same `<Module>/<Area>`, including probes omitted from the request or already cached.
+The daemon sorts the snapshot's pairs `[repository-relative source path, source SHA-256]` by
+path and hashes the UTF-8 bytes of Python's `json.dumps` of that list with SHA-256. Only the
+digest goes into the entry. If it is missing or differs, including after a probe is added,
+removed, renamed or edited, the daemon builds the probe again and replaces the entry at the
+same key with the new cacheable answer. Changes in other areas leave the entry usable.
 
 Before an entry that lists screenshots is used, `tools/r2 exists` is asked for each key. When one
 is no longer in the bucket (objects expire after 30 days, §7.8), the entry is not used: the probe

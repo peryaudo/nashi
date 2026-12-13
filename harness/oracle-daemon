@@ -172,10 +172,11 @@ def job_env(job):
 # ---- The run job ----
 
 class Probe:
-    def __init__(self, identifier, holdout, digest):
+    def __init__(self, identifier, holdout, digest, area_digest=None):
         self.id = identifier
         self.holdout = holdout
         self.digest = digest
+        self.area_digest = area_digest
         self.status = None
         self.detail = ""
         self.cached = False
@@ -373,14 +374,26 @@ def add(archive, name, data, mode=0o644):
     archive.addfile(info, io.BytesIO(data))
 
 
+def area_digests(run, ids, digests):
+    """Hash the snapshot of both sets in each requested area, including probes the job omits."""
+    sources = {run.area_of(identifier): [] for identifier in ids}
+    for path, digest in digests.items():
+        if not path.startswith(("conformance/probes/", "conformance/holdout/")) or not path.endswith(".swift"):
+            continue
+        identifier = path.split("/", 2)[2][:-len(".swift")]
+        area = run.area_of(identifier)
+        if area in sources and run.PROBE_ID.match(identifier):
+            sources[area].append((path, digest))
+    return {area: run.sha256(json.dumps(sorted(files)).encode()) for area, files in sources.items()}
+
+
 def cache_path(probe, environment):
     key = json.dumps([CACHE_VERSION, probe.id, probe.digest, environment])
     return os.path.join(CACHE_HOLDOUT if probe.holdout else CACHE_PUBLIC, hashlib.sha256(key.encode()).hexdigest() + ".json")
 
 
 def cache_load(run, probe, environment):
-    """Settles the probe from the cache. Returns False when it has never run with this source in
-    this environment; an entry that is there and cannot be used fails the probe."""
+    """Returns False for a missing or stale answer. A corrupt entry fails the probe."""
     path = cache_path(probe, environment)
     if not os.path.lexists(path):
         return False
@@ -405,6 +418,9 @@ def cache_load(run, probe, environment):
         probe.fail("%s; remove oracle/cache/%s to run the probe again"
                    % (str(error).replace(path, "the entry"), os.path.relpath(path, os.path.join(ROOT, "oracle", "cache"))))
         return True
+    if entry["status"] == "build_error" and entry.get("area_sha256") != probe.area_digest:
+        probe.cached = False
+        return False
     present = []
     for key in shots:
         try:
@@ -425,6 +441,8 @@ def cache_store(probe, environment):
     entry = {"cache": CACHE_VERSION, "id": probe.id, "holdout": probe.holdout, "source_sha256": probe.digest,
              "oracle_env_sha256": environment, "status": probe.status, "detail": probe.detail, "screenshots": probe.screenshots,
              "document": probe.document.decode("utf-8") if probe.document is not None else None}
+    if probe.status == "build_error":
+        entry["area_sha256"] = probe.area_digest
     temporary = "%s.%d.tmp" % (path, os.getpid())
     with open(temporary, "w", encoding="utf-8") as f:
         json.dump(entry, f, indent=1, sort_keys=True)
@@ -658,13 +676,14 @@ def run_probes(run, job, scratch, seen):
     archive_path = os.path.join(scratch, "tree.tar")
     digests = snapshot(run, worktree, archive_path)
     environment = digests["oracle/ORACLE_ENV.json"]
+    areas = area_digests(run, ids, digests)
     probes = []
     for identifier in ids:
         public = digests.get("conformance/probes/%s.swift" % identifier)
         holdout = digests.get("conformance/holdout/%s.swift" % identifier)
         if (public is None) == (holdout is None):
             raise Refused(EXIT_UNUSABLE, "%s the id %s" % ("no probe of the worktree has" if public is None else "both sets have a probe with", identifier))
-        probes.append(Probe(identifier, public is None, holdout if public is None else public))
+        probes.append(Probe(identifier, public is None, holdout if public is None else public, areas[run.area_of(identifier)]))
     seen["holdout"] = any(probe.holdout for probe in probes)
 
     stopped = None

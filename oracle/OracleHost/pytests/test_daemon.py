@@ -385,6 +385,53 @@ class Cache(DaemonCase):
         self.assertIn("cannot find 'y' in scope", self.probe_entry(b)["detail"])
         self.assertEqual((self.sent(), len(self.builds())), (1, builds))
 
+    def test_a_build_error_without_an_area_digest_is_rebuilt_and_replaced(self):
+        a = self.probe("Foundation/Data/broken")
+        self.machine["build_errors"] = {a: "cannot find 'y' in scope"}
+        self.assertEqual(self.ask(a), 1, self.stderr)
+        path = self.cache_entry(a, self.sources[a], self.result["oracle_env_sha256"])
+        entry = json.loads(self.read(path))
+        self.assertEqual(entry["status"], "build_error")
+        sources = [["conformance/probes/%s.swift" % a, self.sources[a]]]
+        self.assertEqual(entry.pop("area_sha256", None), digest(json.dumps(sources).encode()))
+        with open(path, "w") as f:
+            json.dump(entry, f)
+
+        self.assertEqual(self.ask(a), 1, self.stderr)
+        self.assertEqual((self.probe_entry(a)["status"], self.probe_entry(a)["cached"], self.sent()), ("build_error", False, 2))
+        self.assertEqual(self.ask(a), 1, self.stderr)
+        self.assertEqual((self.probe_entry(a)["status"], self.probe_entry(a)["cached"], self.sent()), ("build_error", True, 2))
+
+    def test_a_build_error_tracks_public_probes_even_outside_the_request(self):
+        a = self.probe("Foundation/Data/broken")
+        self.machine["build_errors"] = {a: "cannot find 'y' in scope"}
+        self.assertEqual(self.ask(a), 1, self.stderr)
+        self.probe("Foundation/DataOther/other")
+        self.assertEqual(self.ask(a), 1, self.stderr)
+        self.assertEqual((self.probe_entry(a)["cached"], self.sent()), (True, 1))
+
+        other = self.probe("Foundation/Data/other")
+        self.assertEqual(self.ask(a), 1, self.stderr)
+        self.assertEqual((self.probe_entry(a)["cached"], self.sent()), (False, 2))
+        os.remove(os.path.join(self.root, "conformance", "probes", other + ".swift"))
+        self.assertEqual(self.ask(a), 1, self.stderr)
+        self.assertEqual((self.probe_entry(a)["cached"], self.sent()), (False, 3))
+
+    def test_area_changes_preserve_all_other_cached_outcomes(self):
+        good = self.probe("Foundation/Data/count")
+        unstable = self.probe("Foundation/Data/unstable")
+        crash = self.probe("Foundation/Data/crashes")
+        timeout = self.probe("Foundation/Data/hangs")
+        self.machine["probes"] = {unstable: {"values": [1, 2, 1]}, crash: {"crash_on": [1]}, timeout: {"timeout_on": [1]}}
+        statuses = {good: "golden", unstable: "quarantined", crash: "crash", timeout: "timeout"}
+        self.assertEqual(self.ask(*statuses), 1, self.stderr)
+        self.assertEqual({p["id"]: p["status"] for p in self.result["probes"]}, statuses)
+        self.probe("Foundation/Data/later", held=True)
+        self.assertEqual(self.ask(*statuses), 1, self.stderr)
+        self.assertEqual({p["id"]: (p["status"], p["cached"]) for p in self.result["probes"]},
+                         {identifier: (status, True) for identifier, status in statuses.items()})
+        self.assertEqual(self.sent(), 1)
+
     def test_another_source_or_another_environment_is_run_again(self):
         a = self.probe("Foundation/Data/count")
         self.assertEqual(self.ask(a), 0, self.stderr + self.daemon_log())
@@ -879,6 +926,36 @@ class HeldBack(DaemonCase):
         self.assertEqual(self.ask(self.k), 1, self.stderr + self.daemon_log())
         self.assert_held_back(1)
         self.assertEqual((self.probe_entry(self.k)["cached"], self.sent()), (True, 1))
+
+    def test_redeclaration_is_cached_until_the_other_probe_changes(self):
+        a = self.probe("Foundation/Data/count")
+        source = self.read(os.path.join(self.root, "conformance", "probes", a + ".swift")) + b"func helper() {}\n"
+        self.write("conformance/probes/%s.swift" % a, source)
+        other = "conformance/%s/%s.swift" % (HELD, self.k)
+        original = self.read(os.path.join(self.root, other))
+        quoted = "func helper() { let %s = 1 }" % self.MARKER
+        self.write(other, original + quoted.encode() + b"\n")
+        self.machine["notes_into"] = {a: [self.k, quoted]}
+        self.assertEqual(self.ask(a, self.k), 1, self.stderr)
+        failed = self.probe_entry(a)
+        self.assertEqual((failed["status"], failed["cached"], failed["source_sha256"]), ("build_error", False, digest(source)))
+        self.assertIn("error: invalid redeclaration of 'helper()'", failed["detail"])
+        self.assertEqual(failed["detail"].splitlines()[-1], "note: in a %s probe of Foundation/Data (withheld)" % HELD)
+        builds = len(self.builds())
+
+        self.assertEqual(self.ask(a), 1, self.stderr)
+        self.assertEqual(self.probe_entry(a), dict(failed, cached=True))
+        self.assertEqual((self.sent(), len(self.builds())), (1, builds))
+        for text in (self.MARKER, self.k.split("/")[-1]):
+            self.assertNotIn(text, self.stdout + self.stderr)
+            self.assertEqual(self.exposed(text), [])
+
+        self.write(other, original + b"func renamedHelper() {}\n")
+        self.assertEqual(self.ask(a), 0, self.stderr)
+        self.assertEqual((self.probe_entry(a)["status"], self.probe_entry(a)["cached"], self.sent()), ("golden", False, 2))
+        self.assertEqual(self.read(self.golden_file(a)), document(a, digest(source), 1))
+        self.assertEqual(self.ask(a), 0, self.stderr)
+        self.assertEqual((self.probe_entry(a)["status"], self.probe_entry(a)["cached"], self.sent()), ("golden", True, 2))
 
     def test_the_quarantine_line_of_a_holdout_probe_is_only_where_implementers_do_not_read(self):
         a = self.probe("Foundation/Data/count")
