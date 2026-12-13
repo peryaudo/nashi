@@ -17,7 +17,7 @@ area refused some spellings at build time ("What the oracle's build refused") an
 process on some calls ("Ended the process"); every other probe of that run has a golden, and the
 goldens are the answers of the items whose probes they are. The statements that rest on an
 observation are those two sections, and every sentence that says "the oracle answered",
-"Answer" or names a golden (in K1 to K5, C4, C8, G5, G12, G13, M3, E8, F4 to F7, F9, T4,
+"Answer" or names a golden (in K1 to K5, C4, C8, G5, G12, G13, M3, E2, E3, E8, F4 to F7, F9, T4,
 T13, S3, S7, S8, S9 and B7); everything
 else rests on the cited pages. Where the memo names what the oracle found for another area
 (`Foundation/NSArray`), that is a fact about that area's classes only and a reason to keep a
@@ -794,9 +794,18 @@ said.
   alone (the ending is CR LF, D26); each with `endLineWithLineFeed`, with
   `endLineWithCarriageReturn`, with both. The text is recorded with CR and LF replaced by
   visible marks.
+  Answer: `e2_line_64` and `e2_line_76` show CR followed by LF at each break, as do
+  `e2_line_64_cr_lf` and `e2_line_76_cr_lf`. The `_cr` and `_lf` variants of both line
+  lengths show only the requested mark. The probes use separate calls to
+  `StringProtocol.replacingOccurrences(of:with:)` to mark the two scalars. The default
+  search can therefore replace CR within CRLF even though Swift counts the pair as one
+  character. For combining marks see [String](String.md), `replacing_partial_grapheme`.
 - E3. Open cases of the line options: an input whose text is exactly one line long (48 bytes
   with 64, 57 bytes with 76): a line ending after it, or none; both length options together:
   lines of 64, of 76, or none; an ending option without a length option: ignored, or not.
+  Answer: `e3_exact_line_64` and `e3_exact_line_76` have no trailing break.
+  `e3_both_lengths`, `e3_ending_without_length_cr` and `e3_ending_without_length_lf`
+  have no breaks.
 - E4. `base64EncodedData(options:)`: its bytes are the UTF-8 bytes of the string of the same
   options, for no option and for `lineLength64Characters`.
 - E5. Decoding with no option, by both `init(base64Encoded:options:)` forms: the texts of E1

@@ -16,37 +16,24 @@ extension NSString: ExpressibleByStringLiteral {
 }
 
 extension StringProtocol {
-    /// Every occurrence of `target` inside the range, taken from the start and without
-    /// overlap, replaced. A character matches a character as `==` of Character says; an empty
-    /// target occurs nowhere. Regular expressions use Swift Regex with
-    /// scalar matching and Foundation replacement templates (Foundation/String, replacing_regex*).
+    /// NSString's nonliteral search can match a part of a Swift Character, including
+    /// either half of CRLF (ValueClasses.md E2). Regular expressions use Swift Regex
+    /// with scalar matching and Foundation replacement templates (String.md).
     public func replacingOccurrences<Target, Replacement>(of target: Target, with replacement: Replacement, options: String.CompareOptions = [],
                                                           range searchRange: Range<Self.Index>? = nil) -> String where Target: StringProtocol, Replacement: StringProtocol {
         let range = searchRange ?? startIndex..<endIndex
-        if options == .regularExpression ||
-           options == [.regularExpression, .caseInsensitive] ||
-           options == [.regularExpression, .anchored] {
-            let replaced = replacingMatches(in: String(self[range]), of: String(target),
-                                            with: String(replacement), options: options)
-            return String(self[..<range.lowerBound]) + replaced + self[range.upperBound...]
-        }
-        guard options.isEmpty else {
+        let input = String(self[range])
+        let replaced: String
+        if options.isEmpty {
+            replaced = (input as NSString).replacingOccurrences(of: String(target), with: String(replacement))
+        } else if options == .regularExpression ||
+                  options == [.regularExpression, .caseInsensitive] ||
+                  options == [.regularExpression, .anchored] {
+            replaced = replacingMatches(in: input, of: String(target), with: String(replacement), options: options)
+        } else {
             nashiUnimplemented("StringProtocol.replacingOccurrences(of:with:options:range:)")
         }
-        let searched = Array(self[range])
-        let wanted = Array(target)
-        var result = String(self[..<range.lowerBound])
-        var index = 0
-        while index < searched.count {
-            if !wanted.isEmpty, index + wanted.count <= searched.count, searched[index..<index + wanted.count].elementsEqual(wanted) {
-                result += replacement
-                index += wanted.count
-            } else {
-                result.append(searched[index])
-                index += 1
-            }
-        }
-        return result + self[range.upperBound...]
+        return String(self[..<range.lowerBound]) + replaced + self[range.upperBound...]
     }
 
     /// The first occurrence of `aString` inside the range, or with `.backwards` the last, or nil.

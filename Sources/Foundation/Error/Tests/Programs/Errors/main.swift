@@ -443,6 +443,10 @@ do {
     same("abc".replacingOccurrences(of: "", with: "X"), "abc", "an empty target occurs nowhere")
     same("abc".replacingOccurrences(of: "abcd", with: "X"), "abc", "a target longer than the string")
     same("abc".replacingOccurrences(of: "b", with: ""), "ac", "an empty replacement")
+    same("a\r\nb".replacingOccurrences(of: "\r", with: ""), "a\nb", "remove CR inside a line ending")
+    same("a\r\nb".replacingOccurrences(of: "\n", with: "|"), "a\r|b", "replace LF inside a line ending")
+    same("e\u{301}e".replacingOccurrences(of: "e", with: "x"), "e\u{301}x", "preserve combining sequences")
+    same("é".replacingOccurrences(of: "e\u{301}", with: "x"), "x", "match canonical equivalents")
     let text = "a-a-a"
     same(text.replacingOccurrences(of: "a", with: "b", range: text.index(after: text.startIndex)..<text.endIndex), "a-b-b", "inside a range")
     same(text.dropFirst(2).replacingOccurrences(of: "a", with: "b"), "b-b", "of a Substring")
