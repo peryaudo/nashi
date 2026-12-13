@@ -738,6 +738,13 @@ Creation-date readback without read permission
   record. An observation of a further extension settles that extension only. Settled by: a
   §2.1.4 source of type declarations that answers for any extension (see "Package
   classification"); no added probe or golden of this area supplies one.
+  A further look on 2026-12-13 found no such source either. The Apple OSS vendored under
+  `ThirdParty/swift-foundation` and `ThirdParty/swift-corelibs-foundation` holds no list of
+  package types, and web searches for an Apple OSS set of system declarations and for a
+  documented enumeration of package types turned up neither. Asking `UTType` in place of
+  `isPackage` would still answer one caller-given extension at a time, and the target has no
+  registry behind it. The system's own declaration files are no source (§2.1.2, §2.1.9): no
+  probe reads them.
 - AppleDouble filtering of device nodes in URL enumeration. Making a device node with
   `mknod` needs superuser privilege
   (https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/mknod.2.html), which the sandboxed oracle process does not have, so no
