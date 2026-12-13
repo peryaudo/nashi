@@ -307,6 +307,9 @@ process ended. Patterns that may backtrack heavily run on bounded input under
   And whether completion carries `hitEnd` or only `completed` when no candidate follows a
   nonempty match: `"a"` on `"abb"` with `reportCompletion`
   (`m4_anchored_reporting_after_match`).
+  And whether a partial candidate that reaches the end of the range after a match adds
+  `hitEnd` to completion (6) or not (2): `"ab"` on `"aba"` with `anchored` and
+  `reportCompletion` (`m4_anchored_reporting_partial`).
 - M5. Bounds: `"\bb"` on `"ab"` with range `{1, 1}` with and without `withTransparentBounds`;
   `"(?<=a)b"` likewise; `"^b$"` on `"abc"` with range `{1, 1}` with and without
   `withoutAnchoringBounds`; and the same three on a range that is the whole string (documented:
@@ -541,10 +544,6 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   (`m4_anchored_reporting_after_match`).
 
 ## Not probed
-
-- Anchored completion after a partial candidate following a nonempty match:
-  `ab` on `"aba"` with `anchored` and `reportCompletion` would show whether
-  exhausting the range within the candidate adds `hitEnd`.
 
 - Thread safety and long matches: `reportProgress` frequency and `internalError` need inputs
   whose cost cannot be bounded on the oracle; they stay unspecified. What would settle the flag:
