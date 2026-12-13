@@ -18,6 +18,25 @@
 
 @_spi(SwiftCorelibsFoundation) import FoundationEssentials
 internal import NashiRuntime
+internal import Synchronization
+
+private struct StringSearchPattern: Hashable {
+    let text: String
+    let ignoresCase: Bool
+
+    // String equality reuses a compiled pattern across equivalent scalar spellings (String.md).
+    private static let compiled = Mutex<[Self: Regex<AnyRegexOutput>]>([:])
+
+    func expression() -> Regex<AnyRegexOutput>? {
+        Self.compiled.withLock { expressions in
+            if let existing = expressions[self] { return existing }
+            guard let regex = try? Regex(text) else { return nil }
+            let configured = regex.wordBoundaryKind(.simple).ignoresCase(ignoresCase)
+            expressions[self] = configured
+            return configured
+        }
+    }
+}
 
 extension NSString {
     @frozen
@@ -259,9 +278,10 @@ extension StringProtocol {
         let range = searchRange.map(nashiOffsets) ?? 0..<units.count
         if mask.contains(.regularExpression) {
             // Regex search uses only anchoring and case insensitivity (String memo Y18).
-            if locale == nil, let regex = try? Regex(String(aString)) {
+            if locale == nil, let expression = StringSearchPattern(
+                text: String(aString), ignoresCase: mask.contains(.caseInsensitive)
+            ).expression() {
                 let text = Substring(self)[nashiIndexes(range)]
-                let expression = regex.wordBoundaryKind(.simple).ignoresCase(mask.contains(.caseInsensitive))
                 if mask.contains(.anchored) {
                     return text.prefixMatch(of: expression)?.range
                 }

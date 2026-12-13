@@ -530,7 +530,11 @@ split the text
   ignoring case and then its decomposed spelling with case, and the reverse on a second pair,
   anchored and unanchored, with a case-sensitive decomposed control whose precomposed
   spelling is never searched. A final search under the first setting of each pair shows
-  whether that setting's entry is shared. Oracle answer: pending.
+  whether that setting's entry is shared. Oracle answer: in each case setting that
+  first searched the precomposed spelling, both spellings match at 5..<6 unanchored
+  and give nil anchored. In the other case setting, the decomposed spelling matches
+  at 4..<5 both ways, as does the case-sensitive decomposed control
+  (`range_regex_equivalent_class_case_setting_inside_grapheme`).
 
 `rangeOfCharacter(from:options:range:)` on a slice with split bounds
 - An empty range at the trailing surrogate of a supplementary scalar, with a set holding
@@ -998,6 +1002,14 @@ documentation permits (PROMPT.md §3):
   known to cause it.
 - `enumerateSubstrings` with `localized`, and mutation of the string during enumeration.
 - `compare` and `range(of:)` with `Locale.current`.
+- For regex `range(of:)` with nil locale, repeat the equivalent class spellings in
+  `range_regex_equivalent_class_range_inside_grapheme` with the decomposed spelling
+  first and a nonempty control between the spellings. Try a subject on which only
+  the ICU-compiled spelling can match after the precomposed pattern has been
+  searched. Nashi falls back to ICU after a Swift Regex compilation failure and
+  records only successful Swift Regex compilations in the cache. The official
+  swift-foundation `String+Comparison.swift` propagates the compilation error from
+  its Swift Regex helper.
 
 ## Probes
 
