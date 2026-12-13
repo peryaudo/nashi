@@ -528,9 +528,11 @@ assignments to Boolean properties.
   `python3 toolchain/tests/test_stdlib.py PropertyEncodings` still exits 5
   during setup with zero tests run. The installed compiler's recorded patch
   series ends at 0023 and the worktree requires 0024. This setup failure
-  leaves the encodings emitted by the patched compiler unverified. To verify 0024,
-  rebuild the target, ProbeKit and probes with a compiler that includes it,
-  then judge the Boolean and Int8 probes together. Changing the conversion
+  leaves the encodings emitted by the patched compiler unverified. The flow
+  needs a successful `toolchain/build` of this worktree's patch series before
+  the focused check can verify the property, getter and setter encodings.
+  After that check, rebuild the target, ProbeKit and probes with the new
+  compiler and judge the Boolean and Int8 probes together. Changing the conversion
   for the shared `c` encoding would also change Int8 assignment, whose
   truncation is recorded by `s3_int8_number`.
 - Geometry setters. The six point, size and rectangle cases in
