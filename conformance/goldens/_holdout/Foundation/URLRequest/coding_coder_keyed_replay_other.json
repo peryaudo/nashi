@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/URLRequest/coding_coder_keyed_replay_other",
+  "records": [
+    {
+      "key": "encoded",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):384"]
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):388"]
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "class_isMutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reencoded",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):388"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80bec726b5f18bdafeed3faaf3f063636e48a1d9ad76a5316905c2711565de0a"
+}
