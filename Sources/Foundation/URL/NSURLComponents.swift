@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// docs/spec/Foundation/NSURL.md Q4 and swift-foundation's URLComponents.swift
+// docs/spec/Foundation/NSURL.md [SF], swift-foundation's URLComponents.swift
 // and URLComponents_ObjC.swift (the reference holds a snapshot of the value).
 
 import FoundationEssentials

@@ -202,6 +202,9 @@ check((derived as URL) as NSURL === derived, "bridging preserves a subclass inst
 check((onFirst as NSURL) === (onFirst as NSURL), "one value shares a reference")
 let spaced = URL(filePath: "/folder name/entry")
 check(spaced.dataRepresentation != (spaced as NSURL).dataRepresentation, "file bridge byte representations differ")
+check(spaced.dataRepresentation == Data("file:///folder name/entry".utf8), "URL bytes keep the space")
+check((spaced as NSURL).dataRepresentation == Data("file:///folder%20name/entry".utf8),
+      "NSURL bytes encode the space")
 let archived = try NSKeyedArchiver.archivedData(withRootObject: onFirst, requiringSecureCoding: true)
 let restored = try NSKeyedUnarchiver.unarchivedObject(ofClass: NSURL.self, from: archived)
 check(restored?.relativeString == onFirst.relativeString, "archiving keeps the relative text")
@@ -226,11 +229,14 @@ check(String(cString: literal.fileSystemRepresentation) == "/folder/%00", "liter
 var sentinel: CChar = 99
 check(!literal.getFileSystemRepresentation(&sentinel, maxLength: -1) && sentinel == 99, "negative capacity writes nothing")
 
-// NSURL.md Q4 and swift-foundation URLComponents_ObjC.swift.
+// NSURL.md Q4.
 let text = "https://host.example/entry?tag=one%20two"
+let address = NSURL(string: text)!
+check(!address.isEqual(NSDate(timeIntervalSince1970: 0)), "a URL is unequal to a date")
+
+// NSURL.md S6 and swift-foundation URLComponents_ObjC.swift.
 var parts = URLComponents(string: text)!
 let reference: URLComponents.ReferenceType = parts as NSURLComponents
-let address = NSURL(string: text)!
 check(!address.isEqual(reference), "a URL is unequal to its components")
 check(!reference.isEqual(address), "components are unequal to the URL")
 let copied = reference.copy() as! NSURLComponents

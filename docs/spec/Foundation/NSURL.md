@@ -9,22 +9,14 @@ both directions (PROMPT.md §7.6 step 2). The pinned oracle is iOS 26.2
 (`oracle/ORACLE_ENV.json`).
 
 Every statement under "Documented behavior" is an own-words summary of the cited page; nothing is
-quoted. "What Apple's open source shows" summarizes two open-source files and is a statement about
-that code only. "Unspecified" marks what the sources do not say; each item states the inputs that
-make the open answers differ and the value that tells them apart. The statements that rest on an
-observation are those of "What the oracle's build refused", "Ended the process" and the lines
-"Answer" added to items K1 to K6, C1, C8, A4, F3, F8, F11, P1, P11, E3, G3, B9 and X2, all from the
-oracle's first run of this area (iOS 26.2), for the six probes that bound the ended cases its
-second run, and for the A4 domain and bidirectional controls, the X2 host domain and
-delimiters and the B9 empty `Data` its third run, and for U+0000 in the string-taking members,
-the non-ASCII extensions of A4 and the domains of F10 and F11 its fourth run, each naming the
-probe whose golden gives it; the
-goldens answer the rest. The goldens of `Foundation/URL` are observations of `URL`, cited only
+quoted. "What Apple's open source shows" summarizes the cited implementations.
+"Unspecified" groups questions the sources leave open with the answers observed in
+the named public probes. "What the oracle's build refused" and "Ended the process"
+record the cases without goldens. The goldens of `Foundation/URL` are observations of `URL`, cited only
 where an item compares the two types. Where a documented statement and a golden disagree, the
 golden decides, and the statement is then marked so.
 
-The area started as a baseline and now runs on the target. The answers below include
-the remaining observations from the public goldens, grouped by item.
+The area started as a baseline and now runs on the target.
 No probe of this area names an archiver
 (`NSKeyedArchiver`, `NSKeyedUnarchiver`) or key-value coding (`value(forKey:)`,
 `setValue(_:forKey:)`, key paths given as strings): archiving a URL is item R9 of
@@ -61,7 +53,7 @@ reference pages were read as the page data the documentation site renders
 | [WFT] | https://developer.apple.com/documentation/swift/working-with-foundation-types (the table of bridged value types, casting with `as`) |
 | [RC] | https://developer.apple.com/documentation/foundation/referenceconvertible |
 | [RFC] | RFC 3986, which [NU] names as the grammar since iOS 17: https://www.rfc-editor.org/rfc/rfc3986 |
-| [SF] | Apple's open source swift-foundation, release `swift-6.4.3-RELEASE`, commit `5fa10afe2b806f979c8a888e8bdeef0b321bf33c` (Apache-2.0 with the Swift exception; the copy vendored under `ThirdParty/swift-foundation/`): https://github.com/swiftlang/swift-foundation, files `Sources/FoundationEssentials/URL/URL.swift`, `URL_Swift.swift`, `URL_Bridge.swift`, `URLComponents.swift`, `URLComponents_ObjC.swift` |
+| [SF] | Apple's open source swift-foundation, release `swift-6.4.3-RELEASE`, commit `5fa10afe2b806f979c8a888e8bdeef0b321bf33c` (Apache-2.0 with the Swift exception; the copy vendored under `ThirdParty/swift-foundation/`): https://github.com/swiftlang/swift-foundation, files `Sources/FoundationEssentials/URL/URL.swift`, `URL_Swift.swift`, `URL_Bridge.swift`, `URL_Impl.swift`, `URL_Info.swift`, `URLComponents.swift`, `URLComponents_ObjC.swift` |
 | [CF] | Apple's open source swift-corelibs-foundation, release `swift-6.4.3-RELEASE`, commit `8ddfb630bbb581f71fba5960a821dbbd9215a70e` (Apache-2.0 with the Swift exception): https://github.com/swiftlang/swift-corelibs-foundation, file `Sources/Foundation/NSURL.swift` |
 | [U] | `docs/spec/Foundation/URL.md`, the memo of the value type; its items are named `URL.md` U1 to U27 |
 
@@ -324,7 +316,7 @@ that the oracle's build refused (K2, "What the oracle's build refused").
 
 ## What Apple's open source shows
 
-These are statements about the two open-source files, not about the simulator: [SF] is the
+These statements describe the open-source implementations. [SF] is the
 source of `URL` and of its bridge, including the branches that are compiled only into Apple's
 framework; [CF] is the `NSURL` of the Linux toolchain, a different implementation from the
 framework's. Each statement is restated as an item below and decided by its golden.
@@ -1099,7 +1091,8 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   NUL file path in F8, only absoluteString is observed.
 - N13. To check whether the byte difference in `b1_file` extends beyond
   spaces, record both byte arrays for a file path with a literal percent sign
-  and a non-ASCII letter, and for the same encoded URL constructed from a string. Nashi follows D15 for the class
+  and a non-ASCII letter, and for the same encoded URL constructed from a string.
+  Nashi follows D15 for the class
   and uses the original path bytes for the value, as [SF] URL_Impl.swift
   and URL_Info.swift do for a path encoded by the string parser.
 - N14. For G2 and G3, try a negative buffer capacity with a sentinel byte
@@ -1163,6 +1156,12 @@ behavior. The counts are the probe author's to add.
   `relativeString` and `relativePath` only when it is not in absolute form (it does not start
   with `/` or `file:`) and otherwise records only that it is. A force-unwrapped creator that
   gives `nil` records `unwrapped_<name>: false` and ends the probe.
+
+The latest oracle run kept the same 632 public probes. `b1_file` now records
+both byte arrays alongside their equality (B1). Despite its name,
+`q4_components` now compares the URL with an `NSDate` (Q4). The separate
+target test comparing a URL with its components follows S6 and [SF]
+`URLComponents_ObjC.swift`.
 
 ## On the target
 

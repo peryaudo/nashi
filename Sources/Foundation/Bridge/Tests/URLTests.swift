@@ -15,8 +15,8 @@ private let urlPrograms = repository.appendingPathComponent("Sources/Foundation/
 final class URLTests: XCTestCase {
     /// Hashing, the user information, the scheme and colon rules of parsing, encoding of
     /// escapes, deleting, extensions, hints, standardizing, undecodable text, file system text
-    /// and the canonical decomposition.
+    /// and the canonical decomposition, plus NSURL bridging, equality and secure coding.
     func testTheChangedRulesHold() throws {
-        try expectChecks(168, of: try FrameworkBuild.made().program("URLs", in: urlPrograms))
+        try expectChecks(171, of: try FrameworkBuild.made().program("URLs", in: urlPrograms))
     }
 }
