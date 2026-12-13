@@ -509,18 +509,21 @@ Earlier areas’ goldens send keys to the root class's getter:
 
 ## Target verification
 
-The flow's `make conform FILTER=Foundation/KVC` exited 2 with 172 of 185
-public probes passing, 11 failures and two traps.
+The supplied flow result for `make conform FILTER=Foundation/KVC` reports exit 2,
+with 172 of 185 public probes passing, 11 failures and two traps. The supplied
+excerpt names eight failures. Three failures and both traps are outside that
+excerpt.
 
-- Boolean setters. The target recorded false for 256, all three fractional
-  inputs, negative infinity and NaN in the computed setter, and for 0.5 in the
-  inherited setter. The NSString assignments in `s3_bool` and `s3_bool_computed`
-  trapped in scalar conversion. These results are consistent with dispatch
-  through the older `c` encoding. The focused `PropertyEncodings` test exited 5
-  during setup with zero tests run because the installed compiler's recorded
-  patch series ends at 0023. The branch includes patch 0024. Verification needs
-  a compiler built through 0024 and fresh target, ProbeKit and probe builds so
-  the setters carry the updated encodings.
+- Boolean setters. The excerpt reports false for NaN in
+  `s3_bool_computed_number_nan` and for 0.5 in `s3_bool_inherited_setter`.
+  Earlier target records also showed false for 256, fractions and negative
+  infinity in computed setters, and traps for NSString assignments in
+  `s3_bool` and `s3_bool_computed`. These results are consistent with dispatch
+  through the older `c` encoding. The earlier focused `PropertyEncodings` test
+  exited 5 during setup with zero tests run because the installed compiler's
+  recorded patch series ended at 0023. To verify the branch's patch 0024,
+  rebuild the target, ProbeKit and probes with a compiler that includes it,
+  then judge the Boolean and Int8 probes together.
 - Geometry setters. The six point, size and rectangle cases in
   `s8_responder_to_*` and `s8_value_to_*` compiled on the simulator with
   `import Foundation`. The target compiler reports that `CGPoint`, `CGSize`
