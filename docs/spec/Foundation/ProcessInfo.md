@@ -202,7 +202,7 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   (`compile_ProcessInfo_init`).
 - K3. Whether `OperatingSystemVersion` itself conforms to Equatable, Hashable, Encodable and
   Decodable is recorded by a dynamic cast to each protocol existential
-  (`compile_OperatingSystemVersion_equatable`, `_hashable`, `_codable`); the goldens hold the answer.
+  (`compile_OperatingSystemVersion_equatable`, `_hashable`, `_codable`); all four casts report false.
 - K4. Both version initializers compile (`compile_OperatingSystemVersion_init`).
   All three components can be reassigned and read back
   (`compile_OperatingSystemVersion_mutable`).
@@ -223,8 +223,14 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   (`g3_changing_field`). In `g4_field_repetition`, both reads had seven fields, both
   PID fields matched the process's unpadded decimal PID, and the whole strings differed.
   The hostname was absent (`g2_contains_host`), contrary to the documentation. The
-  target uses a fresh UUID, the unpadded decimal PID,
-  and a process-local counter.
+  target uses a fresh UUID and the unpadded decimal PID.
+- G5. The suffix increased by fewer than 1,000 units on consecutive reads and by
+  more than 100,000 units across a 0.2 s driven run-loop wait
+  (`g5_suffix_counter_or_clock`). The target uses monotonic uptime in microseconds
+  and advances by at least one tick per call. The golden bounds the differences.
+- G6. The PID and its matching field were both five digits, with no leading zero
+  (`g6_pid_field_width`). Both recorded widths vary by process. The observation
+  cannot distinguish decimal rendering from minimum-width-five padding.
 - O1–O4. The pinned runtime reports 26.2.0 and Version 26.2 (Build 23C54)
   (`o1_os_version`, `o2_os_version_string`). Comparison is lexicographic, including
   negative and maximum inputs (`o3_at_least_*`). The default initializer zeroes the
@@ -277,10 +283,9 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   deprecated OS diagnostic questions are K5–K7. The deprecated OS return values
   require calling both methods on the simulator (O5).
 - The hostname source requires observing a host whose network name, configured local name
-  and gethostname value differ. The unique-string suffix is probed by `g5_suffix_counter_or_clock`
-  (step between back-to-back reads and across a 0.2 s driven wait). The PID field width is recorded
-  by `g6_pid_field_width`; a probe cannot choose a one- to four-digit PID, so padding of short
-  PIDs stays unobserved beyond the recorded pid and field widths.
+  and gethostname value differ. Measure suffix deltas against elapsed monotonic
+  time over several driven intervals to determine the tick duration. Observe a
+  PID shorter than five digits to distinguish padding from plain decimal rendering.
 - `rangeOfCharacter` anchored, backwards, explicit-range and returned-bounds behavior is covered by
   the public `Foundation/String/rangeOfCharacter_*` probes ([String](String.md)).
 - Whether a particular UUID field can repeat on successive reads is unsettled. The target
@@ -305,9 +310,8 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
 Public: `conformance/probes/Foundation/ProcessInfo/`. The `compile_*` probes (members as key paths
 or function types, the types, `Sendable`, the two notification names) record `compiled` or the
 conformance. K1–K4 have successful compile goldens. K5–K7 remain open.
-The runtime probes are named by memo item (`p1` to `p8`, `g1` to `g4`, `o1` to `o6`,
-`m1` to `m4`, `t1` to `t3`, `a1` to `a5`). The target judge reported 105/105 public probes
-passing against the refreshed goldens. `A3` (`endActivity` twice or of
+The runtime probes are named by memo item (`p1` to `p8`, `g1` to `g6`, `o1` to `o6`,
+`m1` to `m4`, `t1` to `t3`, `a1` to `a5`). `A3` (`endActivity` twice or of
 a foreign object) is probed by `a3_*` and the empty reason of `beginActivity` by `a6_*`. K2 (`compile_ProcessInfo_init`), K3
 (`compile_OperatingSystemVersion_equatable|hashable|codable`) and the `ThermalState` switch forms
 (`compile_enum_ThermalState_switch_*`) are public probes.

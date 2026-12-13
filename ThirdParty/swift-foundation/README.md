@@ -559,3 +559,11 @@ Declare the fixed layout of `OperatingSystemVersion` so clients can lower local
 values as bitwise-copyable across the library evolution boundary.
 
 Files changed: `Sources/FoundationEssentials/ProcessInfo/ProcessInfo+API.swift`.
+
+### `process-info-unique-string-elapsed-time`
+
+Encode monotonic uptime in microseconds in the unique-string suffix, advancing by
+at least one tick per call. The public `g5_suffix_counter_or_clock` golden records
+larger steps after a driven wait.
+
+Files changed: `Sources/FoundationEssentials/ProcessInfo/ProcessInfo.swift`.

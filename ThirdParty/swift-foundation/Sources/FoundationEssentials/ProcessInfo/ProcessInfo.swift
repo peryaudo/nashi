@@ -134,19 +134,20 @@ final class _ProcessInfo: Sendable {
     }
 
     #if os(iOS) && canImport(Glibc)
-    private static let uniqueStringCounter = Mutex<UInt64>(0)
+    private static let lastUniqueStringTick = Mutex<UInt64>(0)
     #endif
 
     var globallyUniqueString: String {
 #if os(iOS) && canImport(Glibc)
         let uuid = UUID().uuidString
-        let count = Self.uniqueStringCounter.withLock {
-            $0 &+= 1
-            return $0
+        let tick = Self.lastUniqueStringTick.withLock { previous in
+            let uptimeMicroseconds = UInt64(systemUptime * 1_000_000)
+            previous = max(uptimeMicroseconds, previous + 1)
+            return previous
         }
-        let hex = String(count, radix: 16, uppercase: true)
-        let counter = String(repeating: "0", count: 16 - hex.count) + hex
-        return "\(uuid)-\(processIdentifier)-\(counter)"
+        let hex = String(tick, radix: 16, uppercase: true)
+        let padding = String(repeating: "0", count: 16 - hex.count)
+        return "\(uuid)-\(processIdentifier)-\(padding)\(hex)"
 #else
         let uuid = UUID().uuidString
         let pid = processIdentifier
