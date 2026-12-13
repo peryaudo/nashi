@@ -1039,40 +1039,47 @@ Format initializers
   `de_DE`: `format_locale_long_precision`, `format_locale_long_width`.
 
 Conversion with a supplementary combining mark between two marks
-- What strict and lossy conversion of decomposed é, U+1D185, U+0302 and `x` return in
-  ISO Latin 1, Windows-1252 and Mac Roman, for a `String` and a `Substring`:
-  `data_strict_composed_then_musical_mark_isoLatin1`,
-  `data_lossy_composed_then_musical_mark_isoLatin1`,
-  `data_strict_composed_then_musical_mark_windows1252`,
-  `data_lossy_composed_then_musical_mark_windows1252`,
-  `data_strict_composed_then_musical_mark_macRoman` and
-  `data_lossy_composed_then_musical_mark_macRoman`. The target's fallback substitutes per
-  unencodable UTF-16 unit and consumes the Latin combining run in the same step as its
-  preceding unit.
+- Strict conversion gives nil for both receivers in each of the three encodings
+  (`data_strict_composed_then_musical_mark_isoLatin1`,
+  `data_strict_composed_then_musical_mark_windows1252` and
+  `data_strict_composed_then_musical_mark_macRoman`). For decomposed é followed
+  by U+1D185, U+0302 and `x`, lossy conversion gives [233, 63, 63, 120] in
+  ISO Latin 1 and Windows-1252 and [142, 63, 63, 120] in Mac Roman for both
+  `String` and `Substring` (`data_lossy_composed_then_musical_mark_isoLatin1`,
+  `data_lossy_composed_then_musical_mark_windows1252` and
+  `data_lossy_composed_then_musical_mark_macRoman`).
 
 `rangeOfCharacter(from:options:range:)` from a trailing surrogate into a ZWJ grapheme
-- What a search from the trailing surrogate of 😀 to an upper bound before or after the ZWJ
-  of a following 👩‍🔬 returns, with the two adjacent or separated by a letter, for sets
-  holding 😀, its inverse, 👩 and the ZWJ, unanchored and anchored:
-  `rangeOfCharacter_surrogate_start_zwj_end_forward` and, with `backwards`,
-  `rangeOfCharacter_surrogate_start_zwj_end_backwards`. The target applies the same
-  split-bound rule as Y8.
+- From the trailing surrogate of the first grapheme to either side of the
+  ZWJ in the next multiscalar grapheme, the set containing the first scalar
+  returns 2..<4 for forward searches with or without anchoring and for
+  unanchored backwards searches. It returns nil with backwards anchoring.
+  Its inverse returns nil with forward anchoring. With backwards anchoring,
+  its inverse selects the scalar before the ZWJ when the upper bound is
+  before the ZWJ, and selects the ZWJ when that bound follows it.
+  This holds with or without a letter between the graphemes
+  (`rangeOfCharacter_surrogate_start_zwj_end_forward` and
+  `rangeOfCharacter_surrogate_start_zwj_end_backwards`).
 
 Set intersections with a supplementary lookahead under an explicit locale
-- What an anchored, case-insensitive ICU set intersection sees through a lookahead for a
-  supplementary scalar when the upper bound is before, inside or after its surrogate pair:
-  `range_regex_set_intersection_split_lookahead_english` (`en_US`) and
-  `range_regex_set_intersection_split_lookahead_turkish` (`tr_TR`). Lookaheads for the
-  scalar, its other case and a lone surrogate, a negative lookahead and `$` tell an
-  extended ICU region from a cut one. The target extends the region to the scalar
-  boundary as it does with a nil locale.
+- The anchored, case-insensitive intersection gives the same results in
+  `en_US` and `tr_TR`. Positive lookaheads for the supplementary scalar
+  and its other case match at 3..<4 when the upper bound splits or follows
+  the pair, and return nil when it precedes the pair. Negative lookahead
+  for the scalar and positive lookahead for the end match only when the
+  bound precedes the pair. The lone-surrogate lookahead returns nil at all
+  three bounds (`range_regex_set_intersection_split_lookahead_english` and
+  `range_regex_set_intersection_split_lookahead_turkish`).
 
 Swiss French separators with explicit Latin numbering or a region override
-- Which decimal and grouping separators `Locale` reports, and signed, unsigned, scientific
-  and fixed format fields use, under `fr-CH-u-nu-latn`
-  (`format_locale_grouping_swiss_latin_numbering`) and `fr-FR-u-rg-chzzzz`
-  (`format_locale_grouping_swiss_region_override`). The target applies the Swiss French
-  rule to the language component's region.
+- With `fr-CH-u-nu-latn`, both separator properties return nil. The recorded
+  integers have no grouping, the fixed and scientific fields have no
+  radix, and the first scientific field uses lowercase e
+  (`format_locale_grouping_swiss_latin_numbering`). With
+  `fr-FR-u-rg-chzzzz`, the properties report a period and U+2019.
+  The signed, unsigned and fixed fields use U+2019 for grouping, the fixed
+  and scientific fields use a period for the radix, and all three scientific
+  fields use uppercase E (`format_locale_grouping_swiss_region_override`).
 
 ## Ended the process
 
