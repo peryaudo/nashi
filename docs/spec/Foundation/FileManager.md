@@ -1386,7 +1386,7 @@ lookup. The judge could not open the shared compile-failure record lock.
 Both TypeIndex entries matched main in field order and values, and the
 target area was listed once.
 
-The public judges at `eef285898`, `6ab8f15fe`, `e3c388147`, and `e419a7285`
+The public judges at `eef285898`, `6ab8f15fe`, `e3c388147`, `e419a7285`, and `ec78d0506`
 each reported `Foundation/FileManager: public 318/332 PASS (14 TRAP)` and
 exited with status 2. All traps named `URLResourceValues.isPackage` during
 URL directory enumeration or direct resource lookup. The shared
