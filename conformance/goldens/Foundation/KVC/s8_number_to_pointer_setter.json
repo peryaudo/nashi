@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVC/s8_number_to_pointer_setter",
+  "records": [
+    {
+      "key": "hooks",
+      "kind": "value",
+      "value": ["undefined_key:p"]
+    },
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_number_bits",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a4489f007b35b0926cfdb628394e299d85a82dc9c9c3be93be807a151215457"
+}

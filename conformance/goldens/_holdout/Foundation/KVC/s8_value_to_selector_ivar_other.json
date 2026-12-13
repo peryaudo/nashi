@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVC/s8_value_to_selector_ivar_other",
+  "records": [
+    {
+      "key": "hooks",
+      "kind": "value",
+      "value": ["undefined_key:item"]
+    },
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_new",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ff22577720e38e9bbbe1bad20cfc99cfca3ef1766f31e6e634a97514bf85584"
+}

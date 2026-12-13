@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVC/s8_number_to_selector_ivar",
+  "records": [
+    {
+      "key": "hooks",
+      "kind": "value",
+      "value": ["undefined_key:sel"]
+    },
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_number_bits",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81c38e5b11bf6619f5194855413a6172f7f55234a7eb0d48fbf7e6cda7a3cca1"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/KVC/s8_read_cstring_getter",
+  "records": [
+    {
+      "key": "hooks",
+      "kind": "value",
+      "value": ["undefined_key:c"]
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_value",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_number",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "undefined"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "896ecf560a40b023eb90ef13da4834128c37b2f58919bcec64d3fb2ec3f72a43"
+}

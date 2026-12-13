@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVC/s8_value_to_cstring_setter",
+  "records": [
+    {
+      "key": "hooks",
+      "kind": "value",
+      "value": ["undefined_key:c"]
+    },
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_new",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ac0989cd365d9ec0272d5e2af4b5a7ee664a26df963690273171f47b941e123"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVC/s8_number_to_pointer_ivar_other",
+  "records": [
+    {
+      "key": "hooks",
+      "kind": "value",
+      "value": ["undefined_key:item"]
+    },
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_number_bits",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ee29b14fe723495838f6b63500a67eeff8326ecf548fabc95b5aedec2bb3617"
+}

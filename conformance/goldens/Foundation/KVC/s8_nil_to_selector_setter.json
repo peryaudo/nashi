@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/s8_nil_to_selector_setter",
+  "records": [
+    {
+      "key": "hooks",
+      "kind": "value",
+      "value": ["undefined_key:sel"]
+    },
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9705b5ecec125b189c32d3c48bd9fff6ae3562db80046fc03e8c06919d135c20"
+}

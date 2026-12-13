@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVC/s8_value_to_pointer_ivar",
+  "records": [
+    {
+      "key": "hooks",
+      "kind": "value",
+      "value": ["undefined_key:p"]
+    },
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_new",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ade7f8c5fe547ed4a674efbc758641e68725a7d083c02cb781ce0432bd70bd15"
+}

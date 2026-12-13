@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/s8_nil_to_cstring_ivar_other",
+  "records": [
+    {
+      "key": "hooks",
+      "kind": "value",
+      "value": ["undefined_key:item"]
+    },
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03e7c2f48755c10c9ac2986008bac5983ea19c9c8ce841fcb3346ac9ae64f8f1"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/KVC/s8_read_selector_getter",
+  "records": [
+    {
+      "key": "hooks",
+      "kind": "value",
+      "value": ["undefined_key:sel"]
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_value",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_number",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "undefined"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79548bfd96d576c0acede78d0a58337c0c93a3a244338ffb2571dbffdf6f5ecc"
+}

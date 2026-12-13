@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/KVC/s8_read_pointer_ivar",
+  "records": [
+    {
+      "key": "hooks",
+      "kind": "value",
+      "value": ["undefined_key:p"]
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_value",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_number",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "undefined"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "579abd81dbfdbe251e0a4d4b3fd97bfe49a121dc9a2cb32a7d12de464b20fa10"
+}

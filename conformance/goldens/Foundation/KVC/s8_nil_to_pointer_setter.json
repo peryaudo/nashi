@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/s8_nil_to_pointer_setter",
+  "records": [
+    {
+      "key": "hooks",
+      "kind": "value",
+      "value": ["undefined_key:p"]
+    },
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e22a68d82acde26e00230ea0ae62946154763a47e34a0cff04e34527bf099e0"
+}

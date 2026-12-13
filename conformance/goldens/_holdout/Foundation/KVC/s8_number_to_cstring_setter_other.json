@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVC/s8_number_to_cstring_setter_other",
+  "records": [
+    {
+      "key": "hooks",
+      "kind": "value",
+      "value": ["undefined_key:item"]
+    },
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_number_bits",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30b86411d6c46f5aa28cc9f55d40a1fbccf21e15b0d82a7caf4c86770d54cc96"
+}
