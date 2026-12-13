@@ -488,7 +488,7 @@ Files added: `Sources/Foundation/URLBridging.swift`,
 
 ### `vietnamese-date-construction-era`
 
-Supply the era for Vietnamese date construction when the caller provides a cycle year
-without an era. See the Vietnamese reconstruction scans in `docs/spec/Foundation/Calendar.md`.
+Supply the default era for Vietnamese date construction, including when the caller
+omits the year. See the Vietnamese construction probes in `docs/spec/Foundation/Calendar.md`.
 
 Files changed: `Sources/FoundationInternationalization/Calendar/Calendar_ICU.swift`.

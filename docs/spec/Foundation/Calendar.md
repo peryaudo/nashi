@@ -572,8 +572,6 @@ Conformances of `Calendar` (no member pages)
   buddhist, republicOfChina, islamicTabular, iso8601, vietnamese, bangla, malayalam, odia, tamil)
   are probed at one instant in `component_isRepeatedDay_more_icu_calendars`: all answer false
   but `.iso8601`, which answers nil (as `.gregorian`).
-- Vietnamese date construction without either an era or a year, such as
-  `DateComponents(month: 1, day: 1)`. The scans below supply a cycle year.
 - Intercalary months of `.gujarati`, `.kannada`, `.marathi`, `.telugu`, `.vikram`: 2025 has none.
   `identifier_<id>_leap_month_2023` records era, year, month, day and `isLeapMonth` over 100 days
   from 2023-07-01 (the Hindu lunisolar leap month of 2023 falls in them) and the `date(from:)`
@@ -762,8 +760,13 @@ The eleven iOS 26 identifiers (`identifier_<id>_components`, `identifier_<id>_ra
   those fields and noon UTC with the era omitted. The first recorded offsets are 0,
   +21912, +87677 and -65766 days, respectively, consistent with resolving the supplied
   year in cycle 78. The target supplies that cycle in Foundation date construction
-  when the year is present and the era is absent. [AICU]'s `chnsecal.cpp` defaults
+  when the era is absent. [AICU]'s `chnsecal.cpp` defaults
   to cycle 1 in ICU field resolution.
+- Answered (`identifier_vietnamese_date_from_month_day_only`): with both era and year
+  omitted (UTC, en_US), month 1, day 1 at midnight gives -533779200 seconds from the
+  reference date in both calendars. Month 5, day 20 at noon gives -521899200 for
+  Vietnamese and -521812800 for Chinese. The Vietnamese results agree with
+  construction in cycle 78, year 1.
 - Answered (`identifier_vietnamese_symbols`): Vietnamese and Chinese month and era arrays
   agree in en_US (`First Month` through `Twelfth Month`, `BC`, `AD`) and vi_VN (`tháng 1`
   through `tháng 12`, `TCN`, `SCN`).
