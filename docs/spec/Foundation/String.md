@@ -1000,7 +1000,9 @@ assumes least, and the probe that would settle it:
 - X8. Nashi uses E18's prefix rule for localized comparison and search as well as folding,
   following the shared locale handling in Core Foundation's `CFString.c`. To check those
   operations for three-letter codes, compare `"I"` with `"ı"` and search for `"ı"` in
-  `"I"` with `.caseInsensitive` under `trv_TW` and `azb_IR`.
+  `"I"` with `.caseInsensitive` under `trv_TW` and `azb_IR`. The public probes `compare_locale_turkic_codes` and
+  `range_locale_turkic_codes` do so, with `tr`, `az`, `tk` and `en_US` as controls; the code
+  keeps the prefix rule for them only until their goldens say otherwise.
 - X13. Nashi applies E15 left to right to longer byte sequences, taking a single byte
   whenever possible and otherwise a pair. An invalid or incomplete pair fails the conversion.
   To check the EUC rows in mixed text, decode `41 A0 42 A4 22 8E 01 43` with and without
