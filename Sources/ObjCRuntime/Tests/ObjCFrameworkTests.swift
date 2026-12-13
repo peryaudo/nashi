@@ -716,8 +716,8 @@ final class FoundationRootTests: FrameworkTestCase {
         try expectChecks(51, of: try frameworks().program("Root", in: rootPrograms))
     }
 
-    func testKeyValueCodingMutationFallbacks() throws {
-        try expectChecks(4, of: try frameworks().program("KeyValueCoding", in: rootPrograms))
+    func testKeyValueCodingMutationFallbacksAndDecimalSums() throws {
+        try expectChecks(11, of: try frameworks().program("KeyValueCoding", in: rootPrograms))
     }
 
     func testKeyValueCodingExceptionPathsNameTheirMembers() throws {

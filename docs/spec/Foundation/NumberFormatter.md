@@ -114,6 +114,15 @@ Not in this area:
 - `IntegerFormatStyle`, `FloatingPointFormatStyle`, and `FormatStyle`, which [NF] recommends in
   Swift: other areas.
 
+### Decimal result type
+
+`compile_class_nsdecimalnumber` recorded successful compilation of the class reference
+and its use as an `NSNumber` subclass. Foundation/KVC `o11_sum` and `o11_sum_type`
+observe the class and the double encoding of an array sum. Nashi supplies the class
+in `Sources/Foundation/Number/NSDecimalNumber.swift`. Its designated initializer
+takes a Decimal internally, so it does not inherit NSNumber's scalar initializers.
+The class stores that decimal and gives the superclass its double conversion.
+
 ## Documented behavior
 
 Class [NF]
@@ -629,6 +638,11 @@ Conformances (no member pages under [NF])
   `init_default_configuration`, `init_two_instances_independent`.
 
 ## Not probed
+
+- For the required NSNumber literal initializers on NSDecimalNumber, compare
+  `decimalValue` and `stringValue` for an integer above 2^53, 0.1 and true.
+  Nashi constructs a decimal from the integer, NSNumber's floating-point decimal
+  conversion or the Boolean's 0/1 value, respectively.
 
 - `CVarArg`, `NSObjectProtocol`, `Sendable`, `SendableMetatype`, and `BitwiseCopyable`: only the
   conformance (compile probes); passing a formatter through C variadics or across threads shows

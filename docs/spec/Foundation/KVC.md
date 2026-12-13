@@ -91,9 +91,9 @@ the constants. See the oracle answers below for the cases exercised.
 - `Sources/Foundation/Root/KeyValueCoding.swift` implements selector spelling, collection
   operators and constants. It supplies the ordered-set proxies as `@objc` members of an
   `NSObject` extension because `NSMutableOrderedSet` is a Swift class here.
-- O11 uses the `NSDecimalNumber` type from Foundation/NumberFormatter [DN]
-  (see `NumberFormatter.md`). Its implementation in `Number/NSDecimalNumber.swift`
-  keeps the decimal value and supplies a double for NSNumber bridging.
+- O11 uses the `NSDecimalNumber` class described in `NumberFormatter.md` [DN].
+  Only the initializer taking the computed Decimal is needed here. It is internal.
+  The public class is required for the type check in `o11_sum`.
 - NSArray, NSSet and NSDictionary already declare their own `valueForKey:` and
   `setValue:forKey:` (their areas). Those now override the category's members. Code in those
   classes that passes a key on to the root class reaches this area's members.
@@ -391,8 +391,10 @@ Earlier areas’ goldens send keys to the root class's getter:
 - O11. Test the average's class, fractional sums, large integers, NaN, both infinities,
   `Double.greatestFiniteMagnitude` and `Double.leastNonzeroMagnitude`. For now both
   operations accumulate as Decimal and use NSNumber's decimal conversion (nonfinite
-  inputs and unrepresentable exponents become decimal NaN). Test O12 with an empty
-  minimum and equal extrema.
+  inputs and unrepresentable exponents become decimal NaN). For the sum of 2^53 and
+  1, compare `decimalValue`, `description` and `doubleValue`. Nashi preserves the unit
+  in the first two and rounds the double. Only the small integer sum in O11 has an
+  observed class and encoding. Test O12 with an empty minimum and equal extrema.
 - O13–O15, O23. Check distinct order with collisions and repeated runs. The array uses
   NSSet enumeration. Check actual contents after a nil leaf in the ordinary object union
   (assumed omitted as in O23), and nil in nested unions (O7). O23 uses an empty array.
