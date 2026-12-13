@@ -522,6 +522,15 @@ split the text
   (`range_regex_equivalent_class_range_inside_grapheme`). In the combining-mark probe,
   both spellings match at 4..<6 for each of the two subjects, in either recorded order
   (`range_regex_equivalent_mark_order_inside_grapheme`).
+- Whether that dependence crosses case-sensitivity settings. `RegexPatternCache.swift` in
+  swift-foundation keys each entry by the pattern and the case-insensitivity flag
+  (https://github.com/swiftlang/swift-foundation/blob/main/Sources/FoundationEssentials/String/RegexPatternCache.swift),
+  so the source predicts no sharing between the two settings.
+  `range_regex_equivalent_class_case_setting_inside_grapheme` searches a precomposed class
+  ignoring case and then its decomposed spelling with case, and the reverse on a second pair,
+  anchored and unanchored, with a case-sensitive decomposed control whose precomposed
+  spelling is never searched. A final search under the first setting of each pair shows
+  whether that setting's entry is shared. Oracle answer: pending.
 
 `rangeOfCharacter(from:options:range:)` on a slice with split bounds
 - An empty range at the trailing surrogate of a supplementary scalar, with a set holding
