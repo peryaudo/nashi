@@ -515,17 +515,11 @@ the cited page or golden; nothing is quoted. The probes named here are public pr
 area (`conformance/probes/Foundation/Measurement/<name>.swift`); the holdout twins repeat
 behavior groups, not the compile probes of the table below, with other units and amounts.
 
-The documentation also lists `UnitConverterLinear : Sendable`, which was counted as a 70th
-symbol. It is not one: the oracle compiler refuses the conformance (see "Conformances"), and the
-simulator is right over the documentation. It has no `api-docs` entry and no compile probe, since
-a probe that requires it does not build and so can have no golden. A form that builds only by
-silencing the diagnostic would not require the conformance, so none stands in for the compile
-probe. So of the 70 symbols the
-backlog entry counts, 69 have a compile probe, and the refused one can have none. A review
-finding that asked for the 70th positive compile probe is answered by this: no probe, golden or
-`api-docs` entry is owed for it, and every `api-docs` entry of this area names a compile probe
-that has a golden. What the
-simulator does instead has goldens: `unitconverterlinear_sendable_overload` (the refusal),
+The backlog's count of 70 includes the documented `UnitConverterLinear : Sendable`
+conformance. The oracle compiler rejects a positive conformance check (see "Conformances"),
+which prevents recording a golden for such a check. The 69 supported symbols each have a
+cataloged compile probe with a golden. The public behavior goldens for the documented
+conformance are `unitconverterlinear_sendable_overload` (the selected fallback overload),
 `unitconverterlinear_sendable_convert`, `unitconverterlinear_sendable_task` and
 `unitconverterlinear_sendable_two_tasks` (a converter used in a detached task). No holdout twin
 asks which overload a type selects.
