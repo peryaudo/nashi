@@ -299,6 +299,18 @@ Each item is followed by the public probes that record it.
   in all four. The uppercase prefix followed by a dot spans 5..<10 only with
   `caseInsensitive` (`range_regex_substring_dot_grapheme`).
 
+`range(of:options:range:locale:)` with `regularExpression`, `anchored`,
+`caseInsensitive` and a folding option on a slice
+- Whether `diacriticInsensitive` or `widthInsensitive` changes the result for
+  accented or full-width text, in an explicit subrange of a slice with a
+  nonzero origin, with a nil and an `en_US` locale
+  (`range_regex_anchored_diacritic_substring`,
+  `range_regex_anchored_width_substring`). Each records the search with and
+  without the extra option, matching forms as controls, and a range that
+  starts before the match. Nashi guards these combinations; the
+  swift-foundation regex branch in `String+Comparison.swift` consults only
+  `anchored` and `caseInsensitive`.
+
 `rangeOfCharacter(from:options:range:)` on a slice with split bounds
 - With backwards search and split surrogate pairs at both bounds, the lower-pair
   set matches 3..<5 and the upper-pair set gives nil in both inputs. The inverted
@@ -416,12 +428,6 @@ Each item is followed by the public probes that record it.
 - Not probed for regex search: whether a non-nil Turkish locale changes a
   case-insensitive match between `I` and dotless `ı` in an explicit subrange,
   or how a word boundary matches next to an apostrophe.
-  Does an anchored, case-insensitive regex search with `diacriticInsensitive`
-  or `widthInsensitive` behave like the same search without those extra
-  options? Check a nonempty substring range containing accented and fullwidth
-  letters with both nil and explicit locales. Nashi guards these combinations;
-  the swift-foundation regex branch in `String+Comparison.swift` consults
-  only `anchored` and `caseInsensitive`.
 - With `numeric`, `7` matches `6..<7` in `file007` and `file7` misses (`range_numeric_option`).
 - Two options omitted by [range] change a miss into a match. `diacriticInsensitive`
   finds `naive` in `naïve` at `0..<5` (`range_diacritic_insensitive`), and
@@ -708,6 +714,8 @@ documentation permits (PROMPT.md §3):
 - For both methods, try `a+` on `aa á ａ a+` with `regularExpression` and each of `literal`,
   `diacriticInsensitive`, `widthInsensitive`, `numeric` and `forcedOrdering` separately.
   Also try `backwards` for replacement. Nashi leaves these combinations unimplemented.
+  The anchored, case-insensitive `range(of:)` forms with `diacriticInsensitive`
+  or `widthInsensitive` are asked under “Unspecified”.
 - Ranges outside the receiver, for which the `NSString` pages name a range exception.
 - `padding` with an empty pad string when the result is longer, with a start index outside the
   pad string, or with a negative length.
