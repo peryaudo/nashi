@@ -272,6 +272,11 @@ Probe identifiers below are relative to `Foundation/Decimal`.
   supplied by Locale, NSLocale or a dictionary with either separator key
   (`nsdecimalstring_de_DE`, `nsdecimalstring_nslocale`,
   `nsdecimalstring_dictionary_locale_key`, `nsdecimalstring_dictionary_string_key`).
+  When both dictionary keys are present, `NSLocale.Key.decimalSeparator`
+  wins (`nsdecimalstring_dictionary_both_keys`). For −0.5, an empty
+  separator gives `-05` and the separator `<>` appears in reverse order
+  as `-0><5`
+  (`nsdecimalstring_dictionary_locale_key_lengths`).
 - U6 and U20. Integer, parsed and scientific 100 compact to significand 1 and
   exponent 2. Parsed 1.50 compacts to significand 15 and exponent −1, while
   parsed 0.000 retains exponent −3. The next values on either side of 1
@@ -353,8 +358,6 @@ Probe identifiers below are relative to `Foundation/Decimal`.
   no locale's separator takes part.
 - `codable_decode_wrong_type` matches the cases of `DecodingError` and records the case name,
   not a description, whose text differs between platforms.
-- `nsdecimalstring_dictionary_both_keys` and `nsdecimalstring_dictionary_locale_key_lengths`
-  ask which separator key wins and what an empty or two-character separator gives (U5).
 
 ## Ended the process
 
@@ -376,6 +379,7 @@ E1. `init(_: Double)` of positive infinity.
   differ from it, its bodies are changed there as recorded changes of its README (ADR-0099,
   as `url-oracle-behavior` did for URL), not redeclared under `Sources/`.
 - The declarations of this area under `Sources/Foundation/Decimal/` are the twelve functions,
-  the two constants, the two `NSDecimalNumber` aliases and the bridge; the bridge needs
+  the two constants, the two `NSDecimalNumber` aliases, the `NSLocale.Key` separator
+  entry and the bridge. The bridge needs
   `NSDecimalNumber(decimal:)`-like construction from the class of `Foundation/NumberFormatter`
   and `decimalValue`, whose members are not this area's.

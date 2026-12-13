@@ -14,6 +14,14 @@ extension NSDecimalNumber {
     public typealias CalculationError = Decimal.CalculationError
 }
 
+extension NSLocale {
+    public struct Key: Hashable, Sendable {
+        private init() {}
+
+        public static let decimalSeparator = Key()
+    }
+}
+
 public var NSDecimalMaxSize: Int32 {
     8
 }
@@ -109,9 +117,12 @@ public func NSDecimalString(_ dcm: UnsafePointer<Decimal>, _ locale: Any?) -> St
     if let locale = locale as? NSLocale {
         return _NSDecimalString(dcm, locale.locale)
     }
-    if let dictionary = locale as? [String: Any],
-       let separator = dictionary["NSDecimalSeparator"] as? String {
-        return dcm.pointee._toString(withDecimalSeparator: separator)
+    if let dictionary = locale as? [AnyHashable: Any] {
+        let separator = (dictionary[NSLocale.Key.decimalSeparator] as? String)
+            ?? (dictionary["NSDecimalSeparator"] as? String)
+        if let separator {
+            return dcm.pointee._toString(withDecimalSeparator: separator)
+        }
     }
     return _NSDecimalString(dcm, locale)
 }
