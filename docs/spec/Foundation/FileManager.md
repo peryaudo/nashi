@@ -1026,3 +1026,8 @@ At branch head `77c37e2e6`, the `fm-public-current` run of
 invocation and ended with `state=exited` and `exit=killed`. The judge printed
 no verdict. Both TypeIndex entries still match main in key order and values,
 and `Foundation/FileManager` remains listed in `conformance/TARGET_AREAS.txt`.
+
+At branch head `4963bc599`, the `filemanager` run of
+`make conform FILTER=Foundation/FileManager` printed only the conform
+invocation. The harness reported `state=exited` and `exit=killed`.
+The judge printed no verdict.
