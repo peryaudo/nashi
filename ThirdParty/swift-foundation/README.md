@@ -596,3 +596,14 @@ Expose the vendored integer enum to Objective-C so the Swift overlay can dispatc
 `NSIndexPath.compare(_:)` to subclass overrides (docs/spec/Foundation/IndexPath.md U20).
 
 Files changed: `Sources/FoundationEssentials/ComparisonResult.swift`.
+
+### `decimal-oracle-behavior`
+
+Use raw-value rounding and calculation types with the names and case values
+recorded in the Decimal memo (U12–U13). Narrow a multiplication's exponent
+explicitly to the signed storage width after the upper-bound check (U4–U5).
+Expose the existing separator-aware renderer as SPI for the Foundation
+dictionary-locale entry point. Use a checked exponent sum for shifts and an
+unsigned magnitude for integer powers so that extreme arguments stay within
+the existing calculation and error paths.
+Bound the rounding work by the 128-bit mantissa and the maximum stored exponent.

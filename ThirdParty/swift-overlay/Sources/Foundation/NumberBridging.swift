@@ -412,6 +412,10 @@ extension NSNumber: _HasCustomAnyHashableRepresentation {
     /// that holds its value, so that a number and the Swift value it stands for are one key.
     @nonobjc
     public func _toCustomAnyHashable() -> AnyHashable? {
+        // Decimal.md U11: the reference and value representations share a key.
+        if let decimal = self as? NSDecimalNumber {
+            return AnyHashable(decimal.decimalValue)
+        }
         if isBoolean {
             return AnyHashable(self === NSNumber.yes)
         }

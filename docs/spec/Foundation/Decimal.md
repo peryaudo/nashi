@@ -68,26 +68,17 @@ The pages were read in their JSON form (`https://developer.apple.com/tutorials/d
 
 ### Decisions taken from the pages
 
-- The entry of the type `Decimal` in `api-docs/Foundation.json` moves from
-  `Foundation/TypeIndex` to this area (ADR-0142 Decision 2), without `membersTranscribed`. Its
-  `compileProbe` still names `Foundation/TypeIndex/compile_Decimal`, which has a golden, until
-  this area has its own compile probe of the type; the probe author then points the entry at it.
-- On iOS the enumerations belong to `NSDecimalNumber` and `Decimal.RoundingMode` and
-  `Decimal.CalculationError` are aliases of them (D-alias). The vendored swift-foundation
-  declares the enumerations inside `Decimal` instead (OSS, `Decimal.swift`, non-framework
-  branch), with the same cases and `UInt` raw values. Nashi keeps the vendored enumerations and
-  declares `NSDecimalNumber.RoundingMode` and `NSDecimalNumber.CalculationError` as aliases of
-  them (`Sources/Foundation/Decimal/NSDecimalFunctions.swift`), so both spellings name one
-  type as on iOS. Whether the type then prints the same name is U13.
+- The `Decimal` entry in `api-docs/Foundation.json` belongs to this area and names
+  `Foundation/Decimal/compile_type_Decimal` (ADR-0142 Decision 2).
+- Both `Decimal` and `NSDecimalNumber` alias the vendored raw-value types. See U12 and U13
+  for their cases, raw values and names.
 - D-fn spells the parameters' types `NSDecimalNumber.RoundingMode` and the results
   `NSDecimalNumber.CalculationError`; the declarations use those spellings.
 - The bridge methods have no documentation page; their shape is taken from OSS, which is
   Apple's own framework source for them, so they need no line in `docs/known-gaps.md` (R6).
-- The vendored type already declares every member of D-type except the bridge. It has the
-  free functions only as underscored SPI (`_NSDecimalAdd` and the like) and lacks
-  `NSDecimalMaxSize` and `NSDecimalNoScale`; so the bridge, the twelve public `NSDecimal…`
-  functions and the two constants alone are declared under `Sources/Foundation/Decimal/` with
-  `nashiUnimplemented` bodies. `pow(_:_:)` is public in the vendored type.
+- The public NSDecimal functions delegate arithmetic to the vendored implementation.
+  Copy assigns the value directly. The bridge uses the existing `NSDecimalNumber`
+  storage initializer and `decimalValue`.
 
 ## Documented behavior
 
@@ -227,89 +218,145 @@ an oracle answer.
   `description`s are `1234567890.0987654321` and `0.30000000000000004`
   (`conformance/goldens/Foundation/JSONDecoder/decode_decimal_many_digits.json`).
 
-Everything else below is not probed yet.
+### Foundation/Decimal public goldens
 
-## Unspecified: confirm with a probe
+Probe identifiers below are relative to `Foundation/Decimal`.
 
-Each item names inputs and the answers that tell the open readings apart.
-
-- U1 `description`: of `Decimal()`, `Decimal(-5)`, `Decimal(string: "0.00001")`,
-  `Decimal(sign: .plus, exponent: 3, significand: 1)` (`1000` or `1E3`), `Decimal.nan`
-  (`NaN` or another text), `Decimal(string: "-0")` (`0` or `-0`), and the value with 38 and
-  with 39 digits.
-- U2 `init?(string:locale:)` with locale nil and en_US_POSIX: `" 12"`, `"12 "`, `"12abc"`
-  (12 or nil), `"abc"`, `""` (nil or 0), `"+5"`, `"-.5"`, `".5"`, `"5."`, `"1e3"` (1000, 1 or
-  nil), `"1E-3"`, `"1e"`, `"1e200"` (nil, NaN or a value), a 50-digit integer (rounded,
-  truncated, NaN or nil), `"١٢"` (Arabic-Indic digits: 12 or nil); with de_DE: `"1,5"` (1.5),
-  `"1.5"` (1, 1.5 or nil), `"1.234,5"` (1, 1234.5 or nil); with nil locale `"1,5"` (1 or nil).
-- U3 `init(_: Double)`: the `description` of `0.1`, `1.0/3.0`, `123.456`, `1e-10`, `1e20`,
-  `Double.leastNonzeroMagnitude`, `Double.greatestFiniteMagnitude` (NaN or a value),
-  `-0.0` (`0` or `-0`, and `isSignMinus`), `Double.nan` (`isNaN`); and whether
-  `Decimal(Double.infinity)` returns (record its `isNaN` and `description`) or ends the
-  process. Bounding probes: `Double.greatestFiniteMagnitude` and `Double.infinity` each alone
-  in its own probe.
-- U4 operators: `description` of `Decimal(1) / Decimal(3)` and `Decimal(2) / Decimal(3)`
-  (digit count; last digit 6 or 7), `greatestFiniteMagnitude * 10` and
-  `greatestFiniteMagnitude + greatestFiniteMagnitude` (NaN or a value),
-  `leastNonzeroMagnitude * leastNonzeroMagnitude` (0, NaN or a value), `Decimal(1) / 0` (NaN,
-  a value, or the process ends; alone in its own probe), `Decimal.nan + 1` (`isNaN`).
-- U5 the `NSDecimal…` functions, each recording the returned `CalculationError` raw value and
-  the result's `description`: `NSDecimalAdd` of greatestFiniteMagnitude twice (`overflow`;
-  result NaN or unchanged), `NSDecimalDivide` by zero (`divideByZero`; result NaN or
-  unchanged), `NSDecimalDivide` 1 by 3 under each of the four modes (`lossOfPrecision` or
-  `noError`; last digit), `NSDecimalMultiply` of leastNonzeroMagnitude by itself (`underflow`;
-  result 0 or NaN), `NSDecimalPower` of 2 to 10, to 0 and to -1, `NSDecimalPower` of 0 to 0,
-  `NSDecimalMultiplyByPowerOf10` of 1 by 127 and by 200; `NSDecimalRound` of 1.24, 1.25, 1.26,
-  1.35, -1.25, -1.35 at scale 1 under all four modes, of 125 at scale -1, and of 1.25 at scale
-  `Int(NSDecimalNoScale)`; `NSDecimalNormalize` of 1 and 0.00001 (both `exponent`s after);
-  `NSDecimalCompact` of the normalized 1 (its `exponent` after); `NSDecimalCopy`;
-  `NSDecimalString` of 1.5 with nil, `Locale(identifier: "de_DE")`,
-  `["NSDecimalSeparator": ","]` and `[NSLocale.Key.decimalSeparator: ","]`; the values of
-  `NSDecimalMaxSize` and `NSDecimalNoScale`.
-- U6 representation: `exponent` and `significand` of `Decimal(100)`,
-  `Decimal(string: "100")`, `Decimal(string: "1.50")`, `Decimal(string: "1.5")`; `ulp`,
-  `nextUp`, `nextDown` of 1 and of 1.5; `magnitude` of -1.5; `floatingPointClass`, `isNormal`,
-  `isZero`, `isFinite` of 0, 1, -1 and NaN.
-- U7 `init(sign:exponent:significand:)`: `(.plus, 0, -5)` (5 or -5), `(.minus, 0, -5)` (-5 or
-  5), `(.plus, 200, 1)` (NaN, a value), `(.plus, -200, 1)` (0, NaN or a value),
-  `(.plus, 2, 1.5)` (150); `init(signOf: -1, magnitudeOf: 2)`.
-- U8 hashing: `Decimal(1).hashValue == Decimal(string: "1.0")!.hashValue` (true by `Hashable`
-  when the two are equal), the count of `Set([Decimal(1), Decimal(string: "1.00")!])`, and
-  whether `1.00000000000000000001` and `1.00000000000000000002` give equal hash values in one
-  process.
-- U9 equality and order with NaN: `Decimal.nan == Decimal.nan`, `Decimal.nan < 1`,
-  `1 < Decimal.nan`, `NSDecimalCompare` of NaN with 1 and with NaN; and
-  `Decimal(1) == Decimal(string: "1.000")`.
-- U10 `Codable` with a recording `Encoder` of the probe's own: the container kind, the keys'
-  `stringValue`s and `intValue`s, and the values written for 1.5 and NaN; decoding them back.
-  `PropertyListEncoder` XML of `[Decimal(string: "1.5")]` (a dictionary of fields or a number).
-- U11 bridge: the class name of `Decimal(string: "1.5")! as NSDecimalNumber`, its
-  `stringValue`; `NSDecimalNumber(string: "2.5") as Decimal` description;
-  `(NSNumber(value: 1.5) as Any) as? Decimal` (nil or a value); `AnyHashable(Decimal(1)) ==
-  AnyHashable(NSDecimalNumber(value: 1))`.
-- U12 the domain of the two enumerations must be recorded whole (R68): for each of the four
-  rounding modes and five calculation errors, its `rawValue` and `String(describing:)`.
-- U13 type names: `String(describing: Decimal.RoundingMode.self)`,
-  `String(describing: NSDecimalNumber.RoundingMode.self)`, the same for `CalculationError`
-  (`RoundingMode`, `NSRoundingMode` or another).
-- U14 `pow`: `pow(Decimal(2), 10)`, `pow(Decimal(2), -1)` (0.5 or NaN), `pow(Decimal(0), 0)`,
-  `pow(Decimal(10), 200)` (NaN or a value).
-- U15 `init?(exactly:)`: `UInt64.max`, `Int64.min`, `Int8(-1)`, and an `Int128` of 10³⁸ and a `UInt128` of
-  2¹²⁸−1 (nil or a value).
-- U16 the integer initializers at their extremes: `Decimal(Int64.min)`, `Decimal(UInt64.max)`,
-  `Decimal(Int8.min)` descriptions.
-- U17 literals: `let d: Decimal = 0.1` and `= 3.133` descriptions (shortest decimal or the
-  binary expansion), `let d: Decimal = 12` description.
-- U18 `distance(to:)` and `advanced(by:)` of 1.5 and 2.25; `negate()` of 0 and of NaN.
-- U19 `isTotallyOrdered(belowOrEqualTo:)` with NaN on either side and with equal values.
-- U20 the constants' `description`s: `pi`, `greatestFiniteMagnitude`, `leastFiniteMagnitude`,
-  `leastNormalMagnitude`, `leastNonzeroMagnitude`; `quietNaN.isNaN`.
+- U1. Description uses fixed decimal notation, including trailing zeros for positive
+  exponents. NaN prints `NaN` and parsed negative zero prints `0`. The tested 38- and
+  39-digit integers print in full (`description_positive_exponent`,
+  `description_nan_and_minus_zero`, `description_38_and_39_digits`).
+- U2. Parsing accepts leading whitespace, signs, fractional parts, exponent notation
+  and a numeric prefix followed by text. Grouping punctuation stops the parse. A
+  locale supplies the decimal separator. The tested Arabic-Indic strings give nil,
+  as do the tested out-of-range exponents. Excess digits in the 50-digit examples
+  are discarded with the exponent adjusted to retain place value
+  (`parse_surrounding_space`, `parse_signs_and_points`, `parse_trailing_text`,
+  `parse_exponent_forms`, `parse_de_DE`, `parse_en_US_grouping`,
+  `parse_arabic_indic_digits`, `parse_large_exponent`, `parse_fifty_digits`).
+- U3 and U17. Binary64 conversion can retain binary approximation error. For
+  example, a third prints `0.333333333333333248` and 0.1 prints `0.1`. Float
+  literals use the same conversion. Signed zero becomes positive zero, and both
+  tested NaNs and the tested finite extremes produce Decimal NaN
+  (`init_double_tenth_and_third`, `init_floatliteral_direct`,
+  `init_floatliteral_values`, `init_double_negative_zero`, `init_double_nan`,
+  `init_double_signaling_nan`, `init_double_greatest`,
+  `init_double_negative_greatest`, `init_double_least_nonzero`).
+- U4 and U5. Division of one and two by three truncates the repeating result at
+  38 places. All four pointer API modes return no error for those repeating
+  examples. Overflow and division by zero produce NaN, including when the
+  result pointer held another value. Multiplying the least nonzero magnitude
+  by itself produces 100 with no error in each tested rounding mode. The
+  multiplication exponent is narrowed to its signed eight-bit storage after
+  checking the upper bound (`operator_divide_thirds`, `nsdecimaldivide_thirds`,
+  `nsdecimaldivide_two_thirds_negative`, `nsdecimaladd_error_keeps_result`,
+  `nsdecimaldivide_by_zero`, `operator_multiply_underflow`,
+  `nsdecimalmultiply_underflow`).
+- U5. Explicit rounding uses nearest with ties away from zero for plain, toward
+  negative infinity for down, toward positive infinity for up and nearest even
+  for bankers. Negative scales round to tens or coarser. The no-scale sentinel
+  is 32767 and preserves the input. Max size is eight 16-bit words
+  (`nsdecimalround_positive`, `nsdecimalround_negative`,
+  `nsdecimalround_negative_scale`, `nsdecimalround_no_scale`,
+  `nsdecimal_constants`). Normalizing 1 against 0.00001 makes both exponents
+  −5 and compacting the first number restores exponent 0. Normalizing operands
+  far apart can return loss of precision (`nsdecimalnormalize_one_and_tiny`,
+  `nsdecimalcompact_normalized_one`, `nsdecimalnormalize_far_apart`). Copy
+  preserves the value independently of subsequent source changes
+  (`nsdecimalcopy_nan_and_independent`). A shift of 127 succeeds for 1, and
+  200 returns overflow (`nsdecimalmultiplybypowerof10_127`,
+  `nsdecimalmultiplybypowerof10_200`). String rendering uses the separator
+  supplied by Locale, NSLocale or a dictionary with either separator key
+  (`nsdecimalstring_de_DE`, `nsdecimalstring_nslocale`,
+  `nsdecimalstring_dictionary_locale_key`, `nsdecimalstring_dictionary_string_key`).
+- U6 and U20. Integer, parsed and scientific 100 compact to significand 1 and
+  exponent 2. Parsed 1.50 compacts to significand 15 and exponent −1, while
+  parsed 0.000 retains exponent −3. The next values on either side of 1
+  differ by 10⁻³⁸. The least nonzero magnitude is normal and equals the
+  least normal magnitude. NaN is quiet and sign-minus. Pi is
+  3.14159265358979323846264338327950288419. The greatest finite magnitude is
+  (2¹²⁸−1) × 10¹²⁷ and its negative is the least finite magnitude
+  (`representation_hundred`, `representation_one_point_five`,
+  `representation_zero_and_nan`, `next_up_and_down`, `ulp_of_one_values`,
+  `classify_extremes`, `classify_nan`, `constants_magnitude_relations`,
+  `constants_pi`, `constants_magnitudes`).
+- U7. A minus sign negates the significand, including a negative significand.
+  Exponent 200 applied to 1 produces NaN and −200 produces zero. A minus sign
+  applied to zero leaves zero. With `signOf:magnitudeOf:`, a negative sign
+  source and zero magnitude produce NaN
+  (`init_sign_minus_negative_significand`, `init_sign_plus_negative_significand`,
+  `init_sign_large_exponent`, `init_sign_small_exponent`, `init_sign_minus_zero`,
+  `init_signof_zero_and_nan`).
+- U8, U9 and U19. Equal representations hash alike and collapse to one set
+  member. The two tested decimals differing beyond binary64 precision compare
+  unequal but hash alike. Equality considers NaN equal to itself, and ordinary
+  comparison orders it before finite values. The total-order predicate returns
+  false with NaN on either side (`hash_equal_representations`,
+  `hash_set_of_equal_values`, `hash_close_values`, `equality_and_order_nan`,
+  `nsdecimalcompare_nan`, `istotallyordered_nan`).
+- U10. Codable writes the keyed exponent, length, sign, compact flag and
+  eight-word mantissa described above. Property list XML represents it as a
+  dictionary. A short mantissa throws. Property list strings and reals report
+  type mismatch, while an empty dictionary throws another error
+  (`codable_encode_calls_fraction`, `codable_encode_calls_nan`,
+  `codable_encode_calls_negative_large`, `codable_plist_xml_form`,
+  `codable_init_from_short_mantissa`, `codable_decode_wrong_type`).
+- U11. Bridging to NSDecimalNumber preserves the full decimal, including NaN.
+  Conditional conversion from NSNumber to Decimal fails for the tested
+  NSNumber. The two representations of 1 compare equal in AnyHashable
+  (`bridge_to_nsdecimalnumber_nan`, `bridge_round_trip`,
+  `bridge_any_conditional`, `bridge_anyhashable`).
+- U12 and U13. Rounding modes have raw values plain 0, down 1, up 2 and
+  bankers 3. Calculation errors have raw values noError 0, lossOfPrecision 1,
+  underflow 2, overflow 3 and divideByZero 4. The descriptions use
+  `NSRoundingMode(rawValue: …)` and `NSCalculationError(rawValue: …)`.
+  The raw-value initializers preserve the tested unnamed values, including
+  UInt.max for rounding modes (`roundingmode_domain`, `calculationerror_domain`,
+  `roundingmode_init_rawValue`, `calculationerror_init_rawValue`,
+  `enum_type_names_roundingmode`, `enum_type_names_calculationerror`).
+- U14. Two to the power of −1 is 0.5, zero to the power of zero is 1,
+  and 10 to the power of 200 produces NaN and an overflow error in the
+  pointer API (`pow_negative_exponent`, `pow_zero_cases`,
+  `pow_overflow_and_precision`, `nsdecimalpower_overflow`).
+- U15 and U16. The tested integer initializers preserve their exact values,
+  including signed minima and unsigned maxima. The exact initializer also
+  accepts the full tested Int128 and UInt128 extremes
+  (`init_int_extremes`, `init_uint_extremes`, `init_exactly_64_bit`,
+  `init_exactly_int128`, `init_exactly_uint128`).
+- U18. Advancing adds the stride and distance subtracts the receiver from
+  the destination. Negation preserves zero and NaN
+  (`advanced_by_values`, `distance_to_values`, `negate_zero_and_nan`).
 
 ## Not probed
 
-All of U1–U20 are open; no golden answers them. The inputs listed with each item would settle
-it. A crash of `Decimal(Double.infinity)` or of a division by zero, if the oracle shows one, is
-recorded only as the process ending under that input, with the bounding probes of U3 and U4.
+- AnyHashable uses the stored Decimal for decimal number objects. Compare
+  wrappers of NSDecimalNumber, NSNumber and Decimal for 1.25 and for two adjacent
+  decimal values beyond binary64 precision to settle cross-type canonicalization.
+- The unconditional bridge with a nil source follows OSS and returns zero.
+  Call `Decimal._unconditionallyBridgeFromObjectiveC(nil)` to verify the fields.
+- The behavior of arithmetic with unnamed rounding modes is open. Round ±1.25
+  at scale 1 and normalize operands with widely separated exponents using
+  `RoundingMode(rawValue: 4)` to distinguish error handling from truncation.
+- Rounding at `Int.min` uses the coarsest scale needed to distinguish zero from
+  an unrepresentable directed result. Round ±1 under all modes into a nonzero
+  destination to verify the stored result.
+- The extreme negative power `pow(Decimal(1), Int.min)` and the same power
+  with base −1 would settle the result at the minimum representable exponent argument.
+
+## Target coverage findings
+
+- The six bridge probes using `NSDecimalNumber.init(string:locale:)` or
+  `NSDecimalNumber.init(mantissa:exponent:isNegative:)` need those initializers
+  covered by the class area, or equivalent construction using a covered entry
+  point. The class and handler inventory entries are outside this item.
+- `nsdecimalstring_dictionary_locale_key` needs inventory coverage for
+  `NSLocale.Key.decimalSeparator`. The legacy string dictionary key and the
+  Locale and NSLocale paths have their own probes.
+- `codable_decode_wrong_type` classifies errors by a formatted string prefix.
+  The target throws `DecodingError.typeMismatch` for strings and reals, but
+  its description begins with `DecodingError.typeMismatch`. The empty
+  dictionary throws `DecodingError.keyNotFound`. The typed error cases can
+  express the same assertion across platforms.
 
 ## Ended the process
 

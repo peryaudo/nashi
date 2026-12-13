@@ -44,23 +44,51 @@ extension Decimal: @unchecked Sendable {
 }
 
 extension Decimal {
-    /// An enumeration that specifies possible rounding modes.
-    @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    public enum RoundingMode: UInt, Sendable {
-        case plain
-        case down
-        case up
-        case bankers
+    public typealias RoundingMode = NSRoundingMode
+
+    public struct NSRoundingMode: RawRepresentable, Hashable, Sendable, CustomStringConvertible {
+        public let rawValue: UInt
+
+        private init(_ rawValue: UInt) {
+            self.rawValue = rawValue
+        }
+
+        public init?(rawValue: UInt) {
+            self.init(rawValue)
+        }
+
+        public static let plain = Self(0)
+        public static let down = Self(1)
+        public static let up = Self(2)
+        public static let bankers = Self(3)
+
+        public var description: String {
+            "NSRoundingMode(rawValue: \(rawValue))"
+        }
     }
 
-    /// An enumeration that specifies possible calculation errors.
-    @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    public enum CalculationError: UInt, Sendable {
-        case noError
-        case lossOfPrecision
-        case overflow
-        case underflow
-        case divideByZero
+    public typealias CalculationError = NSCalculationError
+
+    public struct NSCalculationError: RawRepresentable, Hashable, Sendable, CustomStringConvertible {
+        public let rawValue: UInt
+
+        private init(_ rawValue: UInt) {
+            self.rawValue = rawValue
+        }
+
+        public init?(rawValue: UInt) {
+            self.init(rawValue)
+        }
+
+        public static let noError = Self(0)
+        public static let lossOfPrecision = Self(1)
+        public static let underflow = Self(2)
+        public static let overflow = Self(3)
+        public static let divideByZero = Self(4)
+
+        public var description: String {
+            "NSCalculationError(rawValue: \(rawValue))"
+        }
     }
 }
 
@@ -91,7 +119,8 @@ extension Decimal {
         _decimal(from: stringView, decimalSeparator: decimalSeparator, matchEntireString: matchEntireString).asOptional
     }
 #endif
-    internal func _toString(withDecimalSeparator separator: String) -> String {
+    @_spi(SwiftCorelibsFoundation)
+    public func _toString(withDecimalSeparator separator: String) -> String {
         if self.isNaN {
             return "NaN"
         }

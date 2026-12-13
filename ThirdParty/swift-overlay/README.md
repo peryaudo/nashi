@@ -68,3 +68,9 @@ the structure `IndexSet` over its list of ranges; `String/RangeFunctions.swift`,
 functions on ranges; `Measurement/Units.swift` and `Measurement/NSMeasurement.swift`, the units and
 the class `Measurement` bridges to; and in `Error/NSError.swift` the object a user info is held in
 and the table of providers, which `ErrorBridging.swift` uses.
+
+### `decimal-anyhashable`
+
+`Sources/Foundation/NumberBridging.swift` uses `NSDecimalNumber.decimalValue`
+as the AnyHashable representation for decimal number objects. The Decimal
+memo (U11) records equality of the value and reference forms.

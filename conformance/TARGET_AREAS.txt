@@ -50,3 +50,4 @@ Foundation/CombineMemberLookup
 Foundation/NSLog
 Foundation/KVC
 Foundation/NSUserActivity
+Foundation/Decimal

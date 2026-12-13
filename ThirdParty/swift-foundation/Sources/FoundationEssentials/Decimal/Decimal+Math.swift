@@ -248,7 +248,7 @@ extension Decimal {
         if secureExponent > CChar.max {
             throw _CalculationError.overflow
         }
-        result._exponent = secureExponent
+        result._exponent = Int32(Int8(truncatingIfNeeded: secureExponent))
         result.compact()
         return result
     }
@@ -263,14 +263,17 @@ extension Decimal {
             return .zero
         }
         var result = self
-        let secureExponent = result._exponent + Int32(power)
+        let (secureExponent, overflow) = Int(result._exponent).addingReportingOverflow(power)
+        if overflow {
+            throw power < 0 ? _CalculationError.underflow : _CalculationError.overflow
+        }
         if secureExponent < CChar.min {
             throw _CalculationError.underflow
         }
         if secureExponent > CChar.max {
             throw _CalculationError.overflow
         }
-        result._exponent = secureExponent
+        result._exponent = Int32(secureExponent)
         return result
     }
     
@@ -382,7 +385,7 @@ extension Decimal {
             // Technically 0^-n is undefined, return NaN
             return exponent > 0 ? Decimal(0) : .nan
         }
-        var power = abs(exponent)
+        var power = exponent.magnitude
         var result = self
         var temporary = Decimal(1)
         while power > 1 {
@@ -570,11 +573,12 @@ extension Decimal {
     internal func _round(
         scale: Int, roundingMode: RoundingMode
     ) throws -> Decimal {
-        var s = scale + Int(self._exponent)
-        if scale == CShort.max || s >= 0 {
+        if scale >= -Int(self._exponent) || self._length == 0 {
             return self
         }
-        s = -s
+        // Even the largest 128-bit mantissa is below half a unit at this scale.
+        let coarsestScale = -Int(CChar.max) - 39
+        var s = -(max(scale, coarsestScale) + Int(self._exponent))
         var exponent = Int(self._exponent) + s
         var result = self
         var remainder: UInt16 = 0
@@ -616,7 +620,7 @@ extension Decimal {
                 case .down:
                     result = try result._add(1)
                     break
-                @unknown default:
+                default:
                     break
                 }
                 if result._length == 0 {
@@ -638,10 +642,13 @@ extension Decimal {
                     fallthrough
                 case .up:
                     result = try result._add(1)
-                @unknown default:
+                default:
                     break
                 }
             }
+        }
+        if result._length == 0 && exponent > CChar.max {
+            return .zero
         }
         result._isCompact = 0
 
@@ -1329,7 +1336,7 @@ extension Decimal {
                 exponent += 1
                 rounded = _rounded
             }
-        @unknown default:
+        default:
             break
         }
         return (result: result, exponent: exponent, lossOfPrecision: true)

@@ -6,22 +6,22 @@
 
 import ObjectiveC
 import FoundationEssentials
-internal import NashiRuntime
 
 extension Decimal: _ObjectiveCBridgeable {
     public func _bridgeToObjectiveC() -> NSDecimalNumber {
-        nashiUnimplemented("Decimal._bridgeToObjectiveC()")
+        NSDecimalNumber(decimal: self)
     }
 
     public static func _forceBridgeFromObjectiveC(_ x: NSDecimalNumber, result: inout Decimal?) {
-        nashiUnimplemented("Decimal._forceBridgeFromObjectiveC(_:result:)")
+        result = x.decimalValue
     }
 
     public static func _conditionallyBridgeFromObjectiveC(_ input: NSDecimalNumber, result: inout Decimal?) -> Bool {
-        nashiUnimplemented("Decimal._conditionallyBridgeFromObjectiveC(_:result:)")
+        result = input.decimalValue
+        return true
     }
 
     public static func _unconditionallyBridgeFromObjectiveC(_ source: NSDecimalNumber?) -> Decimal {
-        nashiUnimplemented("Decimal._unconditionallyBridgeFromObjectiveC(_:)")
+        source?.decimalValue ?? Decimal()
     }
 }

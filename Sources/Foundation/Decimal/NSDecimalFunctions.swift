@@ -7,8 +7,7 @@
 // "Comparing decimals") and the function pages it links.
 
 import ObjectiveC
-import FoundationEssentials
-internal import NashiRuntime
+@_spi(SwiftCorelibsFoundation) import FoundationEssentials
 
 extension NSDecimalNumber {
     public typealias RoundingMode = Decimal.RoundingMode
@@ -16,19 +15,19 @@ extension NSDecimalNumber {
 }
 
 public var NSDecimalMaxSize: Int32 {
-    nashiUnimplemented("NSDecimalMaxSize")
+    8
 }
 
 public var NSDecimalNoScale: Int32 {
-    nashiUnimplemented("NSDecimalNoScale")
+    Int32(Int16.max)
 }
 
 public func NSDecimalCopy(_ destination: UnsafeMutablePointer<Decimal>, _ source: UnsafePointer<Decimal>) {
-    nashiUnimplemented("NSDecimalCopy(_:_:)")
+    destination.pointee = source.pointee
 }
 
 public func NSDecimalCompact(_ number: UnsafeMutablePointer<Decimal>) {
-    nashiUnimplemented("NSDecimalCompact(_:)")
+    _NSDecimalCompact(number)
 }
 
 public func NSDecimalAdd(
@@ -37,7 +36,7 @@ public func NSDecimalAdd(
     _ rightOperand: UnsafePointer<Decimal>,
     _ roundingMode: NSDecimalNumber.RoundingMode
 ) -> NSDecimalNumber.CalculationError {
-    nashiUnimplemented("NSDecimalAdd(_:_:_:_:)")
+    _NSDecimalAdd(result, leftOperand, rightOperand, roundingMode)
 }
 
 public func NSDecimalSubtract(
@@ -46,7 +45,7 @@ public func NSDecimalSubtract(
     _ rightOperand: UnsafePointer<Decimal>,
     _ roundingMode: NSDecimalNumber.RoundingMode
 ) -> NSDecimalNumber.CalculationError {
-    nashiUnimplemented("NSDecimalSubtract(_:_:_:_:)")
+    _NSDecimalSubtract(result, leftOperand, rightOperand, roundingMode)
 }
 
 public func NSDecimalMultiply(
@@ -55,7 +54,7 @@ public func NSDecimalMultiply(
     _ rightOperand: UnsafePointer<Decimal>,
     _ roundingMode: NSDecimalNumber.RoundingMode
 ) -> NSDecimalNumber.CalculationError {
-    nashiUnimplemented("NSDecimalMultiply(_:_:_:_:)")
+    _NSDecimalMultiply(result, leftOperand, rightOperand, roundingMode)
 }
 
 public func NSDecimalDivide(
@@ -64,7 +63,7 @@ public func NSDecimalDivide(
     _ rightOperand: UnsafePointer<Decimal>,
     _ roundingMode: NSDecimalNumber.RoundingMode
 ) -> NSDecimalNumber.CalculationError {
-    nashiUnimplemented("NSDecimalDivide(_:_:_:_:)")
+    _NSDecimalDivide(result, leftOperand, rightOperand, roundingMode)
 }
 
 public func NSDecimalPower(
@@ -73,7 +72,7 @@ public func NSDecimalPower(
     _ power: Int,
     _ roundingMode: NSDecimalNumber.RoundingMode
 ) -> NSDecimalNumber.CalculationError {
-    nashiUnimplemented("NSDecimalPower(_:_:_:_:)")
+    _NSDecimalPower(result, number, power, roundingMode)
 }
 
 public func NSDecimalMultiplyByPowerOf10(
@@ -82,7 +81,7 @@ public func NSDecimalMultiplyByPowerOf10(
     _ power: Int16,
     _ roundingMode: NSDecimalNumber.RoundingMode
 ) -> NSDecimalNumber.CalculationError {
-    nashiUnimplemented("NSDecimalMultiplyByPowerOf10(_:_:_:_:)")
+    _NSDecimalMultiplyByPowerOf10(result, number, power, roundingMode)
 }
 
 public func NSDecimalRound(
@@ -91,7 +90,7 @@ public func NSDecimalRound(
     _ scale: Int,
     _ roundingMode: NSDecimalNumber.RoundingMode
 ) {
-    nashiUnimplemented("NSDecimalRound(_:_:_:_:)")
+    _NSDecimalRound(result, number, scale, roundingMode)
 }
 
 public func NSDecimalNormalize(
@@ -99,13 +98,20 @@ public func NSDecimalNormalize(
     _ number2: UnsafeMutablePointer<Decimal>,
     _ roundingMode: NSDecimalNumber.RoundingMode
 ) -> NSDecimalNumber.CalculationError {
-    nashiUnimplemented("NSDecimalNormalize(_:_:_:)")
+    _NSDecimalNormalize(number1, number2, roundingMode)
 }
 
 public func NSDecimalCompare(_ leftOperand: UnsafePointer<Decimal>, _ rightOperand: UnsafePointer<Decimal>) -> ComparisonResult {
-    nashiUnimplemented("NSDecimalCompare(_:_:)")
+    _NSDecimalCompare(leftOperand, rightOperand)
 }
 
 public func NSDecimalString(_ dcm: UnsafePointer<Decimal>, _ locale: Any?) -> String {
-    nashiUnimplemented("NSDecimalString(_:_:)")
+    if let locale = locale as? NSLocale {
+        return _NSDecimalString(dcm, locale.locale)
+    }
+    if let dictionary = locale as? [String: Any],
+       let separator = dictionary["NSDecimalSeparator"] as? String {
+        return dcm.pointee._toString(withDecimalSeparator: separator)
+    }
+    return _NSDecimalString(dcm, locale)
 }
