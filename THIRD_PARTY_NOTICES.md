@@ -169,6 +169,7 @@ without a row of a vendored kind holds recorded adaptations only. `tools/license
 - `Sources/Foundation/Set/NSSet.m`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/SetBridging.swift`)
 - `Sources/Foundation/Set/include/Foundation/NSNull.h`: cites without adapting: `swiftlang/swift` (`stdlib/public/stubs/OptionalBridgingHelper.mm`)
 - `Sources/Foundation/URL/Tests/Programs/URLs/main.swift`: cites without adapting: `swiftlang/swift-foundation` (`Sources/FoundationEssentials/URL/URLComponents_ObjC.swift`)
+- `Sources/Foundation/ValueTypes/Essentials/TemporaryDirectory.swift`: cites without adapting: `swiftlang/swift-foundation` (`Sources/FoundationEssentials/String/String+Path.swift`)
 - `Sources/ObjCRuntime/ObjectiveC.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/StringBridge.swift`)
 - `Sources/ObjCRuntime/build-frameworks`: cites without adapting: `swiftlang/swift` (`utils/availability-macros.def`), `swiftlang/swift-foundation` (`Sources/FoundationEssentials/Data/Representations/Data+LegacyRepresentation.swift`)
 - `Sources/ObjCRuntime/include/objc/objc-api.h`: cites without adapting: `apple-oss-distributions/objc4` (`runtime/objc-api.h`)
