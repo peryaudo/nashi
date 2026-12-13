@@ -4,10 +4,8 @@
 **Ten-entry replacement (ADR-0140): done.** The kept branch already
 contains the probe author's replacement, commit `624394bf2`, which changes
 those ten entries and no other; a finding stated at `8b47f2448` predates it.
-All ten entries equal those in main
-`0968f2a6c` in keys, key order and values, `area`, `compileProbe` and
-`membersTranscribed` included, and their text is byte-identical again at main
-`2643d77b9` and `581f87b8f`, so the finding needs no further edit and no oracle request. The
+All ten entries match main at `1d494c2ad` in keys, key order and values,
+including `area`, `compileProbe` and `membersTranscribed`. The
 compile probes and goldens it asks to keep are present (two under NSCoding, the
 eight `Unit` classes' under Foundation/Measurement), and no listing entry names
 them. The entry names and their placement
@@ -49,7 +47,9 @@ probes described under Target dependencies. Subsequent verification attempts end
 `state=exited` and `exit=killed`. A fresh conformance retry at `d4b1ce267`
 printed `tools/conform --filter Foundation/NSCoding` and exited with the same
 status before producing a probe count. The retry at `d0268c260` also
-reported `state=exited` and `exit=killed` without a verdict.
+reported `state=exited` and `exit=killed` without a verdict. The retry at
+`f20aa313e` printed the filter command and reported the same exit status
+before producing a probe count.
 The oracle answers and remaining coverage gaps are recorded in
 [Unspecified](#unspecified-by-the-pages-and-answers-from-public-probes) and
 [Not probed](#not-probed).
