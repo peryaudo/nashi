@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-// U-G5: needsSave read before a spin, after a requested save and two becomeCurrent() calls.
+// U-G5: calls and needsSave after a spin, for invalidate() following a requested save.
 import Foundation
 import ProbeKit
 
-private final class Delegate_g4_pending_current_twice_dirty_read: NSObject, NSUserActivityDelegate, @unchecked Sendable {
+private final class Delegate_g4_invalidate_requested_save_settled: NSObject, NSUserActivityDelegate, @unchecked Sendable {
     private let lock = NSLock()
     private var storedCalls: [String] = []
 
@@ -16,16 +16,14 @@ private final class Delegate_g4_pending_current_twice_dirty_read: NSObject, NSUs
     }
 }
 
-func probe_Foundation_NSUserActivity_g4_pending_current_twice_dirty_read(_ r: Recorder) {
+func probe_Foundation_NSUserActivity_g4_invalidate_requested_save_settled(_ r: Recorder) {
     let a = NSUserActivity(activityType: "com.example.view")
-    let d = Delegate_g4_pending_current_twice_dirty_read()
+    let d = Delegate_g4_invalidate_requested_save_settled()
     a.delegate = d
     a.needsSave = true
     a.becomeCurrent()
-    a.becomeCurrent()
-    r.record("needs_save", a.needsSave)
+    a.invalidate()
     ProbeRunLoop.run(for: 0.8)
     r.record("calls", d.calls)
     r.record("needs_save_after_spin", a.needsSave)
-    a.invalidate()
 }

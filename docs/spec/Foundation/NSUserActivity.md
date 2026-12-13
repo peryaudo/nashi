@@ -77,9 +77,8 @@ The conformances come from `NSObject`. The delegate is weak and its three Object
 requirements are optional. The deprecated zero-argument initializer remains an unimplemented
 declaration until the target has main-bundle metadata lookup.
 
-The target judge (`make conform FILTER=Foundation/NSUserActivity`) reported
-`public 218/222 PASS (1 FAIL, 3 QUARANTINED)`. The three quarantined probes are listed
-under "Not probed". The oracle golden for `c3_info_types_absent` records `absent: true`.
+In the target judge (`make conform FILTER=Foundation/NSUserActivity`), the one failure
+reported so far is `c3_info_types_absent`. The oracle golden for `c3_info_types_absent` records `absent: true`.
 The target judge reports `build_error` with `cannot find 'Bundle' in scope` at
 `Bundle.main.object(forInfoDictionaryKey:)`.
 The probe checks the app bundle used for the deprecated initializer's precondition.
@@ -327,8 +326,11 @@ ordered list of calls seen.
   another activity becoming current, each following a default first activation or an explicit
   `needsSave = true` before it: `false`, or `true` (`g4_pending_resign_*_read`,
   `g4_pending_invalidate_*_read`, `g4_pending_replace_*_read`). The same read after two
-  `becomeCurrent()` calls, with an explicit request or without a delegate: `false`, or `true`
-  (`g4_pending_current_twice_dirty_read`, `g4_pending_current_twice_no_delegate`).
+  `becomeCurrent()` calls, with an explicit request or without a delegate, and after
+  `invalidate()` follows an explicit request: the calls and the flag after the spin
+  (`g4_twice_requested_save_settled`, `g4_twice_no_delegate_settled`,
+  `g4_invalidate_requested_save_settled`). The immediate read of these three sequences is not
+  asked (see "Not probed").
 
 ### S: description
 
@@ -438,13 +440,12 @@ app's `Info.plist` has no `NSUserActivityTypes` array.
 
 ## Not probed
 
-- Three public sequences still need goldens for the immediate flag read: invalidate after
-  first activation with an explicit pre-activation `needsSave = true`
-  (`g4_pending_invalidate_dirty_read`), and call `becomeCurrent()` twice before the first
-  save with either an explicit pre-activation true assignment or no delegate
-  (`g4_pending_current_twice_dirty_read`, `g4_pending_current_twice_no_delegate`).
-  The implementation handles the pending flag the same way regardless of whether it
-  was initially true by default or set explicitly, and regardless of delegate presence.
+- The immediate `needsSave` read after `invalidate()` follows an explicit pre-activation
+  `needsSave = true`, and after two `becomeCurrent()` calls before the first save with an
+  explicit request or without a delegate. The probes that recorded it together with the
+  later reads got no golden because three oracle runs did not agree
+  (`conformance/quarantine.txt` at commit 8e11ef45b), so they were discarded; the reads after
+  the spin are asked under new names (U-G5).
 - Set `needsSave = true` after activation but before the first save, then replace or
   invalidate the activity and read the flag immediately to distinguish a fresh
   assignment from the pending flag associated with the activation.
