@@ -25,6 +25,8 @@ Prints one line: the answer as JSON (the object the schema asks for, or a JSON s
 an answer, 1 without one (the reason on stderr), 2 for a bad command line, 75 after a batch of
 limit waits (harness/agent-step.md, version 1). A step stopped by a usage
 limit or an overloaded service waits and is tried again with the same model, never another one.
+If a session answers while its commands are still running, the step waits and resumes that session
+with their results. The wait and continuations share the step's time cap.
 With NASHI_RUN_DIR set, one line per step is appended to its steps.jsonl: role, harness, model,
 session, seconds, cost. --print-command prints the command line as JSON and runs nothing.
 """
@@ -129,13 +131,15 @@ def strict(schema):
     return schema
 
 
-def claude_command(role, front, schema):
+def claude_command(role, front, schema, session=None):
     command = ["claude", "-p", "--agent", "nashi-" + role, "--permission-mode", "auto", "--output-format", "json",
                "--disallowedTools", CLAUDE_DISALLOWED]
     if front.get("effort"):
         command += ["--effort", front["effort"]]
     if schema is not None:
         command += ["--json-schema", json.dumps(schema)]
+    if session is not None:
+        command += ["--resume", session]
     return command
 
 
@@ -274,11 +278,7 @@ def reap_session(cleanup, deadline, stopped):
         time.sleep(min(0.05, max(0.001, deadline - now)))
 
 
-def run_claude(role, front, schema, task, cleanup, deadline):
-    """(answer or None, reason, record) of one try."""
-    done, _, waited = run_session(claude_command(role, front, schema), task, role, cleanup, deadline)
-    if waited is not None:
-        raise ContinuationFailed("a command was still running when Claude answered and the session cannot be continued")
+def claude_answer(done, schema):
     try:
         out = parse_json(done.stdout.strip().splitlines()[-1])
         if not isinstance(out, dict):
@@ -297,6 +297,38 @@ def run_claude(role, front, schema, task, cleanup, deadline):
                 return unreadable("the answer is not of the schema", str(out.get("result")), record)
         return answer, "", record
     return out.get("result"), "", record
+
+
+def run_claude(role, front, schema, task, cleanup, deadline):
+    session = None
+    prompt = task
+    for turn in range(MAX_CONTINUATIONS + 1):
+        command = claude_command(role, front, schema, session)
+        done, results, waited = run_session(command, prompt, role, cleanup, deadline)
+        answer, reason, record = claude_answer(done, schema)
+        reported_session = record.get("session")
+        if turn:
+            if reported_session is not None and reported_session != session:
+                raise ContinuationFailed("Claude resumed a different session")
+            if answer is None or (isinstance(answer, str) and not answer.strip()):
+                raise ContinuationFailed(f"Claude continuation gave no answer: {reason or 'missing or empty answer'}")
+        if waited is None:
+            return answer, reason, record
+
+        if not turn:
+            session = reported_session
+            if not isinstance(session, str) or not session.strip():
+                raise ContinuationFailed("Claude cannot continue after a running command without a recorded session id")
+            cleanup["session"] = session
+        if turn == MAX_CONTINUATIONS:
+            raise ContinuationFailed(f"Claude reached the limit of {MAX_CONTINUATIONS} continuations (running command)")
+
+        path = item_worktree() or Path(ROOT)
+        operation = git_operation(path, deadline)
+        prompt = (f"{running_command_prompt(results, operation)}\n"
+                  f"{worktree_state(path, operation, deadline)}\nFinish the task and give your final answer.")
+        cleanup.setdefault("continuations", []).append(
+            dict(session=session, reason="running command", seconds_waited=waited))
 
 
 def item_worktree():
@@ -323,7 +355,7 @@ def worktree_git(path, deadline, *args):
     done = subprocess.run(["git", "-C", path, *args], capture_output=True, text=True,
                           errors="replace", timeout=remaining)
     if done.returncode:
-        raise ContinuationFailed(f"git {' '.join(args)} failed in the item worktree: {done.stderr.strip()[-400:]}")
+        raise ContinuationFailed(f"git {' '.join(args)} failed in {path}: {done.stderr.strip()[-400:]}")
     return done.stdout.rstrip("\n")
 
 
@@ -347,7 +379,17 @@ def worktree_state(path, operation, deadline):
                           "--", ":(exclude)conformance/holdout", ":(exclude)conformance/goldens/_holdout",
                           ":(exclude)oracle/queue")
     detail = f"A {operation} is in progress.\n" if operation else ""
-    return f"Item worktree {path} at {head}:\n{detail}{status[-4000:]}"
+    tree = "Root checkout" if path == Path(ROOT) else "Item worktree"
+    return f"{tree} {path} at {head}:\n{detail}{status[-4000:]}"
+
+
+def running_command_prompt(results, operation):
+    result = ", ".join(f"exit {code}" if code >= 0 else f"signal {-code}" for code in results)
+    prompt = ("A command was still running when you answered. It has now ended. "
+              f"Reaped process results: {result}.")
+    if operation:
+        prompt += f" Complete or abort the {operation}."
+    return prompt
 
 
 def codex_answer(done, answer_file, schema):
@@ -414,11 +456,7 @@ def run_codex(role, front, body, schema, task, cleanup, deadline):
             operation = git_operation(path, deadline) if path else None
             if waited is not None:
                 cause = "running command"
-                result = ", ".join(f"exit {code}" if code >= 0 else f"signal {-code}" for code in results)
-                prompt = ("A command was still running when you answered. It has now ended. "
-                          f"Reaped process results: {result}.")
-                if operation:
-                    prompt += f" Complete or abort the {operation}."
+                prompt = running_command_prompt(results, operation)
             elif operation and not conflict_continued:
                 cause = f"{operation} in progress"
                 conflict_continued = True

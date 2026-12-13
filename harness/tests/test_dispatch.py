@@ -3302,7 +3302,7 @@ Path("child-pids").write_text(json.dumps(children))
 if "-o" in sys.argv:
     Path(sys.argv[sys.argv.index("-o") + 1]).write_text("done")
 else:
-    print(json.dumps({"result": "done"}))
+    print(json.dumps({"result": "done", "session_id": "cap-session"}))
 """, 0o755)
                 ran = self.run_it(role, stdin="Work.", env={"PATH": self.root + os.pathsep + os.environ["PATH"]})
                 self.assertEqual((ran.returncode, ran.stdout), (1, ""), ran.stderr)
@@ -3312,6 +3312,7 @@ else:
                 step = json.loads((root / "steps.jsonl").read_text().splitlines()[-1])
                 self.assertIs(step["terminated_descendants"], True)
                 self.assertIs(step["ok"], False)
+                self.assertNotIn("continuations", step)
 
     def codex_turns(self, script, *, item=None, **settings):
         root = Path(self.root)
@@ -3460,6 +3461,142 @@ subprocess.Popen([sys.executable, "-c", "import time; time.sleep(0.25)"])
         self.assertEqual(len(step["continuations"]), 3)
         self.assertEqual(len(step["descendant_waits"]), 4)
         self.assertIs(step["ok"], False)
+
+    def claude_turns(self, script, *, item=None):
+        root = Path(self.root)
+        write(root / ".claude/agents/nashi-planner.md", "---\nmodel: demo\neffort: high\n---\nPlan.\n")
+        write(root / "claude", """#!/usr/bin/env python3
+import json, subprocess, sys
+from pathlib import Path
+
+session = "09b6ddfe-e753-4100-834a-54f7dc994582"
+prompt = sys.stdin.read()
+log = Path("turns.jsonl")
+turn = len(log.read_text().splitlines()) if log.exists() else 0
+with log.open("a") as stream:
+    print(json.dumps({"prompt": prompt, "argv": sys.argv[1:]}), file=stream)
+
+def leave_command_running():
+    subprocess.Popen([sys.executable, "-c",
+        "import time; from pathlib import Path; time.sleep(0.5); "
+        "Path('finished').write_text('ended'); raise SystemExit(7)"],
+        start_new_session=True)
+
+out = {"session_id": session, "structured_output": {"summary": f"answer from turn {turn}"}}
+""" + script + """
+print(json.dumps(out))
+""", 0o755)
+        env = {"PATH": self.root + os.pathsep + os.environ["PATH"]}
+        if item:
+            env["NASHI_ITEM"] = item
+        ran = self.run_it("planner", "--schema", '{"type":"object"}', stdin="Plan.", env=env)
+        turns = [json.loads(line) for line in (root / "turns.jsonl").read_text().splitlines()]
+        steps = [json.loads(line) for line in (root / "steps.jsonl").read_text().splitlines()]
+        self.assertEqual(len(steps), 1)
+        return ran, turns, steps[0]
+
+    def test_claude_resumes_the_same_session_and_returns_its_continued_answer(self):
+        self.make_rebase(0, conflict=False)
+        ran, turns, step = self.claude_turns("""
+if turn == 0:
+    leave_command_running()
+else:
+    assert Path("finished").read_text() == "ended"
+""")
+        self.assertEqual((ran.returncode, json.loads(ran.stdout)), (0, {"summary": "answer from turn 1"}), ran.stderr)
+        self.assertEqual(len(turns), 2)
+        first = turns[0]["argv"]
+        self.assertEqual(first, ["-p", "--agent", "nashi-planner", "--permission-mode", "auto",
+                                 "--output-format", "json", "--disallowedTools",
+                                 "Agent,Task,Workflow,CronCreate,RemoteTrigger", "--effort", "high",
+                                 "--json-schema", '{"type": "object"}'])
+        self.assertEqual(step["session"], "09b6ddfe-e753-4100-834a-54f7dc994582")
+        self.assertEqual(turns[1]["argv"], first + ["--resume", step["session"]])
+        self.assertIn("Reaped process results: exit 7.", turns[1]["prompt"])
+        self.assertIn(f"Root checkout {self.root} at ", turns[1]["prompt"])
+        self.assertIn("## main\n", turns[1]["prompt"])
+        self.assertEqual(len(step["continuations"]), 1)
+        waited, = step["descendant_waits"]
+        self.assertGreater(waited, 0)
+        self.assertEqual(step["continuations"], [
+            {"session": step["session"], "reason": "running command", "seconds_waited": waited}
+        ])
+        self.assertIs(step["ok"], True)
+
+    def test_claude_resume_reports_the_item_worktree_and_its_interrupted_rebase(self):
+        wt = self.make_rebase(1, conflict=True)
+        ran, turns, step = self.claude_turns("""
+wt = ".worktrees/harness_demo"
+if turn == 0:
+    result = subprocess.run(["git", "-C", wt, "rebase", "main"], capture_output=True)
+    assert result.returncode == 1, result.stderr
+    leave_command_running()
+else:
+    subprocess.run(["git", "-C", wt, "rebase", "--abort"], check=True)
+""", item="harness/demo")
+        self.assertEqual((ran.returncode, json.loads(ran.stdout)), (0, {"summary": "answer from turn 1"}), ran.stderr)
+        self.assertEqual(len(turns), 2)
+        self.assertIn(f"Item worktree {wt} at ", turns[1]["prompt"])
+        self.assertIn("Complete or abort the rebase.", turns[1]["prompt"])
+        self.assertIn("UU base.txt\n", turns[1]["prompt"])
+        self.assertEqual(git(wt, "status", "--porcelain"), "")
+        self.assertIs(step["ok"], True)
+
+    def test_claude_cannot_continue_without_the_first_session_id(self):
+        ran, turns, step = self.claude_turns("""
+out.pop("session_id")
+leave_command_running()
+""")
+        self.assertEqual((ran.returncode, ran.stdout), (1, ""))
+        self.assertIn("without a recorded session id", ran.stderr)
+        self.assertEqual(len(turns), 1)
+        self.assertIs(step["ok"], False)
+
+    def test_claude_rejects_an_answer_from_a_different_session(self):
+        self.make_rebase(0, conflict=False)
+        ran, turns, step = self.claude_turns("""
+if turn == 0:
+    leave_command_running()
+else:
+    out["session_id"] = "other-session"
+""")
+        self.assertEqual((ran.returncode, ran.stdout), (1, ""))
+        self.assertIn("Claude resumed a different session", ran.stderr)
+        self.assertEqual(len(turns), 2)
+        self.assertEqual(len(step["continuations"]), 1)
+        self.assertIs(step["ok"], False)
+
+    def test_claude_rejects_a_continuation_without_an_answer(self):
+        self.make_rebase(0, conflict=False)
+        ran, turns, step = self.claude_turns("""
+if turn == 0:
+    leave_command_running()
+else:
+    out.pop("structured_output")
+""")
+        self.assertEqual((ran.returncode, ran.stdout), (1, ""))
+        self.assertIn("Claude continuation gave no answer", ran.stderr)
+        self.assertEqual(len(turns), 2)
+        self.assertEqual(len(step["continuations"]), 1)
+        self.assertIs(step["ok"], False)
+
+    def test_claude_fails_after_three_continuations_that_keep_leaving_commands_running(self):
+        self.make_rebase(0, conflict=False)
+        ran, turns, step = self.claude_turns("leave_command_running()")
+        self.assertEqual((ran.returncode, ran.stdout), (1, ""))
+        self.assertIn("limit of 3 continuations (running command)", ran.stderr)
+        self.assertEqual(len(turns), 4)
+        self.assertEqual(len(step["continuations"]), 3)
+        self.assertEqual(len(step["descendant_waits"]), 4)
+        self.assertIs(step["ok"], False)
+
+    def test_claude_runs_once_when_no_command_is_running(self):
+        ran, turns, step = self.claude_turns("")
+        self.assertEqual((ran.returncode, json.loads(ran.stdout)), (0, {"summary": "answer from turn 0"}), ran.stderr)
+        self.assertEqual(len(turns), 1)
+        self.assertNotIn("--resume", turns[0]["argv"])
+        self.assertNotIn("continuations", step)
+        self.assertIs(step["ok"], True)
 
     def test_a_duplicate_key_cannot_disappear_when_the_runner_prints_the_answer(self):
         answer = '{"summary":"private text","summary":"s"}'
