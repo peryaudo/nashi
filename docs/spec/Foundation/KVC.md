@@ -90,8 +90,8 @@ the constants. See the oracle answers below for the cases exercised.
   validation and batch operations. `KeyValueProxies.m` supplies live array and set views.
   Array and ordered-set edits share the indexed mutation search. All three mutable
   proxies copy the current collection for a setter and edit a direct ivar in place.
-  An insertion into a nil array ivar or an append to a nil set or ordered-set
-  ivar installs a new mutable collection.
+  An insertion or append through a proxy backed by a nil array or ordered-set
+  ivar installs a new mutable collection, as does adding to a nil set ivar.
   For direct object writes, Nashi uses the stored property's strong ownership
   attribute when the declaring class has no strong ivar layout. The Nashi
   compiler emits this combination for Swift properties such as those in M0.
@@ -313,19 +313,17 @@ Probe names below are relative to `Foundation/KVC`.
 - S3. `s3_bool` gives true, false, true for "YES", "no", 2. `s3_int32_string`
   writes 42 for "42". On a computed Swift Bool, `s3_bool_computed` records true
   and false for "YES" and "no", and `s3_bool_computed_number` records true and
-  false for 1 and 0. `s3_bool_computed_number_two` records true for 2.
+  false for 1 and 0. `s3_bool_computed_number_two` records true for 2, and
+  `s3_bool_computed_number_256` records true for 256.
   `s3_int8_number` writes 100, −7 and 0 for NSNumber inputs
   100, −7 and 256. See "Ended the process" for NSString assigned to Int8.
 
   The target compiler emits `Tc` property types and `v20@0:8c16` setter encodings
   for both computed Swift Bool and Int8. A computed property has no backing
-  ivar for KVC's stored-field type lookup. The target judge reported 156/157
-  public passes and a trap in `s3_bool_computed` at `NSObject.setValue(_:forKey:)`.
-  The compiler must expose the scalar distinction to KVC so it can apply
-  NSString's `boolValue` for Bool and preserve the Int8 precondition below.
-  The passing computed Bool number probes exercise values whose signed-char
-  conversions are zero or nonzero in the same cases as their Boolean
-  conversions. They do not establish which conversion KVC used. The needed
+  ivar for KVC's stored-field type lookup. The target traps on the NSString
+  assignment and writes false for NSNumber 256 after narrowing it to a signed
+  char. The compiler must expose the scalar distinction to KVC so it can apply
+  Boolean conversion for Bool and preserve the Int8 precondition below. The needed
   type information must describe the selected setter's argument, including
   when the accessor is inherited or a subclass overrides a setter.
 - S4. `s4_nil_override` delivers
@@ -408,9 +406,10 @@ Probe names below are relative to `Foundation/KVC`.
 - V3. `v3_key_path` logs the inner validator once and reads "inner".
 - M0. Adding "x" through a proxy for a nil direct array or set ivar installs a
   collection containing "x" (`m0_nil_array_add_ivar`, `m0_nil_set_add_ivar`).
-  Adding "x" through the nil direct ordered-set relationship and inserting it at
-  index zero through the nil direct array relationship each leave ["x"] in the
-  ivar (`m0_nil_ordered_set_add_ivar`, `m0_nil_array_insert_ivar`).
+  Adding "x" through the nil direct ordered-set relationship or inserting it at
+  index zero through either nil indexed relationship leaves ["x"] in the ivar
+  (`m0_nil_ordered_set_add_ivar`, `m0_nil_array_insert_ivar`,
+  `m0_nil_ordered_set_insert_ivar`).
   `m0_nonnil_set_add_setter` records one setter call and the stored values "a"
   and "x". `m0_remove_last_setter_empty` records a setter call and counts of 0
   before and after removal, including in the backing store.
@@ -472,9 +471,6 @@ Earlier areas’ goldens send keys to the root class's getter:
 
 ## Not probed
 
-- S3. Assign an NSNumber with value 256 to a computed Swift Bool. The computed
-  Bool goldens cover 0, 1 and 2. Value 256 distinguishes a Boolean conversion
-  of the original number from one performed after narrowing to a byte.
 - U4. Follow a missing key with `.length` when the override returns a string. B3 predicts
   the string's length.
 - O13, O14, O23. Check distinct order with collisions and repeated runs. The array uses

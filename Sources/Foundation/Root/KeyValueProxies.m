@@ -140,7 +140,7 @@ void _NashiEditRelationship(id owner, NSString *key, NSUInteger index, id object
         Ivar storage;
         NSUInteger *appendIndex = ordered && atEnd ? &index : NULL;
         id target = mutationTarget(owner, key, &setter, &storage, appendIndex, api);
-        BOOL initializeStorage = !target && object && !replace && (!ordered || atEnd);
+        BOOL initializeStorage = storage && !target && object && !replace;
         if (initializeStorage) {
             target = ordered ? _NashiCreateMutableOrderedSet() : [[NSMutableArray alloc] init];
         }
