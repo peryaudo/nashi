@@ -1,11 +1,11 @@
 {
  "holdout_total": {
-  "fail": 459,
+  "fail": 479,
   "no_golden": 0,
-  "pass": 5428,
+  "pass": 5476,
   "quarantined": 1,
-  "total": 5888,
-  "trap": 0
+  "total": 5957,
+  "trap": 1
  },
  "modules": {
   "Combine": {
@@ -449,20 +449,20 @@
     "DateFormatter": {
      "build": "target",
      "holdout": {
-      "fail": 1,
+      "fail": 0,
       "no_golden": 0,
       "pass": 103,
       "quarantined": 0,
       "total": 104,
-      "trap": 0
+      "trap": 1
      },
      "public": {
-      "fail": 6,
+      "fail": 0,
       "no_golden": 0,
       "pass": 480,
       "quarantined": 0,
       "total": 486,
-      "trap": 0
+      "trap": 6
      }
     },
     "ISO8601DateFormatter": {
@@ -597,19 +597,19 @@
     },
     "NSCoding": {
      "holdout": {
-      "fail": 72,
+      "fail": 105,
       "no_golden": 0,
-      "pass": 72,
+      "pass": 85,
       "quarantined": 0,
-      "total": 144,
+      "total": 190,
       "trap": 0
      },
      "public": {
-      "fail": 158,
+      "fail": 228,
       "no_golden": 0,
-      "pass": 227,
+      "pass": 251,
       "quarantined": 0,
-      "total": 385,
+      "total": 479,
       "trap": 0
      }
     },
@@ -651,20 +651,21 @@
      }
     },
     "NSIndexSet": {
+     "build": "target",
      "holdout": {
-      "fail": 5,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 50,
+      "pass": 55,
       "quarantined": 0,
       "total": 55,
       "trap": 0
      },
      "public": {
-      "fail": 27,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 255,
+      "pass": 283,
       "quarantined": 1,
-      "total": 283,
+      "total": 284,
       "trap": 0
      }
     },
@@ -688,20 +689,21 @@
      }
     },
     "NSOrderedSet": {
+     "build": "target",
      "holdout": {
-      "fail": 11,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 94,
+      "pass": 105,
       "quarantined": 0,
       "total": 105,
       "trap": 0
      },
      "public": {
-      "fail": 58,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 395,
+      "pass": 465,
       "quarantined": 0,
-      "total": 453,
+      "total": 465,
       "trap": 0
      }
     },
@@ -715,9 +717,9 @@
       "trap": 0
      },
      "public": {
-      "fail": 231,
+      "fail": 230,
       "no_golden": 0,
-      "pass": 510,
+      "pass": 511,
       "quarantined": 0,
       "total": 741,
       "trap": 0
@@ -798,19 +800,19 @@
     },
     "PropertyList": {
      "holdout": {
-      "fail": 51,
+      "fail": 55,
       "no_golden": 0,
-      "pass": 126,
+      "pass": 130,
       "quarantined": 0,
-      "total": 177,
+      "total": 185,
       "trap": 0
      },
      "public": {
-      "fail": 248,
+      "fail": 263,
       "no_golden": 0,
-      "pass": 449,
+      "pass": 453,
       "quarantined": 0,
-      "total": 697,
+      "total": 716,
       "trap": 0
      }
     },
@@ -863,9 +865,9 @@
      "public": {
       "fail": 26,
       "no_golden": 0,
-      "pass": 469,
+      "pass": 477,
       "quarantined": 0,
-      "total": 495,
+      "total": 503,
       "trap": 0
      }
     },
@@ -907,20 +909,21 @@
      }
     },
     "URLComponents": {
+     "build": "target",
      "holdout": {
       "fail": 0,
       "no_golden": 0,
-      "pass": 62,
+      "pass": 77,
       "quarantined": 0,
-      "total": 62,
+      "total": 77,
       "trap": 0
      },
      "public": {
-      "fail": 3,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 242,
+      "pass": 397,
       "quarantined": 0,
-      "total": 245,
+      "total": 397,
       "trap": 0
      }
     },
@@ -943,28 +946,28 @@
      }
     }
    },
-   "fail": 1784,
+   "fail": 1774,
    "holdout": {
-    "fail": 459,
+    "fail": 479,
     "no_golden": 0,
-    "pass": 3656,
+    "pass": 3704,
     "quarantined": 1,
-    "total": 4116,
-    "trap": 0
+    "total": 4185,
+    "trap": 1
    },
    "no_golden": 0,
-   "pass": 14842,
+   "pass": 15132,
    "quarantined": 11,
-   "total": 16637,
-   "trap": 0
+   "total": 16923,
+   "trap": 6
   }
  },
  "total": {
-  "fail": 1784,
+  "fail": 1774,
   "no_golden": 0,
-  "pass": 21808,
+  "pass": 22098,
   "quarantined": 11,
-  "total": 23603,
-  "trap": 0
+  "total": 23889,
+  "trap": 6
  }
 }
