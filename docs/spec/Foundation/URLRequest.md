@@ -386,10 +386,23 @@ The overlay's storage and forwarding details are historical implementation detai
   type, attribution, partition identifier and HTTP/3 flag. Pipelining reads back false.
   For these fixtures, changing the prefix to inline integers resolves the rejection.
 
+`coding_archive_header_case_add_four` appends through four casings.
+`coding_archive_header_case_same_then_add` and
+`coding_archive_header_case_same_then_set` set a header, append with the same
+spelling, then append or set with another casing. Each records the public
+dictionary and both archived header dictionaries. Their goldens decide the
+spelling; the sequences above do not predict it.
+
 ### Not probed
 
-- No probe passes an actual archive emitted by one system to the other.
-- The header probes do not establish longer or same-spelling sequences. Probe a
-  fourth differently cased append and a same-spelling append between two
-  differently cased writes, inspecting the public dictionary and both archived
-  header dictionaries.
+- No probe decodes bytes actually emitted by the other system, and none can
+  under the current probe model. A probe runs on one system at a time. Simulator
+  bytes reach a source file only through a golden, and a probe recording them
+  would require byte-identical archives from the target, which is more than
+  this area requires (U37 does not compare object-table or payload order).
+  Target bytes embedded in a probe would come from the implementation under
+  test and go stale when its writer changes. The substitutes are the written
+  content (U37), the binary layout (U38) and decoding reconstructed fixtures
+  (U40). They do not establish that either system accepts the other's exact
+  bytes.
+- Header sequences longer than four writes are not probed.
