@@ -397,6 +397,8 @@ Each item is asked for `xml` and for `binary` with `options: 0` unless it says o
   whole), `Double` 1.5, `true`, `NSNumber(value: true)`, `NSNumber(value: 1)`, `Float` 1.5,
   `Int8` 1, `UInt64.max`, `NSDecimalNumber` 1.5, `NSNumber(value: Int8(1))` (whose `objCType`
   is the same as a Boolean's: `integer` or `true`).
+  `w9_kind_nsnumber_true` records `<true/>` and binary marker `09`.
+  `w9_kind_nsnumber_int8_1` records `<integer>1</integer>` and marker `10` followed by `01`.
 - W10. Subclass-free inputs of both mutabilities: an `NSMutableDictionary` holding an
   `NSMutableArray`, an `NSMutableString` and `NSMutableData`, against the immutable Swift
   equivalents. For XML the two outputs are compared byte for byte; golden
@@ -904,8 +906,10 @@ named by a descriptor in lower case, never by its own spelling: of P4, `1e3` and
 upper-case hexadecimal digits of P7 and O-items, and any other pair. A check before the oracle
 request lowers every name of the area and finds no repeat.
 
-880 probes: 701 public and 179 holdout (20.3%), counted after S7 was removed, the quarantined
-`w10_mutable_inputs_binary` was discarded and W10's read-back and array-root probes and R10's probes were added.
+The original table counted 701 public probes after S7 was removed, the quarantined
+`w10_mutable_inputs_binary` was discarded and W10's read-back and array-root probes and the first
+four R10 probes were added. The continuation of R10 brings the public total to 716.
+The holdout column retains the earlier counts.
 
 | Group | Public | Holdout | Items |
 |---|---|---|---|
@@ -915,7 +919,7 @@ request lowers every name of the area and finds no repeat.
 | `w*` | 58 | 17 | W1 to W10 |
 | `x*` | 88 | 25 | X1 to X13 |
 | `b*` | 54 | 18 | B1 to B10 |
-| `r*` | 61 | 22 | R1 to R10 |
+| `r*` | 76 | 22 | R1 to R10 |
 | `p*` | 148 | 31 | P1 to P14 |
 | `q*` | 49 | 12 | Q1 to Q8 |
 | `o*` | 64 | 15 | O1 to O10 |

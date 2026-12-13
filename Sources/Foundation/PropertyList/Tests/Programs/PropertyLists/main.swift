@@ -145,6 +145,13 @@ expect(validity(1), [false, true, true], "v1_root_int")
 expect(validity(["a": [Data([1]), "b"]]), [true, true, true], "v2: an array in a dictionary")
 expect(validity(["a": [true]]), [false, true, true], "v2: a boolean two levels down")
 expect(validity(NSNull()), [false, false, false], "v3_root_nsnull")
+expect(validity(NSURL(string: "https://example.org/")!), [false, false, false], "v3_root_nsurl")
+let decimal = NSDecimalNumber(string: "1.5")
+expect(validity([decimal]), [false, true, true], "v8_decimal")
+expect(xml(decimal), "<real>1.5</real>\n", "w9_kind_decimal_1_5")
+expect(binary(decimal), binary(Double(1.5))!, "a decimal writes a binary double")
+expect(xml(NSNumber(value: true)), "<true/>\n", "w9_kind_nsnumber_true")
+expect(xml(NSNumber(value: Int8(1))), "<integer>1</integer>\n", "w9_kind_nsnumber_int8_1")
 expect(validity([1: "a"]), [false, false, false], "v5_swift_int_keys")
 let cycle = NSMutableArray()
 cycle.add(NSArray(object: cycle))
@@ -249,6 +256,55 @@ expect(reason(of: writingError(shared(386), .xml)),
 expect(writingError(NSNull(), .xml).map { [$0.domain, "\($0.code)"] }, [NSCocoaErrorDomain, "3851"], "w3_root_nsnull_xml")
 expect(writingError("a", .openStep).map { [$0.domain, "\($0.code)", "\($0.userInfo.count)"] }, ["Foundation._GenericObjCError", "0", "0"], "w2_openstep_valid")
 expect(writingError("a", Format(rawValue: 7)!)?.domain, "Foundation._GenericObjCError", "an unknown format")
+
+// MARK: Streams and archive classes (S1, S8, S9, S13, M1)
+
+for kind in [Format.xml, .binary] {
+    let value = NSDictionary(dictionary: ["name": "abc", "bytes": Data([2, 4])])
+    let bytes = try Serialization.data(fromPropertyList: value, format: kind, options: 0)
+    let output = OutputStream(toMemory: ())
+    output.open()
+    var error: NSError?
+    let count = Serialization.writePropertyList(value, to: output, format: kind, options: 0, error: &error)
+    expect(count, bytes.count, "the stream write count")
+    check(error == nil, "no write error")
+    expect(output.streamStatus, .open, "the stream remains open")
+    expect(output.property(forKey: .dataWrittenToMemoryStreamKey) as? Data, bytes, "the stream bytes")
+    output.close()
+
+    let input = InputStream(data: bytes)
+    input.open()
+    var detected = Format.openStep
+    let list = try Serialization.propertyList(with: input, format: &detected) as! NSDictionary
+    expect(detected, kind, "the format of the stream")
+    expect(input.streamStatus, .atEnd, "the stream was consumed")
+    input.close()
+    check((list["name"] as? NSObject)?.classForKeyedArchiver == NSString.self, "the string archive class")
+    check((list["bytes"] as? NSObject)?.classForKeyedArchiver == NSData.self, "the data archive class")
+    let archive = try NSKeyedArchiver.archivedData(withRootObject: list, requiringSecureCoding: true)
+    let classes: [AnyClass] = [NSDictionary.self, NSMutableDictionary.self, NSString.self, NSData.self, NSMutableData.self]
+    let back = try NSKeyedUnarchiver.unarchivedObject(ofClasses: classes, from: archive) as! NSDictionary
+    expect(back is NSMutableDictionary, kind == .xml, "container mutability after unarchiving")
+    check(back["bytes"] is NSMutableData, "data after unarchiving")
+
+    let mutable = try Serialization.propertyList(from: bytes, options: .mutableContainersAndLeaves, format: nil) as! NSDictionary
+    check((mutable["name"] as? NSObject)?.classForKeyedArchiver == NSMutableString.self, "mutable string archive class")
+    check((mutable["bytes"] as? NSObject)?.classForKeyedArchiver == NSMutableData.self, "mutable data archive class")
+}
+
+// S4. A failed write leaves the fixed buffer untouched.
+var destination = [UInt8](repeating: 0, count: 16)
+destination.withUnsafeMutableBufferPointer { buffer in
+    let output = OutputStream(toBuffer: buffer.baseAddress!, capacity: buffer.count)
+    output.open()
+    var error: NSError?
+    expect(Serialization.writePropertyList("text", to: output, format: .xml, options: 0, error: &error), 0, "a short buffer")
+    expect(error?.code, NSPropertyListWriteStreamError, "a stream write error")
+    check(error?.userInfo[NSUnderlyingErrorKey] is NSError, "the underlying stream error")
+    expect(output.streamStatus, .error, "failed stream status")
+    output.close()
+}
+expect(destination, Array(repeating: 0, count: 16), "no partial write")
 
 // MARK: Reading XML
 
