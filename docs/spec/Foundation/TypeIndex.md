@@ -141,7 +141,7 @@ the rest of the domain is not recorded, and the memo states no rule for it beyon
 
 ## Probe files
 
-- Public: 320 files `conformance/probes/Foundation/TypeIndex/compile_<name>.swift`. Most record
-  `compiled` = true, one per entry with an iOS version; 51 record a printed type name, 7 record
+- Public: 321 files `conformance/probes/Foundation/TypeIndex/compile_<name>.swift`. Most record
+  `compiled` = true, one per entry with an iOS version; 52 record a printed type name, 7 record
   runtime presence or version reached.
 - Holdout: files under the protected holdout path.
