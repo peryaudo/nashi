@@ -536,9 +536,15 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   (`m4_anchored_reporting_gap`, `m4_anchored_reporting_empty_gap`,
   `m4_anchored_reporting_empty_after`). Anchored `(?=b)` on `"ba"` sends
   `{0, 0}` with no flags, then completion with only `completed`
-  (`m4_anchored_reporting_lookahead`).
+  (`m4_anchored_reporting_lookahead`). Anchored `a` on `"abb"` sends
+  `{0, 1}` with no flags, then completion with only `completed`
+  (`m4_anchored_reporting_after_match`).
 
 ## Not probed
+
+- Anchored completion after a partial candidate following a nonempty match:
+  `ab` on `"aba"` with `anchored` and `reportCompletion` would show whether
+  exhausting the range within the candidate adds `hitEnd`.
 
 - Thread safety and long matches: `reportProgress` frequency and `internalError` need inputs
   whose cost cannot be bounded on the oracle; they stay unspecified. What would settle the flag:

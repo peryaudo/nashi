@@ -169,19 +169,17 @@ open class NSRegularExpression: NSObject, NSCopying, NSSecureCoding, @unchecked 
                     var flags: MatchingFlags = []
                     if uregex_hitEnd(matcher, &status) != 0 { flags.insert(.hitEnd) }
                     if uregex_requireEnd(matcher, &status) != 0 { flags.insert(.requiredEnd) }
+                    let foundAtAnchor = found && (!anchored || uregex_start64(matcher, 0, &status) == next)
                     if anchored {
-                        // After an empty match ICU advances past the required
-                        // start. A failed search there contributes no end flags.
-                        if found || !previousMatchWasEmpty {
-                            completion = flags.union(.completed)
-                        } else {
-                            completion = [.completed]
-                        }
+                        // Exhausting a scan past the anchor does not report hitEnd.
+                        let useAttemptFlags = foundAtAnchor || (previousMatchWasEmpty
+                            ? found
+                            : next == Int64(range.location) || next == regionEnd)
+                        completion = useAttemptFlags ? flags.union(.completed) : [.completed]
                     } else {
                         completion.formUnion(flags)
                     }
-                    guard found else { break }
-                    if anchored && uregex_start64(matcher, 0, &status) != next { break }
+                    guard foundAtAnchor else { break }
 
                     let ranges = (0...captureCount).map { index -> NSRange in
                         let start = Int(uregex_start64(matcher, Int32(index), &status))
