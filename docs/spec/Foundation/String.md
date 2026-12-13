@@ -758,6 +758,8 @@ With the receiver, range and locale changes in Y7–Y9, the same command
 exited 0 and reported **908/908 PASS** on the Nashi target. After the plane 1
 letter exclusions, split-surrogate bounds and protocol non-lossy ASCII changes
 (Y5, Y10–Y11), it exited 0 with **922/922 PASS** on the Nashi target.
+With the oracle goldens for Y15–Y17, the same command exited 0 with
+**933/933 PASS** on the Nashi target.
 
 Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
@@ -1425,24 +1427,35 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   `compare_locale_fold_resume_expansion_slices` records opposite results when
   the expansion and numbered operands are swapped.
 
-Asked, with no answer recorded yet:
-
-- Y15. `rangeOfCharacter(from:options:range:)` on a nonzero-origin slice with both bounds
-  inside different surrogate pairs: whether each pair is inside the search, for
-  `[.anchored, .backwards]` (`rangeOfCharacter_surrogate_both_ends_adjacent`,
-  `rangeOfCharacter_surrogate_both_ends_separated`) and `.anchored`
-  (`rangeOfCharacter_surrogate_both_ends_forward`).
-- Y16. Non-lossy ASCII bytes from `String`, `Substring` and generic calls with each loss
-  setting, for ASCII controls and literal backslashes (`data_non_lossy_ascii_receivers_ascii`),
-  the same beside combining marks (`data_non_lossy_ascii_receivers_controls_marks`), and
-  scalars around U+007F to U+0100 beside combining marks
-  (`data_non_lossy_ascii_receivers_latin1_marks`).
-- Y17. What `String.init(data:encoding:)` and `String.init(bytes:encoding:)` give for
-  non-lossy ASCII input with octal escapes (`init_data_non_lossy_ascii_octal`), Unicode
-  escapes (`init_data_non_lossy_ascii_unicode`), malformed escapes
-  (`init_data_non_lossy_ascii_malformed`), unescaped control and high bytes
-  (`init_data_non_lossy_ascii_raw_bytes`) and unpaired surrogate escapes
-  (`init_data_non_lossy_ascii_lone_surrogate`).
+- Y15. On a nonzero-origin slice whose search bounds split different surrogate
+  pairs, the adjacent-pair probes return the whole lower pair at base-relative
+  UTF-16 offsets 2..<4 for the inverted set and the lower-pair set, and nil
+  for the upper-pair set. This holds with backwards anchoring
+  (`rangeOfCharacter_surrogate_both_ends_adjacent`) and forward anchoring
+  (`rangeOfCharacter_surrogate_both_ends_forward`). With a BMP scalar between
+  the pairs, backwards anchoring returns that scalar at 4..<5 for the
+  inverted set and its own set, and nil for either pair's set
+  (`rangeOfCharacter_surrogate_both_ends_separated`).
+- Y16. In `data_non_lossy_ascii_receivers_ascii`, concrete `String` copies
+  the input ASCII bytes, including controls, DEL and literal backslashes,
+  with either loss setting. For the mixed inputs in
+  `data_non_lossy_ascii_receivers_controls_marks` and
+  `data_non_lossy_ascii_receivers_latin1_marks`, strict concrete conversion
+  gives nil and lossy concrete conversion substitutes a question mark for
+  each non-ASCII scalar. In all three probes, `Substring` and both generic
+  calls produce identical bytes with either loss setting. The recorded
+  outputs include literal tab, LF and CR, doubled backslashes, octal escapes
+  for the other sampled controls, DEL and Latin-1 scalars, and lowercase
+  Unicode escapes for the sampled combining marks and U+0100.
+- Y17. For both `String.init(data:encoding:)` and
+  `String.init(bytes:encoding:)`, the recorded non-lossy ASCII results
+  preserve the literal input text for octal escapes and doubled backslashes
+  (`init_data_non_lossy_ascii_octal`), Unicode escapes including a paired
+  surrogate (`init_data_non_lossy_ascii_unicode`), malformed escape forms
+  (`init_data_non_lossy_ascii_malformed`), and escape sequences with unpaired
+  surrogates (`init_data_non_lossy_ascii_lone_surrogate`). The recorded raw
+  controls are preserved and both samples containing high bytes give nil
+  (`init_data_non_lossy_ascii_raw_bytes`).
 
 Other open cases include `inverted` of a set other than `decimalDigits`; equality and hashing of
 `StringTransform` values; `String.EnumerationOptions` values built with `init(rawValue:)` from a
