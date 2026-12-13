@@ -1632,12 +1632,10 @@ reader combines unequal counts for the same reference.
 
 The largest observed successful read is 2²⁸. The smallest observed rejection
 among the large positive multiplicities is 2⁶⁰. Oracle reads at 2²⁹, 2³⁰,
-2⁴⁸, 2⁵⁵, 2⁵⁶, 2⁵⁸ and 2⁵⁹ timed out and were discarded without goldens.
-The timed-out reads yielded no decode result within the one-second probe
-budget (R19). The exact maximum is not settleable by a probe: every value between 2²⁸ and
-2⁶⁰ that was tried timed out, and a timeout is no observation, so no further
-probe is added (R19). Implementations are held only to the two observed
-bounds: 2²⁸ accepted, 2⁶⁰ rejected with the message above.
+2⁴⁸, 2⁵⁵, 2⁵⁶, 2⁵⁸, 2⁵⁹ and 3 × 2⁵⁸ timed out and were discarded
+without goldens. These reads yielded no decode result within the one-second
+probe budget (R19). The exact maximum remains open. The observed bounds are
+acceptance at 2²⁸ and rejection at 2⁶⁰ with the message above.
 See Y19 under “Not probed” for the target’s range check.
 
 ## Boundaries and interactions of each symbol
@@ -2087,8 +2085,8 @@ collection and value classes in secure binary and XML archives.
   decodes without error to one distinct member with multiplicity 2.
   `y19_g_counted_2p28` records a successful read at multiplicity 2²⁸.
   The oracle rejected 2⁶⁰, 2⁶¹ and 2⁶² with code 4864. Reads at 2²⁹, 2³⁰,
-  2⁴⁸, 2⁵⁵, 2⁵⁶, 2⁵⁸ and 2⁵⁹ timed out, leaving the largest accepted value
-  open (see "Not probed").
+  2⁴⁸, 2⁵⁵, 2⁵⁶, 2⁵⁸, 2⁵⁹ and 3 × 2⁵⁸ timed out, leaving the largest
+  accepted value open (see "Not probed").
 
 ### Target dependencies
 
