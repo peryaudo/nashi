@@ -46,22 +46,22 @@ open class NSRegularExpression: NSObject, NSCopying, NSSecureCoding, @unchecked 
         let regex: OpaquePointer? = Int32(exactly: units.count).flatMap { length in
             guard length > 0 else { return nil }
             return units.withUnsafeBufferPointer { buffer in
-                uregex_open(buffer.baseAddress, length, flags, nil, &status)
+                swift_uregex_open(buffer.baseAddress, length, flags, nil, &status)
             }
         }
         guard let regex, status.rawValue <= 0 else {
-            if let regex { uregex_close(regex) }
+            if let regex { swift_uregex_close(regex) }
             throw NSError(domain: NSCocoaErrorDomain, code: 2048, userInfo: ["NSInvalidValue": pattern])
         }
         compiled = regex
         originalPattern = pattern
         originalOptions = options
-        captureCount = Int(uregex_groupCount(regex, &status))
+        captureCount = Int(swift_uregex_groupCount(regex, &status))
         super.init()
     }
 
     deinit {
-        if let compiled { uregex_close(compiled) }
+        if let compiled { swift_uregex_close(compiled) }
     }
 
     @objc(initWithCoder:)
@@ -132,33 +132,33 @@ open class NSRegularExpression: NSObject, NSCopying, NSSecureCoding, @unchecked 
                 return
             }
             var status = U_ZERO_ERROR
-            guard let matcher = uregex_clone(compiled, &status) else {
+            guard let matcher = swift_uregex_clone(compiled, &status) else {
                 if options.contains(.reportCompletion) { reporting.send(nil, [.completed, .internalError]) }
                 return
             }
             // ICU borrows the buffer. Close the matcher before releasing it.
             let text = Array(string.utf16) + [0]
             text.withUnsafeBufferPointer { buffer in
-                defer { uregex_close(matcher) }
-                uregex_setText(matcher, buffer.baseAddress, textLength, &status)
+                defer { swift_uregex_close(matcher) }
+                swift_uregex_setText(matcher, buffer.baseAddress, textLength, &status)
                 let regionEnd = Int64(NSMaxRange(range))
-                uregex_setRegion64(matcher, Int64(range.location), regionEnd, &status)
+                swift_uregex_setRegion64(matcher, Int64(range.location), regionEnd, &status)
                 // ICU lookbehind already sees preceding text with opaque bounds,
                 // as observed in m5_transparent_lookbehind.
-                uregex_useTransparentBounds(matcher, options.contains(.withTransparentBounds) ? 1 : 0, &status)
-                uregex_useAnchoringBounds(matcher, options.contains(.withoutAnchoringBounds) ? 0 : 1, &status)
+                swift_uregex_useTransparentBounds(matcher, options.contains(.withTransparentBounds) ? 1 : 0, &status)
+                swift_uregex_useAnchoringBounds(matcher, options.contains(.withoutAnchoringBounds) ? 0 : 1, &status)
                 let anchored = options.contains(.anchored)
                 let context = Unmanaged.passUnretained(reporting).toOpaque()
                 if anchored {
                     // Stop ICU before it tries a later start, preserving the original region.
-                    uregex_setFindProgressCallback(matcher, { _, _ in 0 }, nil, &status)
+                    swift_uregex_setFindProgressCallback(matcher, { _, _ in 0 }, nil, &status)
                 } else if options.contains(.reportProgress) {
-                    uregex_setFindProgressCallback(matcher, { context, _ in
+                    swift_uregex_setFindProgressCallback(matcher, { context, _ in
                         regexProgress(context)
                     }, context, &status)
                 }
                 if options.contains(.reportProgress) {
-                    uregex_setMatchCallback(matcher, { context, _ in
+                    swift_uregex_setMatchCallback(matcher, { context, _ in
                         regexProgress(context)
                     }, context, &status)
                 }
@@ -166,13 +166,13 @@ open class NSRegularExpression: NSObject, NSCopying, NSSecureCoding, @unchecked 
                 var previousMatchWasEmpty = false
                 var completion: MatchingFlags = [.completed]
                 while status.rawValue <= 0 {
-                    let found = uregex_findNext(matcher, &status) != 0
+                    let found = swift_uregex_findNext(matcher, &status) != 0
                     if reporting.stopped { return }
                     if anchored && status == U_REGEX_STOPPED_BY_CALLER { status = U_ZERO_ERROR }
                     guard status.rawValue <= 0 else { break }
                     var flags: MatchingFlags = []
-                    if uregex_hitEnd(matcher, &status) != 0 { flags.insert(.hitEnd) }
-                    if uregex_requireEnd(matcher, &status) != 0 { flags.insert(.requiredEnd) }
+                    if swift_uregex_hitEnd(matcher, &status) != 0 { flags.insert(.hitEnd) }
+                    if swift_uregex_requireEnd(matcher, &status) != 0 { flags.insert(.requiredEnd) }
                     if anchored {
                         completion = flags.union(.completed)
                     } else {
@@ -183,8 +183,8 @@ open class NSRegularExpression: NSObject, NSCopying, NSSecureCoding, @unchecked 
                     guard found && (!anchored || !previousMatchWasEmpty) else { break }
 
                     let ranges = (0...captureCount).map { index -> NSRange in
-                        let start = Int(uregex_start64(matcher, Int32(index), &status))
-                        let end = Int(uregex_end64(matcher, Int32(index), &status))
+                        let start = Int(swift_uregex_start64(matcher, Int32(index), &status))
+                        let end = Int(swift_uregex_end64(matcher, Int32(index), &status))
                         return start < 0 ? regexNotFound : NSRange(location: start, length: end - start)
                     }
                     guard status.rawValue <= 0 else { break }
@@ -305,7 +305,7 @@ open class NSRegularExpression: NSObject, NSCopying, NSSecureCoding, @unchecked 
         guard let compiled, !name.isEmpty else { return nil }
         var status = U_ZERO_ERROR
         let index = Array(name.utf16).withUnsafeBufferPointer {
-            uregex_groupNumberFromName(compiled, $0.baseAddress, Int32($0.count), &status)
+            swift_uregex_groupNumberFromName(compiled, $0.baseAddress, Int32($0.count), &status)
         }
         return status.rawValue <= 0 && index > 0 ? Int(index) : nil
     }
