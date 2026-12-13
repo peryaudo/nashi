@@ -5,7 +5,8 @@ import ProbeKit
 func probe_Foundation_URLComponents_NSURLComponents_subclass_copy_class_name(_ r: Recorder) {
     final class Sub: NSURLComponents {}
     let s = Sub()
-    let copied = s.copy(with: nil) as AnyObject
-    r.record("copyClassName", NSStringFromClass(type(of: copied)))
+    let copied: Any = s.copy(with: nil)
+    let asObject = copied as? AnyObject
+    r.record("copyClassName", asObject.map { NSStringFromClass(type(of: $0)) } ?? "nil")
     withExtendedLifetime((s, copied)) {}
 }

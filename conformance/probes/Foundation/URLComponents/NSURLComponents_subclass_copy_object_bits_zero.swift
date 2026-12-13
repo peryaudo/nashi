@@ -5,8 +5,9 @@ import ProbeKit
 func probe_Foundation_URLComponents_NSURLComponents_subclass_copy_object_bits_zero(_ r: Recorder) {
     final class Sub: NSURLComponents {}
     let s = Sub()
-    var copied = s.copy(with: nil) as AnyObject
-    let zero = withUnsafeBytes(of: &copied) { $0.load(as: UInt.self) == 0 }
-    r.record("referenceBitsAreZero", zero)
+    let copied: Any = s.copy(with: nil)
+    var asObject = copied as? AnyObject
+    let zero = withUnsafeBytes(of: &asObject) { $0.load(as: UInt.self) == 0 }
+    r.record("optionalReferenceBitsAreZero", zero)
     withExtendedLifetime((s, copied)) {}
 }
