@@ -226,18 +226,19 @@ open class NSKeyedArchiver: NSCoder {
 
         // R1, R4, R9 and PropertyList.md D2. Only the built-in immutable
         // values can be leaves. Frozen strings use NSMutableString (NSString.md O-M).
-        let cls: AnyClass = (object as? NSObject)?.classForKeyedArchiver ?? Self.archiveClass(object)
+        let cls: AnyClass = Self.archiveClass(object)
         if cls == NSString.self || cls == NSNumber.self || cls == NSData.self ||
             (cls == NSMutableString.self && object.copy() as AnyObject === object) {
             objects.append(object)
             return reference
         }
-        // Publish both the reference and the new scope before calling the object's encoder.
+        // Both classForKeyedArchiver and encode(with:) can write into this scope.
         let parent = scope
         scope = EncodingScope()
         objects.append(scope.fields)
+        let recordedClass: AnyClass = (object as? NSObject)?.classForKeyedArchiver ?? cls
         coding.encode(with: self)
-        scope.fields.setObject(classReference(cls), forKey: "$class" as NSString)
+        scope.fields.setObject(classReference(recordedClass), forKey: "$class" as NSString)
         scope = parent
         return reference
     }

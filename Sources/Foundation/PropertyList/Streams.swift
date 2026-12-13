@@ -14,8 +14,9 @@ open class Stream: NSObject {
     }
 
     public struct PropertyKey {
-        private init() {}
-        public static let dataWrittenToMemoryStreamKey = PropertyKey()
+        // Private identifier until the raw string is observed (PropertyList.md N13).
+        fileprivate let name: String
+        public static let dataWrittenToMemoryStreamKey = PropertyKey(name: "dataWrittenToMemoryStreamKey")
     }
 
     fileprivate var state = Status.notOpen
@@ -36,7 +37,8 @@ open class Stream: NSObject {
     }
 
     open func property(forKey key: PropertyKey) -> Any? {
-        memory.map { $0 as NSData }
+        guard key.name == PropertyKey.dataWrittenToMemoryStreamKey.name else { return nil }
+        return memory.map { $0 as NSData }
     }
 
     fileprivate func fail(_ code: CInt) {

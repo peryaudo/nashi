@@ -113,12 +113,14 @@ in the same way.
   `NSError?` as an `NSErrorPointer`.
 - `compile_Stream_PropertyKey` constructs a key with `init(rawValue: "x")` and assigns
   it to a nonoptional `Stream.PropertyKey`. The simulator accepts this call. The inventory
-  lists the type and the memory stream key but lacks this initializer. The separate
+  lists the type and the memory stream key but lacks this initializer, the
+  `rawValue` property and the `RawRepresentable` conformance. The separate
   `compile_Stream_PropertyKey_dataWrittenToMemoryStreamKey` confirms the static key's type.
   Neither probe reads a key's string value (N13). Both uses of the initializer
   (`compile_Stream_PropertyKey` and `t_property_unset_keys`) pass a string literal.
   A separate compile probe should pass a variable of type `String` and require a
-  nonoptional `Stream.PropertyKey` result.
+  nonoptional `Stream.PropertyKey` result. Check the conformance with a generic
+  constraint requiring `RawRepresentable` with `RawValue == String`.
 - `t_write_exact_room_then_one_more` reads `OutputStream.hasSpaceAvailable` and records
   a Boolean. The inventory lacks this property. Its compile probe should require a
   `Bool` result, independently of the buffer state measured in T.
@@ -956,6 +958,8 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
   successful S1 write, compare the bytes returned by `property(forKey:)` for the
   static key and a key reconstructed from that string. Record whether the result
   is nil for a key constructed from an unrelated string and for the empty string.
+  Nashi uses a private identifier for the static key and restricts memory data
+  to that key. Its identifier makes no assumption about the public raw value.
 - N14. Record `hasSpaceAvailable` before opening, after opening, after a partial fill,
   immediately after filling the buffer and after close. Also read it after a write
   larger than the remaining nonzero capacity, as in `t_write_two_into_buffer_then_overflow`.

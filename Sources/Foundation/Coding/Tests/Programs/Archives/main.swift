@@ -140,6 +140,30 @@ check(try roundTrip(AppError(domain: "app", code: 41)).code == 41)
 check(try roundTrip(AppNumber(value: UInt64.max)).uint64Value == UInt64.max)
 check(try roundTrip(AppMutableString(string: "text")) as String == "text")
 check(try roundTrip(EmptyString()).length == 0)
+
+// A class substitution must preserve the object's fields, including reentrant writes.
+final class Substituted: NSObject, NSCoding {
+    unowned let writer: NSKeyedArchiver
+    init(_ writer: NSKeyedArchiver) { self.writer = writer; super.init() }
+    init?(coder: NSCoder) { return nil }
+    override var classForKeyedArchiver: AnyClass? {
+        writer.encode(true, forKey: "inGetter")
+        return NSString.self
+    }
+    func encode(with coder: NSCoder) { coder.encode(true, forKey: "inEncoder") }
+}
+
+let substituting = NSKeyedArchiver(requiringSecureCoding: false)
+substituting.encode(Substituted(substituting), forKey: "object")
+let envelope = try PropertyListSerialization.propertyList(from: substituting.encodedData, format: nil) as! NSDictionary
+let top = envelope["$top"] as! NSDictionary
+let table = envelope["$objects"] as! NSArray
+check(top.count == 1 && top["object"] != nil)
+check(table.count == 3)
+let fields = table[1] as! NSDictionary
+check(fields["inGetter"] as? Bool == true && fields["inEncoder"] as? Bool == true)
+check(fields["$class"] != nil && (table[2] as! NSDictionary)["$classname"] as? String == "NSString")
+
 // Y15. The archived collection class is the base. Mapping it back exercises the
 // inherited initializers of the application classes with the same contents.
 func inheritedCollection<T: NSObject & NSSecureCoding>(_ object: T, base: AnyClass) throws -> T {

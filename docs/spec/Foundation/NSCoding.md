@@ -1699,6 +1699,11 @@ These cases lack direct observations. The inputs that would settle them are name
   end the process; the pages say what happens. The same failures under `setErrorAndReturn` are
   items (P7, P8, F4 to F6).
 - Y3. The delegates and the substitution methods (see "Not in this area").
+  Try an `NSObject` conforming to `NSCoding` whose `classForKeyedArchiver` returns
+  `NSString.self` and writes a field through the same archiver. Inspect `$top`,
+  the object's fields and its `$class` reference. Nashi uses the substitution
+  only for the class record and scopes both the getter's and encoder's writes
+  to the object (D14).
 - Y4. Coding from several threads at once: no page says whether a coder may be shared. It would
   be settled by two threads encoding into one archiver.
 - Y5. `decodeArray(ofObjCType:count:at:)` and `decodeValue(ofObjCType:at:...)` with the type code
