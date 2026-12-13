@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/range_regex_equivalent_mark_order_inside_grapheme",
+  "records": [
+    {
+      "key": "caron textOrderFirst",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "caron reversedSecond",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "ring reversedFirst",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "ring textOrderSecond",
+      "kind": "value",
+      "value": [4, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c5f75a5748e3360462e2cf6ce2996a56785b7fa6a79a3723a755a3479135fbb"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/String/range_regex_equivalent_class_range_other",
+  "records": [
+    {
+      "key": "decomposedAlone unanchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "decomposedAlone anchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "precomposed unanchored",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "precomposed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "decomposedAfter unanchored",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "decomposedAfter anchored",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6441802db01f4802c5612bc5382c7ec9ddc2451339d9b0f357351db38a294ebb"
+}
