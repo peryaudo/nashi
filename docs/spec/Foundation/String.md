@@ -1537,6 +1537,15 @@ assumes least, and the probe that would settle it:
   rule above. The observed lossy conversions give nil where that rule would
   emit a composed byte followed by a question mark. The probes establish this
   for the sampled two-acute sequence in all three encodings.
+- E6 and E19 second follow-up. Whether lossy conversion also gives nil when the
+  second Latin combining mark differs from the first is open: convert
+  `a\u{308}\u{301}x`, whose base and first mark compose in all three encodings
+  while the acute remains. The source rule above emits the composed byte and one
+  question mark; the two-acute observations suggest nil. One probe per encoding:
+  `data_lossy_stacked_diaeresis_acute_isoLatin1`,
+  `data_lossy_stacked_diaeresis_acute_windows1252` and
+  `data_lossy_stacked_diaeresis_acute_macRoman`. The holdout samples another
+  base and mark pair.
 - X18. Nashi applies [range] and [replOcc] to embedded U+0000 like any other
   unit. Check localized search and replacement of `a\0` in `ba\0` both over
   the whole receiver and over just the first two UTF-16 units.
