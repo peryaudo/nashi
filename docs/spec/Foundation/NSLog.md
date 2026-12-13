@@ -139,7 +139,9 @@ between runs (U7). What a probe can read through public API is:
   `u6_stream_not_flushed_logv` reads zero bytes after logging and seven after flushing.
 
 - U7. `u7_stderr_message` and `u7_stderr_logv` both record a write ending in the expected
-  formatted message and LF. `u7_stderr_empty` records no write and zero line feeds. The
+  formatted message and LF. `u7_stderr_empty`, `u7_stderr_empty_argument`, and
+  `u7_stderr_logv_empty_argument` each record no write and zero line feeds. Both entry points
+  suppress output when the nonempty format `%@` produces an empty message. The
   single and double trailing-newline cases (`u7_stderr_trailing_newline` and
   `u7_stderr_two_trailing_newlines`) record one and two line feeds respectively.
   `u7_stderr_newline_argument` records one LF even though the format itself ends in a
@@ -179,8 +181,8 @@ between runs (U7). What a probe can read through public API is:
 - [stringBridge] The Swift overlay conforms `String` to `CVarArg`. Nashi passes its
   bridged NSString to the formatter, so a native string works with `%@`.
 - Both functions use the `String(format:)` formatter and send the resulting UTF-8 message
-  directly to the standard error descriptor. Empty formatted messages produce no write (for a
-  nonempty format this is a choice until U7's empty-argument probes have goldens).
+  directly to the standard error descriptor. Empty formatted messages produce no write, as
+  observed in U7 for an empty format and for `%@` with empty text.
   The prefix contains the process ID and uses the UTC Unix epoch as a fixed timestamp until
   the runtime provides a virtual clock. Concurrent writes are serialized and leave C standard
   I/O buffers alone. A newline is appended when the formatted message lacks a final LF.
