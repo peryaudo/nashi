@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/String/data_lossy_composed_outside_latin_windows1252",
+  "records": [
+    {
+      "key": "overline circumflex string",
+      "kind": "value",
+      "value": [233, 63, 120]
+    },
+    {
+      "key": "overline circumflex substring",
+      "kind": "value",
+      "value": [233, 63, 120]
+    },
+    {
+      "key": "overline circumflex genericString",
+      "kind": "value",
+      "value": [233, 63, 120]
+    },
+    {
+      "key": "overline circumflex genericSubstring",
+      "kind": "value",
+      "value": [233, 63, 120]
+    },
+    {
+      "key": "sheva circumflex string",
+      "kind": "value",
+      "value": [233, 63, 120]
+    },
+    {
+      "key": "sheva circumflex substring",
+      "kind": "value",
+      "value": [233, 63, 120]
+    },
+    {
+      "key": "sheva circumflex genericString",
+      "kind": "value",
+      "value": [233, 63, 120]
+    },
+    {
+      "key": "sheva circumflex genericSubstring",
+      "kind": "value",
+      "value": [233, 63, 120]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f6cd0a7c2c84b71302c2078f0356bc7f255a500b8905b2c873ecd7dfef36b52"
+}

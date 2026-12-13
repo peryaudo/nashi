@@ -1,0 +1,168 @@
+{
+  "probe": "Foundation/String/range_regex_lookbehind_multiunit_lookahead",
+  "records": [
+    {
+      "key": "nil holdsPrefix two ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil holdsPrefix two notAhead",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "nil holdsPrefix two variable ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil holdsPrefix two variable notAhead",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "nil holdsPrefix three ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil holdsPrefix three notAhead",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil holdsPrefix three variable ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil holdsPrefix three variable notAhead",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil lacksHyphen two ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil lacksHyphen two notAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil lacksHyphen two variable ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil lacksHyphen two variable notAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil lacksHyphen three ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil lacksHyphen three notAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil lacksHyphen three variable ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil lacksHyphen three variable notAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US holdsPrefix two ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US holdsPrefix two notAhead",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US holdsPrefix two variable ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US holdsPrefix two variable notAhead",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US holdsPrefix three ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US holdsPrefix three notAhead",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US holdsPrefix three variable ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US holdsPrefix three variable notAhead",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US lacksHyphen two ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US lacksHyphen two notAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US lacksHyphen two variable ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US lacksHyphen two variable notAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US lacksHyphen three ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US lacksHyphen three notAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US lacksHyphen three variable ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US lacksHyphen three variable notAhead",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5da6c6d7abbcd22338f78cf8878a8d22dab526972585dd58f96eb3365908badb"
+}

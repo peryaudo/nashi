@@ -1,0 +1,168 @@
+{
+  "probe": "Foundation/String/range_regex_lookbehind_multiunit_lookahead_other",
+  "records": [
+    {
+      "key": "nil holds two ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil holds two notAhead",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil holds two variable ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil holds two variable notAhead",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil holds three ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil holds three notAhead",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "nil holds three variable ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil holds three variable notAhead",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "nil lacks two ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil lacks two notAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil lacks two variable ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil lacks two variable notAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil lacks three ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil lacks three notAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil lacks three variable ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil lacks three variable notAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR holds two ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR holds two notAhead",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "tr_TR holds two variable ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR holds two variable notAhead",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "tr_TR holds three ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR holds three notAhead",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "tr_TR holds three variable ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR holds three variable notAhead",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "tr_TR lacks two ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR lacks two notAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR lacks two variable ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR lacks two variable notAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR lacks three ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR lacks three notAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR lacks three variable ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR lacks three variable notAhead",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "267b946e772f68e412db63a36bc0cd931e84ad69f913259dcf8891c08bb30a1d"
+}

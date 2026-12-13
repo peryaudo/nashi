@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/data_lossy_composed_outside_latin_other",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": [107, 228, 63, 109]
+    },
+    {
+      "key": "substring",
+      "kind": "value",
+      "value": [107, 228, 63, 109]
+    },
+    {
+      "key": "genericString",
+      "kind": "value",
+      "value": [107, 228, 63, 109]
+    },
+    {
+      "key": "genericSubstring",
+      "kind": "value",
+      "value": [107, 228, 63, 109]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43192aac2e5f8823ab562687f2a5b654cf3d9ce0b7b173af2b67da81e493ffc9"
+}
