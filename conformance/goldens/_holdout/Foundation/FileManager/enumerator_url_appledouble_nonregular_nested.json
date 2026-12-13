@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_appledouble_nonregular_nested",
+  "records": [
+    {
+      "key": "made",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "walk",
+      "kind": "value",
+      "value": ["sub", "sub/._lost", "sub/._note", "sub/._queue", "sub/._real", "sub/note", "sub/real", "sub/real/leaf"]
+    },
+    {
+      "key": "skips_hidden",
+      "kind": "value",
+      "value": ["sub", "sub/note", "sub/real", "sub/real/leaf"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b46342151a86bfdc6282165a1e47fd329f31bc390f9f978fb4c1ebf2d01e1aa9"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/FileManager/resource_values_non_file_url",
+  "records": [
+    {
+      "key": "http_package_name_empty_keys",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "http_package_name_package_key",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "http_plain_name_empty_keys",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "http_plain_name_package_key",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "custom_scheme_empty_keys",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "custom_scheme_package_key",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "http_existing_path_empty_keys",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "http_existing_path_package_key",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00e4b5e1d98d04fe6901184ff742ee2dd09229f225e98020da7be4fd51ad7b89"
+}

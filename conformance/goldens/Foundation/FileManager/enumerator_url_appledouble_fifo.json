@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_appledouble_fifo",
+  "records": [
+    {
+      "key": "made",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "walk",
+      "kind": "value",
+      "value": ["._orphan", "._v", "pipe", "v"]
+    },
+    {
+      "key": "shallow",
+      "kind": "value",
+      "value": ["._orphan", "._v", "pipe", "v"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "441f5f856003d744ce4306a3e5e943670e901b3b202f099b16e7ab7e41fbde2c"
+}

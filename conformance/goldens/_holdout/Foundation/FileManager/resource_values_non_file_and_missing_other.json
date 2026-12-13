@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/FileManager/resource_values_non_file_and_missing_other",
+  "records": [
+    {
+      "key": "ftp_existing_empty_keys",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "ftp_existing_package_key",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "https_empty_keys",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "https_package_key",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "missing_bundle_empty_keys",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "532c044aa9b4bd00a017ef2e5d6bba4714026b762bae3eb9d42952ae4d66015d"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/FileManager/resource_values_missing_item_empty_keys",
+  "records": [
+    {
+      "key": "missing_package_name",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "missing_plain_name",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "missing_parent",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "below_a_file",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01163a33f2ed28eba818ea9e9ed597317a26f427fe3e3b937cdd01aba408701c"
+}

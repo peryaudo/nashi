@@ -1,0 +1,383 @@
+{
+  "probe": "Foundation/FileManager/resource_values_package_suffixes_rest",
+  "records": [
+    {
+      "key": "mdtemplate",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "clipping",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "pictclipping",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "axbundle",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "xcdevice",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "xctemplate",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "xcsnippets",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "xcsnapshots",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "tracedb",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "ktrace",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "hmbundle",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "ipsw",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "ipcc",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "loctable",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "xcstoredata",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "pvt",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "livephoto",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "aae",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "imoviemobile",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "concert",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "patch",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "cst",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "exs",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "gbproj",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "mainstage",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "moef",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "motr",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "compressor",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "compressorsetting",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "fcpxmld",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "cinetemplate",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "dvdmedia",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "eyetv",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "pproj",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "kpf",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "webbookmark",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "iwb",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "backupbundle",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "backupdb",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "sparsecatalog",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "xip",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "hdef",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "itlp",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "ite",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "itms",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "itmsp",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "shazamcatalog",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "mtlpackage",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "mlmodel",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "mlcomputeplan",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "aimodel",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "mlarchive",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "realitycomposerpro",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "rkassets",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "xctestplan",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "referenceobject",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "icon",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "pxd",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "xcdistributionlogs",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "xccheckout",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "xcscmblueprint",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "xcuserdatad",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "xcschemes",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "mobileconfig",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "configprofile",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "wwdc",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "spl",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "dtps",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "swtpl",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "tmbundle",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "logicproj",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "cstemplate",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "fcarch",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "memgraph",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "xcactivitylog",
+      "kind": "value",
+      "value": "false"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a7dd3af26232d01be25f8c0ffb98244c29c977c8f096c04380bcd5ee59bcd4d"
+}

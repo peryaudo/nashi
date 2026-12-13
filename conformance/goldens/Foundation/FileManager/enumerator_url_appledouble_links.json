@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_appledouble_links",
+  "records": [
+    {
+      "key": "walk",
+      "kind": "value",
+      "value": ["._d", "._orphan", "._v", "._w", "d", "d/in", "plain_link", "v", "w", "x"]
+    },
+    {
+      "key": "shallow",
+      "kind": "value",
+      "value": ["._d", "._orphan", "._v", "._w", "d", "plain_link", "v", "w", "x"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2aa1d790221d243901a7421735dce85d33d48e8d0fbd0b3626a0962bee672ef9"
+}
