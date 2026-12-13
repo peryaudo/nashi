@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/format_locale_hex_float",
+  "records": [
+    {
+      "key": "german",
+      "kind": "value",
+      "value": "[0x1,8p+0][0X1,8P+0][-0x1,000p+0][0x1,p+0][    0x1,8p+0]"
+    },
+    {
+      "key": "french",
+      "kind": "value",
+      "value": "[0x1,8p+0][0X1,8P+0][-0x1,000p+0][0x1,p+0][    0x1,8p+0]"
+    },
+    {
+      "key": "arabic",
+      "kind": "value",
+      "value": "[0x1٫8p+0][0X1٫8P+0][-0x1٫000p+0][0x1٫p+0][    0x1٫8p+0]"
+    },
+    {
+      "key": "none",
+      "kind": "value",
+      "value": "[0x1.8p+0][0X1.8P+0][-0x1.000p+0][0x1.p+0][    0x1.8p+0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b2fc10c9d38a5d768e7fa1711d46913fd1ba5505ffb6775bf7b0fef9a89a79d"
+}
