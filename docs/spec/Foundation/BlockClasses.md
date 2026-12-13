@@ -116,6 +116,14 @@ class before any explicit copy. D4 describes Clang literals and does not
 conflict with that observation of a Swift block. N9 establishes the ancestry of the
 stack and global classes by name lookup.
 
+Not probed: the direct class chain of an Objective-C stack literal or an
+Objective-C global literal before any copy. Probes are Swift sources, and Swift
+does not let a probe write an Objective-C block literal or hold a block in the
+stack state; a Swift `@convention(block)` value is observed only as the object
+the runtime hands over (N1–N5, N8). No public Swift construct produces such a
+block, so no probe can be added. The classes are covered only by N9 name lookup
+and ancestry.
+
 ## Observed
 
 ### N1–N6. Names, superclass chains and copy identity
