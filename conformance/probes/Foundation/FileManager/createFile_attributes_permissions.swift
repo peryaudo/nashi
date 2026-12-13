@@ -3,7 +3,7 @@
 import Foundation
 import ProbeKit
 
-private let fm = FileManager.default
+nonisolated(unsafe) private let fm = FileManager.default
 
 private struct Sandbox {
     let base: String
