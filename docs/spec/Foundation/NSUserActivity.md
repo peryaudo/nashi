@@ -77,7 +77,7 @@ The conformances come from `NSObject`. The delegate is weak and its three Object
 requirements are optional. The deprecated zero-argument initializer remains an unimplemented
 declaration until the target has main-bundle metadata lookup.
 
-The target judge reports 183 of 184 public probes passing. The oracle golden for
+Before the probes of U-E5, U-E6 and U-G4 were added, the target judge reported 183 of 184 public probes passing. The oracle golden for
 `c3_info_types_absent` records `absent: true`. On the Nashi target the probe fails to compile
 with `cannot find 'Bundle' in scope` at `Bundle.main.object(forInfoDictionaryKey:)`.
 That lookup belongs to the queued area `Foundation/Bundle`.
@@ -236,6 +236,15 @@ ordered list of calls seen.
   `becomeCurrent()`. Each read is `true` or `false`; each is a probe of its own on a new activity.
 - U-E4. `needsSave = true` then read: `true`; after `becomeCurrent()` and a bounded run-loop spin:
   still `true` or reset to `false`.
+- U-E5. After `needsSave = false`, the read following one assignment (`title`, `userInfo`,
+  `addUserInfoEntries(from:)`, `webpageURL`, `keywords`, `requiredUserInfoKeys`,
+  `targetContentIdentifier`, `persistentIdentifier`, `referrerURL`, `expirationDate`, the five
+  flags): `false` (the write does not dirty) or `true`. The same for `title` and `userInfo` on a
+  current activity whose save has cleared the flag, with the calls after a further spin: one
+  `willSave` or two.
+- U-E6. `becomeCurrent()`, then before the run loop spins `needsSave = false`, `invalidate()` or
+  `resignCurrent()`, then a spin: the calls are empty (the pending save is cancelled) or
+  `[willSave]`, and `needsSave` is `true` or `false`.
 
 ### W: web URLs
 
@@ -292,6 +301,10 @@ ordered list of calls seen.
   inside the call) when U-G1 shows a call.
 - U-G3. A delegate that implements none of the three optional methods: the sequence of U-G1
   returns normally.
+- U-G4. After a spin in which a current activity is saved: `resignCurrent()` then
+  `becomeCurrent()`, `becomeCurrent()` alone, or another activity becoming current and then the
+  first again, each followed by a spin: the first activity has one `willSave` in all (no new
+  save without a change) or two.
 
 ### S: description
 
@@ -361,13 +374,11 @@ app's `Info.plist` has no `NSUserActivityTypes` array.
   activity type, title and user-info contents (`s1_*`). The instance reports the
   expected class membership and answers the tested selectors (`s2_object_protocol`).
 
+U-E5, U-E6 and U-G4 (`e5_*`, `e6_*`, `g4_*`) have no answer recorded here yet; their goldens
+hold it.
+
 ## Not probed
 
-- Clear needsSave before setting each property to determine which writes dirty a clean
-  activity. Save an activity before making it current again to test whether reactivation
-  alone queues another save.
-- Clear needsSave or invalidate after becoming current but before spinning the run loop
-  to determine whether the pending callback is cancelled.
 - Set an expiration date with NaN or infinite reference intervals to test readback.
 - Supply NSUserActivityTypes in the app bundle to observe the deprecated initializer and
   to check the explicit empty type when the key is present.
@@ -390,7 +401,7 @@ inputs.
 - `compile_*`: one compile probe per entry of the area in `api-docs/Foundation.json`.
 - The other public names start with the group letter and number of the item they answer: `c1_` to
   `c4_`, `d0_`, `d1_`, `k1_` to `k4_`, `e1_` to `e4_`, `w1_` to `w4_`, `i1_` to `i7_`, `l1_` to
-  `l4_`, `g1_` to `g3_`, `s1_`; `s2_` covers the `NSObject` membership of the class.
+  `l4_`, `g1_` to `g4_`, `s1_` (with `e5_` and `e6_` for U-E5 and U-E6); `s2_` covers the `NSObject` membership of the class.
 - Each URL scheme of U-W1 and U-W3, each input of U-I5 and each lifecycle sequence of U-L1 is a
   probe of its own, so one that ends the process costs no other answer. `w3_*_no_scheme` adds a
   URL without a scheme.
@@ -403,3 +414,4 @@ inputs.
   probe ends within one second.
 - No probe can trigger `userActivityWasContinued(_:)` or the stream method from the system; the
   `d1_` probes call them through the `delegate` property.
+- A probe of U-E5 or U-G4 that needs a save before its next step spins 0.45 s twice.
