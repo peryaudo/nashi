@@ -127,6 +127,13 @@ between runs (U7). What a probe can read through public API is:
   stands right before `[`; whether `:` and digits follow the process id, then `] ` and the
   message; and whether that field stays the same for two calls on one thread and differs for a
   call on another thread. An `NSLogv` call records its fields too.
+- U10. Order of description calls across distinct objects. Objects that append their names to one
+  shared history, each returning a marker with its name and position in that history, are logged by
+  `NSLog("%@ %@", a, b)`, by `NSLog("%2$@ %1$@", a, b)` and by `NSLogv` with two arguments named
+  in reverse; each probe records the history and the markers printed. The answers to tell apart:
+  whether the calls go through all objects and then through all again (`a b a b`) or finish one
+  object before the next (`a a b b`), and whether a pass follows the order of the arguments or the
+  order in which the format names them.
 
 ## Oracle results
 
@@ -193,8 +200,6 @@ between runs (U7). What a probe can read through public API is:
 - The values of the time stamp and the process id, the fraction of a second and time zone of the
   stamp, and the values of any further field: they differ between runs or hosts, and the goal
   excludes the line. U7 and U9 ask only for the shapes named there.
-- The order of description calls across distinct objects in one format. An input with two
-  objects that append their identities to a shared call history would settle the order.
 
 ## What Nashi does
 

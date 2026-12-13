@@ -1,0 +1,65 @@
+// SPDX-License-Identifier: Apache-2.0
+// U10: the order of description calls on two objects named in argument order.
+import Foundation
+import ProbeKit
+
+// The bytes written to descriptor 2 while body runs, read back from an unnamed temporary file.
+private func standardError(during body: () -> Void) -> String? {
+    guard let file = tmpfile() else { return nil }
+    defer { fclose(file) }
+    let saved = dup(2)
+    guard saved >= 0 else { return nil }
+    defer { close(saved) }
+    guard dup2(fileno(file), 2) >= 0 else { return nil }
+    body()
+    dup2(saved, 2)
+    lseek(fileno(file), 0, SEEK_SET)
+    var bytes: [UInt8] = []
+    var chunk = [UInt8](repeating: 0, count: 1024)
+    while true {
+        let count = read(fileno(file), &chunk, chunk.count)
+        if count <= 0 { break }
+        bytes += chunk[0..<count]
+    }
+    return String(decoding: bytes, as: UTF8.self)
+}
+
+// Objects share one history: each description call appends its object's name, and returns a
+// marker with the name and the position of that call in the history.
+private final class History {
+    var names: [String] = []
+}
+
+private final class Named: NSObject {
+    let name: String
+    let history: History
+    init(_ name: String, _ history: History) {
+        self.name = name
+        self.history = history
+    }
+    override var description: String {
+        history.names.append(name)
+        return "{\(name)\(history.names.count)}"
+    }
+}
+
+// The markers in the text, in the order they were printed.
+private func printedMarkers(_ text: String) -> [String] {
+    text.components(separatedBy: "{").dropFirst().map {
+        String($0.prefix(while: { $0 != "}" }))
+    }
+}
+
+func probe_Foundation_NSLog_u10_two_objects(_ r: Recorder) {
+    let history = History()
+    let a = Named("a", history)
+    let b = Named("b", history)
+    guard let text = standardError(during: {
+        NSLog("%@ %@", a, b)
+    }) else {
+        r.record("capture", false)
+        return
+    }
+    r.record("history", history.names)
+    r.record("printed", printedMarkers(text))
+}
