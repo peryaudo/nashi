@@ -90,7 +90,9 @@ Not in this area:
   setter is available. Apple's [accessor search rules](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/KeyValueCoding/SearchImplementation.html)
   make `setNumberStyle:` the first setter the inherited method looks for
   with this key. The target exposes the existing `numberStyle` property
-  to Objective-C for that lookup.
+  to Objective-C for that lookup. The Formatters unit program calls both
+  scalar accessors through `method(for:)`. This checks the style change
+  independently of KVC's search and conversion of the boxed value.
 - `IntegerFormatStyle`, `FloatingPointFormatStyle`, and `FormatStyle`, which [NF] recommends in
   Swift: other areas.
 
@@ -910,6 +912,14 @@ The names below use the abbreviations in the public probe index above.
 - `combo_coding_round_trip_padding_currency` sets width twelve, then
   the padding character and its position. After decoding, the currency
   string for 42.5 is "$******42.50".
+- `combo_integer_digits_order_grouping` sets a maximum of two integer
+  digits and then a minimum of five. Both limits read five and 123456.5
+  gives "23 456,5" in fr_FR. In `combo_integer_digits_max_below_min_currency`
+  a minimum of four followed by a maximum of two leaves both at two and
+  987.65 gives "$87.65". In `combo_numberStyle_reset_after_max_integer`
+  the maximum of two survives a switch from decimal to currency, where
+  12345.678 gives "$45.68". In `combo_integer_digits_max_percent_parse`
+  a maximum of one makes 3.45 print as "5%" but "345%" still parses as 3.45.
 - `combo_fraction_digits_order_currency` changes the maximum to zero,
   then the minimum to three. Both limits read zero after the first
   assignment and three after the second, and 5.5 gives "$5.500".
@@ -923,6 +933,17 @@ The names below use the abbreviations in the public probe index above.
   "12.346%". In currency style `combo_significant_max_below_min_currency`
   sets a minimum of six followed by a maximum of two. Both read two
   and 1234.5678 gives "$1,200".
+- In `combo_roundingMode_style_change_keeps` the floor mode set in
+  decimal style remains selected in currency style and 1.999 gives "$1.99".
+  `combo_roundingIncrement_before_mode_order` sets ceiling, then a maximum
+  of one fraction digit, then an increment of 0.5. In de_DE the results
+  for 1.01, 1.51 and -1.01 are "1,5", "2" and "-1".
+- `combo_secondaryGroupingSize_before_primary` sets the secondary size
+  to two and then the primary to one. They read back unchanged and
+  9876543 gives "98.76.54.3" in de_DE. With the position and character
+  set before the width, `combo_padding_position_before_width` writes
+  "12.5___ kg". With width ten set before the character,
+  `combo_formatWidth_width_before_character` writes "~~~~~~12,5" in fr_FR.
 - `combo_currencyCode_bhd_fr_FR_digits` reads three for both fraction
   limits in ISO currency style with code BHD and writes "3,500 BHD".
   `combo_currencySymbol_set_parse_en_US` replaces the currency symbol
@@ -934,6 +955,22 @@ The names below use the abbreviations in the public probe index above.
   sets "pm" after the pattern `#0‰` and round trips 0.25 as "250pm".
   In percent style `combo_positiveAffixes_percent_and_parse` replaces
   both positive affixes and round trips 0.4 as "+40 pct".
+- In `combo_maximum_set_percent_multiplier_unusual` a multiplier of ten
+  and a maximum of eight in percent style give "5%" for 0.5, read "70%"
+  as seven and reject "90%". With floats disabled and the usual percent
+  scale, `combo_allowsFloats_false_percent_parse` rejects "5%", "2.5%"
+  and "3E1%" but reads "2,000%" as 20. With decimal generation enabled,
+  `combo_generatesDecimalNumbers_percent_negative` returns an NSDecimalNumber
+  with text "-0.125" for "-12.5%". In de_DE decimal style,
+  `combo_generatesDecimalNumbers_large_fraction_de_DE` reads
+  "1.234.567.890.123.456.789,125" as an NSDecimalNumber with text
+  "1234567890123457000".
+- `combo_getObjectValue_subrange_middle_percent` reads 0.4 from "was 40% off"
+  and leaves the supplied range (4, 3) unchanged. In
+  `combo_getObjectValue_partial_match_currency` the range (0, 12) on
+  "$30.25 or less" becomes (0, 6) and the value is 30.25. In
+  `combo_getObjectValue_fr_FR_decimal_tail` the range (1, 6) on "=12,75 kg"
+  becomes (1, 5) and the value is 12.75.
 
 ## Core Foundation scaling and decimal parsing
 

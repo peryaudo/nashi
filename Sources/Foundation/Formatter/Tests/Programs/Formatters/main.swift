@@ -284,6 +284,22 @@ do {
     check(f.numberStyle.rawValue == 99 && f.string(from: 0.25) == "0.25", "unnamed style after percent")
 }
 
+// Exercise the scalar accessors that KVC looks up, before the first conversion.
+do {
+    let f = NumberFormatter()
+    f.locale = Locale(identifier: "en_US")
+    f.numberStyle = .percent
+    let setter = #selector(setter: NumberFormatter.numberStyle)
+    let getter = #selector(getter: NumberFormatter.numberStyle)
+    typealias SetStyle = @convention(c) (AnyObject, Selector, UInt) -> Void
+    typealias GetStyle = @convention(c) (AnyObject, Selector) -> UInt
+    let setStyle = unsafeBitCast(f.method(for: setter)!, to: SetStyle.self)
+    let getStyle = unsafeBitCast(f.method(for: getter)!, to: GetStyle.self)
+    setStyle(f, setter, 99)
+    check(getStyle(f, getter) == 99 && f.numberStyle.rawValue == 99, "Objective-C style round trip")
+    check(f.string(from: 1234.5) == "1,234.5", "Objective-C style setter retained percent scaling")
+}
+
 // NumberFormatter.md, Not probed. Change style before the first conversion.
 for raw in [UInt(7), 99, 4096] {
     let f = NumberFormatter()
