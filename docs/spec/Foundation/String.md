@@ -516,6 +516,12 @@ split the text
   the second again, anchored and unanchored. Two orders of two combining marks, each
   searched before and after the other:
   `range_regex_equivalent_mark_order_inside_grapheme`.
+  Oracle answer: the initial decomposed class pattern matches at 4..<5 in both modes.
+  The precomposed pattern matches at 5..<6 unanchored and gives nil anchored. Searching
+  again with the decomposed pattern gives those same two results
+  (`range_regex_equivalent_class_range_inside_grapheme`). In the combining-mark probe,
+  both spellings match at 4..<6 for each of the two subjects, in either recorded order
+  (`range_regex_equivalent_mark_order_inside_grapheme`).
 
 `rangeOfCharacter(from:options:range:)` on a slice with split bounds
 - An empty range at the trailing surrogate of a supplementary scalar, with a set holding
