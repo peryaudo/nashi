@@ -520,7 +520,9 @@ The backlog's count of 70 includes the documented `UnitConverterLinear : Sendabl
 conformance. It has no positive compile probe and is owed none: the oracle compiler rejects the
 check (see "Conformances"), and a golden records only what the simulator build accepts. No probe
 relaxes concurrency checking to get the check through, because acceptance under relaxed checking
-would not show that the conformance exists. `api-docs` therefore has no entry for it. The 69
+would not show that the conformance exists. `api-docs` therefore has no entry for it. Only
+different oracle evidence, an accepted build of the `Sendable`-constrained check on an official
+simulator release, would reopen this; no new probe source can supply it on the current one. The 69
 supported symbols each have a cataloged compile probe with a golden. The public behavior goldens
 about the documented conformance are `unitconverterlinear_sendable_overload` (the fallback
 overload is selected for both converter classes, and the constrained overload is selected for
