@@ -487,7 +487,7 @@ expect(latin2 as? String, "a", "r10_declared_latin2")
 expect(declaredFormat, .xml, "the format of Latin-2 text")
 expect(read(declared("ISO-8859-2", "¡", .isoLatin1)) as? String, "Ą", "byte A1 in Latin-2")
 
-// R10, S16, N16. Exercise the declared encoding through the public reader, including
+// R10, S16, N16, N22. Exercise the declared encoding through the public reader, including
 // the ASCII documents that previously reached the unimplemented converter.
 for name in ["Shift_JIS", "windows-1252"] {
     let document = Data("<?xml version=\"1.0\" encoding=\"\(name)\"?><plist><array/></plist>".utf8)
@@ -505,7 +505,9 @@ for (name, bytes, expected) in [
     ("windows-1252", [0x80], "€"), ("cp1251", [0xDF], "Я"), ("Shift_JIS", [0x82, 0xA0], "あ"),
     ("cp1250", [0x80], "€"), ("windows-1251", [0x80], "Ђ"), ("windows-1253", [0x80], "€"),
     ("windows-1254", [0x80], "€"), ("TIS-620", [0xA1], "ก"), ("windows-1257", [0x81], "\u{81}"),
-    ("windows-1258", [0x80], "€"),
+    ("cp1255", [0x80], "€"), ("windows-1256", [0xC1], "ء"), ("cp1257", [0x81], "\u{81}"),
+    ("windows-1258", [0x80], "€"), ("cp437", [0xE1], "ß"), ("cp850", [0x80], "Ç"),
+    ("cp866", [0x80], "А"),
     ("EUC-JP", [0xA4, 0xA2], "あ"), ("cp1252", [0x80], "€"),
     ("ISO-2022-JP", [0x1B, 0x24, 0x42, 0x24, 0x22, 0x1B, 0x28, 0x42], "あ"),
 ] as [(String, [UInt8], String)] {
@@ -523,6 +525,9 @@ for prefix in ["", "a"] {
 for (name, byte) in [("Shift_JIS", 0x82), ("ISO-8859-3", 0xA5), ("ISO-8859-12", 0xA1),
                      ("cp1250", 0x81), ("windows-1251", 0x98), ("cp1253", 0xAA),
                      ("windows-1254", 0x81), ("windows-1258", 0x81), ("TIS-620", 0xDB),
+                     ("windows-1255", 0xD9),
+                     // N23 assumptions about unassigned bytes and aliases.
+                     ("windows-1250", 0x88), ("cp1255", 0x81), ("cp869", 0x80),
                      ("windows-1252", 0x81), ("cp1252", 0x8D), ("windows-1252", 0x8F),
                      ("windows-1252", 0x90), ("windows-1252", 0x9D)] as [(String, UInt8)] {
     var format = Format.binary

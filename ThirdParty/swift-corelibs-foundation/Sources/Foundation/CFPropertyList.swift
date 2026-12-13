@@ -467,6 +467,7 @@ private enum XMLEncoding {
     case utf8(skipping: Int)
     case nativeUTF16
     case other(UInt, skipping: Int)
+    case singleByte(Int)
     case icu(String)
 
     init(_ bytes: [UInt8]) throws(NSError) {
@@ -490,6 +491,8 @@ private enum XMLEncoding {
             switch name.map(NamedEncoding.init(name:)) ?? .implemented(.utf8) {
             case .implemented(let encoding):
                 self = encoding == .utf8 ? .utf8(skipping: 0) : .other(encoding.rawValue, skipping: 0)
+            case .singleByte(let page):
+                self = .singleByte(page)
             case .icu(let converter):
                 self = .icu(converter)
             case .known:
@@ -607,6 +610,8 @@ private struct PropertyListText {
         case .other(let encoding, let skipped):
             let codec = StringEncoding(encoding, for: "PropertyListSerialization.propertyList(from:options:format:)")
             decoded = bytes.withUnsafeBytes { decodeText(UnsafeRawBufferPointer(rebasing: $0[skipped...]), codec) }
+        case .singleByte(let page):
+            decoded = bytes.withUnsafeBytes { decodePropertyListText($0, codePage: page) }
         case .icu(let name):
             decoded = bytes.withUnsafeBytes { decodePropertyListText($0, name) }
         }

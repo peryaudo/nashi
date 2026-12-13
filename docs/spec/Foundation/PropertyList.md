@@ -1112,9 +1112,12 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
   and binary writer [O-B] for sharing constants.
 - N23. Repeat N22 with each remaining high byte under the Windows and cp names,
   including 874 and its TIS-620 alias, and record the debug description on failure.
-  Nashi uses glibc's single-byte converters for 874 and 1250–1254. It keeps ICU
-  for 1255–1258, rejecting C1 results on 1258. Try 61 EC on 1258 to distinguish
-  separate combining marks from composition. The ICU path keeps the marks separate.
+  Nashi uses glibc's strict single-byte mappings for DOS pages, 874, 1250–1254
+  and 1256. Try 88 on 1250 and 80 on DOS page 869 to check unassigned bytes.
+  For 1255 and 1258 Nashi keeps ICU's separate combining marks and rejects C1
+  results. Try 81 on 1255 to check that assumption and 61 EC on 1258 to distinguish
+  separate marks from composition. For 1257 Nashi accepts ICU's C1 mappings
+  based on `n22_windows1257_81`. Repeat with 83 to check another control.
 
 ## Ended the process
 

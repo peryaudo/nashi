@@ -3,14 +3,30 @@
 // document, rejecting invalid sequences instead of inserting replacement characters.
 
 internal import _FoundationICU
+internal import NashiRuntime
 import Glibc
 
-// These single-byte pages produce one BMP character per assigned byte.
-// glibc's mappings reject holes that ICU fills even with the STOP callback.
-private func decodeWindowsText(_ bytes: UnsafeRawBufferPointer, _ name: String) -> [UInt16]? {
+internal func decodePropertyListText(_ bytes: UnsafeRawBufferPointer, codePage page: Int) -> [UInt16]? {
+    switch page {
+    case 1257:
+        // Preserve ICU's Baltic mappings. N22 records U+0081 on this page.
+        return decodePropertyListText(bytes, "windows-\(page)")
+    case 1255, 1258:
+        // Keep Hebrew and Vietnamese combining marks separate. Reject ICU's
+        // C1 substitutions for unassigned bytes (N22, N23).
+        guard let units = decodePropertyListText(bytes, "windows-\(page)"),
+              !units.contains(where: { (0x80...0x9F).contains($0) }) else { return nil }
+        return units
+    default:
+        break
+    }
+    // These single-byte pages produce one BMP character per assigned byte.
+    // glibc's mappings reject holes that ICU fills even with the STOP callback.
     guard !bytes.isEmpty else { return [] }
-    guard let converter = iconv_open("UTF-16LE", name),
-          converter != UnsafeMutableRawPointer(bitPattern: -1) else { return nil }
+    guard let converter = iconv_open("UTF-16LE", "CP\(page)"),
+          converter != UnsafeMutableRawPointer(bitPattern: -1) else {
+        nashiUnimplemented("PropertyListSerialization.propertyList(from:options:format:)")
+    }
     defer { iconv_close(converter) }
     var source = UnsafeMutablePointer(mutating: bytes.bindMemory(to: CChar.self).baseAddress)
     var remaining = bytes.count
@@ -26,12 +42,6 @@ private func decodeWindowsText(_ bytes: UnsafeRawBufferPointer, _ name: String) 
 }
 
 internal func decodePropertyListText(_ bytes: UnsafeRawBufferPointer, _ name: String) -> [UInt16]? {
-    switch name {
-    case "windows-874", "windows-1250", "windows-1251", "windows-1252", "windows-1253", "windows-1254":
-        return decodeWindowsText(bytes, name)
-    default:
-        break
-    }
     // The ISO 8859 family shares ASCII, even when ICU has no converter for the part.
     if name.hasPrefix("ISO-8859-"), bytes.allSatisfy({ $0 < 0x80 }) {
         return bytes.map(UInt16.init)
@@ -61,10 +71,5 @@ internal func decodePropertyListText(_ bytes: UnsafeRawBufferPointer, _ name: St
         guard status.rawValue <= 0 || status == U_BUFFER_OVERFLOW_ERROR else { return nil }
         result.append(contentsOf: buffer.prefix(written))
     } while source != end || status == U_BUFFER_OVERFLOW_ERROR
-    // Keep separate Vietnamese combining marks. ICU maps the unassigned
-    // bytes of this page to C1 controls (N22).
-    if name == "windows-1258", result.contains(where: { (0x80...0x9F).contains($0) }) {
-        return nil
-    }
     return result
 }

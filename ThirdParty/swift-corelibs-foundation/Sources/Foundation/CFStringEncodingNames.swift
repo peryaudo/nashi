@@ -18,6 +18,8 @@ import FoundationEssentials
 
 internal enum NamedEncoding {
     case implemented(String.Encoding)
+    /// DOS and Windows single-byte pages, including their ICU aliases.
+    case singleByte(Int)
     /// A canonical converter name, never the spelling supplied by the document.
     case icu(String)
     /// An encoding upstream converts and Foundation does not yet.
@@ -93,6 +95,8 @@ internal enum NamedEncoding {
         case 28591: self = .implemented(.isoLatin1)
         case 28592...28606: self = .icu("ISO-8859-\(page - 28590)")
         case 65000: self = .icu("utf-7")
+        case 437, 737, 775, 850, 851, 852, 855, 857, 860...866, 869, 874, 1250...1258:
+            self = .singleByte(page)
         case _ where NamedEncoding.codePages.contains(page):
             self = Self.converter("windows-\(page)") ?? Self.converter("cp\(page)") ?? .known
         default: return nil
@@ -114,8 +118,7 @@ internal enum NamedEncoding {
 
     private static let codePages: Set<Int> = [
         10001, 10002, 10003, 10004, 10005, 10006, 10007, 10021, 10008, 10029, 10081, 10082, 10079, 10010, 10017,
-        437, 737, 775, 850, 851, 852, 855, 857, 860, 861, 862, 863, 864, 865, 866, 869, 874, 932, 936, 949, 950,
-        1252, 1250, 1251, 1253, 1254, 1255, 1256, 1257, 1258, 1361, 54936, 50221, 50227, 50225,
+        932, 936, 949, 950, 1361, 54936, 50221, 50227, 50225,
         51932, 51936, 51950, 51949, 20866, 52936, 21866, 37,
     ]
 
