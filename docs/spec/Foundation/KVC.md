@@ -690,8 +690,10 @@ integer fields hold the bit patterns of 1.5 and 2.5, so a byte copy, a numeric c
 and zero give different records.
 
 T4. An NSString assigned to each scalar setter: `s3_uint32_string` gives a UInt32
-"3000000000" and `s3_uint_string` gives a UInt "10000000000000000000". Each is above the
-signed range of the same width, which separates signed from unsigned unwrapping.
+"3000000000", above the signed range of the same width, which separates signed from unsigned
+unwrapping. A UInt given an NSString ended the process (see "Ended the process");
+`s3_uint_responder` gives a UInt an object answering `unsignedLongLongValue`, and
+`s3_int_string_above_range` gives an Int "10000000000000000000".
 `s3_float_string` and `s3_double_string` cover Float and Double. `s3_string_unwrap_selectors`
 records which scalar unwrapping selectors an NSString answers. Int8, UInt8, Int16 and UInt16
 given an NSString ended the process (see "Ended the process"), Int32 and Int have
@@ -744,6 +746,13 @@ repaired in `c641e38d3` have no golden for the failing call.
   Probes `s3_int8_string` and `s3_int8_computed_string` were discarded and have no goldens. `s3_int32_string` is one step short (`intValue` exists on NSString).
   The 16-bit and unsigned 8-bit probes listed under M4 below have the same step short and
   nearest inputs in "Remaining conversion inputs".
+- S3. `setValue(_:forKey:)` with the NSString "10000000000000000000" on an NSObject subclass
+  whose `@objc` property at the key is a UInt ended the process (`-[__NSCFString
+  unsignedLongLongValue]` unrecognized selector). Precondition (general): the value given to a
+  scalar setter does not answer the selector that unwraps that scalar. Probe `s3_uint_string`
+  was discarded and has no golden. Nashi reports an unimplemented conversion for NSString
+  assigned to an unsigned long long encoding. One step short: `s3_uint_responder` and
+  `s3_uint32_string`; nearest inputs: `s3_uint_number` and `s3_int_string_above_range`.
 - O11. `@sum` or `@avg` over doubles that include nonfinite or extreme values (NaN, infinity,
   greatest finite magnitude plus 1) ended the process with `NSDecimalNumberOverflowException`
   from `decimalValue`; no precondition narrower than that is known. Probe `o11_sum_nonfinite`
