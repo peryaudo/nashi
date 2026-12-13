@@ -530,6 +530,10 @@ What is observed instead is the absence, by `unitconverterlinear_sendable_overlo
 holdout twin. An official simulator release that accepts the constrained check would reopen
 the catalog decision.
 
+Until then the area is one positive compile probe short of the backlog's count: 69 of the 70
+are covered, and no probe, golden or `api-docs` entry is added for the 70th. A probe that did
+not build could get no golden, and one that builds cannot require the refused conformance.
+
 The three detached-task probes exercise conversion and property access through unchecked
 holders. Those outcomes are behavior coverage for the converter APIs. The overload probe
 and the compiler diagnostics under "Conformances" are the evidence for Sendable availability.
