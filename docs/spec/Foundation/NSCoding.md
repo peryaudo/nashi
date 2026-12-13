@@ -1,12 +1,10 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Foundation/NSCoding
 
-**Ten-entry replacement (ADR-0140): done.** The `Foundation/NSCodingListing` goal
-asks the implementer to report, before other work, that ten `api-docs` entries
-are to be made main's. They equal main `092113d47`'s in keys, key order and
-values, so there is nothing left to report: an implementer session goes on to
-the rest of its work. The entry names, and why their position in the branch's
-file is left alone, are at the paragraph beginning "Under ADR-0140" below.
+**Ten-entry replacement (ADR-0140): done.** The kept branch already
+contains the probe author's replacement. All ten entries equal those in main
+`092113d47` in keys, key order and values. The entry names and their placement
+in the branch's file are described under [Target dependencies](#target-dependencies).
 
 Spec memo for the two protocols `NSCoding` and `NSSecureCoding` (their requirements
 `init(coder:)`, `encode(with:)` and `supportsSecureCoding`), for the abstract class `NSCoder`
@@ -33,13 +31,15 @@ a golden disagree, the golden decides (PROMPT.md §3), and the statement says so
 The baseline used the official toolchain's Foundation on Linux (PROMPT.md §7.6).
 With `Foundation/NSCoding` in `conformance/TARGET_AREAS.txt`, the same probes now
 exercise Nashi's Foundation on the target (PROMPT.md §6.3).
-The listing check (`make conform FILTER=Foundation/NSCoding`) reported
+The previous listing check (`make conform FILTER=Foundation/NSCoding`) reported
 `Foundation/NSCoding: public 597/597 PASS` against the Nashi target build. This
 run covers the baseline probes, the later collection and value coding probes
 (Y16–Y19), and the six file archive probes (Y1), including `y1_file_invalid_root`
 and `y1_file_corrupt_member`. It also covers the secure coding flag
 transitions and setter preconditions in S11 and the WritingOptions raw-value
-probes described under Target dependencies.
+probes described under Target dependencies. A fresh verification attempt ended
+with `exit=killed` for both the conformance command and the build, before
+either produced a verdict.
 The oracle answers and remaining coverage gaps are recorded in
 [Unspecified](#unspecified-by-the-pages-and-answers-from-public-probes) and
 [Not probed](#not-probed).
@@ -2201,6 +2201,3 @@ in a scratch repository holding only that file, with main's
 `tools/api-docs-merge` as the merge driver. The rebase succeeded, and its
 result holds every entry of main unchanged and in main's order, followed by the
 entries only the branch has. No entry is moved on the branch.
-
-The request to replace the ten entries is therefore met. It needs no new report
-unless main's copy of one of them changes.
