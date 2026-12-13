@@ -1,0 +1,428 @@
+{
+  "probe": "Foundation/FileManager/resource_values_package_suffixes_other",
+  "records": [
+    {
+      "key": "xcmappingmodel",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "mlpackage",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "mlproj",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "docc",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "doccarchive",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "caar",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "xctoolchain",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "toolchain",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "sdk",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "platform",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "xcstickers",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "instrpkg",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "instrdst",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "help",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "ofx",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "webplugin",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "qtcomponent",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "ideplugin",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "dvtplugin",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "ibplugin",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "pbplugin",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "caction",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "noindex",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "migratedaplibrary",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "migratedphotolibrary",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "fcpcache",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "motn",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "moti",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "lrlibrary",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "lrdata",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "mindnode",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "ooutline",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "gstencil",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "gtemplate",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "kth",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "nmbtemplate",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "pmdoc",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "dist",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "mbox",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "abcdp",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "mailplugin",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "addressbookplugin",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "screenflow",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "utm",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "arproject",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "intentdefinition",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "xcstrings",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "scriptsuite",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "bridgesupport",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "xcsettings",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "fs",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "profile",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "keychain",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "sks",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "atlasc",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "lsr",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "imagestack",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "brandassets",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "colorset",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "dataset",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "symbolset",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "stickerpack",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "vmbundle",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "shoebox",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "aar",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "jar",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "war",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "crash",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "dext",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "sysext",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "networkextension",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "logarchive",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "spindump",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "cdoc",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "fileloc",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "inetloc",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "xcodeplugin",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "vstpreset",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "clr",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "ichatstyle",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "adiumplugin",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "sparseimagebundle",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "sbsar",
+      "kind": "value",
+      "value": "false"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8453763995251145e1a285cafb91f0407fba9f55c2845f1a0f630d0d7d30f5a8"
+}
