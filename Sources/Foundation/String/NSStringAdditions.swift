@@ -11,13 +11,17 @@ import FoundationEssentials
 
 extension NSString {
     public class func localizedStringWithFormat(_ format: NSString, _ args: any CVarArg...) -> Self {
-        nashiUnimplemented("NSString.localizedStringWithFormat(_:_:)")
+        let units = Array(String.filled(format as String, from: args, locale: .current).utf16)
+        return self.init(characters: units, length: units.count)
     }
 }
 
 extension NSRange {
     public init<R: RangeExpression, S: StringProtocol>(_ region: R, in target: S)
     where R.Bound == S.Index {
-        nashiUnimplemented("NSRange.init(_:in:)")
+        let bounds = region.relative(to: target)
+        let lower = bounds.lowerBound.utf16Offset(in: target)
+        let upper = bounds.upperBound.utf16Offset(in: target)
+        self.init(location: lower, length: upper - lower)
     }
 }

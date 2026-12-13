@@ -12,6 +12,7 @@
 
 import ObjectiveC
 import Glibc
+import FoundationEssentials
 
 extension String {
     public init(format: String, _ arguments: any CVarArg...) {
@@ -31,7 +32,7 @@ extension String {
         UInt8(ascii: "D"): UInt8(ascii: "d"), UInt8(ascii: "U"): UInt8(ascii: "u"), UInt8(ascii: "O"): UInt8(ascii: "o"),
     ]
 
-    private static func filled(_ format: String, from arguments: [any CVarArg]) -> String {
+    static func filled(_ format: String, from arguments: [any CVarArg], locale: Locale? = nil) -> String {
         let bytes = Array(format.utf8)
         var result: [UInt8] = []
         var index = 0
@@ -120,7 +121,7 @@ extension String {
             if conversion == UInt8(ascii: "%") {
                 result.append(conversion)
             } else if conversion == UInt8(ascii: "@") {
-                result.append(contentsOf: description(ofObjectAt: argument()._cVarArgEncoding[0]).utf8)
+                result.append(contentsOf: description(ofObjectAt: argument()._cVarArgEncoding[0], locale: locale).utf8)
             } else if conversion == UInt8(ascii: "C") {
                 let unit = UInt16(truncatingIfNeeded: argument()._cVarArgEncoding[0])
                 result.append(contentsOf: String(decoding: [unit], as: UTF16.self).utf8)
@@ -133,7 +134,16 @@ extension String {
                     result.append(contentsOf: "(null)".utf8)
                 }
             } else if conversionsOfC.contains(conversion) {
-                result.append(contentsOf: printed(conversion, layout: layout, modifier: modifier, word: argument()._cVarArgEncoding[0]))
+                let bytes = printed(conversion, layout: layout, modifier: modifier, word: argument()._cVarArgEncoding[0])
+                if "fFeEgGaA".utf8.contains(conversion),
+                   let separator = locale?.decimalSeparator,
+                   let point = bytes.firstIndex(of: UInt8(ascii: ".")) {
+                    result.append(contentsOf: bytes[..<point])
+                    result.append(contentsOf: separator.utf8)
+                    result.append(contentsOf: bytes[(point + 1)...])
+                } else {
+                    result.append(contentsOf: bytes)
+                }
             } else {
                 // No specifier of the documentation: the characters stay as they are.
                 result.append(contentsOf: bytes[index..<cursor])
@@ -145,11 +155,14 @@ extension String {
 
     /// What `%@` prints for the object whose reference is `word`, the word a variable argument
     /// list holds for it: its description, and `(null)` for no object.
-    private static func description(ofObjectAt word: Int) -> String {
+    private static func description(ofObjectAt word: Int, locale: Locale?) -> String {
         guard let reference = UnsafeRawPointer(bitPattern: word) else {
             return "(null)"
         }
         let object = Unmanaged<AnyObject>.fromOpaque(reference).takeUnretainedValue()
+        if let locale, let number = object as? NSNumber {
+            return number.description(withLocale: locale)
+        }
         if let object = object as? NSObject {
             return object.description
         }

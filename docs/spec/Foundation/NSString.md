@@ -343,8 +343,9 @@ only for the characters they hold (N18). The two sets that capitalizing and the 
 ask for are held as the oracle recorded them and not taken from the standard library (O-S).
 
 - `Sources/Foundation/String/NSStringAdditions.swift` (ADR-0142): `NSRange.init(_:in:)` and
-  `NSString.localizedStringWithFormat(_:_:)`, both without a selector, both bodies
-  `nashiUnimplemented` until an implementer fills them from D75 to D80. The entries of the class
+  `NSString.localizedStringWithFormat(_:_:)`, both without a selector. Range conversion uses
+  the target's UTF-16 offsets. Localized formatting uses the shared string formatter with the
+  current locale. The entries of the class
   `NSString`, of `NSRange` and of `_NSRange` moved from `Foundation/Bridge` to this area by the
   same ADR; their declarations stay where the list above places them.
 
@@ -1293,8 +1294,8 @@ current locale (PROMPT.md §7.1): its formats hold only literal text, `%@` with 
   `{6, 5}` in both.
 - H5. Indexes of views finer than a `Character` (allowed because `String.Index` is shared):
   on `"a😀b"`, the index `s.utf16.index(s.startIndex, offsetBy: 2)` (inside the pair) as the
-  upper bound of `s.startIndex..<that`. Open: `{0, 2}` (the offset taken as is), `{0, 1}` or
-  `{0, 3}` (rounded down or up to a scalar), or the process ends ("may end the process").
+  upper bound of `s.startIndex..<that`. The oracle preserves this UTF-16 boundary and records
+  `{0, 2}` in `h5_upper_inside_pair`.
 - H6. Agreement with the round trip: for `s` = `"a😀b"` and the range `r` of H2's `i..<j`,
   `Range(NSRange(r, in: s), in: s) == r` (a `Bool`; `Range.init?(_:in:)` is the String-area
   member already on the target), and `(s as NSString).substring(with: NSRange(r, in: s))` is
@@ -1305,12 +1306,12 @@ current locale (PROMPT.md §7.1): its formats hold only literal text, `%@` with 
 - H9. Agreement with `String(format:)` on the formats of H7 and H8 and on `"%@"` with an
   `NSString` argument holding `"e\u{301}"` (recorded as UTF-16 units): equal by D79 when no
   locale-dependent directive is used.
-- H10. The class of the result: `NSMutableString.localizedStringWithFormat("%@", "a") is
-  NSMutableString` and the same call on `NSString` `is NSMutableString`. D80 leaves both open;
-  `Self` suggests true and false.
+- H10. A call with `"%@"` and `"a"` produces a mutable result on `NSMutableString`
+  (`h10_class_mutable_receiver`) and an immutable result on `NSString`
+  (`h10_class_immutable_receiver`).
 - H11. An empty format, and a format without directives with extra arguments: `""` with no
-  argument gives `""`; `"abc"` with `"x"` gives `"abc"` (open: the extra argument ignored, or
-  something appended).
+  argument gives `""` (`h11_empty_format`); `"abc"` with `"x"` gives `"abc"`
+  (`h11_extra_argument`).
 - H12. Text beyond ASCII in the format and in an argument: format `"é%@"` with `"😀"` gives the
   units `[0xE9, 0xD83D, 0xDE00]` (open only if a normalization is applied).
 
