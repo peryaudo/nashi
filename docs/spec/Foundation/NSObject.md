@@ -244,10 +244,8 @@ requirements of the protocol (`retain`, `release`, `autorelease`, `retainCount`,
   `@objc(NamedSub)`, a nested class, a generic class) are declared in the probe itself. A
   top-level class's module varies with the build. Compare its name with
   `String(reflecting: T.self)` or check for a suffix of `.T`. A private class can also have a
-  file-specific discriminator. S3 and S4 record both parts verbatim (see “Observed”).
-  For a portable comparison, use S2's exact check against the build's own class name and
-  address for each of the default strings in S3 and S4. Keep the debug override and
-  reflection results as literal text.
+  file-specific discriminator. S3 and S4 use S2's comparison against the runtime class
+  name and address in the same process so the goldens need no build-specific names.
 - Selectors: build each with `Selector("...")` or `#selector(...)` and record names through
   `NSStringFromSelector`.
 - Protocols: pass `@objc` protocol metatypes (`NSCopying.self`, the probe's own `@objc protocol
@@ -451,14 +449,13 @@ omit the `.json` suffix.
 - S1–S2. `s3_debug_default` records equal descriptions and the masked text
   `<NSObject: 0xADDR>`. `s2_sub_description` matches the class name from `NSStringFromClass`
   and the instance address in lowercase, unpadded hexadecimal with the `0x` prefix.
-- S3–S4. `s3_override_description` gets D for both properties. In `s3_override_debug`
-  only debug text is G. In `s4_string_conversions` the plain object's interpolation and
-  describing match its description, and reflecting matches its debug description.
-  All three conversions give D for the description override. For the debug-only subclass,
-  reflecting gives G. Describing and interpolation agree. Both have the same format as
-  the S3 description, `<private class name: 0xADDR>`.
-  The two goldens contain `OracleHost` and different file discriminators. The target builds
-  in `ProbeStage`, so those literal strings cannot be compared across the two builds.
+- S3. `s3_override_description` gets `D` for both properties. In `s3_override_debug`,
+  `description` matches the default format from S2 and `debugDescription` is `G`.
+- S4. In `s4_string_conversions`, describing and interpolating a plain object match
+  its description, and reflecting it matches its debug description. With only a
+  description override, describing and interpolating give `D`. Reflection differs
+  from the default format (see N10). With only a debug override, describing and
+  interpolating match the default format and reflecting gives `G`.
 - S5. `s5_class_description` gets NSObject for both root class methods. The subclass's two
   answers equal its `NSStringFromClass` name.
 
@@ -543,3 +540,5 @@ Each case is left out on purpose. The inputs that would settle it are named.
   rejected or preserved name from the UTF-8 C string prefix used by the runtime calls here.
   A subclass overriding only the class method `description()` would test whether the
   inherited class `debugDescription()` follows that override as in D7.
+- N10. For the description-only subclass in S4, recording `String(reflecting: d)`
+  directly would distinguish `D` (consistent with S3) from any other nondefault text.
