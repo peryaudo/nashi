@@ -4,8 +4,9 @@ import ProbeKit
 
 func probe_Foundation_URLRequest_coding_archive_immutable_secure(_ r: Recorder) {
     let u = URL(string: "https://example.com/a")!
-    let m = NSURLRequest(url: u)
-    m.httpMethod = "PUT"
+    let mm = NSMutableURLRequest(url: u)
+    mm.httpMethod = "PUT"
+    let m = mm.copy() as! NSURLRequest
     do {
         let data = try NSKeyedArchiver.archivedData(withRootObject: m, requiringSecureCoding: true)
         r.record("archived", true)
