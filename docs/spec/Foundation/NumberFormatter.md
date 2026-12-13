@@ -1296,7 +1296,7 @@ formatted text and a parse of that text.
   parse, compare `number(from:)` and `getObjectValue` on "25% tail"
   with percent style, bounds, decimal generation and integer-only
   parsing enabled in turn.
-- Compare the same large fractional NSDecimalNumber across decimal,
+- Public probes `decimalNumber_large_fraction_*` now record the large fractional NSDecimalNumber across decimal,
   currency, accounting, ISO and plural currency styles, with and without
   a multiplier. The target passes the exact digits to ICU for unscaled
   currencies and uses floating conversion for other styles and scaling.
