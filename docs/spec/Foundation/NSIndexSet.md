@@ -704,7 +704,7 @@ members). `s6_concurrent_calls` and `s6_concurrent_index_is_50` have goldens.
 
 Public probes are in `conformance/probes/Foundation/NSIndexSet/`: 71 compile probes (one per
 entry that names a `compileProbe`: `compile_<Type>_<member>`, conformances as
-`compile_<Type>_conforms_<protocol>`) and 211 probes of behavior. A behavior probe is named by the
+`compile_<Type>_conforms_<protocol>`) and 212 probes of behavior. A behavior probe is named by the
 item it answers: the letter and number of the item (`c2_`, `q3_`, `s5_`, `g4_`, `m2_`, `h1_`,
 `b7_` and so on, with K for what the compiler decides) and the case. Every case an item lists has
 a probe of its own. The calls the items mark "may end the process" are each alone in their probe
@@ -838,6 +838,12 @@ successful secure archiving of `IndexSet([1, 2, 5])`, no throw or error on decod
 while reading its buffer (NSCoding D26). The rebuilt target's IndexSets program
 printed 4,875 checks, including that round trip and rejection of short records,
 adjacent or unordered ranges and coder errors.
+
+The public source of `compile_NSIndexSet_getIndexes_maxCount_inIndexRange`
+still matches the source digest in its golden. This probe checks the spelling
+`NSRangePointer?` as well as the call to `getIndexes`. The signature in
+`api-docs/Foundation.json` also uses that spelling. The missing entry is for
+the type alias itself, which needs its own declaration and compile coverage.
 
 The trial listing produced a build failure and ratchet violation for
 `compile_NSIndexSet_getIndexes_maxCount_inIndexRange`. Its golden records
