@@ -197,6 +197,8 @@ open class NSKeyedArchiver: NSCoder {
             return
         }
         let object = value as AnyObject
+        // NSCoding.md Y3. The getter runs in the caller's scope on every write.
+        let cls = Self.codingClass(object)
         let id = ObjectIdentifier(object)
         if conditional && identities[id] == nil {
             held.append(object)
@@ -205,7 +207,7 @@ open class NSKeyedArchiver: NSCoder {
             scope.fields.setObject(placeholder, forKey: field)
             return
         }
-        if let uid = reference(to: object) {
+        if let uid = reference(to: object, codingClass: cls) {
             scope.fields.setObject(uid, forKey: field)
         }
     }
@@ -226,7 +228,8 @@ open class NSKeyedArchiver: NSCoder {
         precondition(finished == nil)
         var references: [KeyedArchiverUID] = []
         for member in members {
-            guard let uid = reference(to: member as AnyObject) else { return }
+            let object = member as AnyObject
+            guard let uid = reference(to: object, codingClass: Self.codingClass(object)) else { return }
             references.append(uid)
         }
         put(NSArray(array: references), at: key)
@@ -259,7 +262,11 @@ open class NSKeyedArchiver: NSCoder {
         return class_getClassMethod(cls, selector) != inherited
     }
 
-    private func reference(to object: AnyObject) -> KeyedArchiverUID? {
+    private static func codingClass(_ object: AnyObject) -> AnyClass {
+        (object as? NSObject)?.classForKeyedArchiver ?? archiveClass(object)
+    }
+
+    private func reference(to object: AnyObject, codingClass: AnyClass) -> KeyedArchiverUID? {
         let id = ObjectIdentifier(object)
         if let known = identities[id] { return known }
         let cls: AnyClass = defaultCodingClass(object)
@@ -285,14 +292,13 @@ open class NSKeyedArchiver: NSCoder {
             objects.append(object)
             return reference
         }
-        // Both classForKeyedArchiver and encode(with:) can write into this scope.
         let parent = scope
         scope = EncodingScope()
-        objects.append(scope.fields)
-        let recordedClass: AnyClass = (object as? NSObject)?.classForKeyedArchiver ?? cls
+        let fields = scope.fields
+        objects.append(fields)
         defer { scope = parent }
         coding.encode(with: self)
-        scope.fields.setObject(classReference(recordedClass), forKey: "$class" as NSString)
+        fields.setObject(classReference(codingClass), forKey: "$class" as NSString)
         return reference
     }
 

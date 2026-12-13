@@ -142,38 +142,47 @@ check(try roundTrip(AppMutableString(string: "text")) as String == "text")
 check(try roundTrip(EmptyString()).length == 0)
 
 // A class substitution must preserve the object's fields, including reentrant writes.
-final class Substituted: NSObject, NSSecureCoding {
+class ArchiveSubstitutionBase: NSObject, NSSecureCoding {
     static var supportsSecureCoding: Bool { true }
+    required init?(coder: NSCoder) { super.init() }
+    override init() { super.init() }
+    func encode(with coder: NSCoder) {}
+}
+
+final class Substituted: ArchiveSubstitutionBase {
     weak var writer: NSKeyedArchiver?
-    weak var backReference: Substituted?
+    private var getterCalls = 0
 
     init(_ writer: NSKeyedArchiver) { self.writer = writer; super.init() }
-    init?(coder: NSCoder) {
+    required init?(coder: NSCoder) {
         super.init()
-        backReference = coder.decodeObject(of: Substituted.self, forKey: "owner")
     }
     override var classForKeyedArchiver: AnyClass? {
-        writer?.encode(true, forKey: "inGetter")
-        writer?.encodeConditionalObject(self, forKey: "owner")
-        return NSString.self
+        getterCalls += 1
+        if getterCalls == 1 {
+            writer?.encode(true, forKey: "inGetter")
+            writer?.encodeConditionalObject(self, forKey: "owner")
+        }
+        return ArchiveSubstitutionBase.self
     }
-    func encode(with coder: NSCoder) { coder.encode(true, forKey: "inEncoder") }
+    override func encode(with coder: NSCoder) { coder.encode(true, forKey: "inEncoder") }
 }
 
 let substituting = NSKeyedArchiver(requiringSecureCoding: false)
+substituting.setClassName("archive-substitution-base", for: ArchiveSubstitutionBase.self)
 substituting.encode(Substituted(substituting), forKey: "object")
 let envelope = try PropertyListSerialization.propertyList(from: substituting.encodedData, format: nil) as! NSDictionary
 let top = envelope["$top"] as! NSDictionary
 let table = envelope["$objects"] as! NSArray
-check(top.count == 1 && top["object"] != nil)
+check(top.count == 3 && top["object"] != nil && top["owner"] != nil && top["inGetter"] as? Bool == true)
 check(table.count == 3)
 let fields = table[1] as! NSDictionary
-check(fields["inGetter"] as? Bool == true && fields["inEncoder"] as? Bool == true)
-check(fields["$class"] != nil && (table[2] as! NSDictionary)["$classname"] as? String == "NSString")
+check(fields["inGetter"] == nil && fields["owner"] == nil && fields["inEncoder"] as? Bool == true)
+check(fields["$class"] != nil && (table[2] as! NSDictionary)["$classname"] as? String == "archive-substitution-base")
 let restoring = try NSKeyedUnarchiver(forReadingFrom: substituting.encodedData)
-restoring.setClass(Substituted.self, forClassName: "NSString")
+restoring.setClass(Substituted.self, forClassName: "archive-substitution-base")
 let restored = restoring.decodeObject(of: Substituted.self, forKey: "object")
-check(restored != nil && restored?.backReference === restored)
+check(restored != nil && restoring.decodeObject(of: Substituted.self, forKey: "owner") === restored)
 restoring.finishDecoding()
 
 // Y15. The archived collection class is the base. Mapping it back exercises the
