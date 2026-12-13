@@ -2177,7 +2177,8 @@ Foundation/Measurement, the eight class entries under `Foundation/TypeIndex`.
 
 Under ADR-0140 these ten entries (`JSONSerialization`,
 `NSGetSizeAndAlignment(_:_:_:)` and the eight `Unit` classes) are main's, taken
-verbatim: compared with `api-docs/Foundation.json` at main `d276641fa`, each
-entry is the same, key order and values included. The `compileProbe` files they
-name are those of `Foundation/TypeIndex` on main, which reach this branch when it
-lands.
+verbatim. All ten entries were rechecked against `api-docs/Foundation.json`
+at main `eda61e1a1`, including field order and values. The entries name
+`Foundation/TypeIndex` compile probes from main. The corresponding NSCoding
+compile probes and their goldens are retained as coverage without an API
+listing entry naming them.
