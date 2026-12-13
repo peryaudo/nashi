@@ -206,6 +206,10 @@ extension String {
     /// The number of a decimal integer or a decimal or scientific floating-point conversion as
     /// the locale writes it; nil for the other conversions, which the locale does not change.
     static func localizedNumber(_ conversion: UInt8, layout: [UInt8], modifier: [UInt8], word: Int, locale: Locale) -> [UInt8]? {
+        if Locale.Components(identifier: locale.identifier).numberingSystem == .latn,
+           locale.decimalSeparator == nil, locale.groupingSeparator == nil {
+            return nil
+        }
         let (flags, width, precision) = formatFields(layout)
         let value: ICU.NumberValue
         let style: ICU.NumberStyle

@@ -260,8 +260,14 @@ extension String {
         default:
             var bytes = filled(percent + [conversion]) { formatDouble($0, $1, $2, Double(bitPattern: UInt64(UInt(bitPattern: word)))) }
             // __CFStringAppendFormatCore substitutes the radix point after printf sets the width.
-            if let point = bytes.firstIndex(of: UInt8(ascii: ".")), let separator = locale?.decimalSeparator {
-                bytes.replaceSubrange(point...point, with: separator.utf8)
+            if let locale, let point = bytes.firstIndex(of: UInt8(ascii: ".")) {
+                if let separator = locale.decimalSeparator {
+                    bytes.replaceSubrange(point...point, with: separator.utf8)
+                } else if "fFeEgG".utf8.contains(conversion),
+                          Locale.Components(identifier: locale.identifier).numberingSystem == .latn,
+                          locale.groupingSeparator == nil {
+                    bytes.remove(at: point)
+                }
             }
             return bytes
         }

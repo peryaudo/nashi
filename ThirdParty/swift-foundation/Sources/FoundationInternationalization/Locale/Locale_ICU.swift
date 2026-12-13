@@ -922,31 +922,72 @@ internal final class _LocaleICU: _LocaleProtocol, Sendable {
         return usesCelsius ? .celsius : .fahrenheit
     }
 
-    // MARK: - LocaleDecimalSeparator
+    // MARK: - Number separators
 
     var decimalSeparator: String? {
-        lock.withLock { state in
-            guard let nf = state.formatter(for: UNUM_DECIMAL, identifier: identifier, numberSymbols: prefs?.numberSymbols) else {
-                return nil
-            }
-
-            return _withFixedUCharBuffer(size: 32) { buffer, size, status in
-                return unum_getSymbol(nf, UNUM_DECIMAL_SEPARATOR_SYMBOL, buffer, size, &status)
-            }
-        }
+        numberSeparator(UNUM_DECIMAL_SEPARATOR_SYMBOL)
     }
 
-    // MARK: - LocaleGroupingSeparator
-
     var groupingSeparator: String? {
-        lock.withLock { state in
+        numberSeparator(UNUM_GROUPING_SEPARATOR_SYMBOL)
+    }
+
+    private func numberSeparator(_ symbol: UNumberFormatSymbol) -> String? {
+        let components = Locale.Components(identifier: identifier)
+        let numbering = components.numberingSystem
+        let defaultIdentifier = LocaleNumberSeparators.defaultIdentifier(identifier, components: components)
+        if numbering == .latn {
+            var native = Locale.Components(identifier: defaultIdentifier)
+            native.numberingSystem = Locale.NumberingSystem("native")
+            var status = U_ZERO_ERROR
+            if let system = unumsys_open(native.icuIdentifier, &status) {
+                defer { unumsys_close(system) }
+                if status.isSuccess, let name = unumsys_getName(system), String(cString: name) == "latn" {
+                    return nil
+                }
+            }
+        }
+
+        func readSymbol(_ formatter: UnsafePointer<UNumberFormat?>) -> String? {
+            _withFixedUCharBuffer(size: 32) { buffer, size, status in
+                unum_getSymbol(formatter, symbol, buffer, size, &status)
+            }
+        }
+
+        func symbolInRoot(numbering: Locale.NumberingSystem?) -> String? {
+            var root = Locale.Components(identifier: "root")
+            root.numberingSystem = numbering
+            var status = U_ZERO_ERROR
+            guard let formatter = unum_open(UNUM_DECIMAL, nil, 0, root.icuIdentifier, nil, &status) else {
+                return nil
+            }
+            defer { unum_close(formatter) }
+            return readSymbol(UnsafePointer(formatter))
+        }
+
+        return lock.withLock { state in
             guard let nf = state.formatter(for: UNUM_DECIMAL, identifier: identifier, numberSymbols: prefs?.numberSymbols) else {
                 return nil
             }
-
-            return _withFixedUCharBuffer(size: 32) { buffer, size, status in
-                return unum_getSymbol(nf, UNUM_GROUPING_SEPARATOR_SYMBOL, buffer, size, &status)
+            let value = readSymbol(nf)
+            guard numbering != .latn, prefs?.numberSymbols?[UInt32(symbol.rawValue)] == nil,
+                  let recorded = LocaleNumberSeparators.byIdentifier[defaultIdentifier] else {
+                return value
             }
+            if let numbering {
+                let defaultNumbering = Locale.NumberingSystem.defaultNumberingSystem(for: defaultIdentifier)
+                if numbering == defaultNumbering {
+                    return symbol == UNUM_DECIMAL_SEPARATOR_SYMBOL ? recorded.decimal : recorded.grouping
+                }
+                // Numbering systems with their own separators keep them. Otherwise
+                // the recorded separators follow the locale when its default is Latin.
+                guard defaultNumbering == .latn,
+                      let root = symbolInRoot(numbering: nil),
+                      symbolInRoot(numbering: numbering) == root else {
+                    return value
+                }
+            }
+            return symbol == UNUM_DECIMAL_SEPARATOR_SYMBOL ? recorded.decimal : recorded.grouping
         }
     }
 

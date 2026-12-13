@@ -11,6 +11,7 @@
 // regular expressions, normalization and localized numbers.
 
 internal import _FoundationICU
+import FoundationInternationalization
 
 enum ICU {
     static func succeeded(_ status: UErrorCode) -> Bool { status.rawValue <= U_ZERO_ERROR.rawValue }
@@ -357,6 +358,14 @@ enum ICU {
             swift_unum_setSymbol(formatter, UNUM_DECIMAL_SEPARATOR_SYMBOL, units, Int32(units.count), &status)
         }
         guard succeeded(status) else { return nil }
+        if style != .scientific, let sizes = LocaleNumberSeparators.groupingSizes(for: locale) {
+            if let primary = sizes.primary {
+                swift_unum_setAttribute(formatter, UNUM_GROUPING_SIZE, primary)
+            }
+            if let secondary = sizes.secondary {
+                swift_unum_setAttribute(formatter, UNUM_SECONDARY_GROUPING_SIZE, secondary)
+            }
+        }
         func pattern() -> [UInt16] {
             filled { buffer, capacity, status in swift_unum_toPattern(formatter, 0, buffer, capacity, &status) } ?? []
         }

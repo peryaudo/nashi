@@ -994,3 +994,13 @@ Concrete String retains the scalar conversion in FoundationEssentials. The recei
 behavior is recorded by `data_non_lossy_ascii_receivers` (Foundation/String).
 
 Files changed: `Sources/FoundationEssentials/String/StringProtocol+Essentials.swift`.
+
+### `locale-number-separators`
+
+Use the simulator's recorded default locale separators and observed grouping widths
+for String formatting. Locale keeps ICU symbols for numbering overrides that change
+them. The implementation returns nil separators for explicit Latin numbering where
+Latin is the locale's ICU native numbering system, following the sampled cases. See String.md,
+“Format symbols of each locale identifier.”
+
+Files changed: `Sources/FoundationInternationalization/Locale/Locale_ICU.swift`, `Sources/FoundationInternationalization/Locale/Locale_NumberSeparators.swift`.

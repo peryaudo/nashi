@@ -676,8 +676,11 @@ split the text
   (`StringProtocol+Essentials.swift`).
 - The same slices are searched unanchored, forwards and `backwards`, with sets of every
   scalar but q, the lower supplementary scalar, and each indicator:
-  `rangeOfCharacter_surrogate_start_regional_indicator_unanchored`. The answer is open
-  until the golden records it.
+  `rangeOfCharacter_surrogate_start_regional_indicator_unanchored` records 2..<4
+  for the lower pair in both directions at every bound. The first indicator matches
+  in both directions once its full pair is included. The second indicator never matches
+  at the sampled bounds. The inverted set finds the lower pair forwards and the last
+  complete scalar backwards.
 
 `lengthOfBytes(using: .nonLossyASCII)`
 - All four receiver forms count 25 bytes for the mixed ASCII, Latin-1, BMP,
@@ -1079,8 +1082,9 @@ Shift JIS `data(using:allowLossyConversion:)` of half-width katakana with a comb
   (`StringProtocol+Essentials.swift`).
 - `data_shift_jis_lossy_repeated_halfwidth_mark_receivers` puts two or three of U+3099
   and U+309A, alike and mixed, after U+FF76 or U+FF8A and before an ASCII suffix, with one
-  single-mark control, on the same four receiver forms. The number of replacements for
-  a run of several marks is open until the golden records it.
+  single-mark control, on the same four receiver forms. The marked half-width
+  katakana and the entire run of combining voicing marks produce one byte, 63,
+  and the ASCII text survives on both sides where present.
 
 `rangeOfCharacter(from:options:range:)` from a trailing surrogate into a ZWJ grapheme
 - From the trailing surrogate of the first grapheme to either side of the
@@ -1113,7 +1117,8 @@ Swiss French separators with explicit Latin numbering or a region override
   The signed, unsigned and fixed fields use U+2019 for grouping, the fixed
   and scientific fields use a period for the radix, and all three scientific
   fields use uppercase E (`format_locale_grouping_swiss_region_override`).
-  Matching these identifier variants remains part of the locale data gap in X4.
+  The two goldens distinguish explicit Latin numbering from a region override
+  even though both use Latin digits.
 
 Format symbols of each locale identifier
 - The pages give no table of the separators, digits and exponent symbol a
@@ -1125,14 +1130,30 @@ Format symbols of each locale identifier
   value of `Locale.availableIdentifiers` in the Linux Swift 6.4.3 toolchain,
   sorted and written into the probes so that both platforms are asked the
   same questions. Identifiers only the simulator lists are not covered.
-- Numbering systems and region overrides are sampled, not covered whole:
-  `format_locale_symbols_explicit_latin` asks whether the missing separators
-  of `fr-CH-u-nu-latn` also occur outside Swiss French,
-  `format_locale_symbols_numbering_systems` whether the separators follow the
-  numbering system or the language, and
-  `format_locale_symbols_region_override` whether `rg` gives the symbols of
-  the language in the named region.
-- These answers are the oracle data for the locale data gap in X4.
+- `format_locale_symbols_explicit_latin` records nil separators, no grouping or
+  radix, and lowercase e in the five samples whose ICU native numbering
+  uses Latin digits. The Arabic, Persian and Bengali samples keep comma
+  grouping, a period radix and uppercase E, with the grouping widths and sign
+  marks shown in that golden. The default Bengali sample also formats with
+  Latin digits (`format_locale_symbols_domain_1`), so the displayed default
+  digits alone do not distinguish these cases.
+- `format_locale_symbols_numbering_systems` records U+066C and U+066B for
+  Arabic and extended Arabic numbering in the sampled locales. Devanagari and
+  Thai numbering keep the default grouping and radix symbols in those same
+  samples, including U+2019 and a period for Swiss French.
+- `format_locale_symbols_region_override` records U+2019 and a period for
+  German and Italian with a Swiss region override, but ASCII apostrophe and a
+  period for English with the same override. The French override samples
+  use U+202F and a comma. The English override to India gives 3-then-2 digit
+  grouping, and the English override to Germany gives period grouping and
+  a comma radix.
+- In the default list, `format_locale_symbols_domain_3` records U+202F
+  grouping and a comma radix for `ff_Latn_BF`, and a comma and period for
+  `ff_Latn_GH`. `format_locale_symbols_domain_4` records 3-then-2 grouping in
+  `kok_Deva_IN`. The target takes decimal and grouping symbols and the
+  grouping widths visible in the signed sample from the complete recorded
+  list. ICU still supplies symbols and patterns outside the recorded
+  domain and attributes the samples leave undecided.
 
 ## Ended the process
 
@@ -1149,6 +1170,25 @@ The shorter probes `data_latin1_lossy_precomposed` and
 also succeeded with combining marks (`data_ascii_lossy_latin_combining`).
 
 ## Not probed
+
+- For `rangeOfCharacter` on a nonzero-origin slice, does the split lower pair
+  match when the upper bound is immediately before a combining mark inside a
+  supplementary-base grapheme, inside an Indic conjunct, or before an emoji
+  modifier? Check explicit and inverted sets with both directions and anchoring.
+- For lossy Shift JIS, does one replacement byte cover a combining voicing
+  run after half-width kana whose full-width equivalent has no voiced form?
+  Check standalone marks, full-width kana and strict conversion as controls.
+- For formatting identifiers outside the default locale list, which digits,
+  symbols and grouping widths apply when an explicit numbering system is the
+  same as the default but is non-Latin, or a numbering override accompanies a
+  region override? Check localized separators and signed, fixed and scientific
+  fields. Compare BCP 47 and ICU spellings of the same script-bearing identifier
+  with those overrides. For the recorded default locales, check shorter integers and runs
+  longer than seven digits to distinguish minimum grouping and repeating widths.
+  For explicit Latin numbering with nil separators, compare signed and unsigned
+  narrow conversions, zero padding and field width in `%+08.2f`, and the radix
+  of `%a` and `%A` with the same formats under implicit numbering.
+
 
 A probe that ends the process gets no golden (PROMPT.md §7.2), and a probe may not depend on
 the current locale (PROMPT.md §7.1), so these stay open; the implementation may do whatever the
@@ -1246,6 +1286,11 @@ exited 0 and reported **956/956 PASS** on the Nashi target.
 With the Swiss French symbols, split-surrogate range changes, and later
 public combination goldens, `make conform FILTER=Foundation/String` exited 0
 and reported **1002/1002 PASS** on the Nashi target.
+
+With the locale-symbol data, split-surrogate search and lossy Shift JIS
+changes above, `make conform FILTER=Foundation/String` exited 0 and reported
+**1028/1028 PASS** on the Nashi target. That includes the 26 String probes
+listed under the toolchain Foundation baseline in `docs/known-gaps.md`.
 
 Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
@@ -1707,9 +1752,8 @@ Oracle results for the target:
   (`format_locale_flags_mixed`). See E8 for `%@` with an `NSNumber`.
   For `fr_CH` and `de_CH`, `%ld|%ld` groups both signs with U+2019
   (`format_locale_integer_grouping_swiss`). Nashi takes separators from
-  `Locale`. Nashi uses the toolchain's ICU data, which supplies U+202F and
-  a comma for default `fr_CH`. Matching the simulator requires locale data
-  coverage across languages, regions, and numbering systems. The probes
+  `Locale`, which uses the recorded default locale symbols in “Format symbols
+  of each locale identifier.” The probes
   `format_locale_swiss_separators_french`, `format_locale_swiss_separators_german`
   and `format_locale_swiss_separators_italian` record both properties and the
   formatted text for each language's default, `arab` and `arabext` numbering.
@@ -1905,8 +1949,10 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   base-relative UTF-16 offsets 2..<4, for both the inverted set of `b`
   and the set containing the pair's scalar. Nashi includes the preceding
   high surrogate for such a lower bound before searching through `NSString`.
-  If the pair ends at a grapheme boundary and the upper bound lands between
-  scalars of a later grapheme, Nashi tests the split initial unit separately.
+  If the pair ends at a grapheme boundary and the upper bound lands inside
+  a later grapheme just before a combining mark, Nashi tests the split initial
+  unit separately. The regional-indicator and ZWJ samples test membership
+  of the whole lower pair instead.
   A match there maps to the whole scalar's range
   (`rangeOfCharacter_surrogate_start_base_end` and
   `rangeOfCharacter_surrogate_receiver_in_pair_unanchored`). When the range ends

@@ -135,7 +135,8 @@ extension StringProtocol {
                 let pairEnd = units.index(after: start)
                 if pairEnd.samePosition(in: base) != nil,
                    end.samePosition(in: base.unicodeScalars) != nil,
-                   end.samePosition(in: base) == nil {
+                   end.samePosition(in: base) == nil,
+                   isMark(base.unicodeScalars[end].value) {
                     splitStart = range.location
                 } else {
                     range.location -= 1

@@ -7,9 +7,14 @@
 struct JapaneseTable {
     private var singles: [UInt8: UInt16] = [:]
     private var pairs: [UInt16: UInt16] = [:]
+    private var foldsVoicingMarks = false
     private var written: [UInt16: [UInt8]] = [:]
 
-    static let shiftJIS = JapaneseTable(decoding: shiftJISDecodingText, encoding: shiftJISEncodingText)
+    static let shiftJIS: JapaneseTable = {
+        var table = JapaneseTable(decoding: shiftJISDecodingText, encoding: shiftJISEncodingText)
+        table.foldsVoicingMarks = true
+        return table
+    }()
     static let japaneseEUC: JapaneseTable = {
         var table = JapaneseTable(decoding: japaneseEUCDecodingText, encoding: japaneseEUCEncodingText)
         // E15: the JIS rows ignore the trail's high bit. The other two rows use all 256 trails.
@@ -72,8 +77,15 @@ struct JapaneseTable {
     /// pair among them) is a question mark when `lossy` and makes the result nil otherwise.
     func encode(_ units: [UInt16], lossy: Bool) -> [UInt8]? {
         var bytes: [UInt8] = []
-        for unit in units {
-            if let unitBytes = written[unit] {
+        var remaining = units[...]
+        while let unit = remaining.popFirst() {
+            if lossy, foldsVoicingMarks, (0xFF66...0xFF9D).contains(unit),
+               let next = remaining.first, (0x3099...0x309A).contains(next) {
+                // String.md: a half-width katakana with a run of combining
+                // voicing marks uses one replacement byte.
+                remaining = remaining.drop(while: { (0x3099...0x309A).contains($0) })
+                bytes.append(0x3F)
+            } else if let unitBytes = written[unit] {
                 bytes += unitBytes
             } else if lossy {
                 bytes.append(0x3F)
