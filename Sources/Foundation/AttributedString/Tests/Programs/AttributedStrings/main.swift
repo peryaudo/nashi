@@ -68,4 +68,20 @@ span = NSMakeRange(-1, -1)
 let attributes = edited.attributes(at: 1, effectiveRange: &span)
 check((attributes[key] as? Mark)?.number == 7 && span == whole)
 check(edited.isEqual(to: original))
+
+// M4, L2, E3. A single addition can cross several existing runs.
+let split = NSMutableAttributedString(string: "abc")
+split.addAttribute(extra, value: 1, range: middle)
+split.addAttribute(key, value: Mark(number: 9), range: whole)
+span = NSMakeRange(-1, -1)
+let added = split.attribute(key, at: 1, longestEffectiveRange: &span, in: whole)
+check((added as? Mark)?.number == 9 && span == whole)
+check(split.isEqual(to: split.copy() as! NSAttributedString))
+seen = []
+split.enumerateAttribute(key, in: whole) { _, part, _ in seen.append(part) }
+check(seen == [whole])
+split.removeAttribute(extra, range: middle)
+seen = []
+split.enumerateAttributes(in: whole) { _, part, _ in seen.append(part) }
+check(seen == [whole])
 print("checks: \(checks)")

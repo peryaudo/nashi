@@ -571,6 +571,8 @@ A trailing star denotes every public probe with that prefix.
   Apply such a structure to all of `abc`, check equality with a mutable copy,
   then add a second key to the middle character of the copy. Record the first
   key's longest range and enumeration ranges, and cast the value back to its type.
+  Repeat with the middle character marked first, then add the structure in one
+  call across the three runs. The target shares one identity across that addition.
 - X4. The target checks the range even when empty for `setAttributes`,
   `addAttributes`, `removeAttribute` and replacement with an attributed string,
   following [MSm]. To test each call separately, use (7, 0) on `abcdef` with

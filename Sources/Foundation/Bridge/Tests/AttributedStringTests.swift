@@ -10,6 +10,6 @@ final class AttributedStringTests: XCTestCase {
 
     func testReentrantReadsReverseDeletionAndStoredValueIdentity() throws {
         let programs = repository.appendingPathComponent("Sources/Foundation/AttributedString/Tests/Programs")
-        try expectChecks(15, of: try FrameworkBuild.made().program("AttributedStrings", in: programs))
+        try expectChecks(19, of: try FrameworkBuild.made().program("AttributedStrings", in: programs))
     }
 }
