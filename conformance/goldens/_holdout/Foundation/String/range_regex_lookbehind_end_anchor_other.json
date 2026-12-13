@@ -1,0 +1,328 @@
+{
+  "probe": "Foundation/String/range_regex_lookbehind_end_anchor_other",
+  "records": [
+    {
+      "key": "nil beforeMarks end",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil beforeMarks dotEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil beforeMarks ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil beforeMarks notAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil beforeMarks aheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil beforeMarks notAheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil beforeMarks aheadPlus",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil beforeMarks notAheadPlus",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil betweenMarks end",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil betweenMarks dotEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil betweenMarks ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil betweenMarks notAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil betweenMarks aheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil betweenMarks notAheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil betweenMarks aheadPlus",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil betweenMarks notAheadPlus",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil afterMarks end",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil afterMarks dotEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil afterMarks ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil afterMarks notAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil afterMarks aheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil afterMarks notAheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil afterMarks aheadPlus",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil afterMarks notAheadPlus",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil pastPlus end",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil pastPlus dotEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil pastPlus ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil pastPlus notAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil pastPlus aheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil pastPlus notAheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil pastPlus aheadPlus",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil pastPlus notAheadPlus",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE beforeMarks end",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE beforeMarks dotEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE beforeMarks ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE beforeMarks notAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE beforeMarks aheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE beforeMarks notAheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE beforeMarks aheadPlus",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE beforeMarks notAheadPlus",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE betweenMarks end",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE betweenMarks dotEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE betweenMarks ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE betweenMarks notAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE betweenMarks aheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE betweenMarks notAheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE betweenMarks aheadPlus",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE betweenMarks notAheadPlus",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE afterMarks end",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE afterMarks dotEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE afterMarks ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE afterMarks notAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE afterMarks aheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE afterMarks notAheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE afterMarks aheadPlus",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE afterMarks notAheadPlus",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE pastPlus end",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE pastPlus dotEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE pastPlus ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE pastPlus notAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE pastPlus aheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE pastPlus notAheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE pastPlus aheadPlus",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE pastPlus notAheadPlus",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f511e6375c1cff1126a93ff10dc1dbb170f762051d420239c6effc887e548db0"
+}

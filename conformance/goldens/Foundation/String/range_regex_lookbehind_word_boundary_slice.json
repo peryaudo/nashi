@@ -1,0 +1,308 @@
+{
+  "probe": "Foundation/String/range_regex_lookbehind_word_boundary_slice",
+  "records": [
+    {
+      "key": "nil sliceHoldsX unanchored behind",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "nil sliceHoldsX unanchored behindBoundary",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "nil sliceHoldsX unanchored behindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceHoldsX unanchored notBehindBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceHoldsX unanchored notBehindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceHoldsX anchored behind",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "nil sliceHoldsX anchored behindBoundary",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "nil sliceHoldsX anchored behindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceHoldsX anchored notBehindBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceHoldsX anchored notBehindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceEqualsRange unanchored behind",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceEqualsRange unanchored behindBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceEqualsRange unanchored behindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceEqualsRange unanchored notBehindBoundary",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "nil sliceEqualsRange unanchored notBehindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceEqualsRange anchored behind",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceEqualsRange anchored behindBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceEqualsRange anchored behindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceEqualsRange anchored notBehindBoundary",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "nil sliceEqualsRange anchored notBehindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceHoldsX unanchored behind",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "en_US sliceHoldsX unanchored behindBoundary",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "en_US sliceHoldsX unanchored behindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceHoldsX unanchored notBehindBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceHoldsX unanchored notBehindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceHoldsX anchored behind",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "en_US sliceHoldsX anchored behindBoundary",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "en_US sliceHoldsX anchored behindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceHoldsX anchored notBehindBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceHoldsX anchored notBehindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceEqualsRange unanchored behind",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceEqualsRange unanchored behindBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceEqualsRange unanchored behindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceEqualsRange unanchored notBehindBoundary",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "en_US sliceEqualsRange unanchored notBehindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceEqualsRange anchored behind",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceEqualsRange anchored behindBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceEqualsRange anchored behindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceEqualsRange anchored notBehindBoundary",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "en_US sliceEqualsRange anchored notBehindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR sliceHoldsX unanchored behind",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "tr_TR sliceHoldsX unanchored behindBoundary",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "tr_TR sliceHoldsX unanchored behindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR sliceHoldsX unanchored notBehindBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR sliceHoldsX unanchored notBehindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR sliceHoldsX anchored behind",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "tr_TR sliceHoldsX anchored behindBoundary",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "tr_TR sliceHoldsX anchored behindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR sliceHoldsX anchored notBehindBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR sliceHoldsX anchored notBehindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR sliceEqualsRange unanchored behind",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR sliceEqualsRange unanchored behindBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR sliceEqualsRange unanchored behindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR sliceEqualsRange unanchored notBehindBoundary",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "tr_TR sliceEqualsRange unanchored notBehindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR sliceEqualsRange anchored behind",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR sliceEqualsRange anchored behindBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR sliceEqualsRange anchored behindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR sliceEqualsRange anchored notBehindBoundary",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "tr_TR sliceEqualsRange anchored notBehindNoBoundary",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b88ff7463213c78cc18081e59ecdbe5bf09f26df877cf981a2c100117976f10"
+}

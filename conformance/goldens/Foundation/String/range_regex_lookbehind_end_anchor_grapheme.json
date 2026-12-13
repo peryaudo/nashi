@@ -1,0 +1,368 @@
+{
+  "probe": "Foundation/String/range_regex_lookbehind_end_anchor_grapheme",
+  "records": [
+    {
+      "key": "nil beforeMark end",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "nil beforeMark dotEnd",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "nil beforeMark ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil beforeMark notAhead",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "nil beforeMark aheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil beforeMark notAheadEnd",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "nil beforeMark aheadDash",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil beforeMark notAheadDash",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil afterMark end",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil afterMark dotEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil afterMark ahead",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "nil afterMark notAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil afterMark aheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil afterMark notAheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil afterMark aheadDash",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil afterMark notAheadDash",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "nil pastDash end",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil pastDash dotEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil pastDash ahead",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "nil pastDash notAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil pastDash aheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil pastDash notAheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil pastDash aheadDash",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "nil pastDash notAheadDash",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US beforeMark end",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US beforeMark dotEnd",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US beforeMark ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US beforeMark notAhead",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US beforeMark aheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US beforeMark notAheadEnd",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US beforeMark aheadDash",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US beforeMark notAheadDash",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US afterMark end",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US afterMark dotEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US afterMark ahead",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US afterMark notAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US afterMark aheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US afterMark notAheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US afterMark aheadDash",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US afterMark notAheadDash",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "en_US pastDash end",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US pastDash dotEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US pastDash ahead",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US pastDash notAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US pastDash aheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US pastDash notAheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US pastDash aheadDash",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "en_US pastDash notAheadDash",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR beforeMark end",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "tr_TR beforeMark dotEnd",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "tr_TR beforeMark ahead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR beforeMark notAhead",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "tr_TR beforeMark aheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR beforeMark notAheadEnd",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "tr_TR beforeMark aheadDash",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR beforeMark notAheadDash",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR afterMark end",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR afterMark dotEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR afterMark ahead",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "tr_TR afterMark notAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR afterMark aheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR afterMark notAheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR afterMark aheadDash",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR afterMark notAheadDash",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "tr_TR pastDash end",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR pastDash dotEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR pastDash ahead",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "tr_TR pastDash notAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR pastDash aheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR pastDash notAheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR pastDash aheadDash",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "tr_TR pastDash notAheadDash",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d45869e4bb3e0dd4f8b20fee82e6c7bc8f03728c3a97289ae8243780e6d313c7"
+}

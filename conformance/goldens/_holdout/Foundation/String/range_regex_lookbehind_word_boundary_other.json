@@ -1,0 +1,208 @@
+{
+  "probe": "Foundation/String/range_regex_lookbehind_word_boundary_other",
+  "records": [
+    {
+      "key": "nil sliceHoldsMN forward behind",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "nil sliceHoldsMN forward behindBoundary",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "nil sliceHoldsMN forward behindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceHoldsMN forward notBehindBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceHoldsMN forward notBehindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceHoldsMN anchored behind",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "nil sliceHoldsMN anchored behindBoundary",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "nil sliceHoldsMN anchored behindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceHoldsMN anchored notBehindBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceHoldsMN anchored notBehindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceEqualsRange forward behind",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceEqualsRange forward behindBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceEqualsRange forward behindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceEqualsRange forward notBehindBoundary",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "nil sliceEqualsRange forward notBehindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceEqualsRange anchored behind",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceEqualsRange anchored behindBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceEqualsRange anchored behindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceEqualsRange anchored notBehindBoundary",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "nil sliceEqualsRange anchored notBehindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE sliceHoldsMN forward behind",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "de_DE sliceHoldsMN forward behindBoundary",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "de_DE sliceHoldsMN forward behindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE sliceHoldsMN forward notBehindBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE sliceHoldsMN forward notBehindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE sliceHoldsMN anchored behind",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "de_DE sliceHoldsMN anchored behindBoundary",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "de_DE sliceHoldsMN anchored behindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE sliceHoldsMN anchored notBehindBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE sliceHoldsMN anchored notBehindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE sliceEqualsRange forward behind",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE sliceEqualsRange forward behindBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE sliceEqualsRange forward behindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE sliceEqualsRange forward notBehindBoundary",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "de_DE sliceEqualsRange forward notBehindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE sliceEqualsRange anchored behind",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE sliceEqualsRange anchored behindBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE sliceEqualsRange anchored behindNoBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "de_DE sliceEqualsRange anchored notBehindBoundary",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "de_DE sliceEqualsRange anchored notBehindNoBoundary",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1dab90696ad9c163a5975c131b7542804037698e57ee3eee08325c6e046c610a"
+}
