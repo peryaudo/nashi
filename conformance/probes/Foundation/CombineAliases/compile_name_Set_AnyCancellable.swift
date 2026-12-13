@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
-// U4: whether a set of AnyCancellable can be written with only Foundation imported.
+// U4: the type that Set<AnyCancellable> names. The name is not in scope with only Foundation imported (memo,
+// "Names that need import Combine"), so this file imports Combine too.
 import Foundation
+import Combine
 import ProbeKit
 
 func probe_Foundation_CombineAliases_compile_name_Set_AnyCancellable(_ r: Recorder) {
-    let cancellables = Set<AnyCancellable>()
-    _ = cancellables
-    r.record("compiled", true)
+    r.record("type", String(reflecting: Set<AnyCancellable>.self))
 }

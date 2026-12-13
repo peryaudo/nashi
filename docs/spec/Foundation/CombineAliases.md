@@ -82,6 +82,21 @@ for the page `https://developer.apple.com/documentation/<path>`).
   `compiled` = true). These goldens show that the names resolve; they record nothing about which
   type they resolve to.
 
+## Names that need import Combine
+
+The oracle's first run of this area (result `001797185761803-dc420f90`, probe sources of commit
+aeb8e16b5) did not build seven probes that imported only `Foundation`, each with a "cannot find
+... in scope" error for the name: `AnyCancellable` (also inside `Set<AnyCancellable>`), `Just`,
+`PassthroughSubject`, `Publisher`, and `ObservableObjectPublisher` (also in the comparison of U3).
+This answers the Foundation-only half of U3 and U4: those names are not visible, so Foundation
+does not re-export Combine and Nashi declares only the two aliases. A build failure leaves no
+golden; the seven probes now import `Combine` too and record what each name denotes.
+
+Caveat for U5: the probes of an area are compiled as one module, and without Swift's member
+import visibility rule an extension member can be found through another file's import
+(https://github.com/swiftlang/swift-evolution/blob/main/proposals/0444-member-import-visibility.md),
+so the `compile_member_*` goldens do not show that a lone Foundation-only file finds those members.
+
 ## Unspecified: confirm with a probe
 
 Each item states the inputs; the probe records the values named.
