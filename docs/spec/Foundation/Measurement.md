@@ -977,8 +977,9 @@ For each class three probes, with every unit of the class in one probe; doubles 
 - U10 The meters archive stores `NS.specifier` as a two-byte binary plist integer.
   Replacing the field with the real 1280 yields `NSCocoaErrorDomain` 4865. Integer values
   0, 1280, 1536 and 9999 all decode as separate meters-shaped objects and re-encode
-  the supplied integer. U7 and U9's failed rewrites do not establish a restriction on the
-  integer value (`unit_coder_reread_specifier_type`).
+  the supplied integer (`unit_coder_reread_specifier_type`). The numeric values reported
+  by U7 and U9 leave the plist scalar type unspecified. U10 directly compares the same
+  value encoded as an integer and as a real.
 
 ### Not probed (unit members)
 
