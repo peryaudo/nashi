@@ -1018,6 +1018,11 @@ pairwise probes exercise selected pairs. All three groups record doubles as bits
   and 1000000.5, the signed hash is the next integer's contribution minus 2⁶³
   (`nsmeasurement_hash_values`). Together with N6 and N7, these samples support
   mixing a rounded whole magnitude with its signed fractional remainder.
+- N9 The raw hashes directly below and at 0.5 match. The raw hashes immediately
+  below, at, and above each of 1.5 and 1000000.5 are distinct, as is the raw hash
+  immediately above 0.5 (`nsmeasurement_hash_half_boundary`). These observations
+  support adding 0.5 before flooring the fractional magnitude and bounding the
+  negative remainder at −0.5 before scaling.
 - U11 The tested `NSData` and runtime-created `NSNumber` subclasses inherit a true
   `supportsSecureCoding` and archive successfully. The number probe additionally records
   that its `initWithCoder:` implementation differs from its superclass's
