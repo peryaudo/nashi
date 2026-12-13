@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/NSIndexSet/r5_unkeyed_decode_single",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [40, 3]
+      ]
+    },
+    {
+      "key": "requests",
+      "kind": "value",
+      "value": ["value I", "value I", "value I"]
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "error_set",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f157d39dcc5755df8c27bd9dd28f1220a77018ca0f3beb6040b9b45070e434c9"
+}
