@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/n14_percent_2500_path",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/nashi/a%00"
+    },
+    {
+      "key": "fileSystemPath",
+      "kind": "value",
+      "value": "/nashi/a%00"
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [47, 110, 97, 115, 104, 105, 47, 97, 37, 48, 48, 0, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdab7314bfed3da1685ef323611fc932f48d2686d223063e3c100d350180fbc0"
+}
