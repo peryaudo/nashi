@@ -185,7 +185,7 @@ version. Its URL is in `api-docs/Foundation.json`.
 <https://developer.apple.com/documentation/foundation/dates-and-times>
 
 - `DateComponents` (struct, iOS 8.0)
-- `DateComponentsFormatter` (class, iOS 8.0, also on Data Formatting)
+- `DateComponentsFormatter` (class, iOS 8.0, also on Data Formatting; its entry now lies in area Foundation/DateComponentsFormatter)
 - `DateInterval` (struct, iOS 10.0)
 - `DateIntervalFormatter` (class, iOS 8.0, also on Data Formatting)
 - `TimeZone` (struct, iOS 8.0)

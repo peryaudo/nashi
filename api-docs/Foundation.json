@@ -58098,9 +58098,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_DateComponentsFormatter",
-      "membersTranscribed": false
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_class_DateComponentsFormatter"
     },
     {
       "name": "DateIntervalFormatter",
@@ -101164,6 +101163,1089 @@
       "url": "https://developer.apple.com/documentation/foundation/nsstring/compare(_:options:range:locale:)",
       "area": "Foundation/NSString",
       "compileProbe": "Foundation/Locale/explicit_posix_nsstring_standard_width_ordering"
+    },
+    {
+      "name": "DateComponentsFormatter:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension DateComponentsFormatter : CVarArg",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_conforms_CVarArg"
+    },
+    {
+      "name": "DateComponentsFormatter:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension DateComponentsFormatter : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_conforms_CustomDebugStringConvertible"
+    },
+    {
+      "name": "DateComponentsFormatter:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension DateComponentsFormatter : CustomStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_conforms_CustomStringConvertible"
+    },
+    {
+      "name": "DateComponentsFormatter:Equatable",
+      "kind": "conformance",
+      "declaration": "extension DateComponentsFormatter : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_conforms_Equatable"
+    },
+    {
+      "name": "DateComponentsFormatter:Hashable",
+      "kind": "conformance",
+      "declaration": "extension DateComponentsFormatter : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_conforms_Hashable"
+    },
+    {
+      "name": "DateComponentsFormatter:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension DateComponentsFormatter : NSCoding",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_conforms_NSCoding"
+    },
+    {
+      "name": "DateComponentsFormatter:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension DateComponentsFormatter : NSCopying",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_conforms_NSCopying"
+    },
+    {
+      "name": "DateComponentsFormatter:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension DateComponentsFormatter : NSObjectProtocol",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_conforms_NSObjectProtocol"
+    },
+    {
+      "name": "DateComponentsFormatter:Sendable",
+      "kind": "conformance",
+      "declaration": "extension DateComponentsFormatter : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_conforms_Sendable"
+    },
+    {
+      "name": "DateComponentsFormatter:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension DateComponentsFormatter : SendableMetatype",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_conforms_SendableMetatype"
+    },
+    {
+      "name": "DateComponentsFormatter.string(from:)",
+      "kind": "method",
+      "declaration": "func string(from components: DateComponents) -> String?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/string(from:)-9exxn",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_string_from_components"
+    },
+    {
+      "name": "DateComponentsFormatter.string(for:)",
+      "kind": "method",
+      "declaration": "func string(for obj: Any?) -> String?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/string(for:)",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_string_for"
+    },
+    {
+      "name": "DateComponentsFormatter.string(from:to:)",
+      "kind": "method",
+      "declaration": "func string(from startDate: Date, to endDate: Date) -> String?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/string(from:to:)",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_string_from_to"
+    },
+    {
+      "name": "DateComponentsFormatter.string(from:)",
+      "kind": "method",
+      "declaration": "func string(from ti: TimeInterval) -> String?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/string(from:)-7sj4j",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_string_from_timeInterval"
+    },
+    {
+      "name": "DateComponentsFormatter.localizedString(from:unitsStyle:)",
+      "kind": "method",
+      "declaration": "class func localizedString(from components: DateComponents, unitsStyle: DateComponentsFormatter.UnitsStyle) -> String?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/localizedstring(from:unitsstyle:)",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_localizedString_from_unitsStyle"
+    },
+    {
+      "name": "DateComponentsFormatter.allowedUnits",
+      "kind": "property",
+      "declaration": "var allowedUnits: NSCalendar.Unit { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/allowedunits",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_allowedUnits"
+    },
+    {
+      "name": "DateComponentsFormatter.allowsFractionalUnits",
+      "kind": "property",
+      "declaration": "var allowsFractionalUnits: Bool { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/allowsfractionalunits",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_allowsFractionalUnits"
+    },
+    {
+      "name": "DateComponentsFormatter.calendar",
+      "kind": "property",
+      "declaration": "var calendar: Calendar? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/calendar",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_calendar"
+    },
+    {
+      "name": "DateComponentsFormatter.collapsesLargestUnit",
+      "kind": "property",
+      "declaration": "var collapsesLargestUnit: Bool { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/collapseslargestunit",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_collapsesLargestUnit"
+    },
+    {
+      "name": "DateComponentsFormatter.includesApproximationPhrase",
+      "kind": "property",
+      "declaration": "var includesApproximationPhrase: Bool { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/includesapproximationphrase",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_includesApproximationPhrase"
+    },
+    {
+      "name": "DateComponentsFormatter.includesTimeRemainingPhrase",
+      "kind": "property",
+      "declaration": "var includesTimeRemainingPhrase: Bool { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/includestimeremainingphrase",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_includesTimeRemainingPhrase"
+    },
+    {
+      "name": "DateComponentsFormatter.maximumUnitCount",
+      "kind": "property",
+      "declaration": "var maximumUnitCount: Int { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/maximumunitcount",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_maximumUnitCount"
+    },
+    {
+      "name": "DateComponentsFormatter.unitsStyle",
+      "kind": "property",
+      "declaration": "var unitsStyle: DateComponentsFormatter.UnitsStyle { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/unitsstyle-swift.property",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_unitsStyle"
+    },
+    {
+      "name": "DateComponentsFormatter.zeroFormattingBehavior",
+      "kind": "property",
+      "declaration": "var zeroFormattingBehavior: DateComponentsFormatter.ZeroFormattingBehavior { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/zeroformattingbehavior-swift.property",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_zeroFormattingBehavior"
+    },
+    {
+      "name": "DateComponentsFormatter.formattingContext",
+      "kind": "property",
+      "declaration": "var formattingContext: Formatter.Context { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/formattingcontext",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_formattingContext"
+    },
+    {
+      "name": "DateComponentsFormatter.referenceDate",
+      "kind": "property",
+      "declaration": "var referenceDate: Date? { get set }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/referencedate",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_referenceDate"
+    },
+    {
+      "name": "DateComponentsFormatter.getObjectValue(_:for:errorDescription:)",
+      "kind": "method",
+      "declaration": "func getObjectValue(_ obj: AutoreleasingUnsafeMutablePointer<AnyObject?>?, for string: String, errorDescription error: AutoreleasingUnsafeMutablePointer<NSString?>?) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/getobjectvalue(_:for:errordescription:)",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_getObjectValue"
+    },
+    {
+      "name": "DateComponentsFormatter.UnitsStyle",
+      "kind": "enum",
+      "declaration": "enum UnitsStyle",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/unitsstyle-swift.enum",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_type_UnitsStyle"
+    },
+    {
+      "name": "DateComponentsFormatter.UnitsStyle:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension DateComponentsFormatter.UnitsStyle : BitwiseCopyable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/unitsstyle-swift.enum",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_conformances_UnitsStyle"
+    },
+    {
+      "name": "DateComponentsFormatter.UnitsStyle:Equatable",
+      "kind": "conformance",
+      "declaration": "extension DateComponentsFormatter.UnitsStyle : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/unitsstyle-swift.enum",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_conformances_UnitsStyle"
+    },
+    {
+      "name": "DateComponentsFormatter.UnitsStyle:Hashable",
+      "kind": "conformance",
+      "declaration": "extension DateComponentsFormatter.UnitsStyle : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/unitsstyle-swift.enum",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_conformances_UnitsStyle"
+    },
+    {
+      "name": "DateComponentsFormatter.UnitsStyle:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension DateComponentsFormatter.UnitsStyle : RawRepresentable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/unitsstyle-swift.enum",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_conformances_UnitsStyle"
+    },
+    {
+      "name": "DateComponentsFormatter.UnitsStyle:Sendable",
+      "kind": "conformance",
+      "declaration": "extension DateComponentsFormatter.UnitsStyle : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/unitsstyle-swift.enum",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_conformances_UnitsStyle"
+    },
+    {
+      "name": "DateComponentsFormatter.UnitsStyle:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension DateComponentsFormatter.UnitsStyle : SendableMetatype",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/unitsstyle-swift.enum",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_conformances_UnitsStyle"
+    },
+    {
+      "name": "DateComponentsFormatter.UnitsStyle.spellOut",
+      "kind": "case",
+      "declaration": "case spellOut",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/unitsstyle-swift.enum/spellout",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_case_UnitsStyle_spellOut"
+    },
+    {
+      "name": "DateComponentsFormatter.UnitsStyle.full",
+      "kind": "case",
+      "declaration": "case full",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/unitsstyle-swift.enum/full",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_case_UnitsStyle_full"
+    },
+    {
+      "name": "DateComponentsFormatter.UnitsStyle.short",
+      "kind": "case",
+      "declaration": "case short",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/unitsstyle-swift.enum/short",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_case_UnitsStyle_short"
+    },
+    {
+      "name": "DateComponentsFormatter.UnitsStyle.brief",
+      "kind": "case",
+      "declaration": "case brief",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/unitsstyle-swift.enum/brief",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_case_UnitsStyle_brief"
+    },
+    {
+      "name": "DateComponentsFormatter.UnitsStyle.abbreviated",
+      "kind": "case",
+      "declaration": "case abbreviated",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/unitsstyle-swift.enum/abbreviated",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_case_UnitsStyle_abbreviated"
+    },
+    {
+      "name": "DateComponentsFormatter.UnitsStyle.positional",
+      "kind": "case",
+      "declaration": "case positional",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/unitsstyle-swift.enum/positional",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_case_UnitsStyle_positional"
+    },
+    {
+      "name": "DateComponentsFormatter.UnitsStyle.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/unitsstyle-swift.enum/init(rawvalue:)",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_UnitsStyle_init_rawValue"
+    },
+    {
+      "name": "DateComponentsFormatter.UnitsStyle.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_UnitsStyle_rawValue"
+    },
+    {
+      "name": "DateComponentsFormatter.ZeroFormattingBehavior",
+      "kind": "struct",
+      "declaration": "struct ZeroFormattingBehavior",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/zeroformattingbehavior-swift.struct",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_type_ZeroFormattingBehavior"
+    },
+    {
+      "name": "DateComponentsFormatter.ZeroFormattingBehavior:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension DateComponentsFormatter.ZeroFormattingBehavior : BitwiseCopyable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/zeroformattingbehavior-swift.struct",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_conformances_ZeroFormattingBehavior"
+    },
+    {
+      "name": "DateComponentsFormatter.ZeroFormattingBehavior:Equatable",
+      "kind": "conformance",
+      "declaration": "extension DateComponentsFormatter.ZeroFormattingBehavior : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/zeroformattingbehavior-swift.struct",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_conformances_ZeroFormattingBehavior"
+    },
+    {
+      "name": "DateComponentsFormatter.ZeroFormattingBehavior:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension DateComponentsFormatter.ZeroFormattingBehavior : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/zeroformattingbehavior-swift.struct",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_conformances_ZeroFormattingBehavior"
+    },
+    {
+      "name": "DateComponentsFormatter.ZeroFormattingBehavior:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension DateComponentsFormatter.ZeroFormattingBehavior : OptionSet",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/zeroformattingbehavior-swift.struct",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_conformances_ZeroFormattingBehavior"
+    },
+    {
+      "name": "DateComponentsFormatter.ZeroFormattingBehavior:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension DateComponentsFormatter.ZeroFormattingBehavior : RawRepresentable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/zeroformattingbehavior-swift.struct",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_conformances_ZeroFormattingBehavior"
+    },
+    {
+      "name": "DateComponentsFormatter.ZeroFormattingBehavior:Sendable",
+      "kind": "conformance",
+      "declaration": "extension DateComponentsFormatter.ZeroFormattingBehavior : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/zeroformattingbehavior-swift.struct",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_conformances_ZeroFormattingBehavior"
+    },
+    {
+      "name": "DateComponentsFormatter.ZeroFormattingBehavior:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension DateComponentsFormatter.ZeroFormattingBehavior : SendableMetatype",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/zeroformattingbehavior-swift.struct",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_conformances_ZeroFormattingBehavior"
+    },
+    {
+      "name": "DateComponentsFormatter.ZeroFormattingBehavior:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension DateComponentsFormatter.ZeroFormattingBehavior : SetAlgebra",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/zeroformattingbehavior-swift.struct",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_conformances_ZeroFormattingBehavior"
+    },
+    {
+      "name": "DateComponentsFormatter.ZeroFormattingBehavior.default",
+      "kind": "property",
+      "declaration": "static var `default`: DateComponentsFormatter.ZeroFormattingBehavior { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/zeroformattingbehavior-swift.struct/default",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_ZeroFormattingBehavior_default"
+    },
+    {
+      "name": "DateComponentsFormatter.ZeroFormattingBehavior.dropLeading",
+      "kind": "property",
+      "declaration": "static var dropLeading: DateComponentsFormatter.ZeroFormattingBehavior { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/zeroformattingbehavior-swift.struct/dropleading",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_ZeroFormattingBehavior_dropLeading"
+    },
+    {
+      "name": "DateComponentsFormatter.ZeroFormattingBehavior.dropMiddle",
+      "kind": "property",
+      "declaration": "static var dropMiddle: DateComponentsFormatter.ZeroFormattingBehavior { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/zeroformattingbehavior-swift.struct/dropmiddle",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_ZeroFormattingBehavior_dropMiddle"
+    },
+    {
+      "name": "DateComponentsFormatter.ZeroFormattingBehavior.dropTrailing",
+      "kind": "property",
+      "declaration": "static var dropTrailing: DateComponentsFormatter.ZeroFormattingBehavior { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/zeroformattingbehavior-swift.struct/droptrailing",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_ZeroFormattingBehavior_dropTrailing"
+    },
+    {
+      "name": "DateComponentsFormatter.ZeroFormattingBehavior.dropAll",
+      "kind": "property",
+      "declaration": "static var dropAll: DateComponentsFormatter.ZeroFormattingBehavior { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/zeroformattingbehavior-swift.struct/dropall",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_ZeroFormattingBehavior_dropAll"
+    },
+    {
+      "name": "DateComponentsFormatter.ZeroFormattingBehavior.pad",
+      "kind": "property",
+      "declaration": "static var pad: DateComponentsFormatter.ZeroFormattingBehavior { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/zeroformattingbehavior-swift.struct/pad",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_ZeroFormattingBehavior_pad"
+    },
+    {
+      "name": "DateComponentsFormatter.ZeroFormattingBehavior.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/datecomponentsformatter/zeroformattingbehavior-swift.struct/init(rawvalue:)",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_ZeroFormattingBehavior_init_rawValue"
+    },
+    {
+      "name": "DateComponentsFormatter.ZeroFormattingBehavior.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_ZeroFormattingBehavior_rawValue"
+    },
+    {
+      "name": "DateComponentsFormatter.ZeroFormattingBehavior.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "requirementOf": "SetAlgebra",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/setalgebra/init()",
+      "area": "Foundation/DateComponentsFormatter",
+      "compileProbe": "Foundation/DateComponentsFormatter/compile_ZeroFormattingBehavior_init"
     }
   ]
 }
