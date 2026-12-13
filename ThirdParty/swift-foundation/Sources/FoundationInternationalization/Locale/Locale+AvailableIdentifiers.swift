@@ -1,5 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
+#if canImport(FoundationEssentials)
+import FoundationEssentials
+#endif
+
 extension Locale {
     // Membership from the simulator’s complete sorted lists (Foundation/Locale memo, U17).
     internal static let availableIdentifierSet: Set<String> = [
