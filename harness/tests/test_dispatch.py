@@ -3489,7 +3489,8 @@ if session and task.endswith("Finish the task and give your final answer."):
         task = "context"
 if task == "always-context":
     if not session:
-        sys.exit("Fresh attempt failed")
+        print(json.dumps({"is_error": True, "result": "Fresh attempt failed"}))
+        sys.exit(1)
     task = "context-after-work"
 if session and task in ("limit", "context", "context-after-work", "api"):
     error, status = {
