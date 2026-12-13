@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_skips_package_descendants",
+  "records": [
+    {
+      "key": "skipsPackages",
+      "kind": "value",
+      "value": ["plain", "plain/inner", "x.app"]
+    },
+    {
+      "key": "noOptions",
+      "kind": "value",
+      "value": ["plain", "plain/inner", "x.app", "x.app/inner"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c8952e15f892df80743f983adb835820c3ff7ea7c8db2036f97ef5982d40b53"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/enumerator_path_appledouble",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sequence",
+      "kind": "value",
+      "value": ["._v", ".plain", "v"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a956eb5c4e865dd1bd0e738cec159c32b770647bd32a88233362fd699af7f3e2"
+}
