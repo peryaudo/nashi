@@ -15,8 +15,8 @@ Nothing is quoted. "Unspecified" marks what the sources leave open. Each item st
 that make the open answers differ and what a probe records to tell them apart (R59). When the
 oracle disagrees with a documented statement, the oracle decides (PROMPT.md §3).
 
-The oracle has not yet run any probe of this area, so no item has an answer.
-"Observed" is empty until goldens exist (R70).
+“Observed” gives the oracle answers by item and public probe. The original questions below
+include some inputs that the resulting probes leave open.
 
 ## Sources
 
@@ -113,11 +113,12 @@ requirements of the protocol (`retain`, `release`, `autorelease`, `retainCount`,
   `Sources/Foundation/Root/include/Foundation/NSObject.h`, and `NSZone` in `NSZone.h` next
   to it.
 - `NSStringFromClass(_:)` is in `Sources/Foundation/Root/Description.swift`.
-- `NSClassFromString(_:)`, `NSStringFromSelector(_:)` and `NSSelectorFromString(_:)` were
-  declared by this item in `Sources/Foundation/Root/Names.swift`. Their bodies are
-  `nashiUnimplemented`.
-- `docs/known-gaps.md` lists the class methods `description()` and `debugDescription()` as
-  traps.
+- `Sources/Foundation/Root/Names.swift` uses `objc_lookUpClass` for `NSClassFromString(_:)`
+  and the runtime-backed `Selector` for both selector conversions.
+- The target's objc4 supplies the root methods for identity, hashing, introspection, message
+  sends and copying. `Sources/ObjCRuntime/NSObject.m` calls Foundation for the class and
+  instance descriptions. The Swift printing conformances use default implementations on
+  `NSObjectProtocol` so subclasses can override the Objective-C properties.
 
 ### Not in this area
 
@@ -241,9 +242,9 @@ requirements of the protocol (`retain`, `release`, `autorelease`, `retainCount`,
   `NSStringFromClass(type(of: o))`.
 - The probe's classes (`Sub: NSObject`, a subclass of `Sub`, a sibling class, a class with
   `@objc(NamedSub)`, a nested class, a generic class) are declared in the probe itself. A
-  module-qualified name differs between the oracle build and the Linux build only in the module
-  name. So a probe never records a module-qualified name as plain text. It records whether the
-  name equals `String(reflecting: T.self)` or ends with `.T`.
+  top-level class's module varies with the build. Compare its name with
+  `String(reflecting: T.self)` or check for a suffix of `.T`. A private class can also have a
+  file-specific discriminator. S3 and S4 record both parts verbatim (see “Observed”).
 - Selectors: build each with `Selector("...")` or `#selector(...)` and record names through
   `NSStringFromSelector`.
 - Protocols: pass `@objc` protocol metatypes (`NSCopying.self`, the probe's own `@objc protocol
@@ -413,15 +414,101 @@ requirements of the protocol (`retain`, `release`, `autorelease`, `retainCount`,
   `Dictionary` of `NSObject` keys therefore follow those overrides (E4).
 - `perform` returns a value only when the method's result is an object. Methods with no result
   or a non-object result are outside D18.
-- `responds(to:)` and `conforms(to:)` see only what the Objective-C runtime sees. Swift members
-  without `@objc` and non-`@objc` protocols are invisible to them (R2, K3).
-- `NSClassFromString` and `NSStringFromClass` are expected to be inverses for every class a
-  probe declares (R9, R10). Whether that holds for nested and generic Swift classes is open.
+- `responds(to:)` and `conforms(to:)` consult the Objective-C runtime (D13–D15, R2, R5).
+- `NSClassFromString` recovers the classes named by `NSStringFromClass` in R10,
+  including the nested class and generic specialization.
 
 ## Observed
 
-None yet. The oracle has not run this area's probes. Answers are added here, with the public
-probes whose goldens show them, after the oracle runs.
+These are the public goldens under `conformance/goldens/Foundation/NSObject/`. Probe names
+omit the `.json` suffix.
+
+### Declarations, equality and hashing
+
+- K1. All 42 `compile_*` probes record `compiled` or `conforms` as true.
+- K2. `k2_class_is_kind`, `k2_class_responds`, `k2_class_perform` and `k2_class_is_equal`
+  accept the four direct class calls. The class is a kind of NSObject, responds to
+  `new`, makes an instance of itself and compares equal to itself.
+- K3. `k3_swift_protocol` asks about NSCopying on a class without that adoption and gets
+  false. It does not try a Swift-only protocol.
+- E1–E3. `e1_identity_basic` gives the identity answers of D3 for both equality spellings.
+  In `e2_hash_relations` the hash is the object's address, differs between the two objects,
+  equals `hashValue` and gives the same final hash when combined directly as via
+  `hash(into:)`. In `e3_class_hash` the root class hash is its address, is stable and differs
+  from the subclass hash.
+- E4–E6. In `e4_point_override` the equal points compare equal even as NSObject, their
+  dictionary lookup succeeds, the three points form two set entries and the first point's
+  hash is 33. In `e5_equal_only_override` the two instances compare equal with different
+  hashes and a plain NSObject does not compare equal. In `e6_optional_compare` two nils
+  and two references to the same object compare equal. Distinct objects and mixed
+  nil/non-nil pairs compare unequal.
+
+### Descriptions
+
+- S1–S2. `s3_debug_default` records equal descriptions and the masked text
+  `<NSObject: 0xADDR>`. `s2_sub_description` matches the class name from `NSStringFromClass`
+  and the instance address in lowercase, unpadded hexadecimal with the `0x` prefix.
+- S3–S4. `s3_override_description` gets D for both properties. In `s3_override_debug`
+  only debug text is G. `s4_string_conversions` uses the description for interpolation
+  and describing, and the debug description for reflecting. For the debug-only subclass,
+  both probes retain the private class name in the default text after masking the address.
+  The two goldens contain `OracleHost` and different file discriminators. The target builds
+  in `ProbeStage`, so those literal strings cannot be compared across the two builds.
+- S5. `s5_class_description` gets NSObject for both root class methods. The subclass's two
+  answers equal its `NSStringFromClass` name.
+
+### Class tests
+
+- C1–C3. `c1_kind_table` includes the class itself and every ancestor. `c1_member_table`
+  includes just the exact class. Both checks are false for the Swift root in
+  `c2_plain_root`. In `c3_class_receivers` the class casts to NSObjectProtocol, is a kind
+  of NSObject but not of Sub, and is a member of neither. This follows D10 and rules out
+  interpreting D8's “same kind” as the class itself.
+- C4–C6. `c4_superclass` gets nil at the root and the direct parent otherwise, for
+  both class and instance calls. `c5_is_subclass` includes the root itself and the
+  tested ancestors, excluding a descendant, a sibling and a Swift root. In
+  `c6_proxy_self` both objects report false for proxy and return themselves.
+
+### Selectors, protocols and names
+
+- R1–R4. `r1_responds_nsobject` finds description, hash, isEqual: and copy. The missing
+  colon, unknown method, copyWithZone: and nil all give false. `r2_responds_sub` finds
+  the exposed method and property accessors only with their correct selectors.
+  `r3_instances_respond` finds inherited description and the subclass's greet on its
+  instances, with false for nil, new and alloc. `r4_class_responds` casts the class
+  successfully and finds new, alloc, description and classHello, excluding greet.
+- R5. `r5_conforms` confirms direct, inherited and refining protocol adoption for both
+  receivers. Implementing the method alone gives false. The root instance reports
+  NSObjectProtocol and lacks NSCopying.
+- R6–R8. `r6_selector_names` gives `isEqual:`, `greet`, `greet:with:`, `customName:`,
+  `prop`, `setProp:`, `a:b:` and the empty name. `r7_selector_from_string` agrees with
+  Selector and #selector, distinguishes the trailing colon and round-trips all six inputs,
+  including spaces and non-ASCII text. `r8_empty_selector` round-trips the empty string.
+- R9. `r9_class_names` gives NSObject, NSString and NSMutableString by those names.
+  The literal's concrete class has a different name from NSString. The top-level Swift
+  name equals its module-qualified reflection, the explicit Objective-C name is
+  NamedSubR9, and the nested and generic names begin with `_Tt` and differ from reflection.
+- R10. `r10_class_from_string` recovers NSObject, NSString, the qualified subclass,
+  the explicitly named class, the nested and generic classes, and the Swift root by
+  its reflected name. The unknown, empty, space-prefixed, lowercase, unqualified subclass
+  and Swift.String names give nil.
+
+### Sending messages and copying
+
+- P1–P3. `p1_perform_description` gets the receiver's description.
+  `p2_perform_with` returns the same object and preserves the string value.
+  `p3_perform_with_with` returns the second object and `p3_nil_argument` distinguishes
+  nil from an object.
+- P4–P6. `p4_perform_side_effect` increments the counter from zero to one.
+  `p5_perform_make` gets a distinct object of kind NSObject. `p6_class_perform`
+  gets a member of the subclass from new through the protocol cast.
+- Y1–Y3. `y1_copy_calls_copy_with` and `y2_mutable_copy` each make one call with a nil
+  zone and return a distinct instance of the expected type with the same field value.
+  `y3_frozen_copy` returns the receiver.
+- Y4–Y6. `y4_undeclared_copy` records neither conformance nor a successful cast nor a
+  response to copyWithZone:. `y5_copying_casts` finds NSCopying on Copier by cast and
+  conformance, excludes NSMutableCopying and finds no NSCopying on NSObject.
+  `y6_zone_selectors` finds neither zone selector on NSObject instances by either query.
 
 ## Not probed
 
@@ -445,3 +532,9 @@ Each case is left out on purpose. The inputs that would settle it are named.
   succeeds.
 - N7. `NSSelectorFromString` with a string that cannot be UTF-8 (unpaired surrogates cannot occur
   in a Swift `String`), and the out-of-memory case of [FSs].
+- N8. K3's non-`@objc` protocol, E5's set count with inconsistent hashes, P2's concrete
+  class for the echoed string and Y4's actual copy call are absent from those goldens.
+- N9. An embedded NUL in `"NSObject\0suffix"` or `"name\0suffix"` would distinguish a
+  rejected or preserved name from the UTF-8 C string prefix used by the runtime calls here.
+  A subclass overriding only the class method `description()` would test whether the
+  inherited class `debugDescription()` follows that override as in D7.

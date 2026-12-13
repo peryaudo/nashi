@@ -68,6 +68,23 @@ do {
         && (object as any CustomStringConvertible).description == object.description, "interpolation, String(describing:), String(reflecting:) and the protocol")
     check(Page().description.hasPrefix("<Root.Page: 0x") && FRNote().description.hasPrefix("<FRNote: 0x"), "a class written in Swift is named with its module")
     check(("text" as NSString).description == "text" && String(describing: "text" as NSString) == "text", "a string describes itself as its contents")
+
+    final class Debugged: NSObject {
+        override var debugDescription: String { "debug" }
+    }
+    let custom = Debugged()
+    let hex = String(UInt(bitPattern: Unmanaged.passUnretained(custom).toOpaque()), radix: 16)
+    let expected = "<\(NSStringFromClass(Debugged.self)): 0x\(hex)>"
+    check(String(describing: custom) == expected && "\(custom)" == expected, "a debug override leaves the default description intact")
+    check(String(reflecting: custom) == "debug", "reflection uses the debug override")
+
+    final class Described: NSObject {
+        override class func description() -> String { "class" }
+        override var description: String { "instance" }
+    }
+    let erased: NSObject = Described()
+    check(Described.debugDescription() == "class" && erased.debugDescription == "instance", "both debug defaults follow description overrides")
+    check(String(describing: erased) == "instance" && String(reflecting: erased) == "instance", "printing an upcast object uses its override")
 }
 
 // Copying.

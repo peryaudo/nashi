@@ -115,6 +115,8 @@ void FRObjectiveCChecks(void) {
     snprintf(expected[1], sizeof expected[1], "<FRNote: %p>", (__bridge void *)described);
     CHECK(FRSame([plain description], expected[0]) && FRSame([described description], expected[1]), "an instance is described by the name of its class and its address");
     CHECK(FRSame([plain debugDescription], expected[0]) && FRSame([described debugDescription], expected[1]), "and its debugDescription is the same");
+    CHECK(FRSame([NSObject description], "NSObject") && FRSame([FRNote description], "FRNote"), "the class description is its name");
+    CHECK(FRSame([NSObject debugDescription], "NSObject") && FRSame([FRNote debugDescription], "FRNote"), "the class debug description is its name");
     FRNote *note = [[FRNote alloc] init];
     note.number = 12;
     FRNote *copy = [note copy];
@@ -145,11 +147,7 @@ void FRObjectiveCChecks(void) {
 void FRReach(const char *what) {
     NSObject *object = [[NSObject alloc] init];
     fflush(stdout);
-    if (strcmp(what, "class-description") == 0) {
-        (void)[NSObject description];
-    } else if (strcmp(what, "class-debugDescription") == 0) {
-        (void)[NSObject debugDescription];
-    } else if (strcmp(what, "methodSignature") == 0) {
+    if (strcmp(what, "methodSignature") == 0) {
         (void)[object methodSignatureForSelector:@selector(init)];
     } else if (strcmp(what, "instanceMethodSignature") == 0) {
         (void)[NSObject instanceMethodSignatureForSelector:@selector(init)];

@@ -34,3 +34,4 @@ Foundation/URLComponents
 Foundation/NSAttributedString
 Foundation/NSURL
 Foundation/ValueClasses
+Foundation/NSObject

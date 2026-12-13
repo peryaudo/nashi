@@ -144,26 +144,26 @@ extension NSObject: CVarArg {
     }
 }
 
-// Printing an NSObject goes through these two, as the class page lists the conformances. Each
+// Default witnesses live on the protocol so that Swift subclasses can override the imported
+// Objective-C properties once Foundation supplies NSString (Foundation/NSObject, S3–S4). Each
 // sends the Objective-C message of its name, so that a class answers with its own method, and
 // reads the string that comes back with the standard library's own reader of an NSString
 // (swiftlang/swift, stdlib/public/core/StringBridge.swift). The root class's methods need
 // Foundation (NSObject.m).
-extension NSObject: CustomStringConvertible, CustomDebugStringConvertible {
+extension NSObject: CustomStringConvertible, CustomDebugStringConvertible {}
+
+extension NSObjectProtocol where Self: NSObject {
     @nonobjc
     public var description: String {
-        NSObject.text(answeredTo: "description", by: self)
+        text(answeredTo: "description")
     }
 
     @nonobjc
     public var debugDescription: String {
-        NSObject.text(answeredTo: "debugDescription", by: self)
+        text(answeredTo: "debugDescription")
     }
 
-    private static func text(answeredTo name: String, by object: NSObject) -> String {
-        guard let answer = object.perform(Selector(name)) else {
-            return ""
-        }
-        return String(_cocoaString: answer.takeUnretainedValue())
+    private func text(answeredTo name: String) -> String {
+        String(_cocoaString: perform(Selector(name)).takeUnretainedValue())
     }
 }

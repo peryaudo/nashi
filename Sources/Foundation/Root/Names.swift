@@ -1,17 +1,16 @@
 // SPDX-License-Identifier: Apache-2.0
-// Class and selector names as strings (docs/spec/Foundation/NSObject.md).
+// Class and selector names as strings (docs/spec/Foundation/NSObject.md, D24–D27).
 
 import ObjectiveC
-internal import NashiRuntime
 
 public func NSClassFromString(_ aClassName: String) -> AnyClass? {
-    nashiUnimplemented("NSClassFromString(_:)")
+    aClassName.withCString { objc_lookUpClass($0) }
 }
 
 public func NSStringFromSelector(_ aSelector: Selector) -> String {
-    nashiUnimplemented("NSStringFromSelector(_:)")
+    aSelector.description
 }
 
 public func NSSelectorFromString(_ aSelectorName: String) -> Selector {
-    nashiUnimplemented("NSSelectorFromString(_:)")
+    Selector(aSelectorName)
 }
