@@ -9,15 +9,14 @@
 //
 // A center holds its registrations in the order they were made. A post takes those the
 // notification meets, in that order, and calls each that is still registered when its turn
-// comes; the simulator decides each of these points (the memo's "Observed"). A
+// comes; the simulator decides each of these points (the memo's "Oracle answers"). A
 // block-based registration holds its center until it is removed; the center holds neither the
 // observer of a selector-based registration nor the sender a registration is filtered by.
-// A registration with a queue is unimplemented: OperationQueue has no member yet.
+// Direct observers run first. The post waits for deliveries on other queues (Q1–Q8).
 
 import ObjectiveC
 import FoundationEssentials
 import Glibc
-internal import NashiRuntime
 
 /// Guards the registrations of every center and the state of every token. No block, no method
 /// of an observer, no load of a weak reference and no release of what a caller handed in runs
@@ -38,7 +37,7 @@ internal enum NotificationLock {
 
 /// What a block-based registration returns. It holds its center and its block until the
 /// registration is removed, which any center does when handed the token.
-internal final class NotificationBlockObserver: NSObject {
+internal final class NotificationBlockObserver: NSObject, @unchecked Sendable {
     fileprivate var center: NotificationCenter?
     fileprivate var block: (@Sendable (Notification) -> Void)?
 
@@ -47,11 +46,18 @@ internal final class NotificationBlockObserver: NSObject {
         self.block = block
         super.init()
     }
+
+    /// A removal clears the block, including for an operation still waiting to run.
+    fileprivate func receive(_ notification: NSNotification) {
+        if let block = NotificationLock.held({ self.block }) {
+            block(Notification._unconditionallyBridgeFromObjectiveC(notification))
+        }
+    }
 }
 
 internal final class NotificationRegistration {
     enum Receiver {
-        case block(NotificationBlockObserver)
+        case block(NotificationBlockObserver, OperationQueue?)
         case method(Selector)
     }
 
@@ -130,11 +136,8 @@ open class NotificationCenter: NSObject, @unchecked Sendable {
     @objc(addObserverForName:object:queue:usingBlock:)
     @discardableResult
     open func addObserver(forName name: NSNotification.Name?, object obj: Any?, queue: OperationQueue?, using block: @escaping @Sendable (Notification) -> Void) -> any NSObjectProtocol {
-        guard queue == nil else {
-            nashiUnimplemented("NotificationCenter.addObserver(forName:object:queue:using:)")
-        }
         let token = NotificationBlockObserver(center: self, block: block)
-        let registration = NotificationRegistration(name: name, sender: obj, receiver: .block(token), observer: nil)
+        let registration = NotificationRegistration(name: name, sender: obj, receiver: .block(token, queue), observer: nil)
         NotificationLock.held { registrations.append(registration) }
         return token
     }
@@ -160,7 +163,7 @@ open class NotificationCenter: NSObject, @unchecked Sendable {
             }
             if let center {
                 center.remove(NotificationLock.held { center.registrations }.filter { registration in
-                    guard case .block(let made) = registration.receiver else {
+                    guard case .block(let made, _) = registration.receiver else {
                         return false
                     }
                     return made === token
@@ -200,9 +203,8 @@ open class NotificationCenter: NSObject, @unchecked Sendable {
         deliver(NSNotification(name: aName, object: anObject, userInfo: nil))
     }
 
-    /// Calls, on the calling thread and in the order of registration, every registration the
-    /// notification meets when the post begins and that is still registered when its turn
-    /// comes. The registrations of observers that are gone are forgotten first.
+    /// Snapshot before matching so that weak loads and callbacks can reenter the center.
+    /// Check membership again at delivery, since an earlier observer may remove a later one.
     private func deliver(_ notification: NSNotification) {
         let name = notification.name.rawValue
         let sender = notification.object.map { $0 as AnyObject }
@@ -216,17 +218,33 @@ open class NotificationCenter: NSObject, @unchecked Sendable {
             }
         }
         remove(abandoned)
+        var pending: [(NotificationBlockObserver, OperationQueue)] = []
         for registration in receiving {
             switch registration.receiver {
-            case .block(let token):
-                if let block = NotificationLock.held({ registration.isRegistered ? token.block : nil }) {
-                    block(Notification._unconditionallyBridgeFromObjectiveC(notification))
+            case .block(let token, let queue):
+                if let queue, queue !== OperationQueue.current {
+                    pending.append((token, queue))
+                } else {
+                    token.receive(notification)
                 }
             case .method(let selector):
-                if NotificationLock.held({ registration.isRegistered }), let observer = registration.observer {
+                if let observer = registration.observer, NotificationLock.held({ registration.isRegistered }) {
                     _ = observer.perform(selector, with: notification)
                 }
             }
+        }
+
+        // Q6: finish direct delivery first. Wait only for this post's operations (D10).
+        nonisolated(unsafe) let posted = notification
+        var deliveries: [BlockOperation] = []
+        for (token, queue) in pending {
+            guard NotificationLock.held({ token.block != nil }) else { continue }
+            let delivery = BlockOperation { token.receive(posted) }
+            deliveries.append(delivery)
+            queue.addOperation(delivery)
+        }
+        for delivery in deliveries {
+            delivery.waitUntilFinished()
         }
     }
 }

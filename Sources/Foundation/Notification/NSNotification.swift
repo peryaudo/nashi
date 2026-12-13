@@ -11,7 +11,6 @@
 
 import ObjectiveC
 import FoundationEssentials
-internal import NashiRuntime
 
 public protocol ReferenceConvertible: CustomDebugStringConvertible, CustomStringConvertible, Hashable, _ObjectiveCBridgeable {
     associatedtype ReferenceType: NSObject, NSCopying
@@ -36,16 +35,17 @@ open class NSNotification: NSObject, NSCopying, NSCoding {
         self.init(name: aName, object: anObject, userInfo: nil)
     }
 
+    // Key spelling and order: Foundation/NSCoding, y10_archive_notification and y10a_calls_notification.
     public required convenience init?(coder: NSCoder) {
         guard let name = coder.decodeObject(of: NSString.self, forKey: "NS.name") else { return nil }
         self.init(name: Name(name as String), object: coder.decodeObject(forKey: "NS.object"),
-                  userInfo: coder.decodeObject(forKey: "NS.userInfo") as? [AnyHashable: Any])
+                  userInfo: coder.decodeObject(forKey: "NS.userinfo") as? [AnyHashable: Any])
     }
 
     open func encode(with coder: NSCoder) {
         coder.encode(name.rawValue, forKey: "NS.name")
         coder.encode(object, forKey: "NS.object")
-        coder.encode(userInfo, forKey: "NS.userInfo")
+        coder.encode(userInfo, forKey: "NS.userinfo")
     }
 
     @objc

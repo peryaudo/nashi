@@ -35,3 +35,4 @@ Foundation/NSAttributedString
 Foundation/NSURL
 Foundation/ValueClasses
 Foundation/NSObject
+Foundation/NotificationCenter
