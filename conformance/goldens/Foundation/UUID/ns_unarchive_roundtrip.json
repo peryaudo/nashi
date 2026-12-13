@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/UUID/ns_unarchive_roundtrip",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [230, 33, 225, 248, 195, 108, 73, 90, 147, 252, 12, 36, 122, 62, 110, 95]
+    },
+    {
+      "key": "isMember",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1242675a49df48b04b9b5fe75d68df9b00d27dbf463613176752fae4eebffc10"
+}

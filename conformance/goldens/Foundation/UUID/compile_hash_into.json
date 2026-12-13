@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/compile_hash_into",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "213b1cb9288e8e6fa9def4a24306d4ad58e11c9f72105317c2dfb1eb3982c316"
+}

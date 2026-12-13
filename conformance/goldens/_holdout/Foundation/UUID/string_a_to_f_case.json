@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/string_a_to_f_case",
+  "records": [
+    {
+      "key": "s",
+      "kind": "value",
+      "value": "ABCDEFAB-CDEF-0000-0000-000000000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b755450d115e52adde67b41510274a31257d14518f1b3565e3935812a29c9435"
+}

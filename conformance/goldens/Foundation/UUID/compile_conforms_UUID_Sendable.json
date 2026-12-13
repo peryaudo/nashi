@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/compile_conforms_UUID_Sendable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a481248f0a9297863375627f0882dba2ad9c914c0ffbd33af8b3b18ccb82be66"
+}

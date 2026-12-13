@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/UUID/ns_class_init",
+  "records": [
+    {
+      "key": "isMember",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isKind",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "__NSConcreteUUID"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9a7258856bd059c3d68009547a8ffc7372fcd239a778a26cf15b1ba9b375b6f"
+}

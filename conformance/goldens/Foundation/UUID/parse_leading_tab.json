@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/parse_leading_tab",
+  "records": [
+    {
+      "key": "uuid",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsuuid",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08cb8e61de90fb553406b7050aa79b386ed9587bdac29f215e845a48e1deb183"
+}

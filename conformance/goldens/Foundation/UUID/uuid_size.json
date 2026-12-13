@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/uuid_size",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "stride",
+      "kind": "value",
+      "value": 16
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6511a3fa99dff503b05545929740401af271e5f860e63546c8dd198d3a5da86c"
+}

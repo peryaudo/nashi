@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/hash_set_distinct",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a381bc9ba61cc32db0fc8a9798ddf3033cea275ccd532b7eb592bf87a007f33"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/parse_nul_then_x",
+  "records": [
+    {
+      "key": "uuid",
+      "kind": "value",
+      "value": [230, 33, 225, 248, 195, 108, 73, 90, 147, 252, 12, 36, 122, 62, 110, 95]
+    },
+    {
+      "key": "nsuuid",
+      "kind": "value",
+      "value": [230, 33, 225, 248, 195, 108, 73, 90, 147, 252, 12, 36, 122, 62, 110, 95]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84e1f6d49ac9d88631e28c95e68d91045a502811d877844d727c17bf06230162"
+}

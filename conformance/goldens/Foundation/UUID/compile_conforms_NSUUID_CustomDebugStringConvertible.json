@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/compile_conforms_NSUUID_CustomDebugStringConvertible",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c4f71a9772a8cf273761b2673221d26a8b03b1614d96d07e236ef787d9a6e29"
+}

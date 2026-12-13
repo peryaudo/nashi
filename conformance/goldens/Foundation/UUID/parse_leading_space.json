@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/parse_leading_space",
+  "records": [
+    {
+      "key": "uuid",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsuuid",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b374b8a6f758c28868c1f5aaee8cb0c4ed8321f7ecd6f05904aad11e3264320"
+}

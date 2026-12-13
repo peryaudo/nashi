@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/ns_isEqual_nil",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6bd5ef8dec324a131b17c995823da66364008901cbf2c0947f6f588a8b9ee472"
+}

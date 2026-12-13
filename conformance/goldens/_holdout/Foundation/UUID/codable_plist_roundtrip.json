@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/codable_plist_roundtrip",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b811fbc115369d897d5b3e499111f61330d20c3f22096a69cee9a0e43b9e4369"
+}

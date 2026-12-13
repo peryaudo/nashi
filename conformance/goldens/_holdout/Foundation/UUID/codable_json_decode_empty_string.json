@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/codable_json_decode_empty_string",
+  "records": [
+    {
+      "key": "case",
+      "kind": "value",
+      "value": "dataCorrupted"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "054a76cfaf36862f4a6b51b61d0066256510b329d834dba5f5af202290387eb8"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/UUID/hash_set_duplicate",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfa8a27cb92c8bb1bc0cbd5720138b27a0c001d3dfbe7eb6c1bbbac29acc14fc"
+}

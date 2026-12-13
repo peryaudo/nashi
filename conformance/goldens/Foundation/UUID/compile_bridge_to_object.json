@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/compile_bridge_to_object",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2aa1137be818e558888f179b859fb3d791f3420ce48629de6d7954a852d1400d"
+}

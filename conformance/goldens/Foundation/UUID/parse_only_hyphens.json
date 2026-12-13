@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/parse_only_hyphens",
+  "records": [
+    {
+      "key": "uuid",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsuuid",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66514c078025384525e46fd089eab5c7216a793402049f95779ab0b7a091d012"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/random_nsuuid_variant_bits",
+  "records": [
+    {
+      "key": "variant10",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7171514ede373dcec511474c5af812d663c979f778b381fed48adbf1417a051e"
+}

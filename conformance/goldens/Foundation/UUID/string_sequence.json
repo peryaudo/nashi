@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/string_sequence",
+  "records": [
+    {
+      "key": "s",
+      "kind": "value",
+      "value": "00010203-0405-0607-0809-0A0B0C0D0E0F"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "117207b8d173269828daaa6d58dcf281c9ad9a948f11004f6dacbbbb437f37a2"
+}

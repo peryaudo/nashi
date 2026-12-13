@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/compile_customMirror",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d1e3d223ad76a95639782cfbb79155b467990f790cfbbb834be50e40beaa987"
+}

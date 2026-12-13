@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/compile_less",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7be5754cdf1480bac865991d1effcfa1efa2ecb6dc15e0ec234fb34524d1fe2e"
+}

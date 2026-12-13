@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/hash_combine_bytes",
+  "records": [
+    {
+      "key": "sameAsBytes",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8328e4fc0eb63a409c373b0a38741cd32c3ce8707bdaf1cf972bf93618f044a"
+}

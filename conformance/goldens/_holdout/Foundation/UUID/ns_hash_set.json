@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/ns_hash_set",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c3db0a935d29d6c0c8c50fe8a5a128a102ad86bba2feb86a9895b5c077c409c"
+}

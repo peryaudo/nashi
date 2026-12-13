@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/less_byte15_1_vs_2",
+  "records": [
+    {
+      "key": "aLessB",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bLessA",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf4580ca6d44291917837219306dc12ba8f0525497b69beb20bad0fbd5d3a8d2"
+}

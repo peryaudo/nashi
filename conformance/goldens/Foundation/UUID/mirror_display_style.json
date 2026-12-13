@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/mirror_display_style",
+  "records": [
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "struct"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97aba7870be3873712769e4e9767826ac14e820d40b3ffa462c9e1f40b6cddef"
+}

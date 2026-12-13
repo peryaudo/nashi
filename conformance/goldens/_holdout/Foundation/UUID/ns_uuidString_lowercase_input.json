@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/ns_uuidString_lowercase_input",
+  "records": [
+    {
+      "key": "s",
+      "kind": "value",
+      "value": "E621E1F8-C36C-495A-93FC-0C247A3E6E5F"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ec19002b12484ea409ba915c2bc834e47e8e8324ce95dff9b6512d3c7bddaed"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/ns_init_coder_nil_key",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ec6d2bc290b7c17ba3fdb8f1109ec03a24c0d02d9e87599d976ec313dad66cc"
+}

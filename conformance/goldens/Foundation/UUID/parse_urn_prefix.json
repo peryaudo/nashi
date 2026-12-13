@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/parse_urn_prefix",
+  "records": [
+    {
+      "key": "uuid",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsuuid",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "655b68ed0907b17a5970d8f49953f9797ce54ea4d06debf2f5c0ea21e8334d4e"
+}

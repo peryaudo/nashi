@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/compile_conforms_NSUUID_NSCoding",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71dcf4b5c422bdd3d647651cb4cabf6999e96cc2d8c2a338f5975b2c7a9568ce"
+}

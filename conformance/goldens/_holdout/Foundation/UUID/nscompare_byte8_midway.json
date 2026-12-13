@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/nscompare_byte8_midway",
+  "records": [
+    {
+      "key": "aToB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "bToA",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "259085722e0fb903d86274ee2cef4e7a0f6b00f6783721125d198af4548c39d2"
+}

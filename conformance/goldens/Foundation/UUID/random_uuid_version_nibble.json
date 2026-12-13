@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/random_uuid_version_nibble",
+  "records": [
+    {
+      "key": "version4",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "557112cda43a8ad5fbb887c0b22555416a4ae57888e54268f2563ba3c62d4232"
+}

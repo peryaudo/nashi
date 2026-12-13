@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/parse_fullwidth_digits",
+  "records": [
+    {
+      "key": "uuid",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsuuid",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7a1db95d88bfec176cf5fcc7eba88b0cf0d2e7762eb935a8998774723818b47"
+}

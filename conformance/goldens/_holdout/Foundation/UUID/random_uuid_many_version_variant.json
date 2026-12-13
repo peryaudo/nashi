@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/UUID/random_uuid_many_version_variant",
+  "records": [
+    {
+      "key": "allVersion4",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "allVariant",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": 20
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78f655b72e3f7e43dd4980f6939bf0f8fe94a438cddff9efb2ba6db15aced4bb"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/ns_archive_uuid_value_root",
+  "records": [
+    {
+      "key": "succeeded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameAsObject",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "815917c0aa0b0766cf935bd02ccced72736d1e822871e976494c8874b452937e"
+}

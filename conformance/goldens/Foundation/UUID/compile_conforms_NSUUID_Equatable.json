@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/compile_conforms_NSUUID_Equatable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "828d554dcf36c83dc1c41585fa1ac927ad7dca7386b20afe885073284e53637f"
+}

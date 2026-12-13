@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/hash_equal_for_equal",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4594708b6dba9ea6227d93d148bb711ddc421850fe9469f56f9ff226ece4e616"
+}

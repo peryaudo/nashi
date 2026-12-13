@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/init_uuid_ff_bytes",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4ed29211b6a71a03966fdd8ab9d60f6791b20df8a227bf249179c5222f40560"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/bridge_same_object_twice",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c148b31dbb909ae3f11e07294c6adce83a8ef4a40332deb2f570ba4d5026b2a"
+}

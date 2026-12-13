@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/uuid_property_first_last",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 15
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee90c8cf345bca830f4db978b4e9e6e14c7f333b1f35d136c2880ee3077d3d9a"
+}

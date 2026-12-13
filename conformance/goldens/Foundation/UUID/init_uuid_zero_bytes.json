@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/init_uuid_zero_bytes",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b220f6e9324c2f50a506b2e2531e6774a3dd2a7dc701feaee6cc3f3fc2537afb"
+}

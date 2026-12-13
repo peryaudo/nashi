@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/ns_supportsSecureCoding",
+  "records": [
+    {
+      "key": "supports",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36766779c99f378979949e6ca8d1b2b14af0068329cdd2b0f7d0f10bc287a672"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/parse_trailing_newline_other",
+  "records": [
+    {
+      "key": "uuid",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsuuid",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbfe810702011dafb933b445fa67f6a7ab1e4e1539d77f9baf5f46dbe94b4fe4"
+}

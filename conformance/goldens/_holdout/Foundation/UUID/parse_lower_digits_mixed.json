@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/parse_lower_digits_mixed",
+  "records": [
+    {
+      "key": "uuid",
+      "kind": "value",
+      "value": [10, 27, 44, 61, 78, 95, 74, 107, 140, 125, 158, 15, 26, 43, 60, 77]
+    },
+    {
+      "key": "nsuuid",
+      "kind": "value",
+      "value": [10, 27, 44, 61, 78, 95, 74, 107, 140, 125, 158, 15, 26, 43, 60, 77]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9aa481309b85a06771430e4481aa520925c46f3ba355ecc8c5da232511d4fec1"
+}

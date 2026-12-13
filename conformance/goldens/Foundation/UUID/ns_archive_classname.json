@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/ns_archive_classname",
+  "records": [
+    {
+      "key": "classnames",
+      "kind": "value",
+      "value": ["NSUUID"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15481f808e798488dd56193d145db66ae5ea9913c08429895230b882a814342d"
+}

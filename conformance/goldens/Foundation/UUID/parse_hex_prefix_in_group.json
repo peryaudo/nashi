@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/parse_hex_prefix_in_group",
+  "records": [
+    {
+      "key": "uuid",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsuuid",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83d89f33c7bea066bc9f479b52265ca0d20409eaad239b48bf97e228344cc71f"
+}

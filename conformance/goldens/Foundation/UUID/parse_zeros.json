@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/parse_zeros",
+  "records": [
+    {
+      "key": "uuid",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    {
+      "key": "nsuuid",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c13de1971466a5865f6f3f04f721b3802261c0ad9f5aeacadf58b0a94d7bc27"
+}

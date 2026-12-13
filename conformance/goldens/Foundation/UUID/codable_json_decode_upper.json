@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/UUID/codable_json_decode_upper",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [
+        [230, 33, 225, 248, 195, 108, 73, 90, 147, 252, 12, 36, 122, 62, 110, 95]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29dfb2aa3175addd703bcf24b683d9bd3ede53879a7c6940c037be9cab871c20"
+}

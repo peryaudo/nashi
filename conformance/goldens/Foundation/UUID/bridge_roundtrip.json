@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/bridge_roundtrip",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7f000847bf0999dd141f10b7ef336d795377f288d2bb2cb5d8e9e76b057122d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/bridge_array_mixed_cast",
+  "records": [
+    {
+      "key": "cast",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23759d83f195f4973f4ab4b2ef1cf878f0925df5d852456b77ea8ccf9ab4ca0f"
+}

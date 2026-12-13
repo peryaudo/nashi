@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/compile_ReferenceType",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af977c3befef9ac94c3e0de6460a33d64f23b508fc6fb3936ae69297ba6a1bca"
+}

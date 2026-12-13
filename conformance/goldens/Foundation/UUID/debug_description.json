@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/debug_description",
+  "records": [
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "00010203-0405-0607-0809-0A0B0C0D0E0F"
+    },
+    {
+      "key": "equalsString",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cc74d7c397559abdaac6e89c30265c7bff0cbfb3e2d02ccff9cc2a59c195dda"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/compile_conforms_UUID_Hashable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa7316532b9e3d37511f6483a738e23d999d7342c8fa6db1dfa3b86232aecfe0"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/ns_copy_zone",
+  "records": [
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5da27688d9e075b43370047bb7bad34d6d35e8a62bb40f13b77100541af25ac5"
+}

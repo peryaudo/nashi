@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/compile_encode_to",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ce6eb3478fe2d190d9d0d5787176d63156209fd1d4a118b13d127b6a646ff31"
+}

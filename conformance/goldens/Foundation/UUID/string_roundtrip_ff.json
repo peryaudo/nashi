@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/string_roundtrip_ff",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f08c8062d815a60901fc17c09d4724983bb88809febe3c94b7b234692c90693"
+}

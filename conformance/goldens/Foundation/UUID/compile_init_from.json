@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/compile_init_from",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd8baf8848133d852624b5f19690775afff778b1e3d3c6dfa564f422bfaa24cb"
+}

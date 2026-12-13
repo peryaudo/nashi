@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/ns_uuidBytes_zero",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b6365bf1a742c168954d13cf105d66ce5575ed824e95ab6b6c2ef55d941fd10"
+}

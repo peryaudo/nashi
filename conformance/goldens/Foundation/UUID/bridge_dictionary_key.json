@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/bridge_dictionary_key",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "def6b9e00b574254119dada1dddddd254a8f023d0b3dee1ef9cc811276a07103"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/equal_two_ways",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "notEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "790842fae15f9fb65c58093269031273f875bde5018eee738911531f3acd200f"
+}

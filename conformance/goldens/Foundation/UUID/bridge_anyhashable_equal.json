@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/bridge_anyhashable_equal",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b848c758c06f3beab68ba99e441e1a012934ee9ea2e8a6add639b2f59cca4d5"
+}

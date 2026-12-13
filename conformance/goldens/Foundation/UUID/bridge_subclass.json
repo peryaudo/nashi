@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/UUID/bridge_subclass",
+  "records": [
+    {
+      "key": "made",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isSub",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c87692410c3bee2fe99b6e4bc14c8b20ed295f63e02a2e710d52c5390b9b3a5f"
+}

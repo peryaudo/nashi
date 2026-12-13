@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/parse_non_hex_letter",
+  "records": [
+    {
+      "key": "uuid",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsuuid",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "984675b6c0df61f0e3eb4c0ea866c9e1ddf5451bcdd6f94124d55a9796fffd8f"
+}

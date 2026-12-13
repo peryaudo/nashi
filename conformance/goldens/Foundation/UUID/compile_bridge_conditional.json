@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/compile_bridge_conditional",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "706dbdb58c1c4691c9176f3d80ef8e4d4d708e81f052eeeb123732689d8949a6"
+}

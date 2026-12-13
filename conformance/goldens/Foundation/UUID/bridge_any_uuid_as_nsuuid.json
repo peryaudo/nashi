@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/bridge_any_uuid_as_nsuuid",
+  "records": [
+    {
+      "key": "cast",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff14c2e61f94b6992abdfbd4d0f47eb4266f59897822fac3a8864a33ca381c67"
+}

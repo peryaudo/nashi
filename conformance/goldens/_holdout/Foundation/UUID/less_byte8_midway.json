@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/less_byte8_midway",
+  "records": [
+    {
+      "key": "aLessB",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bLessA",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d563d1bb8d1680fe6ae713d1b56a3d175c0248855507bd5448fb24e6f2c3f3b0"
+}

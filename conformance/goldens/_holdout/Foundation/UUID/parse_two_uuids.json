@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/parse_two_uuids",
+  "records": [
+    {
+      "key": "uuid",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsuuid",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a5d6825fa27547a1b5638c3672218779144f8b79c8a097024c6c9a50d28e51c"
+}

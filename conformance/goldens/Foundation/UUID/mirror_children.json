@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/mirror_children",
+  "records": [
+    {
+      "key": "children",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "customMirrorChildren",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94f4162443aead0dd73a6c09ec3c4afe57576dac0b75bc5fa99ade2cf94f8be1"
+}

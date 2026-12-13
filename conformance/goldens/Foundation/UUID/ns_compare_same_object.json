@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/ns_compare_same_object",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85c25dfe546c73d921d1ca981678ae6f3d04034534313ab237cbe628228de00f"
+}

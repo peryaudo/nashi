@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/parse_space_in_group",
+  "records": [
+    {
+      "key": "uuid",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsuuid",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49b3724066a332b7c160dea8e28bb3d3e0d5e99b0126b180981833b34beb4e04"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/ns_debug_description",
+  "records": [
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "<__NSConcreteUUID 0x?> 00010203-0405-0607-0809-0A0B0C0D0E0F"
+    },
+    {
+      "key": "containsUUIDString",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bab7da384d45c64b84012e2c027b47e7d1726925db269dc71105708e8dffd0ca"
+}

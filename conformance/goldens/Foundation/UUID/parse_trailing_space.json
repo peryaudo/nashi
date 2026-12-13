@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/parse_trailing_space",
+  "records": [
+    {
+      "key": "uuid",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsuuid",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc92ba6514cd4eafe08795dae700dbd4eb7b81230569db34a089299244bae086"
+}

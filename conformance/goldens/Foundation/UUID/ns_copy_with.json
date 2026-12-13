@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/UUID/ns_copy_with",
+  "records": [
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isNSUUID",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45b0443924bc6ae0c61350ddbcdd05a94f8afb1fbdee401e3b86d75d2c312179"
+}

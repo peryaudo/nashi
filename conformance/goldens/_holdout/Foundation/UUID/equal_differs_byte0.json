@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/equal_differs_byte0",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25a052c5c51a561461ad164de4cc16a00826e54249940d7c01605475eca1dda6"
+}

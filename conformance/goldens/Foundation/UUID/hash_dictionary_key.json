@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/hash_dictionary_key",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc24961c539a483d682272331bf71e8f9be243159c7aaa88a043dbda4b51b75f"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/nscompare_byte15_1_vs_2",
+  "records": [
+    {
+      "key": "aToB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "bToA",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74d045da3fd9a972b5e41c89c8ef908555dbbe85e67f3534b3d06cf74f110d59"
+}

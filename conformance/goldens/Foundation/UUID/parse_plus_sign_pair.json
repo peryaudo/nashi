@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/parse_plus_sign_pair",
+  "records": [
+    {
+      "key": "uuid",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsuuid",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bba36a36539cc8a9b62dc4ca3beed3c4bd8e8f20fac9f1d970fc77364a74973f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/ns_archive_succeeds",
+  "records": [
+    {
+      "key": "succeeded",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6961bae33f56eded9ac7b6330f5600eb8eb675e2050184329ddc2d2f2338ae8b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/string_all_ff",
+  "records": [
+    {
+      "key": "s",
+      "kind": "value",
+      "value": "FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "160c818b4d7fed01e9d3bb9ee4f89649cb17cb24d3a01342bb8659273830871f"
+}

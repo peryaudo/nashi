@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/ns_uuidBytes_nil",
+  "records": [
+    {
+      "key": "allZero",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "version4",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0044b6a300965167285555ba1e530daceba85c910da7800501c18884b06e326"
+}

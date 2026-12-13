@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/nscompare_equal_values",
+  "records": [
+    {
+      "key": "aToB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bToA",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e599b10cf04beacd1cfa2e6f83befb47ef04408f56f59b2c5d212c8c5bfa6bd"
+}

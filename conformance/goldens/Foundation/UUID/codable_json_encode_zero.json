@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/codable_json_encode_zero",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"00000000-0000-0000-0000-000000000000\"]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c10f1a9f77ca5bbf3f187aa8fbab46075ec067917107774d937396ff4b46901"
+}

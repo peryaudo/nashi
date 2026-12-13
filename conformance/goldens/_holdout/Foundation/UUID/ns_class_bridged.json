@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/ns_class_bridged",
+  "records": [
+    {
+      "key": "isMember",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "__NSConcreteUUID"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b26bcfcadab8eb3869e916a476940596508153925d9c155f70386b09fe8cbc3e"
+}

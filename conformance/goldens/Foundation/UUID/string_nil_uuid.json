@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/string_nil_uuid",
+  "records": [
+    {
+      "key": "s",
+      "kind": "value",
+      "value": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14aa558bd8a4ed5d0527359c18cda441dac6cb69b19340e57ecf804ec18e5436"
+}

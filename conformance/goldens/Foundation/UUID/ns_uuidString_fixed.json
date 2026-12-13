@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/ns_uuidString_fixed",
+  "records": [
+    {
+      "key": "s",
+      "kind": "value",
+      "value": "00010203-0405-0607-0809-0A0B0C0D0E0F"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97f23a77f174733203b9bbf0dc112721a14b9ef81b428174ac7d0334213f9378"
+}

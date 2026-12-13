@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/codable_json_decode_no_hyphens",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c0aa140d477b8e3b41e733986d9eaada1cc223c61bdf1875f2852eca21cb814"
+}

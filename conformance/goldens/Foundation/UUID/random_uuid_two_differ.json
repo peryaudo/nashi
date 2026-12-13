@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/random_uuid_two_differ",
+  "records": [
+    {
+      "key": "differ",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed67f16c572f38bb1e108d5de5721343ad840c1a49a8f0547395387fe8d13419"
+}

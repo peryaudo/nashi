@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/hash_differs_for_different",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f52a20667a73b9b13a8264d62709f14109d7df6314a6b2a3d65ab65a7032f187"
+}

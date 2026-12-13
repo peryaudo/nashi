@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/codable_json_decode_number_error",
+  "records": [
+    {
+      "key": "case",
+      "kind": "value",
+      "value": "typeMismatch"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": ["Index 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3017cfd8e8d6f1e62d8c92c94d6f9d82180ae5af6838cf158cb36ef4600483fe"
+}

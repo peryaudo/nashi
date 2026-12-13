@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/UUID/ns_archive_keys",
+  "records": [
+    {
+      "key": "objects",
+      "kind": "value",
+      "value": [
+        ["$class", "NS.uuidbytes"]
+      ]
+    },
+    {
+      "key": "dataValues",
+      "kind": "value",
+      "value": ["Data:0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adb2beb3aa18373ecbb940bf38f37546dd4471e30c0d68a564e459ad592c3321"
+}

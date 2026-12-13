@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/less_equal_values",
+  "records": [
+    {
+      "key": "aLessB",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bLessA",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cf7d58fedff6873d24ef626a88de87caaca0000bd4f21f8b6c21e8f646632c7"
+}

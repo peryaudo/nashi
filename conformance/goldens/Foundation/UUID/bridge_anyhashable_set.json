@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/bridge_anyhashable_set",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97cb202a530bb2b00758a3e46f92a7489f4aa0ddb0116d708e50cdbeab2c9549"
+}

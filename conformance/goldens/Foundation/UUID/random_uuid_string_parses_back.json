@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/random_uuid_string_parses_back",
+  "records": [
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47d033a4b60c877644dc0511d75f668a94a2f4d65e57805687643fb281d66c30"
+}

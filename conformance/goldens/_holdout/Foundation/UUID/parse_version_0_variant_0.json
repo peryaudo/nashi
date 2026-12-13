@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/parse_version_0_variant_0",
+  "records": [
+    {
+      "key": "uuid",
+      "kind": "value",
+      "value": [230, 33, 225, 248, 195, 108, 9, 90, 3, 252, 12, 36, 122, 62, 110, 95]
+    },
+    {
+      "key": "nsuuid",
+      "kind": "value",
+      "value": [230, 33, 225, 248, 195, 108, 9, 90, 3, 252, 12, 36, 122, 62, 110, 95]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd25a922eff4f3193f859bb42b952c4d06c9c029d14a4d2007d5da439a437700"
+}

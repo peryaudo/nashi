@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/equal_same_value",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fedc446a4041e235aebd0b0ee66b8fdfe079bd243a683ae2cf2cd43186e665f0"
+}

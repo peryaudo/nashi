@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/UUID/codable_json_decode_invalid_error",
+  "records": [
+    {
+      "key": "case",
+      "kind": "value",
+      "value": "dataCorrupted"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": ["Index 0"]
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "Attempted to decode UUID from invalid UUID string."
+    },
+    {
+      "key": "underlyingNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d623e4219713a8d81c19bb301adb23fff2649b3a6cbbc9c3bd68e9f1d6c2ef2a"
+}

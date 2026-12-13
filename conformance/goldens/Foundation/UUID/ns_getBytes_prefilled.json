@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/ns_getBytes_prefilled",
+  "records": [
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 170, 170, 170, 170]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0d58b8cbec1c9c95b1dc7ff8521cf01885ad29d678ff8c50d68a3cbe9d498e2"
+}

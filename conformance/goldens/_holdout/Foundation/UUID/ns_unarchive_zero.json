@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/ns_unarchive_zero",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64a188755fff7bea05735f73effefc365c55f3627d86853ff68b40cfcba21017"
+}

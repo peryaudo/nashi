@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/bridge_anyhashable_base",
+  "records": [
+    {
+      "key": "baseIsUUID",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "baseIsNSUUID",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e8f765785a857d36ff73b31ea5b77a9f797eaa074976a8cf1332d71ab62fa50"
+}

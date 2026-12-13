@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/less_sorted_array",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9],
+        [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14aab700756aa2f451bcde9b00ec7231768e707ce235a3f4d3f4fff5da4aedef"
+}

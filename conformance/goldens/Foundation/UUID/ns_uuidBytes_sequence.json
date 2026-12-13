@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/ns_uuidBytes_sequence",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "00010203-0405-0607-0809-0A0B0C0D0E0F"
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6cf22c6434dcef8acfc316bb4a8cbc96e651b53cfaf0d784a2b05b5ac4d5ddf"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/UUID/ns_isEqual_equal_bytes",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "operator",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30a3707244e4d70a1d15a4a90c8543fcbf845187c4ede9782ec734e4193d6b34"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/random_nsuuid_two_differ",
+  "records": [
+    {
+      "key": "differ",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c890395ad07bcb710748d536b3df6331324f26eea6831d24ed68ab316dec20a"
+}

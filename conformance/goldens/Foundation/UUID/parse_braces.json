@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/parse_braces",
+  "records": [
+    {
+      "key": "uuid",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsuuid",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e73435c427e1717588f6f8cbd6ac34302e5fc471959804130489f3fddbb1ebd"
+}

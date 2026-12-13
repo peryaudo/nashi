@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/ns_hash_equal",
+  "records": [
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashValueEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a274f7aafb47e276830961b8e919394d03a1c0bc64010899c69d6e6ca817fc0"
+}

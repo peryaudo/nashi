@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/codable_json_encode_example",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"E621E1F8-C36C-495A-93FC-0C247A3E6E5F\"]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36ebead59f593a2e12ad7087def0f80eacba621dac65a5d4df02b73e142a0d4f"
+}

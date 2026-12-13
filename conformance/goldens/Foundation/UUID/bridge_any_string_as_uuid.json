@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/bridge_any_string_as_uuid",
+  "records": [
+    {
+      "key": "cast",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8435bd61c048950e322ac3147adacbe989a33aa926475b8db7ecbcb3dc80581e"
+}

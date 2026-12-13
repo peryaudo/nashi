@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/codable_json_roundtrip_struct",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "466f8fa056e5a528b0238f0fde97ab0fff9dee39a68e0d0cc8dffd8a6e77f235"
+}
