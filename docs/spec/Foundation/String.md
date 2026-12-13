@@ -534,6 +534,9 @@ Format initializers
 - `%e`, `%E`, `%g` and `%G` with a locale (the separator, the exponent's form, the switch between
   the two forms): `format_locale_exponent`, `format_locale_general`; NaN, the infinities and
   negative zero: `format_locale_special_values`.
+- Whether `%a` and `%A` under a locale take its decimal separator (also the bare one that `#`
+  leaves) and its digits, or keep the printf text that a `nil` locale gives:
+  `format_locale_hex_float`.
 - Whether `%u` and the length modifiers group, and whether `h` and `hh` still truncate:
   `format_locale_unsigned`, `format_locale_length_modifiers`; `%x`, `%X`, `%o`, `%c` and `%C`
   under a locale: `format_locale_hex_octal_character`.
