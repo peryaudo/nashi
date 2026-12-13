@@ -348,11 +348,12 @@ Probe names below are relative to `Foundation/KVC`.
   false for 0.5. The NSString assignments in `s3_bool` and `s3_bool_computed`
   trap in scalar conversion. These results are consistent with dispatch through
   the older `c` encoding.
-  A fresh `python3 toolchain/tests/test_stdlib.py PropertyEncodings` exited 5 in
-  setup with zero tests run. The installed compiler's recorded patch series
-  ends at 0023, while this tree requires 0024. The flow needs a compiler built
-  through 0024, a passing metadata test and fresh target, ProbeKit and probe
-  builds to verify the Boolean setters.
+  The focused `PropertyEncodings` test reproduced the compiler mismatch
+  independently of the KVC judge. It exited 5 in setup with zero tests run:
+  the installed compiler's recorded patch series ends at 0023, while this
+  tree requires 0024. Verification requires a compiler built through 0024
+  and fresh target, ProbeKit and probe builds so the setters under test
+  carry the new encodings.
 
   The same run reports six compile errors in the Point, Size and Rect
   variants of `s8_responder_to_*` and `s8_value_to_*`. The simulator answered
@@ -360,9 +361,10 @@ Probe names below are relative to `Foundation/KVC`.
   `CGPoint`, `CGSize` and `CGRect` are out of scope, before any KVC setter
   can run. The M5 geometry work (PROMPT.md §9.1, with the module boundary
   discussed in `docs/spec/Foundation/CGFloat.md`) must supply those types
-  and make them visible through `import Foundation`. The existing probes
-  then check both a conversion accessor returning the structure and an
-  NSValue carrying its bytes. `s8_responder_to_range` and
+  and make them visible through `import Foundation`. Their type
+  declarations are outside this area's API inventory. For each type, the
+  responder probe checks an accessor returning the structure and the
+  value probe checks an NSValue carrying its bytes. `s8_responder_to_range` and
   `g6_range_set_roundtrip` exercise an NSRange setter on the target.
 - S4. `s4_nil_override` delivers
   the key `i` once and the override sets the integer to −1. S5. `s5_nil_optional` clears
