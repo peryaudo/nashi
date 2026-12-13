@@ -10,7 +10,11 @@
 //
 //===----------------------------------------------------------------------===//
 #if !FOUNDATION_FRAMEWORK
-public struct URLResourceKey {}
+public struct URLResourceKey: Hashable, Sendable {
+    private let name: String
+
+    public static let isPackageKey = Self(name: "NSURLIsPackageKey")
+}
 #endif
 
 #if FOUNDATION_FRAMEWORK

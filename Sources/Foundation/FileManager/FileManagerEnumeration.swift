@@ -66,7 +66,7 @@ extension FileManager {
             shouldDescend = current.hint == .isDirectory && !current.postOrder
                 && !options.contains(.skipsSubdirectoryDescendants)
             if shouldDescend && options.contains(.skipsPackageDescendants) {
-                nashiUnimplemented("FileManager.DirectoryEnumerationOptions.skipsPackageDescendants")
+                shouldDescend = !url.hasSystemPackageExtension
             }
             guard returnsURLs else { return current.path }
             if options.contains(.producesRelativePathURLs) {
@@ -143,3 +143,34 @@ extension FileManager {
 }
 
 extension FileManager.DirectoryEnumerator: @unchecked Sendable {}
+
+// https://developer.apple.com/documentation/foundation/urlresourcevalues/ispackage
+public struct URLResourceValues {
+    public var isPackage: Bool?
+}
+
+extension URL {
+    // https://developer.apple.com/documentation/foundation/url/resourcevalues(forkeys:)
+    public func resourceValues(forKeys keys: Set<URLResourceKey>) throws -> URLResourceValues {
+        guard keys.contains(.isPackageKey) else { return URLResourceValues() }
+        guard isFileURL else {
+            throw CocoaError(.fileReadUnsupportedScheme, userInfo: [NSURLErrorKey: self])
+        }
+        let attributes = try FileManager.default.attributesOfItem(atPath: path)
+        let isDirectory = attributes[.type] as? String == FileAttributeType.typeDirectory.rawValue
+        return URLResourceValues(isPackage: isDirectory && hasSystemPackageExtension)
+    }
+
+    fileprivate var hasSystemPackageExtension: Bool {
+        Self.systemPackageExtensions.contains(pathExtension.lowercased())
+    }
+
+    // The iOS 26.2 package declarations observed in the FileManager memo.
+    private static let systemPackageExtensions: Set<String> = [
+        "app", "appex", "band", "bundle", "dsym", "imovielibrary", "kext", "key",
+        "lpdf", "mdimporter", "menu", "mpkg", "numbers", "pages", "pages-tef",
+        "photoslibrary", "pkg", "plugin", "ppp", "prefpane", "qlgenerator",
+        "rtfd", "saver", "scptd", "service", "systemextension", "template",
+        "theater", "wdgt", "xpc",
+    ]
+}

@@ -860,3 +860,9 @@ Guard weak delegate storage with a mutex. Accessors release the mutex before
 callers can invoke delegate methods, allowing delegate callbacks to reenter FileManager.
 
 Files changed: `Sources/FoundationEssentials/FileManager/SwiftFileManager.swift`.
+
+### `url-package-resource-key`
+
+Give the target's URL resource key identity and expose the documented package key.
+
+Files changed: `Sources/FoundationEssentials/URL/URL.swift`.

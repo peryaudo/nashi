@@ -121,8 +121,9 @@ outside the condition that names Apple's framework build (which the target does 
    `contentsOfDirectory(at:includingPropertiesForKeys:options:)`,
    `enumerator(at:includingPropertiesForKeys:options:errorHandler:)`, `enumerator(atPath:)`,
    `subpaths(atPath:)`, and the class `FileManager.DirectoryEnumerator` (an `NSEnumerator` subclass,
-   `@unchecked Sendable` as D-enum lists `Sendable`) with its six members. `URLResourceKey` is an
-   empty structure in [SF] on the target; the declarations take it as it is.
+   `@unchecked Sendable` as D-enum lists `Sendable`) with its six members. The target adds
+   `isPackageKey` to the vendored `URLResourceKey` and declares `URLResourceValues.isPackage`
+   and `URL.resourceValues(forKeys:)` in the Foundation overlay.
 3. The vendored class inherits `NSObject` on the target. The delegate protocol refines
    `NSObjectProtocol` and Swift default implementations forward URL callbacks to path
    callbacks. The target keeps weak delegate storage. The public `fileExists` overload takes
@@ -258,16 +259,17 @@ The rule Nashi implements, for `skipsPackageDescendants` and `isPackage` alike:
    in either form of B24; they add to the system's.
 3. Every other directory is not a package, whether its extension is unknown to everyone
    (`.zzqpkg`) or absent. What is inside the directory, such as `Contents/Info.plist`, does not
-   matter (`enumerator_url_package_metadata`).
+   matter (`enumerator_url_package_metadata`). The target uses the observed system declarations
+   for both APIs. App-declared types still lack target bundle metadata and oracle coverage.
 4. The system's declarations: no page this memo read lists them all, and the lookups it knows take
    a type identifier or a tag, so no probe can ask for the whole set. Nashi's registry is the
    extensions observed as packages in the enumeration goldens (see U20 under "Observed"):
    `app`, `appex`, `band`, `bundle`, `dsym`, `imovielibrary`, `kext`, `key`, `lpdf`,
    `mdimporter`, `menu`, `mpkg`, `numbers`, `pages`, `pages-tef`, `photoslibrary`, `pkg`,
    `plugin`, `ppp`, `prefpane`, `qlgenerator`, `rtfd`, `saver`, `scptd`, `service`,
-   `systemextension`, `template`, `theater`, `wdgt`, `xpc`. It is data about the pinned system,
-   not a complete list (R68): a system extension nobody sampled is classified as no package on
-   Nashi. An observation of one adds it to the registry.
+   `systemextension`, `template`, `theater`, `wdgt`, `xpc`. The target checks membership in
+   this registry. The oracle may declare additional packages, so matching its full registry
+   still requires the evidence described under "Not probed".
 
 ## Unspecified: confirm with a probe
 
@@ -509,7 +511,7 @@ Packages
   In `enumerator_url_package_metadata`, children of both `.app` directories are skipped,
   with or without `Contents/Info.plist`. Children of both suffixless directories, the `.txt`
   directory with that file, and both `.zzqpkg` directories are visited. The probe records
-  only enumeration, since URL resource values are absent from the API inventory.
+  only enumeration.
   In `enumerator_url_package_root_and_nested`, package skipping starts inside
   an `.app` root and yields its nested `.app` entry without visiting its child.
   From a plain root it yields the `.app` entry and omits its subtree. Without
@@ -521,6 +523,15 @@ Packages
   In `enumerator_url_appledouble`, the URL enumerator skips `._v` and nested `._w` but
   includes the directory `._dir` and visits its child by default. Hidden skipping also excludes
   `._dir`, its child, and `.plain`. Shallow enumeration includes `._dir` and `.plain`.
+
+- U27. `resource_values_package_suffixes` records true for the 30 observed package extensions
+  listed under "Package classification", and false for `framework`, `xcodeproj`, `txt` and
+  `app.bak`. These classifications agree with the enumeration goldens for the shared inputs.
+- U28. `resource_values_empty_key_set` records nil for both a directory with a package
+  extension and a plain directory. `resource_values_missing_item` records Cocoa 260 with
+  POSIX 2 underneath, both with and without a package extension. `resource_values_symlink`
+  records false for a link to a package, a package-named link to a plain directory, and a
+  dangling package-named link.
 
 - U21–U23. `attributes_file_keys`, `attributes_directory_keys` and
   `attributes_symlink_keys` record the same key set, including extension hidden and both file
@@ -555,6 +566,8 @@ Packages
 - App-declared packages (B24, documentation only). The oracle host's `Info.plist` is fixed, so a
   probe source cannot declare a type. A paired oracle app build could compare a directory with the
   same novel extension before and after declaring it.
+- Resource values for non-file URLs and for an empty key set on a missing item. Compare a
+  non-file URL and a missing file URL with `[]` and `[.isPackageKey]`.
 - AppleDouble filtering for symbolic links and other non-directory entries in URL enumeration.
   Compare `._`-prefixed links to files and directories, dangling links, and FIFOs against the
   regular-file and directory cases in `enumerator_url_appledouble`.
@@ -562,7 +575,7 @@ Packages
 ## Probes
 
 The probe author writes the compile probes the `compileProbe` fields name, and behavior probes
-for U1–U26. Every behavior probe works only below a directory it makes under
+for U1–U28. Every behavior probe works only below a directory it makes under
 `FileManager.default.temporaryDirectory` and masks that prefix in what it records.
 
 ## State on the target
@@ -598,6 +611,7 @@ probe calls `URL.resourceValues(forKeys:)`, `URLResourceKey.isPackageKey`, and
 `URLResourceValues.isPackage`, which the Foundation API inventory does not list.
 The URL resource-value API inventory and target support are prerequisites for
 running that probe on Nashi.
-The five entries of B23 are now in `api-docs/Foundation.json`; their target declarations and the
-registry of "Package classification" are what the target still lacks. The goldens of the four
-probes U27 and U28 name, other than `resource_values_is_package_key`, are not recorded yet.
+The subsequent supplied target run exited 2 and reported
+`Foundation/FileManager: public 247/264 PASS (9 FAIL, 8 TRAP)` with the resource-value
+goldens recorded. The target now has the package resource declarations and shares the
+system registry between URL resource reads and package-skipping enumeration.
