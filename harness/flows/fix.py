@@ -58,6 +58,25 @@ def parsed(ran):
         return None
 
 
+def work_error(answer):
+    if isinstance(answer, dict) and answer.get("cappedCommand", "") != "":
+        return "run the command through harness/long-run in your session"
+    if not isinstance(answer, dict) or not text(answer.get("summary")):
+        return "missing or invalid summary"
+    if not isinstance(answer.get("unmet", ""), str):
+        return "expected a string in unmet"
+    for key in ("probeFindings", "areas"):
+        values = answer.get(key, [])
+        if not isinstance(values, list) or not all(isinstance(v, str) for v in values):
+            return f"expected an array of strings in {key}"
+
+
+def author_error(answer):
+    if error := work_error(answer):
+        return error
+    return area_error(answer.get("areas", []))
+
+
 def finding_number_error(answer, key, available):
     numbers = answer.get(key, [])
     if not isinstance(numbers, list) or any(type(n) is not int or n not in available for n in numbers):
@@ -197,10 +216,10 @@ class Item:
     def step_name(self):
         return f"{self.slug}-{self.step}"
 
-    def run(self, directory, command, capture=False, *, as_implementer=False):
+    def run(self, directory, command, capture=False):
         self.step += 1
         return self.steps.shell(self.step_name(), directory, command, self.phase,
-                                capture=capture, as_implementer=as_implementer)
+                                capture=capture)
 
     def prompt(self, task, guidance):
         return (f"{task}\nGoal of the item: {self.goal}\nMilestone (for commit subjects): M{self.milestone}"
@@ -386,21 +405,10 @@ class Item:
                 self.review_history[-1].append("Implementer's answer:\n" + work_answer_text(response))
                 self.review_pending = False
             findings.extend(done.get("probeFindings", []))
-            command = done.get("cappedCommand", "")
-            if command == "":
-                repair = self.check_long_run(after_implementer=True)
-                if not repair:
-                    break
-                prompt = f"{task}\n{repair}"
-                continue
-            ran = self.run(self.wt, command, as_implementer=True)
-            if ran.get("refusal"):
-                outcome = "refused by the hook, did not run:\n" + ran["refusal"]
-            else:
-                status = ran.get("stopped") or f"exit {ran['exit']}"
-                outcome = f"{status}\n{ran['tail']}"
-            prompt = (f"{task}\nContinue from the previous implementer's work. Use the result below to finish the task and fix any failure. "
-                      f"Respect any hook refusal.\nCapped command: {compact(command)}\n{outcome}")
+            repair = self.check_long_run(after_implementer=True)
+            if not repair:
+                break
+            prompt = f"{task}\n{repair}"
         return findings, given
 
     def record_long_run_failure(self, detail):
@@ -756,6 +764,9 @@ class Item:
                 task = self.probes(probes, task)
             while task:
                 findings, given = self.implement(task)
+                while long_run_repair := self.check_long_run(after_implementer=True):
+                    more_findings, _ = self.implement(f"{task}\n{long_run_repair}")
+                    findings.extend(more_findings)
                 if repair:
                     self.work_history.append(repair)
                     repair = None

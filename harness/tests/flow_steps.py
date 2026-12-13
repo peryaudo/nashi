@@ -53,7 +53,7 @@ class Steps:
             return "done"
         raise AssertionError(role)
 
-    def shell(self, name, directory, command, phase, *, capture=False, as_implementer=False):
+    def shell(self, name, directory, command, phase, *, capture=False):
         self.events.append(dict(type="nashi-runner", command=command, dir=directory))
         return self.command(directory, command)
 

@@ -29,12 +29,12 @@ from contextlib import contextmanager, redirect_stdout
 from importlib.machinery import SourceFileLoader
 from pathlib import Path
 from threading import Event
-from unittest.mock import Mock, patch
+from unittest.mock import Mock, call, patch
 
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
 COPIED = ["tools/dispatch", "tools/next-work", "tools/check", "harness/run-flow", "harness/flow_common.py",
-          "harness/checkout_env.py", "harness/capped-command",
+          "harness/checkout_env.py",
           "harness/item", "harness/land", "harness/commit-main", "harness/check-signature", "harness/check_details.py",
           "harness/failure-origin", "harness/holdout_names.py", "harness/long_run_client.py",
           "harness/preland-lints", "harness/flows/area.py", "harness/flows/fix.py", "harness/flows/nightly.py", ".claude/hooks/pretool.py"]
@@ -83,10 +83,12 @@ if role == "implementer":
     if not how.get("uncommitted") and how.get("resolve") != "drop":
         subprocess.run(["git", "-C", wt, "add", "--", path], check=True)
         subprocess.run(["git", "-C", wt, "commit", "-q", "-m", "implement"], check=True)
+    if how.get("failAfterWrite"):
+        sys.exit(how["failAfterWrite"])
 if "output" in how:
     sys.stdout.write(how["output"])
 elif role == "implementer":
-    print(json.dumps({"summary": "s", "probeFindings": how.get("probeFindings", []), "cappedCommand": how.get("cappedCommand", "")}))
+    print(json.dumps({"summary": "s", "probeFindings": how.get("probeFindings", [])}))
 elif role == "reviewer":
     if how.get("recordHead"):
         with open(os.path.join(root, ".git", "reviewed"), "a") as f:
@@ -440,7 +442,7 @@ class RunFlowTest(Scratch):
         self.flow("fix", ARGS)
         argv = self.calls()[0]["argv"]
         self.assertEqual(argv[:2], ["implementer", "--schema"])
-        self.assertIn("probeFindings", json.loads(argv[2])["properties"])
+        self.assertEqual(set(json.loads(argv[2])["properties"]), {"summary", "probeFindings", "areas"})
 
     def test_an_implementer_that_commits_a_probe_ends_the_run_stuck(self):
         for how in ({"write": "conformance/probes/Foundation/Demo/p.swift"},
@@ -539,16 +541,41 @@ class RunFlowTest(Scratch):
                 subprocess.run([os.path.join(self.root, "harness/item"), "abandon", ITEM], cwd=self.root, check=True)
 
     def test_each_step_even_of_the_same_role_gets_its_own_retry(self):
-        self.scenario({"implementer": {"turns": [{"fail": 1}, {"cappedCommand": "echo done"}, {"fail": 4}]},
+        self.scenario({"implementer": {"turns": [{"fail": 1}, {"probeFindings": ["repair needed"]}, {"fail": 4}]},
                        "reviewer": {"turns": [{"output": '{"findings":[{"mustFix":false}]}'}]}})
         result = self.flow("fix", ARGS)
         self.assertEqual(result["status"], "landed", result)
         calls = self.calls()
-        self.assertEqual([c["role"] for c in calls], ["implementer"] * 4 + ["reviewer"] * 2)
+        self.assertEqual([c["role"] for c in calls], ["implementer", "implementer", "probe-author", "implementer", "implementer", "reviewer", "reviewer"])
         self.assert_retry(*calls[:2], "exit 1: stand-in: implementer fails")
-        self.assert_retry(*calls[2:4], "exit 4: stand-in: implementer fails")
-        self.assertIn("\nexit 0\ndone\n", calls[2]["task"])
-        self.assert_retry(*calls[4:], "findings[0].file must be a string")
+        self.assertEqual(json.loads(calls[2]["task"].splitlines()[1]), ["repair needed"])
+        self.assert_retry(*calls[3:5], "exit 4: stand-in: implementer fails")
+        self.assert_retry(*calls[5:], "findings[0].file must be a string")
+
+    def test_two_missing_answers_after_probe_repair_stop_before_review(self):
+        self.scenario({"implementer": {"turns": [{"probeFindings": ["repair needed"]},
+                                                  {"fail": 1}, {"fail": 1}]}})
+        result = self.flow("fix", ARGS)
+        failure = "exit 1: stand-in: implementer fails"
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", f"the implementer gave no answer twice (first: {failure}, second: {failure})"))
+        calls = self.calls()
+        self.assertEqual([c["role"] for c in calls], ["implementer", "probe-author", "implementer", "implementer"])
+        self.assertEqual(json.loads(calls[1]["task"].splitlines()[1]), ["repair needed"])
+        self.assert_retry(*calls[2:], failure)
+        self.assertEqual(git(self.root, "rev-list", "--count", "main").strip(), "1")
+
+    def test_probe_findings_reach_the_author_before_implementation_review_and_landing(self):
+        self.scenario({"implementer": {"turns": [{"probeFindings": ["repair needed"]}, {}]}})
+        result = self.flow("fix", ARGS)
+        self.assertEqual(result["status"], "landed", result)
+        self.assertEqual(result["reason"], git(self.root, "rev-parse", "--short", "main").strip())
+        calls = self.calls()
+        self.assertEqual([c["role"] for c in calls], ["implementer", "probe-author", "implementer", "reviewer"])
+        self.assert_owners()
+        self.assertEqual(json.loads(calls[1]["task"].splitlines()[1]), ["repair needed"])
+        log = Path(self.root, "harness/state/runs/Foundation_Demo/log").read_text()
+        self.assertLess(log.index(" agent reviewer end "), log.index(f" shell start [.] harness/land {ITEM}\n"))
 
     def test_a_protected_edit_stops_either_session_even_without_an_answer(self):
         probe = "conformance/probes/Foundation/Demo/p.swift"
@@ -652,21 +679,51 @@ Path(sys.argv[sys.argv.index("-o") + 1]).write_text('{{"summary":"rebase paused"
         for raw, issue in (('noise\n{"summary":"s"}\n', "the answer was not one JSON line"),
                            ('{"summary":"s"}\n\n', "the answer was not one JSON line"),
                            ('{"summary":"s","summary":"s"}', "the answer was not one JSON line"),
-                           ('{"cappedCommand":"exit 6"}', "missing or invalid summary"),
+                           ('{"probeFindings":[]}', "missing or invalid summary"),
                            ('{"summary":" "}', "missing or invalid summary"),
-                           ('{"summary":"s","cappedCommand":false}', "invalid cappedCommand"),
+                           ('{"summary":"s","areas":false}', "expected an array of strings in areas"),
                            ('{"summary":"s","probeFindings":[1]}', "expected an array of strings in probeFindings")):
             with self.subTest(raw=raw):
                 prior = len(self.calls())
-                turns = [{}] * prior + [{"output": raw}, {"cappedCommand": "   "}]
+                turns = [{}] * prior + [{"output": raw}, {"output": '{"summary":"s","areas":[1]}'}]
                 self.scenario({"implementer": {"turns": turns}})
                 result = self.flow("fix", ARGS)
                 self.assertEqual((result["status"], result["reason"]),
-                                 ("stuck", f"the implementer gave no answer twice (first: {issue}, second: invalid cappedCommand)"))
+                                 ("stuck", f"the implementer gave no answer twice (first: {issue}, second: expected an array of strings in areas)"))
                 calls = self.calls()[prior:]
                 self.assertEqual([c["role"] for c in calls], ["implementer", "implementer"])
                 self.assert_retry(*calls, issue)
                 subprocess.run(["harness/item", "abandon", ITEM], cwd=self.root, check=True)
+
+    def test_legacy_command_answer_runs_nothing_and_is_retried_as_invalid(self):
+        run_dir = Path(self.root, "harness/state/runs/Foundation_Demo")
+        answer = json.dumps({"summary": "s", "cappedCommand": 'touch "$NASHI_RUN_DIR/started"'})
+        self.scenario({"implementer": {"turns": [{"output": answer}, {"output": answer}]}})
+        result = self.flow("fix", ARGS)
+        reason = "run the command through harness/long-run in your session"
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", f"the implementer gave no answer twice (first: {reason}, second: {reason})"))
+        calls = self.calls()
+        self.assertEqual([c["role"] for c in calls], ["implementer", "implementer"])
+        self.assert_retry(*calls, reason)
+        self.assertFalse((run_dir / "started").exists())
+        log = (run_dir / "log").read_text()
+        self.assertNotIn(" shell start [.worktrees/Foundation_Demo] touch ", log)
+        self.assertNotIn(" phase Review\n", log)
+        self.assertNotIn(" phase Land\n", log)
+        self.assertEqual(git(self.root, "rev-list", "--count", "main").strip(), "1")
+
+    def test_failed_implementer_that_changes_a_probe_stops_before_retry(self):
+        probe = "conformance/probes/Foundation/Demo/p.swift"
+        self.scenario({"implementer": {"write": probe, "failAfterWrite": 9}})
+        result = self.flow("fix", ARGS)
+        wt = Path(self.root, ".worktrees/Foundation_Demo")
+        self.assertEqual((wt / probe).read_text(), "// probe\nx\n")
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", "the implementer changed paths it may not change: " + probe))
+        self.assertEqual([c["role"] for c in self.calls()], ["implementer"])
+        log = Path(self.root, "harness/state/runs/Foundation_Demo/log").read_text()
+        self.assertRegex(log, r"agent implementer end \d+s no answer: exit 9\n")
 
     def test_invalid_then_duplicate_author_areas_stop_before_the_oracle(self):
         self.scenario({"implementer": {"probeFindings": ["missing case"]},
@@ -712,14 +769,14 @@ with open(".git/tasks", "a+") as log:
 if index in (0, 2):
     print(json.dumps({"is_error": True, "result": "usage limit" if index == 0 else "overloaded"}))
 else:
-    print(json.dumps({"structured_output": {} if index == 1 else {"summary": "s", "cappedCommand": 7}}))
+    print(json.dumps({"structured_output": {} if index == 1 else {"summary": "s", "areas": 7}}))
 """, 0o755)
         with patch.dict(os.environ, PATH=self.root + os.pathsep + os.environ["PATH"],
                         NASHI_LIMIT_WAIT_S="0", NASHI_LIMIT_TRIES="1"):
             result = self.flow("fix", ARGS, timeout=10)
         self.assertEqual((result["status"], result["reason"]),
                          ("stuck", "the implementer gave no answer twice (first: missing or invalid summary, "
-                          "second: invalid cappedCommand)"))
+                          "second: expected an array of strings in areas)"))
         tasks = [json.loads(line) for line in (root / ".git/tasks").read_text().splitlines()]
         self.assertEqual(tasks, [tasks[0], tasks[0], tasks[2], tasks[2]])
         self.assert_retry(dict(task=tasks[0]), dict(task=tasks[2]), "missing or invalid summary")
@@ -887,203 +944,36 @@ class FixStartTest(Scratch):
         self.assertEqual(result["status"], "landed", result)
 
 
-class CappedCommandTest(Scratch):
-    def setUp(self):
-        super().setUp()
-        self.run_dir = Path(self.root, "harness/state/runs/Foundation_Demo")
-        self.wt = Path(self.root, ".worktrees/Foundation_Demo")
-        self.hook = Path(self.root, ".claude/hooks/pretool.py")
+class FlowCommandTest(Scratch):
+    def test_flow_command_timeout_kills_the_group_and_reaps_the_leader(self):
+        with patch.object(sys, "path", [os.path.join(self.root, "harness"), *sys.path]):
+            module = self.load_script("harness/run-flow")
+        with patch.dict(os.environ, scratch_env(), clear=True):
+            driver = module.Driver("fix", ITEM)
+        driver.run_dir.mkdir(parents=True)
+        child = Mock(pid=1234)
+        child.wait.side_effect = [subprocess.TimeoutExpired("demo", 8 * 3600), -signal.SIGKILL]
+        with (patch.object(subprocess, "Popen", return_value=child) as popen,
+              patch.object(os, "kill") as kill):
+            result = driver.shell("step", ".", "demo", "Start", capture=True)
+        self.assertEqual(popen.call_args.args[0], ["bash", "-c", "demo"])
+        self.assertIs(popen.call_args.kwargs["start_new_session"], True)
+        kill.assert_called_once_with(-child.pid, signal.SIGKILL)
+        self.assertEqual(child.wait.call_args_list, [call(timeout=8 * 3600), call()])
+        self.assertEqual(driver.children, {})
+        self.assertEqual(result, {"exit": -1, "json": "", "tail": "", "output": ""})
 
-    def assert_stopped_before_review(self, result):
-        self.assertEqual(result["status"], "stuck", result)
-        log = (self.run_dir / "log").read_text()
-        self.assertNotIn(" phase Review\n", log)
-        self.assertNotIn(" phase Land\n", log)
-        self.assertEqual(git(self.root, "rev-list", "--count", "main").strip(), "1")
-
-    def shorten_implementer_hour(self):
-        # Scale just the scratch driver's clock for this timer. No production override.
-        driver = Path(self.root, "harness/run-flow")
-        source = driver.read_text()
-        hour = "IMPLEMENTER_CAP = 3600"
-        self.assertEqual(source.count(hour), 1)
-        driver.write_text(source.replace(hour, "IMPLEMENTER_CAP = 1"))
-        git(self.root, "commit", "-qm", "one-second implementer limit", "--", "harness/run-flow")
-
-    def test_timeout_kills_group_and_detached_child_and_hands_tail_to_next_implementer(self):
-        self.shorten_implementer_hour()
-        write(self.run_dir / "slow.py", """import os, signal, sys, time
-signal.signal(signal.SIGTERM, signal.SIG_IGN)
-role = "leader"
-for child in ("member", "detached"):
-    if os.fork() == 0:
-        role = child
-        if child == "detached":
-            os.setsid()
-        break
-with open(os.environ["NASHI_RUN_DIR"] + "/pids", "a") as f:
-    print(role, os.getpid(), os.getpgrp(), file=f)
-if role == "leader":
-    for i in range(25):
-        print(i, flush=True)
-    print("last diagnostic", file=sys.stderr, flush=True)
-time.sleep(20)
-""")
-        command = 'exec python3 "$NASHI_RUN_DIR/slow.py"'
-        self.scenario({"implementer": {"turns": [{"cappedCommand": command}]}})
-        result = self.flow("fix", ARGS, timeout=12)
-        self.assertEqual(result["status"], "landed", result)
-        calls = self.calls()
-        self.assertEqual([c["role"] for c in calls], ["implementer", "implementer", "reviewer"])
-        tail = [str(i) for i in range(6, 25)] + ["last diagnostic"]
-        prompt = calls[1]["task"].splitlines()
-        start = prompt.index("Capped command: " + json.dumps(command))
-        self.assertEqual(prompt[start + 1:prompt.index("Milestone (for commit subjects): M4")],
-                         ["stopped at the one-hour limit", *tail, f"Goal of the item: {ARGS['goal']}"])
-        records = [line.split() for line in (self.run_dir / "pids").read_text().splitlines()]
-        self.assertCountEqual([role for role, _, _ in records], ["leader", "member", "detached"])
-        pids = {role: (int(pid), int(group)) for role, pid, group in records}
-        self.assertEqual(pids["leader"][0], pids["leader"][1])
-        self.assertEqual(pids["member"][1], pids["leader"][1])
-        self.assertNotEqual(pids["detached"][1], pids["leader"][1])
-        for role, (pid, _) in pids.items():
-            with self.assertRaises(ProcessLookupError, msg=f"{role} {pid} survived the limit"):
-                os.kill(pid, 0)
-
-    def test_repeated_timeouts_then_an_ordinary_failure_each_get_a_fresh_implementer(self):
-        self.shorten_implementer_hour()
-        commands = ["echo first; sleep 20", "echo second; sleep 20", "echo third; exit 137"]
-        self.scenario({"implementer": {"turns": [{"cappedCommand": command} for command in commands]}})
-        result = self.flow("fix", ARGS, timeout=12)
-        self.assertEqual(result["status"], "landed", result)
-        calls = self.calls()
-        self.assertEqual([c["role"] for c in calls], ["implementer"] * 4 + ["reviewer"])
-        self.assertIn("\nstopped at the one-hour limit\nfirst\n", calls[1]["task"])
-        self.assertIn("\nstopped at the one-hour limit\nsecond\n", calls[2]["task"])
-        self.assertIn("\nexit 137\nthird\n", calls[3]["task"])
-        self.assertNotIn("stopped at the one-hour limit", calls[3]["task"])
-
-    def test_first_build_can_outlast_the_implementer_limit(self):
-        self.shorten_implementer_hour()
+    def test_slow_first_build_finishes_before_implementation(self):
+        run_dir = Path(self.root, "harness/state/runs/Foundation_Demo")
         write(Path(self.root, "Makefile"), 'build:\n\t@sleep 1.5\n\t@echo done > "$$NASHI_RUN_DIR/built"\ncheck:\n\t@true\n')
         git(self.root, "commit", "-qm", "slow first build", "--", "Makefile")
         result = self.flow("fix", ARGS, timeout=12)
-        self.assertEqual((self.run_dir / "built").read_text(), "done\n")
+        self.assertEqual((run_dir / "built").read_text(), "done\n")
         self.assertEqual([c["role"] for c in self.calls()], ["implementer", "reviewer"])
         self.assertEqual(result["status"], "landed", result)
-
-    def test_refused_command_never_starts_and_the_next_implementer_gets_the_refusal(self):
-        command = 'touch "$NASHI_RUN_DIR/started"; echo bad >> conformance/probes/Foundation/Demo/p.swift'
-        self.scenario({"implementer": {"turns": [{"cappedCommand": command}]}})
-        result = self.flow("fix", ARGS)
-        self.assertFalse((self.run_dir / "started").exists())
-        self.assertEqual(result["status"], "landed", result)
-        calls = self.calls()
-        self.assertEqual([c["role"] for c in calls], ["implementer", "implementer", "reviewer"])
-        self.assertIn("REJECTED by .claude/hooks/pretool.py: implementers must not change probes", calls[1]["task"])
-
-    def test_root_hook_gets_the_worktree_event_and_a_hook_failure_stops_the_run(self):
-        self.hook.write_text("""import json, os, sys
-with open("event.json", "w") as f:
-    json.dump([os.getcwd(), os.environ["CLAUDE_PROJECT_DIR"], json.load(sys.stdin)], f)
-print("broken hook", file=sys.stderr)
-sys.exit(3)
-""")
-        command = 'touch "$NASHI_RUN_DIR/started"'
-        self.scenario({"implementer": {"turns": [{"cappedCommand": command}]}})
-        with patch.dict(os.environ, CLAUDE_PROJECT_DIR="unrelated"):
-            result = self.flow("fix", ARGS)
-        self.assert_stopped_before_review(result)
-        self.assertFalse((self.run_dir / "started").exists())
-        self.assertEqual(result["reason"], "pretool.py failed (exit 3): broken hook")
-        self.assertEqual(json.loads((self.wt / "event.json").read_text()), [
-            str(self.wt), self.root, {"hook_event_name": "PreToolUse", "agent_type": "nashi-implementer",
-                                     "cwd": str(self.wt), "tool_name": "Bash", "tool_input": {"command": command}}])
-
-    def test_only_a_regular_hook_at_the_expected_path_can_allow_a_command(self):
-        self.scenario({"implementer": {"cappedCommand": 'touch "$NASHI_RUN_DIR/started"'}})
-        hidden = self.hook.rename(self.hook.with_name(".pretool.py"))
-        shutil.copy2(hidden, self.hook.with_name("Pretool.py"))
-        for kind in ("missing", "symlink", "fifo", "directory"):
-            with self.subTest(kind=kind):
-                if kind == "symlink":
-                    self.hook.symlink_to(hidden)
-                elif kind == "fifo":
-                    os.mkfifo(self.hook)
-                elif kind == "directory":
-                    self.hook.mkdir()
-                result = self.flow("fix", ARGS)
-                self.assert_stopped_before_review(result)
-                self.assertFalse((self.run_dir / "started").exists())
-                self.assertEqual(result["reason"], "pretool.py is missing or not a regular file")
-                if kind in ("symlink", "fifo"):
-                    self.hook.unlink()
-
-    def test_unreadable_hook_is_a_driver_failure_even_when_python_would_exit_two(self):
-        with patch.object(sys, "path", [os.path.join(self.root, "harness"), *sys.path]):
-            module = self.load_script("harness/run-flow")
-        driver = module.Driver("fix", ITEM)
-        with patch.object(os, "access", return_value=False) as access, patch.object(subprocess, "run") as run:
-            with self.assertRaises(module.Stuck) as error:
-                driver.shell("step", ".worktrees/Foundation_Demo", "true", "Work", as_implementer=True)
-        self.assertEqual(str(error.exception), "pretool.py is not readable")
-        access.assert_called_once_with(self.hook, os.R_OK)
-        run.assert_not_called()
-
-    def test_an_allowed_command_that_changes_a_probe_stops_even_on_failure(self):
-        probe = "conformance/probes/Foundation/Demo/p.swift"
-        write(os.path.join(self.root, "generate"), "#!/bin/sh\necho generated >> " + probe + "\nexit 9\n", 0o755)
-        git(self.root, "add", "--", "generate")
-        git(self.root, "commit", "-q", "-m", "generator")
-        self.scenario({"implementer": {"turns": [{"cappedCommand": "./generate"}]}})
-        result = self.flow("fix", ARGS)
-        self.assertEqual((self.wt / probe).read_text(), "// probe\ngenerated\n")
-        self.assertEqual(result["reason"], "the implementer changed paths it may not change: " + probe)
-        self.assertEqual([c["role"] for c in self.calls()], ["implementer"])
-        self.assertEqual(result["status"], "stuck")
-
-    def test_exit_and_tail_reach_a_fresh_implementer_before_review(self):
-        command = "seq 1 24; pwd; printf 'failed %s\\n' here >&2; exit 37"
-        self.scenario({"implementer": {"turns": [{"cappedCommand": command}]}})
-        result = self.flow("fix", ARGS)
-        self.assertEqual(result["status"], "landed", result)
-        calls = self.calls()
-        self.assertEqual([c["role"] for c in calls], ["implementer", "implementer", "reviewer"])
-        task = calls[1]["task"]
-        self.assertIn(ARGS["goal"], task)
-        self.assertIn("exit 37\n" + "".join("%d\n" % i for i in range(7, 25)) + str(self.wt) + "\nfailed here\n", task)
-        self.assertNotIn("5\n6\n7\n", task)
-
-    def test_failed_command_cannot_reach_land_if_the_next_session_fails(self):
-        self.scenario({"implementer": {"turns": [{"cappedCommand": "echo broken; exit 13"}, {"fail": 1}, {"fail": 1}]}})
-        result = self.flow("fix", ARGS)
-        self.assert_stopped_before_review(result)
-        self.assertEqual([c["role"] for c in self.calls()], ["implementer"] * 3)
-        self.assertIn("exit 13\nbroken\n", self.calls()[1]["task"])
-        self.assert_retry(*self.calls()[1:], "exit 1: stand-in: implementer fails")
-        self.assertEqual(result["reason"], "the implementer gave no answer twice (first: exit 1: stand-in: implementer fails, "
-                         "second: exit 1: stand-in: implementer fails)")
-
-    def test_five_commands_reach_fresh_implementers_across_probe_repair_before_review_and_landing(self):
-        outcomes = [("first", 0), ("second", 7), ("third", 0), ("fourth", 3), ("fifth", 0)]
-        turns = [{"cappedCommand": f'echo {name} | tee -a "$NASHI_RUN_DIR/commands"; exit {code}'}
-                 for name, code in outcomes]
-        turns[0]["probeFindings"] = ["repair needed"]
-        turns.insert(1, {})  # Finish the first implementation and send its findings to the author.
-        self.scenario({"implementer": {"turns": turns}})
-        result = self.flow("fix", ARGS)
-        self.assertEqual(result["status"], "landed", result)
-        self.assertEqual(result["reason"], git(self.root, "rev-parse", "--short", "main").strip())
-        self.assertEqual((self.run_dir / "commands").read_text().splitlines(), [name for name, _ in outcomes])
-        calls = self.calls()
-        self.assertEqual([c["role"] for c in calls],
-                         ["implementer", "implementer", "probe-author"] + ["implementer"] * 5 + ["reviewer"])
-        self.assert_owners()
-        self.assertIn('["repair needed"]', calls[2]["task"].splitlines())
-        for index, (name, code) in zip((1, 4, 5, 6, 7), outcomes, strict=True):
-            self.assertIn(f"\nexit {code}\n{name}\n", calls[index]["task"])
-        log = (self.run_dir / "log").read_text()
-        self.assertLess(log.index(" agent reviewer end "), log.index(f" shell start [.] harness/land {ITEM}\n"))
+        log = (run_dir / "log").read_text()
+        self.assertLess(log.index(" exit 0 [.worktrees/Foundation_Demo] make build\n"),
+                        log.index(" agent implementer start\n"))
 
 
 def load_check():

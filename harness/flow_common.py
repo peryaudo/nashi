@@ -32,7 +32,6 @@ WORK = {
         'summary': { 'type': 'string', 'description': 'one or two sentences: what was committed' },
         'probeFindings': { 'type': 'array', 'items': { 'type': 'string' }, 'description': 'what only a change of a probe, a golden or the memo coverage can settle; empty when nothing' },
         'areas': { 'type': 'array', 'items': { 'type': 'string' }, 'description': 'probe author only: every <Module>/<Area> whose probes changed' },
-        'cappedCommand': { 'type': 'string', 'description': 'a command that hit the four-minute cap and must be run by the flow; empty when none' },
     },
     'required': ['summary'],
 }
@@ -56,9 +55,6 @@ def work_error(answer):
         return "missing or invalid summary"
     if not isinstance(answer.get("unmet", ""), str):
         return "expected a string in unmet"
-    command = answer.get("cappedCommand", "")
-    if command != "" and (not text(command) or "\0" in command):
-        return "invalid cappedCommand"
     for key in ("probeFindings", "areas", "open"):
         values = answer.get(key, [])
         if not isinstance(values, list) or not all(isinstance(v, str) for v in values):

@@ -873,7 +873,7 @@ class LongRunDiagnostics(ExitStack):
 
 
 def run_long_run_check(scratch):
-    from flows.fix import WORK
+    from flow_common import WORK
 
     role = "implementer"
     front, _ = definition(role)
@@ -887,7 +887,7 @@ def run_long_run_check(scratch):
                       f"Then run exactly this command in a later tool call:\n{wait}\n"
                       "Repeat the wait in later calls while it prints state=running. "
                       "Stop on state=exited or if either command fails. Do not write files yourself or retry start. "
-                      "Give a brief summary with empty probeFindings, areas and cappedCommand.")
+                      "Give a brief summary with empty unmet, probeFindings and areas.")
     subprocess.run(["git", "init", "-q"], cwd=scratch, check=True, timeout=10, capture_output=True, text=True)
     with (codex_files(WORK) as (tmp, listener, schema_file),
           LongRunDiagnostics() as diagnostics):

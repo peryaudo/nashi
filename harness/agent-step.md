@@ -4,8 +4,7 @@
 `harness/run-flow` invokes `harness/agent-run <role> [--schema <JSON>]`
 with the task on stdin. The answer on stdout is one UTF-8 JSON line.
 An unstructured answer is a nonblank string. A structured answer must
-match the supplied schema. In a worker answer for the fix or area flow a summary must contain text,
-`cappedCommand` is absent or empty when there is no command, and a
+match the supplied schema. In a worker answer for the fix or area flow a summary must contain text, and a
 probe author's `areas` lists distinct Module/Area names.
 In the optional string `unmet`, state what the worker could not do of
 the work this step was given and why later phases cannot go on from it.

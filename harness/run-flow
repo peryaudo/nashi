@@ -29,7 +29,6 @@ FLOWS = Path(os.environ.get("NASHI_FLOWS_DIR") or ROOT / "harness/flows")
 AGENT_RUN = os.environ.get("NASHI_AGENT_RUN") or ROOT / "harness/agent-run"
 NAMES = ("area", "fix", "nightly")
 COMMAND_CAP = 8 * 3600
-IMPLEMENTER_CAP = 3600
 PROTECTED = re.compile(r"conformance/(?:(?:probes|holdout|goldens|regressions)/|(?:PASSING\.txt|STATUS\.json|quarantine\.txt)\Z)")
 RULES = re.compile(r"harness/|tools/|\.claude/|(?:Makefile|Package\.swift|PROMPT\.md|CLAUDE\.md)\Z")
 
@@ -200,44 +199,15 @@ class Driver:
             self.sessions.discard(child)
         return child.returncode, out, err
 
-    def shell(self, name, directory, command, phase, *, capture=False, as_implementer=False):
-        if not as_implementer:
-            return self.command(name, directory, command, capture, False)
-        if directory != f".worktrees/{self.slug}":
-            raise Stuck("a capped command must run in the item worktree")
-        hook = ROOT / ".claude/hooks/pretool.py"
-        if not regular(hook):
-            raise Stuck("pretool.py is missing or not a regular file")
-        # Python also exits 2 when it cannot read the script. That is no hook verdict.
-        if not os.access(hook, os.R_OK):
-            raise Stuck("pretool.py is not readable")
-        cwd = ROOT / directory
-        event = dict(hook_event_name="PreToolUse", agent_type="nashi-implementer", cwd=str(cwd),
-                     tool_name="Bash", tool_input={"command": command})
-        try:
-            checked = subprocess.run(["python3", hook], cwd=cwd, input=compact(event), text=True,
-                                     env=dict(os.environ, CLAUDE_PROJECT_DIR=str(ROOT)), timeout=50, capture_output=True)
-        except (OSError, subprocess.TimeoutExpired) as error:
-            raise Stuck(f"pretool.py failed: {error}") from error
-        if checked.returncode == 2:
-            self.log("pretool.py refused a capped command")
-            return {"refusal": checked.stderr.strip() or "pretool.py refused the command (exit 2)"}
-        if checked.returncode < 0:
-            raise Stuck(f"pretool.py failed: {signal.Signals(-checked.returncode).name}")
-        if checked.returncode:
-            raise Stuck(f"pretool.py failed (exit {checked.returncode}): {utf16_tail(checked.stderr.strip())}")
-        before = self.protected_state()
-        ran = self.command(name, directory, command, capture, True)
-        self.check_protected(before)
-        return ran
+    def shell(self, name, directory, command, phase, *, capture=False):
+        return self.command(name, directory, command, capture)
 
     def step_output(self, name):
         return self.run_dir / (re.sub(r"[^A-Za-z0-9._-]", "_", name) + ".out")
 
-    def command(self, name, directory, command, capture, capped):
+    def command(self, name, directory, command, capture):
         path = self.step_output(name)
-        argv = (["python3", "-I", ROOT / "harness/capped-command", command] if capped
-                else ["bash", "-c", command])
+        argv = ["bash", "-c", command]
         result = {}
         with path.open("wb") as out:
             start = time.monotonic()
@@ -250,26 +220,21 @@ class Driver:
                 out.write(f"run-flow: the command could not be started: {error}\n".encode())
                 code = -1
             else:
-                # Bash owns a process group. The capped supervisor reaps even detached descendants.
-                self.children[child] = child.pid if capped else -child.pid
+                # Bash owns a process group.
+                self.children[child] = -child.pid
                 try:
-                    code = child.wait(timeout=IMPLEMENTER_CAP if capped else COMMAND_CAP)
+                    code = child.wait(timeout=COMMAND_CAP)
                 except subprocess.TimeoutExpired:
                     try:
-                        os.kill(self.children[child], signal.SIGTERM if capped else signal.SIGKILL)
-                        if capped:
-                            result["stopped"] = "stopped at the one-hour limit"
+                        os.kill(self.children[child], signal.SIGKILL)
                     except ProcessLookupError:
                         pass
                     code = child.wait()
                 finally:
                     del self.children[child]
-        if "stopped" in result:
-            self.log("capped command " + result["stopped"])
         output = path.read_bytes().decode(errors="replace").rstrip()
         lines = output.split("\n")
-        # An implementer's output is feedback only, never a judge's file to copy.
-        line = "" if capped else self.judge_output(lines, path)
+        line = self.judge_output(lines, path)
         code = max(-1, code)
         self.log(f"shell end {elapsed(start)}s exit {code} [{directory}] {command}")
         if capture:
