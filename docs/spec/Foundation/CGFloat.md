@@ -142,7 +142,6 @@ Each item names the public probe whose inputs make the possible answers come out
   `DecodingError.typeMismatch` on `Double`, and what it rethrows: `decode_custom_decoder_accepts_all`,
   `_refuses_double`, `_refuses_float`, `_refuses_both` (`calls`, `value`, `error`); which
   container kind and primitive `encode(to:)` writes: `encode_custom_encoder_calls` (per value).
-  The goldens settle these; this memo states no answer before them.
 
 ## Oracle answers
 
@@ -163,13 +162,19 @@ golden named after each answer):
   (`hash_anyhashable`).
 - The qualified type name is `CoreGraphics.CGFloat` and the plain one `CGFloat`
   (`type_reflecting_name`), though the documentation files the page under Core Foundation
-  ([C]): the simulator contradicts the page's placement, and the oracle is followed.
+  ([C]). The array type is `Swift.Array<CoreGraphics.CGFloat>` (`type_reflecting_values`).
 - `init(from:)` reads a JSON number through `Double`: `0.1` keeps `Double`'s bits
   (`decode_tenth`), 16777217 and 2^53 are exact (`decode_beyond_float`), an integer `1` reads
   as `1.0` (`decode_integer`), and `JSONDecoder`'s non-conforming float strategy reaches it,
   reading `inf`, `-inf` and a number without an error (`decode_nonconforming_strings`).
 - `encode(to:)` writes the native's text: `[0.1]` (`encode_tenth`), equal to `Double`'s for
   every value probed (`encode_matches_double`).
+- With the custom decoder, `init(from:)` requests a single-value container and reads a
+  `Double` (`decode_custom_decoder_accepts_all`, `decode_custom_decoder_refuses_float`).
+  When that read throws a type mismatch, it propagates the error after the same two calls
+  (`decode_custom_decoder_refuses_double`, `decode_custom_decoder_refuses_both`).
+  With the custom encoder, `encode(to:)` requests a single-value container and writes a
+  `Double` for each probed input (`encode_custom_encoder_calls`).
 - `compile_typealias_RawSignificand`, `compile_significandBitPattern` and
   `compile_init_sign_exponentBitPattern_significandBitPattern` first bound the members with
   `UInt64` and got no golden. Bound with `UInt`, the type `type_aliases` and `type_of_members`
@@ -192,8 +197,9 @@ Where Nashi differs from these answers:
 - The qualified name: Nashi declares `CGFloat` in its module `Foundation`, so it is
   `Foundation.CGFloat` (`type_reflecting_name`, `type_reflecting_values` fail). Matching it
   needs a module `CoreGraphics` that `Foundation` exports again, with its own `api-docs` file;
-  that is outside this area's `Foundation` entries and is left to an item of its own,
-  recorded in `docs/known-gaps.md` (2026-12-08, `Foundation/CGFloat`).
+  as assigned to M5 in ADR-0131. The current target run reports 207/209 public probes
+  passing. All 94 documentation-backed entries available on iOS name compile probes, and
+  those probes pass.
 
 ## Not probed
 
