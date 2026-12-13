@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Y19: a counted set whose multiplicity is 4_611_686_018_427_387_904, bounded so the decode finishes quickly.
+// Y19: a counted set whose multiplicity is 2^62, to find where the reader starts to reject.
 import Foundation
 import ProbeKit
 
