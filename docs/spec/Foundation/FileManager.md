@@ -1418,3 +1418,9 @@ The target reruns at `7f3b2b275` and `5b50c9ae4` exited with status 2 and report
 `URLResourceValues.isPackage` during package-skipping enumeration or direct
 resource lookup. The shared compile-failure record lock could not be opened.
 `Foundation/FileManager` remains in the target area list.
+
+At `8fcb0f7ef`, the target judge reported
+`Foundation/FileManager: public 318/332 PASS (14 TRAP)` and exited with
+status 2. Each trap named `URLResourceValues.isPackage` during direct
+resource lookup or package-skipping enumeration. The shared compile-failure
+record lock could not be opened.
