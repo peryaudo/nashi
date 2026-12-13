@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/data_latin1_lossy_precomposed",
+  "records": [
+    {
+      "key": "eAcute",
+      "kind": "value",
+      "value": [233]
+    },
+    {
+      "key": "uUmlaut",
+      "kind": "value",
+      "value": [252, 120]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4333d79b573d1cc067edace33e5cde7bb26c78b7deef4ee7c7be01cbd95e586"
+}

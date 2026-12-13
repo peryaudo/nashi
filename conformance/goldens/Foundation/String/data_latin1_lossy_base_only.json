@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/data_latin1_lossy_base_only",
+  "records": [
+    {
+      "key": "q",
+      "kind": "value",
+      "value": [113]
+    },
+    {
+      "key": "ez",
+      "kind": "value",
+      "value": [101, 122]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aeb9f3f34ac456b3ed3d9f9a7a5bf6012591fe461d2edcf840eab087f1da3881"
+}
