@@ -347,8 +347,10 @@ ordered list of calls seen.
 
 ## Ended the process
 
-Each call below ended the process on the oracle host. `c3_info_types_absent` reads whether that
-app's `Info.plist` has no `NSUserActivityTypes` array.
+Each call below ended the process on the oracle host. The `init()` row describes a historical
+process exit. The current public golden for `c3_info_types_absent` records only the missing
+`NSUserActivityTypes` key, so passing that probe will verify the bundle lookup. The
+`compile_init` probe checks the declaration.
 
 | Call | Receiver and state | Inputs | Precondition | Bounding probes |
 |---|---|---|---|---|
@@ -469,8 +471,10 @@ app's `Info.plist` has no `NSUserActivityTypes` array.
   assignment from the pending flag associated with the activation.
 
 - Set an expiration date with NaN or infinite reference intervals to test readback.
-- Supply NSUserActivityTypes in the app bundle to observe the deprecated initializer and
-  to check the explicit empty type when the key is present.
+- Call the deprecated initializer with `NSUserActivityTypes` absent and with a nonempty array
+  containing two distinct types. Observe whether the absent-key call ends the process and whether
+  the populated-key call reads back the first type. Also check the explicit empty type when the
+  key is present.
 - Handoff, Spotlight indexing, Siri suggestions, scene selection by `targetContentIdentifier`,
   expiry by the system, `userActivityWasContinued(_:)` and the continuation streams: each needs a
   second device or a system service; settled only by an activity continued from another device,
