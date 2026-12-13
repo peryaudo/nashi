@@ -32,3 +32,4 @@ Foundation/NSOrderedSet
 Foundation/NSIndexSet
 Foundation/URLComponents
 Foundation/NSAttributedString
+Foundation/NSURL

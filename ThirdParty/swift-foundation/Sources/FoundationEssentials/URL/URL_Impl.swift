@@ -24,9 +24,9 @@ import WinSDK
 @preconcurrency import WASILibc
 #endif
 
+internal import Synchronization
 #if FOUNDATION_FRAMEWORK
 internal import _ForSwiftFoundation
-internal import Synchronization
 #if canImport(os)
 internal import os
 #endif
@@ -40,7 +40,9 @@ internal import os
 ///
 /// - Note: For functions returning `URL?`, a `nil` return value allows `struct URL` to return `self` without creating a new struct.
 final class _URL: Sendable {
-    private let _info: _URLInfo
+    // Nashi: NSURLSupport.swift shares the parsed fields, with one reference per value.
+    let reference = Mutex<(any AnyObject & Sendable)?>(nil)
+    let _info: _URLInfo
     private let _baseURL: URL._Impl?
 
     #if FOUNDATION_FRAMEWORK
@@ -155,7 +157,7 @@ extension _URL {
     }
 
     @inline(__always)
-    private convenience init(info: _URLInfo, relativeTo base: URL?) {
+    convenience init(info: _URLInfo, relativeTo base: URL?) {
         let _base = info.hasScheme ? nil : base?.absoluteURL._url
         if let _base, _base.isFileURL {
             self.init(_info: info.inserting(flags: .isFileURL), _baseURL: _base)
@@ -164,7 +166,7 @@ extension _URL {
         }
     }
 
-    private convenience init(url: _URL) {
+    convenience init(url: _URL) {
         self.init(_info: url._info, _baseURL: url._baseURL)
     }
 
@@ -374,7 +376,9 @@ extension _URL {
         _info.string
     }
 
-    var absoluteString: String {
+    var absoluteString: String { resolvedString(useRFC1808: false) }
+
+    func resolvedString(useRFC1808: Bool) -> String {
         guard let base = _baseURL else {
             return relativeString
         }
@@ -396,7 +400,7 @@ extension _URL {
                         baseSpan: baseSpan,
                         baseHeader: baseInfo,
                         into: absoluteBuffer,
-                        useRFC1808: false
+                        useRFC1808: useRFC1808
                     )
                     return String(decoding: absoluteBuffer[..<length], as: UTF8.self)
                 }
@@ -1237,7 +1241,7 @@ extension _URL {
     }
 
     #if !NO_FILESYSTEM
-    private func checkResourceIsDirectory() -> Bool? {
+    func checkResourceIsDirectory() -> Bool? {
         guard isFileURL else {
             return nil
         }

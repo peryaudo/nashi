@@ -444,3 +444,15 @@ Assignment of a subclass remains unimplemented pending an oracle observation
 Files changed: none.
 
 Files added: `Sources/Foundation/URLComponentsBridging.swift`.
+
+### `url-reference-storage`
+
+The Nashi extension in `Sources/Foundation/ValueTypes/Essentials/NSURLSupport.swift` uses
+the parsed URL fields and the same lock per value as the framework bridge. The cache
+holds a class instance from the higher module. Copying the parsed fields without the
+cache lets that instance use URL accessors without retaining itself. The resolver can
+select the existing RFC 1808 mode, and file system bytes can take the existing CFURL
+encoding path without UTF-8 repair (docs/spec/Foundation/NSURL.md B2, B4, F11, P11).
+
+Files changed: `Sources/FoundationEssentials/URL/URL_Impl.swift` and
+`Sources/FoundationEssentials/URL/URL_Info.swift`.

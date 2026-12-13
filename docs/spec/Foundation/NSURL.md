@@ -23,10 +23,9 @@ goldens answer the rest. The goldens of `Foundation/URL` are observations of `UR
 where an item compares the two types. Where a documented statement and a golden disagree, the
 golden decides, and the statement is then marked so.
 
-This is a baseline area (PROMPT.md §7.6, "Baseline areas"): it is not listed in
-`conformance/TARGET_AREAS.txt`, so the unit is this memo, the `api-docs` entries, the probes and
-their goldens, and nothing under `Sources/`. The line `Foundation/NSURLImplementation` of
-BACKLOG.md implements the class and lists the area. No probe of this area names an archiver
+The area started as a baseline and now runs on the target. The answers below include
+the remaining observations from the public goldens, grouped by item.
+No probe of this area names an archiver
 (`NSKeyedArchiver`, `NSKeyedUnarchiver`) or key-value coding (`value(forKey:)`,
 `setValue(_:forKey:)`, key paths given as strings): archiving a URL is item R9 of
 `docs/spec/Foundation/NSCoding.md`, and key-value coding is `Foundation/KVC`.
@@ -455,6 +454,21 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
 
 ### C: creating from a string
 
+Oracle answers for C2–C7:
+
+- C2 and C3. The two parsers agree on the paired cases (`c2_*`), including the accepted
+  bracketed `::g`, refused space in a host, and escaping a second hash. The ten
+  `c3_*_domain` arrays give the accepted strings by component for both parsing modes.
+- C4. Both modes admit empty text. Strict parsing refuses the five other cases.
+  Encoding repairs them, including encoding the percent in the existing escape next
+  to a space (`c4_escape_beside_space_true`, `c4_*_false`, `c4_*_true`).
+- C5 and C6. A scheme discards the base. A nested base becomes absolute. The base
+  without a scheme gives `///a/c` and invalid text still fails (`c5_*`). The base
+  compares equal to its original value (`c6_base_kept_by_value`).
+- C7. All four opaque URLs retain the scheme and specifier and standardize to the
+  same text. Their path properties are nil (`c7_*`). This contradicts D19 for
+  the scheme and standardized URL.
+
 - C1. `NSURL(string: "")`: `nil`, or an object whose `relativeString` is empty (S5 suggests the
   class and the value type differ here; `URL(string: "")` is `nil`). If an object: its standard
   readings, `path` (`nil` or empty), `isEqual` to a second one. Also `NSURL(string: "",
@@ -500,6 +514,25 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
   are `""` (not `nil`), `path` is `nil`, and it `isEqual` the object of C1.
 
 ### F: file URLs
+
+Oracle answers for F1–F12 in addition to the individual cases below:
+
+- F1–F2. The file readings agree across the object, factory and bridges (`f1_*`).
+  False drops the final slash, true keeps even two. The path loses just one of
+  those two (`f2_*`).
+- F4–F7. The tilde stays literal. Relative paths have a base, which for `f5_relative_path`
+  is a file directory. An absolute path drops the supplied base, and resolution
+  replaces the last segment of a file base and keeps a directory base. HTTP bases
+  work too (`f4_*`, `f6_*`). Root stays a directory and absent paths follow
+  their final slash (`f7_*`).
+- F9–F11. The scheme constant is `file` (`f9_*`). Empty arrays give nil, empty
+  components disappear, and a separate final slash denotes a directory while
+  a slash on the final name does not (`f10_*`). The C forms take relative and
+  absolute paths as in F6, even accepting an HTTP base despite D13
+  (`f11_init_relative_http_base`, `f11_*_absolute_with_base`, `f11_*_relative_file_base`).
+- F12. The file scheme is case insensitive and can be inherited. A slash or final
+  dot segment denotes a directory, an encoded slash and missing path do not, and
+  an empty reference inherits the base directory bit (`f12_*`).
 
 - F1. `fileURL(withPath:isDirectory:)` and `init(fileURLWithPath:isDirectory:)` on the same
   inputs give the same standard readings (`/nashi/a b`, `false`; `/nashi/dir`, `true`), and
@@ -589,6 +622,31 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
 
 ### P: the parts
 
+Oracle answers for P1–P12:
+
+- P1–P4. Missing HTTP path gives empty path properties and an empty array. Empty
+  user, password, host, query and fragment can be present (`p1_no_path`,
+  `p1_all_empty`). Decoding precedes splitting, including encoded slashes and
+  NUL. Invalid UTF-8 gives nil for the affected property, including all path
+  properties for a bad path (`p2_*`). The path keeps the root and internal
+  separators. Both path readings drop a trailing slash and decode escapes,
+  contrary to D18 for relativePath. An empty reference has nil relativePath
+  (`p3_*`, `p4_*`).
+- P5–P7. Resolution inherits authority and a fragment-only reference inherits the
+  query. The specifier stays relative. Semicolon text stays in the path and
+  parameterString is nil, superseding D4. Both file spellings yield `/file.txt`,
+  contradicting the scheme equation in D23 for three slashes (`p5_*`, `p6_*`, `p7_*`).
+- P8–P10. Scheme case survives. Port is absent for no digits, accepts zero,
+  leading zeros and 65536, gives 2147483647 for the oversized decimal and has
+  stable object identity (`p8_*`). Host strips IPv6 brackets, decodes the zone,
+  keeps case and Punycode, and is nil for the hostless file URL (`p9_*`).
+  Components omit empty segments and include root. A hidden name, trailing
+  period and extension with space give empty extensions (`p10_*`).
+- P11–P12. The absolute URL drops the base. Resolution retains an excess parent
+  segment above root and gives `mailto://g` with the opaque base, differing
+  from the paired value readings (`p11_*`). A relative base is stored resolved
+  and an absolute input discards the base (`p12_*`).
+
 - P1. When each optional part is `nil` and when it is empty. For each of `scheme`, `user`,
   `password`, `host`, `port`, `path`, `query`, `fragment`, `relativePath`, `absoluteString`,
   `lastPathComponent`, `pathExtension`, `pathComponents`, `resourceSpecifier`: "is nil" and the
@@ -655,6 +713,28 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
 
 ### A: appending, deleting, standardizing
 
+Oracle answers for A1–A9:
+
+- A1–A3. Add a separator only when both sides lack one. Existing separators
+  survive, and true adds another slash even after a slash (`a1_plain_*`,
+  `a1_dir_*`). The domain encodes semicolons like F8 (`a1_domain`). Opaque
+  and empty receivers give nil. The base and query/fragment survive (`a2_*`).
+  With no flag, the trailing slash survives for HTTP and disappears for the
+  absent file child (`a3_*`).
+- A4. Empty extension leaves the text unchanged. A nonempty extension precedes
+  one final slash, follows a root slash, and attaches to the authority with
+  no path (`a4_b_empty`, `a4_b_double_slash_txt`, `a4_root_txt`, `a4_no_path_txt`).
+- A5–A6. Contrary to D29, deleting at root gives `/../`, repeated deletion adds
+  parents, and a single relative component becomes `./`. No path appends `../`
+  directly. Extension deletion removes only the final literal extension,
+  preserving a trailing slash, query and fragment (`a5_*`, `a6_*`).
+- A7–A9. Standardization removes literal dot segments, keeps doubled slashes,
+  base and encoded dots, and leaves no final slash for the trailing parent case
+  (`a7_*`). File path standardization resolves the base and collapses separators,
+  retaining the directory slash. Symlink resolution drops the absent directory's
+  slash. Both operations preserve HTTP text (`a8_*`). The copy comparisons
+  are true except deleting the last component at root (`a9_*`).
+
 - A1. `appendingPathComponent(_:isDirectory:)` on `http://example.com/a` and
   `http://example.com/a/` with `b`, `/b`, `b/`, `b c`, `b?c`, `b#c`, `b%20c` (the `%` encoded
   again or not), `b/c` (the slash kept or encoded), `..`, the empty string, non-ASCII, each with
@@ -718,6 +798,11 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
 
 ### E: data representation
 
+E1–E2 answers. The absolute forms resolve the reference and drop the base.
+The ordinary initializer retains the relative form. Data input preserves original
+bytes, including a space and 0xFF. String input gives the encoded relative text
+(`e1_*`, `e2_*`).
+
 - E1. The three creators on plain ASCII bytes with and without a base: the standard readings;
   `absoluteURL(withDataRepresentation:relativeTo:)` and
   `init(absoluteURLWithDataRepresentation:relativeTo:)` of a relative reference with a base
@@ -740,6 +825,12 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
 
 ### G: file system representation
 
+G1, G2 and G4 answers. The representation drops the directory slash and uses
+decomposed UTF-8 (`g1_*`). A positive length reserves a terminator even on
+truncation, returning false unless the whole string and terminator fit. Zero
+leaves the buffer untouched (`g2_*`). The four space-path readings agree
+(`g4_agreement`).
+
 - G1. `getFileSystemRepresentation(_:maxLength:)` on `file:///nashi/a%20b` with a buffer of
   1024: the result, the string, its byte count; a directory URL (the trailing slash kept or
   not); non-ASCII (the bytes; composed or decomposed).
@@ -761,6 +852,12 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
   for the URL of G1 (four strings).
 
 ### Q: equality, hash, copying
+
+Q1–Q7 answers. Equality requires matching relative text and base. Case,
+escapes, dot segments, empty delimiters and default port spelling matter.
+An equal URL compares equal but unrelated objects and nil do not. The operators
+agree. Equal relative strings hash alike even across bases. Both copies return
+the receiver for all three kinds (`q1_*` through `q7_*`).
 
 - Q1. `isEqual(_:)` of two objects made from the same string; of an object and itself; of two
   made by different initializers that give the same text (`NSURL(string: "file:///nashi/a")`
@@ -790,6 +887,11 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
 
 ### T: text
 
+T1–T5 answers. The text matches S4, including the resolved nested base,
+the empty string, and shortening both lower and uppercase data schemes at
+129 bytes while the 128-byte and long HTTP examples remain intact.
+Debug text, interpolation and the string conversions agree (`t1_*` through `t5_*`).
+
 - T1. `description` of an absolute URL: `absoluteString`, or something longer (a class name, an
   address). Recorded as the string; if it holds an address the probe is quarantined by the
   usual rule and the item is answered by T5's `Bool`s instead.
@@ -805,6 +907,21 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
   `URL` of the same input (`URL.md` U24) beside it.
 
 ### B: bridging
+
+Oracle answers for B1–B12:
+
+- B1–B4. The paired readings agree. One value and its copies share a reference.
+  Separate creations and mutation give distinct references. Round trips preserve
+  equality and object identity (`b1_*` through `b4_*`).
+- B5–B8. Dynamic casts bridge in both directions and reject the string casts.
+  Both type checks on the erased key succeed. The two keys compare and hash
+  alike and occupy one set entry. Array, dictionary and set conversions and
+  lookups succeed. The component readings agree across the three views
+  (`b5_*` through `b8_*`).
+- B10–B12. Separate factory calls give equal but distinct objects. The base
+  retains identity and the absolute and standardized results compare equal to
+  their expected objects. Optional casts preserve absence, including failed
+  parsing. The subclass survives by identity (`b10_*`, `b11_*`, `b12_subclass`).
 
 - B1. `URL` to `NSURL`: for an absolute `http` URL, a relative URL with a base, a file URL made
   with `URL(filePath:)`, a URL made from data: `(u as NSURL)` gives the same standard readings
@@ -857,6 +974,15 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
   the subclass builds is found by building; if it does not, the item is recorded under K.
 
 ### X: together
+
+X1–X5 answers. All creators compare equal (`x1_every_creator`). The parts
+initializer uses the query character set for the sampled path and host,
+keeping question marks and semicolons and escaping percent and hash.
+Nil and empty hosts give an empty authority. An empty scheme succeeds and
+a digit-led scheme fails (`x2_domain`, `x2_host_domain`, `x2_path_*`,
+`x2_*_host`, `x2_scheme_*`). The file chain returns to an equal starting
+URL, derived values leave the receiver unchanged, and formatting gives the
+description (`x3_chain`, `x4_*`, `x5_*`).
 
 - X1. One input through every creator that can express it (`http://example.com/a%20b/c?d#e`
   by `init(string:)`, `init(string:relativeTo: nil)`, `init(string:encodingInvalidCharacters:
@@ -955,6 +1081,14 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 - N9. Archiving and key-value coding of an `NSURL`: other areas (the head of the memo).
 - N10. `NSURL` as a `CVarArg` beyond `%@` (X5): the area that takes the format members.
 
+- N11. A recording coder could settle the exact keys by encoding a relative
+  URL with a base. Nashi uses NS.base and NS.relative. The round trip in
+  Foundation/NSCoding `r9_url_relative` establishes the retained base and text.
+- N12. Try malformed authority bytes such as `http://[` in the data initializer
+  to distinguish a repaired path from a rejected representation. Read the
+  relative string and bytes as well as the absolute string. For the embedded
+  NUL file path in F8, only absoluteString is observed.
+
 ## Ended the process
 
 Each case below ended the oracle host's process on the area's first run
@@ -1013,20 +1147,9 @@ behavior. The counts are the probe author's to add.
   with `/` or `file:`) and otherwise records only that it is. A force-unwrapped creator that
   gives `nil` records `unwrapped_<name>: false` and ends the probe.
 
-## For the implementer
+## On the target
 
-Not a statement about Apple's behavior.
-
-- The area is a baseline area; nothing under `Sources/` is written for it. The line
-  `Foundation/NSURLImplementation` of BACKLOG.md implements the class, its coding members and
-  the bridge, lists the area in `conformance/TARGET_AREAS.txt`, and is judged by the goldens of
-  these probes.
-- The value type on the target is swift-foundation's ([SF], vendored). Its bridge code is
-  compiled only where the framework flag is set, so the target has no `URL as NSURL` until that
-  line provides one; S1 to S5 describe what that code does on Apple's side and are to be held
-  only as far as the goldens of B and Q confirm them.
-- The differences between the two types that the pages state, and that a class built on the
-  value type must not inherit from it: the optional results (D19, P1), `path` and
-  `relativePath` without the trailing slash (D20), `password` kept encoded while `user` is
-  decoded (D18), `parameterString` always `nil` (D17), `resourceSpecifier` (D23), `port` as an
-  `NSNumber` (D22).
+`Sources/Foundation/URL/` supplies the class and bridge. The extension in
+`Sources/Foundation/ValueTypes/Essentials/NSURLSupport.swift` shares the
+vendored parser, file representation routines, resolver and value storage
+(ThirdParty/swift-foundation/README.md, `url-reference-storage`).

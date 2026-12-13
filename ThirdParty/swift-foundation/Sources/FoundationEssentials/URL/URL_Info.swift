@@ -265,6 +265,7 @@ extension _URLInfo {
     static func parse(
         fileSystemRepresentation: UnsafePointer<Int8>,
         length: Int,
+        compatibility: URL._FilePathCompatibility = .swiftURL,
         isDirectory: Bool,
         relativeTo base: URL?
     ) -> (info: _URLInfo, baseURL: URL?) {
@@ -275,10 +276,10 @@ extension _URLInfo {
             return (filePathInfo(string: "./", flags: flags), base)
         }
 
-        // Nashi: each ill-formed UTF-8 sequence becomes U+FFFD, as on iOS (README,
-        // `url-oracle-behavior`).
+        // Nashi: URL repairs ill-formed UTF-8, NSURL keeps the bytes (NSURL.md F11).
         let bytes = fileSystemRepresentation.withMemoryRebound(to: UInt8.self, capacity: length) {
-            Array(String(decoding: UnsafeBufferPointer(start: $0, count: length), as: UTF8.self).utf8)
+            let raw = UnsafeBufferPointer(start: $0, count: length)
+            return compatibility == .cfURL ? Array(raw) : Array(String(decoding: raw, as: UTF8.self).utf8)
         }
         let urlString = withUnsafeTemporaryAllocation(of: UInt8.self, capacity: bytes.count + 1) { buffer in
             _ = buffer.initialize(fromContentsOf: bytes)
@@ -289,7 +290,7 @@ extension _URLInfo {
                 isDirectory: isDirectory
             )
             let path = buffer.span.extracting(first: finalLength)
-            return URL.parseFinalFileSystemRepresentation(path: path, flags: &flags, compatibility: .swiftURL)
+            return URL.parseFinalFileSystemRepresentation(path: path, flags: &flags, compatibility: compatibility)
         }
 
         let base = resolveBaseURL(base, updating: &flags)
