@@ -334,6 +334,14 @@ ordered list of calls seen.
   flag after the spin are asked (`g4_invalidate_requested_save_settled`,
   `g4_twice_requested_save_settled`, `g4_twice_no_delegate_settled`); see "Not probed" for the
   immediate reads.
+  With a delegate, `needsSave = true` written after `becomeCurrent()` and before the first spin,
+  followed by nothing else, another activity becoming current, `invalidate()`,
+  `resignCurrent()` or a second `becomeCurrent()`: the immediate read is `true` (the new write
+  is kept) or `false` (it is cleared like the flag the activation left)
+  (`g4_rewrite_*_read`); after the spin there is one call or two, and the flag is `false` (the
+  save clears the later write too) or `true` (`g4_rewrite_*_settled`). The same write with no
+  delegate, read after the spin (`g4_rewrite_no_delegate_settled`). Each immediate read is a
+  probe apart from the reads after the spin.
 
 ### S: description
 
@@ -465,10 +473,6 @@ observed.
   later reads got no golden because three oracle runs did not agree
   (`conformance/quarantine.txt` at commit 8e11ef45b), so they were discarded; the reads after
   the spin are asked under new names (U-G5).
-- Set `needsSave = true` after activation but before the first save, then replace or
-  invalidate the activity and read the flag immediately to distinguish a fresh
-  assignment from the pending flag associated with the activation.
-
 - Set an expiration date with NaN or infinite reference intervals to test readback.
 - The deprecated `init()` in an app whose `NSUserActivityTypes` holds two distinct types
   (expected from [Init0]: `activityType` reads the first), and `init(activityType: "")` in that
