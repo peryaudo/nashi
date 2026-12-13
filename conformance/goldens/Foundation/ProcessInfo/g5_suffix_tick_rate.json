@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/g5_suffix_tick_rate",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": ["24MHz", "24MHz", "24MHz"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8a240dea6a89a93167c7dafea04b1e723cba9ae282bb2344da082d78944231f"
+}
