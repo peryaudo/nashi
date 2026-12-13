@@ -466,9 +466,12 @@ repaired in `c641e38d3` have no golden for the failing call.
   unknown key and appended an object with only the undefined-key setter overridden.
   The probe author reports a crash and added the getter in `c641e38d3`. The repaired
   golden cannot identify the point of failure in the original sequence.
-  To isolate the failing step, `m4_unknown_key_proxy_setter_only_create` (creation only),
-  `_count` (creation, then read the count) and `_add` (the original append) override only
-  the setter. The oracle's answer for each gives the point of failure.
+  The oracle isolated the failure: creating the proxy succeeds (`m4_unknown_key_proxy_setter_only_create`
+  has a golden); reading `count` and calling `add` on that proxy each raised
+  `NSUnknownKeyException` from `valueForKey:` (the proxy reads the key through the getter path), which
+  ended the process. The two probes that asked this were discarded and have no golden.
+  Precondition: a mutable array proxy for a key that has no getter, accessor or ivar, on a
+  receiver without a `valueForUndefinedKey:` override, and any read or mutation through the proxy.
 
 Precondition (general): the key or operator is not handled by the receiver and no override
 turns the failure into a value. Public probes one step short: the keys that exist, overrides
