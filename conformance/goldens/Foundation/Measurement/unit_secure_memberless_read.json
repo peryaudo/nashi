@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/Measurement/unit_secure_memberless_read",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4866,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e92ba4a4bcb38f870d8c8d8c628371a3250256799a3d745ac73654497f183d9a"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Measurement/unit_secure_private_override_read",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "goal"
+    },
+    {
+      "key": "isSubclass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isUnitClass",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "008365c9e9e3f780b6e55eee474fe6df1e4fb792b7e70f9b6b80e9d288f6d5b6"
+}
