@@ -1323,6 +1323,11 @@ and in Y18 also `init(coder:)` ([Cg]).
     the application that declared the subclass (Y13); the probe replaces any
     `<module>.` prefix by the literal `<module>.` and keeps the class name and the
     superclass chain.
+  - `y10_custom_unit_roundtrip` securely archives and reads a hand-made
+    `UnitLength` with symbol `m` and linear coefficient 1, then repeats the
+    round trip with `UnitLength.meters`. Both decoded units have symbol `m`,
+    compare equal to `meters` and convert 1000 to 1000 in base units. The
+    probe does not inspect `NS.specifier`.
 - Y10a. A `RecordingCoder` logs the calls from `encode(with:)` for the eight initial inputs
   and the non-ASCII string.
   The subclass overrides `allowsKeyedCoding` to `true`, and also overrides `encode(_ object: Any?,
@@ -1441,6 +1446,11 @@ and in Y18 also `init(coder:)` ([Cg]).
     domain `"probe.y15"` and a class dictionary with only `$classname` equal to the mapped
     name `"probe.y15.error.Sub"`. `y15_error_decode` returns `nil` with error 4864.
   - Construction of the `NSNumber` subclass ended the process before archiving (see below).
+
+  A separate probe, `y15_error_empty_user_info`, securely round-trips
+  `NSError` itself. With nil, empty and one-entry user info, the decoded
+  dictionaries have counts 0, 0 and 1 respectively. All three results retain
+  domain `probe.y15` and code 2. The probe does not inspect the archive fields.
 
 ### Collection and value coding members
 
@@ -1576,13 +1586,6 @@ two distinct members, `"a"` with multiplicity 2 and `"b"` with multiplicity 3.
 This second probe uses different members, so it does not settle how the
 reader combines unequal counts for the same reference.
 
-Added, awaiting the oracle: `y19_e_single_*` read one member whose `NS.count0`
-is 2³¹ − 1, 2³¹, 2³² − 1, 2³² + 1 and 2⁴⁰ (one more in the holdout). They record the error and only
-`count(for:)`. `y19_f_dup_sum_*` name one member twice so the total is 2³² or
-2³² + 1 while each field is 2³¹ or 2³¹ + 1; compare with the single-field reads
-above 2³². The accepted maximum is not yet known; no threshold is claimed.
-The protected account of the holdout probes is under `conformance/goldens/_holdout/`.
-
 ## Boundaries and interactions of each symbol
 
 Where the three kinds of case of §7.6 step 4 lie for each symbol; the item names are those above.
@@ -1665,6 +1668,14 @@ inputs; the probes named take the place of the one that ended.
   `b4e2ad533` for `y15_number_archive`). Construction requires a concrete initializer.
   The ordinary numbers in R4 bound the case. This observation gives no precondition on
   the archiver or reader.
+- Y15. Two secure round trips ended the process and left no golden
+  (discard record `e2816aa63`). In `y15_string_subclass_roundtrip` the
+  subclass called `super.init()` and overrode both `length` and `character(at:)`.
+  In `y15_error_subclass_renamed_secure` an empty `NSError` subclass inherited
+  `supportsSecureCoding` and the writer assigned a class name. The successful
+  writes in `y15_string_archive` and `y15_error_archive` used a nonsecure
+  writer. These comparisons do not isolate a new coder precondition or give
+  a result for either class mapping on read.
 - Y18(d). The combined `encode(with:)` and `init(coder:)` runs for `NSSet`, `NSMutableSet`
   and `NSCountedSet` with an unkeyed recording coder ended the oracle process
   (`y18_set_unkeyed`, `y18_mutable_set_unkeyed` and `y18_counted_set_unkeyed`,
@@ -1910,9 +1921,15 @@ These cases lack direct observations. The inputs that would settle them are name
   coder at lengths 7–12 with different ASCII characters. Nashi uses the
   short-string repertoire of [NSString A22](NSString.md) for the Swift bridge
   as well as direct construction. The current Y18 logs omit the dynamic name.
-- Y19. The two high rejections above concern a single multiplicity. The
-  four attempts around the signed and unsigned 32-bit limits were discarded
-  in `e37c05afc` after a crash or timeout. They give no accepted maximum.
+- Y19. The two high rejections above concern a single multiplicity. Four
+  attempts around the signed and unsigned 32-bit limits were discarded
+  in `e37c05afc` after a crash or timeout. The five `y19_e_single_*` probes
+  at 2³¹ − 1, 2³¹, 2³² − 1, 2³² + 1 and 2⁴⁰ timed out even though they
+  requested `count` and `count(for:)` without enumerating the decoded set.
+  So did both `y19_f_dup_sum_*` probes
+  with duplicate references totaling 2³² and 2³² + 1 (discard record
+  `f48ac8ee3`). None yielded a golden. A timeout establishes neither
+  acceptance nor rejection.
   For `NS.count`, Nashi reads nonnegative Int64 sizes one record at a time.
   Test a size of 2³² with a zero first multiplicity to distinguish a size
   error from an error on the first record.
@@ -1925,21 +1942,18 @@ These cases lack direct observations. The inputs that would settle them are name
   `NSKeyedUnarchiver` path still requires each multiplicity to fit UInt32.
   The table in `NSSet.m` stores a native word per member. Neither storage
   nor the two high rejections in Y19 justify the UInt32 check.
-  To locate the boundary, try bounded single-member XML reads at 2³¹ − 1,
-  2³¹, 2³² − 1, 2³² and just below the two high rejections. Record only the
-  error and `count(for:)`, without enumerating. A largest successful count
-  and an adjacent rejected count would distinguish a limit from an
-  unsupported assumption about the field width.
+  Establishing a limit needs a bounded way to observe a successful read
+  and rejection of the next integer. A successful single-field read of
+  2³² would already rule out the current field width.
   For duplicate references Nashi adds counts with native overflow checking.
-  Try 2 and 3, then 2³¹ and 2³¹ + 1 if the reads can be bounded. Compare
-  the error or multiplicity with a single field holding the sum. On success,
-  archive the merged set again and read it back to check both directions.
+  Try counts 2 and 3 on the same reference and compare the result with a
+  single field holding 5. On success, archive the merged set again and
+  read it back to check both directions.
   Replay invalid and duplicate records with a general recording coder too.
   For these coders Nashi retains the full positive native counter range
   and requires distinct members.
-- Y10. Compare a manually constructed `UnitLength` with the same symbol and
-  converter as `meters` against the predefined unit and its decoded copy.
-  Also remove `NS.specifier` from a unit archive and re-encode the result.
+- Y10. Inspect `NS.specifier` in the two archives from
+  `y10_custom_unit_roundtrip`. Also remove it and re-encode the decoded unit.
   Nashi preserves the recorded identifier and uses −1 for custom dimensions
   and records lacking the field. A recording coder passed directly to
   `UnitLength.meters.encode(with:)` would settle the overload and call order.
@@ -1959,12 +1973,13 @@ These cases lack direct observations. The inputs that would settle them are name
 - Y15. Try string subclasses that inherit `character(at:)` unchanged and
   archive them both with and without a name mapping. Nashi keeps the
   subclass when its inherited storage can be initialized directly.
-  Try an error subclass with no mapping, with a mapped name but no
-  replacement on the reader, and with a replacement and a recorded
-  superclass list. Nashi rejects a substituted error subclass in secure
-  mode when the archive gives only a name. Y15 did not isolate the cause
-  of that failure. Also compare an absent and an empty user-info dictionary.
-  Nashi writes a null reference for both.
+  Try an error subclass that explicitly supports secure coding with no
+  mapping, with a mapped name but no replacement on the reader, and with
+  a replacement and a recorded superclass list. In secure mode Nashi rejects
+  a substituted error subclass when the archive gives only a name. Y15 did not isolate the cause
+  of that failure. Inspect the `NSUserInfo` references for nil and empty
+  dictionaries in the archives from `y15_error_empty_user_info`. Nashi
+  writes a null reference for both.
 - Y18. Record the base `encode(_:)` of data and `decodeData()` with only
   the sequential value methods overridden. Nashi uses the byte primitives
   for that fallback. For the unkeyed array, record the bytes of the first
@@ -1975,28 +1990,6 @@ These cases lack direct observations. The inputs that would settle them are name
   sized value decoder with sequential object reads (D6), and rejects
   negative counts and nil members. The short probe establishes the
   count's type code alone.
-
-### Public probes for the open choices above
-
-The probes below cover some of these choices. Until a golden settles a
-choice, the answer below is Nashi's.
-
-- Y10: `y10_custom_unit_roundtrip` records symbol, equality with `meters` and the
-  converter result for a hand-made unit and for `meters`. Nashi: the symbol and
-  converter survive; a custom dimension is archived with specifier -1.
-- Y10b. `y10b_encodable_scalar_roundtrip` confirms the values above. It does
-  not inspect the archive representation.
-- Y15 (error): `y15_error_empty_user_info` records absent, empty and one-entry user info
-  after a round trip (Nashi writes a null reference for the first two);
-  `y15_error_subclass_renamed_secure` records a renamed subclass read securely
-  with and without a mapping (Nashi rejects it without one).
-- Y15 (string): `y15_string_subclass_roundtrip` records a string subclass that
-  inherits `character(at:)` with and without a name mapping.
-- F6/Y12(d): covered by `y12_d_failing_twice` and `f6_fail_continue`.
-- Still without a public probe: the base `NSCoder` data fallbacks, the unkeyed array
-  read (negative count, nil member), and the UTF-8 reading of `NS.bytes`. They need a
-  recording coder that the existing `y18_*` probes already model; their answers
-  stay Unspecified and Nashi's choices are the ones listed above.
 
 ## For the implementer
 
