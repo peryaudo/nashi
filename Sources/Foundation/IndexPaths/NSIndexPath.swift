@@ -20,6 +20,8 @@ open class NSIndexPath: NSObject, NSCopying, NSSecureCoding, SharedInstanceIniti
 
     private static let sharedPaths = Mutex<[IndexPath: WeakPath]>([:])
 
+    // Subclasses in other modules need this initializer to inherit the convenience initializers.
+    @usableFromInline
     internal init(storage path: IndexPath) {
         self.path = path
         super.init()

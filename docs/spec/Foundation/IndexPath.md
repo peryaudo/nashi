@@ -340,9 +340,9 @@ Public behavior and compilation probes are in `conformance/probes/Foundation/Ind
   preserves the equality contract while the exact reference hash rule remains open (C6).
 - A weak cache shares live plain paths by value. Subclasses keep their own instances. The
   pointer initializer is a Swift convenience initializer to allow reuse of existing instances,
-  so subclass designated initializers cannot delegate to it as they can on iOS. The target
-  also fails to compile the inherited pointer initializer on the empty subclass in
-  `ns_subclass_archive`, even with a designated decoder initializer.
+  so subclass designated initializers cannot delegate to it as they can on iOS. The internal
+  storage initializer is available to the compiler across modules so subclasses can inherit
+  the convenience initializers.
 - The required decoder initializer is designated and initializes its own storage.
 - Nashi's keyed round-trip stores signed 64-bit little-endian indexes as a data object under
   `NS.indexes`. Interchange with simulator archives awaits a stable layout observation (U27).
