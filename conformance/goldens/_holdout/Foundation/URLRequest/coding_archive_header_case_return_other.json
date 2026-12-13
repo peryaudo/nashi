@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/URLRequest/coding_archive_header_case_return_other",
+  "records": [
+    {
+      "key": "publicKeys",
+      "kind": "value",
+      "value": ["x-device-id"]
+    },
+    {
+      "key": "publicValues",
+      "kind": "value",
+      "value": ["5,6,7,8"]
+    },
+    {
+      "key": "plain_outerKeys",
+      "kind": "value",
+      "value": ["x-device-id"]
+    },
+    {
+      "key": "plain_outerValues",
+      "kind": "value",
+      "value": ["5,6,7,8"]
+    },
+    {
+      "key": "plain_payloadKeys",
+      "kind": "value",
+      "value": ["x-device-id"]
+    },
+    {
+      "key": "plain_payloadValues",
+      "kind": "value",
+      "value": ["[5,6,7,8]"]
+    },
+    {
+      "key": "secure_outerKeys",
+      "kind": "value",
+      "value": ["x-device-id"]
+    },
+    {
+      "key": "secure_outerValues",
+      "kind": "value",
+      "value": ["5,6,7,8"]
+    },
+    {
+      "key": "secure_payloadKeys",
+      "kind": "value",
+      "value": ["x-device-id"]
+    },
+    {
+      "key": "secure_payloadValues",
+      "kind": "value",
+      "value": ["[5,6,7,8]"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa56f994c3af5b1136f9aaaef3988ee61d5cdea100e6af423f400aae970a8624"
+}
