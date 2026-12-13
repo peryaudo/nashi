@@ -576,8 +576,10 @@ All probe names in this section are under `Foundation/Locale`.
   alias and the Moldavian input elide it.
 - U38. `nslocale_legacy_further_combinations` records the same locale
   identifiers as U37 and both explicit Norwegian scripts in the language
-  identifiers. For the Moldavian input it records `mo-RO` as the locale
-  identifier, `ro-RO` as the language identifier, and `mo` as the language code.
+  identifiers. The Javanese alias `jw-Latn-SG` gives `jv-Latn-SG` as both
+  identifiers, with `Latn` as the script code. For the Moldavian input it
+  records `mo-RO` as the locale identifier, `ro-RO` as the language identifier,
+  and `mo` as the language code.
 
 - `CharacterSet.contains(_:)` is already in `api-docs/Foundation.json`; the implementation is not a probe matter.
 

@@ -116,11 +116,15 @@ extension NSLocale {
 
     // Information about the locale.
     public var localeIdentifier: String { locale.identifier }
+    private func keepsExplicitLanguageScript(_ languageCode: Locale.LanguageCode?) -> Bool {
+        languageCode == Locale.LanguageCode("no") || languageCode == Locale.LanguageCode("jv")
+    }
+
     private var languageIdentifierComponents: Locale.Language.Components {
         var components = Locale.Language.Components(
             identifier: Self.canonicalLanguageIdentifier(from: identifierForLanguageComponents)
         )
-        guard components.region != nil, components.languageCode != Locale.LanguageCode("no") else {
+        guard components.region != nil, !keepsExplicitLanguageScript(components.languageCode) else {
             return components
         }
         // Chinese also uses the region to determine whether the script is redundant.
@@ -138,7 +142,7 @@ extension NSLocale {
 
     public var languageIdentifier: String {
         let components = languageIdentifierComponents
-        if components.languageCode == Locale.LanguageCode("no") {
+        if keepsExplicitLanguageScript(components.languageCode) {
             return components._identifier.replacingOccurrences(of: "_", with: "-")
         }
         return Locale.identifier(.bcp47, from: components._identifier)
