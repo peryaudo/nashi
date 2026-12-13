@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSUserActivity/g4_needs_save_resigned_then_current",
+  "records": [
+    {
+      "key": "first_calls",
+      "kind": "value",
+      "value": ["willSave"]
+    },
+    {
+      "key": "first_needs_save",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "needs_save",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["willSave", "willSave"]
+    },
+    {
+      "key": "needs_save_after_spin",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d56f7c388fcc090aaff41f92794362e23e7352d38e0e01cb4543b42bed9c72a5"
+}

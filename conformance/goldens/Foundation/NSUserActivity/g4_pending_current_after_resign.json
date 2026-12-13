@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUserActivity/g4_pending_current_after_resign",
+  "records": [
+    {
+      "key": "needs_save",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["willSave", "willSave"]
+    },
+    {
+      "key": "needs_save_after_spin",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "753c918f7bb2047e3049792130c79fcaad5dffc50348dced95b7e4ebdaa11e47"
+}

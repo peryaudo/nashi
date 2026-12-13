@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSUserActivity/g4_needs_save_after_save_current",
+  "records": [
+    {
+      "key": "first_calls",
+      "kind": "value",
+      "value": ["willSave"]
+    },
+    {
+      "key": "first_needs_save",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "needs_save",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["willSave"]
+    },
+    {
+      "key": "needs_save_after_spin",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b9d9b54ffcecf8c3f6380e30eeaf1a3b27ca1e12f9178ce2bfa1ca334c6779d"
+}
