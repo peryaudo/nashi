@@ -1,10 +1,10 @@
 {
  "holdout_total": {
-  "fail": 479,
+  "fail": 340,
   "no_golden": 0,
-  "pass": 5476,
+  "pass": 5918,
   "quarantined": 1,
-  "total": 5957,
+  "total": 6260,
   "trap": 1
  },
  "modules": {
@@ -370,6 +370,25 @@
   },
   "Foundation": {
    "areas": {
+    "BlockClasses": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 10,
+      "quarantined": 0,
+      "total": 10,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 36,
+      "quarantined": 0,
+      "total": 36,
+      "trap": 0
+     }
+    },
     "CGFloat": {
      "build": "target",
      "holdout": {
@@ -383,9 +402,9 @@
      "public": {
       "fail": 2,
       "no_golden": 0,
-      "pass": 206,
+      "pass": 207,
       "quarantined": 0,
-      "total": 208,
+      "total": 209,
       "trap": 0
      }
     },
@@ -400,11 +419,49 @@
       "trap": 0
      },
      "public": {
-      "fail": 1,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 988,
+      "pass": 997,
       "quarantined": 0,
-      "total": 989,
+      "total": 997,
+      "trap": 0
+     }
+    },
+    "CombineAliases": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 6,
+      "quarantined": 0,
+      "total": 6,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 28,
+      "quarantined": 0,
+      "total": 28,
+      "trap": 0
+     }
+    },
+    "CombineMemberLookup": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 1,
+      "quarantined": 0,
+      "total": 1,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 3,
+      "quarantined": 0,
+      "total": 3,
       "trap": 0
      }
     },
@@ -446,6 +503,25 @@
       "trap": 0
      }
     },
+    "DateComponents": {
+     "build": "target",
+     "holdout": {
+      "fail": 1,
+      "no_golden": 0,
+      "pass": 35,
+      "quarantined": 0,
+      "total": 36,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 266,
+      "quarantined": 0,
+      "total": 266,
+      "trap": 0
+     }
+    },
     "DateFormatter": {
      "build": "target",
      "holdout": {
@@ -480,6 +556,25 @@
       "pass": 317,
       "quarantined": 0,
       "total": 330,
+      "trap": 0
+     }
+    },
+    "IndexPath": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 23,
+      "quarantined": 0,
+      "total": 23,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 166,
+      "quarantined": 0,
+      "total": 166,
       "trap": 0
      }
     },
@@ -578,38 +673,39 @@
      }
     },
     "NSAttributedString": {
+     "build": "target",
      "holdout": {
-      "fail": 2,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 80,
+      "pass": 82,
       "quarantined": 0,
       "total": 82,
       "trap": 0
      },
      "public": {
-      "fail": 15,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 306,
+      "pass": 343,
       "quarantined": 0,
-      "total": 321,
+      "total": 343,
       "trap": 0
      }
     },
     "NSCoding": {
      "holdout": {
-      "fail": 105,
+      "fail": 122,
       "no_golden": 0,
       "pass": 85,
       "quarantined": 0,
-      "total": 190,
+      "total": 207,
       "trap": 0
      },
      "public": {
-      "fail": 228,
+      "fail": 273,
       "no_golden": 0,
-      "pass": 251,
+      "pass": 254,
       "quarantined": 0,
-      "total": 479,
+      "total": 527,
       "trap": 0
      }
     },
@@ -655,17 +751,17 @@
      "holdout": {
       "fail": 0,
       "no_golden": 0,
-      "pass": 55,
+      "pass": 99,
       "quarantined": 0,
-      "total": 55,
+      "total": 99,
       "trap": 0
      },
      "public": {
       "fail": 0,
       "no_golden": 0,
-      "pass": 283,
-      "quarantined": 1,
-      "total": 284,
+      "pass": 340,
+      "quarantined": 0,
+      "total": 340,
       "trap": 0
      }
     },
@@ -685,6 +781,25 @@
       "pass": 463,
       "quarantined": 0,
       "total": 463,
+      "trap": 0
+     }
+    },
+    "NSObject": {
+     "build": "target",
+     "holdout": {
+      "fail": 1,
+      "no_golden": 0,
+      "pass": 18,
+      "quarantined": 0,
+      "total": 19,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 90,
+      "quarantined": 0,
+      "total": 90,
       "trap": 0
      }
     },
@@ -717,9 +832,9 @@
       "trap": 0
      },
      "public": {
-      "fail": 230,
+      "fail": 234,
       "no_golden": 0,
-      "pass": 511,
+      "pass": 507,
       "quarantined": 0,
       "total": 741,
       "trap": 0
@@ -730,93 +845,117 @@
      "holdout": {
       "fail": 0,
       "no_golden": 0,
-      "pass": 507,
+      "pass": 520,
       "quarantined": 0,
-      "total": 507,
+      "total": 520,
       "trap": 0
      },
      "public": {
       "fail": 0,
       "no_golden": 0,
-      "pass": 2022,
+      "pass": 2071,
       "quarantined": 0,
-      "total": 2022,
+      "total": 2071,
       "trap": 0
      }
     },
     "NSURL": {
+     "build": "target",
      "holdout": {
-      "fail": 24,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 85,
+      "pass": 109,
       "quarantined": 0,
       "total": 109,
       "trap": 0
      },
      "public": {
-      "fail": 180,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 452,
+      "pass": 648,
       "quarantined": 0,
-      "total": 632,
+      "total": 648,
       "trap": 0
      }
     },
     "NotificationCenter": {
+     "build": "target",
      "holdout": {
-      "fail": 10,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 28,
+      "pass": 60,
       "quarantined": 0,
-      "total": 38,
+      "total": 60,
       "trap": 0
      },
      "public": {
-      "fail": 35,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 116,
+      "pass": 200,
       "quarantined": 0,
-      "total": 151,
+      "total": 200,
       "trap": 0
      }
     },
     "NumberFormatter": {
+     "build": "target",
      "holdout": {
-      "fail": 48,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 121,
+      "pass": 169,
       "quarantined": 0,
       "total": 169,
       "trap": 0
      },
      "public": {
-      "fail": 144,
+      "fail": 5,
       "no_golden": 0,
-      "pass": 544,
+      "pass": 887,
       "quarantined": 0,
-      "total": 688,
+      "total": 892,
+      "trap": 0
+     }
+    },
+    "ProcessInfo": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 20,
+      "quarantined": 0,
+      "total": 20,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 165,
+      "quarantined": 0,
+      "total": 165,
       "trap": 0
      }
     },
     "PropertyList": {
+     "build": "target",
      "holdout": {
-      "fail": 55,
+      "fail": 1,
       "no_golden": 0,
-      "pass": 130,
+      "pass": 204,
       "quarantined": 0,
-      "total": 185,
+      "total": 205,
       "trap": 0
      },
      "public": {
-      "fail": 263,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 453,
+      "pass": 950,
       "quarantined": 0,
-      "total": 716,
+      "total": 950,
       "trap": 0
      }
     },
     "PropertyListEncoder": {
+     "build": "target",
      "holdout": {
       "fail": 0,
       "no_golden": 0,
@@ -855,19 +994,19 @@
     },
     "String": {
      "holdout": {
-      "fail": 8,
+      "fail": 9,
       "no_golden": 0,
-      "pass": 115,
+      "pass": 117,
       "quarantined": 0,
-      "total": 123,
+      "total": 126,
       "trap": 0
      },
      "public": {
-      "fail": 26,
+      "fail": 29,
       "no_golden": 0,
-      "pass": 477,
+      "pass": 496,
       "quarantined": 0,
-      "total": 503,
+      "total": 525,
       "trap": 0
      }
     },
@@ -890,19 +1029,38 @@
       "trap": 0
      }
     },
-    "URL": {
+    "TypeIndex": {
      "holdout": {
-      "fail": 24,
+      "fail": 20,
       "no_golden": 0,
-      "pass": 329,
+      "pass": 17,
+      "quarantined": 0,
+      "total": 37,
+      "trap": 0
+     },
+     "public": {
+      "fail": 180,
+      "no_golden": 0,
+      "pass": 141,
+      "quarantined": 0,
+      "total": 321,
+      "trap": 0
+     }
+    },
+    "URL": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 353,
       "quarantined": 0,
       "total": 353,
       "trap": 0
      },
      "public": {
-      "fail": 104,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 1352,
+      "pass": 1456,
       "quarantined": 0,
       "total": 1456,
       "trap": 0
@@ -927,47 +1085,67 @@
       "trap": 0
      }
     },
-    "ValueClasses": {
+    "UUID": {
+     "build": "target",
      "holdout": {
-      "fail": 17,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 167,
+      "pass": 32,
+      "quarantined": 0,
+      "total": 32,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 183,
+      "quarantined": 0,
+      "total": 183,
+      "trap": 0
+     }
+    },
+    "ValueClasses": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 184,
       "quarantined": 0,
       "total": 184,
       "trap": 0
      },
      "public": {
-      "fail": 144,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 632,
+      "pass": 789,
       "quarantined": 0,
-      "total": 776,
+      "total": 789,
       "trap": 0
      }
     }
    },
-   "fail": 1774,
+   "fail": 1125,
    "holdout": {
-    "fail": 479,
+    "fail": 340,
     "no_golden": 0,
-    "pass": 3704,
+    "pass": 4146,
     "quarantined": 1,
-    "total": 4185,
+    "total": 4488,
     "trap": 1
    },
    "no_golden": 0,
-   "pass": 15132,
-   "quarantined": 11,
-   "total": 16923,
+   "pass": 17762,
+   "quarantined": 10,
+   "total": 18903,
    "trap": 6
   }
  },
  "total": {
-  "fail": 1774,
+  "fail": 1125,
   "no_golden": 0,
-  "pass": 22098,
-  "quarantined": 11,
-  "total": 23889,
+  "pass": 24728,
+  "quarantined": 10,
+  "total": 25869,
   "trap": 6
  }
 }
