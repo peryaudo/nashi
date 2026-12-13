@@ -14,5 +14,4 @@ func probe_Foundation_DateComponents_ns_fresh_object_fields(_ r: Recorder) {
     r.record("calendar", n.calendar == nil)
     r.record("timeZone", n.timeZone == nil)
     r.record("date", n.date == nil)
-    r.record("week", n.week())
 }

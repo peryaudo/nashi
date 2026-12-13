@@ -9,6 +9,6 @@ func probe_Foundation_DateComponents_week_with_year_date(_ r: Recorder) {
     let n = NSDateComponents()
     n.calendar = cal
     n.year = 2024
-    n.setWeek(10)
+    n.weekOfYear = 10
     r.record("interval", n.date?.timeIntervalSinceReferenceDate)
 }

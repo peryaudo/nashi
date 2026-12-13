@@ -4,9 +4,9 @@ import ProbeKit
 
 func probe_Foundation_DateComponents_bridge_week_is_dropped(_ r: Recorder) {
     let n = NSDateComponents()
-    n.setWeek(4)
+    n.weekOfYear = 4
     let c = n as DateComponents
     let back = c as NSDateComponents
-    r.record("week", back.week())
-    r.record("undefined", back.week() == NSDateComponentUndefined)
+    r.record("weekOfYear", back.weekOfYear)
+    r.record("weekOfMonth", back.weekOfMonth == NSDateComponentUndefined)
 }

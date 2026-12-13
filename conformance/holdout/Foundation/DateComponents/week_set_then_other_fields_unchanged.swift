@@ -9,8 +9,8 @@ func probe_Foundation_DateComponents_week_set_then_other_fields_unchanged(_ r: R
     }
     let n = NSDateComponents()
     n.year = 2024
-    n.setWeek(9)
+    n.weekOfYear = 9
     r.record("fields", showN(n))
-    n.setWeek(0)
-    r.record("zero", n.week())
+    n.weekOfYear = 0
+    r.record("zero", n.weekOfYear)
 }

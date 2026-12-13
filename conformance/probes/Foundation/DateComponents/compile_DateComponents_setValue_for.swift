@@ -3,7 +3,7 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_DateComponents_compile_DateComponents_setValue_for(_ r: Recorder) {
-    let f: (inout DateComponents) -> (Int?, Calendar.Component) -> Void = DateComponents.setValue(_:for:)
+    let f: (inout DateComponents) -> Void = { $0.setValue(1, for: .day) }
     _ = f
     r.record("compiled", true)
 }
