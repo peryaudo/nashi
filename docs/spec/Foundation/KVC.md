@@ -483,6 +483,12 @@ Probe names below are relative to `Foundation/KVC`.
   The set logs one get and one set. The ordered set logs two gets and one set.
 - M5. In `m5_key_path_proxy`, appending "x" through the array proxy for `inner.items`
   leaves the initially empty inner array holding ["x"].
+- Further proxy and batch probes. `m1_array_proxy_remove_at` and `m3_set_proxy_remove`
+  observe removal through property-backed array and set proxies.
+  `m2_indexed_methods_insert_middle` and `m2_indexed_methods_remove_at` observe the indexed
+  methods and the index they receive for a change before the end.
+  `d3_dictionary_values_int` and `d4_set_values_int` observe an Int property through the
+  batch members.
 
 ## Boundaries and interactions of each symbol
 

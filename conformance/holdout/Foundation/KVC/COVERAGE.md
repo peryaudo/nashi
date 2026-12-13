@@ -2,7 +2,13 @@
 
 Each holdout probe observes a behavior that a public probe also observes with other inputs (R60).
 
-- every `*_other` holdout probe: the public probe of the same name without the `_other` suffix, except `o16_left_path_other`, which `o16_left_path_max` covers. For `s2_unwrap_int_other`, the negative fractional input is covered by `s2_unwrap_int_negative`.
+- every `*_other` holdout probe: the public probe of the same name without the `_other` suffix, except as listed below. For `s2_unwrap_int_other`, the negative fractional input is covered by `s2_unwrap_int_negative`.
+- `o16_left_path_other`: `o16_left_path_max`.
+- `m1_array_proxy_other`: `m1_array_proxy_remove_at` (removal by index).
+- `m2_indexed_methods_other`: `m2_indexed_methods_insert_middle` (insertion before the end, with its index). Its log would also show an indexed removal, which `m2_indexed_methods_remove_at` observes.
+- `m3_set_proxy_other`: `m3_set_proxy_remove` (removal).
+- `d3_dictionary_values_other`: `d3_dictionary_values`, and `d3_dictionary_values_int` for the number read from an Int property.
+- `d4_set_values_other`: `d4_set_values`, `d1_empty_keys` and `d5_set_values_log` for the empty dictionary, and `d4_set_values_int` for the number stored into an Int property.
 - `s8_value_to_rect_other` and `s8_responder_to_range_other` follow this rule; `s8_value_to_rect` and `s8_responder_to_range` are their public probes.
 
 ## Ended the process (holdout)
