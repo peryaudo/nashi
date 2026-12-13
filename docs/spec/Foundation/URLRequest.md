@@ -45,12 +45,19 @@ The iOS 26.2 observations below cite public goldens in
   (https://developer.apple.com/documentation/foundation/inputstream/init(data:)).
   The declaration and initializer compile on the oracle in `compile_class_InputStream`
   and `compile_InputStream_init_data`. General stream operations are outside this area.
+- The `api-docs` entries of the four types `URLRequest`, `NSURLRequest`,
+  `NSMutableURLRequest` and `InputStream`, and of `InputStream.init(data:)`, are main's
+  unchanged (areas `Foundation/TypeIndex` and `Foundation/PropertyList`, with their compile
+  probes), so that the entry merge of the file sees one entry for each (ADR-0137). The members
+  this area adds keep the area `Foundation/URLRequest`.
 - `NSMutableURLRequest.bind(to:)` takes an `NEHotspotHelperCommand`, a NetworkExtension type. It
   is out of this area and is not recorded in `api-docs`.
 - The `init(URL:)` and `init(URL:cachePolicy:timeoutInterval:)` pages under `NSURLRequest` list
   no Swift availability in this memo. They are the pre-Swift-3 spellings that Swift imports as
   renamed stubs. `api-docs` records them with null availability, as it does for the other `URL:`
-  spellings, and the target does not declare them. Unspecified: confirm with a compile probe
+  spellings, and the target does not declare them. The documentation has two pages for
+  `init(URL:)` with the same Swift declaration (`-9mck0`, and `-9plp8`, a synthesized copy);
+  `api-docs` records the first only, since both are one Swift initializer. Unspecified: confirm with a compile probe
   whether `NSURLRequest(URL: u)` builds on the simulator. If the build fails, check whether the
   diagnostic names `init(url:)` as the replacement.
 - Sending a request (`URLSession`, `URLProtocol`) is outside this area. `Foundation/URLProtocol`
