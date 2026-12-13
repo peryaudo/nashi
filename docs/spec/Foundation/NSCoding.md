@@ -322,7 +322,7 @@ the probes themselves are the probe author's stage.
   object being encoded, though a subclass's keys can collide with its superclass's [KA], [G-Ar].
   Keys starting with `$` are used by the archiver for itself; a caller's key with that prefix is
   detected and mangled, which only costs time [G-Ar], [G-Ob]. Where a write lands that `classForKeyedArchiver` [CKA] makes through the
-  archiver encoding its object is not said; Y3 in "Not probed" holds the probe that settles it. The goldens contradict part of this; see "Where the goldens contradict the pages".
+  archiver encoding its object is not said; `y3_getter_writes` records it (Y3 in "Not probed" gives the probe and its other cases). The goldens contradict part of this; see "Where the goldens contradict the pages".
 - D15. `init(requiringSecureCoding:)` makes an archiver that requires secure coding or not
   [KAm]. Enabling secure coding does not change the format of the archive: an archive written
   with it can be read without it [KAm]. With `requiresSecureCoding` set, encoding an object of a
@@ -1708,14 +1708,14 @@ These cases lack direct observations. The inputs that would settle them are name
   of the class it returns, that a `nil` answer is ignored and that the archiver's class-name
   tables win over it; it says nothing of when the archiver calls the getter, how often, or what
   happens when the getter itself writes through that archiver. No golden records any of this
-  yet, so nothing below is an oracle answer.
+  for the substitution cases (public probes `y3_getter_substitute_superclass`, `y3_getter_answers_nil`, `y3_getter_class_table_wins`: the getter answers a superclass, `nil`, or the archiver's `setClassName` table is set; the archive's `$classname`s and the decoded class are recorded), and bounded by `y3_getter_writes_nothing` and `y3_getter_writes_field_only` (the getter writes nothing / only `"g"`). The golden of `y3_getter_writes` is an oracle answer; the others await their goldens.
   The public probe `y3_getter_writes` (its holdout twin uses other keys and values):
   - Writing. A probe class `Y3Node: NSObject, NSCoding` with an `Int` field `value` (5). Its
     `encode(with:)` appends `"encode"` to a static log and writes `value` under `"f"`. Its
     `classForKeyedArchiver` override appends `"getter"` to the log on every call and, on the
     first call only (so that a reentrant call cannot recurse), writes through the archiver that
     is encoding it, kept in a static property before encoding: `encode(11, forKey: "g")` and
-    `encodeConditionalObject(self, forKey: "c")`; every call returns `NSString.self`. The
+    `encodeConditionalObject(self, forKey: "c")`; every call returns the node's own class (`type(of: self)`). The
     archiver is `NSKeyedArchiver(requiringSecureCoding: false)`; the probe calls
     `encode(node, forKey: "root")`, records the log, calls `finishEncoding()`, records the log
     again, and clears the static property.
@@ -1723,8 +1723,8 @@ These cases lack direct observations. The inputs that would settle them are name
     sorted keys of `$top`; for every dictionary of `$objects` in order, its sorted keys, with
     each value given as the number, the string, or `<ref>`; and for every class dictionary its
     `$classname` and `$classes`.
-  - Reading. A `NSKeyedUnarchiver(forReadingFrom:)` with `requiresSecureCoding = false` and the
-    instance mapping `setClass(Y3Node.self, forClassName: "NSString")` (N4); `Y3Node`'s
+  - Reading. A `NSKeyedUnarchiver(forReadingFrom:)` with `requiresSecureCoding = false` (no
+    class mapping); `Y3Node`'s
     `init(coder:)` calls `super.init()`, counts itself, and records `decodeInteger(forKey:)` and
     `containsValue(forKey:)` of `"f"` and `"g"`, and whether `decodeObject(forKey: "c")` is
     `nil`, is `self` (`===`), or is another object. Then at the top level: `decodeObject(forKey:
@@ -1744,10 +1744,14 @@ These cases lack direct observations. The inputs that would settle them are name
   - (d) The class record of the object's dictionary: `$classname` is `"NSString"` (the getter's
     answer) or the probe class's name, and its `$classes` list (`["NSString", "NSObject"]` or
     another).
-  - (e) Whether the process ends (R64, R66): if it does, the bounding probes are the same writer
-    with a getter that writes nothing, and with a getter that writes only `"g"`.
-  D14 is answered for these reentrant writes only when the golden of `y3_getter_writes` exists;
-  until then Nashi's handling is no part of this memo.
+  - (e) Whether the process ends (R64, R66): an earlier version of the probe whose getter
+    returned `NSString.self` for the probe-class instance ended the oracle host (the archiver
+    sent `NSString` selectors to the node); its probe was changed to return the node's own
+    class. Precondition for the end: the getter answers a class that cannot encode the
+    object. Bounded by `y3_getter_writes_nothing` and `y3_getter_writes_field_only` (own-class
+    getter that writes nothing / only `"g"`) and by the superclass probe above, which answers a
+    class that can encode it.
+  D14 is answered for these reentrant writes by the golden of `y3_getter_writes`.
 - Y4. Coding from several threads at once: no page says whether a coder may be shared. It would
   be settled by two threads encoding into one archiver.
 - Y5. `decodeArray(ofObjCType:count:at:)` and `decodeValue(ofObjCType:at:...)` with the type code
