@@ -585,6 +585,24 @@ three getter probes trapped. `toolchain/build --status` subsequently reported a 
 compiler build. The `kvc-s8-build` long run exited `killed` after invoking `tools/build`,
 so there is no fresh target verdict for the rebuilt compiler or the hook changes.
 
+### Review findings on the two target gaps (2026-12-13)
+
+Neither finding is settled by a probe change, so the probe sources and goldens stay as they are.
+
+- Geometry (six probes). The answer above holds: `CGPoint`, `CGSize` and `CGRect` have to
+  come through `import Foundation` and work in `@objc` accessors. The setter conversions
+  are the behavior under test, so a type declared by the probe would not observe them.
+- `imp_implementationWithBlock` (16 direct-ivar probes). The function is public runtime API,
+  the simulator ran the probes with it, and the ELF port of objc4 does not implement it yet
+  (`ThirdParty/objc4/elf/README.md`, "Blocks as method implementations"). The probes use it
+  to install the `setNilValueForKey:`, `setValue:forUndefinedKey:` and
+  `valueForUndefinedKey:` hooks on a class that has an ivar and no accessor. Swapping that
+  setup for one the target already runs would rewrite a recorded probe to fit the
+  implementation (PROMPT.md §2.3.3). The runtime has to supply the function.
+
+Both are prerequisites of this area's target run that lie outside the KVC inventory. Until
+both exist, the public probes that depend on them cannot pass.
+
 ## Not probed
 
 - U4. Follow a missing key with `.length` when the override returns a string. B3 predicts
