@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/IndexPath/ns_subclass_archive_nonsecure_read_inherited",
+  "records": [
+    {
+      "key": "leaf.decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "leaf.sameClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "leaf.indexes",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "leaf.errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "intermediate.decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "intermediate.sameClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "intermediate.indexes",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "intermediate.errorCode",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23e05d92d606ec6f2646d59c2d0e8133a7ba373980e7b43abb9518e116a1202f"
+}

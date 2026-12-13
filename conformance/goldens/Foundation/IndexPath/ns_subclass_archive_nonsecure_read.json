@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/IndexPath/ns_subclass_archive_nonsecure_read",
+  "records": [
+    {
+      "key": "plainSub.decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainSub.sameClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainSub.indexes",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "plainSub.errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "decoderSub.decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoderSub.sameClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoderSub.indexes",
+      "kind": "value",
+      "value": [3, 4, 5]
+    },
+    {
+      "key": "decoderSub.errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "coderInits",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa88d867b80502ccd1987ebef183a0f08b1ceeb0dffca42d003e4ca436da6624"
+}
