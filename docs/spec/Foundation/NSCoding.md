@@ -1629,15 +1629,9 @@ reader combines unequal counts for the same reference.
 The largest observed successful read is 2²⁸. The smallest observed rejection
 among the large positive multiplicities is 2⁶⁰. Oracle reads at 2²⁹, 2³⁰,
 2⁴⁸, 2⁵⁵, 2⁵⁶, 2⁵⁸ and 2⁵⁹ timed out and were discarded without goldens.
-The largest accepted multiplicity remains unknown. The attempted reads inside
-the bracket exceeded the one-second probe budget, so they establish neither
-acceptance nor rejection. No probe can settle the maximum: every read between 2²⁸ and 2⁶⁰ that
-was tried is slower than the budget (R19), so the bracket stays open and no
-further probe is queued for it. The decoder appears to add the multiplicity one
-step at a time, so the time grows with the value and a probe inside the bracket
-cannot finish in one second; this finding is therefore closed as not probeable
-under R19, not as an open request. See Y19 under “Not probed” for the target's range
-check.
+The exact maximum remains unknown. The attempted reads inside the bracket
+exceeded the one-second probe budget (R19) and yielded no decode result.
+See Y19 under “Not probed” for the target's range check.
 
 ## Boundaries and interactions of each symbol
 
