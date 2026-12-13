@@ -112,6 +112,10 @@ between runs (U7). What a probe can read through public API is:
   Two calls: two lines in call order. Four iterations of 20 calls: whether all 80 messages end a
   line of their own. One call: whether the text starts with `dddd-dd-dd dd:dd:dd` and whether
   it holds `[` followed by the process id ([Logv] names a time stamp and the id, not their form).
+  `NSLog("%@", "")` and `NSLogv("%@", ...)` with one empty `NSString`: whether anything is
+  written and the number of line feeds. The empty-format case alone cannot tell
+  two rules apart: if only an empty format suppresses output these write a line, and if an empty
+  filled-in message does they write nothing.
 
 ## Oracle results
 
@@ -157,8 +161,6 @@ between runs (U7). What a probe can read through public API is:
 ## Not probed
 
 - A format or filled-in text longer than 1,000 characters.
-- An empty message from a nonempty format. Comparing redirected stderr for `NSLog("%@", "")`
-  with `NSLog("")` would distinguish suppression by message from suppression by format.
 - A format whose specifiers ask for more arguments than are given, or for an argument of another
   type (`NSLog("%@", 5)`, `NSLog("%s", "swift")`, `NSLog("100%")`): C variadic rules make these
   undefined, so a probe may end the process. If one is probed it is bounded by the cases of U1 that
@@ -177,7 +179,8 @@ between runs (U7). What a probe can read through public API is:
 - [stringBridge] The Swift overlay conforms `String` to `CVarArg`. Nashi passes its
   bridged NSString to the formatter, so a native string works with `%@`.
 - Both functions use the `String(format:)` formatter and send the resulting UTF-8 message
-  directly to the standard error descriptor. Empty formatted messages produce no write.
+  directly to the standard error descriptor. Empty formatted messages produce no write (for a
+  nonempty format this is a choice until U7's empty-argument probes have goldens).
   The prefix contains the process ID and uses the UTC Unix epoch as a fixed timestamp until
   the runtime provides a virtual clock. Concurrent writes are serialized and leave C standard
   I/O buffers alone. A newline is appended when the formatted message lacks a final LF.
