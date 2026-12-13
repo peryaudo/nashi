@@ -41,28 +41,15 @@ open class NSDateComponents: NSObject, NSCopying, NSSecureCoding {
         if coder.containsValue(forKey: "NS.repeatedDay"), coder.decodeBool(forKey: "NS.repeatedDay") {
             components.isRepeatedDay = true
         }
-        do {
-            if coder.containsValue(forKey: "NS.calendar") {
-                switch coder.decodeObject(of: [ComponentArchiveCalendar.self, NSData.self], forKey: "NS.calendar") {
-                case let archive as ComponentArchiveCalendar:
-                    components.calendar = archive.value
-                case let data as NSData:
-                    components.calendar = try PropertyListDecoder().decode(Calendar.self, from: data as Data)
-                default:
-                    return nil
-                }
-            }
-            if coder.containsValue(forKey: "NS.timezone") {
-                guard let archive = coder.decodeObject(of: ComponentArchiveTimeZone.self, forKey: "NS.timezone")
-                else { return nil }
-                components.timeZone = archive.value
-            } else if coder.containsValue(forKey: "NS.timeZone") {
-                guard let data = coder.decodeObject(of: NSData.self, forKey: "NS.timeZone") else { return nil }
-                components.timeZone = try PropertyListDecoder().decode(TimeZone.self, from: data as Data)
-            }
-        } catch {
-            coder.failWithError(error)
-            return nil
+        if coder.containsValue(forKey: "NS.calendar") {
+            guard let calendar = coder.decodeObject(of: NSCalendar.self, forKey: "NS.calendar")
+            else { return nil }
+            components.calendar = calendar.value
+        }
+        if coder.containsValue(forKey: "NS.timezone") {
+            guard let timeZone = coder.decodeObject(of: NSTimeZone.self, forKey: "NS.timezone")
+            else { return nil }
+            components.timeZone = timeZone.value
         }
     }
 
@@ -75,10 +62,10 @@ open class NSDateComponents: NSObject, NSCopying, NSSecureCoding {
         coder.encode(isLeapMonth ? 1 : 0, forKey: "NS.leapMonth")
         coder.encode(isRepeatedDay, forKey: "NS.repeatedDay")
         if let calendar {
-            coder.encode(ComponentArchiveCalendar(calendar), forKey: "NS.calendar")
+            coder.encode(NSCalendar(calendar), forKey: "NS.calendar")
         }
         if let timeZone {
-            coder.encode(ComponentArchiveTimeZone(timeZone), forKey: "NS.timezone")
+            coder.encode(NSTimeZone(timeZone), forKey: "NS.timezone")
         }
     }
 

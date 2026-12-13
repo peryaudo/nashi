@@ -1,15 +1,57 @@
 // SPDX-License-Identifier: Apache-2.0
-// https://developer.apple.com/documentation/foundation/nscalendar: the class by type only, as
+// https://developer.apple.com/documentation/foundation/nscalendar: the class, also used as
 // `Calendar.ReferenceType` (docs/spec/Foundation/Calendar.md, "On the target"). The page lists
-// the conformance to `NSCopying`, which `ReferenceConvertible.ReferenceType` requires; the other
-// members of the class belong to an area of its own and are not declared.
+// the conformance to `NSCopying`, which `ReferenceConvertible.ReferenceType` requires.
 
 import ObjectiveC
-import FoundationEssentials
+@_spi(SwiftCorelibsFoundation) import FoundationEssentials
 internal import NashiRuntime
 
 @objc(NSCalendar)
-open class NSCalendar: NSObject, NSCopying {
+open class NSCalendar: NSObject, NSCopying, NSSecureCoding {
+    // Keyed fields recorded in docs/spec/Foundation/DateComponents.md, U12.
+    open class var supportsSecureCoding: Bool { true }
+    internal let value: Calendar
+
+    internal init(_ value: Calendar) {
+        self.value = value
+        super.init()
+    }
+
+    @objc(initWithCoder:)
+    public required init?(coder: NSCoder) {
+        guard let name = coder.decodeObject(of: NSString.self, forKey: "NS.identifier"),
+              let identifier = Calendar.Identifier(identifierString: name as String),
+              let zone = coder.decodeObject(of: NSTimeZone.self, forKey: "NS.timezone")
+        else { return nil }
+
+        var calendar = Calendar(identifier: identifier)
+        if coder.containsValue(forKey: "NS.locale") {
+            guard let locale = coder.decodeObject(of: NSLocale.self, forKey: "NS.locale")
+            else { return nil }
+            calendar.locale = locale.locale
+        }
+        calendar.timeZone = zone.value
+        if coder.containsValue(forKey: "NS.firstwkdy") {
+            calendar.firstWeekday = coder.decodeInteger(forKey: "NS.firstwkdy")
+        }
+        if coder.containsValue(forKey: "NS.mindays") {
+            calendar.minimumDaysInFirstWeek = coder.decodeInteger(forKey: "NS.mindays")
+        }
+        value = calendar
+        super.init()
+    }
+
+    open func encode(with coder: NSCoder) {
+        coder.encode(value.identifier._cfCalendarIdentifier as NSString, forKey: "NS.identifier")
+        if let locale = value.locale {
+            coder.encode(NSLocale(localeIdentifier: locale.identifier), forKey: "NS.locale")
+        }
+        coder.encode(NSTimeZone(value.timeZone), forKey: "NS.timezone")
+        coder.encode(value.firstWeekday, forKey: "NS.firstwkdy")
+        coder.encode(value.minimumDaysInFirstWeek, forKey: "NS.mindays")
+    }
+
     @objc(copyWithZone:)
     open func copy(with zone: NSZone? = nil) -> Any {
         nashiUnimplemented("NSCalendar.copy(with:)")

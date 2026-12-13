@@ -220,8 +220,7 @@ open class NSKeyedUnarchiver: NSCoder {
         if let mapped: AnyClass = self.class(forClassName: name) ?? Self.class(forClassName: name) {
             return mapped
         }
-        guard let cls: AnyClass = objc_lookUpClass(name) else { return nil }
-        return ComponentArchiveObjects.codingClass(for: cls) ?? cls
+        return objc_lookUpClass(name)
     }
 
     open override func decodeObject(forKey key: String) -> Any? {

@@ -1,16 +1,42 @@
 // SPDX-License-Identifier: Apache-2.0
-// https://developer.apple.com/documentation/foundation/nstimezone: the class by type only, and
+// https://developer.apple.com/documentation/foundation/nstimezone: the class and
 // https://developer.apple.com/documentation/foundation/nstimezone/default, the default time zone
 // of the app, which `Date.description(with:)` reads when it is given a locale
 // (docs/spec/Foundation/Date.md, A17). swift-foundation keeps that zone for this property; a zone
-// set does not change `TimeZone.current` (`nstimezone_default_followed_by_time_zone_current`). The
-// other members of the class are not declared.
+// set does not change `TimeZone.current` (`nstimezone_default_followed_by_time_zone_current`).
 
 import ObjectiveC
 @_spi(SwiftCorelibsFoundation) import FoundationEssentials
 
 @objc(NSTimeZone)
-open class NSTimeZone: NSObject {
+open class NSTimeZone: NSObject, NSSecureCoding {
+    // Keyed fields recorded in docs/spec/Foundation/DateComponents.md, U12.
+    open class var supportsSecureCoding: Bool { true }
+    internal let value: TimeZone
+
+    internal init(_ value: TimeZone) {
+        self.value = value
+        super.init()
+    }
+
+    @objc(initWithCoder:)
+    public required init?(coder: NSCoder) {
+        guard let name = coder.decodeObject(of: NSString.self, forKey: "NS.name"),
+              let zone = TimeZone(identifier: name as String),
+              coder.decodeObject(of: NSData.self, forKey: "NS.data") != nil
+        else { return nil }
+        value = zone
+        super.init()
+    }
+
+    open func encode(with coder: NSCoder) {
+        let name = value.identifier
+        let data = TimeZone._dataFromTZFile(name)
+        let object = data.withUnsafeBytes { NSData(bytes: $0.baseAddress, length: $0.count) }
+        coder.encode(name as NSString, forKey: "NS.name")
+        coder.encode(object, forKey: "NS.data")
+    }
+
     open class var `default`: TimeZone {
         get {
             TimeZone._default

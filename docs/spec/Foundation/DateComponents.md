@@ -327,8 +327,9 @@ Probe names below are relative to Foundation/DateComponents.
   for the two zone objects and their associated name and data.
   The target uses the installed zoneinfo file for the named zone, following [SFT].
   The recorded GMT and Asia/Tokyo bytes match the target's installed files.
-  Decoding resolves zones by identifier and also accepts the target's earlier
-  property-list representation.
+  On the target, each nested reference class owns its keyed coding.
+  `NSDateComponents` decodes the calendar and zone through those classes.
+  `NSTimeZone` requires the data field and resolves the zone by identifier.
 - U13 through U16. `bridge_from_object_flags` records that an unset leap-month flag
   bridges as nil and explicitly set false and true retain their values. The bridge array,
   type and AnyHashable probes record the object representation and value equivalence.
@@ -361,6 +362,8 @@ in an actual leap month.
 - Archive a nonzero fixed-offset time zone and an autoupdating zone to determine the
   keyed name and data. Decode a named zone whose supplied TZif data differs from
   the installed zoneinfo to determine whether decoding honors the supplied rules.
+- Secure and nonsecure decoding of standalone `NSCalendar`, `NSLocale`, and
+  `NSTimeZone` roots, and decoding them as typed fields in another archive.
 - Check the class-description prefix for empty components and check class hashes across processes.
 - Check validity with a negative nanosecond at the start of a minute.
 
