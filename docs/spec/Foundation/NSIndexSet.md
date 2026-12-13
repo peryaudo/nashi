@@ -169,8 +169,8 @@ they do; no entry moves.
 
 ### Not in this area
 
-- The general rules for `NSCoding` and `NSSecureCoding` and the secure archive round trip
-  belong to `Foundation/NSCoding`. This area's public probes check the coding declarations.
+- The general rules for `NSCoding` and `NSSecureCoding` belong to `Foundation/NSCoding`.
+  R1–R11 here cover the index set records and mutable secure archive round trips.
 - Key-value coding and observing: not declared by [IS] or [MIS] for index sets; nothing here
   sends `value(forKey:)` to an index set.
 - The `NSArray`, `NSMutableArray`, `NSOrderedSet`, `UITableView` and `UICollectionView` members
@@ -661,9 +661,14 @@ Objective-C type and value. The keyed decoder logs requests and calls to
   the `IndexSet` parameter types in [ISm] and [MISm].
 - Beyond the bridged round trip in `Foundation/NSCoding/r9_indexset`, R1–R11 now
   [record the coding behavior](#archive-fields-and-malformed-records-observed).
-  R10 enumerates only nonnegative locations before archiving. To check the
-  packing of a stored negative location, record the keyed encoding of a set
-  enumerating (-3, 1) and (128, 1). Nashi packs locations by bit pattern.
+  R10 enumerates only nonnegative locations before archiving. For a stored
+  negative location, try `add(-1)` alone (`m1_add_negative` records first index
+  -1), check the ranges before archiving, then decode and call `add(2)`.
+  To check the packed form, record the keyed encoding of a set enumerating
+  (-3, 1) and (128, 1). Nashi packs locations by bit pattern.
+- R11 adds an existing index. To observe a change after the same round trip
+  with nonnegative inputs, add 5 to the decoded (2, 3), (10, 1) and enumerate
+  the ranges again. R10 already shows insertion of a separate range.
 - For `NSRangeCount` 2, try absent or truncated data, an extra pair, or nine
   bytes of 0x80 followed by 0x02 as the first location and then 01 05 01.
   Nashi reports corrupt data (NSCoding D10–D11). R8 uses complete records.
@@ -961,10 +966,23 @@ QUARANTINED; the 27 are the same, and the new probe passes on Linux.
 
 ## On the target
 
-On 2026-12-12, with `Foundation/NSIndexSet` listed in `conformance/TARGET_AREAS.txt`,
-`make conform FILTER=Foundation/NSIndexSet` reported 283/284 PASS (1 QUARANTINED)
-against the Nashi target. Both `NSRangePointer` compile probes and the four earlier
-`NSArray` cases passed. The existing quarantine is `s6_concurrent_indexes` ("Not stable").
+On 2026-12-12, after the oracle recorded the 35 coding probes and the
+quarantined `s6_concurrent_indexes` was discarded ("Not stable"),
+`make conform FILTER=Foundation/NSIndexSet` reported 290/318 PASS (28 FAIL)
+against the Nashi target. [Known gaps](../../known-gaps.md) lists all 28 for
+`Foundation/NSIndexSetCoding`.
+
+- Seven new probes pass. For both classes, the keyed logs for one and two
+  ranges and the single-range archive match. The mutable R11 round trip also passes.
+- R1, R5, R6. The target writes empty data for the empty set, uses keyed calls
+  even for an unkeyed coder and archives the two-range bytes as a standalone
+  data element. The simulator results are [below](#archive-fields-and-malformed-records-observed).
+- R7–R9. All 14 decoder probes fail to compile. The target declares
+  `failWithError(_:)` in an `NSCoder` extension that prevents the recording
+  coder from overriding it. These results give no target decoder observations.
+- R10. The difference starts before archiving. The target enumerates (-3, 5)
+  where the simulator enumerates (61, 3). The counts after decoding are 6
+  and 4 respectively, then 7 and 5 after `add(2)`.
 
 `NSIndexSet` implements `init(coder:)` and `encode(with:)` and
 `NSMutableIndexSet` inherits them. The golden of `Foundation/NSCoding/r9_indexset` records
@@ -981,6 +999,10 @@ sent as an `NSMutableIndexSet`. `IndexSetTests.testSecureArchivesInteroperateWit
 checks both directions. This leaves iOS archive interchange unverified.
 
 ### Earlier target trials
+
+Before the coding probes, on 2026-12-12, the listed area reached 283/284 PASS
+(1 QUARANTINED). Both `NSRangePointer` compile probes and the four earlier
+`NSArray` cases passed.
 
 On 2026-12-08 the trial listing reached 277 of 283 PASS, 5 FAIL and 1 QUARANTINED.
 Four probes needed `NSArray(array:)` or `NSArray.firstObject` (`b6_any_array_to_indexset`,
