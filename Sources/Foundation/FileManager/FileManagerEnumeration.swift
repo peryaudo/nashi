@@ -61,14 +61,22 @@ extension FileManager {
 
             current = pending.popLast()
             guard let current else { return nil }
+            let url = root.appending(path: current.path, directoryHint: current.hint)
             shouldDescend = current.hint == .isDirectory && !current.postOrder
                 && !options.contains(.skipsSubdirectoryDescendants)
-                && !(options.contains(.skipsPackageDescendants) && current.path.hasSuffix(".app"))
+                && !(options.contains(.skipsPackageDescendants) && Self.hasPackageExtension(url))
             guard returnsURLs else { return current.path }
             if options.contains(.producesRelativePathURLs) {
                 return URL(filePath: current.path, directoryHint: current.hint, relativeTo: root)
             }
-            return root.appending(path: current.path, directoryHint: current.hint)
+            return url
+        }
+
+        private static func hasPackageExtension(_ url: URL) -> Bool {
+            switch url.pathExtension.lowercased() {
+            case "app", "appex", "bundle", "plugin", "rtfd": return true
+            default: return false
+            }
         }
 
         private func appendChildren(of path: String, at depth: Int, root: URL) {

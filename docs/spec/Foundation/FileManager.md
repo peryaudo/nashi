@@ -406,6 +406,10 @@ Errors
   `enumerator_url_skips_package_descendants` records that a directory with an `.app` suffix
   is yielded in both modes, while its child is yielded only without the package-skipping option.
   A plain directory and its child are yielded in both modes.
+  With package skipping enabled, `enumerator_url_package_suffixes` records the `.APP`,
+  `.appex`, `.bundle`, `.plugin`, and `.rtfd` entries without their children, and the
+  `.framework` and `.xcodeproj` entries with their children. The `.txt` entry is present,
+  but its expected child path is absent and the listing instead contains `e.txinner`.
 
 - U21–U23. `attributes_file_keys`, `attributes_directory_keys` and
   `attributes_symlink_keys` record the same key set, including extension hidden and both file
@@ -424,9 +428,9 @@ Errors
 - Moving across volumes (B7) needs a source and destination on different volumes; the simulator
   sandbox offers one volume under the temporary directory, so no probe can make the case.
   Settled by: nothing a probe of the sandbox can make.
-- The package check recognizes the observed `.app` suffix. Enumerating directories with
-  `.APP`, `.bundle`, or other package suffixes and a child in each would settle additional
-  classifications. Settled by: `enumerator_url_package_suffixes`.
+- Package classification beyond the suffixes observed in U20 needs directories with
+  additional suffixes and a child in each. A `.txt` directory with a confirmed child
+  at `e.txt/inner` would settle the result for that suffix.
 
 ## Probes
 
