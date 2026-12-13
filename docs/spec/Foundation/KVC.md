@@ -510,16 +510,18 @@ Earlier areas’ goldens send keys to the root class's getter:
 ## Target verification
 
 The supplied flow result for `make conform FILTER=Foundation/KVC` reports exit 2,
-with 172 of 185 public probes passing, 11 failures and two traps. The supplied
-excerpt names eight failures. Three failures and both traps are outside that
-excerpt.
+with 172 of 185 public probes passing, 11 failures and two traps. Judging the
+saved public target results with `tools/conform --filter Foundation/KVC --results
+.build/conform/results --no-write` reproduced those counts and exited 1. This
+comparison used the existing build results.
 
-- Boolean setters. The excerpt reports false for NaN in
-  `s3_bool_computed_number_nan` and for 0.5 in `s3_bool_inherited_setter`.
-  Earlier target records also showed false for 256, fractions and negative
-  infinity in computed setters, and traps for NSString assignments in
-  `s3_bool` and `s3_bool_computed`. These results are consistent with dispatch
-  through the older `c` encoding. The focused check
+- Boolean setters. The judge reports false for NaN in
+  `s3_bool_computed_number_nan`, for 0.5 in `s3_bool_inherited_setter`, and
+  for the inputs 256, 0.5, 1e-300, −0.5 and negative infinity in
+  `s3_bool_computed_number_256`, `s3_bool_computed_number_fraction` and
+  `s3_bool_computed_number_infinity`. The NSString assignments in `s3_bool`
+  and `s3_bool_computed` trap at `NSObject.setValue(_:forKey:)`. These results
+  are consistent with dispatch through the older `c` encoding. The focused check
   `python3 toolchain/tests/test_stdlib.py PropertyEncodings` still exits 5
   during setup with zero tests run. The installed compiler's recorded patch
   series ends at 0023 and the worktree requires 0024. This setup failure
