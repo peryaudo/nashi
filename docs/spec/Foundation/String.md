@@ -681,12 +681,10 @@ documentation permits (PROMPT.md §3):
 - For both methods, try `a+` on `aa á ａ a+` with `regularExpression` and each of `literal`,
   `diacriticInsensitive`, `widthInsensitive`, `numeric` and `forcedOrdering` separately.
   Also try `backwards` for replacement. Nashi leaves these combinations unimplemented.
-- With `regularExpression`, does `range(of:)` match a precomposed literal against its
-  decomposed spelling, or does `.` match the whole decomposed grapheme? Check an explicit
-  subrange on a slice with a nonzero start index, with and without `caseInsensitive` and
-  `anchored`, and record UTF-16 bounds. Swift-foundation's `String+Comparison.swift`
-  and `RegexPatternCache.swift` (swift-6.4.3-RELEASE) use Swift Regex for this search.
-  Nashi uses ICU's regular expression matcher.
+- With `regularExpression`, does an anchored, case-insensitive search still match a
+  precomposed literal against its decomposed spelling inside an explicit subrange of a
+  nonzero-origin slice? The public canonical-equivalence probe uses the whole receiver,
+  and the public subrange options probe uses ASCII. See the regex search results above.
 - Ranges outside the receiver, for which the `NSString` pages name a range exception.
 - `padding` with an empty pad string when the result is longer, with a start index outside the
   pad string, or with a negative length.
@@ -1156,9 +1154,11 @@ assumes least, and the probe that would settle it:
   swift-6.4.3-RELEASE. Printable ASCII, tab, LF and CR cost one byte, except a backslash
   costs two. The remaining UTF-16 units cost four below 256 and six otherwise, including
   each surrogate. Check `lengthOfBytes` on `"a\u{E9}\u{3042}\\\u{1F600}"`.
-  Swift-foundation's `StringProtocol+Essentials.swift` handles `data` separately and
-  substitutes a question mark per non-ASCII scalar when lossy. Check the same input
-  with lossy conversion. Other encodings outside the list above remain unimplemented.
+  Compare the byte count with strict and lossy `data(using:allowLossyConversion:)`
+  for concrete `String`, a nonzero-origin `Substring`, and both passed through a
+  generic `StringProtocol` function. Y11 and Y16 record the conversion bytes for
+  related inputs. They leave the byte count for those receiver forms open.
+  Other encodings outside the list above remain unimplemented.
 - X5. For supplementary marks Nashi steps back by whole scalars within the
   comparison range. Check `"z\u{1D165}a"` from UTF-16 offset 1 against
   `"\u{1D165}b"` in `en_US`.
