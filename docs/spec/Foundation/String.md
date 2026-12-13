@@ -674,6 +674,10 @@ split the text
   without the intervening letter and 5..<7 with it. These are base-relative
   UTF-16 offsets. The vendored swift-foundation slices before matching scalars
   (`StringProtocol+Essentials.swift`).
+- The same slices are searched unanchored, forwards and `backwards`, with sets of every
+  scalar but q, the lower supplementary scalar, and each indicator:
+  `rangeOfCharacter_surrogate_start_regional_indicator_unanchored`. The answer is open
+  until the golden records it.
 
 `lengthOfBytes(using: .nonLossyASCII)`
 - All four receiver forms count 25 bytes for the mixed ASCII, Latin-1, BMP,
@@ -1073,6 +1077,10 @@ Shift JIS `data(using:allowLossyConversion:)` of half-width katakana with a comb
   receiver forms. The vendored swift-foundation framework path passes the
   protocol overload for this encoding to `NSString`
   (`StringProtocol+Essentials.swift`).
+- `data_shift_jis_lossy_repeated_halfwidth_mark_receivers` puts two or three of U+3099
+  and U+309A, alike and mixed, after U+FF76 or U+FF8A and before an ASCII suffix, with one
+  single-mark control, on the same four receiver forms. The number of replacements for
+  a run of several marks is open until the golden records it.
 
 `rangeOfCharacter(from:options:range:)` from a trailing surrogate into a ZWJ grapheme
 - From the trailing surrogate of the first grapheme to either side of the
