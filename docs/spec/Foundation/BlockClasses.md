@@ -151,5 +151,10 @@ test independently of their registered names.
   a capturing Objective-C literal in its defining scope before any copy (including an ARC
   copy, D2), a file-scope literal (D4), and copies of both. Record the class name and chain
   through the root for each. Avoid converting the literals to Swift closures before inspection.
+  The current probes inspect Swift values after conversion to `AnyObject`. Even the
+  non-escaping case (`n5_name_nonescaping`, `n5_chain_nonescaping`) observes the heap
+  class inside `withoutActuallyEscaping`. None of these results establishes that every
+  Swift conversion produces a heap block. The native test checks the target's stack and
+  global classes by storage symbol, so it cannot supply their simulator names or chains.
 - The classes of blocks that the garbage-collection areas use (`_NSConcreteAutoBlock` and the
   others). They are not used on iOS (README of the port).
