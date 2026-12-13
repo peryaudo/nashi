@@ -179,10 +179,11 @@ and `ProcessInfo.ThermalStateDidChangeMessage` (iOS 26.0, the typed messages of
 
 A probe reads the members on the main thread of the test app and compares them with values that
 the C library of the same process gives (`getpid()`, `CommandLine.arguments`, `getenv`,
-`setenv`, `sysconf`), with each other, or with literals the probe states. It never prints a
-value that differs between runs: the identifier, host name, uptime, environment values, paths,
-counts and memory are printed only as the truth of a relation. A probe never starts a run loop
-longer than needed for an asynchronous block (`performExpiringActivity`), and bounds that wait.
+`setenv`, `sysconf`), with each other, or with literals the probe states. Run-dependent
+values such as the identifier, host name, uptime, environment values, paths, counts and
+memory are generally checked through relations. The exception in `g4_field_repetition`
+is described below. A probe never starts a run loop longer than needed for an asynchronous
+block (`performExpiringActivity`), and bounds that wait.
 
 ## Unspecified: confirm with a probe
 
@@ -301,8 +302,11 @@ Public: `conformance/probes/Foundation/ProcessInfo/`. The `compile_*` probes (me
 or function types, the types, `Sendable`, the two notification names) record `compiled` or the
 conformance. K1 and K4 have successful compile goldens. The other K cases remain open.
 The runtime probes are named by memo item (`p1` to `p8`, `g1` to `g4`, `o1` to `o6`,
-`m1` to `m4`, `t1` to `t3`, `a1` to `a5`). The raw PID width and per-field UUID
-comparison in `g4_field_repetition` are run-dependent. `A3` (`endActivity` twice or of
+`m1` to `m4`, `t1` to `t3`, `a1` to `a5`). The target judge reported 92 of 93
+public probes passing. The sole failure, `g4_field_repetition`, recorded a seven-digit
+PID field against the five-digit oracle sample. `g2_contains_pid` already checks equality
+with the process's own unpadded decimal PID. The per-field UUID comparison in
+`g4_field_repetition` also depends on the sampled pair. `A3` (`endActivity` twice or of
 a foreign object) is not probed because it may end the process.
 
 Holdout: `conformance/holdout/Foundation/ProcessInfo/` holds probes of the shared agent, the
