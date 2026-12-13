@@ -788,6 +788,15 @@ inputs and the call one step short are public probes with goldens.
 - H4. `shiftIndexesStarting(at: 0, by: 2)` on `{NSNotFound - 2}` (probe
   `h4_right_to_notfound_by2`, removed). Precondition: no shifted index reaches `NSNotFound`.
   Bounded by `h4_right_to_notfound_by1` (same set, by 1: last is `NSNotFound - 1`).
+- R8. `NSIndexSet(coder:)` on a keyed coder whose range record (single form `NSLocation`/`NSLength`,
+  or the packed `NSRangeData` form) holds a range that ends past the index limit, for example
+  (`Int.max - 1`, 5) or the data records (0, `Int.max - 2`), (`Int.max - 1`, 4) (probes
+  `r8_past_max_single`, `r8_past_max_data`, `r8_total_overflow`, removed). The decode adds the range
+  with `addIndexesInRange:`, which raised `NSRangeException` (range exceeds the maximum index value of
+  `NSNotFound - 1`) and ended the process. Precondition: every decoded range ends at or below
+  `NSNotFound`. Bounded by the R8 probes with goldens (`r8_adjacent`, `r8_overlap`, `r8_unordered`,
+  `r8_negative_length_single`, `r8_negative_length_data`). The holdout twin of this case is removed
+  too; its account is under `conformance/holdout/`.
 
 ## Not stable
 
