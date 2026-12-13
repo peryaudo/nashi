@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVC/o11_sum_mixed_underflow",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": "9221120237041090560"
+    },
+    {
+      "key": "is_nan",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_zero",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29d6542559b3b1708696c617272d78e54dc1d53d5dda322f8b6348aa59ff8d95"
+}

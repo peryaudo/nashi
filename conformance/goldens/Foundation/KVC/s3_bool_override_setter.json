@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/s3_bool_override_setter",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "from_2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "from_0",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b73ff7fca73c5aebb845ae09513d8cdb108993c1c373d4c97f0747e34ab46b96"
+}

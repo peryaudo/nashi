@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/s3_bool_computed_number_fraction",
+  "records": [
+    {
+      "key": "half",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tiny",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "neg_half",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "917362ad2008587c61a0841d434ebb41cb20fe9765789627b6bd2c7674015458"
+}

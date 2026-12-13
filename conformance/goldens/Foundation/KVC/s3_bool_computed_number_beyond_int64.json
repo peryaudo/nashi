@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/s3_bool_computed_number_beyond_int64",
+  "records": [
+    {
+      "key": "two63",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two64",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "big",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f376e7eef3ce9ebf28c91acfb9a706bcf1663033f41db5865cda4682aeb11979"
+}

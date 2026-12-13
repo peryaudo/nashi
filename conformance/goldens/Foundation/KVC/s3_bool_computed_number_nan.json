@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/s3_bool_computed_number_nan",
+  "records": [
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4307048d467f1bbd078fd987d6a1ffabc47aa92a932ff224b682ee894cbaa745"
+}

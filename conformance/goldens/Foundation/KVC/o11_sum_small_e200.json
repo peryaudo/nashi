@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVC/o11_sum_small_e200",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": "9221120237041090560"
+    },
+    {
+      "key": "is_nan",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_zero",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4c662aa0e2ff61212db7ca7fb3752beda650adc60c75f5afda7033766ba42f2"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/s3_bool_computed_number_infinity",
+  "records": [
+    {
+      "key": "pos",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "neg",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f65198bc68870a6d89bc9a81a443e5ecf0ea07d32f09d6bdc81ef16d0a70bc46"
+}

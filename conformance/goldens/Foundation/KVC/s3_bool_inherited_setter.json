@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/s3_bool_inherited_setter",
+  "records": [
+    {
+      "key": "from_2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "from_0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "from_half",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7658811c646a6ce2a6ec50c37664e7f965300a90acb335acdabb875c73081c15"
+}

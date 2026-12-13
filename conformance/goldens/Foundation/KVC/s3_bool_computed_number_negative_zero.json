@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/s3_bool_computed_number_negative_zero",
+  "records": [
+    {
+      "key": "neg_zero",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23ffe1e3a79df2fa41e47dd8f8bd55da28a33bd3500cbce1b92afeda3effdbd5"
+}
