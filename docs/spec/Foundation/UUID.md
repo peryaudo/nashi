@@ -231,7 +231,8 @@ repaired under their ids to calls the oracle completes, and no probe asks either
   `decodeBytes(forKey:returnedLength:)`, or from the non-keyed `decodeBytes(withReturnedLength:)`:
   whether that also ends the process or gives an object. Unspecified: confirm with a probe — but
   only by a run that may end the process, alone in its probe; the answers to tell apart are
-  "process ends", "nil", "object with those bytes".
+  "process ends", "nil", "object with those bytes". Nashi retains the keyed coding requirement
+  for constructing an object and returns `nil` if the non-keyed coder supplies bytes for the key.
 
 - `random(using:)` at run time: the oracle (iOS 26.2) lacks it. Settled by a run on iOS 26.4 or
   later with a deterministic generator (for example one that returns a fixed sequence of

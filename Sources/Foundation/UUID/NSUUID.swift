@@ -82,8 +82,13 @@ open class NSUUID: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
         var count = 0
-        guard coder.allowsKeyedCoding,
-              let bytes = coder.decodeBytes(forKey: NSUUID.archiveKey, returnedLength: &count),
+        let allowsKeyedCoding = coder.allowsKeyedCoding
+        let decodedBytes = coder.decodeBytes(forKey: NSUUID.archiveKey, returnedLength: &count)
+        // The UUID memo records process termination for a non-keyed coder with no bytes.
+        if !allowsKeyedCoding && decodedBytes == nil {
+            fatalError("NSInvalidUnarchiveOperationException: NSUUID requires keyed coding")
+        }
+        guard allowsKeyedCoding, let bytes = decodedBytes,
               count == NSUUID.byteCount else { return nil }
         storage = NSUUID.value(at: bytes)
         super.init()
