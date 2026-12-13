@@ -1626,7 +1626,11 @@ reader combines unequal counts for the same reference.
 The largest observed successful read is 2²⁸. The smallest observed rejection
 among the large positive multiplicities is 2⁶¹. Oracle reads at 2²⁹, 2³⁰,
 2⁴⁸ and 2⁵⁵ timed out and were discarded without goldens. The exact limit
-remains unknown. See Y19 under
+remains unknown. Public probes `y19_g_counted_2p56`, `y19_g_counted_2p58` and
+`y19_g_counted_2p60` bracket the rejection side: a quick rejection narrows the
+smallest rejected value; a timeout means a read that large is attempted, so
+the limit lies above it. A read this large cannot be settled by probing
+because an accepted run is materialized and times out. See Y19 under
 “Not probed” for the discarded runs and the target's range check.
 
 ## Boundaries and interactions of each symbol
