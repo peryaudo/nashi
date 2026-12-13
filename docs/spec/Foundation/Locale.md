@@ -437,6 +437,15 @@ and `NSLocale`, with every string written in ASCII escapes.
 - U49. `canonical_bytes_after_nul`: non-ASCII scalars after the first NUL, and a 1000-byte
   suffix after it, with a non-ASCII scalar before the NUL and DEL after it as controls:
   whether the bytes after the first NUL are ignored or make the result empty.
+- U50. `nslocale_measurement_system_two_letter_languages` and
+  `nslocale_measurement_system_three_letter_a_h`, `..._i_p`, `..._q_z`: for every two- and
+  three-letter language-only identifier, whether the legacy measurement-system key gives
+  "Metric", follows a likely region of the language, or gives nothing;
+  `nslocale_measurement_system_language_only`: the same with scripts, variants and keywords,
+  for a direct `NSLocale` and a bridged `Locale`.
+- U51. `nslocale_measurement_system_unknown_measure`: whether an unrecognized, empty or
+  differently spelled `measure` or `ms` value is returned as it is, ignored in favor of the
+  region's system, replaced by "Metric", or gives nothing.
 
 Domain sweeps. U39 to U43 record the alias and script-default domains whole instead of sampling
 them (R68). Most inputs come from a rule (every two- and three-letter language subtag, crossed
@@ -703,10 +712,8 @@ All probe names in this section are under `Foundation/Locale`.
 
 ## Not probed
 
-- The legacy measurement-system key for language-only identifiers other than
-  the recorded empty and root identifiers, and for unknown `measure` values.
-  Inputs such as `en`, `my`, and `en_GB@measure=unknown` would settle these.
-
+- The legacy measurement-system key for language-only identifiers of more than three letters,
+  and for `measure` values other than those of U47 and U51.
 - Aliases and script defaults beyond U39 to U43: inputs of more than three letters that no
   table of U40 lists, three-letter languages outside `iso_language_codes` and that source file in
   the `NSLocale` sweeps, scripts outside the sweeps' lists, and combinations of variants and
