@@ -65,6 +65,7 @@ public struct TimeZone : Hashable, Equatable, Sendable {
     /// - parameter seconds: The number of seconds from GMT.
     /// - returns: A time zone, or `nil` if a valid time zone could not be created from `seconds`.
     public init?(secondsFromGMT seconds: Int) {
+        precondition(seconds.magnitude <= UInt(Int.max), "Time zone offset magnitude exceeds Int.max")
         if seconds == 0 {
             _tz = TimeZoneCache.cache.gmt
         } else {
@@ -274,7 +275,7 @@ public struct TimeZone : Hashable, Equatable, Sendable {
 extension TimeZone {
 #if !FOUNDATION_FRAMEWORK
 /// Enum you use to specify different name style of a time zone.
-    public enum NameStyle : Int, Sendable {
+    @frozen public enum NameStyle : Int, Sendable, BitwiseCopyable {
         /// Specifies a standard name style. For example, “Central Standard Time” for Central Time.
         case standard
         /// Specifies a short name style. For example, “CST” for Central Time.

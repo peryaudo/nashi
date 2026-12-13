@@ -36,6 +36,13 @@ open class NSTimeZone: NSObject, NSSecureCoding {
         value.secondsFromGMT(for: aDate)
     }
 
+    open override func isEqual(_ object: Any?) -> Bool {
+        guard let other = object as? TimeZone else { return false }
+        return value == other
+    }
+
+    open override var hash: Int { value.hashValue }
+
     @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
         guard let name = coder.decodeObject(of: NSString.self, forKey: "NS.name"),
@@ -48,7 +55,7 @@ open class NSTimeZone: NSObject, NSSecureCoding {
 
     open func encode(with coder: NSCoder) {
         let name = value.identifier
-        let data = TimeZone._dataFromTZFile(name)
+        let data = self.data
         let object = data.withUnsafeBytes { NSData(bytes: $0.baseAddress, length: $0.count) }
         coder.encode(name as NSString, forKey: "NS.name")
         coder.encode(object, forKey: "NS.data")

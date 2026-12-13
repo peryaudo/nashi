@@ -174,14 +174,12 @@ struct TimeZoneCache : Sendable, ~Copyable {
 #if (os(Linux) || (os(iOS) && canImport(Glibc))) || os(Android)
             // Try localtime
             tzset()
-            var t = time(nil)
-            var lt : tm = tm()
-            localtime_r(&t, &lt)
-
-            // tm_zone is nullable on Android.
-            let tm_zone: UnsafePointer<CChar>? = lt.tm_zone
-            if let tm_zone, let name = String(validatingUTF8: tm_zone) {
-                if let result = fixed(name) {
+            if var instant = time_t(exactly: Date().timeIntervalSince1970.rounded(.towardZero)) {
+                var local = tm()
+                if localtime_r(&instant, &local) != nil,
+                   let abbreviation: UnsafePointer<CChar> = local.tm_zone,
+                   let name = String(validatingUTF8: abbreviation),
+                   let result = fixed(name) {
                     return TimeZone(inner: result)
                 }
             }
@@ -197,7 +195,10 @@ struct TimeZoneCache : Sendable, ~Copyable {
             if let currentTimeZone {
                 return currentTimeZone
             } else {
-                let newCurrent = findCurrentTimeZone()
+                let detected = findCurrentTimeZone()
+                let newCurrent = detected.identifier == "GMT" && detected.fixedOffsetFromGMT == 0
+                    ? TimeZone(inner: fixed("UTC")!)
+                    : detected
                 currentTimeZone = newCurrent
                 return newCurrent
             }

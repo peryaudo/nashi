@@ -300,6 +300,9 @@ final class _TimeZoneICU: _TimeZoneProtocol, Sendable {
 
     func localizedName(for style: TimeZone.NameStyle, locale: Locale?) -> String? {
         let locID = locale?.identifier ?? ""
+        if locID == "en_US", let names = NashiTimeZoneNames.englishUS[identifier] {
+            return names[style.rawValue]
+        }
         return lock.withLock {
             guard let c = $0.calendar(identifier) else { return nil }
             switch style {
@@ -385,7 +388,7 @@ final class _TimeZoneICU: _TimeZoneProtocol, Sendable {
                     udat_applyPattern(df, UBool.false, $0.baseAddress, Int32(isShort ? 1 : $0.count))
 
                     return _withResizingUCharBuffer { buffer, size, status in
-                        udat_format(df, ucal_getNow(), buffer, size, nil, &status)
+                        udat_format(df, Date().udate, buffer, size, nil, &status)
                     }
                 }
             }
@@ -617,7 +620,7 @@ let icuTZIdentifiers: [String] = {
 extension TimeZone {
     /// Returns an array of strings listing the identifier of all the time zones known to the system.
     public static var knownTimeZoneIdentifiers : [String] {
-        icuTZIdentifiers
+        NashiTimeZoneNames.identifiers
     }
 
     /// Returns the time zone data version.

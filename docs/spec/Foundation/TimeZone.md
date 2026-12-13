@@ -5,7 +5,7 @@ Spec memo for the value type `TimeZone`, the class `NSTimeZone`, its enumeration
 the bridge between the two types (PROMPT.md §7.6 step 2). Every statement is an own-words summary
 of the cited page or source; nothing is quoted. "Unspecified" marks what the sources do not
 settle; each such item is stated so that a probe's answer tells the open possibilities apart, and
-names the inputs that settle it. Probes will be in `conformance/probes/Foundation/TimeZone/`;
+names the inputs that settle it. Public probes are in `conformance/probes/Foundation/TimeZone/`;
 holdout probes are counted but never named here (PROMPT.md §7.4).
 
 ## Sources
@@ -337,6 +337,12 @@ explicitly; no probe depends on the default locale (PROMPT.md §7.1). The oracle
 - C4. Behavior after the system zone changes while the process runs (`autoupdatingCurrent`
   following it, the cached `system`, the change notification): the oracle cannot change the
   simulator's zone during a probe.
+- C5. Reference description during daylight saving time. The recorded descriptions use
+  zones at standard time. A virtual clock set to July in `America/New_York` would settle
+  the exact text used for the daylight-saving marker.
+- C6. A keyed archive with a known `NS.name` and an omitted `NS.data` field. The
+  target requires both fields, as written by its encoder. Removing the data field from
+  a secure archive of `Asia/Tokyo` would settle whether it is required by the oracle.
 
 ## Ended the process
 
@@ -387,20 +393,71 @@ Only what the cited goldens record (R70); everything else is open above.
   secure coding, as `Asia/Tokyo` with offset 32400 at 1970-01-01 (golden
   `Foundation/DateComponents/archive_standalone_timezone_root`).
 
+- U1–U5. The identifier preserves the supplied region alias, including `US/Eastern`;
+  `UTC` and the zero GMT forms become `GMT`. Whitespace and unknown identifiers fail.
+  `GMT+8.30` becomes `GMT+0830`, and `GMT+1801` fails. The seconds initializer
+  retains its exact offset, rounds the identifier and abbreviation to minutes, and
+  accepts ±64800 inclusively. The abbreviation initializer has the GMT-form fallback.
+  The reference initializer ignores supplied data. See `init_identifier_aliases`,
+  `init_identifier_unknown_names`, `gmt_form_zero`, `gmt_form_minutes`, `gmt_form_limits`,
+  `init_seconds_rounding`, `init_seconds_limits`, `init_abbreviation_gmt_forms`,
+  and `nstz_name_data_ignored`.
+- U6–U9 and U13. The dated probes record offsets and abbreviations for the entire known
+  identifier list in `every_zone_africa_america`, `every_zone_antarctica_to_asia`, and
+  `every_zone_from_australia`. New York changes offset and daylight status at the
+  transition instant itself, and a search from that instant returns a later transition
+  (`transition_edge_spring`, `transition_edge_autumn`, `next_transition_new_york`).
+  The search includes standard-offset transitions (`next_transition_offset_change`).
+- U10–U12. `known_identifiers_whole` records 443 identifiers in order. The seven
+  `names_en_us_` goldens record all six styles for every identifier. Fixed offsets have
+  localized names, contrary to the expectation from O2. For an explicit US English locale,
+  the value initialized with `GMT` gives “Greenwich Mean Time” for the long daylight
+  style and the value initialized with `UTC` gives “GMT” (`names_zero_and_offset_zones`).
+  The reference uses the latter result for both names (`nstz_names_zero_zones`).
+  With nil locale the named zones use root-style names (`names_root_and_nil_locale`,
+  `nstz_names_nil_locale`). The reference and value identifier lists agree
+  (`nstz_known_names_match`).
+- U14–U16. The abbreviation dictionary has 51 default entries. Assignment replaces it
+  and both types share the replacement (`abbreviation_dictionary_whole`,
+  `abbreviation_dictionary_set`, `abbreviation_dictionary_set_through_class`). The data
+  version has four digits followed by a letter and agrees between the types
+  (`data_version_shape`, `data_version_class_match`).
+- U17–U20. The pinned zone reads as `GMT` throughout. The autoupdating value compares
+  equal to itself and unequal to the current snapshot. Setting the application default
+  leaves local and system unchanged. A reset under the pinned zone leaves the current
+  and system values equal to their old snapshots (`current_identifiers_pinned_zone`,
+  `current_equality_with_autoupdating`, `default_set_leaves_local_and_system`,
+  `reset_system_zone`).
+- U21–U28. Equality and hashing use the identifier for fixed and named values.
+  Different aliases compare unequal; offsets with the same rounded identifier compare
+  equal (`equality_alias_zones`, `equality_zero_and_offset_zones`). In addition to A1,
+  the value initialized with `GMT` and the static `gmt` describe themselves as
+  `GMT (0)`, while the pinned current zone describes itself as `GMT`
+  (`text_zero_zones`, `text_current_zones`). The recorded mirrors have the five
+  fields of O8 (`mirror_named_zone`, `mirror_offset_zone`, `mirror_autoupdating_zone`).
+  The reference descriptions of the fixed and named standard zones include the
+  identifier, parenthesized abbreviation and offset (`nstz_description_zones`).
+  Reference equality accepts a matching Swift value (`nstz_is_equal_value_argument`).
+  Named zone data starts with TZif and the nonzero fixed offset data is empty
+  (`nstz_data_header`, `nstz_data_zero_zones`, `nstz_data_offset_zone`).
+  The six raw style values are 0 through 5 in D22 order (`name_style_raw_values`).
+  Copying an immutable named zone returns the same instance (`nstz_copy_named`).
+- U29–U36. The autoupdating value encodes the flag and identifier, and decodes with
+  the flag alone. Invalid identifiers throw data corruption at the current coding
+  path (`json_encode_current_zones`, `json_decode_autoupdating`, `json_decode_unknown`).
+  The local and bridged autoupdating references archive as the fieldless
+  `NSLocalTimeZone`. An unknown archived name yields Cocoa error 4865
+  (`archive_local_zone`, `archive_bridged_autoupdating_zone`, `unarchive_unknown_name`).
+  The bridge preserves the autoupdating identity and gives the same AnyHashable
+  representation as the Swift value (`bridge_autoupdating_round_trip`, `bridge_any_hashable`).
+
 ## On the target
 
-- `TimeZone` is the vendored swift-foundation type (FoundationEssentials and
-  FoundationInternationalization). Where goldens differ from [OSS] (A1's descriptions, and
-  whatever U1-U36 find), the vendored type is corrected under `ThirdParty/` (ADR-0099).
-- `NSTimeZone` is Nashi's class in `Sources/Foundation/Date/NSTimeZone.swift`; the members this
-  area adds, `NSCopying`, `Sendable`, and the bridge are declared in
-  `Sources/Foundation/TimeZone/NSTimeZoneMembers.swift`, every body `nashiUnimplemented`.
-  `init(name:data:)` is declared `convenience` there (an extension cannot add a designated
-  initializer); moving it into the class body as designated is the implementer's choice.
-- On iOS `TimeZone.NameStyle` is the alias and `NSTimeZone.NameStyle` the enumeration (D11, D22);
-  the vendored code has the enumeration on `TimeZone`. Nashi declares
-  `NSTimeZone.NameStyle` as an alias of it, so both names reach the same type; U27 tells whether
-  anything observable needs the direction reversed.
-- `abbreviationDictionary`, `knownTimeZoneIdentifiers` and `timeZoneDataVersion` come from the
-  vendored defaults and the toolchain's ICU on Linux; U12-U16 record what iOS answers, and the
-  ICU data version may differ from the simulator's (recorded as a known gap if it does).
+- The vendored `TimeZone` uses the oracle's whole ordered identifier list and complete
+  US English display names for those identifiers. ICU supplies the rules and the names
+  for other locales and identifiers. The returned data version is the ICU version.
+- `NSTimeZone` delegates date-based queries to its Swift value. Its opaque data comes
+  from the target zoneinfo files, and its secure coding preserves the local-zone
+  archive representation.
+- Nashi declares `NSTimeZone.NameStyle` as an alias of the vendored enum, so both names
+  reach the same type.

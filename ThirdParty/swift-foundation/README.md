@@ -637,3 +637,17 @@ Match the free Decimal power function's minimum-exponent precondition
 (Foundation/Decimal memo, E5). Zero and NaN still return NaN for that exponent.
 
 Files changed: `Sources/FoundationEssentials/Decimal/Decimal+Compatibility.swift`.
+
+### `time-zone-oracle-parity`
+
+Match the simulator's descriptions for fixed offsets, the magnitude precondition of
+`TimeZone(secondsFromGMT:)`, and the GMT display-name styles. Use the complete
+ordered identifier list and US English display names observed by the public oracle.
+Use the virtual date for ICU's generic names and the host zone fallback. See `docs/spec/Foundation/TimeZone.md`.
+
+Files changed: `Sources/FoundationEssentials/TimeZone/TimeZone.swift`,
+`Sources/FoundationEssentials/TimeZone/TimeZone_Cache.swift`,
+`Sources/FoundationInternationalization/TimeZone/TimeZone_GMTICU.swift`,
+`Sources/FoundationInternationalization/TimeZone/TimeZone_ICU.swift`.
+
+Files added: `Sources/FoundationInternationalization/TimeZone/NashiTimeZoneNames.swift`.

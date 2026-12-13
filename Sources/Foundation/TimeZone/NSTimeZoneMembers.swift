@@ -7,8 +7,7 @@
 // declares them (docs/spec/Foundation/TimeZone.md).
 
 import ObjectiveC
-import FoundationEssentials
-internal import NashiRuntime
+@_spi(SwiftCorelibsFoundation) import FoundationEssentials
 
 extension NSTimeZone {
     /// The vendored `TimeZone.NameStyle` is the enumeration; on iOS the alias goes the other way
@@ -16,98 +15,103 @@ extension NSTimeZone {
     public typealias NameStyle = TimeZone.NameStyle
 
     open class var local: TimeZone {
-        nashiUnimplemented("NSTimeZone.local")
+        .autoupdatingCurrent
     }
 
     open class var system: TimeZone {
-        nashiUnimplemented("NSTimeZone.system")
+        .current
     }
 
     open class func resetSystemTimeZone() {
-        nashiUnimplemented("NSTimeZone.resetSystemTimeZone()")
+        _ = TimeZone._resetSystemTimeZone()
     }
 
     public convenience init?(name tzName: String, data aData: Data?) {
-        nashiUnimplemented("NSTimeZone.init(name:data:)")
+        self.init(name: tzName)
     }
 
     public convenience init?(abbreviation: String) {
-        nashiUnimplemented("NSTimeZone.init(abbreviation:)")
+        guard let zone = TimeZone(abbreviation: abbreviation) else { return nil }
+        self.init(zone)
     }
 
     public convenience init(forSecondsFromGMT seconds: Int) {
-        nashiUnimplemented("NSTimeZone.init(forSecondsFromGMT:)")
+        self.init(TimeZone(secondsFromGMT: seconds)!)
     }
 
     open class var knownTimeZoneNames: [String] {
-        nashiUnimplemented("NSTimeZone.knownTimeZoneNames")
+        TimeZone.knownTimeZoneIdentifiers
     }
 
     open class var abbreviationDictionary: [String: String] {
-        get { nashiUnimplemented("NSTimeZone.abbreviationDictionary") }
-        set { nashiUnimplemented("NSTimeZone.abbreviationDictionary") }
+        get { TimeZone.abbreviationDictionary }
+        set { TimeZone.abbreviationDictionary = newValue }
     }
 
     open class var timeZoneDataVersion: String {
-        nashiUnimplemented("NSTimeZone.timeZoneDataVersion")
+        TimeZone.timeZoneDataVersion
     }
 
     open var abbreviation: String? {
-        nashiUnimplemented("NSTimeZone.abbreviation")
+        value.abbreviation()
     }
 
     open func abbreviation(for aDate: Date) -> String? {
-        nashiUnimplemented("NSTimeZone.abbreviation(for:)")
+        value.abbreviation(for: aDate)
     }
 
     open var secondsFromGMT: Int {
-        nashiUnimplemented("NSTimeZone.secondsFromGMT")
+        value.secondsFromGMT()
     }
 
     open var data: Data {
-        nashiUnimplemented("NSTimeZone.data")
+        TimeZone._dataFromTZFile(name)
     }
 
     open var isDaylightSavingTime: Bool {
-        nashiUnimplemented("NSTimeZone.isDaylightSavingTime")
+        value.isDaylightSavingTime()
     }
 
     open func isDaylightSavingTime(for aDate: Date) -> Bool {
-        nashiUnimplemented("NSTimeZone.isDaylightSavingTime(for:)")
+        value.isDaylightSavingTime(for: aDate)
     }
 
     open var daylightSavingTimeOffset: TimeInterval {
-        nashiUnimplemented("NSTimeZone.daylightSavingTimeOffset")
+        value.daylightSavingTimeOffset()
     }
 
     open func daylightSavingTimeOffset(for aDate: Date) -> TimeInterval {
-        nashiUnimplemented("NSTimeZone.daylightSavingTimeOffset(for:)")
+        value.daylightSavingTimeOffset(for: aDate)
     }
 
     open var nextDaylightSavingTimeTransition: Date? {
-        nashiUnimplemented("NSTimeZone.nextDaylightSavingTimeTransition")
+        value.nextDaylightSavingTimeTransition
     }
 
     open func nextDaylightSavingTimeTransition(after aDate: Date) -> Date? {
-        nashiUnimplemented("NSTimeZone.nextDaylightSavingTimeTransition(after:)")
+        value.nextDaylightSavingTimeTransition(after: aDate)
     }
 
     open func isEqual(to aTimeZone: TimeZone) -> Bool {
-        nashiUnimplemented("NSTimeZone.isEqual(to:)")
+        value == aTimeZone
     }
 
     open func localizedName(_ style: NSTimeZone.NameStyle, locale: Locale?) -> String? {
-        nashiUnimplemented("NSTimeZone.localizedName(_:locale:)")
+        let zone = name == "GMT" ? TimeZone(identifier: "UTC")! : value
+        return zone.localizedName(for: style, locale: locale)
     }
 
     @objc open override var description: String {
-        nashiUnimplemented("NSTimeZone.description")
+        let date = Date()
+        let abbreviation = value.abbreviation(for: date) ?? name
+        let suffix = value.isDaylightSavingTime(for: date) ? " (Daylight)" : ""
+        return "\(name) (\(abbreviation)) offset \(value.secondsFromGMT(for: date))\(suffix)"
     }
 }
 
 extension NSTimeZone: NSCopying {
     @objc open func copy(with zone: NSZone? = nil) -> Any {
-        nashiUnimplemented("NSTimeZone.copy(with:)")
+        self
     }
 }
 
@@ -116,7 +120,7 @@ extension NSTimeZone: @unchecked Sendable {}
 extension NSTimeZone: _HasCustomAnyHashableRepresentation {
     @nonobjc
     public func _toCustomAnyHashable() -> AnyHashable? {
-        nashiUnimplemented("NSTimeZone._toCustomAnyHashable()")
+        AnyHashable(value)
     }
 }
 
@@ -128,18 +132,19 @@ extension TimeZone: _ObjectiveCBridgeable {
     public typealias _ObjectiveCType = NSTimeZone
 
     public func _bridgeToObjectiveC() -> NSTimeZone {
-        nashiUnimplemented("TimeZone._bridgeToObjectiveC()")
+        NSTimeZone.archiveObject(for: self)
     }
 
     public static func _forceBridgeFromObjectiveC(_ input: NSTimeZone, result: inout TimeZone?) {
-        nashiUnimplemented("TimeZone._forceBridgeFromObjectiveC(_:result:)")
+        result = input.value
     }
 
     public static func _conditionallyBridgeFromObjectiveC(_ input: NSTimeZone, result: inout TimeZone?) -> Bool {
-        nashiUnimplemented("TimeZone._conditionallyBridgeFromObjectiveC(_:result:)")
+        result = input.value
+        return true
     }
 
     public static func _unconditionallyBridgeFromObjectiveC(_ source: NSTimeZone?) -> TimeZone {
-        nashiUnimplemented("TimeZone._unconditionallyBridgeFromObjectiveC(_:)")
+        source!.value
     }
 }
