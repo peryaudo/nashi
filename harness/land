@@ -7,8 +7,8 @@ harness/commit-main, rebase once more and fast-forward main; `make check` is not
 A dirty root gets up to 30 seconds to become clean, with the lock released between attempts. Then
 the worktree and the branch are removed and main is pushed. Prints one JSON line:
 {"status", "item", "commit", "phases": {"build_s", "unit_s", "lint_s", "probes_s"}, ...} with
-status merged | dirty | conflict | judge-changed | check-failed | root-dirty; a conflict names
-its "paths" and whether one is "protected" (a path an implementer may not edit or read), a failed
+status merged | dirty | conflict | judge-changed | check-failed | root-dirty; dirty and conflict give
+"paths" and whether one is "protected" (harness/land-result.md, version 1), a failed
 check the "output" file. A merge can carry a "warning" if cleanup failed and a "push"
 diagnostic if pushing failed. Exit status 0 only for merged.
 """
@@ -16,6 +16,7 @@ import fcntl
 import json
 import os
 import re
+import runpy
 import subprocess
 import sys
 import time
@@ -25,11 +26,44 @@ JUDGES = re.compile(r"(Makefile|tools/conform|tools/comparator/|tools/lint-integ
 PROTECTED = re.compile(r"(conformance/(goldens|holdout|probes)/|conformance/quarantine\.txt|api-docs/)")
 
 
-def git(where, *args, check=True):
-    done = subprocess.run(["git", "-C", where] + list(args), capture_output=True, text=True)
+def git(where, *args, check=True, binary=False):
+    done = subprocess.run(["git", "-C", where] + list(args), capture_output=True, text=not binary)
     if check and done.returncode != 0:
-        sys.exit("land: git %s: %s" % (" ".join(args), done.stderr.strip()))
+        sys.exit("land: git %s: %s" % (" ".join(args), os.fsdecode(done.stderr).strip()))
     return done
+
+
+def dirty_paths(root, item, status):
+    # Use the root hook's path rules even when the item changes the hook.
+    hook = os.path.join(root, ".claude", "hooks", "pretool.py")
+    if not os.path.isfile(hook) or os.path.islink(hook):
+        sys.exit("land: pretool.py is missing or not a regular file")
+    rules = runpy.run_path(hook)
+    blocked = [rules["GOLDEN_PATH"], rules["PROBE_PATH"], rules["RULES_PROTECTED"],
+               rules["IMAGE_PATH"], re.compile(r"^api-docs/|(^|/)AGENTS\.md$")]
+    if not item.startswith("harness/"):
+        blocked.append(rules["HARNESS_PROTECTED"])
+
+    paths = set()
+    protected = False
+    # Porcelain v1 gives XY, space, path. With renames disabled each side has its own entry.
+    if not status.endswith(b"\0"):
+        sys.exit("land: truncated git status")
+    for entry in status[:-1].split(b"\0"):
+        if len(entry) < 4 or entry[2] != ord(" "):
+            sys.exit("land: malformed git status")
+        path = os.fsdecode(entry[3:]).removesuffix("/")
+        hidden = rules["HOLDOUT_PATH"].search(path)
+        if hidden:
+            protected = True
+            # Only the area may appear in the step output and the stuck reason.
+            prefix = path[:hidden.end()].rstrip("/")
+            area = path[hidden.end():].split("/")[:2]
+            path = prefix if prefix == "oracle/queue" else "/".join([prefix, *area]).rstrip("/")
+        elif any(pattern.search(path) for pattern in blocked):
+            protected = True
+        paths.add(path)
+    return sorted(paths), protected
 
 
 def main():
@@ -70,8 +104,10 @@ def main():
 
     if os.path.realpath(os.getcwd()).startswith(os.path.realpath(wt)) or not os.path.isdir(wt):
         sys.exit("land: run it from the root checkout, for an item that has a worktree")
-    if git(wt, "status", "--porcelain").stdout.strip():
-        return end("dirty")
+    status = git(wt, "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all", binary=True).stdout
+    if status:
+        paths, protected = dirty_paths(root, item, status)
+        return end("dirty", paths=paths, protected=protected)
     conflict = rebase()
     if conflict:
         return end("conflict", **conflict)

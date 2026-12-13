@@ -229,9 +229,10 @@ if (kind === 'fuzz' || kind === 'app') {
   if (ended) return ended
 }
 
-// Review every resolution on the same attempt, with a separate limit per run (ADR-0105).
+// Review every resolution on the same attempt, with separate limits per run (ADR-0105, ADR-0106).
 let attempt = 1
 let conflicts = 0
+let dirty = 0
 for (;;) {
   phase('Review')
   const review = await agent(`Review the item's diff. Before you answer, write the findings of your answer to ${FINDINGS_FILE}, below the repository root, with the Write tool, as harness/review-findings.md states.\nITEM: ${id}`,
@@ -275,7 +276,19 @@ for (;;) {
   if (!land) return result('stuck', `harness/land gave no result: ${ran ? ran.tail.slice(-300) : 'no answer'}`)
   if (land.status === 'merged') return result('landed', land.commit)
   let task
-  if (land.status === 'conflict' && land.protected === false) {
+  if (land.status === 'dirty') {
+    // harness/land-result.md, version 1. Never send an incomplete report to a worker.
+    if (ran.exit !== 1 || land.item !== id || typeof land.protected !== 'boolean' ||
+        !Array.isArray(land.paths) || !land.paths.length || new Set(land.paths).size !== land.paths.length ||
+        !land.paths.every(p => typeof p === 'string' && !p.includes('\0') && p.split('/').every(s => s && s !== '.' && s !== '..'))) {
+      return result('stuck', 'invalid dirty report from harness/land')
+    }
+    const paths = JSON.stringify(land.paths)
+    if (land.protected) return result('stuck', `dirty: protected path among ${paths}`)
+    if (args.baseline) return result('stuck', `dirty: baseline item ${paths}`)
+    if (++dirty > 2) return result('stuck', `dirty: third in one run ${paths}`)
+    task = `Landing found uncommitted changes in ${paths}. Inspect them in the item worktree. Commit work that belongs to the item and drop any unintended changes, leaving the worktree clean.\nGoal of the item: ${goal}`
+  } else if (land.status === 'conflict' && land.protected === false) {
     if (++conflicts > 3) return result('conflict-limit', 'four rebase conflicts in one run')
     task = `Landing stopped at a rebase conflict in ${JSON.stringify(land.paths)}. In the item worktree run \`git rebase main\`, resolve the conflict by hand keeping both sides' intent, continue the rebase, check that it builds, and leave the worktree clean.`
   } else if (land.status === 'check-failed') {

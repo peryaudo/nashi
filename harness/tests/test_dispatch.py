@@ -55,16 +55,21 @@ wt = os.path.join(root, ".worktrees", item.replace("/", "_"))
 if role == "implementer":
     path = os.path.join(wt, how.get("write", "Sources/demo.txt"))
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    if "move" in how:
+    if how.get("resolve") == "drop":
+        os.unlink(path)
+    elif "move" in how:
         subprocess.run(["git", "-C", wt, "mv", "--", how["move"], path], check=True)
-    else:
+    elif how.get("resolve") != "commit":
         with open(path, "a") as f:
             f.write("x\n")
-    if not how.get("uncommitted"):
+    if not how.get("uncommitted") and how.get("resolve") != "drop":
         subprocess.run(["git", "-C", wt, "add", "--", path], check=True)
         subprocess.run(["git", "-C", wt, "commit", "-q", "-m", "implement"], check=True)
     print(json.dumps({"summary": "s", "probeFindings": how.get("probeFindings", []), "cappedCommand": how.get("cappedCommand", "")}))
 elif role == "reviewer":
+    if how.get("recordHead"):
+        with open(os.path.join(root, ".git", "reviewed"), "a") as f:
+            subprocess.run(["git", "-C", wt, "rev-parse", "HEAD"], stdout=f, check=True)
     print(json.dumps({"findings": []}))
 elif role == "probe-author":
     print(json.dumps({"summary": "s", "areas": how.get("areas", [])}))
@@ -615,6 +620,11 @@ if not failures:
     os.execv("harness/real-land", ["harness/real-land", *sys.argv[1:]])
 failure = failures.pop(0)
 path.write_text(json.dumps(failures))
+if "leave" in failure:
+    wt = Path(".worktrees", sys.argv[1].replace("/", "_"))
+    for name in failure["leave"]:
+        (wt / name).write_text("left behind")
+    os.execv("harness/real-land", ["harness/real-land", *sys.argv[1:]])
 print(json.dumps(failure))
 sys.exit(1)
 """, 0o755)
@@ -698,9 +708,68 @@ sys.exit(1)
         self.assertEqual((result["status"], result["reason"]), ("stuck", "conflict: api-docs/Demo.json"))
         self.assert_rounds(4)
 
+    # harness/land-result.md, version 1. Both item kinds run the real dirty check.
+    def test_dirty_work_is_committed_and_reviewed_before_landing(self):
+        file = "Sources/New/demo with spaces.txt"
+        self.scenario({"implementer": {"turns": [{"write": file, "uncommitted": True},
+                                                 {"write": file, "resolve": "commit"}]},
+                       "reviewer": {"recordHead": True}})
+        before = git(self.root, "rev-parse", "main").strip()
+        result = self.run_item([])
+        self.assertEqual(result["status"], "landed", result)
+        _, repair = self.assert_rounds(2)
+        self.assertIn(json.dumps([file]), repair)
+        self.assertEqual(git(self.root, "show", "main:" + file), "x\n")
+        self.assertEqual(Path(self.root, ".git/reviewed").read_text().splitlines(),
+                         [before, git(self.root, "rev-parse", "main").strip()])
+
+    def test_dirty_work_is_dropped_and_a_check_retry_is_still_available(self):
+        file = "Sources/scratch.txt"
+        self.scenario({"implementer": {"turns": [{}, {"write": file, "resolve": "drop"}, {}]}})
+        result = self.run_item([{"leave": [file]}, self.check])
+        self.assertEqual(result["status"], "landed", result)
+        _, drop, repair = self.assert_rounds(3)
+        self.assertIn(json.dumps([file]), drop)
+        self.assertIn("Its output is failed-check.out;", repair)
+        self.assertEqual(git(self.root, "ls-tree", "-r", "--name-only", "main", "--", "Sources"), "Sources/demo.txt\n")
+        self.assertEqual(git(self.root, "show", "main:Sources/demo.txt"), "x\n" * 2)
+
+    def test_dirty_probe_stops_at_landing_without_another_implementer(self):
+        files = ["Sources/demo.txt", "conformance/probes/Foundation/Demo/p.swift"]
+        before = git(self.root, "rev-parse", "main")
+        result = self.run_item([{"leave": files}])
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", "dirty: protected path among " + json.dumps(files, separators=(",", ":"))))
+        self.assert_rounds(1)
+        self.assertEqual(git(self.root, "rev-parse", "main"), before)
+
+    def test_third_dirty_across_check_attempts_names_the_remaining_paths(self):
+        file = "Sources/scratch.txt"
+        drop = {"write": file, "resolve": "drop"}
+        self.scenario({"implementer": {"turns": [{}, drop, {}, drop]}})
+        dirty = {"leave": [file]}
+        last = ["Sources/a.txt", "Sources/b.txt"]
+        result = self.run_item([dirty, self.check, dirty, {"leave": last}])
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", "dirty: third in one run " + json.dumps(last, separators=(",", ":"))))
+        self.assert_rounds(4)
+
+    def test_dirty_report_with_duplicate_paths_stops_before_another_implementer(self):
+        result = self.run_item([{"status": "dirty", "item": ITEM, "protected": False,
+                                 "paths": ["Sources/demo.txt"] * 2}])
+        self.assertEqual((result["status"], result["reason"]), ("stuck", "invalid dirty report from harness/land"))
+        self.assert_rounds(1)
+
 
 class AreaConflictTest(FixConflictTest):
     kind = "area"
+
+    def test_dirty_baseline_still_runs_no_implementer(self):
+        path = Path(self.root, ".git/land-failures")
+        path.write_text(json.dumps([{"leave": ["notes.txt"]}]))
+        result = self.flow("area", dict(ARGS, kind="baseline"))
+        self.assertEqual((result["status"], result["reason"]), ("stuck", 'dirty: baseline item ["notes.txt"]'))
+        self.assertEqual([c["role"] for c in self.calls()], ["spec-author", "probe-author", "reviewer"])
 
 
 class LandingTest(Scratch):
@@ -731,6 +800,57 @@ class LandingTest(Scratch):
             clock.sleep.side_effect = sleep
             code = land.main()
         return code, json.loads(out.getvalue())
+
+    def test_dirty_lists_both_sides_of_a_staged_move_and_individual_untracked_files(self):
+        wt = Path(self.root, ".worktrees/Foundation_Demo")
+        git(wt, "config", "status.renames", "true")
+        probe = "conformance/probes/Foundation/Demo/p.swift"
+        moved = "Sources/moved.swift"
+        git(wt, "mv", "--", probe, moved)
+        write(wt / "Sources/demo.txt", "unstaged")
+        new = "Sources/New/one\r\nmore.txt"
+        write(wt / new, "untracked")
+        code, result = self.land()
+        self.assertEqual((code, result["status"], result.get("protected")), (1, "dirty", True))
+        self.assertCountEqual(result["paths"], [probe, moved, "Sources/demo.txt", new])
+
+    def test_dirty_protection_uses_the_root_rules_and_the_item_scope(self):
+        land = self.load_script("harness/land")
+        for name in ("conformance/PASSING.txt", "conformance/STATUS.json", "conformance/quarantine.txt",
+                     "conformance/regressions/Demo/p.swift", "conformance/goldens/Demo/p.json",
+                     "api-docs/Demo.json", "PROMPT.md", "CLAUDE.md", "AGENTS.md", "docs/demo.png"):
+            with self.subTest(path=name):
+                status = b"?? " + os.fsencode(name) + b"\0"
+                self.assertEqual(land.dirty_paths(self.root, "harness/demo", status), ([name], True))
+        for name in ("harness/land", "tools/conform", "Makefile", "Package.swift", ".claude/hooks/pretool.py"):
+            with self.subTest(path=name):
+                status = b" M " + os.fsencode(name) + b"\0"
+                self.assertEqual(land.dirty_paths(self.root, ITEM, status), ([name], True))
+                self.assertEqual(land.dirty_paths(self.root, "harness/demo", status), ([name], False))
+
+    def test_dirty_report_keeps_only_the_area_for_a_hidden_path(self):
+        land = self.load_script("harness/land")
+        status = b" M " + os.fsencode(HELD) + b"\0"
+        self.assertEqual(land.dirty_paths(self.root, ITEM, status), ([os.path.dirname(HELD)], True))
+
+    def test_dirty_requires_the_regular_root_hook(self):
+        land = self.load_script("harness/land")
+        hook = Path(self.root, ".claude/hooks/pretool.py")
+        hidden = hook.rename(hook.with_name(".pretool.py"))
+        shutil.copy2(hidden, hook.with_name("Pretool.py"))
+        for kind in ("missing", "symlink", "fifo", "directory"):
+            with self.subTest(kind=kind):
+                if kind == "symlink":
+                    hook.symlink_to(hidden)
+                elif kind == "fifo":
+                    os.mkfifo(hook)
+                elif kind == "directory":
+                    hook.mkdir()
+                with self.assertRaises(SystemExit) as failed:
+                    land.dirty_paths(self.root, ITEM, b" M Sources/demo.txt\0")
+                self.assertEqual(failed.exception.code, "land: pretool.py is missing or not a regular file")
+                if kind in ("symlink", "fifo"):
+                    hook.unlink()
 
     def test_a_product_item_moving_a_judge_away_is_refused(self):
         wt = Path(self.root, ".worktrees/Foundation_Demo")
