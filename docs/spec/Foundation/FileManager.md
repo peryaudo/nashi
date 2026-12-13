@@ -417,13 +417,11 @@ Errors
 - `isExecutableFile` and `isDeletableFile` on items of other owners, `setAttributes` of owner and
   group, `.immutable` and `.appendOnly`: the simulator's process owns every item it makes; items
   owned by others are outside its sandbox. Settled by: nothing a probe of the sandbox can make.
-- The path enumerator's treatment of AppleDouble entries needs a probe that creates an
-  AppleDouble name and a regular dot name in the root and records the entries returned.
-- Moving across volumes (B7) would need a source and destination on different volumes
-  within the probe's temporary workspace, with a delegate recording both sets of callbacks.
-- `skipsPackageDescendants`: needs a package type, which the file system of a probe cannot mark
-  without other frameworks; a directory named `x.app` with one entry would settle whether a
-  name alone makes a package.
+- Moving across volumes (B7) needs a source and destination on different volumes; the simulator
+  sandbox offers one volume under the temporary directory, so no probe can make the case.
+  Settled by: nothing a probe of the sandbox can make.
+- Whether a directory named `x.app` is a package is observed by `enumerator_url_skips_package_descendants`,
+  and the AppleDouble name in the path enumerator by `enumerator_path_appledouble`.
 
 ## Probes
 
