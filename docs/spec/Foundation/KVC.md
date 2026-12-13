@@ -698,6 +698,10 @@ After the second-component goldens were recorded, `kvc-conform` ran
 `state=exited` and `exit=killed` after invoking `tools/conform --filter Foundation/KVC`.
 It produced no target probe verdicts.
 
+The run for the scalar-string review fix also reported `state=exited` and
+`exit=killed` after invoking `tools/conform --filter Foundation/KVC`. It produced
+no target probe verdicts.
+
 ## Not probed
 
 - T4. Assign NSString values "-1", "4294967296" and "18446744073709551616" to a UInt32
@@ -745,8 +749,8 @@ repaired in `c641e38d3` have no golden for the failing call.
   whose `@objc` property at the key is a UInt ended the process (`-[__NSCFString
   unsignedLongLongValue]` unrecognized selector). Precondition (general): the value given to a
   scalar setter does not answer the selector that unwraps that scalar. Probe `s3_uint_string`
-  was discarded and has no golden. Nashi reports an unimplemented conversion for NSString
-  assigned to an unsigned long long encoding. One step short: `s3_uint_responder` and
+  was discarded and has no golden. On Nashi, sending `unsignedLongLongValue` to NSString
+  reaches the unrecognized-selector handler. One step short: `s3_uint_responder` and
   `s3_uint32_string`; nearest inputs: `s3_uint_number` and `s3_int_string_above_range`.
 - O11. `@sum` or `@avg` over doubles that include nonfinite or extreme values (NaN, infinity,
   greatest finite magnitude plus 1) ended the process with `NSDecimalNumberOverflowException`

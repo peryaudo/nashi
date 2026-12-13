@@ -67,7 +67,6 @@ if let argument = CommandLine.arguments.dropFirst().first {
         _ = array.value(forKeyPath: path)
     case "averageUnderflow":
         _ = NSArray(array: [NSNumber(value: 1e-100)]).value(forKeyPath: "@avg.self")
-    case "uint32String": Scalar().setValue("42", forKey: "uint32")
     case "uintString": Scalar().setValue("42", forKey: "uint")
     case "missingPath": _ = NSArray().value(forKeyPath: "@sum")
     case "unknown": _ = NSArray().value(forKeyPath: "@unknown.self")
@@ -81,6 +80,10 @@ func check(_ holds: Bool, _ message: String) {
     checks += 1
     if !holds { print("FAILED: \(message)") }
 }
+
+let scalar = Scalar()
+scalar.setValue("42", forKey: "uint32")
+check(scalar.uint32 == 42, "UInt32 setter stores the converted string")
 
 // M4. Creation is lazy even when the receiver cannot answer a count.
 let writeOnly = WriteOnly()

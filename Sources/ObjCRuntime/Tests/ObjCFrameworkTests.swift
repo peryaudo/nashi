@@ -716,8 +716,17 @@ final class FoundationRootTests: FrameworkTestCase {
         try expectChecks(51, of: try frameworks().program("Root", in: rootPrograms))
     }
 
-    func testKeyValueCodingMutationFallbacksAndDecimalSums() throws {
-        try expectChecks(18, of: try frameworks().program("KeyValueCoding", in: rootPrograms))
+    func testKeyValueCodingMutationFallbacksDecimalSumsAndScalarConversions() throws {
+        try expectChecks(19, of: try frameworks().program("KeyValueCoding", in: rootPrograms))
+    }
+
+    func testKeyValueCodingUIntStringEndsWithUnrecognizedSelector() throws {
+        let program = try frameworks().program("KeyValueCoding", in: rootPrograms)
+        let ended = try execute([program.path, "uintString"], seconds: 120)
+        XCTAssertTrue(ended.signalled, "status \(ended.status)")
+        XCTAssertEqual(ended.output, "")
+        XCTAssertTrue(ended.errors.contains(" unsignedLongLongValue]: unrecognized selector"), ended.errors)
+        XCTAssertFalse(ended.errors.contains("nashi: unimplemented API reached:"), ended.errors)
     }
 
     func testKeyValueCodingExceptionPathsNameTheirMembers() throws {
@@ -744,8 +753,6 @@ final class FoundationRootTests: FrameworkTestCase {
                                 ("sumOverflow", "NSObject.value(forKeyPath:)"),
                                 ("averageOverflow", "NSObject.value(forKeyPath:)"),
                                 ("averageUnderflow", "NSObject.value(forKeyPath:)"),
-                                ("uint32String", "NSObject.setValue(_:forKey:)"),
-                                ("uintString", "NSObject.setValue(_:forKey:)"),
                                 ("missingPath", "NSObject.value(forKeyPath:)"),
                                 ("unknown", "NSObject.value(forKeyPath:)")] {
             try expectUnimplemented(api, of: program, reaching: argument)
