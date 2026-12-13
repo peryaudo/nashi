@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/y1_file_invalid_root",
+  "records": [
+    {
+      "key": "edit_applied",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b018b3918fba2085da56db7c362bfecce47f844f5984d9308af00b62f0bef36"
+}
