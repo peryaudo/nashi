@@ -85,7 +85,7 @@ private func encodeRequestArchive(_ state: RequestState, isMutable: Bool, with c
             coder.encodeValue(ofObjCType: "i", at: &value)
         }
     }
-    var flags = isMutable ? RequestArchiveFlag.base : 0
+    var flags = (state.archivedBaseFlag ?? isMutable) ? RequestArchiveFlag.base : 0
     if !state.httpShouldHandleCookies { flags |= RequestArchiveFlag.cookiesDisabled }
     if !state.allowsCellularAccess { flags |= RequestArchiveFlag.cellularDisabled }
     if state.explicitPipelining != nil { flags |= RequestArchiveFlag.pipelining }
@@ -93,7 +93,7 @@ private func encodeRequestArchive(_ state: RequestState, isMutable: Bool, with c
     if state.hasExplicitTimeout { flags |= RequestArchiveFlag.explicitTimeout }
     let zeroTime = NSNumber(value: 0.0)
     var properties: [Any?] = [
-        boolean(isMutable), state.url?.absoluteURL, NSNumber(value: state.timeoutInterval),
+        boolean(state.archivedRequestMarker ?? isMutable), state.url?.absoluteURL, NSNumber(value: state.timeoutInterval),
         number(Int64(bitPattern: UInt64(state.cachePolicy.rawValue))), state.mainDocumentURL,
         boolean(state.httpShouldHandleCookies), number(flags), nil, nil, boolean(state.allowsCellularAccess),
         boolean(false), number(0), zeroTime, zeroTime,
@@ -180,6 +180,8 @@ private func decodeRequestProperties(count: Int, read: (Int, [AnyClass]) -> Any?
         hasExplicitCachePolicy: flags.int64Value & RequestArchiveFlag.explicitCachePolicy != 0,
         hasExplicitTimeout: flags.int64Value & RequestArchiveFlag.explicitTimeout != 0
     )
+    state.archivedRequestMarker = number(0)?.boolValue
+    state.archivedBaseFlag = flags.int64Value & RequestArchiveFlag.base != 0
     // U33: decoding preserves the explicit assignment flag and resets its value to false.
     if flags.int64Value & RequestArchiveFlag.pipelining != 0 {
         state.httpShouldUsePipelining = false
@@ -230,9 +232,8 @@ private func decodeCustomRequestArchive(_ coder: NSCoder) -> RequestStorage? {
     let secure = keyed && coder.requiresSecureCoding
     let properties: [Any?]
     if secure {
-        let classes: [AnyClass] = [NSNumber.self, NSURL.self, NSString.self, NSDictionary.self, NSData.self]
-        properties = (0..<count).map { coder.decodeObject(of: classes, forKey: securePropertyPrefix + String($0)) }
-        _ = coder.decodeObject(of: classes, forKey: "__nsurlrequest_proto_props")
+        properties = (0..<count).map { coder.decodeObject(of: [], forKey: securePropertyPrefix + String($0)) }
+        _ = coder.decodeObject(of: [], forKey: "__nsurlrequest_proto_props")
     } else {
         properties = (0..<count).map { _ in coder.decodeObject() }
         _ = coder.decodeObject()
@@ -240,12 +241,11 @@ private func decodeCustomRequestArchive(_ coder: NSCoder) -> RequestStorage? {
     guard var state = decodeRequestProperties(count: count, read: { index, _ in properties[index] }) else {
         return nil
     }
-    if keyed {
-        func object(_ key: String, classes: [AnyClass]) -> Any? {
-            secure ? coder.decodeObject(of: classes, forKey: key) : coder.decodeObject(forKey: key)
-        }
-        state.cookiePartitionIdentifier = object("cookiePartitionIdentifier", classes: [NSString.self]) as? String
-        for key in archiveOptionalObjectFields { _ = object(key, classes: [NSString.self, NSArray.self]) }
+    if secure {
+        decodeSecureCustomRequestFields(coder, into: &state)
+    } else if keyed {
+        state.cookiePartitionIdentifier = coder.decodeObject(forKey: "cookiePartitionIdentifier") as? String
+        for key in archiveOptionalObjectFields { _ = coder.decodeObject(forKey: key) }
         for key in falseArchiveFields { _ = coder.decodeBool(forKey: key) }
         for key in archiveTimeFields { _ = coder.decodeDouble(forKey: key) }
         _ = coder.decodeCInt(forKey: "allowedProtocolTypes")
@@ -257,6 +257,38 @@ private func decodeCustomRequestArchive(_ coder: NSCoder) -> RequestStorage? {
     }
     guard coder.error == nil else { return nil }
     return RequestStorage(state)
+}
+
+// Custom secure coders observe the named reads, including their order and allowed classes (U49).
+private func decodeSecureCustomRequestFields(_ coder: NSCoder, into state: inout RequestState) {
+    _ = coder.decodeDouble(forKey: "startTimeoutTime")
+    for key in ["requiresShortConnectionTimeout", "preventHSTSStorage", "ignoreHSTS",
+                "schemeWasUpgradedDueToDynamicHSTS"] {
+        _ = coder.decodeBool(forKey: key)
+    }
+    _ = coder.decodeDouble(forKey: "payloadTransmissionTimeout")
+    _ = coder.decodeCInt(forKey: "allowedProtocolTypes")
+    _ = coder.decodeObject(of: NSString.self, forKey: "boundInterfaceIdentifier")
+    for (key, property, initial, _) in archiveFlags.dropLast() {
+        state[keyPath: property] = (coder.decodeCInt(forKey: key) == 0) == initial
+    }
+    state.assumesHTTP3Capable = coder.decodeBool(forKey: "assumesHTTP3Capable")
+    state.attribution = NSURLRequest.Attribution(rawValue: UInt(bitPattern: coder.decodeInteger(forKey: "attribution")))!
+    _ = coder.decodeBool(forKey: "knownTracker")
+    _ = coder.decodeObject(of: NSString.self, forKey: "trackerContext")
+    state.cookiePartitionIdentifier = coder.decodeObject(of: NSString.self, forKey: "cookiePartitionIdentifier") as String?
+    for key in ["privacyProxyFailClosed", "privacyProxyStrictFailClosed",
+                "privacyProxyFailClosedForUnreachableNonMainHosts", "privacyProxyFailClosedForUnreachableHosts"] {
+        _ = coder.decodeBool(forKey: key)
+    }
+    state.requiresDNSSECValidation = coder.decodeCInt(forKey: "requiresDNSSECValidation") != 0
+    state.allowsPersistentDNS = coder.decodeBool(forKey: "allowsPersistentDNS")
+    for key in ["prohibitPrivacyProxy", "allowPrivateAccessTokensForThirdParty", "useEnhancedPrivacyMode",
+                "blockTrackers", "failInsecureLoadWithHTTPSDNSRecord", "isWebSearchContent",
+                "allowOnlyPartitionedCookies", "unsafeAllowedInEarlyData"] {
+        _ = coder.decodeBool(forKey: key)
+    }
+    _ = coder.decodeObject(of: [NSArray.self, NSNumber.self], forKey: "contentDispositionEncodingFallbackArray")
 }
 
 @_cdecl("_NashiDecodeRequestState")

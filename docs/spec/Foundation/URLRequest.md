@@ -447,24 +447,34 @@ The overlay's storage and forwarding details are historical implementation detai
   `coding_coder_unkeyed_encode_configured` and
   `coding_coder_unkeyed_decode_round_trip`.
 
-- U49. What a custom coder that requires secure coding is asked to read, in
-  order and with the allowed classes of each class-restricted read, is taken
-  from `coding_coder_keyed_decode_secure_replay` (a configured request) and
-  `coding_coder_keyed_decode_secure_replay_default` (absent values). Darwin
-  declares no overridable Swift member for these reads, so the probes add the
-  documented Objective-C selectors `decodeObjectOfClass:forKey:` and
-  `decodeObjectOfClasses:forKey:` to the coder (D-member
-  `nscoder/decodeobject(of:forkey:)`).
-- U50. Whether position 0 and flag bit 2 follow request mutability or
-  configuration is decided by the secure coder's named fields for a fresh
-  mutable request (`coding_coder_keyed_encode_fresh_mutable`), a fully
-  configured immutable one obtained by decoding
-  (`coding_coder_keyed_encode_configured_immutable`) and an immutable one with
-  an initializer's non-default policy and timeout
-  (`coding_coder_keyed_encode_initialized_immutable`). U47's samples alone do
-  not separate the two.
+- U49. In `coding_coder_keyed_decode_secure_replay` and
+  `coding_coder_keyed_decode_secure_replay_default`, a custom keyed coder receives
+  three Objective-C integer reads, then class-restricted reads with an empty
+  allowed-class list for each positional object and for
+  `__nsurlrequest_proto_props`. The named fields follow in the same order in both
+  samples. The bound interface, tracker context and cookie partition reads
+  allow NSString. The final read, for the content-disposition fallback array,
+  allows NSArray and NSNumber. Both probes reconstruct a request equal to the
+  original and record no decoder failure. The configured replay into the
+  immutable class preserves the recorded properties and resets pipelining to
+  false. The probes observe the documented Objective-C selectors
+  `decodeObjectOfClass:forKey:` and `decodeObjectOfClasses:forKey:` on Darwin
+  (D-member `nscoder/decodeobject(of:forkey:)`).
+- U50. A freshly initialized mutable request writes true at position 0 and
+  flags 4 (`coding_coder_keyed_encode_fresh_mutable`). An immutable request
+  initialized with non-default cache policy and timeout writes false at
+  position 0 and flags 384, with bits 7 and 8 set
+  (`coding_coder_keyed_encode_initialized_immutable`). An immutable request
+  decoded from the configured mutable request's custom coder writes true at
+  position 0 and flags 398, retaining bit 2 from the encoded state
+  (`coding_coder_keyed_encode_configured_immutable`).
 
 ### Not probed
+
+- The archive marker at position 0 and flag bit 2 were observed together.
+  A custom coder replay that changes one of them independently, followed by
+  re-encoding, would establish whether the simulator preserves each field
+  independently. The target preserves the two decoded values separately.
 
 - The UID probes mask both addresses. The target uses the UID object address
   and a shared type address for the two positions.

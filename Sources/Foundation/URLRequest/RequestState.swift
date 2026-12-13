@@ -5,6 +5,8 @@ import FoundationEssentials
 
 // Defaults, header operations, and comparison follow the observations in URLRequest.md.
 internal struct RequestState: Sendable {
+    var archivedRequestMarker: Bool?
+    var archivedBaseFlag: Bool?
     var url: URL? = nil
     private(set) var hasExplicitCachePolicy = false
     private(set) var hasExplicitTimeout = false
