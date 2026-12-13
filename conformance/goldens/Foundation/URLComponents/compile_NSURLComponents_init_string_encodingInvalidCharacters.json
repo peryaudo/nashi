@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/compile_NSURLComponents_init_string_encodingInvalidCharacters",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a4747b1e3f2bcee4ec1573cf29d4f4b2ff0a5dc06be459c9cee29aa8e99fcb0"
+}

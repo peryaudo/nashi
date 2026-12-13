@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/compile_NSURLComponents_scheme",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29b4ebb4a4d822f53f8217fbb201221be502d2f6fb127935a4c3981e768719c2"
+}

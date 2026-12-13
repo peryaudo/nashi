@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_members_query_items",
+  "records": [
+    {
+      "key": "query",
+      "kind": "value",
+      "value": "a b=c&d&e"
+    },
+    {
+      "key": "percentEncodedQuery",
+      "kind": "value",
+      "value": "a%20b=c%26d&e"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "percentCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4d7ccb3257067a0a07bb5a1d7ac79e094ef5f40af4e07ac913443aa6574abd9"
+}

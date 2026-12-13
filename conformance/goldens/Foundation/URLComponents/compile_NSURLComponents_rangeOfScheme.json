@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/compile_NSURLComponents_rangeOfScheme",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfa144f68753def2c60e3b578696e68e23a55cde8cb27e4cb0ab94436f56fce4"
+}

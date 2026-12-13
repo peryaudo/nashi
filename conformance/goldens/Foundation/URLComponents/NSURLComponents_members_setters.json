@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_members_setters",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "http://example.org:81/p%20q?a=b#f"
+    },
+    {
+      "key": "percentEncodedPath",
+      "kind": "value",
+      "value": "/p%20q"
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": 81
+    },
+    {
+      "key": "portNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pathAfterNil",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44ad024decc89b9ad4ae9d746156f725a21698d662e82bb7953d1d4ab8be0578"
+}

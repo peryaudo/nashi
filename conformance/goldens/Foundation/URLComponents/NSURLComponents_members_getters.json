@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_members_getters",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "https://u:p@example.com:8080/a/b?x=1&y=2#frag"
+    },
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "https"
+    },
+    {
+      "key": "user",
+      "kind": "value",
+      "value": "u"
+    },
+    {
+      "key": "password",
+      "kind": "value",
+      "value": "p"
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "example.com"
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": 8080
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/a/b"
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": "x=1&y=2"
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": "frag"
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "https://u:p@example.com:8080/a/b?x=1&y=2#frag"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28eeb6423603cf68128cddbfa4f1c11fa2765487f07ee2bf5b59e2c1f07c4b3a"
+}

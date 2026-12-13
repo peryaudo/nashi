@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/compile_NSURLComponents_init_url_resolvingAgainstBaseURL",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e29d91a3e8e8930140f1630b2c30d23f9f69b1f2742ba74a835073c500444749"
+}

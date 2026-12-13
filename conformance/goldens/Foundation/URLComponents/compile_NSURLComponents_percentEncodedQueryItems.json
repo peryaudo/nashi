@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/compile_NSURLComponents_percentEncodedQueryItems",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2eb88741a5444ac090bdc4796c5b6b495c558bd51dc409bb50fbd5ec0dc42987"
+}

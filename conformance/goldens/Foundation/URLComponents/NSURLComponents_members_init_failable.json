@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_members_init_failable",
+  "records": [
+    {
+      "key": "bad",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "example.com"
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": "y=1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6e35e3b4eb27a1542e3a086d75285761cae15b443d80ac9151bf5e19a4a8acf"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_members_ranges",
+  "records": [
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": [0, 5]
+    },
+    {
+      "key": "user",
+      "kind": "value",
+      "value": [8, 1]
+    },
+    {
+      "key": "password",
+      "kind": "value",
+      "value": [10, 1]
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": [12, 11]
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": [24, 4]
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": [28, 4]
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": [33, 3]
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": [37, 4]
+    },
+    {
+      "key": "emptyHost",
+      "kind": "value",
+      "value": [-1, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24d768d56d3ab87f728750a0f204da1f41a7932d3a16a0ad1f12c13643cda1dd"
+}
