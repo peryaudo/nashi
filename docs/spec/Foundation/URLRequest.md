@@ -128,7 +128,10 @@ Coding, copying and types
   `CVarArg`, `Equatable` and `Hashable`. `NSMutableURLRequest` additionally lists `Sendable`.
 - C4. A structure bridges to `NSURLRequest` and to its mutable subclass (D-ns, D-mut asides).
 
-## Behavior the old overlay states (OSS-overlay, open on iOS 26.2)
+## Historical behavior from the old overlay (OSS-overlay)
+
+The iOS 26.2 observations below describe the public results verified on the simulator.
+The overlay's storage and forwarding details are historical implementation details.
 
 - O1. The structure keeps a mutable reference and copies it on the first change when shared, so
   copies of a `URLRequest` are independent values.
@@ -197,9 +200,10 @@ Coding, copying and types
 - U25–U27. The structure uses its URL description or `url: nil`
   (`description_struct`, `description_struct_nil_url`). Reference descriptions
   contain the class, address and URL (`description_ns_masked`,
-  `description_ns_debug_masked`, `description_ns_mut_masked`). The mirror has struct
-  style and eleven children in O4 order through cookie handling, omitting pipelining
-  (`mirror_display_style`, `mirror_labels`, `mirror_child_values_default`).
+  `description_ns_debug_masked`, `description_ns_mut_masked`). The iOS 26.2 mirror has
+  struct style and eleven children in O4 order through cookie handling. The older
+  overlay also included pipelining as a twelfth child. The target follows the iOS 26.2
+  child list (`mirror_display_style`, `mirror_labels`, `mirror_child_values_default`).
 - U28–U30. The `coding_round_trip_*` probes preserve tested properties except
   pipelining. The relative URL reads back absolute and empty data remains present.
   The `coding_decoded_class_of_*` probes preserve mutability. The wrong-root string
