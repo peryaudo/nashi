@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_root_directory_link",
+  "records": [
+    {
+      "key": "plainURL",
+      "kind": "value",
+      "value": {
+        "errors": [
+          {
+            "code": 256,
+            "domain": "NSCocoaErrorDomain",
+            "url": "toDir"
+          }
+        ],
+        "isNil": false,
+        "items": []
+      }
+    },
+    {
+      "key": "directoryURL",
+      "kind": "value",
+      "value": {
+        "errors": [
+          {
+            "code": 256,
+            "domain": "NSCocoaErrorDomain",
+            "url": "toDir"
+          }
+        ],
+        "isNil": false,
+        "items": []
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c4c423cefaf24a63a212d6946aa8c4d0b922aed3d1ad6b0ba7bff1b510eb901"
+}

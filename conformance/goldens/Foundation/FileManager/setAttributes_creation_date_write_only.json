@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/FileManager/setAttributes_creation_date_write_only",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "modeChanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dateWritten",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "creationDate",
+      "kind": "value",
+      "value": 1000000000
+    },
+    {
+      "key": "mode",
+      "kind": "value",
+      "value": 128
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66798e31c57f15100f65ee5ddb2d067c170016903ca2e8636b235f01ed89638d"
+}

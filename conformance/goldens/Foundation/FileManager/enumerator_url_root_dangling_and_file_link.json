@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_root_dangling_and_file_link",
+  "records": [
+    {
+      "key": "dangling",
+      "kind": "value",
+      "value": {
+        "errors": [
+          {
+            "code": 256,
+            "domain": "NSCocoaErrorDomain",
+            "url": "dangling"
+          }
+        ],
+        "isNil": false,
+        "items": []
+      }
+    },
+    {
+      "key": "toFile",
+      "kind": "value",
+      "value": {
+        "errors": [
+          {
+            "code": 256,
+            "domain": "NSCocoaErrorDomain",
+            "url": "toFile"
+          }
+        ],
+        "isNil": false,
+        "items": []
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ad63b02d2c49022b2a340c2023944269fca1265f99881d058a24205219dedab"
+}

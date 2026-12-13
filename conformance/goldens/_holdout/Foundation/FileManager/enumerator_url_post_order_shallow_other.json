@@ -1,0 +1,24 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_post_order_shallow_other",
+  "records": [
+    {
+      "key": "visits",
+      "kind": "value",
+      "value": [
+        {
+          "level": 1,
+          "name": "lib",
+          "postOrder": false
+        },
+        {
+          "level": 1,
+          "name": "lib",
+          "postOrder": true
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a31e9e069c0971e034464788884ab0938de9cfa89674e3d6afe0a5058cc396a"
+}

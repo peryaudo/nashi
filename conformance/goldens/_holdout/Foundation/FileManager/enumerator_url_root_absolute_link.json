@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_root_absolute_link",
+  "records": [
+    {
+      "key": "alias",
+      "kind": "value",
+      "value": {
+        "errors": [
+          {
+            "code": 256,
+            "domain": "NSCocoaErrorDomain",
+            "url": "alias"
+          }
+        ],
+        "isNil": false,
+        "items": []
+      }
+    },
+    {
+      "key": "broken",
+      "kind": "value",
+      "value": {
+        "errors": [
+          {
+            "code": 256,
+            "domain": "NSCocoaErrorDomain",
+            "url": "broken"
+          }
+        ],
+        "isNil": false,
+        "items": []
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e70fc9f63f016acc14933c80d92c46bd0398c74f29607fa9e0939cb5f3ec1a9"
+}

@@ -1,0 +1,24 @@
+{
+  "probe": "Foundation/FileManager/enumerator_path_root_dangling_and_file_link",
+  "records": [
+    {
+      "key": "dangling",
+      "kind": "value",
+      "value": {
+        "isNil": true
+      }
+    },
+    {
+      "key": "toFile",
+      "kind": "value",
+      "value": {
+        "directoryType": "NSFileTypeRegular",
+        "isNil": false,
+        "items": []
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6e4c03d0d0380e1819d69c174bd24cdfe2deaff2c30fdcda2d39b579b16e762"
+}

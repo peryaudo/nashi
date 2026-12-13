@@ -1,0 +1,51 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_post_order_shallow",
+  "records": [
+    {
+      "key": "nested",
+      "kind": "value",
+      "value": [
+        {
+          "level": 1,
+          "name": "a",
+          "postOrder": false
+        },
+        {
+          "level": 1,
+          "name": "a",
+          "postOrder": true
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": [
+        {
+          "level": 1,
+          "name": "e",
+          "postOrder": false
+        },
+        {
+          "level": 1,
+          "name": "e",
+          "postOrder": true
+        }
+      ]
+    },
+    {
+      "key": "file",
+      "kind": "value",
+      "value": [
+        {
+          "level": 1,
+          "name": "g",
+          "postOrder": false
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88a25b938eea395131622a9a8966fe4fbc9ae9b845cc7753abbc938c6f4a967d"
+}

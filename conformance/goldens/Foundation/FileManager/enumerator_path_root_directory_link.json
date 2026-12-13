@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/FileManager/enumerator_path_root_directory_link",
+  "records": [
+    {
+      "key": "link",
+      "kind": "value",
+      "value": {
+        "directoryType": "NSFileTypeDirectory",
+        "isNil": false,
+        "items": [
+          {
+            "level": 1,
+            "path": "x",
+            "type": "NSFileTypeDirectory"
+          },
+          {
+            "level": 2,
+            "path": "x/y",
+            "type": "NSFileTypeRegular"
+          }
+        ]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14f6834fd4bc910fe7a81e9092cafea8b178a47732a58210d174e0cb7eb2fc47"
+}

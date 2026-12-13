@@ -1,0 +1,35 @@
+{
+  "probe": "Foundation/FileManager/enumerator_path_root_absolute_link",
+  "records": [
+    {
+      "key": "alias",
+      "kind": "value",
+      "value": {
+        "directoryType": "NSFileTypeDirectory",
+        "isNil": false,
+        "items": [
+          {
+            "level": 1,
+            "path": "shelf",
+            "type": "NSFileTypeDirectory"
+          },
+          {
+            "level": 2,
+            "path": "shelf/item.dat",
+            "type": "NSFileTypeRegular"
+          }
+        ]
+      }
+    },
+    {
+      "key": "broken",
+      "kind": "value",
+      "value": {
+        "isNil": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2aa1e840a70026a82452481a9939b4c19b31f5c7d0bad3d6fe795c2e38b3a7a"
+}
