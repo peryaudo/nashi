@@ -68,6 +68,7 @@ NIGHTLY = "nightly"
 NIGHTLY_HOLD_S, NIGHTLY_FAILURE_LIMIT = 3600, 3
 FOREVER = 1e18
 SLICE = "nashi.slice"  # Same aggregate ceiling as builds and tests (harness/limited).
+STOP_SIGNALS = (signal.SIGTERM, signal.SIGINT)
 
 
 def path(*parts):
@@ -574,7 +575,7 @@ def exec_dispatch(lock, main):
         os.set_inheritable(main.fileno(), False)
 
 
-def replace_if_changed(loop, lock, current, seen):
+def replace_if_changed(loop, lock, current, seen, stopping):
     try:
         source = dispatch_source()
     except OSError as error:
@@ -597,8 +598,15 @@ def replace_if_changed(loop, lock, current, seen):
             loop.save()
             if dispatch_source() != source:
                 return seen
-            event("dispatcher-replacing", pid=os.getpid(), old=current, new=version)
-            exec_dispatch(lock, main)
+            # Keep later stop signals pending across exec until the new handlers are ready.
+            previous = signal.pthread_sigmask(signal.SIG_BLOCK, STOP_SIGNALS)
+            try:
+                if stopping:
+                    return seen
+                event("dispatcher-replacing", pid=os.getpid(), old=current, new=version)
+                exec_dispatch(lock, main)
+            finally:
+                signal.pthread_sigmask(signal.SIG_SETMASK, previous)
     except (SyntaxError, ValueError, OverflowError, RecursionError, OSError) as error:
         event("dispatcher-replace-failed", old=current, new=version, error=f"{type(error).__name__}: {error}")
     return version
@@ -631,8 +639,10 @@ def run_loop():
     except OSError:
         sys.exit("dispatch: a loop is already running (pid %s)" % daemon_pid())
     stopping = []
-    signal.signal(signal.SIGTERM, lambda *_: stopping.append(1))
-    signal.signal(signal.SIGINT, lambda *_: stopping.append(1))
+    for sig in STOP_SIGNALS:
+        signal.signal(sig, lambda *_: stopping.append(1))
+    if inherited:
+        signal.pthread_sigmask(signal.SIG_UNBLOCK, STOP_SIGNALS)
     loop = Loop()
     if not inherited:
         write_json(path("pid"), os.getpid())
@@ -649,7 +659,7 @@ def run_loop():
             time.sleep(0.2)
             waited += 0.2
         if not stopping:
-            seen = replace_if_changed(loop, lock, current, seen)
+            seen = replace_if_changed(loop, lock, current, seen, stopping)
     event("dispatcher-stopped", pid=os.getpid())
     try:
         os.remove(path("pid"))

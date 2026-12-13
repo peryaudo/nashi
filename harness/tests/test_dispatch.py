@@ -1657,7 +1657,7 @@ class Loop(Loop):
               argv=sys.argv, group=loop_cgroup(os.getpid()))
 '''
         entry = 'if __name__ == "__main__":'
-        updated = self.source.replace(entry, code + "\n" + entry) + extra
+        updated = self.source.replace(entry, code + extra + "\n" + entry)
         replacement = self.script.with_suffix(".new")
         write(replacement, updated, 0o755)
         stamp = self.script.stat().st_mtime_ns
@@ -1732,6 +1732,46 @@ echo '{"item":"Foundation/Demo","status":"landed"}' > "$NASHI_RUN_DIR/result.jso
         self.assertEqual([e for e in self.events() if e["event"] == "dispatcher-replace-failed"], [failure])
         self.assertEqual([(e["old"], e["new"]) for e in self.events() if e["event"] == "dispatcher-replacing"],
                          [(self.original, updated)])
+
+    def check_stop_during_replacement(self, hook, replacements):
+        self.install("old", hook)
+        self.assertEqual(self.dispatch("pause").returncode, 0)
+        self.start()
+        self.tick("old")
+        self.install("new")
+        outcome = self.wait_for(lambda e: e["event"] == "dispatcher-stopped" or
+                                (e["event"] == "test-tick" and e["version"] == "new"), seconds=5)
+        self.assertEqual(outcome["event"], "dispatcher-stopped")
+        self.assertEqual(self.daemon.wait(timeout=5), 0)
+        self.assertFalse((self.state / "dispatch/pid").exists())
+        self.assertEqual([e["event"] for e in self.events() if e["event"].startswith("dispatcher-")],
+                         ["dispatcher-started", *replacements, "dispatcher-stopped"])
+
+    def test_stop_during_compile_cancels_replacement(self):
+        self.check_stop_during_replacement("""
+import builtins
+def compile(*args):
+    result = builtins.compile(*args)
+    os.kill(os.getpid(), signal.SIGTERM)
+    return result
+""", [])
+
+    def test_interrupt_at_exec_stops_before_the_next_tick(self):
+        self.check_stop_during_replacement("""
+real_exec = os.execv
+def interrupt_then_exec(*args):
+    os.kill(os.getpid(), signal.SIGINT)
+    real_exec(*args)
+os.execv = interrupt_then_exec
+""", ["dispatcher-replacing"])
+
+    def test_failed_exec_delivers_pending_stop_to_the_old_loop(self):
+        self.check_stop_during_replacement("""
+def stop_then_fail(*args):
+    os.kill(os.getpid(), signal.SIGTERM)
+    raise OSError("exec failed")
+os.execv = stop_then_fail
+""", ["dispatcher-replacing", "dispatcher-replace-failed"])
 
     def test_replacement_opens_only_the_exact_regular_script_and_lock(self):
         dispatcher = self.load_script("tools/dispatch")
