@@ -751,6 +751,9 @@ implemented (Y6), the same command reported **858/858 PASS** on the Nashi target
 After the additional punctuation membership and regex range probes were added,
 `make conform FILTER=Foundation/String` reported **880/880 PASS** on the Nashi target.
 
+With the next public combination probes and the Swiss French grouping correction (X4),
+the same command exited 0 and reported **901/901 PASS** on the Nashi target.
+
 Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
 of `StringProtocol` is bound to a function type or key path on `String` and on `Substring`,
