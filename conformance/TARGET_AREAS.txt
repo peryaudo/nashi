@@ -54,3 +54,4 @@ Foundation/Decimal
 Foundation/NSDictionary
 Foundation/TimeZone
 Foundation/ByteCountFormatter
+Foundation/NSRegularExpression

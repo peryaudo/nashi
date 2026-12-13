@@ -89,14 +89,10 @@ from 4.0, the other ten kinds from 2.0. No member of the area is deprecated.
 
 ### What Nashi declares
 
-Nothing of the area existed under `Sources/` before this item. Every entry above is declared in
-`Sources/Foundation/RegularExpression/NSRegularExpression.swift` with the body
-`nashiUnimplemented("<name>")`, `<name>` the entry's name: the two classes as subclasses of
-`NSObject` under their Objective-C names, the three option sets and `CheckingType` as structures
-whose `rawValue`, initializer and constants trap, and `adjustingRanges(offset:)` in an extension
-of `NSTextCheckingResult` (it is on that page as an extension method). The classes declare no
-other initializer, so `NSRegularExpression()` and `NSTextCheckingResult()` do not compile against
-these declarations; K1 decides whether they must.
+The two classes and four option sets are implemented in
+`Sources/Foundation/RegularExpression/`. The expressions hold a compiled pattern on
+the pinned ICU, and each search uses a separate matcher. Regular expression results
+hold the expression and a snapshot of the UTF-16 capture ranges.
 
 ### Not in this area
 
@@ -391,15 +387,92 @@ process ended. Patterns that may backtrack heavily run on bounded input under
 
 ## Answers of the oracle run
 
-Only the answers that ended or repaired a probe are written here; the other items are answered by
-the goldens under `conformance/goldens/Foundation/NSRegularExpression/`.
+Probe IDs below refer to the public goldens in
+`conformance/goldens/Foundation/NSRegularExpression/`.
 
-- K3: `NSTextCheckingResult` is not `Sendable`. The oracle's compiler (first run of the area)
-  refused it as the type argument of a `Sendable` requirement: `conformance of
-  'NSTextCheckingResult' to 'Sendable' is unavailable in iOS`, with a note that the conformance
-  is explicitly marked unavailable there. So the class has an unavailable conformance rather
-  than none. The probe now observes only that a result held as `nonisolated(unsafe)` crosses
-  into a `@Sendable` closure.
+- K1–K4. Both classes allow the no-argument initializer. The resulting expression's
+  pattern is empty and its capture count is zero (`k1_no_argument_regex`,
+  `k1_no_argument_result`). Compilation requires `try` for the pattern initializer
+  and accepts omitted options (`k2_default_arguments` and `compile_init_pattern_options`).
+  The oracle compiler diagnosed the result's Sendable conformance as explicitly
+  unavailable. `k3_result_sendable` records the range of a result captured using
+  `nonisolated(unsafe)`. Both `k4_override_matches` and `k4_override_first_match`
+  record one call to the enumeration override.
+- E1–E4. Every `e1_` golden records Cocoa error 2048, only the original pattern under
+  `NSInvalidValue`, and a localized description of the form “The value ‘pattern’ is
+  invalid.” with curly double quotes around the pattern. `e2_empty_pattern` records
+  that the pattern initializer rejects an empty string. `e3_option_bit7` and
+  `e3_option_bit31` preserve the unknown bits and match twice. `e4_literal_paren`
+  matches the literal parenthesis at location 1.
+- C1–C5. The original pattern is preserved even with literal matching
+  (`c1_pattern_ignore_metacharacters`). `c2_capture_count` and
+  `c2_capture_count_literal` record two groups and zero groups, respectively.
+  Expressions compare by pattern and options and copy by identity
+  (`c3_equal_same`, `c3_equal_options`, `c3_equal_pattern`, `c3_copy_identity`).
+  The secure keyed archive keeps the pattern and flags under `NSPattern` and
+  `NSOptions` (`c4_archive_roundtrip`, `c4_archive_keys`, `c4_supports_secure_coding`).
+  The expression description ends with its pattern and hex options. The simple
+  result description adds its range and expression (`c5_description`,
+  `c5_debug_description`, `c5_result_description`).
+- O1–O7. `o1_sharp_s`, `o1_kelvin` and `o1_titlecase_digraph` match under case
+  folding, and `o1_dotted_i` finds neither Turkish variant. Whitespace and comments
+  are ignored, an escaped space remains literal, and a set containing only an
+  unescaped space fails compilation (`o2_comments`, `o2_escaped_space`,
+  `o2_space_in_set`). Dot-all covers each examined line terminator, with CRLF taken
+  together (`o3_dot_crlf`, `o3_dot_crlf_two_dots`, and the other `o3_` goldens).
+  Multiline recognizes the examined line endings and Unix mode recognizes LF
+  (`o4_anchor_lines_on`, `o4_anchor_lines_unix`, `o5_unix_dollar_cr`,
+  `o5_unix_dollar_line_separator`, `o5_unix_dot_cr`). The four `o6_` goldens
+  record the UAX #29 boundary differences, including no internal boundaries in
+  “can't” and “3.14”. The `o7_` goldens record that inline flags affect matching
+  with their scope and leave the initializer options intact.
+- M1–M9. Empty matches advance to the next position (`m1_zero_length_star`,
+  `m1_zero_length_word_boundary`, `m1_zero_length_lookahead`). Dot does not split
+  surrogate pairs, and all indices and lengths use UTF-16 (`m2_dot_utf16`,
+  `m2_grapheme_cluster`, `m2_offset_after_surrogates`). The `m3_` goldens
+  restrict matches to the supplied range, including an empty match at the end.
+  Anchored and previous-match-end searches find the contiguous prefix
+  (`m4_anchored_contiguous`, `m4_anchored_first_in_range`, `m6_previous_match_end`).
+  The `m5_` goldens record transparent word and lookahead boundaries and optional
+  range anchoring. The observed lookbehind sees preceding text even with default
+  bounds (`m5_transparent_lookbehind`). The `m7_` goldens record numbered groups
+  and the absent sentinel. No match also uses that sentinel, unlike a zero-length
+  first match (`m8_first_range_no_match`, `m8_first_range_empty_match`). The
+  `m9_` goldens record the documented backreference and quantifier behavior.
+- F1–F5. Progress calls with nil results precede each match in the progress
+  examples. Match flags can carry end flags, and completion adds `completed`
+  (`f1_block_both`, `f2_end_flags_dollar`, `f2_end_flags_short`,
+  `f2_end_flags_plus_whole`, `f2_end_flags_plus_in_range`).
+  Stopping suppresses completion, convenience calls ignore reporting, and retained
+  results preserve their captures (`f3_stop_with_completion`,
+  `f4_convenience_ignores_reporting`, `f5_result_kept`).
+- N1–N4. Named captures correspond to the numbered captures. Absent and unknown
+  names use the sentinel (`n1_named_ranges`, `n1_unknown_name`,
+  `n2_unmatched_name`). Among the tested names with a leading digit, internal digit,
+  underscore or accented letter, only the internal digit was accepted (the `n3_`
+  goldens). Brace forms remain literal in templates (`n4_template_name`).
+- T1–T5. Absent and out-of-range groups expand to empty text, and a trailing
+  backslash disappears (the `t1_` goldens). The digit limit is the decimal width
+  of the capture count, including leading zeros within that limit (`t2_twelve_groups`).
+  The `t3_` goldens preserve outside text and return the replacement count.
+  Empty matches insert text (`t4_zero_length_replace`), and the expansion offset
+  moves the source range while leaving the result intact (`t5_replacement_string_offset1`).
+- S1–S4. Pattern escaping inserts a backslash before only the characters in
+  `*?+[(){}^$|\./` in the recorded domain. Template escaping differs from the
+  documented example and the corelibs behavior summarized above. It escapes only
+  dollar and backslash (`s1_escaped_pattern_printable`, `s2_escaped_template_printable`).
+  The `s1_` and `s2_` “others” probes record the additional characters unchanged.
+  Round trips and empty strings are covered by the `s3_` and `s4_` goldens.
+- R1–R7. Checking types use bits 0–12 in declaration order, with correction at
+  bit 9 and regular expression at bit 10. System and custom types are the low and
+  high 32 bits, respectively (`r1_checking_type_raw_values`). Options, matching
+  options and flags use successive bits starting at zero in declaration order
+  (the three `r2_` goldens). Results retain the expression by identity, the
+  factory copies the given ranges, and adjustment produces a new result even for
+  zero offset (`r3_result_expression`, `r4_factory_two_ranges`, `r5_adjust_zero`).
+  Results archive their ranges and expression, compare by identity in the observed
+  case, copy by identity and are instances of a subclass (`r6_result_archive`,
+  `r6_result_equality`, `r6_result_copy`, `r7_result_class`).
 
 ## Ended the process
 
@@ -434,3 +507,11 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
 - Unicode data: which characters `\w`, `\d`, `\p{...}` accept depends on the Unicode version of
   iOS's ICU and of the pinned ICU of the target; probes use characters of long standing only.
   A probe of a recently encoded character would settle the version.
+- Keyed result archives: the round trip records the decoded behavior. Recording the
+  keys and field types for a result with an absent capture would settle interoperability
+  with archives produced by iOS.
+- Initialization without a pattern: the probes only read the empty expression's
+  pattern and group count and create a bare result. Attempting a match with that
+  expression and reading the bare result's type or range would settle those behaviors.
+- Anchored zero-length matches and progress at a gap: record `a*` and `a` with anchored
+  progress and completion on “ba” to settle the callback sequence and final flags.

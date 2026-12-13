@@ -1,324 +1,383 @@
 // SPDX-License-Identifier: Apache-2.0
-// NSRegularExpression and the members of NSTextCheckingResult that regular expressions use
-// (docs/spec/Foundation/NSRegularExpression.md, "What Nashi declares"). Declared from
-// https://developer.apple.com/documentation/foundation/nsregularexpression,
-// https://developer.apple.com/documentation/foundation/nstextcheckingresult and the pages of their
-// members; every body is unimplemented.
+// ICU matching and Foundation's option, callback and template rules.
+// See docs/spec/Foundation/NSRegularExpression.md.
 
 import ObjectiveC
 import FoundationEssentials
+internal import _FoundationICU
 internal import NashiRuntime
+
+internal let regexNotFound = NSRange(location: NSNotFound, length: 0)
 
 @objc(NSRegularExpression)
 open class NSRegularExpression: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
-    public init(pattern: String, options: NSRegularExpression.Options = []) throws {
-        nashiUnimplemented("NSRegularExpression.init(pattern:options:)")
+    private let compiled: OpaquePointer?
+    private let originalPattern: String
+    private let originalOptions: Options
+    private let captureCount: Int
+
+    public override init() {
+        compiled = nil
+        originalPattern = ""
+        originalOptions = []
+        captureCount = 0
+        super.init()
+    }
+
+    public init(pattern: String, options: Options = []) throws {
+        var flags: UInt32 = 0
+        for (option, flag) in [
+            (Options.caseInsensitive, UREGEX_CASE_INSENSITIVE),
+            (.allowCommentsAndWhitespace, UREGEX_COMMENTS),
+            (.ignoreMetacharacters, UREGEX_LITERAL),
+            (.dotMatchesLineSeparators, UREGEX_DOTALL),
+            (.anchorsMatchLines, UREGEX_MULTILINE),
+            (.useUnixLineSeparators, UREGEX_UNIX_LINES),
+            (.useUnicodeWordBoundaries, UREGEX_UWORD),
+        ] where options.contains(option) {
+            flags |= UInt32(flag.rawValue)
+        }
+        // ICU limits the flag combinations it accepts with UREGEX_LITERAL.
+        if options.contains(.ignoreMetacharacters) {
+            flags &= UInt32(UREGEX_LITERAL.rawValue | UREGEX_CASE_INSENSITIVE.rawValue)
+        }
+        var status = U_ZERO_ERROR
+        let units = Array(pattern.utf16)
+        let regex: OpaquePointer? = Int32(exactly: units.count).flatMap { length in
+            guard length > 0 else { return nil }
+            return units.withUnsafeBufferPointer { buffer in
+                uregex_open(buffer.baseAddress, length, flags, nil, &status)
+            }
+        }
+        guard let regex, status.rawValue <= 0 else {
+            if let regex { uregex_close(regex) }
+            throw NSError(domain: NSCocoaErrorDomain, code: 2048, userInfo: ["NSInvalidValue": pattern])
+        }
+        compiled = regex
+        originalPattern = pattern
+        originalOptions = options
+        captureCount = Int(uregex_groupCount(regex, &status))
+        super.init()
+    }
+
+    deinit {
+        if let compiled { uregex_close(compiled) }
     }
 
     @objc(initWithCoder:)
-    public required init?(coder: NSCoder) {
-        nashiUnimplemented("NSRegularExpression.init(coder:)")
+    public required convenience init?(coder: NSCoder) {
+        guard coder.allowsKeyedCoding,
+              let pattern = coder.decodeObject(of: NSString.self, forKey: "NSPattern") else { return nil }
+        let options = Options(rawValue: UInt(bitPattern: coder.decodeInteger(forKey: "NSOptions")))
+        try? self.init(pattern: pattern as String, options: options)
     }
 
-    open func copy(with zone: NSZone? = nil) -> Any {
-        nashiUnimplemented("NSRegularExpression.copy(with:)")
-    }
+    open func copy(with zone: NSZone? = nil) -> Any { self }
 
     open func encode(with coder: NSCoder) {
-        nashiUnimplemented("NSRegularExpression.encode(with:)")
+        guard coder.allowsKeyedCoding else {
+            nashiUnimplemented("NSRegularExpression.encode(with:)")
+        }
+        coder.encode(pattern as NSString, forKey: "NSPattern")
+        coder.encode(Int(bitPattern: options.rawValue), forKey: "NSOptions")
     }
 
-    open class var supportsSecureCoding: Bool {
-        nashiUnimplemented("NSRegularExpression.supportsSecureCoding")
+    open class var supportsSecureCoding: Bool { true }
+    open var pattern: String { originalPattern }
+    open var options: Options { originalOptions }
+    open var numberOfCaptureGroups: Int { captureCount }
+
+    open override func isEqual(_ object: Any?) -> Bool {
+        guard let other = object as? NSRegularExpression else { return false }
+        return originalOptions == other.originalOptions &&
+            originalPattern.utf16.elementsEqual(other.originalPattern.utf16)
     }
 
-    open var pattern: String {
-        nashiUnimplemented("NSRegularExpression.pattern")
+    open override var hash: Int {
+        var hasher = Hasher()
+        hasher.combine(originalOptions.rawValue)
+        for unit in originalPattern.utf16 { hasher.combine(unit) }
+        return hasher.finalize()
     }
 
-    open var options: NSRegularExpression.Options {
-        nashiUnimplemented("NSRegularExpression.options")
+    open override var description: String {
+        let identity = describe(self) as String
+        return "\(identity) \(pattern) 0x\(String(options.rawValue, radix: 16))"
     }
 
-    open var numberOfCaptureGroups: Int {
-        nashiUnimplemented("NSRegularExpression.numberOfCaptureGroups")
+    private static let reporting: MatchingOptions = [.reportProgress, .reportCompletion]
+
+    open func numberOfMatches(in string: String, options: MatchingOptions = [], range: NSRange) -> Int {
+        var count = 0
+        enumerateMatches(in: string, options: options.subtracting(Self.reporting), range: range) { result, _, _ in
+            if result != nil { count += 1 }
+        }
+        return count
     }
 
-    open func numberOfMatches(in string: String, options: NSRegularExpression.MatchingOptions = [], range: NSRange) -> Int {
-        nashiUnimplemented("NSRegularExpression.numberOfMatches(in:options:range:)")
+    open func enumerateMatches(in string: String, options: MatchingOptions = [], range: NSRange, using block: (NSTextCheckingResult?, MatchingFlags, UnsafeMutablePointer<ObjCBool>) -> Void) {
+        let length = string.utf16.count
+        precondition(range.location >= 0 && range.location != NSNotFound &&
+                     range.location <= length && range.length >= 0 &&
+                     range.length <= length - range.location, "Range or index out of bounds")
+        withoutActuallyEscaping(block) { callback in
+            let reporting = RegexReporting(callback)
+            guard let compiled else {
+                if options.contains(.reportCompletion) { reporting.send(nil, .completed) }
+                return
+            }
+            guard let textLength = Int32(exactly: length) else {
+                if options.contains(.reportCompletion) { reporting.send(nil, [.completed, .internalError]) }
+                return
+            }
+            var status = U_ZERO_ERROR
+            guard let matcher = uregex_clone(compiled, &status) else {
+                if options.contains(.reportCompletion) { reporting.send(nil, [.completed, .internalError]) }
+                return
+            }
+            // ICU borrows the buffer. Close the matcher before releasing it.
+            let text = Array(string.utf16) + [0]
+            text.withUnsafeBufferPointer { buffer in
+                defer { uregex_close(matcher) }
+                uregex_setText(matcher, buffer.baseAddress, textLength, &status)
+                uregex_setRegion64(matcher, Int64(range.location), Int64(NSMaxRange(range)), &status)
+                uregex_useTransparentBounds(matcher, options.contains(.withTransparentBounds) ? 1 : 0, &status)
+                uregex_useAnchoringBounds(matcher, options.contains(.withoutAnchoringBounds) ? 0 : 1, &status)
+                if options.contains(.reportProgress) {
+                    let context = Unmanaged.passUnretained(reporting).toOpaque()
+                    uregex_setFindProgressCallback(matcher, { context, _ in
+                        regexProgress(context)
+                    }, context, &status)
+                    uregex_setMatchCallback(matcher, { context, _ in
+                        regexProgress(context)
+                    }, context, &status)
+                }
+
+                let anchored = options.contains(.anchored)
+                var next = range.location
+                var completion: MatchingFlags = [.completed]
+                while status.rawValue <= 0 {
+                    let found = uregex_findNext(matcher, &status)
+                    if reporting.stopped { return }
+                    guard status.rawValue <= 0 else { break }
+                    var flags: MatchingFlags = []
+                    if uregex_hitEnd(matcher, &status) != 0 { flags.insert(.hitEnd) }
+                    if uregex_requireEnd(matcher, &status) != 0 { flags.insert(.requiredEnd) }
+                    completion.formUnion(flags)
+                    guard found != 0 else { break }
+
+                    if anchored && uregex_start64(matcher, 0, &status) != Int64(next) { break }
+                    let ranges = (0...captureCount).map { index -> NSRange in
+                        let start = Int(uregex_start64(matcher, Int32(index), &status))
+                        let end = Int(uregex_end64(matcher, Int32(index), &status))
+                        return start < 0 ? regexNotFound : NSRange(location: start, length: end - start)
+                    }
+                    guard status.rawValue <= 0 else { break }
+                    reporting.send(regexResult(ranges, self), flags)
+                    if reporting.stopped { return }
+                    next = NSMaxRange(ranges[0])
+                    if anchored && ranges[0].length == 0 { break }
+                }
+                if options.contains(.reportCompletion) {
+                    if status.rawValue > 0 { completion.insert(.internalError) }
+                    reporting.send(nil, completion)
+                }
+            }
+        }
     }
 
-    open func enumerateMatches(in string: String, options: NSRegularExpression.MatchingOptions = [], range: NSRange, using block: (NSTextCheckingResult?, NSRegularExpression.MatchingFlags, UnsafeMutablePointer<ObjCBool>) -> Void) {
-        nashiUnimplemented("NSRegularExpression.enumerateMatches(in:options:range:using:)")
+    open func matches(in string: String, options: MatchingOptions = [], range: NSRange) -> [NSTextCheckingResult] {
+        var matches: [NSTextCheckingResult] = []
+        enumerateMatches(in: string, options: options.subtracting(Self.reporting), range: range) { result, _, _ in
+            if let result { matches.append(result) }
+        }
+        return matches
     }
 
-    open func matches(in string: String, options: NSRegularExpression.MatchingOptions = [], range: NSRange) -> [NSTextCheckingResult] {
-        nashiUnimplemented("NSRegularExpression.matches(in:options:range:)")
+    open func firstMatch(in string: String, options: MatchingOptions = [], range: NSRange) -> NSTextCheckingResult? {
+        var match: NSTextCheckingResult?
+        enumerateMatches(in: string, options: options.subtracting(Self.reporting), range: range) { result, _, stop in
+            if let result {
+                match = result
+                stop.pointee = true
+            }
+        }
+        return match
     }
 
-    open func firstMatch(in string: String, options: NSRegularExpression.MatchingOptions = [], range: NSRange) -> NSTextCheckingResult? {
-        nashiUnimplemented("NSRegularExpression.firstMatch(in:options:range:)")
+    open func rangeOfFirstMatch(in string: String, options: MatchingOptions = [], range: NSRange) -> NSRange {
+        var first = regexNotFound
+        enumerateMatches(in: string, options: options.subtracting(Self.reporting), range: range) { result, _, stop in
+            if let result {
+                first = result.range
+                stop.pointee = true
+            }
+        }
+        return first
     }
 
-    open func rangeOfFirstMatch(in string: String, options: NSRegularExpression.MatchingOptions = [], range: NSRange) -> NSRange {
-        nashiUnimplemented("NSRegularExpression.rangeOfFirstMatch(in:options:range:)")
+    open func replaceMatches(in string: NSMutableString, options: MatchingOptions = [], range: NSRange, withTemplate templ: String) -> Int {
+        let original = string as String
+        let results = matches(in: original, options: options, range: range)
+        for result in results.reversed() {
+            let replacement = replacementString(for: result, in: original, offset: 0, template: templ)
+            string.replaceCharacters(in: result.range, with: replacement)
+        }
+        return results.count
     }
 
-    open func replaceMatches(in string: NSMutableString, options: NSRegularExpression.MatchingOptions = [], range: NSRange, withTemplate templ: String) -> Int {
-        nashiUnimplemented("NSRegularExpression.replaceMatches(in:options:range:withTemplate:)")
-    }
-
-    open func stringByReplacingMatches(in string: String, options: NSRegularExpression.MatchingOptions = [], range: NSRange, withTemplate templ: String) -> String {
-        nashiUnimplemented("NSRegularExpression.stringByReplacingMatches(in:options:range:withTemplate:)")
+    open func stringByReplacingMatches(in string: String, options: MatchingOptions = [], range: NSRange, withTemplate templ: String) -> String {
+        let source = string as NSString
+        var cursor = 0
+        var output = ""
+        for result in matches(in: string, options: options, range: range) {
+            output += source.substring(with: NSRange(location: cursor, length: result.range.location - cursor))
+            output += replacementString(for: result, in: string, offset: 0, template: templ)
+            cursor = NSMaxRange(result.range)
+        }
+        output += source.substring(from: cursor)
+        return output
     }
 
     open class func escapedTemplate(for string: String) -> String {
-        nashiUnimplemented("NSRegularExpression.escapedTemplate(for:)")
+        escape(string, metacharacters: "$\\")
     }
 
     open class func escapedPattern(for string: String) -> String {
-        nashiUnimplemented("NSRegularExpression.escapedPattern(for:)")
+        escape(string, metacharacters: "*?+[(){}^$|\\./")
+    }
+
+    private static func escape(_ string: String, metacharacters: String) -> String {
+        var output = String.UnicodeScalarView()
+        for scalar in string.unicodeScalars {
+            if metacharacters.unicodeScalars.contains(scalar) { output.append("\\") }
+            output.append(scalar)
+        }
+        return String(output)
     }
 
     open func replacementString(for result: NSTextCheckingResult, in string: String, offset: Int, template templ: String) -> String {
-        nashiUnimplemented("NSRegularExpression.replacementString(for:in:offset:template:)")
+        let source = string as NSString
+        let maxDigits = String(max(0, result.numberOfRanges - 1)).count
+        var scalars = templ.unicodeScalars.makeIterator()
+        var current = scalars.next()
+        var output = ""
+        while let scalar = current {
+            current = scalars.next()
+            if scalar == "\\" {
+                if let escaped = current { output.unicodeScalars.append(escaped) }
+                current = scalars.next()
+            } else if scalar == "$", let digit = current, (48...57).contains(digit.value) {
+                var index = 0
+                for _ in 0..<maxDigits {
+                    guard let digit = current, (48...57).contains(digit.value) else { break }
+                    index = index * 10 + Int(digit.value - 48)
+                    current = scalars.next()
+                }
+                if index < result.numberOfRanges {
+                    let range = result.range(at: index)
+                    if range.location != NSNotFound {
+                        output += source.substring(with: NSRange(location: range.location + offset, length: range.length))
+                    }
+                }
+            } else {
+                output.unicodeScalars.append(scalar)
+            }
+        }
+        return output
     }
+
+    internal func groupIndex(named name: String) -> Int? {
+        guard let compiled, !name.isEmpty else { return nil }
+        var status = U_ZERO_ERROR
+        let index = Array(name.utf16).withUnsafeBufferPointer {
+            uregex_groupNumberFromName(compiled, $0.baseAddress, Int32($0.count), &status)
+        }
+        return status.rawValue <= 0 && index > 0 ? Int(index) : nil
+    }
+}
+
+private final class RegexReporting {
+    private let block: (NSTextCheckingResult?, NSRegularExpression.MatchingFlags, UnsafeMutablePointer<ObjCBool>) -> Void
+    private(set) var stopped = false
+
+    init(_ block: @escaping (NSTextCheckingResult?, NSRegularExpression.MatchingFlags, UnsafeMutablePointer<ObjCBool>) -> Void) {
+        self.block = block
+    }
+
+    func send(_ result: NSTextCheckingResult?, _ flags: NSRegularExpression.MatchingFlags) {
+        var stop: ObjCBool = false
+        block(result, flags, &stop)
+        stopped = stop.boolValue
+    }
+}
+
+private func regexProgress(_ context: UnsafeRawPointer?) -> Int8 {
+    let reporting = Unmanaged<RegexReporting>.fromOpaque(context!).takeUnretainedValue()
+    reporting.send(nil, .progress)
+    return reporting.stopped ? 0 : 1
 }
 
 extension NSRegularExpression {
     public struct Options: OptionSet, Sendable, BitwiseCopyable {
-        public var rawValue: UInt {
-            nashiUnimplemented("NSRegularExpression.Options.rawValue")
-        }
+        public let rawValue: UInt
 
         public init(rawValue: UInt) {
-            nashiUnimplemented("NSRegularExpression.Options.init(rawValue:)")
+            self.rawValue = rawValue
         }
 
-        public static var caseInsensitive: NSRegularExpression.Options {
-            nashiUnimplemented("NSRegularExpression.Options.caseInsensitive")
-        }
+        public static var caseInsensitive: NSRegularExpression.Options { Self(rawValue: 1 << 0) }
 
-        public static var allowCommentsAndWhitespace: NSRegularExpression.Options {
-            nashiUnimplemented("NSRegularExpression.Options.allowCommentsAndWhitespace")
-        }
+        public static var allowCommentsAndWhitespace: NSRegularExpression.Options { Self(rawValue: 1 << 1) }
 
-        public static var ignoreMetacharacters: NSRegularExpression.Options {
-            nashiUnimplemented("NSRegularExpression.Options.ignoreMetacharacters")
-        }
+        public static var ignoreMetacharacters: NSRegularExpression.Options { Self(rawValue: 1 << 2) }
 
-        public static var dotMatchesLineSeparators: NSRegularExpression.Options {
-            nashiUnimplemented("NSRegularExpression.Options.dotMatchesLineSeparators")
-        }
+        public static var dotMatchesLineSeparators: NSRegularExpression.Options { Self(rawValue: 1 << 3) }
 
-        public static var anchorsMatchLines: NSRegularExpression.Options {
-            nashiUnimplemented("NSRegularExpression.Options.anchorsMatchLines")
-        }
+        public static var anchorsMatchLines: NSRegularExpression.Options { Self(rawValue: 1 << 4) }
 
-        public static var useUnixLineSeparators: NSRegularExpression.Options {
-            nashiUnimplemented("NSRegularExpression.Options.useUnixLineSeparators")
-        }
+        public static var useUnixLineSeparators: NSRegularExpression.Options { Self(rawValue: 1 << 5) }
 
-        public static var useUnicodeWordBoundaries: NSRegularExpression.Options {
-            nashiUnimplemented("NSRegularExpression.Options.useUnicodeWordBoundaries")
-        }
+        public static var useUnicodeWordBoundaries: NSRegularExpression.Options { Self(rawValue: 1 << 6) }
     }
 }
 
 extension NSRegularExpression {
     public struct MatchingOptions: OptionSet, Sendable, BitwiseCopyable {
-        public var rawValue: UInt {
-            nashiUnimplemented("NSRegularExpression.MatchingOptions.rawValue")
-        }
+        public let rawValue: UInt
 
         public init(rawValue: UInt) {
-            nashiUnimplemented("NSRegularExpression.MatchingOptions.init(rawValue:)")
+            self.rawValue = rawValue
         }
 
-        public static var reportProgress: NSRegularExpression.MatchingOptions {
-            nashiUnimplemented("NSRegularExpression.MatchingOptions.reportProgress")
-        }
+        public static var reportProgress: NSRegularExpression.MatchingOptions { Self(rawValue: 1 << 0) }
 
-        public static var reportCompletion: NSRegularExpression.MatchingOptions {
-            nashiUnimplemented("NSRegularExpression.MatchingOptions.reportCompletion")
-        }
+        public static var reportCompletion: NSRegularExpression.MatchingOptions { Self(rawValue: 1 << 1) }
 
-        public static var anchored: NSRegularExpression.MatchingOptions {
-            nashiUnimplemented("NSRegularExpression.MatchingOptions.anchored")
-        }
+        public static var anchored: NSRegularExpression.MatchingOptions { Self(rawValue: 1 << 2) }
 
-        public static var withTransparentBounds: NSRegularExpression.MatchingOptions {
-            nashiUnimplemented("NSRegularExpression.MatchingOptions.withTransparentBounds")
-        }
+        public static var withTransparentBounds: NSRegularExpression.MatchingOptions { Self(rawValue: 1 << 3) }
 
-        public static var withoutAnchoringBounds: NSRegularExpression.MatchingOptions {
-            nashiUnimplemented("NSRegularExpression.MatchingOptions.withoutAnchoringBounds")
-        }
+        public static var withoutAnchoringBounds: NSRegularExpression.MatchingOptions { Self(rawValue: 1 << 4) }
     }
 }
 
 extension NSRegularExpression {
     public struct MatchingFlags: OptionSet, Sendable, BitwiseCopyable {
-        public var rawValue: UInt {
-            nashiUnimplemented("NSRegularExpression.MatchingFlags.rawValue")
-        }
+        public let rawValue: UInt
 
         public init(rawValue: UInt) {
-            nashiUnimplemented("NSRegularExpression.MatchingFlags.init(rawValue:)")
+            self.rawValue = rawValue
         }
 
-        public static var progress: NSRegularExpression.MatchingFlags {
-            nashiUnimplemented("NSRegularExpression.MatchingFlags.progress")
-        }
+        public static var progress: NSRegularExpression.MatchingFlags { Self(rawValue: 1 << 0) }
 
-        public static var completed: NSRegularExpression.MatchingFlags {
-            nashiUnimplemented("NSRegularExpression.MatchingFlags.completed")
-        }
+        public static var completed: NSRegularExpression.MatchingFlags { Self(rawValue: 1 << 1) }
 
-        public static var hitEnd: NSRegularExpression.MatchingFlags {
-            nashiUnimplemented("NSRegularExpression.MatchingFlags.hitEnd")
-        }
+        public static var hitEnd: NSRegularExpression.MatchingFlags { Self(rawValue: 1 << 2) }
 
-        public static var requiredEnd: NSRegularExpression.MatchingFlags {
-            nashiUnimplemented("NSRegularExpression.MatchingFlags.requiredEnd")
-        }
+        public static var requiredEnd: NSRegularExpression.MatchingFlags { Self(rawValue: 1 << 3) }
 
-        public static var internalError: NSRegularExpression.MatchingFlags {
-            nashiUnimplemented("NSRegularExpression.MatchingFlags.internalError")
-        }
-    }
-}
-
-@objc(NSTextCheckingResult)
-open class NSTextCheckingResult: NSObject, NSCopying, NSSecureCoding {
-    @objc(initWithCoder:)
-    public required init?(coder: NSCoder) {
-        nashiUnimplemented("NSTextCheckingResult.init(coder:)")
-    }
-
-    open func copy(with zone: NSZone? = nil) -> Any {
-        nashiUnimplemented("NSTextCheckingResult.copy(with:)")
-    }
-
-    open func encode(with coder: NSCoder) {
-        nashiUnimplemented("NSTextCheckingResult.encode(with:)")
-    }
-
-    open class var supportsSecureCoding: Bool {
-        nashiUnimplemented("NSTextCheckingResult.supportsSecureCoding")
-    }
-
-    open var range: NSRange {
-        nashiUnimplemented("NSTextCheckingResult.range")
-    }
-
-    open var resultType: NSTextCheckingResult.CheckingType {
-        nashiUnimplemented("NSTextCheckingResult.resultType")
-    }
-
-    open var numberOfRanges: Int {
-        nashiUnimplemented("NSTextCheckingResult.numberOfRanges")
-    }
-
-    open func range(at idx: Int) -> NSRange {
-        nashiUnimplemented("NSTextCheckingResult.range(at:)")
-    }
-
-    @available(iOS 11.0, *)
-    open func range(withName name: String) -> NSRange {
-        nashiUnimplemented("NSTextCheckingResult.range(withName:)")
-    }
-
-    open var regularExpression: NSRegularExpression? {
-        nashiUnimplemented("NSTextCheckingResult.regularExpression")
-    }
-
-    open class func regularExpressionCheckingResult(ranges: NSRangePointer, count: Int, regularExpression: NSRegularExpression) -> NSTextCheckingResult {
-        nashiUnimplemented("NSTextCheckingResult.regularExpressionCheckingResult(ranges:count:regularExpression:)")
-    }
-}
-
-extension NSTextCheckingResult {
-    public func adjustingRanges(offset: Int) -> NSTextCheckingResult {
-        nashiUnimplemented("NSTextCheckingResult.adjustingRanges(offset:)")
-    }
-}
-
-extension NSTextCheckingResult {
-    public struct CheckingType: OptionSet, Sendable, BitwiseCopyable {
-        public var rawValue: UInt64 {
-            nashiUnimplemented("NSTextCheckingResult.CheckingType.rawValue")
-        }
-
-        public init(rawValue: UInt64) {
-            nashiUnimplemented("NSTextCheckingResult.CheckingType.init(rawValue:)")
-        }
-
-        public static var orthography: NSTextCheckingResult.CheckingType {
-            nashiUnimplemented("NSTextCheckingResult.CheckingType.orthography")
-        }
-
-        public static var spelling: NSTextCheckingResult.CheckingType {
-            nashiUnimplemented("NSTextCheckingResult.CheckingType.spelling")
-        }
-
-        public static var grammar: NSTextCheckingResult.CheckingType {
-            nashiUnimplemented("NSTextCheckingResult.CheckingType.grammar")
-        }
-
-        public static var date: NSTextCheckingResult.CheckingType {
-            nashiUnimplemented("NSTextCheckingResult.CheckingType.date")
-        }
-
-        public static var address: NSTextCheckingResult.CheckingType {
-            nashiUnimplemented("NSTextCheckingResult.CheckingType.address")
-        }
-
-        public static var link: NSTextCheckingResult.CheckingType {
-            nashiUnimplemented("NSTextCheckingResult.CheckingType.link")
-        }
-
-        public static var quote: NSTextCheckingResult.CheckingType {
-            nashiUnimplemented("NSTextCheckingResult.CheckingType.quote")
-        }
-
-        public static var dash: NSTextCheckingResult.CheckingType {
-            nashiUnimplemented("NSTextCheckingResult.CheckingType.dash")
-        }
-
-        public static var replacement: NSTextCheckingResult.CheckingType {
-            nashiUnimplemented("NSTextCheckingResult.CheckingType.replacement")
-        }
-
-        public static var correction: NSTextCheckingResult.CheckingType {
-            nashiUnimplemented("NSTextCheckingResult.CheckingType.correction")
-        }
-
-        public static var regularExpression: NSTextCheckingResult.CheckingType {
-            nashiUnimplemented("NSTextCheckingResult.CheckingType.regularExpression")
-        }
-
-        public static var phoneNumber: NSTextCheckingResult.CheckingType {
-            nashiUnimplemented("NSTextCheckingResult.CheckingType.phoneNumber")
-        }
-
-        public static var transitInformation: NSTextCheckingResult.CheckingType {
-            nashiUnimplemented("NSTextCheckingResult.CheckingType.transitInformation")
-        }
-
-        @available(iOS 8.0, *)
-        public static var allCustomTypes: NSTextCheckingResult.CheckingType {
-            nashiUnimplemented("NSTextCheckingResult.CheckingType.allCustomTypes")
-        }
-
-        @available(iOS 8.0, *)
-        public static var allSystemTypes: NSTextCheckingResult.CheckingType {
-            nashiUnimplemented("NSTextCheckingResult.CheckingType.allSystemTypes")
-        }
-
-        @available(iOS 8.0, *)
-        public static var allTypes: NSTextCheckingResult.CheckingType {
-            nashiUnimplemented("NSTextCheckingResult.CheckingType.allTypes")
-        }
+        public static var internalError: NSRegularExpression.MatchingFlags { Self(rawValue: 1 << 4) }
     }
 }

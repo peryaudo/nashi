@@ -146,7 +146,15 @@ internal func errorDescription(_ error: NSError) -> NSString {
 
 @_cdecl("_NashiErrorLocalizedDescription")
 internal func errorLocalizedDescription(_ error: NSError) -> NSString {
-    error.makeLocalizedDescription()._bridgeToObjectiveC()
+    // Foundation/NSRegularExpression E1 and N3. The invalid value remains in user info.
+    if error.domain == NSCocoaErrorDomain, error.code == 2048,
+       let invalid = error.userInfo["NSInvalidValue"] as? String,
+       error.userInfo[NSLocalizedDescriptionKey] == nil,
+       error.userInfo[NSLocalizedFailureErrorKey] == nil,
+       ErrorProviders.provider(for: error.domain) == nil {
+        return "The value “\(invalid)” is invalid."._bridgeToObjectiveC()
+    }
+    return error.makeLocalizedDescription()._bridgeToObjectiveC()
 }
 
 @_cdecl("_NashiErrorLocalizedFailureReason")
