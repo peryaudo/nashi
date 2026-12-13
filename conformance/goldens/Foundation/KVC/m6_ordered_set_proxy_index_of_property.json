@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/m6_ordered_set_proxy_index_of_property",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "absent",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "047a142519498616ea1d25883b4ee1214454645358c4331db9df03eadd8ac294"
+}
