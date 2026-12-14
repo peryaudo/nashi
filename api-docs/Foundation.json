@@ -8135,8 +8135,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscalendar",
       "area": "Foundation/Calendar",
-      "compileProbe": "Foundation/Calendar/compile_class_NSCalendar",
-      "membersTranscribed": false
+      "compileProbe": "Foundation/Calendar/compile_class_NSCalendar"
     },
     {
       "name": "Calendar.init(identifier:)",
@@ -10030,8 +10029,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber",
       "area": "Foundation/NumberFormatter",
-      "compileProbe": "Foundation/NumberFormatter/compile_class_nsnumber",
-      "membersTranscribed": false
+      "compileProbe": "Foundation/NumberFormatter/compile_class_nsnumber"
     },
     {
       "name": "NSDecimalNumber",
@@ -58135,9 +58133,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitarea",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_UnitArea",
-      "membersTranscribed": false
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_class_unitarea"
     },
     {
       "name": "UnitVolume",
@@ -58154,9 +58151,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitvolume",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_UnitVolume",
-      "membersTranscribed": false
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_class_unitvolume"
     },
     {
       "name": "UnitAngle",
@@ -58173,9 +58169,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitangle",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_UnitAngle",
-      "membersTranscribed": false
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_class_unitangle"
     },
     {
       "name": "UnitPressure",
@@ -58192,9 +58187,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitpressure",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_UnitPressure",
-      "membersTranscribed": false
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_class_unitpressure"
     },
     {
       "name": "UnitAcceleration",
@@ -58230,9 +58224,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitfrequency",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_UnitFrequency",
-      "membersTranscribed": false
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_class_unitfrequency"
     },
     {
       "name": "UnitSpeed",
@@ -58249,9 +58242,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitspeed",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_UnitSpeed",
-      "membersTranscribed": false
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_class_unitspeed"
     },
     {
       "name": "UnitEnergy",
@@ -58268,9 +58260,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitenergy",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_UnitEnergy",
-      "membersTranscribed": false
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_class_unitenergy"
     },
     {
       "name": "UnitPower",
@@ -58287,9 +58278,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitpower",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_UnitPower",
-      "membersTranscribed": false
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_class_unitpower"
     },
     {
       "name": "UnitIlluminance",
