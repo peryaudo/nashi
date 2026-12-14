@@ -256,10 +256,14 @@ The names below refer to public goldens in this area.
 
 ## Not probed
 
-- Pretty stream output nested more than one level needs per-write payloads
-  to determine whether deeper indentation is sent in a single write.
-- A stream that keeps returning zero needs an oracle observation to
-  determine whether the writer ever stops retrying.
+- Oracle results are pending for `write_stream_pretty_deep_chunks`, which
+  records each write's bytes for three nested arrays to distinguish one
+  indentation write from multiple writes at depth two and greater.
+- Oracle results are pending for `write_stream_repeated_zero_writes`, which
+  records the number of zero-byte writes, bytes accepted, and the writer's
+  return and error. The stream returns zero for up to 64 calls while
+  reporting space, then accepts bytes to bound the probe. If it accepts
+  bytes, retries beyond that limit remain unobserved.
 - Array EOF following an opening bracket and whitespace, and an exponent
   ending immediately after its marker, need diagnostics recorded separately.
 - D2 thread safety has no probe because a single deterministic record
