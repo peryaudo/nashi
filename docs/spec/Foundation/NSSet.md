@@ -210,7 +210,10 @@ area is a baseline area, and the declarations are owed by `Foundation/NSSetCarri
   enumeration is reached only through `for`-`in`, `makeIterator()` and
   `NSFastEnumerationIterator`.
 - `NSArray`, `NSDictionary`, `NSNumber`, `NSString`, `NSKeyedArchiver`, `NSKeyedUnarchiver`,
-  `JSONSerialization`: used here as members and as tools.
+  `JSONSerialization`: used here as members and as tools. Z8 calls
+  `jsonObject(with:)` and `data(withJSONObject:)`; the inventory of the members of
+  `JSONSerialization` belongs to the area of that class (its `api-docs` entry is in
+  `Foundation/TypeIndex` with `membersTranscribed` false).
 - Key-value coding beyond what `value(forKey:)` and `setValue(_:forKey:)` of `NSSet` say (key
   paths, the collection operators): `Foundation/KVC`.
 - Subclassing the set classes ([NS], [MS], [CS] "Subclassing Notes"): what a subclass must
@@ -953,9 +956,12 @@ The secure archives succeed in all these cases.
   NSArray`: whether the element `is NSNull` and is `===` to `NSNull()`.
 - Z8. `JSONSerialization.jsonObject(with:)` of the text `[null]`: whether the element `is
   NSNull` and is `===` to `NSNull()`; `JSONSerialization.data(withJSONObject: [NSNull()])` as a
-  string.
+  string. The two `JSONSerialization` methods are tools here ("Not in this area"): no symbol of
+  this area, so neither has an entry of this area.
 - Z9. `NSNull().value(forKey: "x")`: an answer, or the call ends the process. May end the
-  process, alone in its probe.
+  process, alone in its probe. `NSNull().value(forKey: "description")`, a key that names an
+  accessor of the receiver: the accessor's text (D48 gives `<null>`) or the null object, told
+  apart by `is NSNull` and `as? String` (`z9_null_value_forkey_description`).
 
 ### X: together
 
@@ -1303,10 +1309,6 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 ## Not probed
 
 Each case is left unobserved on purpose; the inputs that would settle it are named.
-
-- Z9. Whether an NSNull key that names an existing accessor returns the accessor value. A
-  lookup of `description` on NSNull would distinguish the two behaviors. Nashi uses ordinary
-  accessor lookup and returns the receiver for undefined keys.
 
 - N1. The exceptions the sources document: `init(set:copyItems: true)` with a member that does
   not adopt `NSCopying` (D12); changing a set while an enumerator or a `for`-`in` loop runs
