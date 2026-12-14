@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/URLCache/remove_memory_metadata_variations",
+  "records": [
+    {
+      "key": "baseline_hitsBefore",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "baseline_memoryBefore",
+      "kind": "value",
+      "value": 400
+    },
+    {
+      "key": "baseline_memoryAfter",
+      "kind": "value",
+      "value": -312
+    },
+    {
+      "key": "baseline_hitsAfter",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "longURL_hitsBefore",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "longURL_memoryBefore",
+      "kind": "value",
+      "value": 400
+    },
+    {
+      "key": "longURL_memoryAfter",
+      "kind": "value",
+      "value": -312
+    },
+    {
+      "key": "longURL_hitsAfter",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "headers_hitsBefore",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "headers_memoryBefore",
+      "kind": "value",
+      "value": 400
+    },
+    {
+      "key": "headers_memoryAfter",
+      "kind": "value",
+      "value": -312
+    },
+    {
+      "key": "headers_hitsAfter",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "userInfo_hitsBefore",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "userInfo_memoryBefore",
+      "kind": "value",
+      "value": 400
+    },
+    {
+      "key": "userInfo_memoryAfter",
+      "kind": "value",
+      "value": -312
+    },
+    {
+      "key": "userInfo_hitsAfter",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f5b95e3066a255058a821d137e6fa53928a0c25e8f8d0f46e6560d3389024b9"
+}

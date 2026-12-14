@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/URLCache/disk_capacity_disk_path_sweep",
+  "records": [
+    {
+      "key": "input_0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "input_1",
+      "kind": "value",
+      "value": 20971520
+    },
+    {
+      "key": "input_65536",
+      "kind": "value",
+      "value": 65536
+    },
+    {
+      "key": "input_262144",
+      "kind": "value",
+      "value": 262144
+    },
+    {
+      "key": "input_524288",
+      "kind": "value",
+      "value": 524288
+    },
+    {
+      "key": "input_1048576",
+      "kind": "value",
+      "value": 1048576
+    },
+    {
+      "key": "input_2097152",
+      "kind": "value",
+      "value": 2097152
+    },
+    {
+      "key": "input_10485760",
+      "kind": "value",
+      "value": 10485760
+    },
+    {
+      "key": "transition_0_1",
+      "kind": "value",
+      "value": [0, 0, 1, 20971520]
+    },
+    {
+      "key": "transition_1_65536",
+      "kind": "value",
+      "value": [15000, 20971520, 15001, 15001]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5347affe8731159eed354265331f3cfa983a1bf135f4a4ea468289e11cc54070"
+}

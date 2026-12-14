@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/URLCache/remove_memory_payload_sweep",
+  "records": [
+    {
+      "key": "bytes_0_hitsBefore",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "bytes_0_memoryBefore",
+      "kind": "value",
+      "value": 200
+    },
+    {
+      "key": "bytes_0_memoryAfter",
+      "kind": "value",
+      "value": -312
+    },
+    {
+      "key": "bytes_0_hitsAfter",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "bytes_1_hitsBefore",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "bytes_1_memoryBefore",
+      "kind": "value",
+      "value": 201
+    },
+    {
+      "key": "bytes_1_memoryAfter",
+      "kind": "value",
+      "value": -312
+    },
+    {
+      "key": "bytes_1_hitsAfter",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "bytes_200_hitsBefore",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "bytes_200_memoryBefore",
+      "kind": "value",
+      "value": 400
+    },
+    {
+      "key": "bytes_200_memoryAfter",
+      "kind": "value",
+      "value": -312
+    },
+    {
+      "key": "bytes_200_hitsAfter",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "bytes_1000_hitsBefore",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "bytes_1000_memoryBefore",
+      "kind": "value",
+      "value": 1200
+    },
+    {
+      "key": "bytes_1000_memoryAfter",
+      "kind": "value",
+      "value": -312
+    },
+    {
+      "key": "bytes_1000_hitsAfter",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7476b730153d7ff8dbcb855dc89c14cbb779411883847c4f50011b2ca64b42e5"
+}

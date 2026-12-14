@@ -1,0 +1,69 @@
+{
+  "probe": "Foundation/URLCache/disk_capacity_setter_from_zero",
+  "records": [
+    {
+      "key": "input_-1",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "input_0",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "input_1",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "input_65536",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "input_262144",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "input_524288",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "input_1048576",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "input_2097152",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "input_10485760",
+      "kind": "value",
+      "value": [0, 10485760]
+    },
+    {
+      "key": "transition_0_1",
+      "kind": "value",
+      "value": [
+        [0, 0, 0],
+        [1, 0, 0]
+      ]
+    },
+    {
+      "key": "transition_2097152_10485760",
+      "kind": "value",
+      "value": [
+        [5242879, 0, 0],
+        [5242880, 0, 5242880]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3edeb9cc533863c5c2d910da3f320c9c5f79a4ae287521db5cea5aad8a3384a9"
+}
