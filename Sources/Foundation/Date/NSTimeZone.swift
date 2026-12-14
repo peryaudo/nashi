@@ -198,6 +198,9 @@ internal final class NSFixedOffsetTimeZone: NSTimeZone, @unchecked Sendable {}
 // The local-zone archive carries its identity entirely in the class record (U12).
 @objc(NSLocalTimeZone)
 internal final class NSLocalTimeZone: NSTimeZone, @unchecked Sendable {
+    // docs/spec/Foundation/TimeZone.md U29–U36. The local archive supports secure reads.
+    override class var supportsSecureCoding: Bool { true }
+
     internal init() {
         super.init(.autoupdatingCurrent)
     }

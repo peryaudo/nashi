@@ -444,7 +444,8 @@ oldUnit.encode(UnitConverterLinear(coefficient: 1000), forKey: "NS.converter")
 let oldReader = try NSKeyedUnarchiver(forReadingFrom: oldUnit.encodedData)
 guard let decodedUnit = UnitLength(coder: oldReader) else { fatalError("missing unit") }
 check(decodedUnit == UnitLength.kilometers && oldReader.error == nil)
-try checkSpecifier(decodedUnit, -1)
+// Measurement.md U7 and U9. A missing archived specifier re-encodes as zero.
+try checkSpecifier(decodedUnit, 0)
 
 let direct = NSKeyedArchiver(requiringSecureCoding: true)
 NSNumber(value: UInt64.max).encode(with: direct)
