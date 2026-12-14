@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSortDescriptor/evaluation_secure_reversed_properties",
+  "records": [
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "self"
+    },
+    {
+      "key": "ascending",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "selector",
+      "kind": "value",
+      "value": "compare:"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7831bc61a8efb3cab76578fa9f31626c7838bec60e74cf84281e311f509643d8"
+}

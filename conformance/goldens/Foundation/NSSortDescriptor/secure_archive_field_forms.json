@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSortDescriptor/secure_archive_field_forms",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": {
+        "NSAscending": "boolean:false",
+        "NSKey": "reference",
+        "NSReverseNullOrder": "boolean:false",
+        "NSSelector": "reference"
+      }
+    },
+    {
+      "key": "object_table_strings",
+      "kind": "value",
+      "value": ["$null", "caseInsensitiveCompare:", "name"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c77d92bc7b03cc160c384f91a5355bea31ce6a4ab1cb186e08e3905bb379524"
+}

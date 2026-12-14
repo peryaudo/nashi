@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSortDescriptor/compare_comparator_null_ascending",
+  "records": [
+    {
+      "key": "comparison",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "argument_kinds",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "653e3bff994efdcae0c36bc276a16e55ad8f86809c2e1280d6570a3a16235341"
+}
