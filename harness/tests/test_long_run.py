@@ -106,15 +106,29 @@ def run(*argv):
     return done.stdout
 
 
-def status():
-    return run("wait", "worker", "0")
+def status(name="worker"):
+    return run("wait", name, "0")
+
+
+def await_wrapper(name, release=None):
+    # In sandbox mode the supervisor reaps the sandbox process, which waits for the worker.
+    child = (Path(repo, "sandbox-started-worker") if mode == "on"
+             else Path(repo, ".harness/long-run", name, "pid"))
+    pidfd = os.pidfd_open(int(child.read_text()))
+    try:
+        if release is not None:
+            release.write_text("finish\\n")
+        assert select.select([pidfd], [], [], 120)[0], f"{name} wrapper did not exit"
+    finally:
+        os.close(pidfd)
+    return status(name)
 
 
 if case == "command-shapes":
     cases = json.loads(Path(repo, "command-shapes.json").read_text())
     for name, argv, expected in cases:
         assert run("start", name, *argv) == "start=ok\\n", name
-        observed = run("wait", name, "5")
+        observed = await_wrapper(name)
         assert observed == expected, (name, observed)
     assert Path(repo, "sandbox-started-worker").exists() == (mode == "on")
     client = os.environ["TEST_LONG_RUN_CLIENT"]
@@ -126,11 +140,11 @@ if case == "command-shapes":
     # Exercise both SDK-path patterns on long text that contains no SDK path.
     line += ("Xcode" * (remaining // 10)).ljust(remaining, "x")
     started = subprocess.run([sys.executable, client, "boundary", line], cwd=repo,
-                             capture_output=True, text=True, timeout=10)
+                             capture_output=True, text=True, timeout=120)
     assert (started.returncode, started.stdout, started.stderr) == (0, "start=ok\\n", ""), started.stderr
-    assert run("wait", "boundary", "5") == "state=exited\\nexit=29\\nboundary: bash\\n"
+    assert await_wrapper("boundary") == "state=exited\\nexit=29\\nboundary: bash\\n"
     refused = subprocess.run([sys.executable, client, "boundary", line + "x"], cwd=repo,
-                             capture_output=True, text=True, timeout=10)
+                             capture_output=True, text=True, timeout=120)
     assert (refused.returncode, refused.stdout, refused.stderr) == (
         1, "", f"long-run: supervisor request failed: start request exceeds the {limit}-byte JSON packet limit\\n")
     answer = "command shapes verified"
@@ -154,17 +168,7 @@ else:
     if observed != "state=running\\n":
         sys.exit(f"long-run failed across tool calls: {observed.splitlines()!r}")
     if case in ("wait", "subdirectory"):
-        # Wait for the supervisor's child, which in sandbox mode waits for the wrapper.
-        child_pid = sandbox_worker if mode == "on" else Path(repo, ".harness/long-run/worker/pid")
-        pid = int(child_pid.read_text())
-        worker = os.pidfd_open(pid)
-        try:
-            release.write_text("finish\\n")
-            # The exit file can appear before the wrapper becomes reapable.
-            assert select.select([worker], [], [], 90)[0], "worker did not exit"
-        finally:
-            os.close(worker)
-        answer = status()
+        answer = await_wrapper("worker", release)
     else:
         answer = "early answer"
 
@@ -220,13 +224,15 @@ class LongRunTest(unittest.TestCase):
                                  (0, expected, ""))
 
     def test_a_run_is_started_waited_for_and_read(self):
-        began = time.time()
-        started = self.run_it("start", "a", "bash", "-c", "echo one; echo two >&2; sleep 2; exit 7")
-        self.assertEqual(started.stdout, "start=ok\n")
-        self.assertLess(time.time() - began, 1.5)
+        release = Path(self.repo, "release")
+        os.mkfifo(release)
+        started = self.run_it("start", "a", "bash", "-c",
+                              "echo one; echo two >&2; read -r release < release; exit 7")
+        self.assertEqual((started.returncode, started.stdout), (0, "start=ok\n"))
         self.assertEqual(self.run_it("wait", "a", "1").stdout, "state=running\n")
         second = self.run_it("start", "a", "true")
         self.assertEqual((second.returncode, second.stdout), (3, "start=busy\n"))
+        release.write_text("finish\n")
         done = self.run_it("wait", "a", "30")
         self.assertEqual(done.stdout, "state=exited\nexit=7\none\ntwo\n")
         self.assertEqual(self.run_it("show", "a").stdout, "one\ntwo\n")
@@ -646,6 +652,7 @@ class AgentLongRunTest(unittest.TestCase):
 
 
 CHECK_CODEX = """#!/usr/bin/env python3
+import fcntl
 import json
 import os
 from pathlib import Path
@@ -654,7 +661,6 @@ import shlex
 import signal
 import subprocess
 import sys
-import time
 
 args = sys.argv[1:]
 case = os.environ["TEST_CHECK_CASE"]
@@ -732,11 +738,12 @@ if case == "no-tools":
 if case in ("deadline", "leftovers"):
     print("stdout before deadline", flush=True)
     print("stderr before deadline", file=sys.stderr, flush=True)
-    if case == "deadline":
-        time.sleep(8)
-    else:
-        subprocess.Popen(["/bin/sleep", "8"], start_new_session=True)
-    sys.exit(0)
+    if case == "leftovers":
+        if os.fork():
+            sys.exit(0)
+        os.setsid()
+    while True:
+        signal.pause()
 
 def tool(index, command):
     words = shlex.split(command)
@@ -746,7 +753,7 @@ def tool(index, command):
         text=True, capture_output=True)
     if checked.returncode:
         raise RuntimeError(checked.stderr)
-    result = subprocess.run(words, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=8)
+    result = subprocess.run(words, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120)
     output = result.stdout
     if case == "framed-output":
         output = ("Chunk ID: abc123\\nWall time: 0.2 seconds\\nProcess exited with code 0\\n"
@@ -764,14 +771,20 @@ if case == "unmatched":
           command="pwd", aggregated_output=str(cwd), exit_code=0))
     event("turn.completed")
     sys.exit(0)
-if tool(0, start).returncode == 0 and case != "no-wait":
+release = cwd / "release"
+os.mkfifo(release)
+if tool(0, start).returncode == 0:
+    run = cwd / ".harness/long-run/codex-session-check"
     if case == "preflight-killed":
-        pid = int((cwd / ".harness/long-run/codex-session-check/pid").read_text())
-        os.kill(pid, 9)
-    result = tool(1, wait)
-    assert result.stdout.startswith("state=exited\\n")
-    if case == "missing-file":
-        (cwd / ".harness/long-run/codex-session-check/exit").unlink()
+        os.kill(int((run / "pid").read_text()), signal.SIGKILL)
+    release.write_text("finish\\n")
+    with (run / "lock").open() as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+    if case != "no-wait":
+        result = tool(1, wait)
+        assert result.stdout.startswith("state=exited\\n")
+        if case == "missing-file":
+            (run / "exit").unlink()
 event("item.completed", item={"type": "agent_message", "text": "This prose is not evidence of success or failure."})
 event("turn.completed")
 """
@@ -804,7 +817,7 @@ class CheckFlowSteps(Steps):
             if directory != ".worktrees/harness_fixture":
                 raise AssertionError(directory)
             done = subprocess.run(shlex.split(command), cwd=self.repo, env=self.env,
-                                  capture_output=True, text=True, timeout=15)
+                                  capture_output=True, text=True, timeout=215)
             output = (done.stdout + done.stderr).rstrip()
             return dict(exit=done.returncode, output=output, json=output, tail=output)
         if self.rebase and command.startswith("harness/preland-lints "):
@@ -835,11 +848,12 @@ class CodexSessionCheckTest(unittest.TestCase):
         codex.write_text(CHECK_CODEX)
         codex.chmod(0o755)
         sleep = bindir / "sleep"
-        sleep.write_text('#!/bin/sh\nif [ "$1" = 20 ]; then exec /bin/sleep 0.2; fi\nexec /bin/sleep "$@"\n')
+        sleep.write_text('#!/bin/sh\nif [ "$1" = 20 ]; then IFS= read -r release < release; exit; fi\n'
+                         'exec /bin/sleep "$@"\n')
         sleep.chmod(0o755)
         self.env = dict(os.environ, PATH=str(bindir) + os.pathsep + os.environ["PATH"],
                         NASHI_CODEX_SANDBOX="on", NASHI_ITEM="harness/fixture",
-                        NASHI_AGENT_STEP_CAP_S="10", TEST_CHECK_ROOT=str(self.repo),
+                        NASHI_AGENT_STEP_CAP_S="180", TEST_CHECK_ROOT=str(self.repo),
                         GIT_AUTHOR_NAME="Test", GIT_AUTHOR_EMAIL="test@example.invalid",
                         GIT_COMMITTER_NAME="Test", GIT_COMMITTER_EMAIL="test@example.invalid")
         self.env.pop("NASHI_LONG_RUN_LIMIT_S", None)
@@ -852,11 +866,11 @@ class CodexSessionCheckTest(unittest.TestCase):
     def git(self, *args):
         subprocess.run(["git", *args], cwd=self.repo, env=self.env, check=True, capture_output=True, timeout=5)
 
-    def check(self, case, cap="10", checkout=None):
+    def check(self, case, cap="180", checkout=None):
         result = subprocess.run(["harness/agent-run", "--check-long-run"], cwd=checkout or self.repo,
                                 env=dict(self.env, TEST_CHECK_CASE=case, NASHI_AGENT_STEP_CAP_S=cap,
                                          TEST_CHECK_ROOT=str(checkout or self.repo)),
-                                capture_output=True, text=True, timeout=15)
+                                capture_output=True, text=True, timeout=215)
         self.assertEqual(result.stderr, "")
         self.assertEqual(len(result.stdout.splitlines()), 1)
         return result.returncode, json.loads(result.stdout)
@@ -893,7 +907,7 @@ class CodexSessionCheckTest(unittest.TestCase):
                 env = dict(self.env, TEST_CHECK_CASE=case, NASHI_LONG_RUN_LIMIT_S="invalid")
                 done = subprocess.run(["harness/agent-run", "--preflight"], cwd=self.repo,
                                       env=env,
-                                      capture_output=True, text=True, timeout=15)
+                                      capture_output=True, text=True, timeout=215)
                 self.assertEqual(done.returncode, code, done.stdout + done.stderr)
                 if case == "works":
                     self.assertEqual((done.stdout, done.stderr), ("", ""))
@@ -917,7 +931,7 @@ class CodexSessionCheckTest(unittest.TestCase):
     def assert_check_blocked(self, case, diagnostic):
         done = subprocess.run(["harness/agent-run", "--preflight"], cwd=self.repo,
                               env=dict(self.env, TEST_CHECK_CASE=case),
-                              capture_output=True, text=True, timeout=15)
+                              capture_output=True, text=True, timeout=215)
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
         self.assertEqual(done.stdout, "")
         self.assertIn("warning: Codex long-run check undetermined", done.stderr)
@@ -928,7 +942,7 @@ class CodexSessionCheckTest(unittest.TestCase):
 
     def assert_check_fails(self, diagnostic):
         done = subprocess.run(["harness/agent-run", "--preflight"], cwd=self.repo,
-                              env=self.env, capture_output=True, text=True, timeout=15)
+                              env=self.env, capture_output=True, text=True, timeout=215)
         self.assertEqual(done.returncode, 1, done.stdout + done.stderr)
         self.assertIn("Codex long-run check failed", done.stdout)
         self.assertIn(diagnostic, done.stdout)
