@@ -97,8 +97,8 @@ optional). Each has its own entry.
 
 `Sources/Foundation/Bundle/Bundle.swift` declares `open class Bundle: NSObject` with the
 Objective-C name `NSBundle`, the members above, and `extension Bundle: @unchecked Sendable {}`.
-The Foundation build imports a replacement initializer for Bundle’s directory and class
-initializers. Client builds import the ordinary NSObject initializer set.
+Bundle prepares a one-shot, thread-local replacement for its call to `NSObject.init()`.
+The Objective-C initializer consumes it before resolving the interned instance.
 
 ### Not in this area
 

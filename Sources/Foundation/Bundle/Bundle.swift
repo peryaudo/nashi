@@ -91,6 +91,12 @@ open class Bundle: NSObject {
         }
     }
 
+    private static func prepareInitialization(using bundle: Bundle) {
+        _NashiPrepareObjectInitializer(Unmanaged.passUnretained(bundle).toOpaque()) { context, receiver in
+            Bundle.intern(receiver, using: Unmanaged<Bundle>.fromOpaque(context).takeUnretainedValue())
+        }
+    }
+
     private static let processBundle: Bundle = {
         let executable = (try? FileManager.default.destinationOfSymbolicLink(atPath: "/proc/self/exe"))
             ?? URL(fileURLWithPath: CommandLine.arguments[0]).standardizedFileURL.path
@@ -113,7 +119,8 @@ open class Bundle: NSObject {
         let bundle = root == main.location.root ? main : Self.existingBundle(at: Location(root: root))
         location = bundle.location
         information = bundle.information
-        super.init(__nashiReplacement: { Bundle.intern($0, using: bundle) })
+        Bundle.prepareInitialization(using: bundle)
+        super.init()
     }
 
     public convenience init?(url: URL) {
@@ -125,7 +132,8 @@ open class Bundle: NSObject {
         let bundle = Self.bundle(containing: aClass)
         location = bundle.location
         information = bundle.information
-        super.init(__nashiReplacement: { Bundle.intern($0, using: bundle) })
+        Bundle.prepareInitialization(using: bundle)
+        super.init()
     }
 
     private static func bundle(containing type: AnyClass) -> Bundle {

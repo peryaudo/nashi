@@ -10,6 +10,7 @@
 #define NASHI_NSOBJECT_IMPLEMENTATION 1
 #import <objc/NSObject.h>
 #import <objc/runtime.h>
+#include <assert.h>
 #import "NashiUnimplemented.h"
 
 #pragma clang diagnostic ignored "-Wobjc-protocol-method-implementation"
@@ -18,13 +19,28 @@
 // The four description methods are unimplemented when Foundation is absent.
 OBJC_EXTERN NSString *_NashiFoundationObjectDescription(id object) __attribute__((weak, visibility("default")));
 
+static _Thread_local NashiObjectInitializer nextInitializer;
+static _Thread_local void *initializerContext;
+
+OBJC_EXTERN OBJC_VISIBLE void _NashiPrepareObjectInitializer(void *context, NashiObjectInitializer resolve) {
+    assert(nextInitializer == NULL);
+    initializerContext = context;
+    nextInitializer = resolve;
+}
+
 @implementation NSObject (NashiRoot)
 
-- (instancetype)initWithNashiReplacement:(NSObject *(^)(NSObject *))resolve {
-    NSObject *object = resolve(self);
+- (instancetype)init {
+    NashiObjectInitializer resolve = nextInitializer;
+    if (resolve == NULL) return self;
+
+    // The resolver can initialize other objects.
+    void *context = initializerContext;
+    nextInitializer = NULL;
+    initializerContext = NULL;
+    NSObject *object = resolve(context, self);
     if (object == self) return self;
 
-    // An Objective-C initializer consumes the allocated receiver.
     [object retain];
     [self release];
     return (id)object;
