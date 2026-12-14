@@ -71,7 +71,9 @@ private func foundationFuzzSeedRequest() -> FoundationFuzzRequest {
     }
     do {
         let attributes = try FileManager.default.attributesOfItem(atPath: path)
-        guard attributes[.type] as? FileAttributeType == .typeRegular else {
+        let itemType = attributes[.type]
+        let rawType = (itemType as? String) ?? (itemType as? FileAttributeType)?.rawValue
+        guard rawType == FileAttributeType.typeRegular.rawValue else {
             fatalError("NashiFuzz: unusable input: NASHI_PROBE_INPUT must name a regular file")
         }
         return try JSONDecoder().decode(FoundationFuzzRequest.self, from: Data(contentsOf: URL(fileURLWithPath: path)))

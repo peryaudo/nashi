@@ -18,7 +18,9 @@ private enum FoundationFuzzInput {
         }
         do {
             let attributes = try FileManager.default.attributesOfItem(atPath: path)
-            guard attributes[.type] as? FileAttributeType == .typeRegular else {
+            let itemType = attributes[.type]
+            let rawType = (itemType as? String) ?? (itemType as? FileAttributeType)?.rawValue
+            guard rawType == FileAttributeType.typeRegular.rawValue else {
                 refuse("NASHI_PROBE_INPUT must name a regular file")
             }
             return try JSONDecoder().decode(type, from: Data(contentsOf: URL(fileURLWithPath: path)))
