@@ -334,16 +334,6 @@ extension StringProtocol {
     }
 }
 
-extension String {
-    public init(format: String, locale: Locale?, _ args: any CVarArg...) {
-        self = String.filled(format, from: args, locale: locale)
-    }
-
-    public init(format: String, locale: Locale?, arguments: [any CVarArg]) {
-        self = String.filled(format, from: arguments, locale: locale)
-    }
-}
-
 // MARK: Engines
 
 /// Turkic casing follows the language code prefix, including in three-letter codes

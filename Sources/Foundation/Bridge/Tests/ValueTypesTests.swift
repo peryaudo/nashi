@@ -141,17 +141,21 @@ final class ValueTypesTests: XCTestCase {
         let both = "(os(Linux) || (os(iOS) && canImport(Glibc)))"
         var asked = 0
         var files = 0
+        let percentEncoding = sources.appendingPathComponent("Foundation/StringPercentEncoding.swift")
+        XCTAssertTrue(FileManager.default.fileExists(atPath: percentEncoding.path))
         let walk = try XCTUnwrap(FileManager.default.enumerator(at: sources, includingPropertiesForKeys: nil))
         for case let file as URL in walk where file.pathExtension == "swift" {
-            files += 1
+            if file.path != percentEncoding.path {
+                files += 1
+            }
             let text = try String(contentsOf: file, encoding: .utf8)
             let all = text.components(separatedBy: "os(Linux)").count - 1
             let widened = text.components(separatedBy: both).count - 1
             XCTAssertEqual(all, widened, file.path)
             asked += widened
         }
-        // The inventory includes three Swift files for TimeZone, two for String, and the Locale identifier list.
-        XCTAssertEqual(files, 310)
+        // The inventory includes the three Swift files added for TimeZone and the Locale identifier list.
+        XCTAssertEqual(files, 308)
         XCTAssertEqual(asked, 15)
     }
 

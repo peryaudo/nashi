@@ -24,6 +24,16 @@ extension String {
         self = String.filled(format, from: arguments)
     }
 
+    // https://developer.apple.com/documentation/swift/string/init(format:locale:_:)
+    public init(format: String, locale: Locale?, _ arguments: any CVarArg...) {
+        self = String.filled(format, from: arguments, locale: locale)
+    }
+
+    // https://developer.apple.com/documentation/swift/string/init(format:locale:arguments:)
+    public init(format: String, locale: Locale?, arguments: [any CVarArg]) {
+        self = String.filled(format, from: arguments, locale: locale)
+    }
+
     /// The printf conversions that the C library formats, each from one argument.
     private static let conversionsOfC = Set("diouxXcsfFeEgGaAp".utf8)
 
@@ -68,6 +78,7 @@ extension String {
             defer { taken += 1 }
             return taken
         }
+
         // n$ can select the conversion's value or either * field.
         func position(_ cursor: inout Int) -> Int? {
             var end = cursor
@@ -267,14 +278,6 @@ extension String {
             }
             return bytes
         }
-    }
-}
-
-/// A String is passed to a variable argument list as the string object it bridges to, which
-/// `%@` describes. The object is autoreleased, so that it outlives the list that holds its address.
-extension String: CVarArg {
-    public var _cVarArgEncoding: [Int] {
-        _encodeBitsAsWords(Unmanaged.passRetained(_bridgeToObjectiveC()).autorelease().takeUnretainedValue())
     }
 }
 

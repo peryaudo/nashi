@@ -1134,6 +1134,10 @@ Normalization
   `transform_to_xml_hex`, `transform_fullwidth_to_halfwidth` and `transform_hiragana_to_katakana`.
 
 Format initializers
+- The four String format initializers and NSLog share the formatter in
+  `Sources/Foundation/Bridge/StringFormat.swift`. NSLog supplies the argument words
+  and object descriptions through callbacks. The formatter uses the vendored
+  CFString adaptation for localized numbers and ICU for locale symbols.
 - Width 6 on `%@` adds no padding to either two-letter string with or without
   left alignment (`format_object_width`). A final percent sign disappears
   (`format_trailing_percent`).
