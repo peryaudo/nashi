@@ -127,10 +127,21 @@ open class NSItemProvider: NSObject, NSCopying {
     }
 
     private func representation(for identifier: String) -> Representation? {
+        representation(for: [identifier])
+    }
+
+    private func representation(for identifiers: [String]) -> Representation? {
         let snapshot = representations
-        let key = identifier.lowercased()
-        if let exact = snapshot.first(where: { $0.identifier.lowercased() == key }) { return exact }
-        return snapshot.first { ItemProviderTypes.conformance($0.identifier, to: identifier) }
+        let keys = identifiers.map { $0.lowercased() }
+        for key in keys {
+            if let exact = snapshot.first(where: { $0.identifier.lowercased() == key }) { return exact }
+        }
+        for key in keys {
+            if let conforming = snapshot.first(where: { ItemProviderTypes.conformance($0.identifier, to: key) }) {
+                return conforming
+            }
+        }
+        return nil
     }
 
     private static func unavailable(_ identifier: String) -> NSError {
@@ -370,8 +381,7 @@ open class NSItemProvider: NSObject, NSCopying {
                 completionHandler(result.value, error)
             }
         }
-        for type in aClass.readableTypeIdentifiersForItemProvider {
-            guard let representation = representation(for: type) else { continue }
+        if let representation = representation(for: aClass.readableTypeIdentifiersForItemProvider) {
             let identifier = representation.identifier
             let decode: DataCompletion = { data, error in
                 let object = data.flatMap { bytes in
@@ -395,9 +405,9 @@ open class NSItemProvider: NSObject, NSCopying {
             default:
                 representation.loadData(decode)
             }
-            return progress
+        } else {
+            complete(nil)
         }
-        complete(nil)
         return progress
     }
 

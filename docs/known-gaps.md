@@ -316,7 +316,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   must match exactly across three simulator runs before it can supply a golden (§7.2).
 
 - 2026-12-14 `Foundation/NSItemProvider` (on the target). The focused judge reported
-  231 of 233 public probes passing, with the two payload traps below. See the oracle
+  232 of 234 public probes passing, with the two payload traps below. See the oracle
   observations in `docs/spec/Foundation/NSItemProvider.md`.
   Scope (item goal): the payloads that `NSAttributedString` and `NSUserActivity` write and
   read as item-provider objects (rich text, RTFD, HTML, web archive and UIKit archive data of an
