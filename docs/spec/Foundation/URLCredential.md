@@ -501,18 +501,25 @@ Probe IDs below are relative to `Foundation/URLCredential`.
   predicates (`a_restore_challenge_error_user_info_nan`,
   `a_restore_challenge_error_user_info_positive_infinity`).
 
+- A single URL user-info value uses tag 2686979 and stores the absolute URL
+  as a string in the value slot (`a_capture_xml_challenge_error_single_url`).
+  A single underlying error uses tag 2621443 and stores a nested error
+  dictionary in the value slot. It traverses code, userinfo and domain in
+  the same order as the outer error. The captured errors share their domain
+  string, and both halves of the nested empty user info share their zero count
+  (`a_capture_xml_challenge_error_single_underlying_error`).
+
 ## Not probed
 
 - Stable full XML for multiple error user-info entries and for challenges
-  carrying a response still needs oracle confirmation. Earlier simulator
-  runs disagreed and those captures were discarded. The new probes capture
-  the full XML for a minimal HTTP 401 alone and with a proposed credential
-  and error. The two-string fixture uses distinct keys and equal values so
-  that key and slot order and value reference sharing are visible. Two
-  separate fixtures capture a single URL or underlying error in user info.
-  Full XML retains the dictionary count position, slot traversal and object
-  references; the existing restore probes exercise decoding. Nashi traps
-  when encoding these cases.
+  carrying a response remains unavailable. Capture the keyed XML for a
+  minimal HTTP 401 alone and with a proposed credential and error, and for
+  two distinct error user-info keys with equal string values. Record the
+  traversal order and shared objects. Nashi traps when encoding these cases.
+- Decoding a challenge with a URL or underlying error in user info. Restore
+  the two captured archives and record the value type and absolute URL or
+  nested error domain, code and user info. A nested error with nonempty user
+  info also needs a full XML capture.
 - Whether `.permanent` or `.synchronizable` puts the credential in the keychain at creation:
   would need reading the keychain or `URLCredentialStorage`, which this area does not cover;
   settled by a probe of `URLCredentialStorage.shared.credentials(for:)` after making such a

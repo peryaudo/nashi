@@ -18,6 +18,8 @@ private enum AuthenticationArchive {
     static let credentialKey = "__nsurlcredential_proto_plist"
     static let spaceKey = "__nsurlprotectionspace_proto_plist"
     static let challengeKey = "__nsurlauthenticationchallenge_proto_plist"
+    static let errorTag = 2621443
+    static let urlTag = 2686979
 
     static func fields(_ coder: NSCoder, key: String, kind: String) -> NSDictionary? {
         let classes: [AnyClass] = [NSDictionary.self, NSString.self, NSNumber.self]
@@ -89,26 +91,45 @@ private enum AuthenticationArchive {
             }
         }
 
-        func userInfoFields(_ info: [String: Any]) -> [(String, Any)]? {
-            guard info.count <= 1 else { return nil }
-            guard let (key, value) = info.first else { return [] }
-            if let string = value as? String {
-                return [(key, NSString(string: string))]
+        func errorFields(_ error: NSError, allowsUserInfo: Bool = true) -> NSMutableDictionary? {
+            let info = error.userInfo
+            guard info.count <= 1, allowsUserInfo || info.isEmpty else { return nil }
+            var fields: [(String, Any)] = []
+            var tag: Int?
+            if let (key, value) = info.first {
+                if let text = value as? String {
+                    fields = [(key, NSString(string: text))]
+                } else if let numeric = value as? NSNumber {
+                    fields = [(key, AuthenticationArchive.integer(numeric).map(number) ?? numeric)]
+                } else if let url = value as? URL {
+                    fields = [(key, NSString(string: url.absoluteString))]
+                    tag = AuthenticationArchive.urlTag
+                } else if let nested = value as? NSError,
+                          let archived = errorFields(nested, allowsUserInfo: false) {
+                    fields = [(key, archived)]
+                    tag = AuthenticationArchive.errorTag
+                } else {
+                    return nil
+                }
             }
-            if let numeric = value as? NSNumber {
-                return [(key, AuthenticationArchive.integer(numeric).map(number) ?? numeric)]
-            }
-            return nil
+            return dictionary([
+                ("code", number(error.code)),
+                ("userinfo", pairedFields(fields, countFirst: true, valueTag: tag)),
+                ("domain", string(error.domain)),
+            ])
         }
 
-        func pairedFields(_ fields: [(String, Any)], countFirst: Bool = false) -> NSMutableDictionary {
+        func pairedFields(_ fields: [(String, Any)], countFirst: Bool = false,
+                          valueTag: Int? = nil) -> NSMutableDictionary {
             var keys: [(String, Any)] = []
             var values: [(String, Any)] = []
             for (index, field) in fields.enumerated() {
                 let slot = "ix\(index)"
                 keys.append((slot, dictionary([("kind", number(2031619)), ("valu", string(field.0))])))
                 let tag: Int
-                if let scalar = field.1 as? NSNumber {
+                if let valueTag {
+                    tag = valueTag
+                } else if let scalar = field.1 as? NSNumber {
                     tag = scalar.isBoolean ? 1900547 : 1966083
                 } else {
                     tag = 2031619
@@ -147,6 +168,33 @@ private enum AuthenticationArchive {
             fields.setObject(value, forKey: key)
         }
         return fields
+    }
+
+    static func decodeError(_ fields: NSDictionary, allowsUserInfo: Bool = true) -> NSError? {
+        guard let domain = fields["domain"] as? String,
+              let code = integer(fields["code"]),
+              let paired = fields["userinfo"] as? NSDictionary,
+              var info = unpairFields(paired) as? [String: Any],
+              allowsUserInfo || info.isEmpty
+        else { return nil }
+        if info.count == 1, let (key, value) = info.first,
+           let slot = (paired["vals"] as? NSDictionary)?["ix0"] as? NSDictionary {
+            switch integer(slot["kind"]) {
+            case urlTag:
+                guard let text = value as? String, let url = URL(string: text) else { return nil }
+                info[key] = url
+            case errorTag:
+                guard let nested = value as? NSDictionary,
+                      let error = decodeError(nested, allowsUserInfo: false)
+                else { return nil }
+                info[key] = error
+            default:
+                guard value is String || value is NSNumber else { return nil }
+            }
+        } else if !info.values.allSatisfy({ $0 is String || $0 is NSNumber }) {
+            return nil
+        }
+        return NSError(domain: domain, code: code, userInfo: info)
     }
 }
 
@@ -566,13 +614,9 @@ open class URLAuthenticationChallenge: NSObject, NSSecureCoding {
         var decodedError: NSError?
         if let encoded = archive["error"] {
             guard let fields = encoded as? NSDictionary,
-                  let domain = fields["domain"] as? String,
-                  let code = AuthenticationArchive.integer(fields["code"]),
-                  let paired = fields["userinfo"] as? NSDictionary,
-                  let info = AuthenticationArchive.unpairFields(paired) as? [String: Any],
-                  info.values.allSatisfy({ $0 is String || $0 is NSNumber })
+                  let decoded = AuthenticationArchive.decodeError(fields)
             else { return nil }
-            decodedError = NSError(domain: domain, code: code, userInfo: info)
+            decodedError = decoded
         }
         let expectedCount = 4 + (proposed == nil ? 0 : 1) + (decodedError == nil ? 0 : 1)
         guard archive.count == expectedCount else { return nil }
@@ -589,19 +633,15 @@ open class URLAuthenticationChallenge: NSObject, NSSecureCoding {
 
     open func encode(with coder: NSCoder) {
         let archive = AuthenticationArchive.Builder()
-        let error = failure.map { $0 as NSError }
-        let userInfo = error?.userInfo ?? [:]
-        guard response == nil, let info = archive.userInfoFields(userInfo),
-              let fields = space.archiveFields(archive)
+        guard response == nil, let fields = space.archiveFields(archive)
         else { nashiUnimplemented("URLAuthenticationChallenge.encode(with:)") }
-        var entries: [(String, Any)] = []
-        let archivedError = error.map {
-            archive.dictionary([
-                ("code", archive.number($0.code)),
-                ("userinfo", archive.pairedFields(info, countFirst: true)),
-                ("domain", NSString(string: $0.domain)),
-            ])
+        var archivedError: NSDictionary?
+        if let failure {
+            guard let fields = archive.errorFields(failure as NSError)
+            else { nashiUnimplemented("URLAuthenticationChallenge.encode(with:)") }
+            archivedError = fields
         }
+        var entries: [(String, Any)] = []
         if credential != nil, let archivedError {
             entries.append(("error", archivedError))
         }

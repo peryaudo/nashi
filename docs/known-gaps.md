@@ -449,8 +449,9 @@ can acquire it first. The simulator golden records `returned` followed by
 - 2026-12-14 `Foundation/URLCredential`: Simulator runs disagreed on captures
   of challenges with a response or multiple error user-info entries. Those
   unstable probes were discarded. Encoding a challenge with a response, more
-  than one error user-info entry, or a user-info value outside strings and
-  numeric scalars traps. `a_challenge_with_response_error`,
+  than one error user-info entry, or an unsupported user-info value traps.
+  Single entries support strings, numeric scalars, URLs and an underlying
+  error with empty user info. `a_challenge_with_response_error`,
   `a_restore_challenge_all_members`, `a_restore_challenge_response_only` and
   `a_restore_challenge_error_user_info_two_strings` require stable oracle
   observations of those layouts.
