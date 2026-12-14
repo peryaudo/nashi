@@ -181,9 +181,10 @@ class Item(ItemStart):
             self.enter("Oracle")
             oracle = None
 
-    def request_goldens(self, areas, refused=None):
+    def request_goldens(self, areas, refused=None, *, refresh=()):
         if area_error(areas):
             self.stuck("invalid or duplicate oracle area from the probe author")
+        areas = [*areas, *(area for area in refresh if area not in areas)]
         if refused is None:
             self.enter("Oracle")
         paths = []
@@ -229,10 +230,9 @@ class Item(ItemStart):
             # Findings routed directly to the author can include protected review text.
             if given is not None:
                 self.work_probe_numbers.add(number)
-        areas = sorted(set(authored.get("areas", [])) | set(refresh))
         if landing:
             self.completed("Spec and probes")
-        self.request_goldens(areas)
+        self.request_goldens(authored.get("areas", []), refresh=refresh)
         self.require_goldens(self.check_goldens())
         if landing:
             self.completed("Oracle")
