@@ -18,6 +18,9 @@ UNMET = ("In unmet, state what you could not do of the work this step was given,
 AUTHOR_GOAL = UNMET + " In open, list any points of the item's goal that a later phase still has to make true or verify."
 INITIAL_AUTHOR_GOAL = AUTHOR_GOAL + " The oracle has not run. Missing goldens and unverified probes belong in open."
 IMPLEMENTER_GOAL = UNMET + " In open, list any points of the item's goal that only the landing's judges can verify."
+PUBLIC_PROBE_GOAL = ("Make every public probe of the area pass except those the item goal names as left failing. "
+                     "Name those probes in your summary and in `docs/known-gaps.md` as the goal directs. "
+                     "Use `unmet` only for work the goal requires that you could not do.")
 
 
 def open_points(role, answer):
@@ -348,6 +351,8 @@ class ItemStart:
             self.stuck("an open goal point names a holdout probe")
         if self.args.get("baseline"):
             task += "\nThis is a baseline repair. Write nothing under Sources/."
+        elif phase == "Work":
+            task += "\n" + PUBLIC_PROBE_GOAL
         task += "\n" + finding_number_task(RAISED_AGAIN, given)
         delta = with_history(task, "New probe findings and answers:", exchanges[self.sent_exchanges:])
         done = self.steps.agent("nashi-implementer", delta, self.phase, f"implementer: {self.item}",

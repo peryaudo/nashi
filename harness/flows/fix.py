@@ -242,7 +242,7 @@ class Item(ItemStart):
             return task
         # A mixed review needs one implementation after probe repairs.
         task = (task + "\n" if task else "") + (
-            "Make the public probes pass, bring the memo in line, and commit.")
+            "Implement the behavior required by the item goal, bring the memo in line, and commit.")
         return with_history(task, "Earlier landing repairs:", self.landing_summaries) if landing else task
 
     def start(self):

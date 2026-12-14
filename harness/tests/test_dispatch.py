@@ -448,7 +448,82 @@ class Scratch(ScratchDirectory):
 ARGS = {"id": ITEM, "kind": "fix", "goal": "make the demo true", "milestone": 4}
 
 
+class ClaudemdCheckTest(ScratchDirectory):
+    def test_implementer_definition_requires_public_probe_goal_instructions(self):
+        root = Path(self.root)
+        for path in ("tools/claudemd-check", "PROMPT.md", "CLAUDE.md", ".claude/agents/nashi-implementer.md"):
+            (root / path).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(Path(ROOT, path), root / path)
+        definition = root / ".claude/agents/nashi-implementer.md"
+        original = definition.read_text()
+
+        def check():
+            return subprocess.run([sys.executable, root / "tools/claudemd-check"], cwd=root,
+                                  capture_output=True, text=True, timeout=5)
+
+        result = check()
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (0, "", ""))
+        original_line, = (line for line in original.splitlines()
+                          if line.startswith("Make every public probe of the area pass"))
+        for replacement in (
+            "Make every public probe of the area pass.",
+            original_line.replace("`docs/known-gaps.md`", "the memo"),
+            original_line.replace("only for work the goal requires", "for any public probe failure"),
+            original_line + "\n" + original_line,
+        ):
+            with self.subTest(replacement=replacement):
+                definition.write_text(original.replace(original_line, replacement))
+                result = check()
+                self.assertEqual((result.returncode, result.stdout.strip(), result.stderr),
+                                 (1, "claudemd-check: .claude/agents/nashi-implementer.md must state "
+                                  "the public-probe goal instructions exactly once", ""))
+
+        definition.unlink()
+        missing = "cannot read .claude/agents/nashi-implementer.md:"
+        irregular = ".claude/agents/nashi-implementer.md must be a regular file"
+        for name in (".nashi-implementer.md", "Nashi-implementer.md"):
+            definition.with_name(name).write_text(original)
+        result = check()
+        self.assertEqual(result.returncode, 1)
+        self.assertTrue(result.stdout.startswith(f"claudemd-check: {missing}"), result.stdout)
+        for create, remove in (
+            (lambda: definition.symlink_to(definition.with_name(".nashi-implementer.md")), definition.unlink),
+            (lambda: os.mkfifo(definition), definition.unlink),
+            (definition.mkdir, definition.rmdir),
+        ):
+            create()
+            result = check()
+            self.assertEqual((result.returncode, result.stdout.strip(), result.stderr),
+                             (1, f"claudemd-check: {irregular}", ""))
+            remove()
+
+
 class RunFlowTest(Scratch):
+    def assert_work_probe_goal(self, flow):
+        probe = f"{ITEM}/p"
+        goal = f"Leave {probe} failing and document it in `docs/known-gaps.md`."
+        self.scenario({"implementer": {"summary": f"{probe} stays failing as directed.", "unmet": ""}})
+        result = self.flow(flow, dict(ARGS, kind=flow, goal=goal))
+        self.assertEqual(result["status"], "landed", result)
+        worker, = [call for call in self.calls() if call["role"] == "implementer"]
+        self.assertEqual(worker["phase"], "Work")
+        guidance = ("Make every public probe of the area pass except those the item goal names as left failing. "
+                    "Name those probes in your summary and in `docs/known-gaps.md` as the goal directs. "
+                    "Use `unmet` only for work the goal requires that you could not do.")
+        self.assertIn(guidance, worker["handoff"].splitlines())
+        self.assertIn(guidance, worker["delta"].splitlines())
+        self.assertIn(f"Goal of the item: {goal}", worker["task"].splitlines())
+
+    def test_fix_work_task_allows_goal_named_public_probe_failures(self):
+        self.assert_work_probe_goal("fix")
+
+    def test_area_work_task_allows_goal_named_public_probe_failures(self):
+        write(Path(self.root, "harness/oracle-request"), '#!/bin/sh\necho \'{"id":"job"}\'\n', 0o755)
+        write(Path(self.root, "harness/commit-goldens"), "#!/bin/sh\nexit 0\n", 0o755)
+        git(self.root, "add", "--", "harness/oracle-request", "harness/commit-goldens")
+        git(self.root, "commit", "-qm", "set up successful oracle fixture")
+        self.assert_work_probe_goal("area")
+
     def test_unloadable_flow_blocks_before_any_step_or_pid(self):
         path = Path(self.root, "harness/flows/fix.py")
         run = Path(self.root, "harness/state/runs/Foundation_Demo")
@@ -3992,6 +4067,7 @@ fi
         for task in tasks:
             self.assertIn("Write nothing under Sources/.", task)
             self.assertNotIn("Make the public probes pass", task)
+            self.assertNotIn("Make every public probe of the area pass", task)
 
     def test_dirty_baseline_still_runs_no_implementer(self):
         path = Path(self.root, ".git/land-failures")
