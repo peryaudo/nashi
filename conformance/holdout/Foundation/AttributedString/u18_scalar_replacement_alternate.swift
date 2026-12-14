@@ -3,7 +3,8 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_AttributedString_u18_scalar_replacement_alternate(_ r: Recorder) {
-    var value = AttributedString("e\u{301}x", attributes: .languageIdentifier("en"))
+    var value = AttributedString(
+        "e\u{301}x", attributes: AttributeContainer[dynamicMember: \.languageIdentifier]("en"))
     let combining = value.index(afterUnicodeScalar: value.startIndex)
     let next = value.index(afterUnicodeScalar: combining)
     value.unicodeScalars.replaceSubrange(combining..<next, with: "\u{300}".unicodeScalars)

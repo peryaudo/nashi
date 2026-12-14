@@ -3,8 +3,10 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_AttributedString_d19_add_empty(_ r: Recorder) {
-    var value = AttributedString("abc", attributes: .languageIdentifier("fr"))
-    let inserted = AttributedString("XY", attributes: .replacementIndex(2))
+    var value = AttributedString(
+        "abc", attributes: AttributeContainer[dynamicMember: \.languageIdentifier]("fr"))
+    let inserted = AttributedString(
+        "XY", attributes: AttributeContainer[dynamicMember: \.replacementIndex](2))
     let middle = value.index(afterCharacter: value.startIndex)
     value = value + AttributedString()
     r.record("text", String(value.characters))

@@ -9,5 +9,9 @@ func probe_Foundation_AttributedString_u7_slice_equality_altered(_ r: Recorder) 
     value[middle...].languageIdentifier = "fr"
 
     let lhs = value[..<middle]
-    r.record("equal", lhs == AttributedString("abc", attributes: .languageIdentifier("ja")))
+    r.record(
+        "equal",
+        lhs
+            == AttributedString(
+                "abc", attributes: AttributeContainer[dynamicMember: \.languageIdentifier]("ja")))
 }

@@ -3,7 +3,8 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_AttributedString_d26_scoped_bridge_scope_type(_ r: Recorder) {
-    let value = AttributedString("abc", attributes: .languageIdentifier("fr").replacementIndex(2))
+    let value = AttributedString(
+        "abc", attributes: AttributeContainer[dynamicMember: \.languageIdentifier]("fr").replacementIndex(2))
     do {
         let object = try NSAttributedString(value, including: AttributeScopes.FoundationAttributes.self)
         let roundTrip = try AttributedString(object, including: AttributeScopes.FoundationAttributes.self)

@@ -7,7 +7,7 @@ func probe_Foundation_AttributedString_d25_foundation_values_cleared(_ r: Record
     let image = URL(string: "https://example.test/image")!
     var value = AttributedString(
         "abc",
-        attributes: .link(link).imageURL(image)
+        attributes: AttributeContainer[dynamicMember: \.link](link).imageURL(image)
             .alternateDescription("cat").languageIdentifier("en").replacementIndex(0))
     let middle = value.index(afterCharacter: value.startIndex)
     value.setAttributes(.init())

@@ -3,8 +3,10 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_AttributedString_d19_remove_whole(_ r: Recorder) {
-    var value = AttributedString("abc", attributes: .languageIdentifier("fr"))
-    let inserted = AttributedString("XY", attributes: .replacementIndex(2))
+    var value = AttributedString(
+        "abc", attributes: AttributeContainer[dynamicMember: \.languageIdentifier]("fr"))
+    let inserted = AttributedString(
+        "XY", attributes: AttributeContainer[dynamicMember: \.replacementIndex](2))
     let middle = value.index(afterCharacter: value.startIndex)
     value.removeSubrange(value.startIndex...)
     r.record("text", String(value.characters))
