@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/JSONSerialization/read_stream_negative_without_error",
+  "records": [
+    {
+      "key": "statusBeforeRead",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "hadBytesAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "readResult",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "hasStreamError",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2293401dc8aa9aa5807153983b1e512a03cc0bf7eb2c259beefc2c8e7dc3eac2"
+}
