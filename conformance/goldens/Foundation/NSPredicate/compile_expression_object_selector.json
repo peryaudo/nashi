@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_expression_object_selector",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80c95f9c0e1b09faa0ba1bf89b8b41e47d783e738713ad7c877e2bd922a3e918"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/selector_names_optioned",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "rangeOfString:options:"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a37e5492864ef49927e3c120ab8aae2bb357d386709e596716f9d74d80c3afb"
+}

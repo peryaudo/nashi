@@ -1,0 +1,73 @@
+{
+  "probe": "Foundation/NSPredicate/selector_names_parsed",
+  "records": [
+    {
+      "key": "<",
+      "kind": "value",
+      "value": "compare:"
+    },
+    {
+      "key": "<=",
+      "kind": "value",
+      "value": "compare:"
+    },
+    {
+      "key": ">",
+      "kind": "value",
+      "value": "compare:"
+    },
+    {
+      "key": ">=",
+      "kind": "value",
+      "value": "compare:"
+    },
+    {
+      "key": "==",
+      "kind": "value",
+      "value": "isEqual:"
+    },
+    {
+      "key": "!=",
+      "kind": "value",
+      "value": "isEqual:"
+    },
+    {
+      "key": "MATCHES",
+      "kind": "value",
+      "value": "matches:"
+    },
+    {
+      "key": "LIKE",
+      "kind": "value",
+      "value": "like:"
+    },
+    {
+      "key": "BEGINSWITH",
+      "kind": "value",
+      "value": "rangeOfString:options:"
+    },
+    {
+      "key": "ENDSWITH",
+      "kind": "value",
+      "value": "rangeOfString:options:"
+    },
+    {
+      "key": "IN",
+      "kind": "value",
+      "value": "containsObject:"
+    },
+    {
+      "key": "CONTAINS",
+      "kind": "value",
+      "value": "containsObject:"
+    },
+    {
+      "key": "BETWEEN",
+      "kind": "value",
+      "value": "compare:"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0d8fc51d55418bfb8fc222c39857432f46c57ff6ccdfa9c0083cbc5733f2af2"
+}

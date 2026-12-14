@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSPredicate/expression_object_selector_arguments",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": "zero"
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": "red"
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": "red,green"
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": "red,green,blue"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a262b15fdf5201abb251f86993b26405e30030440ee3c75d65531f79d107f874"
+}

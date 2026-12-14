@@ -1,0 +1,73 @@
+{
+  "probe": "Foundation/NSPredicate/selector_names_constructed",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": "compare:"
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": "compare:"
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": "compare:"
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": "compare:"
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": "isEqual:"
+    },
+    {
+      "key": "5",
+      "kind": "value",
+      "value": "isEqual:"
+    },
+    {
+      "key": "6",
+      "kind": "value",
+      "value": "matches:"
+    },
+    {
+      "key": "7",
+      "kind": "value",
+      "value": "like:"
+    },
+    {
+      "key": "8",
+      "kind": "value",
+      "value": "rangeOfString:options:"
+    },
+    {
+      "key": "9",
+      "kind": "value",
+      "value": "rangeOfString:options:"
+    },
+    {
+      "key": "10",
+      "kind": "value",
+      "value": "containsObject:"
+    },
+    {
+      "key": "99",
+      "kind": "value",
+      "value": "containsObject:"
+    },
+    {
+      "key": "100",
+      "kind": "value",
+      "value": "compare:"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b0f208e5ab9a06804c535843896f400dd4103e948cf7612c18e14bc9c13af24"
+}

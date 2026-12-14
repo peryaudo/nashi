@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_uti_equality_identifiers",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "case_variant",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "different",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unknown",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea00816c36dd774ea79ba04543ec319d15ae6ebfbbaa00f7f3dc887144b118b6"
+}

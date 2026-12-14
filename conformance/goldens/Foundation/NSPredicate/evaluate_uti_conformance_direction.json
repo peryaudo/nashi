@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_uti_conformance_direction",
+  "records": [
+    {
+      "key": "png_to_image",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image_to_png",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "png_to_item",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "png_to_text",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "png_to_image_uppercase",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unknown_to_image",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unknown_to_self",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a109d6238c7f140a6e490ad8d36af916ba3aa0987120494c914073772e616483"
+}

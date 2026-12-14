@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/variables_substituted_block",
+  "records": [
+    {
+      "key": "received",
+      "kind": "value",
+      "value": [-1, 11, -1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7743f4a29035437aa864c4f774e0dbed665390400199f3a62884f5418e61a16"
+}

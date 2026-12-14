@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/expression_object_selector_nil",
+  "records": [
+    {
+      "key": "absentIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "presentIsNil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f96b8422cf918b911a9cee18732c77a4616c132f7713dcb4c158d127e679a47"
+}
