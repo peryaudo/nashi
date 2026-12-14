@@ -449,19 +449,25 @@ ARGS = {"id": ITEM, "kind": "fix", "goal": "make the demo true", "milestone": 4}
 
 
 class ClaudemdCheckTest(ScratchDirectory):
-    def test_implementer_definition_requires_public_probe_goal_instructions(self):
+    def setUp(self):
+        super().setUp()
         root = Path(self.root)
-        for path in ("tools/claudemd-check", "PROMPT.md", "CLAUDE.md", ".claude/agents/nashi-implementer.md"):
+        for path in ("tools/claudemd-check", "PROMPT.md", "CLAUDE.md",
+                     ".claude/agents/nashi-implementer.md", ".claude/agents/nashi-probe-author.md"):
             (root / path).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(Path(ROOT, path), root / path)
+
+    def check(self):
+        root = Path(self.root)
+        return subprocess.run([sys.executable, root / "tools/claudemd-check"], cwd=root,
+                              capture_output=True, text=True, timeout=5)
+
+    def test_implementer_definition_requires_public_probe_goal_instructions(self):
+        root = Path(self.root)
         definition = root / ".claude/agents/nashi-implementer.md"
         original = definition.read_text()
 
-        def check():
-            return subprocess.run([sys.executable, root / "tools/claudemd-check"], cwd=root,
-                                  capture_output=True, text=True, timeout=5)
-
-        result = check()
+        result = self.check()
         self.assertEqual((result.returncode, result.stdout, result.stderr), (0, "", ""))
         original_line, = (line for line in original.splitlines()
                           if line.startswith("Make every public probe of the area pass"))
@@ -473,7 +479,7 @@ class ClaudemdCheckTest(ScratchDirectory):
         ):
             with self.subTest(replacement=replacement):
                 definition.write_text(original.replace(original_line, replacement))
-                result = check()
+                result = self.check()
                 self.assertEqual((result.returncode, result.stdout.strip(), result.stderr),
                                  (1, "claudemd-check: .claude/agents/nashi-implementer.md must state "
                                   "the public-probe goal instructions exactly once", ""))
@@ -483,7 +489,7 @@ class ClaudemdCheckTest(ScratchDirectory):
         irregular = ".claude/agents/nashi-implementer.md must be a regular file"
         for name in (".nashi-implementer.md", "Nashi-implementer.md"):
             definition.with_name(name).write_text(original)
-        result = check()
+        result = self.check()
         self.assertEqual(result.returncode, 1)
         self.assertTrue(result.stdout.startswith(f"claudemd-check: {missing}"), result.stdout)
         for create, remove in (
@@ -492,10 +498,28 @@ class ClaudemdCheckTest(ScratchDirectory):
             (definition.mkdir, definition.rmdir),
         ):
             create()
-            result = check()
+            result = self.check()
             self.assertEqual((result.returncode, result.stdout.strip(), result.stderr),
                              (1, f"claudemd-check: {irregular}", ""))
             remove()
+
+    def test_both_definitions_require_missing_module_probe_instructions(self):
+        result = self.check()
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (0, "", ""))
+        for role in ("implementer", "probe-author"):
+            path = f".claude/agents/nashi-{role}.md"
+            definition = Path(self.root, path)
+            original = definition.read_text()
+            guidance, = (line for line in original.splitlines()
+                         if line.startswith("When a public probe fails to compile on the target"))
+            for replacement in ("", guidance + "\n" + guidance):
+                with self.subTest(role=role, copies=0 if not replacement else 2):
+                    definition.write_text(original.replace(guidance, replacement))
+                    result = self.check()
+                    self.assertEqual((result.returncode, result.stdout.strip(), result.stderr),
+                                     (1, f"claudemd-check: {path} must state the missing-module probe "
+                                      "instructions exactly once", ""))
+            definition.write_text(original)
 
 
 class RunFlowTest(Scratch):
@@ -512,6 +536,15 @@ class RunFlowTest(Scratch):
                     "Use `unmet` only for work the goal requires that you could not do.")
         self.assertIn(guidance, worker["handoff"].splitlines())
         self.assertIn(guidance, worker["delta"].splitlines())
+        missing_module = (
+            "When a public probe fails to compile on the target because it imports a module the target lacks, "
+            "report it in `probeFindings` rather than `unmet`. If the probe author confirms that the probe's "
+            "subject is a type from the missing module, name the probe in `docs/known-gaps.md` and in your "
+            "summary as failing until the module exists. Never leave a probe listed in "
+            "`conformance/PASSING.txt` failing this way."
+        )
+        for key in ("handoff", "delta", "task"):
+            self.assertEqual(worker[key].splitlines().count(missing_module), 1, key)
         self.assertIn(f"Goal of the item: {goal}", worker["task"].splitlines())
 
     def test_fix_work_task_allows_goal_named_public_probe_failures(self):

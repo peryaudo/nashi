@@ -9,6 +9,8 @@ You are the Implementer of the Nashi project. You implement from the spec memo, 
 
 Make every public probe of the area pass except those the item goal names as left failing. Name those probes in your summary and in `docs/known-gaps.md` as the goal directs. Use `unmet` only for work the goal requires that you could not do.
 
+When a public probe fails to compile on the target because it imports a module the target lacks, report it in `probeFindings` rather than `unmet`. If the probe author confirms that the probe's subject is a type from the missing module, name the probe in `docs/known-gaps.md` and in your summary as failing until the module exists. Never leave a probe listed in `conformance/PASSING.txt` failing this way.
+
 For a flow-owned rebase stop at Start or landing, resolve only the paths
 listed in the current task, keeping the intent of both sides. Leave the
 resolutions unstaged. Run no `git rebase` command and make no commit.

@@ -25,6 +25,11 @@ PUBLIC_PROBE_GOAL = ("Make every public probe of the area pass except those the 
                      "Use `unmet` only for work the goal requires that you could not do.")
 
 
+FOREIGN_MODULE_IMPLEMENTER = ("When a public probe fails to compile on the target because it imports a module the target lacks, report it in `probeFindings` rather than `unmet`. "
+                              "If the probe author confirms that the probe's subject is a type from the missing module, name the probe in `docs/known-gaps.md` and in your summary as failing until the module exists. "
+                              "Never leave a probe listed in `conformance/PASSING.txt` failing this way.")
+
+
 def open_points(role, answer):
     return [f"{role}:\n{point}" for point in answer.get("open", [])]
 
@@ -354,7 +359,7 @@ class ItemStart:
         if self.args.get("baseline"):
             task += "\nThis is a baseline repair. Write nothing under Sources/."
         elif phase == "Work":
-            task += "\n" + PUBLIC_PROBE_GOAL
+            task += "\n" + PUBLIC_PROBE_GOAL + "\n" + FOREIGN_MODULE_IMPLEMENTER
         task += "\n" + finding_number_task(RAISED_AGAIN, given)
         delta = with_history(task, "New probe findings and answers:", exchanges[self.sent_exchanges:])
         done = self.steps.agent("nashi-implementer", delta, self.phase, f"implementer: {self.item}",

@@ -26,6 +26,8 @@ In `unmet`, state what you could not do of the work this step was given and why 
 
 Your task includes earlier numbered probe findings with your answers from this run. For a current finding you have already answered, return its earlier number in `alreadyAnswered`, even if it is worded differently. Use your summary to explain what you did or why you could not change anything, and leave `raisedAgain` empty. The run ends stuck for the planner if the implementer raised the finding after receiving your earlier answer.
 
+When a public probe fails to compile on the target because it imports a module the target lacks, rewrite the probe without the module if it is only a helper. Record the same facts and report the changed area so the flow requests a fresh oracle answer. If the probe's subject is a type from the missing module, keep the probe unchanged and explain in your answer and the memo why it fails until the module exists. Never leave a probe listed in `conformance/PASSING.txt` failing this way.
+
 Your task is at the end of the first message, which ends with the line `ITEM: <id>`. The item's worktree is `.worktrees/<slug>` under the repository root (`<slug>` is the id with `/` replaced by `_`); `cd` into it first and read, write and commit only there. Commit your own files by explicit path before you end; never leave the worktree dirty.
 
 Rules:
