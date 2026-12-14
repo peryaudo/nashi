@@ -1,0 +1,1443 @@
+{
+  "probe": "Foundation/URLRequest/header_iana_field_names_130_variant",
+  "records": [
+    {
+      "key": "registryDate",
+      "kind": "value",
+      "value": "2026-11-02"
+    },
+    {
+      "key": "Label",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["label"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["label"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["label"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["LABEL"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["LABEL"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["LABEL"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Last-Event-ID",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["last-event-id"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["last-event-id"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["last-event-id"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["LAST-EVENT-ID"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["LAST-EVENT-ID"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["LAST-EVENT-ID"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Last-Modified",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["Last-Modified"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["Last-Modified"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["Last-Modified"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["Last-Modified"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["Last-Modified"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["Last-Modified"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Link",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["Link"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["Link"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["Link"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["Link"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["Link"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["Link"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Link-Template",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["link-template"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["link-template"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["link-template"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["LINK-TEMPLATE"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["LINK-TEMPLATE"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["LINK-TEMPLATE"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Location",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["Location"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["Location"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["Location"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["Location"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["Location"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["Location"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Lock-Token",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["lock-token"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["lock-token"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["lock-token"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["LOCK-TOKEN"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["LOCK-TOKEN"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["LOCK-TOKEN"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Man",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["man"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["man"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["man"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["MAN"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["MAN"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["MAN"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Max-Forwards",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["max-forwards"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["max-forwards"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["max-forwards"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["MAX-FORWARDS"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["MAX-FORWARDS"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["MAX-FORWARDS"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Memento-Datetime",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["memento-datetime"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["memento-datetime"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["memento-datetime"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["MEMENTO-DATETIME"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["MEMENTO-DATETIME"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["MEMENTO-DATETIME"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Meter",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["meter"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["meter"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["meter"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["METER"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["METER"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["METER"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Method-Check",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["method-check"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["method-check"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["method-check"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["METHOD-CHECK"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["METHOD-CHECK"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["METHOD-CHECK"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Method-Check-Expires",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["method-check-expires"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["method-check-expires"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["method-check-expires"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["METHOD-CHECK-EXPIRES"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["METHOD-CHECK-EXPIRES"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["METHOD-CHECK-EXPIRES"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "MIME-Version",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["mime-version"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["mime-version"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["mime-version"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["MIME-VERSION"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["MIME-VERSION"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["MIME-VERSION"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Negotiate",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["negotiate"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["negotiate"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["negotiate"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["NEGOTIATE"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["NEGOTIATE"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["NEGOTIATE"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "NEL",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["nel"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["nel"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["nel"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["NEL"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["NEL"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["NEL"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "No-Vary-Search",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["no-vary-search"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["no-vary-search"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["no-vary-search"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["NO-VARY-SEARCH"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["NO-VARY-SEARCH"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["NO-VARY-SEARCH"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "OData-EntityId",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["odata-entityid"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["odata-entityid"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["odata-entityid"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["ODATA-ENTITYID"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["ODATA-ENTITYID"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["ODATA-ENTITYID"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "OData-Isolation",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["odata-isolation"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["odata-isolation"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["odata-isolation"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["ODATA-ISOLATION"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["ODATA-ISOLATION"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["ODATA-ISOLATION"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "OData-MaxVersion",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["odata-maxversion"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["odata-maxversion"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["odata-maxversion"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["ODATA-MAXVERSION"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["ODATA-MAXVERSION"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["ODATA-MAXVERSION"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "OData-Version",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["odata-version"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["odata-version"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["odata-version"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["ODATA-VERSION"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["ODATA-VERSION"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["ODATA-VERSION"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Opt",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["opt"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["opt"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["opt"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["OPT"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["OPT"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["OPT"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Optional-WWW-Authenticate",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["optional-www-authenticate"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["optional-www-authenticate"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["optional-www-authenticate"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["OPTIONAL-WWW-AUTHENTICATE"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["OPTIONAL-WWW-AUTHENTICATE"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["OPTIONAL-WWW-AUTHENTICATE"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Ordering-Type",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["ordering-type"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["ordering-type"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["ordering-type"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["ORDERING-TYPE"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["ORDERING-TYPE"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["ORDERING-TYPE"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Origin",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["Origin"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["Origin"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["Origin"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["Origin"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["Origin"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["Origin"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Origin-Agent-Cluster",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["origin-agent-cluster"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["origin-agent-cluster"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["origin-agent-cluster"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["ORIGIN-AGENT-CLUSTER"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["ORIGIN-AGENT-CLUSTER"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["ORIGIN-AGENT-CLUSTER"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "OSCORE",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["oscore"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["oscore"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["oscore"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["OSCORE"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["OSCORE"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["OSCORE"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "OSLC-Core-Version",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["oslc-core-version"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["oslc-core-version"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["oslc-core-version"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["OSLC-CORE-VERSION"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["OSLC-CORE-VERSION"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["OSLC-CORE-VERSION"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Overwrite",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["overwrite"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["overwrite"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["overwrite"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["OVERWRITE"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["OVERWRITE"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["OVERWRITE"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "P3P",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["p3p"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["p3p"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["p3p"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["P3P"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["P3P"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["P3P"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "PEP",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["pep"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["pep"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["pep"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["PEP"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["PEP"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["PEP"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "PEP-Info",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["pep-info"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["pep-info"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["pep-info"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["PEP-INFO"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["PEP-INFO"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["PEP-INFO"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Permissions-Policy",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["permissions-policy"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["permissions-policy"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["permissions-policy"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["PERMISSIONS-POLICY"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["PERMISSIONS-POLICY"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["PERMISSIONS-POLICY"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "PICS-Label",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["pics-label"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["pics-label"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["pics-label"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["PICS-LABEL"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["PICS-LABEL"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["PICS-LABEL"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Ping-From",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["ping-from"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["ping-from"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["ping-from"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["PING-FROM"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["PING-FROM"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["PING-FROM"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Ping-To",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["ping-to"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["ping-to"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["ping-to"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["PING-TO"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["PING-TO"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["PING-TO"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Position",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["position"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["position"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["position"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["POSITION"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["POSITION"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["POSITION"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Pragma",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["Pragma"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["Pragma"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["Pragma"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["Pragma"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["Pragma"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["Pragma"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Prefer",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["prefer"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["prefer"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["prefer"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["PREFER"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["PREFER"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["PREFER"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Preference-Applied",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["preference-applied"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["preference-applied"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["preference-applied"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["PREFERENCE-APPLIED"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["PREFERENCE-APPLIED"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["PREFERENCE-APPLIED"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Priority",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["Priority"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["Priority"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["Priority"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["Priority"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["Priority"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["Priority"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "ProfileObject",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["profileobject"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["profileobject"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["profileobject"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["PROFILEOBJECT"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["PROFILEOBJECT"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["PROFILEOBJECT"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Protocol",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["protocol"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["protocol"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["protocol"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["PROTOCOL"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["PROTOCOL"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["PROTOCOL"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Protocol-Info",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["protocol-info"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["protocol-info"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["protocol-info"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["PROTOCOL-INFO"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["PROTOCOL-INFO"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["PROTOCOL-INFO"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Protocol-Query",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["protocol-query"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["protocol-query"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["protocol-query"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["PROTOCOL-QUERY"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["PROTOCOL-QUERY"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["PROTOCOL-QUERY"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Protocol-Request",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["protocol-request"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["protocol-request"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["protocol-request"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["PROTOCOL-REQUEST"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["PROTOCOL-REQUEST"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["PROTOCOL-REQUEST"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Proxy-Authenticate",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["Proxy-Authenticate"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["Proxy-Authenticate"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["Proxy-Authenticate"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["Proxy-Authenticate"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["Proxy-Authenticate"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["Proxy-Authenticate"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Proxy-Authentication-Info",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["Proxy-Authentication-Info"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["Proxy-Authentication-Info"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["Proxy-Authentication-Info"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["Proxy-Authentication-Info"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["Proxy-Authentication-Info"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["Proxy-Authentication-Info"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Proxy-Authorization",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["Proxy-Authorization"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["Proxy-Authorization"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["Proxy-Authorization"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["Proxy-Authorization"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["Proxy-Authorization"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["Proxy-Authorization"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Proxy-Features",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["proxy-features"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["proxy-features"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["proxy-features"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["PROXY-FEATURES"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["PROXY-FEATURES"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["PROXY-FEATURES"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Proxy-Instruction",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["proxy-instruction"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["proxy-instruction"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["proxy-instruction"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["PROXY-INSTRUCTION"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["PROXY-INSTRUCTION"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["PROXY-INSTRUCTION"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Proxy-Public-Address",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["proxy-public-address"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["proxy-public-address"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["proxy-public-address"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["PROXY-PUBLIC-ADDRESS"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["PROXY-PUBLIC-ADDRESS"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["PROXY-PUBLIC-ADDRESS"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Proxy-Status",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["proxy-status"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["proxy-status"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["proxy-status"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["PROXY-STATUS"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["PROXY-STATUS"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["PROXY-STATUS"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Public",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["public"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["public"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["public"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["PUBLIC"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["PUBLIC"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["PUBLIC"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Public-Key-Pins",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["public-key-pins"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["public-key-pins"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["public-key-pins"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["PUBLIC-KEY-PINS"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["PUBLIC-KEY-PINS"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["PUBLIC-KEY-PINS"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Public-Key-Pins-Report-Only",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["public-key-pins-report-only"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["public-key-pins-report-only"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["public-key-pins-report-only"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["PUBLIC-KEY-PINS-REPORT-ONLY"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["PUBLIC-KEY-PINS-REPORT-ONLY"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["PUBLIC-KEY-PINS-REPORT-ONLY"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Range",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["Range"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["Range"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["Range"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["Range"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["Range"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["Range"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Redirect-Ref",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["redirect-ref"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["redirect-ref"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["redirect-ref"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["REDIRECT-REF"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["REDIRECT-REF"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["REDIRECT-REF"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Referer",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["Referer"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["Referer"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["Referer"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["Referer"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["Referer"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["Referer"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Referer-Root",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["referer-root"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["referer-root"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["referer-root"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["REFERER-ROOT"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["REFERER-ROOT"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["REFERER-ROOT"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Referrer-Policy",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["referrer-policy"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["referrer-policy"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["referrer-policy"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["REFERRER-POLICY"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["REFERRER-POLICY"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["REFERRER-POLICY"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Refresh",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["refresh"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["refresh"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["refresh"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["REFRESH"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["REFRESH"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["REFRESH"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Repeatability-Client-ID",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["repeatability-client-id"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["repeatability-client-id"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["repeatability-client-id"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["REPEATABILITY-CLIENT-ID"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["REPEATABILITY-CLIENT-ID"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["REPEATABILITY-CLIENT-ID"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Repeatability-First-Sent",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["repeatability-first-sent"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["repeatability-first-sent"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["repeatability-first-sent"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["REPEATABILITY-FIRST-SENT"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["REPEATABILITY-FIRST-SENT"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["REPEATABILITY-FIRST-SENT"],
+          "structSetOppositeLookup": true
+        }
+      }
+    },
+    {
+      "key": "Repeatability-Request-ID",
+      "kind": "value",
+      "value": {
+        "lower": {
+          "mutableSetKeys": ["repeatability-request-id"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["repeatability-request-id"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["repeatability-request-id"],
+          "structSetOppositeLookup": true
+        },
+        "upper": {
+          "mutableSetKeys": ["REPEATABILITY-REQUEST-ID"],
+          "mutableSetOppositeLookup": true,
+          "structAddKeys": ["REPEATABILITY-REQUEST-ID"],
+          "structAddOppositeLookup": true,
+          "structSetKeys": ["REPEATABILITY-REQUEST-ID"],
+          "structSetOppositeLookup": true
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6a26e3277b6dd88512ac0bba68da3411a62fe0bdd5584b0e67a073d68f2a4cb"
+}
