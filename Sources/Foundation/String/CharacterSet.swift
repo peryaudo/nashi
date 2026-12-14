@@ -54,7 +54,7 @@ public struct CharacterSet: Sendable {
     private var usesMutableReferenceClass = false
     var archivesEmptyAsBitmap: Bool { usesMutableReferenceClass }
     private var storedPlanes: UInt32 = 0
-    private var serializedExclusions: Set<Int> = []
+    private var serializedDifferences: Set<Int> = []
 
     final class BridgeCache: Sendable {
         fileprivate let reference = Mutex<NSCharacterSet?>(nil)
@@ -153,6 +153,7 @@ public struct CharacterSet: Sendable {
             }
         } else {
             let other = Self(units: units, projectingMixedString: false)
+            materializeSupplementaryPlanes(touchedBy: other)
             if isInverted, other.hasSupplementaryMembers {
                 let excludesFirstRun = storedPlanes == 0 &&
                     words.dropFirst(Self.planeBytes / 8).allSatisfy { $0 == .max }
@@ -176,14 +177,14 @@ public struct CharacterSet: Sendable {
                 let mask = UInt32(1) << plane
                 if visitedPlanes & mask != 0 {
                     excluded.subtract(segment)
-                    serializedExclusions.subtract(segment)
+                    serializedDifferences.subtract(segment)
                 } else if plane == firstPlane {
                     excluded.formUnion(segment)
                 } else {
                     // A continuation plane carries the run's low bits in its bitmap (Q29).
-                    serializedExclusions.formUnion(segment)
+                    serializedDifferences.formUnion(segment)
                     let firstOffset = run.lowerBound & 0xFFFF
-                    serializedExclusions.formUnion((base + firstOffset)..<(base + 0x10000))
+                    serializedDifferences.formUnion((base + firstOffset)..<(base + 0x10000))
                 }
                 visitedPlanes |= mask
             }
@@ -204,6 +205,7 @@ public struct CharacterSet: Sendable {
             }
         }
         if let run { record(run) }
+        if !serializedDifferences.isEmpty { storedPlanes |= visitedPlanes }
 
         var result = words
         for point in excluded {
@@ -226,6 +228,7 @@ public struct CharacterSet: Sendable {
     }
 
     mutating func unionMembership(_ other: Self) {
+        if !other.isInverted { materializeSupplementaryPlanes(touchedBy: other) }
         if isInverted, !other.isInverted, other.hasOnlySupplementaryMembers {
             if case .range = other.representation, !isStringBacked {
                 combine(other, forcingBitmap: true, usingMutableReference: true, |)
@@ -354,7 +357,6 @@ public struct CharacterSet: Sendable {
 
     public mutating func invert() {
         membership = .bitmap(words.map { ~$0 })
-        serializedExclusions.removeAll()
         bridgeCache = BridgeCache()
         isInverted.toggle()
     }
@@ -427,12 +429,17 @@ public struct CharacterSet: Sendable {
         representation = .bitmap
     }
 
+    private var serializedWords: [UInt64] {
+        var result = words
+        for point in serializedDifferences {
+            result[point >> 6] ^= UInt64(1) << (point & 63)
+        }
+        return result
+    }
+
     public var bitmapRepresentation: Data {
         var data = Data()
-        var words = words
-        for point in serializedExclusions {
-            words[point >> 6] &= ~(UInt64(1) << (point & 63))
-        }
+        let words = serializedWords
         let emitsAllPlanes: Bool
         if case .predefined(.illegalCharacters) = representation {
             // The serialized builtin includes empty planes (memo Q6).
@@ -461,7 +468,7 @@ public struct CharacterSet: Sendable {
         let result = zip(left, right).map { operation($0, $1) }
         guard forcingBitmap || result != left else { return }
         membership = .bitmap(result)
-        serializedExclusions = serializedExclusions.filter { point in
+        serializedDifferences = serializedDifferences.filter { point in
             let word = point >> 6
             let bit = UInt64(1) << (point & 63)
             return (left[word] ^ result[word]) & bit == 0
@@ -472,7 +479,68 @@ public struct CharacterSet: Sendable {
         isInverted = false
     }
 
+    private mutating func materializeSupplementaryPlanes(touchedBy other: Self) {
+        materializeSupplementaryPlanes { other.hasSetBits(inPlane: $0) }
+    }
+
+    private mutating func materializeSupplementaryPlanes(where matches: (UInt8) -> Bool) {
+        let points = serializedDifferences.filter { matches(UInt8($0 >> 16)) }
+        guard !points.isEmpty else { return }
+        var result = words
+        for point in points {
+            result[point >> 6] ^= UInt64(1) << (point & 63)
+        }
+        membership = .bitmap(result)
+        serializedDifferences.subtract(points)
+        bridgeCache = BridgeCache()
+    }
+
+    // The range complement clears the retained supplementary blocks (memo Q30).
+    private mutating func intersectWithSupplementaryRangeComplement(_ range: Range<Int>) -> Bool {
+        guard range.lowerBound > 0xFFFF, !serializedDifferences.isEmpty,
+              serializedDifferences.contains(where: {
+                  ($0 >> 16) >= (range.lowerBound >> 16) &&
+                  ($0 >> 16) <= ((range.upperBound - 1) >> 16)
+              }) else { return false }
+        let planeWidth = Self.planeBytes / 8
+        var result = words
+        result.replaceSubrange(planeWidth..<result.count,
+                               with: repeatElement(0, count: result.count - planeWidth))
+        membership = .bitmap(result)
+        serializedDifferences.removeAll()
+        isInverted = false
+        representation = .bitmap
+        bridgeCache = BridgeCache()
+        return true
+    }
+
+    mutating func subtractMembership(_ other: Self) {
+        if !other.isInverted, case .range(let range) = other.representation,
+           intersectWithSupplementaryRangeComplement(range) { return }
+        combine(other) { $0 & ~$1 }
+    }
+
+    private mutating func restoreWrappedLeadingSingleton(removing other: Self) {
+        guard case .range(let range) = other.representation, range.count == 1 else { return }
+        let tail = range.lowerBound
+        let head = tail & ~0xFFFF
+        guard tail == head + 0xFFFF,
+              serializedDifferences.contains(tail), serializedDifferences.contains(head),
+              serializedDifferences.lazy.filter({ $0 >> 16 == tail >> 16 }).count == 2 else { return }
+        // Removing the trailing singleton of a wrapped pair restores the leading bit (Q30).
+        serializedDifferences.remove(head)
+        bridgeCache = BridgeCache()
+    }
+
+    mutating func removeString(_ other: Self) {
+        restoreWrappedLeadingSingleton(removing: other)
+        materializeSupplementaryPlanes(touchedBy: other)
+        combine(other) { $0 & ~$1 }
+    }
+
     mutating func intersect(_ other: Self) {
+        if other.isInverted, case .range(let range) = other.representation,
+           intersectWithSupplementaryRangeComplement(range) { return }
         let previousPlanes = storedPlanes
         for plane in UInt8(1)...16 where storedPlanes & (UInt32(1) << plane) != 0 {
             if !other.hasMember(inPlane: plane) {
@@ -499,6 +567,7 @@ public struct CharacterSet: Sendable {
 
     @discardableResult
     public mutating func insert(_ character: Unicode.Scalar) -> (inserted: Bool, memberAfterInsert: Unicode.Scalar) {
+        materializeSupplementaryPlanes { $0 == UInt8(character.value >> 16) }
         if !contains(character) {
             mutatePoint(character.value, inserting: true)
             representation = .bitmap
@@ -510,7 +579,13 @@ public struct CharacterSet: Sendable {
 
     @discardableResult
     public mutating func remove(_ character: Unicode.Scalar) -> Unicode.Scalar? {
-        guard contains(character) else { return nil }
+        let wasMember = contains(character)
+        let point = Int(character.value)
+        if !serializedDifferences.isEmpty {
+            restoreWrappedLeadingSingleton(removing: Self(points: point..<(point + 1)))
+        }
+        materializeSupplementaryPlanes { $0 == UInt8(character.value >> 16) }
+        guard wasMember else { return nil }
         mutatePoint(character.value, inserting: false)
         representation = .bitmap
         isInverted = false
@@ -518,7 +593,7 @@ public struct CharacterSet: Sendable {
     }
 
     private mutating func mutatePoint(_ scalar: UInt32, inserting: Bool) {
-        serializedExclusions.remove(Int(scalar))
+        serializedDifferences.remove(Int(scalar))
         bridgeCache = BridgeCache()
         switch membership {
         case .points(var points):
@@ -544,7 +619,7 @@ public struct CharacterSet: Sendable {
         if case .points(let left) = lhs.membership, case .points(let right) = rhs.membership {
             return left == right
         }
-        guard lhs.words == rhs.words else { return false }
+        guard lhs.serializedWords == rhs.serializedWords else { return false }
         let differingPlanes = lhs.storedPlanes ^ rhs.storedPlanes
         // An explicit zero block affects equality, while occupied planes already agree.
         for plane in UInt8(1)...16 where differingPlanes & (UInt32(1) << plane) != 0 {
@@ -553,5 +628,7 @@ public struct CharacterSet: Sendable {
         return true
     }
 
-    public func hash(into hasher: inout Hasher) { hasher.combine(words) }
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(words.prefix(Self.planeBytes / 8))
+    }
 }

@@ -488,9 +488,32 @@ entries, not as members.
   hash comparisons use a bitmap rebuilt from public membership in those
   two planes.
 
+- Q30. In `cross_plane_exclusion_lifecycle_value` and
+  `cross_plane_exclusion_lifecycle_mutable`, copying and bridging preserve
+  the original membership and serialized exclusions. Codable and keyed
+  archive decoding reconstruct membership from the bitmap and compare equal
+  to the original. A bitmap rebuilt from membership instead compares unequal
+  and hashes alike. Inversion complements membership and the serialized bits
+  separately. The sampled union and scalar or string insertion materialize the
+  affected plane's serialized exclusions before adding the member. Scalar and
+  string removal also materialize the plane before clearing the member.
+  Intersection with the inverted supplementary singleton and subtraction of
+  the singleton both clear sampled supplementary membership through U+30000,
+  and retain zero blocks for planes 1 and 2. The probes do not record BMP
+  membership or the serialized plane-three block. Removing the last scalar
+  of plane two restores the first bit for the adjacent pair but not for the
+  longer run.
+
+## Not probed
+
+- After the adjacent cross-plane insertion in Q29, subtract
+  CharacterSet(charactersIn: U+20000...U+20000) or intersect with its inverse.
+  Record BMP and plane-three membership and the bitmap blocks in those planes.
+  The implementation clears supplementary membership and retains stored blocks.
+
 ## Probe coverage
 
-`make conform FILTER=Foundation/CharacterSet` reported 557/557 public probes
+`make conform FILTER=Foundation/CharacterSet` reported 559/559 public probes
 passing on the Nashi target. The related runs reported 2071/2071 for
 Foundation/NSString, 464/464 for Foundation/Locale, and 1010/1132 for Foundation/String.
 None of the String failures appear in the recorded passing list.

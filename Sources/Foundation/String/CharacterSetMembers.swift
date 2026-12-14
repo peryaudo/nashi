@@ -39,7 +39,7 @@ extension CharacterSet: SetAlgebra, Hashable {
 
     public mutating func remove(charactersIn string: String) {
         let units = string._bridgeToObjectiveC().units
-        subtract(CharacterSet(units: units, projectingMixedString: false))
+        removeString(CharacterSet(units: units, projectingMixedString: false))
     }
 
     @discardableResult
@@ -69,7 +69,7 @@ extension CharacterSet: SetAlgebra, Hashable {
         return result
     }
 
-    public mutating func subtract(_ other: Self) { combine(other) { $0 & ~$1 } }
+    public mutating func subtract(_ other: Self) { subtractMembership(other) }
 
     public func symmetricDifference(_ other: Self) -> Self {
         var result = self
