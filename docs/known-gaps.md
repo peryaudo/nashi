@@ -146,6 +146,16 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 
 - 2026-12-13 `Foundation/NSIndexSet` ([coding](spec/Foundation/NSIndexSet.md#on-the-target)). On the saved target results, `tools/conform --results` reported 340/340 PASS and 1/1 PASS for each of the ten new `Foundation/ValueClasses` coder probes. [Open cases](spec/Foundation/NSIndexSet.md#not-probed) include a coder leaving an unkeyed field unwritten, packed negative lengths outside the first word, membership after a wrapping insertion and round trips with stored negative locations. Archive interchange with iOS remains unverified.
 
+## Foundation/ProcessInfo
+
+`Foundation/ProcessInfo/a5_expiring_entry_order` varies because it compares the
+caller's return from `performExpiringActivity` with entry into its block, which
+runs asynchronously on iOS. There is no synchronization that orders those two
+events. The probe appends `returned` after the call returns and `entered` from
+the block on another thread. The lock protects the event list, but either thread
+can acquire it first. The simulator golden records `returned` followed by
+`entered` for that run. See the [ProcessInfo memo](spec/Foundation/ProcessInfo.md).
+
 ## ObjC runtime (`ThirdParty/objc4`, the ELF port)
 
 - 2026-11-28 `M2/bridge-minimal` (cycle 28, seven open; `harness/review-findings.jsonl`): four members without a documentation page, which stay (PROMPT.md §2.3a); `NSMutableArray`, `NSDictionary`, `NSSet`, `NSEnumerator` are empty classes.
