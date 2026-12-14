@@ -422,19 +422,8 @@ No rule generates the rendering; each construct below is its own datum, recorded
 
 ### U. Other
 
-- U9. `ANYKEY`, `UTI-CONFORMS-TO`, `UTI-EQUALS`: whether the format parses outside Spotlight and
-  what `evaluate(with:)` gives. Only the pairs already probed are asked; no further pair of
-  declared types is to be recorded (ADR-0211). Unspecified: confirm with a probe, for the
-  inputs of `evaluate_uti_equality_identifiers` and `evaluate_uti_conformance_direction`:
-  - `UTI-EQUALS` of `public.png` against `PUBLIC.PNG`: (a) true, identifiers compare without
-    regard to case; (b) false, the comparison is of the exact strings.
-  - `UTI-EQUALS` of `public.png` against `public.image` and against an undeclared identifier:
-    false expected; a true would show a relation other than equality.
-  - `UTI-CONFORMS-TO` of an undeclared identifier against itself: (a) true, an identifier
-    conforms to itself whether declared or not; (b) false, conformance needs a declared type.
-  - `UTI-CONFORMS-TO` of `public.png` against `PUBLIC.IMAGE`: whether case is folded before the
-    hierarchy is consulted. This pair and the others of different identifiers are answered by
-    the hierarchy and are not implemented in this area.
+- U9. The records cover parsing, rendering and the evaluated identifier pairs below.
+  No record of the declared types or further hierarchy pairs is needed here (ADR-0211).
 
 ## Answers of the oracle run
 
@@ -498,12 +487,24 @@ Records named below are public goldens under `conformance/goldens/Foundation/NSP
   evaluation and the supplied bindings for explicit evaluation. The independent,
   null-equivalence, and constructed-compound binding records check replacement across
   independent copies and compare replacement to direct evaluation.
+  `variables_substituted_block` records that plain evaluation of the bound block
+  sees no saved limit, explicit evaluation sees the supplied limit, and plain
+  evaluation of the original template still sees no limit.
 - E13–E15. `comparison_custom_selector` exposes the selector and applies its Boolean
-  result. `evaluate_date` orders dates. The `expression_kind_*`, `expression_set_*`,
+  result. `selector_name_explicit_operator` records the custom operator and the
+  supplied `hasPrefix:` selector. For parsed and directly constructed built-in comparisons,
+  `selector_names_parsed` and `selector_names_constructed` record `compare:` for ordering
+  and BETWEEN, `isEqual:` for equality and inequality, `matches:` and `like:` for their
+  corresponding operators, `rangeOfString:options:` for BEGINSWITH and ENDSWITH, and
+  `containsObject:` for IN and CONTAINS. The returned selectors differ from the nil
+  behavior described in C5. `evaluate_date` orders dates. The `expression_kind_*`, `expression_set_*`,
   `expression_conditional_false`, and `expression_block_alias` records cover construction
   and evaluation. `expression_kind_subquery` preserves the outer binding. The
   `function_*` records give one result per predefined function, including the
   `randomn:` name in `function_random_bound` and the return classes for time and randomness.
+  `expression_object_selector_arguments` records object arguments in source order at
+  arities zero through three. `expression_object_selector_nil` records nil for the empty
+  argument and a nonnil result from the same selector for the nonempty argument.
 - C1–C4. The `equality_*` records equate equivalent parsed and constructed comparisons,
   and distinguish blocks, including a block and its copy. The `copy_*` records show
   that a value predicate copies as itself and that comparison, compound, and expression
@@ -517,8 +518,11 @@ Records named below are public goldens under `conformance/goldens/Foundation/NSP
 - U9. `parser_anykey` records parsing and rendering only. `parser_uti_equals` records the
   rendering of `UTI-EQUALS` and true for two identical identifiers (`public.png`).
   `parser_uti_conforms` records the rendering of `UTI-CONFORMS-TO` and true for `public.png`
-  against `public.image`; that evaluation is a conformance between different identifiers and
-  stays unimplemented here (ADR-0211).
+  against `public.image`. `evaluate_uti_equality_identifiers` records true for `public.png`
+  against `PUBLIC.PNG` and false against `public.image` and the undeclared identifier.
+  `evaluate_uti_conformance_direction` records true for the undeclared identifier against
+  itself and for `public.png` against `PUBLIC.IMAGE`. Conformance between different
+  identifiers stays unimplemented here (ADR-0211).
 
 The public compile goldens require `SendableMetatype` on both predicate subclasses and
 record the `NSExpression.init(block:arguments:)` initializer
@@ -608,28 +612,11 @@ from the crashing run. Recorder conversion errors are probe errors.
 - `NSCoding` records establish round-trip behavior and the evaluation gate. Interoperability
   would require recording the archive keys and allowed classes for each expression kind and
   predicate class, including nested classes and absent bindings.
-- Record the built-in comparison selectors by name, or distinguish a null Objective-C
-  selector from a named selector using a public API. The presence records do not settle
-  what selector callers can use.
-- Pending oracle records: `expression_object_selector_arguments` checks whether object
-  selectors receive all arguments in source order at arities zero through three.
-  `expression_object_selector_nil` checks whether an object selector returning nil yields
-  nil to the caller, using a nonnil return from the same selector as a control.
-- The UTI pairs of `evaluate_uti_equality_identifiers` and
-  `evaluate_uti_conformance_direction` have no golden yet; U9 lists the answers they settle.
-  No other pair of type identifiers is to be probed in this area: the hierarchy belongs to a
-  later UniformTypeIdentifiers area (ADR-0211).
-- Unspecified: confirm with a probe. For a comparison built without a selector, the
-  `customSelector` value is one of these: (a) a selector named after the operator, such as
-  `isEqual:` for `==`; (b) one shared placeholder selector for every operator; (c) a value
-  that is nonnil in Swift but has an empty name. Record the selector's name for each
-  `NSComparisonPredicate.Operator` with `NSStringFromSelector`, both for comparisons parsed
-  from a format and for those built with
-  `init(leftExpression:rightExpression:modifier:type:options:)`.
-- Pending oracle record: `variables_substituted_block` distinguishes saved bindings from
-  absent bindings when evaluating a substituted block, checks whether explicit bindings take
-  precedence, and observes the original template after substitution. The holdout covers the
-  same binding behavior with different values.
+- `NSExpression.init(forFunction:selectorName:arguments:)` has object selector records
+  through arity three. For selectors taking four or more object arguments, record whether
+  the call succeeds and whether the receiver sees every argument in source order.
+- For a block predicate substituted with a nonempty dictionary, record whether plain
+  evaluation passes nil or a nonnil dictionary to the block and record any keys it holds.
 - For custom Swift subclasses, record copy and substitution identity and whether overriding
   `evaluate(with:)` changes compound evaluation.
 

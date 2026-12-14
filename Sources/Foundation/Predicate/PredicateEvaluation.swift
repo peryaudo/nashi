@@ -228,7 +228,7 @@ internal func predicateCast(_ value: Any?, to name: String) -> Any? {
 internal func predicateInvoke(_ value: Any?, _ name: String, _ args: [Any?]) -> Any? {
     guard let object = value as? NSObject else { return nil }
     let selector = Selector(name)
-    if predicateMethod(object, selector, arity: args.count, returning: "@") == nil {
+    guard let method = predicateMethod(object, selector, arity: args.count, returning: "@") else {
         // NSString's casing properties are accessible through Swift on Nashi.
         if let string = object as? NSString, args.isEmpty {
             if name == "uppercaseString" { return string.uppercased }
@@ -240,6 +240,12 @@ internal func predicateInvoke(_ value: Any?, _ name: String, _ args: [Any?]) -> 
     case 0: return object.perform(selector)?.takeUnretainedValue()
     case 1: return object.perform(selector, with: args[0])?.takeUnretainedValue()
     case 2: return object.perform(selector, with: args[0], with: args[1])?.takeUnretainedValue()
+    case 3:
+        typealias Call = @convention(c) (AnyObject, Selector, AnyObject?, AnyObject?, AnyObject?)
+            -> Unmanaged<AnyObject>?
+        let call = unsafeBitCast(method_getImplementation(method), to: Call.self)
+        let objects = args.map { $0.map { $0 as AnyObject } }
+        return call(object, selector, objects[0], objects[1], objects[2])?.takeUnretainedValue()
     default: nashiUnimplemented("NSExpression.expressionValue(with:context:)")
     }
 }

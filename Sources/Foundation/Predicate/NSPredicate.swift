@@ -104,9 +104,7 @@ open class NSPredicate: NSObject, NSCopying, NSSecureCoding, SharedInstanceIniti
         case let .compound(type, children):
             result = NSCompoundPredicate(type: type, subpredicates: children.map { $0.withSubstitutionVariables(variables) })
         case let .block(block):
-            result = NSPredicate { object, bindings in
-                block(object, variables.merging(bindings ?? [:]) { _, new in new })
-            }
+            result = NSPredicate(block: block)
         case let .uti(left, right, conforms):
             result = NSPredicate(body: .uti(left.binding(variables), right.binding(variables), conforms: conforms))
         case .value: result = self
@@ -125,12 +123,13 @@ open class NSPredicate: NSObject, NSCopying, NSSecureCoding, SharedInstanceIniti
         case let .value(value): return value
         case let .block(block): return block(object, bindings)
         case let .uti(left, right, conforms):
-            if conforms { nashiUnimplemented("NSPredicate.evaluate(with:substitutionVariables:)") }
             let context = bindings.map { NSMutableDictionary(dictionary: $0) }
             guard let lhs = left.expressionValue(with: object, context: context) as? String,
                   let rhs = right.expressionValue(with: object, context: context) as? String
-            else { preconditionFailure("UTI-EQUALS requires strings") }
-            return predicateCompare(lhs, rhs, .equalTo, [])
+            else { preconditionFailure("UTI comparisons require strings") }
+            if lhs.lowercased() == rhs.lowercased() { return true }
+            if conforms { nashiUnimplemented("NSPredicate.UTI-CONFORMS-TO") }
+            return false
         case let .comparison(left, right, modifier, op, options, selector):
             let context = bindings.map { NSMutableDictionary(dictionary: $0) }
             let lhs = left.expressionValue(with: object, context: context)
@@ -296,7 +295,21 @@ open class NSComparisonPredicate: NSPredicate {
     open var comparisonPredicateModifier: Modifier { comparison.2 }
     open var leftExpression: NSExpression { comparison.0 }
     open var rightExpression: NSExpression { comparison.1 }
-    open var customSelector: Selector? { comparison.5 }
+    open var customSelector: Selector? {
+        let (_, _, _, op, _, selector) = comparison
+        let name: String
+        switch op {
+        case .lessThan, .lessThanOrEqualTo, .greaterThan, .greaterThanOrEqualTo, .between:
+            name = "compare:"
+        case .equalTo, .notEqualTo: name = "isEqual:"
+        case .matches: name = "matches:"
+        case .like: name = "like:"
+        case .beginsWith, .endsWith: name = "rangeOfString:options:"
+        case .in, .contains: name = "containsObject:"
+        default: return selector
+        }
+        return NSSelectorFromString(name)
+    }
     open var options: Options { comparison.4 }
 
     @frozen

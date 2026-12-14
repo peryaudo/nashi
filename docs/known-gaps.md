@@ -701,6 +701,7 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
   `comparison_case`, and `comparison_direct` report a nonnil `customSelector` for
   built-in comparisons. The public records omit its identity, and the documented
   nil behavior remains in use for comparisons created without a selector.
+- 2026-12-14 `Foundation/NSPredicate`:
   `UTI-CONFORMS-TO` between two different identifiers needs the hierarchy of
   uniform type identifiers, which this area does not carry (ADR-0211); it is
   `nashiUnimplemented("NSPredicate.UTI-CONFORMS-TO")` until a UniformTypeIdentifiers
