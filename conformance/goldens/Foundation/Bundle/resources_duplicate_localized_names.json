@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Bundle/resources_duplicate_localized_names",
+  "records": [
+    {
+      "key": "paths",
+      "kind": "value",
+      "value": ["duplicate.txt", "en.lproj/duplicate.txt", "Base.lproj/duplicate.txt"]
+    },
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["Base.lproj/duplicate.txt", "duplicate.txt", "en.lproj/duplicate.txt"]
+    },
+    {
+      "key": "explicit",
+      "kind": "value",
+      "value": ["duplicate.txt", "fr.lproj/duplicate.txt"]
+    },
+    {
+      "key": "explicitSorted",
+      "kind": "value",
+      "value": ["duplicate.txt", "fr.lproj/duplicate.txt"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5db25528e7dbc84f28babe9aa8d089448939e2db1817ff7c8e35268b5f4a56ad"
+}

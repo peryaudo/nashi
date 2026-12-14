@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Bundle/preferred_region_tie",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": ["en-GB"]
+    },
+    {
+      "key": "reversed",
+      "kind": "value",
+      "value": ["en-GB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "568fc7fc660e5c13c32baa9a3787f9a34a1bcd280df0bfb8deef608b0ad164d2"
+}

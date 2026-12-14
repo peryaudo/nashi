@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Bundle/resources_named_overlay",
+  "records": [
+    {
+      "key": "paths",
+      "kind": "value",
+      "value": ["overlay.txt", "en.lproj/overlay.txt", "Base.lproj/overlay.txt"]
+    },
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["Base.lproj/overlay.txt", "en.lproj/overlay.txt", "overlay.txt"]
+    },
+    {
+      "key": "explicit",
+      "kind": "value",
+      "value": ["overlay.txt", "fr.lproj/overlay.txt"]
+    },
+    {
+      "key": "explicitSorted",
+      "kind": "value",
+      "value": ["fr.lproj/overlay.txt", "overlay.txt"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "769d570c7040860ead38bb10ab1580f81e0bcc333b403c36cdebf1bcefb4e6f9"
+}

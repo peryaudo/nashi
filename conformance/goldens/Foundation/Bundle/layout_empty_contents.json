@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Bundle/layout_empty_contents",
+  "records": [
+    {
+      "key": "rootInfo",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "resourceDirectory",
+      "kind": "value",
+      "value": "Contents/Resources"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "102374a41f53ea9a0316e4049a00d23c945ba12b8261f2446549c8db85340f49"
+}

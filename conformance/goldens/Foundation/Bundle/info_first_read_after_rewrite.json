@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Bundle/info_first_read_after_rewrite",
+  "records": [
+    {
+      "key": "firstRead",
+      "kind": "value",
+      "value": "after"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "334bc9d9d97f0f5a6a5efa3070075749e756e91ec03a94b824ad5bfef37e872d"
+}

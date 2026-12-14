@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Bundle/resources_accent_normalization",
+  "records": [
+    {
+      "key": "scalarOrder",
+      "kind": "value",
+      "value": [
+        [101, 97, 103, 108, 101, 46, 116, 120, 116],
+        [69, 769, 99, 108, 97, 105, 114, 46, 116, 120, 116],
+        [101, 769, 116, 97, 103, 101, 46, 116, 120, 116],
+        [69, 769, 116, 111, 105, 108, 101, 46, 116, 120, 116]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0740232aa2e9c022003fcdd3c5b91ad3cfbfdf3462a87eb2446afa9614638c3"
+}

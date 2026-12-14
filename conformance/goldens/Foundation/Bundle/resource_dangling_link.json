@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Bundle/resource_dangling_link",
+  "records": [
+    {
+      "key": "single",
+      "kind": "value",
+      "value": "alias.txt"
+    },
+    {
+      "key": "paths",
+      "kind": "value",
+      "value": ["alias.txt"]
+    },
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["alias.txt"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48498fc44632f8043ed2d210ff5df2be3e2b88d196da834c644eef1e5380d4e2"
+}

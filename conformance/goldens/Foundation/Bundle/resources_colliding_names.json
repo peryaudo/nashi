@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Bundle/resources_colliding_names",
+  "records": [
+    {
+      "key": "paths",
+      "kind": "value",
+      "value": ["itemd4fzb11e61.txt", "sentinel.txt", "item44cz127690.txt"]
+    },
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["item44cz127690.txt", "itemd4fzb11e61.txt", "sentinel.txt"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bfbcaf34b4c483a68936b2b548a332fdb360e2fa06b9e076b98b149d10a31b0"
+}

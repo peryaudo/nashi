@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Bundle/resources_nil_localization_without_global",
+  "records": [
+    {
+      "key": "implicit",
+      "kind": "value",
+      "value": ["selected.txt"]
+    },
+    {
+      "key": "nilLocalization",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "385c8106a3993e61fc5d18961f4c9d0d17acf61978a3198bf135476aee40cfb6"
+}
