@@ -708,6 +708,13 @@ public struct Locale : Hashable, Equatable, Sendable {
         LocaleCache.cache.preferredLanguages(forCurrentUser: false)
     }
 
+#if !FOUNDATION_FRAMEWORK
+    @_spi(NashiFoundation)
+    public static func _setApplicationPreferredLanguages(_ languages: [String]?) {
+        LocaleCache.setApplicationPreferredLanguages(languages)
+    }
+#endif
+
     /// Returns a list of the user’s preferred locales, as specified in Language & Region settings, taking into account any per-app language overrides.
     @available(FoundationPreview 6.2, *)
     public static var preferredLocales: [Locale] {

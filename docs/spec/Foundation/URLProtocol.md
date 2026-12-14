@@ -95,9 +95,9 @@ with independent inputs.
   describes the setter. The Swift properties are read-only, so it is recorded in `api-docs` only.
 - `URLProtocolClient` is an Objective-C protocol (`NSURLProtocolClient`) with all eight members
   required.
-- `URLCache.StoragePolicy` (declared by `Foundation/URLCache`) behaves as an open enumeration:
-  the oracle recorded raw values 0, 1 and 2 for the named cases and preserved the unnamed raw
-  values tested (U12).
+- `Foundation/URLCache` imports the open Objective-C enumeration `NSURLCacheStoragePolicy`
+  and aliases it as `URLCache.StoragePolicy` for the client callback. The oracle recorded
+  raw values 0, 1 and 2 for the named cases and preserved the unnamed raw values tested (U12).
 
 ## Behavior the documentation states
 
@@ -197,7 +197,7 @@ Storage policy (D-policy and its case pages)
   The baseline probe replaces the header's leading language tag with a placeholder only
   when it matches the first effective preference. It preserves the remaining header tokens
   and weights. The refreshed baseline golden records the unnormalized French header
-  `fr-CA,fr;q=0.9`. Target conformance records `<preferred language>,en;q=0.9`.
+  `fr-CA,fr;q=0.9`. Target conformance records `<preferred language>`.
   The oracle recorded that an override of the volatile argument domain's AppleLanguages value
   became the effective [Locale.preferredLanguages](https://developer.apple.com/documentation/foundation/locale/preferredlanguages)
   list in both probes. `canonical_accept_language_short` records `fr-CA,fr;q=0.9` for
@@ -211,14 +211,18 @@ Storage policy (D-policy and its case pages)
   effective preferences are `[ja-JP, en-GB]`. List length alone cannot explain these answers.
   The probes do not distinguish state retained across requests from another source of the
   French header.
-  All five explicit-list probes require a preference fixture that controls
-  `Locale.preferredLanguages` on both platforms. The oracle fixture uses the volatile argument
-  domain of `UserDefaults`, which the target lacks. Their target coverage is pending a shared
-  preference fixture or support for that domain and for Locale to read it.
+  The target uses the standard `UserDefaults` volatile argument domain's `AppleLanguages`
+  override for `Locale.preferredLanguages`. This lets the explicit-list probes use the
+  same preference fixture as the simulator.
+  Target conformance matches the two French-first explicit lists. The three Japanese-first
+  cases all produce `ja-JP,ja;q=0.9` on the target.
+  `canonical_explicit_accept` records that an explicit `Accept: application/json` survives
+  canonicalization.
 - U4. `equivalence_identical`, `equivalence_method`, `equivalence_header`, `equivalence_body` and
   `equivalence_policy` return true. `equivalence_host_case`, `equivalence_scheme_case`,
   `equivalence_root_slash` and `equivalence_relative` also return true. `equivalence_path` and
-  `equivalence_fragment` return false.
+  `equivalence_fragment` return false. `equivalence_default_port` records false when one
+  URL spells the default port.
 - U5. `property_identity` records the same retained mutable string. The `property_value_*`
   probes record strings, numbers, data, dates, arrays, dictionaries and custom objects surviving
   lookup. `property_case_sensitive` distinguishes case and `property_empty_key` accepts an empty
@@ -313,10 +317,9 @@ Additional direct-call cases remain unprobed.
   process would test whether the process's earlier requests affect the header. Script tags and
   additional regional tags are needed to determine when the exact tag is kept.
 - Base canonicalization of a request with a custom scheme. The implementation applies the
-  observed defaults only to HTTP and HTTPS. The new explicit Accept header probes await oracle results.
+  observed defaults only to HTTP and HTTPS.
 - Base cache equivalence for nil URLs and escapes in paths, queries or hosts. Normalization is
-  limited to scheme and host case and empty HTTP(S) root paths. The new default-port probes
-  await oracle results.
+  limited to scheme and host case and empty HTTP(S) root paths.
 - Property archives containing coding objects outside the property-list types, or nested
   property lists mixing dates, data and containers. The implementation archives property-list
   values. Equal-but-distinct custom property objects should also be compared to determine the

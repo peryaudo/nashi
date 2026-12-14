@@ -2,7 +2,7 @@
 // Documented behavior and oracle observations: docs/spec/Foundation/UserDefaults.md.
 
 import ObjectiveC
-import FoundationEssentials
+@_spi(NashiFoundation) import FoundationEssentials
 internal import Synchronization
 internal import NashiRuntime
 
@@ -233,6 +233,9 @@ open class UserDefaults: NSObject {
                     volatileNames.append(domainName)
                 }
                 volatile[domainName] = values
+                if domainName == Self.argumentDomain, self === Self.standardInstance {
+                    Locale._setApplicationPreferredLanguages(argumentValues["AppleLanguages"] as? [String])
+                }
             }
         }
         postChange()
@@ -248,6 +251,9 @@ open class UserDefaults: NSObject {
         Self.shared.withLock { _ in
             volatile.removeValue(forKey: domainName)
             volatileNames.removeAll { $0 == domainName }
+            if domainName == Self.argumentDomain, self === Self.standardInstance {
+                Locale._setApplicationPreferredLanguages(argumentValues["AppleLanguages"] as? [String])
+            }
         }
         postChange()
     }

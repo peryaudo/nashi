@@ -891,6 +891,15 @@ prefix. Map NaN to the Unix epoch and clamp other values to the inferred signed
 
 Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.
 
+### `locale-application-preferred-languages`
+
+Allow Foundation to publish the standard UserDefaults argument-domain language
+override to Locale. User-wide and default preferences retain their existing source.
+See `docs/spec/Foundation/URLProtocol.md`, U3.
+
+Files changed: `Sources/FoundationEssentials/Locale/Locale.swift` and
+`Sources/FoundationEssentials/Locale/Locale_Cache.swift`.
+
 ### `file-manager-creation-date-permissions`
 
 Keep successful creation-date writes in a process-wide inode metadata table.

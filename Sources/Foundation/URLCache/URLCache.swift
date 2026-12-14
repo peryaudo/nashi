@@ -199,18 +199,7 @@ open class URLCache: NSObject, @unchecked Sendable {
 }
 
 extension URLCache {
-    // O1: the NSUInteger-backed policy preserves unnamed raw values.
-    @frozen public struct StoragePolicy: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-        public static let allowed = StoragePolicy(rawValue: 0)!
-        public static let allowedInMemoryOnly = StoragePolicy(rawValue: 1)!
-        public static let notAllowed = StoragePolicy(rawValue: 2)!
-
-        public let rawValue: UInt
-
-        public init?(rawValue: UInt) {
-            self.rawValue = rawValue
-        }
-    }
+    public typealias StoragePolicy = NSURLCacheStoragePolicy
 }
 
 @objc(NSCachedURLResponse)

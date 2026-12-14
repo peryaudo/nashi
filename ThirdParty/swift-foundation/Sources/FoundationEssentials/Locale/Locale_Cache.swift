@@ -298,8 +298,17 @@ struct LocaleCache : Sendable, ~Copyable {
         return (prefs, true)
     }
 
+    private static let applicationPreferredLanguages = Mutex<[String]?>(nil)
+
+    static func setApplicationPreferredLanguages(_ languages: [String]?) {
+        applicationPreferredLanguages.withLock { $0 = languages }
+    }
+
     func preferredLanguages(forCurrentUser: Bool) -> [String] {
-        ["en"]
+        if !forCurrentUser, let languages = Self.applicationPreferredLanguages.withLock({ $0 }) {
+            return languages
+        }
+        return ["en"]
     }
 
     func preferredLocale() -> String? {
