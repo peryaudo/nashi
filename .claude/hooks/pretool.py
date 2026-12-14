@@ -470,6 +470,9 @@ INLINE_WRITES = re.compile(r"open\(|write|unlink|remove|rename|truncate|copy|mov
 PATH_READS = {"read_text", "read_bytes", "exists", "stat", "lstat", "is_file", "is_dir",
               "is_symlink", "is_socket", "is_fifo", "is_block_device", "is_char_device", "readlink"}
 PATH_WRITES = {"touch", "mkdir", "rmdir", "replace", "symlink_to", "hardlink_to", "chmod", "lchmod"}
+OS_READS = {"access", "stat", "lstat", "readlink", "listdir", "scandir"}
+OS_PATH_READS = {"exists", "lexists", "isfile", "isdir", "islink", "ismount",
+                 "getsize", "getatime", "getmtime", "getctime"}
 PYTHON_FILE_CALLS = re.compile(r"\bopen\s*\(|\bshutil\s*\.|\.(?:"
                                + "|".join(sorted(PATH_READS | PATH_WRITES)) + r")\s*\(")
 HARNESS_DIRECTORY_LITERAL = re.compile(r"""(['"])((?:[\w./-]*/)?(?:\.claude|harness|tools))/?\1""")
@@ -491,6 +494,12 @@ def literal_read_path(call):
     func = call.func
     if isinstance(func, ast.Name) and func.id == "open" and 1 <= len(call.args) <= 6 and read_mode(call, 1):
         return call.args[0]
+    if isinstance(func, ast.Attribute):
+        module = func.value
+        if (isinstance(module, ast.Name) and module.id == "os" and func.attr in OS_READS
+                or isinstance(module, ast.Attribute) and module.attr == "path"
+                and isinstance(module.value, ast.Name) and module.value.id == "os" and func.attr in OS_PATH_READS):
+            return call.args[0] if call.args else next((kw.value for kw in call.keywords if kw.arg == "path"), None)
     if not isinstance(func, ast.Attribute) or not isinstance(func.value, ast.Call):
         return None
     path = func.value
@@ -505,7 +514,7 @@ def literal_read_path(call):
     return None
 
 
-def mask_python_reads(source):
+def mask_python_reads(source, legacy_write):
     """Blank only proven read operands, leaving other occurrences of the path visible."""
     try:
         tree = ast.parse(source)
@@ -513,15 +522,25 @@ def mask_python_reads(source):
         return source
     data = bytearray(source, "utf-8")
     offsets = [0, *(m.end() for m in re.finditer(rb"\r\n?|\n", data))]
+    file_call = False
     for call in ast.walk(tree):
         if not isinstance(call, ast.Call):
             continue
+        func = call.func
+        if isinstance(func, ast.Attribute):
+            receiver = func.value
+            string_replace = (func.attr == "replace" and isinstance(receiver, ast.Constant)
+                              and isinstance(receiver.value, (str, bytes)))
+            file_call |= (not string_replace and func.attr in PATH_READS | PATH_WRITES | {"open"}
+                          or isinstance(receiver, ast.Name) and receiver.id == "shutil")
+        elif isinstance(func, ast.Name):
+            file_call |= func.id == "open"
         path = literal_read_path(call)
         if isinstance(path, ast.Constant) and isinstance(path.value, str):
             start = offsets[path.lineno - 1] + path.col_offset
             end = offsets[path.end_lineno - 1] + path.end_col_offset
             data[start:end] = b" " * (end - start)
-    return data.decode("utf-8")
+    return data.decode("utf-8") if legacy_write or file_call else ""
 
 
 def inline_writes(prog, args, harness_rule):
@@ -540,9 +559,10 @@ def inline_writes(prog, args, harness_rule):
         if flag not in {"-c", "-e"}:
             continue
         python = harness_rule and prog in {"python", "python3"} and flag == "-c"
-        if INLINE_WRITES.search(source) or (python and PYTHON_FILE_CALLS.search(source)):
+        legacy_write = bool(INLINE_WRITES.search(source))
+        if legacy_write or (python and PYTHON_FILE_CALLS.search(source)):
             if python:
-                source = mask_python_reads(source)
+                source = mask_python_reads(source, legacy_write)
                 # A protected directory literal may be the base of a path assembled at runtime.
                 paths.extend(match[2] + "/" for match in HARNESS_DIRECTORY_LITERAL.finditer(source))
             paths.extend(re.findall(r"[\w./-]+", source))

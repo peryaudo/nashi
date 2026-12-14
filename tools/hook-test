@@ -488,6 +488,13 @@ def python_read_cases():
         ('from pathlib import Path; Path("tools/check").read_bytes()', ""),
         ('from pathlib import Path; Path("tools/check").exists()', ""),
         ('import pathlib; pathlib.Path("tools/check").stat()', ""),
+        ('import os; print(os.path.exists("tools/check"))', ""),
+        ('import os; os.stat("tools/check")', ""),
+        ('import os; os.lstat("tools/check"); os.path.getsize("tools/check")', ""),
+        ('print("tools/check".replace("a", "b"))', ""),
+        ('import os; os.replace("tools/check", "temp")', harness_reason),
+        ('from pathlib import Path; Path("tools/check").replace("temp")', harness_reason),
+        ('import os; os.stat("tools/check"); os.chmod("tools/check", 0o644)', harness_reason),
         ('from pathlib import Path; Path("tools/check").open("rb").read()', ""),
         ('open("tools/check", "w")', harness_reason),
         ('open("tools/check", "a")', harness_reason),
@@ -507,6 +514,21 @@ def python_read_cases():
         ('import shutil; shutil.rmtree("tools/subdir")', harness_reason),
         ('open("tools/check").read(); open("tools/check", "w")', harness_reason),
     ]
+    timed_suites = (
+        r'tools/build --build-tests && /usr/bin/time -f "unit wall: %e seconds" '
+        r'conformance/ProbeKit/check-suites $(python3 -c "import ast; t=ast.parse(open(\"tools/check\").read()); '
+        r'print(next(ast.literal_eval(n.value.func.value) for n in t.body if isinstance(n, ast.Assign) '
+        r'and any(isinstance(a, ast.Name) and a.id == \"TEST_SUITES\" for a in n.targets)))")'
+    )
+    substitution_cases = [
+        (timed_suites, ""),
+        (timed_suites.replace(r'open(\"tools/check\")', r'open(\"tools/check\", \"w\")'), harness_reason),
+        (timed_suites.replace(r'open(\"tools/check\")', r'open(\"tools/check\", \"a\")'), harness_reason),
+        (timed_suites.replace("import ast; ", r'import ast; mode=\"r\"; ').replace(
+            r'open(\"tools/check\")', r'open(\"tools/check\", mode)'), harness_reason),
+        (timed_suites.replace("import ast; ", "import ast; from pathlib import Path; ").replace(
+            r'open(\"tools/check\").read()', r'Path(\"tools/check\").write_text(\"x\")'), harness_reason),
+    ]
     for role in ("implementer", "probe-author"):
         cases = snippets + ([('open("conformance/holdout/Demo/Area/example.swift")', "must not read or run the holdout")]
                             if role == "implementer" else [])
@@ -514,6 +536,7 @@ def python_read_cases():
             ("tools/build --build-tests && " + shlex.join(["/usr/bin/time", "-v", "python3", "-c", snippet]), reason)
             for snippet, reason in cases
         ]
+        commands.extend(substitution_cases)
         commands.extend((command, harness_reason) for command in (
             "echo x > tools/check", "tee tools/check", "cp temp tools/check",
             "mv temp tools/check", "rm tools/check", "sed -i 's/x/y/' tools/check",
