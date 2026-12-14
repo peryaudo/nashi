@@ -314,7 +314,13 @@ Crashes
   disabled. With expansion enabled the URL paths agree with the search strings.
   `search_allApplications`, `search_allLibraries` and `search_developer` show that
   the all-domains mask can select and order system results differently from the standalone
-  system mask.
+  system mask. With local and system selected together, `search_partial_application`,
+  `search_partial_allApplications` and `search_partial_developer` record the
+  shared paths once. `search_partial_allLibraries` records `/Developer` twice,
+  and `search_partial_library` records the local library followed by the two
+  system paths. With user and network selected together, all five partial-mask
+  probes record the user paths followed by the network paths. The corresponding
+  `urls_partial_*` probes agree with these ordered results.
 - U9. The `url_property_*` probes record directory URLs. In particular,
   `url_property_application` and `url_property_user` find nonempty local-domain
   results. The guarded trash lookup has no result, contrary to the iOS sandbox location
@@ -379,9 +385,10 @@ leading tilde for U8 and replaces username components outside the home.
 - An app group the app is entitled to (D19): the probe app's signing has no group entitlement.
   Settled by: a probe app built with `com.apple.security.application-groups` naming
   `group.<id>`, recording U14's fields for that identifier.
-- `trashDirectory` with an `appropriateFor` URL (D17): U7 and U10
-  record the plain lookups only. Probe a reference inside the sandbox to see whether
-  this lookup throws the same file-read error as the nil reference.
+- `trashDirectory` with a non-nil `appropriateFor` URL (D17) is unimplemented
+  on the target for every domain and either `create` value. U7 and U10 record
+  the plain lookups. A probe using a reference inside the sandbox can record
+  the returned URL, error or process exit for the separate trash route.
 - Other directory and partial-mask combinations are outside the recorded table.
   Their results and order have no public oracle record.
 - Creation outside the data container is unimplemented pending an oracle record.
@@ -402,10 +409,9 @@ leading tilde for U8 and replaces username components outside the home.
 
 ## Target conformance
 
-With the refreshed system paths, replacement-directory goldens and masked
-`url_home_parent` golden, `make conform FILTER=Foundation/SandboxDirectories`
-reported 179/179 public probes and 10/10 regression cases passing on the Nashi
-target.
+With the partial-mask goldens and the separate trash lookup route,
+`make conform FILTER=Foundation/SandboxDirectories` reported 189/189 public
+probes and 10/10 regression cases passing on the Nashi target.
 
 In a configured-container smoke check, the target passed `home_directories`
 and `home_shape` in separate launches using the same `NASHI_DATA_CONTAINER`.

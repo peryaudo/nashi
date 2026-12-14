@@ -92,6 +92,9 @@ extension _FileManagerImpl {
         let urls = Array(_SearchPathURLs(for: directory, in: domain, expandTilde: true))
         let url = domain == ._partitionedSystemDomainMask ? urls.last : urls.first
         #else
+        if url != nil, directory == .trashDirectory {
+            SandboxPaths.unsupportedLookup()
+        }
         if let url, directory == .itemReplacementDirectory, domain == .userDomainMask {
             return try SandboxPaths.replacementDirectory(for: url, using: fileManager)
         }

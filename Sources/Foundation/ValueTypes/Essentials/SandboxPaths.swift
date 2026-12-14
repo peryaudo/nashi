@@ -57,22 +57,26 @@ package enum SandboxPaths {
         var local: [String] = []
         var network: [String] = []
         var system: [String] = []
-        var allDomainSystem: [String]? = nil
+        var systemWithLocal: [String]?
+        var allDomainSystem: [String]?
 
         init(user: [String] = [], local: [String] = [], network: [String] = [],
-             system: [String] = [], allDomainSystem: [String]? = nil) {
+             system: [String] = [], systemWithLocal: [String]? = nil,
+             allDomainSystem: [String]? = nil) {
             self.user = user
             self.local = local
             self.network = network
             self.system = system
+            self.systemWithLocal = systemWithLocal
             self.allDomainSystem = allDomainSystem
         }
 
         init(_ path: String, local: Bool = false, network: Bool = false,
-             system: [String] = [], allDomainSystem: [String]? = nil) {
+             system: [String] = [], systemWithLocal: [String]? = nil,
+             allDomainSystem: [String]? = nil) {
             self.init(user: ["~/" + path], local: local ? ["/" + path] : [],
                       network: network ? ["/Network/" + path] : [],
-                      system: system, allDomainSystem: allDomainSystem)
+                      system: system, systemWithLocal: systemWithLocal, allDomainSystem: allDomainSystem)
         }
     }
 
@@ -84,6 +88,7 @@ package enum SandboxPaths {
         case .applicationDirectory:
             return Locations("Applications", local: true, network: true,
                              system: ["/Applications", app + "/Applications"],
+                             systemWithLocal: [app + "/Applications"],
                              allDomainSystem: [app + "/Applications", os + "/Applications"])
         case .adminApplicationDirectory:
             return Locations("Applications/Utilities", local: true, network: true,
@@ -102,6 +107,7 @@ package enum SandboxPaths {
             return Locations(user: paths.map { "~/" + $0 }, local: paths.map { "/" + $0 },
                              network: paths.map { "/Network/" + $0 },
                              system: paths.map { "/" + $0 } + paths.map { app + "/" + $0 },
+                             systemWithLocal: paths.map { app + "/" + $0 },
                              allDomainSystem: paths.map { app + "/" + $0 }
                                  + paths.map { os + "/" + $0 })
         case .libraryDirectory:
@@ -110,7 +116,8 @@ package enum SandboxPaths {
                              allDomainSystem: [app + "/Library",
                                                os + "/Library", system + "/Library"])
         case .developerDirectory:
-            return Locations("Developer", local: true, network: true, system: ["/Developer"], allDomainSystem: [])
+            return Locations("Developer", local: true, network: true, system: ["/Developer"],
+                             systemWithLocal: [], allDomainSystem: [])
         case .allLibrariesDirectory:
             return Locations(user: ["~/Library", "~/Developer"], local: ["/Library", "/Developer"],
                              network: ["/Network/Library", "/Network/Developer"],
@@ -169,7 +176,8 @@ package enum SandboxPaths {
         if domain.contains(.localDomainMask) { result += paths.local }
         if domain.contains(.networkDomainMask) { result += paths.network }
         if domain.contains(.systemDomainMask) {
-            result += domain == .allDomainsMask ? paths.allDomainSystem ?? paths.system : paths.system
+            let system = domain.contains(.localDomainMask) ? paths.systemWithLocal ?? paths.system : paths.system
+            result += domain == .allDomainsMask ? paths.allDomainSystem ?? system : system
         }
         return result
     }
