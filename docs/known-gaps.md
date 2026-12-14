@@ -192,6 +192,13 @@ can acquire it first. The simulator golden records `returned` followed by
 - 2026-12-13 `Foundation/URLResponse` (spec): `URLError.failureURLPeerTrust` is in `api-docs` but not declared, since its type `SecTrust` belongs to the Security framework, which Nashi lacks. No documentation page covers three things the Foundation overlay provides through underscored protocols ([Ovl] of the memo): matching a `URLError.Code` against a thrown error (`catch URLError.cancelled`), bridging an `NSError` of `NSURLErrorDomain` to `URLError` (`as? URLError`), and building a `URLError` from an `NSError`. They have no `api-docs` entry and are U23 to U25 of `docs/spec/Foundation/URLResponse.md`. No page lists every `NSURLError…` integer constant. The 49 declared ones are the names of `URLError.Code` plus `NSURLErrorFileOutsideSafeArea` (U22).
 - 2026-12-14 `Foundation/URLResponse` (target blocker): the public probe `compile_URLError_failureURLPeerTrust` imports `Security` and spells `SecTrust`; it compiled on the oracle, but the target has no module `Security`, so the probe stays unchanged and fails to compile on the target, and `URLError.failureURLPeerTrust` stays undeclared, until that module exists (memo N3). It is the one public probe of the area that does not pass on the target and does not hold the area back.
 - 2026-12-14 `Foundation/URLResponse/plain_secure_coding_fixture_capture` remains quarantined under §7.2. The three simulator runs produced different serialized archive bytes (memo N10). The probe captures an unchanged simulator archive for use as fixed input to a cross-platform decoding test. The stable class and key sets and the property round trips recorded by the other public probes cover archive structure and local decoding. Cross-platform decoding of an original simulator archive remains unverified because normalizing the capture would change the bytes used as input.
+- 2026-12-14 `Foundation/URLCache/directory_visibility_first_lookup` remains quarantined
+  under §7.2 because three simulator runs disagreed. The probe records immediate lookups
+  alongside directory existence and disk usage, so the quarantine result does not establish
+  which observation varied. The golden for `directory_visibility_after_run_loop` records a
+  reader hit after a run-loop turn without a writer lookup. Immediate visibility still needs
+  an isolated observation and three matching oracle runs. See O16 in the
+  [URLCache memo](spec/Foundation/URLCache.md#oracle-answers).
 - 2026-12-14 `Foundation/URLCache`: `compile_URLCache_cachedResponse_for_dataTask`,
   `compile_URLCache_getCachedResponse_for_completionHandler`,
   `compile_URLCache_removeCachedResponse_for_dataTask`, and
