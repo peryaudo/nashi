@@ -516,14 +516,18 @@ Class forms (`in:` / `inDirectory:`):
   order for both creation orders. The name made of 32 `a` characters followed by `.txt`
   comes first, consistent with Nashi's UTF-8 lexicographic tie-break
   [G:resources_equal_key_order].
+- A-R20 For two filenames with the same case-folded directory key (`0x0538ab`),
+  the uppercase `Z` name comes before the lowercase `a` name in both creation orders
+  [G:resources_equal_key_case_order]. Raw UTF-8 order gives that result for this
+  pair. Case-folded order would put the `a` name first.
 - A-N6 With available English variants `en-GB` and `en-NZ`, preference `en-AU` yields
   `en-GB` even when the available array is reversed [G:preferred_region_tie].
 
 Nashi models hashed directory entry ordering using the filename hash in [APFS].
 It canonically decomposes and case-folds filenames before taking the low 22 bits of
 CRC-32C over their little-endian UTF-32 representation. For equal hashes it compares
-the stored names by UTF-8 bytes. A-R19 records an order consistent with that tie-break
-for the two ASCII names it tested.
+the stored names by UTF-8 bytes. A-R19 and A-R20 record orders consistent with that
+tie-break for their ASCII filename pairs.
 
 ## Not probed
 
@@ -532,10 +536,8 @@ Every item is "Unspecified: confirm with a probe".
 - UIKit class bundle reuse. Compare the objects returned by two calls to
   `Bundle(for: UIView.self)` using identity.
 
-- Tie-breaking for equal directory keys when the raw and normalized filename orders differ.
-  `resources_equal_key_case_order` creates a pair with the same case-folded key
-  (`0x0538ab`) in both orders. Raw UTF-8 puts the uppercase Z name first, while
-  normalized-name ordering puts the lowercase a name first. Oracle result pending.
+- Equal-key ordering for non-ASCII names. Compare two colliding filenames whose raw
+  UTF-8 order differs from their canonical decomposition order, in both creation orders.
 - Localized information and implicit resource and localization matching with French as the
   first user preference. The oracle configuration pins English.
 - Implicit plural lookup with a selected localization directory and a matching resource
