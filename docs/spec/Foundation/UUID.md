@@ -279,12 +279,10 @@ golden of that text; each is repaired under its id.
   the Xcode version used to build it. Confirming runtime behavior also requires an iOS
   26.4 or later simulator and the deterministic generator case above.
   `docs/known-gaps.md` tracks this gap.
-  The review finding that asks for this confirmation is answered here and stays open while
-  `oracle/ORACLE_ENV.json` pins an SDK earlier than iOS 26.4: an oracle request under such a pin
-  cannot observe the call, however often the finding is raised. The probe cannot record which
-  branch was built either, since a golden of Xcode 26.3 would then hold that the call was
-  excluded, which a target that compiles the call could not match. Moving the pin is not a
-  change of this area's probes or memo.
+  After the oracle pin advances, rerun the existing compile probe and record the Xcode
+  version used for its golden. Add a separate public runtime probe on an iOS 26.4 or later
+  simulator to record the UUID bytes from the deterministic generator. A request under the
+  current pin would repeat the same compile result and cannot supply the runtime observation.
 
 ## Declarations
 
