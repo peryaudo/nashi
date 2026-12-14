@@ -1760,3 +1760,11 @@ with `NASHI_PROBE_INPUT must name a regular file`. The interpreter casts the
 item type attribute to `FileAttributeType`, while the
 `attributes_value_kinds` golden records a `String` for that attribute on a
 regular file. The shared compile-failure record lock could not be opened.
+
+At `6fbdc8009`, after the Foundation fuzz probes accepted the regular-file
+attribute in the representation recorded by `attributes_value_kinds`,
+`make conform FILTER=Foundation/FileManager` judged the Nashi target and
+reported `Foundation/FileManager: public 447/449 PASS (2 FAIL)` and
+`regression cases: 10/10 PASS`. The command exited with status 2 for the two
+compile gaps named under "Probes". Neither probe is in `conformance/PASSING.txt`.
+The shared compile-failure record lock could not be opened.
