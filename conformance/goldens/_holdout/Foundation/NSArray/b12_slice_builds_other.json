@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/b12_slice_builds_other",
+  "records": [
+    {
+      "key": "is_nsarray",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0deab0131cf48227300ad92be582091870e028519a4c48648c55d4a959206688"
+}

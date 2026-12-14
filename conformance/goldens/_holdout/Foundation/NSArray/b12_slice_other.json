@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSArray/b12_slice_other",
+  "records": [
+    {
+      "key": "cast_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "is_string",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e43bfade33bc5a7ad4a0f799bcf6a95ba0cca1967463496f9868edf234b4c4f"
+}

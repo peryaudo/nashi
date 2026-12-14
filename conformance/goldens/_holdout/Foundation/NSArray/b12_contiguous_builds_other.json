@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/b12_contiguous_builds_other",
+  "records": [
+    {
+      "key": "is_nsarray",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2242ee6aced19f5dd7b8cbb6f5eec3c464347dbba987e0afa2a85203c4b2829b"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSArray/b12_contiguous_other",
+  "records": [
+    {
+      "key": "cast_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "is_string",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff97578d4914281d630b30b40e9ada1f2cd824bfb2478572814b4c42cf031b6e"
+}
