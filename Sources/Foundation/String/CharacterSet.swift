@@ -139,8 +139,9 @@ public struct CharacterSet: Sendable {
         }
     }
 
-    mutating func insertString(_ other: Self) {
+    mutating func insertString(_ units: [UInt16]) {
         if !isInverted, case .empty = representation {
+            let other = Self(units: units)
             if other.isEmpty {
                 usesMutableReferenceClass = true
                 bridgeCache = BridgeCache()
@@ -149,8 +150,11 @@ public struct CharacterSet: Sendable {
                 self = other
                 bridgesAsMutable = preserveMutableBridge
             }
-        } else if !appendToBMPString(other, countsSupplementaryUTF16: true) {
-            formUnion(other)
+        } else {
+            let other = Self(units: units, projectingMixedString: false)
+            if !appendToBMPString(other, countsSupplementaryUTF16: true) {
+                combine(other, |)
+            }
         }
     }
 
@@ -169,12 +173,16 @@ public struct CharacterSet: Sendable {
         guard !incoming.isEmpty else { return true }
 
         // The append sweeps in memo Q24 distinguish string insertion from set union.
-        let appended = existing.union(Self.bmpProjection(of: incoming))
+        let projection = Self.bmpProjection(of: incoming)
         let supplementary = incoming.filter { $0 > 0xFFFF }
-        let extraUnits = countsSupplementaryUTF16 ? supplementary.count : 0
-        if appended.count + extraUnits >= Self.stringBitmapThreshold {
+        let incomingCount = countsSupplementaryUTF16 ? incoming.count + supplementary.count : projection.count
+        if existing.count + incomingCount >= Self.stringBitmapThreshold {
             combine(other, |)
-        } else if appended != existing {
+            return true
+        }
+
+        let appended = existing.union(projection)
+        if appended != existing {
             membership = .points(appended)
             representation = .string(appended.sorted().map(UInt16.init),
                                      usesBMPProjection: wasProjected || !supplementary.isEmpty)

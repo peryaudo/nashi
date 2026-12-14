@@ -376,9 +376,21 @@ entries, not as members.
   addition. Short BMP and supplementary appends and combined UTF-16 lengths
   63–65 sample representation and membership, including BMP projections.
 
+- Q25. In the four `append_supplementary_receiver_*` probes, the mixed
+  receiver keeps the BMP projection of its original supplementary scalar
+  after appending. All four operations promote with the sampled BMP suffix
+  at a combined input length of 65, even though a BMP member overlaps.
+  With a mixed suffix at that length, string insertion and mutable addition
+  promote and keep the incoming supplementary scalar. Union and formUnion
+  stay in Items storage with the suffix's BMP projection. The receiver built
+  from two supplementary scalars promotes for every sampled append and keeps
+  both original scalars. When appending the mixed suffix to that receiver,
+  string insertion and mutable addition preserve the incoming supplementary
+  scalar, while union uses the suffix set's projected BMP member.
+
 ## Probe coverage
 
-`make conform FILTER=Foundation/CharacterSet` reported 533/533 public probes
+`make conform FILTER=Foundation/CharacterSet` reported 537/537 public probes
 passing on the Nashi target. The related runs reported 2071/2071 for
 Foundation/NSString, 464/464 for Foundation/Locale, and 1010/1132 for Foundation/String.
 None of the String failures appear in the recorded passing list.

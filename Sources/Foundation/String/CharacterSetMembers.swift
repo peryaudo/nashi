@@ -26,7 +26,7 @@ extension CharacterSet: SetAlgebra, Hashable {
     }
 
     public mutating func insert(charactersIn string: String) {
-        insertString(CharacterSet(charactersIn: string))
+        insertString(string._bridgeToObjectiveC().units)
     }
 
     public mutating func remove(charactersIn range: Range<Unicode.Scalar>) {
