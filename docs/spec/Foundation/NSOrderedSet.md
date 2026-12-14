@@ -6,9 +6,10 @@ index and by equality, the binary search, the block searches, enumeration with b
 enumerators and iterators, the reversed set, comparing ordered sets, the array and set views,
 sorting, the text descriptions, mutation by object, by index and by range, moving and exchanging,
 the set operations of the mutable class, `isEqual`, hashing and copying) (PROMPT.md §7.6 step 2).
-No archiver and no key-value coding is named: `init(coder:)` and the two coding conformances are
-entries with compile probes, and their behaviour is `Foundation/NSCoding`'s; the key-value coding
-and observing members the pages list are not entries of this area.
+Archiving with `NSKeyedArchiver` and `NSKeyedUnarchiver` is specified here in "Archiving" (the
+keyed form of an archive of each class and the round trips, secure coding included); the keyed
+archiver itself stays `Foundation/NSCoding`'s. The key-value coding and observing members the
+pages list are not entries of this area.
 
 "Documented behavior" summarizes the cited sources and flags differences observed on the
 simulator. "Unspecified" gives the simulator results for questions left open by the sources.
@@ -55,6 +56,9 @@ repository at the tag named. The exact URL of each symbol is in `api-docs/Founda
 | [OSm] | the member pages under [OS] that `api-docs` lists for `NSOrderedSet`: `init(objects:count:)-3ny0m`, `init(objects:count:)-2ai32`, `init(array:)`, `init(array:copyitems:)`, `init(array:range:copyitems:)`, `init(object:)`, `init(orderedset:)`, `init(orderedset:copyitems:)`, `init(orderedset:range:copyitems:)`, `init(set:)`, `init(set:copyitems:)`, `init()`, `init(coder:)`, `init(objects:)`, `init(arrayliteral:)`, `count`, `contains(_:)`, `enumerateobjects(at:options:using:)`, `enumerateobjects(_:)`, `enumerateobjects(options:using:)`, `firstobject`, `lastobject`, `object(at:)`, `subscript(_:)`, `objects(at:)`, `index(of:)`, `index(of:insortedrange:options:usingcomparator:)`, `index(ofobjectat:options:passingtest:)`, `index(ofobjectpassingtest:)`, `index(_:ofobjectpassingtest:)`, `indexes(ofobjectsat:options:passingtest:)`, `indexes(ofobjectspassingtest:)`, `indexes(options:ofobjectspassingtest:)`, `objectenumerator()`, `reverseobjectenumerator()`, `reversed`, `isequal(to:)`, `intersects(_:)`, `intersectsset(_:)`, `issubset(of:)-7brc`, `issubset(of:)-8zx9x`, `sortedarray(comparator:)`, `sortedarray(options:usingcomparator:)`, `description`, `description(withlocale:)`, `description(withlocale:indent:)`, `array`, `set`, `expressiblebyarrayliteral-implementations`, `sequence-implementations`, `makeiterator()`, `underestimatedcount` |
 | [MOS] | https://developer.apple.com/documentation/foundation/nsmutableorderedset (overview: capacity is a hint, the valid insertion indexes, the exception past them; lists of members and conformances) |
 | [MOSm] | the member pages under [MOS]: `init(capacity:)`, `init()`, `init(coder:)`, `init(objects:count:)`, `add(_:)`, `add(_:count:)`, `addobjects(from:)`, `insert(_:at:)-7qg51`, `insert(_:at:)-3ncnm`, `remove(_:)`, `removeobject(at:)`, `removeobjects(at:)`, `removeobjects(in:)-8h2kh`, `removeobjects(in:)-9jkis`, `removeallobjects()`, `replaceobject(at:with:)`, `replaceobjects(at:with:)`, `replaceobjects(in:with:count:)`, `setobject(_:at:)`, `moveobjects(at:to:)`, `exchangeobject(at:withobjectat:)`, `sort(comparator:)`, `sort(options:usingcomparator:)`, `sortrange(_:options:usingcomparator:)`, `intersect(_:)`, `intersectset(_:)`, `minus(_:)`, `minusset(_:)`, `union(_:)`, `unionset(_:)` |
+| [OSc] | https://developer.apple.com/documentation/foundation/nsorderedset/init(coder:) (refetched 2026-12-14: a declaration and availability only, no text; the page of the mutable class, https://developer.apple.com/documentation/foundation/nsmutableorderedset/init(coder:), is under [MOSm]) |
+| [CL] | https://github.com/swiftlang/swift-corelibs-foundation/blob/main/Sources/Foundation/NSOrderedSet.swift and https://github.com/swiftlang/swift-corelibs-foundation/blob/main/Sources/Foundation/NSSet.swift (Apple's official open source, Apache-2.0 with the runtime library exception, read 2026-12-14 on `main`: the `encode(with:)`, `init(coder:)` and `supportsSecureCoding` of the Linux Foundation's ordered sets and the decoding helper they share with `NSSet`) |
+| [NC] | `docs/spec/Foundation/NSCoding.md`: the keyed archiver, the unarchiver, secure coding, the reader errors, and the keyed form of the archives of `NSArray`, `NSSet`, `NSDictionary` and their mutable classes (its items Y10, Y10a, Y16 to Y19, S10) |
 | [Ov] | https://github.com/apple/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSSet.swift (Apple's official open source, Apache-2.0 with the runtime library exception: the overlay's `Sequence` conformance of `NSOrderedSet`, its `init(objects:)` and its `init(arrayLiteral:)`) |
 
 The pages read as lists only were the topic sections of [OS] and [MOS]; the member pages of the
@@ -154,8 +158,10 @@ themselves are the probe author's stage.
 
 ### Not in this area
 
-- The behaviour of `init(coder:)` and of the conformances `NSCoding`, `NSSecureCoding`:
-  `Foundation/NSCoding`. Here they are entries and compile probes, and nothing is archived.
+- The keyed archiver and unarchiver, `NSCoder` and the protocols `NSCoding`, `NSSecureCoding`
+  themselves: `Foundation/NSCoding`. What an ordered set writes into an archive and reads back
+  from one is this area's ("Archiving"); `encode(with:)` and `supportsSecureCoding` are reached
+  through the two conformances, which are entries here, and add no entry of their own.
 - Key-value coding and observing: `value(forKey:)`, `setValue(_:forKey:)`,
   `addObserver(_:forKeyPath:options:context:)` and the two `removeObserver` forms that [OS]
   lists. They are not entries; key-value coding and observing are not part of this area's goal,
@@ -337,6 +343,130 @@ themselves are the probe author's stage.
   collection; `minus(_:)` and `minusSet(_:)` remove every member that is in it; `union(_:)` and
   `unionSet(_:)` add every object of it that is not a member [MOSm]. Where the added objects go
   is not stated (W1).
+
+## Archiving
+
+### What the sources say
+
+- [OS] and [MOS] list `NSCoding` and `NSSecureCoding` among the conformances of both classes, and
+  [OSc] and [MOSm] give `init(coder:)` of each (iOS 5.0) as a declaration with no text. No page
+  says which keys an ordered set writes, in what order, under which class names, or what it
+  answers when an archive does not hold what it expects. [NC] records the keyed form of the other
+  collections as observed on the oracle: an `NSArray` archive holds one `NS.objects` array of
+  references, an `NSSet` archive the same, an `NSDictionary` archive parallel `NS.keys` and
+  `NS.objects` arrays, each object dictionary with a `$class` reference to a class dictionary
+  whose `$classes` runs from the class through its ancestors to `NSObject`; and the same
+  collections send each member to a recording coder under an indexed key `NS.object.<i>`
+  ([NC] Y10a, Y18).
+- [CL], the Linux Foundation's source, is the only text on the ordered set's coding. There both
+  classes report secure coding support (the mutable class inherits it); `encode(with:)` requires a
+  keyed coder (otherwise the process ends) and writes each member, in index order from 0, under
+  the key `NS.object.<i>`; `init(coder:)` of both classes reads members through the helper shared
+  with `NSSet`, which for an ordered set does not take the whole-array key `NS.objects` from a
+  keyed unarchiver but reads `NS.object.0`, `NS.object.1`, ... asking `containsValue(forKey:)`
+  before each `decodeObject(forKey:)` and stopping at the first index absent; it then builds the
+  set with `init(array:)`, so a repeated member is kept once. [CL] is another implementation of the
+  same API and not the oracle's; each of its facts is taken as a candidate only, and an item below
+  asks the oracle for it.
+
+### Means of observation of archives
+
+- An archive is made with `NSKeyedArchiver.archivedData(withRootObject:requiringSecureCoding:)`
+  unless the item names `NSKeyedArchiver(requiringSecureCoding:)` and `outputFormat`; it is read
+  with `PropertyListSerialization.propertyList(from:options:format:)` and recorded as Swift values
+  only: `$archiver`, `$version`, the sorted keys of `$top`, the count of `$objects`, the sorted keys
+  of the root dictionary, the value of each key of the root other than `$class` resolved through
+  the table (a reference as the leaf it reaches, a list of references as the list of leaves in
+  the archive's order, never sorted, since the order is what is asked), and `$classname` and
+  `$classes` of the class dictionary `$class` reaches. A UID is read from the property list's
+  `CFKeyedArchiverUID` value through the same means the probes of [NC] Y10 and Y16 use, and the
+  raw UID numbers are recorded only where the item asks.
+- Leaves are short ASCII strings and small integers; a number leaf is recorded as an `Int` where
+  it is one and as a `Double` only where the member was a `Double`.
+- A recording coder is the `NSCoder` subclass of [NC] Y10a and Y18 (keyed, `requiresSecureCoding`
+  `false`, logging method, key, and the kind of object or the scalar), driven by calling
+  `encode(with:)` on the set and then `init(coder:)` of the class with the log replayed.
+- A decoded set is recorded as its members in index order, converted as under "Means of
+  observation", and its class through `isKind(of:)` with `NSOrderedSet` and `NSMutableOrderedSet`
+  and through `is NSArray` and `is NSSet`. A thrown error is recorded as domain and code;
+  `localizedDescription` only where the item asks for it.
+- A call that may end the process runs alone in its probe.
+
+### Y: archiving, unspecified by the sources
+
+Unspecified: confirm with a probe — every item below. Each lists the answers the probe must tell
+apart.
+
+- Y1. The keyed form of an `NSOrderedSet(array: ["c", "a", "b"])` archived with secure coding off,
+  binary: `$archiver`, `$version`, `$top` keys; the keys of the root dictionary; which of these
+  holds the members — one array of references under `NS.objects` in the set's order (as [NC]
+  records for `NSArray` and `NSSet`), indexed keys `NS.object.0`, `NS.object.1`, `NS.object.2`
+  (as [CL] writes), or another key; the members resolved in that order (`c, a, b` or another
+  order); the count of `$objects` and the order of the leaves in it; `$classname` and `$classes`
+  (`NSOrderedSet`, `NSObject`, or a list with another name).
+- Y2. The same for `NSMutableOrderedSet(array: ["c", "a", "b"])`: the same layout or another;
+  `$classname` and `$classes` (`NSMutableOrderedSet`, `NSOrderedSet`, `NSObject`, or the class of
+  Y1, as [NC] Y17 records the mutable array and dictionary keeping their mutable names).
+- Y3. The empty set of each class: whether the member key is present with an empty list or
+  absent; the count of `$objects`; the class dictionary.
+- Y4. Members of mixed kinds, `[1, "a", 2.5, true]` as `NSNumber`s and a string, in one ordered
+  set: the leaves in order and their property-list types (integer, real, string, boolean); and
+  `[1, "1"]`, whose members are distinct: two leaves or one.
+- Y5. Y1 written with `outputFormat = .xml` on `NSKeyedArchiver(requiringSecureCoding: false)`
+  and finished: the format the reader reports and the same records as Y1.
+- Y6. Shared objects: one `NSMutableString` instance `s` with the text `"x"` as the only member of
+  an ordered set that is the first element of the root `NSArray` `[set, s]`: whether the archive
+  holds one leaf or object for `s` (one reference reached from both places, recorded as whether
+  the two resolved UIDs are equal) and the count of `$objects`.
+- Y7. The calls `encode(with:)` makes on a recording coder for `["c", "a", "b"]` and for the empty
+  set of each class: for each call the method, the key and the kind of object, in order — one
+  `encode(_:forKey:)` per member under `NS.object.<i>` from 0 up, one array under `NS.objects`,
+  or other calls (a count, a class name).
+- Y8. The calls `init(coder:)` of each class makes when the log of Y7 is replayed: which keys it
+  asks `containsValue(forKey:)` and `decodeObject(forKey:)` for and in what order (whether it
+  stops at the first absent index, as [CL] does); the members of the result in order and its class
+  (whether `NSOrderedSet.init(coder:)` on the log of a mutable set gives a mutable set).
+- Y9. Round trip with secure coding on: `archivedData(withRootObject:requiringSecureCoding: true)`
+  of `NSOrderedSet(array: ["c", "a", "b"])` and of `NSMutableOrderedSet` with the same members
+  (whether it throws), then `unarchivedObject(ofClasses: [NSOrderedSet.self, NSString.self],
+  from:)`: the members in order; whether the result of each is `NSMutableOrderedSet`; and for the
+  mutable one whether a cast `as? NSMutableOrderedSet` succeeds and an `add("d")` on it gives four
+  members (mutability survives or not).
+- Y10. The mutable archive of Y9 read with `unarchivedObject(ofClass: NSOrderedSet.self, from:)`
+  alone and with `ofClasses: [NSMutableOrderedSet.self, NSString.self]`, and the immutable
+  archive read with `ofClasses: [NSMutableOrderedSet.self, NSString.self]`: each result (members,
+  mutability) or `nil` with the thrown domain and code (whether a class missing from the allowed
+  list, or present only as the subclass or only as the superclass, is refused, and with which
+  code; [NC] S10 records 4864 for a refused member class).
+- Y11. Secure reads that omit the member classes: the archive of Y9 read with
+  `ofClasses: [NSOrderedSet.self]` only: the result, or `nil` and the domain and code; and an
+  ordered set of `NSNumber`s `[3, 1, 2]` read with `[NSOrderedSet.self, NSString.self]`.
+- Y12. Order and size: 20 numbers inserted in the scrambled order `7, 3, 19, 0, 12, 5, 16, 1, 9,
+  14, 2, 18, 6, 11, 4, 17, 8, 13, 10, 15` into a mutable set, then archived (secure coding on),
+  decoded with `[NSMutableOrderedSet.self, NSNumber.self]`: the members in order and `isEqual` of
+  result and input; and the members as the archive's member key lists them.
+- Y13. `supportsSecureCoding` of both classes, read as `NSOrderedSet.supportsSecureCoding` and
+  `NSMutableOrderedSet.supportsSecureCoding` (both `true`, as [CL] has, or another value).
+- Y14. Round trip with secure coding off: `archivedData(withRootObject:requiringSecureCoding:
+  false)` read by `NSKeyedUnarchiver(forReadingFrom:)` with `requiresSecureCoding` set to `false`
+  and `decodeObject(forKey: NSKeyedArchiveRootObjectKey)`: members, class of the result, for an
+  ordered set holding an `NSArray` `[1, 2]`, an `NSOrderedSet` `["x"]` and the string `"y"`
+  (nested collections decode with their own classes or not).
+- Y15. Archives edited as in [NC] Y19 (the binary archive of Y1 read as a mutable property list,
+  edited, written back as XML, read with `ofClasses: [NSOrderedSet.self, NSString.self]`):
+  (a) the second member reference made equal to the first (a repeated member: whether the
+  result has two members or three, and in what order); (b) the member key emptied; (c) the
+  member key removed from the root; (d) a member reference replaced by UID 0 (`$null`). For each:
+  members in order, or `nil` with domain and code. The edits apply to whichever member key Y1
+  finds.
+- Y16. A recording coder with `allowsKeyedCoding` `false` handed to `encode(with:)` of an ordered
+  set `["a"]`: the log, or the process ends ([CL] ends it). May end the process; it runs alone,
+  bounded by Y7.
+
+### Oracle answers of archiving
+
+None yet: no golden records an item of Y. Until the oracle runs them each item stays as asked
+above, and nothing under "Archiving" is an oracle answer.
 
 ## Means of observation
 
@@ -729,8 +859,9 @@ statement about Apple's behavior.
 - `init(set:)`, `init(set:copyItems:)`: C6, K3, K8.
 - `init(objects:)`, `init(arrayLiteral:)`, `ExpressibleByArrayLiteral`: C7, K3.
 - `init(capacity:)`: C9.
-- `init(coder:)`, `NSCoding`, `NSSecureCoding`: compile probes only; behaviour in
-  `Foundation/NSCoding`.
+- `init(coder:)` of both classes, `NSCoding` (with `encode(with:)`), `NSSecureCoding` (with
+  `supportsSecureCoding`): normal Y1, Y2, Y9, Y13, Y14; boundary Y3, Y5, Y11, Y12, Y15, Y16;
+  interaction Y4, Y6, Y7, Y8, Y10.
 - `count`, `contains(_:)`, `index(of:)`, `firstObject`, `lastObject`, `object(at:)`, the
   subscript getter, `objects(at:)`: Q1–Q6, K10, X2, X3.
 - `index(of:inSortedRange:options:usingComparator:)`: B1–B4, K6.
@@ -785,7 +916,12 @@ statement about Apple's behavior.
 - A `nil` block, index set, comparator or object: Swift's declarations take non-optional values.
 - A binary search on a set not sorted by the comparator: the page calls the result undefined; the
   input that would show one answer is the object 3 on 5, 1, 3 over (0, 3).
-- Archiving and unarchiving, `init(coder:)`, secure coding: `Foundation/NSCoding`.
+- Archiving: an unkeyed coder that is not a recording `NSCoder` subclass (`NSArchiver` is not
+  available on iOS); the `outputFormat` `.xml` beyond Y5; an archive edited so that a member
+  reference points at a member of a class the reader does not allow inside a nested collection;
+  an ordered set that contains itself (a cycle through `add(_:)` of the mutable class), whose
+  inputs would be a mutable set `a` holding `"x"` and then itself, archived with secure coding off
+  and read back with `NSOrderedSet`, `NSMutableOrderedSet` and `NSString` allowed.
 - Key-value coding and observing of an ordered set, and the members taking `NSPredicate`,
   `NSSortDescriptor` or answering `NSOrderedCollectionDifference`: not entries ("Not in this
   area").
@@ -1205,3 +1341,7 @@ copy flags, ranges, set order, `init(objects:)`, `init(objects:count:)`, capacit
 initializers, numbers), Q1 to Q5, B1 to B3, S1 to S6, E1 to E5, R1 to R3, V1 to V5, A1 to A3,
 O1 to O4, T1 to T4, M1 to M17, W1 to W4, P1 and P2. No holdout probe observes an item of K, a
 case that may end the process, X, or T5.
+
+Archiving (Y) is to have holdout twins of Y1, Y2, Y3, Y4, Y9, Y10, Y12 and Y15 with other members
+and other orders than the public probes; until they are written and their goldens recorded, no
+holdout probe observes an item of Y.
