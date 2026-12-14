@@ -384,6 +384,8 @@ class Loop:
                     self.once("inbox-write", "inbox-write-failed", error=str(error))
                 if not requests_only:
                     self.memory["planned_at"] = backlog_hash(committed_backlog())
+                    if "stuck" in meta:
+                        self.memory["planned_stuck"] = meta["stuck"]
             else:
                 self.memory["hold"][PLANNER] = time.time() + PLANNER_HOLD_S
             if is_review:
@@ -554,14 +556,14 @@ class Loop:
         command = 'harness/agent-run planner; echo $? > "$NASHI_RUN_DIR/exit"'
         meta = {"flow": PLANNER, "id": "backlog", "exit_file": True, "cause": cause,
                 "inbox_upto": max((line["n"] for line in requests + results), default=0)}
+        if cause != "request":
+            meta["stuck"] = work["stuck"]
         if cause == "review":
             meta.update(review_started=now, review_since=since)
         pid = start(PLANNER, meta, ["bash", "-c", command], stdin=task)
-        if cause != "request":
-            self.memory["planned_stuck"] = work["stuck"]
-            if cause == "review":
-                review["started"] = now
-                review.pop("retry_since", None)
+        if cause == "review":
+            review["started"] = now
+            review.pop("retry_since", None)
             self.save()
         event("planner-started", pid=pid, cause=cause, requests=len(requests), results=len(results), starved=starved)
 

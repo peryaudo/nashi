@@ -5091,10 +5091,7 @@ class PlannerBatchTest(Scratch):
 
     def test_starved_with_a_live_worker_starts_once_for_a_new_stuck_line(self):
         self.plan(idle=True).assert_not_called()
-        self.stuck = LINE.replace("- [ ]", "- [!]").rstrip() + " -- stuck: blocked"
-        Path(self.root, "BACKLOG.md").write_text(self.stuck + "\n")
-        self.commit_backlog()
-        self.work = self.dispatcher.next_work()
+        self.mark_stuck()
         self.assertEqual(self.work["runnable"], [])
         self.assertEqual(self.loop.inbox(), [])
         meta = self.assert_plan(self.plan(), "starved")
@@ -5104,6 +5101,29 @@ class PlannerBatchTest(Scratch):
         self.commit_backlog()
         self.work = self.dispatcher.next_work()
         self.plan().assert_not_called()
+
+    def mark_stuck(self):
+        self.stuck = LINE.replace("- [ ]", "- [!]") + " -- stuck: blocked"
+        Path(self.root, "BACKLOG.md").write_text(self.stuck + "\n")
+        self.commit_backlog()
+        self.work = self.dispatcher.next_work()
+
+    def test_starved_with_a_live_worker_retries_a_stuck_line_after_failure(self):
+        self.mark_stuck()
+        self.assertEqual(self.loop.inbox(), [])
+        meta = self.assert_plan(self.plan(), "starved")
+        self.finish(meta, 1)
+        self.loop = self.dispatcher.Loop()
+
+        self.now += self.dispatcher.PLANNER_HOLD_S - 1
+        with patch.object(self.dispatcher.time, "time", return_value=self.now):
+            self.loop.prune_holds(self.work)
+        self.plan().assert_not_called()
+
+        self.now += 1
+        with patch.object(self.dispatcher.time, "time", return_value=self.now):
+            self.loop.prune_holds(self.work)
+        self.assert_plan(self.plan(), "starved")
 
     def test_status_shows_starvation_and_planner_decisions_with_a_live_worker(self):
         run = Path(self.dispatcher.RUNS, "worker")
