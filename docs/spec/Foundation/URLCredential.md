@@ -426,21 +426,22 @@ Probe IDs below are relative to `Foundation/URLCredential`.
   including the nested space's type code and the challenge's count
   (`a_capture_xml_challenge_nil_fields`).
 
+## Pending archive observations
+
+- The populated challenge XML and combined resolved-field probes are quarantined
+  after their simulator runs disagreed. The new `a_capture_xml_challenge_*`
+  probes capture each optional member alone and all three together. The separate
+  `a_restore_challenge_*` probes record the restored fields.
+- The realm-less host and HTTPS proxy challenge captures preserve the nested slot
+  order. The equal-string password credential capture preserves the object
+  references for user and password.
+- The `a_capture_xml_persistence_int_max*` probes capture the integer representation
+  at and immediately below `Int.max`. The corresponding
+  `a_restore_persistence_int_max*` probes record the decoded raw values as decimal
+  strings to preserve all digits.
+
 ## Not probed
 
-- The version 3 challenge layout with a proposed credential, failure response, or
-  error present. The simulator's three runs of `a_resolved_archive_fields` disagreed,
-  so the probe is quarantined. Stable full XML captures for each optional member
-  alone and for all three together, with independent probes for restored fields,
-  would establish the format. Nashi uses its earlier keyed representation for
-  populated challenges.
-- XML order and sharing for alternate nested shapes and scalar values. Capture
-  challenges with a realm-less host and a proxy space, and credentials whose
-  user and password contain the same string. Nashi uses the observed traversal
-  for the corresponding available fields and shares structural strings.
-- The numeric representation of persistence codes around the signed integer
-  boundary. Record full XML and the decoded raw value for
-  `UInt(Int.max) - 1` and `UInt(Int.max)`. Nashi retains unsigned codes.
 - Whether `.permanent` or `.synchronizable` puts the credential in the keychain at creation:
   would need reading the keychain or `URLCredentialStorage`, which this area does not cover;
   settled by a probe of `URLCredentialStorage.shared.credentials(for:)` after making such a
