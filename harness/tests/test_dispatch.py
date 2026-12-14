@@ -1712,7 +1712,8 @@ class StartRebaseTest(Scratch):
         self.assertEqual(git(root, "ls-tree", "main", "--", deleted_main), "")
 
     def test_judged_conflict_during_landing_refreshes_the_area_oracle(self):
-        path = "conformance/goldens/Foundation/Demo/replay.json"
+        affected = "Foundation/Other"
+        path = f"conformance/goldens/{affected}/replay.json"
         result, events, _, _ = self.owner_fixture([([path], None)], landing=True)
         self.assertEqual(result["status"], "landed", result)
         self.assertEqual(events, [])
@@ -1722,9 +1723,43 @@ class StartRebaseTest(Scratch):
         self.assertEqual(phases, ["phase Start", "phase Spec and probes", "phase Oracle",
                                   "phase Work", "phase Review", "phase Land", "phase Oracle",
                                   "phase Review", "phase Land"])
-        requests = [event for line in log if (event := line.partition(" ")[2]).startswith("shell start ")
-                    and event.endswith(f"] harness/oracle-request --area {ITEM}")]
-        self.assertEqual(len(requests), 2)
+        command = "] harness/oracle-request --area "
+        requests = [event.split(command, 1)[1] for line in log if
+                    (event := line.partition(" ")[2]).startswith("shell start ") and command in event]
+        self.assertEqual(requests, [ITEM, ITEM, affected])
+
+    def test_fix_landing_refreshes_goldens_from_its_oracle_requests(self):
+        root = Path(self.root)
+        area, other = "Foundation/Other", "Foundation/Second"
+        path = f"conformance/goldens/{area}/replay.json"
+        write(root / path, "base\n")
+        oracle = "harness/oracle-request"
+        write(root / oracle, '#!/bin/sh\nprintf "%s\\n" "$2" >> "$NASHI_RUN_DIR/oracle-areas" || exit $?\n'
+              "echo '{\"id\":\"job\"}'\n", 0o755)
+        commit_goldens = "harness/commit-goldens"
+        write(root / commit_goldens, f"""#!/bin/sh
+[ "$2" = "{area}" ] || exit 0
+case "$(cat {path})" in
+  base) answer=item ;;
+  main) answer=refreshed ;;
+  *) exit 2 ;;
+esac
+printf '%s\\n' "$answer" > {path} || exit $?
+git commit -qm "oracle observed $answer" -- {path}
+""", 0o755)
+        self.commit(root, "seed fix oracle fixture", path, oracle, commit_goldens)
+        self.scenario({
+            "implementer": {"turns": [{"probeFindings": ["Refresh oracle coverage"]}, {}]},
+            "probe-author": {"areas": [area, other]},
+            "reviewer": {"turns": [{"mainEdits": [[path, "main\n"]]}]},
+        })
+
+        result = self.run_kind("fix")
+        self.assertEqual(result["status"], "landed", result)
+        self.assertEqual((self.run_dir / "oracle-areas").read_text().splitlines(), [area, other, area, other])
+        self.assertEqual(git(root, "show", f"main:{path}"), "refreshed\n")
+        self.assertEqual([call["role"] for call in self.calls()],
+                         ["implementer", "probe-author", "implementer", "reviewer", "reviewer"])
 
     def test_known_gaps_keeps_both_appended_entries(self):
         root = Path(self.root)

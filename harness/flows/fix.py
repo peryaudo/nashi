@@ -226,6 +226,7 @@ class Item(ItemStart):
             if not committed or committed["exit"] != 0:
                 tail = utf16_tail(committed["tail"]) if committed else "no answer"
                 self.defect(f"the goldens of {area} could not be committed: {tail}")
+            self.requested_areas.add(area)
             paths.append(oracle_path(oracle))
         if paths:
             self.oracle_paths = paths
@@ -259,9 +260,10 @@ class Item(ItemStart):
 
     def start(self):
         self.resume = self.args.get("resume", "Oracle")
+        restored_areas = self.args.get("restored_areas", [])
         if not self.args.get("started"):
             if self.start_worktree():
-                self.start_rebase()
+                restored_areas = self.start_rebase()
             self.resume = self.resume_from()
             if self.resume != "Work":
                 return
@@ -272,7 +274,9 @@ class Item(ItemStart):
         if self.resume == "Oracle" or not self.args.get("started"):
             if refused:
                 self.request_goldens([self.item], refused)
-            self.require_goldens(initial.get("check") if initial else self.check_goldens())
+            if restored_areas:
+                self.request_goldens(sorted(restored_areas))
+            self.require_goldens(initial.get("check") if initial and not restored_areas else self.check_goldens())
             if self.resume == "Oracle":
                 self.completed("Oracle")
         if self.resume in ("Review", "Land"):
@@ -477,8 +481,11 @@ class Item(ItemStart):
             if status == "conflict":
                 if code != 1 or land.get("item") != self.item or land.get("pending") is not True:
                     self.defect("invalid pending conflict report from harness/land")
-                if self.owned_rebase(land) and self.kind in ("area", "baseline"):
-                    self.request_goldens([self.item])
+                restored_areas = self.owned_rebase(land)
+                if restored_areas is not None:
+                    areas = restored_areas | self.requested_areas
+                    if areas:
+                        self.request_goldens(sorted(areas))
                     self.require_goldens(self.check_goldens())
                 # The cycle checks Codex sessions and reviews the resolved tree.
                 return None, []
@@ -529,6 +536,7 @@ class Item(ItemStart):
         self.failed_landings = 0
         initial = self.args.get("initial")
         self.oracle_paths = [oracle_path(initial["oracle"])] if initial else []
+        self.requested_areas = {self.item} if initial else set()
         task = self.start()
         work = self.resume not in ("Review", "Land") and not self.args.get("baseline")
         if self.start_findings:

@@ -106,9 +106,11 @@ The flow checks for markers, stages the resolutions, verifies the index
 has no unmerged paths, and continues the rebase. Later stops repeat the
 same steps. A rebase requiring owners counts once toward ADR-0105
 regardless of the number of stops. A Start conflict invalidates the
-resume checkpoint, so area and baseline flows run Oracle. If a rebase
-during pre-landing lints or landing restores judged files, those flows
-run Oracle again and check the goldens. After a landing conflict the flow
+resume checkpoint, so area and baseline flows run Oracle. A Start rebase
+that restores goldens also requests their areas. If a rebase during
+pre-landing lints or landing restores judged files, the flow requests the
+areas of the restored goldens and all areas it already requested in this
+run, then checks the goldens. After a landing conflict the flow
 runs the applicable Codex session checks and Review before retrying landing. Dirty and error reports retain their handling, and
 Start and landing share the dirty history and conflict count.
 

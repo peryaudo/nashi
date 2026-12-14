@@ -409,8 +409,7 @@ class ItemStart:
                 _, land = self.preland(rebase_only=True)
                 if land["status"] == "conflict":
                     self.steps.repaired_start()
-                    self.owned_rebase(land)
-                    return
+                    return self.owned_rebase(land)
             finally:
                 self.steps.record_start_rebase(before, self.steps.branch_tip(self.wt))
             if land["status"] == "clean":

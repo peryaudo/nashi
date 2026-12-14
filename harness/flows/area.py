@@ -40,8 +40,7 @@ def run_area(startup):
     def run(name, directory, command, phase):
         return steps.shell(f"{slug}-{name}", directory, command, phase, capture=phase == "Oracle")
 
-    if startup.start_worktree():
-        startup.start_rebase()
+    restored_areas = startup.start_rebase() if startup.start_worktree() else None
 
     def write_area():
         extra = " This is a baseline area: write nothing under Sources/." if baseline else ""
@@ -71,7 +70,8 @@ def run_area(startup):
         resume = "Oracle"
 
     follow = dict(id=item, kind=kind, goal=goal, milestone=milestone, started=True, baseline=baseline,
-                  open_points=startup.open_points, startup=startup.startup_state(), resume=resume)
+                  open_points=startup.open_points, startup=startup.startup_state(), resume=resume,
+                  restored_areas=sorted((restored_areas or set()) - {item}))
     if resume != "Oracle":
         return steps.workflow("fix", follow)
     steps.phase("Oracle")

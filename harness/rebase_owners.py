@@ -4,9 +4,10 @@ import os
 import re
 import stat
 
-from flow_common import compact, parsed, work_error
+from flow_common import AREA, compact, parsed, work_error
 
 ROLES = ("spec-author", "probe-author", "implementer")
+GOLDEN_AREA = re.compile(r"conformance/goldens/(?:_holdout/)?(" + AREA + r")/")
 MARKER = re.compile(rb"^(?P<run><+|\|+|=+|>+)(?:[ \t]|\r?$)")
 # Worker write restrictions enforced by .claude/hooks/pretool.py.
 HARNESS_PATH = re.compile(r"(^|/)(\.claude/|harness/|tools/|Makefile$|Package\.swift$)")
@@ -122,6 +123,7 @@ def has_marker(worktree, path, width):
 
 
 def resolve(driver, root, item, error, report):
+    """Return restored golden areas, or None if no judged file was restored."""
     worktree = root / item.wt
 
     def git(*args, exits=(0,)):
@@ -143,7 +145,7 @@ def resolve(driver, root, item, error, report):
 
     counted = False
     worked = None
-    restored_judged = False
+    restored_areas = None
     available = ROLES if item.kind in ("area", "baseline") else ROLES[1:]
     try:
         while True:
@@ -183,7 +185,9 @@ def resolve(driver, root, item, error, report):
                     git("restore", f"--source={onto}", "--staged", "--worktree", "--", *keep)
                 if remove:
                     git("rm", "--force", "--", *remove)
-                restored_judged = True
+                if restored_areas is None:
+                    restored_areas = set()
+                restored_areas.update(match[1] for path in mechanical if (match := GOLDEN_AREA.match(path)))
 
             resolved = [path for owned in groups.values() for path in owned]
             if resolved and not counted:
@@ -255,7 +259,7 @@ def resolve(driver, root, item, error, report):
                 item.stuck("the shared rebase continuation gave no valid report")
             status, code = result.get("status"), ran["exit"]
             if status == "clean" and code == 0:
-                return restored_judged
+                return restored_areas
             if status == "error" and code == 2 and isinstance(result.get("reason"), str):
                 item.landing_error("harness/preland-lints --continue-rebase", result)
             if (status != "conflict" or code != 1 or result.get("pending") is not True
