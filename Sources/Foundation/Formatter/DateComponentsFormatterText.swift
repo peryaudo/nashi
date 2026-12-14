@@ -133,6 +133,9 @@ internal struct DurationText {
                 text = String(text.filter { $0 != " " })
             }
         }
+        if language == "mr", unit == .second, style == .short || style == .brief {
+            text += "."
+        }
         if style == .spellOut, let digits = number(value), let words = number(value, spellOut: true),
            let range = text.range(of: digits) {
             text.replaceSubrange(range, with: words)

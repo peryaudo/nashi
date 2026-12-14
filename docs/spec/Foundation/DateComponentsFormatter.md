@@ -321,19 +321,24 @@ though pinned narrow has no space (`names_brief_languages_1` and
 a period, which is absent from the pinned ICU short unit pattern
 (`names_brief_languages_4`).
 
-Pending oracle results, the follow-up probes compare brief and short output
-for Arabic, Welsh, Filipino, Irish, Hausa, Indonesian, Italian, Kannada,
-Tigrinya and Zulu. They sample single units at varied counts, including zero
-and a grouped value, and contiguous lists of two through seven units.
-The Marathi follow-up varies the second count with zero through six preceding
-units to test whether the final period depends on quantity or list length.
+The follow-up probes `names_brief_spacing_arabic`, `names_brief_spacing_welsh`,
+`names_brief_spacing_filipino`, `names_brief_spacing_irish`,
+`names_brief_spacing_hausa`, `names_brief_spacing_indonesian`,
+`names_brief_spacing_italian`, `names_brief_spacing_kannada`,
+`names_brief_spacing_tigrinya`, and `names_brief_spacing_zulu` compare
+single units at varied counts and contiguous lists of two through seven
+units. For example, Filipino month keeps the space at zero, one, and two.
+Hausa puts the number directly after the year label at one, but keeps a space
+before the number in the minute label at one. The Marathi probe
+`names_short_second_marathi` records the period in the short and brief
+second labels for all sampled quantities and list lengths.
 
-The Hebrew month/day follow-up sweeps 25–65 elapsed days from day 1 and day 15
-of four months in Hebrew year 5784. It records the lengths of the reference
-month and its successor alongside the collapsed and uncollapsed outputs.
-The uncollapsed output identifies the remainder at each reference date, so
-the transitions at four and twenty-eight remainder days can be compared
-across reference positions and month lengths once the oracle runs.
+In `collapses_sweep_month_day_hebrew_reference`, the exact first month is
+retained and remainders of one through three days collapse at every sampled
+reference date. The final day before the second month collapses at all eight
+dates. The penultimate day also collapses at day 15 of Hebrew month 5, where
+both measured month lengths are 30 days. At day 1 of the same month, with
+the same measured lengths, it retains a month and 28 days.
 
 Date pair at the positional mask boundary. After the crash recorded below,
 `fromTo_positional_gap` keeps the same dates and fills the gap with minute.
@@ -342,7 +347,9 @@ Date pair at the positional mask boundary. After the crash recorded below,
 ## Not probed
 
 - Brief and short duration labels in locale variants outside the sweeps, and
-  plural cases beyond the sampled quantities and styles.
+  plural cases beyond the sampled quantities and styles. Compare the same single-unit
+  counts and lists across regional variants of the mismatching languages and with
+  alternate numbering systems to distinguish language-wide patterns from locale variants.
 - A general collapse rule over calendar, reference date, time zone and unit set. For
   month/day the implementation infers windows of one seventh and one fourteenth of the
   next month. For year/day it infers windows of one tenth of the next year, with the
@@ -352,7 +359,9 @@ Date pair at the positional mask boundary. After the crash recorded below,
   other reference dates for those pairs and sets of three or more units beyond those of U31
   stay open. The current proportional rule
   disagrees with `collapses_range_month_day_hebrew` at four and twenty-eight remainder
-  days. For year/hour, sample remainder hours 1, 2, 22 and 23 to check the windows inferred
+  days. Sweep Hebrew months with two consecutive 30-day lengths at several reference
+  days and in both leap and common years, checking remainders 3–4 and 27–29.
+  For year/hour, sample remainder hours 1, 2, 22 and 23 to check the windows inferred
   from week/hour and month/hour.
 - Moving archive bytes written on one platform to the other: a probe runs on one side and
   cannot read what the other side produced. U35 instead decodes, on both, an archive written
