@@ -325,9 +325,9 @@ The follow-up probes `names_brief_spacing_arabic`, `names_brief_spacing_welsh`,
 `names_brief_spacing_italian`, `names_brief_spacing_kannada`,
 `names_brief_spacing_tigrinya`, and `names_brief_spacing_zulu` compare
 single units at varied counts and contiguous lists of two through seven
-units. The sampled brief forms keep the short spacing for Filipino and Irish
-months, Hausa minutes and seconds, Italian years and weeks, Kannada seconds,
-and Zulu days. Hausa years and Tigrinya years remove the ordinary space.
+units. The sampled brief forms keep the short spacing for Filipino months, Irish
+months and minutes, Hausa minutes and seconds, Italian years and weeks,
+Kannada seconds, and Zulu days. Hausa years and Tigrinya years remove the ordinary space.
 Welsh weeks also remove it, and the Arabic singular year joins the two words.
 The Marathi probe `names_short_second_marathi` records the period in the short
 and brief second labels for all sampled quantities and list lengths.
@@ -342,8 +342,8 @@ and Kannada. Both sampled Italian regions keep short spacing in brief. French
 in France keeps nonbreaking spaces, while French in Canada removes the ordinary
 spaces in the sampled brief forms and retains the nonbreaking space for month.
 `names_brief_languages_4` records unisolated Pashto short and brief labels when
-the unit label falls back to Latin script, and shows the Odia brief week with
-the short spacing.
+the unit label falls back to Latin script and compact Pashto brief days and
+minutes. It also shows the Odia brief week with the short spacing.
 
 In `collapses_sweep_month_day_hebrew_reference`, the exact first month is
 retained and remainders of one through three days collapse at every sampled
@@ -376,18 +376,18 @@ Date pair at the positional mask boundary. After the crash recorded below,
 - A general collapse rule over calendar, reference date, time zone and unit set. For
   month/day the implementation infers windows of one seventh and one fourteenth of the
   next month outside the Hebrew calendar. For Hebrew it uses the opening three
-  remainder days and the last day before the second boundary. For year/day it infers windows of
-  one tenth of the next year, with the opening day count rounded up and the
-  closing limit rounded down and exclusive. U39 covers
-  Gregorian years around a leap day. The probes under "Probes for review findings" ask further
+  remainder days and infers a closing window of one day, extended when the
+  end date's calendar month is shorter than the interval between the two
+  month boundaries. For year/day it infers windows of one tenth of the next
+  year, with the opening day count rounded up and the closing limit rounded
+  down and exclusive. U39 covers Gregorian years around a leap day. The probes under "Probes for review findings" ask further
   unit pairs, the Hebrew calendar and one other time zone; further calendars and time zones,
   other reference dates for those pairs and sets of three or more units beyond those of U31
-  stay open. The Hebrew closing rule leaves the observed penultimate-day
-  collapses unresolved. To determine the closing window, sweep each reference day and record
-  the lengths of the preceding and following months, along with the calendar
-  month boundaries obtained by adding one month twice versus two months at once.
-  The existing sweeps leave reference days 3–6 open for the change seen between
-  days 2 and 7.
+  stay open. To distinguish the inferred Hebrew closing rule from other
+  month-boundary rules, sweep each reference day and record the length of
+  the end date's month and the boundaries obtained by adding one month twice
+  versus two months at once. The existing sweeps leave reference days 3–6
+  open for the change seen between days 2 and 7.
   For year/hour, sample remainder hours 1, 2, 22 and 23 to check the windows inferred
   from week/hour and month/hour.
 - Moving archive bytes written on one platform to the other: a probe runs on one side and

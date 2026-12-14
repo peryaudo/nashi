@@ -200,7 +200,7 @@ open class DateComponentsFormatter: Formatter, @unchecked Sendable {
     }
 
     private static func shouldCollapse(_ leading: DurationUnit, with next: DurationAmount,
-                                       from start: Date, calendar: Calendar) -> Bool {
+                                       from start: Date, to end: Date, calendar: Calendar) -> Bool {
         let remainder = next.value
         switch (leading, next.unit) {
         case (.year, .month): return (1...2).contains(remainder)
@@ -217,7 +217,9 @@ open class DateComponentsFormatter: Formatter, @unchecked Sendable {
                 return remainder <= (days + 9) / 10 || days - remainder < tenth
             }
             if calendar.identifier == .hebrew {
-                return remainder <= 3 || days - remainder == 1
+                let endMonthDays = calendar.range(of: .day, in: .month, for: end)?.count ?? days
+                let closingDays = 1 + max(0, days - endMonthDays)
+                return remainder <= 3 || days - remainder <= closingDays
             }
             return remainder * 7 < days || (days - remainder) * 14 < days
         case (_, .hour): return remainder < 3 || (22...24).contains(remainder)
@@ -252,7 +254,7 @@ open class DateComponentsFormatter: Formatter, @unchecked Sendable {
         if collapsesLargestUnit,
            let leading = values.firstIndex(where: { $0.value != 0 }),
            leading + 1 < values.count, values[leading].value == 1,
-           Self.shouldCollapse(values[leading].unit, with: values[leading + 1], from: start, calendar: calendar) {
+           Self.shouldCollapse(values[leading].unit, with: values[leading + 1], from: start, to: end, calendar: calendar) {
             let collapsed = amounts(Array(units.dropFirst(leading + 1)), through: end)
             units.remove(at: leading)
             values.replaceSubrange(leading..., with: collapsed)

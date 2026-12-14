@@ -61,7 +61,7 @@ internal struct DurationText {
         let calendar = amounts.filter { $0.unit < .hour }
         let contiguous = clock.last.map { $0.unit.rawValue - clock[0].unit.rawValue + 1 == clock.count } ?? false
         let useClock = style == .positional && contiguous && (calendar.isEmpty || clock.count > 1)
-        let text: String
+        var text: String
         if useClock {
             var fields: [String] = []
             for (index, amount) in clock.enumerated() {
@@ -82,6 +82,10 @@ internal struct DurationText {
             let parts = amounts.compactMap { unitText($0, style: width) }
             guard parts.count == amounts.count, let joined = join(parts, style: width) else { return nil }
             text = joined
+        }
+        if language == "ps", style == .brief || style == .short {
+            text = text.replacingOccurrences(of: "\u{2068}", with: "")
+                .replacingOccurrences(of: "\u{2069}", with: "")
         }
         return negative && amounts.contains(where: { $0.value != 0 }) ? "-" + text : text
     }
@@ -120,10 +124,6 @@ internal struct DurationText {
         if style == .brief {
             text = briefText(text, for: amount)
         }
-        if language == "ps", style == .brief || style == .short,
-           text.first == "\u{2068}", text.last == "\u{2069}" {
-            text = String(text.dropFirst().dropLast())
-        }
         if language == "mr", unit == .second, style == .short || style == .brief {
             text += "."
         }
@@ -136,10 +136,10 @@ internal struct DurationText {
 
     private func briefText(_ text: String, for amount: DurationAmount) -> String {
         switch (language, amount.unit) {
-        case ("fil", .month), ("ga", .month), ("ha", .minute), ("ha", .second),
+        case ("fil", .month), ("ga", .month), ("ga", .minute), ("ha", .minute), ("ha", .second),
              ("it", .year), ("it", .week), ("kn", .second), ("or", .week), ("zu", .day):
             return text
-        case ("ar", .year), ("cy", .week), ("ha", .year), ("ti", .year):
+        case ("ar", .year), ("cy", .week), ("ha", .year), ("ps", .day), ("ps", .minute), ("ti", .year):
             return removingLabelSpaces(from: text, around: number(amount.value).flatMap { text.range(of: $0) })
         default:
             break
