@@ -369,10 +369,40 @@ Date pair at the positional mask boundary. After the crash recorded below,
 `fromTo_positional_gap` keeps the same dates and fills the gap with minute.
 `fromTo_abbreviated_gap` keeps the original gapped mask in the abbreviated style.
 
+## Additional public probes awaiting oracle answers
+
+- `names_brief_locale_inventory_*` and `names_short_locale_inventory_*` partition
+  `Locale.availableLocaleIdentifiers` into 32 shards per style. Each records its
+  identifier list, count list, and complete single-unit strings for all seven units.
+  Counts include zero, every integer from 1 to 25, samples around 100 and 111,
+  and one and two million. This covers low-count and modulo-based integer plural
+  distinctions such as 2, 5, 11, 21 and 22, as well as million forms. The oracle
+  inventory defines the observed locale domain. A different runtime can advertise
+  a different inventory. The sweep does not enumerate arbitrary locale keywords,
+  and it does not assign plural category names to individual outputs.
+- `collapses_hebrew_month_day_*` covers every reference day of each month in
+  Hebrew years 5782–5784. At each reference it records the elapsed day offsets
+  from the reference to the first month boundary, the second boundary reached
+  by adding another month, and the second boundary reached by adding two months
+  directly, in that order. Starting at the first boundary, it records the end
+  date's month length and both formatter settings at every calendar day through
+  the later second boundary. These observations distinguish a closing window
+  based on the end month's length from one based only on either boundary.
+- `collapses_year_hour_boundary_remainders` records both settings for 0–24 hours
+  after the first Gregorian year boundary and 0–24 hours before the second,
+  including the four remainders omitted by the three-hour sweep.
+- `collapses_sweep_month_day_calendar_*` and `collapses_sweep_year_day_calendar_*`
+  record both formatter settings at daily intervals from the first boundary
+  to the later of the two ways of calculating the second boundary. They cover
+  Islamic civil, Persian, Chinese and Gregorian calendars, with a further
+  Hebrew year/day sweep. They use fixed Gregorian reference dates at local noon.
+  The Gregorian sweeps use GMT, Los Angeles and Lord Howe so the window rules
+  can be compared across month and year lengths and across clock changes.
+
 ## Not probed
 
-- Brief and short duration labels in locale variants outside the sweeps, and
-  plural cases beyond the sampled quantities and styles.
+- Brief and short multi-unit labels across the full locale inventory, arbitrary
+  locale keywords, and counts outside the sampled quantities.
 - A general collapse rule over calendar, reference date, time zone and unit set. For
   month/day the implementation infers windows of one seventh and one fourteenth of the
   next month outside the Hebrew calendar. For Hebrew it uses the opening three
@@ -380,16 +410,10 @@ Date pair at the positional mask boundary. After the crash recorded below,
   end date's calendar month is shorter than the interval between the two
   month boundaries. For year/day it infers windows of one tenth of the next
   year, with the opening day count rounded up and the closing limit rounded
-  down and exclusive. U39 covers Gregorian years around a leap day. The probes under "Probes for review findings" ask further
-  unit pairs, the Hebrew calendar and one other time zone; further calendars and time zones,
-  other reference dates for those pairs and sets of three or more units beyond those of U31
-  stay open. To distinguish the inferred Hebrew closing rule from other
-  month-boundary rules, sweep each reference day and record the length of
-  the end date's month and the boundaries obtained by adding one month twice
-  versus two months at once. The existing sweeps leave reference days 3–6
-  open for the change seen between days 2 and 7.
-  For year/hour, sample remainder hours 1, 2, 22 and 23 to check the windows inferred
-  from week/hour and month/hour.
+  down and exclusive. U39 covers Gregorian years around a leap day. The added
+  sweeps above ask about these inferences over additional reference dates,
+  calendars and time zones. A rule across all reference dates, calendars,
+  time zones and larger unit sets remains open.
 - Moving archive bytes written on one platform to the other: a probe runs on one side and
   cannot read what the other side produced. U35 instead decodes, on both, an archive written
   by the probe with the keys and value types U30 recorded; its calendar entry is left out.
