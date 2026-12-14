@@ -3198,6 +3198,40 @@ sys.exit(1)
             diagnostics.append(answer["record_error"])
         self.assertEqual(result["forPlanner"]["observationErrors"], diagnostics)
 
+    def test_unobserved_varying_units_have_reasons_in_step_and_result(self):
+        test = "harness/tests/test_long_run.py"
+        outside = "tools/api-docs-check"
+        write(self.path / test, "pass\n")
+        write(self.path / outside, "#!/bin/sh\nexit 0\n", 0o755)
+        git(self.root, "add", "--", test, outside)
+        git(self.root, "commit", "-qm", "add passing replay commands")
+        test_command = f"python3 {test}"
+        outside_command = f"{outside} --check"
+        case = "test_example (__main__.Runner)"
+        report = CheckSignatureTest.check([
+            (self.build, "build failed"),
+            (test_command, f"FAIL: invalid case\nFAIL: {case}"),
+            (outside_command, case),
+            (self.command, "FAIL: unscoped failure"),
+        ])
+        result = self.run_reports([report])
+        self.assertEqual(result["status"], "landed", result)
+        expected = [
+            {"unit": [test_command, "invalid case"], "reason": "failure does not identify a valid test case"},
+            {"unit": [outside_command, case], "reason": "command is outside the observation command list"},
+            {"unit": [self.build], "reason": "failure has no case or probe identifier"},
+            {"unit": [self.command, "unscoped failure"], "reason": "conformance failure does not identify a probe area"},
+        ]
+        step, = self.run_dir.glob("*.origin.json")
+        raw = step.with_name(step.name.removesuffix(".origin.json") + ".out")
+        answer = json.loads(raw.read_bytes())
+        self.assertEqual(answer["unobserved"], expected)
+        self.assertEqual(result["forPlanner"], {"item": ITEM, "unobservedVarying": expected})
+        ledger = self.path / "harness/state/flaky/observations.jsonl"
+        row, = map(json.loads, ledger.read_bytes().splitlines())
+        self.assertEqual(answer["observations"], [row])
+        self.assertEqual((row["command"], row["case"]), (test_command, case))
+
     def test_ledger_failures_do_not_change_landing_classification(self):
         command = "python3 harness/tests/test_long_run.py"
         case = "test_example (__main__.Runner)"
@@ -3264,7 +3298,9 @@ exec "$REAL_GIT" "$@"
         self.assertEqual(origin(missing), {"item": [[self.command, ITEM + "/old"]], "main": [], "varying": [],
                                            "unavailable": "checkout or replay unavailable"})
         write(report, CheckSignatureTest.check([(self.build, "build failed")]))
-        self.assertEqual(origin(env), {"item": [], "main": [], "varying": [[self.build]]})
+        self.assertEqual(origin(env), {"item": [], "main": [], "varying": [[self.build]],
+                                       "unobserved": [{"unit": [self.build],
+                                                       "reason": "failure has no case or probe identifier"}]})
         self.assertEqual([line.split("|")[-1] for line in self.log.read_text().splitlines()],
                          [self.command, self.build, self.build])
 

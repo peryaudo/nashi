@@ -8,6 +8,8 @@ and `branch` identify the backlog ID and its item branch. The string
 An optional `forPlanner` object goes to the planner's inbox.
 Its `observationErrors` array carries any [failure-origin](failure-origin.md)
 recording diagnostics in landing attempt order, regardless of the final status.
+Its `unobservedVarying` array gives the unit and reason for each varying
+unit for which failure origin could not prepare a ledger row.
 When an implementer Work step ends the run with an exception, `step_id`
 identifies the step for the [dispatcher event journal](dispatch-journal.md).
 

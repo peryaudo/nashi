@@ -695,6 +695,21 @@ class Item(ItemStart):
             return None
         if remaining or ("record_error" in answer and not text(answer["record_error"])):
             return None
+        unobserved = answer.get("unobserved", [])
+        if not isinstance(unobserved, list):
+            return None
+        varying = {tuple(unit) for unit in answer["varying"]}
+        for entry in unobserved:
+            if not isinstance(entry, dict) or set(entry) != {"unit", "reason"} or not text(entry["reason"]):
+                return None
+            unit = entry["unit"]
+            if (not isinstance(unit, list) or not all(isinstance(part, str) for part in unit)
+                    or tuple(unit) not in varying):
+                return None
+            varying.remove(tuple(unit))
+        if unobserved:
+            self.planner.setdefault("unobservedVarying", []).extend(unobserved)
+            self.planner["item"] = self.item
         if "record_error" in answer:
             self.planner.setdefault("observationErrors", []).append(answer["record_error"])
             self.planner["item"] = self.item

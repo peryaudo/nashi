@@ -164,7 +164,8 @@ def probe_areas(lines):
     areas = {}
     for line in lines:
         if match := REDACTED_PROBE.fullmatch(line):
-            areas[match[2]] = match[1]
+            if re.fullmatch(AREA, match[1]):
+                areas[match[2]] = match[1]
         elif match := AREA_FAILED.fullmatch(line) or PROBE_FAILURE.match(line):
             if re.fullmatch(AREA, match[1]):
                 areas[match[1]] = match[1]
@@ -172,24 +173,34 @@ def probe_areas(lines):
 
 
 def landing_rows(root, item, branch, main, time_ns, varying, commands):
-    cases = {(unit[0], unit[1]) for unit in varying if len(unit) == 2 and CASE_ID.fullmatch(unit[1])}
-    tested = eligible(root, "--observation-commands") if cases else set()
-    units = {(command, case) for command, case in cases if command in tested}
-    rows = [dict(time_ns=time_ns, item=item, branch=branch, main=main,
-                 command=command, case=case) for command, case in sorted(units)]
+    tested = (eligible(root, "--observation-commands")
+              if any(len(unit) == 2 and CASE_ID.fullmatch(unit[1]) for unit in varying) else set())
     area_units = {command: probe_areas(lines) for command, lines in commands.items()
                   if command.split()[0] == "tools/conform"}
+    rows, unobserved = [], []
     for unit in varying:
         command = unit[0]
-        if command not in area_units or len(unit) != 2:
+        if len(unit) == 1:
+            unobserved.append(dict(unit=unit, reason="failure has no case or probe identifier"))
             continue
         name = unit[1]
-        if PROBE.fullmatch(name):
+        if command in tested and CASE_ID.fullmatch(name):
+            rows.append(dict(time_ns=time_ns, item=item, branch=branch, main=main,
+                             command=command, case=name))
+        elif command in area_units and PROBE.fullmatch(name):
             rows.append(dict(time_ns=time_ns, source="landing", area=name.rsplit("/", 1)[0], probe=name))
-        elif re.fullmatch(AREA, area_units[command].get(name, "")):
-            rows.append(dict(time_ns=time_ns, source="landing", area=area_units[command][name]))
+        elif area := area_units.get(command, {}).get(name):
+            rows.append(dict(time_ns=time_ns, source="landing", area=area))
+        else:
+            if command in area_units:
+                reason = "conformance failure does not identify a probe area"
+            elif not CASE_ID.fullmatch(name):
+                reason = "failure does not identify a valid test case"
+            else:
+                reason = "command is outside the observation command list"
+            unobserved.append(dict(unit=unit, reason=reason))
     # Multiple holdout failure units can collapse to the same area on one landing.
-    return list({identity_of(row): row for row in rows}.values())
+    return list({identity_of(row): row for row in rows}.values()), unobserved
 
 
 def record_areas(root, time_ns, source, areas):

@@ -90,7 +90,9 @@ def classify(item):
     varying = sorted(original - branch)
     answer = dict(item=sorted(repeated - baseline), main=sorted(repeated & baseline), varying=varying)
     try:
-        rows = landing_rows(ROOT, item, branch_tip, main_tip, landing_time, varying, commands)
+        rows, unobserved = landing_rows(ROOT, item, branch_tip, main_tip, landing_time, varying, commands)
+        if unobserved:
+            answer["unobserved"] = unobserved
         if rows:
             answer["observations"] = rows
             record(ROOT, rows)
@@ -99,6 +101,9 @@ def classify(item):
         if held.named(diagnostic):
             diagnostic = "ledger or command list diagnostic redacted"
         answer["record_error"] = "flaky observations: " + diagnostic
+        if "observations" not in answer:
+            answer["unobserved"] = [dict(unit=unit, reason="could not prepare observation rows")
+                                    for unit in varying]
     return answer
 
 

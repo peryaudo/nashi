@@ -80,8 +80,10 @@ When failure origin prepares rows for a landing, its answer includes
 those rows as `observations`, including when writing them fails. The flow
 retains the validated answer as a per-step `*.origin.json` record alongside
 the command output. The dispatcher watch compares the expected identities
-in these answers to the ledger. Command-level failures without a case or
-probe and units outside the observation policy have no expected row.
+in these answers to the ledger. Each varying unit for which no row could
+be prepared appears in `unobserved` as an object with the redacted
+`unit` and a `reason`. The flow carries those entries to
+`forPlanner.unobservedVarying` in landing attempt order.
 Only commands eligible for [unit-test quarantine](check-signature.md) can
 be listed by sync.
 
