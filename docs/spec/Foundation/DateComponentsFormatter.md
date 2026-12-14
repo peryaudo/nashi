@@ -583,14 +583,13 @@ upper limit for positive infinity during formatting. The property retains the
 assigned date. The non-finite interval argument precondition is recorded under
 “Ended the process.”
 
-Pending oracle verification, the `nonfinite_date_pair_*` public probes
-compare two non-finite endpoints. Opposite infinities distinguish a signed
-span from a shared endpoint, and NaN paired with negative infinity tests
-whether they resolve to the same endpoint. The
-`nonfinite_date_reference_backward_*` public probes format negative one-day
-intervals and components from each non-finite reference date to measure
-backward arithmetic at the calendar limits. Holdout coverage samples these
-same behaviors with different inputs.
+The same Gregorian GMT formatter produced `0d` from NaN to negative
+infinity, `6,137,101mo 5d` from NaN to positive infinity, and
+`-6,137,101mo 5d` from positive to negative infinity
+(`nonfinite_date_pair_*`). With a non-finite reference date, both a
+negative one-day interval and negative one-day components produced `0d`
+for NaN and negative infinity and `-1d` for positive infinity
+(`nonfinite_date_reference_backward_*`).
 
 ## Not probed
 
