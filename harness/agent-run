@@ -48,7 +48,7 @@ With NASHI_RUN_DIR set, one line per step is appended to its steps.jsonl: role, 
 session, seconds, cost. --session-file names a file under NASHI_RUN_DIR. With this option
 the output wraps the answer in {answer, session_mode, fresh_reason?}, and steps.jsonl
 records the same mode (continued or fresh) and fallback reason. The Claude planner
-keeps its existing automatic session when the option is omitted.
+and harness monitor each keep their own automatic session when the option is omitted.
 --show (also --print-command) prints the command line as JSON and runs nothing.
 """
 import argparse
@@ -290,16 +290,19 @@ class StoredSessionLost(Exception):
     pass
 
 
-class PlannerSessionLost(Exception):
+class ClaudeRoleSessionLost(Exception):
     pass
 
 
-class PlannerContextExhausted(PlannerSessionLost):
+class ClaudeRoleContextExhausted(ClaudeRoleSessionLost):
     pass
 
 
-def planner_session_path():
-    return Path(ROOT, "harness", "state", "planner-session")
+PERSISTENT_CLAUDE_ROLES = {"planner", "harness-monitor"}
+
+
+def role_session_path(role):
+    return Path(ROOT, "harness", "state", f"{role}-session")
 
 
 def valid_session_id(session):
@@ -331,7 +334,7 @@ def save_session(path, session):
             temporary.unlink(missing_ok=True)
 
 
-def check_planner_session_loss(done, answer, reason, record):
+def check_claude_role_session_loss(done, answer, reason, record):
     turns = record.get("turns")
     if done.returncode < 0 or answer is not None:
         return None
@@ -341,11 +344,11 @@ def check_planner_session_loss(done, answer, reason, record):
     if any(LIMIT.search(detail) for detail in diagnostics):
         return None
     if any(CONTEXT_EXHAUSTED.search(detail) for detail in diagnostics):
-        raise PlannerContextExhausted("Claude exhausted the session context")
+        raise ClaudeRoleContextExhausted("Claude exhausted the session context")
     if (turns is None or (type(turns) is int and turns == 0)) and any(
         SESSION_REFUSED.search(detail) for detail in diagnostics
     ):
-        raise PlannerSessionLost("Claude refused the stored session id")
+        raise ClaudeRoleSessionLost("Claude refused the stored session id")
 
 
 def check_stored_session(harness, session, done, answer, reason, record, waited):
@@ -663,9 +666,9 @@ def run_claude(role, front, schema, task, cleanup, deadline, saved_session=None,
         if worker and saved_session is not None:
             check_stored_session("Claude", saved_session, done, answer, reason, record, waited)
         elif saved_session is not None:
-            check_planner_session_loss(done, answer, reason, record)
+            check_claude_role_session_loss(done, answer, reason, record)
             if different_session and (answer is not None or not reason):
-                raise PlannerSessionLost("Claude resumed a different session")
+                raise ClaudeRoleSessionLost("Claude resumed a different session")
         if turn:
             if different_session:
                 raise ContinuationFailed("Claude resumed a different session")
@@ -1191,12 +1194,16 @@ def main():
     if harness not in ("claude", "codex"):
         sys.exit("agent-run: the definition of %s names the harness %s; it is claude or codex" % (role, harness))
     worker = bool(options.session_file)
-    keep_session = not worker and role == "planner" and harness == "claude"
+    keep_session = not worker and role in PERSISTENT_CLAUDE_ROLES and harness == "claude"
+    label = "worker" if worker else role
+    path = None
     try:
-        path = worker_session_path(options.session_file[0]) if worker else planner_session_path() if keep_session else None
+        if worker:
+            path = worker_session_path(options.session_file[0])
+        elif keep_session:
+            path = role_session_path(role)
         saved_session = read_session(path) if path is not None else None
     except (OSError, ValueError) as error:
-        label = "worker" if worker else "planner"
         sys.exit(f"agent-run: cannot read {label} session ({error})")
     if options.show:
         command = (claude_command(role, front, schema, saved_session) if harness == "claude" else
@@ -1241,8 +1248,8 @@ def main():
         try:
             try:
                 answer, reason, record = run(saved_session)
-            except (PlannerSessionLost, StoredSessionLost) as error:
-                if isinstance(error, PlannerContextExhausted):
+            except (ClaudeRoleSessionLost, StoredSessionLost) as error:
+                if isinstance(error, ClaudeRoleContextExhausted):
                     path.unlink(missing_ok=True)
                 if worker:
                     saved_session = None
@@ -1255,7 +1262,6 @@ def main():
                 if isinstance(answer, str) and not answer.strip():
                     answer, reason = None, "empty answer"
                 elif not valid_session_id(session):
-                    label = "worker" if worker else "planner"
                     answer, reason = None, f"{harness.title()} answered without a valid {label} session id"
                 else:
                     save_session(path, session)

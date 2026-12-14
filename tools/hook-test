@@ -41,6 +41,40 @@ PLANNER = "the planner writes only BACKLOG.md and DECISIONS.md"
 FABLE = "run no build, test, or oracle request"
 WAIT = "subagents run no command in the background"
 SUBAGENTS = ["planner", "spec-author", "reviewer", "probe-author", "implementer", "runner", "general-purpose"]
+MONITOR = "harness-monitor"
+MONITOR_DENY = "the harness monitor may only read"
+APPEND_NOTE = "printf '%s\\n' 'the evidence' >> NOTES_FOR_HUMAN.md"
+COMMIT_NOTE = "harness/commit-main NOTES_FOR_HUMAN.md -m 'Record evidence'"
+MONITOR_CASES = [
+    (ALLOW, MONITOR, at(bash(command), ROOT), "monitor runs " + command)
+    for command in ("tools/dispatch status", "tools/dispatch status --json",
+                    "tools/dispatch plan --from harness-monitor 'Repair the cause; see run log:10'",
+                    APPEND_NOTE, "echo 'the evidence' >> NOTES_FOR_HUMAN.md", COMMIT_NOTE)
+] + [
+    (ALLOW, MONITOR, at(tool("Read", file_path="harness/state/dispatch/events.jsonl"), ROOT),
+     "monitor reads recorded dispatcher events"),
+    (DENY, MONITOR, at(bash(APPEND_NOTE), ITEM), "monitor appends to worktree notes", MONITOR_DENY),
+    (DENY, MONITOR, at(bash(COMMIT_NOTE), ITEM), "monitor commits from a worktree", MONITOR_DENY),
+    (DENY, MONITOR, at(tool("Agent", prompt="repair it"), ROOT), "monitor delegates work", MONITOR_DENY),
+    (DENY, MONITOR, at(tool("mcp__editor__write", path="notes"), ROOT), "monitor uses a write tool", MONITOR_DENY),
+] + [
+    (DENY, MONITOR, at(tool("Write", file_path=path, content="x"), cwd),
+     "monitor directly writes " + os.path.join(cwd, path), MONITOR_DENY)
+    for cwd in (ROOT, ITEM, HARNESS_ITEM)
+    for path in ("BACKLOG.md", "DECISIONS.md", "NOTES_FOR_HUMAN.md", "tools/dispatch", "Sources/A.swift")
+] + [
+    (DENY, MONITOR, at(bash(command), ROOT), "monitor runs " + command, MONITOR_DENY)
+    for command in (
+        "tools/dispatch plan 'unsourced request'", "tools/dispatch pause", "tools/dispatch run",
+        "tools/dispatch status > BACKLOG.md", "tools/dispatch status; touch /tmp/nashi",
+        'tools/dispatch plan --from harness-monitor "$(touch BACKLOG.md)"',
+        "tools/dispatch plan --from harness-monitor 'request' extra",
+        APPEND_NOTE.replace(">>", ">"), APPEND_NOTE.replace("NOTES_FOR_HUMAN.md", "BACKLOG.md"),
+        APPEND_NOTE + " 2> DECISIONS.md", APPEND_NOTE.replace("'the evidence'", '"$USER"'),
+        COMMIT_NOTE.replace("NOTES_FOR_HUMAN.md", "NOTES_FOR_HUMAN.md BACKLOG.md"),
+        "git commit -m x -- NOTES_FOR_HUMAN.md", "sed -i s/a/b/ NOTES_FOR_HUMAN.md",
+        "python3 -c 'open(\"arbitrary\", \"w\")'", "make check")
+]
 PLANNER_DENIED_FILES = [
     "Sources/Foundation/NSString.swift", "conformance/probes/Combine/Operators/map_basic.swift",
     "conformance/PASSING.txt", "tools/next-work", ".claude/hooks/pretool.py", "Makefile", "CLAUDE.md", "PROMPT.md",
@@ -326,7 +360,7 @@ CASES = [
     (ALLOW, "implementer", bash("make conform FILTER=Combine/Operators"), "implementer runs the public probes"),
     (ALLOW, "reviewer", tool("Read", file_path="conformance/holdout/Combine/Operators/map_x.swift"), "reviewer reads the holdout"),
     (ALLOW, "runner", bash("make conform HOLDOUT=1 FILTER=Combine/Operators"), "runner runs the holdout"),
-] + PLANNER_CASES + WAIT_CASES + FABLE_CASES + LOOP_CASES
+] + PLANNER_CASES + MONITOR_CASES + WAIT_CASES + FABLE_CASES + LOOP_CASES
 
 # The oracle daemon keeps the results and cache entries of holdout probes below holdout-named
 # directories under oracle/ (harness/oracle-daemon); a recursive search rooted at any ancestor of
@@ -675,6 +709,38 @@ def run_transcript_cases():
     return ran, failures
 
 
+def monitor_notes_cases(env):
+    failures = ran = 0
+    with tempfile.TemporaryDirectory(prefix="nashi-monitor-test-") as root:
+        notes = os.path.join(root, "NOTES_FOR_HUMAN.md")
+        target = os.path.join(root, ".notes")
+        with open(target, "w") as stream:
+            stream.write("existing notes\n")
+        with open(os.path.join(root, "notes_for_human.md"), "w"):
+            pass
+        entries = (
+            ("missing, with hidden and case-only alternatives", lambda: None, lambda: None),
+            ("symlink", lambda: os.symlink(target, notes), lambda: os.unlink(notes)),
+            ("hard link", lambda: os.link(target, notes), lambda: os.unlink(notes)),
+            ("FIFO", lambda: os.mkfifo(notes), lambda: os.unlink(notes)),
+            ("directory", lambda: os.mkdir(notes), lambda: os.rmdir(notes)),
+        )
+        for kind, create, remove in entries:
+            create()
+            for command in (APPEND_NOTE, COMMIT_NOTE):
+                # A Claude session can also be identified by the runner's environment.
+                event = at(bash(command), root)
+                proc = subprocess.run([sys.executable, HOOK], input=json.dumps(event),
+                                      env=dict(env, CLAUDE_PROJECT_DIR=root, NASHI_ROLE=MONITOR),
+                                      text=True, capture_output=True)
+                ran += 1
+                if proc.returncode != DENY or MONITOR_DENY not in proc.stderr:
+                    failures += 1
+                    print(f"hook-test: FAIL monitor notes are a {kind}: {command}: {proc.stderr.strip()}")
+            remove()
+    return ran, failures
+
+
 def run_cases():
     failures = ran = 0
     env = dict(os.environ, CLAUDE_PROJECT_DIR=ROOT)
@@ -715,8 +781,9 @@ def run_cases():
         print("hook-test: FAIL malformed input must fail closed")
     python_ran, python_failures = run_python_read_cases()
     transcript_ran, transcript_failures = run_transcript_cases()
-    failures += python_failures + transcript_failures
-    print("hook-test: %d cases, %d failures" % (ran + 4 + python_ran + transcript_ran, failures))
+    monitor_ran, monitor_failures = monitor_notes_cases(env)
+    failures += python_failures + transcript_failures + monitor_failures
+    print("hook-test: %d cases, %d failures" % (ran + 4 + python_ran + transcript_ran + monitor_ran, failures))
     return 1 if failures else 0
 
 

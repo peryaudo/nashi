@@ -14,7 +14,8 @@ If compilation fails it reports the edit once and keeps running until the next c
   tools/dispatch pause | resume   start no new item | start items again; running ones are not touched
   tools/dispatch cancel <id>      stop the item's run, park its branch, and hold the item
   tools/dispatch release <id>     let a held item be started again
-  tools/dispatch plan <request>   hand the planner a request (the human's words) at the next tick
+  tools/dispatch plan <request>   hand the planner the human's request at the next tick
+  tools/dispatch plan --from harness-monitor <request>   hand the planner a sourced monitor request
   tools/dispatch events [-n N]    the last N events (default 20), one JSON line each
 
 A tick (every NASHI_DISPATCH_TICK_S seconds, default 20):
@@ -40,7 +41,7 @@ A tick (every NASHI_DISPATCH_TICK_S seconds, default 20):
     Otherwise start the nightly when tools/nightly --due says so and none runs or is held. Report failures
     to the planner and wait an hour before retrying. After three consecutive failures also wait
     for main to advance. `release nightly` clears both holds and the count.
- 4. Run the planner (harness/agent-run planner) on the next tick for human requests alone.
+ 4. Run the planner (harness/agent-run planner) on the next tick for new requests alone.
     Otherwise, every 24 hours (NASHI_DISPATCH_PLANNER_REVIEW_S), give it the daily review
     with all waiting results and stuck lines. The interval runs from the last review start,
     or the first planning tick. A failed review is due again when the planner hold ends.
@@ -650,14 +651,18 @@ class Loop:
                 f"Commits from git log --since-as-filter={stamp} -- harness/ tools/ .claude/ PROMPT.md CLAUDE.md"
             )
         if requests:
-            for source, title in ((None, "The human asks"), ("dispatcher-alarm", "Dispatcher alarms")):
-                group = [line["request"] for line in requests if line.get("source") == source]
+            groups = {}
+            for line in requests:
+                source = line.get("source", line.get("from"))
+                groups.setdefault(source, []).append(line["request"])
+            for source, title in ((None, "The human asks"), ("dispatcher-alarm", "Dispatcher alarms"),
+                                  ("harness-monitor", "The harness-monitor asks")):
+                group = groups.pop(source, [])
                 if group:
                     parts.append(title + ":\n" + "\n".join("- " + request for request in group))
-            other = [line for line in requests if line.get("source") not in (None, "dispatcher-alarm")]
-            if other:
+            if groups:
                 parts.append("Other requests:\n" + "\n".join(
-                    f'- {line["source"]}: {line["request"]}' for line in other))
+                    f"- {source}: {request}" for source, group in groups.items() for request in group))
         else:
             if results:
                 parts.append("Results of runs that are yours to turn into work:\n" + "\n".join(json.dumps(line) for line in results))
@@ -918,9 +923,13 @@ def read_inbox(bad_line=None):
                     arrived = entry.get("arrived", 0)
                     request = "request" in entry
                     result = "forPlanner" in entry
+                    source = entry.get("source", entry.get("from", "human"))
                     if (type(n) is not int or n <= 0 or n in seen
                             or type(arrived) not in (int, float) or not 0 <= arrived <= sys.float_info.max
-                            or request == result or (request and not isinstance(entry["request"], str))):
+                            or request == result
+                            or (request and (not isinstance(entry["request"], str)
+                                             or not isinstance(source, str)
+                                             or not re.fullmatch(r"[a-z][a-z0-9-]*", source)))):
                         raise ValueError("invalid or duplicate entry")
                 except (KeyError, TypeError, ValueError, RecursionError) as error:
                     diagnostic = ValueError(f"inbox.jsonl:{number}: {error}")
@@ -1202,8 +1211,8 @@ def status(as_json):
     if d["pid"]:
         d["cgroup"] = loop_cgroup(d["pid"])
     try:
-        with control_lock():
-            inbox = read_inbox()
+        # Inbox writers replace the entire file atomically.
+        inbox = read_inbox()
     except (OSError, ValueError) as error:
         sys.exit("dispatch: %s" % error)
     try:
@@ -1327,8 +1336,16 @@ def main():
             print("dispatch: %s may be started again from the next tick" % args[1])
         return 0
     if verb == "plan" and len(args) >= 2:
+        if args[1] == "--from":
+            if len(args) != 4 or args[2] != "harness-monitor":
+                sys.exit("dispatch: expected plan --from harness-monitor <request>")
+            entry = {"from": args[2], "request": args[3]}
+        else:
+            entry = {"request": " ".join(args[1:])}
+        if not entry["request"].strip():
+            sys.exit("dispatch: expected a nonblank planner request")
         try:
-            add_inbox({"request": " ".join(args[1:])})
+            add_inbox(entry)
         except (OSError, ValueError) as error:
             sys.exit(f"dispatch: cannot queue planner request: {error}")
         print("dispatch: the planner gets the request at the next tick")

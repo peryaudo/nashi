@@ -93,7 +93,7 @@ SOL = "gpt-6.2-sol"  # run by Codex, not Claude Code: no part of the settings' l
 # The models of PROMPT.md §4, which the human chose. Each role's is written in one place, the
 # model: field of its agent definition, and is this.
 REQUIRED_MODELS = {
-    "nashi-planner": FABLE, "nashi-spec-author": OPUS, "nashi-reviewer": OPUS,
+    "nashi-planner": FABLE, "nashi-harness-monitor": FABLE, "nashi-spec-author": OPUS, "nashi-reviewer": OPUS,
     "nashi-probe-author": SOL, "nashi-implementer": SOL, "nashi-supervisor": OPUS,
 }
 # The harness of each role that does not run in Claude Code (`harness:` of its definition, read by
@@ -104,7 +104,6 @@ BASH_TIMEOUT_MS = "240000"
 # The human changes PROMPT.md §2.1-§2.3 and nobody else does: this is the SHA-256 of its text.
 SECTION2_SHA256 = "3b2f966714ce2ab4c2ec90223d1291d1a1516b598cd9acd669624906c911c9de"
 HOOK_COMMAND = 'python3 "${CLAUDE_PROJECT_DIR}/.claude/hooks/pretool.py"'
-HOOK_TOOLS = {"Bash", "Monitor", "Write", "Edit", "MultiEdit", "NotebookEdit", "Read", "Grep", "Glob", "WebFetch", "WebSearch"}
 C_FAMILY = (".c", ".h", ".m", ".mm", ".cpp")
 # The fakes of PROMPT.md §8 L6, which §2.3 item 2 exempts from the stub check.
 L6_FAKES = {"CoreLocation", "UserNotifications", "StoreKit", "PhotosUI", "AVFoundation", "MapKit", "WebKit"}
@@ -353,12 +352,10 @@ def check_settings(errors):
     for name in ("BASH_DEFAULT_TIMEOUT_MS", "BASH_MAX_TIMEOUT_MS"):
         if env.get(name) != BASH_TIMEOUT_MS:
             errors.append(".claude/settings.json: env %s must be %s, so that no context waits past its prompt cache (§4)" % (name, BASH_TIMEOUT_MS))
-    covered = set()
-    for entry in settings.get("hooks", {}).get("PreToolUse", []):
-        if any(h.get("type") == "command" and h.get("command") == HOOK_COMMAND for h in entry.get("hooks", [])):
-            covered |= set(entry.get("matcher", "").split("|"))
-    if not HOOK_TOOLS <= covered:
-        errors.append(".claude/settings.json: the pre-tool-use hook must cover %s" % sorted(HOOK_TOOLS - covered))
+    if not any(entry.get("matcher", "") in {"", "*"} and
+               any(h.get("type") == "command" and h.get("command") == HOOK_COMMAND for h in entry.get("hooks", []))
+               for entry in settings.get("hooks", {}).get("PreToolUse", [])):
+        errors.append(".claude/settings.json: the pre-tool-use hook must cover all tools for the harness monitor")
     if os.path.exists(os.path.join(ROOT, ".claude", "settings.local.json")):
         errors.append(".claude/settings.local.json must not exist; it could override the restrictions")
     if not os.access(os.path.join(ROOT, ".claude", "hooks", "pretool.py"), os.R_OK):

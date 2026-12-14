@@ -85,6 +85,12 @@ FABLE_PROGRAMS = {"make", "swiftc", "check-suites", "tools/build", "tools/confor
                   "harness/oracle-request", "harness/land", "harness/long-run"}
 LONG_RUN_ROLES = {"implementer", "probe-author"}
 MAX_TIMEOUT_MS = 240000
+HARNESS_MONITOR = "harness-monitor"
+MONITOR_NOTES = "NOTES_FOR_HUMAN.md"
+MONITOR_MESSAGE = ("the harness monitor may only read, submit a sourced planner request, "
+                   "and append and commit NOTES_FOR_HUMAN.md in the root checkout (ADR-0204).")
+# Quoted shell literals, including a double-quoted apostrophe between single-quoted fragments.
+MONITOR_LITERAL = r"""(?:'[^']*'|"[^"\x24\x60\\]*")+"""
 # The planner writes these two files in the root worktree and nothing else anywhere.
 PLANNER = "planner"
 PLANNER_WRITES = {"BACKLOG.md", "DECISIONS.md"}
@@ -1159,6 +1165,29 @@ def check_read(event, role, path, recursive):
             deny("implementers must give searches a path below conformance/probes, conformance/goldens/<Module>, or Sources/ so the holdout is not read (PROMPT.md §7.4).")
 
 
+def check_monitor_bash(event):
+    inp = event.get("tool_input") or {}
+    timeout = inp.get("timeout")
+    if inp.get("run_in_background") or (isinstance(timeout, (int, float)) and timeout > MAX_TIMEOUT_MS):
+        deny(MONITOR_MESSAGE)
+    if os.path.realpath(event.get("cwd") or ROOT) != ROOT:
+        deny(MONITOR_MESSAGE)
+    raw = (inp.get("command") or "").strip()
+    if raw in {"tools/dispatch status", "tools/dispatch status --json"}:
+        return
+    if re.fullmatch(r"tools/dispatch plan --from harness-monitor " + MONITOR_LITERAL, raw):
+        return
+    if (re.fullmatch(r"(?:echo|printf '%s\\n') " + MONITOR_LITERAL + r" >> NOTES_FOR_HUMAN\.md", raw)
+            or re.fullmatch(r"harness/commit-main NOTES_FOR_HUMAN\.md -m " + MONITOR_LITERAL, raw)):
+        try:
+            info = os.lstat(os.path.join(ROOT, MONITOR_NOTES))
+        except FileNotFoundError:
+            deny(MONITOR_MESSAGE)
+        if stat.S_ISREG(info.st_mode) and info.st_nlink == 1:
+            return
+    deny(MONITOR_MESSAGE)
+
+
 def main():
     try:
         event = json.load(sys.stdin)
@@ -1169,6 +1198,13 @@ def main():
     tool = event.get("tool_name") or ""
     inp = event.get("tool_input") or {}
     role = role_of(event)
+    if role == HARNESS_MONITOR or os.environ.get("NASHI_ROLE") == HARNESS_MONITOR:
+        role = HARNESS_MONITOR
+        if tool == "Bash":
+            check_monitor_bash(event)
+            sys.exit(0)
+        if tool not in {"Read", "Grep", "Glob"}:
+            deny(MONITOR_MESSAGE)
     if "NASHI_REBASE_PATHS" in os.environ and tool not in {
         "Bash", "Read", "Edit", "Write", "MultiEdit", "NotebookEdit",
     }:

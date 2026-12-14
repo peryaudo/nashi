@@ -6334,6 +6334,27 @@ echo '%s' > "$NASHI_RUN_DIR/result.json"
         self.assertIn("The human asks:\n- queue the demo", self.calls()[0]["task"])
         self.assertEqual(json.loads(self.dispatch("status", "--json").stdout)["planner_inbox"], 0)
 
+    def test_monitor_request_keeps_its_source_in_the_inbox_and_planner_task(self):
+        self.dispatch("plan", "Human request")
+        request = "Repair the landing error in runs/demo/log:5"
+        for args in (("--from",), ("--from", "other", request),
+                     ("--from", "harness-monitor", ""), ("--from", "harness-monitor", request, "extra")):
+            with self.subTest(args=args):
+                rejected = self.dispatch("plan", *args)
+                self.assertNotEqual(rejected.returncode, 0)
+                self.assertIn("dispatch: expected", rejected.stderr)
+        queued = self.dispatch("plan", "--from", "harness-monitor", request)
+        self.assertEqual(queued.returncode, 0, queued.stderr)
+        inbox = Path(self.root, "harness/state/dispatch/inbox.jsonl")
+        human, monitor = [json.loads(line) for line in inbox.read_text().splitlines()]
+        self.assertNotIn("from", human)
+        self.assertEqual((monitor["from"], monitor["request"]), ("harness-monitor", request))
+        self.start()
+        self.wait_for(lambda e: e["event"] == "planner-ended")
+        call = self.calls()[0]
+        self.assertEqual(call["role"], "planner")
+        self.assertIn(f"The human asks:\n- Human request\n\nThe harness-monitor asks:\n- {request}\n", call["task"])
+
     def test_a_worktree_left_over_is_parked_or_removed_on_start(self):
         self.dispatch("pause")
         subprocess.run([os.path.join(self.root, "harness/item"), "start", "Foundation/Empty"], cwd=self.root, check=True, capture_output=True)
@@ -6870,6 +6891,26 @@ print(json.dumps({"session_id": session or task + "-session", "result": task}))
         self.assertEqual(first_step["session_mode"], "fresh")
         self.assertNotIn("fresh_reason", first_step)
         self.assertEqual(second_step["session_mode"], "resumed")
+
+    def test_monitor_continues_its_own_claude_session(self):
+        self.planner_session_fixture()
+        root = Path(self.root)
+        role = "harness-monitor"
+        write(root / ".claude/agents/nashi-harness-monitor.md",
+              "---\nmodel: claude-fable-5-2\n---\nMonitor.\n")
+        write(self.planner_state, "planner-session\n")
+        for task in ("inspect", "followup"):
+            ran = self.run_it(role, stdin=task, env=self.planner_env)
+            self.assertEqual((ran.returncode, json.loads(ran.stdout)), (0, task), ran.stderr)
+        first, second = self.planner_records("calls.jsonl")
+        self.assertEqual(first["args"][first["args"].index("--agent") + 1], "nashi-harness-monitor")
+        self.assertNotIn("--resume", first["args"])
+        self.assertEqual(second["args"], first["args"] + ["--resume", "inspect-session"])
+        self.assertEqual((root / "harness/state/harness-monitor-session").read_text(), "inspect-session\n")
+        self.assertEqual(self.planner_state.read_text(), "planner-session\n")
+        steps = self.planner_records("steps.jsonl")
+        self.assertEqual([(step["role"], step["session_mode"]) for step in steps],
+                         [(role, "fresh"), (role, "resumed")])
 
     def test_planner_replaces_an_unusable_session_once_with_the_same_task(self):
         self.planner_session_fixture()
