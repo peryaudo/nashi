@@ -3,68 +3,125 @@ import Foundation
 import ProbeKit
 
 private final class ChallengeRecordingCoder: NSCoder {
-    private let ancestors: [AnyObject]
-    private(set) var calls: [String] = []
-
-    init(ancestors: [AnyObject] = []) {
-        self.ancestors = ancestors
-        super.init()
-    }
+    private(set) var calls: [[String: Any]] = []
 
     override var allowsKeyedCoding: Bool { true }
     override var requiresSecureCoding: Bool { true }
 
-    private func recordObject(_ value: Any?, call: String) {
-        guard let value else {
-            calls.append(call + " nil")
-            return
+    private func fields(_ dictionary: NSDictionary, depth: Int) -> [[String: Any]] {
+        dictionary.allKeys.compactMap { $0 as? String }.sorted().map { key in
+            ["key": key, "value": describe(dictionary[key], depth: depth + 1)]
         }
-        let object = value as AnyObject
-        calls.append(call + " " + NSStringFromClass(type(of: object)))
-        if let dictionary = object as? NSDictionary {
-            let keys = dictionary.allKeys.compactMap { $0 as? String }.sorted()
-            calls.append("  string keys: " + keys.joined(separator: ", "))
+    }
+
+    private func describe(_ value: Any?, depth: Int = 0) -> [String: Any] {
+        guard let value else { return ["kind": "nil"] }
+        guard depth < 16 else { return ["kind": "nesting limit"] }
+        switch value {
+        case let dictionary as NSDictionary:
+            var result: [String: Any] = [
+                "kind": "dictionary", "fields": fields(dictionary, depth: depth)
+            ]
+            if let keys = dictionary["keys"] as? NSDictionary,
+               let values = dictionary["vals"] as? NSDictionary {
+                result["slots"] = keys.allKeys.compactMap { $0 as? String }.sorted().compactMap { index -> [String: Any]? in
+                    guard let key = keys[index] as? NSDictionary,
+                          let value = values[index] as? NSDictionary else { return nil }
+                    return [
+                        "index": index,
+                        "sourceKey": describe(key["valu"], depth: depth + 1),
+                        "valueTag": describe(value["kind"], depth: depth + 1)
+                    ]
+                }
+            }
+            return result
+        case let array as NSArray:
+            return ["kind": "array", "values": array.map { describe($0, depth: depth + 1) }]
+        case let string as NSString:
+            return ["kind": "string", "value": string as String]
+        case let number as NSNumber:
+            // JSON serialization distinguishes boxed booleans from the integers 0 and 1.
+            if let data = try? JSONSerialization.data(withJSONObject: [number]) {
+                switch String(decoding: data, as: UTF8.self) {
+                case "[true]": return ["kind": "boolean", "value": true]
+                case "[false]": return ["kind": "boolean", "value": false]
+                default: break
+                }
+            }
+            let type = String(cString: number.objCType)
+            if type == "f" || type == "d" {
+                let real = number.doubleValue
+                let scaled = real * 1_000_000
+                if !real.isFinite { return ["kind": "real", "value": String(real)] }
+                return ["kind": "real", "value": scaled.isFinite ? scaled.rounded() / 1_000_000 : real]
+            }
+            if type == "Q" {
+                return ["kind": "integer", "value": String(number.uint64Value)]
+            }
+            return ["kind": "integer", "value": String(number.int64Value)]
+        case let response as URLResponse:
+            var result: [String: Any] = [
+                "kind": "URLResponse",
+                "url": describe(response.url?.absoluteString, depth: depth + 1),
+                "mimeType": describe(response.mimeType, depth: depth + 1),
+                "encoding": describe(response.textEncodingName, depth: depth + 1),
+                "contentLength": response.expectedContentLength
+            ]
+            if let http = response as? HTTPURLResponse {
+                result["kind"] = "HTTPURLResponse"
+                result["status"] = http.statusCode
+                result["headers"] = fields(http.allHeaderFields as NSDictionary, depth: depth)
+            }
+            return result
+        case let url as URL:
+            return ["kind": "URL", "value": url.absoluteString]
+        case let data as NSData:
+            var result: [String: Any] = ["kind": "data"]
+            if let plist = try? PropertyListSerialization.propertyList(from: data as Data, options: [], format: nil) {
+                result["propertyList"] = describe(plist, depth: depth + 1)
+            } else {
+                result["base64"] = (data as Data).base64EncodedString()
+            }
+            return result
+        case is NSNull:
+            return ["kind": "null"]
+        default:
+            return ["kind": "other"]
         }
-        guard let codable = object as? NSCoding else { return }
-        guard !ancestors.contains(where: { $0 === object }) else {
-            calls.append("  recursive reference")
-            return
-        }
-        guard ancestors.count < 12 else {
-            calls.append("  nesting limit")
-            return
-        }
-        let nested = ChallengeRecordingCoder(ancestors: ancestors + [object])
-        codable.encode(with: nested)
-        calls.append(contentsOf: nested.calls.map { "  " + $0 })
+    }
+
+    private func recordObject(_ value: Any?, selector: String, key: String? = nil) {
+        var call: [String: Any] = ["selector": selector, "value": describe(value)]
+        if let key { call["key"] = key }
+        calls.append(call)
     }
 
     override func encode(_ object: Any?) {
-        recordObject(object, call: "encode(object)")
+        recordObject(object, selector: "encodeObject:")
     }
 
     override func encode(_ object: Any?, forKey key: String) {
-        recordObject(object, call: "encode(object) \(key)")
+        recordObject(object, selector: "encodeObject:forKey:", key: key)
     }
 
     override func encodeConditionalObject(_ object: Any?, forKey key: String) {
-        recordObject(object, call: "encodeConditionalObject \(key)")
+        recordObject(object, selector: "encodeConditionalObject:forKey:", key: key)
     }
 
     override func encode(_ value: Bool, forKey key: String) {
-        calls.append("encode(Bool) \(key) \(value)")
+        calls.append(["call": "encode(Bool) \(key) \(value)"])
     }
 
     override func encode(_ value: Int, forKey key: String) {
-        calls.append("encode(Int) \(key) \(value)")
+        calls.append(["call": "encode(Int) \(key) \(value)"])
     }
 
     override func encode(_ value: Int32, forKey key: String) {
-        calls.append("encode(Int32) \(key) \(value)")
+        calls.append(["call": "encode(Int32) \(key) \(value)"])
     }
 
     override func encode(_ value: Int64, forKey key: String) {
-        calls.append("encode(Int64) \(key) \(value)")
+        calls.append(["call": "encode(Int64) \(key) \(value)"])
     }
 
     override func encode(_ value: Float, forKey key: String) {
@@ -78,19 +135,19 @@ private final class ChallengeRecordingCoder: NSCoder {
     private func recordReal(_ value: Double, kind: String, key: String) {
         let scaled = value * 1_000_000
         let rounded = scaled.isFinite ? scaled.rounded() / 1_000_000 : value
-        calls.append("encode(\(kind)) \(key) \(rounded)")
+        calls.append(["call": "encode(\(kind)) \(key) \(rounded)"])
     }
 
     override func encodeBytes(_ bytes: UnsafePointer<UInt8>?, length: Int, forKey key: String) {
-        calls.append("encodeBytes \(key) \(length)")
+        calls.append(["call": "encodeBytes \(key) \(length)"])
     }
 
     override func encodeBytes(_ bytes: UnsafeRawPointer?, length: Int) {
-        calls.append("encodeBytes \(length)")
+        calls.append(["call": "encodeBytes \(length)"])
     }
 
     override func encodeValue(ofObjCType type: UnsafePointer<CChar>, at addr: UnsafeRawPointer) {
-        calls.append("encodeValue " + String(cString: type))
+        calls.append(["call": "encodeValue " + String(cString: type)])
     }
 }
 
@@ -107,7 +164,7 @@ func probe_Foundation_URLCredential_a_record_calls_challenge_proxy_space(_ r: Re
         type: NSURLProtectionSpaceHTTPSProxy, realm: nil, authenticationMethod: NSURLAuthenticationMethodHTTPDigest)
     let value = URLAuthenticationChallenge(protectionSpace: space, proposedCredential: nil,
         previousFailureCount: 3, failureResponse: nil, error: nil, sender: ArchiveSender())
-    let coder = ChallengeRecordingCoder(ancestors: [value])
+    let coder = ChallengeRecordingCoder()
     value.encode(with: coder)
     r.record("calls", coder.calls)
 }

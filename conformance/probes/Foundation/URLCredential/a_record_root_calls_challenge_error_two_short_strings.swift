@@ -3,50 +3,50 @@ import Foundation
 import ProbeKit
 
 private final class ChallengeRecordingCoder: NSCoder {
-    private(set) var calls: [String] = []
+    private(set) var calls: [[String: Any]] = []
 
     override var allowsKeyedCoding: Bool { true }
     override var requiresSecureCoding: Bool { true }
 
-    private func recordObject(_ value: Any?, call: String) {
-        guard let value else {
-            calls.append(call + " nil")
-            return
+    private func describe(_ value: Any?) -> [String: Any] {
+        if let dictionary = value as? NSDictionary {
+            return ["kind": "dictionary", "fields": dictionary.allKeys.compactMap { $0 as? String }.sorted()]
         }
-        let object = value as AnyObject
-        calls.append(call + " " + NSStringFromClass(type(of: object)))
-        if let dictionary = object as? NSDictionary {
-            let keys = dictionary.allKeys.compactMap { $0 as? String }.sorted()
-            calls.append("  string keys: " + keys.joined(separator: ", "))
-        }
+        return ["kind": value == nil ? "nil" : "other"]
+    }
+
+    private func recordObject(_ value: Any?, selector: String, key: String? = nil) {
+        var call: [String: Any] = ["selector": selector, "value": describe(value)]
+        if let key { call["key"] = key }
+        calls.append(call)
     }
 
     override func encode(_ object: Any?) {
-        recordObject(object, call: "encode(object)")
+        recordObject(object, selector: "encodeObject:")
     }
 
     override func encode(_ object: Any?, forKey key: String) {
-        recordObject(object, call: "encode(object) \(key)")
+        recordObject(object, selector: "encodeObject:forKey:", key: key)
     }
 
     override func encodeConditionalObject(_ object: Any?, forKey key: String) {
-        recordObject(object, call: "encodeConditionalObject \(key)")
+        recordObject(object, selector: "encodeConditionalObject:forKey:", key: key)
     }
 
     override func encode(_ value: Bool, forKey key: String) {
-        calls.append("encode(Bool) \(key) \(value)")
+        calls.append(["call": "encode(Bool) \(key) \(value)"])
     }
 
     override func encode(_ value: Int, forKey key: String) {
-        calls.append("encode(Int) \(key) \(value)")
+        calls.append(["call": "encode(Int) \(key) \(value)"])
     }
 
     override func encode(_ value: Int32, forKey key: String) {
-        calls.append("encode(Int32) \(key) \(value)")
+        calls.append(["call": "encode(Int32) \(key) \(value)"])
     }
 
     override func encode(_ value: Int64, forKey key: String) {
-        calls.append("encode(Int64) \(key) \(value)")
+        calls.append(["call": "encode(Int64) \(key) \(value)"])
     }
 
     override func encode(_ value: Float, forKey key: String) {
@@ -60,19 +60,19 @@ private final class ChallengeRecordingCoder: NSCoder {
     private func recordReal(_ value: Double, kind: String, key: String) {
         let scaled = value * 1_000_000
         let rounded = scaled.isFinite ? scaled.rounded() / 1_000_000 : value
-        calls.append("encode(\(kind)) \(key) \(rounded)")
+        calls.append(["call": "encode(\(kind)) \(key) \(rounded)"])
     }
 
     override func encodeBytes(_ bytes: UnsafePointer<UInt8>?, length: Int, forKey key: String) {
-        calls.append("encodeBytes \(key) \(length)")
+        calls.append(["call": "encodeBytes \(key) \(length)"])
     }
 
     override func encodeBytes(_ bytes: UnsafeRawPointer?, length: Int) {
-        calls.append("encodeBytes \(length)")
+        calls.append(["call": "encodeBytes \(length)"])
     }
 
     override func encodeValue(ofObjCType type: UnsafePointer<CChar>, at addr: UnsafeRawPointer) {
-        calls.append("encodeValue " + String(cString: type))
+        calls.append(["call": "encodeValue " + String(cString: type)])
     }
 }
 

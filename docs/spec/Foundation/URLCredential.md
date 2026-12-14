@@ -314,38 +314,31 @@ Unspecified: confirm with a probe. Each item names the inputs and the answers a 
 
 ### R: what `encode(with:)` asks of a coder
 
-Where the oracle's runs of a keyed-archive capture disagree (three runs of the quarantined
-captures did not agree: a challenge with a failure response alone, one with a response, a proposed
-credential and an error, and an error whose `userInfo` has two entries), the capture has no golden
-and gives no layout. In its place a probe defines its own `NSCoder` subclass that answers `true`
-to `allowsKeyedCoding` and `requiresSecureCoding` as stated per probe, overrides every keyed
-encoding method (`encode(_:forKey:)` for objects, `Bool`, `Int`, `Int32`, `Int64`, `Float`,
-`Double`, `encodeConditionalObject(_:forKey:)`, `encodeBytes(_:length:forKey:)`) and the
-sequential `encode(_:)`/`encodeValue(ofObjCType:at:)`, and appends one line per call: the method,
-the key, and the kind of value (the dynamic class name for an object through
-`NSStringFromClass`, never Swift's reflected name, or the scalar written out). The probe calls
-`encode(with:)` of the challenge directly with that coder and records the lines in call order.
-When an object passed to the coder is itself `NSCoding`, the probe's coder calls its
-`encode(with:)` with a nested instance of the same recorder and records those lines indented
-under the key, so the error, its `userInfo` and the response are traversed too. A subclass that
-supports keys must override `allowsKeyedCoding` and the keyed methods (`docs/spec/Foundation/NSCoding.md`
-D4, D5, from https://developer.apple.com/documentation/foundation/nscoder and
-https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Archiving/Articles/subclassing.html).
+The keyed XML captures for a response alone, a response with a proposed credential and
+an error, and an error with two user-info entries disagreed across oracle runs. A probe-defined
+`NSCoder` advertises secure keyed coding and records the challenge's encoding calls in order.
+The object calls record the selector, archive key and public value kind. The root probes also
+list the dictionary's field names. The payload probes walk the supplied values through public
+collection and scalar APIs, with dictionary fields sorted by key and array elements in their
+original order. The recorder implements the keyed and sequential entry points described in
+`docs/spec/Foundation/NSCoding.md` D4 and D5.
+https://developer.apple.com/documentation/foundation/nscoder
 
-- U-R1. For each of the three unstable cases, and for the stable challenge captures as a check
-  that the recorder agrees with the keyed XML goldens: the ordered list of (method, key, value
-  kind) lines `encode(with:)` produces. Two answers are told apart per case: the same list on
-  every run (a golden), or runs that differ (the order of a dictionary's entries is not fixed).
-  For the two-entry `userInfo`, record the entries' keys sorted alongside the raw order, so the
-  sorted record is stable even if the raw order is not.
-- U-R2. Whether the simulator accepts the probe's coder at all: `encode(with:)` returns and the
-  lines are recorded; or the process ends (a precondition that the coder is an `NSKeyedArchiver`);
-  or a method the probe did not override is called (recorded by a line from the base
-  implementation hook, the probe's `encodeValue(ofObjCType:at:)` override). If the process ends,
-  that probe is the bounding probe, and the layout of these cases on Nashi is its own (below).
-- U-R3. Restore: a challenge of each unstable case archived with `NSKeyedArchiver` and restored
-  with `NSKeyedUnarchiver` in one run (no bytes recorded): each property of the result as in U-A3,
-  the `userInfo` entries sorted by key, the response's status and URL.
+- U-R1. For the unstable cases and stable XML controls, compare the direct call and the
+  dictionary's field names, value kinds and values with the archive. When a payload has paired
+  `keys` and `vals`, record their contents and list each shared index with its source key and
+  value tag. For mixed user info, the string key `z` and integer key `attemptCount` distinguish
+  slot assignments by source key and by value tag. Sorting the report by index preserves that
+  assignment.
+- U-R2. The original root goldens show the simulator accepts the recording coder. The original
+  HTTP traces that invoked nested coders disagreed across oracle runs, so their traversal
+  order is unverified. The new payload reports canonical field order separately from the
+  order of calls made by the challenge itself.
+- U-R3. Restore the two HTTP response cases and the two-entry error through secure keyed
+  archiving. For a plain `URLResponse`, record its payload separately and check the restored
+  URL, MIME type, text encoding and expected content length. The plain response uses
+  `text/plain`, UTF-8 and a nonzero length to distinguish a restored response from defaults.
+  https://developer.apple.com/documentation/foundation/urlresponse
 
 ## Ended the process
 
@@ -545,11 +538,11 @@ Probe IDs below are relative to `Foundation/URLCredential`.
   (`a_capture_xml_challenge_error_single_underlying_error`).
 
 - U-R1–U-R2. The simulator accepts the recording coder. Each of the four
-  `a_record_root_calls_challenge_*` goldens records one object call under
+  original `a_record_root_calls_challenge_*` goldens records one object call under
   `__nsurlauthenticationchallenge_proto_plist`, with a mutable dictionary.
   The response adds `response` to the root dictionary, and a proposed credential
   and error add `proposed` and `error`. The root recorder sorts the dictionary
-  keys, so this observation establishes membership. The two-string nested
+  keys, so this observation establishes membership. The original two-string nested
   trace traverses version, space, count, error and kind, and each side of the
   error's paired dictionaries traverses count, slot 0 and slot 1
   (`a_record_calls_challenge_error_two_short_strings`). Nashi assigns the slots
@@ -559,21 +552,10 @@ Probe IDs below are relative to `Foundation/URLCredential`.
 ## Not probed
 
 - Stable full XML remains unavailable for both HTTP 401 cases and the two-entry
-  error. The three XML captures are quarantined because the oracle's runs
-  disagreed. The nested recordings of both HTTP cases are also quarantined
-  for this reason. To settle the response representation, record the value
-  under the root `response` key and its keyed fields and scalar values for
-  HTTP 401 alone and with a proposed credential and NSError. Record the
-  dictionary contents in a canonical order to isolate the payload from
-  traversal differences, and record traversal separately if repeatable.
-  Nashi stores the response under the observed `response` key using the
-  existing secure coding of `URLResponse` and `HTTPURLResponse`.
-- Slot assignment for error user info with distinct key lengths and mixed value
-  types. Encode a challenge whose error has one string entry and one integer
-  entry, then record which source key and value tag appear at each index.
-- A challenge with a plain `URLResponse`. Record the `response` payload and
-  restore the URL, MIME type, encoding and content length. The HTTP 401
-  round trips observe the HTTP subclass.
+  error. The three XML captures and both nested HTTP traces are quarantined after
+  disagreement across oracle runs. Full traversal order and object sharing in these
+  cases remain unverified. The direct coder calls and canonical payloads of U-R1
+  observe the supplied fields independently of traversal order.
 - Decoding a challenge with a URL or underlying error in user info. Restore
   the two captured archives and record the value type and absolute URL or
   nested error domain, code and user info. A nested error with nonempty user
@@ -603,17 +585,13 @@ can name `SecTrust` and `SecIdentity`, as recorded in `docs/known-gaps.md`. Thes
 `compile_URLCredential_init_forTrust`, `compile_URLCredential_init_identity_certificates_persistence`,
 and `compile_URLProtectionSpace_serverTrust`.
 
-The `a_record_calls_challenge_*` probes cover all three unstable XML cases and use
-the same inputs as the stable challenge XML captures for comparison. The recorder uses
-secure keyed coding and follows nested coding calls. It reports sorted string keys
-alongside the call trace when it receives a dictionary, and the two-entry case also
-records the sorted keys from the input error. The `a_record_root_calls_challenge_*`
-probes isolate calls by the challenge itself for the three unstable cases and the
-challenge with absent optional fields. Comparing the two traces can tell whether a
-failure occurs in the challenge's own encode call or in nested encoding.
-The existing secure round trips
-`a_restore_challenge_response_only`, `a_restore_challenge_all_members` and
-`a_restore_challenge_error_user_info_two_strings` cover the three unstable cases.
+The direct-call probes (`a_record_root_calls_challenge_*`) record public value kinds
+and sorted field names. The payload probes (`a_record_calls_challenge_*` and
+`a_record_payload_challenge_*`) read the passed values directly and report paired slots.
+The two new HTTP payload probes use the same inputs as their quarantined nested traces.
+The secure round trips `a_restore_challenge_response_only`,
+`a_restore_challenge_all_members`, `a_restore_challenge_error_user_info_two_strings`
+and `a_restore_challenge_plain_response` check restoration independently.
 
 The holdout also observes the coder's calls with different inputs for the absent
 optional fields, the response alone, a response with both credential and error,
