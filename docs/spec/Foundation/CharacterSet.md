@@ -454,6 +454,12 @@ entries, not as members.
   U+1F601 is absent and U+1F600 is present. The recorded plane-one bitmaps
   distinguish increasing and decreasing adjacent inputs.
 
+- Inverted BMP string sets of 2, 64, and 66 UTF-16 units receive longer
+  supplementary runs, runs interrupted by a BMP scalar, runs crossing word
+  and plane boundaries, and repeated or overlapping pairs. Value insertion
+  and mutable reference addition record each incoming scalar's membership
+  and the relevant bitmap plane bytes as runs.
+
 ## Probe coverage
 
 `make conform FILTER=Foundation/CharacterSet` reported 552/552 public probes
