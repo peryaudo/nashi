@@ -1,0 +1,448 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_hebrew_consecutive_long_months",
+  "records": [
+    {
+      "key": "elapsedDays",
+      "kind": "value",
+      "value": [28, 29, 30, 31, 32, 33, 34, 55, 56, 57, 58, 59, 60, 61]
+    },
+    {
+      "key": "5782_monthCount",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "5782_5_monthLengths",
+      "kind": "value",
+      "value": [30, 30]
+    },
+    {
+      "key": "5782_5_1_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5782_5_1_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5782_5_2_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5782_5_2_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5782_5_7_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5782_5_7_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "58d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5782_5_14_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5782_5_14_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "58d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5782_5_15_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5782_5_15_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "58d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5782_5_16_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5782_5_16_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "58d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5782_5_21_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5782_5_21_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "58d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5782_5_28_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5782_5_28_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "58d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5782_5_29_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5782_5_29_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "58d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5782_5_30_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "2mo", "2mo 1d", "2mo 2d"]
+    },
+    {
+      "key": "5782_5_30_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "58d", "2mo", "2mo 1d", "2mo 2d"]
+    },
+    {
+      "key": "5783_monthCount",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "5783_1_monthLengths",
+      "kind": "value",
+      "value": [30, 30]
+    },
+    {
+      "key": "5783_1_1_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_1_1_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_1_2_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_1_2_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_1_7_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_1_7_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_1_14_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_1_14_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_1_15_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_1_15_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_1_16_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_1_16_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_1_21_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_1_21_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_1_28_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_1_28_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_1_29_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_1_29_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_1_30_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_1_30_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_2_monthLengths",
+      "kind": "value",
+      "value": [30, 30]
+    },
+    {
+      "key": "5783_2_1_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_2_1_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_2_2_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_2_2_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_2_7_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_2_7_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "58d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_2_14_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_2_14_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "58d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_2_15_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_2_15_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "58d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_2_16_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_2_16_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "58d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_2_21_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_2_21_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "58d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_2_28_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_2_28_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "58d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_2_29_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_2_29_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "58d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5783_2_30_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "2mo", "2mo 1d", "2mo 2d"]
+    },
+    {
+      "key": "5783_2_30_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "58d", "2mo", "2mo 1d", "2mo 2d"]
+    },
+    {
+      "key": "5784_monthCount",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "5784_5_monthLengths",
+      "kind": "value",
+      "value": [30, 30]
+    },
+    {
+      "key": "5784_5_1_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5784_5_1_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5784_5_2_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5784_5_2_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5784_5_7_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5784_5_7_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "58d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5784_5_14_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5784_5_14_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "58d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5784_5_15_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5784_5_15_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "58d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5784_5_16_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5784_5_16_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "58d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5784_5_21_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5784_5_21_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "58d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5784_5_28_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5784_5_28_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "58d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5784_5_29_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5784_5_29_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "58d", "59d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "5784_5_30_uncollapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "2mo", "2mo 1d", "2mo 2d"]
+    },
+    {
+      "key": "5784_5_30_collapsed",
+      "kind": "value",
+      "value": ["28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 25d", "1mo 26d", "1mo 27d", "58d", "2mo", "2mo 1d", "2mo 2d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "444d9abcaadc7ffabd87701b17960ebe97c8854fc3c766ceb6e163f3706d3786"
+}

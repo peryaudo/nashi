@@ -1,0 +1,1548 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/names_brief_spacing_locale_variants",
+  "records": [
+    {
+      "key": "ar_EG_brief_oneMonth",
+      "kind": "value",
+      "value": "شهر"
+    },
+    {
+      "key": "ar_EG_brief_twoWeeks",
+      "kind": "value",
+      "value": "أسبوعان"
+    },
+    {
+      "key": "ar_EG_brief_threeDays",
+      "kind": "value",
+      "value": "٣أيام"
+    },
+    {
+      "key": "ar_EG_brief_oneHour",
+      "kind": "value",
+      "value": "١س"
+    },
+    {
+      "key": "ar_EG_brief_twoMinutes",
+      "kind": "value",
+      "value": "٢د"
+    },
+    {
+      "key": "ar_EG_brief_elevenSeconds",
+      "kind": "value",
+      "value": "١١ث"
+    },
+    {
+      "key": "ar_EG_brief_hourMinuteSecond",
+      "kind": "value",
+      "value": "١س ٢د ١١ث"
+    },
+    {
+      "key": "ar_EG_short_oneMonth",
+      "kind": "value",
+      "value": "شهر"
+    },
+    {
+      "key": "ar_EG_short_twoWeeks",
+      "kind": "value",
+      "value": "أسبوعان"
+    },
+    {
+      "key": "ar_EG_short_threeDays",
+      "kind": "value",
+      "value": "٣ أيام"
+    },
+    {
+      "key": "ar_EG_short_oneHour",
+      "kind": "value",
+      "value": "١ س"
+    },
+    {
+      "key": "ar_EG_short_twoMinutes",
+      "kind": "value",
+      "value": "٢ د"
+    },
+    {
+      "key": "ar_EG_short_elevenSeconds",
+      "kind": "value",
+      "value": "١١ ث"
+    },
+    {
+      "key": "ar_EG_short_hourMinuteSecond",
+      "kind": "value",
+      "value": "١ س ٢ د ١١ ث"
+    },
+    {
+      "key": "ar_EG@numbers=latn_brief_oneMonth",
+      "kind": "value",
+      "value": "شهر"
+    },
+    {
+      "key": "ar_EG@numbers=latn_brief_twoWeeks",
+      "kind": "value",
+      "value": "أسبوعان"
+    },
+    {
+      "key": "ar_EG@numbers=latn_brief_threeDays",
+      "kind": "value",
+      "value": "3أيام"
+    },
+    {
+      "key": "ar_EG@numbers=latn_brief_oneHour",
+      "kind": "value",
+      "value": "1س"
+    },
+    {
+      "key": "ar_EG@numbers=latn_brief_twoMinutes",
+      "kind": "value",
+      "value": "2د"
+    },
+    {
+      "key": "ar_EG@numbers=latn_brief_elevenSeconds",
+      "kind": "value",
+      "value": "11ث"
+    },
+    {
+      "key": "ar_EG@numbers=latn_brief_hourMinuteSecond",
+      "kind": "value",
+      "value": "1س 2د 11ث"
+    },
+    {
+      "key": "ar_EG@numbers=latn_short_oneMonth",
+      "kind": "value",
+      "value": "شهر"
+    },
+    {
+      "key": "ar_EG@numbers=latn_short_twoWeeks",
+      "kind": "value",
+      "value": "أسبوعان"
+    },
+    {
+      "key": "ar_EG@numbers=latn_short_threeDays",
+      "kind": "value",
+      "value": "3 أيام"
+    },
+    {
+      "key": "ar_EG@numbers=latn_short_oneHour",
+      "kind": "value",
+      "value": "1 س"
+    },
+    {
+      "key": "ar_EG@numbers=latn_short_twoMinutes",
+      "kind": "value",
+      "value": "2 د"
+    },
+    {
+      "key": "ar_EG@numbers=latn_short_elevenSeconds",
+      "kind": "value",
+      "value": "11 ث"
+    },
+    {
+      "key": "ar_EG@numbers=latn_short_hourMinuteSecond",
+      "kind": "value",
+      "value": "1 س 2 د 11 ث"
+    },
+    {
+      "key": "ar_SA_brief_oneMonth",
+      "kind": "value",
+      "value": "شهر"
+    },
+    {
+      "key": "ar_SA_brief_twoWeeks",
+      "kind": "value",
+      "value": "أسبوعان"
+    },
+    {
+      "key": "ar_SA_brief_threeDays",
+      "kind": "value",
+      "value": "٣أيام"
+    },
+    {
+      "key": "ar_SA_brief_oneHour",
+      "kind": "value",
+      "value": "١س"
+    },
+    {
+      "key": "ar_SA_brief_twoMinutes",
+      "kind": "value",
+      "value": "٢د"
+    },
+    {
+      "key": "ar_SA_brief_elevenSeconds",
+      "kind": "value",
+      "value": "١١ث"
+    },
+    {
+      "key": "ar_SA_brief_hourMinuteSecond",
+      "kind": "value",
+      "value": "١س ٢د ١١ث"
+    },
+    {
+      "key": "ar_SA_short_oneMonth",
+      "kind": "value",
+      "value": "شهر"
+    },
+    {
+      "key": "ar_SA_short_twoWeeks",
+      "kind": "value",
+      "value": "أسبوعان"
+    },
+    {
+      "key": "ar_SA_short_threeDays",
+      "kind": "value",
+      "value": "٣ أيام"
+    },
+    {
+      "key": "ar_SA_short_oneHour",
+      "kind": "value",
+      "value": "١ س"
+    },
+    {
+      "key": "ar_SA_short_twoMinutes",
+      "kind": "value",
+      "value": "٢ د"
+    },
+    {
+      "key": "ar_SA_short_elevenSeconds",
+      "kind": "value",
+      "value": "١١ ث"
+    },
+    {
+      "key": "ar_SA_short_hourMinuteSecond",
+      "kind": "value",
+      "value": "١ س ٢ د ١١ ث"
+    },
+    {
+      "key": "ar_SA@numbers=arab_brief_oneMonth",
+      "kind": "value",
+      "value": "شهر"
+    },
+    {
+      "key": "ar_SA@numbers=arab_brief_twoWeeks",
+      "kind": "value",
+      "value": "أسبوعان"
+    },
+    {
+      "key": "ar_SA@numbers=arab_brief_threeDays",
+      "kind": "value",
+      "value": "٣أيام"
+    },
+    {
+      "key": "ar_SA@numbers=arab_brief_oneHour",
+      "kind": "value",
+      "value": "١س"
+    },
+    {
+      "key": "ar_SA@numbers=arab_brief_twoMinutes",
+      "kind": "value",
+      "value": "٢د"
+    },
+    {
+      "key": "ar_SA@numbers=arab_brief_elevenSeconds",
+      "kind": "value",
+      "value": "١١ث"
+    },
+    {
+      "key": "ar_SA@numbers=arab_brief_hourMinuteSecond",
+      "kind": "value",
+      "value": "١س ٢د ١١ث"
+    },
+    {
+      "key": "ar_SA@numbers=arab_short_oneMonth",
+      "kind": "value",
+      "value": "شهر"
+    },
+    {
+      "key": "ar_SA@numbers=arab_short_twoWeeks",
+      "kind": "value",
+      "value": "أسبوعان"
+    },
+    {
+      "key": "ar_SA@numbers=arab_short_threeDays",
+      "kind": "value",
+      "value": "٣ أيام"
+    },
+    {
+      "key": "ar_SA@numbers=arab_short_oneHour",
+      "kind": "value",
+      "value": "١ س"
+    },
+    {
+      "key": "ar_SA@numbers=arab_short_twoMinutes",
+      "kind": "value",
+      "value": "٢ د"
+    },
+    {
+      "key": "ar_SA@numbers=arab_short_elevenSeconds",
+      "kind": "value",
+      "value": "١١ ث"
+    },
+    {
+      "key": "ar_SA@numbers=arab_short_hourMinuteSecond",
+      "kind": "value",
+      "value": "١ س ٢ د ١١ ث"
+    },
+    {
+      "key": "ar_MA_brief_oneMonth",
+      "kind": "value",
+      "value": "شهر"
+    },
+    {
+      "key": "ar_MA_brief_twoWeeks",
+      "kind": "value",
+      "value": "أسبوعان"
+    },
+    {
+      "key": "ar_MA_brief_threeDays",
+      "kind": "value",
+      "value": "3أيام"
+    },
+    {
+      "key": "ar_MA_brief_oneHour",
+      "kind": "value",
+      "value": "1س"
+    },
+    {
+      "key": "ar_MA_brief_twoMinutes",
+      "kind": "value",
+      "value": "2د"
+    },
+    {
+      "key": "ar_MA_brief_elevenSeconds",
+      "kind": "value",
+      "value": "11ث"
+    },
+    {
+      "key": "ar_MA_brief_hourMinuteSecond",
+      "kind": "value",
+      "value": "1س 2د 11ث"
+    },
+    {
+      "key": "ar_MA_short_oneMonth",
+      "kind": "value",
+      "value": "شهر"
+    },
+    {
+      "key": "ar_MA_short_twoWeeks",
+      "kind": "value",
+      "value": "أسبوعان"
+    },
+    {
+      "key": "ar_MA_short_threeDays",
+      "kind": "value",
+      "value": "3 أيام"
+    },
+    {
+      "key": "ar_MA_short_oneHour",
+      "kind": "value",
+      "value": "1 س"
+    },
+    {
+      "key": "ar_MA_short_twoMinutes",
+      "kind": "value",
+      "value": "2 د"
+    },
+    {
+      "key": "ar_MA_short_elevenSeconds",
+      "kind": "value",
+      "value": "11 ث"
+    },
+    {
+      "key": "ar_MA_short_hourMinuteSecond",
+      "kind": "value",
+      "value": "1 س 2 د 11 ث"
+    },
+    {
+      "key": "ar_MA@numbers=arab_brief_oneMonth",
+      "kind": "value",
+      "value": "شهر"
+    },
+    {
+      "key": "ar_MA@numbers=arab_brief_twoWeeks",
+      "kind": "value",
+      "value": "أسبوعان"
+    },
+    {
+      "key": "ar_MA@numbers=arab_brief_threeDays",
+      "kind": "value",
+      "value": "٣أيام"
+    },
+    {
+      "key": "ar_MA@numbers=arab_brief_oneHour",
+      "kind": "value",
+      "value": "١س"
+    },
+    {
+      "key": "ar_MA@numbers=arab_brief_twoMinutes",
+      "kind": "value",
+      "value": "٢د"
+    },
+    {
+      "key": "ar_MA@numbers=arab_brief_elevenSeconds",
+      "kind": "value",
+      "value": "١١ث"
+    },
+    {
+      "key": "ar_MA@numbers=arab_brief_hourMinuteSecond",
+      "kind": "value",
+      "value": "١س ٢د ١١ث"
+    },
+    {
+      "key": "ar_MA@numbers=arab_short_oneMonth",
+      "kind": "value",
+      "value": "شهر"
+    },
+    {
+      "key": "ar_MA@numbers=arab_short_twoWeeks",
+      "kind": "value",
+      "value": "أسبوعان"
+    },
+    {
+      "key": "ar_MA@numbers=arab_short_threeDays",
+      "kind": "value",
+      "value": "٣ أيام"
+    },
+    {
+      "key": "ar_MA@numbers=arab_short_oneHour",
+      "kind": "value",
+      "value": "١ س"
+    },
+    {
+      "key": "ar_MA@numbers=arab_short_twoMinutes",
+      "kind": "value",
+      "value": "٢ د"
+    },
+    {
+      "key": "ar_MA@numbers=arab_short_elevenSeconds",
+      "kind": "value",
+      "value": "١١ ث"
+    },
+    {
+      "key": "ar_MA@numbers=arab_short_hourMinuteSecond",
+      "kind": "value",
+      "value": "١ س ٢ د ١١ ث"
+    },
+    {
+      "key": "fa_IR_brief_oneMonth",
+      "kind": "value",
+      "value": "۱ ماه"
+    },
+    {
+      "key": "fa_IR_brief_twoWeeks",
+      "kind": "value",
+      "value": "۲ هفته"
+    },
+    {
+      "key": "fa_IR_brief_threeDays",
+      "kind": "value",
+      "value": "۳ روز"
+    },
+    {
+      "key": "fa_IR_brief_oneHour",
+      "kind": "value",
+      "value": "۱ساعت"
+    },
+    {
+      "key": "fa_IR_brief_twoMinutes",
+      "kind": "value",
+      "value": "۲دقیقه"
+    },
+    {
+      "key": "fa_IR_brief_elevenSeconds",
+      "kind": "value",
+      "value": "۱۱ثانیه"
+    },
+    {
+      "key": "fa_IR_brief_hourMinuteSecond",
+      "kind": "value",
+      "value": "۱ساعت ۲دقیقه ۱۱ثانیه"
+    },
+    {
+      "key": "fa_IR_short_oneMonth",
+      "kind": "value",
+      "value": "۱ ماه"
+    },
+    {
+      "key": "fa_IR_short_twoWeeks",
+      "kind": "value",
+      "value": "۲ هفته"
+    },
+    {
+      "key": "fa_IR_short_threeDays",
+      "kind": "value",
+      "value": "۳ روز"
+    },
+    {
+      "key": "fa_IR_short_oneHour",
+      "kind": "value",
+      "value": "۱ ساعت"
+    },
+    {
+      "key": "fa_IR_short_twoMinutes",
+      "kind": "value",
+      "value": "۲ دقیقه"
+    },
+    {
+      "key": "fa_IR_short_elevenSeconds",
+      "kind": "value",
+      "value": "۱۱ ثانیه"
+    },
+    {
+      "key": "fa_IR_short_hourMinuteSecond",
+      "kind": "value",
+      "value": "۱ ساعت،‏ ۲ دقیقه، و ۱۱ ثانیه"
+    },
+    {
+      "key": "fa_IR@numbers=latn_brief_oneMonth",
+      "kind": "value",
+      "value": "1 ماه"
+    },
+    {
+      "key": "fa_IR@numbers=latn_brief_twoWeeks",
+      "kind": "value",
+      "value": "2 هفته"
+    },
+    {
+      "key": "fa_IR@numbers=latn_brief_threeDays",
+      "kind": "value",
+      "value": "3 روز"
+    },
+    {
+      "key": "fa_IR@numbers=latn_brief_oneHour",
+      "kind": "value",
+      "value": "1ساعت"
+    },
+    {
+      "key": "fa_IR@numbers=latn_brief_twoMinutes",
+      "kind": "value",
+      "value": "2دقیقه"
+    },
+    {
+      "key": "fa_IR@numbers=latn_brief_elevenSeconds",
+      "kind": "value",
+      "value": "11ثانیه"
+    },
+    {
+      "key": "fa_IR@numbers=latn_brief_hourMinuteSecond",
+      "kind": "value",
+      "value": "1ساعت 2دقیقه 11ثانیه"
+    },
+    {
+      "key": "fa_IR@numbers=latn_short_oneMonth",
+      "kind": "value",
+      "value": "1 ماه"
+    },
+    {
+      "key": "fa_IR@numbers=latn_short_twoWeeks",
+      "kind": "value",
+      "value": "2 هفته"
+    },
+    {
+      "key": "fa_IR@numbers=latn_short_threeDays",
+      "kind": "value",
+      "value": "3 روز"
+    },
+    {
+      "key": "fa_IR@numbers=latn_short_oneHour",
+      "kind": "value",
+      "value": "1 ساعت"
+    },
+    {
+      "key": "fa_IR@numbers=latn_short_twoMinutes",
+      "kind": "value",
+      "value": "2 دقیقه"
+    },
+    {
+      "key": "fa_IR@numbers=latn_short_elevenSeconds",
+      "kind": "value",
+      "value": "11 ثانیه"
+    },
+    {
+      "key": "fa_IR@numbers=latn_short_hourMinuteSecond",
+      "kind": "value",
+      "value": "1 ساعت،‏ 2 دقیقه، و 11 ثانیه"
+    },
+    {
+      "key": "hi_IN_brief_oneMonth",
+      "kind": "value",
+      "value": "1 माह"
+    },
+    {
+      "key": "hi_IN_brief_twoWeeks",
+      "kind": "value",
+      "value": "2 सप्ताह"
+    },
+    {
+      "key": "hi_IN_brief_threeDays",
+      "kind": "value",
+      "value": "3 दिन"
+    },
+    {
+      "key": "hi_IN_brief_oneHour",
+      "kind": "value",
+      "value": "1 घं॰"
+    },
+    {
+      "key": "hi_IN_brief_twoMinutes",
+      "kind": "value",
+      "value": "2 मि॰"
+    },
+    {
+      "key": "hi_IN_brief_elevenSeconds",
+      "kind": "value",
+      "value": "11 से॰"
+    },
+    {
+      "key": "hi_IN_brief_hourMinuteSecond",
+      "kind": "value",
+      "value": "1 घं॰ 2 मि॰ 11 से॰"
+    },
+    {
+      "key": "hi_IN_short_oneMonth",
+      "kind": "value",
+      "value": "1 माह"
+    },
+    {
+      "key": "hi_IN_short_twoWeeks",
+      "kind": "value",
+      "value": "2 सप्ताह"
+    },
+    {
+      "key": "hi_IN_short_threeDays",
+      "kind": "value",
+      "value": "3 दिन"
+    },
+    {
+      "key": "hi_IN_short_oneHour",
+      "kind": "value",
+      "value": "1 घं॰"
+    },
+    {
+      "key": "hi_IN_short_twoMinutes",
+      "kind": "value",
+      "value": "2 मि॰"
+    },
+    {
+      "key": "hi_IN_short_elevenSeconds",
+      "kind": "value",
+      "value": "11 से॰"
+    },
+    {
+      "key": "hi_IN_short_hourMinuteSecond",
+      "kind": "value",
+      "value": "1 घं॰, 2 मि॰, 11 से॰"
+    },
+    {
+      "key": "hi_IN@numbers=deva_brief_oneMonth",
+      "kind": "value",
+      "value": "१ माह"
+    },
+    {
+      "key": "hi_IN@numbers=deva_brief_twoWeeks",
+      "kind": "value",
+      "value": "२ सप्ताह"
+    },
+    {
+      "key": "hi_IN@numbers=deva_brief_threeDays",
+      "kind": "value",
+      "value": "३ दिन"
+    },
+    {
+      "key": "hi_IN@numbers=deva_brief_oneHour",
+      "kind": "value",
+      "value": "१ घं॰"
+    },
+    {
+      "key": "hi_IN@numbers=deva_brief_twoMinutes",
+      "kind": "value",
+      "value": "२ मि॰"
+    },
+    {
+      "key": "hi_IN@numbers=deva_brief_elevenSeconds",
+      "kind": "value",
+      "value": "११ से॰"
+    },
+    {
+      "key": "hi_IN@numbers=deva_brief_hourMinuteSecond",
+      "kind": "value",
+      "value": "१ घं॰ २ मि॰ ११ से॰"
+    },
+    {
+      "key": "hi_IN@numbers=deva_short_oneMonth",
+      "kind": "value",
+      "value": "१ माह"
+    },
+    {
+      "key": "hi_IN@numbers=deva_short_twoWeeks",
+      "kind": "value",
+      "value": "२ सप्ताह"
+    },
+    {
+      "key": "hi_IN@numbers=deva_short_threeDays",
+      "kind": "value",
+      "value": "३ दिन"
+    },
+    {
+      "key": "hi_IN@numbers=deva_short_oneHour",
+      "kind": "value",
+      "value": "१ घं॰"
+    },
+    {
+      "key": "hi_IN@numbers=deva_short_twoMinutes",
+      "kind": "value",
+      "value": "२ मि॰"
+    },
+    {
+      "key": "hi_IN@numbers=deva_short_elevenSeconds",
+      "kind": "value",
+      "value": "११ से॰"
+    },
+    {
+      "key": "hi_IN@numbers=deva_short_hourMinuteSecond",
+      "kind": "value",
+      "value": "१ घं॰, २ मि॰, ११ से॰"
+    },
+    {
+      "key": "kn_IN_brief_oneMonth",
+      "kind": "value",
+      "value": "1ತಿಂ."
+    },
+    {
+      "key": "kn_IN_brief_twoWeeks",
+      "kind": "value",
+      "value": "2ವಾರಗಳು"
+    },
+    {
+      "key": "kn_IN_brief_threeDays",
+      "kind": "value",
+      "value": "3ದಿನಗಳು"
+    },
+    {
+      "key": "kn_IN_brief_oneHour",
+      "kind": "value",
+      "value": "1ಗಂ."
+    },
+    {
+      "key": "kn_IN_brief_twoMinutes",
+      "kind": "value",
+      "value": "2ನಿಮಿ"
+    },
+    {
+      "key": "kn_IN_brief_elevenSeconds",
+      "kind": "value",
+      "value": "11 ಸೆಕೆಂ"
+    },
+    {
+      "key": "kn_IN_brief_hourMinuteSecond",
+      "kind": "value",
+      "value": "1ಗಂ., 2ನಿಮಿ, 11 ಸೆಕೆಂ"
+    },
+    {
+      "key": "kn_IN_short_oneMonth",
+      "kind": "value",
+      "value": "1 ತಿಂ."
+    },
+    {
+      "key": "kn_IN_short_twoWeeks",
+      "kind": "value",
+      "value": "2 ವಾರಗಳು"
+    },
+    {
+      "key": "kn_IN_short_threeDays",
+      "kind": "value",
+      "value": "3 ದಿನಗಳು"
+    },
+    {
+      "key": "kn_IN_short_oneHour",
+      "kind": "value",
+      "value": "1 ಗಂ."
+    },
+    {
+      "key": "kn_IN_short_twoMinutes",
+      "kind": "value",
+      "value": "2 ನಿಮಿ"
+    },
+    {
+      "key": "kn_IN_short_elevenSeconds",
+      "kind": "value",
+      "value": "11 ಸೆಕೆಂ"
+    },
+    {
+      "key": "kn_IN_short_hourMinuteSecond",
+      "kind": "value",
+      "value": "1 ಗಂ., 2 ನಿಮಿ, 11 ಸೆಕೆಂ"
+    },
+    {
+      "key": "kn_IN@numbers=knda_brief_oneMonth",
+      "kind": "value",
+      "value": "೧ತಿಂ."
+    },
+    {
+      "key": "kn_IN@numbers=knda_brief_twoWeeks",
+      "kind": "value",
+      "value": "೨ವಾರಗಳು"
+    },
+    {
+      "key": "kn_IN@numbers=knda_brief_threeDays",
+      "kind": "value",
+      "value": "೩ದಿನಗಳು"
+    },
+    {
+      "key": "kn_IN@numbers=knda_brief_oneHour",
+      "kind": "value",
+      "value": "೧ಗಂ."
+    },
+    {
+      "key": "kn_IN@numbers=knda_brief_twoMinutes",
+      "kind": "value",
+      "value": "೨ನಿಮಿ"
+    },
+    {
+      "key": "kn_IN@numbers=knda_brief_elevenSeconds",
+      "kind": "value",
+      "value": "೧೧ ಸೆಕೆಂ"
+    },
+    {
+      "key": "kn_IN@numbers=knda_brief_hourMinuteSecond",
+      "kind": "value",
+      "value": "೧ಗಂ., ೨ನಿಮಿ, ೧೧ ಸೆಕೆಂ"
+    },
+    {
+      "key": "kn_IN@numbers=knda_short_oneMonth",
+      "kind": "value",
+      "value": "೧ ತಿಂ."
+    },
+    {
+      "key": "kn_IN@numbers=knda_short_twoWeeks",
+      "kind": "value",
+      "value": "೨ ವಾರಗಳು"
+    },
+    {
+      "key": "kn_IN@numbers=knda_short_threeDays",
+      "kind": "value",
+      "value": "೩ ದಿನಗಳು"
+    },
+    {
+      "key": "kn_IN@numbers=knda_short_oneHour",
+      "kind": "value",
+      "value": "೧ ಗಂ."
+    },
+    {
+      "key": "kn_IN@numbers=knda_short_twoMinutes",
+      "kind": "value",
+      "value": "೨ ನಿಮಿ"
+    },
+    {
+      "key": "kn_IN@numbers=knda_short_elevenSeconds",
+      "kind": "value",
+      "value": "೧೧ ಸೆಕೆಂ"
+    },
+    {
+      "key": "kn_IN@numbers=knda_short_hourMinuteSecond",
+      "kind": "value",
+      "value": "೧ ಗಂ., ೨ ನಿಮಿ, ೧೧ ಸೆಕೆಂ"
+    },
+    {
+      "key": "en_US_brief_oneMonth",
+      "kind": "value",
+      "value": "1mth"
+    },
+    {
+      "key": "en_US_brief_twoWeeks",
+      "kind": "value",
+      "value": "2wks"
+    },
+    {
+      "key": "en_US_brief_threeDays",
+      "kind": "value",
+      "value": "3days"
+    },
+    {
+      "key": "en_US_brief_oneHour",
+      "kind": "value",
+      "value": "1hr"
+    },
+    {
+      "key": "en_US_brief_twoMinutes",
+      "kind": "value",
+      "value": "2min"
+    },
+    {
+      "key": "en_US_brief_elevenSeconds",
+      "kind": "value",
+      "value": "11sec"
+    },
+    {
+      "key": "en_US_brief_hourMinuteSecond",
+      "kind": "value",
+      "value": "1hr 2min 11sec"
+    },
+    {
+      "key": "en_US_short_oneMonth",
+      "kind": "value",
+      "value": "1 mth"
+    },
+    {
+      "key": "en_US_short_twoWeeks",
+      "kind": "value",
+      "value": "2 wks"
+    },
+    {
+      "key": "en_US_short_threeDays",
+      "kind": "value",
+      "value": "3 days"
+    },
+    {
+      "key": "en_US_short_oneHour",
+      "kind": "value",
+      "value": "1 hr"
+    },
+    {
+      "key": "en_US_short_twoMinutes",
+      "kind": "value",
+      "value": "2 min"
+    },
+    {
+      "key": "en_US_short_elevenSeconds",
+      "kind": "value",
+      "value": "11 sec"
+    },
+    {
+      "key": "en_US_short_hourMinuteSecond",
+      "kind": "value",
+      "value": "1 hr, 2 min, 11 sec"
+    },
+    {
+      "key": "en_GB_brief_oneMonth",
+      "kind": "value",
+      "value": "1mth"
+    },
+    {
+      "key": "en_GB_brief_twoWeeks",
+      "kind": "value",
+      "value": "2wks"
+    },
+    {
+      "key": "en_GB_brief_threeDays",
+      "kind": "value",
+      "value": "3days"
+    },
+    {
+      "key": "en_GB_brief_oneHour",
+      "kind": "value",
+      "value": "1hr"
+    },
+    {
+      "key": "en_GB_brief_twoMinutes",
+      "kind": "value",
+      "value": "2min"
+    },
+    {
+      "key": "en_GB_brief_elevenSeconds",
+      "kind": "value",
+      "value": "11secs"
+    },
+    {
+      "key": "en_GB_brief_hourMinuteSecond",
+      "kind": "value",
+      "value": "1hr 2min 11secs"
+    },
+    {
+      "key": "en_GB_short_oneMonth",
+      "kind": "value",
+      "value": "1 mth"
+    },
+    {
+      "key": "en_GB_short_twoWeeks",
+      "kind": "value",
+      "value": "2 wks"
+    },
+    {
+      "key": "en_GB_short_threeDays",
+      "kind": "value",
+      "value": "3 days"
+    },
+    {
+      "key": "en_GB_short_oneHour",
+      "kind": "value",
+      "value": "1 hr"
+    },
+    {
+      "key": "en_GB_short_twoMinutes",
+      "kind": "value",
+      "value": "2 min"
+    },
+    {
+      "key": "en_GB_short_elevenSeconds",
+      "kind": "value",
+      "value": "11 secs"
+    },
+    {
+      "key": "en_GB_short_hourMinuteSecond",
+      "kind": "value",
+      "value": "1 hr, 2 min, 11 secs"
+    },
+    {
+      "key": "en_IN_brief_oneMonth",
+      "kind": "value",
+      "value": "1mth"
+    },
+    {
+      "key": "en_IN_brief_twoWeeks",
+      "kind": "value",
+      "value": "2wks"
+    },
+    {
+      "key": "en_IN_brief_threeDays",
+      "kind": "value",
+      "value": "3days"
+    },
+    {
+      "key": "en_IN_brief_oneHour",
+      "kind": "value",
+      "value": "1hr"
+    },
+    {
+      "key": "en_IN_brief_twoMinutes",
+      "kind": "value",
+      "value": "2min"
+    },
+    {
+      "key": "en_IN_brief_elevenSeconds",
+      "kind": "value",
+      "value": "11secs"
+    },
+    {
+      "key": "en_IN_brief_hourMinuteSecond",
+      "kind": "value",
+      "value": "1hr 2min 11secs"
+    },
+    {
+      "key": "en_IN_short_oneMonth",
+      "kind": "value",
+      "value": "1 mth"
+    },
+    {
+      "key": "en_IN_short_twoWeeks",
+      "kind": "value",
+      "value": "2 wks"
+    },
+    {
+      "key": "en_IN_short_threeDays",
+      "kind": "value",
+      "value": "3 days"
+    },
+    {
+      "key": "en_IN_short_oneHour",
+      "kind": "value",
+      "value": "1 hr"
+    },
+    {
+      "key": "en_IN_short_twoMinutes",
+      "kind": "value",
+      "value": "2 min"
+    },
+    {
+      "key": "en_IN_short_elevenSeconds",
+      "kind": "value",
+      "value": "11 secs"
+    },
+    {
+      "key": "en_IN_short_hourMinuteSecond",
+      "kind": "value",
+      "value": "1 hr, 2 min, 11 secs"
+    },
+    {
+      "key": "en_IN@numbers=deva_brief_oneMonth",
+      "kind": "value",
+      "value": "१mth"
+    },
+    {
+      "key": "en_IN@numbers=deva_brief_twoWeeks",
+      "kind": "value",
+      "value": "२wks"
+    },
+    {
+      "key": "en_IN@numbers=deva_brief_threeDays",
+      "kind": "value",
+      "value": "३days"
+    },
+    {
+      "key": "en_IN@numbers=deva_brief_oneHour",
+      "kind": "value",
+      "value": "१hr"
+    },
+    {
+      "key": "en_IN@numbers=deva_brief_twoMinutes",
+      "kind": "value",
+      "value": "२min"
+    },
+    {
+      "key": "en_IN@numbers=deva_brief_elevenSeconds",
+      "kind": "value",
+      "value": "११secs"
+    },
+    {
+      "key": "en_IN@numbers=deva_brief_hourMinuteSecond",
+      "kind": "value",
+      "value": "१hr २min ११secs"
+    },
+    {
+      "key": "en_IN@numbers=deva_short_oneMonth",
+      "kind": "value",
+      "value": "१ mth"
+    },
+    {
+      "key": "en_IN@numbers=deva_short_twoWeeks",
+      "kind": "value",
+      "value": "२ wks"
+    },
+    {
+      "key": "en_IN@numbers=deva_short_threeDays",
+      "kind": "value",
+      "value": "३ days"
+    },
+    {
+      "key": "en_IN@numbers=deva_short_oneHour",
+      "kind": "value",
+      "value": "१ hr"
+    },
+    {
+      "key": "en_IN@numbers=deva_short_twoMinutes",
+      "kind": "value",
+      "value": "२ min"
+    },
+    {
+      "key": "en_IN@numbers=deva_short_elevenSeconds",
+      "kind": "value",
+      "value": "११ secs"
+    },
+    {
+      "key": "en_IN@numbers=deva_short_hourMinuteSecond",
+      "kind": "value",
+      "value": "१ hr, २ min, ११ secs"
+    },
+    {
+      "key": "fr_FR_brief_oneMonth",
+      "kind": "value",
+      "value": "1 m"
+    },
+    {
+      "key": "fr_FR_brief_twoWeeks",
+      "kind": "value",
+      "value": "2 sem."
+    },
+    {
+      "key": "fr_FR_brief_threeDays",
+      "kind": "value",
+      "value": "3 j"
+    },
+    {
+      "key": "fr_FR_brief_oneHour",
+      "kind": "value",
+      "value": "1 h"
+    },
+    {
+      "key": "fr_FR_brief_twoMinutes",
+      "kind": "value",
+      "value": "2 min"
+    },
+    {
+      "key": "fr_FR_brief_elevenSeconds",
+      "kind": "value",
+      "value": "11 s"
+    },
+    {
+      "key": "fr_FR_brief_hourMinuteSecond",
+      "kind": "value",
+      "value": "1 h 2 min 11 s"
+    },
+    {
+      "key": "fr_FR_short_oneMonth",
+      "kind": "value",
+      "value": "1 m"
+    },
+    {
+      "key": "fr_FR_short_twoWeeks",
+      "kind": "value",
+      "value": "2 sem."
+    },
+    {
+      "key": "fr_FR_short_threeDays",
+      "kind": "value",
+      "value": "3 j"
+    },
+    {
+      "key": "fr_FR_short_oneHour",
+      "kind": "value",
+      "value": "1 h"
+    },
+    {
+      "key": "fr_FR_short_twoMinutes",
+      "kind": "value",
+      "value": "2 min"
+    },
+    {
+      "key": "fr_FR_short_elevenSeconds",
+      "kind": "value",
+      "value": "11 s"
+    },
+    {
+      "key": "fr_FR_short_hourMinuteSecond",
+      "kind": "value",
+      "value": "1 h, 2 min et 11 s"
+    },
+    {
+      "key": "fr_CA_brief_oneMonth",
+      "kind": "value",
+      "value": "1 m"
+    },
+    {
+      "key": "fr_CA_brief_twoWeeks",
+      "kind": "value",
+      "value": "2sem."
+    },
+    {
+      "key": "fr_CA_brief_threeDays",
+      "kind": "value",
+      "value": "3j"
+    },
+    {
+      "key": "fr_CA_brief_oneHour",
+      "kind": "value",
+      "value": "1h"
+    },
+    {
+      "key": "fr_CA_brief_twoMinutes",
+      "kind": "value",
+      "value": "2min"
+    },
+    {
+      "key": "fr_CA_brief_elevenSeconds",
+      "kind": "value",
+      "value": "11s"
+    },
+    {
+      "key": "fr_CA_brief_hourMinuteSecond",
+      "kind": "value",
+      "value": "1h 2min 11s"
+    },
+    {
+      "key": "fr_CA_short_oneMonth",
+      "kind": "value",
+      "value": "1 m"
+    },
+    {
+      "key": "fr_CA_short_twoWeeks",
+      "kind": "value",
+      "value": "2 sem."
+    },
+    {
+      "key": "fr_CA_short_threeDays",
+      "kind": "value",
+      "value": "3 j"
+    },
+    {
+      "key": "fr_CA_short_oneHour",
+      "kind": "value",
+      "value": "1 h"
+    },
+    {
+      "key": "fr_CA_short_twoMinutes",
+      "kind": "value",
+      "value": "2 min"
+    },
+    {
+      "key": "fr_CA_short_elevenSeconds",
+      "kind": "value",
+      "value": "11 s"
+    },
+    {
+      "key": "fr_CA_short_hourMinuteSecond",
+      "kind": "value",
+      "value": "1 h, 2 min et 11 s"
+    },
+    {
+      "key": "it_IT_brief_oneMonth",
+      "kind": "value",
+      "value": "1 mese"
+    },
+    {
+      "key": "it_IT_brief_twoWeeks",
+      "kind": "value",
+      "value": "2 sett."
+    },
+    {
+      "key": "it_IT_brief_threeDays",
+      "kind": "value",
+      "value": "3 giorni"
+    },
+    {
+      "key": "it_IT_brief_oneHour",
+      "kind": "value",
+      "value": "1 h"
+    },
+    {
+      "key": "it_IT_brief_twoMinutes",
+      "kind": "value",
+      "value": "2 min"
+    },
+    {
+      "key": "it_IT_brief_elevenSeconds",
+      "kind": "value",
+      "value": "11 s"
+    },
+    {
+      "key": "it_IT_brief_hourMinuteSecond",
+      "kind": "value",
+      "value": "1 h 2 min 11 s"
+    },
+    {
+      "key": "it_IT_short_oneMonth",
+      "kind": "value",
+      "value": "1 mese"
+    },
+    {
+      "key": "it_IT_short_twoWeeks",
+      "kind": "value",
+      "value": "2 sett."
+    },
+    {
+      "key": "it_IT_short_threeDays",
+      "kind": "value",
+      "value": "3 giorni"
+    },
+    {
+      "key": "it_IT_short_oneHour",
+      "kind": "value",
+      "value": "1 h"
+    },
+    {
+      "key": "it_IT_short_twoMinutes",
+      "kind": "value",
+      "value": "2 min"
+    },
+    {
+      "key": "it_IT_short_elevenSeconds",
+      "kind": "value",
+      "value": "11 s"
+    },
+    {
+      "key": "it_IT_short_hourMinuteSecond",
+      "kind": "value",
+      "value": "1 h, 2 min e 11 s"
+    },
+    {
+      "key": "it_CH_brief_oneMonth",
+      "kind": "value",
+      "value": "1 mese"
+    },
+    {
+      "key": "it_CH_brief_twoWeeks",
+      "kind": "value",
+      "value": "2 sett."
+    },
+    {
+      "key": "it_CH_brief_threeDays",
+      "kind": "value",
+      "value": "3 giorni"
+    },
+    {
+      "key": "it_CH_brief_oneHour",
+      "kind": "value",
+      "value": "1 h"
+    },
+    {
+      "key": "it_CH_brief_twoMinutes",
+      "kind": "value",
+      "value": "2 min"
+    },
+    {
+      "key": "it_CH_brief_elevenSeconds",
+      "kind": "value",
+      "value": "11 s"
+    },
+    {
+      "key": "it_CH_brief_hourMinuteSecond",
+      "kind": "value",
+      "value": "1 h 2 min 11 s"
+    },
+    {
+      "key": "it_CH_short_oneMonth",
+      "kind": "value",
+      "value": "1 mese"
+    },
+    {
+      "key": "it_CH_short_twoWeeks",
+      "kind": "value",
+      "value": "2 sett."
+    },
+    {
+      "key": "it_CH_short_threeDays",
+      "kind": "value",
+      "value": "3 giorni"
+    },
+    {
+      "key": "it_CH_short_oneHour",
+      "kind": "value",
+      "value": "1 h"
+    },
+    {
+      "key": "it_CH_short_twoMinutes",
+      "kind": "value",
+      "value": "2 min"
+    },
+    {
+      "key": "it_CH_short_elevenSeconds",
+      "kind": "value",
+      "value": "11 s"
+    },
+    {
+      "key": "it_CH_short_hourMinuteSecond",
+      "kind": "value",
+      "value": "1 h, 2 min e 11 s"
+    },
+    {
+      "key": "pt_BR_brief_oneMonth",
+      "kind": "value",
+      "value": "1 mês"
+    },
+    {
+      "key": "pt_BR_brief_twoWeeks",
+      "kind": "value",
+      "value": "2 sem."
+    },
+    {
+      "key": "pt_BR_brief_threeDays",
+      "kind": "value",
+      "value": "3 dias"
+    },
+    {
+      "key": "pt_BR_brief_oneHour",
+      "kind": "value",
+      "value": "1h"
+    },
+    {
+      "key": "pt_BR_brief_twoMinutes",
+      "kind": "value",
+      "value": "2min"
+    },
+    {
+      "key": "pt_BR_brief_elevenSeconds",
+      "kind": "value",
+      "value": "11seg"
+    },
+    {
+      "key": "pt_BR_brief_hourMinuteSecond",
+      "kind": "value",
+      "value": "1h 2min 11seg"
+    },
+    {
+      "key": "pt_BR_short_oneMonth",
+      "kind": "value",
+      "value": "1 mês"
+    },
+    {
+      "key": "pt_BR_short_twoWeeks",
+      "kind": "value",
+      "value": "2 sem."
+    },
+    {
+      "key": "pt_BR_short_threeDays",
+      "kind": "value",
+      "value": "3 dias"
+    },
+    {
+      "key": "pt_BR_short_oneHour",
+      "kind": "value",
+      "value": "1 h"
+    },
+    {
+      "key": "pt_BR_short_twoMinutes",
+      "kind": "value",
+      "value": "2 min"
+    },
+    {
+      "key": "pt_BR_short_elevenSeconds",
+      "kind": "value",
+      "value": "11 seg"
+    },
+    {
+      "key": "pt_BR_short_hourMinuteSecond",
+      "kind": "value",
+      "value": "1 h, 2 min e 11 seg"
+    },
+    {
+      "key": "pt_PT_brief_oneMonth",
+      "kind": "value",
+      "value": "1 mês"
+    },
+    {
+      "key": "pt_PT_brief_twoWeeks",
+      "kind": "value",
+      "value": "2 sem."
+    },
+    {
+      "key": "pt_PT_brief_threeDays",
+      "kind": "value",
+      "value": "3 dias"
+    },
+    {
+      "key": "pt_PT_brief_oneHour",
+      "kind": "value",
+      "value": "1h"
+    },
+    {
+      "key": "pt_PT_brief_twoMinutes",
+      "kind": "value",
+      "value": "2min"
+    },
+    {
+      "key": "pt_PT_brief_elevenSeconds",
+      "kind": "value",
+      "value": "11seg"
+    },
+    {
+      "key": "pt_PT_brief_hourMinuteSecond",
+      "kind": "value",
+      "value": "1h 2min 11seg"
+    },
+    {
+      "key": "pt_PT_short_oneMonth",
+      "kind": "value",
+      "value": "1 mês"
+    },
+    {
+      "key": "pt_PT_short_twoWeeks",
+      "kind": "value",
+      "value": "2 sem."
+    },
+    {
+      "key": "pt_PT_short_threeDays",
+      "kind": "value",
+      "value": "3 dias"
+    },
+    {
+      "key": "pt_PT_short_oneHour",
+      "kind": "value",
+      "value": "1 h"
+    },
+    {
+      "key": "pt_PT_short_twoMinutes",
+      "kind": "value",
+      "value": "2 min"
+    },
+    {
+      "key": "pt_PT_short_elevenSeconds",
+      "kind": "value",
+      "value": "11 seg"
+    },
+    {
+      "key": "pt_PT_short_hourMinuteSecond",
+      "kind": "value",
+      "value": "1 h, 2 min e 11 seg"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5dd865c2bae2339f2e0772a72b024866eb54ba648735ba54aa47f32efb3b49d"
+}
