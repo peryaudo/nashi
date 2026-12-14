@@ -467,6 +467,8 @@ They capture a measurement in a closure typed `@Sendable` and run it synchronous
 dispatch queue. `measurement_sendable_read` records the amount and symbol,
 `measurement_sendable_signed_zero` records the sign of a zero amount, and
 `measurement_sendable_convert` records the converted copy's amount and the original amount.
+The public goldens record 12.5 with symbol `points`, a negative sign for the zero amount,
+and 1250 for the converted copy with the original still at 1.25, respectively.
 The holdout repeats the amount and symbol read with different inputs.
 
 For the members and conformances of the unit and converter classes and `NSMeasurement`, see
@@ -1100,11 +1102,14 @@ centigrams and milliseconds. The tables and conversion probes record doubles as 
   `units_duration_milliseconds_convert` golden records 1.5 seconds from 1500 milliseconds
   and 2000000 microseconds from 2000 milliseconds.
 - P6 Each predefined property appears once as the source and once as the destination in
-  conversions of 2.75 between distinct units of its class. The recorded bits show any
-  rounding in the conversion, including conversions between offset temperature scales
-  (`units_length_across_units`, `units_mass_across_units`, `units_duration_across_units`,
-  `units_temperature_across_units`). The holdout covers the same behavior with different
-  pairings and a different amount.
+  conversions of 2.75 between distinct units of its class. The public goldens record the
+  result bits for 22 length pairs, 16 mass pairs, seven duration pairs, and three
+  temperature pairs. They include 2750 km from 2.75 Mm (`units_length_across_units`),
+  2750 g from 2.75 kg (`units_mass_across_units`), and 165 min from 2.75 hr
+  (`units_duration_across_units`). The temperature golden records Celsius from Kelvin as
+  `0xc070e66666666666`, Fahrenheit from Celsius as `0x4042799999999761`, and Kelvin from
+  Fahrenheit as `0x40700e666666668b` (`units_temperature_across_units`).
+  The holdout covers the same behavior with different pairings and a different amount.
 
 ### Oracle answers to review questions
 
