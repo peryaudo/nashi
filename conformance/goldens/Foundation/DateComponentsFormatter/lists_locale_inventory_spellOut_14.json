@@ -1,0 +1,3483 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/lists_locale_inventory_spellOut_14",
+  "records": [
+    {
+      "key": "localeIdentifiers",
+      "kind": "value",
+      "value": ["ar_001", "asa", "bm", "cgg_UG", "de_LI", "en_AS", "en_FI", "en_LS", "en_RW", "en_WS", "es_GY", "ff", "fo_DK", "fr_MR", "gl_ES", "hsb_DE", "jbo_001", "kkj_CM", "ksh_DE", "ln_CG", "mi", "mua_CM", "nmg_CM", "os_RU", "pt_ST", "rw", "ses", "sq_AL", "syr", "tok_001", "vai_Latn", "yo", "zu"]
+    },
+    {
+      "key": "finalCounts",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "ar_001/year-month",
+      "kind": "value",
+      "value": ["ثلاثة سنوات وشهر", "ثلاثة سنوات وشهران", "ثلاثة سنوات وثلاثة أشهر"]
+    },
+    {
+      "key": "ar_001/month-weekOfMonth",
+      "kind": "value",
+      "value": ["ثلاثة أشهر وأسبوع", "ثلاثة أشهر وأسبوعان", "ثلاثة أشهر وثلاثة أسابيع"]
+    },
+    {
+      "key": "ar_001/weekOfMonth-day",
+      "kind": "value",
+      "value": ["ثلاثة أسابيع ويوم", "ثلاثة أسابيع ويومان", "ثلاثة أسابيع وثلاثة أيام"]
+    },
+    {
+      "key": "ar_001/day-hour",
+      "kind": "value",
+      "value": ["ثلاثة أيام وساعة", "ثلاثة أيام وساعتان", "ثلاثة أيام وثلاثة ساعات"]
+    },
+    {
+      "key": "ar_001/hour-minute",
+      "kind": "value",
+      "value": ["ثلاثة ساعات ودقيقة", "ثلاثة ساعات ودقيقتان", "ثلاثة ساعات وثلاثة دقائق"]
+    },
+    {
+      "key": "ar_001/minute-second",
+      "kind": "value",
+      "value": ["ثلاثة دقائق وثانية", "ثلاثة دقائق وثانيتان", "ثلاثة دقائق وثلاثة ثوان"]
+    },
+    {
+      "key": "ar_001/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["ثلاثة سنوات، ثلاثة أشهر، وأسبوع", "ثلاثة سنوات، ثلاثة أشهر، وأسبوعان", "ثلاثة سنوات، ثلاثة أشهر، وثلاثة أسابيع"]
+    },
+    {
+      "key": "ar_001/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["ثلاثة أشهر، ثلاثة أسابيع، ويوم", "ثلاثة أشهر، ثلاثة أسابيع، ويومان", "ثلاثة أشهر، ثلاثة أسابيع، وثلاثة أيام"]
+    },
+    {
+      "key": "ar_001/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["ثلاثة أسابيع، ثلاثة أيام، وساعة", "ثلاثة أسابيع، ثلاثة أيام، وساعتان", "ثلاثة أسابيع، ثلاثة أيام، وثلاثة ساعات"]
+    },
+    {
+      "key": "ar_001/day-hour-minute",
+      "kind": "value",
+      "value": ["ثلاثة أيام، ثلاثة ساعات، ودقيقة", "ثلاثة أيام، ثلاثة ساعات، ودقيقتان", "ثلاثة أيام، ثلاثة ساعات، وثلاثة دقائق"]
+    },
+    {
+      "key": "ar_001/hour-minute-second",
+      "kind": "value",
+      "value": ["ثلاثة ساعات، ثلاثة دقائق، وثانية", "ثلاثة ساعات، ثلاثة دقائق، وثانيتان", "ثلاثة ساعات، ثلاثة دقائق، وثلاثة ثوان"]
+    },
+    {
+      "key": "ar_001/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["ثلاثة سنوات، ثلاثة أشهر، ثلاثة أسابيع، ويوم", "ثلاثة سنوات، ثلاثة أشهر، ثلاثة أسابيع، ويومان", "ثلاثة سنوات، ثلاثة أشهر، ثلاثة أسابيع، وثلاثة أيام"]
+    },
+    {
+      "key": "ar_001/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["ثلاثة أشهر، ثلاثة أسابيع، ثلاثة أيام، وساعة", "ثلاثة أشهر، ثلاثة أسابيع، ثلاثة أيام، وساعتان", "ثلاثة أشهر، ثلاثة أسابيع، ثلاثة أيام، وثلاثة ساعات"]
+    },
+    {
+      "key": "ar_001/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["ثلاثة أسابيع، ثلاثة أيام، ثلاثة ساعات، ودقيقة", "ثلاثة أسابيع، ثلاثة أيام، ثلاثة ساعات، ودقيقتان", "ثلاثة أسابيع، ثلاثة أيام، ثلاثة ساعات، وثلاثة دقائق"]
+    },
+    {
+      "key": "ar_001/day-hour-minute-second",
+      "kind": "value",
+      "value": ["ثلاثة أيام، ثلاثة ساعات، ثلاثة دقائق، وثانية", "ثلاثة أيام، ثلاثة ساعات، ثلاثة دقائق، وثانيتان", "ثلاثة أيام، ثلاثة ساعات، ثلاثة دقائق، وثلاثة ثوان"]
+    },
+    {
+      "key": "ar_001/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["ثلاثة سنوات، ثلاثة أشهر، ثلاثة أسابيع، ثلاثة أيام، وساعة", "ثلاثة سنوات، ثلاثة أشهر، ثلاثة أسابيع، ثلاثة أيام، وساعتان", "ثلاثة سنوات، ثلاثة أشهر، ثلاثة أسابيع، ثلاثة أيام، وثلاثة ساعات"]
+    },
+    {
+      "key": "ar_001/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["ثلاثة أشهر، ثلاثة أسابيع، ثلاثة أيام، ثلاثة ساعات، ودقيقة", "ثلاثة أشهر، ثلاثة أسابيع، ثلاثة أيام، ثلاثة ساعات، ودقيقتان", "ثلاثة أشهر، ثلاثة أسابيع، ثلاثة أيام، ثلاثة ساعات، وثلاثة دقائق"]
+    },
+    {
+      "key": "ar_001/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["ثلاثة أسابيع، ثلاثة أيام، ثلاثة ساعات، ثلاثة دقائق، وثانية", "ثلاثة أسابيع، ثلاثة أيام، ثلاثة ساعات، ثلاثة دقائق، وثانيتان", "ثلاثة أسابيع، ثلاثة أيام، ثلاثة ساعات، ثلاثة دقائق، وثلاثة ثوان"]
+    },
+    {
+      "key": "ar_001/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["ثلاثة سنوات، ثلاثة أشهر، ثلاثة أسابيع، ثلاثة أيام، ثلاثة ساعات، ودقيقة", "ثلاثة سنوات، ثلاثة أشهر، ثلاثة أسابيع، ثلاثة أيام، ثلاثة ساعات، ودقيقتان", "ثلاثة سنوات، ثلاثة أشهر، ثلاثة أسابيع، ثلاثة أيام، ثلاثة ساعات، وثلاثة دقائق"]
+    },
+    {
+      "key": "ar_001/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["ثلاثة أشهر، ثلاثة أسابيع، ثلاثة أيام، ثلاثة ساعات، ثلاثة دقائق، وثانية", "ثلاثة أشهر، ثلاثة أسابيع، ثلاثة أيام، ثلاثة ساعات، ثلاثة دقائق، وثانيتان", "ثلاثة أشهر، ثلاثة أسابيع، ثلاثة أيام، ثلاثة ساعات، ثلاثة دقائق، وثلاثة ثوان"]
+    },
+    {
+      "key": "ar_001/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["ثلاثة سنوات، ثلاثة أشهر، ثلاثة أسابيع، ثلاثة أيام، ثلاثة ساعات، ثلاثة دقائق، وثانية", "ثلاثة سنوات، ثلاثة أشهر، ثلاثة أسابيع، ثلاثة أيام، ثلاثة ساعات، ثلاثة دقائق، وثانيتان", "ثلاثة سنوات، ثلاثة أشهر، ثلاثة أسابيع، ثلاثة أيام، ثلاثة ساعات، ثلاثة دقائق، وثلاثة ثوان"]
+    },
+    {
+      "key": "asa/year-month",
+      "kind": "value",
+      "value": ["three y, one m", "three y, two m", "three y, three m"]
+    },
+    {
+      "key": "asa/month-weekOfMonth",
+      "kind": "value",
+      "value": ["three m, one w", "three m, two w", "three m, three w"]
+    },
+    {
+      "key": "asa/weekOfMonth-day",
+      "kind": "value",
+      "value": ["three w, one d", "three w, two d", "three w, three d"]
+    },
+    {
+      "key": "asa/day-hour",
+      "kind": "value",
+      "value": ["three d, one h", "three d, two h", "three d, three h"]
+    },
+    {
+      "key": "asa/hour-minute",
+      "kind": "value",
+      "value": ["three h, one min", "three h, two min", "three h, three min"]
+    },
+    {
+      "key": "asa/minute-second",
+      "kind": "value",
+      "value": ["three min, one s", "three min, two s", "three min, three s"]
+    },
+    {
+      "key": "asa/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["three y, three m, one w", "three y, three m, two w", "three y, three m, three w"]
+    },
+    {
+      "key": "asa/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three m, three w, one d", "three m, three w, two d", "three m, three w, three d"]
+    },
+    {
+      "key": "asa/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three w, three d, one h", "three w, three d, two h", "three w, three d, three h"]
+    },
+    {
+      "key": "asa/day-hour-minute",
+      "kind": "value",
+      "value": ["three d, three h, one min", "three d, three h, two min", "three d, three h, three min"]
+    },
+    {
+      "key": "asa/hour-minute-second",
+      "kind": "value",
+      "value": ["three h, three min, one s", "three h, three min, two s", "three h, three min, three s"]
+    },
+    {
+      "key": "asa/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three y, three m, three w, one d", "three y, three m, three w, two d", "three y, three m, three w, three d"]
+    },
+    {
+      "key": "asa/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three m, three w, three d, one h", "three m, three w, three d, two h", "three m, three w, three d, three h"]
+    },
+    {
+      "key": "asa/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three w, three d, three h, one min", "three w, three d, three h, two min", "three w, three d, three h, three min"]
+    },
+    {
+      "key": "asa/day-hour-minute-second",
+      "kind": "value",
+      "value": ["three d, three h, three min, one s", "three d, three h, three min, two s", "three d, three h, three min, three s"]
+    },
+    {
+      "key": "asa/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, one h", "three y, three m, three w, three d, two h", "three y, three m, three w, three d, three h"]
+    },
+    {
+      "key": "asa/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three m, three w, three d, three h, one min", "three m, three w, three d, three h, two min", "three m, three w, three d, three h, three min"]
+    },
+    {
+      "key": "asa/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three w, three d, three h, three min, one s", "three w, three d, three h, three min, two s", "three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "asa/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, three h, one min", "three y, three m, three w, three d, three h, two min", "three y, three m, three w, three d, three h, three min"]
+    },
+    {
+      "key": "asa/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three m, three w, three d, three h, three min, one s", "three m, three w, three d, three h, three min, two s", "three m, three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "asa/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, three h, three min, one s", "three y, three m, three w, three d, three h, three min, two s", "three y, three m, three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "bm/year-month",
+      "kind": "value",
+      "value": ["three y, one m", "three y, two m", "three y, three m"]
+    },
+    {
+      "key": "bm/month-weekOfMonth",
+      "kind": "value",
+      "value": ["three m, one w", "three m, two w", "three m, three w"]
+    },
+    {
+      "key": "bm/weekOfMonth-day",
+      "kind": "value",
+      "value": ["three w, one d", "three w, two d", "three w, three d"]
+    },
+    {
+      "key": "bm/day-hour",
+      "kind": "value",
+      "value": ["three d, one h", "three d, two h", "three d, three h"]
+    },
+    {
+      "key": "bm/hour-minute",
+      "kind": "value",
+      "value": ["three h, one min", "three h, two min", "three h, three min"]
+    },
+    {
+      "key": "bm/minute-second",
+      "kind": "value",
+      "value": ["three min, one s", "three min, two s", "three min, three s"]
+    },
+    {
+      "key": "bm/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["three y, three m, one w", "three y, three m, two w", "three y, three m, three w"]
+    },
+    {
+      "key": "bm/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three m, three w, one d", "three m, three w, two d", "three m, three w, three d"]
+    },
+    {
+      "key": "bm/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three w, three d, one h", "three w, three d, two h", "three w, three d, three h"]
+    },
+    {
+      "key": "bm/day-hour-minute",
+      "kind": "value",
+      "value": ["three d, three h, one min", "three d, three h, two min", "three d, three h, three min"]
+    },
+    {
+      "key": "bm/hour-minute-second",
+      "kind": "value",
+      "value": ["three h, three min, one s", "three h, three min, two s", "three h, three min, three s"]
+    },
+    {
+      "key": "bm/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three y, three m, three w, one d", "three y, three m, three w, two d", "three y, three m, three w, three d"]
+    },
+    {
+      "key": "bm/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three m, three w, three d, one h", "three m, three w, three d, two h", "three m, three w, three d, three h"]
+    },
+    {
+      "key": "bm/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three w, three d, three h, one min", "three w, three d, three h, two min", "three w, three d, three h, three min"]
+    },
+    {
+      "key": "bm/day-hour-minute-second",
+      "kind": "value",
+      "value": ["three d, three h, three min, one s", "three d, three h, three min, two s", "three d, three h, three min, three s"]
+    },
+    {
+      "key": "bm/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, one h", "three y, three m, three w, three d, two h", "three y, three m, three w, three d, three h"]
+    },
+    {
+      "key": "bm/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three m, three w, three d, three h, one min", "three m, three w, three d, three h, two min", "three m, three w, three d, three h, three min"]
+    },
+    {
+      "key": "bm/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three w, three d, three h, three min, one s", "three w, three d, three h, three min, two s", "three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "bm/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, three h, one min", "three y, three m, three w, three d, three h, two min", "three y, three m, three w, three d, three h, three min"]
+    },
+    {
+      "key": "bm/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three m, three w, three d, three h, three min, one s", "three m, three w, three d, three h, three min, two s", "three m, three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "bm/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, three h, three min, one s", "three y, three m, three w, three d, three h, three min, two s", "three y, three m, three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "cgg_UG/year-month",
+      "kind": "value",
+      "value": ["three y, one m", "three y, two m", "three y, three m"]
+    },
+    {
+      "key": "cgg_UG/month-weekOfMonth",
+      "kind": "value",
+      "value": ["three m, one w", "three m, two w", "three m, three w"]
+    },
+    {
+      "key": "cgg_UG/weekOfMonth-day",
+      "kind": "value",
+      "value": ["three w, one d", "three w, two d", "three w, three d"]
+    },
+    {
+      "key": "cgg_UG/day-hour",
+      "kind": "value",
+      "value": ["three d, one h", "three d, two h", "three d, three h"]
+    },
+    {
+      "key": "cgg_UG/hour-minute",
+      "kind": "value",
+      "value": ["three h, one min", "three h, two min", "three h, three min"]
+    },
+    {
+      "key": "cgg_UG/minute-second",
+      "kind": "value",
+      "value": ["three min, one s", "three min, two s", "three min, three s"]
+    },
+    {
+      "key": "cgg_UG/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["three y, three m, one w", "three y, three m, two w", "three y, three m, three w"]
+    },
+    {
+      "key": "cgg_UG/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three m, three w, one d", "three m, three w, two d", "three m, three w, three d"]
+    },
+    {
+      "key": "cgg_UG/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three w, three d, one h", "three w, three d, two h", "three w, three d, three h"]
+    },
+    {
+      "key": "cgg_UG/day-hour-minute",
+      "kind": "value",
+      "value": ["three d, three h, one min", "three d, three h, two min", "three d, three h, three min"]
+    },
+    {
+      "key": "cgg_UG/hour-minute-second",
+      "kind": "value",
+      "value": ["three h, three min, one s", "three h, three min, two s", "three h, three min, three s"]
+    },
+    {
+      "key": "cgg_UG/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three y, three m, three w, one d", "three y, three m, three w, two d", "three y, three m, three w, three d"]
+    },
+    {
+      "key": "cgg_UG/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three m, three w, three d, one h", "three m, three w, three d, two h", "three m, three w, three d, three h"]
+    },
+    {
+      "key": "cgg_UG/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three w, three d, three h, one min", "three w, three d, three h, two min", "three w, three d, three h, three min"]
+    },
+    {
+      "key": "cgg_UG/day-hour-minute-second",
+      "kind": "value",
+      "value": ["three d, three h, three min, one s", "three d, three h, three min, two s", "three d, three h, three min, three s"]
+    },
+    {
+      "key": "cgg_UG/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, one h", "three y, three m, three w, three d, two h", "three y, three m, three w, three d, three h"]
+    },
+    {
+      "key": "cgg_UG/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three m, three w, three d, three h, one min", "three m, three w, three d, three h, two min", "three m, three w, three d, three h, three min"]
+    },
+    {
+      "key": "cgg_UG/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three w, three d, three h, three min, one s", "three w, three d, three h, three min, two s", "three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "cgg_UG/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, three h, one min", "three y, three m, three w, three d, three h, two min", "three y, three m, three w, three d, three h, three min"]
+    },
+    {
+      "key": "cgg_UG/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three m, three w, three d, three h, three min, one s", "three m, three w, three d, three h, three min, two s", "three m, three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "cgg_UG/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, three h, three min, one s", "three y, three m, three w, three d, three h, three min, two s", "three y, three m, three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "de_LI/year-month",
+      "kind": "value",
+      "value": ["drei Jahre und eins Monat", "drei Jahre und zwei Monate", "drei Jahre und drei Monate"]
+    },
+    {
+      "key": "de_LI/month-weekOfMonth",
+      "kind": "value",
+      "value": ["drei Monate und eins Woche", "drei Monate und zwei Wochen", "drei Monate und drei Wochen"]
+    },
+    {
+      "key": "de_LI/weekOfMonth-day",
+      "kind": "value",
+      "value": ["drei Wochen und eins Tag", "drei Wochen und zwei Tage", "drei Wochen und drei Tage"]
+    },
+    {
+      "key": "de_LI/day-hour",
+      "kind": "value",
+      "value": ["drei Tage und eins Stunde", "drei Tage und zwei Stunden", "drei Tage und drei Stunden"]
+    },
+    {
+      "key": "de_LI/hour-minute",
+      "kind": "value",
+      "value": ["drei Stunden und eins Minute", "drei Stunden und zwei Minuten", "drei Stunden und drei Minuten"]
+    },
+    {
+      "key": "de_LI/minute-second",
+      "kind": "value",
+      "value": ["drei Minuten und eins Sekunde", "drei Minuten und zwei Sekunden", "drei Minuten und drei Sekunden"]
+    },
+    {
+      "key": "de_LI/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["drei Jahre, drei Monate und eins Woche", "drei Jahre, drei Monate und zwei Wochen", "drei Jahre, drei Monate und drei Wochen"]
+    },
+    {
+      "key": "de_LI/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["drei Monate, drei Wochen und eins Tag", "drei Monate, drei Wochen und zwei Tage", "drei Monate, drei Wochen und drei Tage"]
+    },
+    {
+      "key": "de_LI/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["drei Wochen, drei Tage und eins Stunde", "drei Wochen, drei Tage und zwei Stunden", "drei Wochen, drei Tage und drei Stunden"]
+    },
+    {
+      "key": "de_LI/day-hour-minute",
+      "kind": "value",
+      "value": ["drei Tage, drei Stunden und eins Minute", "drei Tage, drei Stunden und zwei Minuten", "drei Tage, drei Stunden und drei Minuten"]
+    },
+    {
+      "key": "de_LI/hour-minute-second",
+      "kind": "value",
+      "value": ["drei Stunden, drei Minuten und eins Sekunde", "drei Stunden, drei Minuten und zwei Sekunden", "drei Stunden, drei Minuten und drei Sekunden"]
+    },
+    {
+      "key": "de_LI/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["drei Jahre, drei Monate, drei Wochen und eins Tag", "drei Jahre, drei Monate, drei Wochen und zwei Tage", "drei Jahre, drei Monate, drei Wochen und drei Tage"]
+    },
+    {
+      "key": "de_LI/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["drei Monate, drei Wochen, drei Tage und eins Stunde", "drei Monate, drei Wochen, drei Tage und zwei Stunden", "drei Monate, drei Wochen, drei Tage und drei Stunden"]
+    },
+    {
+      "key": "de_LI/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["drei Wochen, drei Tage, drei Stunden und eins Minute", "drei Wochen, drei Tage, drei Stunden und zwei Minuten", "drei Wochen, drei Tage, drei Stunden und drei Minuten"]
+    },
+    {
+      "key": "de_LI/day-hour-minute-second",
+      "kind": "value",
+      "value": ["drei Tage, drei Stunden, drei Minuten und eins Sekunde", "drei Tage, drei Stunden, drei Minuten und zwei Sekunden", "drei Tage, drei Stunden, drei Minuten und drei Sekunden"]
+    },
+    {
+      "key": "de_LI/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["drei Jahre, drei Monate, drei Wochen, drei Tage und eins Stunde", "drei Jahre, drei Monate, drei Wochen, drei Tage und zwei Stunden", "drei Jahre, drei Monate, drei Wochen, drei Tage und drei Stunden"]
+    },
+    {
+      "key": "de_LI/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["drei Monate, drei Wochen, drei Tage, drei Stunden und eins Minute", "drei Monate, drei Wochen, drei Tage, drei Stunden und zwei Minuten", "drei Monate, drei Wochen, drei Tage, drei Stunden und drei Minuten"]
+    },
+    {
+      "key": "de_LI/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["drei Wochen, drei Tage, drei Stunden, drei Minuten und eins Sekunde", "drei Wochen, drei Tage, drei Stunden, drei Minuten und zwei Sekunden", "drei Wochen, drei Tage, drei Stunden, drei Minuten und drei Sekunden"]
+    },
+    {
+      "key": "de_LI/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["drei Jahre, drei Monate, drei Wochen, drei Tage, drei Stunden und eins Minute", "drei Jahre, drei Monate, drei Wochen, drei Tage, drei Stunden und zwei Minuten", "drei Jahre, drei Monate, drei Wochen, drei Tage, drei Stunden und drei Minuten"]
+    },
+    {
+      "key": "de_LI/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["drei Monate, drei Wochen, drei Tage, drei Stunden, drei Minuten und eins Sekunde", "drei Monate, drei Wochen, drei Tage, drei Stunden, drei Minuten und zwei Sekunden", "drei Monate, drei Wochen, drei Tage, drei Stunden, drei Minuten und drei Sekunden"]
+    },
+    {
+      "key": "de_LI/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["drei Jahre, drei Monate, drei Wochen, drei Tage, drei Stunden, drei Minuten und eins Sekunde", "drei Jahre, drei Monate, drei Wochen, drei Tage, drei Stunden, drei Minuten und zwei Sekunden", "drei Jahre, drei Monate, drei Wochen, drei Tage, drei Stunden, drei Minuten und drei Sekunden"]
+    },
+    {
+      "key": "en_AS/year-month",
+      "kind": "value",
+      "value": ["three years, one month", "three years, two months", "three years, three months"]
+    },
+    {
+      "key": "en_AS/month-weekOfMonth",
+      "kind": "value",
+      "value": ["three months, one week", "three months, two weeks", "three months, three weeks"]
+    },
+    {
+      "key": "en_AS/weekOfMonth-day",
+      "kind": "value",
+      "value": ["three weeks, one day", "three weeks, two days", "three weeks, three days"]
+    },
+    {
+      "key": "en_AS/day-hour",
+      "kind": "value",
+      "value": ["three days, one hour", "three days, two hours", "three days, three hours"]
+    },
+    {
+      "key": "en_AS/hour-minute",
+      "kind": "value",
+      "value": ["three hours, one minute", "three hours, two minutes", "three hours, three minutes"]
+    },
+    {
+      "key": "en_AS/minute-second",
+      "kind": "value",
+      "value": ["three minutes, one second", "three minutes, two seconds", "three minutes, three seconds"]
+    },
+    {
+      "key": "en_AS/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["three years, three months, one week", "three years, three months, two weeks", "three years, three months, three weeks"]
+    },
+    {
+      "key": "en_AS/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three months, three weeks, one day", "three months, three weeks, two days", "three months, three weeks, three days"]
+    },
+    {
+      "key": "en_AS/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three weeks, three days, one hour", "three weeks, three days, two hours", "three weeks, three days, three hours"]
+    },
+    {
+      "key": "en_AS/day-hour-minute",
+      "kind": "value",
+      "value": ["three days, three hours, one minute", "three days, three hours, two minutes", "three days, three hours, three minutes"]
+    },
+    {
+      "key": "en_AS/hour-minute-second",
+      "kind": "value",
+      "value": ["three hours, three minutes, one second", "three hours, three minutes, two seconds", "three hours, three minutes, three seconds"]
+    },
+    {
+      "key": "en_AS/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three years, three months, three weeks, one day", "three years, three months, three weeks, two days", "three years, three months, three weeks, three days"]
+    },
+    {
+      "key": "en_AS/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three months, three weeks, three days, one hour", "three months, three weeks, three days, two hours", "three months, three weeks, three days, three hours"]
+    },
+    {
+      "key": "en_AS/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three weeks, three days, three hours, one minute", "three weeks, three days, three hours, two minutes", "three weeks, three days, three hours, three minutes"]
+    },
+    {
+      "key": "en_AS/day-hour-minute-second",
+      "kind": "value",
+      "value": ["three days, three hours, three minutes, one second", "three days, three hours, three minutes, two seconds", "three days, three hours, three minutes, three seconds"]
+    },
+    {
+      "key": "en_AS/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three years, three months, three weeks, three days, one hour", "three years, three months, three weeks, three days, two hours", "three years, three months, three weeks, three days, three hours"]
+    },
+    {
+      "key": "en_AS/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three months, three weeks, three days, three hours, one minute", "three months, three weeks, three days, three hours, two minutes", "three months, three weeks, three days, three hours, three minutes"]
+    },
+    {
+      "key": "en_AS/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three weeks, three days, three hours, three minutes, one second", "three weeks, three days, three hours, three minutes, two seconds", "three weeks, three days, three hours, three minutes, three seconds"]
+    },
+    {
+      "key": "en_AS/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three years, three months, three weeks, three days, three hours, one minute", "three years, three months, three weeks, three days, three hours, two minutes", "three years, three months, three weeks, three days, three hours, three minutes"]
+    },
+    {
+      "key": "en_AS/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three months, three weeks, three days, three hours, three minutes, one second", "three months, three weeks, three days, three hours, three minutes, two seconds", "three months, three weeks, three days, three hours, three minutes, three seconds"]
+    },
+    {
+      "key": "en_AS/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three years, three months, three weeks, three days, three hours, three minutes, one second", "three years, three months, three weeks, three days, three hours, three minutes, two seconds", "three years, three months, three weeks, three days, three hours, three minutes, three seconds"]
+    },
+    {
+      "key": "en_FI/year-month",
+      "kind": "value",
+      "value": ["three years, one month", "three years, two months", "three years, three months"]
+    },
+    {
+      "key": "en_FI/month-weekOfMonth",
+      "kind": "value",
+      "value": ["three months, one week", "three months, two weeks", "three months, three weeks"]
+    },
+    {
+      "key": "en_FI/weekOfMonth-day",
+      "kind": "value",
+      "value": ["three weeks, one day", "three weeks, two days", "three weeks, three days"]
+    },
+    {
+      "key": "en_FI/day-hour",
+      "kind": "value",
+      "value": ["three days, one hour", "three days, two hours", "three days, three hours"]
+    },
+    {
+      "key": "en_FI/hour-minute",
+      "kind": "value",
+      "value": ["three hours, one minute", "three hours, two minutes", "three hours, three minutes"]
+    },
+    {
+      "key": "en_FI/minute-second",
+      "kind": "value",
+      "value": ["three minutes, one second", "three minutes, two seconds", "three minutes, three seconds"]
+    },
+    {
+      "key": "en_FI/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["three years, three months, one week", "three years, three months, two weeks", "three years, three months, three weeks"]
+    },
+    {
+      "key": "en_FI/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three months, three weeks, one day", "three months, three weeks, two days", "three months, three weeks, three days"]
+    },
+    {
+      "key": "en_FI/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three weeks, three days, one hour", "three weeks, three days, two hours", "three weeks, three days, three hours"]
+    },
+    {
+      "key": "en_FI/day-hour-minute",
+      "kind": "value",
+      "value": ["three days, three hours, one minute", "three days, three hours, two minutes", "three days, three hours, three minutes"]
+    },
+    {
+      "key": "en_FI/hour-minute-second",
+      "kind": "value",
+      "value": ["three hours, three minutes, one second", "three hours, three minutes, two seconds", "three hours, three minutes, three seconds"]
+    },
+    {
+      "key": "en_FI/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three years, three months, three weeks, one day", "three years, three months, three weeks, two days", "three years, three months, three weeks, three days"]
+    },
+    {
+      "key": "en_FI/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three months, three weeks, three days, one hour", "three months, three weeks, three days, two hours", "three months, three weeks, three days, three hours"]
+    },
+    {
+      "key": "en_FI/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three weeks, three days, three hours, one minute", "three weeks, three days, three hours, two minutes", "three weeks, three days, three hours, three minutes"]
+    },
+    {
+      "key": "en_FI/day-hour-minute-second",
+      "kind": "value",
+      "value": ["three days, three hours, three minutes, one second", "three days, three hours, three minutes, two seconds", "three days, three hours, three minutes, three seconds"]
+    },
+    {
+      "key": "en_FI/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three years, three months, three weeks, three days, one hour", "three years, three months, three weeks, three days, two hours", "three years, three months, three weeks, three days, three hours"]
+    },
+    {
+      "key": "en_FI/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three months, three weeks, three days, three hours, one minute", "three months, three weeks, three days, three hours, two minutes", "three months, three weeks, three days, three hours, three minutes"]
+    },
+    {
+      "key": "en_FI/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three weeks, three days, three hours, three minutes, one second", "three weeks, three days, three hours, three minutes, two seconds", "three weeks, three days, three hours, three minutes, three seconds"]
+    },
+    {
+      "key": "en_FI/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three years, three months, three weeks, three days, three hours, one minute", "three years, three months, three weeks, three days, three hours, two minutes", "three years, three months, three weeks, three days, three hours, three minutes"]
+    },
+    {
+      "key": "en_FI/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three months, three weeks, three days, three hours, three minutes, one second", "three months, three weeks, three days, three hours, three minutes, two seconds", "three months, three weeks, three days, three hours, three minutes, three seconds"]
+    },
+    {
+      "key": "en_FI/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three years, three months, three weeks, three days, three hours, three minutes, one second", "three years, three months, three weeks, three days, three hours, three minutes, two seconds", "three years, three months, three weeks, three days, three hours, three minutes, three seconds"]
+    },
+    {
+      "key": "en_LS/year-month",
+      "kind": "value",
+      "value": ["three years, one month", "three years, two months", "three years, three months"]
+    },
+    {
+      "key": "en_LS/month-weekOfMonth",
+      "kind": "value",
+      "value": ["three months, one week", "three months, two weeks", "three months, three weeks"]
+    },
+    {
+      "key": "en_LS/weekOfMonth-day",
+      "kind": "value",
+      "value": ["three weeks, one day", "three weeks, two days", "three weeks, three days"]
+    },
+    {
+      "key": "en_LS/day-hour",
+      "kind": "value",
+      "value": ["three days, one hour", "three days, two hours", "three days, three hours"]
+    },
+    {
+      "key": "en_LS/hour-minute",
+      "kind": "value",
+      "value": ["three hours, one minute", "three hours, two minutes", "three hours, three minutes"]
+    },
+    {
+      "key": "en_LS/minute-second",
+      "kind": "value",
+      "value": ["three minutes, one second", "three minutes, two seconds", "three minutes, three seconds"]
+    },
+    {
+      "key": "en_LS/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["three years, three months, one week", "three years, three months, two weeks", "three years, three months, three weeks"]
+    },
+    {
+      "key": "en_LS/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three months, three weeks, one day", "three months, three weeks, two days", "three months, three weeks, three days"]
+    },
+    {
+      "key": "en_LS/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three weeks, three days, one hour", "three weeks, three days, two hours", "three weeks, three days, three hours"]
+    },
+    {
+      "key": "en_LS/day-hour-minute",
+      "kind": "value",
+      "value": ["three days, three hours, one minute", "three days, three hours, two minutes", "three days, three hours, three minutes"]
+    },
+    {
+      "key": "en_LS/hour-minute-second",
+      "kind": "value",
+      "value": ["three hours, three minutes, one second", "three hours, three minutes, two seconds", "three hours, three minutes, three seconds"]
+    },
+    {
+      "key": "en_LS/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three years, three months, three weeks, one day", "three years, three months, three weeks, two days", "three years, three months, three weeks, three days"]
+    },
+    {
+      "key": "en_LS/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three months, three weeks, three days, one hour", "three months, three weeks, three days, two hours", "three months, three weeks, three days, three hours"]
+    },
+    {
+      "key": "en_LS/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three weeks, three days, three hours, one minute", "three weeks, three days, three hours, two minutes", "three weeks, three days, three hours, three minutes"]
+    },
+    {
+      "key": "en_LS/day-hour-minute-second",
+      "kind": "value",
+      "value": ["three days, three hours, three minutes, one second", "three days, three hours, three minutes, two seconds", "three days, three hours, three minutes, three seconds"]
+    },
+    {
+      "key": "en_LS/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three years, three months, three weeks, three days, one hour", "three years, three months, three weeks, three days, two hours", "three years, three months, three weeks, three days, three hours"]
+    },
+    {
+      "key": "en_LS/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three months, three weeks, three days, three hours, one minute", "three months, three weeks, three days, three hours, two minutes", "three months, three weeks, three days, three hours, three minutes"]
+    },
+    {
+      "key": "en_LS/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three weeks, three days, three hours, three minutes, one second", "three weeks, three days, three hours, three minutes, two seconds", "three weeks, three days, three hours, three minutes, three seconds"]
+    },
+    {
+      "key": "en_LS/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three years, three months, three weeks, three days, three hours, one minute", "three years, three months, three weeks, three days, three hours, two minutes", "three years, three months, three weeks, three days, three hours, three minutes"]
+    },
+    {
+      "key": "en_LS/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three months, three weeks, three days, three hours, three minutes, one second", "three months, three weeks, three days, three hours, three minutes, two seconds", "three months, three weeks, three days, three hours, three minutes, three seconds"]
+    },
+    {
+      "key": "en_LS/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three years, three months, three weeks, three days, three hours, three minutes, one second", "three years, three months, three weeks, three days, three hours, three minutes, two seconds", "three years, three months, three weeks, three days, three hours, three minutes, three seconds"]
+    },
+    {
+      "key": "en_RW/year-month",
+      "kind": "value",
+      "value": ["three years, one month", "three years, two months", "three years, three months"]
+    },
+    {
+      "key": "en_RW/month-weekOfMonth",
+      "kind": "value",
+      "value": ["three months, one week", "three months, two weeks", "three months, three weeks"]
+    },
+    {
+      "key": "en_RW/weekOfMonth-day",
+      "kind": "value",
+      "value": ["three weeks, one day", "three weeks, two days", "three weeks, three days"]
+    },
+    {
+      "key": "en_RW/day-hour",
+      "kind": "value",
+      "value": ["three days, one hour", "three days, two hours", "three days, three hours"]
+    },
+    {
+      "key": "en_RW/hour-minute",
+      "kind": "value",
+      "value": ["three hours, one minute", "three hours, two minutes", "three hours, three minutes"]
+    },
+    {
+      "key": "en_RW/minute-second",
+      "kind": "value",
+      "value": ["three minutes, one second", "three minutes, two seconds", "three minutes, three seconds"]
+    },
+    {
+      "key": "en_RW/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["three years, three months, one week", "three years, three months, two weeks", "three years, three months, three weeks"]
+    },
+    {
+      "key": "en_RW/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three months, three weeks, one day", "three months, three weeks, two days", "three months, three weeks, three days"]
+    },
+    {
+      "key": "en_RW/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three weeks, three days, one hour", "three weeks, three days, two hours", "three weeks, three days, three hours"]
+    },
+    {
+      "key": "en_RW/day-hour-minute",
+      "kind": "value",
+      "value": ["three days, three hours, one minute", "three days, three hours, two minutes", "three days, three hours, three minutes"]
+    },
+    {
+      "key": "en_RW/hour-minute-second",
+      "kind": "value",
+      "value": ["three hours, three minutes, one second", "three hours, three minutes, two seconds", "three hours, three minutes, three seconds"]
+    },
+    {
+      "key": "en_RW/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three years, three months, three weeks, one day", "three years, three months, three weeks, two days", "three years, three months, three weeks, three days"]
+    },
+    {
+      "key": "en_RW/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three months, three weeks, three days, one hour", "three months, three weeks, three days, two hours", "three months, three weeks, three days, three hours"]
+    },
+    {
+      "key": "en_RW/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three weeks, three days, three hours, one minute", "three weeks, three days, three hours, two minutes", "three weeks, three days, three hours, three minutes"]
+    },
+    {
+      "key": "en_RW/day-hour-minute-second",
+      "kind": "value",
+      "value": ["three days, three hours, three minutes, one second", "three days, three hours, three minutes, two seconds", "three days, three hours, three minutes, three seconds"]
+    },
+    {
+      "key": "en_RW/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three years, three months, three weeks, three days, one hour", "three years, three months, three weeks, three days, two hours", "three years, three months, three weeks, three days, three hours"]
+    },
+    {
+      "key": "en_RW/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three months, three weeks, three days, three hours, one minute", "three months, three weeks, three days, three hours, two minutes", "three months, three weeks, three days, three hours, three minutes"]
+    },
+    {
+      "key": "en_RW/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three weeks, three days, three hours, three minutes, one second", "three weeks, three days, three hours, three minutes, two seconds", "three weeks, three days, three hours, three minutes, three seconds"]
+    },
+    {
+      "key": "en_RW/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three years, three months, three weeks, three days, three hours, one minute", "three years, three months, three weeks, three days, three hours, two minutes", "three years, three months, three weeks, three days, three hours, three minutes"]
+    },
+    {
+      "key": "en_RW/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three months, three weeks, three days, three hours, three minutes, one second", "three months, three weeks, three days, three hours, three minutes, two seconds", "three months, three weeks, three days, three hours, three minutes, three seconds"]
+    },
+    {
+      "key": "en_RW/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three years, three months, three weeks, three days, three hours, three minutes, one second", "three years, three months, three weeks, three days, three hours, three minutes, two seconds", "three years, three months, three weeks, three days, three hours, three minutes, three seconds"]
+    },
+    {
+      "key": "en_WS/year-month",
+      "kind": "value",
+      "value": ["three years, one month", "three years, two months", "three years, three months"]
+    },
+    {
+      "key": "en_WS/month-weekOfMonth",
+      "kind": "value",
+      "value": ["three months, one week", "three months, two weeks", "three months, three weeks"]
+    },
+    {
+      "key": "en_WS/weekOfMonth-day",
+      "kind": "value",
+      "value": ["three weeks, one day", "three weeks, two days", "three weeks, three days"]
+    },
+    {
+      "key": "en_WS/day-hour",
+      "kind": "value",
+      "value": ["three days, one hour", "three days, two hours", "three days, three hours"]
+    },
+    {
+      "key": "en_WS/hour-minute",
+      "kind": "value",
+      "value": ["three hours, one minute", "three hours, two minutes", "three hours, three minutes"]
+    },
+    {
+      "key": "en_WS/minute-second",
+      "kind": "value",
+      "value": ["three minutes, one second", "three minutes, two seconds", "three minutes, three seconds"]
+    },
+    {
+      "key": "en_WS/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["three years, three months, one week", "three years, three months, two weeks", "three years, three months, three weeks"]
+    },
+    {
+      "key": "en_WS/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three months, three weeks, one day", "three months, three weeks, two days", "three months, three weeks, three days"]
+    },
+    {
+      "key": "en_WS/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three weeks, three days, one hour", "three weeks, three days, two hours", "three weeks, three days, three hours"]
+    },
+    {
+      "key": "en_WS/day-hour-minute",
+      "kind": "value",
+      "value": ["three days, three hours, one minute", "three days, three hours, two minutes", "three days, three hours, three minutes"]
+    },
+    {
+      "key": "en_WS/hour-minute-second",
+      "kind": "value",
+      "value": ["three hours, three minutes, one second", "three hours, three minutes, two seconds", "three hours, three minutes, three seconds"]
+    },
+    {
+      "key": "en_WS/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three years, three months, three weeks, one day", "three years, three months, three weeks, two days", "three years, three months, three weeks, three days"]
+    },
+    {
+      "key": "en_WS/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three months, three weeks, three days, one hour", "three months, three weeks, three days, two hours", "three months, three weeks, three days, three hours"]
+    },
+    {
+      "key": "en_WS/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three weeks, three days, three hours, one minute", "three weeks, three days, three hours, two minutes", "three weeks, three days, three hours, three minutes"]
+    },
+    {
+      "key": "en_WS/day-hour-minute-second",
+      "kind": "value",
+      "value": ["three days, three hours, three minutes, one second", "three days, three hours, three minutes, two seconds", "three days, three hours, three minutes, three seconds"]
+    },
+    {
+      "key": "en_WS/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three years, three months, three weeks, three days, one hour", "three years, three months, three weeks, three days, two hours", "three years, three months, three weeks, three days, three hours"]
+    },
+    {
+      "key": "en_WS/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three months, three weeks, three days, three hours, one minute", "three months, three weeks, three days, three hours, two minutes", "three months, three weeks, three days, three hours, three minutes"]
+    },
+    {
+      "key": "en_WS/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three weeks, three days, three hours, three minutes, one second", "three weeks, three days, three hours, three minutes, two seconds", "three weeks, three days, three hours, three minutes, three seconds"]
+    },
+    {
+      "key": "en_WS/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three years, three months, three weeks, three days, three hours, one minute", "three years, three months, three weeks, three days, three hours, two minutes", "three years, three months, three weeks, three days, three hours, three minutes"]
+    },
+    {
+      "key": "en_WS/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three months, three weeks, three days, three hours, three minutes, one second", "three months, three weeks, three days, three hours, three minutes, two seconds", "three months, three weeks, three days, three hours, three minutes, three seconds"]
+    },
+    {
+      "key": "en_WS/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three years, three months, three weeks, three days, three hours, three minutes, one second", "three years, three months, three weeks, three days, three hours, three minutes, two seconds", "three years, three months, three weeks, three days, three hours, three minutes, three seconds"]
+    },
+    {
+      "key": "es_GY/year-month",
+      "kind": "value",
+      "value": ["tres años y uno mes", "tres años y dos meses", "tres años y tres meses"]
+    },
+    {
+      "key": "es_GY/month-weekOfMonth",
+      "kind": "value",
+      "value": ["tres meses y uno semana", "tres meses y dos semanas", "tres meses y tres semanas"]
+    },
+    {
+      "key": "es_GY/weekOfMonth-day",
+      "kind": "value",
+      "value": ["tres semanas y uno día", "tres semanas y dos días", "tres semanas y tres días"]
+    },
+    {
+      "key": "es_GY/day-hour",
+      "kind": "value",
+      "value": ["tres días y uno hora", "tres días y dos horas", "tres días y tres horas"]
+    },
+    {
+      "key": "es_GY/hour-minute",
+      "kind": "value",
+      "value": ["tres horas y uno minuto", "tres horas y dos minutos", "tres horas y tres minutos"]
+    },
+    {
+      "key": "es_GY/minute-second",
+      "kind": "value",
+      "value": ["tres minutos y uno segundo", "tres minutos y dos segundos", "tres minutos y tres segundos"]
+    },
+    {
+      "key": "es_GY/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["tres años, tres meses y uno semana", "tres años, tres meses y dos semanas", "tres años, tres meses y tres semanas"]
+    },
+    {
+      "key": "es_GY/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["tres meses, tres semanas y uno día", "tres meses, tres semanas y dos días", "tres meses, tres semanas y tres días"]
+    },
+    {
+      "key": "es_GY/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["tres semanas, tres días y uno hora", "tres semanas, tres días y dos horas", "tres semanas, tres días y tres horas"]
+    },
+    {
+      "key": "es_GY/day-hour-minute",
+      "kind": "value",
+      "value": ["tres días, tres horas y uno minuto", "tres días, tres horas y dos minutos", "tres días, tres horas y tres minutos"]
+    },
+    {
+      "key": "es_GY/hour-minute-second",
+      "kind": "value",
+      "value": ["tres horas, tres minutos y uno segundo", "tres horas, tres minutos y dos segundos", "tres horas, tres minutos y tres segundos"]
+    },
+    {
+      "key": "es_GY/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["tres años, tres meses, tres semanas y uno día", "tres años, tres meses, tres semanas y dos días", "tres años, tres meses, tres semanas y tres días"]
+    },
+    {
+      "key": "es_GY/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["tres meses, tres semanas, tres días y uno hora", "tres meses, tres semanas, tres días y dos horas", "tres meses, tres semanas, tres días y tres horas"]
+    },
+    {
+      "key": "es_GY/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["tres semanas, tres días, tres horas y uno minuto", "tres semanas, tres días, tres horas y dos minutos", "tres semanas, tres días, tres horas y tres minutos"]
+    },
+    {
+      "key": "es_GY/day-hour-minute-second",
+      "kind": "value",
+      "value": ["tres días, tres horas, tres minutos y uno segundo", "tres días, tres horas, tres minutos y dos segundos", "tres días, tres horas, tres minutos y tres segundos"]
+    },
+    {
+      "key": "es_GY/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["tres años, tres meses, tres semanas, tres días y uno hora", "tres años, tres meses, tres semanas, tres días y dos horas", "tres años, tres meses, tres semanas, tres días y tres horas"]
+    },
+    {
+      "key": "es_GY/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["tres meses, tres semanas, tres días, tres horas y uno minuto", "tres meses, tres semanas, tres días, tres horas y dos minutos", "tres meses, tres semanas, tres días, tres horas y tres minutos"]
+    },
+    {
+      "key": "es_GY/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["tres semanas, tres días, tres horas, tres minutos y uno segundo", "tres semanas, tres días, tres horas, tres minutos y dos segundos", "tres semanas, tres días, tres horas, tres minutos y tres segundos"]
+    },
+    {
+      "key": "es_GY/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["tres años, tres meses, tres semanas, tres días, tres horas y uno minuto", "tres años, tres meses, tres semanas, tres días, tres horas y dos minutos", "tres años, tres meses, tres semanas, tres días, tres horas y tres minutos"]
+    },
+    {
+      "key": "es_GY/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["tres meses, tres semanas, tres días, tres horas, tres minutos y uno segundo", "tres meses, tres semanas, tres días, tres horas, tres minutos y dos segundos", "tres meses, tres semanas, tres días, tres horas, tres minutos y tres segundos"]
+    },
+    {
+      "key": "es_GY/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["tres años, tres meses, tres semanas, tres días, tres horas, tres minutos y uno segundo", "tres años, tres meses, tres semanas, tres días, tres horas, tres minutos y dos segundos", "tres años, tres meses, tres semanas, tres días, tres horas, tres minutos y tres segundos"]
+    },
+    {
+      "key": "ff/year-month",
+      "kind": "value",
+      "value": ["tati y, goʼo m", "tati y, ɗiɗi m", "tati y, tati m"]
+    },
+    {
+      "key": "ff/month-weekOfMonth",
+      "kind": "value",
+      "value": ["tati m, goʼo w", "tati m, ɗiɗi w", "tati m, tati w"]
+    },
+    {
+      "key": "ff/weekOfMonth-day",
+      "kind": "value",
+      "value": ["tati w, goʼo d", "tati w, ɗiɗi d", "tati w, tati d"]
+    },
+    {
+      "key": "ff/day-hour",
+      "kind": "value",
+      "value": ["tati d, goʼo h", "tati d, ɗiɗi h", "tati d, tati h"]
+    },
+    {
+      "key": "ff/hour-minute",
+      "kind": "value",
+      "value": ["tati h, goʼo min", "tati h, ɗiɗi min", "tati h, tati min"]
+    },
+    {
+      "key": "ff/minute-second",
+      "kind": "value",
+      "value": ["tati min, goʼo s", "tati min, ɗiɗi s", "tati min, tati s"]
+    },
+    {
+      "key": "ff/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["tati y, tati m, goʼo w", "tati y, tati m, ɗiɗi w", "tati y, tati m, tati w"]
+    },
+    {
+      "key": "ff/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["tati m, tati w, goʼo d", "tati m, tati w, ɗiɗi d", "tati m, tati w, tati d"]
+    },
+    {
+      "key": "ff/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["tati w, tati d, goʼo h", "tati w, tati d, ɗiɗi h", "tati w, tati d, tati h"]
+    },
+    {
+      "key": "ff/day-hour-minute",
+      "kind": "value",
+      "value": ["tati d, tati h, goʼo min", "tati d, tati h, ɗiɗi min", "tati d, tati h, tati min"]
+    },
+    {
+      "key": "ff/hour-minute-second",
+      "kind": "value",
+      "value": ["tati h, tati min, goʼo s", "tati h, tati min, ɗiɗi s", "tati h, tati min, tati s"]
+    },
+    {
+      "key": "ff/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["tati y, tati m, tati w, goʼo d", "tati y, tati m, tati w, ɗiɗi d", "tati y, tati m, tati w, tati d"]
+    },
+    {
+      "key": "ff/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["tati m, tati w, tati d, goʼo h", "tati m, tati w, tati d, ɗiɗi h", "tati m, tati w, tati d, tati h"]
+    },
+    {
+      "key": "ff/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["tati w, tati d, tati h, goʼo min", "tati w, tati d, tati h, ɗiɗi min", "tati w, tati d, tati h, tati min"]
+    },
+    {
+      "key": "ff/day-hour-minute-second",
+      "kind": "value",
+      "value": ["tati d, tati h, tati min, goʼo s", "tati d, tati h, tati min, ɗiɗi s", "tati d, tati h, tati min, tati s"]
+    },
+    {
+      "key": "ff/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["tati y, tati m, tati w, tati d, goʼo h", "tati y, tati m, tati w, tati d, ɗiɗi h", "tati y, tati m, tati w, tati d, tati h"]
+    },
+    {
+      "key": "ff/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["tati m, tati w, tati d, tati h, goʼo min", "tati m, tati w, tati d, tati h, ɗiɗi min", "tati m, tati w, tati d, tati h, tati min"]
+    },
+    {
+      "key": "ff/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["tati w, tati d, tati h, tati min, goʼo s", "tati w, tati d, tati h, tati min, ɗiɗi s", "tati w, tati d, tati h, tati min, tati s"]
+    },
+    {
+      "key": "ff/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["tati y, tati m, tati w, tati d, tati h, goʼo min", "tati y, tati m, tati w, tati d, tati h, ɗiɗi min", "tati y, tati m, tati w, tati d, tati h, tati min"]
+    },
+    {
+      "key": "ff/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["tati m, tati w, tati d, tati h, tati min, goʼo s", "tati m, tati w, tati d, tati h, tati min, ɗiɗi s", "tati m, tati w, tati d, tati h, tati min, tati s"]
+    },
+    {
+      "key": "ff/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["tati y, tati m, tati w, tati d, tati h, tati min, goʼo s", "tati y, tati m, tati w, tati d, tati h, tati min, ɗiɗi s", "tati y, tati m, tati w, tati d, tati h, tati min, tati s"]
+    },
+    {
+      "key": "fo_DK/year-month",
+      "kind": "value",
+      "value": ["tríggir ár, ein mánaður", "tríggir ár, tveir mánaðir", "tríggir ár, tríggir mánaðir"]
+    },
+    {
+      "key": "fo_DK/month-weekOfMonth",
+      "kind": "value",
+      "value": ["tríggir mánaðir, ein vika", "tríggir mánaðir, tveir vikur", "tríggir mánaðir, tríggir vikur"]
+    },
+    {
+      "key": "fo_DK/weekOfMonth-day",
+      "kind": "value",
+      "value": ["tríggir vikur, ein dagur", "tríggir vikur, tveir dagar", "tríggir vikur, tríggir dagar"]
+    },
+    {
+      "key": "fo_DK/day-hour",
+      "kind": "value",
+      "value": ["tríggir dagar, ein tími", "tríggir dagar, tveir tímar", "tríggir dagar, tríggir tímar"]
+    },
+    {
+      "key": "fo_DK/hour-minute",
+      "kind": "value",
+      "value": ["tríggir tímar, ein minuttur", "tríggir tímar, tveir minuttir", "tríggir tímar, tríggir minuttir"]
+    },
+    {
+      "key": "fo_DK/minute-second",
+      "kind": "value",
+      "value": ["tríggir minuttir, ein sekund", "tríggir minuttir, tveir sekundir", "tríggir minuttir, tríggir sekundir"]
+    },
+    {
+      "key": "fo_DK/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["tríggir ár, tríggir mánaðir og ein vika", "tríggir ár, tríggir mánaðir og tveir vikur", "tríggir ár, tríggir mánaðir og tríggir vikur"]
+    },
+    {
+      "key": "fo_DK/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["tríggir mánaðir, tríggir vikur og ein dagur", "tríggir mánaðir, tríggir vikur og tveir dagar", "tríggir mánaðir, tríggir vikur og tríggir dagar"]
+    },
+    {
+      "key": "fo_DK/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["tríggir vikur, tríggir dagar og ein tími", "tríggir vikur, tríggir dagar og tveir tímar", "tríggir vikur, tríggir dagar og tríggir tímar"]
+    },
+    {
+      "key": "fo_DK/day-hour-minute",
+      "kind": "value",
+      "value": ["tríggir dagar, tríggir tímar og ein minuttur", "tríggir dagar, tríggir tímar og tveir minuttir", "tríggir dagar, tríggir tímar og tríggir minuttir"]
+    },
+    {
+      "key": "fo_DK/hour-minute-second",
+      "kind": "value",
+      "value": ["tríggir tímar, tríggir minuttir og ein sekund", "tríggir tímar, tríggir minuttir og tveir sekundir", "tríggir tímar, tríggir minuttir og tríggir sekundir"]
+    },
+    {
+      "key": "fo_DK/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["tríggir ár, tríggir mánaðir, tríggir vikur og ein dagur", "tríggir ár, tríggir mánaðir, tríggir vikur og tveir dagar", "tríggir ár, tríggir mánaðir, tríggir vikur og tríggir dagar"]
+    },
+    {
+      "key": "fo_DK/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["tríggir mánaðir, tríggir vikur, tríggir dagar og ein tími", "tríggir mánaðir, tríggir vikur, tríggir dagar og tveir tímar", "tríggir mánaðir, tríggir vikur, tríggir dagar og tríggir tímar"]
+    },
+    {
+      "key": "fo_DK/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["tríggir vikur, tríggir dagar, tríggir tímar og ein minuttur", "tríggir vikur, tríggir dagar, tríggir tímar og tveir minuttir", "tríggir vikur, tríggir dagar, tríggir tímar og tríggir minuttir"]
+    },
+    {
+      "key": "fo_DK/day-hour-minute-second",
+      "kind": "value",
+      "value": ["tríggir dagar, tríggir tímar, tríggir minuttir og ein sekund", "tríggir dagar, tríggir tímar, tríggir minuttir og tveir sekundir", "tríggir dagar, tríggir tímar, tríggir minuttir og tríggir sekundir"]
+    },
+    {
+      "key": "fo_DK/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["tríggir ár, tríggir mánaðir, tríggir vikur, tríggir dagar og ein tími", "tríggir ár, tríggir mánaðir, tríggir vikur, tríggir dagar og tveir tímar", "tríggir ár, tríggir mánaðir, tríggir vikur, tríggir dagar og tríggir tímar"]
+    },
+    {
+      "key": "fo_DK/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["tríggir mánaðir, tríggir vikur, tríggir dagar, tríggir tímar og ein minuttur", "tríggir mánaðir, tríggir vikur, tríggir dagar, tríggir tímar og tveir minuttir", "tríggir mánaðir, tríggir vikur, tríggir dagar, tríggir tímar og tríggir minuttir"]
+    },
+    {
+      "key": "fo_DK/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["tríggir vikur, tríggir dagar, tríggir tímar, tríggir minuttir og ein sekund", "tríggir vikur, tríggir dagar, tríggir tímar, tríggir minuttir og tveir sekundir", "tríggir vikur, tríggir dagar, tríggir tímar, tríggir minuttir og tríggir sekundir"]
+    },
+    {
+      "key": "fo_DK/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["tríggir ár, tríggir mánaðir, tríggir vikur, tríggir dagar, tríggir tímar og ein minuttur", "tríggir ár, tríggir mánaðir, tríggir vikur, tríggir dagar, tríggir tímar og tveir minuttir", "tríggir ár, tríggir mánaðir, tríggir vikur, tríggir dagar, tríggir tímar og tríggir minuttir"]
+    },
+    {
+      "key": "fo_DK/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["tríggir mánaðir, tríggir vikur, tríggir dagar, tríggir tímar, tríggir minuttir og ein sekund", "tríggir mánaðir, tríggir vikur, tríggir dagar, tríggir tímar, tríggir minuttir og tveir sekundir", "tríggir mánaðir, tríggir vikur, tríggir dagar, tríggir tímar, tríggir minuttir og tríggir sekundir"]
+    },
+    {
+      "key": "fo_DK/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["tríggir ár, tríggir mánaðir, tríggir vikur, tríggir dagar, tríggir tímar, tríggir minuttir og ein sekund", "tríggir ár, tríggir mánaðir, tríggir vikur, tríggir dagar, tríggir tímar, tríggir minuttir og tveir sekundir", "tríggir ár, tríggir mánaðir, tríggir vikur, tríggir dagar, tríggir tímar, tríggir minuttir og tríggir sekundir"]
+    },
+    {
+      "key": "fr_MR/year-month",
+      "kind": "value",
+      "value": ["trois ans et un mois", "trois ans et deux mois", "trois ans et trois mois"]
+    },
+    {
+      "key": "fr_MR/month-weekOfMonth",
+      "kind": "value",
+      "value": ["trois mois et un semaine", "trois mois et deux semaines", "trois mois et trois semaines"]
+    },
+    {
+      "key": "fr_MR/weekOfMonth-day",
+      "kind": "value",
+      "value": ["trois semaines et un jour", "trois semaines et deux jours", "trois semaines et trois jours"]
+    },
+    {
+      "key": "fr_MR/day-hour",
+      "kind": "value",
+      "value": ["trois jours et un heure", "trois jours et deux heures", "trois jours et trois heures"]
+    },
+    {
+      "key": "fr_MR/hour-minute",
+      "kind": "value",
+      "value": ["trois heures et un minute", "trois heures et deux minutes", "trois heures et trois minutes"]
+    },
+    {
+      "key": "fr_MR/minute-second",
+      "kind": "value",
+      "value": ["trois minutes et un seconde", "trois minutes et deux secondes", "trois minutes et trois secondes"]
+    },
+    {
+      "key": "fr_MR/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["trois ans, trois mois et un semaine", "trois ans, trois mois et deux semaines", "trois ans, trois mois et trois semaines"]
+    },
+    {
+      "key": "fr_MR/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["trois mois, trois semaines et un jour", "trois mois, trois semaines et deux jours", "trois mois, trois semaines et trois jours"]
+    },
+    {
+      "key": "fr_MR/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["trois semaines, trois jours et un heure", "trois semaines, trois jours et deux heures", "trois semaines, trois jours et trois heures"]
+    },
+    {
+      "key": "fr_MR/day-hour-minute",
+      "kind": "value",
+      "value": ["trois jours, trois heures et un minute", "trois jours, trois heures et deux minutes", "trois jours, trois heures et trois minutes"]
+    },
+    {
+      "key": "fr_MR/hour-minute-second",
+      "kind": "value",
+      "value": ["trois heures, trois minutes et un seconde", "trois heures, trois minutes et deux secondes", "trois heures, trois minutes et trois secondes"]
+    },
+    {
+      "key": "fr_MR/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["trois ans, trois mois, trois semaines et un jour", "trois ans, trois mois, trois semaines et deux jours", "trois ans, trois mois, trois semaines et trois jours"]
+    },
+    {
+      "key": "fr_MR/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["trois mois, trois semaines, trois jours et un heure", "trois mois, trois semaines, trois jours et deux heures", "trois mois, trois semaines, trois jours et trois heures"]
+    },
+    {
+      "key": "fr_MR/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["trois semaines, trois jours, trois heures et un minute", "trois semaines, trois jours, trois heures et deux minutes", "trois semaines, trois jours, trois heures et trois minutes"]
+    },
+    {
+      "key": "fr_MR/day-hour-minute-second",
+      "kind": "value",
+      "value": ["trois jours, trois heures, trois minutes et un seconde", "trois jours, trois heures, trois minutes et deux secondes", "trois jours, trois heures, trois minutes et trois secondes"]
+    },
+    {
+      "key": "fr_MR/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["trois ans, trois mois, trois semaines, trois jours et un heure", "trois ans, trois mois, trois semaines, trois jours et deux heures", "trois ans, trois mois, trois semaines, trois jours et trois heures"]
+    },
+    {
+      "key": "fr_MR/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["trois mois, trois semaines, trois jours, trois heures et un minute", "trois mois, trois semaines, trois jours, trois heures et deux minutes", "trois mois, trois semaines, trois jours, trois heures et trois minutes"]
+    },
+    {
+      "key": "fr_MR/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["trois semaines, trois jours, trois heures, trois minutes et un seconde", "trois semaines, trois jours, trois heures, trois minutes et deux secondes", "trois semaines, trois jours, trois heures, trois minutes et trois secondes"]
+    },
+    {
+      "key": "fr_MR/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["trois ans, trois mois, trois semaines, trois jours, trois heures et un minute", "trois ans, trois mois, trois semaines, trois jours, trois heures et deux minutes", "trois ans, trois mois, trois semaines, trois jours, trois heures et trois minutes"]
+    },
+    {
+      "key": "fr_MR/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["trois mois, trois semaines, trois jours, trois heures, trois minutes et un seconde", "trois mois, trois semaines, trois jours, trois heures, trois minutes et deux secondes", "trois mois, trois semaines, trois jours, trois heures, trois minutes et trois secondes"]
+    },
+    {
+      "key": "fr_MR/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["trois ans, trois mois, trois semaines, trois jours, trois heures, trois minutes et un seconde", "trois ans, trois mois, trois semaines, trois jours, trois heures, trois minutes et deux secondes", "trois ans, trois mois, trois semaines, trois jours, trois heures, trois minutes et trois secondes"]
+    },
+    {
+      "key": "gl_ES/year-month",
+      "kind": "value",
+      "value": ["three anos e one mes", "three anos e two meses", "three anos e three meses"]
+    },
+    {
+      "key": "gl_ES/month-weekOfMonth",
+      "kind": "value",
+      "value": ["three meses e one semana", "three meses e two semanas", "three meses e three semanas"]
+    },
+    {
+      "key": "gl_ES/weekOfMonth-day",
+      "kind": "value",
+      "value": ["three semanas e one día", "three semanas e two días", "three semanas e three días"]
+    },
+    {
+      "key": "gl_ES/day-hour",
+      "kind": "value",
+      "value": ["three días e one hora", "three días e two horas", "three días e three horas"]
+    },
+    {
+      "key": "gl_ES/hour-minute",
+      "kind": "value",
+      "value": ["three horas e one minuto", "three horas e two minutos", "three horas e three minutos"]
+    },
+    {
+      "key": "gl_ES/minute-second",
+      "kind": "value",
+      "value": ["three minutos e one segundo", "three minutos e two segundos", "three minutos e three segundos"]
+    },
+    {
+      "key": "gl_ES/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["three anos, three meses e one semana", "three anos, three meses e two semanas", "three anos, three meses e three semanas"]
+    },
+    {
+      "key": "gl_ES/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three meses, three semanas e one día", "three meses, three semanas e two días", "three meses, three semanas e three días"]
+    },
+    {
+      "key": "gl_ES/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three semanas, three días e one hora", "three semanas, three días e two horas", "three semanas, three días e three horas"]
+    },
+    {
+      "key": "gl_ES/day-hour-minute",
+      "kind": "value",
+      "value": ["three días, three horas e one minuto", "three días, three horas e two minutos", "three días, three horas e three minutos"]
+    },
+    {
+      "key": "gl_ES/hour-minute-second",
+      "kind": "value",
+      "value": ["three horas, three minutos e one segundo", "three horas, three minutos e two segundos", "three horas, three minutos e three segundos"]
+    },
+    {
+      "key": "gl_ES/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three anos, three meses, three semanas e one día", "three anos, three meses, three semanas e two días", "three anos, three meses, three semanas e three días"]
+    },
+    {
+      "key": "gl_ES/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three meses, three semanas, three días e one hora", "three meses, three semanas, three días e two horas", "three meses, three semanas, three días e three horas"]
+    },
+    {
+      "key": "gl_ES/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three semanas, three días, three horas e one minuto", "three semanas, three días, three horas e two minutos", "three semanas, three días, three horas e three minutos"]
+    },
+    {
+      "key": "gl_ES/day-hour-minute-second",
+      "kind": "value",
+      "value": ["three días, three horas, three minutos e one segundo", "three días, three horas, three minutos e two segundos", "three días, three horas, three minutos e three segundos"]
+    },
+    {
+      "key": "gl_ES/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three anos, three meses, three semanas, three días e one hora", "three anos, three meses, three semanas, three días e two horas", "three anos, three meses, three semanas, three días e three horas"]
+    },
+    {
+      "key": "gl_ES/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three meses, three semanas, three días, three horas e one minuto", "three meses, three semanas, three días, three horas e two minutos", "three meses, three semanas, three días, three horas e three minutos"]
+    },
+    {
+      "key": "gl_ES/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three semanas, three días, three horas, three minutos e one segundo", "three semanas, three días, three horas, three minutos e two segundos", "three semanas, three días, three horas, three minutos e three segundos"]
+    },
+    {
+      "key": "gl_ES/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three anos, three meses, three semanas, three días, three horas e one minuto", "three anos, three meses, three semanas, three días, three horas e two minutos", "three anos, three meses, three semanas, three días, three horas e three minutos"]
+    },
+    {
+      "key": "gl_ES/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three meses, three semanas, three días, three horas, three minutos e one segundo", "three meses, three semanas, three días, three horas, three minutos e two segundos", "three meses, three semanas, three días, three horas, three minutos e three segundos"]
+    },
+    {
+      "key": "gl_ES/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three anos, three meses, three semanas, three días, three horas, three minutos e one segundo", "three anos, three meses, three semanas, three días, three horas, three minutos e two segundos", "three anos, three meses, three semanas, three días, three horas, three minutos e three segundos"]
+    },
+    {
+      "key": "hsb_DE/year-month",
+      "kind": "value",
+      "value": ["three lěta a one měsac", "three lěta a two měsacaj", "three lěta a three měsacy"]
+    },
+    {
+      "key": "hsb_DE/month-weekOfMonth",
+      "kind": "value",
+      "value": ["three měsacy a one tydźeń", "three měsacy a two tydźenjej", "three měsacy a three tydźenje"]
+    },
+    {
+      "key": "hsb_DE/weekOfMonth-day",
+      "kind": "value",
+      "value": ["three tydźenje a one dźeń", "three tydźenje a two dnjej", "three tydźenje a three dny"]
+    },
+    {
+      "key": "hsb_DE/day-hour",
+      "kind": "value",
+      "value": ["three dny a one hodźina", "three dny a two hodźinje", "three dny a three hodźiny"]
+    },
+    {
+      "key": "hsb_DE/hour-minute",
+      "kind": "value",
+      "value": ["three hodźiny a one minuta", "three hodźiny a two minuće", "three hodźiny a three minuty"]
+    },
+    {
+      "key": "hsb_DE/minute-second",
+      "kind": "value",
+      "value": ["three minuty a one sekunda", "three minuty a two sekundźe", "three minuty a three sekundy"]
+    },
+    {
+      "key": "hsb_DE/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["three lěta, three měsacy a one tydźeń", "three lěta, three měsacy a two tydźenjej", "three lěta, three měsacy a three tydźenje"]
+    },
+    {
+      "key": "hsb_DE/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three měsacy, three tydźenje a one dźeń", "three měsacy, three tydźenje a two dnjej", "three měsacy, three tydźenje a three dny"]
+    },
+    {
+      "key": "hsb_DE/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three tydźenje, three dny a one hodźina", "three tydźenje, three dny a two hodźinje", "three tydźenje, three dny a three hodźiny"]
+    },
+    {
+      "key": "hsb_DE/day-hour-minute",
+      "kind": "value",
+      "value": ["three dny, three hodźiny a one minuta", "three dny, three hodźiny a two minuće", "three dny, three hodźiny a three minuty"]
+    },
+    {
+      "key": "hsb_DE/hour-minute-second",
+      "kind": "value",
+      "value": ["three hodźiny, three minuty a one sekunda", "three hodźiny, three minuty a two sekundźe", "three hodźiny, three minuty a three sekundy"]
+    },
+    {
+      "key": "hsb_DE/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three lěta, three měsacy, three tydźenje a one dźeń", "three lěta, three měsacy, three tydźenje a two dnjej", "three lěta, three měsacy, three tydźenje a three dny"]
+    },
+    {
+      "key": "hsb_DE/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three měsacy, three tydźenje, three dny a one hodźina", "three měsacy, three tydźenje, three dny a two hodźinje", "three měsacy, three tydźenje, three dny a three hodźiny"]
+    },
+    {
+      "key": "hsb_DE/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three tydźenje, three dny, three hodźiny a one minuta", "three tydźenje, three dny, three hodźiny a two minuće", "three tydźenje, three dny, three hodźiny a three minuty"]
+    },
+    {
+      "key": "hsb_DE/day-hour-minute-second",
+      "kind": "value",
+      "value": ["three dny, three hodźiny, three minuty a one sekunda", "three dny, three hodźiny, three minuty a two sekundźe", "three dny, three hodźiny, three minuty a three sekundy"]
+    },
+    {
+      "key": "hsb_DE/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three lěta, three měsacy, three tydźenje, three dny a one hodźina", "three lěta, three měsacy, three tydźenje, three dny a two hodźinje", "three lěta, three měsacy, three tydźenje, three dny a three hodźiny"]
+    },
+    {
+      "key": "hsb_DE/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three měsacy, three tydźenje, three dny, three hodźiny a one minuta", "three měsacy, three tydźenje, three dny, three hodźiny a two minuće", "three měsacy, three tydźenje, three dny, three hodźiny a three minuty"]
+    },
+    {
+      "key": "hsb_DE/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three tydźenje, three dny, three hodźiny, three minuty a one sekunda", "three tydźenje, three dny, three hodźiny, three minuty a two sekundźe", "three tydźenje, three dny, three hodźiny, three minuty a three sekundy"]
+    },
+    {
+      "key": "hsb_DE/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three lěta, three měsacy, three tydźenje, three dny, three hodźiny a one minuta", "three lěta, three měsacy, three tydźenje, three dny, three hodźiny a two minuće", "three lěta, three měsacy, three tydźenje, three dny, three hodźiny a three minuty"]
+    },
+    {
+      "key": "hsb_DE/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three měsacy, three tydźenje, three dny, three hodźiny, three minuty a one sekunda", "three měsacy, three tydźenje, three dny, three hodźiny, three minuty a two sekundźe", "three měsacy, three tydźenje, three dny, three hodźiny, three minuty a three sekundy"]
+    },
+    {
+      "key": "hsb_DE/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three lěta, three měsacy, three tydźenje, three dny, three hodźiny, three minuty a one sekunda", "three lěta, three měsacy, three tydźenje, three dny, three hodźiny, three minuty a two sekundźe", "three lěta, three měsacy, three tydźenje, three dny, three hodźiny, three minuty a three sekundy"]
+    },
+    {
+      "key": "jbo_001/year-month",
+      "kind": "value",
+      "value": ["three y, one m", "three y, two m", "three y, three m"]
+    },
+    {
+      "key": "jbo_001/month-weekOfMonth",
+      "kind": "value",
+      "value": ["three m, one w", "three m, two w", "three m, three w"]
+    },
+    {
+      "key": "jbo_001/weekOfMonth-day",
+      "kind": "value",
+      "value": ["three w, one d", "three w, two d", "three w, three d"]
+    },
+    {
+      "key": "jbo_001/day-hour",
+      "kind": "value",
+      "value": ["three d, one h", "three d, two h", "three d, three h"]
+    },
+    {
+      "key": "jbo_001/hour-minute",
+      "kind": "value",
+      "value": ["three h, one min", "three h, two min", "three h, three min"]
+    },
+    {
+      "key": "jbo_001/minute-second",
+      "kind": "value",
+      "value": ["three min, one s", "three min, two s", "three min, three s"]
+    },
+    {
+      "key": "jbo_001/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["three y, three m, one w", "three y, three m, two w", "three y, three m, three w"]
+    },
+    {
+      "key": "jbo_001/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three m, three w, one d", "three m, three w, two d", "three m, three w, three d"]
+    },
+    {
+      "key": "jbo_001/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three w, three d, one h", "three w, three d, two h", "three w, three d, three h"]
+    },
+    {
+      "key": "jbo_001/day-hour-minute",
+      "kind": "value",
+      "value": ["three d, three h, one min", "three d, three h, two min", "three d, three h, three min"]
+    },
+    {
+      "key": "jbo_001/hour-minute-second",
+      "kind": "value",
+      "value": ["three h, three min, one s", "three h, three min, two s", "three h, three min, three s"]
+    },
+    {
+      "key": "jbo_001/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three y, three m, three w, one d", "three y, three m, three w, two d", "three y, three m, three w, three d"]
+    },
+    {
+      "key": "jbo_001/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three m, three w, three d, one h", "three m, three w, three d, two h", "three m, three w, three d, three h"]
+    },
+    {
+      "key": "jbo_001/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three w, three d, three h, one min", "three w, three d, three h, two min", "three w, three d, three h, three min"]
+    },
+    {
+      "key": "jbo_001/day-hour-minute-second",
+      "kind": "value",
+      "value": ["three d, three h, three min, one s", "three d, three h, three min, two s", "three d, three h, three min, three s"]
+    },
+    {
+      "key": "jbo_001/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, one h", "three y, three m, three w, three d, two h", "three y, three m, three w, three d, three h"]
+    },
+    {
+      "key": "jbo_001/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three m, three w, three d, three h, one min", "three m, three w, three d, three h, two min", "three m, three w, three d, three h, three min"]
+    },
+    {
+      "key": "jbo_001/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three w, three d, three h, three min, one s", "three w, three d, three h, three min, two s", "three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "jbo_001/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, three h, one min", "three y, three m, three w, three d, three h, two min", "three y, three m, three w, three d, three h, three min"]
+    },
+    {
+      "key": "jbo_001/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three m, three w, three d, three h, three min, one s", "three m, three w, three d, three h, three min, two s", "three m, three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "jbo_001/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, three h, three min, one s", "three y, three m, three w, three d, three h, three min, two s", "three y, three m, three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "kkj_CM/year-month",
+      "kind": "value",
+      "value": ["three y, one m", "three y, two m", "three y, three m"]
+    },
+    {
+      "key": "kkj_CM/month-weekOfMonth",
+      "kind": "value",
+      "value": ["three m, one w", "three m, two w", "three m, three w"]
+    },
+    {
+      "key": "kkj_CM/weekOfMonth-day",
+      "kind": "value",
+      "value": ["three w, one d", "three w, two d", "three w, three d"]
+    },
+    {
+      "key": "kkj_CM/day-hour",
+      "kind": "value",
+      "value": ["three d, one h", "three d, two h", "three d, three h"]
+    },
+    {
+      "key": "kkj_CM/hour-minute",
+      "kind": "value",
+      "value": ["three h, one min", "three h, two min", "three h, three min"]
+    },
+    {
+      "key": "kkj_CM/minute-second",
+      "kind": "value",
+      "value": ["three min, one s", "three min, two s", "three min, three s"]
+    },
+    {
+      "key": "kkj_CM/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["three y, three m, one w", "three y, three m, two w", "three y, three m, three w"]
+    },
+    {
+      "key": "kkj_CM/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three m, three w, one d", "three m, three w, two d", "three m, three w, three d"]
+    },
+    {
+      "key": "kkj_CM/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three w, three d, one h", "three w, three d, two h", "three w, three d, three h"]
+    },
+    {
+      "key": "kkj_CM/day-hour-minute",
+      "kind": "value",
+      "value": ["three d, three h, one min", "three d, three h, two min", "three d, three h, three min"]
+    },
+    {
+      "key": "kkj_CM/hour-minute-second",
+      "kind": "value",
+      "value": ["three h, three min, one s", "three h, three min, two s", "three h, three min, three s"]
+    },
+    {
+      "key": "kkj_CM/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three y, three m, three w, one d", "three y, three m, three w, two d", "three y, three m, three w, three d"]
+    },
+    {
+      "key": "kkj_CM/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three m, three w, three d, one h", "three m, three w, three d, two h", "three m, three w, three d, three h"]
+    },
+    {
+      "key": "kkj_CM/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three w, three d, three h, one min", "three w, three d, three h, two min", "three w, three d, three h, three min"]
+    },
+    {
+      "key": "kkj_CM/day-hour-minute-second",
+      "kind": "value",
+      "value": ["three d, three h, three min, one s", "three d, three h, three min, two s", "three d, three h, three min, three s"]
+    },
+    {
+      "key": "kkj_CM/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, one h", "three y, three m, three w, three d, two h", "three y, three m, three w, three d, three h"]
+    },
+    {
+      "key": "kkj_CM/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three m, three w, three d, three h, one min", "three m, three w, three d, three h, two min", "three m, three w, three d, three h, three min"]
+    },
+    {
+      "key": "kkj_CM/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three w, three d, three h, three min, one s", "three w, three d, three h, three min, two s", "three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "kkj_CM/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, three h, one min", "three y, three m, three w, three d, three h, two min", "three y, three m, three w, three d, three h, three min"]
+    },
+    {
+      "key": "kkj_CM/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three m, three w, three d, three h, three min, one s", "three m, three w, three d, three h, three min, two s", "three m, three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "kkj_CM/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, three h, three min, one s", "three y, three m, three w, three d, three h, three min, two s", "three y, three m, three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "ksh_DE/year-month",
+      "kind": "value",
+      "value": ["three Johre, one Mohnde", "three Johre, two Mohnde", "three Johre, three Mohnde"]
+    },
+    {
+      "key": "ksh_DE/month-weekOfMonth",
+      "kind": "value",
+      "value": ["three Mohnde, one Woche", "three Mohnde, two Woche", "three Mohnde, three Woche"]
+    },
+    {
+      "key": "ksh_DE/weekOfMonth-day",
+      "kind": "value",
+      "value": ["three Woche, one Dääsch", "three Woche, two Dääsch", "three Woche, three Dääsch"]
+    },
+    {
+      "key": "ksh_DE/day-hour",
+      "kind": "value",
+      "value": ["three Dääsch, one Schtunde", "three Dääsch, two Schtunde", "three Dääsch, three Schtunde"]
+    },
+    {
+      "key": "ksh_DE/hour-minute",
+      "kind": "value",
+      "value": ["three Schtunde, one Menutte", "three Schtunde, two Menutte", "three Schtunde, three Menutte"]
+    },
+    {
+      "key": "ksh_DE/minute-second",
+      "kind": "value",
+      "value": ["three Menutte, one Sekunde", "three Menutte, two Sekunde", "three Menutte, three Sekunde"]
+    },
+    {
+      "key": "ksh_DE/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["three Johre, three Mohnde, one Woche", "three Johre, three Mohnde, two Woche", "three Johre, three Mohnde, three Woche"]
+    },
+    {
+      "key": "ksh_DE/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three Mohnde, three Woche, one Dääsch", "three Mohnde, three Woche, two Dääsch", "three Mohnde, three Woche, three Dääsch"]
+    },
+    {
+      "key": "ksh_DE/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three Woche, three Dääsch, one Schtunde", "three Woche, three Dääsch, two Schtunde", "three Woche, three Dääsch, three Schtunde"]
+    },
+    {
+      "key": "ksh_DE/day-hour-minute",
+      "kind": "value",
+      "value": ["three Dääsch, three Schtunde, one Menutte", "three Dääsch, three Schtunde, two Menutte", "three Dääsch, three Schtunde, three Menutte"]
+    },
+    {
+      "key": "ksh_DE/hour-minute-second",
+      "kind": "value",
+      "value": ["three Schtunde, three Menutte, one Sekunde", "three Schtunde, three Menutte, two Sekunde", "three Schtunde, three Menutte, three Sekunde"]
+    },
+    {
+      "key": "ksh_DE/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three Johre, three Mohnde, three Woche, one Dääsch", "three Johre, three Mohnde, three Woche, two Dääsch", "three Johre, three Mohnde, three Woche, three Dääsch"]
+    },
+    {
+      "key": "ksh_DE/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three Mohnde, three Woche, three Dääsch, one Schtunde", "three Mohnde, three Woche, three Dääsch, two Schtunde", "three Mohnde, three Woche, three Dääsch, three Schtunde"]
+    },
+    {
+      "key": "ksh_DE/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three Woche, three Dääsch, three Schtunde, one Menutte", "three Woche, three Dääsch, three Schtunde, two Menutte", "three Woche, three Dääsch, three Schtunde, three Menutte"]
+    },
+    {
+      "key": "ksh_DE/day-hour-minute-second",
+      "kind": "value",
+      "value": ["three Dääsch, three Schtunde, three Menutte, one Sekunde", "three Dääsch, three Schtunde, three Menutte, two Sekunde", "three Dääsch, three Schtunde, three Menutte, three Sekunde"]
+    },
+    {
+      "key": "ksh_DE/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three Johre, three Mohnde, three Woche, three Dääsch, one Schtunde", "three Johre, three Mohnde, three Woche, three Dääsch, two Schtunde", "three Johre, three Mohnde, three Woche, three Dääsch, three Schtunde"]
+    },
+    {
+      "key": "ksh_DE/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three Mohnde, three Woche, three Dääsch, three Schtunde, one Menutte", "three Mohnde, three Woche, three Dääsch, three Schtunde, two Menutte", "three Mohnde, three Woche, three Dääsch, three Schtunde, three Menutte"]
+    },
+    {
+      "key": "ksh_DE/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three Woche, three Dääsch, three Schtunde, three Menutte, one Sekunde", "three Woche, three Dääsch, three Schtunde, three Menutte, two Sekunde", "three Woche, three Dääsch, three Schtunde, three Menutte, three Sekunde"]
+    },
+    {
+      "key": "ksh_DE/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three Johre, three Mohnde, three Woche, three Dääsch, three Schtunde, one Menutte", "three Johre, three Mohnde, three Woche, three Dääsch, three Schtunde, two Menutte", "three Johre, three Mohnde, three Woche, three Dääsch, three Schtunde, three Menutte"]
+    },
+    {
+      "key": "ksh_DE/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three Mohnde, three Woche, three Dääsch, three Schtunde, three Menutte, one Sekunde", "three Mohnde, three Woche, three Dääsch, three Schtunde, three Menutte, two Sekunde", "three Mohnde, three Woche, three Dääsch, three Schtunde, three Menutte, three Sekunde"]
+    },
+    {
+      "key": "ksh_DE/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three Johre, three Mohnde, three Woche, three Dääsch, three Schtunde, three Menutte, one Sekunde", "three Johre, three Mohnde, three Woche, three Dääsch, three Schtunde, three Menutte, two Sekunde", "three Johre, three Mohnde, three Woche, three Dääsch, three Schtunde, three Menutte, three Sekunde"]
+    },
+    {
+      "key": "ln_CG/year-month",
+      "kind": "value",
+      "value": ["three y, one m", "three y, two m", "three y, three m"]
+    },
+    {
+      "key": "ln_CG/month-weekOfMonth",
+      "kind": "value",
+      "value": ["three m, one w", "three m, two w", "three m, three w"]
+    },
+    {
+      "key": "ln_CG/weekOfMonth-day",
+      "kind": "value",
+      "value": ["three w, one d", "three w, two d", "three w, three d"]
+    },
+    {
+      "key": "ln_CG/day-hour",
+      "kind": "value",
+      "value": ["three d, one h", "three d, two h", "three d, three h"]
+    },
+    {
+      "key": "ln_CG/hour-minute",
+      "kind": "value",
+      "value": ["three h, one min", "three h, two min", "three h, three min"]
+    },
+    {
+      "key": "ln_CG/minute-second",
+      "kind": "value",
+      "value": ["three min, one s", "three min, two s", "three min, three s"]
+    },
+    {
+      "key": "ln_CG/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["three y, three m, one w", "three y, three m, two w", "three y, three m, three w"]
+    },
+    {
+      "key": "ln_CG/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three m, three w, one d", "three m, three w, two d", "three m, three w, three d"]
+    },
+    {
+      "key": "ln_CG/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three w, three d, one h", "three w, three d, two h", "three w, three d, three h"]
+    },
+    {
+      "key": "ln_CG/day-hour-minute",
+      "kind": "value",
+      "value": ["three d, three h, one min", "three d, three h, two min", "three d, three h, three min"]
+    },
+    {
+      "key": "ln_CG/hour-minute-second",
+      "kind": "value",
+      "value": ["three h, three min, one s", "three h, three min, two s", "three h, three min, three s"]
+    },
+    {
+      "key": "ln_CG/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three y, three m, three w, one d", "three y, three m, three w, two d", "three y, three m, three w, three d"]
+    },
+    {
+      "key": "ln_CG/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three m, three w, three d, one h", "three m, three w, three d, two h", "three m, three w, three d, three h"]
+    },
+    {
+      "key": "ln_CG/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three w, three d, three h, one min", "three w, three d, three h, two min", "three w, three d, three h, three min"]
+    },
+    {
+      "key": "ln_CG/day-hour-minute-second",
+      "kind": "value",
+      "value": ["three d, three h, three min, one s", "three d, three h, three min, two s", "three d, three h, three min, three s"]
+    },
+    {
+      "key": "ln_CG/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, one h", "three y, three m, three w, three d, two h", "three y, three m, three w, three d, three h"]
+    },
+    {
+      "key": "ln_CG/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three m, three w, three d, three h, one min", "three m, three w, three d, three h, two min", "three m, three w, three d, three h, three min"]
+    },
+    {
+      "key": "ln_CG/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three w, three d, three h, three min, one s", "three w, three d, three h, three min, two s", "three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "ln_CG/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, three h, one min", "three y, three m, three w, three d, three h, two min", "three y, three m, three w, three d, three h, three min"]
+    },
+    {
+      "key": "ln_CG/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three m, three w, three d, three h, three min, one s", "three m, three w, three d, three h, three min, two s", "three m, three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "ln_CG/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, three h, three min, one s", "three y, three m, three w, three d, three h, three min, two s", "three y, three m, three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "mi/year-month",
+      "kind": "value",
+      "value": ["three tau, one marama", "three tau, two marama", "three tau, three marama"]
+    },
+    {
+      "key": "mi/month-weekOfMonth",
+      "kind": "value",
+      "value": ["three marama, one wiki", "three marama, two wiki", "three marama, three wiki"]
+    },
+    {
+      "key": "mi/weekOfMonth-day",
+      "kind": "value",
+      "value": ["three wiki, one rā", "three wiki, two rā", "three wiki, three rā"]
+    },
+    {
+      "key": "mi/day-hour",
+      "kind": "value",
+      "value": ["three rā, one haora", "three rā, two haora", "three rā, three haora"]
+    },
+    {
+      "key": "mi/hour-minute",
+      "kind": "value",
+      "value": ["three haora, one meneti", "three haora, two meneti", "three haora, three meneti"]
+    },
+    {
+      "key": "mi/minute-second",
+      "kind": "value",
+      "value": ["three meneti, one hēkona", "three meneti, two hēkona", "three meneti, three hēkona"]
+    },
+    {
+      "key": "mi/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["three tau, three marama, one wiki", "three tau, three marama, two wiki", "three tau, three marama, three wiki"]
+    },
+    {
+      "key": "mi/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three marama, three wiki, one rā", "three marama, three wiki, two rā", "three marama, three wiki, three rā"]
+    },
+    {
+      "key": "mi/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three wiki, three rā, one haora", "three wiki, three rā, two haora", "three wiki, three rā, three haora"]
+    },
+    {
+      "key": "mi/day-hour-minute",
+      "kind": "value",
+      "value": ["three rā, three haora, one meneti", "three rā, three haora, two meneti", "three rā, three haora, three meneti"]
+    },
+    {
+      "key": "mi/hour-minute-second",
+      "kind": "value",
+      "value": ["three haora, three meneti, one hēkona", "three haora, three meneti, two hēkona", "three haora, three meneti, three hēkona"]
+    },
+    {
+      "key": "mi/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three tau, three marama, three wiki, one rā", "three tau, three marama, three wiki, two rā", "three tau, three marama, three wiki, three rā"]
+    },
+    {
+      "key": "mi/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three marama, three wiki, three rā, one haora", "three marama, three wiki, three rā, two haora", "three marama, three wiki, three rā, three haora"]
+    },
+    {
+      "key": "mi/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three wiki, three rā, three haora, one meneti", "three wiki, three rā, three haora, two meneti", "three wiki, three rā, three haora, three meneti"]
+    },
+    {
+      "key": "mi/day-hour-minute-second",
+      "kind": "value",
+      "value": ["three rā, three haora, three meneti, one hēkona", "three rā, three haora, three meneti, two hēkona", "three rā, three haora, three meneti, three hēkona"]
+    },
+    {
+      "key": "mi/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three tau, three marama, three wiki, three rā, one haora", "three tau, three marama, three wiki, three rā, two haora", "three tau, three marama, three wiki, three rā, three haora"]
+    },
+    {
+      "key": "mi/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three marama, three wiki, three rā, three haora, one meneti", "three marama, three wiki, three rā, three haora, two meneti", "three marama, three wiki, three rā, three haora, three meneti"]
+    },
+    {
+      "key": "mi/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three wiki, three rā, three haora, three meneti, one hēkona", "three wiki, three rā, three haora, three meneti, two hēkona", "three wiki, three rā, three haora, three meneti, three hēkona"]
+    },
+    {
+      "key": "mi/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three tau, three marama, three wiki, three rā, three haora, one meneti", "three tau, three marama, three wiki, three rā, three haora, two meneti", "three tau, three marama, three wiki, three rā, three haora, three meneti"]
+    },
+    {
+      "key": "mi/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three marama, three wiki, three rā, three haora, three meneti, one hēkona", "three marama, three wiki, three rā, three haora, three meneti, two hēkona", "three marama, three wiki, three rā, three haora, three meneti, three hēkona"]
+    },
+    {
+      "key": "mi/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three tau, three marama, three wiki, three rā, three haora, three meneti, one hēkona", "three tau, three marama, three wiki, three rā, three haora, three meneti, two hēkona", "three tau, three marama, three wiki, three rā, three haora, three meneti, three hēkona"]
+    },
+    {
+      "key": "mua_CM/year-month",
+      "kind": "value",
+      "value": ["three y, one m", "three y, two m", "three y, three m"]
+    },
+    {
+      "key": "mua_CM/month-weekOfMonth",
+      "kind": "value",
+      "value": ["three m, one w", "three m, two w", "three m, three w"]
+    },
+    {
+      "key": "mua_CM/weekOfMonth-day",
+      "kind": "value",
+      "value": ["three w, one d", "three w, two d", "three w, three d"]
+    },
+    {
+      "key": "mua_CM/day-hour",
+      "kind": "value",
+      "value": ["three d, one h", "three d, two h", "three d, three h"]
+    },
+    {
+      "key": "mua_CM/hour-minute",
+      "kind": "value",
+      "value": ["three h, one min", "three h, two min", "three h, three min"]
+    },
+    {
+      "key": "mua_CM/minute-second",
+      "kind": "value",
+      "value": ["three min, one s", "three min, two s", "three min, three s"]
+    },
+    {
+      "key": "mua_CM/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["three y, three m, one w", "three y, three m, two w", "three y, three m, three w"]
+    },
+    {
+      "key": "mua_CM/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three m, three w, one d", "three m, three w, two d", "three m, three w, three d"]
+    },
+    {
+      "key": "mua_CM/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three w, three d, one h", "three w, three d, two h", "three w, three d, three h"]
+    },
+    {
+      "key": "mua_CM/day-hour-minute",
+      "kind": "value",
+      "value": ["three d, three h, one min", "three d, three h, two min", "three d, three h, three min"]
+    },
+    {
+      "key": "mua_CM/hour-minute-second",
+      "kind": "value",
+      "value": ["three h, three min, one s", "three h, three min, two s", "three h, three min, three s"]
+    },
+    {
+      "key": "mua_CM/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three y, three m, three w, one d", "three y, three m, three w, two d", "three y, three m, three w, three d"]
+    },
+    {
+      "key": "mua_CM/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three m, three w, three d, one h", "three m, three w, three d, two h", "three m, three w, three d, three h"]
+    },
+    {
+      "key": "mua_CM/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three w, three d, three h, one min", "three w, three d, three h, two min", "three w, three d, three h, three min"]
+    },
+    {
+      "key": "mua_CM/day-hour-minute-second",
+      "kind": "value",
+      "value": ["three d, three h, three min, one s", "three d, three h, three min, two s", "three d, three h, three min, three s"]
+    },
+    {
+      "key": "mua_CM/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, one h", "three y, three m, three w, three d, two h", "three y, three m, three w, three d, three h"]
+    },
+    {
+      "key": "mua_CM/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three m, three w, three d, three h, one min", "three m, three w, three d, three h, two min", "three m, three w, three d, three h, three min"]
+    },
+    {
+      "key": "mua_CM/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three w, three d, three h, three min, one s", "three w, three d, three h, three min, two s", "three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "mua_CM/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, three h, one min", "three y, three m, three w, three d, three h, two min", "three y, three m, three w, three d, three h, three min"]
+    },
+    {
+      "key": "mua_CM/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three m, three w, three d, three h, three min, one s", "three m, three w, three d, three h, three min, two s", "three m, three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "mua_CM/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, three h, three min, one s", "three y, three m, three w, three d, three h, three min, two s", "three y, three m, three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "nmg_CM/year-month",
+      "kind": "value",
+      "value": ["three y, one m", "three y, two m", "three y, three m"]
+    },
+    {
+      "key": "nmg_CM/month-weekOfMonth",
+      "kind": "value",
+      "value": ["three m, one w", "three m, two w", "three m, three w"]
+    },
+    {
+      "key": "nmg_CM/weekOfMonth-day",
+      "kind": "value",
+      "value": ["three w, one d", "three w, two d", "three w, three d"]
+    },
+    {
+      "key": "nmg_CM/day-hour",
+      "kind": "value",
+      "value": ["three d, one h", "three d, two h", "three d, three h"]
+    },
+    {
+      "key": "nmg_CM/hour-minute",
+      "kind": "value",
+      "value": ["three h, one min", "three h, two min", "three h, three min"]
+    },
+    {
+      "key": "nmg_CM/minute-second",
+      "kind": "value",
+      "value": ["three min, one s", "three min, two s", "three min, three s"]
+    },
+    {
+      "key": "nmg_CM/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["three y, three m, one w", "three y, three m, two w", "three y, three m, three w"]
+    },
+    {
+      "key": "nmg_CM/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three m, three w, one d", "three m, three w, two d", "three m, three w, three d"]
+    },
+    {
+      "key": "nmg_CM/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three w, three d, one h", "three w, three d, two h", "three w, three d, three h"]
+    },
+    {
+      "key": "nmg_CM/day-hour-minute",
+      "kind": "value",
+      "value": ["three d, three h, one min", "three d, three h, two min", "three d, three h, three min"]
+    },
+    {
+      "key": "nmg_CM/hour-minute-second",
+      "kind": "value",
+      "value": ["three h, three min, one s", "three h, three min, two s", "three h, three min, three s"]
+    },
+    {
+      "key": "nmg_CM/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three y, three m, three w, one d", "three y, three m, three w, two d", "three y, three m, three w, three d"]
+    },
+    {
+      "key": "nmg_CM/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three m, three w, three d, one h", "three m, three w, three d, two h", "three m, three w, three d, three h"]
+    },
+    {
+      "key": "nmg_CM/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three w, three d, three h, one min", "three w, three d, three h, two min", "three w, three d, three h, three min"]
+    },
+    {
+      "key": "nmg_CM/day-hour-minute-second",
+      "kind": "value",
+      "value": ["three d, three h, three min, one s", "three d, three h, three min, two s", "three d, three h, three min, three s"]
+    },
+    {
+      "key": "nmg_CM/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, one h", "three y, three m, three w, three d, two h", "three y, three m, three w, three d, three h"]
+    },
+    {
+      "key": "nmg_CM/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three m, three w, three d, three h, one min", "three m, three w, three d, three h, two min", "three m, three w, three d, three h, three min"]
+    },
+    {
+      "key": "nmg_CM/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three w, three d, three h, three min, one s", "three w, three d, three h, three min, two s", "three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "nmg_CM/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, three h, one min", "three y, three m, three w, three d, three h, two min", "three y, three m, three w, three d, three h, three min"]
+    },
+    {
+      "key": "nmg_CM/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three m, three w, three d, three h, three min, one s", "three m, three w, three d, three h, three min, two s", "three m, three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "nmg_CM/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, three h, three min, one s", "three y, three m, three w, three d, three h, three min, two s", "three y, three m, three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "os_RU/year-month",
+      "kind": "value",
+      "value": ["three азы ӕмӕ one мӕй", "three азы ӕмӕ two мӕйы", "three азы ӕмӕ three мӕйы"]
+    },
+    {
+      "key": "os_RU/month-weekOfMonth",
+      "kind": "value",
+      "value": ["three мӕйы ӕмӕ one къуыри", "three мӕйы ӕмӕ two къуырийы", "three мӕйы ӕмӕ three къуырийы"]
+    },
+    {
+      "key": "os_RU/weekOfMonth-day",
+      "kind": "value",
+      "value": ["three къуырийы ӕмӕ one бон", "three къуырийы ӕмӕ two боны", "three къуырийы ӕмӕ three боны"]
+    },
+    {
+      "key": "os_RU/day-hour",
+      "kind": "value",
+      "value": ["three боны ӕмӕ one сахат", "three боны ӕмӕ two сахаты", "three боны ӕмӕ three сахаты"]
+    },
+    {
+      "key": "os_RU/hour-minute",
+      "kind": "value",
+      "value": ["three сахаты ӕмӕ one минут", "three сахаты ӕмӕ two минуты", "three сахаты ӕмӕ three минуты"]
+    },
+    {
+      "key": "os_RU/minute-second",
+      "kind": "value",
+      "value": ["three минуты ӕмӕ one секунд", "three минуты ӕмӕ two секунды", "three минуты ӕмӕ three секунды"]
+    },
+    {
+      "key": "os_RU/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["three азы, three мӕйы ӕмӕ one къуыри", "three азы, three мӕйы ӕмӕ two къуырийы", "three азы, three мӕйы ӕмӕ three къуырийы"]
+    },
+    {
+      "key": "os_RU/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three мӕйы, three къуырийы ӕмӕ one бон", "three мӕйы, three къуырийы ӕмӕ two боны", "three мӕйы, three къуырийы ӕмӕ three боны"]
+    },
+    {
+      "key": "os_RU/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three къуырийы, three боны ӕмӕ one сахат", "three къуырийы, three боны ӕмӕ two сахаты", "three къуырийы, three боны ӕмӕ three сахаты"]
+    },
+    {
+      "key": "os_RU/day-hour-minute",
+      "kind": "value",
+      "value": ["three боны, three сахаты ӕмӕ one минут", "three боны, three сахаты ӕмӕ two минуты", "three боны, three сахаты ӕмӕ three минуты"]
+    },
+    {
+      "key": "os_RU/hour-minute-second",
+      "kind": "value",
+      "value": ["three сахаты, three минуты ӕмӕ one секунд", "three сахаты, three минуты ӕмӕ two секунды", "three сахаты, three минуты ӕмӕ three секунды"]
+    },
+    {
+      "key": "os_RU/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three азы, three мӕйы, three къуырийы ӕмӕ one бон", "three азы, three мӕйы, three къуырийы ӕмӕ two боны", "three азы, three мӕйы, three къуырийы ӕмӕ three боны"]
+    },
+    {
+      "key": "os_RU/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three мӕйы, three къуырийы, three боны ӕмӕ one сахат", "three мӕйы, three къуырийы, three боны ӕмӕ two сахаты", "three мӕйы, three къуырийы, three боны ӕмӕ three сахаты"]
+    },
+    {
+      "key": "os_RU/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three къуырийы, three боны, three сахаты ӕмӕ one минут", "three къуырийы, three боны, three сахаты ӕмӕ two минуты", "three къуырийы, three боны, three сахаты ӕмӕ three минуты"]
+    },
+    {
+      "key": "os_RU/day-hour-minute-second",
+      "kind": "value",
+      "value": ["three боны, three сахаты, three минуты ӕмӕ one секунд", "three боны, three сахаты, three минуты ӕмӕ two секунды", "three боны, three сахаты, three минуты ӕмӕ three секунды"]
+    },
+    {
+      "key": "os_RU/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three азы, three мӕйы, three къуырийы, three боны ӕмӕ one сахат", "three азы, three мӕйы, three къуырийы, three боны ӕмӕ two сахаты", "three азы, three мӕйы, three къуырийы, three боны ӕмӕ three сахаты"]
+    },
+    {
+      "key": "os_RU/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three мӕйы, three къуырийы, three боны, three сахаты ӕмӕ one минут", "three мӕйы, three къуырийы, three боны, three сахаты ӕмӕ two минуты", "three мӕйы, three къуырийы, three боны, three сахаты ӕмӕ three минуты"]
+    },
+    {
+      "key": "os_RU/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three къуырийы, three боны, three сахаты, three минуты ӕмӕ one секунд", "three къуырийы, three боны, three сахаты, three минуты ӕмӕ two секунды", "three къуырийы, three боны, three сахаты, three минуты ӕмӕ three секунды"]
+    },
+    {
+      "key": "os_RU/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three азы, three мӕйы, three къуырийы, three боны, three сахаты ӕмӕ one минут", "three азы, three мӕйы, three къуырийы, three боны, three сахаты ӕмӕ two минуты", "three азы, three мӕйы, three къуырийы, three боны, three сахаты ӕмӕ three минуты"]
+    },
+    {
+      "key": "os_RU/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three мӕйы, three къуырийы, three боны, three сахаты, three минуты ӕмӕ one секунд", "three мӕйы, three къуырийы, three боны, three сахаты, three минуты ӕмӕ two секунды", "three мӕйы, three къуырийы, three боны, three сахаты, three минуты ӕмӕ three секунды"]
+    },
+    {
+      "key": "os_RU/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three азы, three мӕйы, three къуырийы, three боны, three сахаты, three минуты ӕмӕ one секунд", "three азы, three мӕйы, three къуырийы, three боны, three сахаты, three минуты ӕмӕ two секунды", "three азы, three мӕйы, three къуырийы, three боны, three сахаты, three минуты ӕмӕ three секунды"]
+    },
+    {
+      "key": "pt_ST/year-month",
+      "kind": "value",
+      "value": ["três anos e um mês", "três anos e dois meses", "três anos e três meses"]
+    },
+    {
+      "key": "pt_ST/month-weekOfMonth",
+      "kind": "value",
+      "value": ["três meses e um semana", "três meses e dois semanas", "três meses e três semanas"]
+    },
+    {
+      "key": "pt_ST/weekOfMonth-day",
+      "kind": "value",
+      "value": ["três semanas e um dia", "três semanas e dois dias", "três semanas e três dias"]
+    },
+    {
+      "key": "pt_ST/day-hour",
+      "kind": "value",
+      "value": ["três dias e um hora", "três dias e dois horas", "três dias e três horas"]
+    },
+    {
+      "key": "pt_ST/hour-minute",
+      "kind": "value",
+      "value": ["três horas e um minuto", "três horas e dois minutos", "três horas e três minutos"]
+    },
+    {
+      "key": "pt_ST/minute-second",
+      "kind": "value",
+      "value": ["três minutos e um segundo", "três minutos e dois segundos", "três minutos e três segundos"]
+    },
+    {
+      "key": "pt_ST/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["três anos, três meses e um semana", "três anos, três meses e dois semanas", "três anos, três meses e três semanas"]
+    },
+    {
+      "key": "pt_ST/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["três meses, três semanas e um dia", "três meses, três semanas e dois dias", "três meses, três semanas e três dias"]
+    },
+    {
+      "key": "pt_ST/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["três semanas, três dias e um hora", "três semanas, três dias e dois horas", "três semanas, três dias e três horas"]
+    },
+    {
+      "key": "pt_ST/day-hour-minute",
+      "kind": "value",
+      "value": ["três dias, três horas e um minuto", "três dias, três horas e dois minutos", "três dias, três horas e três minutos"]
+    },
+    {
+      "key": "pt_ST/hour-minute-second",
+      "kind": "value",
+      "value": ["três horas, três minutos e um segundo", "três horas, três minutos e dois segundos", "três horas, três minutos e três segundos"]
+    },
+    {
+      "key": "pt_ST/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["três anos, três meses, três semanas e um dia", "três anos, três meses, três semanas e dois dias", "três anos, três meses, três semanas e três dias"]
+    },
+    {
+      "key": "pt_ST/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["três meses, três semanas, três dias e um hora", "três meses, três semanas, três dias e dois horas", "três meses, três semanas, três dias e três horas"]
+    },
+    {
+      "key": "pt_ST/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["três semanas, três dias, três horas e um minuto", "três semanas, três dias, três horas e dois minutos", "três semanas, três dias, três horas e três minutos"]
+    },
+    {
+      "key": "pt_ST/day-hour-minute-second",
+      "kind": "value",
+      "value": ["três dias, três horas, três minutos e um segundo", "três dias, três horas, três minutos e dois segundos", "três dias, três horas, três minutos e três segundos"]
+    },
+    {
+      "key": "pt_ST/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["três anos, três meses, três semanas, três dias e um hora", "três anos, três meses, três semanas, três dias e dois horas", "três anos, três meses, três semanas, três dias e três horas"]
+    },
+    {
+      "key": "pt_ST/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["três meses, três semanas, três dias, três horas e um minuto", "três meses, três semanas, três dias, três horas e dois minutos", "três meses, três semanas, três dias, três horas e três minutos"]
+    },
+    {
+      "key": "pt_ST/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["três semanas, três dias, três horas, três minutos e um segundo", "três semanas, três dias, três horas, três minutos e dois segundos", "três semanas, três dias, três horas, três minutos e três segundos"]
+    },
+    {
+      "key": "pt_ST/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["três anos, três meses, três semanas, três dias, três horas e um minuto", "três anos, três meses, três semanas, três dias, três horas e dois minutos", "três anos, três meses, três semanas, três dias, três horas e três minutos"]
+    },
+    {
+      "key": "pt_ST/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["três meses, três semanas, três dias, três horas, três minutos e um segundo", "três meses, três semanas, três dias, três horas, três minutos e dois segundos", "três meses, três semanas, três dias, três horas, três minutos e três segundos"]
+    },
+    {
+      "key": "pt_ST/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["três anos, três meses, três semanas, três dias, três horas, três minutos e um segundo", "três anos, três meses, três semanas, três dias, três horas, três minutos e dois segundos", "três anos, três meses, três semanas, três dias, três horas, três minutos e três segundos"]
+    },
+    {
+      "key": "rw/year-month",
+      "kind": "value",
+      "value": ["three y, one m", "three y, two m", "three y, three m"]
+    },
+    {
+      "key": "rw/month-weekOfMonth",
+      "kind": "value",
+      "value": ["three m, one w", "three m, two w", "three m, three w"]
+    },
+    {
+      "key": "rw/weekOfMonth-day",
+      "kind": "value",
+      "value": ["three w, one d", "three w, two d", "three w, three d"]
+    },
+    {
+      "key": "rw/day-hour",
+      "kind": "value",
+      "value": ["three d, one h", "three d, two h", "three d, three h"]
+    },
+    {
+      "key": "rw/hour-minute",
+      "kind": "value",
+      "value": ["three h, one min", "three h, two min", "three h, three min"]
+    },
+    {
+      "key": "rw/minute-second",
+      "kind": "value",
+      "value": ["three min, one s", "three min, two s", "three min, three s"]
+    },
+    {
+      "key": "rw/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["three y, three m, one w", "three y, three m, two w", "three y, three m, three w"]
+    },
+    {
+      "key": "rw/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three m, three w, one d", "three m, three w, two d", "three m, three w, three d"]
+    },
+    {
+      "key": "rw/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three w, three d, one h", "three w, three d, two h", "three w, three d, three h"]
+    },
+    {
+      "key": "rw/day-hour-minute",
+      "kind": "value",
+      "value": ["three d, three h, one min", "three d, three h, two min", "three d, three h, three min"]
+    },
+    {
+      "key": "rw/hour-minute-second",
+      "kind": "value",
+      "value": ["three h, three min, one s", "three h, three min, two s", "three h, three min, three s"]
+    },
+    {
+      "key": "rw/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three y, three m, three w, one d", "three y, three m, three w, two d", "three y, three m, three w, three d"]
+    },
+    {
+      "key": "rw/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three m, three w, three d, one h", "three m, three w, three d, two h", "three m, three w, three d, three h"]
+    },
+    {
+      "key": "rw/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three w, three d, three h, one min", "three w, three d, three h, two min", "three w, three d, three h, three min"]
+    },
+    {
+      "key": "rw/day-hour-minute-second",
+      "kind": "value",
+      "value": ["three d, three h, three min, one s", "three d, three h, three min, two s", "three d, three h, three min, three s"]
+    },
+    {
+      "key": "rw/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, one h", "three y, three m, three w, three d, two h", "three y, three m, three w, three d, three h"]
+    },
+    {
+      "key": "rw/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three m, three w, three d, three h, one min", "three m, three w, three d, three h, two min", "three m, three w, three d, three h, three min"]
+    },
+    {
+      "key": "rw/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three w, three d, three h, three min, one s", "three w, three d, three h, three min, two s", "three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "rw/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, three h, one min", "three y, three m, three w, three d, three h, two min", "three y, three m, three w, three d, three h, three min"]
+    },
+    {
+      "key": "rw/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three m, three w, three d, three h, three min, one s", "three m, three w, three d, three h, three min, two s", "three m, three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "rw/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, three h, three min, one s", "three y, three m, three w, three d, three h, three min, two s", "three y, three m, three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "ses/year-month",
+      "kind": "value",
+      "value": ["three y, one m", "three y, two m", "three y, three m"]
+    },
+    {
+      "key": "ses/month-weekOfMonth",
+      "kind": "value",
+      "value": ["three m, one w", "three m, two w", "three m, three w"]
+    },
+    {
+      "key": "ses/weekOfMonth-day",
+      "kind": "value",
+      "value": ["three w, one d", "three w, two d", "three w, three d"]
+    },
+    {
+      "key": "ses/day-hour",
+      "kind": "value",
+      "value": ["three d, one h", "three d, two h", "three d, three h"]
+    },
+    {
+      "key": "ses/hour-minute",
+      "kind": "value",
+      "value": ["three h, one min", "three h, two min", "three h, three min"]
+    },
+    {
+      "key": "ses/minute-second",
+      "kind": "value",
+      "value": ["three min, one s", "three min, two s", "three min, three s"]
+    },
+    {
+      "key": "ses/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["three y, three m, one w", "three y, three m, two w", "three y, three m, three w"]
+    },
+    {
+      "key": "ses/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three m, three w, one d", "three m, three w, two d", "three m, three w, three d"]
+    },
+    {
+      "key": "ses/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three w, three d, one h", "three w, three d, two h", "three w, three d, three h"]
+    },
+    {
+      "key": "ses/day-hour-minute",
+      "kind": "value",
+      "value": ["three d, three h, one min", "three d, three h, two min", "three d, three h, three min"]
+    },
+    {
+      "key": "ses/hour-minute-second",
+      "kind": "value",
+      "value": ["three h, three min, one s", "three h, three min, two s", "three h, three min, three s"]
+    },
+    {
+      "key": "ses/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three y, three m, three w, one d", "three y, three m, three w, two d", "three y, three m, three w, three d"]
+    },
+    {
+      "key": "ses/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three m, three w, three d, one h", "three m, three w, three d, two h", "three m, three w, three d, three h"]
+    },
+    {
+      "key": "ses/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three w, three d, three h, one min", "three w, three d, three h, two min", "three w, three d, three h, three min"]
+    },
+    {
+      "key": "ses/day-hour-minute-second",
+      "kind": "value",
+      "value": ["three d, three h, three min, one s", "three d, three h, three min, two s", "three d, three h, three min, three s"]
+    },
+    {
+      "key": "ses/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, one h", "three y, three m, three w, three d, two h", "three y, three m, three w, three d, three h"]
+    },
+    {
+      "key": "ses/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three m, three w, three d, three h, one min", "three m, three w, three d, three h, two min", "three m, three w, three d, three h, three min"]
+    },
+    {
+      "key": "ses/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three w, three d, three h, three min, one s", "three w, three d, three h, three min, two s", "three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "ses/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, three h, one min", "three y, three m, three w, three d, three h, two min", "three y, three m, three w, three d, three h, three min"]
+    },
+    {
+      "key": "ses/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three m, three w, three d, three h, three min, one s", "three m, three w, three d, three h, three min, two s", "three m, three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "ses/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, three h, three min, one s", "three y, three m, three w, three d, three h, three min, two s", "three y, three m, three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "sq_AL/year-month",
+      "kind": "value",
+      "value": ["tre vjet e një muaj", "tre vjet e dy muaj", "tre vjet e tre muaj"]
+    },
+    {
+      "key": "sq_AL/month-weekOfMonth",
+      "kind": "value",
+      "value": ["tre muaj e një javë", "tre muaj e dy javë", "tre muaj e tre javë"]
+    },
+    {
+      "key": "sq_AL/weekOfMonth-day",
+      "kind": "value",
+      "value": ["tre javë e një ditë", "tre javë e dy ditë", "tre javë e tre ditë"]
+    },
+    {
+      "key": "sq_AL/day-hour",
+      "kind": "value",
+      "value": ["tre ditë e një orë", "tre ditë e dy orë", "tre ditë e tre orë"]
+    },
+    {
+      "key": "sq_AL/hour-minute",
+      "kind": "value",
+      "value": ["tre orë e një minutë", "tre orë e dy minuta", "tre orë e tre minuta"]
+    },
+    {
+      "key": "sq_AL/minute-second",
+      "kind": "value",
+      "value": ["tre minuta e një sekondë", "tre minuta e dy sekonda", "tre minuta e tre sekonda"]
+    },
+    {
+      "key": "sq_AL/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["tre vjet, tre muaj e një javë", "tre vjet, tre muaj e dy javë", "tre vjet, tre muaj e tre javë"]
+    },
+    {
+      "key": "sq_AL/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["tre muaj, tre javë e një ditë", "tre muaj, tre javë e dy ditë", "tre muaj, tre javë e tre ditë"]
+    },
+    {
+      "key": "sq_AL/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["tre javë, tre ditë e një orë", "tre javë, tre ditë e dy orë", "tre javë, tre ditë e tre orë"]
+    },
+    {
+      "key": "sq_AL/day-hour-minute",
+      "kind": "value",
+      "value": ["tre ditë, tre orë e një minutë", "tre ditë, tre orë e dy minuta", "tre ditë, tre orë e tre minuta"]
+    },
+    {
+      "key": "sq_AL/hour-minute-second",
+      "kind": "value",
+      "value": ["tre orë, tre minuta e një sekondë", "tre orë, tre minuta e dy sekonda", "tre orë, tre minuta e tre sekonda"]
+    },
+    {
+      "key": "sq_AL/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["tre vjet, tre muaj, tre javë e një ditë", "tre vjet, tre muaj, tre javë e dy ditë", "tre vjet, tre muaj, tre javë e tre ditë"]
+    },
+    {
+      "key": "sq_AL/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["tre muaj, tre javë, tre ditë e një orë", "tre muaj, tre javë, tre ditë e dy orë", "tre muaj, tre javë, tre ditë e tre orë"]
+    },
+    {
+      "key": "sq_AL/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["tre javë, tre ditë, tre orë e një minutë", "tre javë, tre ditë, tre orë e dy minuta", "tre javë, tre ditë, tre orë e tre minuta"]
+    },
+    {
+      "key": "sq_AL/day-hour-minute-second",
+      "kind": "value",
+      "value": ["tre ditë, tre orë, tre minuta e një sekondë", "tre ditë, tre orë, tre minuta e dy sekonda", "tre ditë, tre orë, tre minuta e tre sekonda"]
+    },
+    {
+      "key": "sq_AL/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["tre vjet, tre muaj, tre javë, tre ditë e një orë", "tre vjet, tre muaj, tre javë, tre ditë e dy orë", "tre vjet, tre muaj, tre javë, tre ditë e tre orë"]
+    },
+    {
+      "key": "sq_AL/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["tre muaj, tre javë, tre ditë, tre orë e një minutë", "tre muaj, tre javë, tre ditë, tre orë e dy minuta", "tre muaj, tre javë, tre ditë, tre orë e tre minuta"]
+    },
+    {
+      "key": "sq_AL/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["tre javë, tre ditë, tre orë, tre minuta e një sekondë", "tre javë, tre ditë, tre orë, tre minuta e dy sekonda", "tre javë, tre ditë, tre orë, tre minuta e tre sekonda"]
+    },
+    {
+      "key": "sq_AL/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["tre vjet, tre muaj, tre javë, tre ditë, tre orë e një minutë", "tre vjet, tre muaj, tre javë, tre ditë, tre orë e dy minuta", "tre vjet, tre muaj, tre javë, tre ditë, tre orë e tre minuta"]
+    },
+    {
+      "key": "sq_AL/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["tre muaj, tre javë, tre ditë, tre orë, tre minuta e një sekondë", "tre muaj, tre javë, tre ditë, tre orë, tre minuta e dy sekonda", "tre muaj, tre javë, tre ditë, tre orë, tre minuta e tre sekonda"]
+    },
+    {
+      "key": "sq_AL/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["tre vjet, tre muaj, tre javë, tre ditë, tre orë, tre minuta e një sekondë", "tre vjet, tre muaj, tre javë, tre ditë, tre orë, tre minuta e dy sekonda", "tre vjet, tre muaj, tre javë, tre ditë, tre orë, tre minuta e tre sekonda"]
+    },
+    {
+      "key": "syr/year-month",
+      "kind": "value",
+      "value": ["three ܫ̈ܢܐ ܘܝܪܚܐ", "three ܫ̈ܢܐ ܘtwo ܝܪ̈ܚܐ", "three ܫ̈ܢܐ ܘthree ܝܪ̈ܚܐ"]
+    },
+    {
+      "key": "syr/month-weekOfMonth",
+      "kind": "value",
+      "value": ["three ܝܪ̈ܚܐ ܘone ܫܒܘܥܐ", "three ܝܪ̈ܚܐ ܘtwo ܫܒ̈ܘܥܐ", "three ܝܪ̈ܚܐ ܘthree ܫܒ̈ܘܥܐ"]
+    },
+    {
+      "key": "syr/weekOfMonth-day",
+      "kind": "value",
+      "value": ["three ܫܒ̈ܘܥܐ ܘܚܕ ܝܘܡܐ", "three ܫܒ̈ܘܥܐ ܘtwo ܝܘܡܢ̈ܐ", "three ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ"]
+    },
+    {
+      "key": "syr/day-hour",
+      "kind": "value",
+      "value": ["three ܝܘܡܢ̈ܐ ܘone ܫܥܬܐ", "three ܝܘܡܢ̈ܐ ܘtwo ܫ̈ܥܐ", "three ܝܘܡܢ̈ܐ ܘthree ܫ̈ܥܐ"]
+    },
+    {
+      "key": "syr/hour-minute",
+      "kind": "value",
+      "value": ["three ܫ̈ܥܐ ܘܩܛܝܢܐ", "three ܫ̈ܥܐ ܘtwo ܩܛܝܢ̈ܐ", "three ܫ̈ܥܐ ܘthree ܩܛܝܢ̈ܐ"]
+    },
+    {
+      "key": "syr/minute-second",
+      "kind": "value",
+      "value": ["three ܩܛܝܢ̈ܐ ܘone ܪܦܦܐ", "three ܩܛܝܢ̈ܐ ܘtwo ܪ̈ܦܦܐ", "three ܩܛܝܢ̈ܐ ܘthree ܪ̈ܦܦܐ"]
+    },
+    {
+      "key": "syr/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["three ܫ̈ܢܐ ܘthree ܝܪ̈ܚܐ ܘone ܫܒܘܥܐ", "three ܫ̈ܢܐ ܘthree ܝܪ̈ܚܐ ܘtwo ܫܒ̈ܘܥܐ", "three ܫ̈ܢܐ ܘthree ܝܪ̈ܚܐ ܘthree ܫܒ̈ܘܥܐ"]
+    },
+    {
+      "key": "syr/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three ܝܪ̈ܚܐ ܘthree ܫܒ̈ܘܥܐ ܘܚܕ ܝܘܡܐ", "three ܝܪ̈ܚܐ ܘthree ܫܒ̈ܘܥܐ ܘtwo ܝܘܡܢ̈ܐ", "three ܝܪ̈ܚܐ ܘthree ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ"]
+    },
+    {
+      "key": "syr/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ ܘone ܫܥܬܐ", "three ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ ܘtwo ܫ̈ܥܐ", "three ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ ܘthree ܫ̈ܥܐ"]
+    },
+    {
+      "key": "syr/day-hour-minute",
+      "kind": "value",
+      "value": ["three ܝܘܡܢ̈ܐ ܘthree ܫ̈ܥܐ ܘܩܛܝܢܐ", "three ܝܘܡܢ̈ܐ ܘthree ܫ̈ܥܐ ܘtwo ܩܛܝܢ̈ܐ", "three ܝܘܡܢ̈ܐ ܘthree ܫ̈ܥܐ ܘthree ܩܛܝܢ̈ܐ"]
+    },
+    {
+      "key": "syr/hour-minute-second",
+      "kind": "value",
+      "value": ["three ܫ̈ܥܐ ܘthree ܩܛܝܢ̈ܐ ܘone ܪܦܦܐ", "three ܫ̈ܥܐ ܘthree ܩܛܝܢ̈ܐ ܘtwo ܪ̈ܦܦܐ", "three ܫ̈ܥܐ ܘthree ܩܛܝܢ̈ܐ ܘthree ܪ̈ܦܦܐ"]
+    },
+    {
+      "key": "syr/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three ܫ̈ܢܐ ܘthree ܝܪ̈ܚܐ ܘthree ܫܒ̈ܘܥܐ ܘܚܕ ܝܘܡܐ", "three ܫ̈ܢܐ ܘthree ܝܪ̈ܚܐ ܘthree ܫܒ̈ܘܥܐ ܘtwo ܝܘܡܢ̈ܐ", "three ܫ̈ܢܐ ܘthree ܝܪ̈ܚܐ ܘthree ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ"]
+    },
+    {
+      "key": "syr/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three ܝܪ̈ܚܐ ܘthree ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ ܘone ܫܥܬܐ", "three ܝܪ̈ܚܐ ܘthree ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ ܘtwo ܫ̈ܥܐ", "three ܝܪ̈ܚܐ ܘthree ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ ܘthree ܫ̈ܥܐ"]
+    },
+    {
+      "key": "syr/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ ܘthree ܫ̈ܥܐ ܘܩܛܝܢܐ", "three ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ ܘthree ܫ̈ܥܐ ܘtwo ܩܛܝܢ̈ܐ", "three ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ ܘthree ܫ̈ܥܐ ܘthree ܩܛܝܢ̈ܐ"]
+    },
+    {
+      "key": "syr/day-hour-minute-second",
+      "kind": "value",
+      "value": ["three ܝܘܡܢ̈ܐ ܘthree ܫ̈ܥܐ ܘthree ܩܛܝܢ̈ܐ ܘone ܪܦܦܐ", "three ܝܘܡܢ̈ܐ ܘthree ܫ̈ܥܐ ܘthree ܩܛܝܢ̈ܐ ܘtwo ܪ̈ܦܦܐ", "three ܝܘܡܢ̈ܐ ܘthree ܫ̈ܥܐ ܘthree ܩܛܝܢ̈ܐ ܘthree ܪ̈ܦܦܐ"]
+    },
+    {
+      "key": "syr/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three ܫ̈ܢܐ ܘthree ܝܪ̈ܚܐ ܘthree ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ ܘone ܫܥܬܐ", "three ܫ̈ܢܐ ܘthree ܝܪ̈ܚܐ ܘthree ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ ܘtwo ܫ̈ܥܐ", "three ܫ̈ܢܐ ܘthree ܝܪ̈ܚܐ ܘthree ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ ܘthree ܫ̈ܥܐ"]
+    },
+    {
+      "key": "syr/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three ܝܪ̈ܚܐ ܘthree ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ ܘthree ܫ̈ܥܐ ܘܩܛܝܢܐ", "three ܝܪ̈ܚܐ ܘthree ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ ܘthree ܫ̈ܥܐ ܘtwo ܩܛܝܢ̈ܐ", "three ܝܪ̈ܚܐ ܘthree ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ ܘthree ܫ̈ܥܐ ܘthree ܩܛܝܢ̈ܐ"]
+    },
+    {
+      "key": "syr/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ ܘthree ܫ̈ܥܐ ܘthree ܩܛܝܢ̈ܐ ܘone ܪܦܦܐ", "three ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ ܘthree ܫ̈ܥܐ ܘthree ܩܛܝܢ̈ܐ ܘtwo ܪ̈ܦܦܐ", "three ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ ܘthree ܫ̈ܥܐ ܘthree ܩܛܝܢ̈ܐ ܘthree ܪ̈ܦܦܐ"]
+    },
+    {
+      "key": "syr/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three ܫ̈ܢܐ ܘthree ܝܪ̈ܚܐ ܘthree ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ ܘthree ܫ̈ܥܐ ܘܩܛܝܢܐ", "three ܫ̈ܢܐ ܘthree ܝܪ̈ܚܐ ܘthree ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ ܘthree ܫ̈ܥܐ ܘtwo ܩܛܝܢ̈ܐ", "three ܫ̈ܢܐ ܘthree ܝܪ̈ܚܐ ܘthree ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ ܘthree ܫ̈ܥܐ ܘthree ܩܛܝܢ̈ܐ"]
+    },
+    {
+      "key": "syr/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three ܝܪ̈ܚܐ ܘthree ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ ܘthree ܫ̈ܥܐ ܘthree ܩܛܝܢ̈ܐ ܘone ܪܦܦܐ", "three ܝܪ̈ܚܐ ܘthree ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ ܘthree ܫ̈ܥܐ ܘthree ܩܛܝܢ̈ܐ ܘtwo ܪ̈ܦܦܐ", "three ܝܪ̈ܚܐ ܘthree ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ ܘthree ܫ̈ܥܐ ܘthree ܩܛܝܢ̈ܐ ܘthree ܪ̈ܦܦܐ"]
+    },
+    {
+      "key": "syr/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three ܫ̈ܢܐ ܘthree ܝܪ̈ܚܐ ܘthree ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ ܘthree ܫ̈ܥܐ ܘthree ܩܛܝܢ̈ܐ ܘone ܪܦܦܐ", "three ܫ̈ܢܐ ܘthree ܝܪ̈ܚܐ ܘthree ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ ܘthree ܫ̈ܥܐ ܘthree ܩܛܝܢ̈ܐ ܘtwo ܪ̈ܦܦܐ", "three ܫ̈ܢܐ ܘthree ܝܪ̈ܚܐ ܘthree ܫܒ̈ܘܥܐ ܘthree ܝܘܡܢ̈ܐ ܘthree ܫ̈ܥܐ ܘthree ܩܛܝܢ̈ܐ ܘthree ܪ̈ܦܦܐ"]
+    },
+    {
+      "key": "tok_001/year-month",
+      "kind": "value",
+      "value": ["three y, one m", "three y, two m", "three y, three m"]
+    },
+    {
+      "key": "tok_001/month-weekOfMonth",
+      "kind": "value",
+      "value": ["three m, one w", "three m, two w", "three m, three w"]
+    },
+    {
+      "key": "tok_001/weekOfMonth-day",
+      "kind": "value",
+      "value": ["three w, one d", "three w, two d", "three w, three d"]
+    },
+    {
+      "key": "tok_001/day-hour",
+      "kind": "value",
+      "value": ["three d, one h", "three d, two h", "three d, three h"]
+    },
+    {
+      "key": "tok_001/hour-minute",
+      "kind": "value",
+      "value": ["three h, one min", "three h, two min", "three h, three min"]
+    },
+    {
+      "key": "tok_001/minute-second",
+      "kind": "value",
+      "value": ["three min, one s", "three min, two s", "three min, three s"]
+    },
+    {
+      "key": "tok_001/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["three y, three m, one w", "three y, three m, two w", "three y, three m, three w"]
+    },
+    {
+      "key": "tok_001/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three m, three w, one d", "three m, three w, two d", "three m, three w, three d"]
+    },
+    {
+      "key": "tok_001/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three w, three d, one h", "three w, three d, two h", "three w, three d, three h"]
+    },
+    {
+      "key": "tok_001/day-hour-minute",
+      "kind": "value",
+      "value": ["three d, three h, one min", "three d, three h, two min", "three d, three h, three min"]
+    },
+    {
+      "key": "tok_001/hour-minute-second",
+      "kind": "value",
+      "value": ["three h, three min, one s", "three h, three min, two s", "three h, three min, three s"]
+    },
+    {
+      "key": "tok_001/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three y, three m, three w, one d", "three y, three m, three w, two d", "three y, three m, three w, three d"]
+    },
+    {
+      "key": "tok_001/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three m, three w, three d, one h", "three m, three w, three d, two h", "three m, three w, three d, three h"]
+    },
+    {
+      "key": "tok_001/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three w, three d, three h, one min", "three w, three d, three h, two min", "three w, three d, three h, three min"]
+    },
+    {
+      "key": "tok_001/day-hour-minute-second",
+      "kind": "value",
+      "value": ["three d, three h, three min, one s", "three d, three h, three min, two s", "three d, three h, three min, three s"]
+    },
+    {
+      "key": "tok_001/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, one h", "three y, three m, three w, three d, two h", "three y, three m, three w, three d, three h"]
+    },
+    {
+      "key": "tok_001/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three m, three w, three d, three h, one min", "three m, three w, three d, three h, two min", "three m, three w, three d, three h, three min"]
+    },
+    {
+      "key": "tok_001/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three w, three d, three h, three min, one s", "three w, three d, three h, three min, two s", "three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "tok_001/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, three h, one min", "three y, three m, three w, three d, three h, two min", "three y, three m, three w, three d, three h, three min"]
+    },
+    {
+      "key": "tok_001/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three m, three w, three d, three h, three min, one s", "three m, three w, three d, three h, three min, two s", "three m, three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "tok_001/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three y, three m, three w, three d, three h, three min, one s", "three y, three m, three w, three d, three h, three min, two s", "three y, three m, three w, three d, three h, three min, three s"]
+    },
+    {
+      "key": "vai_Latn/year-month",
+      "kind": "value",
+      "value": ["3 y, 1 m", "3 y, 2 m", "3 y, 3 m"]
+    },
+    {
+      "key": "vai_Latn/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 m, 1 w", "3 m, 2 w", "3 m, 3 w"]
+    },
+    {
+      "key": "vai_Latn/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 w, 1 d", "3 w, 2 d", "3 w, 3 d"]
+    },
+    {
+      "key": "vai_Latn/day-hour",
+      "kind": "value",
+      "value": ["3 d, 1 h", "3 d, 2 h", "3 d, 3 h"]
+    },
+    {
+      "key": "vai_Latn/hour-minute",
+      "kind": "value",
+      "value": ["3 h, 1 min", "3 h, 2 min", "3 h, 3 min"]
+    },
+    {
+      "key": "vai_Latn/minute-second",
+      "kind": "value",
+      "value": ["3 min, 1 s", "3 min, 2 s", "3 min, 3 s"]
+    },
+    {
+      "key": "vai_Latn/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 y, 3 m, 1 w", "3 y, 3 m, 2 w", "3 y, 3 m, 3 w"]
+    },
+    {
+      "key": "vai_Latn/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 m, 3 w, 1 d", "3 m, 3 w, 2 d", "3 m, 3 w, 3 d"]
+    },
+    {
+      "key": "vai_Latn/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 w, 3 d, 1 h", "3 w, 3 d, 2 h", "3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "vai_Latn/day-hour-minute",
+      "kind": "value",
+      "value": ["3 d, 3 h, 1 min", "3 d, 3 h, 2 min", "3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "vai_Latn/hour-minute-second",
+      "kind": "value",
+      "value": ["3 h, 3 min, 1 s", "3 h, 3 min, 2 s", "3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "vai_Latn/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 1 d", "3 y, 3 m, 3 w, 2 d", "3 y, 3 m, 3 w, 3 d"]
+    },
+    {
+      "key": "vai_Latn/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 1 h", "3 m, 3 w, 3 d, 2 h", "3 m, 3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "vai_Latn/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 w, 3 d, 3 h, 1 min", "3 w, 3 d, 3 h, 2 min", "3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "vai_Latn/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 d, 3 h, 3 min, 1 s", "3 d, 3 h, 3 min, 2 s", "3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "vai_Latn/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 1 h", "3 y, 3 m, 3 w, 3 d, 2 h", "3 y, 3 m, 3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "vai_Latn/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 3 h, 1 min", "3 m, 3 w, 3 d, 3 h, 2 min", "3 m, 3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "vai_Latn/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 w, 3 d, 3 h, 3 min, 1 s", "3 w, 3 d, 3 h, 3 min, 2 s", "3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "vai_Latn/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 3 h, 1 min", "3 y, 3 m, 3 w, 3 d, 3 h, 2 min", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "vai_Latn/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 3 h, 3 min, 1 s", "3 m, 3 w, 3 d, 3 h, 3 min, 2 s", "3 m, 3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "vai_Latn/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 1 s", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 2 s", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "yo/year-month",
+      "kind": "value",
+      "value": ["three ọ̀dún àtione oṣù", "three ọ̀dún àtitwo oṣù", "three ọ̀dún àtithree oṣù"]
+    },
+    {
+      "key": "yo/month-weekOfMonth",
+      "kind": "value",
+      "value": ["three oṣù àtione ọṣ", "three oṣù àtitwo ọṣ", "three oṣù àtithree ọṣ"]
+    },
+    {
+      "key": "yo/weekOfMonth-day",
+      "kind": "value",
+      "value": ["three ọṣ àtiọj one", "three ọṣ àtiọj two", "three ọṣ àtiọj three"]
+    },
+    {
+      "key": "yo/day-hour",
+      "kind": "value",
+      "value": ["ọj three àtione wkt", "ọj three àtitwo wkt", "ọj three àtithree wkt"]
+    },
+    {
+      "key": "yo/hour-minute",
+      "kind": "value",
+      "value": ["three wkt àtione ìṣ", "three wkt àtitwo ìṣ", "three wkt àtithree ìṣ"]
+    },
+    {
+      "key": "yo/minute-second",
+      "kind": "value",
+      "value": ["three ìṣ àtioneìṣ àáy", "three ìṣ àtitwoìṣ àáy", "three ìṣ àtithreeìṣ àáy"]
+    },
+    {
+      "key": "yo/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["three ọ̀dún, three oṣù, one ọṣ", "three ọ̀dún, three oṣù, two ọṣ", "three ọ̀dún, three oṣù, three ọṣ"]
+    },
+    {
+      "key": "yo/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three oṣù, three ọṣ, ọj one", "three oṣù, three ọṣ, ọj two", "three oṣù, three ọṣ, ọj three"]
+    },
+    {
+      "key": "yo/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three ọṣ, ọj three, one wkt", "three ọṣ, ọj three, two wkt", "three ọṣ, ọj three, three wkt"]
+    },
+    {
+      "key": "yo/day-hour-minute",
+      "kind": "value",
+      "value": ["ọj three, three wkt, one ìṣ", "ọj three, three wkt, two ìṣ", "ọj three, three wkt, three ìṣ"]
+    },
+    {
+      "key": "yo/hour-minute-second",
+      "kind": "value",
+      "value": ["three wkt, three ìṣ, oneìṣ àáy", "three wkt, three ìṣ, twoìṣ àáy", "three wkt, three ìṣ, threeìṣ àáy"]
+    },
+    {
+      "key": "yo/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three ọ̀dún, three oṣù, three ọṣ, ọj one", "three ọ̀dún, three oṣù, three ọṣ, ọj two", "three ọ̀dún, three oṣù, three ọṣ, ọj three"]
+    },
+    {
+      "key": "yo/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three oṣù, three ọṣ, ọj three, one wkt", "three oṣù, three ọṣ, ọj three, two wkt", "three oṣù, three ọṣ, ọj three, three wkt"]
+    },
+    {
+      "key": "yo/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three ọṣ, ọj three, three wkt, one ìṣ", "three ọṣ, ọj three, three wkt, two ìṣ", "three ọṣ, ọj three, three wkt, three ìṣ"]
+    },
+    {
+      "key": "yo/day-hour-minute-second",
+      "kind": "value",
+      "value": ["ọj three, three wkt, three ìṣ, oneìṣ àáy", "ọj three, three wkt, three ìṣ, twoìṣ àáy", "ọj three, three wkt, three ìṣ, threeìṣ àáy"]
+    },
+    {
+      "key": "yo/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three ọ̀dún, three oṣù, three ọṣ, ọj three, one wkt", "three ọ̀dún, three oṣù, three ọṣ, ọj three, two wkt", "three ọ̀dún, three oṣù, three ọṣ, ọj three, three wkt"]
+    },
+    {
+      "key": "yo/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three oṣù, three ọṣ, ọj three, three wkt, one ìṣ", "three oṣù, three ọṣ, ọj three, three wkt, two ìṣ", "three oṣù, three ọṣ, ọj three, three wkt, three ìṣ"]
+    },
+    {
+      "key": "yo/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three ọṣ, ọj three, three wkt, three ìṣ, oneìṣ àáy", "three ọṣ, ọj three, three wkt, three ìṣ, twoìṣ àáy", "three ọṣ, ọj three, three wkt, three ìṣ, threeìṣ àáy"]
+    },
+    {
+      "key": "yo/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three ọ̀dún, three oṣù, three ọṣ, ọj three, three wkt, one ìṣ", "three ọ̀dún, three oṣù, three ọṣ, ọj three, three wkt, two ìṣ", "three ọ̀dún, three oṣù, three ọṣ, ọj three, three wkt, three ìṣ"]
+    },
+    {
+      "key": "yo/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three oṣù, three ọṣ, ọj three, three wkt, three ìṣ, oneìṣ àáy", "three oṣù, three ọṣ, ọj three, three wkt, three ìṣ, twoìṣ àáy", "three oṣù, three ọṣ, ọj three, three wkt, three ìṣ, threeìṣ àáy"]
+    },
+    {
+      "key": "yo/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three ọ̀dún, three oṣù, three ọṣ, ọj three, three wkt, three ìṣ, oneìṣ àáy", "three ọ̀dún, three oṣù, three ọṣ, ọj three, three wkt, three ìṣ, twoìṣ àáy", "three ọ̀dún, three oṣù, three ọṣ, ọj three, three wkt, three ìṣ, threeìṣ àáy"]
+    },
+    {
+      "key": "zu/year-month",
+      "kind": "value",
+      "value": ["three y, one inyanga", "three y, two izinyanga", "three y, three izinyanga"]
+    },
+    {
+      "key": "zu/month-weekOfMonth",
+      "kind": "value",
+      "value": ["three izinyanga, one iviki", "three izinyanga, two amaviki", "three izinyanga, three amaviki"]
+    },
+    {
+      "key": "zu/weekOfMonth-day",
+      "kind": "value",
+      "value": ["three amaviki, one usuku", "three amaviki, two izinsuku", "three amaviki, three izinsuku"]
+    },
+    {
+      "key": "zu/day-hour",
+      "kind": "value",
+      "value": ["three izinsuku, one ihora", "three izinsuku, two amahora", "three izinsuku, three amahora"]
+    },
+    {
+      "key": "zu/hour-minute",
+      "kind": "value",
+      "value": ["three amahora, one iminithi", "three amahora, two amaminithi", "three amahora, three amaminithi"]
+    },
+    {
+      "key": "zu/minute-second",
+      "kind": "value",
+      "value": ["three amaminithi, one isekhondi", "three amaminithi, two amasekhondi", "three amaminithi, three amasekhondi"]
+    },
+    {
+      "key": "zu/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["three y, three izinyanga, one iviki", "three y, three izinyanga, two amaviki", "three y, three izinyanga, three amaviki"]
+    },
+    {
+      "key": "zu/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three izinyanga, three amaviki, one usuku", "three izinyanga, three amaviki, two izinsuku", "three izinyanga, three amaviki, three izinsuku"]
+    },
+    {
+      "key": "zu/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three amaviki, three izinsuku, one ihora", "three amaviki, three izinsuku, two amahora", "three amaviki, three izinsuku, three amahora"]
+    },
+    {
+      "key": "zu/day-hour-minute",
+      "kind": "value",
+      "value": ["three izinsuku, three amahora, one iminithi", "three izinsuku, three amahora, two amaminithi", "three izinsuku, three amahora, three amaminithi"]
+    },
+    {
+      "key": "zu/hour-minute-second",
+      "kind": "value",
+      "value": ["three amahora, three amaminithi, one isekhondi", "three amahora, three amaminithi, two amasekhondi", "three amahora, three amaminithi, three amasekhondi"]
+    },
+    {
+      "key": "zu/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["three y, three izinyanga, three amaviki, one usuku", "three y, three izinyanga, three amaviki, two izinsuku", "three y, three izinyanga, three amaviki, three izinsuku"]
+    },
+    {
+      "key": "zu/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three izinyanga, three amaviki, three izinsuku, one ihora", "three izinyanga, three amaviki, three izinsuku, two amahora", "three izinyanga, three amaviki, three izinsuku, three amahora"]
+    },
+    {
+      "key": "zu/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three amaviki, three izinsuku, three amahora, one iminithi", "three amaviki, three izinsuku, three amahora, two amaminithi", "three amaviki, three izinsuku, three amahora, three amaminithi"]
+    },
+    {
+      "key": "zu/day-hour-minute-second",
+      "kind": "value",
+      "value": ["three izinsuku, three amahora, three amaminithi, one isekhondi", "three izinsuku, three amahora, three amaminithi, two amasekhondi", "three izinsuku, three amahora, three amaminithi, three amasekhondi"]
+    },
+    {
+      "key": "zu/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["three y, three izinyanga, three amaviki, three izinsuku, one ihora", "three y, three izinyanga, three amaviki, three izinsuku, two amahora", "three y, three izinyanga, three amaviki, three izinsuku, three amahora"]
+    },
+    {
+      "key": "zu/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three izinyanga, three amaviki, three izinsuku, three amahora, one iminithi", "three izinyanga, three amaviki, three izinsuku, three amahora, two amaminithi", "three izinyanga, three amaviki, three izinsuku, three amahora, three amaminithi"]
+    },
+    {
+      "key": "zu/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three amaviki, three izinsuku, three amahora, three amaminithi, one isekhondi", "three amaviki, three izinsuku, three amahora, three amaminithi, two amasekhondi", "three amaviki, three izinsuku, three amahora, three amaminithi, three amasekhondi"]
+    },
+    {
+      "key": "zu/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["three y, three izinyanga, three amaviki, three izinsuku, three amahora, one iminithi", "three y, three izinyanga, three amaviki, three izinsuku, three amahora, two amaminithi", "three y, three izinyanga, three amaviki, three izinsuku, three amahora, three amaminithi"]
+    },
+    {
+      "key": "zu/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three izinyanga, three amaviki, three izinsuku, three amahora, three amaminithi, one isekhondi", "three izinyanga, three amaviki, three izinsuku, three amahora, three amaminithi, two amasekhondi", "three izinyanga, three amaviki, three izinsuku, three amahora, three amaminithi, three amasekhondi"]
+    },
+    {
+      "key": "zu/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["three y, three izinyanga, three amaviki, three izinsuku, three amahora, three amaminithi, one isekhondi", "three y, three izinyanga, three amaviki, three izinsuku, three amahora, three amaminithi, two amasekhondi", "three y, three izinyanga, three amaviki, three izinsuku, three amahora, three amaminithi, three amasekhondi"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d015a92b8894145bbd8c25780898e2d563f86427d7d352ebd6bcc47ac83854a"
+}

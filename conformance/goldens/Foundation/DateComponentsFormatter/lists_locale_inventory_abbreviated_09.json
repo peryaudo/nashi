@@ -1,0 +1,3483 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/lists_locale_inventory_abbreviated_09",
+  "records": [
+    {
+      "key": "localeIdentifiers",
+      "kind": "value",
+      "value": ["am", "ar_YE", "bgc_IN", "ce", "de_AT", "en_AE", "en_DG", "en_KN", "en_PN", "en_US_POSIX", "es_EC", "ewo", "fi", "fr_MC", "gd_GB", "hmn_CN", "iu", "kk", "ksb", "lmo_IT", "mg_MG", "ms_MY", "nl_CW", "om_KE", "pt_GW", "ru_KG", "se_FI", "so_DJ", "sw", "tn_BW", "uz_Cyrl", "xog_UG", "zh_Hant_HK"]
+    },
+    {
+      "key": "finalCounts",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "am/year-month",
+      "kind": "value",
+      "value": ["3 ዓ እና 1 ወር", "3 ዓ እና 2 ወር", "3 ዓ እና 3 ወር"]
+    },
+    {
+      "key": "am/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 ወር እና 1 ሳምንት", "3 ወር እና 2 ሳምንት", "3 ወር እና 3 ሳምንት"]
+    },
+    {
+      "key": "am/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 ሳምንት እና 1 ቀ", "3 ሳምንት እና 2 ቀ", "3 ሳምንት እና 3 ቀ"]
+    },
+    {
+      "key": "am/day-hour",
+      "kind": "value",
+      "value": ["3 ቀ እና 1 ሰ", "3 ቀ እና 2 ሰ", "3 ቀ እና 3 ሰ"]
+    },
+    {
+      "key": "am/hour-minute",
+      "kind": "value",
+      "value": ["3 ሰ እና 1 ደ", "3 ሰ እና 2 ደ", "3 ሰ እና 3 ደ"]
+    },
+    {
+      "key": "am/minute-second",
+      "kind": "value",
+      "value": ["3 ደ እና 1 ሰ", "3 ደ እና 2 ሰ", "3 ደ እና 3 ሰ"]
+    },
+    {
+      "key": "am/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 ዓ፣ 3 ወር እና 1 ሳምንት", "3 ዓ፣ 3 ወር እና 2 ሳምንት", "3 ዓ፣ 3 ወር እና 3 ሳምንት"]
+    },
+    {
+      "key": "am/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 ወር፣ 3 ሳምንት እና 1 ቀ", "3 ወር፣ 3 ሳምንት እና 2 ቀ", "3 ወር፣ 3 ሳምንት እና 3 ቀ"]
+    },
+    {
+      "key": "am/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 ሳምንት፣ 3 ቀ እና 1 ሰ", "3 ሳምንት፣ 3 ቀ እና 2 ሰ", "3 ሳምንት፣ 3 ቀ እና 3 ሰ"]
+    },
+    {
+      "key": "am/day-hour-minute",
+      "kind": "value",
+      "value": ["3 ቀ፣ 3 ሰ እና 1 ደ", "3 ቀ፣ 3 ሰ እና 2 ደ", "3 ቀ፣ 3 ሰ እና 3 ደ"]
+    },
+    {
+      "key": "am/hour-minute-second",
+      "kind": "value",
+      "value": ["3 ሰ፣ 3 ደ እና 1 ሰ", "3 ሰ፣ 3 ደ እና 2 ሰ", "3 ሰ፣ 3 ደ እና 3 ሰ"]
+    },
+    {
+      "key": "am/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 ዓ፣ 3 ወር፣ 3 ሳምንት እና 1 ቀ", "3 ዓ፣ 3 ወር፣ 3 ሳምንት እና 2 ቀ", "3 ዓ፣ 3 ወር፣ 3 ሳምንት እና 3 ቀ"]
+    },
+    {
+      "key": "am/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 ወር፣ 3 ሳምንት፣ 3 ቀ እና 1 ሰ", "3 ወር፣ 3 ሳምንት፣ 3 ቀ እና 2 ሰ", "3 ወር፣ 3 ሳምንት፣ 3 ቀ እና 3 ሰ"]
+    },
+    {
+      "key": "am/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 ሳምንት፣ 3 ቀ፣ 3 ሰ እና 1 ደ", "3 ሳምንት፣ 3 ቀ፣ 3 ሰ እና 2 ደ", "3 ሳምንት፣ 3 ቀ፣ 3 ሰ እና 3 ደ"]
+    },
+    {
+      "key": "am/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 ቀ፣ 3 ሰ፣ 3 ደ እና 1 ሰ", "3 ቀ፣ 3 ሰ፣ 3 ደ እና 2 ሰ", "3 ቀ፣ 3 ሰ፣ 3 ደ እና 3 ሰ"]
+    },
+    {
+      "key": "am/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 ዓ፣ 3 ወር፣ 3 ሳምንት፣ 3 ቀ እና 1 ሰ", "3 ዓ፣ 3 ወር፣ 3 ሳምንት፣ 3 ቀ እና 2 ሰ", "3 ዓ፣ 3 ወር፣ 3 ሳምንት፣ 3 ቀ እና 3 ሰ"]
+    },
+    {
+      "key": "am/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 ወር፣ 3 ሳምንት፣ 3 ቀ፣ 3 ሰ እና 1 ደ", "3 ወር፣ 3 ሳምንት፣ 3 ቀ፣ 3 ሰ እና 2 ደ", "3 ወር፣ 3 ሳምንት፣ 3 ቀ፣ 3 ሰ እና 3 ደ"]
+    },
+    {
+      "key": "am/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 ሳምንት፣ 3 ቀ፣ 3 ሰ፣ 3 ደ እና 1 ሰ", "3 ሳምንት፣ 3 ቀ፣ 3 ሰ፣ 3 ደ እና 2 ሰ", "3 ሳምንት፣ 3 ቀ፣ 3 ሰ፣ 3 ደ እና 3 ሰ"]
+    },
+    {
+      "key": "am/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 ዓ፣ 3 ወር፣ 3 ሳምንት፣ 3 ቀ፣ 3 ሰ እና 1 ደ", "3 ዓ፣ 3 ወር፣ 3 ሳምንት፣ 3 ቀ፣ 3 ሰ እና 2 ደ", "3 ዓ፣ 3 ወር፣ 3 ሳምንት፣ 3 ቀ፣ 3 ሰ እና 3 ደ"]
+    },
+    {
+      "key": "am/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 ወር፣ 3 ሳምንት፣ 3 ቀ፣ 3 ሰ፣ 3 ደ እና 1 ሰ", "3 ወር፣ 3 ሳምንት፣ 3 ቀ፣ 3 ሰ፣ 3 ደ እና 2 ሰ", "3 ወር፣ 3 ሳምንት፣ 3 ቀ፣ 3 ሰ፣ 3 ደ እና 3 ሰ"]
+    },
+    {
+      "key": "am/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 ዓ፣ 3 ወር፣ 3 ሳምንት፣ 3 ቀ፣ 3 ሰ፣ 3 ደ እና 1 ሰ", "3 ዓ፣ 3 ወር፣ 3 ሳምንት፣ 3 ቀ፣ 3 ሰ፣ 3 ደ እና 2 ሰ", "3 ዓ፣ 3 ወር፣ 3 ሳምንት፣ 3 ቀ፣ 3 ሰ፣ 3 ደ እና 3 ሰ"]
+    },
+    {
+      "key": "ar_YE/year-month",
+      "kind": "value",
+      "value": ["٣سنة ١شهر", "٣سنة ٢شهر", "٣سنة ٣شهر"]
+    },
+    {
+      "key": "ar_YE/month-weekOfMonth",
+      "kind": "value",
+      "value": ["٣شهر ١أسبوع", "٣شهر ٢أسبوع", "٣شهر ٣أسبوع"]
+    },
+    {
+      "key": "ar_YE/weekOfMonth-day",
+      "kind": "value",
+      "value": ["٣أسبوع ١يوم", "٣أسبوع ٢يوم", "٣أسبوع ٣يوم"]
+    },
+    {
+      "key": "ar_YE/day-hour",
+      "kind": "value",
+      "value": ["٣يوم ١س", "٣يوم ٢س", "٣يوم ٣س"]
+    },
+    {
+      "key": "ar_YE/hour-minute",
+      "kind": "value",
+      "value": ["٣س ١د", "٣س ٢د", "٣س ٣د"]
+    },
+    {
+      "key": "ar_YE/minute-second",
+      "kind": "value",
+      "value": ["٣د ١ث", "٣د ٢ث", "٣د ٣ث"]
+    },
+    {
+      "key": "ar_YE/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["٣سنة ٣شهر ١أسبوع", "٣سنة ٣شهر ٢أسبوع", "٣سنة ٣شهر ٣أسبوع"]
+    },
+    {
+      "key": "ar_YE/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["٣شهر ٣أسبوع ١يوم", "٣شهر ٣أسبوع ٢يوم", "٣شهر ٣أسبوع ٣يوم"]
+    },
+    {
+      "key": "ar_YE/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["٣أسبوع ٣يوم ١س", "٣أسبوع ٣يوم ٢س", "٣أسبوع ٣يوم ٣س"]
+    },
+    {
+      "key": "ar_YE/day-hour-minute",
+      "kind": "value",
+      "value": ["٣يوم ٣س ١د", "٣يوم ٣س ٢د", "٣يوم ٣س ٣د"]
+    },
+    {
+      "key": "ar_YE/hour-minute-second",
+      "kind": "value",
+      "value": ["٣س ٣د ١ث", "٣س ٣د ٢ث", "٣س ٣د ٣ث"]
+    },
+    {
+      "key": "ar_YE/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["٣سنة ٣شهر ٣أسبوع ١يوم", "٣سنة ٣شهر ٣أسبوع ٢يوم", "٣سنة ٣شهر ٣أسبوع ٣يوم"]
+    },
+    {
+      "key": "ar_YE/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["٣شهر ٣أسبوع ٣يوم ١س", "٣شهر ٣أسبوع ٣يوم ٢س", "٣شهر ٣أسبوع ٣يوم ٣س"]
+    },
+    {
+      "key": "ar_YE/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["٣أسبوع ٣يوم ٣س ١د", "٣أسبوع ٣يوم ٣س ٢د", "٣أسبوع ٣يوم ٣س ٣د"]
+    },
+    {
+      "key": "ar_YE/day-hour-minute-second",
+      "kind": "value",
+      "value": ["٣يوم ٣س ٣د ١ث", "٣يوم ٣س ٣د ٢ث", "٣يوم ٣س ٣د ٣ث"]
+    },
+    {
+      "key": "ar_YE/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["٣سنة ٣شهر ٣أسبوع ٣يوم ١س", "٣سنة ٣شهر ٣أسبوع ٣يوم ٢س", "٣سنة ٣شهر ٣أسبوع ٣يوم ٣س"]
+    },
+    {
+      "key": "ar_YE/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["٣شهر ٣أسبوع ٣يوم ٣س ١د", "٣شهر ٣أسبوع ٣يوم ٣س ٢د", "٣شهر ٣أسبوع ٣يوم ٣س ٣د"]
+    },
+    {
+      "key": "ar_YE/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["٣أسبوع ٣يوم ٣س ٣د ١ث", "٣أسبوع ٣يوم ٣س ٣د ٢ث", "٣أسبوع ٣يوم ٣س ٣د ٣ث"]
+    },
+    {
+      "key": "ar_YE/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["٣سنة ٣شهر ٣أسبوع ٣يوم ٣س ١د", "٣سنة ٣شهر ٣أسبوع ٣يوم ٣س ٢د", "٣سنة ٣شهر ٣أسبوع ٣يوم ٣س ٣د"]
+    },
+    {
+      "key": "ar_YE/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["٣شهر ٣أسبوع ٣يوم ٣س ٣د ١ث", "٣شهر ٣أسبوع ٣يوم ٣س ٣د ٢ث", "٣شهر ٣أسبوع ٣يوم ٣س ٣د ٣ث"]
+    },
+    {
+      "key": "ar_YE/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["٣سنة ٣شهر ٣أسبوع ٣يوم ٣س ٣د ١ث", "٣سنة ٣شهر ٣أسبوع ٣يوم ٣س ٣د ٢ث", "٣سنة ٣شهر ٣أسبوع ٣يوم ٣س ٣د ٣ث"]
+    },
+    {
+      "key": "bgc_IN/year-month",
+      "kind": "value",
+      "value": ["३ y, १ m", "३ y, २ m", "३ y, ३ m"]
+    },
+    {
+      "key": "bgc_IN/month-weekOfMonth",
+      "kind": "value",
+      "value": ["३ m, १ w", "३ m, २ w", "३ m, ३ w"]
+    },
+    {
+      "key": "bgc_IN/weekOfMonth-day",
+      "kind": "value",
+      "value": ["३ w, १ d", "३ w, २ d", "३ w, ३ d"]
+    },
+    {
+      "key": "bgc_IN/day-hour",
+      "kind": "value",
+      "value": ["३ d, १ h", "३ d, २ h", "३ d, ३ h"]
+    },
+    {
+      "key": "bgc_IN/hour-minute",
+      "kind": "value",
+      "value": ["३ h, १ min", "३ h, २ min", "३ h, ३ min"]
+    },
+    {
+      "key": "bgc_IN/minute-second",
+      "kind": "value",
+      "value": ["३ min, १ s", "३ min, २ s", "३ min, ३ s"]
+    },
+    {
+      "key": "bgc_IN/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["३ y, ३ m, १ w", "३ y, ३ m, २ w", "३ y, ३ m, ३ w"]
+    },
+    {
+      "key": "bgc_IN/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["३ m, ३ w, १ d", "३ m, ३ w, २ d", "३ m, ३ w, ३ d"]
+    },
+    {
+      "key": "bgc_IN/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["३ w, ३ d, १ h", "३ w, ३ d, २ h", "३ w, ३ d, ३ h"]
+    },
+    {
+      "key": "bgc_IN/day-hour-minute",
+      "kind": "value",
+      "value": ["३ d, ३ h, १ min", "३ d, ३ h, २ min", "३ d, ३ h, ३ min"]
+    },
+    {
+      "key": "bgc_IN/hour-minute-second",
+      "kind": "value",
+      "value": ["३ h, ३ min, १ s", "३ h, ३ min, २ s", "३ h, ३ min, ३ s"]
+    },
+    {
+      "key": "bgc_IN/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["३ y, ३ m, ३ w, १ d", "३ y, ३ m, ३ w, २ d", "३ y, ३ m, ३ w, ३ d"]
+    },
+    {
+      "key": "bgc_IN/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["३ m, ३ w, ३ d, १ h", "३ m, ३ w, ३ d, २ h", "३ m, ३ w, ३ d, ३ h"]
+    },
+    {
+      "key": "bgc_IN/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["३ w, ३ d, ३ h, १ min", "३ w, ३ d, ३ h, २ min", "३ w, ३ d, ३ h, ३ min"]
+    },
+    {
+      "key": "bgc_IN/day-hour-minute-second",
+      "kind": "value",
+      "value": ["३ d, ३ h, ३ min, १ s", "३ d, ३ h, ३ min, २ s", "३ d, ३ h, ३ min, ३ s"]
+    },
+    {
+      "key": "bgc_IN/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["३ y, ३ m, ३ w, ३ d, १ h", "३ y, ३ m, ३ w, ३ d, २ h", "३ y, ३ m, ३ w, ३ d, ३ h"]
+    },
+    {
+      "key": "bgc_IN/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["३ m, ३ w, ३ d, ३ h, १ min", "३ m, ३ w, ३ d, ३ h, २ min", "३ m, ३ w, ३ d, ३ h, ३ min"]
+    },
+    {
+      "key": "bgc_IN/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["३ w, ३ d, ३ h, ३ min, १ s", "३ w, ३ d, ३ h, ३ min, २ s", "३ w, ३ d, ३ h, ३ min, ३ s"]
+    },
+    {
+      "key": "bgc_IN/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["३ y, ३ m, ३ w, ३ d, ३ h, १ min", "३ y, ३ m, ३ w, ३ d, ३ h, २ min", "३ y, ३ m, ३ w, ३ d, ३ h, ३ min"]
+    },
+    {
+      "key": "bgc_IN/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["३ m, ३ w, ३ d, ३ h, ३ min, १ s", "३ m, ३ w, ३ d, ३ h, ३ min, २ s", "३ m, ३ w, ३ d, ३ h, ३ min, ३ s"]
+    },
+    {
+      "key": "bgc_IN/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["३ y, ३ m, ३ w, ३ d, ३ h, ३ min, १ s", "३ y, ३ m, ३ w, ३ d, ३ h, ३ min, २ s", "३ y, ३ m, ३ w, ३ d, ३ h, ३ min, ३ s"]
+    },
+    {
+      "key": "ce/year-month",
+      "kind": "value",
+      "value": ["3 ш., 1 б.", "3 ш., 2 б.", "3 ш., 3 б."]
+    },
+    {
+      "key": "ce/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 б., 1 кӀ.", "3 б., 2 кӀ.", "3 б., 3 кӀ."]
+    },
+    {
+      "key": "ce/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 кӀ., 1 д.", "3 кӀ., 2 д.", "3 кӀ., 3 д."]
+    },
+    {
+      "key": "ce/day-hour",
+      "kind": "value",
+      "value": ["3 д., 1 сахь.", "3 д., 2 сахь.", "3 д., 3 сахь."]
+    },
+    {
+      "key": "ce/hour-minute",
+      "kind": "value",
+      "value": ["3 сахь., 1 мин", "3 сахь., 2 мин", "3 сахь., 3 мин"]
+    },
+    {
+      "key": "ce/minute-second",
+      "kind": "value",
+      "value": ["3 мин, 1 с", "3 мин, 2 с", "3 мин, 3 с"]
+    },
+    {
+      "key": "ce/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 ш., 3 б., 1 кӀ.", "3 ш., 3 б., 2 кӀ.", "3 ш., 3 б., 3 кӀ."]
+    },
+    {
+      "key": "ce/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 б., 3 кӀ., 1 д.", "3 б., 3 кӀ., 2 д.", "3 б., 3 кӀ., 3 д."]
+    },
+    {
+      "key": "ce/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 кӀ., 3 д., 1 сахь.", "3 кӀ., 3 д., 2 сахь.", "3 кӀ., 3 д., 3 сахь."]
+    },
+    {
+      "key": "ce/day-hour-minute",
+      "kind": "value",
+      "value": ["3 д., 3 сахь., 1 мин", "3 д., 3 сахь., 2 мин", "3 д., 3 сахь., 3 мин"]
+    },
+    {
+      "key": "ce/hour-minute-second",
+      "kind": "value",
+      "value": ["3 сахь., 3 мин, 1 с", "3 сахь., 3 мин, 2 с", "3 сахь., 3 мин, 3 с"]
+    },
+    {
+      "key": "ce/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 ш., 3 б., 3 кӀ., 1 д.", "3 ш., 3 б., 3 кӀ., 2 д.", "3 ш., 3 б., 3 кӀ., 3 д."]
+    },
+    {
+      "key": "ce/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 б., 3 кӀ., 3 д., 1 сахь.", "3 б., 3 кӀ., 3 д., 2 сахь.", "3 б., 3 кӀ., 3 д., 3 сахь."]
+    },
+    {
+      "key": "ce/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 кӀ., 3 д., 3 сахь., 1 мин", "3 кӀ., 3 д., 3 сахь., 2 мин", "3 кӀ., 3 д., 3 сахь., 3 мин"]
+    },
+    {
+      "key": "ce/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 д., 3 сахь., 3 мин, 1 с", "3 д., 3 сахь., 3 мин, 2 с", "3 д., 3 сахь., 3 мин, 3 с"]
+    },
+    {
+      "key": "ce/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 ш., 3 б., 3 кӀ., 3 д., 1 сахь.", "3 ш., 3 б., 3 кӀ., 3 д., 2 сахь.", "3 ш., 3 б., 3 кӀ., 3 д., 3 сахь."]
+    },
+    {
+      "key": "ce/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 б., 3 кӀ., 3 д., 3 сахь., 1 мин", "3 б., 3 кӀ., 3 д., 3 сахь., 2 мин", "3 б., 3 кӀ., 3 д., 3 сахь., 3 мин"]
+    },
+    {
+      "key": "ce/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 кӀ., 3 д., 3 сахь., 3 мин, 1 с", "3 кӀ., 3 д., 3 сахь., 3 мин, 2 с", "3 кӀ., 3 д., 3 сахь., 3 мин, 3 с"]
+    },
+    {
+      "key": "ce/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 ш., 3 б., 3 кӀ., 3 д., 3 сахь., 1 мин", "3 ш., 3 б., 3 кӀ., 3 д., 3 сахь., 2 мин", "3 ш., 3 б., 3 кӀ., 3 д., 3 сахь., 3 мин"]
+    },
+    {
+      "key": "ce/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 б., 3 кӀ., 3 д., 3 сахь., 3 мин, 1 с", "3 б., 3 кӀ., 3 д., 3 сахь., 3 мин, 2 с", "3 б., 3 кӀ., 3 д., 3 сахь., 3 мин, 3 с"]
+    },
+    {
+      "key": "ce/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 ш., 3 б., 3 кӀ., 3 д., 3 сахь., 3 мин, 1 с", "3 ш., 3 б., 3 кӀ., 3 д., 3 сахь., 3 мин, 2 с", "3 ш., 3 б., 3 кӀ., 3 д., 3 сахь., 3 мин, 3 с"]
+    },
+    {
+      "key": "de_AT/year-month",
+      "kind": "value",
+      "value": ["3J 1M", "3J 2M", "3J 3M"]
+    },
+    {
+      "key": "de_AT/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3M 1W", "3M 2W", "3M 3W"]
+    },
+    {
+      "key": "de_AT/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3W 1d", "3W 2d", "3W 3d"]
+    },
+    {
+      "key": "de_AT/day-hour",
+      "kind": "value",
+      "value": ["3d 1h", "3d 2h", "3d 3h"]
+    },
+    {
+      "key": "de_AT/hour-minute",
+      "kind": "value",
+      "value": ["3h 1min", "3h 2min", "3h 3min"]
+    },
+    {
+      "key": "de_AT/minute-second",
+      "kind": "value",
+      "value": ["3min 1s", "3min 2s", "3min 3s"]
+    },
+    {
+      "key": "de_AT/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3J 3M 1W", "3J 3M 2W", "3J 3M 3W"]
+    },
+    {
+      "key": "de_AT/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3M 3W 1d", "3M 3W 2d", "3M 3W 3d"]
+    },
+    {
+      "key": "de_AT/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3W 3d 1h", "3W 3d 2h", "3W 3d 3h"]
+    },
+    {
+      "key": "de_AT/day-hour-minute",
+      "kind": "value",
+      "value": ["3d 3h 1min", "3d 3h 2min", "3d 3h 3min"]
+    },
+    {
+      "key": "de_AT/hour-minute-second",
+      "kind": "value",
+      "value": ["3h 3min 1s", "3h 3min 2s", "3h 3min 3s"]
+    },
+    {
+      "key": "de_AT/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3J 3M 3W 1d", "3J 3M 3W 2d", "3J 3M 3W 3d"]
+    },
+    {
+      "key": "de_AT/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3M 3W 3d 1h", "3M 3W 3d 2h", "3M 3W 3d 3h"]
+    },
+    {
+      "key": "de_AT/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3W 3d 3h 1min", "3W 3d 3h 2min", "3W 3d 3h 3min"]
+    },
+    {
+      "key": "de_AT/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3d 3h 3min 1s", "3d 3h 3min 2s", "3d 3h 3min 3s"]
+    },
+    {
+      "key": "de_AT/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3J 3M 3W 3d 1h", "3J 3M 3W 3d 2h", "3J 3M 3W 3d 3h"]
+    },
+    {
+      "key": "de_AT/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3M 3W 3d 3h 1min", "3M 3W 3d 3h 2min", "3M 3W 3d 3h 3min"]
+    },
+    {
+      "key": "de_AT/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3W 3d 3h 3min 1s", "3W 3d 3h 3min 2s", "3W 3d 3h 3min 3s"]
+    },
+    {
+      "key": "de_AT/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3J 3M 3W 3d 3h 1min", "3J 3M 3W 3d 3h 2min", "3J 3M 3W 3d 3h 3min"]
+    },
+    {
+      "key": "de_AT/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3M 3W 3d 3h 3min 1s", "3M 3W 3d 3h 3min 2s", "3M 3W 3d 3h 3min 3s"]
+    },
+    {
+      "key": "de_AT/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3J 3M 3W 3d 3h 3min 1s", "3J 3M 3W 3d 3h 3min 2s", "3J 3M 3W 3d 3h 3min 3s"]
+    },
+    {
+      "key": "en_AE/year-month",
+      "kind": "value",
+      "value": ["3y 1mo", "3y 2mo", "3y 3mo"]
+    },
+    {
+      "key": "en_AE/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3mo 1w", "3mo 2w", "3mo 3w"]
+    },
+    {
+      "key": "en_AE/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3w 1d", "3w 2d", "3w 3d"]
+    },
+    {
+      "key": "en_AE/day-hour",
+      "kind": "value",
+      "value": ["3d 1h", "3d 2h", "3d 3h"]
+    },
+    {
+      "key": "en_AE/hour-minute",
+      "kind": "value",
+      "value": ["3h 1m", "3h 2m", "3h 3m"]
+    },
+    {
+      "key": "en_AE/minute-second",
+      "kind": "value",
+      "value": ["3m 1s", "3m 2s", "3m 3s"]
+    },
+    {
+      "key": "en_AE/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3y 3mo 1w", "3y 3mo 2w", "3y 3mo 3w"]
+    },
+    {
+      "key": "en_AE/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3mo 3w 1d", "3mo 3w 2d", "3mo 3w 3d"]
+    },
+    {
+      "key": "en_AE/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3w 3d 1h", "3w 3d 2h", "3w 3d 3h"]
+    },
+    {
+      "key": "en_AE/day-hour-minute",
+      "kind": "value",
+      "value": ["3d 3h 1m", "3d 3h 2m", "3d 3h 3m"]
+    },
+    {
+      "key": "en_AE/hour-minute-second",
+      "kind": "value",
+      "value": ["3h 3m 1s", "3h 3m 2s", "3h 3m 3s"]
+    },
+    {
+      "key": "en_AE/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3y 3mo 3w 1d", "3y 3mo 3w 2d", "3y 3mo 3w 3d"]
+    },
+    {
+      "key": "en_AE/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3mo 3w 3d 1h", "3mo 3w 3d 2h", "3mo 3w 3d 3h"]
+    },
+    {
+      "key": "en_AE/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3w 3d 3h 1m", "3w 3d 3h 2m", "3w 3d 3h 3m"]
+    },
+    {
+      "key": "en_AE/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3d 3h 3m 1s", "3d 3h 3m 2s", "3d 3h 3m 3s"]
+    },
+    {
+      "key": "en_AE/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3y 3mo 3w 3d 1h", "3y 3mo 3w 3d 2h", "3y 3mo 3w 3d 3h"]
+    },
+    {
+      "key": "en_AE/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3mo 3w 3d 3h 1m", "3mo 3w 3d 3h 2m", "3mo 3w 3d 3h 3m"]
+    },
+    {
+      "key": "en_AE/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3w 3d 3h 3m 1s", "3w 3d 3h 3m 2s", "3w 3d 3h 3m 3s"]
+    },
+    {
+      "key": "en_AE/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3y 3mo 3w 3d 3h 1m", "3y 3mo 3w 3d 3h 2m", "3y 3mo 3w 3d 3h 3m"]
+    },
+    {
+      "key": "en_AE/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3mo 3w 3d 3h 3m 1s", "3mo 3w 3d 3h 3m 2s", "3mo 3w 3d 3h 3m 3s"]
+    },
+    {
+      "key": "en_AE/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3y 3mo 3w 3d 3h 3m 1s", "3y 3mo 3w 3d 3h 3m 2s", "3y 3mo 3w 3d 3h 3m 3s"]
+    },
+    {
+      "key": "en_DG/year-month",
+      "kind": "value",
+      "value": ["3y 1mo", "3y 2mo", "3y 3mo"]
+    },
+    {
+      "key": "en_DG/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3mo 1w", "3mo 2w", "3mo 3w"]
+    },
+    {
+      "key": "en_DG/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3w 1d", "3w 2d", "3w 3d"]
+    },
+    {
+      "key": "en_DG/day-hour",
+      "kind": "value",
+      "value": ["3d 1h", "3d 2h", "3d 3h"]
+    },
+    {
+      "key": "en_DG/hour-minute",
+      "kind": "value",
+      "value": ["3h 1m", "3h 2m", "3h 3m"]
+    },
+    {
+      "key": "en_DG/minute-second",
+      "kind": "value",
+      "value": ["3m 1s", "3m 2s", "3m 3s"]
+    },
+    {
+      "key": "en_DG/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3y 3mo 1w", "3y 3mo 2w", "3y 3mo 3w"]
+    },
+    {
+      "key": "en_DG/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3mo 3w 1d", "3mo 3w 2d", "3mo 3w 3d"]
+    },
+    {
+      "key": "en_DG/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3w 3d 1h", "3w 3d 2h", "3w 3d 3h"]
+    },
+    {
+      "key": "en_DG/day-hour-minute",
+      "kind": "value",
+      "value": ["3d 3h 1m", "3d 3h 2m", "3d 3h 3m"]
+    },
+    {
+      "key": "en_DG/hour-minute-second",
+      "kind": "value",
+      "value": ["3h 3m 1s", "3h 3m 2s", "3h 3m 3s"]
+    },
+    {
+      "key": "en_DG/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3y 3mo 3w 1d", "3y 3mo 3w 2d", "3y 3mo 3w 3d"]
+    },
+    {
+      "key": "en_DG/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3mo 3w 3d 1h", "3mo 3w 3d 2h", "3mo 3w 3d 3h"]
+    },
+    {
+      "key": "en_DG/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3w 3d 3h 1m", "3w 3d 3h 2m", "3w 3d 3h 3m"]
+    },
+    {
+      "key": "en_DG/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3d 3h 3m 1s", "3d 3h 3m 2s", "3d 3h 3m 3s"]
+    },
+    {
+      "key": "en_DG/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3y 3mo 3w 3d 1h", "3y 3mo 3w 3d 2h", "3y 3mo 3w 3d 3h"]
+    },
+    {
+      "key": "en_DG/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3mo 3w 3d 3h 1m", "3mo 3w 3d 3h 2m", "3mo 3w 3d 3h 3m"]
+    },
+    {
+      "key": "en_DG/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3w 3d 3h 3m 1s", "3w 3d 3h 3m 2s", "3w 3d 3h 3m 3s"]
+    },
+    {
+      "key": "en_DG/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3y 3mo 3w 3d 3h 1m", "3y 3mo 3w 3d 3h 2m", "3y 3mo 3w 3d 3h 3m"]
+    },
+    {
+      "key": "en_DG/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3mo 3w 3d 3h 3m 1s", "3mo 3w 3d 3h 3m 2s", "3mo 3w 3d 3h 3m 3s"]
+    },
+    {
+      "key": "en_DG/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3y 3mo 3w 3d 3h 3m 1s", "3y 3mo 3w 3d 3h 3m 2s", "3y 3mo 3w 3d 3h 3m 3s"]
+    },
+    {
+      "key": "en_KN/year-month",
+      "kind": "value",
+      "value": ["3y 1mo", "3y 2mo", "3y 3mo"]
+    },
+    {
+      "key": "en_KN/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3mo 1w", "3mo 2w", "3mo 3w"]
+    },
+    {
+      "key": "en_KN/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3w 1d", "3w 2d", "3w 3d"]
+    },
+    {
+      "key": "en_KN/day-hour",
+      "kind": "value",
+      "value": ["3d 1h", "3d 2h", "3d 3h"]
+    },
+    {
+      "key": "en_KN/hour-minute",
+      "kind": "value",
+      "value": ["3h 1m", "3h 2m", "3h 3m"]
+    },
+    {
+      "key": "en_KN/minute-second",
+      "kind": "value",
+      "value": ["3m 1s", "3m 2s", "3m 3s"]
+    },
+    {
+      "key": "en_KN/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3y 3mo 1w", "3y 3mo 2w", "3y 3mo 3w"]
+    },
+    {
+      "key": "en_KN/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3mo 3w 1d", "3mo 3w 2d", "3mo 3w 3d"]
+    },
+    {
+      "key": "en_KN/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3w 3d 1h", "3w 3d 2h", "3w 3d 3h"]
+    },
+    {
+      "key": "en_KN/day-hour-minute",
+      "kind": "value",
+      "value": ["3d 3h 1m", "3d 3h 2m", "3d 3h 3m"]
+    },
+    {
+      "key": "en_KN/hour-minute-second",
+      "kind": "value",
+      "value": ["3h 3m 1s", "3h 3m 2s", "3h 3m 3s"]
+    },
+    {
+      "key": "en_KN/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3y 3mo 3w 1d", "3y 3mo 3w 2d", "3y 3mo 3w 3d"]
+    },
+    {
+      "key": "en_KN/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3mo 3w 3d 1h", "3mo 3w 3d 2h", "3mo 3w 3d 3h"]
+    },
+    {
+      "key": "en_KN/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3w 3d 3h 1m", "3w 3d 3h 2m", "3w 3d 3h 3m"]
+    },
+    {
+      "key": "en_KN/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3d 3h 3m 1s", "3d 3h 3m 2s", "3d 3h 3m 3s"]
+    },
+    {
+      "key": "en_KN/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3y 3mo 3w 3d 1h", "3y 3mo 3w 3d 2h", "3y 3mo 3w 3d 3h"]
+    },
+    {
+      "key": "en_KN/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3mo 3w 3d 3h 1m", "3mo 3w 3d 3h 2m", "3mo 3w 3d 3h 3m"]
+    },
+    {
+      "key": "en_KN/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3w 3d 3h 3m 1s", "3w 3d 3h 3m 2s", "3w 3d 3h 3m 3s"]
+    },
+    {
+      "key": "en_KN/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3y 3mo 3w 3d 3h 1m", "3y 3mo 3w 3d 3h 2m", "3y 3mo 3w 3d 3h 3m"]
+    },
+    {
+      "key": "en_KN/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3mo 3w 3d 3h 3m 1s", "3mo 3w 3d 3h 3m 2s", "3mo 3w 3d 3h 3m 3s"]
+    },
+    {
+      "key": "en_KN/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3y 3mo 3w 3d 3h 3m 1s", "3y 3mo 3w 3d 3h 3m 2s", "3y 3mo 3w 3d 3h 3m 3s"]
+    },
+    {
+      "key": "en_PN/year-month",
+      "kind": "value",
+      "value": ["3y 1mo", "3y 2mo", "3y 3mo"]
+    },
+    {
+      "key": "en_PN/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3mo 1w", "3mo 2w", "3mo 3w"]
+    },
+    {
+      "key": "en_PN/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3w 1d", "3w 2d", "3w 3d"]
+    },
+    {
+      "key": "en_PN/day-hour",
+      "kind": "value",
+      "value": ["3d 1h", "3d 2h", "3d 3h"]
+    },
+    {
+      "key": "en_PN/hour-minute",
+      "kind": "value",
+      "value": ["3h 1m", "3h 2m", "3h 3m"]
+    },
+    {
+      "key": "en_PN/minute-second",
+      "kind": "value",
+      "value": ["3m 1s", "3m 2s", "3m 3s"]
+    },
+    {
+      "key": "en_PN/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3y 3mo 1w", "3y 3mo 2w", "3y 3mo 3w"]
+    },
+    {
+      "key": "en_PN/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3mo 3w 1d", "3mo 3w 2d", "3mo 3w 3d"]
+    },
+    {
+      "key": "en_PN/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3w 3d 1h", "3w 3d 2h", "3w 3d 3h"]
+    },
+    {
+      "key": "en_PN/day-hour-minute",
+      "kind": "value",
+      "value": ["3d 3h 1m", "3d 3h 2m", "3d 3h 3m"]
+    },
+    {
+      "key": "en_PN/hour-minute-second",
+      "kind": "value",
+      "value": ["3h 3m 1s", "3h 3m 2s", "3h 3m 3s"]
+    },
+    {
+      "key": "en_PN/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3y 3mo 3w 1d", "3y 3mo 3w 2d", "3y 3mo 3w 3d"]
+    },
+    {
+      "key": "en_PN/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3mo 3w 3d 1h", "3mo 3w 3d 2h", "3mo 3w 3d 3h"]
+    },
+    {
+      "key": "en_PN/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3w 3d 3h 1m", "3w 3d 3h 2m", "3w 3d 3h 3m"]
+    },
+    {
+      "key": "en_PN/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3d 3h 3m 1s", "3d 3h 3m 2s", "3d 3h 3m 3s"]
+    },
+    {
+      "key": "en_PN/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3y 3mo 3w 3d 1h", "3y 3mo 3w 3d 2h", "3y 3mo 3w 3d 3h"]
+    },
+    {
+      "key": "en_PN/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3mo 3w 3d 3h 1m", "3mo 3w 3d 3h 2m", "3mo 3w 3d 3h 3m"]
+    },
+    {
+      "key": "en_PN/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3w 3d 3h 3m 1s", "3w 3d 3h 3m 2s", "3w 3d 3h 3m 3s"]
+    },
+    {
+      "key": "en_PN/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3y 3mo 3w 3d 3h 1m", "3y 3mo 3w 3d 3h 2m", "3y 3mo 3w 3d 3h 3m"]
+    },
+    {
+      "key": "en_PN/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3mo 3w 3d 3h 3m 1s", "3mo 3w 3d 3h 3m 2s", "3mo 3w 3d 3h 3m 3s"]
+    },
+    {
+      "key": "en_PN/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3y 3mo 3w 3d 3h 3m 1s", "3y 3mo 3w 3d 3h 3m 2s", "3y 3mo 3w 3d 3h 3m 3s"]
+    },
+    {
+      "key": "en_US_POSIX/year-month",
+      "kind": "value",
+      "value": ["3y 1mo", "3y 2mo", "3y 3mo"]
+    },
+    {
+      "key": "en_US_POSIX/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3mo 1w", "3mo 2w", "3mo 3w"]
+    },
+    {
+      "key": "en_US_POSIX/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3w 1d", "3w 2d", "3w 3d"]
+    },
+    {
+      "key": "en_US_POSIX/day-hour",
+      "kind": "value",
+      "value": ["3d 1h", "3d 2h", "3d 3h"]
+    },
+    {
+      "key": "en_US_POSIX/hour-minute",
+      "kind": "value",
+      "value": ["3h 1m", "3h 2m", "3h 3m"]
+    },
+    {
+      "key": "en_US_POSIX/minute-second",
+      "kind": "value",
+      "value": ["3m 1s", "3m 2s", "3m 3s"]
+    },
+    {
+      "key": "en_US_POSIX/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3y 3mo 1w", "3y 3mo 2w", "3y 3mo 3w"]
+    },
+    {
+      "key": "en_US_POSIX/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3mo 3w 1d", "3mo 3w 2d", "3mo 3w 3d"]
+    },
+    {
+      "key": "en_US_POSIX/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3w 3d 1h", "3w 3d 2h", "3w 3d 3h"]
+    },
+    {
+      "key": "en_US_POSIX/day-hour-minute",
+      "kind": "value",
+      "value": ["3d 3h 1m", "3d 3h 2m", "3d 3h 3m"]
+    },
+    {
+      "key": "en_US_POSIX/hour-minute-second",
+      "kind": "value",
+      "value": ["3h 3m 1s", "3h 3m 2s", "3h 3m 3s"]
+    },
+    {
+      "key": "en_US_POSIX/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3y 3mo 3w 1d", "3y 3mo 3w 2d", "3y 3mo 3w 3d"]
+    },
+    {
+      "key": "en_US_POSIX/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3mo 3w 3d 1h", "3mo 3w 3d 2h", "3mo 3w 3d 3h"]
+    },
+    {
+      "key": "en_US_POSIX/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3w 3d 3h 1m", "3w 3d 3h 2m", "3w 3d 3h 3m"]
+    },
+    {
+      "key": "en_US_POSIX/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3d 3h 3m 1s", "3d 3h 3m 2s", "3d 3h 3m 3s"]
+    },
+    {
+      "key": "en_US_POSIX/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3y 3mo 3w 3d 1h", "3y 3mo 3w 3d 2h", "3y 3mo 3w 3d 3h"]
+    },
+    {
+      "key": "en_US_POSIX/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3mo 3w 3d 3h 1m", "3mo 3w 3d 3h 2m", "3mo 3w 3d 3h 3m"]
+    },
+    {
+      "key": "en_US_POSIX/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3w 3d 3h 3m 1s", "3w 3d 3h 3m 2s", "3w 3d 3h 3m 3s"]
+    },
+    {
+      "key": "en_US_POSIX/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3y 3mo 3w 3d 3h 1m", "3y 3mo 3w 3d 3h 2m", "3y 3mo 3w 3d 3h 3m"]
+    },
+    {
+      "key": "en_US_POSIX/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3mo 3w 3d 3h 3m 1s", "3mo 3w 3d 3h 3m 2s", "3mo 3w 3d 3h 3m 3s"]
+    },
+    {
+      "key": "en_US_POSIX/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3y 3mo 3w 3d 3h 3m 1s", "3y 3mo 3w 3d 3h 3m 2s", "3y 3mo 3w 3d 3h 3m 3s"]
+    },
+    {
+      "key": "es_EC/year-month",
+      "kind": "value",
+      "value": ["3aa. 1m.", "3aa. 2mm.", "3aa. 3mm."]
+    },
+    {
+      "key": "es_EC/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3mm. 1sem.", "3mm. 2sems.", "3mm. 3sems."]
+    },
+    {
+      "key": "es_EC/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3sems. 1d.", "3sems. 2dd.", "3sems. 3dd."]
+    },
+    {
+      "key": "es_EC/day-hour",
+      "kind": "value",
+      "value": ["3dd. 1 h", "3dd. 2 h", "3dd. 3 h"]
+    },
+    {
+      "key": "es_EC/hour-minute",
+      "kind": "value",
+      "value": ["3 h 1 min", "3 h 2 min", "3 h 3 min"]
+    },
+    {
+      "key": "es_EC/minute-second",
+      "kind": "value",
+      "value": ["3 min 1 s", "3 min 2 s", "3 min 3 s"]
+    },
+    {
+      "key": "es_EC/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3aa. 3mm. 1sem.", "3aa. 3mm. 2sems.", "3aa. 3mm. 3sems."]
+    },
+    {
+      "key": "es_EC/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3mm. 3sems. 1d.", "3mm. 3sems. 2dd.", "3mm. 3sems. 3dd."]
+    },
+    {
+      "key": "es_EC/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3sems. 3dd. 1 h", "3sems. 3dd. 2 h", "3sems. 3dd. 3 h"]
+    },
+    {
+      "key": "es_EC/day-hour-minute",
+      "kind": "value",
+      "value": ["3dd. 3 h 1 min", "3dd. 3 h 2 min", "3dd. 3 h 3 min"]
+    },
+    {
+      "key": "es_EC/hour-minute-second",
+      "kind": "value",
+      "value": ["3 h 3 min 1 s", "3 h 3 min 2 s", "3 h 3 min 3 s"]
+    },
+    {
+      "key": "es_EC/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3aa. 3mm. 3sems. 1d.", "3aa. 3mm. 3sems. 2dd.", "3aa. 3mm. 3sems. 3dd."]
+    },
+    {
+      "key": "es_EC/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3mm. 3sems. 3dd. 1 h", "3mm. 3sems. 3dd. 2 h", "3mm. 3sems. 3dd. 3 h"]
+    },
+    {
+      "key": "es_EC/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3sems. 3dd. 3 h 1 min", "3sems. 3dd. 3 h 2 min", "3sems. 3dd. 3 h 3 min"]
+    },
+    {
+      "key": "es_EC/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3dd. 3 h 3 min 1 s", "3dd. 3 h 3 min 2 s", "3dd. 3 h 3 min 3 s"]
+    },
+    {
+      "key": "es_EC/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3aa. 3mm. 3sems. 3dd. 1 h", "3aa. 3mm. 3sems. 3dd. 2 h", "3aa. 3mm. 3sems. 3dd. 3 h"]
+    },
+    {
+      "key": "es_EC/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3mm. 3sems. 3dd. 3 h 1 min", "3mm. 3sems. 3dd. 3 h 2 min", "3mm. 3sems. 3dd. 3 h 3 min"]
+    },
+    {
+      "key": "es_EC/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3sems. 3dd. 3 h 3 min 1 s", "3sems. 3dd. 3 h 3 min 2 s", "3sems. 3dd. 3 h 3 min 3 s"]
+    },
+    {
+      "key": "es_EC/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3aa. 3mm. 3sems. 3dd. 3 h 1 min", "3aa. 3mm. 3sems. 3dd. 3 h 2 min", "3aa. 3mm. 3sems. 3dd. 3 h 3 min"]
+    },
+    {
+      "key": "es_EC/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3mm. 3sems. 3dd. 3 h 3 min 1 s", "3mm. 3sems. 3dd. 3 h 3 min 2 s", "3mm. 3sems. 3dd. 3 h 3 min 3 s"]
+    },
+    {
+      "key": "es_EC/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3aa. 3mm. 3sems. 3dd. 3 h 3 min 1 s", "3aa. 3mm. 3sems. 3dd. 3 h 3 min 2 s", "3aa. 3mm. 3sems. 3dd. 3 h 3 min 3 s"]
+    },
+    {
+      "key": "ewo/year-month",
+      "kind": "value",
+      "value": ["3 y, 1 m", "3 y, 2 m", "3 y, 3 m"]
+    },
+    {
+      "key": "ewo/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 m, 1 w", "3 m, 2 w", "3 m, 3 w"]
+    },
+    {
+      "key": "ewo/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 w, 1 d", "3 w, 2 d", "3 w, 3 d"]
+    },
+    {
+      "key": "ewo/day-hour",
+      "kind": "value",
+      "value": ["3 d, 1 h", "3 d, 2 h", "3 d, 3 h"]
+    },
+    {
+      "key": "ewo/hour-minute",
+      "kind": "value",
+      "value": ["3 h, 1 min", "3 h, 2 min", "3 h, 3 min"]
+    },
+    {
+      "key": "ewo/minute-second",
+      "kind": "value",
+      "value": ["3 min, 1 s", "3 min, 2 s", "3 min, 3 s"]
+    },
+    {
+      "key": "ewo/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 y, 3 m, 1 w", "3 y, 3 m, 2 w", "3 y, 3 m, 3 w"]
+    },
+    {
+      "key": "ewo/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 m, 3 w, 1 d", "3 m, 3 w, 2 d", "3 m, 3 w, 3 d"]
+    },
+    {
+      "key": "ewo/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 w, 3 d, 1 h", "3 w, 3 d, 2 h", "3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "ewo/day-hour-minute",
+      "kind": "value",
+      "value": ["3 d, 3 h, 1 min", "3 d, 3 h, 2 min", "3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "ewo/hour-minute-second",
+      "kind": "value",
+      "value": ["3 h, 3 min, 1 s", "3 h, 3 min, 2 s", "3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "ewo/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 1 d", "3 y, 3 m, 3 w, 2 d", "3 y, 3 m, 3 w, 3 d"]
+    },
+    {
+      "key": "ewo/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 1 h", "3 m, 3 w, 3 d, 2 h", "3 m, 3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "ewo/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 w, 3 d, 3 h, 1 min", "3 w, 3 d, 3 h, 2 min", "3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "ewo/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 d, 3 h, 3 min, 1 s", "3 d, 3 h, 3 min, 2 s", "3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "ewo/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 1 h", "3 y, 3 m, 3 w, 3 d, 2 h", "3 y, 3 m, 3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "ewo/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 3 h, 1 min", "3 m, 3 w, 3 d, 3 h, 2 min", "3 m, 3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "ewo/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 w, 3 d, 3 h, 3 min, 1 s", "3 w, 3 d, 3 h, 3 min, 2 s", "3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "ewo/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 3 h, 1 min", "3 y, 3 m, 3 w, 3 d, 3 h, 2 min", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "ewo/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 3 h, 3 min, 1 s", "3 m, 3 w, 3 d, 3 h, 3 min, 2 s", "3 m, 3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "ewo/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 1 s", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 2 s", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "fi/year-month",
+      "kind": "value",
+      "value": ["3 v 1 kk", "3 v 2 kk", "3 v 3 kk"]
+    },
+    {
+      "key": "fi/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 kk 1 vk", "3 kk 2 vk", "3 kk 3 vk"]
+    },
+    {
+      "key": "fi/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 vk 1 pv", "3 vk 2 pv", "3 vk 3 pv"]
+    },
+    {
+      "key": "fi/day-hour",
+      "kind": "value",
+      "value": ["3 pv 1 t", "3 pv 2 t", "3 pv 3 t"]
+    },
+    {
+      "key": "fi/hour-minute",
+      "kind": "value",
+      "value": ["3 t 1 min", "3 t 2 min", "3 t 3 min"]
+    },
+    {
+      "key": "fi/minute-second",
+      "kind": "value",
+      "value": ["3 min 1 s", "3 min 2 s", "3 min 3 s"]
+    },
+    {
+      "key": "fi/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 v 3 kk 1 vk", "3 v 3 kk 2 vk", "3 v 3 kk 3 vk"]
+    },
+    {
+      "key": "fi/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 kk 3 vk 1 pv", "3 kk 3 vk 2 pv", "3 kk 3 vk 3 pv"]
+    },
+    {
+      "key": "fi/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 vk 3 pv 1 t", "3 vk 3 pv 2 t", "3 vk 3 pv 3 t"]
+    },
+    {
+      "key": "fi/day-hour-minute",
+      "kind": "value",
+      "value": ["3 pv 3 t 1 min", "3 pv 3 t 2 min", "3 pv 3 t 3 min"]
+    },
+    {
+      "key": "fi/hour-minute-second",
+      "kind": "value",
+      "value": ["3 t 3 min 1 s", "3 t 3 min 2 s", "3 t 3 min 3 s"]
+    },
+    {
+      "key": "fi/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 v 3 kk 3 vk 1 pv", "3 v 3 kk 3 vk 2 pv", "3 v 3 kk 3 vk 3 pv"]
+    },
+    {
+      "key": "fi/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 kk 3 vk 3 pv 1 t", "3 kk 3 vk 3 pv 2 t", "3 kk 3 vk 3 pv 3 t"]
+    },
+    {
+      "key": "fi/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 vk 3 pv 3 t 1 min", "3 vk 3 pv 3 t 2 min", "3 vk 3 pv 3 t 3 min"]
+    },
+    {
+      "key": "fi/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 pv 3 t 3 min 1 s", "3 pv 3 t 3 min 2 s", "3 pv 3 t 3 min 3 s"]
+    },
+    {
+      "key": "fi/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 v 3 kk 3 vk 3 pv 1 t", "3 v 3 kk 3 vk 3 pv 2 t", "3 v 3 kk 3 vk 3 pv 3 t"]
+    },
+    {
+      "key": "fi/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 kk 3 vk 3 pv 3 t 1 min", "3 kk 3 vk 3 pv 3 t 2 min", "3 kk 3 vk 3 pv 3 t 3 min"]
+    },
+    {
+      "key": "fi/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 vk 3 pv 3 t 3 min 1 s", "3 vk 3 pv 3 t 3 min 2 s", "3 vk 3 pv 3 t 3 min 3 s"]
+    },
+    {
+      "key": "fi/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 v 3 kk 3 vk 3 pv 3 t 1 min", "3 v 3 kk 3 vk 3 pv 3 t 2 min", "3 v 3 kk 3 vk 3 pv 3 t 3 min"]
+    },
+    {
+      "key": "fi/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 kk 3 vk 3 pv 3 t 3 min 1 s", "3 kk 3 vk 3 pv 3 t 3 min 2 s", "3 kk 3 vk 3 pv 3 t 3 min 3 s"]
+    },
+    {
+      "key": "fi/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 v 3 kk 3 vk 3 pv 3 t 3 min 1 s", "3 v 3 kk 3 vk 3 pv 3 t 3 min 2 s", "3 v 3 kk 3 vk 3 pv 3 t 3 min 3 s"]
+    },
+    {
+      "key": "fr_MC/year-month",
+      "kind": "value",
+      "value": ["3a 1m", "3a 2m", "3a 3m"]
+    },
+    {
+      "key": "fr_MC/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3m 1sem", "3m 2sem", "3m 3sem"]
+    },
+    {
+      "key": "fr_MC/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3sem 1j", "3sem 2j", "3sem 3j"]
+    },
+    {
+      "key": "fr_MC/day-hour",
+      "kind": "value",
+      "value": ["3j 1h", "3j 2h", "3j 3h"]
+    },
+    {
+      "key": "fr_MC/hour-minute",
+      "kind": "value",
+      "value": ["3h 1min", "3h 2min", "3h 3min"]
+    },
+    {
+      "key": "fr_MC/minute-second",
+      "kind": "value",
+      "value": ["3min 1s", "3min 2s", "3min 3s"]
+    },
+    {
+      "key": "fr_MC/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3a 3m 1sem", "3a 3m 2sem", "3a 3m 3sem"]
+    },
+    {
+      "key": "fr_MC/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3m 3sem 1j", "3m 3sem 2j", "3m 3sem 3j"]
+    },
+    {
+      "key": "fr_MC/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3sem 3j 1h", "3sem 3j 2h", "3sem 3j 3h"]
+    },
+    {
+      "key": "fr_MC/day-hour-minute",
+      "kind": "value",
+      "value": ["3j 3h 1min", "3j 3h 2min", "3j 3h 3min"]
+    },
+    {
+      "key": "fr_MC/hour-minute-second",
+      "kind": "value",
+      "value": ["3h 3min 1s", "3h 3min 2s", "3h 3min 3s"]
+    },
+    {
+      "key": "fr_MC/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3a 3m 3sem 1j", "3a 3m 3sem 2j", "3a 3m 3sem 3j"]
+    },
+    {
+      "key": "fr_MC/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3m 3sem 3j 1h", "3m 3sem 3j 2h", "3m 3sem 3j 3h"]
+    },
+    {
+      "key": "fr_MC/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3sem 3j 3h 1min", "3sem 3j 3h 2min", "3sem 3j 3h 3min"]
+    },
+    {
+      "key": "fr_MC/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3j 3h 3min 1s", "3j 3h 3min 2s", "3j 3h 3min 3s"]
+    },
+    {
+      "key": "fr_MC/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3a 3m 3sem 3j 1h", "3a 3m 3sem 3j 2h", "3a 3m 3sem 3j 3h"]
+    },
+    {
+      "key": "fr_MC/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3m 3sem 3j 3h 1min", "3m 3sem 3j 3h 2min", "3m 3sem 3j 3h 3min"]
+    },
+    {
+      "key": "fr_MC/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3sem 3j 3h 3min 1s", "3sem 3j 3h 3min 2s", "3sem 3j 3h 3min 3s"]
+    },
+    {
+      "key": "fr_MC/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3a 3m 3sem 3j 3h 1min", "3a 3m 3sem 3j 3h 2min", "3a 3m 3sem 3j 3h 3min"]
+    },
+    {
+      "key": "fr_MC/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3m 3sem 3j 3h 3min 1s", "3m 3sem 3j 3h 3min 2s", "3m 3sem 3j 3h 3min 3s"]
+    },
+    {
+      "key": "fr_MC/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3a 3m 3sem 3j 3h 3min 1s", "3a 3m 3sem 3j 3h 3min 2s", "3a 3m 3sem 3j 3h 3min 3s"]
+    },
+    {
+      "key": "gd_GB/year-month",
+      "kind": "value",
+      "value": ["3bl 1m", "3bl 2m", "3bl 3m"]
+    },
+    {
+      "key": "gd_GB/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3m 1s", "3m 2s", "3m 3s"]
+    },
+    {
+      "key": "gd_GB/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3s 1là", "3s 2là", "3s 3là"]
+    },
+    {
+      "key": "gd_GB/day-hour",
+      "kind": "value",
+      "value": ["3là 1u", "3là 2u", "3là 3u"]
+    },
+    {
+      "key": "gd_GB/hour-minute",
+      "kind": "value",
+      "value": ["3u 1m", "3u 2m", "3u 3m"]
+    },
+    {
+      "key": "gd_GB/minute-second",
+      "kind": "value",
+      "value": ["3m 1d", "3m 2d", "3m 3d"]
+    },
+    {
+      "key": "gd_GB/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3bl 3m 1s", "3bl 3m 2s", "3bl 3m 3s"]
+    },
+    {
+      "key": "gd_GB/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3m 3s 1là", "3m 3s 2là", "3m 3s 3là"]
+    },
+    {
+      "key": "gd_GB/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3s 3là 1u", "3s 3là 2u", "3s 3là 3u"]
+    },
+    {
+      "key": "gd_GB/day-hour-minute",
+      "kind": "value",
+      "value": ["3là 3u 1m", "3là 3u 2m", "3là 3u 3m"]
+    },
+    {
+      "key": "gd_GB/hour-minute-second",
+      "kind": "value",
+      "value": ["3u 3m 1d", "3u 3m 2d", "3u 3m 3d"]
+    },
+    {
+      "key": "gd_GB/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3bl 3m 3s 1là", "3bl 3m 3s 2là", "3bl 3m 3s 3là"]
+    },
+    {
+      "key": "gd_GB/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3m 3s 3là 1u", "3m 3s 3là 2u", "3m 3s 3là 3u"]
+    },
+    {
+      "key": "gd_GB/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3s 3là 3u 1m", "3s 3là 3u 2m", "3s 3là 3u 3m"]
+    },
+    {
+      "key": "gd_GB/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3là 3u 3m 1d", "3là 3u 3m 2d", "3là 3u 3m 3d"]
+    },
+    {
+      "key": "gd_GB/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3bl 3m 3s 3là 1u", "3bl 3m 3s 3là 2u", "3bl 3m 3s 3là 3u"]
+    },
+    {
+      "key": "gd_GB/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3m 3s 3là 3u 1m", "3m 3s 3là 3u 2m", "3m 3s 3là 3u 3m"]
+    },
+    {
+      "key": "gd_GB/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3s 3là 3u 3m 1d", "3s 3là 3u 3m 2d", "3s 3là 3u 3m 3d"]
+    },
+    {
+      "key": "gd_GB/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3bl 3m 3s 3là 3u 1m", "3bl 3m 3s 3là 3u 2m", "3bl 3m 3s 3là 3u 3m"]
+    },
+    {
+      "key": "gd_GB/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3m 3s 3là 3u 3m 1d", "3m 3s 3là 3u 3m 2d", "3m 3s 3là 3u 3m 3d"]
+    },
+    {
+      "key": "gd_GB/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3bl 3m 3s 3là 3u 3m 1d", "3bl 3m 3s 3là 3u 3m 2d", "3bl 3m 3s 3là 3u 3m 3d"]
+    },
+    {
+      "key": "hmn_CN/year-month",
+      "kind": "value",
+      "value": ["3 y, 1 m", "3 y, 2 m", "3 y, 3 m"]
+    },
+    {
+      "key": "hmn_CN/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 m, 1 w", "3 m, 2 w", "3 m, 3 w"]
+    },
+    {
+      "key": "hmn_CN/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 w, 1 d", "3 w, 2 d", "3 w, 3 d"]
+    },
+    {
+      "key": "hmn_CN/day-hour",
+      "kind": "value",
+      "value": ["3 d, 1 h", "3 d, 2 h", "3 d, 3 h"]
+    },
+    {
+      "key": "hmn_CN/hour-minute",
+      "kind": "value",
+      "value": ["3 h, 1 min", "3 h, 2 min", "3 h, 3 min"]
+    },
+    {
+      "key": "hmn_CN/minute-second",
+      "kind": "value",
+      "value": ["3 min, 1 s", "3 min, 2 s", "3 min, 3 s"]
+    },
+    {
+      "key": "hmn_CN/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 y, 3 m, 1 w", "3 y, 3 m, 2 w", "3 y, 3 m, 3 w"]
+    },
+    {
+      "key": "hmn_CN/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 m, 3 w, 1 d", "3 m, 3 w, 2 d", "3 m, 3 w, 3 d"]
+    },
+    {
+      "key": "hmn_CN/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 w, 3 d, 1 h", "3 w, 3 d, 2 h", "3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "hmn_CN/day-hour-minute",
+      "kind": "value",
+      "value": ["3 d, 3 h, 1 min", "3 d, 3 h, 2 min", "3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "hmn_CN/hour-minute-second",
+      "kind": "value",
+      "value": ["3 h, 3 min, 1 s", "3 h, 3 min, 2 s", "3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "hmn_CN/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 1 d", "3 y, 3 m, 3 w, 2 d", "3 y, 3 m, 3 w, 3 d"]
+    },
+    {
+      "key": "hmn_CN/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 1 h", "3 m, 3 w, 3 d, 2 h", "3 m, 3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "hmn_CN/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 w, 3 d, 3 h, 1 min", "3 w, 3 d, 3 h, 2 min", "3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "hmn_CN/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 d, 3 h, 3 min, 1 s", "3 d, 3 h, 3 min, 2 s", "3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "hmn_CN/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 1 h", "3 y, 3 m, 3 w, 3 d, 2 h", "3 y, 3 m, 3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "hmn_CN/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 3 h, 1 min", "3 m, 3 w, 3 d, 3 h, 2 min", "3 m, 3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "hmn_CN/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 w, 3 d, 3 h, 3 min, 1 s", "3 w, 3 d, 3 h, 3 min, 2 s", "3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "hmn_CN/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 3 h, 1 min", "3 y, 3 m, 3 w, 3 d, 3 h, 2 min", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "hmn_CN/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 3 h, 3 min, 1 s", "3 m, 3 w, 3 d, 3 h, 3 min, 2 s", "3 m, 3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "hmn_CN/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 1 s", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 2 s", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "iu/year-month",
+      "kind": "value",
+      "value": ["3 y, 1 m", "3 y, 2 m", "3 y, 3 m"]
+    },
+    {
+      "key": "iu/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 m, 1 w", "3 m, 2 w", "3 m, 3 w"]
+    },
+    {
+      "key": "iu/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 w, 1 d", "3 w, 2 d", "3 w, 3 d"]
+    },
+    {
+      "key": "iu/day-hour",
+      "kind": "value",
+      "value": ["3 d, 1 h", "3 d, 2 h", "3 d, 3 h"]
+    },
+    {
+      "key": "iu/hour-minute",
+      "kind": "value",
+      "value": ["3 h, 1 min", "3 h, 2 min", "3 h, 3 min"]
+    },
+    {
+      "key": "iu/minute-second",
+      "kind": "value",
+      "value": ["3 min, 1 s", "3 min, 2 s", "3 min, 3 s"]
+    },
+    {
+      "key": "iu/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 y, 3 m, 1 w", "3 y, 3 m, 2 w", "3 y, 3 m, 3 w"]
+    },
+    {
+      "key": "iu/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 m, 3 w, 1 d", "3 m, 3 w, 2 d", "3 m, 3 w, 3 d"]
+    },
+    {
+      "key": "iu/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 w, 3 d, 1 h", "3 w, 3 d, 2 h", "3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "iu/day-hour-minute",
+      "kind": "value",
+      "value": ["3 d, 3 h, 1 min", "3 d, 3 h, 2 min", "3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "iu/hour-minute-second",
+      "kind": "value",
+      "value": ["3 h, 3 min, 1 s", "3 h, 3 min, 2 s", "3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "iu/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 1 d", "3 y, 3 m, 3 w, 2 d", "3 y, 3 m, 3 w, 3 d"]
+    },
+    {
+      "key": "iu/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 1 h", "3 m, 3 w, 3 d, 2 h", "3 m, 3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "iu/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 w, 3 d, 3 h, 1 min", "3 w, 3 d, 3 h, 2 min", "3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "iu/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 d, 3 h, 3 min, 1 s", "3 d, 3 h, 3 min, 2 s", "3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "iu/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 1 h", "3 y, 3 m, 3 w, 3 d, 2 h", "3 y, 3 m, 3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "iu/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 3 h, 1 min", "3 m, 3 w, 3 d, 3 h, 2 min", "3 m, 3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "iu/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 w, 3 d, 3 h, 3 min, 1 s", "3 w, 3 d, 3 h, 3 min, 2 s", "3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "iu/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 3 h, 1 min", "3 y, 3 m, 3 w, 3 d, 3 h, 2 min", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "iu/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 3 h, 3 min, 1 s", "3 m, 3 w, 3 d, 3 h, 3 min, 2 s", "3 m, 3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "iu/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 1 s", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 2 s", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "kk/year-month",
+      "kind": "value",
+      "value": ["3 ж. 1 ай", "3 ж. 2 ай", "3 ж. 3 ай"]
+    },
+    {
+      "key": "kk/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 ай 1 ап.", "3 ай 2 ап.", "3 ай 3 ап."]
+    },
+    {
+      "key": "kk/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 ап. 1 к.", "3 ап. 2 к.", "3 ап. 3 к."]
+    },
+    {
+      "key": "kk/day-hour",
+      "kind": "value",
+      "value": ["3 к. 1 сағ", "3 к. 2 сағ", "3 к. 3 сағ"]
+    },
+    {
+      "key": "kk/hour-minute",
+      "kind": "value",
+      "value": ["3 сағ 1 мин", "3 сағ 2 мин", "3 сағ 3 мин"]
+    },
+    {
+      "key": "kk/minute-second",
+      "kind": "value",
+      "value": ["3 мин 1 с", "3 мин 2 с", "3 мин 3 с"]
+    },
+    {
+      "key": "kk/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 ж. 3 ай 1 ап.", "3 ж. 3 ай 2 ап.", "3 ж. 3 ай 3 ап."]
+    },
+    {
+      "key": "kk/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 ай 3 ап. 1 к.", "3 ай 3 ап. 2 к.", "3 ай 3 ап. 3 к."]
+    },
+    {
+      "key": "kk/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 ап. 3 к. 1 сағ", "3 ап. 3 к. 2 сағ", "3 ап. 3 к. 3 сағ"]
+    },
+    {
+      "key": "kk/day-hour-minute",
+      "kind": "value",
+      "value": ["3 к. 3 сағ 1 мин", "3 к. 3 сағ 2 мин", "3 к. 3 сағ 3 мин"]
+    },
+    {
+      "key": "kk/hour-minute-second",
+      "kind": "value",
+      "value": ["3 сағ 3 мин 1 с", "3 сағ 3 мин 2 с", "3 сағ 3 мин 3 с"]
+    },
+    {
+      "key": "kk/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 ж. 3 ай 3 ап. 1 к.", "3 ж. 3 ай 3 ап. 2 к.", "3 ж. 3 ай 3 ап. 3 к."]
+    },
+    {
+      "key": "kk/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 ай 3 ап. 3 к. 1 сағ", "3 ай 3 ап. 3 к. 2 сағ", "3 ай 3 ап. 3 к. 3 сағ"]
+    },
+    {
+      "key": "kk/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 ап. 3 к. 3 сағ 1 мин", "3 ап. 3 к. 3 сағ 2 мин", "3 ап. 3 к. 3 сағ 3 мин"]
+    },
+    {
+      "key": "kk/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 к. 3 сағ 3 мин 1 с", "3 к. 3 сағ 3 мин 2 с", "3 к. 3 сағ 3 мин 3 с"]
+    },
+    {
+      "key": "kk/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 ж. 3 ай 3 ап. 3 к. 1 сағ", "3 ж. 3 ай 3 ап. 3 к. 2 сағ", "3 ж. 3 ай 3 ап. 3 к. 3 сағ"]
+    },
+    {
+      "key": "kk/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 ай 3 ап. 3 к. 3 сағ 1 мин", "3 ай 3 ап. 3 к. 3 сағ 2 мин", "3 ай 3 ап. 3 к. 3 сағ 3 мин"]
+    },
+    {
+      "key": "kk/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 ап. 3 к. 3 сағ 3 мин 1 с", "3 ап. 3 к. 3 сағ 3 мин 2 с", "3 ап. 3 к. 3 сағ 3 мин 3 с"]
+    },
+    {
+      "key": "kk/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 ж. 3 ай 3 ап. 3 к. 3 сағ 1 мин", "3 ж. 3 ай 3 ап. 3 к. 3 сағ 2 мин", "3 ж. 3 ай 3 ап. 3 к. 3 сағ 3 мин"]
+    },
+    {
+      "key": "kk/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 ай 3 ап. 3 к. 3 сағ 3 мин 1 с", "3 ай 3 ап. 3 к. 3 сағ 3 мин 2 с", "3 ай 3 ап. 3 к. 3 сағ 3 мин 3 с"]
+    },
+    {
+      "key": "kk/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 ж. 3 ай 3 ап. 3 к. 3 сағ 3 мин 1 с", "3 ж. 3 ай 3 ап. 3 к. 3 сағ 3 мин 2 с", "3 ж. 3 ай 3 ап. 3 к. 3 сағ 3 мин 3 с"]
+    },
+    {
+      "key": "ksb/year-month",
+      "kind": "value",
+      "value": ["3 y, 1 m", "3 y, 2 m", "3 y, 3 m"]
+    },
+    {
+      "key": "ksb/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 m, 1 w", "3 m, 2 w", "3 m, 3 w"]
+    },
+    {
+      "key": "ksb/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 w, 1 d", "3 w, 2 d", "3 w, 3 d"]
+    },
+    {
+      "key": "ksb/day-hour",
+      "kind": "value",
+      "value": ["3 d, 1 h", "3 d, 2 h", "3 d, 3 h"]
+    },
+    {
+      "key": "ksb/hour-minute",
+      "kind": "value",
+      "value": ["3 h, 1 min", "3 h, 2 min", "3 h, 3 min"]
+    },
+    {
+      "key": "ksb/minute-second",
+      "kind": "value",
+      "value": ["3 min, 1 s", "3 min, 2 s", "3 min, 3 s"]
+    },
+    {
+      "key": "ksb/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 y, 3 m, 1 w", "3 y, 3 m, 2 w", "3 y, 3 m, 3 w"]
+    },
+    {
+      "key": "ksb/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 m, 3 w, 1 d", "3 m, 3 w, 2 d", "3 m, 3 w, 3 d"]
+    },
+    {
+      "key": "ksb/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 w, 3 d, 1 h", "3 w, 3 d, 2 h", "3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "ksb/day-hour-minute",
+      "kind": "value",
+      "value": ["3 d, 3 h, 1 min", "3 d, 3 h, 2 min", "3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "ksb/hour-minute-second",
+      "kind": "value",
+      "value": ["3 h, 3 min, 1 s", "3 h, 3 min, 2 s", "3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "ksb/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 1 d", "3 y, 3 m, 3 w, 2 d", "3 y, 3 m, 3 w, 3 d"]
+    },
+    {
+      "key": "ksb/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 1 h", "3 m, 3 w, 3 d, 2 h", "3 m, 3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "ksb/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 w, 3 d, 3 h, 1 min", "3 w, 3 d, 3 h, 2 min", "3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "ksb/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 d, 3 h, 3 min, 1 s", "3 d, 3 h, 3 min, 2 s", "3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "ksb/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 1 h", "3 y, 3 m, 3 w, 3 d, 2 h", "3 y, 3 m, 3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "ksb/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 3 h, 1 min", "3 m, 3 w, 3 d, 3 h, 2 min", "3 m, 3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "ksb/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 w, 3 d, 3 h, 3 min, 1 s", "3 w, 3 d, 3 h, 3 min, 2 s", "3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "ksb/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 3 h, 1 min", "3 y, 3 m, 3 w, 3 d, 3 h, 2 min", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "ksb/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 3 h, 3 min, 1 s", "3 m, 3 w, 3 d, 3 h, 3 min, 2 s", "3 m, 3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "ksb/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 1 s", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 2 s", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "lmo_IT/year-month",
+      "kind": "value",
+      "value": ["3 y, 1 m", "3 y, 2 m", "3 y, 3 m"]
+    },
+    {
+      "key": "lmo_IT/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 m, 1 w", "3 m, 2 w", "3 m, 3 w"]
+    },
+    {
+      "key": "lmo_IT/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 w, 1 d", "3 w, 2 d", "3 w, 3 d"]
+    },
+    {
+      "key": "lmo_IT/day-hour",
+      "kind": "value",
+      "value": ["3 d, 1 h", "3 d, 2 h", "3 d, 3 h"]
+    },
+    {
+      "key": "lmo_IT/hour-minute",
+      "kind": "value",
+      "value": ["3 h, 1 min", "3 h, 2 min", "3 h, 3 min"]
+    },
+    {
+      "key": "lmo_IT/minute-second",
+      "kind": "value",
+      "value": ["3 min, 1 s", "3 min, 2 s", "3 min, 3 s"]
+    },
+    {
+      "key": "lmo_IT/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 y, 3 m, 1 w", "3 y, 3 m, 2 w", "3 y, 3 m, 3 w"]
+    },
+    {
+      "key": "lmo_IT/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 m, 3 w, 1 d", "3 m, 3 w, 2 d", "3 m, 3 w, 3 d"]
+    },
+    {
+      "key": "lmo_IT/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 w, 3 d, 1 h", "3 w, 3 d, 2 h", "3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "lmo_IT/day-hour-minute",
+      "kind": "value",
+      "value": ["3 d, 3 h, 1 min", "3 d, 3 h, 2 min", "3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "lmo_IT/hour-minute-second",
+      "kind": "value",
+      "value": ["3 h, 3 min, 1 s", "3 h, 3 min, 2 s", "3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "lmo_IT/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 1 d", "3 y, 3 m, 3 w, 2 d", "3 y, 3 m, 3 w, 3 d"]
+    },
+    {
+      "key": "lmo_IT/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 1 h", "3 m, 3 w, 3 d, 2 h", "3 m, 3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "lmo_IT/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 w, 3 d, 3 h, 1 min", "3 w, 3 d, 3 h, 2 min", "3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "lmo_IT/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 d, 3 h, 3 min, 1 s", "3 d, 3 h, 3 min, 2 s", "3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "lmo_IT/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 1 h", "3 y, 3 m, 3 w, 3 d, 2 h", "3 y, 3 m, 3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "lmo_IT/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 3 h, 1 min", "3 m, 3 w, 3 d, 3 h, 2 min", "3 m, 3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "lmo_IT/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 w, 3 d, 3 h, 3 min, 1 s", "3 w, 3 d, 3 h, 3 min, 2 s", "3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "lmo_IT/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 3 h, 1 min", "3 y, 3 m, 3 w, 3 d, 3 h, 2 min", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "lmo_IT/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 3 h, 3 min, 1 s", "3 m, 3 w, 3 d, 3 h, 3 min, 2 s", "3 m, 3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "lmo_IT/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 1 s", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 2 s", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "mg_MG/year-month",
+      "kind": "value",
+      "value": ["3 y, 1 m", "3 y, 2 m", "3 y, 3 m"]
+    },
+    {
+      "key": "mg_MG/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 m, 1 w", "3 m, 2 w", "3 m, 3 w"]
+    },
+    {
+      "key": "mg_MG/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 w, 1 d", "3 w, 2 d", "3 w, 3 d"]
+    },
+    {
+      "key": "mg_MG/day-hour",
+      "kind": "value",
+      "value": ["3 d, 1 h", "3 d, 2 h", "3 d, 3 h"]
+    },
+    {
+      "key": "mg_MG/hour-minute",
+      "kind": "value",
+      "value": ["3 h, 1 min", "3 h, 2 min", "3 h, 3 min"]
+    },
+    {
+      "key": "mg_MG/minute-second",
+      "kind": "value",
+      "value": ["3 min, 1 s", "3 min, 2 s", "3 min, 3 s"]
+    },
+    {
+      "key": "mg_MG/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 y, 3 m, 1 w", "3 y, 3 m, 2 w", "3 y, 3 m, 3 w"]
+    },
+    {
+      "key": "mg_MG/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 m, 3 w, 1 d", "3 m, 3 w, 2 d", "3 m, 3 w, 3 d"]
+    },
+    {
+      "key": "mg_MG/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 w, 3 d, 1 h", "3 w, 3 d, 2 h", "3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "mg_MG/day-hour-minute",
+      "kind": "value",
+      "value": ["3 d, 3 h, 1 min", "3 d, 3 h, 2 min", "3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "mg_MG/hour-minute-second",
+      "kind": "value",
+      "value": ["3 h, 3 min, 1 s", "3 h, 3 min, 2 s", "3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "mg_MG/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 1 d", "3 y, 3 m, 3 w, 2 d", "3 y, 3 m, 3 w, 3 d"]
+    },
+    {
+      "key": "mg_MG/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 1 h", "3 m, 3 w, 3 d, 2 h", "3 m, 3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "mg_MG/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 w, 3 d, 3 h, 1 min", "3 w, 3 d, 3 h, 2 min", "3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "mg_MG/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 d, 3 h, 3 min, 1 s", "3 d, 3 h, 3 min, 2 s", "3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "mg_MG/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 1 h", "3 y, 3 m, 3 w, 3 d, 2 h", "3 y, 3 m, 3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "mg_MG/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 3 h, 1 min", "3 m, 3 w, 3 d, 3 h, 2 min", "3 m, 3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "mg_MG/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 w, 3 d, 3 h, 3 min, 1 s", "3 w, 3 d, 3 h, 3 min, 2 s", "3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "mg_MG/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 3 h, 1 min", "3 y, 3 m, 3 w, 3 d, 3 h, 2 min", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "mg_MG/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 3 h, 3 min, 1 s", "3 m, 3 w, 3 d, 3 h, 3 min, 2 s", "3 m, 3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "mg_MG/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 1 s", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 2 s", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "ms_MY/year-month",
+      "kind": "value",
+      "value": ["3thn 1bln", "3thn 2bln", "3thn 3bln"]
+    },
+    {
+      "key": "ms_MY/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3bln 1mgu", "3bln 2mgu", "3bln 3mgu"]
+    },
+    {
+      "key": "ms_MY/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3mgu 1h", "3mgu 2h", "3mgu 3h"]
+    },
+    {
+      "key": "ms_MY/day-hour",
+      "kind": "value",
+      "value": ["3h 1j", "3h 2j", "3h 3j"]
+    },
+    {
+      "key": "ms_MY/hour-minute",
+      "kind": "value",
+      "value": ["3j 1m", "3j 2m", "3j 3m"]
+    },
+    {
+      "key": "ms_MY/minute-second",
+      "kind": "value",
+      "value": ["3m 1s", "3m 2s", "3m 3s"]
+    },
+    {
+      "key": "ms_MY/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3thn 3bln 1mgu", "3thn 3bln 2mgu", "3thn 3bln 3mgu"]
+    },
+    {
+      "key": "ms_MY/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3bln 3mgu 1h", "3bln 3mgu 2h", "3bln 3mgu 3h"]
+    },
+    {
+      "key": "ms_MY/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3mgu 3h 1j", "3mgu 3h 2j", "3mgu 3h 3j"]
+    },
+    {
+      "key": "ms_MY/day-hour-minute",
+      "kind": "value",
+      "value": ["3h 3j 1m", "3h 3j 2m", "3h 3j 3m"]
+    },
+    {
+      "key": "ms_MY/hour-minute-second",
+      "kind": "value",
+      "value": ["3j 3m 1s", "3j 3m 2s", "3j 3m 3s"]
+    },
+    {
+      "key": "ms_MY/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3thn 3bln 3mgu 1h", "3thn 3bln 3mgu 2h", "3thn 3bln 3mgu 3h"]
+    },
+    {
+      "key": "ms_MY/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3bln 3mgu 3h 1j", "3bln 3mgu 3h 2j", "3bln 3mgu 3h 3j"]
+    },
+    {
+      "key": "ms_MY/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3mgu 3h 3j 1m", "3mgu 3h 3j 2m", "3mgu 3h 3j 3m"]
+    },
+    {
+      "key": "ms_MY/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3h 3j 3m 1s", "3h 3j 3m 2s", "3h 3j 3m 3s"]
+    },
+    {
+      "key": "ms_MY/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3thn 3bln 3mgu 3h 1j", "3thn 3bln 3mgu 3h 2j", "3thn 3bln 3mgu 3h 3j"]
+    },
+    {
+      "key": "ms_MY/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3bln 3mgu 3h 3j 1m", "3bln 3mgu 3h 3j 2m", "3bln 3mgu 3h 3j 3m"]
+    },
+    {
+      "key": "ms_MY/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3mgu 3h 3j 3m 1s", "3mgu 3h 3j 3m 2s", "3mgu 3h 3j 3m 3s"]
+    },
+    {
+      "key": "ms_MY/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3thn 3bln 3mgu 3h 3j 1m", "3thn 3bln 3mgu 3h 3j 2m", "3thn 3bln 3mgu 3h 3j 3m"]
+    },
+    {
+      "key": "ms_MY/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3bln 3mgu 3h 3j 3m 1s", "3bln 3mgu 3h 3j 3m 2s", "3bln 3mgu 3h 3j 3m 3s"]
+    },
+    {
+      "key": "ms_MY/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3thn 3bln 3mgu 3h 3j 3m 1s", "3thn 3bln 3mgu 3h 3j 3m 2s", "3thn 3bln 3mgu 3h 3j 3m 3s"]
+    },
+    {
+      "key": "nl_CW/year-month",
+      "kind": "value",
+      "value": ["3 jr, 1 m", "3 jr, 2 m", "3 jr, 3 m"]
+    },
+    {
+      "key": "nl_CW/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 m, 1 w", "3 m, 2 w", "3 m, 3 w"]
+    },
+    {
+      "key": "nl_CW/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 w, 1 d", "3 w, 2 d", "3 w, 3 d"]
+    },
+    {
+      "key": "nl_CW/day-hour",
+      "kind": "value",
+      "value": ["3 d, 1 u", "3 d, 2 u", "3 d, 3 u"]
+    },
+    {
+      "key": "nl_CW/hour-minute",
+      "kind": "value",
+      "value": ["3 u, 1 m", "3 u, 2 m", "3 u, 3 m"]
+    },
+    {
+      "key": "nl_CW/minute-second",
+      "kind": "value",
+      "value": ["3 m, 1 s", "3 m, 2 s", "3 m, 3 s"]
+    },
+    {
+      "key": "nl_CW/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 jr, 3 m, 1 w", "3 jr, 3 m, 2 w", "3 jr, 3 m, 3 w"]
+    },
+    {
+      "key": "nl_CW/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 m, 3 w, 1 d", "3 m, 3 w, 2 d", "3 m, 3 w, 3 d"]
+    },
+    {
+      "key": "nl_CW/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 w, 3 d, 1 u", "3 w, 3 d, 2 u", "3 w, 3 d, 3 u"]
+    },
+    {
+      "key": "nl_CW/day-hour-minute",
+      "kind": "value",
+      "value": ["3 d, 3 u, 1 m", "3 d, 3 u, 2 m", "3 d, 3 u, 3 m"]
+    },
+    {
+      "key": "nl_CW/hour-minute-second",
+      "kind": "value",
+      "value": ["3 u, 3 m, 1 s", "3 u, 3 m, 2 s", "3 u, 3 m, 3 s"]
+    },
+    {
+      "key": "nl_CW/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 jr, 3 m, 3 w, 1 d", "3 jr, 3 m, 3 w, 2 d", "3 jr, 3 m, 3 w, 3 d"]
+    },
+    {
+      "key": "nl_CW/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 1 u", "3 m, 3 w, 3 d, 2 u", "3 m, 3 w, 3 d, 3 u"]
+    },
+    {
+      "key": "nl_CW/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 w, 3 d, 3 u, 1 m", "3 w, 3 d, 3 u, 2 m", "3 w, 3 d, 3 u, 3 m"]
+    },
+    {
+      "key": "nl_CW/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 d, 3 u, 3 m, 1 s", "3 d, 3 u, 3 m, 2 s", "3 d, 3 u, 3 m, 3 s"]
+    },
+    {
+      "key": "nl_CW/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 jr, 3 m, 3 w, 3 d, 1 u", "3 jr, 3 m, 3 w, 3 d, 2 u", "3 jr, 3 m, 3 w, 3 d, 3 u"]
+    },
+    {
+      "key": "nl_CW/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 3 u, 1 m", "3 m, 3 w, 3 d, 3 u, 2 m", "3 m, 3 w, 3 d, 3 u, 3 m"]
+    },
+    {
+      "key": "nl_CW/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 w, 3 d, 3 u, 3 m, 1 s", "3 w, 3 d, 3 u, 3 m, 2 s", "3 w, 3 d, 3 u, 3 m, 3 s"]
+    },
+    {
+      "key": "nl_CW/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 jr, 3 m, 3 w, 3 d, 3 u, 1 m", "3 jr, 3 m, 3 w, 3 d, 3 u, 2 m", "3 jr, 3 m, 3 w, 3 d, 3 u, 3 m"]
+    },
+    {
+      "key": "nl_CW/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 3 u, 3 m, 1 s", "3 m, 3 w, 3 d, 3 u, 3 m, 2 s", "3 m, 3 w, 3 d, 3 u, 3 m, 3 s"]
+    },
+    {
+      "key": "nl_CW/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 jr, 3 m, 3 w, 3 d, 3 u, 3 m, 1 s", "3 jr, 3 m, 3 w, 3 d, 3 u, 3 m, 2 s", "3 jr, 3 m, 3 w, 3 d, 3 u, 3 m, 3 s"]
+    },
+    {
+      "key": "om_KE/year-month",
+      "kind": "value",
+      "value": ["3 y, 1 m", "3 y, 2 m", "3 y, 3 m"]
+    },
+    {
+      "key": "om_KE/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 m, 1 w", "3 m, 2 w", "3 m, 3 w"]
+    },
+    {
+      "key": "om_KE/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 w, 1 d", "3 w, 2 d", "3 w, 3 d"]
+    },
+    {
+      "key": "om_KE/day-hour",
+      "kind": "value",
+      "value": ["3 d, 1 h", "3 d, 2 h", "3 d, 3 h"]
+    },
+    {
+      "key": "om_KE/hour-minute",
+      "kind": "value",
+      "value": ["3 h, 1 min", "3 h, 2 min", "3 h, 3 min"]
+    },
+    {
+      "key": "om_KE/minute-second",
+      "kind": "value",
+      "value": ["3 min, 1 s", "3 min, 2 s", "3 min, 3 s"]
+    },
+    {
+      "key": "om_KE/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 y, 3 m, 1 w", "3 y, 3 m, 2 w", "3 y, 3 m, 3 w"]
+    },
+    {
+      "key": "om_KE/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 m, 3 w, 1 d", "3 m, 3 w, 2 d", "3 m, 3 w, 3 d"]
+    },
+    {
+      "key": "om_KE/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 w, 3 d, 1 h", "3 w, 3 d, 2 h", "3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "om_KE/day-hour-minute",
+      "kind": "value",
+      "value": ["3 d, 3 h, 1 min", "3 d, 3 h, 2 min", "3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "om_KE/hour-minute-second",
+      "kind": "value",
+      "value": ["3 h, 3 min, 1 s", "3 h, 3 min, 2 s", "3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "om_KE/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 1 d", "3 y, 3 m, 3 w, 2 d", "3 y, 3 m, 3 w, 3 d"]
+    },
+    {
+      "key": "om_KE/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 1 h", "3 m, 3 w, 3 d, 2 h", "3 m, 3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "om_KE/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 w, 3 d, 3 h, 1 min", "3 w, 3 d, 3 h, 2 min", "3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "om_KE/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 d, 3 h, 3 min, 1 s", "3 d, 3 h, 3 min, 2 s", "3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "om_KE/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 1 h", "3 y, 3 m, 3 w, 3 d, 2 h", "3 y, 3 m, 3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "om_KE/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 3 h, 1 min", "3 m, 3 w, 3 d, 3 h, 2 min", "3 m, 3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "om_KE/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 w, 3 d, 3 h, 3 min, 1 s", "3 w, 3 d, 3 h, 3 min, 2 s", "3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "om_KE/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 3 h, 1 min", "3 y, 3 m, 3 w, 3 d, 3 h, 2 min", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "om_KE/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 3 h, 3 min, 1 s", "3 m, 3 w, 3 d, 3 h, 3 min, 2 s", "3 m, 3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "om_KE/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 1 s", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 2 s", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "pt_GW/year-month",
+      "kind": "value",
+      "value": ["3 anos 1 mês", "3 anos 2 meses", "3 anos 3 meses"]
+    },
+    {
+      "key": "pt_GW/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 meses 1 sem.", "3 meses 2 sem.", "3 meses 3 sem."]
+    },
+    {
+      "key": "pt_GW/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 sem. 1 dia", "3 sem. 2 dias", "3 sem. 3 dias"]
+    },
+    {
+      "key": "pt_GW/day-hour",
+      "kind": "value",
+      "value": ["3 dias 1h", "3 dias 2h", "3 dias 3h"]
+    },
+    {
+      "key": "pt_GW/hour-minute",
+      "kind": "value",
+      "value": ["3h 1min", "3h 2min", "3h 3min"]
+    },
+    {
+      "key": "pt_GW/minute-second",
+      "kind": "value",
+      "value": ["3min 1s", "3min 2s", "3min 3s"]
+    },
+    {
+      "key": "pt_GW/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 anos 3 meses 1 sem.", "3 anos 3 meses 2 sem.", "3 anos 3 meses 3 sem."]
+    },
+    {
+      "key": "pt_GW/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 meses 3 sem. 1 dia", "3 meses 3 sem. 2 dias", "3 meses 3 sem. 3 dias"]
+    },
+    {
+      "key": "pt_GW/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 sem. 3 dias 1h", "3 sem. 3 dias 2h", "3 sem. 3 dias 3h"]
+    },
+    {
+      "key": "pt_GW/day-hour-minute",
+      "kind": "value",
+      "value": ["3 dias 3h 1min", "3 dias 3h 2min", "3 dias 3h 3min"]
+    },
+    {
+      "key": "pt_GW/hour-minute-second",
+      "kind": "value",
+      "value": ["3h 3min 1s", "3h 3min 2s", "3h 3min 3s"]
+    },
+    {
+      "key": "pt_GW/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 anos 3 meses 3 sem. 1 dia", "3 anos 3 meses 3 sem. 2 dias", "3 anos 3 meses 3 sem. 3 dias"]
+    },
+    {
+      "key": "pt_GW/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 meses 3 sem. 3 dias 1h", "3 meses 3 sem. 3 dias 2h", "3 meses 3 sem. 3 dias 3h"]
+    },
+    {
+      "key": "pt_GW/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 sem. 3 dias 3h 1min", "3 sem. 3 dias 3h 2min", "3 sem. 3 dias 3h 3min"]
+    },
+    {
+      "key": "pt_GW/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 dias 3h 3min 1s", "3 dias 3h 3min 2s", "3 dias 3h 3min 3s"]
+    },
+    {
+      "key": "pt_GW/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 anos 3 meses 3 sem. 3 dias 1h", "3 anos 3 meses 3 sem. 3 dias 2h", "3 anos 3 meses 3 sem. 3 dias 3h"]
+    },
+    {
+      "key": "pt_GW/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 meses 3 sem. 3 dias 3h 1min", "3 meses 3 sem. 3 dias 3h 2min", "3 meses 3 sem. 3 dias 3h 3min"]
+    },
+    {
+      "key": "pt_GW/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 sem. 3 dias 3h 3min 1s", "3 sem. 3 dias 3h 3min 2s", "3 sem. 3 dias 3h 3min 3s"]
+    },
+    {
+      "key": "pt_GW/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 anos 3 meses 3 sem. 3 dias 3h 1min", "3 anos 3 meses 3 sem. 3 dias 3h 2min", "3 anos 3 meses 3 sem. 3 dias 3h 3min"]
+    },
+    {
+      "key": "pt_GW/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 meses 3 sem. 3 dias 3h 3min 1s", "3 meses 3 sem. 3 dias 3h 3min 2s", "3 meses 3 sem. 3 dias 3h 3min 3s"]
+    },
+    {
+      "key": "pt_GW/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 anos 3 meses 3 sem. 3 dias 3h 3min 1s", "3 anos 3 meses 3 sem. 3 dias 3h 3min 2s", "3 anos 3 meses 3 sem. 3 dias 3h 3min 3s"]
+    },
+    {
+      "key": "ru_KG/year-month",
+      "kind": "value",
+      "value": ["3 г. 1 м.", "3 г. 2 м.", "3 г. 3 м."]
+    },
+    {
+      "key": "ru_KG/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 м. 1 н.", "3 м. 2 н.", "3 м. 3 н."]
+    },
+    {
+      "key": "ru_KG/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 н. 1 д.", "3 н. 2 д.", "3 н. 3 д."]
+    },
+    {
+      "key": "ru_KG/day-hour",
+      "kind": "value",
+      "value": ["3 д. 1 ч", "3 д. 2 ч", "3 д. 3 ч"]
+    },
+    {
+      "key": "ru_KG/hour-minute",
+      "kind": "value",
+      "value": ["3 ч 1 мин", "3 ч 2 мин", "3 ч 3 мин"]
+    },
+    {
+      "key": "ru_KG/minute-second",
+      "kind": "value",
+      "value": ["3 мин 1 с", "3 мин 2 с", "3 мин 3 с"]
+    },
+    {
+      "key": "ru_KG/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 г. 3 м. 1 н.", "3 г. 3 м. 2 н.", "3 г. 3 м. 3 н."]
+    },
+    {
+      "key": "ru_KG/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 м. 3 н. 1 д.", "3 м. 3 н. 2 д.", "3 м. 3 н. 3 д."]
+    },
+    {
+      "key": "ru_KG/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 н. 3 д. 1 ч", "3 н. 3 д. 2 ч", "3 н. 3 д. 3 ч"]
+    },
+    {
+      "key": "ru_KG/day-hour-minute",
+      "kind": "value",
+      "value": ["3 д. 3 ч 1 мин", "3 д. 3 ч 2 мин", "3 д. 3 ч 3 мин"]
+    },
+    {
+      "key": "ru_KG/hour-minute-second",
+      "kind": "value",
+      "value": ["3 ч 3 мин 1 с", "3 ч 3 мин 2 с", "3 ч 3 мин 3 с"]
+    },
+    {
+      "key": "ru_KG/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 г. 3 м. 3 н. 1 д.", "3 г. 3 м. 3 н. 2 д.", "3 г. 3 м. 3 н. 3 д."]
+    },
+    {
+      "key": "ru_KG/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 м. 3 н. 3 д. 1 ч", "3 м. 3 н. 3 д. 2 ч", "3 м. 3 н. 3 д. 3 ч"]
+    },
+    {
+      "key": "ru_KG/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 н. 3 д. 3 ч 1 мин", "3 н. 3 д. 3 ч 2 мин", "3 н. 3 д. 3 ч 3 мин"]
+    },
+    {
+      "key": "ru_KG/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 д. 3 ч 3 мин 1 с", "3 д. 3 ч 3 мин 2 с", "3 д. 3 ч 3 мин 3 с"]
+    },
+    {
+      "key": "ru_KG/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 г. 3 м. 3 н. 3 д. 1 ч", "3 г. 3 м. 3 н. 3 д. 2 ч", "3 г. 3 м. 3 н. 3 д. 3 ч"]
+    },
+    {
+      "key": "ru_KG/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 м. 3 н. 3 д. 3 ч 1 мин", "3 м. 3 н. 3 д. 3 ч 2 мин", "3 м. 3 н. 3 д. 3 ч 3 мин"]
+    },
+    {
+      "key": "ru_KG/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 н. 3 д. 3 ч 3 мин 1 с", "3 н. 3 д. 3 ч 3 мин 2 с", "3 н. 3 д. 3 ч 3 мин 3 с"]
+    },
+    {
+      "key": "ru_KG/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 г. 3 м. 3 н. 3 д. 3 ч 1 мин", "3 г. 3 м. 3 н. 3 д. 3 ч 2 мин", "3 г. 3 м. 3 н. 3 д. 3 ч 3 мин"]
+    },
+    {
+      "key": "ru_KG/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 м. 3 н. 3 д. 3 ч 3 мин 1 с", "3 м. 3 н. 3 д. 3 ч 3 мин 2 с", "3 м. 3 н. 3 д. 3 ч 3 мин 3 с"]
+    },
+    {
+      "key": "ru_KG/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 г. 3 м. 3 н. 3 д. 3 ч 3 мин 1 с", "3 г. 3 м. 3 н. 3 д. 3 ч 3 мин 2 с", "3 г. 3 м. 3 н. 3 д. 3 ч 3 мин 3 с"]
+    },
+    {
+      "key": "se_FI/year-month",
+      "kind": "value",
+      "value": ["3j 1m", "3j 2m", "3j 3m"]
+    },
+    {
+      "key": "se_FI/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3m 1v", "3m 2v", "3m 3v"]
+    },
+    {
+      "key": "se_FI/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3v 1d", "3v 2d", "3v 3d"]
+    },
+    {
+      "key": "se_FI/day-hour",
+      "kind": "value",
+      "value": ["3d 1h", "3d 2h", "3d 3h"]
+    },
+    {
+      "key": "se_FI/hour-minute",
+      "kind": "value",
+      "value": ["3h 1m", "3h 2m", "3h 3m"]
+    },
+    {
+      "key": "se_FI/minute-second",
+      "kind": "value",
+      "value": ["3m 1s", "3m 2s", "3m 3s"]
+    },
+    {
+      "key": "se_FI/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3j 3m 1v", "3j 3m 2v", "3j 3m 3v"]
+    },
+    {
+      "key": "se_FI/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3m 3v 1d", "3m 3v 2d", "3m 3v 3d"]
+    },
+    {
+      "key": "se_FI/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3v 3d 1h", "3v 3d 2h", "3v 3d 3h"]
+    },
+    {
+      "key": "se_FI/day-hour-minute",
+      "kind": "value",
+      "value": ["3d 3h 1m", "3d 3h 2m", "3d 3h 3m"]
+    },
+    {
+      "key": "se_FI/hour-minute-second",
+      "kind": "value",
+      "value": ["3h 3m 1s", "3h 3m 2s", "3h 3m 3s"]
+    },
+    {
+      "key": "se_FI/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3j 3m 3v 1d", "3j 3m 3v 2d", "3j 3m 3v 3d"]
+    },
+    {
+      "key": "se_FI/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3m 3v 3d 1h", "3m 3v 3d 2h", "3m 3v 3d 3h"]
+    },
+    {
+      "key": "se_FI/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3v 3d 3h 1m", "3v 3d 3h 2m", "3v 3d 3h 3m"]
+    },
+    {
+      "key": "se_FI/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3d 3h 3m 1s", "3d 3h 3m 2s", "3d 3h 3m 3s"]
+    },
+    {
+      "key": "se_FI/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3j 3m 3v 3d 1h", "3j 3m 3v 3d 2h", "3j 3m 3v 3d 3h"]
+    },
+    {
+      "key": "se_FI/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3m 3v 3d 3h 1m", "3m 3v 3d 3h 2m", "3m 3v 3d 3h 3m"]
+    },
+    {
+      "key": "se_FI/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3v 3d 3h 3m 1s", "3v 3d 3h 3m 2s", "3v 3d 3h 3m 3s"]
+    },
+    {
+      "key": "se_FI/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3j 3m 3v 3d 3h 1m", "3j 3m 3v 3d 3h 2m", "3j 3m 3v 3d 3h 3m"]
+    },
+    {
+      "key": "se_FI/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3m 3v 3d 3h 3m 1s", "3m 3v 3d 3h 3m 2s", "3m 3v 3d 3h 3m 3s"]
+    },
+    {
+      "key": "se_FI/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3j 3m 3v 3d 3h 3m 1s", "3j 3m 3v 3d 3h 3m 2s", "3j 3m 3v 3d 3h 3m 3s"]
+    },
+    {
+      "key": "so_DJ/year-month",
+      "kind": "value",
+      "value": ["3s, 1b", "3s, 2b", "3s, 3b"]
+    },
+    {
+      "key": "so_DJ/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3b, 1t", "3b, 2t", "3b, 3t"]
+    },
+    {
+      "key": "so_DJ/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3t, 1m", "3t, 2m", "3t, 3m"]
+    },
+    {
+      "key": "so_DJ/day-hour",
+      "kind": "value",
+      "value": ["3m, 1 scd", "3m, 2 s", "3m, 3 s"]
+    },
+    {
+      "key": "so_DJ/hour-minute",
+      "kind": "value",
+      "value": ["3 s, 1d", "3 s, 2d", "3 s, 3d"]
+    },
+    {
+      "key": "so_DJ/minute-second",
+      "kind": "value",
+      "value": ["3d, 1il", "3d, 2il", "3d, 3il"]
+    },
+    {
+      "key": "so_DJ/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3s, 3b, 1t", "3s, 3b, 2t", "3s, 3b, 3t"]
+    },
+    {
+      "key": "so_DJ/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3b, 3t, 1m", "3b, 3t, 2m", "3b, 3t, 3m"]
+    },
+    {
+      "key": "so_DJ/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3t, 3m, 1 scd", "3t, 3m, 2 s", "3t, 3m, 3 s"]
+    },
+    {
+      "key": "so_DJ/day-hour-minute",
+      "kind": "value",
+      "value": ["3m, 3 s, 1d", "3m, 3 s, 2d", "3m, 3 s, 3d"]
+    },
+    {
+      "key": "so_DJ/hour-minute-second",
+      "kind": "value",
+      "value": ["3 s, 3d, 1il", "3 s, 3d, 2il", "3 s, 3d, 3il"]
+    },
+    {
+      "key": "so_DJ/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3s, 3b, 3t, 1m", "3s, 3b, 3t, 2m", "3s, 3b, 3t, 3m"]
+    },
+    {
+      "key": "so_DJ/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3b, 3t, 3m, 1 scd", "3b, 3t, 3m, 2 s", "3b, 3t, 3m, 3 s"]
+    },
+    {
+      "key": "so_DJ/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3t, 3m, 3 s, 1d", "3t, 3m, 3 s, 2d", "3t, 3m, 3 s, 3d"]
+    },
+    {
+      "key": "so_DJ/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3m, 3 s, 3d, 1il", "3m, 3 s, 3d, 2il", "3m, 3 s, 3d, 3il"]
+    },
+    {
+      "key": "so_DJ/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3s, 3b, 3t, 3m, 1 scd", "3s, 3b, 3t, 3m, 2 s", "3s, 3b, 3t, 3m, 3 s"]
+    },
+    {
+      "key": "so_DJ/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3b, 3t, 3m, 3 s, 1d", "3b, 3t, 3m, 3 s, 2d", "3b, 3t, 3m, 3 s, 3d"]
+    },
+    {
+      "key": "so_DJ/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3t, 3m, 3 s, 3d, 1il", "3t, 3m, 3 s, 3d, 2il", "3t, 3m, 3 s, 3d, 3il"]
+    },
+    {
+      "key": "so_DJ/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3s, 3b, 3t, 3m, 3 s, 1d", "3s, 3b, 3t, 3m, 3 s, 2d", "3s, 3b, 3t, 3m, 3 s, 3d"]
+    },
+    {
+      "key": "so_DJ/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3b, 3t, 3m, 3 s, 3d, 1il", "3b, 3t, 3m, 3 s, 3d, 2il", "3b, 3t, 3m, 3 s, 3d, 3il"]
+    },
+    {
+      "key": "so_DJ/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3s, 3b, 3t, 3m, 3 s, 3d, 1il", "3s, 3b, 3t, 3m, 3 s, 3d, 2il", "3s, 3b, 3t, 3m, 3 s, 3d, 3il"]
+    },
+    {
+      "key": "sw/year-month",
+      "kind": "value",
+      "value": ["miaka 3 na mwezi 1", "miaka 3 na miezi 2", "miaka 3 na miezi 3"]
+    },
+    {
+      "key": "sw/month-weekOfMonth",
+      "kind": "value",
+      "value": ["miezi 3 na wiki 1", "miezi 3 na wiki 2", "miezi 3 na wiki 3"]
+    },
+    {
+      "key": "sw/weekOfMonth-day",
+      "kind": "value",
+      "value": ["wiki 3 na siku 1", "wiki 3 na siku 2", "wiki 3 na siku 3"]
+    },
+    {
+      "key": "sw/day-hour",
+      "kind": "value",
+      "value": ["siku 3 na saa 1", "siku 3 na saa 2", "siku 3 na saa 3"]
+    },
+    {
+      "key": "sw/hour-minute",
+      "kind": "value",
+      "value": ["saa 3 na dak 1", "saa 3 na dak 2", "saa 3 na dak 3"]
+    },
+    {
+      "key": "sw/minute-second",
+      "kind": "value",
+      "value": ["dak 3 na sek 1", "dak 3 na sek 2", "dak 3 na sek 3"]
+    },
+    {
+      "key": "sw/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["miaka 3, miezi 3 na wiki 1", "miaka 3, miezi 3 na wiki 2", "miaka 3, miezi 3 na wiki 3"]
+    },
+    {
+      "key": "sw/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["miezi 3, wiki 3 na siku 1", "miezi 3, wiki 3 na siku 2", "miezi 3, wiki 3 na siku 3"]
+    },
+    {
+      "key": "sw/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["wiki 3, siku 3 na saa 1", "wiki 3, siku 3 na saa 2", "wiki 3, siku 3 na saa 3"]
+    },
+    {
+      "key": "sw/day-hour-minute",
+      "kind": "value",
+      "value": ["siku 3, saa 3 na dak 1", "siku 3, saa 3 na dak 2", "siku 3, saa 3 na dak 3"]
+    },
+    {
+      "key": "sw/hour-minute-second",
+      "kind": "value",
+      "value": ["saa 3, dak 3 na sek 1", "saa 3, dak 3 na sek 2", "saa 3, dak 3 na sek 3"]
+    },
+    {
+      "key": "sw/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["miaka 3, miezi 3, wiki 3 na siku 1", "miaka 3, miezi 3, wiki 3 na siku 2", "miaka 3, miezi 3, wiki 3 na siku 3"]
+    },
+    {
+      "key": "sw/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["miezi 3, wiki 3, siku 3 na saa 1", "miezi 3, wiki 3, siku 3 na saa 2", "miezi 3, wiki 3, siku 3 na saa 3"]
+    },
+    {
+      "key": "sw/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["wiki 3, siku 3, saa 3 na dak 1", "wiki 3, siku 3, saa 3 na dak 2", "wiki 3, siku 3, saa 3 na dak 3"]
+    },
+    {
+      "key": "sw/day-hour-minute-second",
+      "kind": "value",
+      "value": ["siku 3, saa 3, dak 3 na sek 1", "siku 3, saa 3, dak 3 na sek 2", "siku 3, saa 3, dak 3 na sek 3"]
+    },
+    {
+      "key": "sw/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["miaka 3, miezi 3, wiki 3, siku 3 na saa 1", "miaka 3, miezi 3, wiki 3, siku 3 na saa 2", "miaka 3, miezi 3, wiki 3, siku 3 na saa 3"]
+    },
+    {
+      "key": "sw/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["miezi 3, wiki 3, siku 3, saa 3 na dak 1", "miezi 3, wiki 3, siku 3, saa 3 na dak 2", "miezi 3, wiki 3, siku 3, saa 3 na dak 3"]
+    },
+    {
+      "key": "sw/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["wiki 3, siku 3, saa 3, dak 3 na sek 1", "wiki 3, siku 3, saa 3, dak 3 na sek 2", "wiki 3, siku 3, saa 3, dak 3 na sek 3"]
+    },
+    {
+      "key": "sw/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["miaka 3, miezi 3, wiki 3, siku 3, saa 3 na dak 1", "miaka 3, miezi 3, wiki 3, siku 3, saa 3 na dak 2", "miaka 3, miezi 3, wiki 3, siku 3, saa 3 na dak 3"]
+    },
+    {
+      "key": "sw/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["miezi 3, wiki 3, siku 3, saa 3, dak 3 na sek 1", "miezi 3, wiki 3, siku 3, saa 3, dak 3 na sek 2", "miezi 3, wiki 3, siku 3, saa 3, dak 3 na sek 3"]
+    },
+    {
+      "key": "sw/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["miaka 3, miezi 3, wiki 3, siku 3, saa 3, dak 3 na sek 1", "miaka 3, miezi 3, wiki 3, siku 3, saa 3, dak 3 na sek 2", "miaka 3, miezi 3, wiki 3, siku 3, saa 3, dak 3 na sek 3"]
+    },
+    {
+      "key": "tn_BW/year-month",
+      "kind": "value",
+      "value": ["3 y, 1 m", "3 y, 2 m", "3 y, 3 m"]
+    },
+    {
+      "key": "tn_BW/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 m, 1 w", "3 m, 2 w", "3 m, 3 w"]
+    },
+    {
+      "key": "tn_BW/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 w, 1 d", "3 w, 2 d", "3 w, 3 d"]
+    },
+    {
+      "key": "tn_BW/day-hour",
+      "kind": "value",
+      "value": ["3 d, 1 h", "3 d, 2 h", "3 d, 3 h"]
+    },
+    {
+      "key": "tn_BW/hour-minute",
+      "kind": "value",
+      "value": ["3 h, 1 min", "3 h, 2 min", "3 h, 3 min"]
+    },
+    {
+      "key": "tn_BW/minute-second",
+      "kind": "value",
+      "value": ["3 min, 1 s", "3 min, 2 s", "3 min, 3 s"]
+    },
+    {
+      "key": "tn_BW/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 y, 3 m, 1 w", "3 y, 3 m, 2 w", "3 y, 3 m, 3 w"]
+    },
+    {
+      "key": "tn_BW/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 m, 3 w, 1 d", "3 m, 3 w, 2 d", "3 m, 3 w, 3 d"]
+    },
+    {
+      "key": "tn_BW/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 w, 3 d, 1 h", "3 w, 3 d, 2 h", "3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "tn_BW/day-hour-minute",
+      "kind": "value",
+      "value": ["3 d, 3 h, 1 min", "3 d, 3 h, 2 min", "3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "tn_BW/hour-minute-second",
+      "kind": "value",
+      "value": ["3 h, 3 min, 1 s", "3 h, 3 min, 2 s", "3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "tn_BW/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 1 d", "3 y, 3 m, 3 w, 2 d", "3 y, 3 m, 3 w, 3 d"]
+    },
+    {
+      "key": "tn_BW/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 1 h", "3 m, 3 w, 3 d, 2 h", "3 m, 3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "tn_BW/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 w, 3 d, 3 h, 1 min", "3 w, 3 d, 3 h, 2 min", "3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "tn_BW/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 d, 3 h, 3 min, 1 s", "3 d, 3 h, 3 min, 2 s", "3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "tn_BW/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 1 h", "3 y, 3 m, 3 w, 3 d, 2 h", "3 y, 3 m, 3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "tn_BW/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 3 h, 1 min", "3 m, 3 w, 3 d, 3 h, 2 min", "3 m, 3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "tn_BW/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 w, 3 d, 3 h, 3 min, 1 s", "3 w, 3 d, 3 h, 3 min, 2 s", "3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "tn_BW/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 3 h, 1 min", "3 y, 3 m, 3 w, 3 d, 3 h, 2 min", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "tn_BW/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 3 h, 3 min, 1 s", "3 m, 3 w, 3 d, 3 h, 3 min, 2 s", "3 m, 3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "tn_BW/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 1 s", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 2 s", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "uz_Cyrl/year-month",
+      "kind": "value",
+      "value": ["3 й, 1 ой", "3 й, 2 ой", "3 й, 3 ой"]
+    },
+    {
+      "key": "uz_Cyrl/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 ой, 1 ҳафт", "3 ой, 2 ҳафт", "3 ой, 3 ҳафт"]
+    },
+    {
+      "key": "uz_Cyrl/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 ҳафт, 1 к", "3 ҳафт, 2 к", "3 ҳафт, 3 к"]
+    },
+    {
+      "key": "uz_Cyrl/day-hour",
+      "kind": "value",
+      "value": ["3 к, 1 с", "3 к, 2 с", "3 к, 3 с"]
+    },
+    {
+      "key": "uz_Cyrl/hour-minute",
+      "kind": "value",
+      "value": ["3 с, 1 дақ", "3 с, 2 дақ", "3 с, 3 дақ"]
+    },
+    {
+      "key": "uz_Cyrl/minute-second",
+      "kind": "value",
+      "value": ["3 дақ, 1 сон", "3 дақ, 2 сон", "3 дақ, 3 сон"]
+    },
+    {
+      "key": "uz_Cyrl/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 й, 3 ой, 1 ҳафт", "3 й, 3 ой, 2 ҳафт", "3 й, 3 ой, 3 ҳафт"]
+    },
+    {
+      "key": "uz_Cyrl/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 ой, 3 ҳафт, 1 к", "3 ой, 3 ҳафт, 2 к", "3 ой, 3 ҳафт, 3 к"]
+    },
+    {
+      "key": "uz_Cyrl/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 ҳафт, 3 к, 1 с", "3 ҳафт, 3 к, 2 с", "3 ҳафт, 3 к, 3 с"]
+    },
+    {
+      "key": "uz_Cyrl/day-hour-minute",
+      "kind": "value",
+      "value": ["3 к, 3 с, 1 дақ", "3 к, 3 с, 2 дақ", "3 к, 3 с, 3 дақ"]
+    },
+    {
+      "key": "uz_Cyrl/hour-minute-second",
+      "kind": "value",
+      "value": ["3 с, 3 дақ, 1 сон", "3 с, 3 дақ, 2 сон", "3 с, 3 дақ, 3 сон"]
+    },
+    {
+      "key": "uz_Cyrl/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 й, 3 ой, 3 ҳафт, 1 к", "3 й, 3 ой, 3 ҳафт, 2 к", "3 й, 3 ой, 3 ҳафт, 3 к"]
+    },
+    {
+      "key": "uz_Cyrl/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 ой, 3 ҳафт, 3 к, 1 с", "3 ой, 3 ҳафт, 3 к, 2 с", "3 ой, 3 ҳафт, 3 к, 3 с"]
+    },
+    {
+      "key": "uz_Cyrl/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 ҳафт, 3 к, 3 с, 1 дақ", "3 ҳафт, 3 к, 3 с, 2 дақ", "3 ҳафт, 3 к, 3 с, 3 дақ"]
+    },
+    {
+      "key": "uz_Cyrl/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 к, 3 с, 3 дақ, 1 сон", "3 к, 3 с, 3 дақ, 2 сон", "3 к, 3 с, 3 дақ, 3 сон"]
+    },
+    {
+      "key": "uz_Cyrl/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 й, 3 ой, 3 ҳафт, 3 к, 1 с", "3 й, 3 ой, 3 ҳафт, 3 к, 2 с", "3 й, 3 ой, 3 ҳафт, 3 к, 3 с"]
+    },
+    {
+      "key": "uz_Cyrl/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 ой, 3 ҳафт, 3 к, 3 с, 1 дақ", "3 ой, 3 ҳафт, 3 к, 3 с, 2 дақ", "3 ой, 3 ҳафт, 3 к, 3 с, 3 дақ"]
+    },
+    {
+      "key": "uz_Cyrl/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 ҳафт, 3 к, 3 с, 3 дақ, 1 сон", "3 ҳафт, 3 к, 3 с, 3 дақ, 2 сон", "3 ҳафт, 3 к, 3 с, 3 дақ, 3 сон"]
+    },
+    {
+      "key": "uz_Cyrl/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 й, 3 ой, 3 ҳафт, 3 к, 3 с, 1 дақ", "3 й, 3 ой, 3 ҳафт, 3 к, 3 с, 2 дақ", "3 й, 3 ой, 3 ҳафт, 3 к, 3 с, 3 дақ"]
+    },
+    {
+      "key": "uz_Cyrl/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 ой, 3 ҳафт, 3 к, 3 с, 3 дақ, 1 сон", "3 ой, 3 ҳафт, 3 к, 3 с, 3 дақ, 2 сон", "3 ой, 3 ҳафт, 3 к, 3 с, 3 дақ, 3 сон"]
+    },
+    {
+      "key": "uz_Cyrl/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 й, 3 ой, 3 ҳафт, 3 к, 3 с, 3 дақ, 1 сон", "3 й, 3 ой, 3 ҳафт, 3 к, 3 с, 3 дақ, 2 сон", "3 й, 3 ой, 3 ҳафт, 3 к, 3 с, 3 дақ, 3 сон"]
+    },
+    {
+      "key": "xog_UG/year-month",
+      "kind": "value",
+      "value": ["3 y, 1 m", "3 y, 2 m", "3 y, 3 m"]
+    },
+    {
+      "key": "xog_UG/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 m, 1 w", "3 m, 2 w", "3 m, 3 w"]
+    },
+    {
+      "key": "xog_UG/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 w, 1 d", "3 w, 2 d", "3 w, 3 d"]
+    },
+    {
+      "key": "xog_UG/day-hour",
+      "kind": "value",
+      "value": ["3 d, 1 h", "3 d, 2 h", "3 d, 3 h"]
+    },
+    {
+      "key": "xog_UG/hour-minute",
+      "kind": "value",
+      "value": ["3 h, 1 min", "3 h, 2 min", "3 h, 3 min"]
+    },
+    {
+      "key": "xog_UG/minute-second",
+      "kind": "value",
+      "value": ["3 min, 1 s", "3 min, 2 s", "3 min, 3 s"]
+    },
+    {
+      "key": "xog_UG/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3 y, 3 m, 1 w", "3 y, 3 m, 2 w", "3 y, 3 m, 3 w"]
+    },
+    {
+      "key": "xog_UG/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 m, 3 w, 1 d", "3 m, 3 w, 2 d", "3 m, 3 w, 3 d"]
+    },
+    {
+      "key": "xog_UG/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 w, 3 d, 1 h", "3 w, 3 d, 2 h", "3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "xog_UG/day-hour-minute",
+      "kind": "value",
+      "value": ["3 d, 3 h, 1 min", "3 d, 3 h, 2 min", "3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "xog_UG/hour-minute-second",
+      "kind": "value",
+      "value": ["3 h, 3 min, 1 s", "3 h, 3 min, 2 s", "3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "xog_UG/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 1 d", "3 y, 3 m, 3 w, 2 d", "3 y, 3 m, 3 w, 3 d"]
+    },
+    {
+      "key": "xog_UG/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 1 h", "3 m, 3 w, 3 d, 2 h", "3 m, 3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "xog_UG/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 w, 3 d, 3 h, 1 min", "3 w, 3 d, 3 h, 2 min", "3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "xog_UG/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 d, 3 h, 3 min, 1 s", "3 d, 3 h, 3 min, 2 s", "3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "xog_UG/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 1 h", "3 y, 3 m, 3 w, 3 d, 2 h", "3 y, 3 m, 3 w, 3 d, 3 h"]
+    },
+    {
+      "key": "xog_UG/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 3 h, 1 min", "3 m, 3 w, 3 d, 3 h, 2 min", "3 m, 3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "xog_UG/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 w, 3 d, 3 h, 3 min, 1 s", "3 w, 3 d, 3 h, 3 min, 2 s", "3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "xog_UG/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 3 h, 1 min", "3 y, 3 m, 3 w, 3 d, 3 h, 2 min", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min"]
+    },
+    {
+      "key": "xog_UG/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 m, 3 w, 3 d, 3 h, 3 min, 1 s", "3 m, 3 w, 3 d, 3 h, 3 min, 2 s", "3 m, 3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "xog_UG/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 1 s", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 2 s", "3 y, 3 m, 3 w, 3 d, 3 h, 3 min, 3 s"]
+    },
+    {
+      "key": "zh_Hant_HK/year-month",
+      "kind": "value",
+      "value": ["3年1個月", "3年2個月", "3年3個月"]
+    },
+    {
+      "key": "zh_Hant_HK/month-weekOfMonth",
+      "kind": "value",
+      "value": ["3個月1週", "3個月2週", "3個月3週"]
+    },
+    {
+      "key": "zh_Hant_HK/weekOfMonth-day",
+      "kind": "value",
+      "value": ["3週1日", "3週2日", "3週3日"]
+    },
+    {
+      "key": "zh_Hant_HK/day-hour",
+      "kind": "value",
+      "value": ["3日1小時", "3日2小時", "3日3小時"]
+    },
+    {
+      "key": "zh_Hant_HK/hour-minute",
+      "kind": "value",
+      "value": ["3小時1分", "3小時2分", "3小時3分"]
+    },
+    {
+      "key": "zh_Hant_HK/minute-second",
+      "kind": "value",
+      "value": ["3分1秒", "3分2秒", "3分3秒"]
+    },
+    {
+      "key": "zh_Hant_HK/year-month-weekOfMonth",
+      "kind": "value",
+      "value": ["3年3個月1週", "3年3個月2週", "3年3個月3週"]
+    },
+    {
+      "key": "zh_Hant_HK/month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3個月3週1日", "3個月3週2日", "3個月3週3日"]
+    },
+    {
+      "key": "zh_Hant_HK/weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3週3日1小時", "3週3日2小時", "3週3日3小時"]
+    },
+    {
+      "key": "zh_Hant_HK/day-hour-minute",
+      "kind": "value",
+      "value": ["3日3小時1分", "3日3小時2分", "3日3小時3分"]
+    },
+    {
+      "key": "zh_Hant_HK/hour-minute-second",
+      "kind": "value",
+      "value": ["3小時3分1秒", "3小時3分2秒", "3小時3分3秒"]
+    },
+    {
+      "key": "zh_Hant_HK/year-month-weekOfMonth-day",
+      "kind": "value",
+      "value": ["3年3個月3週1日", "3年3個月3週2日", "3年3個月3週3日"]
+    },
+    {
+      "key": "zh_Hant_HK/month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3個月3週3日1小時", "3個月3週3日2小時", "3個月3週3日3小時"]
+    },
+    {
+      "key": "zh_Hant_HK/weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3週3日3小時1分", "3週3日3小時2分", "3週3日3小時3分"]
+    },
+    {
+      "key": "zh_Hant_HK/day-hour-minute-second",
+      "kind": "value",
+      "value": ["3日3小時3分1秒", "3日3小時3分2秒", "3日3小時3分3秒"]
+    },
+    {
+      "key": "zh_Hant_HK/year-month-weekOfMonth-day-hour",
+      "kind": "value",
+      "value": ["3年3個月3週3日1小時", "3年3個月3週3日2小時", "3年3個月3週3日3小時"]
+    },
+    {
+      "key": "zh_Hant_HK/month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3個月3週3日3小時1分", "3個月3週3日3小時2分", "3個月3週3日3小時3分"]
+    },
+    {
+      "key": "zh_Hant_HK/weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3週3日3小時3分1秒", "3週3日3小時3分2秒", "3週3日3小時3分3秒"]
+    },
+    {
+      "key": "zh_Hant_HK/year-month-weekOfMonth-day-hour-minute",
+      "kind": "value",
+      "value": ["3年3個月3週3日3小時1分", "3年3個月3週3日3小時2分", "3年3個月3週3日3小時3分"]
+    },
+    {
+      "key": "zh_Hant_HK/month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3個月3週3日3小時3分1秒", "3個月3週3日3小時3分2秒", "3個月3週3日3小時3分3秒"]
+    },
+    {
+      "key": "zh_Hant_HK/year-month-weekOfMonth-day-hour-minute-second",
+      "kind": "value",
+      "value": ["3年3個月3週3日3小時3分1秒", "3年3個月3週3日3小時3分2秒", "3年3個月3週3日3小時3分3秒"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "290d9cbd34ce3ad8510e4e8537993dd72231969f0c34b4de186ff963b6910df8"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_sweep_month_day_gregorian_cutover_explicit_reference",
+  "records": [
+    {
+      "key": "elapsedDays",
+      "kind": "value",
+      "value": 21
+    },
+    {
+      "key": "reportedMonthLength",
+      "kind": "value",
+      "value": 31
+    },
+    {
+      "key": "endDayLabels",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 1]
+    },
+    {
+      "key": "uncollapsed",
+      "kind": "value",
+      "value": ["1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "2mo"]
+    },
+    {
+      "key": "collapsed",
+      "kind": "value",
+      "value": ["1mo", "31d", "32d", "33d", "34d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "2mo"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c64847666f6dbdc6849eac85e0b26c20a80c07e369840b8061693ff649429df5"
+}
