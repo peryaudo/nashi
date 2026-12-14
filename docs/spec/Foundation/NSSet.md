@@ -21,10 +21,9 @@ Where the memo names what the oracle found for `Foundation/NSDictionary` or
 reason to keep a case apart, not an answer. Where a documented statement and a golden disagree,
 the golden decides, and the statement is then marked so.
 
-This is a baseline area (PROMPT.md §7.6, "Baseline areas"): it is not listed in
-`conformance/TARGET_AREAS.txt`, so the unit is this memo, the `api-docs` entries, the probes and
-their goldens, and nothing under `Sources/`. The BACKLOG line `Foundation/NSSetCarrier` implements
-the classes from this memo and the public probes, and `Foundation/NSSetListing` lists the area.
+This area began as a baseline (PROMPT.md §7.6, "Baseline areas"). The backlog item
+`Foundation/NSSetCarrier` implements the classes from this memo and the public probes, and
+`Foundation/NSSetListing` lists the area in `conformance/TARGET_AREAS.txt`.
 
 The reference pages say that a set is an unordered collection of distinct objects, that
 membership is decided with `isEqual(_:)`, that an array or a C array with repeated objects gives
@@ -1328,8 +1327,12 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   These are not probed here: they are contract of `JSONSerialization`, no symbol of this area,
   and belong to the backlog item `area Foundation/JSONSerialization` (the writer, its options
   and its errors), whose memo states the documented rules and which of the inputs may end the
-  process. For these writing inputs (the depths from 512 up) the code under `Sources/` declares
-  the call unimplemented and answers nothing.
+  process. Writing unsupported values or arrays at depth 512 or greater reaches
+  `nashiUnimplemented`. Reading malformed input or a top-level scalar with empty options reaches
+  `nashiUnimplemented` pending an observation of the error. Writing a dictionary, either
+  at the top level or inside an array, also reaches `nashiUnimplemented` pending observation
+  of the encoded output. Try a top-level dictionary with multiple string keys and an array
+  containing such a dictionary to observe the output key order.
 
 - N1. The exceptions the sources document: `init(set:copyItems: true)` with a member that does
   not adopt `NSCopying` (D12); changing a set while an enumerator or a `for`-`in` loop runs

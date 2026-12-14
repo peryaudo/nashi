@@ -32,9 +32,11 @@ open class JSONSerialization: NSObject {
         do {
             value = try JSONDecoder().decode(JSONCollectionValue.self, from: data)
         } catch {
-            throw CocoaError(.propertyListReadCorrupt)
+            nashiUnimplemented("JSONSerialization.jsonObject(with:options:)")
         }
-        guard value.isContainer else { throw CocoaError(.propertyListReadCorrupt) }
+        guard value.isContainer else {
+            nashiUnimplemented("JSONSerialization.jsonObject(with:options:)")
+        }
         return value.object
     }
 
@@ -86,15 +88,6 @@ private enum JSONCollectionValue: Codable {
             self = .array((0..<array.count).map {
                 Self(object: array.object(at: $0) as AnyObject, depth: depth + 1)
             })
-        case let dictionary as NSDictionary where depth < 512:
-            var entries: [String: Self] = [:]
-            for key in dictionary.allKeys {
-                guard let string = key as? String, let value = dictionary.object(forKey: key) else {
-                    nashiUnimplemented("JSONSerialization.data(withJSONObject:options:)")
-                }
-                entries[string] = Self(object: value as AnyObject, depth: depth + 1)
-            }
-            self = .dictionary(entries)
         case let string as NSString:
             self = .string(string as String)
         case let number as NSNumber:
@@ -144,7 +137,8 @@ private enum JSONCollectionValue: Codable {
         var container = encoder.singleValueContainer()
         switch self {
         case .array(let value): try container.encode(value)
-        case .dictionary(let value): try container.encode(value)
+        case .dictionary:
+            nashiUnimplemented("JSONSerialization.data(withJSONObject:options:)")
         case .string(let value): try container.encode(value)
         case .boolean(let value): try container.encode(value)
         case .integer(let value): try container.encode(value)
