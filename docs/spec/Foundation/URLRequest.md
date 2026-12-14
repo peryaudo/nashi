@@ -544,6 +544,20 @@ The overlay's storage and forwarding details are historical implementation detai
   modes. The public and outer dictionaries contain `c` and the payload
   contains `[c]` in both probes.
 
+### Unspecified header spelling
+
+- U57. U55 and U56 establish spellings for the sampled writes to Accept and a
+  custom field. They leave open whether the first write canonicalizes a name
+  and which other field names use the same rules as Accept.
+  `coding_archive_header_spelling_matrix` starts fresh requests with lowercase
+  or mixed-case names, and separately starts with a conventional spelling and
+  appends through a mixed-case name. It records the exact names and values in
+  the public dictionary, the secure XML archive's outer dictionary and the
+  decoded header payload. The inputs include all seven fields named in H6,
+  other standard fields and a custom control. The API accepts open-ended
+  field names and the cited documentation gives no exhaustive canonicalization
+  table. The oracle result will establish the behavior of the sampled inputs.
+
 ### Not probed
 
 - The target uses `Accept` as the canonical spelling across header writes,
