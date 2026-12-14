@@ -525,7 +525,7 @@ def judge_modules(root, modules, holdout, results, write, target_areas=frozenset
 
 DISCARD_FAILED = 5
 FORGET_TIMEOUT = 600
-# Only these refusals of --if-ended (oracle/README.md, "Cache") are safe to relay.
+# Only these fixed refusals from the daemon or supervisor are safe to relay.
 FORGET_REFUSALS = {
     "an oracle request for the probe or its area is outstanding",
     "the outstanding oracle requests cannot be checked",
@@ -536,6 +536,7 @@ FORGET_REFUSALS = {
     "cannot tell which oracle answer was last",
     "the last oracle answer was a build error",
     "the last oracle answer was neither a crash nor a timeout",
+    "only a probe-author session can discard oracle cache entries",
 }
 
 

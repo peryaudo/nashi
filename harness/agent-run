@@ -457,7 +457,9 @@ def await_long_run_start(child, deadline):
 
 
 def discard_cache(request, role, deadline, scratch):
-    if (role != "probe-author" or scratch is not None or len(request) != 2
+    if role != "probe-author":
+        return 2, "", "oracle-daemon: only a probe-author session can discard oracle cache entries"
+    if (scratch is not None or len(request) != 2
             or not isinstance(request[1], str)
             or not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", request[1])):
         return 2, "", "oracle-daemon: invalid supervised discard request"
