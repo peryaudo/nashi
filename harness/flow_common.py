@@ -25,6 +25,11 @@ PUBLIC_PROBE_GOAL = ("Make every public probe of the area pass except those the 
                      "Use `unmet` only for work the goal requires that you could not do.")
 
 
+OBSERVATION_GUIDANCE = ("Return a rule the goldens do not establish, an input no probe covers, or a value a golden leaves out "
+                       "in `probeFindings`. Specify the member, the inputs, and what the probe should record. "
+                       "Use `unmet` only for work that neither a probe nor a later phase of the run can supply.")
+
+
 FOREIGN_MODULE_IMPLEMENTER = ("When a public probe fails to compile on the target because it imports a module the target lacks, report it in `probeFindings` rather than `unmet`. "
                               "If the probe author confirms that the probe's subject is a type from the missing module, name the probe in `docs/known-gaps.md` and in your summary as failing until the module exists. "
                               "Never leave a probe listed in `conformance/PASSING.txt` failing this way.")
@@ -383,16 +388,28 @@ class ItemStart:
             task += "\nThis is a baseline repair. Write nothing under Sources/."
         elif phase == "Work":
             task += "\n" + PUBLIC_PROBE_GOAL + "\n" + FOREIGN_MODULE_IMPLEMENTER
-        task += "\n" + finding_number_task(RAISED_AGAIN, given)
+        task += "\n" + OBSERVATION_GUIDANCE
+        numbers = finding_number_task(RAISED_AGAIN, given)
+        task += "\n" + numbers
         delta = with_history(task, "New probe findings and answers:", exchanges[self.sent_exchanges:])
-        done = self.steps.agent("nashi-implementer", delta, self.phase, f"implementer: {self.item}",
+        label = f"implementer: {self.item}"
+        done = self.steps.agent("nashi-implementer", delta, self.phase, label,
                                 HANDOFF_WORK, validate=validate,
                                 fresh_task=self.worker_handoff(task, exchanges, IMPLEMENTER_GOAL))
         self.sent_exchanges = len(exchanges)
-        if unmet := done.get("unmet"):
-            self.stuck(unmet)
-        self.open_points.extend(open_points("implementer", done))
         self.stop_on_answered(done.get(RAISED_AGAIN, []), given)
+        if done.get("unmet") and not done.get("probeFindings"):
+            question = ("Could a probe settle what you reported in unmet? "
+                        "If so, return it in probeFindings. Otherwise, return the remaining unmet.")
+            retry = f"{question}\n{OBSERVATION_GUIDANCE}\n{numbers}"
+            retry_task = f"{task}\nPrior unmet:\n{done['unmet']}\n{question}"
+            done = self.steps.agent("nashi-implementer", retry, self.phase, label,
+                                    HANDOFF_WORK, validate=validate,
+                                    fresh_task=self.worker_handoff(retry_task, exchanges, IMPLEMENTER_GOAL))
+            self.stop_on_answered(done.get(RAISED_AGAIN, []), given)
+        if done.get("unmet") and not done.get("probeFindings"):
+            self.stuck(done["unmet"])
+        self.open_points.extend(open_points("implementer", done))
         if self.review_pending:
             response = {"summary": done["summary"], "probeFindings": done.get("probeFindings", [])}
             self.review_history[-1].append("Implementer's answer:\n" + work_answer_text(response))

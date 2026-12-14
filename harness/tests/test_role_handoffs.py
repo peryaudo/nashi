@@ -119,6 +119,20 @@ class RoleHandoffs(unittest.TestCase):
         self.assert_answered_stop()
         self.assertEqual(len(self.tasks("probe-author")), 1)
 
+    def test_answered_finding_stops_even_with_unmet(self):
+        self.run_flow([work(probeFindings=[FINDING]), work(raisedAgain=[1], unmet="Still blocked.")],
+                      [work(REFUSAL)])
+        self.assert_answered_stop()
+        self.assertEqual(len(self.tasks("implementer")), 2)
+        self.assertEqual(len(self.tasks("probe-author")), 1)
+
+    def test_findings_with_unmet_go_directly_to_the_author(self):
+        self.run_flow([work(probeFindings=[FINDING], unmet="Missing the observation."), work()],
+                      [work(SECOND)])
+        self.assertEqual(self.result["status"], "landed")
+        _, followup = self.tasks("implementer")
+        self.assert_exchange(followup, 1, FINDING, SECOND)
+
     def test_author_identifies_reworded_finding(self):
         self.run_flow([work(probeFindings=[FINDING]), work(probeFindings=["Could this API be probed?"])],
                       [work(REFUSAL), work("Same question", alreadyAnswered=[1])])

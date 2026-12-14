@@ -14,6 +14,11 @@ PUBLIC_PROBE_GOAL = ("Make every public probe of the area pass except those the 
                      "Use `unmet` only for work the goal requires that you could not do.")
 
 
+OBSERVATION_GUIDANCE = ("Return a rule the goldens do not establish, an input no probe covers, or a value a golden leaves out "
+                       "in `probeFindings`. Specify the member, the inputs, and what the probe should record. "
+                       "Use `unmet` only for work that neither a probe nor a later phase of the run can supply.")
+
+
 FOREIGN_MODULE_IMPLEMENTER = ("When a public probe fails to compile on the target because it imports a module the target lacks, report it in `probeFindings` rather than `unmet`. "
                               "If the probe author confirms that the probe's subject is a type from the missing module, name the probe in `docs/known-gaps.md` and in your summary as failing until the module exists. "
                               "Never leave a probe listed in `conformance/PASSING.txt` failing this way.")
@@ -69,6 +74,7 @@ def main():
     errors.extend(definition_errors(IMPLEMENTER, [
         ("public-probe goal", PUBLIC_PROBE_GOAL),
         ("missing-module probe", FOREIGN_MODULE_IMPLEMENTER),
+        ("missing observation", OBSERVATION_GUIDANCE),
     ]))
     errors.extend(definition_errors(PROBE_AUTHOR, [
         ("missing-module probe", FOREIGN_MODULE_PROBE_AUTHOR),

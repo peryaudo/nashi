@@ -172,7 +172,7 @@ if "output" in how:
         sys.stdout.write(raw)
 elif role == "implementer":
     emit({"summary": how.get("summary", "s"), "probeFindings": how.get("probeFindings", []),
-          "open": how.get("open", [])})
+          "open": how.get("open", []), "unmet": how.get("unmet", "")})
 elif role == "reviewer":
     edits = how.get("mainEdits", [how["mainEdit"]] if "mainEdit" in how else [])
     if edits:
@@ -528,6 +528,20 @@ class ClaudemdCheckTest(ScratchDirectory):
                                       "instructions exactly once", ""))
             definition.write_text(original)
 
+    def test_implementer_definition_requires_observation_guidance(self):
+        path = ".claude/agents/nashi-implementer.md"
+        definition = Path(self.root, path)
+        original = definition.read_text()
+        guidance, = (line for line in original.splitlines()
+                     if line.startswith("Return a rule the goldens do not establish"))
+        for replacement in ("", guidance + "\n" + guidance):
+            with self.subTest(copies=0 if not replacement else 2):
+                definition.write_text(original.replace(guidance, replacement))
+                result = self.check()
+                self.assertEqual((result.returncode, result.stdout.strip(), result.stderr),
+                                 (1, f"claudemd-check: {path} must state the missing observation "
+                                  "instructions exactly once", ""))
+
 
 class RunFlowTest(Scratch):
     def assert_work_probe_goal(self, flow):
@@ -552,6 +566,13 @@ class RunFlowTest(Scratch):
         )
         for key in ("handoff", "delta", "task"):
             self.assertEqual(worker[key].splitlines().count(missing_module), 1, key)
+        observation = (
+            "Return a rule the goldens do not establish, an input no probe covers, or a value a golden leaves out "
+            "in `probeFindings`. Specify the member, the inputs, and what the probe should record. "
+            "Use `unmet` only for work that neither a probe nor a later phase of the run can supply."
+        )
+        for key in ("handoff", "delta", "task"):
+            self.assertEqual(worker[key].splitlines().count(observation), 1, key)
         self.assertIn(f"Goal of the item: {goal}", worker["task"].splitlines())
 
     def test_fix_work_task_allows_goal_named_public_probe_failures(self):
@@ -3322,15 +3343,47 @@ else:
         self.assert_route(self.work + self.review + ["findings-holdout"] + self.clean)
         self.assertEqual(json.loads(self.calls()[-2]["task"].splitlines()[1]), [finding])
 
+    unmet_question = "Could a probe settle what you reported in unmet?"
+
     def test_unmet_worker_goal_keeps_branch_without_review_or_landing(self):
         reason = "The real session could not start.\nThe worker verified the fixture only."
-        self.scenario({"implementer": {"output": json.dumps(dict(summary="s", unmet=reason))}})
+        confirmed = "The required session cannot start and a probe cannot supply it."
+        self.scenario({"implementer": {"turns": [{"unmet": reason}, {"unmet": confirmed}]}})
         main = git(self.root, "rev-parse", "main")
         result = self.run_item([])
-        self.assertEqual(result, dict(status="stuck", item=ITEM, branch="item/Foundation_Demo", reason=reason))
-        self.assert_route(self.work)
+        self.assertEqual(result, dict(status="stuck", item=ITEM, branch="item/Foundation_Demo", reason=confirmed))
+        self.assert_route(self.work + ["implementer"])
+        first, retry = [call for call in self.calls() if call["role"] == "implementer"]
+        self.assertNotIn(self.unmet_question, first["task"])
+        self.assertIn(self.unmet_question, retry["task"])
+        self.assertEqual(retry["mode"], "continued")
         self.assertEqual(git(self.root, "rev-parse", "main"), main)
-        self.assertEqual(git(self.root, "show", "item/Foundation_Demo:Sources/demo.txt"), "x\n")
+        self.assertEqual(git(self.root, "show", "item/Foundation_Demo:Sources/demo.txt"), "x\nx\n")
+
+    def test_unmet_observation_becomes_a_probe_finding(self):
+        self.assert_observation_round({"unmet": "The golden omits the return value."})
+
+    def test_probe_finding_without_unmet_needs_no_question(self):
+        self.assert_observation_round()
+
+    def assert_observation_round(self, first=None):
+        finding = "Demo.value at input zero needs a probe recording its return value."
+        turns = [{"probeFindings": [finding]}, {}]
+        if first is not None:
+            turns.insert(0, first)
+        authors = ([{}] if self.kind == "area" else []) + [{"areas": [ITEM]}]
+        self.scenario({"implementer": {"turns": turns}, "probe-author": {"turns": authors}})
+        result = self.run_item([])
+        self.assertEqual(result["status"], "landed", result)
+        retry_route = ["implementer"] if first is not None else []
+        self.assert_route(self.work + retry_route + self.repair + self.clean)
+        authors = [call for call in self.calls() if call["role"] == "probe-author"]
+        self.assertEqual(json.loads(authors[-1]["task"].splitlines()[1]), [finding])
+        workers = [call for call in self.calls() if call["role"] == "implementer"]
+        retries = [call for call in workers if self.unmet_question in call["task"]]
+        self.assertEqual(retries, workers[1:2] if first is not None else [])
+        self.assertEqual([call["mode"] for call in workers], ["fresh"] + ["continued"] * (len(workers) - 1))
+        self.assertIn(f"Probe finding 1:\n{finding}\n", workers[-1]["task"])
 
     def test_probe_repair_author_unmet_goal_stops_before_review_or_landing(self):
         reason = "The memo's missing behavior cannot be observed with the public API."

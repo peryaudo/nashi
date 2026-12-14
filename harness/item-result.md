@@ -171,6 +171,11 @@ a new streak. Goal findings have the separate stopping rule below.
   For `varying` failures alone the flow retries landing once, including
   pre-landing lints, without another worker. A second consecutive
   landing with only `varying` failures ends the run `blocked`.
+- If the implementer returns `unmet` without `probeFindings`, the flow
+  asks once in the same session whether a probe could settle the issue
+  (ADR-0205). If the second answer still has `unmet` without findings,
+  the flow stops with that reason. Findings go through the regular probe
+  repair loop. An answered finding raised again still stops immediately.
 - The flow compares nonempty `probeFindings` reports from Work as sets
   of finding strings across the run. As with lint failures, a report
   repeats if it contains the preceding set or matches any earlier set.
