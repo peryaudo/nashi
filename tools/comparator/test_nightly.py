@@ -149,23 +149,43 @@ class Record(Case):
         lines = self.command.judge.varying_lists(self.tree.root)[kind]
         return {name: tuple(map(int, line.split()[2:])) for name, line in lines.items()}
 
-    def test_conform_records_a_varying_area_in_the_root_checkout_ledger(self):
-        self.probe("M/A/mixed", "PPF", True)
+    def start_git_nightly_fixture(self):
         self.tree.write(self.tree.path("harness", ".keep"), "")
+        self.tree.write(self.tree.path(".gitignore"), "/harness/state/\n")
         root = self.tree.root
 
         def git(*args):
             subprocess.run(["git", *args], cwd=root, env=git_env(root), check=True, capture_output=True)
 
         git("init", "-q", "-b", "main")
-        git("add", "--", "conformance", "harness")
+        git("add", "--", "conformance", "harness", ".gitignore")
         git("commit", "-qm", "record fixture")
         git("checkout", "-qb", "item/nightly-test")
+        return self.tree.path("harness", "state", "flaky", "observations.jsonl")
+
+    def test_conform_records_a_varying_area_in_the_root_checkout_ledger(self):
+        self.probe("M/A/mixed", "PPF", True)
+        ledger = self.start_git_nightly_fixture()
         self.assertEqual(self.decision(0)["varying"], ["M/A"])
-        with open(self.tree.path("harness", "state", "flaky", "observations.jsonl")) as stream:
+        with open(ledger) as stream:
             observed, = [json.loads(line) for line in stream]
         self.assertEqual(observed, dict(time_ns=observed["time_ns"], area="M/A", source="conform"))
         self.assertGreater(observed["time_ns"], 0)
+
+    def test_repairing_a_malformed_observation_ledger_preserves_the_nightly_record(self):
+        self.probe("M/A/mixed", "PPF", True)
+        ledger = self.start_git_nightly_fixture()
+        self.tree.write(ledger, "{}\n")
+        done = self.conform()
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn("conform: cannot record varying areas:", done.stderr)
+        self.assertIn("repaired ledger", done.stderr)
+        self.assertEqual(json.loads(done.stdout)["nightly"]["varying"], ["M/A"])
+        self.assertEqual(self.tree.listed(), ["T/B/fine"])
+        self.assertEqual(self.varying(PUBLIC), {"M/A/mixed": (2, 1)})
+        with open(ledger) as stream:
+            row, = map(json.loads, stream)
+        self.assertEqual((row["area"], row["source"]), ("M/A", "conform"))
 
     def test_confirm_moves_mixed_probes_and_keeps_a_steady_regression(self):
         self.probe("T/B/fine", "PPPPP")

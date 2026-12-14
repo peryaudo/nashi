@@ -103,16 +103,17 @@ report used a redacted probe token. `tools/conform` and the full
 `tools/nightly` result contribute their varying areas with sources `conform`
 and `nightly`. The dispatcher records the nightly result when it ends.
 A scoped confirmation's conform observation uses `confirm` and does not
-start another confirmation.
+start another confirmation. The comparator reports ledger errors on stderr
+and still returns the conformance record.
 
 `harness/flaky sync [--seen <cursor-json>] [<deferred-area> ...]` also
 reports the latest actionable observation for each area newer than the
 cursor as a row with `area` and `time_ns`. The cursor maps each area to
 its last completed observation time. The dispatcher tracks completed observations and starts one
-`tools/nightly --confirm` run on main for eligible areas, alongside item
+`tools/nightly --confirm` run on main per eligible area, alongside item
 runs and exclusive with any nightly or other confirmation. Starts for an
-area are at least six hours apart. A failure leaves observations pending
-for retry after the interval. The two confirmation events are described
+area are at least six hours apart. A failure leaves that area pending
+for retry after the interval while other areas can confirm. The two confirmation events are described
 in [dispatcher status](dispatch-status.md).
 
 Sync queues a `Varying` fix per area on either varying list and a
@@ -125,7 +126,7 @@ nor goldens to achieve steadiness. The quarantine repair has the probe
 author record observations that are steady on the simulator and obtain
 a new oracle answer under §7.2, or documents why in known gaps.
 
-New repair lines follow the last item. Sync restores missing lines and
+New repair lines follow the last item. Sync restores missing or closed lines and
 preserves existing planner wording and order. After a varying repair
 lands, the dispatcher defers restoring its line until a confirmation
 finishes successfully, then sync restores it only if the area remains

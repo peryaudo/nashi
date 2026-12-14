@@ -148,17 +148,19 @@ def sync(tip, raw_list, entries, commands, observations, deferred, seen):
     backlog = blob(tip, BACKLOG)
     snapshot = queue_snapshot(backlog)
     positions = snapshot["item_lines"]
-    missing = repairs.keys() - set(snapshot["listed"])
+    listed = set(snapshot["listed"])
+    missing = repairs.keys() - listed
     deferred_repairs = {area + "Varying" for area in deferred}
-    probe_missing = [row["line"] for row in probe_repairs
-                     if row["repair"] not in positions and row["repair"] not in deferred_repairs]
+    probe_missing = {row["repair"]: row["line"] for row in probe_repairs
+                     if row["repair"] not in listed and row["repair"] not in deferred_repairs}
     if missing or probe_missing:
         lines = backlog.decode().split("\n")
         insertion = max(positions.values(), default=len(lines) - 1 - (lines[-1] == "")) + 1
         lines[insertion:insertion] = [
             line_for(repair, repairs[repair], evidence) for repair in sorted(missing)
-        ] + probe_missing
-        for index in sorted((positions[repair] for repair in missing & positions.keys()), reverse=True):
+        ] + list(probe_missing.values())
+        replaced = (missing | probe_missing.keys()) & positions.keys()
+        for index in sorted((positions[repair] for repair in replaced), reverse=True):
             del lines[index]
         backlog = "\n".join(lines).encode()
     if added or missing or probe_missing:

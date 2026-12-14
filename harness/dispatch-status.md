@@ -78,7 +78,7 @@ the product items and deletion belongs to the loop's repair workflow.
   Each row has `area`, `kind` (`varying` or `quarantined`), `repair`
   (the item ID), and `line` (the committed backlog line or null).
   Quarantined areas here are those with disagreeing simulator runs.
-- An active `varying-confirm` run confirms observed areas on main alongside
+- An active `varying-confirm` run confirms one observed area on main alongside
   item runs. It is exclusive with the nightly and other confirmations,
   with at most one start per area in six hours.
   `varying-confirm-started` has `areas` and `pid`.

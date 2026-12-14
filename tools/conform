@@ -1048,11 +1048,11 @@ def nightly_record(root, args, listed):
 
     report, regressed, varying = judge.rebaseline(root, listed, launch, args.confirm or ())
     if repository and varying:
-        common = git("rev-parse", "--path-format=absolute", "--git-common-dir")
         try:
+            common = git("rev-parse", "--path-format=absolute", "--git-common-dir")
             record_areas(Path(common).parent, time.time_ns(), "confirm" if args.confirm else "conform", varying)
-        except (OSError, ValueError) as error:
-            raise judge.ConformError(f"cannot record varying areas: {error}") from error
+        except (OSError, ValueError, judge.ConformError) as error:
+            print(f"conform: cannot record varying areas: {one_line(error)}", file=sys.stderr)
     if args.json:
         document = as_json(report, "plain")
         document["nightly"] = {"version": 1, "regressed": regressed, "varying": varying}

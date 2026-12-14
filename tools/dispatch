@@ -33,7 +33,7 @@ A tick (every NASHI_DISPATCH_TICK_S seconds, default 20):
     tools/next-work from main's committed BACKLOG.md that is not held, when tools/load says there
     is room; one item per tick. Kind area or baseline runs the flow `area`, kind fix, fuzz or app
     the flow `fix`.
- 3. Confirm newly observed varying probe areas on main with tools/nightly --confirm. This run
+ 3. Confirm newly observed varying probe areas on main, one area per tools/nightly --confirm run. This run
     can accompany items, is exclusive with the nightly and other confirmations, and starts at
     most once per area every six hours. Its start and end events name areas and the end event
     names probes taken off the passing lists (only areas for holdout probes).
@@ -334,19 +334,21 @@ class Loop:
         seen = self.memory["confirm_seen"]
         started = self.memory["confirm_started"]
         now = time.time_ns()
-        areas = sorted(area for area in observed.keys() | repairs.keys()
-                       if (area in repairs or observed[area] > seen.get(area, 0))
-                       and (area not in started or now - started[area] >= CONFIRM_INTERVAL_NS))
-        if not areas:
+        eligible = (area for area in observed.keys() | repairs.keys()
+                    if (area in repairs or observed[area] > seen.get(area, 0))
+                    and (area not in started or now - started[area] >= CONFIRM_INTERVAL_NS))
+        # A failed area must not invalidate another area's result. Serve the least recently tried first.
+        area = min(eligible, key=lambda name: (started.get(name, 0), name), default=None)
+        if area is None:
             return False
-        meta = dict(flow=CONFIRM, id=CONFIRM, areas=areas, started_ns=now,
-                    observed={area: observed.get(area, seen.get(area, 0)) for area in areas},
-                    repairs={area: repairs[area] for area in areas if area in repairs})
+        meta = dict(flow=CONFIRM, id=CONFIRM, areas=[area], started_ns=now,
+                    observed={area: observed.get(area, seen.get(area, 0))},
+                    repairs={area: repairs[area]} if area in repairs else {})
         pid = start(CONFIRM, meta, [os.path.join(ROOT, "harness", "run-flow"), NIGHTLY,
-                                    json.dumps({"confirm": areas})])
-        started.update(dict.fromkeys(areas, now))
+                                    json.dumps({"confirm": [area]})])
+        started[area] = now
         self.save()
-        event("varying-confirm-started", areas=areas, pid=pid)
+        event("varying-confirm-started", areas=[area], pid=pid)
         return True
 
     def record(self, slug, run):

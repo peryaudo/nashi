@@ -438,6 +438,43 @@ class ProbeLoopTest(dispatch_tests.Scratch):
         result = self.flow("nightly", {"confirm": [AREA]})
         self.assertEqual(result, dict(status="clean", taken_off=[]))
 
+    def test_branch_only_area_cannot_block_confirmation_of_a_landed_repair(self):
+        branch_only = "Foundation/BranchOnly"
+        self.observe("landing", branch_only)
+        self.observe("landing")
+        self.commit(VARYING, f"{PROBE} 2026-12-14 2 3\n")
+        failed, = self.tick()
+        self.assertEqual(failed[1]["areas"], [branch_only])
+        line, = self.repair_lines("Varying")
+        item = AREA + "Varying"
+        self.end(item.replace("/", "_"), dict(flow="fix", id=item), dict(status="landed", item=item))
+        self.end(self.dispatcher.CONFIRM, failed[1],
+                 dict(status="failed", reason=f"no probes in: {branch_only}"))
+        confirmed, = self.tick()
+        self.assertEqual(confirmed[1]["areas"], [AREA])
+        self.assertEqual(self.repair_lines("Varying"), [])
+        self.end(self.dispatcher.CONFIRM, confirmed[1], dict(status="clean", taken_off=[]))
+        self.now += 1
+        self.assertEqual(self.tick(), [])
+        self.assertEqual(self.repair_lines("Varying"), [line])
+
+    def test_sync_replaces_closed_probe_repairs_preserving_stuck_repairs(self):
+        self.commit(VARYING, f"{PROBE} 2026-12-14 2 3\n"
+                             "Foundation/Other/stuck 2026-12-14 1 4\n")
+        self.commit(QUARANTINE, f"{AREA}/different oracle: 3 runs did not agree\n")
+        closed = [f"- [x] fix {AREA}{kind} -- old goal" for kind in ("Varying", "Quarantined")]
+        stuck = "- [!] fix Foundation/OtherVarying -- planner goal -- stuck: blocked"
+        self.commit("BACKLOG.md", self.backlog() + "\n".join([*closed, stuck]) + "\n")
+        head = self.git("rev-parse", "HEAD")
+        self.assertEqual(self.tick(), [])
+        self.assertEqual(self.git("rev-list", "--count", f"{head}..HEAD"), "1")
+        self.assertEqual(len(self.repair_lines("Varying")), 1)
+        self.assertEqual(len(self.repair_lines("Quarantined")), 1)
+        self.assertEqual(self.backlog().count(stuck), 1)
+        for line in closed:
+            self.assertNotIn(line, self.backlog())
+        self.assertGreater(self.backlog().index(self.repair_lines("Varying")[0]), self.backlog().index(stuck))
+
     def test_failed_confirm_keeps_tick_running_and_retries_after_the_interval(self):
         self.observe("conform")
         started, = self.tick()
