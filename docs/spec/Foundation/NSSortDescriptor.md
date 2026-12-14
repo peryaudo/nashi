@@ -10,9 +10,8 @@ the five members that sort a collection by an array of sort descriptors:
 
 Every statement under "Documented behavior" is an own-words summary of the cited source; nothing
 is quoted. "Unspecified: confirm with a probe" marks what the sources do not say; each item names
-the inputs that make the open answers differ and the value that tells them apart. No golden of
-this area exists when this memo is written, so it records no oracle answer: everything that rests
-on an observation is still under "Unspecified" or "Not probed".
+the inputs that make the open answers differ and the value that tells them apart. The oracle
+observations for calls that ended the process are recorded below.
 
 In short, the sources say: a sort descriptor is immutable and describes an order by the value of
 one property common to the objects (named by a key-value-coding key path), a direction, and the
@@ -238,21 +237,45 @@ and `nick: String?`, and arrays of `NSNumber`, `NSString` and `NSDictionary`.
   `localizedCaseInsensitiveCompare:`, `localizedStandardCompare:`, ascending and descending. The
   five selectors of D4 are the whole set the documentation names; each must be recorded.
 
-## Preconditions (documented to raise; not yet observed)
+## Ended the process
 
-Per D13 sorting raises when an object is not key-value-coding compliant for the key or a value does
-not implement the selector. On iOS an Objective-C exception that nothing catches ends the process.
-No probe has run, so nothing here is an oracle answer. The bounding probes to write:
+Public observations from oracle run `001797231028474-05547ed0`:
 
-- P1. An `NSArray` of `P` sorted by `key: "age"` (passes) and by `key: "missing"` (expected to
-  end the process).
-- P2. `NSString` values with selector `compare:` (passes) and with a selector the values do not
-  implement, `NSSelectorFromString("noSuchCompare:")` (expected to end the process).
-- P3. `compare(_:to:)` on one compliant and one non-compliant object (expected to end the
-  process) and on two compliant ones (passes).
+- P1 and P3. An `NSArray` containing two `Person` instances aged 2 and 1 ended the process
+  in `sortedArray(using:)` with an ascending descriptor for `"missing"`. An ascending descriptor
+  for `"age"` also ended the process in `compare(_:to:)` when invoked with a compliant person
+  and a plain `NSObject`. Both reported `NSUnknownKeyException`. Objects whose keys are
+  evaluated must support key-value coding for the descriptor's key. The public probes check
+  the getter before comparison, sort a singleton with an unavailable key, and exercise the
+  comparison and two-element sort with the available key.
+- P2. An `NSArray` of `"b"` and `"a"` ended the process in `sortedArray(using:)` with an
+  ascending `"self"` descriptor configured with `noSuchCompare:`. The exception was
+  `NSInvalidArgumentException`. Values sent the selector must implement it. The public probes
+  check the singleton boundary and sort two strings with the supported `compare:` selector.
+- U2. The process ended while evaluating `descriptor.comparator(lhs, rhs)` in each of two
+  cases. The receivers were an ascending default descriptor for `"age"` with numbers 1 and 2,
+  and an ascending descriptor for `"name"` with `caseInsensitiveCompare:` and strings
+  `"a"` and `"B"`. The oracle output did not locate the failure within the expression.
+  No general precondition can be inferred. The public probes record descriptor properties
+  before accessing the block and access and invoke a block on a descriptor supplied with one.
+- U9. Sorting an `NSArray` containing `NSNumber(2)` and `NSString("1")` with an ascending
+  default `"self"` descriptor ended the process with `NSInvalidArgumentException` involving
+  `objCType`. The compared values must support the selected comparison with one another.
+  The public probes sort homogeneous numbers with the default comparison and the mixed
+  pair with an explicit comparator that defines an order for both types.
+- U14. Constructing an ascending descriptor with `NSSortDescriptor(keyPath:ascending:)`
+  and the plain Swift struct key path `\Row.score` ended the process before either inspecting
+  the descriptor or sorting the rows. The diagnostic reported that the initializer could
+  not extract a string from the key path. This initializer requires a key path that can be
+  represented as an Objective-C key. The public probes read the plain Swift property through
+  its key path and use an Objective-C-exposed key path to construct a descriptor and sort rows.
+- U17. Securely decoding an ascending descriptor for `"self"` succeeded, then calling
+  `compare(_:to:)` with numbers 1 and 2 or sorting an `NSArray` of `[3, 1, 2]` with that
+  descriptor ended the process. Both reported `NSInternalInconsistencyException`. A descriptor
+  decoded securely must have evaluation enabled with `allowEvaluation()` before it evaluates
+  values. The public probes read the decoded properties before enabling evaluation, then
+  exercise comparison and sorting in separate probes with evaluation enabled.
 
 ## Not probed
 
-No golden of `conformance/goldens/Foundation/NSSortDescriptor/` exists yet; every item U1–U19 and
-P1–P3 is open until the oracle runs the area's probes. The deprecated `init(_:)` without the
-`NSObject` constraint is to be probed only for compiling (it is deprecated).
+The deprecated `init(_:)` without the `NSObject` constraint has compile-only coverage.

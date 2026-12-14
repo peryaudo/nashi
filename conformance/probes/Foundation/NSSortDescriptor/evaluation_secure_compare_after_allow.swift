@@ -2,15 +2,15 @@
 import Foundation
 import ProbeKit
 
-func probe_Foundation_NSSortDescriptor_evaluation_secure_before_compare(_ r: Recorder) {
+func probe_Foundation_NSSortDescriptor_evaluation_secure_compare_after_allow(_ r: Recorder) {
     let original = NSSortDescriptor(key: "self", ascending: true)
     do {
         let data = try NSKeyedArchiver.archivedData(withRootObject: original, requiringSecureCoding: true)
-        let decoded = try NSKeyedUnarchiver.unarchivedObject(ofClass: NSSortDescriptor.self, from: data)
-        guard let decoded else {
+        guard let decoded = try NSKeyedUnarchiver.unarchivedObject(ofClass: NSSortDescriptor.self, from: data) else {
             r.record("decoded", false)
             return
         }
+        decoded.allowEvaluation()
         r.record("comparison", decoded.compare(NSNumber(value: 1), to: NSNumber(value: 2)).rawValue)
     } catch let error as NSError {
         r.record("error_domain", error.domain)
