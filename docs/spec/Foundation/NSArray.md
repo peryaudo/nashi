@@ -26,7 +26,10 @@ This is a baseline area (PROMPT.md §7.6): the area is not listed in
 `conformance/TARGET_AREAS.txt` (PROMPT.md §6.3), so the unit is this memo, the `api-docs` entries,
 the probes, and their goldens, and nothing under `Sources/`. `Foundation/NSDictionary`,
 `Foundation/NSCoding` and `Foundation/NSError` name working arrays in their probes (ADR-0055),
-which is why the area is taken now.
+which is why the area is taken now. The area was taken as a baseline area first. The item
+`Foundation/NSArray` lists it in `conformance/TARGET_AREAS.txt`, and from then on its probes are
+judged against Nashi's classes on the target (ADR-0142). That item also adds the probes of B12,
+X9 and X10.
 
 The reference pages say that an array is an ordered collection indexed from 0, that `nil` is
 not an element, which members raise on an index or a range outside the array, that searching
@@ -88,10 +91,11 @@ outcomes are taken, their code is not.
 
 ### The declarations
 
-138 entries of `api-docs/Foundation.json` describe the area. 124 carry
-`"area": "Foundation/NSArray"` and are added by this unit; 14 were added by `Foundation/Bridge`
-when `NSMutableArray` was declared for the target, carry `"area": "Foundation/Bridge"` and no
-compile probe, and are left as they are, as `Foundation/NSString` left the bridge's entries of `NSString`: `NSArray`
+138 entries of `api-docs/Foundation.json` describe the area, and all carry
+`"area": "Foundation/NSArray"`. 124 were added by this unit. 14 were added by `Foundation/Bridge`
+when `NSMutableArray` was declared for the target. They name no compile probe, and they carried
+`"area": "Foundation/Bridge"` until the listing item `Foundation/NSArray` moved them here
+(ADR-0142 Decision 2, as `Foundation/NSString` moved the entry of its class). The 14 entries are `NSArray`
 (the class), `NSArray.count`, `NSArray.object(at:)`, `NSArray.init()`, the conformances
 `NSArray:NSCopying` and `NSArray:NSFastEnumeration`, `NSMutableArray` (the class),
 `NSMutableArray.init()`, `NSMutableArray.init(capacity:)`, `NSMutableArray.add(_:)`,
@@ -150,7 +154,19 @@ build refused"):
 
 Each of the 124 entries but the four the oracle's build found unavailable names a compile probe
 under `compileProbe` (120), as the entries of the earlier areas do; the probes themselves are
-the probe author's stage.
+the probe author's stage. The 14 entries moved from `Foundation/Bridge` name none yet. Each needs
+a compile probe that spells only its declaration, as the other 120 do. The probe author names
+them and writes the names into the entries: `class NSArray` first, because ADR-0142 counts it.
+One way to name them is `compile_class_NSArray`, `compile_class_NSMutableArray`,
+`compile_NSArray_count`, `compile_NSArray_object_at`, `compile_NSArray_init`,
+`compile_NSArray_conforms_nscopying`, `compile_NSArray_conforms_nsfastenumeration`,
+`compile_NSMutableArray_init`, `compile_NSMutableArray_init_capacity`, `compile_NSMutableArray_add`,
+`compile_NSMutableArray_insert_at_2` (the name `compile_NSMutableArray_insert_at` is already the
+probe of the form taking an `IndexSet`), `compile_NSMutableArray_removeLastObject`,
+`compile_NSMutableArray_removeObject_at` and `compile_NSMutableArray_replaceObject_at_with`.
+The five entries of `Array` with the bridge methods (`Array._ObjectiveCType` and the four
+`_bridgeToObjectiveC`/`_…BridgeFromObjectiveC` members, from Apple's Swift sources) stay in
+`Foundation/Bridge`, because they are members of `Array` and not of these classes.
 
 ### Decisions taken from the pages
 
@@ -1310,7 +1326,13 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   `let s: [String?] = ["a", nil]; let a = s as NSArray`; a `ContiguousArray` of two strings
   `as NSArray`; an `ArraySlice` of two strings `as NSArray`. For each that builds, a run probe:
   the count and, for `[String?]`, whether the second element `is NSNull` (D2: `nil` is not an
-  element). No probe holds these yet; they are queued to the probe author.
+  element). For `ContiguousArray` and `ArraySlice`, the run probe also records the two elements'
+  texts. The three spellings separate the answers that D68 and D71 leave open: the build is
+  refused (as the pages say); the build succeeds and each element `is NSString`; or the build
+  succeeds and an element is not an `NSString` (the probe records `is NSString` of each element
+  as a `Bool` before it reads the text). No probe
+  holds these yet; they are queued to the probe author, each with a holdout twin of other
+  strings.
 - B11. A large bridged array: 1000 `Int`s cast to `NSArray`: `count`, `object(at: 999)`,
   `index(of: 500)`, and back with `as! [Int]` (the sum).
 
@@ -1433,15 +1455,23 @@ the array class does not throw in `r4_unarchive_only_nsarray`. See
 - X9. An array as a `CVarArg` (the conformance of both classes): normal,
   `String(format: "%@", NSArray(array: ["a", "b"]))` against `description` (a `Bool`, and the
   text); boundary, an empty `NSArray` and an `NSMutableArray` of one formatted with `%@`;
-  interaction, `withVaList([NSArray(array: ["a"])]) { NSString(format: "%@", arguments: $0) }`
-  against the text of the first (a `Bool`). No probe holds these yet; they are queued to the
+  interaction, `withVaList([NSArray(array: ["a"])]) { String(format: "%@", arguments: $0) }`
+  against `description` of that array (a `Bool`). `String(format:arguments:)` is the
+  `Foundation/String` entry; `NSString(format:arguments:)` has no entry and is not used. What
+  the probe records: whether the formatted text equals `description`, and the formatted text
+  itself. The second record separates the answers that the `Bool` cannot (equal to
+  `description`; equal to `description(withLocale: nil)`; the `debugDescription`; some other text). No probe holds these yet; they are queued to the
   probe author, with a holdout twin of other elements.
 - X10. `NSObjectProtocol` used on purpose through a value of that type,
   `let o: NSObjectProtocol = a` on the strings `a`, `b`: `o.isEqual(NSArray(array: ["a", "b"]))`,
   `o.hash == a.hash`, `o.isKind(of: NSArray.self)`, `o.responds(to: #selector(NSArray.object(at:)))`
   and `o.isProxy()` (five `Bool`s); boundary, the same on an empty array; interaction, an
-  `NSMutableArray` through the same value after `add(_:)` (`hash`, `isEqual`). No probe holds
-  these yet; they are queued to the probe author. Q2 and Q4 already reach `isEqual(_:)` and
+  `NSMutableArray` through the same value after `add(_:)` (`hash`, `isEqual`). The five members
+  are the `NSObjectProtocol` entries of `Foundation/NSObject`, called on a constant whose
+  static type is the protocol, so the call goes through the protocol and not through the
+  class's own members. The `hash` reading is a comparison. The value itself is not specified
+  (Q-items), so the probe records only the `Bool`. No probe holds these yet; they are queued to
+  the probe author, each with a holdout twin of other strings. Q2 and Q4 already reach `isEqual(_:)` and
   `hash` through the class's own type.
 
 ## Boundaries and interactions of each symbol
@@ -1692,9 +1722,13 @@ What the probe files of the area hold; nothing here is a statement about Apple's
 
 Not a statement about Apple's behavior.
 
-- The area is a baseline area; nothing under `Sources/` is written for it. `NSArray` and
-  `NSMutableArray` reach the target through `M4/target-carries-nsarray-sources` and the listing
-  unit of this area (ADR-0055), which are judged by the goldens of these probes.
+- `NSArray` and `NSMutableArray` reach the target through `M4/target-carries-nsarray-sources`
+  and the listing item `Foundation/NSArray` (ADR-0055, ADR-0142). The listing item puts the area
+  in `conformance/TARGET_AREAS.txt`; from then on the goldens of these probes judge Nashi's
+  classes. The probes of B12 are compile probes, and `[String?]`, `ContiguousArray` and
+  `ArraySlice` `as NSArray` need only build on the target if the oracle's build accepts them. A
+  spelling the oracle refuses is recorded under "What the oracle's build refused", and the
+  target is not asked to accept it.
 - The documented exceptions of N1 are preconditions the pages state; an implementation traps on
   them as the pages word them (an index not below the count, a range whose end exceeds the
   count), never on the inputs of a probe (`nashi-implementer.md` R10, R64).

@@ -18840,7 +18840,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsarray",
-      "area": "Foundation/Bridge"
+      "area": "Foundation/NSArray"
     },
     {
       "name": "NSArray.count",
@@ -18857,7 +18857,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsarray/count",
-      "area": "Foundation/Bridge"
+      "area": "Foundation/NSArray"
     },
     {
       "name": "NSArray.object(at:)",
@@ -18874,7 +18874,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsarray/object(at:)",
-      "area": "Foundation/Bridge"
+      "area": "Foundation/NSArray"
     },
     {
       "name": "NSArray.init()",
@@ -18891,7 +18891,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsarray/init()",
-      "area": "Foundation/Bridge"
+      "area": "Foundation/NSArray"
     },
     {
       "name": "NSArray:NSCopying",
@@ -18908,7 +18908,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsarray",
-      "area": "Foundation/Bridge"
+      "area": "Foundation/NSArray"
     },
     {
       "name": "NSArray:NSFastEnumeration",
@@ -18925,7 +18925,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsarray",
-      "area": "Foundation/Bridge"
+      "area": "Foundation/NSArray"
     },
     {
       "name": "NSFastEnumeration",
@@ -27594,7 +27594,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmutablearray",
-      "area": "Foundation/Bridge"
+      "area": "Foundation/NSArray"
     },
     {
       "name": "NSMutableArray.init()",
@@ -27611,7 +27611,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmutablearray/init()",
-      "area": "Foundation/Bridge"
+      "area": "Foundation/NSArray"
     },
     {
       "name": "NSMutableArray.init(capacity:)",
@@ -27628,7 +27628,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmutablearray/init(capacity:)",
-      "area": "Foundation/Bridge"
+      "area": "Foundation/NSArray"
     },
     {
       "name": "NSMutableArray.add(_:)",
@@ -27645,7 +27645,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmutablearray/add(_:)",
-      "area": "Foundation/Bridge"
+      "area": "Foundation/NSArray"
     },
     {
       "name": "NSMutableArray.insert(_:at:)",
@@ -27662,7 +27662,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmutablearray/insert(_:at:)-5dbx5",
-      "area": "Foundation/Bridge"
+      "area": "Foundation/NSArray"
     },
     {
       "name": "NSMutableArray.removeLastObject()",
@@ -27679,7 +27679,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmutablearray/removelastobject()",
-      "area": "Foundation/Bridge"
+      "area": "Foundation/NSArray"
     },
     {
       "name": "NSMutableArray.removeObject(at:)",
@@ -27696,7 +27696,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmutablearray/removeobject(at:)",
-      "area": "Foundation/Bridge"
+      "area": "Foundation/NSArray"
     },
     {
       "name": "NSMutableArray.replaceObject(at:with:)",
@@ -27713,7 +27713,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmutablearray/replaceobject(at:with:)",
-      "area": "Foundation/Bridge"
+      "area": "Foundation/NSArray"
     },
     {
       "name": "Error._domain",
