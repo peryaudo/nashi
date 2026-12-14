@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/binary_limit_mb_nonadaptive_negative",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["-8,796,093,022,208 MB", "-8,796,093,022,208 MB", "-8,796,093,022,208 MB", "-8,796,093,022,208 MB", "-8,796,093,022,208 MB", "-8,796,093,022,207 MB", "-8,796,093,022,207 MB", "-8,796,093,021,184 MB", "-8,796,091,973,632 MB", "-8,791,798,054,912 MB", "-6,597,069,766,656 MB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1132d298744d7d49dd5fb1916c4487cf0edcbee779de2658bda92ac1b35bcf2d"
+}
