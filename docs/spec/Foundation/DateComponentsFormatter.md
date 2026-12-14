@@ -267,9 +267,7 @@ patterns do not account for Apple's brief text.
 
 ## Probes for review findings
 
-These state what is asked. No answer is recorded in this memo yet: each is the golden of the
-named probe once the oracle has written it, and nothing may be inferred for these domains
-before then.
+The following observations use the named public oracle goldens.
 
 Collapse over the remainder range (R68). Each probe formats one larger unit plus a remainder
 running to the next whole larger unit, gregorian, `en_US`, GMT, default reference date
@@ -327,17 +325,25 @@ The follow-up probes `names_brief_spacing_arabic`, `names_brief_spacing_welsh`,
 `names_brief_spacing_italian`, `names_brief_spacing_kannada`,
 `names_brief_spacing_tigrinya`, and `names_brief_spacing_zulu` compare
 single units at varied counts and contiguous lists of two through seven
-units. For example, Filipino month keeps the space at zero, one, and two.
-Hausa puts the number directly after the year label at one, but keeps a space
-before the number in the minute label at one. The Marathi probe
-`names_short_second_marathi` records the period in the short and brief
-second labels for all sampled quantities and list lengths.
+units. The sampled brief forms keep the short spacing for Filipino and Irish
+months, Hausa minutes and seconds, Italian years and weeks, Kannada seconds,
+and Zulu days. Hausa years and Tigrinya years remove the ordinary space.
+Welsh weeks also remove it, and the Arabic singular year joins the two words.
+The Marathi probe `names_short_second_marathi` records the period in the short
+and brief second labels for all sampled quantities and list lengths.
 
 `names_brief_spacing_locale_variants` records brief and short strings for
 identical single-unit inputs and an hour/minute/second list across selected
 regional variants and explicit numbering-system overrides. The complete
 strings preserve the spacing and digits needed for comparison with pinned ICU.
-The regional and numbering-system differences await oracle output.
+In `names_brief_spacing_locale_variants`, changing the numbering system changes
+the digits and preserves the sampled brief spacing in Arabic, Persian, Hindi
+and Kannada. Both sampled Italian regions keep short spacing in brief. French
+in France keeps nonbreaking spaces, while French in Canada removes the ordinary
+spaces in the sampled brief forms and retains the nonbreaking space for month.
+`names_brief_languages_4` records unisolated Pashto short and brief labels when
+the unit label falls back to Latin script, and shows the Odia brief week with
+the short spacing.
 
 In `collapses_sweep_month_day_hebrew_reference`, the exact first month is
 retained and remainders of one through three days collapse at every sampled
@@ -349,9 +355,15 @@ the same measured lengths, it retains a month and 28 days.
 `collapses_hebrew_consecutive_long_months` measures month lengths in Hebrew
 years 5782–5784 and samples ten reference days in each month followed by
 another 30-day month, including the final day of the first month. It records
-both collapse settings at 28–34 and 55–61 elapsed days, spanning the first
-boundary and the approach to the second. The additional collapse results
-await oracle output.
+both collapse settings at 28–34 and 55–61 elapsed days. All sampled starts
+collapse the first three positive remainder days and keep the fourth.
+The closing boundary varies even among pairs of 30-day months. The
+penultimate day retains the month at every sampled start in month 1 of
+5783. In month 2 of 5783 and month 5 of 5782 and 5784 it retains the month
+at reference days 1 and 2 and collapses at reference days 7 through 29
+that were sampled. A reference on day 30 in those three pairs collapses
+the final day before the second boundary, where the uncollapsed output
+reads one month and 28 days.
 
 Date pair at the positional mask boundary. After the crash recorded below,
 `fromTo_positional_gap` keeps the same dates and fills the gap with minute.
@@ -363,14 +375,19 @@ Date pair at the positional mask boundary. After the crash recorded below,
   plural cases beyond the sampled quantities and styles.
 - A general collapse rule over calendar, reference date, time zone and unit set. For
   month/day the implementation infers windows of one seventh and one fourteenth of the
-  next month. For year/day it infers windows of one tenth of the next year, with the
-  opening day count rounded up and the closing limit rounded down and exclusive. U39 covers
+  next month outside the Hebrew calendar. For Hebrew it uses the opening three
+  remainder days and the last day before the second boundary. For year/day it infers windows of
+  one tenth of the next year, with the opening day count rounded up and the
+  closing limit rounded down and exclusive. U39 covers
   Gregorian years around a leap day. The probes under "Probes for review findings" ask further
   unit pairs, the Hebrew calendar and one other time zone; further calendars and time zones,
   other reference dates for those pairs and sets of three or more units beyond those of U31
-  stay open. The current proportional rule
-  disagrees with `collapses_range_month_day_hebrew` at four and twenty-eight remainder
-  days.
+  stay open. The Hebrew closing rule leaves the observed penultimate-day
+  collapses unresolved. To determine the closing window, sweep each reference day and record
+  the lengths of the preceding and following months, along with the calendar
+  month boundaries obtained by adding one month twice versus two months at once.
+  The existing sweeps leave reference days 3–6 open for the change seen between
+  days 2 and 7.
   For year/hour, sample remainder hours 1, 2, 22 and 23 to check the windows inferred
   from week/hour and month/hour.
 - Moving archive bytes written on one platform to the other: a probe runs on one side and

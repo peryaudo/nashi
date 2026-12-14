@@ -117,21 +117,12 @@ internal struct DurationText {
         guard status.rawValue <= 0,
               var text = read({ swift_unumf_resultToString(result, $0, $1, &$2) })
         else { return nil }
-        if style == .brief, let narrow = unitText(amount, style: .abbreviated),
-           let digits = number(value) {
-            let shortNumber = text.range(of: digits)
-            let narrowNumber = narrow.range(of: digits)
-            if let shortNumber, let narrowNumber {
-                let narrowLabel = narrow[..<narrowNumber.lowerBound] + narrow[narrowNumber.upperBound...]
-                if !narrowLabel.contains(where: { $0.isWhitespace }) {
-                    let prefix = text[..<shortNumber.lowerBound].filter { $0 != " " }
-                    let suffix = text[shortNumber.upperBound...].filter { $0 != " " }
-                    text = prefix + digits + suffix
-                }
-            } else if shortNumber == nil, narrowNumber == nil,
-                      !narrow.contains(where: { $0.isWhitespace }) {
-                text = String(text.filter { $0 != " " })
-            }
+        if style == .brief {
+            text = briefText(text, for: amount)
+        }
+        if language == "ps", style == .brief || style == .short,
+           text.first == "\u{2068}", text.last == "\u{2069}" {
+            text = String(text.dropFirst().dropLast())
         }
         if language == "mr", unit == .second, style == .short || style == .brief {
             text += "."
@@ -141,6 +132,39 @@ internal struct DurationText {
             text.replaceSubrange(range, with: words)
         }
         return text
+    }
+
+    private func briefText(_ text: String, for amount: DurationAmount) -> String {
+        switch (language, amount.unit) {
+        case ("fil", .month), ("ga", .month), ("ha", .minute), ("ha", .second),
+             ("it", .year), ("it", .week), ("kn", .second), ("or", .week), ("zu", .day):
+            return text
+        case ("ar", .year), ("cy", .week), ("ha", .year), ("ti", .year):
+            return removingLabelSpaces(from: text, around: number(amount.value).flatMap { text.range(of: $0) })
+        default:
+            break
+        }
+        if let narrow = unitText(amount, style: .abbreviated), let digits = number(amount.value) {
+            let shortNumber = text.range(of: digits)
+            let narrowNumber = narrow.range(of: digits)
+            if let shortNumber, let narrowNumber {
+                let narrowLabel = narrow[..<narrowNumber.lowerBound] + narrow[narrowNumber.upperBound...]
+                if !narrowLabel.contains(where: { $0.isWhitespace }) {
+                    return removingLabelSpaces(from: text, around: shortNumber)
+                }
+            } else if shortNumber == nil, narrowNumber == nil,
+                      !narrow.contains(where: { $0.isWhitespace }) {
+                return String(text.filter { $0 != " " })
+            }
+        }
+        return text
+    }
+
+    private func removingLabelSpaces(from text: String, around digits: Range<String.Index>?) -> String {
+        guard let digits else { return String(text.filter { $0 != " " }) }
+        let prefix = text[..<digits.lowerBound].filter { $0 != " " }
+        let suffix = text[digits.upperBound...].filter { $0 != " " }
+        return prefix + text[digits] + suffix
     }
 
     private func join(_ parts: [String], style: DateComponentsFormatter.UnitsStyle) -> String? {

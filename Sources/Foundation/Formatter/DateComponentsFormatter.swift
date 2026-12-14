@@ -216,6 +216,9 @@ open class DateComponentsFormatter: Formatter, @unchecked Sendable {
                 let tenth = days / 10
                 return remainder <= (days + 9) / 10 || days - remainder < tenth
             }
+            if calendar.identifier == .hebrew {
+                return remainder <= 3 || days - remainder == 1
+            }
             return remainder * 7 < days || (days - remainder) * 14 < days
         case (_, .hour): return remainder < 3 || (22...24).contains(remainder)
         case (_, .minute), (_, .second):
