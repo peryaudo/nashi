@@ -579,6 +579,14 @@ record the `NSExpression.init(block:arguments:)` initializer
   adjacent valid inputs are covered by singleton index zero and index one in
   a two-element array.
 
+- Use a numeric index that converts to a position within the array.
+  The iOS oracle process ended with an array-index-out-of-range diagnostic
+  when an `NSExpression` created with `a[%@]` evaluated with
+  `expressionValue(with:context:)` against `["a": [7]]` and a nil context,
+  with either boxed positive infinity or boxed `UInt64.max`. The repaired
+  probes stop after constructing the expressions. The adjacent valid
+  position is zero, also probed with boxed Double and UInt64 inputs.
+
 The first iOS oracle run ended the process for the public calls below. Each name identifies the
 probe that now stops before the failing call or uses a nearby input. The inputs listed here are
 from the crashing run. Recorder conversion errors are probe errors.
@@ -653,9 +661,10 @@ from the crashing run. Recorder conversion errors are probe errors.
   subtraction, multiplication, and division of `UInt64.max` with signed 1.
   They also check left and right shifts of 3 by −1. Each records whether
   evaluation returns and the NSNumber string value and Objective-C encoding.
-- S8 probes evaluate `[7]` with boxed indices 0.5, NaN, positive infinity, and
-  `UInt64.max`, plus FIRST and LAST on an empty array. Each records whether
-  evaluation returns and distinguishes nil, NSNull, and a numeric result.
+- For S8, the iOS oracle returned 7 for boxed indices 0.5 and NaN on
+  `[7]`, and nil for FIRST and LAST on an empty array. The expression
+  construction probes and zero-index controls described under
+  “Ended the process” await oracle records.
 
 ## Not probed
 
