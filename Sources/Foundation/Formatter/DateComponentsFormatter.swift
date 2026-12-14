@@ -97,8 +97,7 @@ open class DateComponentsFormatter: Formatter, @unchecked Sendable {
     }
 
     open func string(from components: DateComponents) -> String? {
-        let start = referenceDate ?? Self.epoch
-        guard start.timeIntervalSinceReferenceDate.isFinite else { return nil }
+        let start = Self.calendarDate(referenceDate ?? Self.epoch)
         let calendar = components.calendar ?? durationCalendar
         var components = components
         // Calendar arithmetic treats these as offsets. Subsecond components do
@@ -163,7 +162,7 @@ open class DateComponentsFormatter: Formatter, @unchecked Sendable {
 
     open func string(from ti: TimeInterval) -> String? {
         precondition(ti.isFinite, "Expected a finite time interval")
-        let start = referenceDate ?? Self.epoch
+        let start = Self.calendarDate(referenceDate ?? Self.epoch)
         let end = start.addingTimeInterval(ti.rounded(.towardZero))
         // Calendar caps distant dates, but an interval beyond the positive
         // signed whole-second range formats as zero.
@@ -228,11 +227,17 @@ open class DateComponentsFormatter: Formatter, @unchecked Sendable {
         }
     }
 
-    private func format(from first: Date, to second: Date, calendar: Calendar,
+    // The non-finite endpoint probes place NaN with the lower calendar limit.
+    private static func calendarDate(_ date: Date) -> Date {
+        let interval = date.timeIntervalSinceReferenceDate
+        if interval.isFinite { return date }
+        return interval == .infinity ? Date.validCalendarRange.upperBound : Date.validCalendarRange.lowerBound
+    }
+
+    private func format(from firstDate: Date, to secondDate: Date, calendar: Calendar,
                         units selectedUnits: [DurationUnit]? = nil) -> String? {
-        let firstInterval = first.timeIntervalSinceReferenceDate
-        let secondInterval = second.timeIntervalSinceReferenceDate
-        guard firstInterval.isFinite, secondInterval.isFinite else { return nil }
+        let first = Self.calendarDate(firstDate)
+        let second = Self.calendarDate(secondDate)
         let negative = second < first
         let start = min(first, second).capped
         let end = max(first, second).capped

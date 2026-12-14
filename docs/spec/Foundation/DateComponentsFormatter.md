@@ -223,6 +223,14 @@ The `names_*` and `phraseNames_*` goldens cover all seven units and six styles f
 the four-unit lists in French, German and Japanese. The implementation uses the pinned ICU
 data (ADR-0041) for numbers, spell-out, unit patterns and list joining.
 
+The `lists_locale_inventory_spellOut_*` goldens record lunar day names at
+counts one through three in Bengali, Kannada, Malayalam, Odia, Telugu,
+Punjabi (Gurmukhi), and Urdu (`ur` and `ur_Aran` variants), and different
+number words in Marathi. The pinned ICU spell-out formatter resolves these
+language locales to English rule data. Nashi uses the pinned data under the
+Text row of `PROMPT.md` §3 and ADR-0155. `docs/known-gaps.md` names the
+affected public shards.
+
 Positional formatting uses the narrow ICU units list for calendar labels and
 appends any clock with a space. Clock fields use the pinned ICU duration
 patterns. The `lists_locale_inventory_positional_*` goldens record a period
@@ -556,38 +564,39 @@ four days to `31d` through `34d`. Remainders of five through twenty days
 retain both units, and the exact month boundaries retain `1mo` and
 `2mo`. The opening window agrees with the reported day-range count.
 
-## Pending oracle observations for non-finite dates
+## Non-finite dates
 
-The public `nonfinite_date_*` probes isolate NaN, positive infinity and
-negative infinity in each endpoint of `string(from:to:)` and in
-`referenceDate` before formatting either 31 day components or a finite
-interval of 2,678,400 seconds. The other endpoint of each date pair is
-finite. Each formatting probe records the optional string if the call
-returns. Separate controls construct each date and read its interval, or
-assign it as the reference date and read it back, to distinguish a failure
-during setup from a failure during formatting. The receiver uses the
-Gregorian calendar, en_US, GMT, the abbreviated style, and month and day
-units. Finite comparisons are covered by `fromTo_month_end`,
-`referenceDate_components`, and `referenceDate_january`. The precondition
-for a non-finite interval argument itself is recorded below.
+The `nonfinite_date_construct_*` and `nonfinite_date_reference_set_*`
+goldens record that NaN and both infinities remain non-finite when used to
+construct a date and when read back from `referenceDate`. Formatting still
+returns a string. For the Gregorian calendar in GMT with abbreviated month and
+day units, the public goldens record:
+
+| Input position | NaN and negative infinity | Positive infinity | Public probes |
+| --- | --- | --- | --- |
+| End, with the reference epoch as the start | `-80,555mo 30d` | `6,056,545mo 6d` | `nonfinite_date_from_end_*` |
+| Start, with February 1, 2001 as the end | `80,556mo 30d` | `-6,056,544mo 6d` | `nonfinite_date_from_start_*` |
+| Reference date, formatting 31 days as components or as a finite interval | `1mo` | `0d` | `nonfinite_date_reference_components_*`, `nonfinite_date_reference_interval_*` |
+
+Nashi uses the lower calendar limit for NaN and negative infinity and the
+upper limit for positive infinity during formatting. The property retains the
+assigned date. The non-finite interval argument precondition is recorded under
+“Ended the process.”
 
 ## Not probed
 
+- Date pairs with both endpoints non-finite, and negative durations from a
+  non-finite reference date. Pairs of NaN and both infinities would verify
+  their ordering. A negative day component and a negative one-day interval
+  from each non-finite reference would verify arithmetic at the two limits.
 - Arbitrary locale keywords and unit combinations outside the inventory
   masks. The list inputs exercise script fallback where the formatter
   produces it. Numbering-system overrides would
   distinguish number symbols from unit-label fallback, including the grouping
   separator for `fr_CH` and the Fulah regions.
-- Spell-out number words where the simulator's differ from pinned ICU's. The
-  `lists_locale_inventory_spellOut_*` goldens record, at counts one through
-  three, lunar day names in Bengali, Kannada, Malayalam, Odia, Telugu, Punjabi
-  (Gurmukhi) and Urdu (`ur` and the `ur_Aran` variants), and Marathi number
-  words that pinned ICU's spell-out rules do not produce. The words of a
-  spelled-out number are locale data Nashi takes from ICU (the Text row of
-  `PROMPT.md` §3, ADR-0155): no table of them recorded from the oracle goes
-  under `Sources/`, no probe is added to widen these counts (zero, the rest of
-  the lunar month, compound counts, negative durations), and the shards that
-  hold these locales stay failing; `docs/known-gaps.md` names them.
+- Spell-out counts outside the inventory for the locales listed in
+  `docs/known-gaps.md`, including zero, the rest of the lunar month,
+  compound counts, and negative durations.
 - Moving archive bytes written on one platform to the other: a probe runs on one side and
   cannot read what the other side produced. U35 instead decodes, on both, an archive written
   by the probe with the keys and value types U30 recorded; its calendar entry is left out.
