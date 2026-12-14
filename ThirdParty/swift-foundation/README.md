@@ -677,3 +677,14 @@ recorded in `Foundation/TimeZone/names_greenwich_standard_zones`. Keep ICU's
 long standard name for other zones outside the US English name table.
 
 File changed: `Sources/FoundationInternationalization/TimeZone/TimeZone_ICU.swift`.
+
+### `time-zone-name-style-open-enum`
+
+Import an open integer enumeration on the Nashi target so both NameStyle
+spellings support unknown raw values and unknown switch cases. See
+`docs/spec/Foundation/TimeZone.md` (U27 and U46).
+
+Files changed: `Sources/FoundationEssentials/TimeZone/TimeZone.swift`,
+`Sources/_FoundationCShims/include/module.modulemap`.
+
+File added: `Sources/_FoundationCShims/include/NashiTimeZoneNameStyle.h`.

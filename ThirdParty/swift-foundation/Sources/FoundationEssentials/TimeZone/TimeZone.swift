@@ -18,6 +18,10 @@ import Darwin
 
 internal import _FoundationCShims
 
+#if canImport(_NashiTimeZoneNameStyle)
+public import _NashiTimeZoneNameStyle
+#endif
+
 /// Information about standard time conventions associated with a specific geopolitical region.
 ///
 /// `TimeZone` defines the behavior of a time zone. Time zone values represent geopolitical regions. Consequently,
@@ -273,7 +277,11 @@ public struct TimeZone : Hashable, Equatable, Sendable {
 /// Constants you use to specify a style when presenting time zone names.
 @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
 extension TimeZone {
-#if !FOUNDATION_FRAMEWORK
+#if FOUNDATION_FRAMEWORK
+    public typealias NameStyle = NSTimeZone.NameStyle
+#elseif canImport(_NashiTimeZoneNameStyle)
+    public typealias NameStyle = __NSTimeZoneNameStyle
+#else
 /// Enum you use to specify different name style of a time zone.
     @frozen public struct NameStyle: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
         public let rawValue: Int
@@ -290,8 +298,6 @@ extension TimeZone {
         public static let generic = NameStyle(rawValue: 4)!
         public static let shortGeneric = NameStyle(rawValue: 5)!
     }
-#else
-    public typealias NameStyle = NSTimeZone.NameStyle
 #endif
 }
 

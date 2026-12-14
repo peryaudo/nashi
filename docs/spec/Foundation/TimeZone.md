@@ -558,8 +558,9 @@ Only what the cited goldens record (R70); everything else is open above.
   `Int.min` (U37, U40). Valid offsets use the value initializer and allocate a concrete
   fixed-offset class shared by base and inherited calls (U41).
   `TimeZone(secondsFromGMT:)` has its own precondition for `Int.min` as recorded above.
-- Nashi declares `NSTimeZone.NameStyle` as an alias of the vendored enum, so both names
-  reach the same type. It uses a raw-value representation to preserve unknown cases.
+- On the Nashi target, both `NameStyle` spellings refer to the same imported open
+  enumeration. This preserves unrecognized integer values (U27) and allows a switch
+  to handle future cases with an unknown catch-all (U46).
 - The target's default locale is `en_001`. For this default, time-zone abbreviations use
   the American English short names matching the oracle's pinned locale. The
   named-zone fallback uses the ICU short standard name for the UK and Irish

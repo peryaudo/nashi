@@ -23,3 +23,8 @@ module _NashiPropertyListFormat [system] {
     header "NashiPropertyListFormat.h"
     export *
 }
+
+module _NashiTimeZoneNameStyle [system] {
+    header "NashiTimeZoneNameStyle.h"
+    export *
+}
