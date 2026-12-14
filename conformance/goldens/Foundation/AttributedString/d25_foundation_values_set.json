@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/AttributedString/d25_foundation_values_set",
+  "records": [
+    {
+      "key": "link",
+      "kind": "value",
+      "value": "https://example.test/link"
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": "https://example.test/image"
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "cat"
+    },
+    {
+      "key": "language",
+      "kind": "value",
+      "value": "en"
+    },
+    {
+      "key": "replacement",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf0e6417f646dcaf3ee60a9820f3f3d3092679f80dacead417491b6bb83f328d"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/u11_replace_matching_partial",
+  "records": [
+    {
+      "key": "language",
+      "kind": "value",
+      "value": "en"
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "679d656399718080cf247fb5ad61e0a41661197c4b723e18d23e850a7d0a58dd"
+}

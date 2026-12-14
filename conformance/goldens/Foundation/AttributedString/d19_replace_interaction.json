@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/d19_replace_interaction",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "XYc"
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": [null, "fr"]
+    },
+    {
+      "key": "indices",
+      "kind": "value",
+      "value": [2, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7f4d40a5dc0bf90e6b69f7ad6186193ae5e0d83455f16abc2cab2ed6dbfa18e"
+}

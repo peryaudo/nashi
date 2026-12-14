@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/d19_replace_alternate",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "XYbc"
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": [null, "fr"]
+    },
+    {
+      "key": "indices",
+      "kind": "value",
+      "value": [2, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "772e5ce430c8865fc4ef04b2c81b423cd60370efdd37ac54b3bc2ba98129fa15"
+}

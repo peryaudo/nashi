@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u1_string_description_linked",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "abc {\n\tNSLink = https://example.test/a\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcc13bc44feeef103a026ead47a63cbe3eae3586b3005687dfc6495f006c785f"
+}

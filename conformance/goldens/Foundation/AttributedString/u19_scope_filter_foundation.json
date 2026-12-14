@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/u19_scope_filter_foundation",
+  "records": [
+    {
+      "key": "language",
+      "kind": "value",
+      "value": "en"
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52d6f9100dc2172b764f1f88c365dbb9ac0c5ce8484b860ac7e0b8e14747f302"
+}

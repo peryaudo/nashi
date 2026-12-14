@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/d19_add_normal",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "abcXY"
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["fr", null]
+    },
+    {
+      "key": "indices",
+      "kind": "value",
+      "value": [null, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed9e28b57aa80c26e44c505b94e6ebf8aaf4f5d24efe077b1901fe989c03103c"
+}

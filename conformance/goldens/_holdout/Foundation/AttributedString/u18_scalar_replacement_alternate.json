@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/u18_scalar_replacement_alternate",
+  "records": [
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [101, 768, 120]
+    },
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06427e6ed5f4a822e40456ff8ef12960082a34de1383a1c0277b0a50989d6c6c"
+}

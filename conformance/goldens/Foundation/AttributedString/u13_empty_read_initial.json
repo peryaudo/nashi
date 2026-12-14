@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u13_empty_read_initial",
+  "records": [
+    {
+      "key": "language",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6116324d3f80c7e29d28e32779df9c95a617c0166d89140e1cffc37e4b998eec"
+}

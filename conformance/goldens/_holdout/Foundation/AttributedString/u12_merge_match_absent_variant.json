@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/u12_merge_match_absent_variant",
+  "records": [
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "indices",
+      "kind": "value",
+      "value": [9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "269a7b86ad517a5a9422448ff7be3faf7d7c7b6984b1ddfa542a47d7a8227ba7"
+}

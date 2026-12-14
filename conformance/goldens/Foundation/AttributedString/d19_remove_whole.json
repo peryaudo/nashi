@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/d19_remove_whole",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "indices",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf666db486f159d3f6c0afd2f8389954ffedb4c0a8c40e9d241b92adb2022e1b"
+}

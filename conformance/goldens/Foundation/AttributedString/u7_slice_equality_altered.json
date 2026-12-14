@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u7_slice_equality_altered",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "116129db0ccc3bfc5ee3feaa58f5c3672471f55f62cb873e67e9623ed0271a27"
+}

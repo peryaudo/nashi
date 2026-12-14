@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/d19_insert_end",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "abcXY"
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["fr", null]
+    },
+    {
+      "key": "indices",
+      "kind": "value",
+      "value": [null, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34d13645273dbcec6cb096a68fe5e2a5afc52edf62a4563576cd442acad57ce7"
+}

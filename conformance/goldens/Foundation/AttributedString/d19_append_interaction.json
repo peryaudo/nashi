@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/d19_append_interaction",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "abcXY"
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["fr", null]
+    },
+    {
+      "key": "indices",
+      "kind": "value",
+      "value": [null, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "271be418e22dcf502d0b40f6c289485e3470e46ae4fb7b8b9a0267d33e787368"
+}

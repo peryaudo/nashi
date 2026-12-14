@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/u11_replace_matching_extra",
+  "records": [
+    {
+      "key": "language",
+      "kind": "value",
+      "value": "ja"
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d80461873e3257a777c0cf317117c37d2b7adc22f2f03373db52419dc9e4d6b2"
+}

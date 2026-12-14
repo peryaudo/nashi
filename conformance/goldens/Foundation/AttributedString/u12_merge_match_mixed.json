@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/u12_merge_match_mixed",
+  "records": [
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "indices",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bda7f619ff921d9cea8dcee70e2e3873f0d6ef80391d564e594b1377a3da9b06"
+}

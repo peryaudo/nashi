@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/u18_scalar_replacement_spacing",
+  "records": [
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [101, 121, 120]
+    },
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80f2f6cf2c5df6ddce7abcdeb81f80756b7a6bffb8aadeb2a582a734d4f3130a"
+}

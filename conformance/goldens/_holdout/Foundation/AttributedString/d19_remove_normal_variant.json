@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/d19_remove_normal_variant",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "🇫🇷"
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["fr"]
+    },
+    {
+      "key": "indices",
+      "kind": "value",
+      "value": [null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "988e466a7fe3d6d1b5abc20b2d7c5d08d41575c979f314e43dc38a24683cbb74"
+}

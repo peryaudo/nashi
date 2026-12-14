@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/d19_remove_normal",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["fr"]
+    },
+    {
+      "key": "indices",
+      "kind": "value",
+      "value": [null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8533ffc5cf8d47e4d41095ca4e492bcb24ff045d687e3d1209425124f41a1572"
+}

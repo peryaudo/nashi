@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/AttributedString/d26_scoped_bridge_scope_type",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "abc"
+    },
+    {
+      "key": "language",
+      "kind": "value",
+      "value": "fr"
+    },
+    {
+      "key": "replacement",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "499e3709d011a45a736d29c1a9093a198df0632831e62ac8b383811ed88286d2"
+}

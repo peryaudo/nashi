@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/AttributedString/d26_scoped_bridge_empty",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "language",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "replacement",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7192daf27ee23764d327518e50d3ede9da90355b77294c96d58cb47a64a7981"
+}

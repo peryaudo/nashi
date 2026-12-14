@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/u18_scalar_replacement_empty",
+  "records": [
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [101, 120]
+    },
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1dc020c5a10822bc48c22bc40a37134b5293e017d1b1392f86e6750ebd53b7a0"
+}

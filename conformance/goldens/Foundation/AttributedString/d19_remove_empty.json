@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/d19_remove_empty",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "abc"
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["fr"]
+    },
+    {
+      "key": "indices",
+      "kind": "value",
+      "value": [null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b7291209756f542f9e177b1ea122bbdc500ad2bd2ea794b1b93f4b689f64521"
+}

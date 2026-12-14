@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/u11_replace_matching_empty",
+  "records": [
+    {
+      "key": "language",
+      "kind": "value",
+      "value": "ja"
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f6b81f04443e843d377f83b0375a639496bbaa8be64364510a70617751e2624"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/d19_insert_normal_variant",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "aézbc"
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["fr", null, "fr"]
+    },
+    {
+      "key": "indices",
+      "kind": "value",
+      "value": [null, 2, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "470130538b6eb436924e602273dd45016d260bafa63797db886f72038501120d"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/d19_add_interaction_variant",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "abcéz"
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["fr", null]
+    },
+    {
+      "key": "indices",
+      "kind": "value",
+      "value": [null, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d847713c98a822a85952ba9866a376dc57a9fce05a7cca20ff11384f235d9694"
+}
