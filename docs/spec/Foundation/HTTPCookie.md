@@ -480,10 +480,21 @@ Probe names below refer to the public goldens for this area.
   a mix of matching and nonmatching cookies, and a batch refused under `.never`.
   The settled counts for these inputs are recorded in `n_batch_settled`.
 - Accept-policy notifications originating in another process [NPol].
-- Main-document matching at wildcard and exception suffixes, with request and
-  document hosts varied independently, and for a request host that is itself a
-  multi-label public suffix. For IPv6, first establish a request
-  and cookie domain combination accepted by the `.always` control.
+
+## Pending oracle observations
+
+- `s_main_document_wildcard` compares documents under the same and different
+  registrable domains beneath one wildcard suffix. `s_main_document_exception`
+  compares siblings below the exception with a document outside it.
+  `s_main_document_suffix_host` uses a multi-label suffix as the request host
+  and compares the exact host, a child host, and a different host sharing its
+  last two labels. Each comparison records the `.always` control.
+- `s_main_document_ipv6` tries bare and bracketed cookie domains, origin-derived
+  domains, and cookies parsed from responses without a Domain attribute. It uses
+  documentation, loopback, and IPv4-mapped IPv6 addresses. For each candidate it
+  compares the same literal, an alternate spelling of the same address, and a
+  different address, recording the restricted policy only if the corresponding
+  `.always` control stores the cookie.
 
 ## Probes
 
@@ -491,7 +502,8 @@ The public compile probes correspond to the declarations in api-docs. The public
 use prefixes `c_`, `p_`, `k_`, `e_`, `r_`, `q_`, `s_` and `n_` for the groups above.
 The alternate inputs in the protected set cover initializer validation and normalization,
 property dictionaries and key initializers, response parsing, request formatting, storage
-replacement, deletion, URL matching and a future removal cutoff, and change notifications.
+replacement, deletion, URL matching, main-document matching under a wildcard suffix,
+a future removal cutoff, and change notifications.
 
 Past and between-insertions removal probes check that the store has no unrelated cookies before
 calling the store-wide removal API. The between-insertions cutoff is captured immediately after
