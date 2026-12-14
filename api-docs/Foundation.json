@@ -58294,7 +58294,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage",
       "area": "Foundation/ByteCountFormatter",
-      "compileProbe": "Foundation/TypeIndex/compile_UnitInformationStorage",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage",
       "membersTranscribed": false
     },
     {
@@ -58636,7 +58636,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter",
       "area": "Foundation/ByteCountFormatter",
-      "compileProbe": "Foundation/TypeIndex/compile_ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_string_fromByteCount",
       "membersTranscribed": false
     },
     {

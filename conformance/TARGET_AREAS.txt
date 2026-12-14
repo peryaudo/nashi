@@ -53,3 +53,4 @@ Foundation/NSUserActivity
 Foundation/Decimal
 Foundation/NSDictionary
 Foundation/TimeZone
+Foundation/ByteCountFormatter

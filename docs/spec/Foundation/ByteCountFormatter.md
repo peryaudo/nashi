@@ -4,9 +4,8 @@
 Spec memo for the class `ByteCountFormatter`, its option set `Units`, its enumeration
 `CountStyle`, and the unit class `UnitInformationStorage` that its measurement methods take
 (PROMPT.md §7.6 step 2, ADR-0142). Every statement is an own-words summary of the cited page or
-source; nothing is quoted. "Unspecified: confirm with a probe" marks what no source settles; each
-such item names the inputs whose answers tell the open possibilities apart. Probe names are left to
-the probe author and live under `conformance/probes/Foundation/ByteCountFormatter/`.
+source, or an observation from a named public golden. Public probes live under
+`conformance/probes/Foundation/ByteCountFormatter/`.
 
 ## Sources
 
@@ -167,7 +166,7 @@ Class [C]
 - Option set over `UInt`; one constant per unit from bytes to "YB or higher", plus `useAll`.
 - Raw values per [OSS-B]: `useBytes` 1<<0, `useKB` 1<<1, `useMB` 1<<2, `useGB` 1<<3, `useTB`
   1<<4, `usePB` 1<<5, `useEB` 1<<6, `useZB` 1<<7, `useYBOrHigher` 0xFF<<8, `useAll` 0xFFFF.
-  To be confirmed by the oracle (U1).
+  Confirmed by the oracle (U1).
 
 ## UnitInformationStorage
 
@@ -180,147 +179,83 @@ Class [C]
   `1024e3` and so on, which are not the powers of 1000 or 1024 the names imply, and the byte rows
   do not show the factor of 8 against the bit base). [OSS-U] gives: bytes 8, bits 1, nibbles 4;
   decimal bits 1000^n, decimal bytes 8·1000^n; binary bits 1024^n, binary bytes 8·1024^n
-  (n = 1 for kilo/kibi through 8 for yotta/yobi). Unspecified: confirm with a probe (U30).
+  (n = 1 for kilo/kibi through 8 for yotta/yobi). The simulator uses bytes as the base (U30).
 - Symbols per [OSS-U]: B, bit, nibble; kB MB GB TB PB EB ZB YB; kb Mb Gb Tb Pb Eb Zb Yb; KiB MiB
-  GiB TiB PiB EiB ZiB YiB; Kib Mib Gib Tib Pib Eib Zib Yib. Unspecified: confirm with a probe
-  (U31). These 35 symbols and 35 coefficients form a domain no rule fully generates (the case of
+  GiB TiB PiB EiB ZiB YiB; Kib Mib Gib Tib Pib Eib Zib Yib. The public oracle records these symbols (U31). These 35 symbols and 35 coefficients form a domain no rule fully generates (the case of
   the k in kB versus Ki in KiB, "bit" and "nibble"): the probes must record every unit whole.
-
-## Declarations
-
-- `@objc(NSByteCountFormatter) open class ByteCountFormatter: Formatter`; the Objective-C name is
-  the one the oracle printed for `String(describing: ByteCountFormatter.self)` (golden
-  `Foundation/TypeIndex/compile_ByteCountFormatter_name`: `NSByteCountFormatter`).
-- `@objc(NSUnitInformationStorage) open class UnitInformationStorage: Dimension`, overriding
-  `baseUnit()`.
-- Every body is `nashiUnimplemented("<Type.member>")`. `Units` stores `rawValue`; `CountStyle` is
-  an `Int` enumeration with the cases in [OSS-B]'s order.
-- Files: `Sources/Foundation/Formatter/ByteCountFormatter.swift`,
-  `Sources/Foundation/Measurement/UnitInformationStorage.swift`.
 
 ## Oracle answers
 
-The only golden recorded for this area's types so far is the one above (the class name) and
-`Foundation/TypeIndex/compile_UnitInformationStorage` (the type compiles). Every behavior below is
-not yet probed.
+Names below refer to public goldens in `Foundation/ByteCountFormatter`. The recorded language is
+English (`environment_language`).
 
-## Unspecified: confirm with a probe
+- U1–U5. `units_rawValues` confirms all ten constants and the empty set. `countStyle_rawValues`
+  confirms the four documented cases. `countStyle_init_rawValue` also preserves the tested
+  out-of-case raw values, so Nashi represents this imported enumeration as a raw-valued type.
+  The `default_*` probes confirm the documented defaults. `allowedUnits_unknown_bits` preserves
+  bit 20 and reads back the low 32 bits of `UInt.max`. `set_formattingContext` preserves each case.
+- U6–U8, U15. `small_counts_*`, `near_mega_*`, `large_counts_*`, and `unit_carry_*` show
+  radix 1000 for file and decimal and radix 1024 for memory and binary. Bytes are singular at
+  ±1. Output uses grouping and a space before the unit. Above bytes, rounding can carry into
+  the next unit before the exact radix boundary. `rounding_half_mega`, `rounding_half_giga`
+  and `rounding_half_nonadaptive` show ties away from zero. `negative_counts_*`, `int64_min`,
+  `int64_min_plus_one` and `class_method_int64_extremes` show signed magnitude formatting
+  through the signed 64-bit endpoints. In `allowed_useKB`, binary formatting of
+  `Int64.max` gives 9,007,199,254,740,991 KB.
+- U9–U13. `allowed_use*` and `allowed_combo_*` show the largest eligible unit or the
+  smallest allowed unit below its threshold. `allowed_small_below_unit` shows signed rounded
+  zero for a nonzero count. `zettabyte_digits` shows up to two fractional digits in ZB.
+  `zero_allowed_units` shows “Zero bytes” for bytes alone and the tested bytes/MB mask, and
+  “Zero KB” for the other tested masks. `zero_allowed_units_numeric` uses the smallest allowed
+  unit, including bytes for defaults. The word form can name a unit outside the mask.
+- U14. `adaptive_*_pad_*` shows adaptive precision of 0 digits for bytes and KB, 1 for MB,
+  and 2 from GB upward, with trailing zeros when requested. The nonadaptive results for
+  values at or above one use two digits below 10, one below 100, and none above that.
+- U16–U23. `count_excluded*` shows the unit alone and `unit_excluded*` the number alone,
+  including at zero. Contrary to the documented empty result, `parts_both_excluded` and
+  `parts_both_excluded_actual_bytes` show full output when both flags are false. The
+  `actual_bytes_*` probes show the exact grouped byte total for scaled nonzero values when
+  both parts are shown, even when the scaled value represents the exact amount. No
+  parenthetical is shown for zero or for bytes. Each tested formatting context produces the
+  same capitalization (`context_value`, `context_zero`, `context_zero_numeric`,
+  `context_zero_without_count`).
+- U24–U27. `measurement_bytes`, `measurement_bits`, `measurement_fractional_bytes`,
+  `measurement_megabits`, and `measurement_kilobytes_kibibytes` show conversion to bytes and
+  truncation toward zero. The class method matches integer formatting for the sampled integral
+  values (`measurement_class_matches_byte_count`). Receiver settings apply
+  (`measurement_uses_receiver_settings`, `measurement_uses_receiver_style`).
+  `measurement_int64_max_double`, `measurement_1e30_bytes`, and `measurement_yotta_useBytes`
+  show that finite measurements outside the integer range can still be formatted.
+  `measurement_infinity`, `measurement_negative_infinity`, and `measurement_nan` show
+  “+∞ bytes”, “-∞ bytes”, and “NaN bytes”.
+- U28. `string_for_fractions` shows truncation toward zero. `string_for_huge_number`
+  shows “9.22 EB” for the tested out-of-range positive NSNumber. `string_for_nsmeasurement`
+  and `string_for_uses_settings` show information-storage measurements in the receiver's
+  settings. `string_for_swift_numbers` shows bridging of Swift numeric values and
+  `string_for_other_objects` shows nil for the four tested unsupported inputs.
+- U29. `copy_keeps_properties`, `copy_formats_alike`, and `copy_is_independent` show that
+  copy retains all nine settings in an independent object. `equality_fresh_formatters`
+  shows identity equality for fresh instances.
+- U30–U32. `storage_coefficients` and `storage_base_values` record all 35 coefficients and
+  zero offsets. Contrary to [UIS] and [OSS-U], `storage_base_unit` and `storage_equality`
+  identify bytes as the base on the simulator. Coefficients are therefore in bytes.
+  `storage_symbols` records the full symbol domain, and `storage_identity` shows the
+  predefined instances are reused. `storage_cross_family` and `storage_arithmetic` show
+  cross-family conversion and arithmetic in the byte base unit.
 
-The locale is the probe app's current locale (the class has no locale property); every text item
-below is asked in that locale. Only its language code is recorded, by one probe: the Linux host's
-default locale is fixed and need not have the simulator's identifier.
+## Not probed
 
-Values and defaults
-- U1. `rawValue` of each of the ten `Units` constants and of `[]`: [OSS-B]'s values, or others.
-- U2. `rawValue` of each `CountStyle` case, and `CountStyle(rawValue:)` for -1, 0...3, 4.
-- U3. The default of each of the nine properties on a fresh formatter (pages: `.unknown`,
-  `.file`, true, false, true, `[]`, true, true, false).
-- U4. Does `allowedUnits` keep bits that are not constants (e.g. `Units(rawValue: 1 << 20)`,
-  `Units(rawValue: UInt.max)`) when read back, or are they masked to 0xFFFF?
-- U5. Does `formattingContext` accept and return each `Formatter.Context` case unchanged?
-
-Thresholds and units, default settings (all four count styles, each value)
-- U6. Text for 0, 1, -1, 2, 999, 1000, 1023, 1024, 1025, 1500, 1536, 999_499, 999_500,
-  999_999, 1_000_000, 1_048_575, 1_048_576, 10^9, 2^30, 10^12, 2^40, 10^15, 2^50, 10^18, 2^60,
-  `Int64.max`, `Int64.min`, `Int64.min + 1`. Settles: the unit word for one byte ("byte" vs
-  "bytes"), the unit labels (KB vs kB, the space before the unit), where each unit starts (at
-  1000/1024 exactly, or after rounding reaches the next unit, as [OSS-FS] does for its style:
-  does 999_999 bytes, decimal, show "1,000 KB" or "1 MB"?), the rounding rule at halves
-  (999_500), and grouping separators.
-- U7. Which base `.file` and `.memory` use on iOS: 1000 or 1024 (1000 and 1024 bytes in each
-  tell them apart).
-- U8. Negative counts: a minus sign and the same unit as the magnitude, or something else; and
-  `Int64.min` (no positive counterpart).
-- U9. Zero with `allowsNonnumericFormatting` true: "Zero KB", "Zero bytes", or other; and with it
-  false: "0 bytes", "0 KB", or other.
-
-`allowedUnits` (count 0, 1, 1023, 1024, 1_500_000, 10^9, 2^40, `Int64.max`, decimal and binary)
-- U10. Each single constant. With `.useBytes` alone: does the count show in full with grouping?
-- U11. Combinations: `[.useKB, .useGB]`, `[.useBytes, .useMB]`, `[.useMB, .useTB]`,
-  `[.useZB, .useYBOrHigher]`, `.useAll`. Which allowed unit is picked for a value between two
-  allowed units (the largest not exceeding the value, or another rule), and what is used for a
-  value below the smallest allowed unit (a fraction like "0.001 GB", or "Zero"-style text).
-- U12. `.useZB` and `.useYBOrHigher` alone: the number of fraction digits shown for small
-  values (the page shows a 0.0035 ZB-style value).
-- U13. Zero with a non-empty `allowedUnits`: is the "Zero <unit>" text the one of the smallest
-  allowed unit?
-
-Fraction digits
-- U14. `isAdaptive` true vs false and `zeroPadsFractionDigits` true vs false (four
-  combinations) for 1_190_000_000, 1_200_000_000, 1_234_567, 1_500_000, 12_345_678,
-  123_456_789, 999_000 (decimal). Settles the digits per unit, the three-significant-digit rule
-  when not adaptive, and padding in each combination.
-- U15. Rounding mode at the last shown digit: 1_250_000 and 1_350_000 (MB, one digit),
-  1_005_000_000 and 1_015_000_000 (GB, two digits): half-even or half-up.
-
-Parts
-- U16. `includesCount` false: the unit text alone for 1, 2, 1500, 10^9; plural form or not.
-- U17. `includesUnit` false: the number alone; for 0 with nonnumeric formatting on, "0" or
-  "Zero".
-- U18. Both false: "" for 0, 1, 10^9.
-- U19. `includesActualByteCount` true for 0, 1, 999, 1000, 1500, 722_842, 10^9 and with
-  `allowedUnits = .useBytes`: when the parenthetical appears, its exact text (grouping, the word
-  "bytes" or "byte" for 1), and whether it appears for zero.
-- U20. `includesActualByteCount` true with `includesCount` or `includesUnit` false: no effect,
-  as the page says, or not.
-- U21. `allowsNonnumericFormatting` true with `includesActualByteCount` true at 0: does the zero
-  text win and drop the parenthetical, as the page implies?
-- U22. The [ic] note's "`allowedUnits` false" read as `includesUnit`: confirmed by U18.
-
-Context
-- U23. `formattingContext` `.beginningOfSentence`, `.standalone`, `.middleOfSentence`,
-  `.listItem`, `.dynamic` for 0 (the "Zero" text) and 1500: does the case of the first letter
-  change ("zero KB" vs "Zero KB")?
-
-Measurement methods
-- U24. `string(from:)` with `Measurement(value:unit:)` in bytes, kilobytes, kibibytes, bits,
-  nibbles, megabits: 0, 1, 1500, 1024, 0.5 bytes, 4 bits, 12 bits (1.5 bytes), -1 bytes. Is the
-  value converted to bytes and formatted like `string(fromByteCount:)`; how are fractional bytes
-  shown?
-- U25. Very large measurements beyond `Int64`: 1e20 yottabytes with `allowedUnits = .useBytes`
-  (the page's example), 1e30 bytes, `.infinity`, `.nan` bytes. Output text, or does the process
-  end (then C2)?
-- U26. `string(from:countStyle:)` for the same inputs in all four styles; does it follow
-  `string(fromByteCount:countStyle:)` exactly for integral byte values?
-- U27. Which `countStyle` the instance method uses (the receiver's, per [sm]): set `.binary`
-  and format 1024 bytes.
-
-`string(for:)`
-- U28. `NSNumber` of 0, 1500, -1500, 1.5, 1e20, `Int64.max`; a Swift `Int` and `Double` bridged;
-  `NSMeasurement` in bytes; a `String`, `nil`, an `NSDate`: text or `nil`. Settles how
-  non-integral and out-of-range numbers are truncated.
-
-Object behavior
-- U29. `copy()` keeps every property; two fresh formatters `isEqual(_:)` or not; `description`
-  is not asked (addresses vary).
-
-UnitInformationStorage
-- U30. For each of the 35 units: `(unit.converter as? UnitConverterLinear)?.coefficient` and
-  `.constant`, `baseValue(fromValue: 1)`, and `Measurement(value: 1, unit:).converted(to: .bits)`;
-  `UnitInformationStorage.baseUnit().symbol`.
-- U31. For each of the 35 units: `symbol`, and whether two reads of the same class property give
-  the same object (`===`).
-- U32. Conversions across the families: 1 kibibyte to bytes (1024?), 1 kilobyte to kibibytes,
-  1 byte to nibbles.
-
-## Not probed: process ends
-
-- C1. `string(for:)` with an `NSMeasurement` whose unit is not an information-storage unit (e.g.
-  `NSMeasurement(doubleValue: 1, unit: UnitLength.meters)`): [sf] says an exception is raised,
-  so the process is expected to end. Precondition: the unit's dimension is not
-  `UnitInformationStorage`. Bounding probes: the same call with a `UnitInformationStorage.bytes`
-  measurement (returns text, U28) and with a non-measurement object (returns `nil`). Only that the
-  process ended is to be recorded, not any message.
-- C2. If U25 shows the process ending for non-finite or huge measurements, record only that, with
-  the finite and in-range neighbors (1e18 bytes, `Int64.max` bytes as a `Double`) as bounds.
-
-## Implementation notes from Apple's OSS (candidates only)
-
-[OSS-B] (non-Darwin) chooses the unit by comparing the count with powers of the base (so 1000
-bytes is "1 KB" in decimal), uses "Zero KB" for zero with default units, "byte" for ±1,
-adaptive digits 0/0/1/2+ for bytes/KB/MB/GB+, three significant digits when not adaptive, and
-appends the grouped byte count and "bytes" in parentheses for `includesActualByteCount`. It does
-not implement the measurement methods. [OSS-FS] (the format style) instead picks the unit after
-rounding to the unit's precision (so 1023.95 MB is 1 GB), writes "kB" for kilobytes, spells
-zero out only in some languages, and uses ICU's digital units. Which of these, if either, the
-simulator's `ByteCountFormatter` follows is what U6, U9, U11 and U14 settle.
+- Formatting when the mask contains only unknown bits, or only some bits of
+  `.useYBOrHigher`. Try 0 bytes and 1 TB with masks `1 << 20` and `1 << 9`.
+- Formatting with an unknown count style, such as 1000 bytes with raw style 4.
+- Nonadaptive fractional precision below the smallest permitted unit. Try 123 bytes
+  with `.useKB` and `zeroPadsFractionDigits` enabled.
+- The transition near the signed limit for whole binary units. Nashi rounds within the
+  signed byte range before dividing. Try `.useKB` at `Int64.max - 511`,
+  `Int64.max - 512`, and `Int64.min + 1` to bound the behavior.
+- Nonfinite measurements with count or unit hidden, and number formatting and unit labels
+  in other locales. Try ±infinity and NaN with each part hidden, and 0, 2, and 1500 bytes
+  in a French locale.
+- Coding behavior. Keyed-archive a formatter with nondefault settings and decode it.
+- [sf] documents an exception for an NSMeasurement whose unit is outside
+  `UnitInformationStorage`. Test 1 meter, 1 byte, and a non-measurement object.
