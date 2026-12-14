@@ -512,7 +512,11 @@ Probe IDs below are relative to `Foundation/URLCredential`.
 ## Not probed
 
 - Stable full XML for multiple error user-info entries and for challenges
-  carrying a response remains unavailable. Capture the keyed XML for a
+  carrying a response remains unavailable. The area judge reported
+  `a_capture_xml_challenge_error_two_short_strings`,
+  `a_capture_xml_challenge_http_401_only`, and
+  `a_capture_xml_challenge_http_401_with_credential_and_error` quarantined.
+  Capture the keyed XML for a
   minimal HTTP 401 alone and with a proposed credential and error, and for
   two distinct error user-info keys with equal string values. Record the
   traversal order and shared objects. Nashi traps when encoding these cases.
