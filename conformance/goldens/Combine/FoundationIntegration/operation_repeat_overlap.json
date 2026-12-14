@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/operation_repeat_overlap",
+  "records": [
+    {
+      "key": "first action started",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second action started while first was blocked",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50bf5129a9ddfeb7305da14e688fdb60e0e6c5530b4400f21687a3dee69fd33e"
+}
