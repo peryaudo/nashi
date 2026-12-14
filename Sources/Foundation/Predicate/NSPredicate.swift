@@ -1,455 +1,452 @@
 // SPDX-License-Identifier: Apache-2.0
-// NSPredicate, NSComparisonPredicate, NSCompoundPredicate, NSExpression and the members of the
-// collection classes that filter with a predicate (docs/spec/Foundation/NSPredicate.md, "What
-// Nashi declares"). Declared from https://developer.apple.com/documentation/foundation/nspredicate,
-// .../nscomparisonpredicate, .../nscompoundpredicate, .../nsexpression and the pages of their
-// members; every body is unimplemented.
+// Predicate objects and collection filtering. See docs/spec/Foundation/NSPredicate.md.
 
 import ObjectiveC
 import FoundationEssentials
 internal import NashiRuntime
 
-// MARK: - NSPredicate
+internal enum PredicateBody {
+    case value(Bool)
+    case block((Any?, [String: Any]?) -> Bool)
+    case comparison(NSExpression, NSExpression, NSComparisonPredicate.Modifier,
+                    NSComparisonPredicate.Operator, NSComparisonPredicate.Options, Selector?)
+    case compound(NSCompoundPredicate.LogicalType, [NSPredicate])
+    case uti(NSExpression, NSExpression, conforms: Bool)
+}
 
 @objc(NSPredicate)
-open class NSPredicate: NSObject, NSCopying, NSSecureCoding {
-    public init(format predicateFormat: String, argumentArray arguments: [Any]?) {
-        nashiUnimplemented("NSPredicate.init(format:argumentArray:)")
+open class NSPredicate: NSObject, NSCopying, NSSecureCoding, SharedInstanceInitializable {
+    internal let body: PredicateBody
+    fileprivate var evaluationAllowed = true
+
+    internal init(body: PredicateBody) {
+        self.body = body
+        super.init()
     }
 
-    public init(format predicateFormat: String, arguments argList: CVaListPointer) {
-        nashiUnimplemented("NSPredicate.init(format:arguments:)")
+    public convenience init(format predicateFormat: String, argumentArray arguments: [Any]?) {
+        self.init(parsed: PredicateParser(predicateFormat, arguments ?? []).parsePredicate())
     }
 
-    public init(value: Bool) {
-        nashiUnimplemented("NSPredicate.init(value:)")
+    public convenience init(format predicateFormat: String, arguments argList: CVaListPointer) {
+        self.init(parsed: PredicateParser(predicateFormat, argList).parsePredicate())
+    }
+
+    private convenience init(parsed body: PredicateBody) {
+        if Self.self == NSPredicate.self {
+            self.init(shared: unsafeDowncast(NSPredicate.concrete(body), to: Self.self))
+        } else {
+            self.init(body: body)
+        }
+    }
+
+    internal static func concrete(_ body: PredicateBody) -> NSPredicate {
+        switch body {
+        case .comparison: NSComparisonPredicate(body: body)
+        case .compound: NSCompoundPredicate(body: body)
+        case .value: ConstantPredicate(body: body)
+        default: NSPredicate(body: body)
+        }
+    }
+
+    public convenience init(value: Bool) {
+        self.init(parsed: .value(value))
     }
 
     public init(block: @escaping (Any?, [String: Any]?) -> Bool) {
-        nashiUnimplemented("NSPredicate.init(block:)")
+        body = .block(block)
+        super.init()
     }
 
     @objc(initWithCoder:)
-    public required init?(coder: NSCoder) {
-        nashiUnimplemented("NSPredicate.init(coder:)")
+    public required convenience init?(coder: NSCoder) {
+        guard let body = NSPredicate.decodeBody(coder) else { return nil }
+        self.init(parsed: body)
+        evaluationAllowed = !coder.requiresSecureCoding
+    }
+
+    fileprivate static func decodeBody(_ coder: NSCoder) -> PredicateBody? {
+        switch coder.decodeInteger(forKey: "NS.kind") {
+        case 0:
+            guard coder.containsValue(forKey: "NS.value") else { return nil }
+            return .value(coder.decodeBool(forKey: "NS.value"))
+        case 1:
+            guard let left = coder.decodeObject(of: NSExpression.self, forKey: "NS.left"),
+                  let right = coder.decodeObject(of: NSExpression.self, forKey: "NS.right"),
+                  let modifier = NSComparisonPredicate.Modifier(rawValue: UInt(bitPattern: coder.decodeInteger(forKey: "NS.modifier"))),
+                  let op = NSComparisonPredicate.Operator(rawValue: UInt(bitPattern: coder.decodeInteger(forKey: "NS.operator")))
+            else { return nil }
+            let options = NSComparisonPredicate.Options(rawValue: UInt(bitPattern: coder.decodeInteger(forKey: "NS.options")))
+            let selector = coder.containsValue(forKey: "NS.selector")
+                ? coder.decodeObject(of: NSString.self, forKey: "NS.selector").map { Selector($0 as String) } : nil
+            return .comparison(left, right, modifier, op, options, selector)
+        case 2:
+            guard let type = NSCompoundPredicate.LogicalType(rawValue: UInt(bitPattern: coder.decodeInteger(forKey: "NS.type"))),
+                  let children = coder.decodeObject(of: [NSArray.self, NSPredicate.self], forKey: "NS.children") as? [NSPredicate],
+                  type != .not || !children.isEmpty
+            else { return nil }
+            return .compound(type, children)
+        case 3:
+            guard let left = coder.decodeObject(of: NSExpression.self, forKey: "NS.left"),
+                  let right = coder.decodeObject(of: NSExpression.self, forKey: "NS.right")
+            else { return nil }
+            return .uti(left, right, conforms: coder.decodeBool(forKey: "NS.conforms"))
+        default: return nil
+        }
     }
 
     open func withSubstitutionVariables(_ variables: [String: Any]) -> Self {
-        nashiUnimplemented("NSPredicate.withSubstitutionVariables(_:)")
+        let result: NSPredicate
+        switch body {
+        case let .comparison(left, right, modifier, op, options, selector):
+            result = NSComparisonPredicate(body: .comparison(left.binding(variables), right.binding(variables),
+                                                             modifier, op, options, selector))
+        case let .compound(type, children):
+            result = NSCompoundPredicate(type: type, subpredicates: children.map { $0.withSubstitutionVariables(variables) })
+        case let .block(block):
+            result = NSPredicate { object, bindings in
+                block(object, variables.merging(bindings ?? [:]) { _, new in new })
+            }
+        case let .uti(left, right, conforms):
+            result = NSPredicate(body: .uti(left.binding(variables), right.binding(variables), conforms: conforms))
+        case .value: result = self
+        }
+        if !evaluationAllowed { result.evaluationAllowed = false }
+        return result as! Self
     }
 
     open func evaluate(with object: Any?) -> Bool {
-        nashiUnimplemented("NSPredicate.evaluate(with:)")
+        evaluate(with: object, substitutionVariables: nil)
     }
 
     open func evaluate(with object: Any?, substitutionVariables bindings: [String: Any]?) -> Bool {
-        nashiUnimplemented("NSPredicate.evaluate(with:substitutionVariables:)")
+        precondition(evaluationAllowed, "Decoded predicate requires allowEvaluation()")
+        switch body {
+        case let .value(value): return value
+        case let .block(block): return block(object, bindings)
+        case let .uti(left, right, conforms):
+            if conforms { nashiUnimplemented("NSPredicate.evaluate(with:substitutionVariables:)") }
+            let context = bindings.map { NSMutableDictionary(dictionary: $0) }
+            guard let lhs = left.expressionValue(with: object, context: context) as? String,
+                  let rhs = right.expressionValue(with: object, context: context) as? String
+            else { preconditionFailure("UTI-EQUALS requires strings") }
+            return predicateCompare(lhs, rhs, .equalTo, [])
+        case let .comparison(left, right, modifier, op, options, selector):
+            let context = bindings.map { NSMutableDictionary(dictionary: $0) }
+            let lhs = left.expressionValue(with: object, context: context)
+            let rhs = right.expressionValue(with: object, context: context)
+            if modifier == .direct { return predicateCompare(lhs, rhs, op, options, selector) }
+            guard let elements = predicateElements(lhs, dictionary: false) else {
+                preconditionFailure("Quantified predicate requires a collection")
+            }
+            if modifier == .all {
+                return elements.allSatisfy { predicateCompare($0, rhs, op, options, selector) }
+            }
+            return elements.contains { predicateCompare($0, rhs, op, options, selector) }
+        case let .compound(type, children):
+            func matches(_ child: NSPredicate) -> Bool {
+                if let bindings { return child.evaluate(with: object, substitutionVariables: bindings) }
+                return child.evaluate(with: object)
+            }
+            switch type {
+            case .not: return !matches(children[0])
+            case .and: return children.allSatisfy(matches)
+            case .or: return children.contains(where: matches)
+            default: preconditionFailure("Unknown compound predicate type")
+            }
+        }
     }
 
     open var predicateFormat: String {
-        nashiUnimplemented("NSPredicate.predicateFormat")
+        switch body {
+        case let .value(value): return value ? "TRUEPREDICATE" : "FALSEPREDICATE"
+        case .block: return "BLOCKPREDICATE"
+        case let .comparison(left, right, modifier, op, options, selector):
+            let prefix = modifier == .any ? "ANY " : modifier == .all ? "ALL " : ""
+            var operation = selector.map(NSStringFromSelector) ?? op.spelling
+            let letters = (options.contains(.caseInsensitive) ? "c" : "")
+                + (options.contains(.diacriticInsensitive) ? "d" : "")
+                + (options.contains(.normalized) ? "n" : "")
+            if !letters.isEmpty { operation += "[\(letters)]" }
+            return "\(prefix)\(left) \(operation) \(right)"
+        case let .uti(left, right, conforms):
+            return "\(left) \(conforms ? "UTI-CONFORMS-TO" : "UTI-EQUALS") \(right)"
+        case let .compound(type, children):
+            if children.isEmpty { return type == .and ? "TRUEPREDICATE" : "FALSEPREDICATE" }
+            let keyword = type == .not ? "NOT" : type == .and ? "AND" : "OR"
+            let parts = children.map { child in
+                if case let .compound(other, grandchildren) = child.body, other != type, grandchildren.count > 1 {
+                    return "(\(child.predicateFormat))"
+                }
+                return child.predicateFormat
+            }
+            if parts.count == 1, type == .not { return "NOT " + parts[0] }
+            return parts.joined(separator: " \(keyword) ")
+        }
+    }
+
+    open override var description: String { predicateFormat }
+    open override var debugDescription: String { predicateFormat }
+
+    open override func isEqual(_ object: Any?) -> Bool {
+        guard let other = object as? NSPredicate else { return false }
+        if self === other { return true }
+        if case .block = body { return false }
+        if case .block = other.body { return false }
+        return predicateFormat == other.predicateFormat
+    }
+
+    open override var hash: Int {
+        if case .block = body { return ObjectIdentifier(self).hashValue }
+        return predicateFormat.hashValue
     }
 
     open func allowEvaluation() {
-        nashiUnimplemented("NSPredicate.allowEvaluation()")
+        evaluationAllowed = true
+        switch body {
+        case let .compound(_, children): children.forEach { $0.allowEvaluation() }
+        case let .comparison(left, right, _, _, _, _), let .uti(left, right, _):
+            left.allowEvaluation()
+            right.allowEvaluation()
+        default: break
+        }
     }
 
     open func copy(with zone: NSZone? = nil) -> Any {
-        nashiUnimplemented("NSPredicate.copy(with:)")
+        let result: NSPredicate
+        switch body {
+        case .value: return self
+        case let .block(block): result = NSPredicate(block: block)
+        case .comparison: result = NSComparisonPredicate(body: body)
+        case .compound: result = NSCompoundPredicate(body: body)
+        case .uti: result = NSPredicate(body: body)
+        }
+        result.evaluationAllowed = evaluationAllowed
+        return result
     }
 
     open func encode(with coder: NSCoder) {
-        nashiUnimplemented("NSPredicate.encode(with:)")
+        switch body {
+        case let .value(value):
+            coder.encode(0, forKey: "NS.kind")
+            coder.encode(value, forKey: "NS.value")
+        case let .comparison(left, right, modifier, op, options, selector):
+            coder.encode(1, forKey: "NS.kind")
+            coder.encode(left, forKey: "NS.left")
+            coder.encode(right, forKey: "NS.right")
+            coder.encode(Int(bitPattern: modifier.rawValue), forKey: "NS.modifier")
+            coder.encode(Int(bitPattern: op.rawValue), forKey: "NS.operator")
+            coder.encode(Int(bitPattern: options.rawValue), forKey: "NS.options")
+            if let selector { coder.encode(NSStringFromSelector(selector), forKey: "NS.selector") }
+        case let .compound(type, children):
+            coder.encode(2, forKey: "NS.kind")
+            coder.encode(Int(bitPattern: type.rawValue), forKey: "NS.type")
+            coder.encode(children, forKey: "NS.children")
+        case let .uti(left, right, conforms):
+            coder.encode(3, forKey: "NS.kind")
+            coder.encode(left, forKey: "NS.left")
+            coder.encode(right, forKey: "NS.right")
+            coder.encode(conforms, forKey: "NS.conforms")
+        case .block:
+            preconditionFailure("Block predicates cannot be encoded")
+        }
     }
 
-    open class var supportsSecureCoding: Bool {
-        nashiUnimplemented("NSPredicate.supportsSecureCoding")
-    }
+    open class var supportsSecureCoding: Bool { true }
+}
+
+private final class ConstantPredicate: NSPredicate {
+    override var classForCoder: AnyClass { NSPredicate.self }
 }
 
 extension NSPredicate {
     public convenience init(format predicateFormat: String, _ args: any CVarArg...) {
-        nashiUnimplemented("NSPredicate.init(format:_:)")
+        self.init(format: predicateFormat, argumentArray: args)
     }
 }
-
-// MARK: - NSComparisonPredicate
 
 @objc(NSComparisonPredicate)
 open class NSComparisonPredicate: NSPredicate {
-    public init(leftExpression lhs: NSExpression, rightExpression rhs: NSExpression, modifier: NSComparisonPredicate.Modifier, type: NSComparisonPredicate.Operator, options: NSComparisonPredicate.Options = []) {
-        nashiUnimplemented("NSComparisonPredicate.init(leftExpression:rightExpression:modifier:type:options:)")
+    internal override init(body: PredicateBody) { super.init(body: body) }
+
+    public init(leftExpression lhs: NSExpression, rightExpression rhs: NSExpression, modifier: Modifier,
+                type: Operator, options: Options = []) {
+        super.init(body: .comparison(lhs, rhs, modifier, type, options, nil))
     }
 
     public init(leftExpression lhs: NSExpression, rightExpression rhs: NSExpression, customSelector selector: Selector) {
-        nashiUnimplemented("NSComparisonPredicate.init(leftExpression:rightExpression:customSelector:)")
+        super.init(body: .comparison(lhs, rhs, .direct, .customSelector, [], selector))
     }
 
     @objc(initWithCoder:)
-    public required init?(coder: NSCoder) {
-        nashiUnimplemented("NSComparisonPredicate.init(coder:)")
+    public required convenience init?(coder: NSCoder) {
+        guard let body = NSPredicate.decodeBody(coder), case .comparison = body else { return nil }
+        self.init(body: body)
+        evaluationAllowed = !coder.requiresSecureCoding
     }
 
-    open var predicateOperatorType: NSComparisonPredicate.Operator {
-        nashiUnimplemented("NSComparisonPredicate.predicateOperatorType")
-    }
-
-    open var comparisonPredicateModifier: NSComparisonPredicate.Modifier {
-        nashiUnimplemented("NSComparisonPredicate.comparisonPredicateModifier")
-    }
-
-    open var leftExpression: NSExpression {
-        nashiUnimplemented("NSComparisonPredicate.leftExpression")
-    }
-
-    open var rightExpression: NSExpression {
-        nashiUnimplemented("NSComparisonPredicate.rightExpression")
-    }
-
-    open var customSelector: Selector? {
-        nashiUnimplemented("NSComparisonPredicate.customSelector")
-    }
-
-    open var options: NSComparisonPredicate.Options {
-        nashiUnimplemented("NSComparisonPredicate.options")
-    }
-}
-
-extension NSComparisonPredicate {
-    public enum Modifier: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-        case direct
-        case all
-        case any
-
-        public init?(rawValue: UInt) {
-            nashiUnimplemented("NSComparisonPredicate.Modifier.init(rawValue:)")
+    private var comparison: (NSExpression, NSExpression, Modifier, Operator, Options, Selector?) {
+        guard case let .comparison(left, right, modifier, op, options, selector) = body else {
+            preconditionFailure("Invalid comparison predicate")
         }
+        return (left, right, modifier, op, options, selector)
+    }
 
-        public var rawValue: UInt {
-            nashiUnimplemented("NSComparisonPredicate.Modifier.rawValue")
+    open var predicateOperatorType: Operator { comparison.3 }
+    open var comparisonPredicateModifier: Modifier { comparison.2 }
+    open var leftExpression: NSExpression { comparison.0 }
+    open var rightExpression: NSExpression { comparison.1 }
+    open var customSelector: Selector? { comparison.5 }
+    open var options: Options { comparison.4 }
+
+    @frozen
+    public struct Modifier: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public let rawValue: UInt
+        public init?(rawValue: UInt) { self.rawValue = rawValue }
+        private init(_ value: UInt) { rawValue = value }
+
+        public static let direct = Modifier(0)
+        public static let all = Modifier(1)
+        public static let any = Modifier(2)
+    }
+
+    @frozen
+    public struct Operator: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public let rawValue: UInt
+        public init?(rawValue: UInt) { self.rawValue = rawValue }
+        private init(_ value: UInt) { rawValue = value }
+
+        public static let lessThan = Operator(0)
+        public static let lessThanOrEqualTo = Operator(1)
+        public static let greaterThan = Operator(2)
+        public static let greaterThanOrEqualTo = Operator(3)
+        public static let equalTo = Operator(4)
+        public static let notEqualTo = Operator(5)
+        public static let matches = Operator(6)
+        public static let like = Operator(7)
+        public static let beginsWith = Operator(8)
+        public static let endsWith = Operator(9)
+        public static let `in` = Operator(10)
+        public static let customSelector = Operator(11)
+        public static let contains = Operator(99)
+        public static let between = Operator(100)
+
+        internal var spelling: String {
+            switch self {
+            case .lessThan: "<"
+            case .lessThanOrEqualTo: "<="
+            case .greaterThan: ">"
+            case .greaterThanOrEqualTo: ">="
+            case .equalTo: "=="
+            case .notEqualTo: "!="
+            case .matches: "MATCHES"
+            case .like: "LIKE"
+            case .beginsWith: "BEGINSWITH"
+            case .endsWith: "ENDSWITH"
+            case .in: "IN"
+            case .customSelector: "CUSTOMSELECTOR"
+            case .contains: "CONTAINS"
+            case .between: "BETWEEN"
+            default: preconditionFailure("Unknown predicate operator")
+            }
         }
     }
 
-    public enum Operator: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-        case lessThan
-        case lessThanOrEqualTo
-        case greaterThan
-        case greaterThanOrEqualTo
-        case equalTo
-        case notEqualTo
-        case matches
-        case like
-        case beginsWith
-        case endsWith
-        case `in`
-        case customSelector
-        case contains
-        case between
-
-        public init?(rawValue: UInt) {
-            nashiUnimplemented("NSComparisonPredicate.Operator.init(rawValue:)")
-        }
-
-        public var rawValue: UInt {
-            nashiUnimplemented("NSComparisonPredicate.Operator.rawValue")
-        }
-    }
-
+    @frozen
     public struct Options: OptionSet, Sendable, BitwiseCopyable {
-        public var rawValue: UInt {
-            nashiUnimplemented("NSComparisonPredicate.Options.rawValue")
-        }
-
-        public init(rawValue: UInt) {
-            nashiUnimplemented("NSComparisonPredicate.Options.init(rawValue:)")
-        }
-
-        public static var caseInsensitive: NSComparisonPredicate.Options {
-            nashiUnimplemented("NSComparisonPredicate.Options.caseInsensitive")
-        }
-
-        public static var diacriticInsensitive: NSComparisonPredicate.Options {
-            nashiUnimplemented("NSComparisonPredicate.Options.diacriticInsensitive")
-        }
-
-        public static var normalized: NSComparisonPredicate.Options {
-            nashiUnimplemented("NSComparisonPredicate.Options.normalized")
-        }
+        public let rawValue: UInt
+        public init(rawValue: UInt) { self.rawValue = rawValue }
+        public static let caseInsensitive = Options(rawValue: 1)
+        public static let diacriticInsensitive = Options(rawValue: 2)
+        public static let normalized = Options(rawValue: 4)
     }
 }
-
-// MARK: - NSCompoundPredicate
 
 @objc(NSCompoundPredicate)
 open class NSCompoundPredicate: NSPredicate {
-    public init(type: NSCompoundPredicate.LogicalType, subpredicates: [NSPredicate]) {
-        nashiUnimplemented("NSCompoundPredicate.init(type:subpredicates:)")
+    internal override init(body: PredicateBody) { super.init(body: body) }
+
+    public init(type: LogicalType, subpredicates: [NSPredicate]) {
+        precondition(type != .not || !subpredicates.isEmpty, "NOT requires a subpredicate")
+        super.init(body: .compound(type, subpredicates))
     }
 
-    public init(andPredicateWithSubpredicates subpredicates: [NSPredicate]) {
-        nashiUnimplemented("NSCompoundPredicate.init(andPredicateWithSubpredicates:)")
+    public convenience init(andPredicateWithSubpredicates subpredicates: [NSPredicate]) {
+        self.init(type: .and, subpredicates: subpredicates)
     }
 
-    public init(orPredicateWithSubpredicates subpredicates: [NSPredicate]) {
-        nashiUnimplemented("NSCompoundPredicate.init(orPredicateWithSubpredicates:)")
+    public convenience init(orPredicateWithSubpredicates subpredicates: [NSPredicate]) {
+        self.init(type: .or, subpredicates: subpredicates)
     }
 
-    public init(notPredicateWithSubpredicate predicate: NSPredicate) {
-        nashiUnimplemented("NSCompoundPredicate.init(notPredicateWithSubpredicate:)")
+    public convenience init(notPredicateWithSubpredicate predicate: NSPredicate) {
+        self.init(type: .not, subpredicates: [predicate])
     }
 
     @objc(initWithCoder:)
-    public required init?(coder: NSCoder) {
-        nashiUnimplemented("NSCompoundPredicate.init(coder:)")
+    public required convenience init?(coder: NSCoder) {
+        guard let body = NSPredicate.decodeBody(coder), case .compound = body else { return nil }
+        self.init(body: body)
+        evaluationAllowed = !coder.requiresSecureCoding
     }
 
-    open var compoundPredicateType: NSCompoundPredicate.LogicalType {
-        nashiUnimplemented("NSCompoundPredicate.compoundPredicateType")
+    open var compoundPredicateType: LogicalType {
+        guard case let .compound(type, _) = body else { preconditionFailure("Invalid compound predicate") }
+        return type
     }
 
     open var subpredicates: [Any] {
-        nashiUnimplemented("NSCompoundPredicate.subpredicates")
+        guard case let .compound(_, children) = body else { preconditionFailure("Invalid compound predicate") }
+        return children
+    }
+
+    @frozen
+    public struct LogicalType: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public let rawValue: UInt
+        public init?(rawValue: UInt) { self.rawValue = rawValue }
+        private init(_ value: UInt) { rawValue = value }
+
+        public static let not = LogicalType(0)
+        public static let and = LogicalType(1)
+        public static let or = LogicalType(2)
     }
 }
-
-extension NSCompoundPredicate {
-    public enum LogicalType: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-        case not
-        case and
-        case or
-
-        public init?(rawValue: UInt) {
-            nashiUnimplemented("NSCompoundPredicate.LogicalType.init(rawValue:)")
-        }
-
-        public var rawValue: UInt {
-            nashiUnimplemented("NSCompoundPredicate.LogicalType.rawValue")
-        }
-    }
-}
-
-// MARK: - NSExpression
-
-@objc(NSExpression)
-open class NSExpression: NSObject, NSCopying, NSSecureCoding {
-    public init(expressionType type: NSExpression.ExpressionType) {
-        nashiUnimplemented("NSExpression.init(expressionType:)")
-    }
-
-    public init(format expressionFormat: String, argumentArray arguments: [Any]) {
-        nashiUnimplemented("NSExpression.init(format:argumentArray:)")
-    }
-
-    public init(format expressionFormat: String, arguments argList: CVaListPointer) {
-        nashiUnimplemented("NSExpression.init(format:arguments:)")
-    }
-
-    @objc(initWithCoder:)
-    public required init?(coder: NSCoder) {
-        nashiUnimplemented("NSExpression.init(coder:)")
-    }
-
-    public init(forConstantValue obj: Any?) {
-        nashiUnimplemented("NSExpression.init(forConstantValue:)")
-    }
-
-    open class func expressionForEvaluatedObject() -> NSExpression {
-        nashiUnimplemented("NSExpression.expressionForEvaluatedObject()")
-    }
-
-    public init(forKeyPath keyPath: String) {
-        nashiUnimplemented("NSExpression.init(forKeyPath:)")
-    }
-
-    public init(forVariable string: String) {
-        nashiUnimplemented("NSExpression.init(forVariable:)")
-    }
-
-    open class func expressionForAnyKey() -> NSExpression {
-        nashiUnimplemented("NSExpression.expressionForAnyKey()")
-    }
-
-    public init(forAggregate subexpressions: [NSExpression]) {
-        nashiUnimplemented("NSExpression.init(forAggregate:)")
-    }
-
-    public init(forUnionSet left: NSExpression, with right: NSExpression) {
-        nashiUnimplemented("NSExpression.init(forUnionSet:with:)")
-    }
-
-    public init(forIntersectSet left: NSExpression, with right: NSExpression) {
-        nashiUnimplemented("NSExpression.init(forIntersectSet:with:)")
-    }
-
-    public init(forMinusSet left: NSExpression, with right: NSExpression) {
-        nashiUnimplemented("NSExpression.init(forMinusSet:with:)")
-    }
-
-    public init(forSubquery expression: NSExpression, usingIteratorVariable variable: String, predicate: NSPredicate) {
-        nashiUnimplemented("NSExpression.init(forSubquery:usingIteratorVariable:predicate:)")
-    }
-
-    public init(forConditional predicate: NSPredicate, trueExpression: NSExpression, falseExpression: NSExpression) {
-        nashiUnimplemented("NSExpression.init(forConditional:trueExpression:falseExpression:)")
-    }
-
-    public init(block: @escaping (Any?, [NSExpression], NSMutableDictionary?) -> Any, arguments: [NSExpression]?) {
-        nashiUnimplemented("NSExpression.init(block:arguments:)")
-    }
-
-    public init(forFunction name: String, arguments parameters: [Any]) {
-        nashiUnimplemented("NSExpression.init(forFunction:arguments:)")
-    }
-
-    public init(forFunction target: NSExpression, selectorName name: String, arguments parameters: [Any]?) {
-        nashiUnimplemented("NSExpression.init(forFunction:selectorName:arguments:)")
-    }
-
-    open var expressionType: NSExpression.ExpressionType {
-        nashiUnimplemented("NSExpression.expressionType")
-    }
-
-    open var constantValue: Any? {
-        nashiUnimplemented("NSExpression.constantValue")
-    }
-
-    open var keyPath: String {
-        nashiUnimplemented("NSExpression.keyPath")
-    }
-
-    open var function: String {
-        nashiUnimplemented("NSExpression.function")
-    }
-
-    open var variable: String {
-        nashiUnimplemented("NSExpression.variable")
-    }
-
-    open var operand: NSExpression {
-        nashiUnimplemented("NSExpression.operand")
-    }
-
-    open var arguments: [NSExpression]? {
-        nashiUnimplemented("NSExpression.arguments")
-    }
-
-    open var collection: Any {
-        nashiUnimplemented("NSExpression.collection")
-    }
-
-    open var predicate: NSPredicate {
-        nashiUnimplemented("NSExpression.predicate")
-    }
-
-    open var left: NSExpression {
-        nashiUnimplemented("NSExpression.left")
-    }
-
-    open var right: NSExpression {
-        nashiUnimplemented("NSExpression.right")
-    }
-
-    open var `true`: NSExpression {
-        nashiUnimplemented("NSExpression.true")
-    }
-
-    open var `false`: NSExpression {
-        nashiUnimplemented("NSExpression.false")
-    }
-
-    open var expressionBlock: (Any?, [NSExpression], NSMutableDictionary?) -> Any {
-        nashiUnimplemented("NSExpression.expressionBlock")
-    }
-
-    open func expressionValue(with object: Any?, context: NSMutableDictionary?) -> Any? {
-        nashiUnimplemented("NSExpression.expressionValue(with:context:)")
-    }
-
-    open func allowEvaluation() {
-        nashiUnimplemented("NSExpression.allowEvaluation()")
-    }
-
-    open func copy(with zone: NSZone? = nil) -> Any {
-        nashiUnimplemented("NSExpression.copy(with:)")
-    }
-
-    open func encode(with coder: NSCoder) {
-        nashiUnimplemented("NSExpression.encode(with:)")
-    }
-
-    open class var supportsSecureCoding: Bool {
-        nashiUnimplemented("NSExpression.supportsSecureCoding")
-    }
-}
-
-extension NSExpression {
-    public convenience init(format expressionFormat: String, _ args: any CVarArg...) {
-        nashiUnimplemented("NSExpression.init(format:_:)")
-    }
-
-    public convenience init<Root, Value>(forKeyPath keyPath: KeyPath<Root, Value>) {
-        nashiUnimplemented("NSExpression.init(forKeyPath:)")
-    }
-
-    public enum ExpressionType: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-        case constantValue
-        case evaluatedObject
-        case variable
-        case keyPath
-        case function
-        case unionSet
-        case intersectSet
-        case minusSet
-        case subquery
-        case aggregate
-        case anyKey
-        case block
-        case conditional
-
-        public init?(rawValue: UInt) {
-            nashiUnimplemented("NSExpression.ExpressionType.init(rawValue:)")
-        }
-
-        public var rawValue: UInt {
-            nashiUnimplemented("NSExpression.ExpressionType.rawValue")
-        }
-    }
-}
-
-// MARK: - Filtering collections
 
 extension NSArray {
     public func filtered(using predicate: NSPredicate) -> [Any] {
-        nashiUnimplemented("NSArray.filtered(using:)")
+        (0..<count).map { object(at: $0) }.filter { predicate.evaluate(with: $0) }
     }
 }
 
 extension NSMutableArray {
     public func filter(using predicate: NSPredicate) {
-        nashiUnimplemented("NSMutableArray.filter(using:)")
+        let objects = (0..<count).map { object(at: $0) }
+        removeObjects(at: IndexSet(objects.indices.filter { !predicate.evaluate(with: objects[$0]) }))
     }
 }
 
 extension NSSet {
     public func filtered(using predicate: NSPredicate) -> Set<AnyHashable> {
-        nashiUnimplemented("NSSet.filtered(using:)")
+        Set(allObjects.filter { predicate.evaluate(with: $0) }.map { $0 as! AnyHashable })
     }
 }
 
 extension NSMutableSet {
     public func filter(using predicate: NSPredicate) {
-        nashiUnimplemented("NSMutableSet.filter(using:)")
+        let rejected = allObjects.filter { !predicate.evaluate(with: $0) }
+        for object in rejected { remove(object) }
     }
 }
 
 extension NSOrderedSet {
     public func filtered(using p: NSPredicate) -> NSOrderedSet {
-        nashiUnimplemented("NSOrderedSet.filtered(using:)")
+        NSOrderedSet(array: array.filter { p.evaluate(with: $0) })
     }
 }
 
 extension NSMutableOrderedSet {
     public func filter(using p: NSPredicate) {
-        nashiUnimplemented("NSMutableOrderedSet.filter(using:)")
+        let objects = array
+        removeObjects(at: IndexSet(objects.indices.filter { !p.evaluate(with: objects[$0]) }))
     }
 }

@@ -25,7 +25,7 @@ public func NSLogv(_ format: String, _ args: CVaListPointer) {
 
     var words: [Int] = []
     if let last = kinds.keys.max() {
-        var reader = LogArguments(args)
+        var reader = VariadicArguments(args)
         for position in 0...last {
             words.append(reader.next(floating: kinds[position] == .floating))
         }
@@ -80,7 +80,7 @@ private func logTimestamp(_ date: Date) -> String {
 private let logWriteLock = NSLock()
 
 /// Read a copy of the ABI's argument cursors.
-private struct LogArguments {
+internal struct VariadicArguments {
     private var stack: UnsafeRawPointer
     #if arch(x86_64)
     private let registers: UnsafeRawPointer

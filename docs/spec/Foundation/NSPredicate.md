@@ -67,7 +67,7 @@ to this area).
 ### The declarations
 
 `api-docs/Foundation.json` holds 203 entries of the area; all are declared in
-`Sources/Foundation/Predicate/NSPredicate.swift` with `nashiUnimplemented` bodies.
+`Sources/Foundation/Predicate/`.
 
 - `NSPredicate` (moved here from `Foundation/TypeIndex`), its nine conformances (`CVarArg`,
   `CustomDebugStringConvertible`, `CustomStringConvertible`, `Equatable`, `Hashable`, `NSCoding`,
@@ -98,9 +98,8 @@ to this area).
 - `NSPredicate.allowEvaluation(validator:)` and the protocol `NSPredicateValidating`: the page
   gives iOS 26.4, above the pinned iOS 26.2. Not declared.
 - `NSPredicate.init(fromMetadataQueryString:)`: macOS only. Not declared.
-- Spotlight's `ANYKEY` and the UTI operators `UTI-CONFORMS-TO` / `UTI-EQUALS` of [G-syn] are
-  declared only as far as `expressionForAnyKey()` and `ExpressionType.anyKey` go; their evaluation
-  is out of scope (Unspecified U9 records what a probe would ask).
+- Spotlight's `ANYKEY` parses and renders. Its evaluation and the system type hierarchy used
+  by `UTI-CONFORMS-TO` have incomplete coverage (Unspecified U9).
 - Core Data's use of predicates (fetch requests, `FETCH`), Cocoa bindings, and the macOS
   predicate editor.
 
@@ -419,15 +418,90 @@ No rule generates the rendering; each construct below is its own datum, recorded
 
 ## Answers of the oracle run
 
-Nashi declares no `Sendable` conformance on `NSComparisonPredicate` or `NSCompoundPredicate` and
-no `NSExpression.init(forBlock:arguments:)`, and api-docs lists none of them. The block
-initializer is declared as `NSExpression.init(block:arguments:)`. The first oracle build failed
-for probes that required these three; no golden records that failure, so it is not stated here
-as an answer (see "Not probed").
+Records named below are public goldens under `conformance/goldens/Foundation/NSPredicate/`.
 
-Successful public observations are recorded in `conformance/goldens/Foundation/NSPredicate/`.
-For example, `between_bounds.json` records the two endpoints, and `archive_after_allow.json`
-records evaluations of a decoded predicate after calling `allowEvaluation()`.
+- R1. `raw_modifier` and `raw_logical` record 0, 1, 2. `raw_operator` records 0 through 11,
+  then 99 and 100. `raw_expression` records 0 through 7, then 13, 14, 15, 19, and 20, all
+  in declaration order. Each accepts the first value after its highest known case and
+  `UInt.max`. `raw_options` records 1, 2, and 4, and preserves all bits of `UInt.max`.
+  These values take precedence over the ordinals in [CL].
+- P1–P4. The `format_*` operator records show symbolic equality and ordering and uppercase
+  word operators. `parser_reordered_options` canonicalizes `[dc]` to `[cd]` and
+  `parser_unknown_option` omits the unknown flag. `format_quantifiers` uses `ANY` for
+  `SOME` and `NOT ANY` for `NONE`. `format_compounds` groups children of another logical
+  kind in parentheses. The `compound_and_*`, `compound_or_*` and `compound_not_*` records
+  show the empty AND/OR identities, the unadorned single AND/OR child, the prefix for a
+  single NOT child and the infix separator when there are multiple NOT children.
+  `format_value_initializers` gives `TRUEPREDICATE` and `FALSEPREDICATE`.
+- P5–P8. `format_values` quotes strings with double quotes, escapes a double quote
+  and a backslash, prints booleans as 0 or 1, and renders literal null as `nil`.
+  `format_argument_null` renders an object argument of `NSNull` as `<null>`, while
+  `format_substitution` renders a null binding as `nil`.
+  `format_argument_array`, `format_argument_set`, and `format_argument_dictionary`
+  use braces. `format_argument_date` and `format_argument_swift_date` use an NSDate cast
+  with six fractional digits. `format_expressions` records binary arithmetic, subtraction
+  from zero for a negated key, indexing, named calls, and subqueries. It also records
+  `nil` for casting the string '0' to NSDate. The operator rendering records and
+  `expression_descriptions` show the same text for description and debug description.
+- F1–F7. `parser_array_optional` equates nil, empty and variadic argument lists when there
+  are no placeholders. `parser_excess_arguments` shows surplus arguments are ignored.
+  `parser_percent_escape` renders a standalone escaped percent as a string value.
+  `parser_quoted_placeholders` records their literal spelling. The `variadic_*` and
+  `parser_va_list` records cover object, key path, signed, unsigned and floating
+  substitutions. `parser_number_representation` records i for small nonnegative decimal
+  and hex integers, q for the negative integer, Q for the large unsigned integer, and d for
+  fractional and exponent syntax. Unlike S9, `format_values` renders the binary and octal
+  prefix examples as 0. `parser_string_escapes` decodes the named and numeric escapes in
+  quoted strings. `parser_comparison_structure` exposes a comparison with key path and
+  constant children, `parser_compound_structure` flattens a chain of three AND clauses,
+  `parser_double_negation` yields a comparison with neither NOT wrapper, and
+  `parser_true_structure` yields the same concrete class as the value initializer,
+  distinct from the base class and both public subclasses. The `expression_format_*` records
+  distinguish function, path, variable, aggregate and evaluated-object expressions.
+- E1–E6. `number_equality` equates the numeric, Boolean and decimal forms of one and
+  distinguishes the string. `string_equal_default` distinguishes even canonically equivalent
+  strings. The `string_equal_*`, `string_greater_*`, and `string_less_*` records distinguish
+  folding from literal ordering. `like` records that an empty pattern misses an empty target,
+  a star matches it, and a question mark matches an emoji and a composed sequence.
+  `matches` requires a full string match and `matches_case` records case folding.
+  `begins`, `ends`, `contains`, `contains_array`, and the `in_*` records distinguish
+  empty strings, substring and collection membership, with dictionary membership by value.
+  `between_bounds` includes endpoints and `between_reversed` includes both endpoints and
+  the interior even with reversed bounds.
+- E7–E12. `quantifier_all` and `quantifier_any` record the empty collection identities,
+  and `quantifier_nested` projects a key path across the elements. `null_key_2` distinguishes
+  both forms of null from nonnull ordered values. `kvc_object_defined` covers object KVC
+  and `evaluate_key_count` covers the count operator. `evaluate_division` distinguishes
+  integer division from floating division, and `evaluate_zero_division` matches zero
+  for the recorded integer division by zero. The compound short-circuit records show
+  that the later block is not entered. `variables_block` records nil bindings for plain
+  evaluation and the supplied bindings for explicit evaluation. The independent,
+  null-equivalence, and constructed-compound binding records check replacement across
+  independent copies and compare replacement to direct evaluation.
+- E13–E15. `comparison_custom_selector` exposes the selector and applies its Boolean
+  result. `evaluate_date` orders dates. The `expression_kind_*`, `expression_set_*`,
+  `expression_conditional_false`, and `expression_block_alias` records cover construction
+  and evaluation. `expression_kind_subquery` preserves the outer binding. The
+  `function_*` records give one result per predefined function, including the
+  `randomn:` name in `function_random_bound` and the return classes for time and randomness.
+- C1–C4. The `equality_*` records equate equivalent parsed and constructed comparisons,
+  and distinguish blocks, including a block and its copy. The `copy_*` records show
+  that a value predicate copies as itself and that comparison, compound, and expression
+  copies are equal and distinct. The `archive_*` records show successful keyed decoding
+  and evaluation after allowing it. `compound_subpredicate_snapshot` shows the
+  initializer preserves the original children when the source array is later changed.
+- L1–L3. The `filter_*` records cover order, multiplicity, empty receivers, immutable
+  results, and in-place mutation. `filter_array_bridged_types` records Swift strings and
+  bridgeable numbers. `filter_set_bridged_types` records number objects in the
+  `AnyHashable` bases. The bound-template records cover all three collection families.
+- U9. `parser_anykey` records parsing and rendering only. `parser_uti_equals` and
+  `parser_uti_conforms` record rendering and a positive evaluation for each operator.
+  The records do not settle the UTI conformance graph.
+
+The public compile goldens require `SendableMetatype` on both predicate subclasses and
+record the `NSExpression.init(block:arguments:)` initializer
+(`compile_conforms_NSComparisonPredicate_SendableMetatype`,
+`compile_conforms_NSCompoundPredicate_SendableMetatype`, and `compile_expression_init_block`).
 
 ## Ended the process
 
@@ -490,28 +564,27 @@ from the crashing run. Recorder conversion errors are probe errors.
   - `parser_unquoted_star` used `let predicate = NSPredicate(format: "SELF like[c] %@*", argumentArray: ["a"])`.
   - `parser_whole_placeholder` used `let predicate = NSPredicate(format: "%@", argumentArray: [NSPredicate(value: true)])`.
 
-## Additional probe coverage awaiting the oracle
-
-Public probes compare two independently substituted copies with direct evaluation of the
-original template, and compare explicit substitution with direct evaluation using an
-`NSNull` binding. They also exercise ordered array filtering and in-place set filtering with
-substituted predicates, a compound built from comparison expressions, and a subquery count
-at and around its equality boundary. The protected set also covers independent bindings and
-array filtering with a bound predicate. See `conformance/holdout/`.
-
-Public probes also exercise binding a compound built from a variable expression
-and a parsed clause, and filtering immutable and mutable ordered sets with a
-bound predicate. The protected set covers binding a constructed compound with
-other inputs. See `conformance/holdout/`.
-
 ## Not probed
 
-The repaired inputs still need oracle values. The compile probes
-`compile_conforms_NSComparisonPredicate_Sendable`, `compile_conforms_NSCompoundPredicate_Sendable`
-and `compile_expression_init_forBlock` now require `SendableMetatype` of the two subclasses and the
-`init(block:arguments:)` spelling; their goldens settle whether those compile. Whether plain
-`Sendable` on either subclass and the `forBlock:` spelling are rejected stays Unspecified: confirm
-with a probe; a compile-failure golden for each settles it (compiles vs. rejected). The original process-ending inputs are recorded above.
-An item under "Unspecified" whose probe has no golden in
-`conformance/goldens/Foundation/NSPredicate/` stays open; the inputs that settle it are those
-listed with the item.
+- `format_block` is quarantined after three disagreeing oracle runs.
+  [CL] supplies the block format spelling used here.
+- The repaired inputs record valid calls, while the original process-ending inputs remain
+  documented above. The negative compile results for plain `Sendable` on the two predicate
+  subclasses and for the `forBlock:` spelling still need compile-failure measurements.
+- The recorded scalar conversion and aggregate results do not settle NaN, infinities, or
+  numeric overflow. Compare and evaluate ordered and equality predicates with those operands,
+  and record the results of the arithmetic, bitwise, and indexing expressions at their bounds.
+- `NSCoding` records establish round-trip behavior and the evaluation gate. Interoperability
+  would require recording the archive keys and allowed classes for each expression kind and
+  predicate class, including nested classes and absent bindings.
+- Record the built-in comparison selectors by name, or distinguish a null Objective-C
+  selector from a named selector using a public API. The presence records do not settle
+  what selector callers can use.
+- For arbitrary object selectors, record calls with zero through three object arguments and
+  observe nil returns. For UTI operations, use unequal names, case variants, unknown names
+  and a representative range of ancestors and descendants.
+- For `withSubstitutionVariables(_:)` on blocks, record the bindings passed to a copy, both
+  with and without explicit bindings. For custom Swift subclasses, record copy and substitution
+  identity and whether overriding `evaluate(with:)` changes compound evaluation.
+
+Other points under "Unspecified" remain open wherever the named inputs do not have records.
