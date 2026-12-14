@@ -17,7 +17,7 @@ func probe_Foundation_LocalizedStrings_compile_resource_initializers(_ r: Record
     let literal: (String) -> Resource = Resource.init(stringLiteral:)
     let interpolation: (Value.StringInterpolation) -> Resource = Resource.init(stringInterpolation:)
     let decode: (any Decoder) throws -> Resource = Resource.init(from:)
-    let equality: (Resource, Resource) -> Bool = Resource.==
+    let equality: (Resource, Resource) -> Bool = (==)
     func encode(_ value: Resource, to encoder: any Encoder) throws { try value.encode(to: encoder) }
     _ = (keyAtDescription, keyAtBundle, defaultAtDescription, defaultAtBundle,
          literal, interpolation, decode, equality, encode)
