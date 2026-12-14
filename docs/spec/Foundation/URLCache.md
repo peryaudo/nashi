@@ -85,9 +85,10 @@ Left out, with the reason:
   `URLSessionDataTask`, `getCachedResponse(for:completionHandler:)`, and the `async`
   `cachedResponse(for:)`) are in `api-docs` but not declared: the target has no
   `URLSessionDataTask`, and the item excludes the network (`docs/known-gaps.md`).
-  Compile probes check the four documented signatures [Ctask] without creating a task
-  or calling the methods. They require `URLSessionDataTask` and its cache overloads
-  to compile on the target.
+  The four compile goldens record successful signature checks on the simulator without
+  creating a task or calling the methods [Ctask]. On the target, all four fail at the
+  `URLSessionDataTask` type reference. The type has no declaration entry in
+  `api-docs/Foundation.json`; the overloads require that dependency.
 - No page documents an argument-less `URLCache()`, `isEqual`/`hash` overrides of either class, or
   the text of `description`; they have no `api-docs` entry (U21, U18, U22).
 
