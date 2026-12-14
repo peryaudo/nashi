@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/f10_class_for_coder_override",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_coder_answer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_own_class",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a73555a79f1c7ef7e080a7b5593287eddc26842f5740c4aa8c0e5921783f0737"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t9_text_mutable_empty",
+  "records": [
+    {
+      "key": "debug_description",
+      "kind": "value",
+      "value": "<__NSArrayM 0xADDR>(\n\n)\n"
+    },
+    {
+      "key": "reflecting",
+      "kind": "value",
+      "value": "<__NSArrayM 0xADDR>(\n\n)\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec1e4700a1f91d5f4bf9d3566cf9c36df64dee8f3332a34eb166bc2915572c7a"
+}

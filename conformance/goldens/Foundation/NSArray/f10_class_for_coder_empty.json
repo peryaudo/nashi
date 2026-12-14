@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/f10_class_for_coder_empty",
+  "records": [
+    {
+      "key": "is_nsarray",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nsmutablearray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_dynamic_class",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a0fce21bd52bce35e829dfce93bbced858d30e265bb7dc76581d51cb8c7415b"
+}

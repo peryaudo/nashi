@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/f10_class_for_coder_subclass",
+  "records": [
+    {
+      "key": "is_own_class",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b51c027d7ef0564d63cecbeb226823c3117c9380641d5092b91ac4f53e30feef"
+}

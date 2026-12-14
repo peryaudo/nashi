@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t9_text_flat",
+  "records": [
+    {
+      "key": "debug_description",
+      "kind": "value",
+      "value": "<__NSArrayI 0xADDR>(\na,\nb c,\né\n)\n"
+    },
+    {
+      "key": "reflecting",
+      "kind": "value",
+      "value": "<__NSArrayI 0xADDR>(\na,\nb c,\né\n)\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ace7900a11e61c19d974f6e33b9d47584379ab9c365552ac6c35ea7017db333"
+}
