@@ -314,6 +314,11 @@ launches of the probe app.
   whether the file remains. Whether `Library/Preferences` exists at launch. The application probe
   records direct persistent-domain lookup for a fresh key, file read and decode success, whether
   the root is a dictionary, and the decoded key's value and type before and after synchronization.
+  `storage_application_location` synchronizes a separate marker written through `standard`
+  and searches regular files recursively under the sandbox's `Library/Preferences`. It records
+  only relative paths of property-list dictionaries containing the marker and whether the scan
+  finished within its entry, depth, and byte limits without listing or read errors. It
+  represents a match at the expected application path as `<bundle identifier>.plist`.
 - U23. Copy on store and on read: store an `NSMutableArray`, mutate it, read back (old or new
   content); read an array, check `is NSMutableArray`; two reads of the same key `===` or not.
 - U24. The empty key `""` and a key containing `.` or `/`: stored and read back normally or not.
@@ -376,8 +381,9 @@ Probe names below are relative to the public Foundation/UserDefaults area.
   The suite plist contained the written value. Before and after synchronization,
   `storage_application` finds the new string via `persistentDomain(forName:)` and successfully
   decodes the bundle-identifier plist as a dictionary with no entry for the new key. This differs
-  from the location described in D28 for the tested write. The probe does not locate a file
-  containing the new key. Nashi currently writes it to the bundle-identifier plist (D28).
+  from the location described in D28 for the tested write. The new
+  `storage_application_location` probe awaits an oracle result. Nashi currently writes the key
+  to the bundle-identifier plist (D28).
 - U23. `object_copy` records an immutable copy of the array and shared identity across reads.
 - D22 (replacement). `persistent_replacement_synchronized` records that, after synchronizing,
   the named suite initially has no persistent domain, the first write exposes both keys, and a
@@ -423,8 +429,12 @@ notification sender filtering, and suite preference files.
 - Setting or removing built-in volatile domains across receivers, adding a suite twice,
   and persisting suite names containing path separators. The argument domain is seeded once
   from launch arguments and accepts per-object overrides.
-- Persistence across relaunch and two processes sharing a suite. A second process opening the
-  same sandbox and suite could record whether it sees a synchronized write, and whether an
-  already open reader notices a later write. Nashi uses the main bundle identifier for the
-  application domain, falling back to the executable name for unbundled programs. It writes
-  files atomically during mutation and retries failed writes on synchronize.
+- Persistence across relaunch and two processes sharing a suite. The oracle repeats the same
+  probe plan in fresh processes to compare their records. Testing an application-domain relaunch
+  needs a harness-controlled writer and then a fresh reader in the same sandbox, with cleanup
+  after the reader and a fresh marker for each repetition. Otherwise the repeat begins after the
+  writer probe's cleanup or depends on residue from a prior run. For suites, a second process
+  could also test whether an already open reader notices a later write. Nashi uses the main
+  bundle identifier for the application domain, falling back to the executable name for
+  unbundled programs. It writes files atomically during mutation and retries failed writes on
+  synchronize.
