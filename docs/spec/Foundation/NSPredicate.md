@@ -419,12 +419,11 @@ No rule generates the rendering; each construct below is its own datum, recorded
 
 ## Answers of the oracle run
 
-The first iOS oracle compiler rejected Sendable constraints on NSComparisonPredicate and
-NSCompoundPredicate because NSPredicate's conformance is unavailable. It also reported that
-Swift uses `NSExpression.init(block:arguments:)` for the block initializer. The similarly named
-`forBlock:` spelling was obsoleted in Swift 3. Nashi therefore declares neither `Sendable`
-conformance on the two subclasses nor `NSExpression.init(forBlock:arguments:)`, and api-docs
-lists none of them.
+Nashi declares no `Sendable` conformance on `NSComparisonPredicate` or `NSCompoundPredicate` and
+no `NSExpression.init(forBlock:arguments:)`, and api-docs lists none of them. The block
+initializer is declared as `NSExpression.init(block:arguments:)`. The first oracle build failed
+for probes that required these three; no golden records that failure, so it is not stated here
+as an answer (see "Not probed").
 
 Successful public observations are recorded in `conformance/goldens/Foundation/NSPredicate/`.
 For example, `between_bounds.json` records the two endpoints, and `archive_after_allow.json`
@@ -502,7 +501,12 @@ array filtering with a bound predicate. See `conformance/holdout/`.
 
 ## Not probed
 
-The repaired inputs still need oracle values. The original process-ending inputs are recorded above.
+The repaired inputs still need oracle values. The compile probes
+`compile_conforms_NSComparisonPredicate_Sendable`, `compile_conforms_NSCompoundPredicate_Sendable`
+and `compile_expression_init_forBlock` now require `SendableMetatype` of the two subclasses and the
+`init(block:arguments:)` spelling; their goldens settle whether those compile. Whether plain
+`Sendable` on either subclass and the `forBlock:` spelling are rejected stays Unspecified: confirm
+with a probe; a compile-failure golden for each settles it (compiles vs. rejected). The original process-ending inputs are recorded above.
 An item under "Unspecified" whose probe has no golden in
 `conformance/goldens/Foundation/NSPredicate/` stays open; the inputs that settle it are those
 listed with the item.
