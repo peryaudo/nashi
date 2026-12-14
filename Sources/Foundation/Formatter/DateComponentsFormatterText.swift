@@ -212,7 +212,11 @@ internal struct DurationText {
             text.replaceSubrange(range, with: number)
         }
         if style == .brief {
-            text = briefText(text, for: amount)
+            let narrowSkeleton = "precision-integer measure-unit/duration-\(unit.identifier) unit-width-narrow\(grouping)"
+            if let narrow = formatInteger(value, skeleton: narrowSkeleton, localeIdentifier: identifier),
+               usesCompactUnitPattern(narrow, shortText: text) {
+                text = removingLabelSpaces(from: text)
+            }
         }
         if width != "full-name", unit == .second, locale.language.languageCode?.identifier == "mr" {
             text.append(".")
@@ -233,24 +237,16 @@ internal struct DurationText {
         return read { swift_unumf_resultToString(result, $0, $1, &$2) }
     }
 
-    private func briefText(_ text: String, for amount: DurationAmount) -> String {
-        if let compacts = DurationBriefSpacing.compacts(amount.unit, localeIdentifier: locale.identifier) {
-            return compacts ? removingLabelSpaces(from: text) : text
+    private func usesCompactUnitPattern(_ narrow: String, shortText: String) -> Bool {
+        switch (decimalRange(in: narrow), decimalRange(in: shortText)) {
+        case let (.some(number), .some):
+            return !narrow[..<number.lowerBound].contains(where: \.isWhitespace)
+                && !narrow[number.upperBound...].contains(where: \.isWhitespace)
+        case (.none, .none):
+            return !narrow.contains(where: \.isWhitespace)
+        default:
+            return false
         }
-        if let narrow = unitText(amount, style: .abbreviated), let digits = number(amount.value) {
-            let shortNumber = text.range(of: digits)
-            let narrowNumber = narrow.range(of: digits)
-            if shortNumber != nil, let narrowNumber {
-                let narrowLabel = narrow[..<narrowNumber.lowerBound] + narrow[narrowNumber.upperBound...]
-                if !narrowLabel.contains(where: { $0.isWhitespace }) {
-                    return removingLabelSpaces(from: text)
-                }
-            } else if shortNumber == nil, narrowNumber == nil,
-                      !narrow.contains(where: { $0.isWhitespace }) {
-                return removingLabelSpaces(from: text)
-            }
-        }
-        return text
     }
 
     private func decimalRange(in text: String) -> Range<String.Index>? {

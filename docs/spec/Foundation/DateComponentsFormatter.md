@@ -258,11 +258,13 @@ identifiers in the paired brief and short inventories, each brief label equals
 its short counterpart or that counterpart with ASCII spaces removed outside
 the printed number. Every observable choice is consistent for a given locale
 and unit across all recorded quantities, including numberless labels. The
-formatter applies this policy by locale and unit, storing an explicit region
-or script entry when it differs from its parent. Where the locale has no
-recorded ancestor, the pinned narrow pattern guides compaction. The number's
-grouping separators and non-ASCII spaces are preserved. Differences in the
-underlying ICU short pattern or list rules still affect the resulting text.
+formatter uses pinned ICU's short pattern for the label and its narrow pattern
+to guide ASCII space compaction. It compacts the short label when the narrow
+pattern has no whitespace outside its number and both patterns agree on
+whether they print a number. It preserves the number's grouping separators and
+non-ASCII spaces. The pinned patterns yield different spacing from the
+simulator for some locale and unit combinations. The affected public probes
+are listed in `docs/known-gaps.md`.
 
 In the short and brief inventories, `cst`, `hch`, `ht`, `isc`, `nez` and `shp`
 match pinned ICU's root unit labels, number grouping and list patterns. The
