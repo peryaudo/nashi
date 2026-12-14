@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_range_month_day_hebrew",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["25d", "26d", "27d", "28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d", "2mo", "2mo 1d", "2mo 2d", "2mo 3d", "2mo 4d", "2mo 5d", "2mo 6d", "2mo 7d", "2mo 8d", "2mo 9d", "2mo 10d", "2mo 11d", "2mo 12d", "2mo 13d", "2mo 14d", "2mo 15d", "2mo 16d", "2mo 17d", "2mo 18d", "2mo 19d", "2mo 20d", "2mo 21d", "2mo 22d", "2mo 23d", "2mo 24d", "2mo 25d", "2mo 26d", "2mo 27d", "2mo 28d", "2mo 29d", "3mo", "3mo 1d", "3mo 2d", "3mo 3d", "3mo 4d", "3mo 5d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7497cc842df2548fc1cc44fff3d4432d13bcdf0c5f243adf3ac765f5452234dc"
+}

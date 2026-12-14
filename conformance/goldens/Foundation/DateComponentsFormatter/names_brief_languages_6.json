@@ -1,0 +1,118 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/names_brief_languages_6",
+  "records": [
+    {
+      "key": "ur_brief",
+      "kind": "value",
+      "value": ["1 سال", "2 سال", "1 مہینہ", "2 مہینے", "1 ہفتہ", "2 ہفتے", "1 دن", "2 دن", "1 گھنٹہ", "2 گھنٹے", "1 منٹ", "2 منٹ", "1 سیکنڈ", "2 سیکنڈ", "2 گھنٹے، 5 منٹ، اور 30 سیکنڈ"]
+    },
+    {
+      "key": "ur_short",
+      "kind": "value",
+      "value": ["1 سال", "2 سال", "1 مہینہ", "2 مہینے", "1 ہفتہ", "2 ہفتے", "1 دن", "2 دن", "1 گھنٹہ", "2 گھنٹے", "1 منٹ", "2 منٹ", "1 سیکنڈ", "2 سیکنڈ", "2 گھنٹے، 5 منٹ، اور 30 سیکنڈ"]
+    },
+    {
+      "key": "uz_brief",
+      "kind": "value",
+      "value": ["1 yil", "2 yil", "1 oy", "2 oy", "1 hafta", "2 hafta", "1 kun", "2 kun", "1 soat", "2 soat", "1 daq.", "2 daq.", "1 son.", "2 son.", "2 soat 5 daq. 30 son."]
+    },
+    {
+      "key": "uz_short",
+      "kind": "value",
+      "value": ["1 yil", "2 yil", "1 oy", "2 oy", "1 hafta", "2 hafta", "1 kun", "2 kun", "1 soat", "2 soat", "1 daq.", "2 daq.", "1 son.", "2 son.", "2 soat 5 daq. 30 son."]
+    },
+    {
+      "key": "vi_brief",
+      "kind": "value",
+      "value": ["1năm", "2năm", "1tháng", "2tháng", "1tuần", "2tuần", "1ngày", "2ngày", "1giờ", "2giờ", "1phút", "2phút", "1giây", "2giây", "2giờ 5phút 30giây"]
+    },
+    {
+      "key": "vi_short",
+      "kind": "value",
+      "value": ["1 năm", "2 năm", "1 tháng", "2 tháng", "1 tuần", "2 tuần", "1 ngày", "2 ngày", "1 giờ", "2 giờ", "1 phút", "2 phút", "1 giây", "2 giây", "2 giờ, 5 phút, 30 giây"]
+    },
+    {
+      "key": "wo_brief",
+      "kind": "value",
+      "value": ["1 y", "2 y", "1 m", "2 m", "1 w", "2 w", "1 d", "2 d", "1 h", "2 h", "1 min", "2 min", "1 s", "2 s", "2 h 5 min 30 s"]
+    },
+    {
+      "key": "wo_short",
+      "kind": "value",
+      "value": ["1 y", "2 y", "1 m", "2 m", "1 w", "2 w", "1 d", "2 d", "1 h", "2 h", "1 min", "2 min", "1 s", "2 s", "2 h, 5 min, 30 s"]
+    },
+    {
+      "key": "xh_brief",
+      "kind": "value",
+      "value": ["1 y", "2 y", "1 m", "2 m", "1 w", "2 w", "1 d", "2 d", "1 h", "2 h", "1 min", "2 min", "1 s", "2 s", "2 h, 5 min, 30 s"]
+    },
+    {
+      "key": "xh_short",
+      "kind": "value",
+      "value": ["1 y", "2 y", "1 m", "2 m", "1 w", "2 w", "1 d", "2 d", "1 h", "2 h", "1 min", "2 min", "1 s", "2 s", "2 h, 5 min, 30 s"]
+    },
+    {
+      "key": "yo_brief",
+      "kind": "value",
+      "value": ["1 ọd", "2 ọd", "1 oṣù", "2 oṣù", "1 ọṣ", "2 ọṣ", "1 ọj", "2 ọj", "1 wkt", "2 wkt", "1ìṣ", "2ìṣ", "1 ìṣ àáy", "2 ìṣ àáy", "2 wkt 5ìṣ 30 ìṣ àáy"]
+    },
+    {
+      "key": "yo_short",
+      "kind": "value",
+      "value": ["1 ọd", "2 ọd", "1 oṣù", "2 oṣù", "1 ọṣ", "2 ọṣ", "1 ọj", "2 ọj", "1 wkt", "2 wkt", "1 ìṣ", "2 ìṣ", "1 ìṣ àáy", "2 ìṣ àáy", "2 wkt, 5 ìṣ, 30 ìṣ àáy"]
+    },
+    {
+      "key": "yue_brief",
+      "kind": "value",
+      "value": ["1 年", "2 年", "1 個月", "2 個月", "1 週", "2 週", "1 天", "2 天", "1 小時", "2 小時", "1 分鐘", "2 分鐘", "1 秒", "2 秒", "2 小時5 分鐘30 秒"]
+    },
+    {
+      "key": "yue_short",
+      "kind": "value",
+      "value": ["1 年", "2 年", "1 個月", "2 個月", "1 週", "2 週", "1 天", "2 天", "1 小時", "2 小時", "1 分鐘", "2 分鐘", "1 秒", "2 秒", "2 小時 5 分鐘 30 秒"]
+    },
+    {
+      "key": "zh_Hans_brief",
+      "kind": "value",
+      "value": ["1年", "2年", "1个月", "2个月", "1周", "2周", "1天", "2天", "1小时", "2小时", "1分钟", "2分钟", "1秒", "2秒", "2小时5分钟30秒"]
+    },
+    {
+      "key": "zh_Hans_short",
+      "kind": "value",
+      "value": ["1年", "2年", "1个月", "2个月", "1周", "2周", "1天", "2天", "1小时", "2小时", "1分钟", "2分钟", "1秒", "2秒", "2小时5分钟30秒"]
+    },
+    {
+      "key": "zh_Hant_brief",
+      "kind": "value",
+      "value": ["1年", "2年", "1個月", "2個月", "1週", "2週", "1天", "2天", "1小時", "2小時", "1分鐘", "2分鐘", "1秒", "2秒", "2小時5分鐘30秒"]
+    },
+    {
+      "key": "zh_Hant_short",
+      "kind": "value",
+      "value": ["1年", "2年", "1個月", "2個月", "1週", "2週", "1天", "2天", "1小時", "2小時", "1分鐘", "2分鐘", "1秒", "2秒", "2小時5分鐘30秒"]
+    },
+    {
+      "key": "zh_Hant_HK_brief",
+      "kind": "value",
+      "value": ["1年", "2年", "1個月", "2個月", "1星期", "2星期", "1日", "2日", "1小時", "2小時", "1分鐘", "2分鐘", "1秒", "2秒", "2小時5分鐘30秒"]
+    },
+    {
+      "key": "zh_Hant_HK_short",
+      "kind": "value",
+      "value": ["1年", "2年", "1個月", "2個月", "1星期", "2星期", "1日", "2日", "1小時", "2小時", "1分鐘", "2分鐘", "1秒", "2秒", "2小時5分鐘30秒"]
+    },
+    {
+      "key": "zu_brief",
+      "kind": "value",
+      "value": ["1 y", "2 y", "1 nyanga", "2 izinyanga", "1 viki", "2 amaviki", "1 usuku", "2 izinsuku", "1 hora", "2 hr", "1 iminithi", "2 iminithi", "1 sekhondi", "2 sec", "2 hr, 5 iminithi 30 sec"]
+    },
+    {
+      "key": "zu_short",
+      "kind": "value",
+      "value": ["1 y", "2 y", "1 nyanga", "2 izinyanga", "1 viki", "2 amaviki", "1 usuku", "2 izinsuku", "1 hora", "2 hr", "1 iminithi", "2 iminithi", "1 sekhondi", "2 sec", "2 hr, 5 iminithi, 30 sec"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bffe3bbbaaa538ef4315b00808a4cfa986a8cce826fd35cd07b1dc2ad26a4b8c"
+}

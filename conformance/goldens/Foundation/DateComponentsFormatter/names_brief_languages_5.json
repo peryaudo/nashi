@@ -1,0 +1,188 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/names_brief_languages_5",
+  "records": [
+    {
+      "key": "sk_brief",
+      "kind": "value",
+      "value": ["1 r.", "2 r.", "1 mes.", "2 mes.", "1 týž.", "2 týž.", "1 deň", "2 dni", "1 h", "2 h", "1 min", "2 min", "1 s", "2 s", "2 h 5 min 30 s"]
+    },
+    {
+      "key": "sk_short",
+      "kind": "value",
+      "value": ["1 r.", "2 r.", "1 mes.", "2 mes.", "1 týž.", "2 týž.", "1 deň", "2 dni", "1 h", "2 h", "1 min", "2 min", "1 s", "2 s", "2 h 5 min 30 s"]
+    },
+    {
+      "key": "sl_brief",
+      "kind": "value",
+      "value": ["1 l", "2 l", "1 m", "2 m", "1 t", "2 t", "1 d", "2 d", "1 h", "2 h", "1 min", "2 min", "1 sek.", "2 sek.", "2 h, 5 min in 30 sek."]
+    },
+    {
+      "key": "sl_short",
+      "kind": "value",
+      "value": ["1 l", "2 l", "1 m", "2 m", "1 t", "2 t", "1 d", "2 d", "1 h", "2 h", "1 min", "2 min", "1 sek.", "2 sek.", "2 h, 5 min in 30 sek."]
+    },
+    {
+      "key": "so_brief",
+      "kind": "value",
+      "value": ["snd", "2snd", "1bil", "2bil", "1tdbd", "2tdbd", "1mln", "2mln", "1 scd", "2 scd", "1dqqd", "2daqiiqo", "1ilbrqsi", "2ilbrqsi", "2 scd, 5daqiiqo, 30ilbrqsi"]
+    },
+    {
+      "key": "so_short",
+      "kind": "value",
+      "value": ["snd", "2 snd", "1 bil", "2 bil", "1 tdbd", "2 tdbd", "1 mln", "2 mln", "1 scd", "2 scd", "1 dqqd", "2 daqiiqo", "1 ilbrqsi", "2 ilbrqsi", "2 scd, 5 daqiiqo, 30 ilbrqsi"]
+    },
+    {
+      "key": "sq_brief",
+      "kind": "value",
+      "value": ["1 vit", "2 vjet", "1 muaj", "2 muaj", "1 javë", "2 javë", "1 ditë", "2 ditë", "1 orë", "2 orë", "1 min.", "2 min.", "1 sek.", "2 sek.", "2 orë, 5 min. e 30 sek."]
+    },
+    {
+      "key": "sq_short",
+      "kind": "value",
+      "value": ["1 vit", "2 vjet", "1 muaj", "2 muaj", "1 javë", "2 javë", "1 ditë", "2 ditë", "1 orë", "2 orë", "1 min.", "2 min.", "1 sek.", "2 sek.", "2 orë, 5 min. e 30 sek."]
+    },
+    {
+      "key": "sr_brief",
+      "kind": "value",
+      "value": ["1 год", "2 год.", "1 мес.", "2 мес.", "1 нед.", "2 нед.", "1 дан", "2 дана", "1 сат", "2 сата", "1 мин", "2 мин", "1 сек", "2 сек", "2 сата, 5 мин и 30 сек"]
+    },
+    {
+      "key": "sr_short",
+      "kind": "value",
+      "value": ["1 год", "2 год.", "1 мес.", "2 мес.", "1 нед.", "2 нед.", "1 дан", "2 дана", "1 сат", "2 сата", "1 мин", "2 мин", "1 сек", "2 сек", "2 сата, 5 мин и 30 сек"]
+    },
+    {
+      "key": "sr_Latn_brief",
+      "kind": "value",
+      "value": ["1 god", "2 god.", "1 mes.", "2 mes.", "1 ned.", "2 ned.", "1 dan", "2 dana", "1 sat", "2 sata", "1 min", "2 min", "1 sek", "2 sek", "2 sata, 5 min i 30 sek"]
+    },
+    {
+      "key": "sr_Latn_short",
+      "kind": "value",
+      "value": ["1 god", "2 god.", "1 mes.", "2 mes.", "1 ned.", "2 ned.", "1 dan", "2 dana", "1 sat", "2 sata", "1 min", "2 min", "1 sek", "2 sek", "2 sata, 5 min i 30 sek"]
+    },
+    {
+      "key": "sv_brief",
+      "kind": "value",
+      "value": ["1 år", "2 år", "1 mån", "2 mån", "1 v", "2 v", "1 d", "2 d", "1 tim", "2 tim", "1 min", "2 min", "1 s", "2 s", "2 tim 5 min 30 s"]
+    },
+    {
+      "key": "sv_short",
+      "kind": "value",
+      "value": ["1 år", "2 år", "1 mån", "2 mån", "1 v", "2 v", "1 d", "2 d", "1 tim", "2 tim", "1 min", "2 min", "1 s", "2 s", "2 tim, 5 min, 30 s"]
+    },
+    {
+      "key": "sw_brief",
+      "kind": "value",
+      "value": ["mwaka 1", "miaka 2", "mwezi 1", "miezi 2", "wiki 1", "wiki 2", "siku 1", "siku 2", "saa 1", "saa 2", "dakika 1", "dakika 2", "sekunde 1", "sekunde 2", "saa 2, dakika 5 na sekunde 30"]
+    },
+    {
+      "key": "sw_short",
+      "kind": "value",
+      "value": ["mwaka 1", "miaka 2", "mwezi 1", "miezi 2", "wiki 1", "wiki 2", "siku 1", "siku 2", "saa 1", "saa 2", "dakika 1", "dakika 2", "sekunde 1", "sekunde 2", "saa 2, dakika 5 na sekunde 30"]
+    },
+    {
+      "key": "ta_brief",
+      "kind": "value",
+      "value": ["1 ஆண்டு", "2 ஆண்டு.", "1 மாதம்", "2 மாத.", "1 வாரம்", "2 வார.", "1 நாள்", "2 நாட்கள்", "1 ம.", "2 ம.", "1 நிமி.", "2 நிமி.", "1 வி.", "2 வி.", "2 ம. 5 நிமி. 30 வி."]
+    },
+    {
+      "key": "ta_short",
+      "kind": "value",
+      "value": ["1 ஆண்டு", "2 ஆண்டு.", "1 மாதம்", "2 மாத.", "1 வாரம்", "2 வார.", "1 நாள்", "2 நாட்கள்", "1 ம.", "2 ம.", "1 நிமி.", "2 நிமி.", "1 வி.", "2 வி.", "2 ம., 5 நிமி., 30 வி."]
+    },
+    {
+      "key": "te_brief",
+      "kind": "value",
+      "value": ["1సం.", "2సం.", "1నె.", "2నె.", "1వా.", "2వా.", "1రోజు", "2రోజులు", "1గం.", "2గం.", "1నిమి.", "2నిమి.", "1సె.", "2సెక.", "2గం., 5నిమి., 30సెక."]
+    },
+    {
+      "key": "te_short",
+      "kind": "value",
+      "value": ["1 సం.", "2 సం.", "1 నె.", "2 నె.", "1 వా.", "2 వా.", "1 రోజు", "2 రోజులు", "1 గం.", "2 గం.", "1 నిమి.", "2 నిమి.", "1 సె.", "2 సెక.", "2 గం., 5 నిమి., 30 సెక."]
+    },
+    {
+      "key": "tg_brief",
+      "kind": "value",
+      "value": ["1 y", "2 y", "1 m", "2 m", "1 w", "2 w", "1 d", "2 d", "1 h", "2 h", "1 min", "2 min", "1 s", "2 s", "2 h 5 min 30 s"]
+    },
+    {
+      "key": "tg_short",
+      "kind": "value",
+      "value": ["1 y", "2 y", "1 m", "2 m", "1 w", "2 w", "1 d", "2 d", "1 h", "2 h", "1 min", "2 min", "1 s", "2 s", "2 h, 5 min, 30 s"]
+    },
+    {
+      "key": "th_brief",
+      "kind": "value",
+      "value": ["1ปี", "2ปี", "1เดือน", "2เดือน", "1สัปดาห์", "2สัปดาห์", "1วัน", "2วัน", "1ชม.", "2ชม.", "1นาที", "2นาที", "1วิ", "2วิ", "2ชม. 5นาที 30วิ"]
+    },
+    {
+      "key": "th_short",
+      "kind": "value",
+      "value": ["1 ปี", "2 ปี", "1 เดือน", "2 เดือน", "1 สัปดาห์", "2 สัปดาห์", "1 วัน", "2 วัน", "1 ชม.", "2 ชม.", "1 นาที", "2 นาที", "1 วิ", "2 วิ", "2 ชม. 5 นาที และ 30 วิ"]
+    },
+    {
+      "key": "ti_brief",
+      "kind": "value",
+      "value": ["1ዓመት", "2ዓመታት", "1/ኣዋርሕ", "2/ኣዋርሕ", "1 ሰሙን", "2 ሰሙ", "1 መዓልቲ", "2 መዓልታት", "1 ሰዓ", "2 ሰዓ", "1 ደቒቓ", "2 ደቒቓ", "1 ሴኮንድ", "2 ሴኮንድ", "2 ሰዓ 5 ደቒቓ 30 ሴኮንድ"]
+    },
+    {
+      "key": "ti_short",
+      "kind": "value",
+      "value": ["1 ዓመት", "2 ዓመታት", "1/ኣዋርሕ", "2/ኣዋርሕ", "1 ሰሙን", "2 ሰሙ", "1 መዓልቲ", "2 መዓልታት", "1 ሰዓ", "2 ሰዓ", "1 ደቒቓ", "2 ደቒቓ", "1 ሴኮንድ", "2 ሴኮንድ", "2 ሰዓ፣ 5 ደቒቓ፣ 30 ሴኮንድ"]
+    },
+    {
+      "key": "tk_brief",
+      "kind": "value",
+      "value": ["1ý.", "2ý.", "1a", "2a", "1hep", "2hep", "1gün", "2gün", "1sag", "2sag", "1min", "2min", "1sek", "2sek", "2sag 5min 30sek"]
+    },
+    {
+      "key": "tk_short",
+      "kind": "value",
+      "value": ["1 ý.", "2 ý.", "1 a", "2 a", "1 hep", "2 hep", "1 gün", "2 gün", "1 sag", "2 sag", "1 min", "2 min", "1 sek", "2 sek", "2 sag, 5 min, 30 sek"]
+    },
+    {
+      "key": "tr_brief",
+      "kind": "value",
+      "value": ["1 yıl", "2 yıl", "1 ay", "2 ay", "1 hf.", "2 hf.", "1 gün", "2 gün", "1 sa.", "2 sa.", "1 dk.", "2 dk.", "1 sn.", "2 sn.", "2 sa. 5 dk. 30 sn."]
+    },
+    {
+      "key": "tr_short",
+      "kind": "value",
+      "value": ["1 yıl", "2 yıl", "1 ay", "2 ay", "1 hf.", "2 hf.", "1 gün", "2 gün", "1 sa.", "2 sa.", "1 dk.", "2 dk.", "1 sn.", "2 sn.", "2 sa. 5 dk. 30 sn."]
+    },
+    {
+      "key": "tt_brief",
+      "kind": "value",
+      "value": ["1 y", "2 y", "1 m", "2 m", "1 w", "2 w", "1 d", "2 d", "1 h", "2 h", "1 min", "2 min", "1 s", "2 s", "2 h, 5 min 30 s"]
+    },
+    {
+      "key": "tt_short",
+      "kind": "value",
+      "value": ["1 y", "2 y", "1 m", "2 m", "1 w", "2 w", "1 d", "2 d", "1 h", "2 h", "1 min", "2 min", "1 s", "2 s", "2 h, 5 min, 30 s"]
+    },
+    {
+      "key": "ug_brief",
+      "kind": "value",
+      "value": ["1 يىل", "2 يىل", "1 ئاي", "2 ئاي", "1 ھەپتە", "2 ھەپتە", "1 كۈن", "2 كۈن", "1سائەت", "2سائەت", "1مىنۇت", "2مىنۇت", "1سېكۇنت", "2سېكۇنت", "2سائەت, 5مىنۇت, and 30سېكۇنت"]
+    },
+    {
+      "key": "ug_short",
+      "kind": "value",
+      "value": ["1 يىل", "2 يىل", "1 ئاي", "2 ئاي", "1 ھەپتە", "2 ھەپتە", "1 كۈن", "2 كۈن", "1 سائەت", "2 سائەت", "1 مىنۇت", "2 مىنۇت", "1 سېكۇنت", "2 سېكۇنت", "2 سائەت, 5 مىنۇت, and 30 سېكۇنت"]
+    },
+    {
+      "key": "uk_brief",
+      "kind": "value",
+      "value": ["1р.", "2р.", "1міс.", "2міс.", "1тиж.", "2тиж.", "1 дн.", "2 дн.", "1 год", "2 год", "1 хв", "2 хв", "1 с", "2 с", "2 год 5 хв 30 с"]
+    },
+    {
+      "key": "uk_short",
+      "kind": "value",
+      "value": ["1 р.", "2 р.", "1 міс.", "2 міс.", "1 тиж.", "2 тиж.", "1 дн.", "2 дн.", "1 год", "2 год", "1 хв", "2 хв", "1 с", "2 с", "2 год, 5 хв, 30 с"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1c70f705f26b69f04a976093827097345b0a92547e7005eae6c8532591f79d0"
+}

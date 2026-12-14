@@ -1,0 +1,198 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/names_brief_languages_1",
+  "records": [
+    {
+      "key": "af_brief",
+      "kind": "value",
+      "value": ["1 j.", "2 j.", "1 md.", "2 md.", "1 w.", "2 w.", "1 dag", "2 dae", "1 u.", "2 u.", "1 min.", "2 min.", "1 s.", "2 s.", "2 u. 5 min. 30 s."]
+    },
+    {
+      "key": "af_short",
+      "kind": "value",
+      "value": ["1 j.", "2 j.", "1 md.", "2 md.", "1 w.", "2 w.", "1 dag", "2 dae", "1 u.", "2 u.", "1 min.", "2 min.", "1 s.", "2 s.", "2 u., 5 min., 30 s."]
+    },
+    {
+      "key": "am_brief",
+      "kind": "value",
+      "value": ["1 ዓመት", "2 ዓመታት", "1 ወራት", "2 ወራት", "1 ሳምንት", "2 ሳምንታት", "1 ቀናት", "2 ቀናት", "1 ሰዓ", "2 ሰዓ", "1 ደቂ", "2 ደቂቃ", "1 ሰከ", "2 ሰከ", "2 ሰዓ፣ 5 ደቂቃ እና 30 ሰከ"]
+    },
+    {
+      "key": "am_short",
+      "kind": "value",
+      "value": ["1 ዓመት", "2 ዓመታት", "1 ወራት", "2 ወራት", "1 ሳምንት", "2 ሳምንታት", "1 ቀናት", "2 ቀናት", "1 ሰዓ", "2 ሰዓ", "1 ደቂ", "2 ደቂቃ", "1 ሰከ", "2 ሰከ", "2 ሰዓ፣ 5 ደቂቃ እና 30 ሰከ"]
+    },
+    {
+      "key": "ar_brief",
+      "kind": "value",
+      "value": ["سنةواحدة", "سنتان", "شهر", "شهران", "أسبوع", "أسبوعان", "يوم", "يومان", "1س", "2س", "1د", "2د", "1ث", "2ث", "2س 5د 30ث"]
+    },
+    {
+      "key": "ar_short",
+      "kind": "value",
+      "value": ["سنة واحدة", "سنتان", "شهر", "شهران", "أسبوع", "أسبوعان", "يوم", "يومان", "1 س", "2 س", "1 د", "2 د", "1 ث", "2 ث", "2 س 5 د 30 ث"]
+    },
+    {
+      "key": "as_brief",
+      "kind": "value",
+      "value": ["১ বছৰ", "২ বছৰ", "১ মাহ", "২ মাহ", "১ সপ্তাহ", "২ সপ্তাহ", "১ দিন", "২ দিন", "১ ঘণ্টা", "২ ঘণ্টা", "১ মিনিট", "২ মিনিট", "১ ছেকেণ্ড", "২ ছেকেণ্ড", "২ ঘণ্টা ৫ মিনিট ৩০ ছেকেণ্ড"]
+    },
+    {
+      "key": "as_short",
+      "kind": "value",
+      "value": ["১ বছৰ", "২ বছৰ", "১ মাহ", "২ মাহ", "১ সপ্তাহ", "২ সপ্তাহ", "১ দিন", "২ দিন", "১ ঘণ্টা", "২ ঘণ্টা", "১ মিনিট", "২ মিনিট", "১ ছেকেণ্ড", "২ ছেকেণ্ড", "২ ঘণ্টা, ৫ মিনিট, ৩০ ছেকেণ্ড"]
+    },
+    {
+      "key": "az_brief",
+      "kind": "value",
+      "value": ["1 il", "2 il", "1 ay", "2 ay", "1 hft", "2 hft", "1 gün", "2 gün", "1 saat", "2 saat", "1 dəq", "2 dəq", "1 san", "2 san", "2 saat, 5 dəq, 30 san"]
+    },
+    {
+      "key": "az_short",
+      "kind": "value",
+      "value": ["1 il", "2 il", "1 ay", "2 ay", "1 hft", "2 hft", "1 gün", "2 gün", "1 saat", "2 saat", "1 dəq", "2 dəq", "1 san", "2 san", "2 saat, 5 dəq, 30 san"]
+    },
+    {
+      "key": "be_brief",
+      "kind": "value",
+      "value": ["1 г.", "2 г.", "1 мес.", "2 мес.", "1 тыдз", "2 тыдз", "1 сут", "2 сут", "1 гадз", "2 гадз", "1 хв", "2 хв", "1 с", "2 с", "2 гадз 5 хв 30 с"]
+    },
+    {
+      "key": "be_short",
+      "kind": "value",
+      "value": ["1 г.", "2 г.", "1 мес.", "2 мес.", "1 тыдз", "2 тыдз", "1 сут", "2 сут", "1 гадз", "2 гадз", "1 хв", "2 хв", "1 с", "2 с", "2 гадз 5 хв 30 с"]
+    },
+    {
+      "key": "bg_brief",
+      "kind": "value",
+      "value": ["1 год.", "2 год.", "1 мес.", "2 мес.", "1 седм.", "2 седм.", "1 д", "2 д", "1 ч", "2 ч", "1 мин", "2 мин", "1 сек", "2 сек", "2 ч, 5 мин, 30 сек"]
+    },
+    {
+      "key": "bg_short",
+      "kind": "value",
+      "value": ["1 год.", "2 год.", "1 мес.", "2 мес.", "1 седм.", "2 седм.", "1 д", "2 д", "1 ч", "2 ч", "1 мин", "2 мин", "1 сек", "2 сек", "2 ч, 5 мин, 30 сек"]
+    },
+    {
+      "key": "bn_brief",
+      "kind": "value",
+      "value": ["1 বছর", "2 বছর", "1 মাস", "2 মাস", "1 সপ্তাহ", "2 সপ্তাহ", "1 দিন", "2 দিন", "1 ঘন্টা", "2 ঘন্টা", "1 মিনিট", "2 মিনিট", "1 সেকেন্ড", "2 সেকেন্ড", "2 ঘন্টা, 5 মিনিট, 30 সেকেন্ড"]
+    },
+    {
+      "key": "bn_short",
+      "kind": "value",
+      "value": ["1 বছর", "2 বছর", "1 মাস", "2 মাস", "1 সপ্তাহ", "2 সপ্তাহ", "1 দিন", "2 দিন", "1 ঘন্টা", "2 ঘন্টা", "1 মিনিট", "2 মিনিট", "1 সেকেন্ড", "2 সেকেন্ড", "2 ঘন্টা, 5 মিনিট, 30 সেকেন্ড"]
+    },
+    {
+      "key": "bs_brief",
+      "kind": "value",
+      "value": ["1 god.", "2 god.", "1 mj.", "2 mj.", "1 sedm.", "2 sedm.", "1 dan", "2 dana", "1 h", "2 h", "1 min.", "2 min.", "1 sek.", "2 sek.", "2 h, 5 min. i 30 sek."]
+    },
+    {
+      "key": "bs_short",
+      "kind": "value",
+      "value": ["1 god.", "2 god.", "1 mj.", "2 mj.", "1 sedm.", "2 sedm.", "1 dan", "2 dana", "1 h", "2 h", "1 min.", "2 min.", "1 sek.", "2 sek.", "2 h, 5 min. i 30 sek."]
+    },
+    {
+      "key": "ca_brief",
+      "kind": "value",
+      "value": ["1any", "2anys", "1 mes", "2 m", "1setm.", "2setm.", "1 dia", "2 dies", "1 h", "2 h", "1 min", "2 min", "1 s", "2 s", "2 h 5 min 30 s"]
+    },
+    {
+      "key": "ca_short",
+      "kind": "value",
+      "value": ["1 any", "2 anys", "1 mes", "2 m", "1 setm.", "2 setm.", "1 dia", "2 dies", "1 h", "2 h", "1 min", "2 min", "1 s", "2 s", "2 h, 5 min i 30 s"]
+    },
+    {
+      "key": "cs_brief",
+      "kind": "value",
+      "value": ["1 rok", "2 roky", "1 měs.", "2 měs.", "1 týd.", "2 týd.", "1 den", "2 dny", "1 h", "2 h", "1 min", "2 min", "1 s", "2 s", "2 h 5 min 30 s"]
+    },
+    {
+      "key": "cs_short",
+      "kind": "value",
+      "value": ["1 rok", "2 roky", "1 měs.", "2 měs.", "1 týd.", "2 týd.", "1 den", "2 dny", "1 h", "2 h", "1 min", "2 min", "1 s", "2 s", "2 h, 5 min a 30 s"]
+    },
+    {
+      "key": "cy_brief",
+      "kind": "value",
+      "value": ["1bl", "2bl", "1mis", "2fis", "1ws", "2ws", "1diwrnod", "2ddiwrnod", "1 awr", "2 awr", "1mun", "2mun", "1 eil", "2 eil", "2 awr, 5mun, 30 eil"]
+    },
+    {
+      "key": "cy_short",
+      "kind": "value",
+      "value": ["1 bl", "2 bl", "1 mis", "2 fis", "1 ws", "2 ws", "1 diwrnod", "2 ddiwrnod", "1 awr", "2 awr", "1 mun", "2 mun", "1 eil", "2 eil", "2 awr, 5 mun, 30 eil"]
+    },
+    {
+      "key": "da_brief",
+      "kind": "value",
+      "value": ["1 år", "2 år", "1 md.", "2 mdr.", "1 uge", "2 uger", "1 dag", "2 dage", "1 t.", "2 t.", "1 min.", "2 min.", "1 sek.", "2 sek.", "2 t. 5 min. 30 sek."]
+    },
+    {
+      "key": "da_short",
+      "kind": "value",
+      "value": ["1 år", "2 år", "1 md.", "2 mdr.", "1 uge", "2 uger", "1 dag", "2 dage", "1 t.", "2 t.", "1 min.", "2 min.", "1 sek.", "2 sek.", "2 t., 5 min. og 30 sek."]
+    },
+    {
+      "key": "de_CH_brief",
+      "kind": "value",
+      "value": ["1J", "2J", "1Mon.", "2Mon.", "1Wo.", "2Wo.", "1Tg.", "2Tg.", "1Std.", "2Std.", "1Min.", "2Min.", "1Sek.", "2Sek.", "2Std. 5Min. 30Sek."]
+    },
+    {
+      "key": "de_CH_short",
+      "kind": "value",
+      "value": ["1 J", "2 J", "1 Mon.", "2 Mon.", "1 Wo.", "2 Wo.", "1 Tg.", "2 Tg.", "1 Std.", "2 Std.", "1 Min.", "2 Min.", "1 Sek.", "2 Sek.", "2 Std., 5 Min. und 30 Sek."]
+    },
+    {
+      "key": "de_AT_brief",
+      "kind": "value",
+      "value": ["1J", "2J", "1Mon.", "2Mon.", "1Wo.", "2Wo.", "1Tg.", "2Tg.", "1Std.", "2Std.", "1Min.", "2Min.", "1Sek.", "2Sek.", "2Std. 5Min. 30Sek."]
+    },
+    {
+      "key": "de_AT_short",
+      "kind": "value",
+      "value": ["1 J", "2 J", "1 Mon.", "2 Mon.", "1 Wo.", "2 Wo.", "1 Tg.", "2 Tg.", "1 Std.", "2 Std.", "1 Min.", "2 Min.", "1 Sek.", "2 Sek.", "2 Std., 5 Min. und 30 Sek."]
+    },
+    {
+      "key": "el_brief",
+      "kind": "value",
+      "value": ["1 έτ.", "2 έτ.", "1 μήν.", "2 μήν.", "1 εβδ.", "2 εβδ.", "1 ημέρα", "2 ημέρες", "1 ώ.", "2 ώ.", "1 λ.", "2 λ.", "1 δευτ.", "2 δευτ.", "2 ώ. 5 λ. 30 δευτ."]
+    },
+    {
+      "key": "el_short",
+      "kind": "value",
+      "value": ["1 έτ.", "2 έτ.", "1 μήν.", "2 μήν.", "1 εβδ.", "2 εβδ.", "1 ημέρα", "2 ημέρες", "1 ώ.", "2 ώ.", "1 λ.", "2 λ.", "1 δευτ.", "2 δευτ.", "2 ώ., 5 λ., 30 δευτ."]
+    },
+    {
+      "key": "en_GB_brief",
+      "kind": "value",
+      "value": ["1yr", "2yrs", "1mth", "2mths", "1wk", "2wks", "1day", "2days", "1hr", "2hrs", "1min", "2min", "1sec", "2secs", "2hrs 5min 30secs"]
+    },
+    {
+      "key": "en_GB_short",
+      "kind": "value",
+      "value": ["1 yr", "2 yrs", "1 mth", "2 mths", "1 wk", "2 wks", "1 day", "2 days", "1 hr", "2 hrs", "1 min", "2 min", "1 sec", "2 secs", "2 hrs, 5 min, 30 secs"]
+    },
+    {
+      "key": "en_IN_brief",
+      "kind": "value",
+      "value": ["1yr", "2yrs", "1mth", "2mths", "1wk", "2wks", "1day", "2days", "1hr", "2hrs", "1min", "2min", "1sec", "2secs", "2hrs 5min 30secs"]
+    },
+    {
+      "key": "en_IN_short",
+      "kind": "value",
+      "value": ["1 yr", "2 yrs", "1 mth", "2 mths", "1 wk", "2 wks", "1 day", "2 days", "1 hr", "2 hrs", "1 min", "2 min", "1 sec", "2 secs", "2 hrs, 5 min, 30 secs"]
+    },
+    {
+      "key": "en_AU_brief",
+      "kind": "value",
+      "value": ["1yr", "2yrs", "1m.", "2m.", "1wk", "2wks", "1day", "2days", "1hr", "2hrs", "1min", "2min.", "1sec.", "2sec.", "2hrs 5min. 30sec."]
+    },
+    {
+      "key": "en_AU_short",
+      "kind": "value",
+      "value": ["1 yr", "2 yrs", "1 m.", "2 m.", "1 wk", "2 wks", "1 day", "2 days", "1 hr", "2 hrs", "1 min", "2 min.", "1 sec.", "2 sec.", "2 hrs, 5 min., 30 sec."]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6d80f2d364b15bdd9a354585a23218459de1cfa17d610b33fcf789973158983"
+}

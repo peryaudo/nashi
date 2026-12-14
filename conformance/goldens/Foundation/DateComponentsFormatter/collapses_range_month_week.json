@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_range_month_week",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["1mo", "1mo", "1mo", "1mo", "1mo", "1mo", "1mo", "5w", "5w", "5w", "5w", "6w", "6w", "6w", "1mo 2w", "1mo 2w", "1mo 2w", "1mo 2w", "1mo 2w", "1mo 2w", "1mo 2w", "1mo 3w", "1mo 3w", "1mo 3w", "1mo 3w", "1mo 3w", "1mo 3w", "1mo 3w", "2mo"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "365a912d4ae665ceac427d359bcbc85657e588d7905b3b898ba7182cdaeb2526"
+}

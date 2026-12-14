@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_range_month_day_tokyo",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["25d", "26d", "27d", "28d", "29d", "30d", "1mo", "32d", "33d", "34d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "60d", "61d", "2mo", "2mo 1d", "2mo 2d", "2mo 3d", "2mo 4d", "2mo 5d", "2mo 6d", "2mo 7d", "2mo 8d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f41003affb5005fe557043d9954e673656e8dbe46445d404f5cfa1f4f15fb881"
+}

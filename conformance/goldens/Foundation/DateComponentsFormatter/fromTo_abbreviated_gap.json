@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fromTo_abbreviated_gap",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1h 125s"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e5b748f577046cbdca30f93403ef8b448c84f08de186cb6c5bfdc6db748234f"
+}

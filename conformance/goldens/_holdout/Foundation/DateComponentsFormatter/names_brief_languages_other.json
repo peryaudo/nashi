@@ -1,0 +1,148 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/names_brief_languages_other",
+  "records": [
+    {
+      "key": "es_brief",
+      "kind": "value",
+      "value": ["5 a", "21 a", "5 m.", "21 m.", "5 sem.", "21 sem.", "5 d", "21 d", "5 h", "21 h", "5 min", "21 min", "5 s", "21 s", "2 h 5 min 30 s"]
+    },
+    {
+      "key": "es_short",
+      "kind": "value",
+      "value": ["5 a", "21 a", "5 m.", "21 m.", "5 sem.", "21 sem.", "5 d", "21 d", "5 h", "21 h", "5 min", "21 min", "5 s", "21 s", "2 h, 5 min, 30 s"]
+    },
+    {
+      "key": "it_brief",
+      "kind": "value",
+      "value": ["5 anni", "21 anni", "5 mesi", "21 mesi", "5 sett.", "21 sett.", "5 giorni", "21 giorni", "5 h", "21 h", "5 min", "21 min", "5 s", "21 s", "2 h 5 min 30 s"]
+    },
+    {
+      "key": "it_short",
+      "kind": "value",
+      "value": ["5 anni", "21 anni", "5 mesi", "21 mesi", "5 sett.", "21 sett.", "5 giorni", "21 giorni", "5 h", "21 h", "5 min", "21 min", "5 s", "21 s", "2 h, 5 min e 30 s"]
+    },
+    {
+      "key": "ko_brief",
+      "kind": "value",
+      "value": ["5년", "21년", "5개월", "21개월", "5주", "21주", "5일", "21일", "5시간", "21시간", "5분", "21분", "5초", "21초", "2시간 5분 30초"]
+    },
+    {
+      "key": "ko_short",
+      "kind": "value",
+      "value": ["5년", "21년", "5개월", "21개월", "5주", "21주", "5일", "21일", "5시간", "21시간", "5분", "21분", "5초", "21초", "2시간 5분 30초"]
+    },
+    {
+      "key": "zh_Hans_brief",
+      "kind": "value",
+      "value": ["5年", "21年", "5个月", "21个月", "5周", "21周", "5天", "21天", "5小时", "21小时", "5分钟", "21分钟", "5秒", "21秒", "2小时5分钟30秒"]
+    },
+    {
+      "key": "zh_Hans_short",
+      "kind": "value",
+      "value": ["5年", "21年", "5个月", "21个月", "5周", "21周", "5天", "21天", "5小时", "21小时", "5分钟", "21分钟", "5秒", "21秒", "2小时5分钟30秒"]
+    },
+    {
+      "key": "ar_brief",
+      "kind": "value",
+      "value": ["5سنوات", "21سنة", "5أشهر", "21شهرًا", "5أسابيع", "21أسبوعًا", "5أيام", "21يومًا", "5س", "21س", "5د", "21د", "5ث", "21ث", "2س 5د 30ث"]
+    },
+    {
+      "key": "ar_short",
+      "kind": "value",
+      "value": ["5 سنوات", "21 سنة", "5 أشهر", "21 شهرًا", "5 أسابيع", "21 أسبوعًا", "5 أيام", "21 يومًا", "5 س", "21 س", "5 د", "21 د", "5 ث", "21 ث", "2 س 5 د 30 ث"]
+    },
+    {
+      "key": "ru_brief",
+      "kind": "value",
+      "value": ["5 л.", "21 г.", "5 мес", "21 мес", "5 нед", "21 нед", "5 дн", "21 дн", "5 ч", "21 ч", "5 мин", "21 мин", "5 с", "21 с", "2 ч 5 мин 30 с"]
+    },
+    {
+      "key": "ru_short",
+      "kind": "value",
+      "value": ["5 л.", "21 г.", "5 мес", "21 мес", "5 нед", "21 нед", "5 дн", "21 дн", "5 ч", "21 ч", "5 мин", "21 мин", "5 с", "21 с", "2 ч, 5 мин, 30 с"]
+    },
+    {
+      "key": "pl_brief",
+      "kind": "value",
+      "value": ["5 lat", "21 lat", "5 mies.", "21 mies.", "5 tyg.", "21 tyg.", "5 dni", "21 dni", "5godz.", "21godz.", "5min", "21min", "5sek.", "21sek.", "2godz. 5min 30sek."]
+    },
+    {
+      "key": "pl_short",
+      "kind": "value",
+      "value": ["5 lat", "21 lat", "5 mies.", "21 mies.", "5 tyg.", "21 tyg.", "5 dni", "21 dni", "5 godz.", "21 godz.", "5 min", "21 min", "5 sek.", "21 sek.", "2 godz., 5 min i 30 sek."]
+    },
+    {
+      "key": "nl_brief",
+      "kind": "value",
+      "value": ["5 jr", "21 jr", "5 mnd", "21 mnd", "5 wkn", "21 wkn", "5 dagen", "21 dagen", "5 uur", "21 uur", "5 min", "21 min", "5 sec", "21 sec", "2 uur, 5 min, 30 sec"]
+    },
+    {
+      "key": "nl_short",
+      "kind": "value",
+      "value": ["5 jr", "21 jr", "5 mnd", "21 mnd", "5 wkn", "21 wkn", "5 dagen", "21 dagen", "5 uur", "21 uur", "5 min", "21 min", "5 sec", "21 sec", "2 uur, 5 min, 30 sec"]
+    },
+    {
+      "key": "tr_brief",
+      "kind": "value",
+      "value": ["5 yıl", "21 yıl", "5 ay", "21 ay", "5 hf.", "21 hf.", "5 gün", "21 gün", "5 sa.", "21 sa.", "5 dk.", "21 dk.", "5 sn.", "21 sn.", "2 sa. 5 dk. 30 sn."]
+    },
+    {
+      "key": "tr_short",
+      "kind": "value",
+      "value": ["5 yıl", "21 yıl", "5 ay", "21 ay", "5 hf.", "21 hf.", "5 gün", "21 gün", "5 sa.", "21 sa.", "5 dk.", "21 dk.", "5 sn.", "21 sn.", "2 sa. 5 dk. 30 sn."]
+    },
+    {
+      "key": "th_brief",
+      "kind": "value",
+      "value": ["5ปี", "21ปี", "5เดือน", "21เดือน", "5สัปดาห์", "21สัปดาห์", "5วัน", "21วัน", "5ชม.", "21ชม.", "5นาที", "21นาที", "5วิ", "21วิ", "2ชม. 5นาที 30วิ"]
+    },
+    {
+      "key": "th_short",
+      "kind": "value",
+      "value": ["5 ปี", "21 ปี", "5 เดือน", "21 เดือน", "5 สัปดาห์", "21 สัปดาห์", "5 วัน", "21 วัน", "5 ชม.", "21 ชม.", "5 นาที", "21 นาที", "5 วิ", "21 วิ", "2 ชม. 5 นาที และ 30 วิ"]
+    },
+    {
+      "key": "vi_brief",
+      "kind": "value",
+      "value": ["5năm", "21năm", "5tháng", "21tháng", "5tuần", "21tuần", "5ngày", "21ngày", "5giờ", "21giờ", "5phút", "21phút", "5giây", "21giây", "2giờ 5phút 30giây"]
+    },
+    {
+      "key": "vi_short",
+      "kind": "value",
+      "value": ["5 năm", "21 năm", "5 tháng", "21 tháng", "5 tuần", "21 tuần", "5 ngày", "21 ngày", "5 giờ", "21 giờ", "5 phút", "21 phút", "5 giây", "21 giây", "2 giờ, 5 phút, 30 giây"]
+    },
+    {
+      "key": "sv_brief",
+      "kind": "value",
+      "value": ["5 år", "21 år", "5 mån", "21 mån", "5 v", "21 v", "5 d", "21 d", "5 tim", "21 tim", "5 min", "21 min", "5 s", "21 s", "2 tim 5 min 30 s"]
+    },
+    {
+      "key": "sv_short",
+      "kind": "value",
+      "value": ["5 år", "21 år", "5 mån", "21 mån", "5 v", "21 v", "5 d", "21 d", "5 tim", "21 tim", "5 min", "21 min", "5 s", "21 s", "2 tim, 5 min, 30 s"]
+    },
+    {
+      "key": "da_brief",
+      "kind": "value",
+      "value": ["5 år", "21 år", "5 mdr.", "21 mdr.", "5 uger", "21 uger", "5 dage", "21 dage", "5 t.", "21 t.", "5 min.", "21 min.", "5 sek.", "21 sek.", "2 t. 5 min. 30 sek."]
+    },
+    {
+      "key": "da_short",
+      "kind": "value",
+      "value": ["5 år", "21 år", "5 mdr.", "21 mdr.", "5 uger", "21 uger", "5 dage", "21 dage", "5 t.", "21 t.", "5 min.", "21 min.", "5 sek.", "21 sek.", "2 t., 5 min. og 30 sek."]
+    },
+    {
+      "key": "hi_brief",
+      "kind": "value",
+      "value": ["5 वर्ष", "21 वर्ष", "5 माह", "21 माह", "5 सप्ताह", "21 सप्ताह", "5 दिन", "21 दिन", "5 घं॰", "21 घं॰", "5 मि॰", "21 मि॰", "5 से॰", "21 से॰", "2 घं॰ 5 मि॰ 30 से॰"]
+    },
+    {
+      "key": "hi_short",
+      "kind": "value",
+      "value": ["5 वर्ष", "21 वर्ष", "5 माह", "21 माह", "5 सप्ताह", "21 सप्ताह", "5 दिन", "21 दिन", "5 घं॰", "21 घं॰", "5 मि॰", "21 मि॰", "5 से॰", "21 से॰", "2 घं॰, 5 मि॰, 30 से॰"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdbe46469f568bc3293d158f0b6c3d72817cedbe112ffb7b912c4311a832a7ef"
+}
