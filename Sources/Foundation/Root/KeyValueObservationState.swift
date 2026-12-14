@@ -183,13 +183,16 @@ private func refreshLinks(_ registration: KVORegistration) {
 
         let state = ensureState(object)
         let cls = state.original as! NSObject.Type
-        let automatic = (terminal ? automatic : nil) ?? cls.automaticallyNotifiesObservers(forKey: key)
         let link: WatchedKey
         if let index = previous.firstIndex(where: {
             $0.object === object && $0.key == key && $0.direct == (direct && terminal) && $0.rebind == !terminal
         }) {
             link = previous.remove(at: index)
         } else {
+            // U26: the first link establishes automatic notification for this object and key.
+            let automatic = state.links.first { $0.key == key && $0.registration?.active == true }?.automatic
+                ?? (terminal ? automatic : nil)
+                ?? cls.automaticallyNotifiesObservers(forKey: key)
             link = WatchedKey(object, key, registration: registration,
                               direct: direct && terminal, rebind: !terminal, automatic: automatic)
             state.links.append(link)

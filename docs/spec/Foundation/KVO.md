@@ -330,6 +330,7 @@ say `null` for visionOS.
 - U26. Register a string observer first, then observe the same property through a key
   path whose customization returns false. Assign once and record the new values in
   separate logs to tell whether either or both registrations receive the automatic change.
+  Repeat with the typed registration first.
 - U27. Assign through a dynamic setter on a class that overrides both public string
   notification methods and calls super. Record the hook calls and the observer's new
   values to tell whether automatic delivery goes through the overrides.
@@ -388,7 +389,7 @@ Probe IDs below refer to public goldens under `conformance/goldens/Foundation/KV
 | U23 | Key-path pairs notify string registrations. Indexed pairs carry the edit kind and slice. Set union on a set property reports the inserted set, and scalar minus with only prior requested delivers removal kind before and after without reading the scalar as a set. | `u23_key_path_pair`, `u23_key_path_pair_no_change`, `u23_key_path_to_string_pair`, `u23_key_path_indexed`, `u23_key_path_indexed_removal`, `u23_key_path_set_mutation`, `u23_key_path_set_mutation_minus` |
 | U24 | Swift observation consults key-path customization for the automatic switch and dependencies. String registration does not consult the Swift automatic customization. | `u24_customization_direct`, `u24_customization_observe`, `u24_customization_affecting`, `u24_customization_string` |
 | U25 | Removing the original registration and adding its replacement during the prior callback gives neither observer the final notification for that assignment. The next assignment gives the replacement both phases. | `u25_replace_registration_during_prior` |
-| U26 | With automatic notification enabled by a string registration, a typed registration for the same key added afterward receives the automatic setting even though its customization returns false. | `u26_mixed_automatic_customization` |
+| U26 | With the string registration first, both observers receive the automatic setting even though the typed customization returns false. With the typed registration first, neither observer receives the automatic setting. | `u26_mixed_automatic_customization`, `u26_typed_registration_first` |
 | U27 | A dynamic setter calls each override of the string notification pair once, and the observer receives the assigned value when the overrides call super. | `a7_automatic_setter_overrides` |
 | B2 | With one registration left in place, both the observer and the observed object were deallocated once the scope that held them ended. | `b2_observer_not_retained` |
 | B3 | Each registration's own context pointer came back with its notification (two keys, two contexts). A nil context came back as nil, and the context overload of removal accepted nil for that registration. | `b3_context_returned`, `b3_nil_context` |
@@ -401,6 +402,12 @@ Probe IDs below refer to public goldens under `conformance/goldens/Foundation/KV
 | S1, S3 | Two `observe` tokens on one property each get their own handler calls; invalidating one stops only its calls. With `.new` only, a nonoptional `oldValue` is nil and the handler gets the observed object. Assigning a whole `NSArray` property through `observe` gives kind 1, the old and new arrays and nil indexes. | `s1_two_observations`, `s4_observe_new_only`, `s4_observe_array_set` |
 
 ## Not probed
+
+- Automatic notification after removing the first of two registrations with opposing settings.
+  Register a typed observer with customization returning false, add a string observer for the
+  same key, invalidate the typed token, then assign. Repeat in reverse registration order and
+  remove the string observer before assigning. The implementation keeps the first setting while
+  the key still has registrations.
 
 - Relative order across different observers. R65 requires separate observer logs, so the
   public probes leave relative order unspecified.
