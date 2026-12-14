@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLCredential/a_restore_persistence_int_max_minus_one",
+  "records": [
+    {
+      "key": "constructedPersistence",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returnedPersistence",
+      "kind": "value",
+      "value": "18446744073709551614"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da2f245dc4acd5cc9251df091c7a5845f19906ebc3076035da221637e77e6b22"
+}

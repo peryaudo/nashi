@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/URLCredential/a_restore_challenge_all_members",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "slot.example.com"
+    },
+    {
+      "key": "failureCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "hasSender",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "proposedUser",
+      "kind": "value",
+      "value": "member"
+    },
+    {
+      "key": "proposedPassword",
+      "kind": "value",
+      "value": "secret"
+    },
+    {
+      "key": "proposedPersistence",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "responseStatus",
+      "kind": "value",
+      "value": 401
+    },
+    {
+      "key": "responseURL",
+      "kind": "value",
+      "value": "https://slot.example.com/auth"
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": "NSURLErrorDomain"
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": -1013
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7eceada01821839e41b236352e7341f86047fa6592067a10a45fc27b8fcd1f6"
+}

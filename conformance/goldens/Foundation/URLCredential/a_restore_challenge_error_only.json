@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/URLCredential/a_restore_challenge_error_only",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "slot.example.com"
+    },
+    {
+      "key": "failureCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "hasSender",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "proposedUser",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "proposedPassword",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "proposedPersistence",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "responseStatus",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "responseURL",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": "NSURLErrorDomain"
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": -1013
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34a526d8031c054f092b6251cd4cff022241fd486649e6b3ecbc3b6264d15a2a"
+}

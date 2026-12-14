@@ -1,3 +1,5 @@
 Foundation/URLResponse/plain_secure_coding_fixture_capture oracle: 3 runs did not agree
 Foundation/URLCredential/a_capture_xml_challenge_with_fields oracle: 3 runs did not agree
 Foundation/URLCredential/a_resolved_archive_fields oracle: 3 runs did not agree
+Foundation/URLCredential/a_capture_xml_challenge_all_members oracle: 3 runs did not agree
+Foundation/URLCredential/a_capture_xml_challenge_response_only oracle: 3 runs did not agree
