@@ -283,9 +283,9 @@ for a fixed list of locale identifiers given in their sources, brief and short t
 the seven units with values 1 and 2 and one hour/minute/second text. Locales outside that list
 are not observed.
 
-Date pair with a gapped positional mask. `fromTo_positional_gap` calls `string(from:to:)` with
-style positional and hour and second allowed, 3725 seconds apart. `fromTo_abbreviated_gap` is
-the same call in the abbreviated style; `fromTo_positional` is an unbroken positional mask.
+Date pair at the positional mask boundary. After the crash recorded below,
+`fromTo_positional_gap` keeps the same dates and fills the gap with minute.
+`fromTo_abbreviated_gap` keeps the original gapped mask in the abbreviated style.
 
 ## Not probed
 
@@ -335,8 +335,15 @@ Receiver in each case: a new formatter, `calendar` Gregorian, `en_US`, GMT, styl
 repaired in place. The first two now fill the gap; the third keeps the gapped sets and formats
 them in the abbreviated style. `positional_gap_unformatted` stops one step short: the gapped set
 assigned to a positional formatter and read back, with no `string` call. Other styles with gapped
-sets return: `allowedUnits_non_adjacent_abbreviated`. Whether `string(from:to:)` raises under
-the same precondition is asked by `fromTo_positional_gap`; no answer is recorded here yet.
+sets return: `allowedUnits_non_adjacent_abbreviated`.
+
+Oracle job 001797215140736-78626cd1 observed the same exception from `string(from:to:)`
+on a new positional formatter with the Gregorian calendar, `en_US`, GMT and
+`allowedUnits = [.hour, .second]`. The inputs were dates at 0 and 3725 seconds
+since the reference date. The positional gap precondition above applies to this call
+as well. `positional_gap_unformatted` stops before formatting with the same mask.
+At the same dates, `fromTo_positional_gap` now fills the gap with minute, and
+`fromTo_abbreviated_gap` changes the style while keeping the gap.
 
 Oracle job 001797208683530-bc53294d: further calls ended the process. Each receiver is a new
 formatter, `calendar` Gregorian, `en_US`, GMT. These answer U27 and U29 and part of U25. The
