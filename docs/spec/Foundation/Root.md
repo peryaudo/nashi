@@ -122,17 +122,12 @@ resolve hook may add methods. The pages spell the parameters as `Selector!` and 
 The probes use only public names (§2.3a): `NSObject`, `Selector`, `IMP` and the member. The
 abandoned branch supplied the eight Root compile probes.
 
-- Unspecified: confirm with a probe (U2). Can Swift source name the class methods `initialize()`
-  and `load()` of `NSObject` at all? [Oload] says only that the runtime does not call a Swift
-  class's own `load`. Neither page says whether a reference from Swift builds.
-  `compile_NSObject_initialize` and `compile_NSObject_load` decide it: either the oracle's build
-  succeeds (the golden records `compiled` = `true`), or the build fails and the diagnostic guides
-  the correction to the probe and `api-docs`. D1 covers pages that lack a Swift declaration.
-- Unspecified: confirm with a probe (U3). Is the type name `IMP` visible after only
-  `import Foundation`? The pages spell the result `IMP!` and do not name the module that declares
-  `IMP`. `compile_NSObject_method_for` and `compile_NSObject_instanceMethod_for` decide it: they
-  write `IMP?` and import only Foundation and ProbeKit. Either the build succeeds, or it fails
-  with an error about `IMP`.
+- Oracle answer (U2). Swift source can name both `NSObject.initialize()` and `NSObject.load()`
+  in the closures listed above. The goldens for `compile_NSObject_initialize` and
+  `compile_NSObject_load` each record `compiled` = `true` [G].
+- Oracle answer (U3). Swift source can name `IMP?` with the imports Foundation and ProbeKit
+  and without a separate ObjectiveC import. The goldens for `compile_NSObject_method_for`
+  and `compile_NSObject_instanceMethod_for` each record `compiled` = `true` [G].
 
 ## D3. Compile probes of the `Foundation/NSObject` and `Foundation/KVC` entries
 
@@ -141,8 +136,8 @@ including `NSObject.setValue(_:forKey:)`) names a probe in
 `conformance/probes/Foundation/NSObject/`. The 42 original NSObject probes have goldens [G].
 The 40 new KVC probes use the same typed references as the existing probes in
 `conformance/probes/Foundation/KVC/`, whose goldens [G] belong to those original probe IDs.
-Those 40 IDs and the eight Root IDs await recording by the item's oracle run. The 42 existing
-NSObject goldens match the current probe sources, and all 42 IDs are in `conformance/PASSING.txt`.
+The item's oracle run recorded goldens for all 40 KVC probes and all eight Root probes in
+`Foundation/NSObject` [G].
 
 ## Documented behavior of the D2 members (own words)
 
