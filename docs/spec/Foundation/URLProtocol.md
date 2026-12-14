@@ -325,15 +325,19 @@ them, each by a session whose configuration's `protocolClasses` holds a probe su
 - N11. Challenges (C7).
 - N12. The class and identity of the client object the session passes.
 
-Additional direct-call cases remain unprobed.
+## Direct-call questions awaiting oracle answers
 
-- Accept-Language for preferred-language lists other than the standing one is not probed
-  further (ADR-0227). The target follows the rule in U3.
-- Base canonicalization of a request with a custom scheme. The implementation applies the
-  observed defaults only to HTTP and HTTPS.
-- Base cache equivalence for nil URLs and escapes in paths, queries or hosts. Normalization is
-  limited to scheme and host case and empty HTTP(S) root paths.
-- Property archives containing coding objects outside the property-list types, or nested
-  property lists mixing dates, data and containers. The implementation archives property-list
-  values. Equal-but-distinct custom property objects should also be compared to determine the
-  exact effect of their equality implementations.
+- U3. `canonical_custom_scheme` passes a `nashi-test` request to the base class and records
+  whether it changes the request, adds default headers, or disables pipelining. It records
+  only the presence of Accept-Language and uses the standing preferences.
+- U4. `equivalence_custom_root_slash` tests whether a custom scheme treats an empty path as
+  a slash. `equivalence_nil_url` tests whether a missing URL is equivalent to another missing
+  URL or to a present URL, in either argument order. `equivalence_escaped_components`
+  compares literal and percent-encoded spellings in the path, query and host independently.
+- U5. `property_archive_secure_coding_value` tests whether secure archiving keeps a custom
+  NSSecureCoding value outside the property-list types. It allows the custom class when
+  decoding and records the decoded payload. `property_archive_secure_nested` tests whether
+  secure archiving preserves a date and bytes inside nested property-list containers.
+
+Equal-but-distinct custom property objects remain unprobed. Comparing requests holding
+those objects would test the effect of their equality implementations.
