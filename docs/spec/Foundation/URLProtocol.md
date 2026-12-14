@@ -332,7 +332,9 @@ them, each by a session whose configuration's `protocolClasses` holds a probe su
 - N11. Challenges (C7).
 - N12. The class and identity of the client object the session passes.
 
-The target uses dictionary equality for protocol properties. To check the effect of a
-custom equality implementation, compare otherwise identical requests with distinct
-custom NSObject instances that override isEqual and hash by payload. Record request
-equality both when the payloads match and when they differ.
+## Direct-call question awaiting an oracle answer
+
+- U5. `property_equality_custom_payload` compares otherwise identical requests holding
+  distinct NSObject property values under the same key. The objects implement equality
+  and hashing by payload. The probe records request equality for matching and differing
+  payloads to distinguish identity comparison, value comparison and ignored properties.
