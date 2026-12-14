@@ -27,6 +27,10 @@ let package = Package(
     targets: [
         .target(name: "NashiRuntime"),
         .testTarget(name: "NashiRuntimeTests", dependencies: ["NashiRuntime"]),
+        .target(name: "CNashiPSL", path: "ThirdParty/libpsl",
+                sources: ["src/psl.c", "src/lookup_string_in_fixed_set.c"],
+                cSettings: [.headerSearchPath("src"), .define("HAVE_CONFIG_H", to: "1")]),
+        .testTarget(name: "PublicSuffixTests", dependencies: ["CNashiPSL"]),
         // The framework modules, each named as Apple's is (PROMPT.md §6.1).
         .target(name: "Combine", dependencies: ["NashiRuntime"]),
         // ObjectiveC (Sources/ObjCRuntime) and Foundation (Sources/Foundation) need Objective-C interop,

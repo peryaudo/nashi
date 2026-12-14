@@ -30,6 +30,16 @@ from Nashi's Apache-2.0 code:
 
 Third-party source kept in this repository and built into libraries of
 its own, beside Nashi's Apache-2.0 code:
+  libpsl 0.21.5 (ThirdParty/libpsl/), Copyright 2014-2024 Tim Rühsen.
+  MIT (ThirdParty/libpsl/LICENSE). The DAFSA lookup and generator retain
+  their Chromium Authors copyrights and BSD-3-Clause license
+  (ThirdParty/libpsl/src/LICENSE.chromium).
+  Public Suffix List snapshot 2026-12-13_18-26-49_UTC from
+  https://publicsuffix.org/list/public_suffix_list.dat, MPL-2.0
+  (ThirdParty/libpsl/LICENSE.MPL-2.0). The upstream notice is in
+  ThirdParty/libpsl/public_suffix_list.dat. The compiled list in
+  ThirdParty/libpsl/src/suffixes_dafsa.h is also covered by MPL-2.0.
+
   swift-foundation (ThirdParty/swift-foundation/) and swift-collections
   (ThirdParty/swift-collections/), Copyright Apple Inc. and the Swift
   project authors. Apache License, Version 2.0, with the Runtime Library

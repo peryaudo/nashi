@@ -9,7 +9,8 @@ Exit codes: 0 success, 1 tests failed, 3 build failed, 2 a request that cannot b
 A build of the worktree is four steps, good only when all that are run are (1 runs beside 2 and 3):
 1. the package (Package.swift) with the official toolchain: `swift build`;
 2. every module of Sources/ for the Nashi target with Nashi's compilers, into .build/nashi-target/
-   (Sources/ObjCRuntime/build-frameworks, Sources/UIKit/build-module, and one compiler command for
+   (Sources/ObjCRuntime/build-frameworks, which also builds Foundation's CNashiPSL dependency,
+   Sources/UIKit/build-module, and one compiler command for
    each module of Swift alone), which leaves .build/nashi-target/flags.json; like a rule of make,
    it is not made again while that file is newer than everything below Sources/, ThirdParty/ and
    toolchain/, and neither is step 3 while its flags.json is newer than step 2's and ProbeKit;

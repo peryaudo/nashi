@@ -32,7 +32,7 @@ from holdout_names import HoldoutNames
 import flaky_tests
 
 TEST_SUITES = ("UnimplementedTests JSONValueTests ProbeRunLoopTests RecorderTests RegistryTests SnapshotTests VirtualClockTests HostPlanTests HostRunTests "
-               "ApiUsageCollectorTests ApiUsageScanTests ApiUsagePinsTests ApiUsageCommandTests SwiftDeclsTests").split()
+               "ApiUsageCollectorTests ApiUsageScanTests ApiUsagePinsTests ApiUsageCommandTests SwiftDeclsTests PublicSuffixTests").split()
 # harness/failure-origin replays only commands issued here.
 BUILD = "tools/build --build-tests"
 SUITES = "conformance/ProbeKit/check-suites " + " ".join(TEST_SUITES)

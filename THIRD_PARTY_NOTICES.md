@@ -43,6 +43,7 @@ inside it, where they show as a diff against the release placed there unmodified
 | swift-corelibs-foundation (CFPropertyList) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | What a property list is, writing the XML and binary forms and reading those and the old style, behind `PropertyListSerialization` and the file members of `NSArray` and `NSDictionary`, from `CFPropertyList.c`, `CFBinaryPList.c` and `CFOldStylePList.c` with what they use of `CFDate.c`, `CFNumber.c`, `CFStringScanner.c`, `CFBuiltinConverters.c`, `CFStringEncodingDatabase.c`, `CFStringUtilities.c` and `CFICUConverters.c` (ADR-0099) |
 | Unicode Character Database | the mappings taken equal those of version 15.0.0 | Unicode-3.0 | adapted | https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt | The `<wide>` and `<narrow>` decomposition mappings of U+FF00 to U+FFEF, for the option `widthInsensitive` (ADR-0099) |
 | ICU (Apple calendars) | ICU-76142.2 | Unicode-3.0 | adapted | https://github.com/apple-oss-distributions/ICU | The Vietnamese and nine Hindu calendars of iOS (`vietnamese`, `bangla`, `gujarati`, `kannada`, `malayalam`, `marathi`, `odia`, `tamil`, `telugu`, `vikram`): their astronomy and tables, their rules, and the generic machinery of ICU's `Calendar` that drives them, from `vietnamesecal.cpp`, `chnsecal.cpp`, `gregoimp.cpp`, `hinducal.cpp`, `astro.cpp` and `calendar.cpp`; the toolchain's ICU computes these identifiers otherwise (ADR-0083) |
+| libpsl | 0.21.5 | MIT | vendored | https://github.com/rockdaboot/libpsl/releases/tag/0.21.5 | The C public-suffix lookup for Foundation (ADR-0180); its compiled-in Public Suffix List is snapshot `2026-12-13_18-26-49_UTC` from https://publicsuffix.org/list/public_suffix_list.dat (MPL-2.0). Source pins and regeneration instructions are in `ThirdParty/libpsl/README.md` |
 | GJS | system (tested with 1.80.2) | MIT OR LGPL-2.0-or-later | test-only | https://download.gnome.org/sources/gjs/ | Executes the profiler browser page in its tests (ADR-0127) |
 | BIZ-UDGothic | 1.05 | OFL-1.1 | test-only | Ubuntu package fonts-morisawa-bizud-gothic 1.05-2 (upstream https://github.com/googlefonts/morisawa-biz-ud-gothic) | Test fonts (Regular/Bold) in `conformance/fonts/` |
 
@@ -80,6 +81,14 @@ their headers.
 
 - `ThirdParty/swift-foundation/Sources/_FoundationCShims/uuid.c`: BSD-3-Clause
 - `ThirdParty/swift-foundation/Sources/_FoundationCShims/include/uuid.h`: BSD-3-Clause
+
+The Public Suffix List and its compiled representation keep the MPL-2.0. The Chromium code
+shipped with libpsl keeps the BSD-3-Clause license.
+
+- `ThirdParty/libpsl/public_suffix_list.dat`: MPL-2.0
+- `ThirdParty/libpsl/src/suffixes_dafsa.h`: MPL-2.0
+- `ThirdParty/libpsl/src/lookup_string_in_fixed_set.c`: BSD-3-Clause
+- `ThirdParty/libpsl/src/psl-make-dafsa`: BSD-3-Clause
 
 ## Code and data adapted into files under ThirdParty/
 

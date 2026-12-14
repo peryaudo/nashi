@@ -40,8 +40,9 @@ The file list is every line of THIRD_PARTY_NOTICES.md that begins with "- `", in
     - `ThirdParty/<name>/<path>`: <license>
 
 It gives one file of a recorded vendored directory a license besides that of the row. The
-license must be on the allowlist, or in UPSTREAM_ONLY for a file of an APSL directory, and
-never Nashi's own Apache-2.0 there. A line in another form, a file given twice, a file that
+license must be on the allowlist, in UPSTREAM_ONLY for a file of an APSL directory, or MPL-2.0
+for the pinned Public Suffix List and its generated data header (ADR-0180). Nashi's own
+Apache-2.0 is forbidden in the APSL directory. A line in another form, a file given twice, a file that
 is not a regular file of the tree, a file that does not name the license it is given, and a
 license NOTICE does not name fail. The notices this reads are the SPDX line and the texts
 of FILE_MARKERS, in the comment frame of any language; a license stated in other words is
@@ -181,6 +182,11 @@ CONDITIONAL = {
     "LGPL-3.0-or-later": {"system-optional"},
     "APSL-2.0": {"vendored-apple-oss"},
     "OFL-1.1": {"test-only"},
+}
+# ADR-0180 (2) permits unmodified MPL-2.0 list data in the MIT libpsl directory.
+MPL_PSL_DIGESTS = {
+    "ThirdParty/libpsl/public_suffix_list.dat": "be3c5efd9195a1085de3e1520363d0bce8908752a69790d561fd90a7833f78c6",
+    "ThirdParty/libpsl/src/suffixes_dafsa.h": "c41440520ab3af6cb51c2bf49995bdfbf539a0f1908a431147749a64007169a2",
 }
 KINDS = {"toolchain", "system", "system-optional", "vendored", "vendored-apple-oss", "package", "test-only", "adapted"}
 # ADR-0099: where the source of an adaptation may come from (Apple's official OSS
@@ -438,9 +444,11 @@ def file_licenses(root, rows, apsl, errors):
             path, license_id = entry.groups()
             parts = path.split("/")
             name = parts[1] if len(parts) > 2 and parts[0] == "ThirdParty" else None
+            allowed = (ALLOWED - {"Apache-2.0"}) | UPSTREAM_ONLY if name in apsl else ALLOWED
+            pinned_mpl = license_id == "MPL-2.0" and path in MPL_PSL_DIGESTS
             if name not in rows or not rows[name]["kind"].startswith("vendored"):
                 errors.append("%s: %s is not in a recorded vendored directory, and the file list gives licenses only there" % (where, path))
-            elif license_id not in ((ALLOWED - {"Apache-2.0"}) | UPSTREAM_ONLY if name in apsl else ALLOWED):
+            elif license_id not in allowed and not pinned_mpl:
                 errors.append("%s: the file list may not give %s the license %r" % (where, path, license_id))
             elif path in given:
                 errors.append("%s: %s is given a license twice" % (where, path))
@@ -574,6 +582,8 @@ def apsl_isolation(root, apsl, errors, rows=None, given=None, adapted=None):
         if shown in given:
             allowed.add(given[shown][0].casefold())
             named[shown] = set().union(*(licenses for _, licenses, _, _ in marks))
+            if given[shown][0] == "MPL-2.0" and digest.hex() != MPL_PSL_DIGESTS[shown]:
+                errors.append("%s: does not match the pinned Public Suffix List data" % shown)
         reported = []
         for what, licenses, own, anywhere in marks:
             if owner and own:
@@ -1825,6 +1835,15 @@ class SelfTest(unittest.TestCase):
         self.write("ThirdParty/objc4x/a.h", NCSA_HEADER)
         line = self.give("ThirdParty/objc4x/a.h", "NCSA")
         self.assertEqual(self.errors(), [line + ": the file list may not give ThirdParty/objc4x/a.h the license 'NCSA'", NOT_GIVEN % ("ThirdParty/objc4x/a.h", NCSA_WHAT)])
+
+    def test_mpl_public_suffix_data_must_match_its_pin(self):
+        where = "ThirdParty/libpsl/public_suffix_list.dat"
+        self.rows.append(("libpsl", "1", "MIT", "vendored", "https://example.org/libpsl", "lookup"))
+        self.write("ThirdParty/libpsl/LICENSE", MIT_NOTICE)
+        self.write(where, "// " + SPDX + "MPL-2.0\n")
+        self.name_in_notice("MPL-2.0")
+        self.give(where, "MPL-2.0")
+        self.assertEqual(self.errors(), [where + ": does not match the pinned Public Suffix List data"])
 
     def test_file_given_a_license_twice_fails(self):
         where = "ThirdParty/objc4/runtime/llvm-a.h"

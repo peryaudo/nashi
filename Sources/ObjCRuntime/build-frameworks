@@ -700,6 +700,24 @@ def compiler_weight(command, threads):
     return 1
 
 
+def build_public_suffix_library(clang, triple, include, lib, timeout):
+    root = os.path.join(ROOT, "ThirdParty", "libpsl")
+    headers, sources = (os.path.join(root, name) for name in ("include", "src"))
+    inputs = [os.path.join(headers, name) for name in ("libpsl.h", "module.modulemap")]
+    c_sources = [os.path.join(sources, name) for name in ("psl.c", "lookup_string_in_fixed_set.c")]
+    for path in inputs + c_sources + [os.path.join(sources, name) for name in ("config.h", "suffixes_dafsa.h")]:
+        if not stat.S_ISREG(os.lstat(path).st_mode):
+            raise Failed("%s is not a regular file" % path)
+    module = os.path.join(include, "CNashiPSL")
+    os.makedirs(module)
+    for path in inputs:
+        shutil.copyfile(path, os.path.join(module, os.path.basename(path)))
+    # The Nashi Clang configuration adds an Objective-C initializer when linking.
+    run([clang, "--no-default-config", "-target", triple, "-fPIC", "-O2", "-DHAVE_CONFIG_H=1", "-I", sources, "-I", module,
+         "-shared", "-Wl,-soname,libNashiPSL.so", "-Wl,--no-undefined", *c_sources,
+         "-o", os.path.join(lib, "libNashiPSL.so")], timeout)
+
+
 def build(out, swiftc, timeout, third_party, official, foundation_sources, earlier):
     machine = platform.machine()
     triple = "%s-nashi-linux-gnu" % machine
@@ -792,13 +810,14 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     # Foundation's headers include C types of _FoundationCShims (NSRange), which the last step of
     # the value types puts into `out`/include.
     steps += compiling(foundation_commands, made_value_types[-1:])
+    steps.append(Step(lambda: build_public_suffix_library(clang, triple, include, lib, timeout), 1))
     # Foundation's Swift classes take closures from Objective-C as blocks (RunLoop, Timer), and the
     # driver does not name the Blocks runtime itself (toolchain/README.md, "Left open"). The
     # formatters call ICU, whose module map names no library to link. It is of the package of the
     # value types, whose `package` members the conversion of Data reads
     # (ThirdParty/swift-foundation/README.md).
     steps.append(Step(lambda: swift_library("Foundation", "Foundation", foundation_swift + foundation_objects,
-                                            ["-import-underlying-module", "-lBlocksRuntime", "-l_FoundationICU",
+                                            ["-import-underlying-module", "-lBlocksRuntime", "-l_FoundationICU", "-lNashiPSL",
                                              "-package-name", "SwiftFoundation"]), threads, list(steps)))
     at_once(steps, threads)
 
