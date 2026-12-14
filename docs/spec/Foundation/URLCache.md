@@ -88,7 +88,9 @@ Left out, with the reason:
   The four compile goldens record successful signature checks on the simulator without
   creating a task or calling the methods [Ctask]. On the target, all four fail at the
   `URLSessionDataTask` type reference. The type has no declaration entry in
-  `api-docs/Foundation.json`; the overloads require that dependency.
+  `api-docs/Foundation.json`. The type is part of each overload's signature, so
+  substituting `URLRequest` would check a different API. Recheck the four probes
+  on the target after Foundation declares `URLSessionDataTask` and the overloads.
 - No page documents an argument-less `URLCache()`, `isEqual`/`hash` overrides of either class, or
   the text of `description`; they have no `api-docs` entry (U21, U18, U22).
 
