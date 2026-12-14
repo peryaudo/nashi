@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 """The normal build requires silent framework tools whenever it runs them."""
 import json
+import os
 from pathlib import Path
+import runpy
 import shutil
 import subprocess
 import tempfile
@@ -85,6 +87,60 @@ class BuildToolsSilentTests(unittest.TestCase):
         report, log = self.build(3)
         self.assertIn(b"\nstand-in failure\n", log)
         self.assertIn(f"tools/build: error: {UIKIT} ended with status 7\n", report["tail"])
+
+
+class AppleICULocaleSourceTests(unittest.TestCase):
+    def setUp(self):
+        framework = runpy.run_path(str(ROOT / FRAMEWORKS))
+        self.locale_sources = framework["apple_icu_locale_sources"]
+        self.failed = framework["Failed"]
+        scratch = tempfile.TemporaryDirectory(prefix="nashi-icu-sources-")
+        self.addCleanup(scratch.cleanup)
+        self.directory = Path(scratch.name) / "unit"
+        self.directory.mkdir()
+        (self.directory / "root.txt").touch()
+
+    def test_collects_locale_files_in_order(self):
+        for name in ("mr.txt", "en_GB.txt", "LOCALE_DEPS.json"):
+            (self.directory / name).touch()
+        self.assertEqual(self.locale_sources(self.directory), ["en_GB.txt", "mr.txt", "root.txt"])
+
+    def test_rejects_links_fifos_and_directories_with_locale_filenames(self):
+        cases = (
+            lambda path: path.symlink_to("root.txt"),
+            os.mkfifo,
+            Path.mkdir,
+        )
+        for create in cases:
+            with self.subTest(create=create):
+                path = self.directory / "en.txt"
+                create(path)
+                with self.assertRaisesRegex(self.failed, r"en\.txt is not a regular file$"):
+                    self.locale_sources(self.directory)
+                if path.is_dir():
+                    path.rmdir()
+                else:
+                    path.unlink()
+
+    def test_rejects_hidden_files_and_case_only_duplicates(self):
+        hidden = self.directory / ".en.txt"
+        hidden.touch()
+        with self.assertRaisesRegex(self.failed, r"\.en\.txt is not an ICU locale source$"):
+            self.locale_sources(self.directory)
+        hidden.unlink()
+        for name in ("en_GB.txt", "en_gb.txt"):
+            (self.directory / name).touch()
+        with self.assertRaisesRegex(self.failed, r"needs a root locale and unique locale names$"):
+            self.locale_sources(self.directory)
+
+    def test_rejects_missing_root_and_a_link_in_place_of_the_directory(self):
+        (self.directory / "root.txt").unlink()
+        with self.assertRaisesRegex(self.failed, r"needs a root locale and unique locale names$"):
+            self.locale_sources(self.directory)
+        link = self.directory.with_name("rbnf")
+        link.symlink_to(self.directory)
+        with self.assertRaisesRegex(self.failed, r"rbnf is not a directory$"):
+            self.locale_sources(link)
 
 
 if __name__ == "__main__":

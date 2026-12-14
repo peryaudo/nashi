@@ -1075,3 +1075,9 @@ M0 was recorded complete on 2026-11-23 (cycle 1): `make build` and `make check` 
 - §2, as read and not changed: the holdout stays sealed (no name in a log, a result or a task); the probe author writes new probes and copies none; no probe or golden is changed to fit the implementation.
 - Rejected: telling the implementer the member (a hint from the holdout is the holdout); dropping the probe from the holdout's passing list (only the nightly writes it, and it passed); more runs under ADR-0156 (2) (five landings).
 - Not verified: nothing was run. That it is still the same single probe as in the earlier landings is not known to the planner, which does not read the holdout.
+
+## ADR-0199 — Compile Apple's ICU locale resources with the host ICU tools
+
+- Purpose: Foundation can read the Apple locale data selected by ADR-0197 through ICU's resource API during an offline run.
+- Decision: use `genrb` and `pkgdata` from the host ICU development tools (Unicode-3.0, Ubuntu's `icu-devtools` on x86_64 and arm64) to compile the two pinned source directories to separate common-data packages. Link them as read-only data into Foundation and register them once with the existing Swift toolchain ICU. Use its resource lookup to resolve aliases and parents. The host ICU tools participate only in the build.
+- Rejected: adding a resource text parser and implementing ICU's fallback in Nashi. The ICU tooling already reads the source syntax and preserves alias and parent data.

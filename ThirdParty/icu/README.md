@@ -1,8 +1,8 @@
 # ICU in Nashi
 
-Code adapted from Apple's ICU at the tag `VERSION` names. Nothing here is a copy of an upstream
-file: each source is written in Swift from the C++ files it names, says what Nashi changed, and is
-under the license of ICU. `LICENSE` is `icu/LICENSE` of the tag, unchanged: the Unicode License V3
+Data and calendar code from Apple's ICU at the tag `VERSION` names. The calendar sources are
+written in Swift from the C++ files they name and say what Nashi changed.
+`LICENSE` is `icu/LICENSE` of the tag, unchanged: the Unicode License V3
 (Unicode-3.0), with the ICU License of the versions up to 57.1 and the notices of components of
 ICU that are not here. `THIRD_PARTY_NOTICES.md` records each file and its upstream files.
 
@@ -10,6 +10,13 @@ ICU that are not here. `THIRD_PARTY_NOTICES.md` records each file and its upstre
 together with Nashi's own sources of it.
 
 ## What was taken
+
+`LocaleData/unit/` and `LocaleData/rbnf/` hold the unmodified
+`icu/icu4c/source/data/unit/` and `icu/icu4c/source/data/rbnf/` directories from that tag
+(ADR-0197). The unit resources hold patterns by width and plural category. RBNF resources
+hold rules for spellout, ordinals and duration. The build uses the host ICU tools `genrb` and
+`pkgdata` (`icu-devtools` on Ubuntu) to embed both resource bundles in `libFoundation.so`.
+The existing Swift toolchain ICU reads those bundles from memory (ADR-0199).
 
 The Vietnamese and nine Hindu calendars of iOS (ADR-0083). In `Sources/FoundationInternationalization/`, from `icu/icu4c/source/i18n/`:
 

@@ -18,6 +18,9 @@ else
 fi
 command -v claude >/dev/null || miss "the claude command"
 command -v gjs >/dev/null || miss "gjs (profiler page tests)"
+for tool in genrb pkgdata; do
+  command -v "$tool" >/dev/null || miss "$tool (icu-devtools, for Foundation locale data)"
+done
 command -v codex >/dev/null || miss "codex (harness/agent-run runs the implementer with it; `codex login` once)"
 if [ -f "$HOME/.nashi.env" ]; then
   [ -n "${ORACLE_HOST:-}" ] && [ -n "${ORACLE_REPO_DIR:-}" ] || miss "ORACLE_HOST and ORACLE_REPO_DIR in ~/.nashi.env"

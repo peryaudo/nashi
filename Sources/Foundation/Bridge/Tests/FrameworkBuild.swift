@@ -67,7 +67,8 @@ final class FrameworkBuild: @unchecked Sendable {
     /// reference counting, every other Objective-C source with it, and the Swift sources with
     /// `Helpers.h` as their bridging header and the Swift sources `others` with them. The compilers
     /// must not say a word. Answers the program.
-    func program(_ name: String, in programs: URL, with others: [URL] = []) throws -> URL {
+    func program(_ name: String, in programs: URL, with others: [URL] = [],
+                 swiftOptions: [String] = [], linkOptions: [String] = []) throws -> URL {
         let sources = programs.appendingPathComponent(name)
         let work = try fresh(name)
         let names = try FileManager.default.contentsOfDirectory(atPath: sources.path).sorted()
@@ -87,9 +88,9 @@ final class FrameworkBuild: @unchecked Sendable {
         }
         let swift = names.filter { $0.hasSuffix(".swift") }.map { sources.appendingPathComponent($0).path } + others.map(\.path)
         let target = work.appendingPathComponent(name)
-        try silent([flags.swiftc, "-target", flags.triple] + flags.swiftc_flags
+        try silent([flags.swiftc, "-target", flags.triple] + flags.swiftc_flags + swiftOptions
             + ["-module-name", name, "-import-objc-header", sources.appendingPathComponent("Helpers.h").path] + swift + objects
-            + flags.link_flags + ["-o", target.path])
+            + flags.link_flags + linkOptions + ["-o", target.path])
         return target
     }
 

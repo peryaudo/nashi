@@ -331,18 +331,22 @@ CCACHE_ENV = dict(os.environ, CCACHE_DIR=os.environ.get("CCACHE_DIR") or os.path
                   CCACHE_BASEDIR=os.environ.get("CCACHE_BASEDIR") or ROOT)
 
 
-def run(command, timeout):
+def run(command, timeout, *, progress=False, cache=True):
     # A C compiler that compiles one file goes through ccache, the one cache of all worktrees.
-    cached = CCACHE is not None and os.path.basename(command[0]) == "clang" and "-c" in command
+    cached = cache and CCACHE is not None and os.path.basename(command[0]) == "clang" and "-c" in command
     try:
-        done = subprocess.run([CCACHE] + command if cached else command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        done = subprocess.run([CCACHE] + command if cached else command, stdin=subprocess.DEVNULL,
+                              stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE if progress else subprocess.STDOUT,
                               timeout=timeout, env=CCACHE_ENV if cached else None)
     except subprocess.TimeoutExpired:
         raise Failed("%s\ndid not end within %d seconds" % (" ".join(command), timeout))
     except OSError as error:
         raise Failed("%s\ncould not be run: %s" % (" ".join(command), error.strerror))
-    said = done.stdout.decode("utf-8", "replace")
+    said = (done.stderr if progress else done.stdout).decode("utf-8", "replace")
     if done.returncode != 0:
+        if progress:
+            said = done.stdout.decode("utf-8", "replace") + said
         raise Failed("%s\n%sexit status %d" % (" ".join(command), said, done.returncode))
     if said.strip():
         raise Failed("%s\n%sthe compiler said something; the modules must build without a word" % (" ".join(command), said))
@@ -726,6 +730,59 @@ def build_public_suffix_library(clang, triple, include, lib, timeout):
          "-o", os.path.join(lib, "libNashiPSL.so")], timeout)
 
 
+def apple_icu_locale_sources(directory):
+    if not stat.S_ISDIR(os.lstat(directory).st_mode):
+        raise Failed("%s is not a directory" % directory)
+    files = []
+    for entry in sorted(os.listdir(directory)):
+        path = os.path.join(directory, entry)
+        if not stat.S_ISREG(os.lstat(path).st_mode):
+            raise Failed("%s is not a regular file" % path)
+        if entry == "LOCALE_DEPS.json":
+            continue
+        if not re.fullmatch(r"[a-z]{2,3}(?:_[A-Za-z0-9]+)*\.txt|root\.txt", entry):
+            raise Failed("%s is not an ICU locale source" % path)
+        files.append(entry)
+    if "root.txt" not in files or len({file.casefold() for file in files}) != len(files):
+        raise Failed("%s needs a root locale and unique locale names" % directory)
+    return files
+
+
+def build_apple_icu_data(third_party, objects, command, target, timeout):
+    """Compile the locale trees into ICU common data embedded in a read-only object."""
+    source = os.path.join(third_party, "icu", "LocaleData")
+    if not stat.S_ISDIR(os.lstat(source).st_mode):
+        raise Failed("%s is not a directory" % source)
+    work = os.path.join(objects, "apple-icu")
+    os.mkdir(work)
+    assembly = ['.section .rodata,"a",%progbits']
+    for kind in ("unit", "rbnf"):
+        name = "nashi_apple_" + kind
+        directory = os.path.join(source, kind)
+        files = apple_icu_locale_sources(directory)
+        resources = os.path.join(work, kind)
+        os.mkdir(resources)
+        run(["genrb", "-q", "-k", "-e", "UTF-8", "-s", directory, "-d", resources, *files],
+            timeout, progress=True)
+        compiled_files = [file[:-4] + ".res" for file in files]
+        if sorted(os.listdir(resources)) != sorted(compiled_files):
+            raise Failed("%s did not produce one resource per locale" % directory)
+        listing = os.path.join(work, kind + ".lst")
+        with open(listing, "w") as f:
+            f.write("\n".join(compiled_files) + "\n")
+        run(["pkgdata", "-m", "common", "-p", name, "-s", resources, "-d", work, listing],
+            timeout, progress=True)
+        data = os.path.join(work, name + ".dat")
+        assembly += [".balign 16", ".globl " + name, ".hidden " + name, name + ":",
+                     ".incbin " + json.dumps(data, ensure_ascii=False)]
+    assembly.append('.section .note.GNU-stack,"",%progbits')
+    source = os.path.join(work, "data.S")
+    with open(source, "w") as f:
+        f.write("\n".join(assembly) + "\n")
+    # The bytes included by the assembler can change while the assembly source stays the same.
+    run(command(source, target), timeout, cache=False)
+
+
 def build(out, swiftc, timeout, third_party, official, foundation_sources, earlier):
     machine = platform.machine()
     triple = "%s-nashi-linux-gnu" % machine
@@ -819,6 +876,10 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     # the value types puts into `out`/include.
     steps += compiling(foundation_commands, made_value_types[-1:])
     steps.append(Step(lambda: build_public_suffix_library(clang, triple, include, lib, timeout), 1))
+    if os.path.join(foundation_sources, "LocaleData", "AppleICULocaleData.swift") in foundation_swift:
+        apple_data_object = os.path.join(objects, "Foundation-AppleICUResources.o")
+        foundation_objects.append(apple_data_object)
+        steps.append(Step(lambda: build_apple_icu_data(third_party, objects, compiled, apple_data_object, timeout), 1))
     # Foundation's Swift classes take closures from Objective-C as blocks (RunLoop, Timer), and the
     # driver does not name the Blocks runtime itself (toolchain/README.md, "Left open"). The
     # formatters call ICU, whose module map names no library to link. It is of the package of the
