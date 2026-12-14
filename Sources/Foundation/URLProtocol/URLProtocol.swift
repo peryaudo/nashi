@@ -84,8 +84,14 @@ open class URLProtocol: NSObject {
     private static var preferredLanguageHeader: String? {
         guard let preferred = Locale.preferredLanguages.first,
               let primary = preferred.split(separator: "-").first else { return nil }
-        // URLProtocol.md U3 and Not probed record the observed fallback and the open cases.
-        return primary == preferred[...] ? preferred : "\(preferred),\(primary);q=0.9"
+        if primary != preferred[...] {
+            return "\(preferred),\(primary);q=0.9"
+        }
+        // U3 records a regional header for the standing bare language preference.
+        let locale = Locale.current
+        guard locale.language.languageCode?.identifier == preferred,
+              let region = locale.region?.identifier else { return preferred }
+        return "\(preferred)-\(region),\(preferred);q=0.9"
     }
 
     open class func requestIsCacheEquivalent(_ a: URLRequest, to b: URLRequest) -> Bool {

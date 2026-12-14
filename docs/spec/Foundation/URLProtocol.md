@@ -205,9 +205,12 @@ Storage policy (D-policy and its case pages)
   and keeps the rest of the header (further tags and their weights).
 
   Target rule (ADR-0227 (2)): `canonicalRequest(for:)` computes `Accept-Language` at each call
-  from the effective preferred-language list at that moment. The first entry is the leading
-  tag; a tag with a region adds its language subtag at weight 0.9 (the form `fr-CA,fr;q=0.9`
-  the oracle printed for `[fr-CA, en-GB]`). An empty list leaves the header absent. The
+  from the effective preferred-language list at that moment. For a compound tag, the first
+  entry leads and its language subtag follows at weight 0.9 (the form `fr-CA,fr;q=0.9`
+  recorded for `[fr-CA, en-GB]` in `canonical_accept_language_short`). For a bare tag
+  matching the current locale's language, the target adds that locale's region when
+  available and uses the bare tag as the fallback at weight 0.9. Otherwise the bare tag
+  stands alone. An empty list leaves the header absent. The
   effective list includes an override of `AppleLanguages` in the volatile argument domain of
   `UserDefaults.standard`, which the oracle showed becomes `Locale.preferredLanguages` at once
   (the `preferredLanguages` records of the `canonical_accept_language_*` goldens).
@@ -229,13 +232,11 @@ Storage policy (D-policy and its case pages)
 
   `canonical_base` is the record the target is held to for the standing list. A probe of
   this area must leave the process as it found it and record a per-process value only under
-  the standing state (ADR-0227 (1)). Its current golden records `fr-CA,fr;q=0.9` without the
-  placeholder, which means the leading tag was not the standing first preference when it
-  ran; it was recorded in a process where an override probe had already canonicalized. A
-  golden recorded with no earlier override in the process settles it. Unspecified: under the standing list, is the leading tag the first preferred language
-  exactly or a reduced form of it? The revised `canonical_base` records
-  `leadingTagMatchesPreferredLanguage` and uses `<preferred language>` in `headers` when the
-  comparison succeeds. The existing golden predates this comparison record.
+  the standing state (ADR-0227 (1)). The refreshed `canonical_base` golden records
+  `en-US,en;q=0.9` and `leadingTagMatchesPreferredLanguage: false`.
+  `Foundation/Locale/current_pinned_locale` records the standing preferences `["en"]`
+  and locale `en_US_POSIX`. Together these observations establish the expanded leading tag
+  for that state. Choosing the matching current locale's region is the target rule.
 - U4. `equivalence_identical`, `equivalence_method`, `equivalence_header`, `equivalence_body` and
   `equivalence_policy` return true. `equivalence_host_case`, `equivalence_scheme_case`,
   `equivalence_root_slash` and `equivalence_relative` also return true. `equivalence_path` and
