@@ -242,7 +242,10 @@ The search paths
   URL record of each, in order). No rule of the documentation generates this table — which
   directories the user domain holds below `H`, under which names, and which domains are empty —
   so it must be recorded whole: every directory with every mask, one probe per directory so that
-  a missing case stays one failing line.
+  a missing case stays one failing line. The public partial-mask probes record the ordered
+  results for application, library, all applications, all libraries, and developer directories
+  with local plus system and user plus network masks. These cases distinguish whether adding
+  another domain keeps the standalone system results or selects the all-domains results.
 - U8. `NSSearchPathForDirectoriesInDomains` over the same table, with `expandTilde` true and
   false: the recorded strings. With false in the user domain, is the answer `"~/Documents"`, the
   expanded path, or something else? With true, does every answer equal the `path` of the
@@ -350,8 +353,9 @@ same domain. The public `url_property_caches` probe records the corresponding ge
 
 ## Probe coverage
 
-The public tables cover U7–U10. The holdout exercises the same search-path behavior with
-combinations of domain masks, initializer parity with a non-nil reference for ordinary lookups,
+The public tables cover U7–U10. For partial masks, the public URL and string probes record
+ordered local-plus-system and user-plus-network results. The holdout exercises the same
+search-path behavior with other combinations of domain masks, initializer parity with a non-nil reference for ordinary lookups,
 replacement-directory creation with a different reference parent, and unentitled app-group
 lookup with different identifiers. Oracle feedback for this area is under
 `conformance/goldens/_holdout/`.
@@ -378,9 +382,8 @@ leading tilde for U8 and replaces username components outside the home.
 - `trashDirectory` with an `appropriateFor` URL (D17): U7 and U10
   record the plain lookups only. Probe a reference inside the sandbox to see whether
   this lookup throws the same file-read error as the nil reference.
-- Cross-mask lookups other than the recorded masks use the selected public domains
-  in their documented order. A probe can compare the order and path equality for
-  each combination of the public domain bits.
+- Other directory and partial-mask combinations are outside the recorded table.
+  Their results and order have no public oracle record.
 - Creation outside the data container is unimplemented pending an oracle record.
   A probe can request creation for a local- or system-domain path and record the
   error, resulting URL or process exit.
