@@ -602,8 +602,10 @@ from the crashing run. Recorder conversion errors are probe errors.
 - Record the built-in comparison selectors by name, or distinguish a null Objective-C
   selector from a named selector using a public API. The presence records do not settle
   what selector callers can use.
-- For arbitrary object selectors, record calls with zero through three object arguments and
-  observe nil returns.
+- Pending oracle records: `expression_object_selector_arguments` checks whether object
+  selectors receive all arguments in source order at arities zero through three.
+  `expression_object_selector_nil` checks whether an object selector returning nil yields
+  nil to the caller, using a nonnil return from the same selector as a control.
 - The UTI pairs of `evaluate_uti_equality_identifiers` and
   `evaluate_uti_conformance_direction` have no golden yet; U9 lists the answers they settle.
   No other pair of type identifiers is to be probed in this area: the hierarchy belongs to a
@@ -615,8 +617,11 @@ from the crashing run. Recorder conversion errors are probe errors.
   `NSComparisonPredicate.Operator` with `NSStringFromSelector`, both for comparisons parsed
   from a format and for those built with
   `init(leftExpression:rightExpression:modifier:type:options:)`.
-- For `withSubstitutionVariables(_:)` on blocks, record the bindings passed to a copy, both
-  with and without explicit bindings. For custom Swift subclasses, record copy and substitution
-  identity and whether overriding `evaluate(with:)` changes compound evaluation.
+- Pending oracle record: `variables_substituted_block` distinguishes saved bindings from
+  absent bindings when evaluating a substituted block, checks whether explicit bindings take
+  precedence, and observes the original template after substitution. The holdout covers the
+  same binding behavior with different values.
+- For custom Swift subclasses, record copy and substitution identity and whether overriding
+  `evaluate(with:)` changes compound evaluation.
 
 Other points under "Unspecified" remain open wherever the named inputs do not have records.
