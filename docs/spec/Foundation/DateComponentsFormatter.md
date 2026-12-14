@@ -245,6 +245,16 @@ recorded ancestor, the pinned narrow pattern guides compaction. The number's
 grouping separators and non-ASCII spaces are preserved. Differences in the
 underlying ICU short pattern or list rules still affect the resulting text.
 
+In the short and brief inventories, `cst`, `hch`, `ht`, `isc`, `nez` and `shp`
+match pinned ICU's root unit labels, number grouping and list patterns. The
+Montenegrin Cyrillic locale `sr_Cyrl_ME` has the same brief and short list
+separators as `sr_Latn_ME`. The renderer uses those ICU list patterns without
+changing the locale of the unit text. In both styles, the grouping for `fr_CH`
+matches `de_CH` and grouping for `kok_Deva_IN` matches `en_IN`. The Fulah
+inventory uses French grouping for `ff_Latn_BF` and root grouping for
+`ff_Latn_GH`, `ff_Latn_GM`, `ff_Latn_LR`, `ff_Latn_NE`, `ff_Latn_NG` and
+`ff_Latn_SL`. These substitutions apply to the printed number field.
+
 | Item | Recorded behavior | Public probes |
 |---|---|---|
 | U24 | With a leading value of one, minute/second and hour/minute collapse at remainders 0–5 and 55–59. A gapped hour/second mask collapses at 0–5 and 55–60. Day/hour collapses at 0–2 and 22–23. From the default reference date, month/day collapses at remainders 1–3 and 27, and year/month collapses at 1–2. Exact months and years in those sweeps keep their unit names. The sweeps record no collapses with leading values of two or ten. | `collapses_sweep_minute_second`, `collapses_sweep_minute_second_ten`, `collapses_sweep_hour_minute`, `collapses_sweep_day_hour`, `collapses_sweep_month_day`, `collapses_sweep_hour_second`, `collapses_sweep_year_month`, `collapses_sweep_components_minute_second` |
@@ -423,6 +433,15 @@ Date pair at the positional mask boundary. After the crash recorded below,
   the year at remainder 37 and start their closing collapse at 320, 348 and
   321 days, respectively. The Gregorian sweeps use GMT, Los Angeles and Lord
   Howe and therefore also compare elapsed intervals across clock changes.
+  Across these sweeps the windows agree with the length of the month or year
+  containing the formatter's end date. This also accounts for the Lord Howe
+  result where a clock change puts the normalized end into the next month
+  before the calendar difference reaches two months. For month/day, a
+  31-day end month collapses the first four and last two positive remainders.
+  Shorter end months collapse the first three and the last positive remainder.
+  For year/day, the opening limit is one tenth of the end year rounded up.
+  The closing window begins when the number of days left is strictly less
+  than one tenth of the end year rounded down.
 
 ## Integer plural coverage for brief and short
 
@@ -482,18 +501,12 @@ have `one` and `other` in year, and gain `many` in the other units.
   patterns that depend on list length. Numbering-system overrides would
   distinguish number symbols from unit-label fallback, including the grouping
   separator for `fr_CH` and the Fulah regions.
-- A general collapse rule over calendar, reference date, time zone and unit set. For
-  month/day the implementation infers windows of one seventh and one fourteenth of the
-  next month outside the Hebrew calendar. For Hebrew it uses the opening three
-  remainder days and closes at the end month's length minus one. For year/day
-  it infers windows of one tenth of the next
-  year, with the opening day count rounded up and the closing limit rounded
-  down and exclusive. U39 covers Gregorian years around a leap day. The added
-  sweeps above expose cases where these inferences disagree with the oracle.
-  Repeat the calendar sweeps with each measurement start set as the formatter's
+- Collapse windows in calendars with months substantially shorter than the
+  sampled 28–31 days, for example the final month of a Coptic year. Repeat the
+  calendar sweeps with each measurement start set as the formatter's
   `referenceDate`, and compare against `string(from:to:)` with the same dates.
-  This would distinguish the formatter's default reference from the calendar
-  boundaries used to construct each interval.
+  This would extend the evidence for the window rules to explicit references
+  and date pairs.
 - Moving archive bytes written on one platform to the other: a probe runs on one side and
   cannot read what the other side produced. U35 instead decodes, on both, an archive written
   by the probe with the keys and value types U30 recorded; its calendar entry is left out.

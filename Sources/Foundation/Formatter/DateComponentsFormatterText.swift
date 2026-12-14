@@ -54,6 +54,34 @@ internal struct DurationText {
     let locale: Locale
     let style: DateComponentsFormatter.UnitsStyle
 
+    private var localeBase: Substring { locale.identifier.prefix(while: { $0 != "@" }) }
+
+    private var usesRootDurationData: Bool {
+        // In these languages the short and brief inventories use ICU's root
+        // labels, digits and list patterns instead of ICU's locale fallback.
+        switch locale.language.languageCode?.identifier {
+        case "cst", "hch", "ht", "isc", "nez", "shp": true
+        default: false
+        }
+    }
+
+    private func localeIdentifier(withBase base: String) -> String {
+        base + locale.identifier.dropFirst(localeBase.count)
+    }
+
+    private var regionalNumberLocale: String? {
+        // The localized unit labels stay in the requested locale. These
+        // variants use the grouping conventions of another regional locale.
+        switch localeBase {
+        case "ff_Latn_BF": localeIdentifier(withBase: "fr")
+        case "ff_Latn_GH", "ff_Latn_GM", "ff_Latn_LR", "ff_Latn_NE", "ff_Latn_NG", "ff_Latn_SL":
+            localeIdentifier(withBase: "root")
+        case "fr_CH": localeIdentifier(withBase: "de_CH")
+        case "kok_Deva_IN": localeIdentifier(withBase: "en_IN")
+        default: nil
+        }
+    }
+
     func render(_ amounts: [DurationAmount], pad: Bool, negative: Bool) -> String? {
         let clock = amounts.filter { $0.unit >= .hour }
         let calendar = amounts.filter { $0.unit < .hour }
@@ -108,22 +136,19 @@ internal struct DurationText {
         @unknown default: width = "narrow"
         }
         let grouping = locale.identifier == "en_US_POSIX" ? " group-off" : ""
-        let skeleton = Array("precision-integer measure-unit/duration-\(unit.identifier) unit-width-\(width)\(grouping)".utf16)
-        var status = U_ZERO_ERROR
-        guard let formatter = swift_unumf_openForSkeletonAndLocale(skeleton, Int32(skeleton.count), locale.identifier, &status)
-        else { return nil }
-        defer { swift_unumf_close(formatter) }
-        guard let result = swift_unumf_openResult(&status) else { return nil }
-        defer { swift_unumf_closeResult(result) }
-        swift_unumf_formatInt(formatter, Int64(value), result, &status)
-        guard status.rawValue <= 0,
-              var text = read({ swift_unumf_resultToString(result, $0, $1, &$2) })
-        else { return nil }
+        let skeleton = "precision-integer measure-unit/duration-\(unit.identifier) unit-width-\(width)\(grouping)"
+        let shortWidth = style == .brief || style == .short
+        let identifier = shortWidth && usesRootDurationData ? localeIdentifier(withBase: "root") : locale.identifier
+        guard var text = formatInteger(value, skeleton: skeleton, localeIdentifier: identifier) else { return nil }
+        if shortWidth, let numberLocale = regionalNumberLocale, let range = decimalRange(in: text) {
+            guard let number = formatInteger(value, skeleton: "precision-integer", localeIdentifier: numberLocale)
+            else { return nil }
+            text.replaceSubrange(range, with: number)
+        }
         if style == .brief {
             text = briefText(text, for: amount)
         }
-        if (style == .brief || style == .short), unit == .second,
-           locale.language.languageCode?.identifier == "mr" {
+        if shortWidth, unit == .second, locale.language.languageCode?.identifier == "mr" {
             text.append(".")
         }
         if style == .spellOut, let digits = number(value), let words = number(value, spellOut: true),
@@ -131,6 +156,19 @@ internal struct DurationText {
             text.replaceSubrange(range, with: words)
         }
         return text
+    }
+
+    private func formatInteger(_ value: Int, skeleton: String, localeIdentifier: String) -> String? {
+        let codeUnits = Array(skeleton.utf16)
+        var status = U_ZERO_ERROR
+        guard let formatter = swift_unumf_openForSkeletonAndLocale(codeUnits, Int32(codeUnits.count), localeIdentifier, &status)
+        else { return nil }
+        defer { swift_unumf_close(formatter) }
+        guard let result = swift_unumf_openResult(&status) else { return nil }
+        defer { swift_unumf_closeResult(result) }
+        swift_unumf_formatInt(formatter, Int64(value), result, &status)
+        guard status.rawValue <= 0 else { return nil }
+        return read { swift_unumf_resultToString(result, $0, $1, &$2) }
     }
 
     private func briefText(_ text: String, for amount: DurationAmount) -> String {
@@ -153,16 +191,20 @@ internal struct DurationText {
         return text
     }
 
-    private func removingLabelSpaces(from text: String) -> String {
+    private func decimalRange(in text: String) -> Range<String.Index>? {
         let isDecimalDigit: (Character) -> Bool = { character in
             character.unicodeScalars.contains { $0.properties.numericType == .decimal }
         }
         guard let first = text.firstIndex(where: isDecimalDigit),
-              let last = text.lastIndex(where: isDecimalDigit)
-        else { return String(text.filter { $0 != " " }) }
-        let prefix = text[..<first].filter { $0 != " " }
-        let suffix = text[text.index(after: last)...].filter { $0 != " " }
-        return prefix + text[first...last] + suffix
+              let last = text.lastIndex(where: isDecimalDigit) else { return nil }
+        return first..<text.index(after: last)
+    }
+
+    private func removingLabelSpaces(from text: String) -> String {
+        guard let range = decimalRange(in: text) else { return String(text.filter { $0 != " " }) }
+        let prefix = text[..<range.lowerBound].filter { $0 != " " }
+        let suffix = text[range.upperBound...].filter { $0 != " " }
+        return prefix + text[range] + suffix
     }
 
     private func join(_ parts: [String], style: DateComponentsFormatter.UnitsStyle) -> String? {
@@ -172,8 +214,16 @@ internal struct DurationText {
         case .short: width = ULISTFMT_WIDTH_SHORT
         default: width = ULISTFMT_WIDTH_WIDE
         }
+        let identifier: String
+        if (style == .brief || style == .short) && usesRootDurationData {
+            identifier = localeIdentifier(withBase: "root")
+        } else if (style == .brief || style == .short) && localeBase == "sr_Cyrl_ME" {
+            identifier = localeIdentifier(withBase: "sr_Latn_ME")
+        } else {
+            identifier = locale.identifier
+        }
         var status = U_ZERO_ERROR
-        guard let formatter = swift_ulistfmt_openForType(locale.identifier, ULISTFMT_TYPE_UNITS, width, &status)
+        guard let formatter = swift_ulistfmt_openForType(identifier, ULISTFMT_TYPE_UNITS, width, &status)
         else { return nil }
         defer { swift_ulistfmt_close(formatter) }
 

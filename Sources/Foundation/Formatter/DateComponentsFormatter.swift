@@ -200,27 +200,23 @@ open class DateComponentsFormatter: Formatter, @unchecked Sendable {
     }
 
     private static func shouldCollapse(_ leading: DurationUnit, with next: DurationAmount,
-                                       from start: Date, to end: Date, calendar: Calendar) -> Bool {
+                                       through end: Date, calendar: Calendar) -> Bool {
         let remainder = next.value
         switch (leading, next.unit) {
         case (.year, .month): return (1...2).contains(remainder)
         case (.year, .week): return (1...7).contains(remainder)
         case (.month, .week): return remainder == 1
-        case (.month, .day), (.year, .day):
+        case (.month, .day):
             guard remainder > 0,
-                  let firstBoundary = calendar.date(byAdding: leading.component, value: 1, to: start),
-                  let secondBoundary = calendar.date(byAdding: leading.component, value: 2, to: start),
-                  let days = calendar.dateComponents([.day], from: firstBoundary, to: secondBoundary).day
+                  let days = calendar.range(of: .day, in: .month, for: end)?.count
             else { return false }
-            if leading == .year {
-                let tenth = days / 10
-                return remainder <= (days + 9) / 10 || days - remainder < tenth
-            }
-            if calendar.identifier == .hebrew {
-                let endMonthDays = calendar.range(of: .day, in: .month, for: end)?.count ?? days
-                return remainder <= 3 || remainder >= endMonthDays - 1
-            }
-            return remainder * 7 < days || (days - remainder) * 14 < days
+            let isLongMonth = days >= 31
+            return remainder <= (isLongMonth ? 4 : 3) || days - remainder <= (isLongMonth ? 2 : 1)
+        case (.year, .day):
+            guard remainder > 0,
+                  let days = calendar.range(of: .dayOfYear, in: .year, for: end)?.count
+            else { return false }
+            return remainder <= (days + 9) / 10 || days - remainder < days / 10
         case (_, .hour): return remainder < 3 || (22...24).contains(remainder)
         case (_, .minute), (_, .second):
             return remainder < 6 || (55...60).contains(remainder)
@@ -253,7 +249,7 @@ open class DateComponentsFormatter: Formatter, @unchecked Sendable {
         if collapsesLargestUnit,
            let leading = values.firstIndex(where: { $0.value != 0 }),
            leading + 1 < values.count, values[leading].value == 1,
-           Self.shouldCollapse(values[leading].unit, with: values[leading + 1], from: start, to: end, calendar: calendar) {
+           Self.shouldCollapse(values[leading].unit, with: values[leading + 1], through: end, calendar: calendar) {
             let collapsed = amounts(Array(units.dropFirst(leading + 1)), through: end)
             units.remove(at: leading)
             values.replaceSubrange(leading..., with: collapsed)
