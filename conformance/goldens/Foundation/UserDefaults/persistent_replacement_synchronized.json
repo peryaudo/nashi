@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/UserDefaults/persistent_replacement_synchronized",
+  "records": [
+    {
+      "key": "beforeExists",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "beforeRetained",
+      "kind": "value",
+      "value": "before"
+    },
+    {
+      "key": "beforeOmitted",
+      "kind": "value",
+      "value": "old"
+    },
+    {
+      "key": "afterRetained",
+      "kind": "value",
+      "value": "after"
+    },
+    {
+      "key": "afterOmitted",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "lookupRetained",
+      "kind": "value",
+      "value": "after"
+    },
+    {
+      "key": "lookupOmitted",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d99bdfbbd31d0885e66cb357d5a533981c6a6fb3078c3476718c2aaf73efe227"
+}

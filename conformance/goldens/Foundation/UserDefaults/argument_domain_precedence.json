@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/UserDefaults/argument_domain_precedence",
+  "records": [
+    {
+      "key": "argumentEntry",
+      "kind": "value",
+      "value": "argument"
+    },
+    {
+      "key": "withArgument",
+      "kind": "value",
+      "value": "argument"
+    },
+    {
+      "key": "afterRestoringArguments",
+      "kind": "value",
+      "value": "persistent"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fcbaa930ff8b7ec31e25efb38f34b404bf047c1307dd6b6eb5132e089e664dd"
+}
