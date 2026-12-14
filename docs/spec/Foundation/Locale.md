@@ -375,7 +375,10 @@ Coding
 - U25. Decoding errors: a `Locale` from `"en_US"` (a bare string), `{}`, `{"identifier": 1}`; a
   `Weekday` from `"funday"` and from a number; a `HourCycle` from `"h23"`: the error case
   (`typeMismatch`, `dataCorrupted`, `keyNotFound`), its coding path, and whether decoding succeeds
-  instead.
+  instead. `coding_unknown_current_discriminator` supplies an integer beyond the three
+  observed discriminator values with a valid fixed-locale identifier. It records whether
+  decoding rejects the payload, returns that fixed locale, or restores a current locale.
+  The holdout checks the same behavior with a different identifier and integer.
 - U26. `NSLocale` through `NSKeyedArchiver` with secure coding: the archive's keys and class
   names (`$classes`), the decoded `localeIdentifier`, `NSLocale.supportsSecureCoding`, and
   whether `copy()` returns the same object (`===`).
