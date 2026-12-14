@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/SandboxDirectories/url_trash_precondition",
+  "records": [
+    {
+      "key": "hasUserTrash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hasUserCaches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07203cb5a12466ed84c40176846abc198f04bda18fabd45f48a68b07cde1c358"
+}
