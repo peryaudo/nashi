@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/DateFormatter/coding_decode_unrecognized_context",
+  "records": [
+    {
+      "key": "standaloneControl.initialized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standaloneControl.rawValue",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "unrecognized.initialized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unrecognized.rawValue",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "max.initialized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "max.rawValue",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6293e86c7b6a383610459ba8ea64de45b66106077346c9ae88b462d541e480d6"
+}
