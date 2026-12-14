@@ -12,7 +12,9 @@ extension URLCache {
     }
 
     @objc open func storeCachedResponse(_ cachedResponse: CachedURLResponse, for dataTask: URLSessionDataTask) {
-        guard cachedResponse.response is HTTPURLResponse, let request = cacheRequest(for: dataTask) else { return }
+        guard let request = cacheRequest(for: dataTask) else { return }
+        let scheme = request.url?.scheme?.lowercased()
+        guard scheme == "http" || scheme == "https" || cachedResponse.response is HTTPURLResponse else { return }
         storeCachedResponse(cachedResponse, for: request)
     }
 

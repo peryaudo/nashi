@@ -85,6 +85,8 @@ Left out, with the reason:
   compile goldens check their signatures without creating a task or calling the methods [Ctask].
   The [URLSession memo](URLSession.md#follow-up-oracle-observations) records runtime lookups
   and removals for suspended and completed tasks using both HTTP and a custom scheme.
+  Its response-type comparison also records a successful store for a plain `URLResponse`
+  on a suspended HTTP task.
 - No page documents an argument-less `URLCache()`, `isEqual`/`hash` overrides of either class, or
   the text of `description`; they have no `api-docs` entry (U21, U18, U22).
 

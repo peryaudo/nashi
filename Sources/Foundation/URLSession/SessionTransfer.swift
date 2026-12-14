@@ -160,7 +160,7 @@ internal final class SessionTransfer: @unchecked Sendable {
     }
 
     private func drain() {
-        guard let task, !awaitingDecision, !pending.isEmpty || !undelivered.isEmpty else { return }
+        guard let task, !awaitingDecision, !pending.isEmpty || hasDeliverableData(for: task) else { return }
         // After a suspended load resumes, it becomes running when it has work to service.
         let running = task.status.withLock {
             guard $0.suspensionCount == 0 else { return false }
@@ -196,10 +196,15 @@ internal final class SessionTransfer: @unchecked Sendable {
         if pending.isEmpty { pending = [] }
     }
 
+    private func hasDeliverableData(for task: URLSessionTask) -> Bool {
+        let expectedLength = task.countOfBytesExpectedToReceive
+        return handler == nil && !undelivered.isEmpty && expectedLength >= 0
+            && Int64(bytes.count) >= expectedLength
+            && (task is URLSessionDownloadTask || task.prefersIncrementalDelivery)
+    }
+
     private func scheduleDataDelivery() {
-        guard let task, handler == nil, !undelivered.isEmpty, !deliveryScheduled,
-              task is URLSessionDownloadTask || task.prefersIncrementalDelivery,
-              Int64(bytes.count) >= task.countOfBytesExpectedToReceive else { return }
+        guard let task, !deliveryScheduled, hasDeliverableData(for: task) else { return }
         deliveryScheduled = true
         session.work.async {
             self.deliveryScheduled = false

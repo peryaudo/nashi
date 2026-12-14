@@ -442,10 +442,12 @@ Probe names below are under `Foundation/URLSession`.
 
 - The four `task_cache_custom_scheme_*` and `task_cache_http_*` probes store an HTTP
   response through a never-resumed or completed task. For both schemes, all three lookups
-  find the stored response, then miss after removal. The earlier `task_cache_overloads`
-  probe uses a plain `URLResponse` and misses after the store. The target uses the response
-  type when admitting a task-based store. The probes vary the response type across fixtures
-  without holding the other inputs fixed.
+  find the stored response, then miss after removal. `task_cache_store_response_type`
+  holds a suspended HTTP task and cache fixed and finds the stored bytes through all
+  three lookups for both plain `URLResponse` and `HTTPURLResponse`.
+  The earlier `task_cache_overloads` stores a plain `URLResponse` through a
+  custom-scheme task and records misses. The target admits stores for HTTP and HTTPS
+  requests and for HTTP responses on other schemes.
 - `priority_nan` records NaN after assignment, while `priority_positive_infinity` and
   `priority_negative_infinity` preserve the prior value of 0.75.
 - `suspend_resume_between_chunks` sends one of three advertised bytes before blocking.
@@ -453,7 +455,10 @@ Probe names below are under `Foundation/URLSession`.
   while suspended. After resume the task reports running. The delegate receives the three
   bytes together, then completion. The protocol records one start and one stop. The earlier
   `running_task_suspend` resumes before a response has arrived and still reads suspended
-  immediately after that call.
+  immediately after that call. `suspend_resume_between_chunks_without_length` reports
+  zero bytes before suspension and through the resume snapshot, when the task still
+  reads suspended. It then delivers the three bytes together in state running before
+  completing with three bytes received. The protocol records one start and one stop.
 - `async_data_delegates`, `async_upload_delegates` and `async_download_delegates` each
   record creation on the explicit task delegate. The session delegate receives invalidation.
   Both logs record the async return and neither records a transfer-completion delegate call.
@@ -463,7 +468,9 @@ Probe names below are under `Foundation/URLSession`.
   task object. Neither diagnostic key is on `task.error`.
 - `download_resume_empty` and `download_resume_empty_delegate` return a suspended task
   with nil requests. After resume they report NSURLErrorDomain code -1002 and no response.
-  `upload_resume_empty` and `upload_resume_empty_delegate` return a running task with
+  `async_download_empty_resume_data` records the same domain and code, creation on the
+  explicit task delegate, and invalidation on the session delegate after the async return.
+  Neither delegate log records task completion. `upload_resume_empty` and `upload_resume_empty_delegate` return a running task with
   nil requests. They record no completion during the bounded waits after resume and
   cancellation, and state remains running at the end of both waits. These observations do
   not establish the terminal behavior of the upload.
@@ -478,11 +485,6 @@ informational responses and challenges have compile coverage where applicable. T
 suite exercises background configuration without starting a background session. Nonempty
 resume data still has no runtime observation. A localized cancellation description depends
 on process language and the probes record only its key.
-
-For task-based cache admission, try identical request, cache and task inputs with a plain
-`URLResponse` and an `HTTPURLResponse`, and compare all three lookups after the store.
-For incremental delivery, repeat the suspended transfer without a Content-Length and
-compare the delivered chunks and byte counts before and after resume.
 
 ### Authentication challenge fixture
 

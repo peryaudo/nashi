@@ -100,7 +100,8 @@ open class URLSessionTask: NSObject, NSCopying, @unchecked Sendable {
             guard value.state == .suspended, value.suspensionCount > 0 else { return false }
             value.suspensionCount -= 1
             guard value.suspensionCount == 0 else { return false }
-            if (!value.started || value.response != nil) && !value.awaitingResponseDisposition { value.state = .running }
+            let knowsResponseLength = value.response.map { $0.expectedContentLength >= 0 } ?? false
+            if (!value.started || knowsResponseLength) && !value.awaitingResponseDisposition { value.state = .running }
             return true
         }
         if shouldResume {
