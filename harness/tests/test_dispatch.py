@@ -6123,7 +6123,7 @@ class PlannerBatchTest(Scratch):
                          ["- " + entry["request"] for entry in requests])
         self.assertEqual([json.loads(line) for line in task if line.startswith("{")], list(results))
         self.assertEqual([line for line in task if line.startswith("- [!]")],
-                         [] if cause == "request" else [self.stuck])
+                         [] if cause == "request" and not meta.get("includes_results") else [self.stuck])
         event = self.events()[-1]
         self.assertEqual((event["event"], event["cause"], event["requests"], event["results"]),
                          ("planner-started", cause, len(requests), len(results)))
@@ -6144,6 +6144,57 @@ class PlannerBatchTest(Scratch):
         self.finish(meta, 0)
         self.assertEqual(self.loop.inbox(), [before, during])
         self.assertIn(self.stuck, self.backlog().splitlines())
+
+    def watch_starvation(self, found=None):
+        d = self.dispatcher
+        with patch.object(d.time, "time", return_value=self.now), \
+                patch.object(d, "current_load", return_value=dict(room=True, cpu_busy=20)):
+            self.loop.watch(found or {}, dict(self.work, runnable=[]), enabled=True)
+        self.now += d.TICK_S
+        return [row for row in self.events() if row["event"] == "dispatcher-alarm"]
+
+    def queue_stuck_result(self):
+        self.loop.memory["planned_stuck"] = []
+        with patch.object(self.dispatcher.time, "time", return_value=self.now):
+            self.dispatcher.event("item-started", item="Foundation/Stuck", load=dict(room=True, cpu_busy=40))
+        return self.queue({"from": "Foundation/Stuck", "forPlanner": {"status": "stuck"}})
+
+    def test_starved_result_starts_one_planner_without_an_alarm(self):
+        result = self.queue_stuck_result()
+        self.assertEqual(self.watch_starvation(), [])
+        meta = self.assert_plan(self.plan(idle=True), "starved", results=[result])
+        active = {self.dispatcher.PLANNER: {"alive": True, "meta": meta}}
+        self.assertEqual(self.watch_starvation(active), [])
+        self.assertEqual(self.watch_starvation(active), [])
+        self.finish(meta, 0)
+        self.assertEqual(self.watch_starvation(), [])
+        self.plan(idle=True).assert_not_called()
+        self.assertEqual([row["cause"] for row in self.events() if row["event"] == "planner-started"],
+                         ["starved"])
+
+    def test_missed_starved_start_raises_one_alarm_and_delivers_its_result(self):
+        result = self.queue_stuck_result()
+        hold = self.loop.memory["hold"]
+        hold[self.dispatcher.PLANNER] = self.now + self.dispatcher.PLANNER_HOLD_S
+        self.assertEqual(self.watch_starvation(), [])
+        self.plan(idle=True).assert_not_called()
+        alarm, = self.watch_starvation()
+        self.assertEqual(alarm["alarm"]["kind"], "starvation")
+        self.assertEqual(alarm["alarm"]["evidence"]["results"], [result["n"]])
+        self.assertEqual(alarm["alarm"]["evidence"]["stuck"], [self.stuck])
+        self.assertEqual(self.watch_starvation(), [alarm])
+        del hold[self.dispatcher.PLANNER]
+
+        request, = [line for line in self.loop.inbox() if "request" in line]
+        self.assertEqual(request["alarm_id"], alarm["alarm_id"])
+        meta = self.assert_plan(self.plan(idle=True), "request", requests=[request], results=[result])
+        self.finish(meta, 0)
+        self.assertEqual(self.loop.inbox(), [])
+        self.assertEqual(self.loop.memory["planned_stuck"], [self.stuck])
+        self.assertEqual(self.watch_starvation(), [alarm])
+        self.plan(idle=True).assert_not_called()
+        self.assertEqual([row["cause"] for row in self.events() if row["event"] == "planner-started"],
+                         ["request"])
 
     def make_review_due(self):
         self.plan().assert_not_called()

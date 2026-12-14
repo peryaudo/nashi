@@ -309,7 +309,8 @@ def evidence_times(alarm, stuck_times):
         yield from evidence.get("result_times", [])
 
 
-def detect(now, events, changes, nightlies, status, timings, work, load, results, phrases, *, starved, nightly_due_since=None):
+def detect(now, events, changes, nightlies, status, timings, work, load, results, phrases, *,
+           starved, starvation_stuck=None, nightly_due_since=None):
     """Evaluate one snapshot. Each key identifies a standing condition, not a notification."""
     alarms = {}
 
@@ -446,8 +447,9 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
     for phrase, rows in phrase_matches.items():
         alarm("reason-phrase", phrase, items=rows)
 
+    stuck = work["stuck"] if starvation_stuck is None else starvation_stuck
     cpu = load.get("cpu_busy")
-    if starved and load.get("room") is True and cpu_percent(cpu) and (work["stuck"] or results):
+    if starved and load.get("room") is True and cpu_percent(cpu) and (stuck or results):
         comparable = [row for row in starts if start_has_cpu_sample(row)]
         items = load.get("items")
         measured = [row for row in comparable if type(row["load"].get("items")) is int
@@ -460,7 +462,7 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
             if cpu <= baseline:
                 alarm("starvation", "queue", load=load, typical_start_cpu=baseline,
                       starts=comparable, runnable=work["runnable"], backlog=work["backlog_hash"],
-                      stuck=work["stuck"], results=[row["n"] for row in results],
+                      stuck=stuck, results=[row["n"] for row in results],
                       result_times=[row["arrived"] for row in results if "arrived" in row])
 
     intervals = []
