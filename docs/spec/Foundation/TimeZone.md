@@ -360,6 +360,11 @@ explicitly; no probe depends on the default locale (PROMPT.md §7.1). The oracle
   with `@unknown default`. A probe that does not build records nothing, so
   `compile_switch_NameStyle_without_default` now ends the six cases with `@unknown case _`,
   which has no `default` keyword.
+- U47. `localizedName(for:locale:)` for every style, with `es_ES`, `de_DE`, `ar_EG` and
+  `en_US_POSIX`, of the nine U45 zones. Settles, for each zone and locale, whether the standard
+  and short standard names are an abbreviation, a localized Greenwich Mean Time name or an
+  offset form, and whether the London answer holds for the other zones
+  (`names_greenwich_zones_more_locales`).
 
 ## Not probed
 
@@ -374,10 +379,6 @@ explicitly; no probe depends on the default locale (PROMPT.md §7.1). The oracle
   outside the pinned-default setup: assign the GMT identifier to a calendar
   already set to the UTC identifier and repeat in the opposite direction, then
   read `calendar.timeZone.description` after each assignment.
-
-- C6. For the U45 zones other than London, compare `.standard` and
-  `.shortStandard` in `de_DE`, `ar_EG` and `en_US_POSIX`. Compare both styles
-  in `es_ES` for all U45 zones.
 
 ## Ended the process
 
