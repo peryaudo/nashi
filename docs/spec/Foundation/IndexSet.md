@@ -178,9 +178,9 @@ Text and encoded forms
   `index_description_single_range`; and holdout probes.
 - The encoded form (keys and layout) of `Encodable`: `codable_json_encoding`; that a decode of
   another shape fails: `codable_decode_wrong_shape`; with which kind of `DecodingError`:
-  `codable_decode_wrong_shape_error`; the order of the keys without `.sortedKeys`:
-  `codable_json_key_order`, and what the form without `.sortedKeys` holds apart from that
-  order (its keys, values, and length in bytes): `codable_json_unsorted_contents`; decoding ranges that overlap or come in descending order:
+  `codable_decode_wrong_shape_error`; the keys, range values in array order, and byte count
+  without `.sortedKeys`: `codable_json_unsorted_contents` and
+  `codable_json_default_encoding`; decoding ranges that overlap or come in descending order:
   `codable_decode_overlapping`, `codable_decode_unsorted`, and a holdout probe; decoding a
   range whose length is negative, whose location is negative, or whose end passes `Int.max`
   (whether it throws, with which kind of `DecodingError`, or what set it gives):
@@ -682,14 +682,10 @@ non-negative members (`integerLessThan(-5)` and `integerGreaterThanOrEqualTo(-5)
 `integerGreaterThan(Int.max - 1)`, which the rule above answers by the unsigned search, have no
 golden. `remove(integersIn: Int.min..<1)`, whose length [OvI] would also trap on, has none.
 
-The key order of the encoded form without `.sortedKeys` stays open: the oracle's three runs of
-`codable_json_key_order` did not agree (`quarantine.txt`), so the same probe on the same build
-gave more than one order and no single order is the oracle's answer. A probe of the order alone
-cannot be made deterministic, so `codable_json_unsorted_contents` records instead what does not
-depend on it: the keys and values of each object of the form without `.sortedKeys`, each
-object's keys sorted after decoding, and the form's length in bytes (which also shows whether
-it has whitespace). The implementation writes `location` before `length`, one of the orders
-the documentation permits.
+The oracle's three runs of `codable_json_key_order` disagreed on the encoded text without
+`.sortedKeys`. The probe was discarded under §7.2. On the same input, its replacement
+`codable_json_default_encoding` records sorted object keys, range values in array order,
+and the encoded byte count, following `codable_json_unsorted_contents`.
 
 ### Equality and hash of sets holding a negative integer
 
