@@ -1,0 +1,52 @@
+{
+  "probe": "Foundation/SandboxDirectories/urls_paired_domains_sharedPublic",
+  "records": [
+    {
+      "key": "localNetworkCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "localNetwork",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userSystemCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "userSystem",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Public"
+        }
+      ]
+    },
+    {
+      "key": "userLocalCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "userLocal",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Public"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7830ff71485465137b75c1ed9ef1ea89639aa6d42a4ddcf8826014f4eae7e0b"
+}

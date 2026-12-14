@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_paired_domains_downloads",
+  "records": [
+    {
+      "key": "localNetworkExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localNetworkLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localNetworkMatchesURL",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userSystemExpanded",
+      "kind": "value",
+      "value": ["~H/Downloads"]
+    },
+    {
+      "key": "userSystemLiteral",
+      "kind": "value",
+      "value": ["~/Downloads"]
+    },
+    {
+      "key": "userSystemMatchesURL",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "userLocalExpanded",
+      "kind": "value",
+      "value": ["~H/Downloads"]
+    },
+    {
+      "key": "userLocalLiteral",
+      "kind": "value",
+      "value": ["~/Downloads"]
+    },
+    {
+      "key": "userLocalMatchesURL",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9408dd6fc6edc910383dc0ac91437b7dc630f8946902d15a80afdd91d0ba5ab1"
+}

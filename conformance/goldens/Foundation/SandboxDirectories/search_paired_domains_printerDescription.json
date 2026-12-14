@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_paired_domains_printerDescription",
+  "records": [
+    {
+      "key": "localNetworkExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localNetworkLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localNetworkMatchesURL",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userSystemExpanded",
+      "kind": "value",
+      "value": ["OUT:/System/Library/Printers/PPDs", "OUT:/System/Cryptexes/App/System/Library/Printers/PPDs"]
+    },
+    {
+      "key": "userSystemLiteral",
+      "kind": "value",
+      "value": ["OUT:/System/Library/Printers/PPDs", "OUT:/System/Cryptexes/App/System/Library/Printers/PPDs"]
+    },
+    {
+      "key": "userSystemMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "userLocalExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userLocalLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userLocalMatchesURL",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ded98490ba27237a328820ee1eab6f14bcb92124f36f88927bcc91feeaf0aa3"
+}

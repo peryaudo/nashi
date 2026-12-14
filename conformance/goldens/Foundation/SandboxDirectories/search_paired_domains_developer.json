@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_paired_domains_developer",
+  "records": [
+    {
+      "key": "localNetworkExpanded",
+      "kind": "value",
+      "value": ["OUT:/Developer", "OUT:/Network/Developer"]
+    },
+    {
+      "key": "localNetworkLiteral",
+      "kind": "value",
+      "value": ["OUT:/Developer", "OUT:/Network/Developer"]
+    },
+    {
+      "key": "localNetworkMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e30f222ff82696d61128ff6b06993fa1a2ea6d5544419868b03a31ab3cbeeabc"
+}

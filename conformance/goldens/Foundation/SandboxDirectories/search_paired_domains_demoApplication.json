@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_paired_domains_demoApplication",
+  "records": [
+    {
+      "key": "localNetworkExpanded",
+      "kind": "value",
+      "value": ["OUT:/Applications/Demos", "OUT:/Network/Applications/Demos"]
+    },
+    {
+      "key": "localNetworkLiteral",
+      "kind": "value",
+      "value": ["OUT:/Applications/Demos", "OUT:/Network/Applications/Demos"]
+    },
+    {
+      "key": "localNetworkMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "userSystemExpanded",
+      "kind": "value",
+      "value": ["~H/Applications/Demos", "OUT:/Applications/Demos"]
+    },
+    {
+      "key": "userSystemLiteral",
+      "kind": "value",
+      "value": ["~/Applications/Demos", "OUT:/Applications/Demos"]
+    },
+    {
+      "key": "userSystemMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "userLocalExpanded",
+      "kind": "value",
+      "value": ["~H/Applications/Demos", "OUT:/Applications/Demos"]
+    },
+    {
+      "key": "userLocalLiteral",
+      "kind": "value",
+      "value": ["~/Applications/Demos", "OUT:/Applications/Demos"]
+    },
+    {
+      "key": "userLocalMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67b9851e56cef0be8085910f0774937c733942e154d3090d1873c2722ca31c36"
+}

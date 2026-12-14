@@ -1,0 +1,52 @@
+{
+  "probe": "Foundation/SandboxDirectories/urls_paired_domains_pictures",
+  "records": [
+    {
+      "key": "localNetworkCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "localNetwork",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userSystemCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "userSystem",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Pictures"
+        }
+      ]
+    },
+    {
+      "key": "userLocalCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "userLocal",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Pictures"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e84ad06f5e61c85587e1c86ee101a65ed2da2e93ab8c6d371dcda32ee0aca7c8"
+}

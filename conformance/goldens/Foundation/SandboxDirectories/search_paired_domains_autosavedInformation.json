@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_paired_domains_autosavedInformation",
+  "records": [
+    {
+      "key": "localNetworkExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localNetworkLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localNetworkMatchesURL",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userSystemExpanded",
+      "kind": "value",
+      "value": ["~H/Library/Autosave Information"]
+    },
+    {
+      "key": "userSystemLiteral",
+      "kind": "value",
+      "value": ["~/Library/Autosave Information"]
+    },
+    {
+      "key": "userSystemMatchesURL",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "userLocalExpanded",
+      "kind": "value",
+      "value": ["~H/Library/Autosave Information"]
+    },
+    {
+      "key": "userLocalLiteral",
+      "kind": "value",
+      "value": ["~/Library/Autosave Information"]
+    },
+    {
+      "key": "userLocalMatchesURL",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56c4a01505b28b3cf3a77364b04dd233c5a55fc89bee721f3ae1af645a2cef34"
+}

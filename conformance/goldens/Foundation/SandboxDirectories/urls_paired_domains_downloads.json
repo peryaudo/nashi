@@ -1,0 +1,52 @@
+{
+  "probe": "Foundation/SandboxDirectories/urls_paired_domains_downloads",
+  "records": [
+    {
+      "key": "localNetworkCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "localNetwork",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userSystemCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "userSystem",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Downloads"
+        }
+      ]
+    },
+    {
+      "key": "userLocalCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "userLocal",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Downloads"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19ca071b52eea532b1e798e36ed0358340fa33a53bb12439fa8338da233dead9"
+}

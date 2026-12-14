@@ -1,0 +1,52 @@
+{
+  "probe": "Foundation/SandboxDirectories/urls_paired_domains_music",
+  "records": [
+    {
+      "key": "localNetworkCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "localNetwork",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userSystemCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "userSystem",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Music"
+        }
+      ]
+    },
+    {
+      "key": "userLocalCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "userLocal",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Music"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d0a8821823a07a380c99b6a8705bfdaca5b83a2190ae2d953747f3469d40238"
+}

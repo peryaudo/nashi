@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_paired_domains_applicationSupport",
+  "records": [
+    {
+      "key": "localNetworkExpanded",
+      "kind": "value",
+      "value": ["OUT:/Library/Application Support", "OUT:/Network/Library/Application Support"]
+    },
+    {
+      "key": "localNetworkLiteral",
+      "kind": "value",
+      "value": ["OUT:/Library/Application Support", "OUT:/Network/Library/Application Support"]
+    },
+    {
+      "key": "localNetworkMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "userSystemExpanded",
+      "kind": "value",
+      "value": ["~H/Library/Application Support", "OUT:/Library/Application Support"]
+    },
+    {
+      "key": "userSystemLiteral",
+      "kind": "value",
+      "value": ["~/Library/Application Support", "OUT:/Library/Application Support"]
+    },
+    {
+      "key": "userSystemMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "userLocalExpanded",
+      "kind": "value",
+      "value": ["~H/Library/Application Support", "OUT:/Library/Application Support"]
+    },
+    {
+      "key": "userLocalLiteral",
+      "kind": "value",
+      "value": ["~/Library/Application Support", "OUT:/Library/Application Support"]
+    },
+    {
+      "key": "userLocalMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46e2b3ead040fb6a069e20cc9fa91d9f3fb0ebd980f7f8ab79f590d3f3d1b9b0"
+}

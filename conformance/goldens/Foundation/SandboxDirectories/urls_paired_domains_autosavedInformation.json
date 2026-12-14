@@ -1,0 +1,52 @@
+{
+  "probe": "Foundation/SandboxDirectories/urls_paired_domains_autosavedInformation",
+  "records": [
+    {
+      "key": "localNetworkCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "localNetwork",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userSystemCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "userSystem",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Library/Autosave Information"
+        }
+      ]
+    },
+    {
+      "key": "userLocalCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "userLocal",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Library/Autosave Information"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1b650b0086f5cef7227dce00d39e19b6ca2ffe9a2bd16013e00c81244454377"
+}

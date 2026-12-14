@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_paired_domains_user",
+  "records": [
+    {
+      "key": "localNetworkExpanded",
+      "kind": "value",
+      "value": ["OUT:/Users", "OUT:/Network/Users"]
+    },
+    {
+      "key": "localNetworkLiteral",
+      "kind": "value",
+      "value": ["OUT:/Users", "OUT:/Network/Users"]
+    },
+    {
+      "key": "localNetworkMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "userSystemExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userSystemLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userSystemMatchesURL",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userLocalExpanded",
+      "kind": "value",
+      "value": ["OUT:/Users"]
+    },
+    {
+      "key": "userLocalLiteral",
+      "kind": "value",
+      "value": ["OUT:/Users"]
+    },
+    {
+      "key": "userLocalMatchesURL",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "633cbaeb43f73740b9a0c9f5fdc4276425c841c6858b436163cae203aaf8966e"
+}

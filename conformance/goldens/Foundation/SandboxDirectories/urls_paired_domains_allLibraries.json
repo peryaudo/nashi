@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/SandboxDirectories/urls_paired_domains_allLibraries",
+  "records": [
+    {
+      "key": "localNetworkCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "localNetwork",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:/Library"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:/Developer"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:/Network/Library"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:/Network/Developer"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69632656cfaba2dab4c0afb907a9f05a8cd0c5fd179565ce1a702397f7bd13ec"
+}

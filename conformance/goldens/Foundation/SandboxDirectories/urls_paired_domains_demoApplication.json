@@ -1,0 +1,77 @@
+{
+  "probe": "Foundation/SandboxDirectories/urls_paired_domains_demoApplication",
+  "records": [
+    {
+      "key": "localNetworkCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "localNetwork",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:/Applications/Demos"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:/Network/Applications/Demos"
+        }
+      ]
+    },
+    {
+      "key": "userSystemCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "userSystem",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Applications/Demos"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:/Applications/Demos"
+        }
+      ]
+    },
+    {
+      "key": "userLocalCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "userLocal",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Applications/Demos"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:/Applications/Demos"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e9473fdfcc5be75b597de784605874fe4f804c5339bf643700fd52512f0b25c"
+}

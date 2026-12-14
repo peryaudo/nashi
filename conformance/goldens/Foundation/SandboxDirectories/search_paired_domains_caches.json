@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_paired_domains_caches",
+  "records": [
+    {
+      "key": "localNetworkExpanded",
+      "kind": "value",
+      "value": ["OUT:/Library/Caches"]
+    },
+    {
+      "key": "localNetworkLiteral",
+      "kind": "value",
+      "value": ["OUT:/Library/Caches"]
+    },
+    {
+      "key": "localNetworkMatchesURL",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "userSystemExpanded",
+      "kind": "value",
+      "value": ["~H/Library/Caches", "OUT:/System/Library/Caches"]
+    },
+    {
+      "key": "userSystemLiteral",
+      "kind": "value",
+      "value": ["~/Library/Caches", "OUT:/System/Library/Caches"]
+    },
+    {
+      "key": "userSystemMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "userLocalExpanded",
+      "kind": "value",
+      "value": ["~H/Library/Caches", "OUT:/Library/Caches"]
+    },
+    {
+      "key": "userLocalLiteral",
+      "kind": "value",
+      "value": ["~/Library/Caches", "OUT:/Library/Caches"]
+    },
+    {
+      "key": "userLocalMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a7eb4833ef75799a6010601634db08dda68e65cca24c97d05fa2f8c5f4eaed3"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_paired_domains_itemReplacement",
+  "records": [
+    {
+      "key": "localNetworkExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localNetworkLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localNetworkMatchesURL",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userSystemExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userSystemLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userSystemMatchesURL",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userLocalExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userLocalLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userLocalMatchesURL",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6f4aa4ebf0299765fb3667705ab40c47b372972c32ea88783d0e19368039f6f"
+}

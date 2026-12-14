@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/SandboxDirectories/urls_paired_domains_trash",
+  "records": [
+    {
+      "key": "localNetworkCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "localNetwork",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userSystemCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "userSystem",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userLocalCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "userLocal",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee5c444f990a197e1ed96322994e2833feac12132bf9b375ff44fc81ade7cca9"
+}

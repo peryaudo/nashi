@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/SandboxDirectories/urls_paired_domains_application",
+  "records": [
+    {
+      "key": "localNetworkCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "localNetwork",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:/Applications"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:/Network/Applications"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0faa3c5277d82017e8a16cb5d5a7e461b376497a1561b0365c5752002892df10"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_paired_domains_adminApplication",
+  "records": [
+    {
+      "key": "localNetworkExpanded",
+      "kind": "value",
+      "value": ["OUT:/Applications/Utilities", "OUT:/Network/Applications/Utilities"]
+    },
+    {
+      "key": "localNetworkLiteral",
+      "kind": "value",
+      "value": ["OUT:/Applications/Utilities", "OUT:/Network/Applications/Utilities"]
+    },
+    {
+      "key": "localNetworkMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "userSystemExpanded",
+      "kind": "value",
+      "value": ["~H/Applications/Utilities", "OUT:/Applications/Utilities", "OUT:/System/Cryptexes/App/System/Applications/Utilities"]
+    },
+    {
+      "key": "userSystemLiteral",
+      "kind": "value",
+      "value": ["~/Applications/Utilities", "OUT:/Applications/Utilities", "OUT:/System/Cryptexes/App/System/Applications/Utilities"]
+    },
+    {
+      "key": "userSystemMatchesURL",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "userLocalExpanded",
+      "kind": "value",
+      "value": ["~H/Applications/Utilities", "OUT:/Applications/Utilities"]
+    },
+    {
+      "key": "userLocalLiteral",
+      "kind": "value",
+      "value": ["~/Applications/Utilities", "OUT:/Applications/Utilities"]
+    },
+    {
+      "key": "userLocalMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ea9e00d60b12a53086459869e974cc42b0edba9b48132b4525c18e584a365ed"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_paired_domains_allLibraries",
+  "records": [
+    {
+      "key": "localNetworkExpanded",
+      "kind": "value",
+      "value": ["OUT:/Library", "OUT:/Developer", "OUT:/Network/Library", "OUT:/Network/Developer"]
+    },
+    {
+      "key": "localNetworkLiteral",
+      "kind": "value",
+      "value": ["OUT:/Library", "OUT:/Developer", "OUT:/Network/Library", "OUT:/Network/Developer"]
+    },
+    {
+      "key": "localNetworkMatchesURL",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8c8a3b5830dc0d2436b4b3c27bc6d176332c5743187dc7f576ed0a1a2612cb7"
+}

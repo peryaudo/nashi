@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_paired_domains_inputMethods",
+  "records": [
+    {
+      "key": "localNetworkExpanded",
+      "kind": "value",
+      "value": ["OUT:/Library/Input Methods", "OUT:/Network/Library/Input Methods"]
+    },
+    {
+      "key": "localNetworkLiteral",
+      "kind": "value",
+      "value": ["OUT:/Library/Input Methods", "OUT:/Network/Library/Input Methods"]
+    },
+    {
+      "key": "localNetworkMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "userSystemExpanded",
+      "kind": "value",
+      "value": ["~H/Library/Input Methods", "OUT:/System/Library/Input Methods", "OUT:/System/Cryptexes/App/System/Library/Input Methods"]
+    },
+    {
+      "key": "userSystemLiteral",
+      "kind": "value",
+      "value": ["~/Library/Input Methods", "OUT:/System/Library/Input Methods", "OUT:/System/Cryptexes/App/System/Library/Input Methods"]
+    },
+    {
+      "key": "userSystemMatchesURL",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "userLocalExpanded",
+      "kind": "value",
+      "value": ["~H/Library/Input Methods", "OUT:/Library/Input Methods"]
+    },
+    {
+      "key": "userLocalLiteral",
+      "kind": "value",
+      "value": ["~/Library/Input Methods", "OUT:/Library/Input Methods"]
+    },
+    {
+      "key": "userLocalMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d63bb21fbd4405f038c69c75418495465f92fbe01bed3474d6281326f08418c6"
+}

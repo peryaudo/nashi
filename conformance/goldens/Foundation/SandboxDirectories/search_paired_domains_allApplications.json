@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_paired_domains_allApplications",
+  "records": [
+    {
+      "key": "localNetworkExpanded",
+      "kind": "value",
+      "value": ["OUT:/Applications", "OUT:/Applications/Utilities", "OUT:/Developer/Applications", "OUT:/Applications/Demos", "OUT:/Network/Applications", "OUT:/Network/Applications/Utilities", "OUT:/Network/Developer/Applications", "OUT:/Network/Applications/Demos"]
+    },
+    {
+      "key": "localNetworkLiteral",
+      "kind": "value",
+      "value": ["OUT:/Applications", "OUT:/Applications/Utilities", "OUT:/Developer/Applications", "OUT:/Applications/Demos", "OUT:/Network/Applications", "OUT:/Network/Applications/Utilities", "OUT:/Network/Developer/Applications", "OUT:/Network/Applications/Demos"]
+    },
+    {
+      "key": "localNetworkMatchesURL",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc35b575ab9ce0cd4f3221689915f96ea54b5f33e2fb1e45e3f21516f9a20197"
+}

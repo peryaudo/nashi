@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_paired_domains_preferencePanes",
+  "records": [
+    {
+      "key": "localNetworkExpanded",
+      "kind": "value",
+      "value": ["OUT:/Library/PreferencePanes"]
+    },
+    {
+      "key": "localNetworkLiteral",
+      "kind": "value",
+      "value": ["OUT:/Library/PreferencePanes"]
+    },
+    {
+      "key": "localNetworkMatchesURL",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "userSystemExpanded",
+      "kind": "value",
+      "value": ["~H/Library/PreferencePanes", "OUT:/System/Library/PreferencePanes", "OUT:/System/Cryptexes/App/System/Library/PreferencePanes"]
+    },
+    {
+      "key": "userSystemLiteral",
+      "kind": "value",
+      "value": ["~/Library/PreferencePanes", "OUT:/System/Library/PreferencePanes", "OUT:/System/Cryptexes/App/System/Library/PreferencePanes"]
+    },
+    {
+      "key": "userSystemMatchesURL",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "userLocalExpanded",
+      "kind": "value",
+      "value": ["~H/Library/PreferencePanes", "OUT:/Library/PreferencePanes"]
+    },
+    {
+      "key": "userLocalLiteral",
+      "kind": "value",
+      "value": ["~/Library/PreferencePanes", "OUT:/Library/PreferencePanes"]
+    },
+    {
+      "key": "userLocalMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9a7ac0298a4d0fff05af04129a26d0ea3d7fb9b2e9c69cfcbc45c1e774b454b"
+}

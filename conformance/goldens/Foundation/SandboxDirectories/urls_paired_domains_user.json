@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/SandboxDirectories/urls_paired_domains_user",
+  "records": [
+    {
+      "key": "localNetworkCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "localNetwork",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:/Users"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:/Network/Users"
+        }
+      ]
+    },
+    {
+      "key": "userSystemCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "userSystem",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userLocalCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "userLocal",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:/Users"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68aed273301abff839dbc846248d5bb3b7f9cf96b3315a3383c7267c8efc7a52"
+}
