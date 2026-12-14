@@ -1753,8 +1753,8 @@ The unlocalized comparison and percent-encoding files live under `ThirdParty/swi
   `StringConversion`. The strict decoder is shared with `PropertyListText.swift`
   (ADR-0134). Windows Latin 1 decoding also uses the property-list code-page validation.
   ICU reports maximum widths of two bytes for Shift JIS and three for Japanese EUC.
-  E13 to E15 record that the simulator's Japanese EUC writes ASCII, JIS X 0201
-  kana and JIS X 0208 and rejects 0x8F as a lead byte. Differences are listed
+  E13 to E15 record Japanese EUC samples of ASCII, JIS X 0201 kana and JIS X 0208,
+  and a rejected sequence beginning with 0x8F. Differences are listed
   in [known gaps](../../known-gaps.md#foundationstring).
 - `String` conforms to `CVarArg` by the string object it bridges to, autoreleased.
 
@@ -1882,13 +1882,14 @@ Answered by the oracle run (public goldens), as the implementation uses them:
   `CFStringGetMaximumSizeForEncoding` in `CFString.c`.
   Oracle answers: the simulator contradicts that for Shift JIS. It is twice the UTF-16 length
   for Shift JIS (`"\u{3042}a"` gives 4, `"abc"` 6) and the UTF-16 length for Windows Latin 1
-  (`"\u{3042}a"` gives 2) (`maximumLengthOfBytes_shift_jis`). Nashi now takes these answers.
+  (`"\u{3042}a"` gives 2) (`maximumLengthOfBytes_shift_jis`). Nashi uses ICU's converter
+  widths for these encodings.
 - E13. `canBeConverted(to: .japaneseEUC)`: Oracle answers: true for `"\u{3042}\u{30AB}"`
   (JIS X 0208 kana), U+03B1 (JIS X 0208 Greek) and `"abc"`, false for U+00E9
   (`canBeConverted_euc_jp_kana`). U+30A2 and `"abc"` are convertible, U+1F600 is not
-  (`canBeConverted_japanese_euc_other`). U+00E9 is in JIS X 0212 alone, so the simulator's Japanese EUC
-  does not write code set 3; Nashi writes the code sets 0 to 2 only. That code set 2 (JIS X 0201
-  kana, byte 0x8E) is written is settled by E14.
+  (`canBeConverted_japanese_euc_other`). U+00E9 is the tested JIS X 0212 example.
+  E14 records convertible samples in code set 2 (JIS X 0201 kana, byte 0x8E).
+  The target takes its repertoire from ICU's EUC-JP converter.
 
 - E14. (first listed as X12) Japanese EUC beyond E13: Oracle answers: U+FF71 alone and
   `"\u{FF71}\u{FF72}\u{FF73}"` can be converted, as can U+30A2
@@ -1896,8 +1897,9 @@ Answered by the oracle run (public goldens), as the implementation uses them:
   `A4 A2` reads as U+3042 and `8E B1` as U+FF71 (`init_data_euc_jp_code_set_3`);
   `maximumLengthOfBytes(using: .japaneseEUC)` is 6 for `"\u{3042}a"`, 9 for `"abc"` and 0 for
   `""` (`maximumLengthOfBytes_euc_jp`), three times the UTF-16 length, where the simulator
-  contradicts the default of 1 of `CFStringGetMaximumSizeForEncoding`. Nashi takes these answers:
-  code set 2 is written and read, code set 3 is not read, and the factor is 3.
+  contradicts the default of 1 of `CFStringGetMaximumSizeForEncoding`. The target uses
+  the ICU converter's three-byte maximum and its own code-set mappings. The code-set
+  differences are listed in [known gaps](../../known-gaps.md#foundationstring).
 - E15. Shift JIS and Japanese EUC. The oracle recorded all single bytes
   (`shift_jis_decode_single_bytes`, `euc_jp_decode_single_bytes`) and all 65,536 ordered byte
   pairs per encoding (`shift_jis_decode_pairs_full_*`, `euc_jp_decode_pairs_full_*`). In both
