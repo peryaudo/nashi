@@ -278,7 +278,7 @@ answer that file, the URL is a file URL whose `path` equals the path form and st
 - A-C3 Spellings `dir/`, `root//Sample.bundle`, `root/./Sample.bundle`,
   `root/sibling/../Sample.bundle` and a path through a symbolic link to `root` all answer the
   very bundle (`===`) made from the plain path, and its `bundlePath` is the plain path, not the
-  input. The path and URL path are recorded relative to the fixture
+  input. Both `bundlePath` and `bundleURL.path` record `Sample.bundle` relative to the fixture
   [G:path_spelling_trailing_slash] [G:path_spelling_double_slash] [G:path_spelling_dot]
   [G:path_spelling_parent] [G:path_spelling_symlink].
 - A-C4 Reuse: two `init(path:)`, `init(path:)` and `init(url:)`, and two `init(url:)` calls of
@@ -320,8 +320,8 @@ answer that file, the URL is a file URL whose `path` equals the path form and st
   `path(forAuxiliaryExecutable:)` and `url(forAuxiliaryExecutable:)` answer an existing file at
   the top of the bundle and `nil` for a missing name [G:executable_present]
   [G:executable_missing].
-- A-L4 `Bundle.main`: `resourcePath` equals `bundlePath`; the executable has the running app's
-  executable name. The four other paths are `/Frameworks`, `/SharedFrameworks`,
+- A-L4 `Bundle.main`: `resourcePath` equals `bundlePath`. The last component of `executablePath`
+  matches the last component of the app's launch argument. The four other paths are `/Frameworks`, `/SharedFrameworks`,
   `/SharedSupport`, `/PlugIns`; every URL form is present and agrees with its path [G:layout_main].
 
 - A-L5 In the Contents layout both the executable named in the plist and the auxiliary executable
@@ -342,11 +342,11 @@ answer that file, the URL is a file URL whose `path` equals the path form and st
   value, `localizedInfoDictionary` holds only the strings file's keys; without strings files
   `localizedInfoDictionary` is `nil`; a missing key answers `nil` [G:info_localized]
   [G:info_plain].
-- A-I5 Value kinds through `object(forInfoDictionaryKey:)`: strings, integers (as `NSNumber`,
-  value 17), reals (`NSNumber`, 2.5), Booleans (`NSNumber` whose Boolean test holds), dates (the
-  same instant), data (the same bytes), arrays and dictionaries (the same contents). The probe
-  distinguishes numeric kinds by the XML property list elements written for the values
-  [G:info_value_kinds].
+- A-I5 Values read through `object(forInfoDictionaryKey:)` include the string `sample`, the
+  integer `17`, the real `2.5`, the Boolean `true`, the date 120 seconds after the reference
+  date, the bytes `[0, 3, 255]`, the array `["one", "two"]`, and the dictionary
+  `["field": "value"]`. Serializing the numeric values to an XML property list records their
+  kinds as `integer`, `real`, and `boolean`, respectively [G:info_value_kinds].
 
 ### Resource lookup
 
