@@ -210,7 +210,9 @@ def finding_number_error(answer, key, available):
 
     def describe(value):
         # Malformed fields can contain arbitrary text, including protected probe details.
-        return repr(value) if type(value) in (int, float, bool, type(None)) else f"<{type(value).__name__}>"
+        if type(value) in (int, float, bool, type(None)):
+            return repr(value)
+        return {str: "<string>", list: "<array>", dict: "<object>"}.get(type(value), "<invalid>")
 
     given = "[" + ", ".join(map(describe, numbers)) + "]" if isinstance(numbers, list) else describe(numbers)
     return f"{reason}. Refused {key}: {given}. {finding_number_task(key, available)}"
