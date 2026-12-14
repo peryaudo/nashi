@@ -379,6 +379,12 @@ Coding
   observed discriminator values with a valid fixed-locale identifier. It records whether
   decoding rejects the payload, returns that fixed locale, or restores a current locale.
   The holdout checks the same behavior with a different identifier and integer.
+- U56. Decode a Locale with the non-pinned identifier `fr_FR` and each known `current`
+  discriminator in its own payload. The fixed, current and autoupdating discriminator probes
+  record the resulting identifier and equality with the payload locale, the pinned current
+  locale and the autoupdating locale. This distinguishes taking the identifier from the
+  payload, restoring the pinned identifier and rejecting a conflicting payload. The holdout
+  checks the current discriminator with a different identifier.
 - U26. `NSLocale` through `NSKeyedArchiver` with secure coding: the archive's keys and class
   names (`$classes`), the decoded `localeIdentifier`, `NSLocale.supportsSecureCoding`, and
   whether `copy()` returns the same object (`===`).
