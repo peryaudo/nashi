@@ -266,11 +266,15 @@ class Driver:
         self.log("stopped by a signal")
         os._exit(143)
 
-    def protected_state(self):
+    def item_worktree(self):
         wt = ROOT / ".worktrees" / self.slug
         # Without the linked worktree's .git file, git could inspect the root instead.
         if wt.is_symlink() or not wt.is_dir() or not regular(wt / ".git"):
             raise Stuck(f"missing item worktree: .worktrees/{self.slug}")
+        return wt
+
+    def protected_state(self):
+        wt = self.item_worktree()
 
         def git(*args, deleted=False):
             ran = subprocess.run(["git", "-C", wt, *args], capture_output=True)
@@ -720,6 +724,7 @@ class Driver:
         if self.journal is not None:
             self.journal.invalidate(title)
         if directory is not None:
+            self.item_worktree()
             patch = self.patch_id(directory)
             self.log(f"entered phase {title} patch-id {patch or '(empty)'}")
         self.log("phase " + title)
