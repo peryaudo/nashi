@@ -558,16 +558,21 @@ The overlay's storage and forwarding details are historical implementation detai
   field names and the cited documentation gives no exhaustive canonicalization
   table. The oracle result will establish the behavior of the sampled inputs.
 
+- `coding_archive_header_spelling_matrix` records an initial lowercase set,
+  an initial mixed-case set and a mixed-case append after a set for 30 field
+  names. The initial lowercase `accept` is `Accept` in the public dictionary,
+  outer archive and decoded payload. Initial lowercase `www-authenticate`
+  becomes `Www-Authenticate` in the public dictionary, while `accept-charset`,
+  `te` and `x-probe-field` retain their lowercase spelling there.
+
 ### Not probed
 
-- U37, U39, U55 and U56 record cases where the simulator retains `Accept`.
-  They do not establish the rule for an initial lowercase `accept` or which
-  other standard fields follow the same rule. A first lowercase write and
-  matched set/append sequences starting with both lowercase and conventional
-  spellings of standard and custom fields would distinguish these cases.
-  Record the public dictionary, outer archive and decoded payload after each
-  write. Where the distinction is unresolved, the target applies its general
-  header spelling rule and archives the stored spelling.
+- The spelling matrix does not establish what determines membership in the
+  canonicalized set. Initial lowercase and mixed-case writes for standard
+  fields outside the matrix, including `Content-Location`, `Last-Modified`,
+  `Vary` and `Warning`, would test whether canonicalization extends to those
+  fields. Until the rule or complete set is established, the target applies
+  its general header spelling rule and archives the stored spelling.
 
 - The UID probes mask both addresses. The target uses the UID object address
   and a shared type address for the two positions.
