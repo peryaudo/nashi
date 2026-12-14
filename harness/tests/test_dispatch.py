@@ -5209,9 +5209,12 @@ class DispatcherWatchTest(Scratch):
         self.assertLess(commit["at"], recovered[0])
 
     def test_git_records_reads_closures_and_nightly_subject_from_main(self):
+        stamp = datetime.fromtimestamp(self.now, timezone.utc).isoformat()
+
         def commit(subject, *paths):
             git(self.root, "add", "--", *paths)
-            git(self.root, "commit", "-qm", subject, "--", *paths)
+            with patch.dict(os.environ, GIT_AUTHOR_DATE=stamp, GIT_COMMITTER_DATE=stamp):
+                git(self.root, "commit", "-qm", subject, "--", *paths)
             return git(self.root, "rev-parse", "HEAD").strip()
 
         backlog = Path(self.root, "BACKLOG.md")
@@ -5222,6 +5225,8 @@ class DispatcherWatchTest(Scratch):
         deletion = commit("[M4][backlog] Close Demo/Deleted", "BACKLOG.md")
         backlog.write_text(f"# Backlog\n{LINE.replace('[ ]', '[x]', 1)}")
         checked = commit("[M4][backlog] Check off the demo", "BACKLOG.md")
+        backlog.write_text(f"# Backlog\n{LINE}")
+        requeued = commit("[M4][backlog] Re-queue the demo", "BACKLOG.md")
 
         status_path = "conformance/STATUS.json"
         write(Path(self.root, status_path), "{}\n")
@@ -5229,10 +5234,10 @@ class DispatcherWatchTest(Scratch):
         write(Path(self.root, "notes"), "retry\n")
         commit("[M4][nightly] Record the full run of 2026-12-14 (retry pending)", "notes")
 
-        changes, nightlies, status = self.watch.git_records(self.root, "main", 0)
-        self.assertEqual([(row["commit"], row["closed"], row["queued"]) for row in changes[-2:]],
-                         [(deletion, ["Demo/Deleted"], []), (checked, [ITEM], [])])
-        self.assertEqual(status["commit"], nightly)
+        changes, nightlies, status = self.watch.git_records(self.root, "main", self.now - self.watch.LOOKBACK)
+        self.assertEqual([(row["commit"], row["closed"], row["queued"]) for row in changes[-3:]],
+                         [(deletion, ["Demo/Deleted"], []), (checked, [ITEM], []), (requeued, [], [ITEM])])
+        self.assertEqual(status, dict(commit=nightly, at=int(self.now)))
         self.assertEqual(nightlies, [dict(status, date="2026-12-14")])
 
     def test_status_stays_quiet_without_due_work_and_during_normal_nightly(self):
