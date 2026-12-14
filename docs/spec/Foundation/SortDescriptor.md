@@ -322,6 +322,25 @@ string comparator defaults. Default string ordering uses lowercase ASCII words w
 runs. The default-locale checks compare locale values directly and do not record the host
 locale identifier.
 
+The following public probes await oracle goldens:
+
+- `nil_object_boxed_integer` checks nil placement for a KVC-backed `NSNumber?` holding
+  an integer through the `compare:` selector, in both orders and for two nil values.
+- `string_locale_collation` and `string_literal_collation` compare “ä” with “z” in
+  Swedish and German. `string_width_insensitive` and `string_diacritic_insensitive`
+  compare fullwidth “Ａ” with “A” and “é” with “e”, respectively, with and without each
+  option in en_US_POSIX. `string_standard_forced_ordering` checks the sign of the
+  localized-standard comparison for “A2” vs “a2” and “a02” vs “a2”. These pairs
+  exercise case and numeric ties with the same base letter. The standard comparator
+  uses the current locale by definition (D9).
+- `comparable_infinity` and `object_double_infinity` compare both infinities with a
+  finite Double and each other, and compare positive infinity with itself.
+  `object_double_nan` compares NaN with a finite KVC-backed Double in both operand
+  orders and compares two NaNs.
+- `decode_selector_object` and `decode_selector_struct` record decoding acceptance or
+  the error category for the `compare:` payload with and without its key. The fixture
+  uses the payload recorded by `encode_object_value`. The probes stop at decoding.
+
 Holdout coverage includes stability, order mutation, nil placement, numeric string ordering,
 coding, selector conversion, comparator chains, explicit-locale string comparison, and
 compilation of the optional scalar and value-type descriptor overloads. These behaviors each
@@ -336,25 +355,10 @@ stored property of the same class (expected to end).
 
 ## Not probed
 
-- Nil placement for the `NSObject` `Int?` overload awaits a KVC-backed optional scalar
-  fixture. Its declaration has a compile probe. Runtime probes cover nil placement for
-  `NSObject` optional strings and Swift optional integers.
-- The default string probes distinguish numeric from lexical ordering. Localized case
-  ordering uses an explicit locale in the custom string comparator probe.
-- For explicit locales, the public comparison covers case and numeric options together
-  in en_US_POSIX. To distinguish locale-specific collation from unlocalized comparison,
-  compare “ä” with “z” in sv_SE and de_DE. Compare fullwidth “Ａ” with “A” under
-  width-insensitive comparison, and “é” with “e” under diacritic-insensitive comparison.
-  The implementation compares literally without locale collation when .literal is requested.
-  Comparing “ä” and “z” in sv_SE and de_DE with .literal would distinguish that choice.
-  To check the forced tie-break, compare “A2” with “a2” and “a02” with “a2” using
-  localized-standard comparison.
-- The public numeric edge probes cover NaN in Swift comparisons. Comparing positive and
-  negative infinity with finite values, and NaN through KVC-backed Double properties,
-  would cover the remaining floating-point cases.
-- Decoding selector-based descriptors without a KVC key, or into a struct type, is
-  unprobed. Decode the same selector payload with and without the key field into both
-  a struct descriptor and an NSObject descriptor.
+- The direct `NSObject` optional primitive key-path initializers have compile coverage.
+  A runtime fixture needs a Swift optional primitive key path with a KVC key string
+  (O6 and O7). The boxed integer probe reaches the selector through a nullable
+  Objective-C object property and the public descriptor conversion (D8 and O9).
 - Whether `SortComparator.localized` and `String.StandardComparator.localized` follow a change of
   the current locale made after first use (both are fixed objects in [OSS-STR]); settling it needs
   a probe that compares `"ä"` and `"z"` under two locales, which the oracle app cannot set at run
