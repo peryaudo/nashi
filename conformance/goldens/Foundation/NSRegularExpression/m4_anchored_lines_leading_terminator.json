@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/NSRegularExpression/m4_anchored_lines_leading_terminator",
+  "records": [
+    {
+      "key": "lines \"^b\" \"\\nb\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "lines \"^b\" \"\\r\\nb\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "lines \"^b\" \"\\rb\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "lines \"^b\" \" b\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "lines \"^b\" \"\\n\\nb\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "unix \"^b\" \"\\nb\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "unix \"^b\" \"\\r\\nb\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "unix \"^b\" \"\\rb\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "unix \"^b\" \" b\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "unix \"^b\" \"\\n\\nb\"",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7141fa535c74125ccfa13dea3fb60920898fa2fdc3b9becf69e7248269e246ea"
+}

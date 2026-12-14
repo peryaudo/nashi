@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_anchored_lines",
+  "records": [
+    {
+      "key": "lines \"^y\" \" y\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "lines \"^y\" \"y\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "lines \"^y\" \"q y\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "lines \"[yz]\" \"z\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "lines \"yz\" \"q\\r\\nyz\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "lines \"z\" \"\\rz\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "unix \"^y\" \" y\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "unix \"^y\" \"y\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "unix \"^y\" \"q y\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "unix \"[yz]\" \"z\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "unix \"yz\" \"q\\r\\nyz\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "unix \"z\" \"\\rz\"",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6a9fab7608e4b64038e3a5ed1588705e2e10fc8bceece7bc7bdcc0190d2fabe"
+}

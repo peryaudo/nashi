@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/NSRegularExpression/m4_anchored_lines_later_line",
+  "records": [
+    {
+      "key": "lines \"^b\" \"a\\nb\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "lines \"^b\" \"a\\r\\nb\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "lines \"^b\" \"a\\rb\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "lines \"^a\" \"a\\na\"",
+      "kind": "value",
+      "value": ["{0, 1}"]
+    },
+    {
+      "key": "lines \"^a\\\\n\" \"a\\na\\n\"",
+      "kind": "value",
+      "value": ["{0, 2}", "{2, 2}"]
+    },
+    {
+      "key": "lines \"^a\\\\r\" \"a\\r\\na\\r\"",
+      "kind": "value",
+      "value": ["{0, 2}"]
+    },
+    {
+      "key": "unix \"^b\" \"a\\nb\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "unix \"^b\" \"a\\r\\nb\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "unix \"^b\" \"a\\rb\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "unix \"^a\" \"a\\na\"",
+      "kind": "value",
+      "value": ["{0, 1}"]
+    },
+    {
+      "key": "unix \"^a\\\\n\" \"a\\na\\n\"",
+      "kind": "value",
+      "value": ["{0, 2}", "{2, 2}"]
+    },
+    {
+      "key": "unix \"^a\\\\r\" \"a\\r\\na\\r\"",
+      "kind": "value",
+      "value": ["{0, 2}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2eacedd361950157392b54df89dbcbecb5e88ba578a591b567e1ebf6bcde8356"
+}

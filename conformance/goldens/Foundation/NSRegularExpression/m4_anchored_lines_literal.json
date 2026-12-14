@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/NSRegularExpression/m4_anchored_lines_literal",
+  "records": [
+    {
+      "key": "lines \"b\" \"ab\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "lines \"b\" \"\\nb\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "lines \"b\" \"\\r\\nb\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "lines \"bc\" \"a\\nbc\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "lines \"bc\" \" bc\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "lines \"\\\\n\" \"a\\n\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "unix \"b\" \"ab\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "unix \"b\" \"\\nb\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "unix \"b\" \"\\r\\nb\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "unix \"bc\" \"a\\nbc\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "unix \"bc\" \" bc\"",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "unix \"\\\\n\" \"a\\n\"",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d76f5a4c6833f8b9191aa64b663d6fb074524ef9a36cc140ef8f21b052f906ae"
+}

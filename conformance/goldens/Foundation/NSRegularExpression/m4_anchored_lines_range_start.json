@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSRegularExpression/m4_anchored_lines_range_start",
+  "records": [
+    {
+      "key": "\"a\\nb\" 1",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "\"a\\nb\" 2",
+      "kind": "value",
+      "value": ["{2, 1}"]
+    },
+    {
+      "key": "\"a\\r\\nb\" 1",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "\"a\\r\\nb\" 2",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "\"a\\r\\nb\" 3",
+      "kind": "value",
+      "value": ["{3, 1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3f2d83e47a151ad4d6ec16ac281616af72ead3678918de43accf634bfaa5a61"
+}
