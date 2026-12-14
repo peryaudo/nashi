@@ -1869,7 +1869,11 @@ Answered by the oracle run (public goldens), as the implementation uses them:
   Oracle answers: the simulator contradicts the signed reading. With `en_US`, `%u` of
   `-1 as Int32` and `%lu` of `UInt.max` are both written `18,446,744,073,709,551,615`, grouped
   by the locale; `%u` of `7 as Int32` is `7`; without a locale `%u` of `-1 as Int32` is
-  `4294967295` (`format_locale_unsigned_negative`).
+  `4294967295` (the cases now in `format_locale_unsigned_negative_and_max`).
+  For `-1 as Int32`, the simulator writes `18,446,744,073,709,551,615` for each
+  of `%hhu`, `%hu` and `%u` with `en_US`. With a nil locale the same fields
+  write `255`, `65535` and `4294967295` respectively
+  (`format_locale_unsigned_negative`).
   With `en_US`, both `%hu` and `%hhu` write `-1` as `18,446,744,073,709,551,615` and
   `-2` as `18,446,744,073,709,551,614`. With arguments 65537 and 257 respectively they
   write `1 1` (all arguments `Int32`, `format_locale_short_unsigned`). Nashi truncates
