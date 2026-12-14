@@ -452,6 +452,12 @@ The probe names below are relative to Foundation/NSItemProvider.
   `file_loader_fallback` records a URL and false in-place status for a data representation.
   `data_load_handler_error` records a provider error -1000 naming the type, and
   `data_handler_without_completion` records no delivery during the bounded wait.
+- For U-L10, `data_load_exact_or_conforming` records an exact match winning over an earlier
+  conforming registration. `data_load_conforming_order` and `item_load_conforming_order` record
+  the first conforming registration winning when neither is exact, in both orders.
+  `object_load_conforming_order` records `NSString` loading the UTF-8 representation over the
+  UTF-16 representation in both registration orders. Nashi tries the reader's identifiers in
+  declared order and applies exact and conforming selection for each identifier in turn.
 - For U-R1–R4, `visibility_raw_values` records 0, 1 and 3 and retains unknown raw value 99.
   `error_raw_values` records -1, -1000, -1100 and -1200 and retains raw value 0.
   `file_option_raw_value` records 1. `error_domain` records NSItemProviderErrorDomain.
@@ -781,6 +787,11 @@ The thread probes record whether a callback was observed inline on the main thre
 main-thread flag, and whether a bounded wait can receive it without driving the run loop.
 The inline observation is limited to main-thread callbacks so that it does not depend on
 whether a background callback races the return of the load method.
+
+`loadObject(ofClass:)` has no oracle observation for a conforming match to an earlier reader
+identifier competing with an exact match to a later one. A reader listing `public.plain-text`
+before `public.image` and accepting distinguishable data registered as `public.utf8-plain-text`
+and `public.image` would distinguish the two choices.
 
 Temporary-file probes record the extension, the match with the supplied name, the bytes,
 and removal. They do not compare a generated filename literally. The default of using the first
