@@ -83,3 +83,12 @@ With this round's probes set aside, the run printed public 360/360 PASS; holdout
   January 31, fall-back or year/day).
 - U37: `interval_cutoff_other` (positive intervals only).
 - U38: `language_list_he_IL_short_other`, `language_list_he_IL_full_other`.
+
+## Coverage of the memo's asked items U39-U41
+
+- U39: `collapses_sweep_year_day_before_leap_other`, `collapses_sweep_year_day_after_leap_other`.
+- U40: `language_list_he_IL_long_full_other`, `language_list_he_IL_long_spellOut_other`,
+  `language_list_he_IL_long_short_other`, `language_list_he_IL_long_positional_other` (no holdout
+  for brief or abbreviated).
+- U41: `interval_cutoff_reference_near_limit_other`, `interval_cutoff_reference_past_limit_other`,
+  `interval_cutoff_reference_distant_other`.
