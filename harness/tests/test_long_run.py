@@ -691,6 +691,10 @@ if case == "unmatched-command":
           command="harness/long-run start codex-session-check true",
           aggregated_output="harness/long-run: No such file or directory", exit_code=127))
     sys.exit(0)
+if case == "wrapped-output":
+    event("item.completed", item={"type": "agent_message", "text": "Wrapped tool output"})
+    event("turn.completed")
+    sys.exit(0)
 if case == "no-tools":
     event("item.completed", item={"type": "agent_message", "text": "Shell tool was unavailable"})
     event("turn.completed")
@@ -835,7 +839,8 @@ class CodexSessionCheckTest(unittest.TestCase):
                 ("unmatched-command", 1, "fails", "unmatched command (exit 127): harness/long-run start"),
                 ("undetermined", 75, "undetermined", "usage limit reached"),
                 ("no-tools", 1, "fails", "Shell tool was unavailable"),
-                ("code-mode", 1, "fails", "Wrapped tool output"),
+                ("code-mode", 0, "works", "agreed with the run's exit status"),
+                ("wrapped-output", 1, "fails", "Wrapped tool output"),
                 ("no-wait", 1, "fails", "No successful start and later completed wait"),
                 ("unmatched", 1, "fails", "unmatched command (exit 0): pwd"),
                 ("missing-file", 1, "fails", "missing or invalid long-run exit file")):
@@ -844,7 +849,7 @@ class CodexSessionCheckTest(unittest.TestCase):
                 self.assertEqual((actual_code, answer["status"]), (code, status), answer)
                 self.assertEqual(set(answer), {"status", "reason"})
                 self.assertIn(reason, answer["reason"])
-        self.assertEqual(self.sessions.read_text().splitlines(), ["session"] * 9)
+        self.assertEqual(self.sessions.read_text().splitlines(), ["session"] * 11)
         self.assertEqual(list((self.repo / ".harness").iterdir()), [])
 
     def test_sandbox_preflight_requires_the_detached_run_to_survive(self):
