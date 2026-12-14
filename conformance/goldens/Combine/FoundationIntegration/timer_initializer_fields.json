@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/FoundationIntegration/timer_initializer_fields",
+  "records": [
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": 0.75
+    },
+    {
+      "key": "tolerance",
+      "kind": "value",
+      "value": 0.125
+    },
+    {
+      "key": "run loop",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "default mode",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "options nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "276f2c9048ac9d440bd7b42c56c5f8e6db918590e345b36d788a413a26fe2149"
+}

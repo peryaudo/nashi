@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/compile_foundation_only_json_encoder",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f1c174b230541f079b855eaae7ab02da9ac1aa6ba1ca7f1971fea563e5dd004"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/compile_dispatch_stride",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38fe294e640545b58c599c8ede8403e69ff6a677be1cc375adf6d9389def5b6d"
+}

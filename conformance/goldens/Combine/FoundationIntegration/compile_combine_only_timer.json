@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/compile_combine_only_timer",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4660d3b063d8719ff0f7a48ac5ee7b2432685c5fba875cd14e4cfbff68619eb"
+}

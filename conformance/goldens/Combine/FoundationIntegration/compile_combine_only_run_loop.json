@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/compile_combine_only_run_loop",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddf47eb33d6c0c2c52e6bcd41bf3368103e0721d443cd95d02d3bc8e428a40ad"
+}
