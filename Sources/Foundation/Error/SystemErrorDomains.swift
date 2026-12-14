@@ -180,8 +180,10 @@ internal enum SystemErrorDomains {
                 rendered = floatingFormattingText(number, fallback: String(number))
             case let number as NSNumber:
                 switch number.contents {
-                case .float, .double:
-                    rendered = floatingFormattingText(number.doubleValue, fallback: number.stringValue)
+                case .float(let value):
+                    rendered = floatingFormattingText(value, fallback: String(value))
+                case .double(let value):
+                    rendered = floatingFormattingText(value, fallback: String(value))
                 case .integer, .unsigned:
                     rendered = number.stringValue
                 }
@@ -209,8 +211,11 @@ internal enum SystemErrorDomains {
     private static func floatingFormattingText(_ number: any BinaryFloatingPoint, fallback: @autoclosure () -> String) -> String {
         if number.isNaN { return "NaN" }
         if number.isInfinite { return number.sign == .minus ? "-INF" : "INF" }
-        if number.isZero, number.sign == .minus { return "-0" }
-        if let integer = Int64(exactly: number) { return String(integer) }
+        if number.isZero { return number.sign == .minus ? "-0" : "0" }
+        // Keep integral values in fixed notation within the 17-digit decimal window.
+        if Double(number.magnitude) < 1e17, let integer = Int64(exactly: number) {
+            return String(integer)
+        }
         return fallback().replacingOccurrences(of: "e", with: "E")
     }
 

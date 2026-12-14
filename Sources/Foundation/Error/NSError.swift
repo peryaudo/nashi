@@ -197,7 +197,6 @@ internal enum ErrorText {
             switch number.contents {
             case .float, .double:
                 if scalar == 0 { return "0.0" }
-                if let integer = Int64(exactly: scalar) { return String(integer) }
                 return String(format: "%.17g", scalar)
             case .integer, .unsigned:
                 break

@@ -556,6 +556,11 @@ Probe IDs below refer to the public goldens in
   The `t3_` goldens preserve outside text and return the replacement count.
   Empty matches insert text (`t4_zero_length_replace`), and the expansion offset
   moves the source range while leaving the result intact (`t5_replacement_string_offset1`).
+- T6–T8. String replacement preserves text outside the requested range
+  (`t6_replacing_in_range`) and returns the original text when no match is found
+  (`t7_replacing_no_match`). With `.anchored`, both replacement methods replace
+  only the contiguous prefix of matches in the tested string. The mutable method
+  also reports two replacements (`t8_replacing_anchored`).
 - S1–S4. Pattern escaping inserts a backslash before only the characters in
   `*?+[(){}^$|\./` in the recorded domain. Template escaping differs from the
   documented example and the corelibs behavior summarized above. It escapes only
@@ -639,6 +644,14 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   `1E-07`. The corresponding user-info values are `0.10000000000000001`,
   `0.0001`, `1.0000000000000001e-05` and `9.9999999999999995e-08`
   (`e6_value_double_small`).
+  Native and boxed doubles from `1e17` through `1e19` use scientific notation
+  with uppercase `E` in localized text and lowercase `e` in user info
+  (`e6_value_double_decades`). The doubles at and immediately around the signed
+  64-bit limits also use scientific notation. The double at the positive boundary
+  appears as `9.223372036854776E+18` in localized text and
+  `9.2233720368547758e+18` in user info (`e6_value_double_int64_max`,
+  `e6_value_double_int64_min`). Positive Float and Double zeros appear as
+  `0` in localized text and `0.0` in user info (`e6_value_positive_zero`).
 - E7. Each tested key, code and domain renders the native and boxed values as
   `true`, `+infinity` and `0.10000000149011612` in the user-info portion of
   `description` (the `e7_other_key_`, `e7_other_code_` and `e7_custom_domain_`
@@ -646,6 +659,10 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   as both localized description and failure reason. Cocoa code 2049 and the
   custom domain give the generic localized description with their domain
   and code, a nil failure reason, and `"(null)"` in `description`.
+  Under the other key, the signed-limit doubles keep the same scientific notation
+  in user info as under `NSInvalidValue` (`e7_other_key_int64_max`,
+  `e7_other_key_int64_min`). Native and boxed floating zeros under the other key
+  print as `0.0`, including the sampled negative Double zero (`e7_other_key_zero`).
 - C4, R6. The expression XML archive stores `NSOptions` as a scalar integer and
   `NSPattern` as a reference to a string (`c4_archive_xml`). The result archives
   store `NSRegularExpression` as an object reference, the whole-match location and length
@@ -713,6 +730,10 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
 - Floating-point formatting outside Cocoa code 2048 beyond the E7 samples: the integer
   limits and zeros at other codes and domains. Probing those values at code 2049 and in a
   custom domain would settle it.
+- The precise localized transition to scientific notation between `1e16` and
+  `1e17`. Nashi uses fixed notation for integral floating values with up to 17
+  decimal digits. Probing the next representable Double above `1e16` and the
+  previous one below `1e17` would narrow the transition.
 - Matching input longer than `Int32.max` UTF-16 code units. A bounded oracle run with
   `Int32.max + 1` copies of `a`, pattern `a`, and a range covering the first code unit
   would show whether enumeration delivers a match and completion with `.reportCompletion`.
