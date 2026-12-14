@@ -141,7 +141,6 @@ final class SelfArchivingEmptyString: EmptyString {
     override class var supportsSecureCoding: Bool { true }
 }
 final class AppArray: NSArray {
-    override class var supportsSecureCoding: Bool { true }
     let items: NSArray
     override init() { items = NSArray(); super.init() }
     override init(objects: UnsafePointer<AnyObject>?, count: Int) {
@@ -152,7 +151,6 @@ final class AppArray: NSArray {
     override func object(at index: Int) -> Any { items.object(at: index) }
 }
 final class AppDictionary: NSDictionary {
-    override class var supportsSecureCoding: Bool { true }
     let entries: NSDictionary
     override init() { entries = NSDictionary(); super.init() }
     override init(objects: UnsafePointer<AnyObject>?, forKeys keys: UnsafePointer<any NSCopying>?, count: Int) {
@@ -264,14 +262,24 @@ let restoredText = try NSKeyedUnarchiver.unarchivedObject(ofClass: NSMutableStri
 check(restoredText as String? == "café" && !(restoredText is OwnedText))
 
 // Y15. The secure read rejects the archived base if only the subclass is allowed.
-// Mapping to a subclass with explicit secure support exercises its inherited initializer.
+// Mapping to a subclass with inherited support also fails securely. An insecure
+// reader with the same mapping exercises the inherited collection initializer.
 func inheritedCollection<T: NSObject & NSSecureCoding>(_ object: T, base: AnyClass) throws -> T {
     let data = try archive(object)
     expectError(NSCoderReadCorruptError) {
         try NSKeyedUnarchiver.unarchivedObject(ofClass: T.self, from: data)
     }
+    let className = NSStringFromClass(base)
+    let secureReader = try NSKeyedUnarchiver(forReadingFrom: data)
+    secureReader.setClass(T.self, forClassName: className)
+    let rejected = secureReader.decodeObject(of: T.self, forKey: NSKeyedArchiveRootObjectKey)
+    let secureError = secureReader.error as NSError?
+    precondition(rejected == nil && secureError?.domain == NSCocoaErrorDomain
+                 && secureError?.code == NSCoderReadCorruptError, "Expected secure rejection of \(T.self)")
+
     let reader = try NSKeyedUnarchiver(forReadingFrom: data)
-    reader.setClass(T.self, forClassName: NSStringFromClass(base))
+    reader.requiresSecureCoding = false
+    reader.setClass(T.self, forClassName: className)
     defer { reader.finishDecoding() }
     guard let decoded = reader.decodeObject(of: T.self, forKey: NSKeyedArchiveRootObjectKey),
           reader.error == nil else { fatalError("Could not decode \(T.self): \(String(describing: reader.error))") }
