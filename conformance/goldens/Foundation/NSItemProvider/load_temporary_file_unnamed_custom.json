@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSItemProvider/load_temporary_file_unnamed_custom",
+  "records": [
+    {
+      "key": "callback_received",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned_url",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "exists_in_callback",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extension",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "error_domain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error_code",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "492a5461948439278adeec9232fef9786d03fb0ea5cb9f1e7a1afced576dac61"
+}
