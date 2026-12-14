@@ -310,13 +310,7 @@ extension StringProtocol {
         case .utf32: return unicodeScalars.count * 4
         default: break
         }
-        if let bytes = data(using: encoding, allowLossyConversion: false) {
-            return bytes.count
-        }
-        if encoding == .isoLatin1 {
-            return precomposedStringWithCanonicalMapping.data(using: encoding, allowLossyConversion: false)?.count
-        }
-        return nil
+        return data(using: encoding, allowLossyConversion: false)?.count
     }
 
     public func appending(_ other: some StringProtocol) -> String {
@@ -525,6 +519,36 @@ private func expandTemplate(_ template: [UInt16], match: [Range<Int>?], in units
 
 // MARK: Encodings
 
+private func encodeSingleByteString(_ string: String, using encoding: String.Encoding, lossy: Bool) -> Data? {
+    func encode(_ text: String, substituting: Bool) -> Data? {
+        if encoding == .windowsCP1252 {
+            return ICUStringEncoding.windows1252.encode(Array(text.utf16), lossy: substituting).map { Data($0) }
+        }
+        var bytes = Data()
+        for scalar in text.unicodeScalars {
+            let byte: UInt8?
+            switch encoding {
+            case .ascii: byte = scalar.isASCII ? UInt8(scalar.value) : nil
+            case .isoLatin1: byte = UInt8(exactly: scalar.value)
+            default: byte = UInt8(macRomanFor: scalar)
+            }
+            if let byte {
+                bytes.append(byte)
+            } else if substituting {
+                for _ in scalar.utf16 {
+                    bytes.append(UInt8(ascii: "?"))
+                }
+            } else {
+                return nil
+            }
+        }
+        return bytes
+    }
+
+    return encode(string, substituting: false)
+        ?? encode(string.precomposedStringWithCanonicalMapping, substituting: lossy)
+}
+
 /// Uses the shared string conversions, ICU legacy converters, and
 /// swift-foundation’s non-lossy ASCII handling.
 enum StringConversion {
@@ -573,7 +597,14 @@ enum StringConversion {
 /// swift-corelibs-foundation replaces on Linux; the target's Foundation replaces it so.
 @_dynamicReplacement(for: _cfStringEncodingConvert(string:using:allowLossyConversion:))
 func nashiStringEncodingConvert(string: String, using encoding: UInt, allowLossyConversion: Bool) -> Data? {
-    let conversion = StringConversion(String.Encoding(rawValue: encoding), for: "StringProtocol.data(using:allowLossyConversion:)")
+    let encoding = String.Encoding(rawValue: encoding)
+    switch encoding {
+    case .ascii, .isoLatin1, .macOSRoman, .windowsCP1252:
+        return encodeSingleByteString(string, using: encoding, lossy: allowLossyConversion)
+    default:
+        break
+    }
+    let conversion = StringConversion(encoding, for: "StringProtocol.data(using:allowLossyConversion:)")
     return conversion.encode(Array(string.utf16), lossy: allowLossyConversion, external: true).map { Data($0) }
 }
 

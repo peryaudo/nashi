@@ -118,7 +118,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 
 ## Foundation/String
 
-`make conform FILTER=Foundation/String` reported **986/1132 PASS (146 FAIL)** on the Nashi target. None of the 496 probes listed for this area in `conformance/PASSING.txt` appeared among the failures. The enabled failures below are general text differences under ADR-0155 and ADR-0156.
+`make conform FILTER=Foundation/String` reported **991/1132 PASS (141 FAIL)** on the Nashi target. None of the 496 probes listed for this area in `conformance/PASSING.txt` appeared among the failures. The enabled failures below are general text differences under ADR-0155 and ADR-0156.
 
 - `canBeConverted(to:)`. Legacy encoding repertoire and decomposed inputs.
 
@@ -271,33 +271,26 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   - `range_regex_replacing_word_boundary_combining_adjacent`
   - `range_regex_replacing_word_boundary_split_supplementary_mark`
 
-- `canBeConverted(to:)`. Strict Mac Roman convertibility.
-
-  - `canBeConverted_mac_roman_values`
-
-- `data(using:allowLossyConversion:)`. Legacy encoding repertoire, combining sequences, loss bytes and non-lossy ASCII receiver behavior.
+- `data(using:allowLossyConversion:)`. Legacy encoding repertoire, combining sequences, loss bytes and non-lossy ASCII receiver behavior. ISO Latin 1 and Mac Roman emit substitution bytes for unrepresentable text in lossy mode. For the stacked-mark cases below, the target emits bytes where the oracle records nil. Other combining-mark cases differ in substitution count or byte values, including the vendored Mac Roman mappings and ICU's Windows-1252 substitution byte.
 
   - `data_ascii_lossy_receivers`
   - `data_ascii_lossy_receivers_combining`
-  - `data_isoLatin1_lossy_cyrillic_ligature`
-  - `data_iso_latin1_lossy`
-  - `data_iso_latin1_lossy_receivers`
-  - `data_latin1_lossy_other`
   - `data_lossy_composed_outside_latin_isoLatin1`
   - `data_lossy_composed_outside_latin_macRoman`
   - `data_lossy_composed_outside_latin_windows1252`
   - `data_lossy_composed_then_musical_mark_isoLatin1`
   - `data_lossy_composed_then_musical_mark_macRoman`
   - `data_lossy_composed_then_musical_mark_windows1252`
-  - `data_lossy_composed_then_overline_isoLatin1`
   - `data_lossy_composed_then_overline_macRoman`
   - `data_lossy_composed_then_overline_windows1252`
-  - `data_lossy_composed_then_sheva_isoLatin1`
   - `data_lossy_composed_then_sheva_macRoman`
   - `data_lossy_composed_then_sheva_windows1252`
-  - `data_lossy_latin1_ascii_variant`
   - `data_lossy_mac_roman`
+  - `data_lossy_stacked_acute_isoLatin1`
+  - `data_lossy_stacked_acute_macRoman`
   - `data_lossy_stacked_acute_windows1252`
+  - `data_lossy_stacked_diaeresis_acute_isoLatin1`
+  - `data_lossy_stacked_diaeresis_acute_macRoman`
   - `data_lossy_stacked_diaeresis_acute_windows1252`
   - `data_lossy_windows_1252`
   - `data_mac_roman`
@@ -311,10 +304,6 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   - `macOSRoman_encode_scalars_0300_ffff`
   - `windows_1252_encode_scalars_0000_02ff`
   - `windows_1252_encode_scalars_0300_ffff`
-
-- `lengthOfBytes(using:)`. Strict Mac Roman conversion.
-
-  - `lengthOfBytes_mac_roman`
 
 - `data(using:allowLossyConversion:)`. Non-lossy ASCII receiver dispatch. The tested slice and generic receivers return nil in strict mode and emit fewer bytes in lossy mode.
 

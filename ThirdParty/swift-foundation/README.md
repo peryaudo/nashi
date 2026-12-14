@@ -979,3 +979,11 @@ The Nashi CharacterSet and StringProtocol adapters live in
 `Sources/Foundation/StringPercentEncoding.swift`.
 
 Files added: `Sources/Foundation/StringPercentEncoding.swift`.
+
+### `single-byte-string-conversion`
+
+Route strict ASCII and both ISO Latin 1 and Mac Roman conversion modes through
+the Foundation encoding hook to share canonical composition with the byte-count
+and convertibility queries. The hook uses the vendored Mac Roman scalar mapping.
+
+Files changed: `Sources/FoundationEssentials/String/StringProtocol+Essentials.swift`.

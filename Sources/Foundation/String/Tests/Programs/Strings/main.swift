@@ -688,22 +688,27 @@ check(Array("\u{9C7}\u{9BE}".precomposedStringWithCanonicalMapping.utf16) == [0x
 check("\u{308}n\u{303}\u{323}\u{1F600}".data(using: .ascii, allowLossyConversion: true) == Data([0xFF, 0x6E, 0xFF, 0xFF, 0xFF]),
       "lossy ASCII keeps the base and replaces each mark and supplementary scalar once")
 
-// The vendored ISO Latin 1 and Mac Roman encoders reject unrepresentable
-// scalars in both modes. ICU Windows-1252 uses its substitution byte in lossy mode.
-for text in ["Xq\u{301}Z", "q\u{323}", "e\u{301}"] {
-    for encoding: String.Encoding in [.isoLatin1, .macOSRoman] {
-        check(text.data(using: encoding, allowLossyConversion: true) == nil,
-              "lossy conversion rejects \(text) in \(encoding)")
-    }
-}
-check("Xq\u{301}Z".data(using: .windowsCP1252, allowLossyConversion: true) == Data([0x58, 0x71, 0x1A, 0x5A]),
-      "lossy Windows-1252 conversion preserves a base and substitutes a Latin mark")
-check("q\u{323}".data(using: .windowsCP1252, allowLossyConversion: true) == Data([0x71, 0x1A]),
-      "lossy Windows-1252 conversion substitutes an unrelated mark")
-check("e\u{301}".data(using: .windowsCP1252, allowLossyConversion: true) == Data([0x65, 0x1A]),
-      "lossy Windows-1252 conversion substitutes a decomposed mark")
-for encoding: String.Encoding in [.isoLatin1, .windowsCP1252, .macOSRoman] {
-    check("Xq\u{301}Z".data(using: encoding) == nil, "strict conversion of unencodable text in \(encoding)")
+// Strict conversion and its queries agree for decomposed and unmappable text.
+for (encoding, composedByte, substitute) in [
+    (String.Encoding.isoLatin1, UInt8(0xE9), UInt8(0x3F)),
+    (.macOSRoman, 0xBC, 0x3F),
+    (.windowsCP1252, 0xE9, 0x1A)
+] {
+    let decomposed = "e\u{301}"
+    check(decomposed.data(using: encoding) == Data([composedByte]), "strict canonical composition in \(encoding)")
+    check(decomposed.canBeConverted(to: encoding), "convertibility after canonical composition in \(encoding)")
+    check(decomposed.lengthOfBytes(using: encoding) == 1, "byte count after canonical composition in \(encoding)")
+    check(decomposed.data(using: encoding, allowLossyConversion: true) == Data([composedByte]),
+          "lossy conversion preserves a composed byte in \(encoding)")
+
+    let unmappable = "Xq\u{301}Z"
+    check(unmappable.data(using: encoding) == nil, "strict conversion of unencodable text in \(encoding)")
+    check(!unmappable.canBeConverted(to: encoding), "unencodable text fails convertibility in \(encoding)")
+    check(unmappable.lengthOfBytes(using: encoding) == 0, "no bytes for a failed conversion in \(encoding)")
+    check(unmappable.data(using: encoding, allowLossyConversion: true) == Data([0x58, 0x71, substitute, 0x5A]),
+          "lossy conversion preserves the base and substitutes the mark in \(encoding)")
+    check("q\u{323}".data(using: encoding, allowLossyConversion: true) == Data([0x71, substitute]),
+          "lossy conversion substitutes an unrelated mark in \(encoding)")
 }
 
 // The toolchain's ICU EUC-JP converter includes JIS X 0212 (code set 3).

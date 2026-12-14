@@ -1805,12 +1805,16 @@ The unlocalized comparison and percent-encoding files live under `ThirdParty/swi
   preserving the Core Foundation behavior recorded by `precomposedCompatibility_voiced_kana`
   and `normalization_idempotent`. Localized formatting uses the vendored
   `CFStringLocalizedFormat.swift` and the ICU formatter's locale data.
-- Encodings: swift-foundation supplies ASCII, non-lossy ASCII and ISO Latin 1
-  data conversion and shares it across String and StringProtocol receivers.
-  The simulator's ISO Latin 1 queries accept `"e\u{301}"` and count one byte
-  (`canBeConverted_decomposed`, `lengthOfBytes_decomposed`), consistent with
-  composing the base and mark before counting. The target retries a failed
-  strict ISO Latin 1 query with ICU canonical composition.
+- Encodings: swift-foundation shares data conversion across String and
+  StringProtocol receivers. The single-byte conversion on the target retries
+  a failed strict conversion with ICU canonical composition. The byte-count
+  and convertibility queries use that same conversion. The simulator's ISO
+  Latin 1 queries accept `"e\u{301}"` and count one byte
+  (`canBeConverted_decomposed`, `lengthOfBytes_decomposed`). E19 records the
+  same result for Mac Roman. Lossy ISO Latin 1 and Mac Roman substitute `?` for
+  unrepresentable UTF-16 units after composition. Windows-1252 uses ICU's
+  substitution bytes. Lossy ASCII preserves the scalar substitutions recorded
+  by `data_ascii_lossy_decomposed` and `data_ascii_lossy_non_bmp`.
   For non-lossy ASCII, the simulator reports `"\u{3042}\u{1F600}"` as convertible
   (`canBeConverted_non_lossy_ascii`). A separate receiver probe records a byte
   count of 25 for a mixed string whose concrete `String.data(using:)` returns

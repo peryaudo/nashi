@@ -43,7 +43,7 @@ extension UInt8 {
         }
     }
     
-    init?(macRomanFor scalar: UnicodeScalar) {
+    package init?(macRomanFor scalar: UnicodeScalar) {
         guard !scalar.isASCII else {
             self.init(scalar.value)
             return
@@ -106,6 +106,11 @@ extension String {
         case .utf8:
             return Data(self.utf8)
         case .ascii, .nonLossyASCII:
+#if os(iOS) && canImport(Glibc)
+            if encoding == .ascii && !allowLossyConversion {
+                return _cfStringEncodingConvert(string: self, using: encoding.rawValue, allowLossyConversion: false)
+            }
+#endif
             if allowLossyConversion {
                 let lossyReplacement = (encoding == .ascii) ? 0xFF : UInt8(ascii: "?")
                 return Data(capacity: self.utf8.count) {
@@ -234,6 +239,10 @@ extension String {
             
             return data + swapped
 #if !FOUNDATION_FRAMEWORK
+#if os(iOS) && canImport(Glibc)
+        case .isoLatin1, .macOSRoman:
+            return _cfStringEncodingConvert(string: self, using: encoding.rawValue, allowLossyConversion: allowLossyConversion)
+#else
         case .isoLatin1:
             // ISO Latin 1 encodes code points 0x0 through 0xFF (a maximum of 2 UTF-8 scalars per ISO Latin 1 Scalar)
             // The UTF-8 count is a cheap, reasonable starting capacity as it is precise for the all-ASCII case and it will only over estimate by 1 byte per non-ASCII character
@@ -254,6 +263,7 @@ extension String {
                     buffer.appendElement(value)
                 }
             }
+#endif
         case .japaneseEUC:
             // Here we catch encodings that are supported by Foundation Framework
             // but are not supported by corelibs-foundation.
