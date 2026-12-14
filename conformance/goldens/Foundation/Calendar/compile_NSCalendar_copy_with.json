@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_NSCalendar_copy_with",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a9c676d1ba60b925348cbf66795872738e7173e485f80832846cafe242f4982"
+}
