@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCache/set_disk_capacity_negative",
+  "records": [
+    {
+      "key": "capacity-1",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ab5f1ba09a573556d4b3eb6daf777aaec3617dacd441fdebbc3ed7d8b25b95a"
+}

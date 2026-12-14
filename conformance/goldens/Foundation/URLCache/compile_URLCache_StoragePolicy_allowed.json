@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCache/compile_URLCache_StoragePolicy_allowed",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "969bdf81202b670a382346866d7adafa87a4b683e132b7673100f0019584acc7"
+}

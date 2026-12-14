@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCache/compile_CachedURLResponse_NSCoding",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2de93e2dd080f7f14268160f68aa75d92cdb1d3e3d2ea9da3c5625748aec65fb"
+}

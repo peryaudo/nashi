@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLCache/shrink_memory_zero",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "usageBefore",
+      "kind": "value",
+      "value": 3900
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "usageAfter",
+      "kind": "value",
+      "value": 3900
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7b0d24289b1690855a88b1cbd120968c21b5a8f3c8e97bc9b103f23bf8293af"
+}

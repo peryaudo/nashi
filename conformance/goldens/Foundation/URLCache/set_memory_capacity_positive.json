@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLCache/set_memory_capacity_positive",
+  "records": [
+    {
+      "key": "capacity1024",
+      "kind": "value",
+      "value": 1024
+    },
+    {
+      "key": "capacity10485760",
+      "kind": "value",
+      "value": 10485760
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d180a82485739cd8a401a2e982a9959987f4ef3ee7725645add49935b3ff9ee2"
+}

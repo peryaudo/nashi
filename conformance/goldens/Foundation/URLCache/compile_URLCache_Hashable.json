@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCache/compile_URLCache_Hashable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46f759d3453e9de5016e3b6532ada44c4b7cb9c67b3e6cb2c02e694a21264457"
+}

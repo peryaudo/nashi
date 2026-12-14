@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCache/cache_description_prefix",
+  "records": [
+    {
+      "key": "classPrefix",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a23dcc86e9900ae074f8e0d1df0bd08c0ed7576c1fe2891c6f81ef032127a84"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLCache/remove_all_empty",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "memory",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "disk",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f4bf264bb54827f03aa751bba8e67f07a25caa094dc2d5946f677f5c0075518"
+}

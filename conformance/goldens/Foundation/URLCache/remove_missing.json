@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/URLCache/remove_missing",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "memoryBefore",
+      "kind": "value",
+      "value": 400
+    },
+    {
+      "key": "diskBefore",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "memoryAfter",
+      "kind": "value",
+      "value": 400
+    },
+    {
+      "key": "diskAfter",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b64aa112d4595022db31a9909da7186abbd4a37fc972b2209fe5d9528fbc72b"
+}

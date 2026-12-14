@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/URLCache/storage_policy_raw_values",
+  "records": [
+    {
+      "key": "allowed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "memoryOnly",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "notAllowed",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "input0",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "input1",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "input2",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "input3",
+      "kind": "value",
+      "value": "3"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f50435941761f50c07868258615cf390ac43ae043c825debfe6a78f95cb7735"
+}

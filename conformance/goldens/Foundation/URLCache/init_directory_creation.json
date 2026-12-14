@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLCache/init_directory_creation",
+  "records": [
+    {
+      "key": "afterInit",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterStore",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d81f87cd398c040891de8eefd444d55e0bba08f7a90132488ea97e9d6326c695"
+}

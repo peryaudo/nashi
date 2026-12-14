@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLCache/store_allowedInMemoryOnly_alternate",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "memoryChange",
+      "kind": "value",
+      "value": 317
+    },
+    {
+      "key": "diskChange",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "foundInSecondCache",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67ac74c852bf8fe187db0b499fdab9a976c9f4ef2eac5b1e4730236c624b3639"
+}

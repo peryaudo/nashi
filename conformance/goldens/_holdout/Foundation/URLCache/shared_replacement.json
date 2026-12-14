@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLCache/shared_replacement",
+  "records": [
+    {
+      "key": "sameOnSecondRead",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initialMemoryCapacity",
+      "kind": "value",
+      "value": 512000
+    },
+    {
+      "key": "initialDiskCapacity",
+      "kind": "value",
+      "value": 10000000
+    },
+    {
+      "key": "assignedIdentity",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "162e08f2cf8daf166f6eeef9789fb2100442b082ff73de0b875c2ea511a9e7b1"
+}

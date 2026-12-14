@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLCache/lookup_key_timeout",
+  "records": [
+    {
+      "key": "originalHit",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "changedHit",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7412d44a95ad17ea62e23c4a09442a8f79c4c97d985ecd4fe797a8704369444"
+}

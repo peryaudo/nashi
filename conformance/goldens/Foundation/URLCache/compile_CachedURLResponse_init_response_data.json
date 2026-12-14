@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCache/compile_CachedURLResponse_init_response_data",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5de014a87e580de3ff70e0509cd283fc5b671bf30d23cb8572eea32c599f6c34"
+}

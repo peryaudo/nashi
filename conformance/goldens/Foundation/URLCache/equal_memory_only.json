@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLCache/equal_memory_only",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "memory",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "disk",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30a89bef6264ae0d2b8d7972940b0b843b2e6284dcc8f1ea25c8f09b4df3c99f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCache/compile_CachedURLResponse_Equatable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abbc788d15d3da170757608f28531206ec42fce0f2a76ac3815b7149002284ab"
+}

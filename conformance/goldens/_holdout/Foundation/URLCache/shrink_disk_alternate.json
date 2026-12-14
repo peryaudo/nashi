@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLCache/shrink_disk_alternate",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "usageBefore",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "usageAfter",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "238ddcdff366412646f3412fcd2fadfc4877a69431abe87440574da95e67b5ff"
+}

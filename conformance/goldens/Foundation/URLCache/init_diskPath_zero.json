@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLCache/init_diskPath_zero",
+  "records": [
+    {
+      "key": "memory0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "disk0",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d5450cb02aea3493830156cde248fdab23bfce06fa7cc2a3cd8e1c4c1469393"
+}

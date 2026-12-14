@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/URLCache/response_other_info",
+  "records": [
+    {
+      "key": "sameResponse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "urlMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dataMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "policy",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "nilInfo",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infoCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "label",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "855e797dccfcb5b3690d7a276bf43e041d4efdce59950e8edc927f27b6dc1931"
+}

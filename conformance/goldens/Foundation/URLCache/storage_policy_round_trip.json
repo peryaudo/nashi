@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCache/storage_policy_round_trip",
+  "records": [
+    {
+      "key": "roundTrips",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d34a4c979ded34933a68fcf70a148a3609e97b52bfc45a895cc14ac914635d6"
+}

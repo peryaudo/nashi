@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCache/compile_URLCache_currentMemoryUsage",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "143e147d208b8721a48c4a3c4df35538ac3e720f3b2405344e2fb1da81e9dce2"
+}

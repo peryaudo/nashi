@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/URLCache/coding_variant",
+  "records": [
+    {
+      "key": "supportsSecureCoding",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameMIMEType",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameData",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samePolicy",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nilInfo",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infoCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "label",
+      "kind": "value",
+      "value": "variant"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6497ae03fe8f1324559d1aad5b594178fbd15d7e89bd2a516e562341c45852a1"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLCache/shared_restore_identity",
+  "records": [
+    {
+      "key": "assignedIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restoredIdentity",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc07cd2edbea456c2e3404a5d4375ec904bbe40d269244317254cdffdaa597db"
+}

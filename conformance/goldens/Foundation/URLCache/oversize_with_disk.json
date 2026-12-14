@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLCache/oversize_with_disk",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "memory",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "disk",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d4e5f113dfaccb3266133160dcd3ce595a76f3bf8aef8ce7056051ce993a5fd"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/URLCache/stored_response_round_trip",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameData",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameMIMEType",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samePolicy",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "label",
+      "kind": "value",
+      "value": "value"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6ea7a0bcbcf2c8d3838886e163437f67cc50c372590c7aed60b8217dacc5d03"
+}

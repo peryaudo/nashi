@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLCache/directory_reopen_variant",
+  "records": [
+    {
+      "key": "foundInFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "foundConcurrently",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "foundAfterRelease",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "foundAfterReopen",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83c29a3c36b23dbed8612d09eba7ff553e912f8d262d1232db3feb69b8f61318"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/URLCache/response_omitted_info",
+  "records": [
+    {
+      "key": "sameResponse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "urlMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dataMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "policy",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nilInfo",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infoCount",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6d63cb314e1b2378856f6aeb4cc10816f7c0c2e847fff432037506fd224419e"
+}

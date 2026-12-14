@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCache/init_default_directory_usable",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb4585ac9c89d614bf089579c9536d66908651485cf616f3f6fc78e8e29762de"
+}

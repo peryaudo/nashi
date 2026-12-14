@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/URLCache/remove_one_alternate",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "memoryBefore",
+      "kind": "value",
+      "value": 142
+    },
+    {
+      "key": "diskBefore",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "memoryAfter",
+      "kind": "value",
+      "value": -441
+    },
+    {
+      "key": "diskAfter",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afea3c3b32e5e3677de6c5c892fc2e7904b38a8b17b6b37e71c9220144fb997e"
+}

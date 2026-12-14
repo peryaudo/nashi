@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLCache/oversize_memory_only",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "memory",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "disk",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39de6654ff2007b1f86ef2c31911bf23cc222fb9df26ca66097e9af259d5873e"
+}

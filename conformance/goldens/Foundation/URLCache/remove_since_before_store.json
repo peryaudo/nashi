@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/URLCache/remove_since_before_store",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "memoryBefore",
+      "kind": "value",
+      "value": 400
+    },
+    {
+      "key": "diskBefore",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "memoryAfter",
+      "kind": "value",
+      "value": 400
+    },
+    {
+      "key": "diskAfter",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a311539646870381b0bbf4ba8c907636d49a73ea9b79752f47d6032379d8278a"
+}

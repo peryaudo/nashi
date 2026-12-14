@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCache/compile_URLCache_removeAllCachedResponses",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "741555e838ec9bcfda9eb6b1a2e043a1e1adcac7e835dd65ca80b0d0ea0c1329"
+}

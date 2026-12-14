@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCache/store_http_server_error",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30c30b6617ac9cf587a55d68fc8736ba6ddc609b5057a475867a4cb9f0b114b2"
+}

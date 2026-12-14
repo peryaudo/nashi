@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLCache/lookup_key_method",
+  "records": [
+    {
+      "key": "originalHit",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "changedHit",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14c60554bde1f7cd80bd11e1126b26d3ab0c7494e0af79b73483242adf62c836"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLCache/init_relative_disk_path",
+  "records": [
+    {
+      "key": "afterInit",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterStore",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d89bcc54bf83f99f00b1444507c9638eaa0a1ce1429cdb578c5577d3b0a440a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLCache/set_disk_capacity_positive",
+  "records": [
+    {
+      "key": "capacity1024",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "capacity10485760",
+      "kind": "value",
+      "value": 10485760
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d41fed7ac0460b33ba7052216d94132bf725cbc051648056b93459f9de61d78a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCache/set_memory_capacity_negative",
+  "records": [
+    {
+      "key": "capacity-1",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd19b56e9f47523b6c07a3afd1a0281f26b29a74dec0b61187198ba0454c3673"
+}

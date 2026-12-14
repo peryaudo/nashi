@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLCache/equality_unequal_info",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hashesEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83d2cd4af585d272ba89db9fb4aefa6f312d7e07203adb7c4b77a930e4a6d3fb"
+}

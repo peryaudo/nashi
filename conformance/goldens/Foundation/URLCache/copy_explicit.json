@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLCache/copy_explicit",
+  "records": [
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameData",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samePolicy",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "795802a6ece06decf7f449dc00a4f8205c9a50de06e924c2d8137bd7cb5394ee"
+}

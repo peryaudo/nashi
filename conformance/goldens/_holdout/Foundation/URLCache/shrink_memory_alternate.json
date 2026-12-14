@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLCache/shrink_memory_alternate",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "usageBefore",
+      "kind": "value",
+      "value": 4200
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "usageAfter",
+      "kind": "value",
+      "value": 4200
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae84f0bd897730c9bb6f8d3672d4a5d220e7daa49afb89c5af5ea2fea9b70d30"
+}

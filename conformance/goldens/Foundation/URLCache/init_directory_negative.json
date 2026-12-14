@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLCache/init_directory_negative",
+  "records": [
+    {
+      "key": "memory-1",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "disk-1",
+      "kind": "value",
+      "value": 20971520
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffd11c3cdcc4d091123fd6cb6bd879e3dc10d79caac7fb5fb9fc1676acd14b48"
+}

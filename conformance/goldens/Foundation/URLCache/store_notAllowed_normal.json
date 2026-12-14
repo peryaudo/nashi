@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLCache/store_notAllowed_normal",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "memoryChange",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "diskChange",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7162962a3489a854f5a144aa00510ae8c81eeb7188725e29ce50c7a05b0cfba8"
+}

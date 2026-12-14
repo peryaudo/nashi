@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCache/store_http_not_found",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47c094673af17956c1c5a6862fda9d72fc2ea48555313eaee5ae33fa7fce70c4"
+}

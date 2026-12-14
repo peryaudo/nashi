@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLCache/init_diskPath_positive",
+  "records": [
+    {
+      "key": "memory1024",
+      "kind": "value",
+      "value": 1024
+    },
+    {
+      "key": "disk1024",
+      "kind": "value",
+      "value": 20971520
+    },
+    {
+      "key": "memory10485760",
+      "kind": "value",
+      "value": 10485760
+    },
+    {
+      "key": "disk10485760",
+      "kind": "value",
+      "value": 10485760
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dbed2b0aa0d8a9547e99edafd46f22b9106738fc14a5c488c2475e7177d76b8b"
+}

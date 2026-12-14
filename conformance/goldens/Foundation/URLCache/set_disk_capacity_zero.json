@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCache/set_disk_capacity_zero",
+  "records": [
+    {
+      "key": "capacity0",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb6ce1695bca8deda3b3d1d19fb925a22dd01dce617fed4b3bdff8ad7d4f6448"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCache/compile_URLCache_init_memoryCapacity_diskCapacity_diskPath",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55c8575f9b1a0fd1df7ddb01e7823697050a8a0a09ec790364e74756a7562d87"
+}

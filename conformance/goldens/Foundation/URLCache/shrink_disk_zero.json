@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLCache/shrink_disk_zero",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "usageBefore",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "usageAfter",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bad373d7b8eee2afaecf3d72dda596fce68c277e3cf0e8967be2896ca50c6689"
+}

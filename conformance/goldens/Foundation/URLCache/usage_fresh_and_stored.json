@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URLCache/usage_fresh_and_stored",
+  "records": [
+    {
+      "key": "freshMemory",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "freshDisk",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "memory",
+      "kind": "value",
+      "value": 1000
+    },
+    {
+      "key": "diskImmediate",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "diskAfterTurn",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b91e41461415f4c8067ced94c20d743a15da74dd8e3da2c1f41776a056d31d27"
+}

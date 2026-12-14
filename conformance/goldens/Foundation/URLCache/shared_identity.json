@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLCache/shared_identity",
+  "records": [
+    {
+      "key": "sameOnSecondRead",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initialMemoryCapacity",
+      "kind": "value",
+      "value": 512000
+    },
+    {
+      "key": "initialDiskCapacity",
+      "kind": "value",
+      "value": 10000000
+    },
+    {
+      "key": "assignedIdentity",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39f25369d81ca52e128e282cfddd2c4b1ef483d690384a52f630f25eaa3da579"
+}
