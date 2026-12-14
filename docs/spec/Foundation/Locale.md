@@ -539,6 +539,8 @@ All probe names in this section are under `Foundation/Locale`.
   for the corresponding keys. On `en_US`, a key constructed from `nonsense` returns nil,
   and one constructed from `kCFLocaleLanguageCodeKey` returns `en`.
   `nslocale_key_raw_values` records the raw key spellings.
+  `nslocale_key_custom_raw_value` records that initialization preserves the empty string
+  and `Example.LocaleKey` as raw values.
   `nslocale_language_identifier_scripts` records `zh-Hans-HK`, `sr-Latn-RS`,
   `uz-Arab-AF`, and `zh-Hant` for initializer inputs `zh_Hans_HK`, `sr_Latn_RS`,
   `uz_Arab_AF`, and `zh_Hant`, respectively, with each script also returned by
@@ -606,7 +608,8 @@ All probe names in this section are under `Foundation/Locale`.
   type mismatch at the identifier key. It also records data corruption for the
   weekday string `funday`, type mismatches for numeric weekdays and hour cycles,
   and successful decoding of the hour cycle string `h23`.
-- U26. `nslocale_secure_coding` records secure coding support, identity-preserving copy,
+- U26. `compile_NSLocale_supportsSecureCoding` confirms that the class property is readable
+  as a `Bool`. `nslocale_secure_coding` records secure coding support, identity-preserving copy,
   and the keyed archive field `NS.identifier` for an explicitly initialized reference.
   `nslocale_secure_coding_bridged_fixed` records the class list `NSLocale`,
   `NSObject` and the identifier `en_GB@calendar=japanese`. The decoded value
@@ -760,7 +763,11 @@ All probe names in this section are under `Foundation/Locale`.
 - The text of the deprecation warnings of the members deprecated in iOS 16 and of
   `NSLocale.countryCode`: compiler diagnostics, which an oracle compile probe would record; until
   then the declarations carry the deprecation version without a message.
-- Behavior of `NSLocale` subclasses.
+- Behavior of `NSLocale` subclasses, and reference equality between an autoupdating
+  bridge and an explicitly initialized reference with the same identifier. The target
+  keeps them distinct as the value type does. Comparing `Locale.autoupdatingCurrent`
+  bridged to `NSLocale` against `NSLocale(localeIdentifier: Locale.current.identifier)`
+  would settle reference equality.
 - Whether any member ends the process: no page names a precondition. If a probe ends the process
   on the oracle, only that fact, its input and the bounding inputs are recorded (R66).
 
@@ -780,12 +787,11 @@ whole of `Locale_ObjC.swift`. Nashi supplies the reference bridge and reference 
 - `Sources/Foundation/Locale/LocaleExemplar.swift`: `exemplarCharacterSet` uses ICU’s
   standard exemplar set with case mappings, as in [SF]’s `Locale_ICU.swift`.
 - `Sources/Foundation/Number/NSLocale.swift`: the class keeps `init(localeIdentifier:)` (which
-  `NSNumber.description(withLocale:)` already uses) and gains the required `init?(coder:)`.
-- `Sources/Foundation/Locale/NSLocaleMembers.swift`: the conformances to `NSCopying` and
-  `NSSecureCoding` with `copy(with:)`, `encode(with:)` and `supportsSecureCoding`; every member
-  of [N]; `NSLocale.Key` with `init(rawValue:)`, `rawValue`, `==`, `hash(into:)` and its 19 keys,
-  declared as computed type properties (the pages declare them as constants; reading them is the
-  same in source).
+  `NSNumber.description(withLocale:)` already uses) and implements `NSSecureCoding` with
+  `init?(coder:)`, `encode(with:)` and `supportsSecureCoding`.
+- `Sources/Foundation/Locale/NSLocaleMembers.swift`: the conformance to `NSCopying`
+  with `copy(with:)` and the remaining members of [N]. This file extends the
+  `NSLocale.Key` declared in `NSDecimalFunctions.swift` with the other 18 key constants.
 - `NSLocale.LanguageDirection` aliases the target's `Locale.LanguageDirection`,
   so both names denote one type as [dir] states. The target imports an open C enum so switches see the five named cases and
   the raw-value initializer can represent 5 and 6 as recorded by

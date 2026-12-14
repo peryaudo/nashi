@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // The members of `NSLocale` that https://developer.apple.com/documentation/foundation/nslocale
-// lists, its nested `Key`, and the conformances to `NSCopying` and `NSSecureCoding`
+// lists, its nested `Key`, and its conformance to `NSCopying`
 // (docs/spec/Foundation/Locale.md, "Declarations"). `NSLocale.LanguageDirection` is the type
 // `Locale.LanguageDirection` names, as the Locale page states, so it is that type here.
 
@@ -15,56 +15,32 @@ extension NSLocale: NSCopying {
     }
 }
 
-extension NSLocale: NSSecureCoding {
-    public class var supportsSecureCoding: Bool {
-        true
-    }
+extension NSLocale {
+    public typealias LanguageDirection = Locale.LanguageDirection
+}
 
-    @objc(encodeWithCoder:)
-    public func encode(with coder: NSCoder) {
-        coder.encode(localeIdentifier as NSString, forKey: "NS.identifier")
-    }
+extension NSLocale.Key {
+    public static let identifier = NSLocale.Key(rawValue: "kCFLocaleIdentifierKey")
+    public static let languageCode = NSLocale.Key(rawValue: "kCFLocaleLanguageCodeKey")
+    public static let countryCode = NSLocale.Key(rawValue: "kCFLocaleCountryCodeKey")
+    public static let scriptCode = NSLocale.Key(rawValue: "kCFLocaleScriptCodeKey")
+    public static let variantCode = NSLocale.Key(rawValue: "kCFLocaleVariantCodeKey")
+    public static let exemplarCharacterSet = NSLocale.Key(rawValue: "kCFLocaleExemplarCharacterSetKey")
+    public static let calendar = NSLocale.Key(rawValue: "kCFLocaleCalendarKey")
+    public static let collationIdentifier = NSLocale.Key(rawValue: "collation")
+    public static let usesMetricSystem = NSLocale.Key(rawValue: "kCFLocaleUsesMetricSystemKey")
+    public static let measurementSystem = NSLocale.Key(rawValue: "kCFLocaleMeasurementSystemKey")
+    public static let groupingSeparator = NSLocale.Key(rawValue: "kCFLocaleGroupingSeparatorKey")
+    public static let currencySymbol = NSLocale.Key(rawValue: "kCFLocaleCurrencySymbolKey")
+    public static let currencyCode = NSLocale.Key(rawValue: "currency")
+    public static let collatorIdentifier = NSLocale.Key(rawValue: "kCFLocaleCollatorIdentifierKey")
+    public static let quotationBeginDelimiterKey = NSLocale.Key(rawValue: "kCFLocaleQuotationBeginDelimiterKey")
+    public static let quotationEndDelimiterKey = NSLocale.Key(rawValue: "kCFLocaleQuotationEndDelimiterKey")
+    public static let alternateQuotationBeginDelimiterKey = NSLocale.Key(rawValue: "kCFLocaleAlternateQuotationBeginDelimiterKey")
+    public static let alternateQuotationEndDelimiterKey = NSLocale.Key(rawValue: "kCFLocaleAlternateQuotationEndDelimiterKey")
 }
 
 extension NSLocale {
-    public typealias LanguageDirection = Locale.LanguageDirection
-
-    public struct Key: Hashable, RawRepresentable, Sendable {
-        public let rawValue: String
-
-        public init(rawValue: String) {
-            self.rawValue = rawValue
-        }
-
-        public static func == (lhs: NSLocale.Key, rhs: NSLocale.Key) -> Bool {
-            lhs.rawValue == rhs.rawValue
-        }
-
-        public func hash(into hasher: inout Hasher) {
-            hasher.combine(rawValue)
-        }
-
-        public static let identifier = NSLocale.Key(rawValue: "kCFLocaleIdentifierKey")
-        public static let languageCode = NSLocale.Key(rawValue: "kCFLocaleLanguageCodeKey")
-        public static let countryCode = NSLocale.Key(rawValue: "kCFLocaleCountryCodeKey")
-        public static let scriptCode = NSLocale.Key(rawValue: "kCFLocaleScriptCodeKey")
-        public static let variantCode = NSLocale.Key(rawValue: "kCFLocaleVariantCodeKey")
-        public static let exemplarCharacterSet = NSLocale.Key(rawValue: "kCFLocaleExemplarCharacterSetKey")
-        public static let calendar = NSLocale.Key(rawValue: "kCFLocaleCalendarKey")
-        public static let collationIdentifier = NSLocale.Key(rawValue: "collation")
-        public static let usesMetricSystem = NSLocale.Key(rawValue: "kCFLocaleUsesMetricSystemKey")
-        public static let measurementSystem = NSLocale.Key(rawValue: "kCFLocaleMeasurementSystemKey")
-        public static let decimalSeparator = NSLocale.Key(rawValue: "kCFLocaleDecimalSeparatorKey")
-        public static let groupingSeparator = NSLocale.Key(rawValue: "kCFLocaleGroupingSeparatorKey")
-        public static let currencySymbol = NSLocale.Key(rawValue: "kCFLocaleCurrencySymbolKey")
-        public static let currencyCode = NSLocale.Key(rawValue: "currency")
-        public static let collatorIdentifier = NSLocale.Key(rawValue: "kCFLocaleCollatorIdentifierKey")
-        public static let quotationBeginDelimiterKey = NSLocale.Key(rawValue: "kCFLocaleQuotationBeginDelimiterKey")
-        public static let quotationEndDelimiterKey = NSLocale.Key(rawValue: "kCFLocaleQuotationEndDelimiterKey")
-        public static let alternateQuotationBeginDelimiterKey = NSLocale.Key(rawValue: "kCFLocaleAlternateQuotationBeginDelimiterKey")
-        public static let alternateQuotationEndDelimiterKey = NSLocale.Key(rawValue: "kCFLocaleAlternateQuotationEndDelimiterKey")
-    }
-
     // The user's locale and the system locale.
     public class var current: Locale { Locale.current }
     public class var autoupdatingCurrent: Locale { Locale.autoupdatingCurrent }
@@ -115,7 +91,6 @@ extension NSLocale {
     }
 
     // Information about the locale.
-    public var localeIdentifier: String { locale.identifier }
     public var languageIdentifier: String {
         let components = Locale.Language.Components(identifier: localeIdentifier)
         return Locale.identifier(.bcp47, from: components._identifier)
