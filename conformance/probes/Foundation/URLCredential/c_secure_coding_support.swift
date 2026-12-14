@@ -1,0 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+func probe_Foundation_URLCredential_c_secure_coding_support(_ r: Recorder) {
+    r.record("supportsSecureCoding", URLCredential.supportsSecureCoding)
+}

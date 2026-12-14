@@ -332,5 +332,15 @@ it.
 
 ## Probes
 
-None yet. Probe names will use the prefixes `c_`, `k_`, `s_`, `e_`, `d_`, `h_` and `a_` after the
-groups above.
+The public compile probes follow the `compileProbe` entries in `api-docs/Foundation.json`. The
+public behavior probes use the prefixes above and record all four persistence cases, the raw
+initializer boundaries, each of the 15 string constants, and the host and proxy matrices.
+The compile probes that name Security types and the password credential's identity probe
+also import Security. Their subject is a Security-typed API, so they require the Security module
+on the target.
+
+The holdout repeats public observations with other inputs for password credentials (empty
+strings, Unicode, persistence and certificates), invalid persistence integers, host and proxy
+fields, scheme spelling and defaults, proxy security, distinguished names, equality, copying,
+description, challenge fields and reference identity, sender replacement, and secure coding of
+credentials, proxy spaces and challenges. The sources are under `conformance/holdout/`.
