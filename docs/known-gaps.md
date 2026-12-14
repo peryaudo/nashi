@@ -237,4 +237,26 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
 - 2026-12-12 `Foundation/NSSet` (judged against the toolchain's Foundation; found while landing `Foundation/PropertyListSources`, which does not touch it): five public probes with `NSNull` members change between PASS and FAIL from run to run of one tree under the pinned hash seed. Of six runs of `make conform FILTER=Foundation/NSSet` (230 to 234 FAIL), `c4_two_null` and `r6_set_with_null` failed in three, `l3_null_null`, `m1_add_null` and `w1_adding_null` in four. `c4_two_null`, `l3_null_null` and `m1_add_null` are listed in `conformance/PASSING.txt` since the nightly record of f0d4fc6a0, a pass by chance, so any landing that runs the area can fail on them (`RATCHET Foundation/NSSet/c4_two_null`, 2026-12-12) until the lines leave the list by a nightly record or by `tools/conform --retract-chance-passes` in an item that changes nothing under `Sources/` (ADR-0056 (b)). The goldens stand; no probe is to be changed for this.
 - 2026-12-13 `Foundation/UUID` (spec): `UUID.random(using:)` (iOS 26.4) is not declared by the SDK of the iOS 26.2 oracle, so neither its signature nor its behavior is observed; its compile probe `compile_random_using_guarded` names it on Darwin only when built by Swift 6.3 or later (Xcode 26.4), so the golden of Xcode 26.3 attests nothing about the signature; only an oracle pinned to the iOS 26.4 SDK or later can (`docs/spec/Foundation/UUID.md`, "Not probed").
 - 2026-12-13 `Foundation/KVO` (spec): the observer overrides of the collections (`NSArray.addObserver(_:toObjectsAt:forKeyPath:options:context:)` and its removal and plain-observer members, and the corresponding members of `NSOrderedSet` and `NSSet`) are not in `api-docs` or declared; they belong to the collection areas. The methods `willChange(_:valuesAt:forKey:)`/`didChange(_:valuesAt:forKey:)` cannot be overridden while `IndexSet` has no Objective-C bridge.
-- 2026-12-14 `Foundation/DateComponentsFormatter` (spec): in the spell-out style the simulator writes some counts with words pinned ICU's spell-out rules do not produce — lunar day names at counts one to three in Bengali, Kannada, Malayalam, Odia, Telugu, Punjabi (Gurmukhi) and Urdu (`ur`, `ur_Aran`), and other Marathi number words — as the `lists_locale_inventory_spellOut_*` goldens record. Number words are ICU locale data (`PROMPT.md` §3 Text row, ADR-0155): Nashi keeps pinned ICU's words, puts no table recorded from the oracle under `Sources/`, adds no probe to widen the counts, and the shards of `lists_locale_inventory_spellOut_*` (and any other public spell-out probe) whose only differences are these words stay failing and unchanged; the implementer records here the shard ids `make conform FILTER=Foundation/DateComponentsFormatter` prints as failing for this cause alone.
+- 2026-12-14 `Foundation/DateComponentsFormatter`: The simulator uses lunar day
+  names for some spell-out counts in Bengali, Kannada, Malayalam, Odia,
+  Telugu, Punjabi (Gurmukhi), and Urdu (`ur` and `ur_Aran` variants), and
+  different number words in Marathi. Nashi uses the pinned ICU spell-out
+  rules (the Text row of `PROMPT.md` §3 and ADR-0155).
+  The target run of `make conform FILTER=Foundation/DateComponentsFormatter`
+  reported 816 of 831 public probes passing. It reported number-word
+  differences in these 15 probes under `Foundation/DateComponentsFormatter`:
+  - `lists_locale_inventory_spellOut_00`
+  - `lists_locale_inventory_spellOut_01`
+  - `lists_locale_inventory_spellOut_02`
+  - `lists_locale_inventory_spellOut_04`
+  - `lists_locale_inventory_spellOut_05`
+  - `lists_locale_inventory_spellOut_10`
+  - `lists_locale_inventory_spellOut_11`
+  - `lists_locale_inventory_spellOut_16`
+  - `lists_locale_inventory_spellOut_17`
+  - `lists_locale_inventory_spellOut_18`
+  - `lists_locale_inventory_spellOut_21`
+  - `lists_locale_inventory_spellOut_22`
+  - `lists_locale_inventory_spellOut_23`
+  - `lists_locale_inventory_spellOut_24`
+  - `lists_locale_inventory_spellOut_25`

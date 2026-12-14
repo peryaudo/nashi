@@ -230,7 +230,10 @@ separator in Danish and Finnish and a two-digit leading field in Afrikaans.
 For two calendar labels followed by a clock, the formatter uses the final
 separator from the multi-item list. The Bulgarian goldens record a comma
 between weeks and days before the clock, while the same two units without the
-clock use a conjunction.
+clock use a conjunction. `positional_bulgarian_dropped_week` records the
+same distinction for months and days after a zero week is removed. The
+calendar labels are `1 мес., 2 д` before `3:04` and `1 мес. и 2 д` when
+only the calendar labels remain.
 
 Pinned ICU emits ` ו-` before a numeric final
 label in Hebrew, including in the narrow units list. The oracle omits the
@@ -566,10 +569,6 @@ retain both units, and the exact month boundaries retain `1mo` and
   produces it. Numbering-system overrides would
   distinguish number symbols from unit-label fallback, including the grouping
   separator for `fr_CH` and the Fulah regions.
-- Pending oracle observation: `positional_bulgarian_dropped_week` compares
-  the Bulgarian month and day labels with and without a following clock
-  after dropping a zero week. The holdout covers the same comparison with
-  different amounts.
 - Spell-out number words where the simulator's differ from pinned ICU's. The
   `lists_locale_inventory_spellOut_*` goldens record, at counts one through
   three, lunar day names in Bengali, Kannada, Malayalam, Odia, Telugu, Punjabi
