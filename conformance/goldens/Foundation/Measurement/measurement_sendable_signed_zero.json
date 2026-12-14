@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/measurement_sendable_signed_zero",
+  "records": [
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12eee33f88dde36cf40d9dcfc1e7e776579c898d7ddfe5ab70dd0b5341734c06"
+}

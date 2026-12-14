@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/units_temperature_across_units_other_amount",
+  "records": [
+    {
+      "key": "kelvinTofahrenheit",
+      "kind": "value",
+      "value": "c07cc5851eb851ec"
+    },
+    {
+      "key": "celsiusTokelvin",
+      "kind": "value",
+      "value": "40710c6666666666"
+    },
+    {
+      "key": "fahrenheitTocelsius",
+      "kind": "value",
+      "value": "c031fc71c71c6f80"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb4c4ad908951ee8bec5625b706e7b08651beb818c1d7bc32b1340f7108485e6"
+}

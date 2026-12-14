@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/Measurement/units_mass_across_units",
+  "records": [
+    {
+      "key": "kilogramsTograms",
+      "kind": "value",
+      "value": "40a57c0000000000"
+    },
+    {
+      "key": "gramsTodecigrams",
+      "kind": "value",
+      "value": "403b7fffffffffff"
+    },
+    {
+      "key": "decigramsTocentigrams",
+      "kind": "value",
+      "value": "403b800000000000"
+    },
+    {
+      "key": "centigramsTomilligrams",
+      "kind": "value",
+      "value": "403b800000000001"
+    },
+    {
+      "key": "milligramsTomicrograms",
+      "kind": "value",
+      "value": "40a57bffffffffff"
+    },
+    {
+      "key": "microgramsTonanograms",
+      "kind": "value",
+      "value": "40a57c0000000001"
+    },
+    {
+      "key": "nanogramsTopicograms",
+      "kind": "value",
+      "value": "40a57bffffffffff"
+    },
+    {
+      "key": "picogramsToounces",
+      "kind": "value",
+      "value": "3d3b4dd644a4f9f5"
+    },
+    {
+      "key": "ouncesTopounds",
+      "kind": "value",
+      "value": "3fc5ffffffffffff"
+    },
+    {
+      "key": "poundsTostones",
+      "kind": "value",
+      "value": "3fc92491c44a3c32"
+    },
+    {
+      "key": "stonesTometricTons",
+      "kind": "value",
+      "value": "3f91e1e60e923f07"
+    },
+    {
+      "key": "metricTonsToshortTons",
+      "kind": "value",
+      "value": "400840372c921cf9"
+    },
+    {
+      "key": "shortTonsTocarats",
+      "kind": "value",
+      "value": "4167cab838000000"
+    },
+    {
+      "key": "caratsToouncesTroy",
+      "kind": "value",
+      "value": "3f921b77ebdd5bee"
+    },
+    {
+      "key": "ouncesTroyToslugs",
+      "kind": "value",
+      "value": "3f7801af18945a1b"
+    },
+    {
+      "key": "slugsTokilograms",
+      "kind": "value",
+      "value": "4044110d844d013a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6da9c98cb7b4aa5e8f1ed9b1acb31f8ef26e713c5d75244f0e0d5d5e3e6dc996"
+}

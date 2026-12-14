@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/measurement_sendable_read_custom_unit",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": -7.25
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "credits"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f20c0e8e55367f34db53d31bab6180b4b0688080f85ff3aab558108817fa5402"
+}

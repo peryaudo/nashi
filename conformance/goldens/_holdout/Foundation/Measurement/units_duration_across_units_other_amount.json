@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/Measurement/units_duration_across_units_other_amount",
+  "records": [
+    {
+      "key": "hoursToseconds",
+      "kind": "value",
+      "value": "c095180000000000"
+    },
+    {
+      "key": "minutesTomilliseconds",
+      "kind": "value",
+      "value": "c0d5f90000000000"
+    },
+    {
+      "key": "secondsTomicroseconds",
+      "kind": "value",
+      "value": "c116e36000000000"
+    },
+    {
+      "key": "millisecondsTonanoseconds",
+      "kind": "value",
+      "value": "c116e36000000000"
+    },
+    {
+      "key": "microsecondsTopicoseconds",
+      "kind": "value",
+      "value": "c116e36000000000"
+    },
+    {
+      "key": "nanosecondsTohours",
+      "kind": "value",
+      "value": "bd3d51ffd74c861e"
+    },
+    {
+      "key": "picosecondsTominutes",
+      "kind": "value",
+      "value": "bcfc25c268497682"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0118debd08a8c75905c9509b868edcc73f79d9df786ba1627f75a62c441048fd"
+}

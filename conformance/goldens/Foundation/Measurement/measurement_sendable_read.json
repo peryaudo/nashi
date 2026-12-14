@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/measurement_sendable_read",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 12.5
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "points"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6d459c2d246dd238546656d8557b4bbf94c041b863951b59adcd60ced70f74e"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/measurement_sendable_convert",
+  "records": [
+    {
+      "key": "convertedValue",
+      "kind": "value",
+      "value": 1250.0
+    },
+    {
+      "key": "originalValue",
+      "kind": "value",
+      "value": 1.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7f28e851da8420209a88244367f780a3e67c4296281c237b92c9a5e64e26990"
+}
