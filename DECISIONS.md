@@ -986,3 +986,11 @@ M0 was recorded complete on 2026-11-23 (cycle 1): `make build` and `make check` 
 - Known effect: while such a line is live, a line that names the landed id in `after=` waits again; the lines that do are printed by the edit and none needed changing beyond `Foundation/NSCodingListing`.
 - Rejected: requeueing the `fix` lines with "the probe author first" in the goal (the fix flow has no step that starts with it); new ids with kind `area` (the oracle would be asked for an area that has no probes); a `baseline` item for the probes and a `fix` for the sources (two items and two landings for one small unit, and the probes would land failing in a listed area).
 - Not verified: nothing was run. The two abandoned branches hold compile probes only, by the implementers' words.
+
+## ADR-0191 — ADR-0187 corrected: a starved planner is started for waiting results or a new stuck line, not for every change of the backlog while runs are alive (`harness/planner-starved-cause`)
+
+- Purpose: the planner is not started to read nothing (source: `harness/state/dispatch/events.jsonl` of 2026-12-14 05:32 and 05:38, two starts with cause `starved`, no request and no result; `tools/dispatch` `planner_decision`).
+- 2026-12-14 (planner; found in its own runs). Situation: ADR-0187 wrote the condition as "results wait or the backlog changed since the planner's last pass". With nothing runnable and eleven runs alive, every landing closes a line, the backlog's hash changes, and the planner is started with no result, no request and no stuck line; it can only answer that nothing changes. The words came from the idle rule, where a changed backlog with nothing alive is the planner's cue to add work; they do not fit a state in which work is alive and only its results can change anything.
+- Decision: while runs are alive, the cause `starved` needs a waiting result or a stuck line not yet given to the planner. A changed backlog alone counts only when no run is alive. `fix harness/planner-starved-cause` is the last line: it saves sessions and holds no product item back.
+- Rejected: leaving it (one session per landing for as long as the queue is starved); dropping the starved rule (ADR-0187's purpose stands).
+- Not verified: nothing was run.
