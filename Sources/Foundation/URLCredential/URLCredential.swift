@@ -88,6 +88,21 @@ private enum AuthenticationArchive {
             }
         }
 
+        func userInfoFields(_ info: [String: Any]) -> [(String, Any)]? {
+            var fields: [(String, Any)] = []
+            for key in info.keys.sorted() {
+                let value = info[key]
+                if let string = value as? String {
+                    fields.append((key, NSString(string: string)))
+                } else if let integer = AuthenticationArchive.integer(value) {
+                    fields.append((key, number(integer)))
+                } else {
+                    return nil
+                }
+            }
+            return fields
+        }
+
         func pairedFields(_ fields: [(String, Any)], countFirst: Bool = false) -> NSMutableDictionary {
             var keys: [(String, Any)] = []
             var values: [(String, Any)] = []
@@ -558,7 +573,8 @@ open class URLAuthenticationChallenge: NSObject, NSSecureCoding {
                       let domain = fields["domain"] as? String,
                       let code = AuthenticationArchive.integer(fields["code"]),
                       let paired = fields["userinfo"] as? NSDictionary,
-                      let info = AuthenticationArchive.unpairFields(paired) as? [String: String]
+                      let info = AuthenticationArchive.unpairFields(paired) as? [String: Any],
+                      info.values.allSatisfy({ $0 is String || AuthenticationArchive.integer($0) != nil })
                 else { return nil }
                 decodedError = NSError(domain: domain, code: code, userInfo: info)
             }
@@ -590,15 +606,12 @@ open class URLAuthenticationChallenge: NSObject, NSSecureCoding {
         let archive = AuthenticationArchive.Builder()
         let error = failure.map { $0 as NSError }
         let userInfo = error?.userInfo ?? [:]
-        if response == nil, let strings = userInfo as? [String: String], let fields = space.archiveFields(archive) {
+        if response == nil, let info = archive.userInfoFields(userInfo), let fields = space.archiveFields(archive) {
             var entries: [(String, Any)] = []
             let archivedError = error.map {
                 archive.dictionary([
                     ("code", archive.number($0.code)),
-                    ("userinfo", archive.pairedFields(
-                        strings.sorted { $0.key < $1.key }.map { ($0.key, NSString(string: $0.value)) },
-                        countFirst: true
-                    )),
+                    ("userinfo", archive.pairedFields(info, countFirst: true)),
                     ("domain", NSString(string: $0.domain)),
                 ])
             }

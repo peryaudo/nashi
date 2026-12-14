@@ -463,20 +463,25 @@ Probe IDs below are relative to `Foundation/URLCredential`.
   18446744073709551615. These observations confirm signed 32-bit storage of
   the offset code and sign extension before removing the offset.
 
-## Pending user-info observations
-
-The oracle produced full XML for the single integer entry
-(`a_capture_xml_challenge_error_user_info_integer`). The two
-`a_restore_challenge_error_user_info_*` probes record restored user info as JSON
-with sorted keys. They need new oracle results after a compiler error in the
-first run.
+- In the single integer user-info capture, the key keeps the string tag and
+  the value uses integer tag 1966083. Each side stores its count before slot 0
+  (`a_capture_xml_challenge_error_user_info_integer`). The corresponding restore
+  probe records the integer 42 for `attempt`. The two-string restore probe
+  records `detail` as `credentials expired` and `reason` as `retry denied`
+  (`a_restore_challenge_error_user_info_integer`,
+  `a_restore_challenge_error_user_info_two_strings`).
 
 ## Not probed
 
 - Stable full XML for multiple error user-info entries and for challenges
-  carrying a response. The simulator runs disagreed, and the quarantined
-  probes were discarded. Nashi uses its earlier keyed representation for a
-  challenge with a response.
+  carrying a response. The simulator runs disagreed, and the unstable probes
+  were discarded. Nashi orders user-info entries by key and uses its earlier
+  keyed representation for a challenge with a response.
+- The version 3 representation for boolean and floating-point user-info
+  values. Record full XML and restored user info for one entry with `true`
+  and one with `1.5` in separate challenges. Nashi uses its earlier keyed
+  representation for values other than strings and integers representable as
+  `Int`.
 - Whether `.permanent` or `.synchronizable` puts the credential in the keychain at creation:
   would need reading the keychain or `URLCredentialStorage`, which this area does not cover;
   settled by a probe of `URLCredentialStorage.shared.credentials(for:)` after making such a
