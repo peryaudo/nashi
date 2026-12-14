@@ -1853,6 +1853,21 @@ assumes least, and the probe that would settle it:
   in [CFString.c](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFString.c).
   The jamo rule starts with a leading consonant. The separate rule that joins a
   composable character of class zero requires a non-base character.
+- Backwards search from inside a pair to inside an ideograph with a variation selector.
+  [rangeChar] does not say what a backwards search finds then. swift-foundation's
+  [String+Comparison.swift](https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/String/String%2BComparison.swift)
+  holds its scalar-view search. Probe:
+  `rangeOfCharacter_surrogate_start_ideograph_variation_backwards` (`.letters`, a mixed set
+  and both inverses; anchored and not; a BMP and a supplementary selector).
+- Spacing then combining voiced mark in Japanese EUC. [data] does not say what
+  U+309B followed by U+3099 encodes to at the start of a slice. swift-foundation's
+  [StringProtocol+Essentials.swift](https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/String/StringProtocol%2BEssentials.swift)
+  hands this encoding to ICU. Probe: `data_japanese_euc_spacing_voicing_slices` (concrete
+  and protocol calls, strict and lossy).
+- Supplementary digits before dotted I. [cmp] does not say how Osmanya, bold and ASCII
+  digit runs of equal value order when dotted I and a second run follow. Probe:
+  `compare_locale_numeric_supplementary_digits_dotted_slices` (tr_TR and en_US; every
+  combination of `caseInsensitive`, `numeric` and `forcedOrdering`).
 - E6 and E19 follow-up. The ISO Latin 1 run under “Ended the process”
   did not establish which combining sequences convert successfully. Check
   `e\u{301}` and `q\u{323}` separately and compare with Windows Latin 1 and
@@ -2228,20 +2243,9 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
 
 ### Not probed
 
-- Does `rangeOfCharacter(from:options:range:)` agree with the scalar-view
-  search in swift-foundation's `String+Comparison.swift` when a nonzero-origin
-  slice starts the search inside a pair and ends inside a following
-  supplementary ideograph with a variation selector? Use `.letters`, its
-  inverse, and a mixed explicit set, with backwards anchoring.
-- Does lossy Japanese EUC encoding of a slice starting with spacing
-  U+309B followed by combining U+3099 and an ASCII suffix match the ICU
-  path in swift-foundation's `StringProtocol+Essentials.swift`? Compare
-  concrete and protocol calls in strict and lossy modes.
-- For a slice containing equal-valued supplementary decimal digits followed
-  by a dotted-I expansion and a second digit run, how does comparison order
-  change with `caseInsensitive`, `numeric`, and `forcedOrdering` in tr_TR?
-  Nashi's locale path uses a collator alongside the folds, while the
-  unlocalized path uses swift-foundation's element comparison.
+The three questions on split-bound backwards search, spacing voicing marks in Japanese EUC
+and tr_TR ordering of supplementary digits now have probes; they are listed under
+“Unspecified”.
 
 Other open cases include `inverted` of a set other than `decimalDigits`; equality and hashing of
 `StringTransform` values; `String.EnumerationOptions` values built with `init(rawValue:)` from a
