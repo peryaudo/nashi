@@ -4,6 +4,7 @@
 
 import ObjectiveC
 import FoundationEssentials
+internal import NashiRuntime
 
 @objc(NSJSONSerialization)
 open class JSONSerialization: NSObject {
@@ -85,7 +86,7 @@ open class JSONSerialization: NSObject {
         while true {
             let count = stream.read(&buffer, maxLength: buffer.count)
             guard (0...buffer.count).contains(count) else {
-                throw stream.streamError ?? CocoaError(.propertyListReadStream)
+                nashiUnimplemented("JSONSerialization.jsonObject(with:options:)")
             }
             if count == 0 { return try jsonObject(with: data, options: opt) }
             data.append(contentsOf: buffer.prefix(count))
@@ -110,7 +111,11 @@ open class JSONSerialization: NSObject {
                     let capacity = stream.remainingBufferCapacity ?? remaining
                     // A nonempty write to an exhausted buffer records ENOMEM.
                     let length = min(remaining, max(1, capacity))
-                    let count = stream.write(buffer.baseAddress! + offset, maxLength: length)
+                    let bytes = buffer.baseAddress! + offset
+                    var count = stream.write(bytes, maxLength: length)
+                    if count == 0 {
+                        count = stream.write(bytes, maxLength: length)
+                    }
                     guard (1...length).contains(count) else {
                         error?.pointee = NSError(domain: NSCocoaErrorDomain, code: 512)
                         return -1
@@ -130,15 +135,15 @@ open class JSONSerialization: NSObject {
             preconditionFailure("Invalid object for JSON serialization")
         }
         var writer = JSONSerializationWriter(options: opt)
-        writer.write(value, depth: 0)
+        try writer.write(value, depth: 0)
         return Data(writer.text.utf8)
     }
 }
 
 private enum JSONSerializationValue {
     case array([Self])
-    case object([(String, Self)])
-    case string(String)
+    case object([(NSString, Self)])
+    case string(NSString)
     case number(NSNumber)
     case null
 
@@ -159,16 +164,16 @@ private enum JSONSerializationValue {
             }
             self = .array(values)
         case let dictionary as NSDictionary:
-            var members: [(String, Self)] = []
+            var members: [(NSString, Self)] = []
             for key in dictionary.allKeys {
-                guard let string = key as? String,
+                guard let string = key as? NSString,
                       let member = dictionary.object(forKey: key),
                       let value = Self(member as AnyObject, depth: depth + 1) else { return nil }
                 members.append((string, value))
             }
             self = .object(members)
         case let string as NSString:
-            self = .string(string as String)
+            self = .string(string)
         case let number as NSNumber where number.doubleValue.isFinite:
             self = .number(number)
         case is NSNull:
@@ -185,29 +190,29 @@ private struct JSONSerializationWriter {
 
     var pretty: Bool { options.contains(.prettyPrinted) }
 
-    mutating func write(_ value: JSONSerializationValue, depth: Int) {
+    mutating func write(_ value: JSONSerializationValue, depth: Int) throws {
         switch value {
         case .array(let values):
             text += "["
             for (index, member) in values.enumerated() {
                 separator(index, depth: depth + 1)
-                write(member, depth: depth + 1)
+                try write(member, depth: depth + 1)
             }
             close("]", empty: values.isEmpty, depth: depth)
         case .object(let members):
             let ordered = options.contains(.sortedKeys) ? members.sorted {
-                String.StandardComparator.localizedStandard.compare($0.0, $1.0) == .orderedAscending
+                String.StandardComparator.localizedStandard.compare($0.0 as String, $1.0 as String) == .orderedAscending
             } : members
             text += "{"
             for (index, member) in ordered.enumerated() {
                 separator(index, depth: depth + 1)
-                quote(member.0)
+                try quote(member.0)
                 text += pretty ? " : " : ":"
-                write(member.1, depth: depth + 1)
+                try write(member.1, depth: depth + 1)
             }
             close("}", empty: members.isEmpty, depth: depth)
         case .string(let string):
-            quote(string)
+            try quote(string)
         case .number(let number):
             if number.isBoolean {
                 text += number.boolValue ? "true" : "false"
@@ -241,7 +246,12 @@ private struct JSONSerializationWriter {
         text += "\n" + String(repeating: "  ", count: depth)
     }
 
-    mutating func quote(_ string: String) {
+    mutating func quote(_ object: NSString) throws {
+        let units = (0..<object.length).map { object.character(at: $0) }
+        let string = String(decoding: units, as: UTF16.self)
+        guard string.utf16.elementsEqual(units) else {
+            throw NSError(domain: NSCocoaErrorDomain, code: 3852)
+        }
         text += "\""
         for scalar in string.unicodeScalars {
             switch scalar.value {

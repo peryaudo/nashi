@@ -207,26 +207,34 @@ The names below refer to public goldens in this area.
 - `write_repaired_utf16` records the replacement character as its three
   UTF-8 bytes in the JSON string.
 
-## Pending oracle observations
-
-- Writer validity probes test a number inside 511 arrays and an empty array
-  at depths 511 through 513. Together with the recorded scalar cases at
-  depths 512 and 513, these distinguish counting containers from counting
-  the scalar leaf.
-- Custom open output streams return zero or −1, each with and without a
-  stream error. The probes record the write count, error domain and code,
-  and number of write calls. A stream that first returns zero returns −1
-  on a retry so that it never repeatedly returns zero.
-- The embedded unpaired UTF-16 probe first records the code units stored
-  by NSString. It calls the writer only if the original surrogate is
-  present and records bytes or the error domain and code. Oracle result
-  `001797237557518-f200aba7` reported disagreement across three runs for
-  the discarded lone-surrogate probe. The repaired UTF-16 control covers
-  the writer after repair. The planner needs to queue the follow-up to
-  verify repeatability and restore stable coverage for a preserved
-  surrogate.
+- `writer_depth_empty_leaf` records true for 511 and 512 nested arrays
+  with an empty innermost array and false for 513. `writer_depth_scalar_leaf`
+  records true for a number inside 511 arrays. Together with
+  `writer_depth_boundary`, these place the validity limit at 512 levels
+  including the leaf.
+- `write_stream_negative_with_error` and `write_stream_negative_without_error`
+  each record one write attempt, a return of −1, and Cocoa error 512.
+  `write_stream_zero_with_error` and `write_stream_zero_without_error`
+  each record two write attempts when the stream returns zero then −1,
+  with the same final return and error. These failures contradict D6.
+- U21. `write_embedded_unpaired_utf16` records the original code units
+  `[0x0061, 0xD800, 0x0062]` in the NSString and Cocoa error 3852 when
+  writing it as an array element. Oracle result `001797237557518-f200aba7`
+  reported disagreement across three runs for the discarded lone-surrogate
+  probe.
 
 ## Not probed
+
+- An open input stream returning −1 with and without a stream error needs
+  a public observation of the thrown error. The implementation marks that
+  path unimplemented.
+- A custom output stream returning zero twice before accepting bytes would
+  establish whether the writer retries past the first zero-byte retry.
+  The implementation allows one retry per offset.
+- An object key with retained unpaired UTF-16 and a validity check on an
+  array containing such a string would settle those cases. The writer
+  uses the same UTF-16 check on keys and values, and validity checks the
+  value type.
 
 - Array EOF following an opening bracket and whitespace, and an exponent
   ending immediately after its marker, need diagnostics recorded separately.
