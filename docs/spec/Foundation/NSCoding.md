@@ -36,21 +36,14 @@ a golden disagree, the golden decides (PROMPT.md §3), and the statement says so
 The baseline used the official toolchain's Foundation on Linux (PROMPT.md §7.6).
 With `Foundation/NSCoding` in `conformance/TARGET_AREAS.txt`, the same probes now
 exercise Nashi's Foundation on the target (PROMPT.md §6.3).
-The previous listing check (`make conform FILTER=Foundation/NSCoding`) reported
-`Foundation/NSCoding: public 597/597 PASS` against the Nashi target build. This
-run covers the baseline probes, the later collection and value coding probes
+The public conformance run (`make conform FILTER=Foundation/NSCoding`) reported
+`Foundation/NSCoding: public 610/610 PASS` on the Nashi target at `ba9a5fed0`. It
+covers the baseline probes, the Y3 class getter probes, the later collection and value coding probes
 (Y16–Y19), and the six file archive probes (Y1), including `y1_file_invalid_root`
 and `y1_file_corrupt_member`. It also covers the secure coding flag
 transitions and setter preconditions in S11 and the WritingOptions raw-value
 probes described under Target dependencies.
 
-At `56c694375`, fresh runs of `make conform FILTER=Foundation/NSCoding` and
-`make build` through `harness/long-run` each reported `state=exited` and
-`exit=killed` after printing their tool invocation. The conformance run
-produced no probe count. The NSCoding conformance reruns at `bbb7b11ba`
-and `d7757b876` printed `tools/conform --filter Foundation/NSCoding`, then
-reported `state=exited` and `exit=killed` without a probe count.
-The last reported public pass count remains 597/597 from the earlier target run.
 The oracle answers and remaining coverage gaps are recorded in
 [Unspecified](#unspecified-by-the-pages-and-answers-from-public-probes) and
 [Not probed](#not-probed).
@@ -1960,7 +1953,9 @@ These cases lack direct observations. The inputs that would settle them are name
   conditional_before 2, conditional_after 2, conditional_only 1, two_objects 1 each; `finishEncoding()` adds no call
   (`after_finish` equals `after_writes` in all six). So the second getter call seen in `y3_getter_writes` is the
   reentrant `encodeConditionalObject(self, forKey: "c")`. Implementation order: call the getter on each such
-  call, then look up the class-name table for the class it answers.
+  call in the referring scope, then look up the class-name table for the class it answers. An object
+  seen only through a conditional reference reserves an object-table slot and decodes as nil.
+  A later strong reference to the same object fills the reserved slot.
   The module part of a class name differs between the probe hosts, so the `y3_getter_*` probes
   that record `$classname` or `$classes` write it as `<module>` (taken from `String(reflecting:)`
   of the probe's own class); which class is named is still recorded.
