@@ -390,10 +390,6 @@ Probe identifiers below are relative to `Foundation/Decimal`.
   decimal values beyond binary64 precision to settle cross-type canonicalization.
 - The unconditional bridge with a nil source follows OSS and returns zero.
   Call `Decimal._unconditionallyBridgeFromObjectiveC(nil)` to verify the fields.
-- The vendored power algorithm uses an unsigned exponent magnitude. E5 records
-  process termination for the two unit bases only. Run each of 0, NaN, 2 and
-  0.5 with `Int.min` in its own oracle process to distinguish an exponent
-  precondition from behavior that depends on the base.
 
 ## Construction and matching in the probes
 
@@ -413,7 +409,11 @@ Probe identifiers below are relative to `Foundation/Decimal`.
 - `pow` with the exponent `Int.min`, which has no positive counterpart, ended the oracle's
   process (E5). The bases 1 and −1 are asked one step above it, each in a probe of its own
   (`pow_int_min_plus_one_base_one`, `pow_int_min_plus_one_base_minus_one`), and at −1001 and
-  −1000 (`pow_negative_thousand_unit_bases`; U14).
+  −1000 (`pow_negative_thousand_unit_bases`; U14). Whether what ends the process depends on the
+  base is asked with 0, NaN, 2 and 0.5 at `Int.min`, each in a probe of its own so that each
+  runs in its own oracle process (`pow_int_min_of_zero`, `pow_int_min_of_nan`,
+  `pow_int_min_of_two`, `pow_int_min_of_half`), and with the same bases one step above it
+  (`pow_int_min_plus_one_base_zero`, `…_base_nan`, `…_base_two`, `…_base_half`).
 - How a user's `switch` over the two enumerations compiles is asked with every named case,
   once with `@unknown case _` and once with `@unknown default`
   (`compile_enum_RoundingMode_switch_no_default`, `…_switch_unknown_default`,
@@ -496,7 +496,8 @@ E5. `pow(_:_:)` with the exponent `Int.min`.
   probe with `x` equal to `Decimal(1)` and one with `Decimal(-1)`. It has no receiver state;
   nothing preceded the call. Each probe ended the process.
 - Both terminations used `Int.min`. The observations do not establish whether
-  the precondition depends on the base. See “Not probed” for the missing cases.
+  the precondition depends on the base; `pow_int_min_of_zero`, `pow_int_min_of_nan`,
+  `pow_int_min_of_two` and `pow_int_min_of_half` ask it.
 - Bounded by `pow_int_min_plus_one_base_one`, `pow_int_min_plus_one_base_minus_one` (one
   step above) and `pow_negative_thousand_unit_bases`.
 
