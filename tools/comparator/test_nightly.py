@@ -2,6 +2,7 @@
 """ADR-0104 and tools/comparator/README.md, "Nightly record", version 1.
 Real comparator and nightly commands on temporary trees, with scripted probe runs."""
 import contextlib
+from datetime import datetime, timezone
 import importlib.machinery
 import importlib.util
 import io
@@ -113,6 +114,8 @@ class Record(Case):
         self.assertEqual(self.decision(), {"version": 1, "regressed": ["M/A"], "varying": ["M/A", "M/C", "M/D"]})
         self.assertEqual(self.tree.listed(), ["M/A/broken", "M/A/steady", "T/B/fine"])
         self.assertEqual(self.tree.listed(HOLDOUT), [])
+        self.assertEqual(self.varying(PUBLIC), {"M/A/early": (1, 2), "M/A/late": (1, 2), "M/D/recovered": (2, 1)})
+        self.assertEqual(self.varying(HOLDOUT), {"M/C/" + SECRET: (2, 1)})
         self.assertEqual(self.tree.status()["modules"]["M"]["areas"]["D"]["public"]["fail"], 1)
 
     def test_missing_and_stale_goldens_do_not_block_recording_a_varying_probe(self):
@@ -153,31 +156,38 @@ class Record(Case):
         self.probe("M/A/visible", "PPPFF", True)
         self.probe("M/A/" + SECRET, "PPFFP", True, HOLDOUT)
         self.probe("N/C/untouched", "", True)
-        decision = self.decision(1, "--confirm", "M/A,T/B")
+        with mock.patch.object(self.command.judge, "datetime", wraps=datetime) as clock:
+            clock.now.return_value = datetime(2026, 12, 13, 0, 1, tzinfo=timezone.utc)
+            decision = self.decision(1, "--confirm", "M/A,T/B")
+            clock.now.assert_called_once_with(timezone.utc)
         self.assertEqual(decision, {"version": 1, "regressed": ["T/B"], "varying": ["M/A", "T/B"]})
         self.assertEqual(self.calls, [("toolchain", None), ("target", None)])
         self.assertEqual(self.tree.listed(), ["N/C/untouched", "T/B/broken", "T/B/fine"])
         self.assertEqual(self.tree.listed(HOLDOUT), [])
         self.assertEqual(self.varying(PUBLIC), {"M/A/visible": (3, 2), "T/B/mixed": (3, 2)})
         self.assertEqual(self.varying(HOLDOUT), {"M/A/" + SECRET: (3, 2)})
+        self.assertEqual(self.command.judge.varying_lists(self.tree.root)[PUBLIC]["T/B/mixed"],
+                         "T/B/mixed 2026-12-13 3 2")
         self.assertEqual(self.tree.status()["modules"]["T"]["areas"]["B"]["public"]["total"], 3)
         self.tree.document(self.tree.result_path("N/C/untouched", PUBLIC), "N/C/untouched", PUBLIC, status="ok", records=records(1))
         ratchet = self.command.judge.run(self.tree.root, mode="ratchet", results_dir=self.tree.results)
         self.assertEqual([entry["id"] for entry in ratchet.ratchet], ["T/B/broken"])
 
     def test_only_an_entire_later_confirmation_restores_the_line(self):
-        self.probe("T/B/fine", "PPFPPPPPPPPPPPFPPPPP", True)
+        self.probe("T/B/fine", "PPFPP", True)
         self.decision(0, "--confirm", "T/B")
         self.assertEqual(self.tree.listed(), [])
         self.command.judge.run(self.tree.root, prefix="T/B", results_dir=self.tree.results)
         self.assertEqual(self.tree.listed(), [])
-        self.decision(0, "--confirm", "T/B")
-        self.assertEqual(self.tree.listed(), ["T/B/fine"])
-        self.assertEqual(self.varying(PUBLIC), {})
+        self.script[PUBLIC, "T/B/fine"] = iter("PPFPP")
         self.decision(0, "--confirm", "T/B")
         self.assertEqual(self.tree.listed(), [])
         self.assertEqual(self.varying(PUBLIC), {"T/B/fine": (4, 1)})
-        self.script[PUBLIC, "T/B/fine"] = iter("PPFPP")
+        self.script[PUBLIC, "T/B/fine"] = iter("PPPPP")
+        self.decision(0, "--confirm", "T/B")
+        self.assertEqual(self.tree.listed(), ["T/B/fine"])
+        self.assertEqual(self.varying(PUBLIC), {})
+        self.script[PUBLIC, "T/B/fine"] = iter("PPPPF")
         self.decision(0, "--confirm", "T/B")
         self.assertEqual(self.tree.listed(), [])
         self.assertEqual(self.varying(PUBLIC), {"T/B/fine": (4, 1)})
