@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/HTTPCookie/r_expires_readback",
+  "records": [
+    {
+      "key": "past_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "past_has_expiry",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "past_matches_header_date",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "past_at_ceiling",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "future_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "future_has_expiry",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "future_matches_header_date",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "future_at_ceiling",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "invalid_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "invalid_has_expiry",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "invalid_matches_header_date",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "invalid_at_ceiling",
+      "kind": "value",
+      "value": [null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc97648a5e15aa5ba23599d16166feb7d2201885513fd9fb7a811ba538c4fdda"
+}

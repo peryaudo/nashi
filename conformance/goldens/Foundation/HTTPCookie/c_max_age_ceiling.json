@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/HTTPCookie/c_max_age_ceiling",
+  "records": [
+    {
+      "key": "399_created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "399_has_expiry",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "399_matches_max_age",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "399_at_ceiling",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "400_created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "400_has_expiry",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "400_matches_max_age",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "400_at_ceiling",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "401_created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "401_has_expiry",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "401_matches_max_age",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "401_at_ceiling",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bffb0f74e9294a6a4b5c09d607c413d31a28b98175abf17b250e174e7d1facb"
+}

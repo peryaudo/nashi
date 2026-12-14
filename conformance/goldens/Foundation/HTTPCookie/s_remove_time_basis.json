@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/HTTPCookie/s_remove_time_basis",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["delayed", "early", "late"]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": ["delayed", "early", "late"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35498fd02c1afe27b27565d1aa9503c4bda576d2e9ce43af6a3015d18e9e64db"
+}
