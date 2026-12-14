@@ -1,0 +1,4 @@
+Foundation/NSAttributedString/w16_key_order_immutable_forward_other oracle: 3 runs did not agree
+Foundation/NSAttributedString/w16_key_order_immutable_reverse_other oracle: 3 runs did not agree
+Foundation/NSAttributedString/w16_key_order_mutable_forward_other oracle: 3 runs did not agree
+Foundation/NSAttributedString/w16_key_order_mutable_reverse_other oracle: 3 runs did not agree
