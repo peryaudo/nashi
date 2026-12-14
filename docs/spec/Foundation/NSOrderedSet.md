@@ -411,7 +411,9 @@ apart.
   absent; the count of `$objects`; the class dictionary.
 - Y4. Members of mixed kinds, `[1, "a", 2.5, true]` as `NSNumber`s and a string, in one ordered
   set: the leaves in order and their property-list types (integer, real, string, boolean); and
-  `[1, "1"]`, whose members are distinct: two leaves or one.
+  `[1, "1"]`, whose members are distinct: two leaves or one. A second mixed input uses an integer distinct
+  from the Boolean so the probe can observe both storage types if the original inputs collapse
+  under numeric equality.
 - Y5. Y1 written with `outputFormat = .xml` on `NSKeyedArchiver(requiringSecureCoding: false)`
   and finished: the format the reader reports and the same records as Y1.
 - Y6. Shared objects: one `NSMutableString` instance `s` with the text `"x"` as the only member of
@@ -458,7 +460,8 @@ apart.
   result has two members or three, and in what order); (b) the member key emptied; (c) the
   member key removed from the root; (d) a member reference replaced by UID 0 (`$null`). For each:
   members in order, or `nil` with domain and code. The edits apply to whichever member key Y1
-  finds.
+  finds. With indexed keys, emptying and removing the member field both remove all indexed
+  entries.
 - Y16. A recording coder with `allowsKeyedCoding` `false` handed to `encode(with:)` of an ordered
   set `["a"]`: the log, or the process ends ([CL] ends it). May end the process; it runs alone,
   bounded by Y7.
@@ -1342,6 +1345,6 @@ initializers, numbers), Q1 to Q5, B1 to B3, S1 to S6, E1 to E5, R1 to R3, V1 to 
 O1 to O4, T1 to T4, M1 to M17, W1 to W4, P1 and P2. No holdout probe observes an item of K, a
 case that may end the process, X, or T5.
 
-Archiving (Y) is to have holdout twins of Y1, Y2, Y3, Y4, Y9, Y10, Y12 and Y15 with other members
-and other orders than the public probes; until they are written and their goldens recorded, no
-holdout probe observes an item of Y.
+The archiving holdout covers Y1, Y2, Y3, Y4, Y9, Y10, Y12 and Y15. The empty
+cases exercise the same zero-member boundary in both sets. The flow still needs
+to record oracle goldens.

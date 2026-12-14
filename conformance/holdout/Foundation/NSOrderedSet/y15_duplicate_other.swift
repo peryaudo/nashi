@@ -1,0 +1,126 @@
+// SPDX-License-Identifier: Apache-2.0
+// Y15: decode one edited archive.
+import CoreFoundation
+import Foundation
+import ProbeKit
+
+// The UID description is the same observation used in NSCoding Y16.
+private func uid(_ value: Any) -> Int? {
+    if let dictionary = value as? [String: Any] {
+        return dictionary.count == 1 ? dictionary["CF$UID"] as? Int : nil
+    }
+    let description = String(describing: value)
+    guard let range = description.range(of: "value = ") else { return nil }
+    return Int(description[range.upperBound...].prefix { $0.isASCII && $0.isNumber })
+}
+
+private struct Archive {
+    let plist: [String: Any]
+    let format: PropertyListSerialization.PropertyListFormat
+    let objects: [Any]
+    let top: [String: Any]
+    let rootIndex: Int
+    let root: [String: Any]
+
+    init?(_ data: Data) {
+        var format = PropertyListSerialization.PropertyListFormat.binary
+        guard let plist = (try? PropertyListSerialization.propertyList(
+            from: data, options: [], format: &format)) as? [String: Any],
+              let objects = plist["$objects"] as? [Any],
+              let top = plist["$top"] as? [String: Any],
+              let reference = top[NSKeyedArchiveRootObjectKey],
+              let index = uid(reference), objects.indices.contains(index),
+              let root = objects[index] as? [String: Any] else { return nil }
+        self.plist = plist
+        self.format = format
+        self.objects = objects
+        self.top = top
+        self.rootIndex = index
+        self.root = root
+    }
+
+    func resolve(_ reference: Any) -> Any? {
+        guard let index = uid(reference), objects.indices.contains(index) else { return nil }
+        return objects[index]
+    }
+}
+
+// XML property lists represent keyed-archive references with CF$UID dictionaries.
+private func xmlValue(_ value: Any) -> Any {
+    if let index = uid(value) { return ["CF$UID": index] }
+    if let list = value as? [Any] { return list.map(xmlValue) }
+    if let dictionary = value as? [String: Any] { return dictionary.mapValues(xmlValue) }
+    return value
+}
+
+private func leaf(_ value: Any) -> Any {
+    if let string = value as? String { return string }
+    if let number = value as? NSNumber {
+        if CFGetTypeID(number) == CFBooleanGetTypeID() {
+            return ["boolean": number.boolValue]
+        }
+        if ["f", "d"].contains(String(cString: number.objCType)) {
+            return ["real": number.doubleValue]
+        }
+        return ["integer": number.intValue]
+    }
+    return "<non-leaf>"
+}
+
+private func recordSet(_ r: Recorder, _ result: Any?) {
+    r.record("result_is_nil", result == nil)
+    r.record("is_array", result is NSArray)
+    r.record("is_set", result is NSSet)
+    guard let set = result as? NSOrderedSet else {
+        r.record("is_ordered_set", false)
+        return
+    }
+    r.record("is_ordered_set", set.isKind(of: NSOrderedSet.self))
+    r.record("is_mutable", set.isKind(of: NSMutableOrderedSet.self))
+    r.record("members", set.array.map(leaf))
+}
+
+private func recordError(_ r: Recorder, _ key: String, _ error: any Error) {
+    let ns = error as NSError
+    r.record(key, ["domain": ns.domain, "code": ns.code] as [String: Any])
+}
+
+func probe_Foundation_NSOrderedSet_y15_duplicate_other(_ r: Recorder) {
+    do {
+        let data = try NSKeyedArchiver.archivedData(
+            withRootObject: NSOrderedSet(array: ["w", "e", "h"]), requiringSecureCoding: false)
+        guard let archive = Archive(data) else {
+            r.record("edit_applied", false)
+            return
+        }
+        var root = archive.root
+        if var list = root["NS.objects"] as? [Any], list.count >= 2 {
+            list[1] = list[0]
+            root["NS.objects"] = list
+        } else {
+            let keys = ["NS.object.0", "NS.object.1", "NS.object.2"]
+            guard keys.allSatisfy({ root[$0] != nil }) else {
+                r.record("edit_applied", false)
+                return
+            }
+            root[keys[1]] = root[keys[0]]
+        }
+        r.record("edit_applied", true)
+        var objects = archive.objects
+        objects[archive.rootIndex] = root
+        var plist = archive.plist
+        plist["$objects"] = objects
+        let edited = try PropertyListSerialization.data(
+            fromPropertyList: xmlValue(plist), format: .xml, options: 0)
+        do {
+            let decoded = try NSKeyedUnarchiver.unarchivedObject(
+                ofClasses: [NSOrderedSet.self, NSString.self], from: edited)
+            recordSet(r, decoded)
+        } catch {
+            recordError(r, "decode_error", error)
+            recordSet(r, nil)
+        }
+    } catch {
+        recordError(r, "archive_or_edit_error", error)
+    }
+}

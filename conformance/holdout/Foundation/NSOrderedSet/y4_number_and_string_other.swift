@@ -1,0 +1,105 @@
+// SPDX-License-Identifier: Apache-2.0
+// Y4: keyed archive property list.
+import CoreFoundation
+import Foundation
+import ProbeKit
+
+// The UID description is the same observation used in NSCoding Y16.
+private func uid(_ value: Any) -> Int? {
+    if let dictionary = value as? [String: Any] {
+        return dictionary.count == 1 ? dictionary["CF$UID"] as? Int : nil
+    }
+    let description = String(describing: value)
+    guard let range = description.range(of: "value = ") else { return nil }
+    return Int(description[range.upperBound...].prefix { $0.isASCII && $0.isNumber })
+}
+
+private struct Archive {
+    let plist: [String: Any]
+    let format: PropertyListSerialization.PropertyListFormat
+    let objects: [Any]
+    let top: [String: Any]
+    let rootIndex: Int
+    let root: [String: Any]
+
+    init?(_ data: Data) {
+        var format = PropertyListSerialization.PropertyListFormat.binary
+        guard let plist = (try? PropertyListSerialization.propertyList(
+            from: data, options: [], format: &format)) as? [String: Any],
+              let objects = plist["$objects"] as? [Any],
+              let top = plist["$top"] as? [String: Any],
+              let reference = top[NSKeyedArchiveRootObjectKey],
+              let index = uid(reference), objects.indices.contains(index),
+              let root = objects[index] as? [String: Any] else { return nil }
+        self.plist = plist
+        self.format = format
+        self.objects = objects
+        self.top = top
+        self.rootIndex = index
+        self.root = root
+    }
+
+    func resolve(_ reference: Any) -> Any? {
+        guard let index = uid(reference), objects.indices.contains(index) else { return nil }
+        return objects[index]
+    }
+}
+
+private func leaf(_ value: Any) -> Any {
+    if let string = value as? String { return string }
+    if let number = value as? NSNumber {
+        if CFGetTypeID(number) == CFBooleanGetTypeID() {
+            return ["boolean": number.boolValue]
+        }
+        if ["f", "d"].contains(String(cString: number.objCType)) {
+            return ["real": number.doubleValue]
+        }
+        return ["integer": number.intValue]
+    }
+    return "<non-leaf>"
+}
+
+private func describe(_ value: Any, in archive: Archive) -> Any {
+    if let list = value as? [Any] {
+        return list.map { describe($0, in: archive) }
+    }
+    if let target = archive.resolve(value) {
+        return ["reference": leaf(target)]
+    }
+    return leaf(value)
+}
+
+private func recordArchive(_ r: Recorder, _ archive: Archive) {
+    r.record("format", archive.format == .binary ? "binary" : archive.format == .xml ? "xml" : "openStep")
+    r.record("plist_keys", archive.plist.keys.sorted())
+    r.record("archiver", archive.plist["$archiver"])
+    r.record("version", archive.plist["$version"])
+    r.record("top_keys", archive.top.keys.sorted())
+    r.record("objects_count", archive.objects.count)
+    r.record("table_leaves", archive.objects.map(leaf))
+    r.record("root_keys", archive.root.keys.sorted())
+    let members = archive.root.filter { $0.key != "$class" }
+    r.record("fields", members.mapValues { describe($0, in: archive) })
+    if let reference = archive.root["$class"],
+       let info = archive.resolve(reference) as? [String: Any] {
+        r.record("classname", info["$classname"])
+        r.record("classes", info["$classes"])
+    }
+}
+
+private func recordError(_ r: Recorder, _ key: String, _ error: any Error) {
+    let ns = error as NSError
+    r.record(key, ["domain": ns.domain, "code": ns.code] as [String: Any])
+}
+
+func probe_Foundation_NSOrderedSet_y4_number_and_string_other(_ r: Recorder) {
+    let root = NSOrderedSet(array: [NSNumber(value: 8), "8"])
+    do {
+        let data = try NSKeyedArchiver.archivedData(withRootObject: root, requiringSecureCoding: false)
+        let archive = Archive(data)
+        r.record("read", archive != nil)
+        if let archive { recordArchive(r, archive) }
+    } catch {
+        recordError(r, "archive_error", error)
+    }
+}
