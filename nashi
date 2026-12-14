@@ -12,6 +12,10 @@ import sys
 import uuid
 
 
+class SessionNotFound(ValueError):
+    pass
+
+
 def app_id(value):
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", value):
         raise argparse.ArgumentTypeError("expected an app ID of up to 128 letters, digits, dots, underscores or hyphens")
@@ -55,9 +59,14 @@ def output(args, key, value):
 
 
 def app_for_session(root, session):
-    sessions = private_directory(root / "sessions")
-    session = session or session_id(str((sessions / "latest").readlink()))
-    return app_id(str((private_directory(sessions / session) / "app").readlink()))
+    try:
+        sessions = private_directory(private_directory(root) / "sessions")
+        session = session or session_id(str((sessions / "latest").readlink()))
+        directory = private_directory(sessions / session)
+    except FileNotFoundError as error:
+        target = f"session {session}" if session else "latest session"
+        raise SessionNotFound(f"{target} does not exist in {root.parent}") from error
+    return app_id(str((directory / "app").readlink()))
 
 
 def launch(root, args):
@@ -102,25 +111,26 @@ def main():
     args = parser.parse_args()
 
     try:
-        root = private_directory(Path.cwd() / ".nashi", create=args.command == "install")
-        if args.command == "install":
+        root = Path.cwd() / ".nashi"
+        if args.command == "fs":
+            name = args.app or app_for_session(root, args.session)
+            _, container = installed_app(private_directory(root), name)
+            output(args, "path", container)
+        elif args.command == "install":
             executable = args.executable.resolve(strict=True)
             if not executable.is_file() or not os.access(executable, os.X_OK):
                 raise ValueError(f"{executable} must be an executable file")
-            _, container = installed_app(root, args.app, installing=executable)
+            _, container = installed_app(private_directory(root, create=True), args.app, installing=executable)
             output(args, "path", container)
-        elif args.command == "run":
-            return launch(root, args)
         else:
-            name = args.app or app_for_session(root, args.session)
-            _, container = installed_app(root, name)
-            output(args, "path", container)
+            return launch(private_directory(root), args)
     except (OSError, ValueError, argparse.ArgumentTypeError) as error:
+        code = 5 if isinstance(error, SessionNotFound) else 1
         if args.json or os.environ.get("NASHI_OUTPUT") == "json":
-            print(json.dumps({"error": {"code": 1, "message": str(error)}}), file=sys.stderr)
+            print(json.dumps({"error": {"code": code, "message": str(error)}}), file=sys.stderr)
         else:
             print(f"nashi: {error}", file=sys.stderr)
-        return 1
+        return code
     return 0
 
 

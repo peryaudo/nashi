@@ -1217,3 +1217,9 @@ M0 was recorded complete on 2026-11-23 (cycle 1): `make build` and `make check` 
 - Decision: `fix harness/starvation-alarm-once`. Of the two repairs the monitor offers, both: the alarm is not sent while the starved start for the same results is due or running, so the normal path is one run; where the alarm does fire (the start did not come), its run takes the results with it. No new detector.
 - Rejected: only delivering the results with the alarm (the alarm would still fire for every stuck result, and wake the monitor each time); removing the alarm (the defect of ADR-0187 is what it guards against).
 - Not verified: nothing was run; the event lines are the monitor's citations, and the planner's own turns of today match them.
+
+## ADR-0215 — Register prebuilt apps by workspace app ID for persistent launch data
+
+- Purpose: give the M4 prebuilt-app launcher a stable installation identity and exercise persistent Foundation sandbox paths through the CLI (`Foundation/PersistentSandbox`, PROMPT.md §8.1).
+- Decision: add `nashi install <app-id> <executable>` to register a prebuilt executable and allocate its private data directory in the current workspace. Use `nashi run <app-id>` for this launcher stage. An explicit app ID keeps the installation identity independent of executable contents and allows two app installations to use the same build product. Project-path build and launch remains the §8.1 interface planned for the project launcher.
+- Add `nashi run <app-id> --wait` for callers that need the process to finish before another command. Ordinary runs return a session ID immediately. Add `nashi fs path --app <app-id>` to inspect the data path before any launch. The default lookup and `--session <id>` continue to select a session.
