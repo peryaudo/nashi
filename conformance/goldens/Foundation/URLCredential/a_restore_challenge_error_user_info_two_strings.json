@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLCredential/a_restore_challenge_error_user_info_two_strings",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userInfoJSON",
+      "kind": "value",
+      "value": "{\"detail\":\"credentials expired\",\"reason\":\"retry denied\"}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04850027f2b234d483da4ebfd5be6bd90b681db0d169262e004f43e840e641ba"
+}

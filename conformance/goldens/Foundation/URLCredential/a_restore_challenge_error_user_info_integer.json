@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLCredential/a_restore_challenge_error_user_info_integer",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userInfoJSON",
+      "kind": "value",
+      "value": "{\"attempt\":42}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9f2c3e779fe371adf5750c4477fb1ba043ec173da00434381cba4503c7deec2"
+}
