@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/f10_class_for_coder_array_subclass",
+  "records": [
+    {
+      "key": "is_nsarray",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nsmutablearray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_own_class",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02a319fc7814ec4ab14755557d26590c4c26ed8454c80b25e2b467f8e956ae3f"
+}
