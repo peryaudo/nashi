@@ -243,7 +243,7 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
   different number words in Marathi. Nashi uses the pinned ICU spell-out
   rules (the Text row of `PROMPT.md` §3 and ADR-0155).
   The target run of `make conform FILTER=Foundation/DateComponentsFormatter`
-  reported 834 of 849 public probes passing. It reported number-word
+  reported 843 of 858 public probes passing. It reported number-word
   differences in these 15 probes under `Foundation/DateComponentsFormatter`:
   - `lists_locale_inventory_spellOut_00`
   - `lists_locale_inventory_spellOut_01`
