@@ -15,6 +15,8 @@ internal enum ItemProviderTypes {
         "public.plain-text": ["public.text"],
         "public.text": ["public.data", "public.content"],
         "public.data": ["public.item"],
+        "public.item": [],
+        "public.content": [],
         "public.composite-content": ["public.content"],
         "public.url": ["public.data"],
         "public.html": ["public.text"],
@@ -27,13 +29,18 @@ internal enum ItemProviderTypes {
         "public.image": ["public.data", "public.content"],
     ]
 
-    static func conforms(_ identifier: String, to target: String) -> Bool {
-        conformsCanonical(identifier.lowercased(), to: target.lowercased())
+    static func conformance(_ identifier: String, to target: String) -> Bool? {
+        let identifier = identifier.lowercased()
+        let target = target.lowercased()
+        if identifier == target { return true }
+        guard parents[identifier] != nil else {
+            return identifier.hasPrefix("public.") ? nil : false
+        }
+        return inherits(identifier, from: target)
     }
 
-    private static func conformsCanonical(_ identifier: String, to target: String) -> Bool {
-        if identifier == target { return true }
-        return parents[identifier]?.contains { conformsCanonical($0, to: target) } ?? false
+    private static func inherits(_ identifier: String, from target: String) -> Bool {
+        identifier == target || parents[identifier]?.contains { inherits($0, from: target) } == true
     }
 
     private static let filenameTypes = [

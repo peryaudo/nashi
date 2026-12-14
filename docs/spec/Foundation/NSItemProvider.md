@@ -525,6 +525,12 @@ queried as `public.text` and for URL queried as `public.data`. Each query uses
 a fresh provider with a single representation. These booleans establish
 conformance, which may be transitive.
 
+The target treats a missing source declaration in the `public.*` namespace as an
+unresolved conformance query. An exact match, a recorded positive match, or a file
+option that rules out the representation can settle an availability query without
+resolving that source. A load that needs to select a representation also preserves
+registration order after checking for an exact match.
+
 Neither the archived declarations nor the oracle answers supply a complete registry for
 the simulator. In particular, an initializer that receives a filename cannot distinguish an
 unregistered tag from a missing system declaration using the available data. A conformance

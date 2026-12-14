@@ -129,8 +129,14 @@ open class NSItemProvider: NSObject, NSCopying {
     private func representation(for identifier: String) -> Representation? {
         let snapshot = representations
         let key = identifier.lowercased()
-        return snapshot.first { $0.identifier.lowercased() == key }
-            ?? snapshot.first { ItemProviderTypes.conforms($0.identifier, to: identifier) }
+        if let exact = snapshot.first(where: { $0.identifier.lowercased() == key }) { return exact }
+        for entry in snapshot {
+            guard let conforms = ItemProviderTypes.conformance(entry.identifier, to: identifier) else {
+                nashiUnimplemented("NSItemProvider.representation(for:)")
+            }
+            if conforms { return entry }
+        }
+        return nil
     }
 
     private static func unavailable(_ identifier: String) -> NSError {
@@ -197,13 +203,26 @@ open class NSItemProvider: NSObject, NSCopying {
 
     @objc(hasRepresentationConformingToTypeIdentifier:fileOptions:)
     open func hasRepresentationConforming(toTypeIdentifier typeIdentifier: String, fileOptions: NSItemProviderFileOptions = []) -> Bool {
-        representations.contains {
-            $0.options.isSuperset(of: fileOptions) && ItemProviderTypes.conforms($0.identifier, to: typeIdentifier)
-        }
+        hasMatchingRepresentation(for: [typeIdentifier], fileOptions: fileOptions)
     }
 
     open func canLoadObject(ofClass aClass: any NSItemProviderReading.Type) -> Bool {
-        aClass.readableTypeIdentifiersForItemProvider.contains(where: hasItemConformingToTypeIdentifier)
+        hasMatchingRepresentation(for: aClass.readableTypeIdentifiersForItemProvider, fileOptions: [])
+    }
+
+    private func hasMatchingRepresentation(for identifiers: [String], fileOptions: NSItemProviderFileOptions) -> Bool {
+        var requiresRegistry = false
+        for entry in representations where entry.options.isSuperset(of: fileOptions) {
+            for identifier in identifiers {
+                switch ItemProviderTypes.conformance(entry.identifier, to: identifier) {
+                case true?: return true
+                case false?: break
+                case nil: requiresRegistry = true
+                }
+            }
+        }
+        if requiresRegistry { nashiUnimplemented("NSItemProvider.hasMatchingRepresentation(for:fileOptions:)") }
+        return false
     }
 
     // Registering data, files and objects
