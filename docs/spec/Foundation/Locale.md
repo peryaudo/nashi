@@ -42,7 +42,19 @@ about one page per second. `L` stands for
 ## Scope
 
 The `struct Locale` declaration and its compile probe are indexed under `Foundation/TypeIndex`
-(ADR-0137). The `Foundation/Locale` area has 430 entries in `api-docs/Foundation.json`, including:
+(ADR-0137). This item preserves the type entry from main, including
+`membersTranscribed: false`. The Locale member inventory and its coverage are
+tracked under `Foundation/Locale`. An index check that requires the type entry
+to move or its flag to change needs a decision that reconciles the check with
+the item's requirement to preserve that entry.
+
+The index assigns the `CharacterSet` and `NSNumber` type declarations to
+`Foundation/NSString` and `Foundation/NumberFormatter`, respectively. Their
+incomplete transcription flags describe those type entries. This area covers
+their Locale-facing uses. Clearing either flag requires a completeness audit
+of that type's public members in its owning area.
+
+The `Foundation/Locale` area has 430 entries in `api-docs/Foundation.json`, including:
 
 - the members of `Locale` [L]: every initializer, property and method its topics list, the type
   alias `LanguageDirection`, and its 9 conformances

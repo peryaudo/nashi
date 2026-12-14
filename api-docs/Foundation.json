@@ -97288,7 +97288,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
-      "area": "Foundation/Locale"
+      "area": "Foundation/Locale",
+      "compileProbe": "Foundation/Locale/compile_NSLocale_copy_with"
     },
     {
       "name": "NSLocale.encode(with:)",
@@ -97306,7 +97307,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
-      "area": "Foundation/Locale"
+      "area": "Foundation/Locale",
+      "compileProbe": "Foundation/Locale/compile_NSLocale_encode_with"
     },
     {
       "name": "NSLocale.supportsSecureCoding",
@@ -97802,7 +97804,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
-      "area": "Foundation/Locale"
+      "area": "Foundation/Locale",
+      "compileProbe": "Foundation/Locale/compile_NSLocale_Key_equal"
     },
     {
       "name": "NSLocale.Key.hash(into:)",
@@ -97820,7 +97823,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
-      "area": "Foundation/Locale"
+      "area": "Foundation/Locale",
+      "compileProbe": "Foundation/Locale/compile_NSLocale_Key_hash_into"
     },
     {
       "name": "NSLocale.languageCode",
