@@ -456,10 +456,9 @@ to the host's tick unit and back is exact on every simulator host.
   `dispatch_repeat_interval_zero` and `dispatch_repeat_interval_one_nanosecond`
   reach the cap of two deliveries, and `dispatch_repeat_interval_positive_infinity`
   records one delivery. The other inputs ended the process as described below.
-- D25 The general precondition for negative repeating intervals remains unspecified.
-  `dispatch_repeat_interval_minus_two_nanoseconds` uses the D24 setup with
-  `.nanoseconds(-2)`. If scheduling returns, it records the return and whether
-  the action runs within 0.2 s. The oracle result is pending.
+- D25 Repeating scheduling with `.nanoseconds(-2)` ended the simulator process
+  with the D24 setup. `dispatch_stride_minus_two_nanoseconds` records the
+  magnitude of that stride before scheduling.
 
 ### Key-value observing publisher (K)
 
@@ -628,6 +627,13 @@ Probe names below are relative to `Combine/FoundationIntegration`.
   has its own golden. `dispatch_stride_minus_one_nanosecond` records the stride's
   magnitude as −1 without making the scheduling call. These observations leave the general
   precondition for repeating intervals unspecified.
+- D25. The simulator process also ended during
+  `schedule(after:interval:tolerance:options:_:)` on a fresh serial
+  `DispatchQueue` with an interval of `.nanoseconds(-2)`, a deadline 20 ms ahead,
+  zero tolerance and nil options. The oracle reported a crash and produced no
+  golden. D24 records the adjacent −1 ns crash and the zero and +1 ns delivery
+  observations. No general precondition for negative intervals follows from
+  the tested inputs.
 
 ## Not probed
 
