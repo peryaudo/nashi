@@ -275,14 +275,6 @@ extension SortComparator where Self == String.Comparator {
 private func compareStrings(_ lhs: String, _ rhs: String, options: String.CompareOptions, locale: Locale?) -> ComparisonResult {
     let caseInsensitive = options.contains(.caseInsensitive)
     let diacriticInsensitive = options.contains(.diacriticInsensitive)
-    // The localized comparators use regional collation even with the POSIX current locale.
-    // See docs/spec/Foundation/SortDescriptor.md, string_standard_forced_ordering.
-    let collationLocale: Locale? = if let locale, locale == .current, locale.variant == .posix {
-        Locale(languageComponents: .init(language: locale.language))
-    } else {
-        locale
-    }
-    let useCollation = collationLocale != nil
 
     func prepare(_ string: String) -> String {
         var text = options.contains(.widthInsensitive) ? foldWidth(string) : string
@@ -293,7 +285,7 @@ private func compareStrings(_ lhs: String, _ rhs: String, options: String.Compar
                 text = ICU.CaseMap.caseMappingForLocale(nil)?.foldcase(text) ?? text.lowercased()
             }
         }
-        if diacriticInsensitive && !useCollation {
+        if diacriticInsensitive && locale == nil {
             text = String(String.UnicodeScalarView(text._nfd.filter { $0.properties.canonicalCombiningClass.rawValue == 0 }))
         }
         return text
@@ -302,15 +294,15 @@ private func compareStrings(_ lhs: String, _ rhs: String, options: String.Compar
     let left = prepare(lhs)
     let right = prepare(rhs)
     let lexicalOptions = options.intersection([.literal, .numeric])
-    let result = (useCollation ? collationLocale.flatMap {
+    let result = locale.flatMap {
         collate(left, right, locale: $0, options: options)
-    } : nil) ?? left.compare(right, options: lexicalOptions)
+    } ?? left.compare(right, options: lexicalOptions)
     if result == .orderedSame && options.contains(.forcedOrdering) {
         if options.contains(.numeric) {
             let numericOrder = left.compare(right, options: [.numeric, .forcedOrdering])
             if numericOrder != .orderedSame { return numericOrder }
         }
-        if let collationLocale, let order = collate(lhs, rhs, locale: collationLocale, options: options.subtracting(.caseInsensitive)),
+        if let locale, let order = collate(lhs, rhs, locale: locale, options: options.subtracting(.caseInsensitive)),
            order != .orderedSame {
             return order
         }

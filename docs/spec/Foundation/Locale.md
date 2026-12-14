@@ -662,6 +662,8 @@ All probe names in this section are under `Foundation/Locale`.
   type mismatch at the identifier key. It also records data corruption for the
   weekday string `funday`, type mismatches for numeric weekdays and hour cycles,
   and successful decoding of the hour cycle string `h23`.
+  `coding_unknown_current_discriminator` records `dataCorrupted` at the
+  `current` key for an unrecognized integer discriminator.
 - U26. `compile_NSLocale_supportsSecureCoding` confirms that the class property is readable
   as a `Bool`. `nslocale_secure_coding` records secure coding support, identity-preserving copy,
   and the keyed archive field `NS.identifier` for an explicitly initialized reference.
