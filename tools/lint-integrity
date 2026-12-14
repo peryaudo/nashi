@@ -92,11 +92,11 @@ SOL = "gpt-6.2-sol"  # run by Codex, not Claude Code: no part of the settings' l
 # model: field of its agent definition, and is this.
 REQUIRED_MODELS = {
     "nashi-planner": FABLE, "nashi-spec-author": OPUS, "nashi-reviewer": OPUS,
-    "nashi-probe-author": SONNET, "nashi-implementer": SOL, "nashi-supervisor": OPUS,
+    "nashi-probe-author": SOL, "nashi-implementer": SOL, "nashi-supervisor": OPUS,
 }
 # The harness of each role that does not run in Claude Code (`harness:` of its definition, read by
 # harness/agent-run); a role not named here has no such line.
-REQUIRED_HARNESS = {"nashi-implementer": "codex"}
+REQUIRED_HARNESS = {"nashi-implementer": "codex", "nashi-probe-author": "codex"}
 FLOWS = ["area.py", "fix.py", "nightly.py"]
 BASH_TIMEOUT_MS = "240000"
 # The human changes PROMPT.md §2.1-§2.3 and nobody else does: this is the SHA-256 of its text.
