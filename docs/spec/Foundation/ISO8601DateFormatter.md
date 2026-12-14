@@ -525,9 +525,11 @@ U22. Agreement with the neighbours that claim the same format.
 - The keyed archive fields and their stored value types are observed by `coding_keyed_field_types`,
   using `encode(with:)` on a formatter configured with Europe/Paris and `[.withFullDate]`.
   `coding_missing_keyed_field` removes each field individually from that archive.
-  `coding_keyed_options_bit_three` replaces the options mask with the original mask plus bit 3.
-  Both decode through `init(coder:)` and record the restored zone and raw options or the decoder's
-  error domain and code. Oracle results for the new cases are pending.
+  `coding_keyed_options_bit_three` adds bit 3 to the archived mask and reads the integer directly.
+  It stops before the call described under “Ended the process.” The omission probe and
+  `coding_keyed_options_replace_with_named_bit` call `init(coder:)` and record the restored zone and
+  raw options or the decoder's error domain and code. The latter checks the original mask and
+  the mask with `.withTime` added.
 - Thread safety, of which the pages say nothing.
 - The text of `description` beyond the yes/no facts named under U21.
 - `CVarArg`, `NSObjectProtocol`, and for `Options` `BitwiseCopyable` and `Sendable`, have a
@@ -535,6 +537,12 @@ U22. Agreement with the neighbours that claim the same format.
 - The members inherited from `Formatter`.
 
 ## Ended the process
+
+- `ISO8601DateFormatter.init(coder:)` ended the simulator process in oracle job
+  `001797274676967-fc88b2f3` when an `NSKeyedUnarchiver` read an archive for Europe/Paris and
+  `[.withFullDate]` with bit 3 added to its options field. The initializer was constructing a new
+  formatter when the options setter raised an exception, even with the decoder's failure policy
+  set to `.setErrorAndReturn`. The archived mask must contain only bits covered by the named options.
 
 - Assigning `formatOptions` a value that holds a bit outside the fourteen named options (bits
   3 and 12 and up): the simulator raised an exception in the setter (oracle job

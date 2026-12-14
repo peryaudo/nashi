@@ -30,15 +30,13 @@ func probe_Foundation_ISO8601DateFormatter_coding_keyed_options_bit_three(_ r: R
         let data = try PropertyListSerialization.data(fromPropertyList: archive, format: .binary, options: 0)
         let reader = try NSKeyedUnarchiver(forReadingFrom: data)
         reader.decodingFailurePolicy = .setErrorAndReturn
-        let decoded = ISO8601DateFormatter(coder: reader)
+        let rawValue = reader.decodeInt64(forKey: key)
         reader.finishDecoding()
         if let error = reader.error {
             let failure = error as NSError
             r.record("error", ["domain": failure.domain, "code": failure.code])
         } else {
-            r.record("decoded", decoded != nil)
-            r.record("zone", decoded?.timeZone?.identifier)
-            r.record("options", decoded?.formatOptions.rawValue)
+            r.record("options", rawValue)
         }
     } catch {
         let failure = error as NSError
