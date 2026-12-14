@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/URLResponse/error_string_constants",
+  "records": [
+    {
+      "key": "NSURLErrorDomain",
+      "kind": "value",
+      "value": "NSURLErrorDomain"
+    },
+    {
+      "key": "NSURLErrorFailingURLErrorKey",
+      "kind": "value",
+      "value": "NSErrorFailingURLKey"
+    },
+    {
+      "key": "NSURLErrorFailingURLStringErrorKey",
+      "kind": "value",
+      "value": "NSErrorFailingURLStringKey"
+    },
+    {
+      "key": "NSURLErrorFailingURLPeerTrustErrorKey",
+      "kind": "value",
+      "value": "NSURLErrorFailingURLPeerTrustErrorKey"
+    },
+    {
+      "key": "NSURLErrorBackgroundTaskCancelledReasonKey",
+      "kind": "value",
+      "value": "NSURLErrorBackgroundTaskCancelledReasonKey"
+    },
+    {
+      "key": "NSURLErrorNetworkUnavailableReasonKey",
+      "kind": "value",
+      "value": "NSURLErrorNetworkUnavailableReasonKey"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9103732b7673428ab76b7b2010cc6466e4a4ca51f730c2cc7c001907a7d5443"
+}
