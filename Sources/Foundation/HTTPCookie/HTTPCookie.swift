@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Apple documentation and oracle observations are indexed in docs/spec/Foundation/HTTPCookie.md.
+import CNashiPSL
 import ObjectiveC
 import FoundationEssentials
 
@@ -380,8 +381,11 @@ open class HTTPCookieStorage: NSObject {
 
     private static func matchesMainDocument(host documentHost: String, requestHost: String) -> Bool {
         if documentHost == requestHost { return true }
-        let site = requestHost.split(separator: ".").suffix(2).joined(separator: ".")
-        return !site.isEmpty && documentHost.hasSuffix(site)
+        guard !requestHost.isEmpty else { return false }
+        let site = requestHost.withCString { host in
+            psl_registrable_domain(psl_builtin(), host).map { String(cString: $0) } ?? requestHost
+        }
+        return documentHost.hasSuffix(site)
     }
 
     @objc(setCookies:forURL:mainDocumentURL:)
