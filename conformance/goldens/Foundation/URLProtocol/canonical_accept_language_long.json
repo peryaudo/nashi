@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLProtocol/canonical_accept_language_long",
+  "records": [
+    {
+      "key": "requestedLanguages",
+      "kind": "value",
+      "value": ["ja-JP", "de-DE", "es-419", "pt-BR", "zh-Hant-TW", "ar", "it-IT", "nl-NL", "ko-KR", "sv-SE", "pl-PL"]
+    },
+    {
+      "key": "preferredLanguages",
+      "kind": "value",
+      "value": ["ja-JP", "de-DE", "es-419", "pt-BR", "zh-Hant-TW", "ar", "it-IT", "nl-NL", "ko-KR", "sv-SE", "pl-PL"]
+    },
+    {
+      "key": "acceptLanguage",
+      "kind": "value",
+      "value": "ja"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d49096d9a369924780cca563765ba883efcb342edad068652bab6f814d1e4832"
+}

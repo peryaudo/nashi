@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLProtocol/canonical_accept_language_short",
+  "records": [
+    {
+      "key": "requestedLanguages",
+      "kind": "value",
+      "value": ["fr-CA", "en-GB"]
+    },
+    {
+      "key": "preferredLanguages",
+      "kind": "value",
+      "value": ["fr-CA", "en-GB"]
+    },
+    {
+      "key": "acceptLanguage",
+      "kind": "value",
+      "value": "fr-CA,fr;q=0.9"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78b383e2b35cf0239e63e322b98e4056afc9030559f3dc1a84876cc11463295c"
+}
