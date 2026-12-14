@@ -240,7 +240,7 @@ No behavior is stated here until the oracle records it.
 |---|---|---|
 | U31 | Collapse past the earlier sweeps: month/day from a February start (common and leap year), Hebrew year/month in a leap year, day/hour across a spring-forward change, year/day, month/hour, and three active units. | `collapses_sweep_month_day_february`, `collapses_sweep_month_day_leap_february`, `collapses_sweep_hebrew_year_month`, `collapses_sweep_day_hour_dst`, `collapses_sweep_year_day`, `collapses_sweep_month_hour`, `collapses_sweep_day_hour_minute`, `collapses_sweep_hour_minute_second` |
 | U32 | Intervals around the largest finite value divided by 1000 and at large powers of ten, and date pairs far outside the calendar's range. | `interval_overflow_boundary_positive`, `interval_overflow_boundary_negative`, `interval_huge_powers`, `fromTo_huge_end`, `fromTo_huge_both_sides`, `fromTo_greatest_finite_end` |
-| U33 | Year and month offsets on both sides of the Int32 limits, alone and with opposing signs. | `components_year_int32_boundary`, `components_month_int32_boundary`, `components_oversized_opposing`, `components_opposing_beyond_int32` |
+| U33 | Year and month offsets on both sides of the Int32 limits, alone and with opposing signs. | `components_year_int32_boundary`, `components_month_int32_boundary`, `components_beyond_int32_zero_other`, `components_opposing_moderate`, `components_opposing_unformatted` |
 | U34 | Phrase wrapping in Hebrew and Persian with each flag combination, and which calendar supplies the month length when the components carry a Hebrew or Persian one. | `phrases_flags_he_IL`, `phrases_flags_fa_IR`, `components_calendar_hebrew_month`, `components_calendar_persian_month` |
 | U35 | Archive keys for a nil calendar, an empty behavior, a negative count and one flag at a time; decoding a written archive with all scalar keys or none. | `archive_keys_nil_calendar`, `archive_keys_empty_behavior`, `archive_keys_negative_count`, `archive_keys_single_flags`, `decoding_written_keys`, `decoding_no_keys` |
 
@@ -316,10 +316,18 @@ exception message in the result. The receiver was a new formatter, `calendar` Gr
 `components_oversized_opposing` passed these (year, month) pairs in turn, and which one ended the
 process is not known: (3000000000, -36000000000), (3000000000, -35999999999),
 (-3000000000, 36000000001), (2147483648, -2147483649), (-2147483649, 2147483648). No
-precondition can be given; what the pairs share is opposite signs with both fields outside the
-Int32 range. The probe was repaired in place to stop one step short, with both fields inside the
-range and at or next to its limits. `components_opposing_beyond_int32` asks the nearest other
-inputs, with one field outside the range and the opposing one small.
+precondition can be given.
+
+Oracle job 001797211136122-88f47561: the same call on the same receiver state ended the process
+again, with no exception message, in two probes. `components_oversized_opposing`, repaired to
+keep both fields inside the Int32 range, passed (2147483647, -2147483648),
+(-2147483648, 2147483647), (2147483647, -2147483647). `components_opposing_beyond_int32` passed
+(2147483648, -1), (1, -2147483649), (-2147483649, 1), (-1, 2147483648). Which pair ended either
+probe is not known. No precondition can be given; every pair of these lists has opposite signs
+and a field of magnitude 2147483647 or more. Both probes are discarded. One step short:
+`components_opposing_unformatted` makes such components and reads the fields back without a
+`string` call. Nearest other inputs: `components_beyond_int32_zero_other` (one large field, the
+other zero), `components_opposing_moderate` (opposite signs, small magnitudes).
 
 ## Implementation
 

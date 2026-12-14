@@ -2,7 +2,7 @@
 import Foundation
 import ProbeKit
 
-func probe_Foundation_DateComponentsFormatter_components_opposing_beyond_int32(_ r: Recorder) {
+func probe_Foundation_DateComponentsFormatter_components_opposing_unformatted(_ r: Recorder) {
     var calendar = Calendar(identifier: .gregorian)
     calendar.locale = Locale(identifier: "en_US")
     calendar.timeZone = TimeZone(identifier: "GMT")!
@@ -11,10 +11,10 @@ func probe_Foundation_DateComponentsFormatter_components_opposing_beyond_int32(_
     f.unitsStyle = .abbreviated
     f.allowedUnits = [.year, .month]
     let parts = [
+        DateComponents(year: 3_000_000_000, month: -36_000_000_000),
         DateComponents(year: 2_147_483_648, month: -1),
-        DateComponents(year: 1, month: -2_147_483_649),
-        DateComponents(year: -2_147_483_649, month: 1),
-        DateComponents(year: -1, month: 2_147_483_648),
+        DateComponents(year: 2_147_483_647, month: -2_147_483_648),
     ]
-    r.record("texts", parts.map { f.string(from: $0) })
+    r.record("years", parts.map { $0.year })
+    r.record("months", parts.map { $0.month })
 }

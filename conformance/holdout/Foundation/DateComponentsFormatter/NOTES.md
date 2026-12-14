@@ -42,7 +42,7 @@ second. Both probes are discarded.
 - U31: `collapses_sweep_month_day_april`, `collapses_sweep_hebrew_year_month_other`,
   `collapses_sweep_minute_three_units`.
 - U32: `interval_overflow_boundary_other` (intervals only; no holdout date pair).
-- U33: `components_oversized_opposing_other`.
+- U33: `components_opposing_moderate_other` (small opposing magnitudes only).
 - U34: `phrases_flags_ur_PK` (wrapping only; no holdout for the components' calendar).
 - U35: `decoding_written_keys_other` (decoding only; no holdout for the key sets).
 
@@ -54,7 +54,15 @@ abbreviated, allowed units year, month) with (year, month) of (4000000000, -4800
 (-5000000000, 59999999990); which one ended the process is not known. No precondition can be
 given; both pairs have opposite signs and both fields outside the Int32 range. The probe was
 repaired in place with both fields inside the range. The nearest public inputs are those of the
-memo's entry for the same job. The U33 line above names the repaired probe.
+memo's entry for the same job. The repaired probe ended the process again (below) and is discarded.
+
+## Ended the process: opposing components inside the Int32 range
+
+Oracle job 001797211136122-88f47561, no exception message. The repaired
+`components_oversized_opposing_other` called the same method on the same receiver state with
+(2000000000, -2100000000) and (-1500000000, 1900000005); which one ended the process is not
+known. No precondition can be given. One step short and the nearest inputs are the public ones of
+the memo's entry for this job.
 
 ## Holdout run of the current build
 
