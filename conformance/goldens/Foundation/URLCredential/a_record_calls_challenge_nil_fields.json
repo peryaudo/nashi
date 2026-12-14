@@ -4,10 +4,466 @@
     {
       "key": "calls",
       "kind": "value",
-      "value": ["encode(object) __nsurlauthenticationchallenge_proto_plist __NSDictionaryM", "  string keys: _kind, _version, count, space", "  encode(object) NS.key.0 __NSCFConstantString", "    encodeBytes NS.bytes 8", "  encode(object) NS.object.0 __NSCFNumber", "    encode(Int64) NS.intval 3", "  encode(object) NS.key.1 __NSCFConstantString", "    encodeBytes NS.bytes 5", "  encode(object) NS.object.1 __NSDictionaryM", "    string keys: keys, vals", "    encode(object) NS.key.0 __NSCFConstantString", "      encodeBytes NS.bytes 4", "    encode(object) NS.object.0 __NSDictionaryM", "      string keys: count, ix0, ix1, ix2, ix3, ix4, ix5, ix6", "      encode(object) NS.key.0 NSTaggedPointerString", "        encodeBytes NS.bytes 3", "      encode(object) NS.object.0 __NSDictionaryM", "        string keys: kind, valu", "        encode(object) NS.key.0 __NSCFConstantString", "          encodeBytes NS.bytes 4", "        encode(object) NS.object.0 __NSCFNumber", "          encode(Int64) NS.intval 2031619", "        encode(object) NS.key.1 __NSCFConstantString", "          encodeBytes NS.bytes 4", "        encode(object) NS.object.1 __NSCFConstantString", "          encodeBytes NS.bytes 4", "      encode(object) NS.key.1 NSTaggedPointerString", "        encodeBytes NS.bytes 3", "      encode(object) NS.object.1 __NSDictionaryM", "        string keys: kind, valu", "        encode(object) NS.key.0 __NSCFConstantString", "          encodeBytes NS.bytes 4", "        encode(object) NS.object.0 __NSCFNumber", "          encode(Int64) NS.intval 2031619", "        encode(object) NS.key.1 __NSCFConstantString", "          encodeBytes NS.bytes 4", "        encode(object) NS.object.1 __NSCFConstantString", "          encodeBytes NS.bytes 5", "      encode(object) NS.key.2 NSTaggedPointerString", "        encodeBytes NS.bytes 3", "      encode(object) NS.object.2 __NSDictionaryM", "        string keys: kind, valu", "        encode(object) NS.key.0 __NSCFConstantString", "          encodeBytes NS.bytes 4", "        encode(object) NS.object.0 __NSCFNumber", "          encode(Int64) NS.intval 2031619", "        encode(object) NS.key.1 __NSCFConstantString", "          encodeBytes NS.bytes 4", "        encode(object) NS.object.1 __NSCFConstantString", "          encodeBytes NS.bytes 4", "      encode(object) NS.key.3 __NSCFConstantString", "        encodeBytes NS.bytes 5", "      encode(object) NS.object.3 __NSCFNumber", "        encode(Int64) NS.intval 7", "      encode(object) NS.key.4 NSTaggedPointerString", "        encodeBytes NS.bytes 3", "      encode(object) NS.object.4 __NSDictionaryM", "        string keys: kind, valu", "        encode(object) NS.key.0 __NSCFConstantString", "          encodeBytes NS.bytes 4", "        encode(object) NS.object.0 __NSCFNumber", "          encode(Int64) NS.intval 2031619", "        encode(object) NS.key.1 __NSCFConstantString", "          encodeBytes NS.bytes 4", "        encode(object) NS.object.1 __NSCFConstantString", "          encodeBytes NS.bytes 8", "      encode(object) NS.key.5 NSTaggedPointerString", "        encodeBytes NS.bytes 3", "      encode(object) NS.object.5 __NSDictionaryM", "        string keys: kind, valu", "        encode(object) NS.key.0 __NSCFConstantString", "          encodeBytes NS.bytes 4", "        encode(object) NS.object.0 __NSCFNumber", "          encode(Int64) NS.intval 2031619", "        encode(object) NS.key.1 __NSCFConstantString", "          encodeBytes NS.bytes 4", "        encode(object) NS.object.1 __NSCFConstantString", "          encodeBytes NS.bytes 5", "      encode(object) NS.key.6 NSTaggedPointerString", "        encodeBytes NS.bytes 3", "      encode(object) NS.object.6 __NSDictionaryM", "        string keys: kind, valu", "        encode(object) NS.key.0 __NSCFConstantString", "          encodeBytes NS.bytes 4", "        encode(object) NS.object.0 __NSCFNumber", "          encode(Int64) NS.intval 2031619", "        encode(object) NS.key.1 __NSCFConstantString", "          encodeBytes NS.bytes 4", "        encode(object) NS.object.1 __NSCFConstantString", "          encodeBytes NS.bytes 6", "      encode(object) NS.key.7 NSTaggedPointerString", "        encodeBytes NS.bytes 3", "      encode(object) NS.object.7 __NSDictionaryM", "        string keys: kind, valu", "        encode(object) NS.key.0 __NSCFConstantString", "          encodeBytes NS.bytes 4", "        encode(object) NS.object.0 __NSCFNumber", "          encode(Int64) NS.intval 2031619", "        encode(object) NS.key.1 __NSCFConstantString", "          encodeBytes NS.bytes 4", "        encode(object) NS.object.1 __NSCFConstantString", "          encodeBytes NS.bytes 4", "    encode(object) NS.key.1 __NSCFConstantString", "      encodeBytes NS.bytes 4", "    encode(object) NS.object.1 __NSDictionaryM", "      string keys: count, ix0, ix1, ix2, ix3, ix4, ix5, ix6", "      encode(object) NS.key.0 NSTaggedPointerString", "        encodeBytes NS.bytes 3", "      encode(object) NS.object.0 __NSDictionaryM", "        string keys: kind, valu", "        encode(object) NS.key.0 __NSCFConstantString", "          encodeBytes NS.bytes 4", "        encode(object) NS.object.0 __NSCFNumber", "          encode(Int64) NS.intval 1966083", "        encode(object) NS.key.1 __NSCFConstantString", "          encodeBytes NS.bytes 4", "        encode(object) NS.object.1 __NSCFNumber", "          encode(Int64) NS.intval 443", "      encode(object) NS.key.1 NSTaggedPointerString", "        encodeBytes NS.bytes 3", "      encode(object) NS.object.1 __NSDictionaryM", "        string keys: kind, valu", "        encode(object) NS.key.0 __NSCFConstantString", "          encodeBytes NS.bytes 4", "        encode(object) NS.object.0 __NSCFNumber", "          encode(Int64) NS.intval 2031619", "        encode(object) NS.key.1 __NSCFConstantString", "          encodeBytes NS.bytes 4", "        encode(object) NS.object.1 __NSCFConstantString", "          encodeBytes NS.bytes 16", "      encode(object) NS.key.2 NSTaggedPointerString", "        encodeBytes NS.bytes 3", "      encode(object) NS.object.2 __NSDictionaryM", "        string keys: kind, valu", "        encode(object) NS.key.0 __NSCFConstantString", "          encodeBytes NS.bytes 4", "        encode(object) NS.object.0 __NSCFNumber", "          encode(Int64) NS.intval 1966083", "        encode(object) NS.key.1 __NSCFConstantString", "          encodeBytes NS.bytes 4", "        encode(object) NS.object.1 __NSCFNumber", "          encode(Int64) NS.intval 2", "      encode(object) NS.key.3 __NSCFConstantString", "        encodeBytes NS.bytes 5", "      encode(object) NS.object.3 __NSCFNumber", "        encode(Int64) NS.intval 7", "      encode(object) NS.key.4 NSTaggedPointerString", "        encodeBytes NS.bytes 3", "      encode(object) NS.object.4 __NSDictionaryM", "        string keys: kind, valu", "        encode(object) NS.key.0 __NSCFConstantString", "          encodeBytes NS.bytes 4", "        encode(object) NS.object.0 __NSCFNumber", "          encode(Int64) NS.intval 1966083", "        encode(object) NS.key.1 __NSCFConstantString", "          encodeBytes NS.bytes 4", "        encode(object) NS.object.1 __NSCFNumber", "          encode(Int64) NS.intval 3", "      encode(object) NS.key.5 NSTaggedPointerString", "        encodeBytes NS.bytes 3", "      encode(object) NS.object.5 __NSDictionaryM", "        string keys: kind, valu", "        encode(object) NS.key.0 __NSCFConstantString", "          encodeBytes NS.bytes 4", "        encode(object) NS.object.0 __NSCFNumber", "          encode(Int64) NS.intval 2031619", "        encode(object) NS.key.1 __NSCFConstantString", "          encodeBytes NS.bytes 4", "        encode(object) NS.object.1 NSTaggedPointerString", "          encodeBytes NS.bytes 7", "      encode(object) NS.key.6 NSTaggedPointerString", "        encodeBytes NS.bytes 3", "      encode(object) NS.object.6 __NSDictionaryM", "        string keys: kind, valu", "        encode(object) NS.key.0 __NSCFConstantString", "          encodeBytes NS.bytes 4", "        encode(object) NS.object.0 __NSCFNumber", "          encode(Int64) NS.intval 1966083", "        encode(object) NS.key.1 __NSCFConstantString", "          encodeBytes NS.bytes 4", "        encode(object) NS.object.1 __NSCFNumber", "          encode(Int64) NS.intval 1", "      encode(object) NS.key.7 NSTaggedPointerString", "        encodeBytes NS.bytes 3", "      encode(object) NS.object.7 __NSDictionaryM", "        string keys: kind, valu", "        encode(object) NS.key.0 __NSCFConstantString", "          encodeBytes NS.bytes 4", "        encode(object) NS.object.0 __NSCFNumber", "          encode(Int64) NS.intval 2031619", "        encode(object) NS.key.1 __NSCFConstantString", "          encodeBytes NS.bytes 4", "        encode(object) NS.object.1 NSIndirectTaggedPointerString", "          encodeBytes NS.bytes 19", "  encode(object) NS.key.2 __NSCFConstantString", "    encodeBytes NS.bytes 5", "  encode(object) NS.object.2 __NSCFNumber", "    encode(Int64) NS.intval 2", "  encode(object) NS.key.3 __NSCFConstantString", "    encodeBytes NS.bytes 5", "  encode(object) NS.object.3 __NSCFConstantString", "    encodeBytes NS.bytes 14"]
+      "value": [
+        {
+          "key": "__nsurlauthenticationchallenge_proto_plist",
+          "selector": "encodeObject:forKey:",
+          "value": {
+            "fields": [
+              {
+                "key": "_kind",
+                "value": {
+                  "kind": "string",
+                  "value": "auth_challenge"
+                }
+              },
+              {
+                "key": "_version",
+                "value": {
+                  "kind": "integer",
+                  "value": "3"
+                }
+              },
+              {
+                "key": "count",
+                "value": {
+                  "kind": "integer",
+                  "value": "2"
+                }
+              },
+              {
+                "key": "space",
+                "value": {
+                  "fields": [
+                    {
+                      "key": "keys",
+                      "value": {
+                        "fields": [
+                          {
+                            "key": "count",
+                            "value": {
+                              "kind": "integer",
+                              "value": "7"
+                            }
+                          },
+                          {
+                            "key": "ix0",
+                            "value": {
+                              "fields": [
+                                {
+                                  "key": "kind",
+                                  "value": {
+                                    "kind": "integer",
+                                    "value": "2031619"
+                                  }
+                                },
+                                {
+                                  "key": "valu",
+                                  "value": {
+                                    "kind": "string",
+                                    "value": "port"
+                                  }
+                                }
+                              ],
+                              "kind": "dictionary"
+                            }
+                          },
+                          {
+                            "key": "ix1",
+                            "value": {
+                              "fields": [
+                                {
+                                  "key": "kind",
+                                  "value": {
+                                    "kind": "integer",
+                                    "value": "2031619"
+                                  }
+                                },
+                                {
+                                  "key": "valu",
+                                  "value": {
+                                    "kind": "string",
+                                    "value": "scheme"
+                                  }
+                                }
+                              ],
+                              "kind": "dictionary"
+                            }
+                          },
+                          {
+                            "key": "ix2",
+                            "value": {
+                              "fields": [
+                                {
+                                  "key": "kind",
+                                  "value": {
+                                    "kind": "integer",
+                                    "value": "2031619"
+                                  }
+                                },
+                                {
+                                  "key": "valu",
+                                  "value": {
+                                    "kind": "string",
+                                    "value": "_version"
+                                  }
+                                }
+                              ],
+                              "kind": "dictionary"
+                            }
+                          },
+                          {
+                            "key": "ix3",
+                            "value": {
+                              "fields": [
+                                {
+                                  "key": "kind",
+                                  "value": {
+                                    "kind": "integer",
+                                    "value": "2031619"
+                                  }
+                                },
+                                {
+                                  "key": "valu",
+                                  "value": {
+                                    "kind": "string",
+                                    "value": "_kind"
+                                  }
+                                }
+                              ],
+                              "kind": "dictionary"
+                            }
+                          },
+                          {
+                            "key": "ix4",
+                            "value": {
+                              "fields": [
+                                {
+                                  "key": "kind",
+                                  "value": {
+                                    "kind": "integer",
+                                    "value": "2031619"
+                                  }
+                                },
+                                {
+                                  "key": "valu",
+                                  "value": {
+                                    "kind": "string",
+                                    "value": "host"
+                                  }
+                                }
+                              ],
+                              "kind": "dictionary"
+                            }
+                          },
+                          {
+                            "key": "ix5",
+                            "value": {
+                              "fields": [
+                                {
+                                  "key": "kind",
+                                  "value": {
+                                    "kind": "integer",
+                                    "value": "2031619"
+                                  }
+                                },
+                                {
+                                  "key": "valu",
+                                  "value": {
+                                    "kind": "string",
+                                    "value": "realm"
+                                  }
+                                }
+                              ],
+                              "kind": "dictionary"
+                            }
+                          },
+                          {
+                            "key": "ix6",
+                            "value": {
+                              "fields": [
+                                {
+                                  "key": "kind",
+                                  "value": {
+                                    "kind": "integer",
+                                    "value": "2031619"
+                                  }
+                                },
+                                {
+                                  "key": "valu",
+                                  "value": {
+                                    "kind": "string",
+                                    "value": "type"
+                                  }
+                                }
+                              ],
+                              "kind": "dictionary"
+                            }
+                          }
+                        ],
+                        "kind": "dictionary"
+                      }
+                    },
+                    {
+                      "key": "vals",
+                      "value": {
+                        "fields": [
+                          {
+                            "key": "count",
+                            "value": {
+                              "kind": "integer",
+                              "value": "7"
+                            }
+                          },
+                          {
+                            "key": "ix0",
+                            "value": {
+                              "fields": [
+                                {
+                                  "key": "kind",
+                                  "value": {
+                                    "kind": "integer",
+                                    "value": "1966083"
+                                  }
+                                },
+                                {
+                                  "key": "valu",
+                                  "value": {
+                                    "kind": "integer",
+                                    "value": "443"
+                                  }
+                                }
+                              ],
+                              "kind": "dictionary"
+                            }
+                          },
+                          {
+                            "key": "ix1",
+                            "value": {
+                              "fields": [
+                                {
+                                  "key": "kind",
+                                  "value": {
+                                    "kind": "integer",
+                                    "value": "1966083"
+                                  }
+                                },
+                                {
+                                  "key": "valu",
+                                  "value": {
+                                    "kind": "integer",
+                                    "value": "1"
+                                  }
+                                }
+                              ],
+                              "kind": "dictionary"
+                            }
+                          },
+                          {
+                            "key": "ix2",
+                            "value": {
+                              "fields": [
+                                {
+                                  "key": "kind",
+                                  "value": {
+                                    "kind": "integer",
+                                    "value": "1966083"
+                                  }
+                                },
+                                {
+                                  "key": "valu",
+                                  "value": {
+                                    "kind": "integer",
+                                    "value": "3"
+                                  }
+                                }
+                              ],
+                              "kind": "dictionary"
+                            }
+                          },
+                          {
+                            "key": "ix3",
+                            "value": {
+                              "fields": [
+                                {
+                                  "key": "kind",
+                                  "value": {
+                                    "kind": "integer",
+                                    "value": "2031619"
+                                  }
+                                },
+                                {
+                                  "key": "valu",
+                                  "value": {
+                                    "kind": "string",
+                                    "value": "protection_space"
+                                  }
+                                }
+                              ],
+                              "kind": "dictionary"
+                            }
+                          },
+                          {
+                            "key": "ix4",
+                            "value": {
+                              "fields": [
+                                {
+                                  "key": "kind",
+                                  "value": {
+                                    "kind": "integer",
+                                    "value": "2031619"
+                                  }
+                                },
+                                {
+                                  "key": "valu",
+                                  "value": {
+                                    "kind": "string",
+                                    "value": "archive.example.com"
+                                  }
+                                }
+                              ],
+                              "kind": "dictionary"
+                            }
+                          },
+                          {
+                            "key": "ix5",
+                            "value": {
+                              "fields": [
+                                {
+                                  "key": "kind",
+                                  "value": {
+                                    "kind": "integer",
+                                    "value": "2031619"
+                                  }
+                                },
+                                {
+                                  "key": "valu",
+                                  "value": {
+                                    "kind": "string",
+                                    "value": "members"
+                                  }
+                                }
+                              ],
+                              "kind": "dictionary"
+                            }
+                          },
+                          {
+                            "key": "ix6",
+                            "value": {
+                              "fields": [
+                                {
+                                  "key": "kind",
+                                  "value": {
+                                    "kind": "integer",
+                                    "value": "1966083"
+                                  }
+                                },
+                                {
+                                  "key": "valu",
+                                  "value": {
+                                    "kind": "integer",
+                                    "value": "2"
+                                  }
+                                }
+                              ],
+                              "kind": "dictionary"
+                            }
+                          }
+                        ],
+                        "kind": "dictionary"
+                      }
+                    }
+                  ],
+                  "kind": "dictionary",
+                  "slots": [
+                    {
+                      "index": "ix0",
+                      "sourceKey": {
+                        "kind": "string",
+                        "value": "port"
+                      },
+                      "valueTag": {
+                        "kind": "integer",
+                        "value": "1966083"
+                      }
+                    },
+                    {
+                      "index": "ix1",
+                      "sourceKey": {
+                        "kind": "string",
+                        "value": "scheme"
+                      },
+                      "valueTag": {
+                        "kind": "integer",
+                        "value": "1966083"
+                      }
+                    },
+                    {
+                      "index": "ix2",
+                      "sourceKey": {
+                        "kind": "string",
+                        "value": "_version"
+                      },
+                      "valueTag": {
+                        "kind": "integer",
+                        "value": "1966083"
+                      }
+                    },
+                    {
+                      "index": "ix3",
+                      "sourceKey": {
+                        "kind": "string",
+                        "value": "_kind"
+                      },
+                      "valueTag": {
+                        "kind": "integer",
+                        "value": "2031619"
+                      }
+                    },
+                    {
+                      "index": "ix4",
+                      "sourceKey": {
+                        "kind": "string",
+                        "value": "host"
+                      },
+                      "valueTag": {
+                        "kind": "integer",
+                        "value": "2031619"
+                      }
+                    },
+                    {
+                      "index": "ix5",
+                      "sourceKey": {
+                        "kind": "string",
+                        "value": "realm"
+                      },
+                      "valueTag": {
+                        "kind": "integer",
+                        "value": "2031619"
+                      }
+                    },
+                    {
+                      "index": "ix6",
+                      "sourceKey": {
+                        "kind": "string",
+                        "value": "type"
+                      },
+                      "valueTag": {
+                        "kind": "integer",
+                        "value": "1966083"
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "kind": "dictionary"
+          }
+        }
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "888d951847064697ff5b9d711017c430c0db2018cd9042a2b96531bd91185240"
+  "source_sha256": "693cfa79929e3b94065a00c9d8ea275725330f41b9eb3c32275e7c13baf383d5"
 }

@@ -4,10 +4,19 @@
     {
       "key": "calls",
       "kind": "value",
-      "value": ["encode(object) __nsurlauthenticationchallenge_proto_plist __NSDictionaryM", "  string keys: _kind, _version, count, space"]
+      "value": [
+        {
+          "key": "__nsurlauthenticationchallenge_proto_plist",
+          "selector": "encodeObject:forKey:",
+          "value": {
+            "fields": ["_kind", "_version", "count", "space"],
+            "kind": "dictionary"
+          }
+        }
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f334bb9575535516458c086989184feb21e115dfe705c69f72f94e6100f125bf"
+  "source_sha256": "9ffd78e419ffe0cf9a6835e87cefb37d99c74d86024f1732f779182d6cd69f2c"
 }

@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/URLCredential/a_restore_challenge_plain_response",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "slot.example.com"
+    },
+    {
+      "key": "failureCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "hasSender",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "proposedUser",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "proposedPassword",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "proposedPersistence",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "responseURL",
+      "kind": "value",
+      "value": "https://slot.example.com/auth"
+    },
+    {
+      "key": "responseMIMEType",
+      "kind": "value",
+      "value": "text/plain"
+    },
+    {
+      "key": "responseEncoding",
+      "kind": "value",
+      "value": "utf-8"
+    },
+    {
+      "key": "responseContentLength",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "497e93bbd21991e9451d3a8c111ee6304428baf8c21927ff30157cbd90802aeb"
+}
