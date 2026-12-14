@@ -16,4 +16,20 @@ typedef struct {
     unsigned short _mantissa[8];
 } NSDecimal;
 
+// Open enums preserve unnamed raw values and support Swift's @unknown switch cases.
+typedef enum __attribute__((enum_extensibility(open))) NSRoundingMode : unsigned long {
+    NSRoundPlain __attribute__((swift_name("plain"))) = 0,
+    NSRoundDown __attribute__((swift_name("down"))) = 1,
+    NSRoundUp __attribute__((swift_name("up"))) = 2,
+    NSRoundBankers __attribute__((swift_name("bankers"))) = 3,
+} NSRoundingMode;
+
+typedef enum __attribute__((enum_extensibility(open))) NSCalculationError : unsigned long {
+    NSCalculationNoError __attribute__((swift_name("noError"))) = 0,
+    NSCalculationLossOfPrecision __attribute__((swift_name("lossOfPrecision"))) = 1,
+    NSCalculationUnderflow __attribute__((swift_name("underflow"))) = 2,
+    NSCalculationOverflow __attribute__((swift_name("overflow"))) = 3,
+    NSCalculationDivideByZero __attribute__((swift_name("divideByZero"))) = 4,
+} NSCalculationError;
+
 #endif

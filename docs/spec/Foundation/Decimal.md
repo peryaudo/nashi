@@ -250,11 +250,14 @@ Probe identifiers below are relative to `Foundation/Decimal`.
   `init_double_negative_greatest`, `init_double_least_nonzero`).
 - U4 and U5. Division of one and two by three truncates the repeating result at
   38 places. All four pointer API modes return no error for those repeating
-  examples. Overflow and division by zero produce NaN, including when the
+  examples. The operator result for two thirds truncates the discarded digits,
+  whereas D-ops specifies plain rounding for results that exceed the available
+  precision. Overflow and division by zero produce NaN, including when the
   result pointer held another value. Multiplying the least nonzero magnitude
-  by itself produces 100 with no error in each tested rounding mode. The
-  multiplication exponent is narrowed to its signed eight-bit storage after
-  checking the upper bound (`operator_divide_thirds`, `nsdecimaldivide_thirds`,
+  by itself produces 100 with no error in each tested rounding mode. Nashi's
+  multiplication reproduces this by narrowing the exponent to its signed
+  eight-bit storage after the upper-bound check
+  (`operator_divide_thirds`, `nsdecimaldivide_thirds`,
   `nsdecimaldivide_two_thirds_negative`, `nsdecimaladd_error_keeps_result`,
   `nsdecimaldivide_by_zero`, `operator_multiply_underflow`,
   `nsdecimalmultiply_underflow`).
@@ -270,6 +273,10 @@ Probe identifiers below are relative to `Foundation/Decimal`.
   `nsdecimalround_scale_minus_200`, `nsdecimalround_scale_minus_32768`,
   `nsdecimalround_scale_minus_100000`). At −100000 all four named modes preserve
   zero and NaN with exponent 127 (`nsdecimalround_scale_minus_100000_zero_nan`).
+  At scale −1 the output exponent is 1 for zero, parsed 0.000 and NaN.
+  At scales −127, −128, −166 and −200 the output exponent is 127 for those
+  inputs. All four named modes preserve the value in each case
+  (`nsdecimalround_scale_zero_nan_exponents`).
   At scales −128 and −165 a rounded unit can fit as a mantissa at exponent 127.
   The greatest finite magnitude rounded up leaves the destination intact at both
   scales (`nsdecimalround_scale_minus_128`, `nsdecimalround_scale_minus_165`).
@@ -353,10 +360,20 @@ Probe identifiers below are relative to `Foundation/Decimal`.
   UInt.max for rounding modes (`roundingmode_domain`, `calculationerror_domain`,
   `roundingmode_init_rawValue`, `calculationerror_init_rawValue`,
   `enum_type_names_roundingmode`, `enum_type_names_calculationerror`).
+  Both types support switches over the named cases with either
+  `@unknown case _` or `@unknown default`
+  (`compile_enum_RoundingMode_switch_no_default`,
+  `compile_enum_RoundingMode_switch_unknown_default`,
+  `compile_enum_CalculationError_switch_no_default`,
+  `compile_enum_CalculationError_switch_unknown_default`).
 - U14. Two to the power of −1 is 0.5, zero to the power of zero is 1,
   and 10 to the power of 200 produces NaN and an overflow error in the
   pointer API (`pow_negative_exponent`, `pow_zero_cases`,
-  `pow_overflow_and_precision`, `nsdecimalpower_overflow`).
+  `pow_overflow_and_precision`, `nsdecimalpower_overflow`). At `Int.min + 1`,
+  the unit bases 1 and −1 retain their signs and have exponent zero. At −1001
+  those bases also retain their signs, and at −1000 the result for −1 is 1
+  (`pow_int_min_plus_one_base_one`, `pow_int_min_plus_one_base_minus_one`,
+  `pow_negative_thousand_unit_bases`).
 - U15 and U16. The tested integer initializers preserve their exact values,
   including signed minima and unsigned maxima. The exact initializer also
   accepts the full tested Int128 and UInt128 extremes
@@ -373,6 +390,10 @@ Probe identifiers below are relative to `Foundation/Decimal`.
   decimal values beyond binary64 precision to settle cross-type canonicalization.
 - The unconditional bridge with a nil source follows OSS and returns zero.
   Call `Decimal._unconditionallyBridgeFromObjectiveC(nil)` to verify the fields.
+- The vendored power algorithm uses an unsigned exponent magnitude. E5 records
+  process termination for the two unit bases only. Run each of 0, NaN, 2 and
+  0.5 with `Int.min` in its own oracle process to distinguish an exponent
+  precondition from behavior that depends on the base.
 
 ## Construction and matching in the probes
 
@@ -454,10 +475,8 @@ E3. `NSDecimalRound` of a nonzero value at scales `Int32.min` and `Int.min + 1`.
   `NSDecimalRound(&result, &number, scale, mode)` with `result` holding 42, for `number` 1,
   −1, 6 × 10¹²⁷, the greatest finite magnitude and its negative, each with the four named
   modes. Each probe ran past the oracle's limit of 10 seconds, which ended the process.
-- Precondition: `number` is one of those values and the scale is `Int32.min` or
-  `Int.min + 1`. Which of the calls does not return in time was not observed, nor whether it
-  ever returns. An inference, not an observation: the running time grows with the magnitude
-  of the scale.
+- The timeout does not establish a trap precondition. The run did not identify
+  which call exceeded the limit or whether it would eventually return.
 - Bounded by `nsdecimalround_scale_minus_200`, `…_minus_32768` and `…_minus_100000` (same
   values, nearer scales); for other numbers at `Int.min + 1` see E4.
 
@@ -467,9 +486,8 @@ E4. `NSDecimalRound` of zero or NaN at scale `Int.min + 1`.
   `NSDecimalRound(&result, &number, Int.min + 1, mode)`, a free function, with `result` holding
   42 before each call, for `number` zero and then NaN, each with the four named modes. The
   probe ran past the oracle's limit of 10 seconds, which ended the process.
-- Precondition: the scale is `Int.min + 1` and `number` is zero or NaN. Which of the two
-  values and four modes does not return in time was not observed, so none narrower can be
-  given.
+- The timeout does not establish a trap precondition. The run did not identify
+  which call exceeded the limit.
 - Bounded by `nsdecimalround_scale_minus_100000_zero_nan` (same values, a nearer scale).
 
 E5. `pow(_:_:)` with the exponent `Int.min`.
@@ -477,8 +495,8 @@ E5. `pow(_:_:)` with the exponent `Int.min`.
   `pow_int_min_base_minus_one` were discarded): the free function `pow(x, Int.min)`, one
   probe with `x` equal to `Decimal(1)` and one with `Decimal(-1)`. It has no receiver state;
   nothing preceded the call. Each probe ended the process.
-- Precondition: the exponent is `Int.min` and the base is 1 or −1. Other bases were not
-  observed.
+- Both terminations used `Int.min`. The observations do not establish whether
+  the precondition depends on the base. See “Not probed” for the missing cases.
 - Bounded by `pow_int_min_plus_one_base_one`, `pow_int_min_plus_one_base_minus_one` (one
   step above) and `pow_negative_thousand_unit_bases`.
 

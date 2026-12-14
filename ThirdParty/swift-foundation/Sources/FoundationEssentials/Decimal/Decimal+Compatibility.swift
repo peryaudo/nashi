@@ -15,6 +15,8 @@
 #if FOUNDATION_FRAMEWORK
 // For feature flag
 internal import _ForSwiftFoundation
+#else
+public import _FoundationCShims
 #endif
 
 #if FOUNDATION_FRAMEWORK

@@ -46,50 +46,7 @@ extension Decimal: @unchecked Sendable {
 extension Decimal {
     public typealias RoundingMode = NSRoundingMode
 
-    public struct NSRoundingMode: RawRepresentable, Hashable, Sendable, CustomStringConvertible {
-        public let rawValue: UInt
-
-        private init(_ rawValue: UInt) {
-            self.rawValue = rawValue
-        }
-
-        public init?(rawValue: UInt) {
-            self.init(rawValue)
-        }
-
-        public static let plain = Self(0)
-        public static let down = Self(1)
-        public static let up = Self(2)
-        public static let bankers = Self(3)
-
-        public var description: String {
-            "NSRoundingMode(rawValue: \(rawValue))"
-        }
-    }
-
     public typealias CalculationError = NSCalculationError
-
-    public struct NSCalculationError: RawRepresentable, Hashable, Sendable, CustomStringConvertible {
-        public let rawValue: UInt
-
-        private init(_ rawValue: UInt) {
-            self.rawValue = rawValue
-        }
-
-        public init?(rawValue: UInt) {
-            self.init(rawValue)
-        }
-
-        public static let noError = Self(0)
-        public static let lossOfPrecision = Self(1)
-        public static let underflow = Self(2)
-        public static let overflow = Self(3)
-        public static let divideByZero = Self(4)
-
-        public var description: String {
-            "NSCalculationError(rawValue: \(rawValue))"
-        }
-    }
 }
 
 #endif // !FOUNDATION_FRAMEWORK

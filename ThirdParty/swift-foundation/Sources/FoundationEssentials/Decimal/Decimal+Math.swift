@@ -579,9 +579,7 @@ extension Decimal {
         }
         if self._length == 0 {
             var result = self
-            if scale < -Int(CChar.max) {
-                result._exponent = Int32(CChar.max)
-            }
+            result._exponent = Int32(min(-scale, Int(CChar.max)))
             return result
         }
         // Even the largest 128-bit mantissa is below half a unit at this scale.

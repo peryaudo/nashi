@@ -615,3 +615,15 @@ the stored exponent range. The Decimal memo records the coarse-scale goldens
 and the precondition on the minimum integer scale.
 
 Files changed: `Sources/FoundationEssentials/Decimal/Decimal+Math.swift`.
+
+### `decimal-open-enums-and-zero-rounding`
+
+Import the rounding modes and calculation errors as open C enums, so Swift
+switches recognize both their named cases and unknown values. For zero and
+NaN, coarsening writes the requested exponent up to the storage limit while
+preserving the value. See U5, U12 and U13 in the Decimal memo.
+
+Files changed: `Sources/_FoundationCShims/include/decimal_shims.h`,
+`Sources/FoundationEssentials/Decimal/Decimal.swift`,
+`Sources/FoundationEssentials/Decimal/Decimal+Compatibility.swift`,
+`Sources/FoundationEssentials/Decimal/Decimal+Math.swift`.
