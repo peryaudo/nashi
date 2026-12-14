@@ -2,12 +2,37 @@
   "probe": "Combine/FoundationIntegration/timer_description",
   "records": [
     {
-      "key": "subscription",
+      "key": "subscriptionLineCount",
       "kind": "value",
-      "value": ["x: receive subscription: ((extension in Foundation):__C.NSTimer.TimerPublisher.Inner<Combine.Publishers.Print<(extension in Foundation):__C.NSTimer.TimerPublisher>.(unknown context at $1c2f6ac90).Inner<Combine.Subscribers.Sink<Foundation.Date, Swift.Never>>>)"]
+      "value": 1
+    },
+    {
+      "key": "hasSubscriptionPrefix",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasTimerInnerType",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasPrintType",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasSinkType",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasPrivateContextAddress",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "38e5687212e2cd05dc5c280b961e0448a1ba709b4c885739687616205bf90cca"
+  "source_sha256": "853b6b21022c58551d44328db55193097cb236c3fb3e76e0b0afa6d2abd197f7"
 }
