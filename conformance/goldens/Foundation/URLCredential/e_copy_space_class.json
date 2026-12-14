@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLCredential/e_copy_space_class",
+  "records": [
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "objectiveCClass",
+      "kind": "value",
+      "value": "NSURLProtectionSpace"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3766d722172f31a1381c44ec87adad317beca62510b6942472fd363fcc36005"
+}
