@@ -152,14 +152,41 @@ public struct CharacterSet: Sendable {
             }
         } else {
             let other = Self(units: units, projectingMixedString: false)
-            if isInverted, other.hasOnlySupplementaryMembers {
-                let wasString = isStringBacked
+            if isInverted, other.hasSupplementaryMembers {
+                let excludesFirstRun = isStringBacked &&
+                    words.dropFirst(Self.planeBytes / 8).allSatisfy { $0 == .max }
                 combine(other, forcingBitmap: true, usingMutableReference: true, |)
-                if wasString { mutatePoint(scalar(in: units, at: 0).value, inserting: false) }
+                if excludesFirstRun { excludeFirstSupplementaryRun(in: units) }
             } else if !appendToBMPString(other, countsSupplementaryUTF16: true) {
                 combine(other, usingMutableReference: true, |)
             }
         }
+    }
+
+    private mutating func excludeFirstSupplementaryRun(in units: [UInt16]) {
+        var excluded: Set<UInt32> = []
+        var previous: UInt32?
+        var finishedRun = false
+        var index = 0
+        while index < units.count {
+            let item = scalar(in: units, at: index)
+            index += item.count
+            if finishedRun {
+                excluded.remove(item.value)
+            } else if item.value > 0xFFFF, item.value == (previous.map { $0 + 1 } ?? item.value) {
+                excluded.insert(item.value)
+                previous = item.value
+            } else if previous != nil {
+                finishedRun = true
+                excluded.remove(item.value)
+            }
+        }
+
+        var result = words
+        for point in excluded {
+            result[Int(point) >> 6] &= ~(UInt64(1) << (point & 63))
+        }
+        membership = .bitmap(result)
     }
 
     private var isStringBacked: Bool {
@@ -168,7 +195,11 @@ public struct CharacterSet: Sendable {
     }
 
     private var hasOnlySupplementaryMembers: Bool {
-        !hasSetBits(inPlane: 0) && (UInt8(1)...16).contains(where: hasSetBits(inPlane:))
+        !hasSetBits(inPlane: 0) && hasSupplementaryMembers
+    }
+
+    private var hasSupplementaryMembers: Bool {
+        (UInt8(1)...16).contains(where: hasSetBits(inPlane:))
     }
 
     mutating func unionMembership(_ other: Self) {

@@ -438,9 +438,27 @@ entries, not as members.
   and BMP projection membership before and after, plane-one bitmap bytes,
   description, and keyed-archive keys.
 
+- Q28. The `inverted_string_insertion_neighbors_*` probes observe the same
+  behavior for value insertion and mutable reference addition. On the
+  inverted BMP and mixed string receivers, leading BMP input does not
+  prevent the first supplementary scalar from being excluded. With adjacent
+  increasing supplementary scalars at the start, both are excluded. A
+  supplementary scalar repeated after a nonadjacent scalar is present in the
+  result. The existing mixed receiver's BMP projection remains excluded.
+  The inverse of the purely supplementary string receiver instead includes
+  every incoming scalar in all the sampled orders. The results use Bitmap
+  descriptions and NSBitmap archives.
+
+## Not probed
+
+- Q28 observes increasing adjacent supplementary scalars. Insert U+1F601
+  followed by U+1F600 into the inverse of the set for "ab" and record both
+  memberships and the plane-one bitmap to check whether decreasing adjacent
+  scalars are processed together. The implementation groups increasing runs.
+
 ## Probe coverage
 
-`make conform FILTER=Foundation/CharacterSet` reported 549/549 public probes
+`make conform FILTER=Foundation/CharacterSet` reported 551/551 public probes
 passing on the Nashi target. The related runs reported 2071/2071 for
 Foundation/NSString, 464/464 for Foundation/Locale, and 1010/1132 for Foundation/String.
 None of the String failures appear in the recorded passing list.
