@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+func probe_Foundation_CharacterSet_factory_whitespaces_boundaries(_ r: Recorder) {
+    let set = NSMutableCharacterSet.whitespace()
+    let points: [UInt32] = [0, 65536, 1114111]
+    r.record("membership", points.map { set.longCharacterIsMember($0) })
+}

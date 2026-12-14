@@ -10,9 +10,9 @@ api-docs entries stay with `Foundation/String` and `Foundation/NSString`, whose 
 (`docs/spec/Foundation/String.md`, `docs/spec/Foundation/NSString.md` D30, D35, D36, D74, A19)
 remain the record of what their own goldens answered.
 
-This area owns the api-docs entries of the three types (`api-docs/Foundation.json`). The six
-entries `Foundation/NSString` transcribed for its own use (D74 there) move here with their
-compile probes; `CharacterSet.contains(_:)` keeps the compile probe `Foundation/Locale` gave it.
+This area owns the api-docs entries of the three types (`api-docs/Foundation.json`). Their
+entries point to compile probes in `Foundation/CharacterSet`. The established NSString
+compile probes and Locale exemplar probe remain at their existing paths.
 
 No golden of this area exists yet: the oracle has not run. Everything below is the
 documentation, Apple's official OSS, or open (Q-items, to be settled by probes).
@@ -276,10 +276,26 @@ Each item names inputs whose answers tell the open possibilities apart.
 - Q19. Whether `NSOpenStepUnicodeReservedBase` is visible to Swift on the target (a compile
   probe); if it is, its value (the page does not give one).
 
-## Not probed
+## Probe coverage
 
-Nothing of this area has a golden yet; every Q-item above is not probed, with the inputs
-named in it.
+Public probes cover predefined membership across the Unicode domain, value and reference
+operations, bitmap input and output, file loading, equality, bridging, coding, and the
+String and NSString interactions in Q18. Potentially trapping bitmap, range, and membership
+inputs have separate public probes so the oracle can attribute process termination.
+The protected coverage under `conformance/holdout/` samples predefined membership,
+initializers, mutation and algebra, inversion and planes, bitmap and file handling,
+equality, bridging, descriptions, coding, and string interactions with other inputs.
+
+Q16 is checked with a compile probe and membership observations. The Linux host Foundation
+does not expose the `charactersInString:` spelling. The simulator still needs to verify
+the spelling in [NCSm]. The Q19 visibility probe references the documented constant by
+name and records its value if Swift imports it. [NCSm] supplies no Swift declaration, so
+the constant has no api-docs entry pending that result.
+
+The Nashi target typecheck reported missing CharacterSet members and conformances,
+missing NSCharacterSet and NSMutableCharacterSet types, and missing
+`NSString.addingPercentEncoding(withAllowedCharacters:)`. These are subjects of the
+probes. No oracle golden for this area has been recorded yet.
 
 ## Declarations
 

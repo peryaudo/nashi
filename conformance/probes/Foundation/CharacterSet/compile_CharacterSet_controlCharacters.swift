@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+func probe_Foundation_CharacterSet_compile_CharacterSet_controlCharacters(_ r: Recorder) {
+    let _: CharacterSet = CharacterSet.controlCharacters
+    r.record("compiles", true)
+}

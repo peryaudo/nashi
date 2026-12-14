@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+func probe_Foundation_CharacterSet_bitmap_init_NSCharacterSet_empty(_ r: Recorder) {
+    let data = Data(repeating: 0, count: 0)
+
+    let set = NSCharacterSet(bitmapRepresentation: data)
+    let points: [UInt32] = [0, 97, 98, 0x1F600]
+    r.record("membership", points.map { set.longCharacterIsMember($0) })
+    let result = set.bitmapRepresentation
+    r.record("length", result.count)
+    r.record("exactRoundTrip", result == data)
+    r.record("nonzeroBytes", result.enumerated().compactMap { $0.element == 0 ? nil : [$0.offset, Int($0.element)] })
+}

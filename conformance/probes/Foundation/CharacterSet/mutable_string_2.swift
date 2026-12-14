@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+func probe_Foundation_CharacterSet_mutable_string_2(_ r: Recorder) {
+    let set = NSMutableCharacterSet(charactersIn: "e\u{301}\u{1F600}")
+    r.record("membership", "eé\u{301}\u{1F600}".unicodeScalars.map { set.longCharacterIsMember($0.value) })
+}
