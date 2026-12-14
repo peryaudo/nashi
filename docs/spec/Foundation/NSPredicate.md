@@ -583,6 +583,21 @@ from the crashing run. Recorder conversion errors are probe errors.
 - For arbitrary object selectors, record calls with zero through three object arguments and
   observe nil returns. For UTI operations, use unequal names, case variants, unknown names
   and a representative range of ancestors and descendants.
+- `UTI-CONFORMS-TO` gives one answer for each pair of type identifiers, and no documented rule
+  produces those answers. The system's set of declared types and their parents
+  (https://developer.apple.com/documentation/uniformtypeidentifiers/system-declared-uniform-type-identifiers)
+  is a table. So that domain must be recorded whole: for each system-declared identifier,
+  record its true and false results against each of its listed ancestors and against one
+  unrelated identifier. One positive pair cannot tell an implementation that consults a
+  hierarchy apart from one that answers by string equality or by prefix. Until the table is
+  recorded, only identical identifiers and the recorded pair have an oracle answer.
+- Unspecified: confirm with a probe. For a comparison built without a selector, the
+  `customSelector` value is one of these: (a) a selector named after the operator, such as
+  `isEqual:` for `==`; (b) one shared placeholder selector for every operator; (c) a value
+  that is nonnil in Swift but has an empty name. Record the selector's name for each
+  `NSComparisonPredicate.Operator` with `NSStringFromSelector`, both for comparisons parsed
+  from a format and for those built with
+  `init(leftExpression:rightExpression:modifier:type:options:)`.
 - For `withSubstitutionVariables(_:)` on blocks, record the bindings passed to a copy, both
   with and without explicit bindings. For custom Swift subclasses, record copy and substitution
   identity and whether overriding `evaluate(with:)` changes compound evaluation.
