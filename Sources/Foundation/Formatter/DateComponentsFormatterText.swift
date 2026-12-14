@@ -77,7 +77,7 @@ internal struct DurationText {
             let width = style == .positional ? .abbreviated : style
             let parts = amounts.compactMap { unitText($0, style: width) }
             guard parts.count == amounts.count, let joined = join(parts, style: width) else { return nil }
-            text = joined
+            text = language == "he" ? joined.replacingOccurrences(of: " ו-", with: " ו") : joined
         }
         return negative && amounts.contains(where: { $0.value != 0 }) ? "-" + text : text
     }

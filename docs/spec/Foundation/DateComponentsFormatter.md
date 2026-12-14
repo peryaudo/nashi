@@ -232,23 +232,29 @@ adjustments where the recorded output differs.
 | U28 | The interval 10¹² seconds produces `31,688y 8mo 26d 1h 46m 40s`. Its negative produces `-6,712y 11mo 30d 12h`. With days and hours allowed, 10¹⁸ seconds gives `184,342,309d`, the greatest finite positive value gives `0h`, and its negative gives `-2,451,910d 12h`. Distant past to distant future gives `4,000y`. Large second and year components produce `11,574,074d 1h 46m 40s` and `504,712y 1mo` respectively. | `interval_large_1e12`, `interval_large_negative_1e12`, `interval_large_1e18`, `interval_greatest_finite`, `interval_negative_greatest_finite`, `fromTo_distant_past_future`, `components_large_seconds`, `components_large_years` |
 | U30 | The default keyed object has the integer keys `NS.allowedUnits` and `NS.unitsStyle` and a reference at `NS.calendar`. The configured archive also has integer keys for `NS.maximumUnitCount` and `NS.zeroFormattingBehavior` and separate Boolean keys prefixed with `NS.` for the four flags. | `archive_keys_defaults`, `archive_keys_configured` |
 
-## Open-coverage probes (goldens pending the next oracle run)
+## Follow-up oracle observations
 
-No behavior is stated here until the oracle records it.
-
-| Item | What is asked | Public probes |
+| Item | Observation | Public probes |
 |---|---|---|
-| U31 | Collapse past the earlier sweeps: month/day from a February start (common and leap year), Hebrew year/month in a leap year, day/hour across a spring-forward change, year/day, month/hour, and three active units. | `collapses_sweep_month_day_february`, `collapses_sweep_month_day_leap_february`, `collapses_sweep_hebrew_year_month`, `collapses_sweep_day_hour_dst`, `collapses_sweep_year_day`, `collapses_sweep_month_hour`, `collapses_sweep_day_hour_minute`, `collapses_sweep_hour_minute_second` |
-| U32 | Intervals around the largest finite value divided by 1000 and at large powers of ten, and date pairs far outside the calendar's range. | `interval_overflow_boundary_positive`, `interval_overflow_boundary_negative`, `interval_huge_powers`, `fromTo_huge_end`, `fromTo_huge_both_sides`, `fromTo_greatest_finite_end` |
-| U33 | Year and month offsets on both sides of the Int32 limits, alone and with opposing signs. | `components_year_int32_boundary`, `components_month_int32_boundary`, `components_beyond_int32_zero_other`, `components_opposing_moderate`, `components_opposing_unformatted` |
-| U34 | Phrase wrapping in Hebrew and Persian with each flag combination, and which calendar supplies the month length when the components carry a Hebrew or Persian one. | `phrases_flags_he_IL`, `phrases_flags_fa_IR`, `components_calendar_hebrew_month`, `components_calendar_persian_month` |
-| U35 | Archive keys for a nil calendar, an empty behavior, a negative count and one flag at a time; decoding a written archive with all scalar keys or none. | `archive_keys_nil_calendar`, `archive_keys_empty_behavior`, `archive_keys_negative_count`, `archive_keys_single_flags`, `decoding_written_keys`, `decoding_no_keys` |
+| U31 | With month/day from February 1 in both common and leap years, the exact first month is retained. The next four days and the last two days before the second month are expressed in days. Across spring-forward, 24–26 and 46 elapsed hours are expressed in hours, and 47 hours gives `2d`. The Hebrew sweep goes from `12mo` to `1y` to `14mo` and `15mo`. In the year/day sweep, 365 days gives `1y` and 366–380 give days. In the month/hour sweep, 744–746 hours give hours and 747 gives `1mo 3h`. The three-unit sweeps keep hours and minutes at 24 and 25 hours, and minutes and seconds at 60 and 61 minutes. | `collapses_sweep_month_day_february`, `collapses_sweep_month_day_leap_february`, `collapses_sweep_day_hour_dst`, `collapses_sweep_hebrew_year_month`, `collapses_sweep_year_day`, `collapses_sweep_month_hour`, `collapses_sweep_day_hour_minute`, `collapses_sweep_hour_minute_second` |
+| U32 | The positive intervals near the largest finite value divided by 1000 and the sampled powers from 10¹⁹ through 10³⁰⁰ give `0h`. The three negative boundary inputs give `-2,451,910d 12h`. Very large positive date endpoints give `184,342,309d` from the reference epoch. Spanning both extremes gives `186,794,219d 12h`. | `interval_overflow_boundary_positive`, `interval_overflow_boundary_negative`, `interval_huge_powers`, `fromTo_huge_end`, `fromTo_huge_both_sides`, `fromTo_greatest_finite_end` |
+| U33 | Sampled year and month offsets at and beyond either Int32 limit give `504,712y 1mo` in the positive direction and `-6,712y 11mo` in the negative direction. Moderate opposing offsets give four `1mo` results and one `0mo`. Large opposing fields can be constructed and read back. | `components_year_int32_boundary`, `components_month_int32_boundary`, `components_beyond_int32_zero_other`, `components_opposing_moderate`, `components_opposing_unformatted` |
+| U34 | With either phrase flag, Hebrew and Persian unit text is isolated by U+2068 and U+2069 inside the English wrappers. The Hebrew full-style list joins hours and numeric minutes with `ו` immediately before the number. A one-month component with its own Hebrew calendar gives 29 days, and one with its own Persian calendar gives 30 days, with each calendar supplying the locale. | `phrases_flags_he_IL`, `phrases_flags_fa_IR`, `components_calendar_hebrew_month`, `components_calendar_persian_month` |
+| U35 | Encoding writes a reference at the calendar key even when the calendar is nil, writes a zero integer for an explicitly empty zero behavior, preserves a negative count and writes each enabled flag under its own key. Decoding the scalar keys restores their values. An empty keyed archive decodes to style and bit masks with raw value zero, count zero, false flags and a nil calendar. | `archive_keys_nil_calendar`, `archive_keys_empty_behavior`, `archive_keys_negative_count`, `archive_keys_single_flags`, `decoding_written_keys`, `decoding_no_keys` |
 
 ## Not probed
 
 - Collapse sweeps beyond those of U31. Calendar, reference date, time zone and unit set
-  span no domain a rule generates; U31 takes one input for each way the candidate rules
-  (lower-field value or calendar ratio) can come apart.
+  still need a general rule. Sweep month/day from April 1 and January 31, days/hours across
+  fall-back, and year/day past the first 15 remainder days to locate the transitions. For
+  day remainders after a year or month, the implementation uses the length of the next year
+  or month in the formatting calendar, with windows of one seventh at the start and one
+  fourteenth at the end. Those fractions are an inference from the sweeps.
+- The first positive interval that produces a zero duration above 10¹⁸ seconds. The
+  implementation uses the upper bound of signed whole seconds. Probe finite values on each
+  side of 2⁶³ seconds with the U32 calendar and unit mask.
+- Hebrew list joining across widths and unit pairs: repeat the U34 two-unit call in the
+  abbreviated, short and brief styles and with days and hours in full style.
 - Moving archive bytes written on one platform to the other: a probe runs on one side and
   cannot read what the other side produced. U35 instead decodes, on both, an archive written
   by the probe with the keys and value types U30 recorded; its calendar entry is left out.
