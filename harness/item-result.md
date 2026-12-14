@@ -72,13 +72,22 @@ editable conflicts and check failures assigned to Work still go to the
 implementer for repair, with instructions to leave `Sources/` alone.
 Review runs again before landing.
 
-## Unmet item goal (ADR-0151)
+## Unmet work and open goal points (ADR-0151 and ADR-0167)
 
-A nonempty `unmet` from an implementer or probe author in either flow
-ends the run `stuck` with that text as the reason. The branch stays
-available and the flow starts no further review or landing.
+A nonempty `unmet` from a worker in either flow ends the run `stuck` with
+that text as the reason. It describes what the worker could not do of
+the work this step was given and why later phases cannot go on from it.
+What a later phase supplies is never `unmet`. The branch stays available.
+
+The optional `open` array records points of the goal that later phases
+still have to make true or verify. The flow retains each point verbatim
+with the role that reported it and gives the list to every later
+implementer and reviewer. An open point by itself never stops the run.
 
 The reviewer receives the backlog goal as printed by `tools/next-work`.
+It checks each open point against the diff and judges' results and raises
+a goal finding for each point the branch as it would land still leaves
+open. Points a later phase closed get no finding.
 A must-fix finding with `where` set to `other` and problem text starting
 with `Goal unmet: ` goes to the implementer after the holdout-name check.
 If two consecutive reviews have such a finding, the flow ends `stuck`

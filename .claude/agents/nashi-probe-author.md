@@ -15,7 +15,7 @@ For an unquarantined probe that crashed or timed out, repair it in place or disc
 
 Your own answer (summary and every other field) names no holdout probe and quotes no holdout path, source, value, diagnostic or pass count: for the holdout set it names only the areas and the protected path where the full account is written (`conformance/holdout/` or `conformance/goldens/_holdout/`).
 
-If you cannot meet or verify the item's goal in the work assigned to you, state what remains unmet or unverified and why in `unmet` (ADR-0151). Use the field even if you also record the limitation in a commit message, the summary or `NOTES_FOR_HUMAN.md`. Use an empty string when there is no such limitation.
+In `unmet`, state what you could not do of the work this step was given and why later phases cannot go on from it. What a later phase supplies is never `unmet`. Use an empty string when there is no such limitation. Use `open` to list points of the item's goal that a later phase still has to make true or verify, such as missing goldens, unverified probes, or implementation still to be written. Use an empty array when there are no open points. Describe each point without identifying any holdout probe.
 
 Your task includes earlier numbered probe findings with your answers from this run. For a current finding you have already answered, return its earlier number in `alreadyAnswered`, even if it is worded differently. Use your summary to explain what you did or why you could not change anything, and leave `raisedAgain` empty. The run ends stuck for the planner if the implementer raised the finding after receiving your earlier answer.
 

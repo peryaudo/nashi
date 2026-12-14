@@ -96,6 +96,8 @@ elif role == "reviewer":
         with open(os.path.join(wt, "conformance/holdout/.review-findings.json"), "w") as f:
             json.dump(findings, f)
     print(json.dumps({"findings": findings}))
+elif role == "spec-author" and "--schema" in sys.argv:
+    print(json.dumps({"summary": "s"}))
 elif role == "probe-author" and "--schema" in sys.argv:
     print(json.dumps({"summary": "s", "areas": how.get("areas", [])}))
 elif role == "planner":
@@ -2187,6 +2189,90 @@ class AreaConflictTest(FixConflictTest):
         result = self.run_item([])
         self.assertEqual(result, dict(status="stuck", item=ITEM, branch="item/Foundation_Demo", reason=reason))
         self.assert_route([], refused=True)
+
+    def test_initial_probe_author_open_reaches_oracle_work_review_and_landing(self):
+        point = "  No goldens yet.\nThe simulator must answer the probes.  "
+        self.scenario({"probe-author": {"output": json.dumps(dict(summary="s", open=[point]))}})
+        result = self.run_item([])
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_route(self.clean)
+        spec, probes, work, review = self.calls()
+        for call in (spec, probes):
+            self.assertIn("The oracle has not run. Missing goldens and unverified probes belong in open.",
+                          call["task"])
+        for call in (work, review):
+            self.assertIn(f"probe-author:\n{point}\n", call["task"])
+
+    def test_open_points_of_multiple_roles_reach_later_steps(self):
+        points = {"spec-author": "The simulator still has to decide the default.",
+                  "probe-author": "The first oracle run must supply the golden.",
+                  "implementer": "Landing must judge the affected modules."}
+        self.scenario({role: {"output": json.dumps(dict(summary="s", open=[point]))}
+                       for role, point in points.items()} | {
+            "reviewer": {"turns": [{"findings": [
+                dict(file="Sources/demo.txt", problem="Repair the implementation.", where="code", mustFix=True)
+            ]}]}
+        })
+        result = self.run_item([])
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_route(self.work + self.review + ["findings-holdout"] + self.clean)
+        _, _, work, review, repair, final_review = self.calls()
+        for role in ("spec-author", "probe-author"):
+            self.assertIn(f"{role}:\n{points[role]}\n", work["task"])
+        for call in (review, repair, final_review):
+            for role, point in points.items():
+                self.assertIn(f"{role}:\n{point}\n", call["task"])
+
+    def test_open_goal_finding_goes_to_implementer_and_lands_when_closed(self):
+        point = "Landing must verify the implementation against the new golden."
+        finding = dict(file="Sources/demo.txt", problem="Goal unmet: " + point, where="other", mustFix=True)
+        self.scenario({"probe-author": {"output": json.dumps(dict(summary="s", open=[point]))},
+                       "reviewer": {"turns": [{"findings": [finding]}]}})
+        result = self.run_item([])
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_route(self.work + self.review + ["findings-holdout"] + self.clean)
+        review, repair, next_review = self.calls()[-3:]
+        for call in (review, repair, next_review):
+            self.assertIn(f"probe-author:\n{point}\n", call["task"])
+        self.assertEqual(json.loads(repair["task"].splitlines()[1]), [finding])
+
+    def test_open_goal_finding_twice_stops_before_landing(self):
+        point = "Landing must verify the implementation against the new golden."
+        finding = dict(file="Sources/demo.txt", problem="Goal unmet: " + point, where="other", mustFix=True)
+        self.scenario({"probe-author": {"output": json.dumps(dict(summary="s", open=[point]))},
+                       "reviewer": {"findings": [finding]}})
+        result = self.run_item([])
+        self.assertEqual(result, dict(status="stuck", item=ITEM, branch="item/Foundation_Demo",
+                                     reason=finding["problem"]))
+        self.assert_route((self.work + self.review + ["findings-holdout"]) * 2)
+        self.assertIn(f"probe-author:\n{point}\n", self.calls()[-1]["task"])
+
+    def test_invalid_open_worker_answer_is_rejected(self):
+        self.scenario({"probe-author": {"turns": [
+            {"output": json.dumps(dict(summary="s", open="missing goldens"))},
+            {"output": json.dumps(dict(summary="s", open=["missing goldens", 0]))},
+        ]}})
+        result = self.run_item([])
+        error = "expected an array of strings in open"
+        self.assertEqual(result["reason"],
+                         f"the probe-author gave no answer twice (first: {error}, second: {error})")
+        self.assertEqual(result["status"], "stuck")
+        self.assert_route(["probe-author"], refused=True)
+
+    def test_unmet_with_open_still_stops_before_oracle(self):
+        reason = "The required probes could not be written."
+        self.scenario({"probe-author": {"output": json.dumps(
+            dict(summary="s", unmet=reason, open=["The oracle still has to supply a golden."]))}})
+        result = self.run_item([])
+        self.assertEqual(result, dict(status="stuck", item=ITEM, branch="item/Foundation_Demo", reason=reason))
+        self.assert_route([], refused=True)
+
+    def test_spec_author_unmet_stops_before_probe_author(self):
+        reason = "The declarations could not be written."
+        self.scenario({"spec-author": {"output": json.dumps(dict(summary="s", unmet=reason))}})
+        result = self.run_item([])
+        self.assertEqual(result, dict(status="stuck", item=ITEM, branch="item/Foundation_Demo", reason=reason))
+        self.assertEqual([call["role"] for call in self.calls()], ["spec-author"])
 
     def test_baseline_probe_findings_count_across_review_and_landing_repairs(self):
         memo = f"docs/spec/{ITEM}.md"

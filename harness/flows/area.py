@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
-from flow_common import QUARANTINED, WORK, author_error, utf16_tail
+from flow_common import (INITIAL_AUTHOR_GOAL, QUARANTINED, WORK, author_error,
+                         open_points, text, utf16_tail, work_error)
 
 META = {
     'name': 'area',
@@ -7,6 +8,13 @@ META = {
     'whenToUse': 'BACKLOG items of kind area or baseline (PROMPT.md §7.6). args: {id, kind, goal, milestone}, id <Module>/<Area>. A baseline item writes memo, api-docs, probes and goldens and skips the implementation. Returns {status: landed|stuck|blocked|waiting-for-oracle|conflict-limit, item, branch, reason, forPlanner?} (harness/item-result.md, version 1).',
     'phases': [{ 'title': 'Start' }, { 'title': 'Spec and probes' }, { 'title': 'Oracle' }, { 'title': 'Work' }, { 'title': 'Review' }, { 'title': 'Land' }],
 }
+
+
+def spec_error(answer):
+    # Accept the spec author's original unstructured answer during the transition.
+    if isinstance(answer, str):
+        return None if text(answer) else "expected a non-empty JSON string"
+    return work_error(answer)
 
 
 def flow(args, steps):
@@ -29,23 +37,30 @@ def flow(args, steps):
     def write_area():
         extra = " This is a baseline area: write nothing under Sources/." if baseline else ""
         suffix = f"\nGoal of the item: {goal}\nMilestone (for commit subjects): M{milestone}\nITEM: {item}"
-        steps.agent("nashi-spec-author",
-                    "Write the spec memo, the api-docs entries and the API declarations of the area, and commit."
-                    + extra + suffix, "Spec and probes", f"spec: {item}")
-        return steps.agent("nashi-probe-author",
-                           "Write the compile probes and the public and holdout probes of the area from its spec memo, and commit.\n"
-                           + QUARANTINED + suffix, "Spec and probes", f"probes: {item}", WORK, validate=author_error)
+        spec = steps.agent("nashi-spec-author",
+                           "Write the spec memo, the api-docs entries and the API declarations of the area, and commit."
+                           + extra + "\n" + INITIAL_AUTHOR_GOAL + suffix,
+                           "Spec and probes", f"spec: {item}", WORK, validate=spec_error)
+        if isinstance(spec, str):
+            spec = {}
+        if spec.get("unmet"):
+            return spec["unmet"], []
+        probes = steps.agent("nashi-probe-author",
+                             "Write the compile probes and the public and holdout probes of the area from its spec memo, and commit.\n"
+                             + QUARANTINED + "\n" + INITIAL_AUTHOR_GOAL + suffix,
+                             "Spec and probes", f"probes: {item}", WORK, validate=author_error)
+        return probes.get("unmet"), open_points("spec-author", spec) + open_points("probe-author", probes)
 
     steps.phase("Spec and probes")
-    _, authored = steps.parallel(lambda: run("build", wt, "make build", "Start"), write_area)
-    if unmet := authored.get("unmet"):
+    _, (unmet, points) = steps.parallel(lambda: run("build", wt, "make build", "Start"), write_area)
+    if unmet:
         return result("stuck", unmet)
 
     steps.phase("Oracle")
     oracle = run("oracle", wt, f"harness/oracle-request --area {item}", "Oracle")
     if not oracle:
         return result("stuck", "the oracle run gave no answer")
-    follow = dict(id=item, kind=kind, goal=goal, milestone=milestone, started=True, baseline=baseline)
+    follow = dict(id=item, kind=kind, goal=goal, milestone=milestone, started=True, baseline=baseline, open_points=points)
     if oracle["exit"] == 2:
         return steps.workflow("fix", dict(follow, refused=oracle))
     if oracle["exit"] == 6:

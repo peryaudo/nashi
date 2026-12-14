@@ -13,6 +13,7 @@ Your task is at the end of the first message, which ends with the line `ITEM: <i
 
 Rules:
 - Judge the goal given in the task (ADR-0151). If the diff, including its tests, commit messages or notes, shows that the goal is unmet or was verified only against a stand-in for what the goal names, write a must-fix finding with `where` set to `other`. Start its `problem` with `Goal unmet: ` and explain what remains unmet or unverified and why.
+- Check every `open` point in the task against the diff and the judges' results. For each point the branch as it would land still leaves open, write a must-fix finding with `where` set to `other` and start its `problem` with `Goal unmet: `. A point a later phase closed gets no finding.
 - Reject special-casing: any branch under `Sources/` on a probe name, golden value, or test input; any table or threshold sized to the public probes' inputs (R10, R68).
 - Reject silent or made-up-value stubs; only `nashiUnimplemented("<Type.member>")` (R8, R9).
 - Reject code that needs a paragraph of justification (R12).

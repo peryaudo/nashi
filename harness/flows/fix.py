@@ -2,8 +2,9 @@
 """Implement, review, repair and land one item (harness/item-result.md, version 1)."""
 import re
 
-from flow_common import (AREA, QUARANTINED, WORK, area_error, author_error, canonical,
-                         compact, digest, parse_json, text, utf16_tail, work_error)
+from flow_common import (AREA, AUTHOR_GOAL, IMPLEMENTER_GOAL, QUARANTINED, WORK,
+                         area_error, author_error, canonical, compact, digest, open_points,
+                         parse_json, text, utf16_tail, work_error)
 
 META = {
     'name': 'fix',
@@ -169,6 +170,7 @@ class Item:
         self.previous_goal_finding = False
         self.probe_answers = {}
         self.work_probe_numbers = set()
+        self.open_points = list(args.get("open_points", []))
         self.work_history = []
         self.review_history = []
         self.review_pending = False
@@ -203,6 +205,9 @@ class Item:
     def prompt(self, task):
         return f"{task}\nGoal of the item: {self.goal}\nMilestone (for commit subjects): M{self.milestone}\nITEM: {self.item}"
 
+    def with_open_points(self, task):
+        return with_history(task, "Open goal points reported by workers:", self.open_points)
+
     def author(self, task):
         self.enter("Spec and probes")
 
@@ -211,10 +216,11 @@ class Item:
 
         task = with_history(task, "Earlier probe findings and your answers:",
                             (f"Probe finding {number}:\n{exchange}" for number, exchange in self.probe_answers.items()))
-        answer = self.steps.agent("nashi-probe-author", self.prompt(f"{task}\n{QUARANTINED}"),
+        answer = self.steps.agent("nashi-probe-author", self.prompt(f"{task}\n{QUARANTINED}\n{AUTHOR_GOAL}"),
                                 self.phase, f"probe-author: {self.item}", HANDOFF_WORK, validate=validate)
         if unmet := answer.get("unmet"):
             self.stuck(unmet)
+        self.open_points.extend(open_points("probe-author", answer))
         return answer
 
     def check_goldens(self):
@@ -365,10 +371,14 @@ class Item:
         findings, prompt = [], task
         while True:
             prompt = with_history(prompt, "Earlier implementer handoffs:", self.work_history)
-            done = self.steps.agent("nashi-implementer", self.prompt(prompt), self.phase, f"implementer: {self.item}",
+            if self.open_points and self.steps.names_holdout(self.wt, "\n".join(self.open_points)):
+                self.stuck("an open goal point names a holdout probe")
+            task_text = self.with_open_points(prompt + "\n" + IMPLEMENTER_GOAL)
+            done = self.steps.agent("nashi-implementer", self.prompt(task_text), self.phase, f"implementer: {self.item}",
                                     HANDOFF_WORK, validate=validate)
             if unmet := done.get("unmet"):
                 self.stuck(unmet)
+            self.open_points.extend(open_points("implementer", done))
             self.stop_on_answered(done.get(RAISED_AGAIN, []), given)
             if self.review_pending:
                 response = {"summary": done["summary"], "probeFindings": done.get("probeFindings", [])}
@@ -532,6 +542,7 @@ class Item:
                 "below the repository root, with the Write tool, as harness/review-findings.md states.")
         task = with_history(task, "Earlier reviews and implementer answers:",
                             ("\n".join(exchange) for exchange in self.review_history))
+        task = self.with_open_points(task)
         review = self.steps.agent("nashi-reviewer", f"{task}\nGoal of the item: {self.goal}\nITEM: {self.item}",
                                   self.phase, f"review {self.reviews}: {self.item}", REVIEW, validate=review_error)
         findings = review["findings"]

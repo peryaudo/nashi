@@ -6,13 +6,22 @@ with the task on stdin. The answer on stdout is one UTF-8 JSON line.
 An unstructured answer is a nonblank string. A structured answer must
 match the supplied schema. In a worker answer for the fix or area flow a summary must contain text,
 `cappedCommand` is absent or empty when there is no command, and a
-probe author's `areas` lists distinct Module/Area names. A worker who
-cannot meet or verify the item's goal in its assigned work states what
-remains unmet or unverified and why in the optional string `unmet`.
-Commit messages, the summary and `NOTES_FOR_HUMAN.md` do not substitute
-for this field. An omitted or empty `unmet` lets the flow continue.
-Codex structured output requires the field, so use an empty string
-when there is no such limitation. See [item flow result](item-result.md).
+probe author's `areas` lists distinct Module/Area names.
+In the optional string `unmet`, state what the worker could not do of
+the work this step was given and why later phases cannot go on from it.
+What a later phase supplies is never `unmet`. Commit messages, the
+summary and `NOTES_FOR_HUMAN.md` do not substitute for this field.
+
+Use the optional array of strings `open` for points of the item's goal
+that a later phase still has to make true or verify. Spec and probe
+authors use it for missing goldens, unverified probes, or work still
+assigned to the implementer. Implementers use it for points that only
+the landing's judges can verify. Describe each point without identifying
+any holdout probe. Codex structured output requires both fields. Use an
+empty string for `unmet` and an empty array for `open` when unused.
+See [item flow result](item-result.md).
+The area flow also accepts the spec author's legacy nonblank string
+answer, which carries neither field.
 
 The optional
 `raisedAgain` (implementer) and `alreadyAnswered` (probe author) fields
@@ -32,6 +41,8 @@ implementer's following summary and probe findings, when available.
 Before an author's answer enters implementer history, the driver checks
 the formatted answer with the same holdout-name matcher used for review
 findings. A match stops the item with a diagnostic that omits the answer.
+The driver also checks the open points before sending them to an
+implementer.
 
 Exit 0 supplies an answer. Exit 1 reports no answer and exit 2 reports
 bad arguments. Exit 143 reports a stopped session. Exit 75 means every session in the configured batch hit
