@@ -93,8 +93,12 @@ rest on `docs/spec/Combine/Protocols.md`; about `Scheduler`, `SchedulerTimeInter
 
 ### Where the symbols are listed and declared
 
-- The goal asks for each symbol in the api-docs file of the module whose documentation declares
-  it. The documentation places these under Foundation (notification, timer, run loop, operation
+- Placement follows ADR-0180 Decision (4): an entry goes into the api-docs file of the Nashi
+  module under `Sources/` that declares the symbol; where the documentation page is under a
+  framework Nashi has no module for, the entry still goes into that file, and this memo cites the
+  page under its own framework (the [DQ], [DQT], [DQO], [KVOP] and [KVOpub] URLs above). Should a
+  `Dispatch` or Objective-C module be made later, the item that makes it moves those entries.
+  The documentation places these under Foundation (notification, timer, run loop, operation
   queue, coders), Dispatch ([DQ], [DQT], [DQO]: module "Dispatch") and the Objective-C runtime
   ([KVOP], [KVOpub]: module "Objective-C Runtime", the method's page naming Foundation as the
   extending module). Nashi has no module of its own for Dispatch or for the Objective-C runtime's
