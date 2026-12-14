@@ -214,17 +214,20 @@ internal enum SystemErrorDomains {
         if number.isNaN { return "NaN" }
         if number.isInfinite { return number.sign == .minus ? "-INF" : "INF" }
         if number.isZero { return number.sign == .minus ? "-0" : "0" }
-        if Double(number.magnitude) <= fixedIntegerLimit, let integer = Int64(exactly: number) {
-            return String(integer)
+        let value = Double(number)
+        if value.magnitude <= fixedIntegerLimit {
+            if let integer = Int64(exactly: number) {
+                return String(integer)
+            }
+            if significantDigits != nil {
+                let whole = value.rounded(.toNearestOrEven)
+                let integerDigitLimit = fixedIntegerLimit / 10
+                if whole.magnitude >= integerDigitLimit {
+                    return String(Int64(whole))
+                }
+            }
         }
         if let significantDigits {
-            let value = Double(number)
-            let whole = value.rounded()
-            // Round the immediate floating-point neighbors of a whole value with it.
-            if value.magnitude <= fixedIntegerLimit, whole != 0,
-               value == whole.nextDown || value == whole.nextUp {
-                return String(Int64(whole))
-            }
             return String(format: "%.*G", significantDigits, value)
         }
         return String(describing: number).replacingOccurrences(of: "e", with: "E")

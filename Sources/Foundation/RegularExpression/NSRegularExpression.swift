@@ -237,9 +237,12 @@ open class NSRegularExpression: NSObject, NSCopying, NSSecureCoding, @unchecked 
     open func replaceMatches(in string: NSMutableString, options: MatchingOptions = [], range: NSRange, withTemplate templ: String) -> Int {
         let original = string as String
         let results = matches(in: original, options: options, range: range)
-        for result in results.reversed() {
-            let replacement = replacementString(for: result, in: original, offset: 0, template: templ)
-            string.replaceCharacters(in: result.range, with: replacement)
+        var offset = 0
+        for result in results {
+            let replacement = replacementString(for: result, in: string as String, offset: offset, template: templ)
+            let adjustedRange = NSRange(location: result.range.location + offset, length: result.range.length)
+            string.replaceCharacters(in: adjustedRange, with: replacement)
+            offset += replacement.utf16.count - adjustedRange.length
         }
         return results.count
     }

@@ -521,6 +521,12 @@ Probe IDs below refer to the public goldens in
   unavailable. `k3_result_sendable` records the range of a result captured using
   `nonisolated(unsafe)`. Both `k4_override_matches` and `k4_override_first_match`
   record one call to the enumeration override.
+- K5. Both replacement methods call the override in match order with the
+  original match ranges and the supplied template. The nonmutating method
+  passes the original string with offset zero. The in-place method passes the
+  string after earlier replacements and the cumulative UTF-16 offset. In
+  `k4_override_replacement_string`, the second in-place call sees
+  `x<1>yaaaaz` with offset 1, and both methods produce `x<1>y<2>z`.
 - E1–E4. Every `e1_` golden records Cocoa error 2048, only the original pattern under
   `NSInvalidValue`, and a localized description of the form
   `The value “pattern” is invalid.` `e2_empty_pattern` records
@@ -719,7 +725,12 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   (`e6_value_double_whole_neighbors_large`). At the sampled distances of 2,
   4, 8, 16 and 64 representable steps above 3, the localized text retains
   fractional digits (`e6_value_double_whole_distance`). Native and boxed
-  values agree, and user info retains the more precise spelling.
+  values agree, and user info retains the more precise spelling. At 2 and 4
+  representable steps on either side of `1e15`, the localized text prints
+  `1000000000000000`. At 8 steps, it prints the exact integer on each side
+  (`e6_value_double_whole_distance_1e15`). At 1, 2, 4 and 8 steps on either
+  side of `5e15`, it prints the exact integers for both native and boxed
+  values (`e6_value_double_whole_distance_5e15`).
 - E7. Each tested key, code and domain renders the native and boxed values as
   `true`, `+infinity` and `0.10000000149011612` in the user-info portion of
   `description` (the `e7_other_key_`, `e7_other_code_` and `e7_custom_domain_`
@@ -794,6 +805,12 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   at archive top level (`r10_match_result_encode`).
 
 ## Not probed
+
+- The localized precision for other large fractional values under Cocoa code
+  2048. Nashi uses the decimal digit budget of the nearest whole number to
+  determine when fractions round to whole numbers, with ties going to even.
+  Samples around `999999999999999.25`, `1000000000000001.5` and
+  `1000000.25 as Float` would distinguish the precision and tie rules.
 
 - Floating-point formatting outside Cocoa code 2048 beyond the E7 samples: the integer
   limits and zeros at other codes and domains. Probing those values at code 2049 and in a
