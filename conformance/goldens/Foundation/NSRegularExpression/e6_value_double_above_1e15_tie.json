@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSRegularExpression/e6_value_double_above_1e15_tie",
+  "records": [
+    {
+      "key": "native_previous",
+      "kind": "value",
+      "value": "The value 1000000000000001 is invalid."
+    },
+    {
+      "key": "boxed_previous",
+      "kind": "value",
+      "value": "The value 1000000000000001 is invalid."
+    },
+    {
+      "key": "native_sample",
+      "kind": "value",
+      "value": "The value 1000000000000002 is invalid."
+    },
+    {
+      "key": "boxed_sample",
+      "kind": "value",
+      "value": "The value 1000000000000002 is invalid."
+    },
+    {
+      "key": "native_next",
+      "kind": "value",
+      "value": "The value 1000000000000002 is invalid."
+    },
+    {
+      "key": "boxed_next",
+      "kind": "value",
+      "value": "The value 1000000000000002 is invalid."
+    },
+    {
+      "key": "native_even_lower_whole_tie",
+      "kind": "value",
+      "value": "The value 1000000000000002 is invalid."
+    },
+    {
+      "key": "boxed_even_lower_whole_tie",
+      "kind": "value",
+      "value": "The value 1000000000000002 is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cbb6acd401658f5c225bae01966fd0fe6a4b4758ae02966242459bbcc3b08c4"
+}

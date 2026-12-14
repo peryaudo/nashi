@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/NSRegularExpression/e6_value_float_million_precision",
+  "records": [
+    {
+      "key": "native_previous",
+      "kind": "value",
+      "value": "The value 1000000 is invalid."
+    },
+    {
+      "key": "boxed_previous",
+      "kind": "value",
+      "value": "The value 1000000 is invalid."
+    },
+    {
+      "key": "native_sample",
+      "kind": "value",
+      "value": "The value 1000000 is invalid."
+    },
+    {
+      "key": "boxed_sample",
+      "kind": "value",
+      "value": "The value 1000000 is invalid."
+    },
+    {
+      "key": "native_next",
+      "kind": "value",
+      "value": "The value 1000000 is invalid."
+    },
+    {
+      "key": "boxed_next",
+      "kind": "value",
+      "value": "The value 1000000 is invalid."
+    },
+    {
+      "key": "native_even_lower_whole_tie",
+      "kind": "value",
+      "value": "The value 1000000 is invalid."
+    },
+    {
+      "key": "boxed_even_lower_whole_tie",
+      "kind": "value",
+      "value": "The value 1000000 is invalid."
+    },
+    {
+      "key": "native_odd_lower_whole_tie",
+      "kind": "value",
+      "value": "The value 1000002 is invalid."
+    },
+    {
+      "key": "boxed_odd_lower_whole_tie",
+      "kind": "value",
+      "value": "The value 1000002 is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6bf4bf6a7ae2db42d93eaea1011dbed8e504c98f78da8ce7e983babad47c5cc"
+}

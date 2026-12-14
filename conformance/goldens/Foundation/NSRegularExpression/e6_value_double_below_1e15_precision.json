@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSRegularExpression/e6_value_double_below_1e15_precision",
+  "records": [
+    {
+      "key": "native_previous",
+      "kind": "value",
+      "value": "The value 999999999999999.1 is invalid."
+    },
+    {
+      "key": "boxed_previous",
+      "kind": "value",
+      "value": "The value 999999999999999.1 is invalid."
+    },
+    {
+      "key": "native_sample",
+      "kind": "value",
+      "value": "The value 999999999999999.2 is invalid."
+    },
+    {
+      "key": "boxed_sample",
+      "kind": "value",
+      "value": "The value 999999999999999.2 is invalid."
+    },
+    {
+      "key": "native_next",
+      "kind": "value",
+      "value": "The value 999999999999999.4 is invalid."
+    },
+    {
+      "key": "boxed_next",
+      "kind": "value",
+      "value": "The value 999999999999999.4 is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce07309331d5db7461d9bf94dc6145d29241bb929d2e2cfd39307c1ba18fedb5"
+}
