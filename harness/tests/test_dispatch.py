@@ -2385,7 +2385,7 @@ if [ -n "$names" ]; then echo "conform: Foundation/Demo: summary; FAILED"; fi
         write(self.path / "harness/flaky-tests.txt", "# empty quarantine list\n")
         write(self.path / "Makefile", "build:\n\t@true\ncheck:\n\t@FULL= tools/check\n")
         lints = ["harness/adr-purpose", self.lint, "tools/hook-test", "tools/gen-registry", "tools/clone-apps",
-                 "tools/readme-check", "harness/holdout-names-check"]
+                 "tools/readme-check", "harness/holdout-names-check", "tools/api-docs-check"]
         for lint in lints:
             write(self.path / lint, "#!/bin/sh\n# SPDX-License-Identifier: Apache-2.0\nexit 0\n", 0o755)
         write(self.path / "tools/build", r'''#!/usr/bin/env python3
