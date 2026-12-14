@@ -66,7 +66,8 @@ FOUNDATIONAL = re.compile(r"(Sources/ObjCRuntime/|Sources/NashiRuntime/|toolchai
 MODULE = re.compile(r"(?:Sources|conformance/probes|conformance/holdout|conformance/goldens(?:/_holdout)?|conformance/regressions)/([A-Za-z][A-Za-z0-9_]*)/")
 
 
-QUARANTINABLE = {command for command in (SUITES, *TOOL_TESTS, *TOOLCHAIN_TESTS)
+OBSERVABLE = {SUITES, *TOOL_TESTS, *TOOLCHAIN_TESTS}
+QUARANTINABLE = {command for command in OBSERVABLE
                  if not flaky_tests.HOOK_PATH.search(command)}
 
 
@@ -152,6 +153,9 @@ def main():
     # Command list protocol in harness/failure-origin.md.
     if sys.argv[1:] == ["--flaky-commands"]:
         print(json.dumps(sorted(QUARANTINABLE)))
+        return 0
+    if sys.argv[1:] == ["--observation-commands"]:
+        print(json.dumps(sorted(OBSERVABLE)))
         return 0
     validate_only = sys.argv[1:] == ["--validate-flaky-list"]
     try:

@@ -194,3 +194,8 @@ each source.
   fires at three times the samples' median duration. Evidence identifies the
   run log, interval and samples. A slow interval is identified by its start
   even if it later completes or the comparison samples change.
+- `varying-unrecorded` identifies an expected observation from a recent
+  failure-origin step whose identity is missing from the flaky ledger.
+  Evidence includes the step record and expected row. Both active and
+  archived runs are checked. The alarm clears when the row appears or
+  the step falls outside the lookback.

@@ -12,7 +12,7 @@ import tempfile
 
 sys.dont_write_bytecode = True
 from check_worker import Unavailable, worker
-from flaky_observations import record
+from flaky_observations import append as record, landing_rows
 from flaky_tests import ITEM_ID
 from holdout_names import HoldoutNames, fail
 
@@ -88,11 +88,18 @@ def classify(item):
 
     repeated = original & branch
     varying = sorted(original - branch)
+    answer = dict(item=sorted(repeated - baseline), main=sorted(repeated & baseline), varying=varying)
     try:
-        record(ROOT, item, branch_tip, main_tip, landing_time, varying, commands)
+        rows = landing_rows(ROOT, item, branch_tip, main_tip, landing_time, varying, commands)
+        if rows:
+            answer["observations"] = rows
+            record(ROOT, rows)
     except (OSError, ValueError) as error:
-        print(f"failure-origin: flaky observations: {error}", file=sys.stderr)
-    return dict(item=sorted(repeated - baseline), main=sorted(repeated & baseline), varying=varying)
+        diagnostic = str(error)
+        if held.named(diagnostic):
+            diagnostic = "ledger or command list diagnostic redacted"
+        answer["record_error"] = "flaky observations: " + diagnostic
+    return answer
 
 
 if __name__ == "__main__":

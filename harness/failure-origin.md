@@ -52,11 +52,13 @@ rules. `harness/tests/test_dispatch.py` exercises both sides.
 
 `tools/check --flaky-commands` prints one JSON array of unique,
 lexicographically sorted command strings eligible for quarantine.
-The observation writer and `harness/flaky` use this output. The command
-does not run the judge or consult the quarantine list.
+`harness/flaky` uses this output. The observation writer uses
+`tools/check --observation-commands`, which has the same format and
+includes protected test commands such as `python3 harness/tests/test_dispatch.py`.
+Neither query runs the judge or consults the quarantine list.
 
 Every failed landing judged here contributes each varying case of a
-command eligible for [unit-test quarantine](check-signature.md) to
+command in the observation command list to
 `harness/state/flaky/observations.jsonl`. Each JSON line has
 `time_ns` (the failed report's modification time in Unix nanoseconds),
 `item`, `branch` (the replayed item commit), `main` (the replayed
@@ -66,11 +68,22 @@ readers. Re-reading a landing report leaves its existing records intact.
 If a regular ledger contains invalid lines, the first access replaces it
 under the same lock, preserving valid records and the first valid record
 for each landing and test. A writer includes the current landing's new
-records in the replacement. The tool reports the corruption on stderr.
-Failure classification still returns its result even when the ledger
-cannot be read or written. When sync repairs a ledger, it exits with an
+records in the replacement. Failure origin includes any command-list or
+ledger error as `record_error` in the JSON step output and still returns
+the classification. The flow includes these diagnostics in
+`forPlanner.observationErrors` in the run result.
+When sync repairs a ledger, it exits with an
 error before updating the quarantine list or queue. The next tick reads
 the repaired ledger.
+
+When failure origin prepares rows for a landing, its answer includes
+those rows as `observations`, including when writing them fails. The flow
+retains the validated answer as a per-step `*.origin.json` record alongside
+the command output. The dispatcher watch compares the expected identities
+in these answers to the ledger. Command-level failures without a case or
+probe and units outside the observation policy have no expected row.
+Only commands eligible for [unit-test quarantine](check-signature.md) can
+be listed by sync.
 
 In the root checkout, `harness/flaky sync` uses observations from
 the last seven days. Two distinct items confirm a case. Two landings

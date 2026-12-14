@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 """Unit-test and probe observations shared by failure-origin and flaky (failure-origin.md)."""
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 import fcntl
 import json
 import os
@@ -18,20 +18,20 @@ LEDGER = Path("harness/state/flaky/observations.jsonl")
 TIP = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})")
 
 
-def eligible(root):
+def eligible(root, option="--flaky-commands"):
     check = root / "tools/check"
     if check.is_symlink() or not check.is_file():
         raise ValueError(f"{check}: expected a regular file")
-    result = subprocess.run([str(check), "--flaky-commands"], cwd=root,
+    result = subprocess.run([str(check), option], cwd=root,
                             capture_output=True, text=True)
     if result.returncode:
-        raise ValueError(f"tools/check --flaky-commands exited {result.returncode}: {result.stderr.strip()}")
+        raise ValueError(f"tools/check {option} exited {result.returncode}: {result.stderr.strip()}")
     commands = json.loads(result.stdout)
     if (not isinstance(commands, list) or not commands
             or any(not isinstance(command, str) or not command or any(c in command for c in "\r\n\t\0")
                    for command in commands)
             or len(set(commands)) != len(commands)):
-        raise ValueError("tools/check --flaky-commands: invalid command list")
+        raise ValueError(f"tools/check {option}: invalid command list")
     return set(commands)
 
 
@@ -48,7 +48,7 @@ def regular(path, flags, mode):
 
 
 @contextmanager
-def ledger(root, writing=False):
+def ledger(root, writing=False, missing_ok=False):
     path = root / LEDGER
     for directory in (path.parent.parent, path.parent):
         if writing:
@@ -65,7 +65,13 @@ def ledger(root, writing=False):
                 stream.seek(0)
                 yield stream
         else:
-            with regular(path, os.O_RDONLY, "rb") as stream:
+            with ExitStack() as stack:
+                try:
+                    stream = stack.enter_context(regular(path, os.O_RDONLY, "rb"))
+                except FileNotFoundError:
+                    if not missing_ok:
+                        raise
+                    stream = None
                 yield stream
 
 
@@ -165,11 +171,9 @@ def probe_areas(lines):
     return areas
 
 
-def record(root, item, branch, main, time_ns, varying, commands):
-    if not varying:
-        return
+def landing_rows(root, item, branch, main, time_ns, varying, commands):
     cases = {(unit[0], unit[1]) for unit in varying if len(unit) == 2 and CASE_ID.fullmatch(unit[1])}
-    tested = eligible(root) if cases else set()
+    tested = eligible(root, "--observation-commands") if cases else set()
     units = {(command, case) for command, case in cases if command in tested}
     rows = [dict(time_ns=time_ns, item=item, branch=branch, main=main,
                  command=command, case=case) for command, case in sorted(units)]
@@ -185,7 +189,7 @@ def record(root, item, branch, main, time_ns, varying, commands):
         elif re.fullmatch(AREA, area_units[command].get(name, "")):
             rows.append(dict(time_ns=time_ns, source="landing", area=area_units[command][name]))
     # Multiple holdout failure units can collapse to the same area on one landing.
-    append(root, list({identity_of(row): row for row in rows}.values()))
+    return list({identity_of(row): row for row in rows}.values())
 
 
 def record_areas(root, time_ns, source, areas):

@@ -12,6 +12,8 @@ import stat
 from statistics import median
 import subprocess
 
+from flaky_observations import identity_of, ledger, observations
+
 NIGHTLY_PERIOD = 24 * 3600
 LOOKBACK = 7 * NIGHTLY_PERIOD
 SLOW_RATIO = 3
@@ -240,7 +242,7 @@ def read_timing(path, now, live):
     return first, now if live else last, finished, repetitions, cycle_alarms
 
 
-def timing_records(history, runs, now, since, cache, completed_peers):
+def recent_run_logs(history, runs, since):
     logs = {}
     if history.is_symlink():
         raise ValueError(f"{history}: expected a history directory")
@@ -257,6 +259,52 @@ def timing_records(history, runs, now, since, cache, completed_peers):
         if history.exists() or history.is_symlink():
             raise
     logs.update({Path(run["dir"]) / "log": run["alive"] for run in runs.values()})
+    return logs
+
+
+def unrecorded_varying(root, history, runs, since):
+    expected = {}
+    for log in recent_run_logs(history, runs, since):
+        if log.parent.is_symlink():
+            raise ValueError(f"{log.parent}: expected a run directory")
+        for path in log.parent.glob("*.origin.json"):
+            if path.name.startswith("."):
+                continue
+            try:
+                with record_file(path) as stream:
+                    answer = json.load(stream, object_pairs_hook=unique)
+                rows = answer["observations"]
+                if not isinstance(rows, list) or not rows:
+                    raise ValueError("expected landing observations")
+                identities = {identity_of(row): row for row in rows}
+                if len(identities) != len(rows):
+                    raise ValueError("duplicate landing observation")
+            except FileNotFoundError:
+                # The dispatcher can move the run to history between snapshots.
+                continue
+            except (ValueError, KeyError, TypeError, RecursionError) as error:
+                raise ValueError(f"{path}: {error}") from error
+            for identity, row in identities.items():
+                if row["time_ns"] >= since * 10**9:
+                    expected[identity] = (path, row)
+    if not expected:
+        return {}
+    with ledger(root, missing_ok=True) as stream:
+        recorded, problem = observations(stream)
+    if problem is not None:
+        raise ValueError(problem)
+    alarms = {}
+    for identity in sorted(expected.keys() - recorded.keys(), key=str):
+        path, row = expected[identity]
+        kind = "varying-unrecorded"
+        subject = json.dumps(identity, separators=(",", ":"))
+        alarms[f"{kind}:{subject}"] = dict(kind=kind, subject=subject,
+                                           evidence=dict(step=str(path), observation=row))
+    return alarms
+
+
+def timing_records(history, runs, now, since, cache, completed_peers):
+    logs = recent_run_logs(history, runs, since)
     new_cache = {}
     spans = []
     for path, live in logs.items():

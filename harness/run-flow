@@ -712,6 +712,12 @@ class Driver:
         with report.with_suffix(".units.json").open("xb") as kept:
             kept.write(answer.read_bytes())
 
+    def keep_origin(self, step, answer):
+        target = self.step_output(step).with_suffix(".origin.json")
+        pending = target.with_suffix(".tmp")
+        pending.write_text(self.common.compact(answer) + "\n", encoding="utf-8")
+        pending.replace(target)
+
     def parallel(self, *tasks):
         with ThreadPoolExecutor(max_workers=len(tasks)) as pool:
             futures = [pool.submit(task) for task in tasks]
@@ -801,6 +807,8 @@ class Driver:
 
     def run(self, args, startup_error):
         self.run_dir.mkdir(parents=True, exist_ok=True)
+        for old in self.run_dir.glob("*.origin.json"):
+            old.unlink()
         target = self.run_dir / "result.json"
         target.unlink(missing_ok=True)
         for name in ("pid", "log", *(f"{role}.session" for role in SESSION_ROLES)):

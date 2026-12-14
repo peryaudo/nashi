@@ -693,7 +693,14 @@ class Item(ItemStart):
                 remaining.remove(tuple(unit))
         if "unavailable" in answer and (not text(answer["unavailable"]) or len(answer["item"]) != len(signature)):
             return None
-        return None if remaining else answer
+        if remaining or ("record_error" in answer and not text(answer["record_error"])):
+            return None
+        if "record_error" in answer:
+            self.planner.setdefault("observationErrors", []).append(answer["record_error"])
+            self.planner["item"] = self.item
+        if "observations" in answer:
+            self.steps.keep_origin(self.step_name(), answer)
+        return answer
 
     def repair_summary(self, role, summary):
         if self.steps.names_holdout(self.wt, summary):

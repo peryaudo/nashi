@@ -617,6 +617,14 @@ class Loop:
             alarms = dispatch_watch.detect(now, events, changes, nightlies, status_record,
                                            timings or [], work, load, results, phrases, starved=starved,
                                            starvation_stuck=stuck, nightly_due_since=due_since)
+            try:
+                alarms.update(dispatch_watch.unrecorded_varying(Path(ROOT), Path(HISTORY), found, since))
+            except (OSError, ValueError, KeyError, TypeError, RecursionError) as error:
+                self.once("watch-varying", "dispatcher-watch-failed", source="flaky ledger", error=str(error))
+                alarms.update({key: alarm for key, alarm in self.memory.get("alarms", {}).items()
+                               if alarm["kind"] == "varying-unrecorded"})
+            else:
+                self.said.discard("watch-varying")
             for alarm in alarms.values():
                 if alarm["kind"].startswith("nightly-"):
                     alarm["evidence"]["checked_main"] = tip

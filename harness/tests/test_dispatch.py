@@ -3137,6 +3137,67 @@ sys.exit(1)
                                        branch=git(self.wt, "rev-parse", "HEAD").strip(),
                                        main=git(self.root, "rev-parse", "main").strip()))
 
+    def test_protected_dispatch_test_is_observed_and_watch_detects_missing_row(self):
+        script = "harness/tests/test_dispatch.py"
+        command = f"python3 {script}"
+        case = "test_git_records_reads_closures_and_nightly_subject_from_main (__main__.DispatcherWatchTest)"
+        write(self.path / script, "pass\n")
+        git(self.root, "add", "--", script)
+        git(self.root, "commit", "-qm", "add passing dispatch test replay")
+        report = CheckSignatureTest.check([(command, f"FAIL: {case}")])
+        result = self.run_reports([report, report])
+        self.assertEqual(result["status"], "blocked", result)
+        ledger = self.path / "harness/state/flaky/observations.jsonl"
+        first_line, second_line = ledger.read_bytes().splitlines(keepends=True)
+        first, second = map(json.loads, (first_line, second_line))
+        for row in (first, second):
+            self.assertEqual((row["item"], row["command"], row["case"]), (ITEM, command, case))
+        quarantine = subprocess.run(["tools/check", "--flaky-commands"], cwd=self.root,
+                                    capture_output=True, text=True, check=True, timeout=10)
+        self.assertNotIn(command, json.loads(quarantine.stdout))
+
+        d = self.dispatcher
+        d.write_json(d.path("control.json"), {"paused": True})
+        loop = d.Loop()
+        with patch.object(loop, "start_monitor"):
+            loop.tick()
+            self.assertFalse(loop.memory["alarms"])
+            ledger.write_bytes(second_line)
+            loop.tick()
+            loop.tick()
+            ledger.write_bytes(first_line + second_line)
+            loop.tick()
+        alarm, = [row["alarm"] for row in self.events() if row["event"] == "dispatcher-alarm"]
+        self.assertEqual(alarm["kind"], "varying-unrecorded")
+        self.assertEqual(alarm["evidence"]["observation"], first)
+        self.assertIn(first, json.loads(Path(alarm["evidence"]["step"]).read_bytes())["observations"])
+        self.assertNotIn("varying-unrecorded", [row["kind"] for row in loop.memory["alarms"].values()])
+
+    def test_record_error_reaches_step_output_and_run_result(self):
+        script = "harness/tests/test_long_run.py"
+        command = f"python3 {script}"
+        case = "test_example (__main__.Runner)"
+        write(self.path / script, "pass\n")
+        git(self.root, "add", "--", script)
+        git(self.root, "commit", "-qm", "add passing test replay")
+        ledger = self.path / "harness/state/flaky/observations.jsonl"
+        ledger.mkdir(parents=True)
+        report = CheckSignatureTest.check([(command, f"FAIL: {case}")])
+        result = self.run_reports([report, report])
+        self.assertEqual(result["status"], "blocked", result)
+        self.assertEqual(result["reason"], "only varying failures on two consecutive landings")
+        steps = sorted(self.run_dir.glob("*.origin.json"))
+        self.assertEqual(len(steps), 2)
+        diagnostics = []
+        for step in steps:
+            raw = step.with_name(step.name.removesuffix(".origin.json") + ".out")
+            answer = json.loads(raw.read_bytes())
+            self.assertEqual(answer, json.loads(step.read_bytes()))
+            self.assertEqual(answer["varying"], [[command, case]])
+            self.assertRegex(answer["record_error"], r"^flaky observations: .*observations\.jsonl")
+            diagnostics.append(answer["record_error"])
+        self.assertEqual(result["forPlanner"]["observationErrors"], diagnostics)
+
     def test_ledger_failures_do_not_change_landing_classification(self):
         command = "python3 harness/tests/test_long_run.py"
         case = "test_example (__main__.Runner)"
@@ -3153,24 +3214,31 @@ sys.exit(1)
         ledger.mkdir()
         env = dict(scratch_env(), REPLAYS=str(self.log), BUILD_STATUS="0", ITEM_FAILURES="", MAIN_FAILURES="")
 
-        def origin(diagnostic):
+        def origin(diagnostic=None):
             ran = subprocess.run(["harness/failure-origin", ITEM], cwd=self.root, capture_output=True,
                                  text=True, env=env, timeout=10)
             self.assertEqual(ran.returncode, 0, ran.stderr)
-            self.assertRegex(ran.stderr, diagnostic)
-            self.assertEqual(json.loads(ran.stdout), {"item": [], "main": [], "varying": [[command, case]]})
+            self.assertEqual(ran.stderr, "")
+            answer = json.loads(ran.stdout)
+            if diagnostic is not None:
+                self.assertRegex(answer.pop("record_error"), diagnostic)
+            expected = dict(time_ns=report.stat().st_mtime_ns, item=ITEM, case=case, command=command,
+                            branch=git(self.wt, "rev-parse", "HEAD").strip(),
+                            main=git(self.root, "rev-parse", "main").strip())
+            self.assertEqual(answer, {"item": [], "main": [], "varying": [[command, case]],
+                                      "observations": [expected]})
 
-        origin(r"^failure-origin: flaky observations: .*observations\.jsonl[':]")
+        origin(r"^flaky observations: .*observations\.jsonl[':]")
         self.assertTrue(ledger.is_dir())
         ledger.rmdir()
         ledger.write_bytes(b"{}\n")
-        origin(r"^failure-origin: flaky observations: harness/state/flaky/observations\.jsonl:1: "
-               r"invalid fields; repaired ledger by removing invalid records\n$")
+        origin(r"^flaky observations: harness/state/flaky/observations\.jsonl:1: "
+               r"invalid fields; repaired ledger by removing invalid records$")
         row, = map(json.loads, ledger.read_bytes().splitlines())
         self.assertEqual(row, dict(time_ns=report.stat().st_mtime_ns, item=ITEM, case=case, command=command,
                                    branch=git(self.wt, "rev-parse", "HEAD").strip(),
                                    main=git(self.root, "rev-parse", "main").strip()))
-        origin(r"\A\Z")
+        origin()
         self.assertEqual(len(ledger.read_bytes().splitlines()), 1)
 
     def test_missing_checkout_falls_back_and_next_invocation_reads_the_new_report(self):
@@ -5153,6 +5221,37 @@ class DispatcherWatchTest(Scratch):
 
     def row(self, stamp, event, **fields):
         return self.watch.epoch(stamp), dict(t=stamp, event=event, **fields)
+
+    def test_origin_step_records_require_regular_files_and_exact_suffix(self):
+        root = Path(self.root)
+        run = root / "live"
+        run.mkdir()
+        history = root / "history"
+        runs = {"active": {"dir": str(run), "alive": True}}
+        answer = {"observations": [{"source": "landing", "area": ITEM,
+                                    "time_ns": int(self.now) * 10**9}]}
+        content = json.dumps(answer)
+        write(run / ".hidden.origin.json", content)
+        write(run / "step.origin.JSON", content)
+
+        def alarms():
+            return self.watch.unrecorded_varying(root, history, runs, self.now - 1)
+
+        self.assertEqual(alarms(), {})
+        step = run / "step.origin.json"
+        for create in (lambda: step.symlink_to(".hidden.origin.json"),
+                       lambda: os.mkfifo(step), step.mkdir):
+            with self.subTest(entry=create):
+                create()
+                with self.assertRaisesRegex((OSError, ValueError), "step\\.origin\\.json"):
+                    alarms()
+                if step.is_dir():
+                    step.rmdir()
+                else:
+                    step.unlink()
+        write(step, content)
+        alarm, = alarms().values()
+        self.assertEqual(alarm["evidence"], {"step": str(step), "observation": answer["observations"][0]})
 
     def collect(self, **overrides):
         work = dict(listed=[], stuck=[], runnable=[], backlog_hash="backlog-under-test")
