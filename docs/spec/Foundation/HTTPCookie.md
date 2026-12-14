@@ -453,6 +453,16 @@ Probe names below refer to the public goldens for this area.
   `n_batch_settled` records one delivery per accepted cookie after driving the run
   loop and zero for the empty and refused batches.
 
+## Pending oracle observations
+
+- `s_remove_time_basis` now bounds the cutoff, the late construction, and the
+  late insertions to the same measured second. Verify the earlier retention
+  result with this timing window.
+- `s_main_document_site_boundaries` compares same-site and cross-site pairs
+  under multi-label public and private suffixes, along with exact and different
+  IPv4, IPv6, and single-label hosts. Each pair has an `.always` control to distinguish
+  request-host storage eligibility from main-document policy.
+
 ## Not probed
 
 - Relative URL matching order with path length, domain dot, explicit ports and insertion order
@@ -460,9 +470,6 @@ Probe names below refer to the public goldens for this area.
   ports, keeping insertion order for ties.
 - Persistence across launches and sharing with app extensions or web views [Store]. The
   implementation currently keeps the shared store in process.
-- Site matching across multi-label public suffixes, private suffixes, IP literals,
-  and single-label hosts. The implementation uses the rightmost two request labels
-  for the document suffix comparison when the hosts are different.
 - Immediate notification counts for batches containing one or two matching cookies,
   a mix of matching and nonmatching cookies, and a batch refused under `.never`.
   The settled counts for these inputs are recorded in `n_batch_settled`.
