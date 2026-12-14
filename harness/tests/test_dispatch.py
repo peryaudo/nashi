@@ -5888,6 +5888,8 @@ import json, os, sys
 from pathlib import Path
 
 args = sys.argv[1:]
+for fd in (sys.stdout.fileno(), sys.stderr.fileno()):
+    assert os.readlink(f"/proc/self/fd/{fd}").startswith("/memfd:"), fd
 task = sys.stdin.read().strip()
 codex = args[0] == "exec"
 resume = "resume" in args if codex else "--resume" in args
@@ -5910,7 +5912,9 @@ missing = resume and case == "missing-id"
 if codex:
     if not missing:
         print(json.dumps(dict(type="thread.started", thread_id=session)))
-    Path(args[args.index("-o") + 1]).write_text(task.splitlines()[-1])
+    answer = Path(args[args.index("-o") + 1])
+    assert os.readlink(answer).startswith("/memfd:"), answer
+    answer.write_text(task.splitlines()[-1])
 else:
     print(json.dumps(dict(session_id=None if missing else session, result=task)))
 """
