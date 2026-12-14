@@ -513,12 +513,17 @@ class Loop:
             changes = [change for change in changes if change["at"] >= since]
             events = self.watch_events.read(Path(path("events.jsonl")), since)
             try:
-                timings = list(dispatch_watch.timing_records(Path(HISTORY), found, now, since, self.watch_timings))
+                completed_peers = self.memory.get("completed_interval_peers", {}).copy()
+                timings = list(dispatch_watch.timing_records(Path(HISTORY), found, now, since,
+                                                             self.watch_timings, completed_peers))
             except (OSError, ValueError) as error:
                 timings = None
                 self.once("watch-timing", "dispatcher-watch-failed", source="run timing", error=str(error))
             else:
                 self.said.discard("watch-timing")
+                if completed_peers != self.memory.get("completed_interval_peers", {}):
+                    self.memory["completed_interval_peers"] = completed_peers
+                    self.save()
             with dispatch_watch.record_file(Path(ROOT, "harness", "dispatch-alarm-phrases.txt")) as file:
                 phrases = [line for raw in file if (line := raw.decode().strip()) and not line.startswith("#")]
             if not phrases or len(set(phrase.casefold() for phrase in phrases)) != len(phrases):
@@ -547,22 +552,44 @@ class Loop:
                         or timings is None and kind.startswith("slow-")
                         or not have_work and kind in ("shared-reason", "reason-phrase", "starvation")):
                     alarms[key] = alarm
-            self.publish_alarms(alarms, events)
+            self.publish_alarms(alarms, events, now=now)
         except (OSError, ValueError, KeyError, TypeError, RecursionError, subprocess.CalledProcessError) as error:
             self.once("watch", "dispatcher-watch-failed", error=str(error))
         else:
             self.said.discard("watch")
 
-    def publish_alarms(self, alarms, events):
+    def publish_alarms(self, alarms, events, *, now=None):
+        now = time.time() if now is None else now
+        since = now - dispatch_watch.LOOKBACK
         old = self.memory.get("alarms", {})
         pending = self.memory.setdefault("alarm_requests", {})
+        previous = self.memory.get("alarm_delivered")
+        delivered = {key: at for key, at in (previous or {}).items() if at >= since}
+        logged = {}
+        stuck_times = {}
+
+        def alarm_key(alarm):
+            return f'{alarm["kind"]}:{alarm["subject"]}'
+
+        for at, row in events:
+            if row["event"] == "dispatcher-alarm":
+                logged[row["alarm_id"]] = row
+                if previous is None and at >= since:
+                    key = alarm_key(row["alarm"])
+                    delivered[key] = max(delivered.get(key, at), at)
+            elif row["event"] == "item-ended" and row.get("status") == "stuck":
+                stuck_times[row["item"], dispatch_watch.normalized_reason(row)] = at
+
+        pending_keys = {alarm_key(entry["alarm"]) for entry in pending.values()}
         for key, alarm in alarms.items():
-            if key not in old:
+            if key in old or key in pending_keys:
+                continue
+            if key not in delivered or any(at > delivered[key] for at in dispatch_watch.evidence_times(alarm, stuck_times)):
                 pending[uuid.uuid4().hex] = {"alarm": alarm}
-        if alarms != old or pending:
+        if alarms != old or pending or delivered != previous:
             self.memory["alarms"] = alarms
+            self.memory["alarm_delivered"] = delivered
             self.save()
-        logged = {row["alarm_id"]: row for _, row in events if row["event"] == "dispatcher-alarm"}
         for alarm_id, delivery in list(pending.items()):
             row = delivery.get("event") or logged.get(alarm_id)
             if row is None:
@@ -571,6 +598,7 @@ class Loop:
             self.save()
             request = f"Investigate this dispatcher alarm: {json.dumps(row, sort_keys=True)}"
             add_inbox({"source": "dispatcher-alarm", "alarm_id": alarm_id, "request": request})
+            delivered[alarm_key(delivery["alarm"])] = now
             del pending[alarm_id]
             self.save()
 

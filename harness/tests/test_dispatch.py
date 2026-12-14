@@ -5201,6 +5201,50 @@ class DispatcherWatchTest(Scratch):
         self.assert_report(self.collect(timings=short + busy + [current]), "slow-Land:current",
                            {"interval": current, "comparable": short, "typical_seconds": 4})
 
+    def test_slow_attempt_delivered_once_across_a_gap_and_completion(self):
+        short, _, current = self.timings("Land", 12)
+        key = "slow-Land:current"
+        first = self.collect(timings=short + [current])
+        quiet = self.collect(timings=short[1:] + [current])
+        completed = current | dict(done=True, outcome="check-completed", end=60, seconds=30)
+        returned = self.collect(timings=short + [completed])
+        self.assertEqual([list(alarms) for alarms in (first, quiet, returned)], [[key], [], [key]])
+        for now, alarms in zip((42, 45, 60), (first, quiet, returned)):
+            self.dispatcher.Loop().publish_alarms(alarms, [], now=now)
+        row, = self.events()
+        request, = self.dispatcher.Loop().inbox()
+        self.assertEqual(row["alarm"], first[key])
+        self.assertEqual(request["alarm_id"], row["alarm_id"])
+        self.assertEqual(self.dispatcher.Loop().memory["alarms"], returned)
+
+    def test_repeated_item_delivered_again_after_a_new_close_and_requeue(self):
+        first = [dict(at=100, commit="close1", closed=[ITEM], queued=[], planner=False),
+                 dict(at=110, commit="queue1", closed=[], queued=[ITEM], planner=False)]
+        second = [dict(first[0], at=200, commit="close2"), dict(first[1], at=210, commit="queue2")]
+        key = "repeated-item:" + ITEM
+        for now, changes, expected in ((111, first, [key]), (112, [], []), (113, first, [key]),
+                                       (201, second[:1], []), (211, first + second, [key])):
+            alarms = self.collect(now=now, changes=changes)
+            self.assertEqual(list(alarms), expected)
+            self.dispatcher.Loop().publish_alarms(alarms, [], now=now)
+        rows = self.events()
+        self.assertEqual([row["alarm"]["evidence"]["close_and_requeue"] for row in rows], [first, second])
+        self.assertEqual([request["alarm_id"] for request in self.dispatcher.Loop().inbox()],
+                         [row["alarm_id"] for row in rows])
+
+    def test_delivery_memory_expires_after_the_lookback(self):
+        row = self.row("2026-12-14T03:00:00-08:00", "item-ended", item=ITEM,
+                       status="blocked", reason="Errno 28")
+        alarms = self.collect(events=[row], work=dict(listed=[ITEM], stuck=[]))
+        key, = alarms
+        loop = self.dispatcher.Loop()
+        loop.publish_alarms(alarms, [], now=self.now)
+        boundary = self.now + self.watch.LOOKBACK
+        loop.publish_alarms({}, [], now=boundary)
+        self.assertEqual(self.dispatcher.Loop().memory["alarm_delivered"], {key: self.now})
+        loop.publish_alarms({}, [], now=boundary + 1)
+        self.assertEqual(self.dispatcher.Loop().memory["alarm_delivered"], {})
+
     def test_slow_failure_origin_uses_its_own_run_samples(self):
         short, busy, current = self.timings("failure-origin", 13)
         lands, _, _ = self.timings("Land", 4)
@@ -5223,14 +5267,14 @@ class DispatcherWatchTest(Scratch):
         for index in range(5):
             land(f"refused{index}", self.now - (5 - index) * 300, 40, {})
         land("full", self.now, 240, {"total_s": 230})
-        timings = list(self.watch.timing_records(history, {}, self.now + 240, 0, {}))
+        timings = list(self.watch.timing_records(history, {}, self.now + 240, 0, {}, {}))
         self.assertCountEqual([(row["outcome"], row["peers"]) for row in timings],
                               [("early", 0)] * 5 + [("check-completed", 0)])
         self.assertEqual(self.collect(timings=timings), {})
 
         for index in range(5):
             land(f"normal{index}", self.now - (10 - index) * 300, 80, {"total_s": 70})
-        timings = list(self.watch.timing_records(history, {}, self.now + 240, 0, {}))
+        timings = list(self.watch.timing_records(history, {}, self.now + 240, 0, {}, {}))
         current, = [row for row in timings if row["attempt"].startswith("full@")]
         normal = [row for row in timings if row["attempt"].startswith("normal")]
         self.assertEqual(len(normal), 5)
@@ -5245,18 +5289,42 @@ class DispatcherWatchTest(Scratch):
         log = f"{start}00Z phase Land\n{start}10Z shell start {command}\n"
         write(run / "log", log)
         now = self.watch.epoch(start + "20Z")
-        active = list(self.watch.timing_records(state / "history", {"one": {"dir": run, "alive": True}}, now, 0, {}))
+        active = list(self.watch.timing_records(state / "history", {"one": {"dir": run, "alive": True}}, now, 0, {}, {}))
         self.assertEqual([(row["kind"], row["seconds"], row["done"]) for row in active],
                          [("Land", 20, False), ("failure-origin", 10, False)])
         self.assertEqual(list(self.watch.timing_records(
-            state / "history", {"one": {"dir": run, "alive": False}}, now, 0, {})), [])
+            state / "history", {"one": {"dir": run, "alive": False}}, now, 0, {}, {})), [])
         write(run / "log", log + f"{start}20Z shell end 10s exit 0 {command}\n{start}30Z result {{}}\n")
         history = state / "history"
         history.mkdir()
         run.rename(history / "A_One.123")
-        done = list(self.watch.timing_records(history, {}, now, 0, {}))
+        done = list(self.watch.timing_records(history, {}, now, 0, {}, {}))
         self.assertEqual({row["kind"]: (row["attempt"], row["seconds"], row["done"]) for row in done},
                          {row["kind"]: (row["attempt"], 30 if row["kind"] == "Land" else 10, True) for row in active})
+
+    def test_completed_interval_keeps_its_peer_count_after_runs_retire(self):
+        state = Path(self.root, "harness/state")
+        history = state / "history"
+        peer = state / "runs" / "A_Peer"
+        run = state / "runs" / "A_One"
+        stamp = "2026-12-14T03:39:"
+        write(peer / "log", f"{stamp}00Z phase Start\n")
+        write(run / "log", f"{stamp}10Z phase Land\n{stamp}20Z result {{}}\n")
+        now = self.watch.epoch(stamp + "30Z")
+        cache, counts = {}, {}
+        runs = {"peer": {"dir": peer, "alive": True}, "one": {"dir": run, "alive": True}}
+        active, = self.watch.timing_records(history, runs, now, 0, cache, counts)
+        self.assertTrue(active["done"])
+        self.assertEqual(active["peers"], 1)
+        history.mkdir()
+        peer.rename(history / "A_Peer.123")
+        del runs["peer"]
+        after_peer, = self.watch.timing_records(history, runs, now + 1, 0, cache, counts)
+        self.assertEqual(after_peer, active)
+        run.rename(history / "A_One.456")
+        retired, = self.watch.timing_records(history, {}, now + 2, 0, cache, counts)
+        self.assertEqual(retired["attempt"], active["attempt"])
+        self.assertEqual(retired["peers"], active["peers"])
 
     def test_paused_tick_reports_an_alarm_and_planner_sees_its_source(self):
         state = Path(self.root, "harness/state/dispatch")

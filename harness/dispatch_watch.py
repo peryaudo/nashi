@@ -185,7 +185,7 @@ def read_timing(path, now, live):
     return first, now if live else last, finished
 
 
-def timing_records(history, runs, now, since, cache):
+def timing_records(history, runs, now, since, cache, completed_peers):
     logs = {}
     if history.is_symlink():
         raise ValueError(f"{history}: expected a history directory")
@@ -220,14 +220,25 @@ def timing_records(history, runs, now, since, cache):
         spans.append((path, *data))
     cache.clear()
     cache.update(new_cache)
+    for key, (end, _) in list(completed_peers.items()):
+        if end < since:
+            del completed_peers[key]
     for path, _, _, intervals in spans:
         for name, start, end, outcome in intervals:
             if end >= since and end > start:
-                peers = sum(other != path and left <= start < right for other, left, right, _ in spans)
                 slug = path.parent.name
                 if path.parent.parent == history:
                     slug = slug.rsplit(".", 1)[0]
-                yield dict(kind=name, run=str(path.parent), attempt=f"{slug}@{start}", start=start, end=end,
+                attempt = f"{slug}@{start}"
+                key = f"{name}:{attempt}"
+                if outcome is not None and key in completed_peers:
+                    _, peers = completed_peers[key]
+                else:
+                    peers = sum(other != path and left <= start < right for other, left, right, _ in spans)
+                    # Later snapshots may miss peers that exited without logging their exit.
+                    if outcome is not None:
+                        completed_peers[key] = [end, peers]
+                yield dict(kind=name, run=str(path.parent), attempt=attempt, start=start, end=end,
                            done=outcome is not None, outcome=outcome,
                            seconds=round(end - start, 3), peers=peers)
 
@@ -247,6 +258,28 @@ def normalized_reason(row):
     if not isinstance(reason, str):
         raise ValueError("item-ended reason must be a string")
     return " ".join(reason.casefold().split())
+
+
+def evidence_times(alarm, stuck_times):
+    kind, evidence = alarm["kind"], alarm["evidence"]
+    if kind.startswith("slow-"):
+        # The interval's start identifies it even when its duration or outcome changes.
+        yield evidence["interval"]["start"]
+    elif kind == "repeated-item":
+        yield from (epoch(row["t"]) for row in evidence["landed"])
+        yield from (row["at"] for row in evidence["backlog_closes"])
+    elif kind == "nightly-uncommitted":
+        yield from (epoch(attempt["end"]["t"]) for attempt in evidence["attempts"])
+    elif kind == "nightly-status-stale":
+        yield evidence["record"]["at"]
+    elif kind in ("shared-reason", "reason-phrase"):
+        for row in evidence.get("items", []):
+            if "t" in row:
+                yield epoch(row["t"])
+            elif (key := (row["item"], normalized_reason(row))) in stuck_times:
+                yield stuck_times[key]
+    elif kind == "starvation":
+        yield from evidence.get("result_times", [])
 
 
 def detect(now, events, changes, nightlies, status, timings, work, load, results, phrases, *, starved, nightly_due_since=None):
@@ -375,7 +408,8 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
             if cpu <= baseline:
                 alarm("starvation", "queue", load=load, typical_start_cpu=baseline,
                       starts=comparable, runnable=work["runnable"], backlog=work["backlog_hash"],
-                      stuck=work["stuck"], results=[row["n"] for row in results])
+                      stuck=work["stuck"], results=[row["n"] for row in results],
+                      result_times=[row["arrived"] for row in results if "arrived" in row])
 
     completed = [row for row in timings if row["done"]]
     for row in timings:

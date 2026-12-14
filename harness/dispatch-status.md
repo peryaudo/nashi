@@ -102,8 +102,10 @@ Every tick, including while paused, the dispatcher compares its events, main's
 backlog history and retained run logs. Its JSON status adds `alarms`, an array
 of standing alarms. Each has `kind`, `subject` and `evidence`. Text status
 prints the same entries. An alarm clears when its condition is absent. The
-dispatcher refreshes evidence while the condition stands and records only the
-first notification of the episode as a `dispatcher-alarm` event, with an
+dispatcher refreshes evidence while the condition stands and remembers each
+delivery for the lookback. A returning key within that window requires an
+evidence record newer than its last delivery. The dispatcher records each
+notification as a `dispatcher-alarm` event, with an
 `alarm_id` and the alarm object. It queues that event as a planner request
 with `source: "dispatcher-alarm"` and the same `alarm_id`. The planner sees
 these requests under “Dispatcher alarms”. Delivery retries after a write
@@ -128,7 +130,7 @@ each source.
   and the nearest recorded item worktree count.
   The detector needs that history and does not fire during a pause or disk
   space stop. Evidence includes the load and queue snapshot and the inbox
-  numbers of waiting results.
+  numbers and recorded arrival times of waiting results.
 - `nightly-uncommitted` compares a completed nightly's start and end events
   with full-run record commits for that date on main. A later completed
   nightly with a matching commit clears the condition. `nightly-status-stale`
@@ -143,5 +145,8 @@ each source.
   that point. Failure-origin calls are grouped by command exit status. An
   in-progress Land uses Lands with complete check timings, and an in-progress
   failure-origin call uses calls that exited successfully. At least five samples must share the nearest peer count, measured by other
-  runs overlapping the start. The alarm fires at three times their median
-  duration. Evidence identifies the run log, interval and samples.
+  runs overlapping the start. Once an interval is observed complete, its
+  peer count is retained for the rest of the interval's lookback. The alarm
+  fires at three times the samples' median duration. Evidence identifies the
+  run log, interval and samples. A slow interval is identified by its start
+  even if it later completes or the comparison samples change.
