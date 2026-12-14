@@ -1,0 +1,168 @@
+{
+  "probe": "Foundation/URLResponse/http_header_spelling_isolated",
+  "records": [
+    {
+      "key": "accept",
+      "kind": "value",
+      "value": ["Accept"]
+    },
+    {
+      "key": "ACCEPT",
+      "kind": "value",
+      "value": ["Accept"]
+    },
+    {
+      "key": "content-encoding",
+      "kind": "value",
+      "value": ["Content-Encoding"]
+    },
+    {
+      "key": "CONTENT-ENCODING",
+      "kind": "value",
+      "value": ["Content-Encoding"]
+    },
+    {
+      "key": "content-disposition",
+      "kind": "value",
+      "value": ["Content-Disposition"]
+    },
+    {
+      "key": "CONTENT-DISPOSITION",
+      "kind": "value",
+      "value": ["Content-Disposition"]
+    },
+    {
+      "key": "date",
+      "kind": "value",
+      "value": ["Date"]
+    },
+    {
+      "key": "DATE",
+      "kind": "value",
+      "value": ["Date"]
+    },
+    {
+      "key": "expires",
+      "kind": "value",
+      "value": ["Expires"]
+    },
+    {
+      "key": "EXPIRES",
+      "kind": "value",
+      "value": ["Expires"]
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": ["Host"]
+    },
+    {
+      "key": "HOST",
+      "kind": "value",
+      "value": ["Host"]
+    },
+    {
+      "key": "location",
+      "kind": "value",
+      "value": ["Location"]
+    },
+    {
+      "key": "LOCATION",
+      "kind": "value",
+      "value": ["Location"]
+    },
+    {
+      "key": "server",
+      "kind": "value",
+      "value": ["Server"]
+    },
+    {
+      "key": "SERVER",
+      "kind": "value",
+      "value": ["Server"]
+    },
+    {
+      "key": "user-agent",
+      "kind": "value",
+      "value": ["User-Agent"]
+    },
+    {
+      "key": "USER-AGENT",
+      "kind": "value",
+      "value": ["User-Agent"]
+    },
+    {
+      "key": "vary",
+      "kind": "value",
+      "value": ["Vary"]
+    },
+    {
+      "key": "VARY",
+      "kind": "value",
+      "value": ["Vary"]
+    },
+    {
+      "key": "connection",
+      "kind": "value",
+      "value": ["Connection"]
+    },
+    {
+      "key": "CONNECTION",
+      "kind": "value",
+      "value": ["Connection"]
+    },
+    {
+      "key": "transfer-encoding",
+      "kind": "value",
+      "value": ["Transfer-Encoding"]
+    },
+    {
+      "key": "TRANSFER-ENCODING",
+      "kind": "value",
+      "value": ["Transfer-Encoding"]
+    },
+    {
+      "key": "content-language",
+      "kind": "value",
+      "value": ["Content-Language"]
+    },
+    {
+      "key": "CONTENT-LANGUAGE",
+      "kind": "value",
+      "value": ["Content-Language"]
+    },
+    {
+      "key": "pragma",
+      "kind": "value",
+      "value": ["Pragma"]
+    },
+    {
+      "key": "PRAGMA",
+      "kind": "value",
+      "value": ["Pragma"]
+    },
+    {
+      "key": "age",
+      "kind": "value",
+      "value": ["Age"]
+    },
+    {
+      "key": "AGE",
+      "kind": "value",
+      "value": ["Age"]
+    },
+    {
+      "key": "allow",
+      "kind": "value",
+      "value": ["allow"]
+    },
+    {
+      "key": "ALLOW",
+      "kind": "value",
+      "value": ["ALLOW"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f805e807ac0f2c44563dd8fbb24ff7840901872ed453886b67ccc82bd88d101"
+}

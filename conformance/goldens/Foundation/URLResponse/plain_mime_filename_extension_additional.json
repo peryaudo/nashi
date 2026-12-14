@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/URLResponse/plain_mime_filename_extension_additional",
+  "records": [
+    {
+      "key": "image/gif",
+      "kind": "value",
+      "value": "download.gif"
+    },
+    {
+      "key": "image/webp",
+      "kind": "value",
+      "value": "download.webp"
+    },
+    {
+      "key": "audio/mpeg",
+      "kind": "value",
+      "value": "download.mp3"
+    },
+    {
+      "key": "video/mp4",
+      "kind": "value",
+      "value": "download.mp4"
+    },
+    {
+      "key": "application/xml",
+      "kind": "value",
+      "value": "download.xml"
+    },
+    {
+      "key": "application/x-nashi-probe",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/x-nashi-probe",
+      "kind": "value",
+      "value": "download"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fe4c5c28ed8d60a80f59820399d645038cff91e5e96b8adce1a1cdc5a8c29c0"
+}
