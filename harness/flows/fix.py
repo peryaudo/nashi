@@ -14,6 +14,7 @@ META = {
 WORK = {
     'type': 'object',
     'properties': {
+        'unmet': { 'type': 'string', 'description': 'what of the item goal could not be met or verified, and why; empty when none' },
         'summary': { 'type': 'string', 'description': 'one or two sentences: what was committed' },
         'probeFindings': { 'type': 'array', 'items': { 'type': 'string' }, 'description': 'what only a change of a probe, a golden or the memo coverage can settle; empty when nothing' },
         'areas': { 'type': 'array', 'items': { 'type': 'string' }, 'description': 'probe author only: every <Module>/<Area> whose probes changed' },
@@ -71,6 +72,8 @@ def area_error(areas):
 def work_error(answer):
     if not isinstance(answer, dict) or not text(answer.get("summary")):
         return "missing or invalid summary"
+    if not isinstance(answer.get("unmet", ""), str):
+        return "expected a string in unmet"
     command = answer.get("cappedCommand", "")
     if command != "" and (not text(command) or "\0" in command):
         return "invalid cappedCommand"
@@ -172,6 +175,7 @@ class Item:
         self.phase = "Oracle" if args.get("started") else None
         self.planner = {}
         self.step = self.reviews = 0
+        self.previous_goal_finding = False
         self.checks, self.lints = History(), History()
         self.failed_landings = self.conflicts = 0
         self.last_dirty, self.dirty_warned = None, False
@@ -201,12 +205,15 @@ class Item:
                                 capture=capture, as_implementer=as_implementer)
 
     def prompt(self, task):
-        return f"{task}\nMilestone (for commit subjects): M{self.milestone}\nITEM: {self.item}"
+        return f"{task}\nGoal of the item: {self.goal}\nMilestone (for commit subjects): M{self.milestone}\nITEM: {self.item}"
 
     def author(self, task):
         self.enter("Spec and probes")
-        return self.steps.agent("nashi-probe-author", self.prompt(f"{task}\n{QUARANTINED}"),
-                                self.phase, f"probe-author: {self.item}", WORK, validate=author_error)
+        answer = self.steps.agent("nashi-probe-author", self.prompt(f"{task}\n{QUARANTINED}"),
+                                  self.phase, f"probe-author: {self.item}", WORK, validate=author_error)
+        if unmet := answer.get("unmet"):
+            self.stuck(unmet)
+        return answer
 
     def check_goldens(self):
         return self.run(self.wt, "tools/conform --goldens", True)
@@ -321,8 +328,7 @@ class Item:
             return task
         # A mixed review needs one implementation after probe repairs.
         return (task + "\n" if task else "") + (
-            "Make the public probes pass, bring the memo in line, and commit.\n"
-            f"Goal of the item: {self.goal}")
+            "Make the public probes pass, bring the memo in line, and commit.")
 
     def implement(self, task):
         self.enter("Work")
@@ -332,6 +338,8 @@ class Item:
         while True:
             done = self.steps.agent("nashi-implementer", self.prompt(prompt), self.phase, f"implementer: {self.item}",
                                     WORK, validate=work_error)
+            if unmet := done.get("unmet"):
+                self.stuck(unmet)
             findings.extend(done.get("probeFindings", []))
             command = done.get("cappedCommand", "")
             if command == "":
@@ -436,7 +444,7 @@ class Item:
                 self.stuck("the run gave no answer")
             self.planner = dict(item=self.item, exit=ran["exit"], result=ran.get("json") or utf16_tail(ran["tail"], 1500))
         elif not self.args.get("baseline"):
-            return f"Do the item: implement it in the item worktree and commit.\nGoal of the item: {self.goal}"
+            return "Do the item: implement it in the item worktree and commit."
 
     def review_check(self, command, prefix):
         ran = self.run(self.wt, command)
@@ -488,16 +496,23 @@ class Item:
         file = f"{self.wt}/conformance/holdout/.review-findings.json"
         review = self.steps.agent("nashi-reviewer",
                                   f"Review the item's diff. Before you answer, write the findings of your answer to {file}, "
-                                  f"below the repository root, with the Write tool, as harness/review-findings.md states.\nITEM: {self.item}",
+                                  f"below the repository root, with the Write tool, as harness/review-findings.md states.\n"
+                                  f"Goal of the item: {self.goal}\nITEM: {self.item}",
                                   self.phase, f"review {self.reviews}: {self.item}", REVIEW, validate=review_error)
         findings = review["findings"]
         must = [(i, f) for i, f in enumerate(findings) if f.get("mustFix")]
         if not must:
+            self.previous_goal_finding = False
             return None, []
         # Keep indexes in the complete review, including findings that need no repair.
         held = self.naming_holdout(findings)
         probes = [(i, f) for i, f in must if f.get("where") == "probe" or i in held]
         code = [f for i, f in must if f.get("where") != "probe" and i not in held]
+        goal_finding = next((f["problem"] for f in code
+                             if f["where"] == "other" and f["problem"].startswith("Goal unmet: ")), None)
+        if goal_finding and self.previous_goal_finding:
+            self.stuck(goal_finding)
+        self.previous_goal_finding = goal_finding is not None
         if self.kind == "fix" and any(f.get("where") == "probe" for _, f in probes):
             probes = self.carrier_findings(probes, held)
         task = None
@@ -632,8 +647,7 @@ class Item:
                     self.stuck(f"dirty: same paths three times in a row {paths}")
                 self.dirty_warned, self.last_dirty = key == self.last_dirty, key
                 task = (f"Landing found uncommitted changes in {paths}. Inspect them in the item worktree. "
-                        "Commit work that belongs to the item and drop any unintended changes, leaving the worktree clean.\n"
-                        f"Goal of the item: {self.goal}")
+                        "Commit work that belongs to the item and drop any unintended changes, leaving the worktree clean.")
                 if self.dirty_warned:
                     task += "\n" + REPEAT
             elif status == "conflict" and land.get("protected") is False:

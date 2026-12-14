@@ -28,7 +28,7 @@ An optional `forPlanner` object goes to the planner's inbox.
 Each repair gets a fresh worker. On the second occurrence the prompt
 says the previous repair changed nothing of that failure. A third
 consecutive occurrence ends the run `stuck`. A changed failure starts
-a new streak. Review rounds have no limit.
+a new streak. Goal findings have the separate stopping rule below.
 
 - [Landing](land-result.md) and [pre-landing lints](preland-lints.md)
   keep separate histories of [failure units](check-signature.md).
@@ -66,6 +66,19 @@ after probe-only repairs. Explicit code findings, lint failures,
 editable conflicts and check failures assigned to Work still go to the
 implementer for repair, with instructions to leave `Sources/` alone.
 Review runs again before landing.
+
+## Unmet item goal (ADR-0151)
+
+A nonempty `unmet` from an implementer or probe author in either flow
+ends the run `stuck` with that text as the reason. The branch stays
+available and the flow starts no further review or landing.
+
+The reviewer receives the backlog goal as printed by `tools/next-work`.
+A must-fix finding with `where` set to `other` and problem text starting
+with `Goal unmet: ` goes to the implementer after the holdout-name check.
+If two consecutive reviews have such a finding, the flow ends `stuck`
+with the latest finding's problem text as the reason and keeps the branch.
+A review without a goal finding clears the streak.
 
 ## Codex long-run check (ADR-0151)
 

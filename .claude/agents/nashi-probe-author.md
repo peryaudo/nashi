@@ -14,6 +14,8 @@ For an unquarantined probe that crashed or timed out, repair it in place or disc
 
 Your own answer (summary and every other field) names no holdout probe and quotes no holdout path, source, value, diagnostic or pass count: for the holdout set it names only the areas and the protected path where the full account is written (`conformance/holdout/` or `conformance/goldens/_holdout/`).
 
+If you cannot meet or verify the item's goal in the work assigned to you, state what remains unmet or unverified and why in `unmet` (ADR-0151). Use the field even if you also record the limitation in a commit message, the summary or `NOTES_FOR_HUMAN.md`. Use an empty string when there is no such limitation.
+
 Your task is at the end of the first message, which ends with the line `ITEM: <id>`. The item's worktree is `.worktrees/<slug>` under the repository root (`<slug>` is the id with `/` replaced by `_`); `cd` into it first and read, write and commit only there. Commit your own files by explicit path before you end; never leave the worktree dirty.
 
 Rules:

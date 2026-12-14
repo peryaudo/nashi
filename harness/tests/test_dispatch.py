@@ -1670,6 +1670,78 @@ else:
         self.assert_route(self.work + self.review + ["findings-holdout"] + self.clean)
         self.assertEqual(json.loads(self.calls()[-2]["task"].splitlines()[1]), [finding])
 
+    def test_unmet_worker_goal_keeps_branch_without_review_or_landing(self):
+        reason = "The real session could not start.\nThe worker verified the fixture only."
+        self.scenario({"implementer": {"output": json.dumps(dict(summary="s", unmet=reason))}})
+        main = git(self.root, "rev-parse", "main")
+        result = self.run_item([])
+        self.assertEqual(result, dict(status="stuck", item=ITEM, branch="item/Foundation_Demo", reason=reason))
+        self.assert_route(self.work)
+        self.assertEqual(git(self.root, "rev-parse", "main"), main)
+        self.assertEqual(git(self.root, "show", "item/Foundation_Demo:Sources/demo.txt"), "x\n")
+
+    def test_probe_repair_author_unmet_goal_stops_before_review_or_landing(self):
+        reason = "The memo's missing behavior cannot be observed with the public API."
+        self.scenario({"implementer": {"probeFindings": ["Missing coverage"]},
+                       "probe-author": {"turns": ([{}] if self.kind == "area" else [])
+                                        + [{"output": json.dumps(dict(summary="s", unmet=reason))}]}})
+        result = self.run_item([])
+        self.assertEqual(result, dict(status="stuck", item=ITEM, branch="item/Foundation_Demo", reason=reason))
+        self.assert_route(self.work + ["Spec and probes", "probe-author"])
+
+    def test_empty_unmet_worker_goal_allows_review_and_landing(self):
+        self.scenario({"implementer": {"output": '{"summary":"s","unmet":""}'}})
+        result = self.run_item([])
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_route(self.clean)
+
+    def test_absent_unmet_worker_goal_allows_review_and_landing(self):
+        result = self.run_item([])
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_route(self.clean)
+
+    def test_nonstring_unmet_worker_goal_is_rejected(self):
+        self.scenario({"implementer": {"output": '{"summary":"s","unmet":null}'}})
+        result = self.run_item([])
+        self.assertEqual(result["status"], "stuck", result)
+        self.assertIn("expected a string in unmet", result["reason"])
+        self.assert_route(self.work + ["implementer"])
+
+    def test_first_goal_finding_returns_to_work_with_the_backlog_goal(self):
+        finding = dict(file="Sources/demo.txt", problem="Goal unmet: the tests only run against a stand-in.",
+                       where="other", mustFix=True)
+        self.scenario({"reviewer": {"turns": [{"findings": [finding]}]}})
+        goal = subprocess.run(["tools/next-work"], cwd=self.root, check=True, capture_output=True, text=True)
+        backlog_goal, = [item["goal"] for item in json.loads(goal.stdout)["runnable"] if item["id"] == ITEM]
+        result = self.run_item([])
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_route(self.work + self.review + ["findings-holdout"] + self.clean)
+        first_review, repair = self.calls()[-3:-1]
+        self.assertEqual(first_review["task"].splitlines()[-2], "Goal of the item: " + backlog_goal)
+        self.assertEqual(json.loads(repair["task"].splitlines()[1]), [finding])
+
+    def test_second_consecutive_goal_finding_stops_before_more_work_or_landing(self):
+        first = dict(file="Sources/demo.txt", problem="Goal unmet: the tests only run against a stand-in.",
+                     where="other", mustFix=True)
+        second = dict(first, problem="Goal unmet: the new test still never starts a real session.")
+        self.scenario({"reviewer": {"turns": [{"findings": [first]}, {"findings": [second]}]}})
+        main = git(self.root, "rev-parse", "main")
+        result = self.run_item([])
+        self.assertEqual(result, dict(status="stuck", item=ITEM, branch="item/Foundation_Demo",
+                                     reason=second["problem"]))
+        self.assert_route((self.work + self.review + ["findings-holdout"]) * 2)
+        self.assertEqual(git(self.root, "rev-parse", "main"), main)
+        self.assertEqual(git(self.root, "show", "item/Foundation_Demo:Sources/demo.txt"), "x\nx\n")
+
+    def test_other_must_fix_finding_breaks_the_goal_finding_streak(self):
+        goal = dict(file="Sources/demo.txt", problem="Goal unmet: the tests only run against a stand-in.",
+                    where="other", mustFix=True)
+        other = dict(goal, problem="Correct the license notice.")
+        self.scenario({"reviewer": {"turns": [{"findings": [finding]} for finding in (goal, other, goal)]}})
+        result = self.run_item([])
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_route((self.work + self.review + ["findings-holdout"]) * 3 + self.clean)
+
     def test_probe_review_goes_through_oracle_then_back_to_work_and_review(self):
         finding = dict(file="conformance/goldens/Foundation/Demo/p.json", problem="missing case", where="probe", mustFix=True)
         self.scenario({"reviewer": {"turns": [{"findings": [finding]}]}, "probe-author": {"areas": [ITEM]}})
@@ -2072,6 +2144,13 @@ exit 2
 
 class AreaConflictTest(FixConflictTest):
     kind = "area"
+
+    def test_initial_probe_author_unmet_goal_stops_before_oracle(self):
+        reason = "A public observation for the named behavior could not be made."
+        self.scenario({"probe-author": {"output": json.dumps(dict(summary="s", unmet=reason))}})
+        result = self.run_item([])
+        self.assertEqual(result, dict(status="stuck", item=ITEM, branch="item/Foundation_Demo", reason=reason))
+        self.assert_route([], refused=True)
 
     def test_baseline_probe_findings_count_across_review_and_landing_repairs(self):
         memo = f"docs/spec/{ITEM}.md"

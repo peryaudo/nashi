@@ -4,9 +4,15 @@
 `harness/run-flow` invokes `harness/agent-run <role> [--schema <JSON>]`
 with the task on stdin. The answer on stdout is one UTF-8 JSON line.
 An unstructured answer is a nonblank string. A structured answer must
-match the supplied schema. In the fix flow a summary must contain text,
+match the supplied schema. In a worker answer for the fix or area flow a summary must contain text,
 `cappedCommand` is absent or empty when there is no command, and a
-probe author's `areas` lists distinct Module/Area names.
+probe author's `areas` lists distinct Module/Area names. A worker who
+cannot meet or verify the item's goal in its assigned work states what
+remains unmet or unverified and why in the optional string `unmet`.
+Commit messages, the summary and `NOTES_FOR_HUMAN.md` do not substitute
+for this field. An omitted or empty `unmet` lets the flow continue.
+Codex structured output requires the field, so use an empty string
+when there is no such limitation. See [item flow result](item-result.md).
 
 Exit 0 supplies an answer. Exit 1 reports no answer and exit 2 reports
 bad arguments. Exit 143 reports a stopped session. Exit 75 means every session in the configured batch hit

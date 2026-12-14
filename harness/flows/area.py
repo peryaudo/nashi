@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 from flow_common import QUARANTINED, utf16_tail
+from flows.fix import WORK, author_error
 
 META = {
     'name': 'area',
@@ -32,12 +33,14 @@ def flow(args, steps):
         steps.agent("nashi-spec-author",
                     "Write the spec memo, the api-docs entries and the API declarations of the area, and commit."
                     + extra + suffix, "Spec and probes", f"spec: {item}")
-        steps.agent("nashi-probe-author",
-                    "Write the compile probes and the public and holdout probes of the area from its spec memo, and commit.\n"
-                    + QUARANTINED + suffix, "Spec and probes", f"probes: {item}")
+        return steps.agent("nashi-probe-author",
+                           "Write the compile probes and the public and holdout probes of the area from its spec memo, and commit.\n"
+                           + QUARANTINED + suffix, "Spec and probes", f"probes: {item}", WORK, validate=author_error)
 
     steps.phase("Spec and probes")
-    steps.parallel(lambda: run("build", wt, "make build", "Start"), write_area)
+    _, authored = steps.parallel(lambda: run("build", wt, "make build", "Start"), write_area)
+    if unmet := authored.get("unmet"):
+        return result("stuck", unmet)
 
     steps.phase("Oracle")
     oracle = run("oracle", wt, f"harness/oracle-request --area {item}", "Oracle")
