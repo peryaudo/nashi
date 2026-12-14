@@ -453,15 +453,14 @@ Probe names below refer to the public goldens for this area.
   `n_batch_settled` records one delivery per accepted cookie after driving the run
   loop and zero for the empty and refused batches.
 
-## Pending oracle observations
-
-- `s_remove_time_basis` now bounds the cutoff, the late construction, and the
-  late insertions to the same measured second. Verify the earlier retention
-  result with this timing window.
-- `s_main_document_site_boundaries` compares same-site and cross-site pairs
-  under multi-label public and private suffixes, along with exact and different
-  IPv4, IPv6, and single-label hosts. Each pair has an `.always` control to distinguish
-  request-host storage eligibility from main-document policy.
+- The revised `s_remove_time_basis` bounds its cutoff, late construction and late
+  insertions to one measured second. Its golden again retains all three cookies.
+- `s_main_document_site_boundaries` accepts the same-site pairs and refuses the
+  cross-site pairs under the tested public and private suffixes. The tested
+  distinct IPv4 addresses sharing their last two components and the tested
+  single-label request host with a document host ending in that label are accepted.
+  Both IPv6 pairs fail the `.always` control, so these cases do not establish
+  the main-document policy for IPv6.
 
 ## Not probed
 
@@ -474,6 +473,9 @@ Probe names below refer to the public goldens for this area.
   a mix of matching and nonmatching cookies, and a batch refused under `.never`.
   The settled counts for these inputs are recorded in `n_batch_settled`.
 - Accept-policy notifications originating in another process [NPol].
+- Main-document matching at wildcard and exception suffixes, with request and
+  document hosts varied independently. For IPv6, first establish a request
+  and cookie domain combination accepted by the `.always` control.
 
 ## Probes
 
