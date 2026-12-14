@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/URLSession/upload_resume_empty_delegate",
+  "records": [
+    {
+      "key": "beforeFactory",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returnedTask",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "originalScheme",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "originalPath",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "currentScheme",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "currentPath",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "initialState",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "completedAfterResume",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "completedAfterCancel",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cancelErrorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "cancelErrorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "finalState",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6247d2ba48861091a0f320e3ac3de4434d1e2992cdd2ed331168674f724b5a33"
+}
