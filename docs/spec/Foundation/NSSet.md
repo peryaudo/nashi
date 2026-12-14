@@ -1608,7 +1608,8 @@ Not a statement about Apple's behavior.
   `NSNull()` and back. The public Z8 goldens record singleton identity on read and the exact
   compact text `[null]` on write.
 - The separate `Foundation/JSONSerialization` area owns the stream methods and option
-  constants. The data overloads currently support empty options.
+  constants and broader JSON value support. The data overloads currently support empty options
+  and top-level arrays containing only nested arrays and nulls.
 - The one-character answers of T2 are a table recorded whole; hold them as the goldens give them.
   For strings of several units hold only the sampled cases the `t2_control_` goldens record.
 - A statement of this memo marked [Ov] describes the overlay as published for Swift 5.4; where a

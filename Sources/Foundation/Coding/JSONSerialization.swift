@@ -34,7 +34,7 @@ open class JSONSerialization: NSObject {
         } catch {
             nashiUnimplemented("JSONSerialization.jsonObject(with:options:)")
         }
-        guard value.isContainer else {
+        guard case .array = value else {
             nashiUnimplemented("JSONSerialization.jsonObject(with:options:)")
         }
         return value.object
@@ -54,30 +54,11 @@ open class JSONSerialization: NSObject {
 
 private enum JSONCollectionValue: Decodable {
     case array([JSONCollectionValue])
-    case dictionary([String: JSONCollectionValue])
-    case string(String)
-    case boolean(Bool)
-    case integer(Int64)
-    case unsigned(UInt64)
-    case real(Double)
     case null
-
-    var isContainer: Bool {
-        switch self {
-        case .array, .dictionary: return true
-        default: return false
-        }
-    }
 
     var object: AnyObject {
         switch self {
         case .array(let values): return NSArray(array: values.map(\.object))
-        case .dictionary(let values): return values.mapValues(\.object) as NSDictionary
-        case .string(let value): return value as NSString
-        case .boolean(let value): return NSNumber(value: value)
-        case .integer(let value): return NSNumber(value: value)
-        case .unsigned(let value): return NSNumber(value: value)
-        case .real(let value): return NSNumber(value: value)
         case .null: return NSNull()
         }
     }
@@ -86,24 +67,8 @@ private enum JSONCollectionValue: Decodable {
         let container = try decoder.singleValueContainer()
         if container.decodeNil() {
             self = .null
-        } else if let value = try? container.decode(Bool.self) {
-            self = .boolean(value)
-        } else if let value = try? container.decode(Int64.self) {
-            self = .integer(value)
-        } else if let value = try? container.decode(UInt64.self) {
-            self = .unsigned(value)
-        } else if let value = try? container.decode(Double.self) {
-            self = .real(value)
-        } else if let value = try? container.decode(String.self) {
-            self = .string(value)
-        } else if var values = try? decoder.unkeyedContainer() {
-            var result: [Self] = []
-            while !values.isAtEnd {
-                result.append(try values.decode(Self.self))
-            }
-            self = .array(result)
         } else {
-            self = .dictionary(try container.decode([String: Self].self))
+            self = .array(try container.decode([Self].self))
         }
     }
 }
