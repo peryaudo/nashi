@@ -1,0 +1,240 @@
+{
+  "probe": "Foundation/URLResponse/http_secure_coding_metadata_shapes",
+  "records": [
+    {
+      "key": "absent.noLength.noVersion.classes",
+      "kind": "value",
+      "value": ["NSHTTPURLResponse", "NSMutableDictionary", "NSURL"]
+    },
+    {
+      "key": "absent.noLength.noVersion.keySets",
+      "kind": "value",
+      "value": [
+        ["$0", "$1", "$2", "$3", "$4", "$class", "__nsurlrequest_proto_prop_obj_0", "__nsurlrequest_proto_prop_obj_1", "__nsurlrequest_proto_prop_obj_2", "__nsurlrequest_proto_prop_obj_3", "__nsurlrequest_proto_prop_obj_4"],
+        ["$class", "NS.base", "NS.relative"],
+        ["$class", "NS.keys", "NS.objects"]
+      ]
+    },
+    {
+      "key": "absent.noLength.version.classes",
+      "kind": "value",
+      "value": ["NSHTTPURLResponse", "NSMutableDictionary", "NSURL"]
+    },
+    {
+      "key": "absent.noLength.version.keySets",
+      "kind": "value",
+      "value": [
+        ["$0", "$1", "$2", "$3", "$4", "$class", "__nsurlrequest_proto_prop_obj_0", "__nsurlrequest_proto_prop_obj_1", "__nsurlrequest_proto_prop_obj_2", "__nsurlrequest_proto_prop_obj_3", "__nsurlrequest_proto_prop_obj_4"],
+        ["$class", "NS.base", "NS.relative"],
+        ["$class", "NS.keys", "NS.objects"]
+      ]
+    },
+    {
+      "key": "absent.length.noVersion.classes",
+      "kind": "value",
+      "value": ["NSHTTPURLResponse", "NSMutableDictionary", "NSURL"]
+    },
+    {
+      "key": "absent.length.noVersion.keySets",
+      "kind": "value",
+      "value": [
+        ["$0", "$1", "$2", "$3", "$4", "$class", "__nsurlrequest_proto_prop_obj_0", "__nsurlrequest_proto_prop_obj_1", "__nsurlrequest_proto_prop_obj_2", "__nsurlrequest_proto_prop_obj_3", "__nsurlrequest_proto_prop_obj_4"],
+        ["$class", "NS.base", "NS.relative"],
+        ["$class", "NS.keys", "NS.objects"]
+      ]
+    },
+    {
+      "key": "absent.length.version.classes",
+      "kind": "value",
+      "value": ["NSHTTPURLResponse", "NSMutableDictionary", "NSURL"]
+    },
+    {
+      "key": "absent.length.version.keySets",
+      "kind": "value",
+      "value": [
+        ["$0", "$1", "$2", "$3", "$4", "$class", "__nsurlrequest_proto_prop_obj_0", "__nsurlrequest_proto_prop_obj_1", "__nsurlrequest_proto_prop_obj_2", "__nsurlrequest_proto_prop_obj_3", "__nsurlrequest_proto_prop_obj_4"],
+        ["$class", "NS.base", "NS.relative"],
+        ["$class", "NS.keys", "NS.objects"]
+      ]
+    },
+    {
+      "key": "mimeOnly.noLength.noVersion.classes",
+      "kind": "value",
+      "value": ["NSHTTPURLResponse", "NSMutableDictionary", "NSMutableString", "NSURL"]
+    },
+    {
+      "key": "mimeOnly.noLength.noVersion.keySets",
+      "kind": "value",
+      "value": [
+        ["$0", "$1", "$2", "$3", "$4", "$class", "__nsurlrequest_proto_prop_obj_0", "__nsurlrequest_proto_prop_obj_1", "__nsurlrequest_proto_prop_obj_2", "__nsurlrequest_proto_prop_obj_3", "__nsurlrequest_proto_prop_obj_4", "__nsurlrequest_proto_prop_obj_5", "__nsurlrequest_proto_prop_obj_6"],
+        ["$class", "NS.base", "NS.relative"],
+        ["$class", "NS.keys", "NS.objects"],
+        ["$class", "NS.string"]
+      ]
+    },
+    {
+      "key": "mimeOnly.noLength.version.classes",
+      "kind": "value",
+      "value": ["NSHTTPURLResponse", "NSMutableDictionary", "NSMutableString", "NSURL"]
+    },
+    {
+      "key": "mimeOnly.noLength.version.keySets",
+      "kind": "value",
+      "value": [
+        ["$0", "$1", "$2", "$3", "$4", "$class", "__nsurlrequest_proto_prop_obj_0", "__nsurlrequest_proto_prop_obj_1", "__nsurlrequest_proto_prop_obj_2", "__nsurlrequest_proto_prop_obj_3", "__nsurlrequest_proto_prop_obj_4", "__nsurlrequest_proto_prop_obj_5", "__nsurlrequest_proto_prop_obj_6"],
+        ["$class", "NS.base", "NS.relative"],
+        ["$class", "NS.keys", "NS.objects"],
+        ["$class", "NS.string"]
+      ]
+    },
+    {
+      "key": "mimeOnly.length.noVersion.classes",
+      "kind": "value",
+      "value": ["NSHTTPURLResponse", "NSMutableDictionary", "NSMutableString", "NSURL"]
+    },
+    {
+      "key": "mimeOnly.length.noVersion.keySets",
+      "kind": "value",
+      "value": [
+        ["$0", "$1", "$2", "$3", "$4", "$class", "__nsurlrequest_proto_prop_obj_0", "__nsurlrequest_proto_prop_obj_1", "__nsurlrequest_proto_prop_obj_2", "__nsurlrequest_proto_prop_obj_3", "__nsurlrequest_proto_prop_obj_4", "__nsurlrequest_proto_prop_obj_5", "__nsurlrequest_proto_prop_obj_6"],
+        ["$class", "NS.base", "NS.relative"],
+        ["$class", "NS.keys", "NS.objects"],
+        ["$class", "NS.string"]
+      ]
+    },
+    {
+      "key": "mimeOnly.length.version.classes",
+      "kind": "value",
+      "value": ["NSHTTPURLResponse", "NSMutableDictionary", "NSMutableString", "NSURL"]
+    },
+    {
+      "key": "mimeOnly.length.version.keySets",
+      "kind": "value",
+      "value": [
+        ["$0", "$1", "$2", "$3", "$4", "$class", "__nsurlrequest_proto_prop_obj_0", "__nsurlrequest_proto_prop_obj_1", "__nsurlrequest_proto_prop_obj_2", "__nsurlrequest_proto_prop_obj_3", "__nsurlrequest_proto_prop_obj_4", "__nsurlrequest_proto_prop_obj_5", "__nsurlrequest_proto_prop_obj_6"],
+        ["$class", "NS.base", "NS.relative"],
+        ["$class", "NS.keys", "NS.objects"],
+        ["$class", "NS.string"]
+      ]
+    },
+    {
+      "key": "charsetOnly.noLength.noVersion.classes",
+      "kind": "value",
+      "value": ["NSHTTPURLResponse", "NSMutableDictionary", "NSURL"]
+    },
+    {
+      "key": "charsetOnly.noLength.noVersion.keySets",
+      "kind": "value",
+      "value": [
+        ["$0", "$1", "$2", "$3", "$4", "$class", "__nsurlrequest_proto_prop_obj_0", "__nsurlrequest_proto_prop_obj_1", "__nsurlrequest_proto_prop_obj_2", "__nsurlrequest_proto_prop_obj_3", "__nsurlrequest_proto_prop_obj_4"],
+        ["$class", "NS.base", "NS.relative"],
+        ["$class", "NS.keys", "NS.objects"]
+      ]
+    },
+    {
+      "key": "charsetOnly.noLength.version.classes",
+      "kind": "value",
+      "value": ["NSHTTPURLResponse", "NSMutableDictionary", "NSURL"]
+    },
+    {
+      "key": "charsetOnly.noLength.version.keySets",
+      "kind": "value",
+      "value": [
+        ["$0", "$1", "$2", "$3", "$4", "$class", "__nsurlrequest_proto_prop_obj_0", "__nsurlrequest_proto_prop_obj_1", "__nsurlrequest_proto_prop_obj_2", "__nsurlrequest_proto_prop_obj_3", "__nsurlrequest_proto_prop_obj_4"],
+        ["$class", "NS.base", "NS.relative"],
+        ["$class", "NS.keys", "NS.objects"]
+      ]
+    },
+    {
+      "key": "charsetOnly.length.noVersion.classes",
+      "kind": "value",
+      "value": ["NSHTTPURLResponse", "NSMutableDictionary", "NSURL"]
+    },
+    {
+      "key": "charsetOnly.length.noVersion.keySets",
+      "kind": "value",
+      "value": [
+        ["$0", "$1", "$2", "$3", "$4", "$class", "__nsurlrequest_proto_prop_obj_0", "__nsurlrequest_proto_prop_obj_1", "__nsurlrequest_proto_prop_obj_2", "__nsurlrequest_proto_prop_obj_3", "__nsurlrequest_proto_prop_obj_4"],
+        ["$class", "NS.base", "NS.relative"],
+        ["$class", "NS.keys", "NS.objects"]
+      ]
+    },
+    {
+      "key": "charsetOnly.length.version.classes",
+      "kind": "value",
+      "value": ["NSHTTPURLResponse", "NSMutableDictionary", "NSURL"]
+    },
+    {
+      "key": "charsetOnly.length.version.keySets",
+      "kind": "value",
+      "value": [
+        ["$0", "$1", "$2", "$3", "$4", "$class", "__nsurlrequest_proto_prop_obj_0", "__nsurlrequest_proto_prop_obj_1", "__nsurlrequest_proto_prop_obj_2", "__nsurlrequest_proto_prop_obj_3", "__nsurlrequest_proto_prop_obj_4"],
+        ["$class", "NS.base", "NS.relative"],
+        ["$class", "NS.keys", "NS.objects"]
+      ]
+    },
+    {
+      "key": "mimeAndCharset.noLength.noVersion.classes",
+      "kind": "value",
+      "value": ["NSHTTPURLResponse", "NSMutableDictionary", "NSMutableString", "NSURL"]
+    },
+    {
+      "key": "mimeAndCharset.noLength.noVersion.keySets",
+      "kind": "value",
+      "value": [
+        ["$0", "$1", "$2", "$3", "$4", "$class", "__nsurlrequest_proto_prop_obj_0", "__nsurlrequest_proto_prop_obj_1", "__nsurlrequest_proto_prop_obj_2", "__nsurlrequest_proto_prop_obj_3", "__nsurlrequest_proto_prop_obj_4", "__nsurlrequest_proto_prop_obj_5", "__nsurlrequest_proto_prop_obj_6"],
+        ["$class", "NS.base", "NS.relative"],
+        ["$class", "NS.keys", "NS.objects"],
+        ["$class", "NS.string"]
+      ]
+    },
+    {
+      "key": "mimeAndCharset.noLength.version.classes",
+      "kind": "value",
+      "value": ["NSHTTPURLResponse", "NSMutableDictionary", "NSMutableString", "NSURL"]
+    },
+    {
+      "key": "mimeAndCharset.noLength.version.keySets",
+      "kind": "value",
+      "value": [
+        ["$0", "$1", "$2", "$3", "$4", "$class", "__nsurlrequest_proto_prop_obj_0", "__nsurlrequest_proto_prop_obj_1", "__nsurlrequest_proto_prop_obj_2", "__nsurlrequest_proto_prop_obj_3", "__nsurlrequest_proto_prop_obj_4", "__nsurlrequest_proto_prop_obj_5", "__nsurlrequest_proto_prop_obj_6"],
+        ["$class", "NS.base", "NS.relative"],
+        ["$class", "NS.keys", "NS.objects"],
+        ["$class", "NS.string"]
+      ]
+    },
+    {
+      "key": "mimeAndCharset.length.noVersion.classes",
+      "kind": "value",
+      "value": ["NSHTTPURLResponse", "NSMutableDictionary", "NSMutableString", "NSURL"]
+    },
+    {
+      "key": "mimeAndCharset.length.noVersion.keySets",
+      "kind": "value",
+      "value": [
+        ["$0", "$1", "$2", "$3", "$4", "$class", "__nsurlrequest_proto_prop_obj_0", "__nsurlrequest_proto_prop_obj_1", "__nsurlrequest_proto_prop_obj_2", "__nsurlrequest_proto_prop_obj_3", "__nsurlrequest_proto_prop_obj_4", "__nsurlrequest_proto_prop_obj_5", "__nsurlrequest_proto_prop_obj_6"],
+        ["$class", "NS.base", "NS.relative"],
+        ["$class", "NS.keys", "NS.objects"],
+        ["$class", "NS.string"]
+      ]
+    },
+    {
+      "key": "mimeAndCharset.length.version.classes",
+      "kind": "value",
+      "value": ["NSHTTPURLResponse", "NSMutableDictionary", "NSMutableString", "NSURL"]
+    },
+    {
+      "key": "mimeAndCharset.length.version.keySets",
+      "kind": "value",
+      "value": [
+        ["$0", "$1", "$2", "$3", "$4", "$class", "__nsurlrequest_proto_prop_obj_0", "__nsurlrequest_proto_prop_obj_1", "__nsurlrequest_proto_prop_obj_2", "__nsurlrequest_proto_prop_obj_3", "__nsurlrequest_proto_prop_obj_4", "__nsurlrequest_proto_prop_obj_5", "__nsurlrequest_proto_prop_obj_6"],
+        ["$class", "NS.base", "NS.relative"],
+        ["$class", "NS.keys", "NS.objects"],
+        ["$class", "NS.string"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a46eb282f68f0f8e42f3c0f91287dc94ad9e4a260fa3889b07052dbc6886763c"
+}
