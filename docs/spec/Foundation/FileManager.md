@@ -296,6 +296,9 @@ extension and `bundle` except `framework`. It visits children under `framework` 
 `txt` control. The simulator's `framework` result differs from the conformance through
 `pluginBundle` indicated by [D-sysuti]. Its `bundle` result treats the suffix as a package
 even though the documented bundle type does not conform to the package type.
+The public `resource_values_documented_package_types` probe records direct package
+lookup for the full documented extension list and controls together. Holdout coverage
+includes direct lookup for a subset with different spellings and basenames.
 
 ## Package classification
 
