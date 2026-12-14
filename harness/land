@@ -188,7 +188,7 @@ def rebase(root, wt, item, *, continuing=False):
             for path, attribute in zip(paths, fields[2::3]):
                 if attribute not in {"nashi-api-docs", "nashi-lines", "nashi-appends"}:
                     continue
-                # Private paths and flow-owned judged files never reach a worker report.
+                # Private paths and the protected quarantine list never reach a worker report.
                 if (path == "conformance/quarantine.txt"
                         or path.startswith(("conformance/holdout/", "conformance/goldens/", "oracle/queue/"))):
                     continue

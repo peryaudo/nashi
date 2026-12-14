@@ -64,7 +64,7 @@ An aborted rebase keeps the original tip.
 Start, pre-landing lints and landing use the same rebase procedure. A
 pending conflict leaves Git paused. The flow reads the unmerged paths from
 Git's index. It restores conflicted goldens and `conformance/PASSING.txt`,
-`conformance/VARYING.txt`, `conformance/quarantine.txt` and `conformance/STATUS.json` from the rebase
+`conformance/VARYING.txt` and `conformance/STATUS.json` from the rebase
 target tree, including when the target has deleted the path. It asks the
 remaining owners in this order, skipping empty groups.
 
@@ -80,8 +80,9 @@ remaining owners in this order, skipping empty groups.
    including paths assigned to the spec author in a fix flow.
 
 The append merge driver handles `docs/known-gaps.md` before owner routing.
-A protected path such as `BACKLOG.md`, `PROMPT.md` or a tool in a product
-item ends the run with the path and the applicable restriction.
+A protected path such as `BACKLOG.md`, `PROMPT.md`,
+`conformance/quarantine.txt` or a tool in a product item ends the run with
+the path and the applicable restriction.
 
 The commit hook reserves `Nashi-Role` and writes it from the agent session's
 role. The flow uses Git's trailer parser on the replayed commit. For a legacy commit,

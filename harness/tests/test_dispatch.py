@@ -1492,6 +1492,25 @@ class StartRebaseTest(Scratch):
         self.non_json_driver_refusal("appends", "NOTICE", "a\nb\nc\n", "a\nB1\nc\n", "a\nB2\nc\n",
                                     "a\nB1\nB2\nc\n", "both sides changed lines 2 to 2 of the base")
 
+    def test_quarantine_conflict_stops_and_preserves_the_item_change(self):
+        root = Path(self.root)
+        path = "conformance/quarantine.txt"
+        driver_path = "tools/lines-merge"
+        shutil.copy2(Path(ROOT, driver_path), root / driver_path)
+        write(root / ".gitattributes", f"/{path} merge=nashi-lines\n")
+        write(root / path, "a\nb\nc\n")
+        self.commit(root, "install quarantine merge driver", ".gitattributes", path, driver_path)
+        subprocess.run([driver_path, "--register"], cwd=root, check=True, capture_output=True)
+        replayed, main = "b\na\nc\n", "a\nb\nc\nx\n"
+        prior, _ = self.advance(conflict=path, contents=(replayed, main))
+        result = self.run_kind("fix")
+        self.assertEqual(result["status"], "stuck", result)
+        self.assertEqual(result["reason"], f'cannot resolve ["{path}"]: only conformance tools may edit it')
+        self.assertEqual(self.calls(), [])
+        self.assertEqual(git(root, "rev-parse", self.branch).strip(), prior)
+        self.assertEqual(git(root, "show", f"{self.branch}:{path}"), replayed)
+        self.assertEqual(git(root, "show", f"main:{path}"), main)
+
     def fourth_conflict(self, kind):
         # Advance main after the pre-landing lints on each attempt. Everything
         # after that advance uses the real landing rebase and result.

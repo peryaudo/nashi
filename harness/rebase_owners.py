@@ -23,7 +23,6 @@ NOTICES = {"NOTICE", "THIRD_PARTY_NOTICES.md", "NOTES_FOR_HUMAN.md", "DECISIONS.
 def judged(path):
     return path.startswith("conformance/goldens/") or path in {
         "conformance/PASSING.txt", "conformance/VARYING.txt", "conformance/STATUS.json",
-        "conformance/quarantine.txt",
     }
 
 
@@ -36,6 +35,8 @@ def protected_reason(path, item):
         return "workers may edit it only in a harness item"
     if IMAGE_PATH.search(path):
         return "image files are prohibited at this path"
+    if path == "conformance/quarantine.txt":
+        return "only conformance tools may edit it"
     if path.startswith("oracle/queue/"):
         return "reserved for the oracle"
     if path.rsplit("/", 1)[-1] == "AGENTS.md":
