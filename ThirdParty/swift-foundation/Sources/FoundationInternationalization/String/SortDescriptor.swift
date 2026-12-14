@@ -1232,7 +1232,7 @@ extension NSSortDescriptor {
 
 
 #if !FOUNDATION_FRAMEWORK
-@_spi(Nashi) public protocol _SortDescriptorObject {
+package protocol _SortDescriptorObject {
     static func _compareForSortDescriptor(
         _ lhs: Any, _ rhs: Any, key: String, order: SortOrder, comparator: String.StandardComparator?
     ) -> ComparisonResult

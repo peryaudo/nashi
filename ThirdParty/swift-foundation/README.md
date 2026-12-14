@@ -734,10 +734,13 @@ selector evaluation with the NSObject overlay and use an open Objective-C compar
 result to preserve unknown integer raw values.
 
 Files changed: `Sources/FoundationInternationalization/String/SortDescriptor.swift`,
-`String+SortComparator.swift` and `KeyPathComparator.swift` in the same directory,
+`Sources/FoundationInternationalization/String/String+SortComparator.swift`,
+`Sources/FoundationInternationalization/String/KeyPathComparator.swift`,
 `Sources/FoundationEssentials/ComparisonResult.swift`,
-`Sources/FoundationEssentials/Decimal/Decimal+Math.swift`, and the comparison result
-header and module declaration in `Sources/_FoundationCShims/include/`.
+`Sources/FoundationEssentials/Decimal/Decimal+Math.swift`,
+`Sources/_FoundationCShims/include/module.modulemap`.
+
+Files added: `Sources/_FoundationCShims/include/NashiComparisonResult.h`.
 
 ### `shared-sort-collation`
 
@@ -746,7 +749,7 @@ comparators. Preserve locale collation with literal options and use numeric
 run length and collation for forced ties. See
 `docs/spec/Foundation/SortDescriptor.md`.
 
-File changed: `Sources/FoundationInternationalization/String/String+SortComparator.swift`.
+Files changed: `Sources/FoundationInternationalization/String/String+SortComparator.swift`.
 
 ### `optional-sort-descriptor-key`
 
@@ -754,7 +757,7 @@ Carry the optional key of decoded selector comparisons to the Foundation
 overlay. See `docs/spec/Foundation/SortDescriptor.md` for the simulator
 observation and the comparison behavior used by the overlay.
 
-File changed: `Sources/FoundationInternationalization/String/SortDescriptor.swift`.
+Files changed: `Sources/FoundationInternationalization/String/SortDescriptor.swift`.
 
 ### `require-selector-comparison-key`
 
@@ -762,4 +765,11 @@ Require a KVC key when evaluating a selector-based Swift sort descriptor, as
 observed during descriptor conversion in `docs/spec/Foundation/SortDescriptor.md`.
 Keep decoding independent of that comparison precondition.
 
-File changed: `Sources/FoundationInternationalization/String/SortDescriptor.swift`.
+Files changed: `Sources/FoundationInternationalization/String/SortDescriptor.swift`.
+
+### `package-sort-descriptor-bridge`
+
+Keep selector evaluation within the SwiftFoundation package shared by
+Foundation and FoundationInternationalization.
+
+Files changed: `Sources/FoundationInternationalization/String/SortDescriptor.swift`.
