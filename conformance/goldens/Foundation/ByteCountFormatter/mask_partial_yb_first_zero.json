@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/mask_partial_yb_first_zero",
+  "records": [
+    {
+      "key": "words",
+      "kind": "value",
+      "value": "Zero KB"
+    },
+    {
+      "key": "numeric",
+      "kind": "value",
+      "value": "0 YB"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c19ba9882805d06b6523675815028b0690616f30f26025fb4f33188fca80945e"
+}

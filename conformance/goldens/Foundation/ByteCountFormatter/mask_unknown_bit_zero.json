@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/mask_unknown_bit_zero",
+  "records": [
+    {
+      "key": "words",
+      "kind": "value",
+      "value": "Zero KB"
+    },
+    {
+      "key": "numeric",
+      "kind": "value",
+      "value": "0 bytes"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d3198e3fdc3f6a6b782c68dce72c7b88b3497ad1bf4e637757496c3c02f113b"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/archive_keys",
+  "records": [
+    {
+      "key": "classes",
+      "kind": "value",
+      "value": ["NSByteCountFormatter"]
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["$class,NSKBSize,NSNoAdaptive,NSUnits"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "602721950bec9ce16a79da410a459a4fd79e923a5735b062f6c71c8c6b11f1db"
+}

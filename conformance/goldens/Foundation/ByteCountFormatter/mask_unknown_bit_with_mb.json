@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/mask_unknown_bit_with_mb",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["0 MB", "0 MB", "1.5 MB", "1,000,000 MB", "9,223,372,036,854.8 MB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "758d6000a6e6273222b185da0a15e92bced97d8bded0ed7c8e8efe69de43667f"
+}

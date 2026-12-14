@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_nonadaptive_below_unit",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["0.00293 KB", "0.00684 KB", "0.0752 KB", "0.759 KB", "0.996 KB", "-0.00684 KB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df0e417ef1e1ded37bd5df5c4fae8ed9b8450825972c8041f27548a7f61b7b8e"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ByteCountFormatter/coder_decode_keyed_empty",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "requests",
+      "kind": "value",
+      "value": ["Bool NSActual", "Bool NSNoAdaptive", "Bool NSNoCount", "Bool NSNoNonnumeric", "Bool NSNoUnit", "Bool NSZeroPad", "Int32 NSFormattingContext", "Int32 NSKBSize", "Int32 NSUnits"]
+    },
+    {
+      "key": "properties",
+      "kind": "value",
+      "value": ["0", "0", "true", "false", "true", "0", "true", "true", "false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53bbebaca4c393e3a19b5d7df02a5c7569d6eb93141ef4a8947e6af6b2f7671a"
+}

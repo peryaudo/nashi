@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/nonadaptive_below_kb_unpadded",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["0.001 KB", "0.005 KB", "0.012 KB", "0.123 KB", "0.5 KB", "0.999 KB", "-0.123 KB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6ca824646110290763f2c1ac841be4a71bc318c2d3e932631749846d115bcae"
+}

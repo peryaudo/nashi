@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/unknown_style_max",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["Zero KB", "1 KB", "1 KB", "1 KB", "2 KB", "1 MB", "1 MB", "-1.5 GB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d6bde7e3b576316b6341b258b6c17ef082ed5ceb6e2c90ab2c5be279c2bfccc"
+}

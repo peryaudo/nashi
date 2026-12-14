@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/coder_encode_keyed_changed",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["Bool NSActual true", "Bool NSNoAdaptive true", "Bool NSNoCount true", "Bool NSNoNonnumeric true", "Bool NSNoUnit true", "Bool NSZeroPad true", "Int32 NSFormattingContext 2", "Int32 NSKBSize 3", "Int32 NSUnits 6"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58c18edc99bf5f5ee7e364d7a92f21d64409efb924eadede68d432299e2eb4a7"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/coder_encode_keyed_default",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76a437081943aae796fb652da2c4250dd6ce2d778e017d13e444c11ba9ca0ca8"
+}

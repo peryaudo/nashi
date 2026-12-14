@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/mask_partial_yb_with_kb",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["0 KB", "2 KB", "1,500 KB", "1,000,000,000 KB", "9,223,372,036,854,776 KB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3da20b0f8cffae231d542c93456b41ebb94ea31d277ae8c21bf78baf7d4559d"
+}

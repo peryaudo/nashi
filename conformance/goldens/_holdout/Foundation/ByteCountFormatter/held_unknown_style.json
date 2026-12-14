@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_unknown_style",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["1 KB", "1 KB", "1 MB", "1.5 MB", "5 GB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e636c1c36b0d5855349e946036be1a031b889afe8c9ff3e447055e4c69e54952"
+}

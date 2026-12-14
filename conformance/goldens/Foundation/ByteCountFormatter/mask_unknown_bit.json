@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/mask_unknown_bit",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["1 byte", "2 KB", "1.5 MB", "1 TB", "9.22 EB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9571cb18a0f592bdcdef44e0105436c303154e7a847ea30a8d8d58fbdb0e99b3"
+}

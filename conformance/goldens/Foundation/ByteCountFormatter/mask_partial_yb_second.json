@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/mask_partial_yb_second",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["0 YB", "0 YB", "0 YB", "0 YB", "0 YB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "894f2b6977b45490a2cef5cccc5a474689968ed654a73e9d27ed744be334b18b"
+}

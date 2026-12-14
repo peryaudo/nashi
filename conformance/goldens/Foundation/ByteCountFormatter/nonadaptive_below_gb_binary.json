@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/nonadaptive_below_gb_binary",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["0.000000000931 GB", "0.00115 GB", "0.0115 GB", "0.115 GB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d24bc33615e2efe01eca05053ffe7bbe9f31dc5661b90661d8080742077538c"
+}

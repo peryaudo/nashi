@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/nonadaptive_below_mb_padded",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["0.00000100 MB", "0.000123 MB", "0.00123 MB", "0.0123 MB", "0.123 MB", "1.000 MB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3aaa6dd791cf43dfa601a4899a94a06da4941c957bd4af121a64b7c48b2880d0"
+}

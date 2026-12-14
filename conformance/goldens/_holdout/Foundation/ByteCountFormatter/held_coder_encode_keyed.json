@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_coder_encode_keyed",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["Bool NSNoUnit true", "Int32 NSFormattingContext 5", "Int32 NSKBSize 1", "Int32 NSUnits 24"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08b7cc5363774f12d5449f016a12a4ba0f780cc8f82bc4c6c175a7ce80f473a0"
+}
