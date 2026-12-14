@@ -56,6 +56,7 @@ page is in `api-docs/Foundation.json` under `url`.
 | [PF] | .../bundle/preferredlocalizations(from:) |
 | [PFP] | .../bundle/preferredlocalizations(from:forpreferences:) |
 | [Search] | Bundle Programming Guide, "The Bundle Search Pattern": https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFBundles/AccessingaBundlesContents/AccessingaBundlesContents.html |
+| [APFS] | Apple File System Reference, Directory Records, `j_drec_hashed_key_t`: https://developer.apple.com/support/downloads/Apple-File-System-Reference.pdf |
 | [Types] | Bundle Programming Guide, bundle structures: https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFBundles/BundleTypes/BundleTypes.html |
 
 (`...` stands for `https://developer.apple.com/documentation/foundation`.)
@@ -96,8 +97,8 @@ optional). Each has its own entry.
 
 `Sources/Foundation/Bundle/Bundle.swift` declares `open class Bundle: NSObject` with the
 Objective-C name `NSBundle`, the members above, and `extension Bundle: @unchecked Sendable {}`.
-An internal Objective-C initializer in `Sources/ObjCRuntime` lets Swift initialization return
-an existing instance. Bundle uses it for the directory and class initializers.
+The Foundation build imports a replacement initializer for Bundle’s directory and class
+initializers. Client builds import the ordinary NSObject initializer set.
 
 ### Not in this area
 
@@ -311,6 +312,9 @@ answer that file, the URL is a file URL whose `path` equals the path form and st
   UIKit declares only in M5; until then the probe does not compile on the target (see
   `docs/known-gaps.md`).
 
+- A-C10 Two calls to the inherited path initializer on the same Bundle subclass and directory
+  return the same object, with the subclass as its dynamic type [G:path_subclass_reuse].
+
 ### Paths
 
 - A-L1 Flat layout (`Info.plist` at the top): `resourcePath` is `bundlePath` itself;
@@ -515,9 +519,11 @@ Class forms (`in:` / `inDirectory:`):
 - A-N6 With available English variants `en-GB` and `en-NZ`, preference `en-AU` yields
   `en-GB` even when the available array is reversed [G:preferred_region_tie].
 
-Nashi uses a filename order based on the low 22 bits of CRC-32C over the lowercased,
-canonically decomposed Unicode scalars. This rule reproduces the orders recorded in A-R2,
-A-R8, A-R9, A-N1 and A-R15. Those goldens establish the observed orders for their names.
+Nashi models hashed directory entry ordering using the filename hash in [APFS].
+It canonically decomposes and case-folds filenames before taking the low 22 bits of
+CRC-32C over their little-endian UTF-32 representation. For equal hashes it compares
+the stored names by UTF-8 bytes. A-R19 records an order consistent with that tie-break
+for the two ASCII names it tested.
 
 ## Not probed
 
@@ -535,7 +541,3 @@ Every item is "Unspecified: confirm with a probe".
   only in the development localization. Compare single and plural lookup for that resource.
 - Regional tie-breaking beyond the English pair in A-N6. Compare other sets of sibling
   locales with reversed available arrays.
-
-- Construction through a Bundle subclass. `path_subclass_reuse` calls the inherited
-  `init(path:)` twice for the same directory and records object identity and whether each
-  result has the requested dynamic class. Oracle result pending.

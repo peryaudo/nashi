@@ -826,6 +826,7 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     # (ThirdParty/swift-foundation/README.md).
     steps.append(Step(lambda: swift_library("Foundation", "Foundation", foundation_swift + foundation_objects,
                                             ["-import-underlying-module", "-lBlocksRuntime", "-l_FoundationICU", "-lNashiPSL",
+                                             "-Xcc", "-DNASHI_FOUNDATION_BUNDLE_INITIALIZER",
                                              "-package-name", "SwiftFoundation"]), threads, list(steps)))
     at_once(steps, threads)
 

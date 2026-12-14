@@ -283,7 +283,7 @@ final class ObjectiveCModuleTests: FrameworkTestCase {
     /// The module used from Swift, from Objective-C with and without automatic reference counting,
     /// and from C.
     func testRuntimeFromSwiftObjectiveCAndC() throws {
-        try expectChecks(128, of: try frameworks().program("Runtime", in: runtimePrograms))
+        try expectChecks(129, of: try frameworks().program("Runtime", in: runtimePrograms))
     }
 
     /// OBJC_OLD_DISPATCH_PROTOTYPES is 0 for Objective-C unless the client defines it: IMP and

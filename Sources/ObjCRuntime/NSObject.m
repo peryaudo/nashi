@@ -20,8 +20,9 @@ OBJC_EXTERN NSString *_NashiFoundationObjectDescription(id object) __attribute__
 
 @implementation NSObject (NashiRoot)
 
-- (instancetype)initWithNashiReplacement:(NSObject *)object {
-    if (object_getClass(self) != object_getClass(object)) return self;
+- (instancetype)initWithNashiReplacement:(NSObject *(^)(NSObject *))resolve {
+    NSObject *object = resolve(self);
+    if (object == self) return self;
 
     // An Objective-C initializer consumes the allocated receiver.
     [object retain];

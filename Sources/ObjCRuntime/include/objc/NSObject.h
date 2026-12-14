@@ -63,9 +63,9 @@ OBJC_VISIBLE
 + (void)initialize;
 
 - (nonnull instancetype)init NS_DESIGNATED_INITIALIZER;
-#if defined(__swift__) || defined(NASHI_NSOBJECT_IMPLEMENTATION)
+#if defined(NASHI_FOUNDATION_BUNDLE_INITIALIZER) || defined(NASHI_NSOBJECT_IMPLEMENTATION)
 // Internal initializer for a Swift subclass that interns its instances.
-- (nonnull instancetype)initWithNashiReplacement:(nonnull NSObject *)object
+- (nonnull instancetype)initWithNashiReplacement:(NSObject * _Nonnull (^ _Nonnull)(NSObject * _Nonnull))resolve
     NS_DESIGNATED_INITIALIZER OBJC_REFINED_FOR_SWIFT;
 #endif
 + (nonnull instancetype)new OBJC_SWIFT_UNAVAILABLE("use object initializers instead");

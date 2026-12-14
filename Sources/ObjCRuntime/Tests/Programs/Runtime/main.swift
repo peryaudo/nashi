@@ -20,6 +20,16 @@ func text(_ pointer: UnsafePointer<CChar>?) -> String {
     pointer.map { String(cString: $0) } ?? "<null>"
 }
 
+final class StoredValue: NSObject {
+    let value: Int
+
+    init(value: Int) {
+        self.value = value
+    }
+}
+
+check(StoredValue(value: 42).value == 42, "NSObject subclass initializers can omit super.init()")
+
 @objc(RTSample) class Sample: NSObject {
     var value = 0
 

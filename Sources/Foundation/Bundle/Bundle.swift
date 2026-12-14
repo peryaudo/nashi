@@ -53,7 +53,17 @@ open class Bundle: NSObject {
     private let location: Location
     private let information: Metadata
     private var metadata: [String: Any] { information.dictionary }
-    private static let bundles = Mutex<[String: Bundle]>([:])
+    private struct BundleKey: Hashable {
+        let root: String
+        let type: ObjectIdentifier
+
+        init(root: String, type: Bundle.Type) {
+            self.root = root
+            self.type = ObjectIdentifier(type)
+        }
+    }
+
+    private static let bundles = Mutex<[BundleKey: Bundle]>([:])
 
     private init(location: Location, identifier: String? = nil) {
         self.location = location
@@ -62,11 +72,22 @@ open class Bundle: NSObject {
     }
 
     private static func existingBundle(at location: Location, identifier: String? = nil) -> Bundle {
-        bundles.withLock { entries in
-            if let existing = entries[location.root] { return existing }
+        let key = BundleKey(root: location.root, type: Bundle.self)
+        return bundles.withLock { entries in
+            if let existing = entries[key] { return existing }
             let bundle = Bundle(location: location, identifier: identifier)
-            entries[location.root] = bundle
+            entries[key] = bundle
             return bundle
+        }
+    }
+
+    private static func intern(_ receiver: NSObject, using bundle: Bundle) -> Bundle {
+        guard let receiver = receiver as? Bundle, type(of: receiver) != Bundle.self else { return bundle }
+        let key = BundleKey(root: bundle.location.root, type: type(of: receiver))
+        return bundles.withLock { entries in
+            if let existing = entries[key] { return existing }
+            entries[key] = receiver
+            return receiver
         }
     }
 
@@ -92,7 +113,7 @@ open class Bundle: NSObject {
         let bundle = root == main.location.root ? main : Self.existingBundle(at: Location(root: root))
         location = bundle.location
         information = bundle.information
-        super.init(__nashiReplacement: bundle)
+        super.init(__nashiReplacement: { Bundle.intern($0, using: bundle) })
     }
 
     public convenience init?(url: URL) {
@@ -104,7 +125,7 @@ open class Bundle: NSObject {
         let bundle = Self.bundle(containing: aClass)
         location = bundle.location
         information = bundle.information
-        super.init(__nashiReplacement: bundle)
+        super.init(__nashiReplacement: { Bundle.intern($0, using: bundle) })
     }
 
     private static func bundle(containing type: AnyClass) -> Bundle {
@@ -245,14 +266,24 @@ open class Bundle: NSObject {
 
     private static func directoryEntries(_ path: String) -> [String] {
         let names = (try? FileManager.default.contentsOfDirectory(atPath: path)) ?? []
-        // The oracle filename orders in the memo match this 22-bit CRC-32C key.
+        // Apple File System Reference: j_drec_hashed_key_t.
         return names.map { (name: $0, hash: directoryHash($0)) }.sorted {
             $0.hash == $1.hash ? $0.name.utf8.lexicographicallyPrecedes($1.name.utf8) : $0.hash < $1.hash
         }.map(\.name)
     }
 
     private static func directoryHash(_ name: String) -> UInt32 {
-        let normalized = name.lowercased().decomposedStringWithCanonicalMapping
+        var folded = String.UnicodeScalarView()
+        for scalar in name.decomposedStringWithCanonicalMapping.unicodeScalars {
+            if let mapping = caseFolding(scalar.value) {
+                for value in mapping {
+                    folded.append(Unicode.Scalar(value)!)
+                }
+            } else {
+                folded.append(scalar)
+            }
+        }
+        let normalized = String(folded).decomposedStringWithCanonicalMapping
         var crc = UInt32.max
         for scalar in normalized.unicodeScalars {
             crc ^= scalar.value
