@@ -441,9 +441,11 @@ Probe names below refer to the public goldens for this area.
 - `s_remove_time_basis` retains all three cookies across its subsecond cutoff,
   including the cookie constructed and inserted after that cutoff. The result leaves
   the time basis and resolution of [Since] open.
-- `n_batch_acceptance` is quarantined after three oracle runs disagreed. Accepted
-  counts and delivery timing for empty, short, partially accepted and refused batches
-  still need a repeatable observation.
+- Three oracle runs disagreed on the discarded `n_batch_acceptance` probe.
+  `s_batch_acceptance` reads stored cookie names without observing notifications.
+  `n_batch_settled` counts deliveries after driving the run loop. Both cover empty,
+  short, partially accepted and refused batches. The immediate delivery count for
+  these inputs remains open.
 
 ## Not probed
 
@@ -455,12 +457,12 @@ Probe names below refer to the public goldens for this area.
 - Site matching across multi-label public suffixes, private suffixes, IP literals,
   and single-label hosts. The implementation uses the rightmost two request labels
   for the document suffix comparison when the hosts are different.
-- Removal across whole-second boundaries. The implementation compares the cookie's
-  creation timestamp at whole-second precision with the cutoff. To distinguish
-  construction from insertion, create one cookie before the cutoff and insert it
-  after, with construction and insertion on different whole seconds. Include a
-  cookie created and inserted after the cutoff and cutoffs on either side of the
-  timestamps to distinguish the comparison precision.
+- The clock basis and precision of removal across a whole-second boundary await
+  oracle results from `s_remove_whole_second`. It constructs two cookies before
+  the boundary and inserts one of them after it, alongside a newly constructed
+  cookie. The surviving names for descending cutoffs above, at and below the
+  boundary can distinguish construction from insertion and fractional from
+  whole-second comparisons.
 - Accept-policy notifications originating in another process [NPol].
 
 ## Probes
