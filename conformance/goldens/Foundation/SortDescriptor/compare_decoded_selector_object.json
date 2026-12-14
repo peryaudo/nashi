@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/compare_decoded_selector_object",
+  "records": [
+    {
+      "key": "comparison",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7452d59f1091f9739eda8d915a227c3e9ad3731807ef273a3f41f592448079a9"
+}

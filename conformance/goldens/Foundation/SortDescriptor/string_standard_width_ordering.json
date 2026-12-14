@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/string_standard_width_ordering",
+  "records": [
+    {
+      "key": "fullwidth_vs_ascii",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab7076397f94efd95e83bb8e75541b913c64384dba1327b0d18b0d852cfbfb52"
+}

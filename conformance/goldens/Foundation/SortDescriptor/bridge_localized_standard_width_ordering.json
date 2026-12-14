@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/bridge_localized_standard_width_ordering",
+  "records": [
+    {
+      "key": "fullwidth_vs_ascii",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acd630de6847693b4f63c09a829072959ff6f786f715b740cd91b9ab7b5d9185"
+}
