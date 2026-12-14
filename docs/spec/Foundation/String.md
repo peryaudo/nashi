@@ -1577,8 +1577,9 @@ With the mixed character-set and regex replacement bounds changes,
 
 Under ADR-0155 and ADR-0156, `make conform FILTER=Foundation/String` reported
 **928/1061 PASS (133 FAIL)** on the Nashi target. All 477 probes in the public
-passing list for this area on the item branch passed in that run. The remaining public probes are enabled and
-listed by member and difference in [Known gaps](../../known-gaps.md#foundationstring).
+passing list for this area on the item branch passed after restoring category-based
+sets. The 133 failures are enabled and listed by member and difference in
+[Known gaps](../../known-gaps.md#foundationstring).
 
 Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
