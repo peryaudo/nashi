@@ -102,7 +102,10 @@ class Driver:
 
     def record_start_rebase(self, before, after):
         self.log(f"start rebase {before} -> {after}")
+
         def append_rebase(meta):
+            for key, value in (("id", self.item), ("flow", self.name), ("pid", os.getpid())):
+                meta.setdefault(key, value)
             meta.setdefault("start_rebases", []).append(dict(before=before, after=after))
 
         self.update_metadata(append_rebase)

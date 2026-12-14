@@ -35,7 +35,7 @@ writes the run's `pid` or starts a step. A load failure produces `blocked`
 with a diagnostic. The driver augments the dispatcher's `meta.json` with
 `flowCommit`, the full main commit at load time, and logs it on the first
 line. A null commit means the driver could not resolve main. Direct runs
-write metadata with only this field. The dispatcher tracks only entries
+initially write metadata with only this field. The dispatcher tracks only entries
 with a registered item ID.
 
 The flow functions and their embedded schemas, prompts and lists stay in
@@ -55,7 +55,8 @@ After `harness/item start` and before the first build, both flows rebase a
 kept branch that lacks main's tip using the [pre-landing rebase command](preland-lints.md).
 A new branch or a kept branch containing main's tip skips this step.
 Each attempt logs the branch tips and appends a `{before, after}` record to
-`start_rebases` in the run's `meta.json`. An aborted rebase keeps the original tip.
+`start_rebases` in the run's `meta.json`, with the item ID, flow, and process ID.
+An aborted rebase keeps the original tip.
 
 An editable conflict sends the landing conflict task to Work. Start then retries
 the rebase before proceeding. A protected conflict stops a fix run with the

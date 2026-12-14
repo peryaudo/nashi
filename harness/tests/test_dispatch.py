@@ -1125,6 +1125,7 @@ class StartRebaseTest(Scratch):
         if records:
             meta = json.loads(path.read_text())
             self.assertEqual(meta["id"], ITEM)
+            self.assertEqual(meta["flowCommit"], git(self.root, "rev-parse", "main").strip())
             self.assertEqual(meta["start_rebases"], records)
         elif path.exists():
             self.assertNotIn("start_rebases", json.loads(path.read_text()))
