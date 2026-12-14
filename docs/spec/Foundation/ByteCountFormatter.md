@@ -275,13 +275,11 @@ English (`environment_language`).
 - `binary_limit_kb_transition_positive` and `binary_limit_kb_transition_negative`
   show the quotient behavior on both sides of ±2^60 and ±2^61 bytes. For example,
   one byte below either positive power formats as one KB below the power's value.
+- `binary_limit_kb_cutoff_positive` and `binary_limit_kb_cutoff_negative` ask where
+  whole binary KB changes from rounding to the quotient: counts around ±(10^15 × 1024)
+  bytes, and a bisection between 2^49 and 2^50 KB that records the last rounded quotient.
 
 ## Not probed
-
-- The precise transition from rounding to integer quotient for whole binary KB.
-  The implementation switches at 10^15 scaled units, the limit of Double's 15
-  guaranteed decimal digits. Try ±(10^15 × 1024 + offset) bytes with offsets
-  −513, −512, −511, −1, 0, 1, 511, 512, and 513 and `.useKB`.
 
 - Coding with an unkeyed coder or interoperability with keyed archives written by Apple
   Foundation. Try a round trip through an unkeyed coder and decoding a keyed archive
