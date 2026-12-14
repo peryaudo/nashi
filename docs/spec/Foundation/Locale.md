@@ -492,6 +492,14 @@ and `NSLocale`, with every string written in ASCII escapes.
   (Shavian, Deseret and others) keeps the language's classification, follows a likely region
   of the language and script, or gives "Metric".
 
+- U55. `components_region_override` records the effective region after assigning an
+  override to components with a language region. `components_region_clear_override` records
+  the effective region before and after clearing a parsed override, distinguishing a fallback
+  to the language region from retaining the override or losing the region.
+  `components_region_clear_override_with_currency` records whether clearing the region
+  override also clears an explicit currency. The holdout checks that currency interaction
+  with different locale components.
+
 Domain sweeps. U39 to U43 record the alias and script-default domains whole instead of sampling
 them (R68). Most inputs come from a rule (every two- and three-letter language subtag, crossed
 with scripts, regions and separators); the legacy names and multi-letter tags are those of the

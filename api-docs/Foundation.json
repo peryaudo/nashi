@@ -92761,7 +92761,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/locale/components/region",
       "area": "Foundation/Locale",
-      "compileProbe": "Foundation/Locale/compile_Components_region"
+      "compileProbe": "Foundation/Locale/compile_Components_region_writable"
     },
     {
       "name": "Locale.Components.subdivision",
