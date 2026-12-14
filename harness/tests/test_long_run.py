@@ -186,7 +186,9 @@ if Path(sys.argv[0]).name == "agent-run":
         if pid == -1 and options == os.WNOHANG and result == (0, 0):
             # The reaper has seen a live descendant and will request a continuation.
             os.waitpid = waitpid
-            Path(os.environ["TEST_REPO"], "release").write_text("finish\n")
+            repo = Path(os.environ["TEST_REPO"])
+            (repo / "reaper-saw-live-worker").touch()
+            (repo / "release").write_text("finish\n")
         return result
 
     os.waitpid = release_on_reap
@@ -593,9 +595,11 @@ class AgentLongRunTest(unittest.TestCase):
                 self.assertEqual((done.returncode, done.stdout), (1, ""), done.stderr)
                 self.assertIn("a descendant process ran past the 10-second step cap", done.stderr)
                 self.assertTrue(record["terminated_descendants"])
+                self.assertFalse(record.get("terminated_session", False))
                 self.assertEqual(settled.stdout, "state=exited\nexit=killed\n")
             else:
                 expected = "state=exited\nexit=7\nfinished\n"
+                self.assertFalse(record.get("terminated_descendants", False))
                 self.assertEqual(done.returncode, 0, done.stderr)
                 self.assertEqual(json.loads(done.stdout), expected)
                 self.assertEqual(settled.stdout, expected)
@@ -606,7 +610,8 @@ class AgentLongRunTest(unittest.TestCase):
                 self.assertEqual(len(continuations), 1)
                 self.assertEqual(continuations[0]["session"], "test-session")
                 self.assertEqual(continuations[0]["reason"], "running command")
-                self.assertGreater(continuations[0]["seconds_waited"], 0)
+                self.assertTrue((repo / "reaper-saw-live-worker").is_file())
+                self.assertGreaterEqual(continuations[0]["seconds_waited"], 0)
             else:
                 self.assertEqual(continuations, [])
 
