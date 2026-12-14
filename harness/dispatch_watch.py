@@ -12,8 +12,6 @@ import stat
 from statistics import median
 import subprocess
 
-from flaky_observations import identity_of, ledger, observations
-
 NIGHTLY_PERIOD = 24 * 3600
 LOOKBACK = 7 * NIGHTLY_PERIOD
 SLOW_RATIO = 3
@@ -263,6 +261,9 @@ def recent_run_logs(history, runs, since):
 
 
 def unrecorded_varying(root, history, runs, since):
+    # Nightly imports the shared cadence without using the dispatcher's ledger.
+    from flaky_observations import identity_of, ledger, observations
+
     expected = {}
     for log in recent_run_logs(history, runs, since):
         if log.parent.is_symlink():
