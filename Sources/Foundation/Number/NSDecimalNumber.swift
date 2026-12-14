@@ -28,6 +28,10 @@ open class NSDecimalNumber: NSNumber, @unchecked Sendable {
         self.init(decimal: numberValue.flatMap { Decimal(string: $0) } ?? .nan)
     }
 
+    public convenience init(mantissa: UInt64, exponent: Int16, isNegative: Bool) {
+        self.init(decimal: Decimal(mantissa: mantissa, exponent: exponent, isNegative: isNegative))
+    }
+
     internal convenience init(decimal value: Decimal) {
         self.init(value: value._doubleValue)
         decimal = value

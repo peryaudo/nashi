@@ -45,12 +45,11 @@ and `y1_file_corrupt_member`. It also covers the secure coding flag
 transitions and setter preconditions in S11 and the WritingOptions raw-value
 probes described under Target dependencies.
 
-With the five new secure coding probes, the target reports 616/619 PASS.
-Both shared-reference probes pass. The decimal probe uses the unlisted
-`NSDecimalNumber.init(mantissa:exponent:isNegative:)` initializer and does
-not compile on the target. The mutable ordered set and mutable attributed
-string probes reach unimplemented archive writers. See Y15 under
-[Not probed](#not-probed) for the missing archive observations.
+The five later secure-coding probes cover shared references and the three
+Y15 subclass round trips. The decimal round trip uses
+[`NSDecimalNumber.init(mantissa:exponent:isNegative:)`](https://developer.apple.com/documentation/foundation/nsdecimalnumber/init(mantissa:exponent:isnegative:)),
+which Nashi implements using the corresponding initializer in Apple's
+swift-foundation Decimal implementation.
 
 The oracle answers and remaining coverage gaps are recorded in
 [Unspecified](#unspecified-by-the-pages-and-answers-from-public-probes) and
@@ -2168,11 +2167,16 @@ These cases lack direct observations. The inputs that would settle them are name
   initialization finished without a blocked read.
 - Y15. For a renamed `NSError` subclass with an explicit override returning true,
   try a substitution with a recorded superclass list.
-  For mutable ordered sets and attributed strings, record the keyed coder
-  calls and object-table fields for the two secure round trips above.
-  Read an oracle-produced archive on the target to check that the decoder
-  accepts the observed representation. The round-trip probes establish
-  the result and payload. The archive layout and coder calls are still open.
+  The independent layout and coder observations for ordered sets and
+  attributed strings are in [NSOrderedSet.md](NSOrderedSet.md) Y1–Y16 and
+  [NSAttributedString.md](NSAttributedString.md) W1–W12. Read an oracle-produced
+  archive on the target to check interoperability for each class.
+  For decimal numbers, inspect the keyed fields of a secure archive of
+  `123.45` and a value with more significant digits than a binary64 can hold.
+  Compare the decoded `decimalValue` with the original. The existing probe
+  records the decoded subclass and `doubleValue`. Separately, observe the
+  mantissa initializer with zero and a negative sign, and with exponents
+  below and above Decimal's representable exponent range.
   Inspect the `NSUserInfo` references for nil and empty
   dictionaries in the archives from `y15_error_empty_user_info`. Nashi
   writes a null reference for both.
