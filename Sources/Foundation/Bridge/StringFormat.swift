@@ -218,7 +218,7 @@ extension String {
 
     /// The integer a variable argument list holds in `word`, narrowed to the size the length
     /// modifier names and extended by its sign when `signed`.
-    static func integer(signed: Bool, modifier: [UInt8], word: Int) -> Int64 {
+    private static func integer(signed: Bool, modifier: [UInt8], word: Int) -> Int64 {
         if modifier == Array("hh".utf8) {
             return signed ? Int64(Int8(truncatingIfNeeded: word)) : Int64(UInt8(truncatingIfNeeded: word))
         } else if modifier == Array("h".utf8) {
@@ -260,7 +260,9 @@ extension String {
                 return Array("(null)".utf8)
             }
             let bytes = filled(percent + [conversion]) { formatPointer($0, $1, $2, pointer) }
-            return Array(String(bytes: bytes, encoding: .macOSRoman)!.utf8)
+            // CFString's C-string field uses the reference-string Mac Roman encoding.
+            let units = bytes.withUnsafeBytes { decodeText($0, .macRoman)! }
+            return Array(String(decoding: units, as: UTF16.self).utf8)
         case UInt8(ascii: "p"):
             // A pointer is its address in base 16 after `0x`. The C library prints one that is
             // not null so and writes a word for the null one, which is printed here.
@@ -318,3 +320,69 @@ private func formatDouble(_ buffer: UnsafeMutablePointer<CChar>?, _ capacity: In
 
 @_silgen_name("_NashiFormatPointer")
 private func formatPointer(_ buffer: UnsafeMutablePointer<CChar>?, _ capacity: Int, _ specifier: UnsafePointer<CChar>, _ value: UnsafeRawPointer?) -> Int32
+
+extension String {
+    private static func formatFields(_ layout: [UInt8]) -> (flags: [UInt8], width: Int32, precision: Int32?) {
+        let flags = Array(layout.prefix { "-+ #0'".utf8.contains($0) })
+        let rest = layout.dropFirst(flags.count)
+        let widthDigits = rest.prefix { $0 != UInt8(ascii: ".") }
+        let width = Int32(String(decoding: widthDigits, as: UTF8.self)) ?? 0
+        let precisionText = rest.dropFirst(widthDigits.count)
+        let precision = precisionText.isEmpty ? nil : Int32(String(decoding: precisionText.dropFirst(), as: UTF8.self)) ?? 0
+        return (flags, width, precision)
+    }
+
+    /// CFFormatUnicharsType in __CFStringAppendFormatCore measures both
+    /// the input limit and the padded field in UTF-16 code units.
+    private static func appendUTF16String(_ word: Int, layout: [UInt8], to output: inout [UInt16]) {
+        guard let pointer = UnsafePointer<UInt16>(bitPattern: word) else {
+            output += "(null)".utf16
+            return
+        }
+        let (flags, width, precision) = formatFields(layout)
+        let limit = precision.map(Int.init) ?? Int.max
+        var count = 0
+        while count < limit && pointer[count] != 0 {
+            count += 1
+        }
+        let padding = repeatElement(UInt16(0x20), count: Swift.max(0, Int(width) - count))
+        let left = flags.contains(UInt8(ascii: "-"))
+        if !left { output += padding }
+        output += UnsafeBufferPointer(start: pointer, count: count)
+        if left { output += padding }
+    }
+
+    /// The number of a decimal integer or a decimal or scientific floating-point conversion as
+    /// the locale writes it; nil for the other conversions, which the locale does not change.
+    private static func localizedNumber(
+        _ conversion: UInt8, layout: [UInt8], modifier: [UInt8], word: Int, locale: Locale,
+        negativeStarWidth: Bool
+    ) -> [UInt8]? {
+        let (flags, width, precision) = formatFields(layout)
+        let value: LocalizedFormatNumber.NumberValue
+        let style: LocalizedFormatNumber.NumberStyle
+        switch conversion {
+        case UInt8(ascii: "d"), UInt8(ascii: "i"):
+            value = .integer(integer(signed: true, modifier: modifier, word: word))
+            style = .decimal
+        case UInt8(ascii: "u"):
+            // The argument read as signed, its 64 bits then taken as unsigned: the simulator
+            // writes `%u` of `-1 as Int32` as 2^64 - 1 (format_locale_unsigned_negative).
+            value = .unsigned(UInt64(bitPattern: integer(signed: true, modifier: modifier, word: word)))
+            style = .decimal
+        case UInt8(ascii: "f"), UInt8(ascii: "F"), UInt8(ascii: "e"), UInt8(ascii: "E"), UInt8(ascii: "g"), UInt8(ascii: "G"):
+            value = .double(Double(bitPattern: UInt64(UInt(bitPattern: word))))
+            switch conversion | 0x20 {
+            case UInt8(ascii: "e"): style = .scientific
+            case UInt8(ascii: "g"): style = .decimalOrScientific
+            default: style = .decimal
+            }
+        default:
+            return nil
+        }
+        // Localized numbers omit a negative star width (String memo X4).
+        return LocalizedFormatNumber.localizedNumber(value, style: style, locale: locale, flags: flags,
+                                                      width: negativeStarWidth ? 0 : width, precision: precision)
+            .map { Array(String(decoding: $0, as: UTF16.self).utf8) }
+    }
+}

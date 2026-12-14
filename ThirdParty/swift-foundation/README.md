@@ -960,15 +960,6 @@ Files changed: none.
 
 Files added: `Sources/Foundation/StringPercentEncoding.swift`.
 
-### `legacy-string-encoding-bridge`
-
-On the Nashi target, send Mac OS Roman and Japanese EUC through the Core Foundation
-encoding hooks for encoding and decoding. The target implements these hooks using the
-toolchain's ICU converters for both encodings and for Shift JIS (String.md, ADR-0156).
-
-Files changed: `Sources/FoundationEssentials/String/StringProtocol+Essentials.swift`,
-`Sources/FoundationEssentials/String/String+IO.swift`.
-
 ### `locale-number-symbols-from-icu`
 
 Restore the vendored ICU implementation of decimal and grouping separators.
@@ -978,8 +969,8 @@ Files changed: none.
 
 ### `use-foundationessentials-string-comparison`
 
-Make the vendored comparison and search operations available within the SwiftFoundation
-package. Nashi's Foundation supplies their Core Foundation scalar operations for
+Make the vendored comparison and search operations, including the Unicode scalar view's
+character search, available within the SwiftFoundation package. Nashi's Foundation supplies their Core Foundation scalar operations for
 width conversion, canonical decomposition and case folding through dynamic replacements.
 
 Files changed: `Sources/FoundationEssentials/String/String+Comparison.swift`,

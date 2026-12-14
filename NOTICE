@@ -211,10 +211,9 @@ THIRD_PARTY_NOTICES.md:
 
   swift-corelibs-foundation (same release and license specified above).
   Sources/CoreFoundation/CFString.c, CFStringTransform.c, CFStringUtilities.c,
-  CFUniChar.c and CFStringEncodings.c, and Sources/Foundation/NSString.swift,
-  supply String's padding, normalization, folding, localized comparison,
-  transforms, newline membership and option values (CFStringMembers.swift
-  and StringICU.swift).
+  CFUniChar.c and CFStringEncodings.c supply String's normalization, folding,
+  localized comparison, transform identifiers, newline membership and
+  non-lossy ASCII byte counts (CFStringMembers.swift and StringICU.swift).
 
   llvm-project (https://github.com/swiftlang/llvm-project), part of the
   LLVM Project, Copyright the LLVM Project contributors. Apache License,

@@ -12,8 +12,8 @@
 // in CharacterSet.swift.
 //
 // Indexes use UTF-16 offsets from the receiver's start (swiftlang/swift, release 5.4,
-// stdlib/public/Darwin/Foundation/NSStringAPI.swift). The constants, padding and normalization
-// are in CFStringMembers.swift and StringNormalization.swift, the URL operations in
+// stdlib/public/Darwin/Foundation/NSStringAPI.swift). The normalization helpers are in
+// CFStringMembers.swift and StringNormalization.swift, the URL operations in
 // StringPercentEncoding.swift.
 
 @_spi(SwiftCorelibsFoundation) import FoundationEssentials
@@ -31,6 +31,23 @@ extension NSString {
 }
 
 extension NSString.EnumerationOptions {
+    /// The kind of pieces is the low byte, a number; the flags are bits above it.
+    public static var byLines: NSString.EnumerationOptions { NSString.EnumerationOptions(rawValue: 0) }
+
+    public static var byParagraphs: NSString.EnumerationOptions { NSString.EnumerationOptions(rawValue: 1) }
+
+    public static var byComposedCharacterSequences: NSString.EnumerationOptions { NSString.EnumerationOptions(rawValue: 2) }
+
+    public static var byWords: NSString.EnumerationOptions { NSString.EnumerationOptions(rawValue: 3) }
+
+    public static var bySentences: NSString.EnumerationOptions { NSString.EnumerationOptions(rawValue: 4) }
+
+    public static var reverse: NSString.EnumerationOptions { NSString.EnumerationOptions(rawValue: 1 << 8) }
+
+    public static var substringNotRequired: NSString.EnumerationOptions { NSString.EnumerationOptions(rawValue: 1 << 9) }
+
+    public static var localized: NSString.EnumerationOptions { NSString.EnumerationOptions(rawValue: 1 << 10) }
+
     @available(iOS 14.0, macOS 11.0, tvOS 14.0, watchOS 7.0, *)
     public static var byCaretPositions: NSString.EnumerationOptions {
         nashiUnimplemented("NSString.EnumerationOptions.byCaretPositions")
@@ -56,6 +73,38 @@ public struct StringTransform: Hashable, RawRepresentable, Sendable {
     public init(rawValue: String) {
         self.rawValue = rawValue
     }
+
+    public static var stripDiacritics: StringTransform { StringTransform(")kCFStringTransformStripDiacritics") }
+
+    public static var stripCombiningMarks: StringTransform { StringTransform(")kCFStringTransformStripCombiningMarks") }
+
+    public static var toLatin: StringTransform { StringTransform(")kCFStringTransformToLatin") }
+
+    public static var toXMLHex: StringTransform { StringTransform(")kCFStringTransformToXMLHex") }
+
+    public static var toUnicodeName: StringTransform { StringTransform(")kCFStringTransformToUnicodeName") }
+
+    public static var latinToKatakana: StringTransform { StringTransform(")kCFStringTransformLatinKatakana") }
+
+    public static var hiraganaToKatakana: StringTransform { StringTransform(")kCFStringTransformHiraganaKatakana") }
+
+    public static var fullwidthToHalfwidth: StringTransform { StringTransform(")kCFStringTransformFullwidthHalfwidth") }
+
+    public static var latinToArabic: StringTransform { StringTransform(")kCFStringTransformLatinArabic") }
+
+    public static var latinToCyrillic: StringTransform { StringTransform(")kCFStringTransformLatinCyrillic") }
+
+    public static var latinToGreek: StringTransform { StringTransform(")kCFStringTransformLatinGreek") }
+
+    public static var latinToHangul: StringTransform { StringTransform(")kCFStringTransformLatinHangul") }
+
+    public static var latinToHebrew: StringTransform { StringTransform(")kCFStringTransformLatinHebrew") }
+
+    public static var latinToHiragana: StringTransform { StringTransform(")kCFStringTransformLatinHiragana") }
+
+    public static var latinToThai: StringTransform { StringTransform(")kCFStringTransformLatinThai") }
+
+    public static var mandarinToLatin: StringTransform { StringTransform(")kCFStringTransformMandarinLatin") }
 }
 
 // Supply the Core Foundation scalar operations used by swift-foundation's comparison.
@@ -115,6 +164,31 @@ extension StringProtocol {
 // MARK: Members
 
 extension StringProtocol {
+    /// CFStringPad: a shorter length cuts code units off the end; a longer one appends code
+    /// units of the pad string from `padIndex` on, wrapping around. A pad index outside the pad
+    /// string raises an exception by the page, which is not implemented.
+    public func padding<T>(toLength newLength: Int, withPad padString: T, startingAt padIndex: Int) -> String
+    where T: StringProtocol {
+        let units = nashiUnits
+        guard newLength >= 0 else {
+            nashiUnimplemented("StringProtocol.padding(toLength:withPad:startingAt:)")
+        }
+        guard newLength > units.count else {
+            return String(decoding: units.prefix(newLength), as: UTF16.self)
+        }
+        let pad = Array(padString.utf16)
+        guard padIndex >= 0 && padIndex < pad.count else {
+            nashiUnimplemented("StringProtocol.padding(toLength:withPad:startingAt:)")
+        }
+        var result = units
+        var next = padIndex
+        while result.count < newLength {
+            result.append(pad[next])
+            next = (next + 1) % pad.count
+        }
+        return String(decoding: result, as: UTF16.self)
+    }
+
     public func components(separatedBy separator: CharacterSet) -> [String] {
         nashiObject.components(where: separator.holds)
     }
@@ -132,22 +206,13 @@ extension StringProtocol {
                                  range aRange: Range<Self.Index>? = nil) -> Range<Self.Index>? {
         let text = Substring(self)
         let scalars = (aRange.map { text[$0] } ?? text).unicodeScalars
-        guard !scalars.isEmpty else { return nil }
-        let backwards = mask.contains(.backwards)
-        let found: String.Index?
-        if mask.contains(.anchored) {
-            let boundary = backwards ? scalars.index(before: scalars.endIndex) : scalars.startIndex
-            found = aSet.contains(scalars[boundary]) ? boundary : nil
-        } else if backwards {
-            found = scalars.lastIndex(where: aSet.contains)
-        } else {
-            found = scalars.firstIndex(where: aSet.contains)
-        }
-        return found.map { $0..<scalars.index(after: $0) }
+        return scalars._rangeOfCharacter(anchored: mask.contains(.anchored),
+                                         backwards: mask.contains(.backwards),
+                                         matchingPredicate: aSet.contains)
     }
 
     public func caseInsensitiveCompare<T>(_ aString: T) -> ComparisonResult where T: StringProtocol {
-        nashiObject.compare(String(aString), options: .caseInsensitive, range: NSRange(location: 0, length: utf16.count))
+        compare(aString, options: .caseInsensitive)
     }
 
     /// Without a locale as swift-foundation compares; with
@@ -228,24 +293,28 @@ extension StringProtocol {
         if case .nonLossyASCII = conversion {
             return nonLossyASCIILength()
         }
-        return strictByteCount(using: conversion) ?? 0
+        return strictByteCount(using: encoding) ?? 0
     }
 
     public func canBeConverted(to encoding: String.Encoding) -> Bool {
         let conversion = StringConversion(encoding, for: "StringProtocol.canBeConverted(to:)")
         switch conversion {
         case .standard(.utf8), .nonLossyASCII: return true
-        default: return strictByteCount(using: conversion) != nil
+        default: return strictByteCount(using: encoding) != nil
         }
     }
 
-    private func strictByteCount(using conversion: StringConversion) -> Int? {
-        if let bytes = conversion.encode(nashiUnits, lossy: false, external: false) {
+    private func strictByteCount(using encoding: String.Encoding) -> Int? {
+        switch encoding {
+        case .utf16: return utf16.count * 2
+        case .utf32: return unicodeScalars.count * 4
+        default: break
+        }
+        if let bytes = data(using: encoding, allowLossyConversion: false) {
             return bytes.count
         }
-        if case .standard(.latin1) = conversion {
-            let composed = precomposedStringWithCanonicalMapping
-            return conversion.encode(Array(composed.utf16), lossy: false, external: false)?.count
+        if encoding == .isoLatin1 {
+            return precomposedStringWithCanonicalMapping.data(using: encoding, allowLossyConversion: false)?.count
         }
         return nil
     }
@@ -477,11 +546,10 @@ enum StringConversion {
     init(_ encoding: String.Encoding, for api: String) {
         switch encoding {
         case .windowsCP1252: self = .legacy(.windows1252)
-        case .macOSRoman: self = .legacy(.macRoman)
         case .shiftJIS: self = .legacy(.shiftJIS)
         case .japaneseEUC: self = .legacy(.japaneseEUC)
         case .nonLossyASCII: self = .nonLossyASCII
-        case .ascii, .utf8, .isoLatin1, .utf16, .utf16BigEndian, .utf16LittleEndian, .utf32, .utf32BigEndian, .utf32LittleEndian:
+        case .ascii, .utf8, .isoLatin1, .macOSRoman, .utf16, .utf16BigEndian, .utf16LittleEndian, .utf32, .utf32BigEndian, .utf32LittleEndian:
             self = .standard(StringEncoding(encoding.rawValue, for: api))
         default:
             nashiUnimplemented(api)
@@ -524,4 +592,17 @@ func nashiStringEncodingConvert(string: String, using encoding: UInt, allowLossy
 func nashiMakeStringFromBytes(_ bytes: UnsafeBufferPointer<UInt8>, encoding: UInt) -> String? {
     let conversion = StringConversion(String.Encoding(rawValue: encoding), for: "String.init(bytes:encoding:)")
     return conversion.decode(UnsafeRawBufferPointer(bytes)).map { String(decoding: $0, as: UTF16.self) }
+}
+
+
+// The vendored Japanese EUC cases call these hooks. The pinned sources declare
+// them in FoundationEssentials without providing replacements on this target.
+@_dynamicReplacement(for: _icuStringEncodingConvert(string:using:allowLossyConversion:))
+func nashiICUStringEncodingConvert(string: String, using encoding: String.Encoding, allowLossyConversion: Bool) -> Data? {
+    nashiStringEncodingConvert(string: string, using: encoding.rawValue, allowLossyConversion: allowLossyConversion)
+}
+
+@_dynamicReplacement(for: _icuMakeStringFromBytes(_:encoding:))
+func nashiICUMakeStringFromBytes(_ bytes: UnsafeBufferPointer<UInt8>, encoding: String.Encoding) -> String? {
+    nashiMakeStringFromBytes(bytes, encoding: encoding.rawValue)
 }

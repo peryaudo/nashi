@@ -245,7 +245,6 @@ extension String {
                     buffer.appendElement(valid)
                 }
             }
-#if !(os(iOS) && canImport(Glibc))
         case .macOSRoman:
             return try? Data(capacity: self.unicodeScalars.count) { buffer in
                 for scalar in self.unicodeScalars {
@@ -260,7 +259,6 @@ extension String {
             // but are not supported by corelibs-foundation.
             // We delegate conversion to ICU.
             return _icuStringEncodingConvert(string: self, using: encoding, allowLossyConversion: allowLossyConversion)
-#endif
 #endif
         default:
 #if FOUNDATION_FRAMEWORK

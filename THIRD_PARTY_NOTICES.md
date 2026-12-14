@@ -125,7 +125,7 @@ without a row of a vendored kind holds recorded adaptations only. `tools/license
 - `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFStringLocalizedFormat.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`
 - `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFStringHash.m`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`
 - `ThirdParty/swift-corelibs-foundation/Tests/Strings/StringHashModel.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`
-- `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFStringMembers.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/Foundation/NSString.swift`, `Sources/CoreFoundation/CFStringTransform.c`, `Sources/CoreFoundation/CFUniChar.c`, `Sources/CoreFoundation/CFString.c`, `Sources/CoreFoundation/CFStringUtilities.c`, `Sources/CoreFoundation/CFStringEncodings.c`
+- `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFStringMembers.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFStringTransform.c`, `Sources/CoreFoundation/CFUniChar.c`, `Sources/CoreFoundation/CFString.c`, `Sources/CoreFoundation/CFStringUtilities.c`, `Sources/CoreFoundation/CFStringEncodings.c`
 - `ThirdParty/swift-corelibs-foundation/Sources/Foundation/StringICU.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFStringTransform.c`, `Sources/CoreFoundation/CFStringUtilities.c`, `Sources/CoreFoundation/CFString.c`
 - `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFNumber.swift`: adapted from swift-corelibs-foundation (CFNumber): `Sources/CoreFoundation/CFNumber.c`, `Sources/CoreFoundation/include/ForFoundationOnly.h`
 - `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFBasicHash.m`: adapted from swift-corelibs-foundation (CFBasicHash): `Sources/CoreFoundation/CFBasicHash.c`
@@ -217,16 +217,15 @@ Swift-exception, Copyright Apple Inc. and the Swift project authors, with the ye
 state; https://github.com/swiftlang/swift-corelibs-foundation, the files
 `Sources/CoreFoundation/CFString.c`, `Sources/CoreFoundation/CFUniChar.c`,
 `Sources/CoreFoundation/CFUnicodeDecomposition.c`, `Sources/CoreFoundation/CFStringUtilities.c`,
-`Sources/CoreFoundation/CFStringTransform.c`, `Sources/CoreFoundation/CFStringEncodings.c` and
-`Sources/Foundation/NSString.swift`. Nothing of it is vendored or linked. Adapted from
-it, rewritten in Swift and Objective-C, in `ThirdParty/swift-corelibs-foundation/Sources/Foundation/`:
+`Sources/CoreFoundation/CFStringTransform.c` and `Sources/CoreFoundation/CFStringEncodings.c`.
+Nothing of it is vendored or linked. Adapted from it, rewritten in Swift and Objective-C, in `ThirdParty/swift-corelibs-foundation/Sources/Foundation/`:
 
 * `CFStringComparison.swift`: comparing and searching with options and the folding of a cluster of
   characters, from `CFStringCompareWithOptionsAndLocale`, `CFStringFindWithOptionsAndLocale` and
   `__CFStringFoldCharacterClusterAtIndex`, and the order of its marks, from `CFUniCharPrioritySort`.
-* `CFStringMembers.swift` and `StringICU.swift` provide options and transform constants,
-  padding, normalization, folding, localized comparison, non-lossy ASCII byte counts
-  and newline membership. Turkic case folding in
+* `CFStringMembers.swift` and `StringICU.swift` provide transform identifiers,
+  normalization, folding, localized comparison, non-lossy ASCII byte counts and
+  newline membership. Turkic case folding in
   `CFStringComparison.swift` uses
   `CFUniCharMapCaseTo` as its source.
 * `CFStringClusters.swift`: the range of a composed character sequence, from

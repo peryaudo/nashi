@@ -186,7 +186,7 @@ line calls the member its row names.
 | `applyingTransform`: nil when the transform cannot be applied; any identifier string makes a value | A | [transform], [ST]; `apps/pocket-casts-ios/src/Pocket Casts Watch App/Extensions/String+prefixSourceUnicode.swift:19` |
 | `applyingTransform`: what each transform produces | G | ICU transliteration |
 | `init(data:encoding:)`, `init(bytes:encoding:)`: nil for invalid bytes, no stop at a zero byte | A | [initData], [initBytes]; `apps/BookPlayer/src/Shared/Services/AudioMetadataService.swift:919` |
-| Decoding of a legacy encoding (Mac OS Roman, ISO Latin, Windows code pages, Shift JIS, Japanese EUC) | G | ICU converters; `apps/NetNewsWire/src/Modules/RSParser/Sources/RSParser/XML/XMLEncoding.swift:92` and `:95` choose Shift JIS and Japanese EUC by name and need no particular byte mapping |
+| Decoding of a legacy encoding (Mac OS Roman, ISO Latin, Windows code pages, Shift JIS, Japanese EUC) | G | swift-foundation and ICU converters; `apps/NetNewsWire/src/Modules/RSParser/Sources/RSParser/XML/XMLEncoding.swift:92` and `:95` choose Shift JIS and Japanese EUC by name and need no particular byte mapping |
 | Format specifiers, length modifiers, `%@` and positional arguments | A | [fmt], [fmtSpec]; `apps/damus/src/damus/Models/VideoCache.swift:112` |
 | A format with a locale writes numbers and `%@` of a number by the locale | A | [fmtLoc]; `apps/damus/src/damus/Core/Nostr/Mentions.swift:311`, `apps/damus/src/damus/Features/NIP05/Views/NIP05DomainTimelineHeaderView.swift:108` |
 | The digits, grouping separator, grouping widths, decimal separator and exponent symbol of each locale | G | ICU locale data. No page lists them and no rule generates them, so their domain could only be recorded whole. Under ADR-0156 Nashi does not record it in `Sources/` |
@@ -1774,14 +1774,16 @@ The unlocalized comparison and percent-encoding files live under `ThirdParty/swi
   sets' categories, while trimming uses the string class's membership rules as recorded
   by `trimming_unicode_spaces`. `rangeOfCharacter` searches the
   sliced Unicode scalar view as in swift-foundation's `StringProtocol+Essentials.swift`
-  and `String+Comparison.swift`. The string class also supplies the engines for
-  `caseInsensitiveCompare(_:)`, `commonPrefix(with:options:)` (composed character sequences, or
+  and calls the vendored Unicode scalar view helper in `String+Comparison.swift`.
+  The string class also supplies the engines for
+  `commonPrefix(with:options:)` (composed character sequences, or
   Unicode scalars with `literal`), `folding` (CFStringFold: the clusters folded with only the
   case, diacritic and width options), `replacingOccurrences` without `regularExpression`, and
   `compare` and `range(of:)` with a locale.
 - swift-foundation's comparison and search (`Substring._unlocalizedCompare(other:options:)`
   and `Substring._range(of:options:)` in `String+Comparison.swift`): `compare` and
-  `range(of:)` without a locale. Foundation supplies the width, decomposition and case-folding
+  `range(of:)` without a locale. `caseInsensitiveCompare(_:)` calls `compare` with
+  `.caseInsensitive`. Foundation supplies the width, decomposition and case-folding
   operations those helpers need. The string class's order contradicts two goldens and its
   search two more, which this order and search give: `compare_locale` (`noLocale`: `"\u{E4}"`
   after `"z"`), `compare_non_bmp` (`literalEmojiVsBMP`: U+1F600 after U+FF5E), and
@@ -1805,10 +1807,12 @@ The unlocalized comparison and percent-encoding files live under `ThirdParty/swi
   count of 25 for a mixed string whose concrete `String.data(using:)` returns
   nil with strict conversion (`lengthOfBytes_non_lossy_ascii_receivers`). The
   queries use the Core Foundation escape representation described in X2.
-  ICU supplies Windows Latin 1, Mac OS Roman, Shift JIS and Japanese EUC.
-  Swift-foundation's Core Foundation encoding hooks reach these converters through
-  `StringConversion`. The strict decoder is shared with `PropertyListText.swift`
-  (ADR-0134). Windows Latin 1 uses ICU's `windows-1252` converter in both directions.
+  Swift-foundation supplies Mac OS Roman and dispatches Japanese EUC through
+  its ICU hooks. The pinned sources leave those hooks without replacements on
+  the target, so Nashi connects them to the toolchain's ICU through `StringConversion`.
+  The Core Foundation encoding hooks use the same bridge for Windows Latin 1 and Shift JIS. The byte queries for these four encodings
+  use strict `data(using:allowLossyConversion:)`. The strict ICU decoder used by the
+  Core Foundation hooks is shared with `PropertyListText.swift` (ADR-0134). Windows Latin 1 uses ICU's `windows-1252` converter in both directions.
   The decoder rejects C1 control output because ICU emits it for unassigned bytes
   that the simulator rejects (`windows_1252_decode_single_bytes`).
   ICU reports maximum widths of two bytes for Shift JIS and three for Japanese EUC.

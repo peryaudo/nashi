@@ -5,73 +5,19 @@
 // See http://swift.org/CONTRIBUTORS.txt for the list of Swift project authors
 //
 // Adapted from swiftlang/swift-corelibs-foundation, tag swift-6.4.3-RELEASE:
-// `Sources/Foundation/NSString.swift` (enumeration and transform constants),
 // `Sources/CoreFoundation/CFStringTransform.c` (transliterator names),
 // `Sources/CoreFoundation/CFUniChar.c` (newlines),
-// `Sources/CoreFoundation/CFString.c` (padding, folding, normalization and formatting),
+// `Sources/CoreFoundation/CFString.c` (folding and normalization),
 // `Sources/CoreFoundation/CFStringUtilities.c` (localized comparison),
 // `Sources/CoreFoundation/CFStringEncodings.c` (non-lossy ASCII escape widths).
 // Changed by Nashi to use Swift code unit arrays, the module's comparison flags
 // and the ICU services of StringICU.swift.
 
-internal import NashiRuntime
-
 func isNewlineScalar(_ scalar: UInt32) -> Bool {
     return (scalar >= 0x0A && scalar <= 0x0D) || scalar == 0x85 || scalar == 0x2028 || scalar == 0x2029
 }
 
-extension NSString.EnumerationOptions {
-    /// The kind of pieces is the low byte, a number; the flags are bits above it.
-    public static var byLines: NSString.EnumerationOptions { NSString.EnumerationOptions(rawValue: 0) }
-
-    public static var byParagraphs: NSString.EnumerationOptions { NSString.EnumerationOptions(rawValue: 1) }
-
-    public static var byComposedCharacterSequences: NSString.EnumerationOptions { NSString.EnumerationOptions(rawValue: 2) }
-
-    public static var byWords: NSString.EnumerationOptions { NSString.EnumerationOptions(rawValue: 3) }
-
-    public static var bySentences: NSString.EnumerationOptions { NSString.EnumerationOptions(rawValue: 4) }
-
-    public static var reverse: NSString.EnumerationOptions { NSString.EnumerationOptions(rawValue: 1 << 8) }
-
-    public static var substringNotRequired: NSString.EnumerationOptions { NSString.EnumerationOptions(rawValue: 1 << 9) }
-
-    public static var localized: NSString.EnumerationOptions { NSString.EnumerationOptions(rawValue: 1 << 10) }
-}
-
 extension StringTransform {
-    public static var stripDiacritics: StringTransform { StringTransform(")kCFStringTransformStripDiacritics") }
-
-    public static var stripCombiningMarks: StringTransform { StringTransform(")kCFStringTransformStripCombiningMarks") }
-
-    public static var toLatin: StringTransform { StringTransform(")kCFStringTransformToLatin") }
-
-    public static var toXMLHex: StringTransform { StringTransform(")kCFStringTransformToXMLHex") }
-
-    public static var toUnicodeName: StringTransform { StringTransform(")kCFStringTransformToUnicodeName") }
-
-    public static var latinToKatakana: StringTransform { StringTransform(")kCFStringTransformLatinKatakana") }
-
-    public static var hiraganaToKatakana: StringTransform { StringTransform(")kCFStringTransformHiraganaKatakana") }
-
-    public static var fullwidthToHalfwidth: StringTransform { StringTransform(")kCFStringTransformFullwidthHalfwidth") }
-
-    public static var latinToArabic: StringTransform { StringTransform(")kCFStringTransformLatinArabic") }
-
-    public static var latinToCyrillic: StringTransform { StringTransform(")kCFStringTransformLatinCyrillic") }
-
-    public static var latinToGreek: StringTransform { StringTransform(")kCFStringTransformLatinGreek") }
-
-    public static var latinToHangul: StringTransform { StringTransform(")kCFStringTransformLatinHangul") }
-
-    public static var latinToHebrew: StringTransform { StringTransform(")kCFStringTransformLatinHebrew") }
-
-    public static var latinToHiragana: StringTransform { StringTransform(")kCFStringTransformLatinHiragana") }
-
-    public static var latinToThai: StringTransform { StringTransform(")kCFStringTransformLatinThai") }
-
-    public static var mandarinToLatin: StringTransform { StringTransform(")kCFStringTransformMandarinLatin") }
-
     /// The ICU transliterator a value names: the one of a constant, else the raw value itself.
     var icuIdentifier: String {
         switch rawValue {
@@ -97,31 +43,6 @@ extension StringTransform {
 }
 
 extension StringProtocol {
-    /// CFStringPad: a shorter length cuts code units off the end; a longer one appends code
-    /// units of the pad string from `padIndex` on, wrapping around. A pad index outside the pad
-    /// string raises an exception by the page, which is not implemented.
-    public func padding<T>(toLength newLength: Int, withPad padString: T, startingAt padIndex: Int) -> String
-    where T: StringProtocol {
-        let units = nashiUnits
-        guard newLength >= 0 else {
-            nashiUnimplemented("StringProtocol.padding(toLength:withPad:startingAt:)")
-        }
-        guard newLength > units.count else {
-            return String(decoding: units.prefix(newLength), as: UTF16.self)
-        }
-        let pad = Array(padString.utf16)
-        guard padIndex >= 0 && padIndex < pad.count else {
-            nashiUnimplemented("StringProtocol.padding(toLength:withPad:startingAt:)")
-        }
-        var result = units
-        var next = padIndex
-        while result.count < newLength {
-            result.append(pad[next])
-            next = (next + 1) % pad.count
-        }
-        return String(decoding: result, as: UTF16.self)
-    }
-
     /// __CFStringEncodeByteStream counts escapes separately for each UTF-16 unit.
     func nonLossyASCIILength() -> Int {
         utf16.reduce(0) { length, unit in
@@ -159,70 +80,6 @@ extension StringProtocol {
 
     private func normalized(_ form: ICU.Form) -> String {
         String(decoding: ICU.normalize(nashiUnits[...], form), as: UTF16.self)
-    }
-}
-
-extension String {
-    private static func formatFields(_ layout: [UInt8]) -> (flags: [UInt8], width: Int32, precision: Int32?) {
-        let flags = Array(layout.prefix { "-+ #0'".utf8.contains($0) })
-        let rest = layout.dropFirst(flags.count)
-        let widthDigits = rest.prefix { $0 != UInt8(ascii: ".") }
-        let width = Int32(String(decoding: widthDigits, as: UTF8.self)) ?? 0
-        let precisionText = rest.dropFirst(widthDigits.count)
-        let precision = precisionText.isEmpty ? nil : Int32(String(decoding: precisionText.dropFirst(), as: UTF8.self)) ?? 0
-        return (flags, width, precision)
-    }
-
-    /// CFFormatUnicharsType in __CFStringAppendFormatCore measures both
-    /// the input limit and the padded field in UTF-16 code units.
-    static func appendUTF16String(_ word: Int, layout: [UInt8], to output: inout [UInt16]) {
-        guard let pointer = UnsafePointer<UInt16>(bitPattern: word) else {
-            output += "(null)".utf16
-            return
-        }
-        let (flags, width, precision) = formatFields(layout)
-        let limit = precision.map(Int.init) ?? Int.max
-        var count = 0
-        while count < limit && pointer[count] != 0 {
-            count += 1
-        }
-        let padding = repeatElement(UInt16(0x20), count: Swift.max(0, Int(width) - count))
-        let left = flags.contains(UInt8(ascii: "-"))
-        if !left { output += padding }
-        output += UnsafeBufferPointer(start: pointer, count: count)
-        if left { output += padding }
-    }
-
-    /// The number of a decimal integer or a decimal or scientific floating-point conversion as
-    /// the locale writes it; nil for the other conversions, which the locale does not change.
-    static func localizedNumber(_ conversion: UInt8, layout: [UInt8], modifier: [UInt8], word: Int, locale: Locale,
-                                negativeStarWidth: Bool) -> [UInt8]? {
-        let (flags, width, precision) = formatFields(layout)
-        let value: LocalizedFormatNumber.NumberValue
-        let style: LocalizedFormatNumber.NumberStyle
-        switch conversion {
-        case UInt8(ascii: "d"), UInt8(ascii: "i"):
-            value = .integer(integer(signed: true, modifier: modifier, word: word))
-            style = .decimal
-        case UInt8(ascii: "u"):
-            // The argument read as signed, its 64 bits then taken as unsigned: the simulator
-            // writes `%u` of `-1 as Int32` as 2^64 - 1 (format_locale_unsigned_negative).
-            value = .unsigned(UInt64(bitPattern: integer(signed: true, modifier: modifier, word: word)))
-            style = .decimal
-        case UInt8(ascii: "f"), UInt8(ascii: "F"), UInt8(ascii: "e"), UInt8(ascii: "E"), UInt8(ascii: "g"), UInt8(ascii: "G"):
-            value = .double(Double(bitPattern: UInt64(UInt(bitPattern: word))))
-            switch conversion | 0x20 {
-            case UInt8(ascii: "e"): style = .scientific
-            case UInt8(ascii: "g"): style = .decimalOrScientific
-            default: style = .decimal
-            }
-        default:
-            return nil
-        }
-        // Localized numbers omit a negative star width (String memo X4).
-        return LocalizedFormatNumber.localizedNumber(value, style: style, locale: locale, flags: flags,
-                                                      width: negativeStarWidth ? 0 : width, precision: precision)
-            .map { Array(String(decoding: $0, as: UTF16.self).utf8) }
     }
 }
 
