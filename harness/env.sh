@@ -4,7 +4,9 @@
 NASHI_WT="$(git rev-parse --show-toplevel)"
 NASHI_ROOT="$(cd "$(git rev-parse --git-common-dir)/.." && pwd)"
 # Each checkout stages its own compiler resource directory, so its implicit modules stay local.
-CLANG_MODULE_CACHE_PATH="$(python3 "$NASHI_WT/harness/checkout_env.py" "$NASHI_WT")" || return
+NASHI_CACHE_CHECKOUT="$(cd "$NASHI_WT" && pwd -P)" || return
+CLANG_MODULE_CACHE_PATH="$NASHI_CACHE_CHECKOUT/.build/clang-module-cache"
+unset NASHI_CACHE_CHECKOUT
 export CLANG_MODULE_CACHE_PATH
 NASHI_SWIFT_VERSION="$(cat "$NASHI_WT/toolchain/SWIFT_VERSION")"
 NASHI_TOOLCHAIN="${NASHI_TOOLCHAIN_DIR:-$HOME/.local/toolchains}/swift-$NASHI_SWIFT_VERSION-RELEASE-ubuntu24.04-$(uname -m)"
