@@ -38,6 +38,17 @@ line. A null commit means the driver could not resolve main. Direct runs
 write metadata with only this field. The dispatcher tracks only entries
 with a registered item ID.
 
+The flow functions and their embedded schemas, prompts and lists stay in
+memory for the run. The driver also loads `checkout_env.py` and
+`holdout_names.py` at startup. Step output, run state and inputs from the
+item worktree are read as needed.
+
+The driver still executes commands such as `harness/land`,
+`harness/preland-lints`, `harness/failure-origin` and `harness/agent-run`
+from the live root checkout. The area and fix flows run
+`tools/conform --goldens` from the item worktree. The existing versioned
+contracts govern the results these processes return.
+
 ## Repeated failures within one run (ADR-0122)
 
 On the second occurrence the repair prompt

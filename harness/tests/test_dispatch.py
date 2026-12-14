@@ -400,6 +400,24 @@ class RunFlowTest(Scratch):
         self.assertFalse(Path(self.root, ".worktrees", "Foundation_Demo").exists())
         self.assertEqual(self.calls(), [])
 
+    def test_unloadable_driver_helpers_block_before_any_step(self):
+        run = Path(self.root, "harness/state/runs/Foundation_Demo")
+        for helper in ("checkout_env", "holdout_names"):
+            with self.subTest(helper=helper):
+                path = Path(self.root, "harness", helper + ".py")
+                original = path.read_bytes()
+                try:
+                    path.write_text("def =\n")
+                    result = self.flow("fix", ARGS, timeout=10)
+                finally:
+                    path.write_bytes(original)
+                self.assertEqual(result["status"], "blocked", result)
+                self.assertIn(path.name, result["reason"])
+                self.assertIn("invalid syntax", result["reason"])
+                self.assertFalse((run / "pid").exists())
+                self.assertFalse(Path(self.root, ".worktrees", "Foundation_Demo").exists())
+                self.assertEqual(self.calls(), [])
+
     def test_stop_reaps_agent_session_without_entering_popen_wait(self):
         with patch.object(sys, "path", [os.path.join(self.root, "harness"), *sys.path]):
             module = self.load_script("harness/run-flow")
