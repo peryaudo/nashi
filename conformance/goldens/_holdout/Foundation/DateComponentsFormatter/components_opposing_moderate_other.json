@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/components_opposing_moderate_other",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["1mo", "5mo", "-1mo"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ecdac45d18b901528c7b439027d41269c675614b97800b98e0bf038edb16d62"
+}

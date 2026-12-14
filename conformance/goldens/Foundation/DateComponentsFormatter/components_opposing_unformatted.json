@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/components_opposing_unformatted",
+  "records": [
+    {
+      "key": "years",
+      "kind": "value",
+      "value": [3000000000, 2147483648, 2147483647]
+    },
+    {
+      "key": "months",
+      "kind": "value",
+      "value": [-36000000000, -1, -2147483648]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31fc6b79e4e50e7ba6ccf6b465f61ed8c714e2e526fb58815c3aa6b97232cbee"
+}

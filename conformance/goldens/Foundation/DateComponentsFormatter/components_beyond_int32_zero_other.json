@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/components_beyond_int32_zero_other",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["504,712y 1mo", "-6,712y 11mo", "-6,712y 11mo", "504,712y 1mo"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "166ee8b6ebc1bf95ca043e16b4c584659a64bb3e2b5a200b7af0c77d0a32da0f"
+}
