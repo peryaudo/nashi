@@ -502,7 +502,7 @@ Class forms (`in:` / `inDirectory:`):
   [G:resources_duplicate_localized_names]. Implicit lookup finds a file present only in
   the selected localization, while explicit nil localization returns an empty array
   [G:resources_nil_localization_without_global].
-- A-R18 The collision fixture returns `itemd4fzb11e61.txt`, `sentinel.txt`,
+- A-R18 The enumeration fixture returns `itemd4fzb11e61.txt`, `sentinel.txt`,
   `item44cz127690.txt` [G:resources_colliding_names]. These names have distinct keys
   under Nashi's ordering. The accent fixture returns eagle, Éclair, étage and Étoile
   in that order, with combining accents in the returned URL path components
@@ -522,8 +522,10 @@ Every item is "Unspecified: confirm with a probe".
 - UIKit class bundle reuse. Compare the objects returned by two calls to
   `Bundle(for: UIView.self)` using identity.
 
-- Tie-breaking for distinct filenames with the same 22-bit directory key. Create both
-  names in opposite orders and compare the resulting enumeration.
+- Tie-breaking for distinct filenames with the same 22-bit directory key.
+  `resources_equal_key_order` enumerates two lowercase ASCII filenames with identical
+  CRC-32C checksums after creating them in opposite orders. The two lists show whether
+  enumeration follows creation order or consistently favors one name. Oracle result pending.
 - Localized information and implicit resource and localization matching with French as the
   first user preference. The oracle configuration pins English.
 - Implicit plural lookup with a selected localization directory and a matching resource
