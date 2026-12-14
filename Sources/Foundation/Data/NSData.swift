@@ -408,7 +408,7 @@ extension NSData {
 /// them (memo, D2), so that a subclass that overrides them has the rest.
 @objc(NSMutableData)
 open class NSMutableData: NSData {
-    // docs/spec/Foundation/ValueClasses.md R1.
+    // docs/spec/Foundation/ValueClasses.md, R1. Both data classes support secure coding.
     open override class var supportsSecureCoding: Bool { true }
 
     /// The bytes the allocation has room for.

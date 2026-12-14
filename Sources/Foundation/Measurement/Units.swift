@@ -115,7 +115,7 @@ open class Unit: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
 
 @objc(NSDimension)
 open class Dimension: Unit, @unchecked Sendable {
-    // docs/spec/Foundation/Measurement.md U5.
+    // docs/spec/Foundation/Measurement.md U5 and NSCoding.md Y15.
     open override class var supportsSecureCoding: Bool { true }
 
     private let storedConverter: UnitConverter
@@ -284,7 +284,7 @@ open class UnitConverterLinear: UnitConverter, NSSecureCoding {
 // UnitLength: tables of the class page.
 @objc(NSUnitLength)
 open class UnitLength: Dimension, @unchecked Sendable {
-    // docs/spec/Foundation/Measurement.md U5.
+    // docs/spec/Foundation/Measurement.md U5 and NSCoding.md Y15.
     open override class var supportsSecureCoding: Bool { true }
 
     open override class func baseUnit() -> Self {
@@ -347,7 +347,7 @@ open class UnitLength: Dimension, @unchecked Sendable {
 // UnitMass: tables of the class page.
 @objc(NSUnitMass)
 open class UnitMass: Dimension, @unchecked Sendable {
-    // docs/spec/Foundation/Measurement.md U3.
+    // docs/spec/Foundation/Measurement.md U3 and NSCoding.md Y15.
     open override class var supportsSecureCoding: Bool { true }
 
     open override class func baseUnit() -> Self {
@@ -398,7 +398,7 @@ open class UnitMass: Dimension, @unchecked Sendable {
 // UnitDuration: tables of the class page.
 @objc(NSUnitDuration)
 open class UnitDuration: Dimension, @unchecked Sendable {
-    // docs/spec/Foundation/Measurement.md U3.
+    // docs/spec/Foundation/Measurement.md U3 and NSCoding.md Y15.
     open override class var supportsSecureCoding: Bool { true }
 
     open override class func baseUnit() -> Self {
@@ -431,7 +431,7 @@ open class UnitDuration: Dimension, @unchecked Sendable {
 // UnitTemperature: table of the class page; the converters have a constant.
 @objc(NSUnitTemperature)
 open class UnitTemperature: Dimension, @unchecked Sendable {
-    // docs/spec/Foundation/Measurement.md U5.
+    // docs/spec/Foundation/Measurement.md U5 and NSCoding.md Y15.
     open override class var supportsSecureCoding: Bool { true }
 
     open override class func baseUnit() -> Self {
@@ -482,6 +482,7 @@ private final class PredefinedTemperature: UnitTemperature, @unchecked Sendable 
 // NSCoding.md Y10. Each of these dimensions has a linear base converter.
 @objc(NSUnitAngle)
 open class UnitAngle: Dimension, @unchecked Sendable {
+    // docs/spec/Foundation/NSCoding.md, Y15. The dimension class opts in to secure decoding.
     open override class var supportsSecureCoding: Bool { true }
 
     private static let base = UnitAngle(symbol: "°", coefficient: 1, specifier: 256)
@@ -493,6 +494,7 @@ open class UnitAngle: Dimension, @unchecked Sendable {
 
 @objc(NSUnitArea)
 open class UnitArea: Dimension, @unchecked Sendable {
+    // docs/spec/Foundation/NSCoding.md, Y15. The dimension class opts in to secure decoding.
     open override class var supportsSecureCoding: Bool { true }
 
     private static let base = UnitArea(symbol: "m²", coefficient: 1, specifier: 512)
@@ -504,6 +506,7 @@ open class UnitArea: Dimension, @unchecked Sendable {
 
 @objc(NSUnitEnergy)
 open class UnitEnergy: Dimension, @unchecked Sendable {
+    // docs/spec/Foundation/NSCoding.md, Y15. The dimension class opts in to secure decoding.
     open override class var supportsSecureCoding: Bool { true }
 
     private static let base = UnitEnergy(symbol: "J", coefficient: 1, specifier: 3074)
@@ -515,6 +518,7 @@ open class UnitEnergy: Dimension, @unchecked Sendable {
 
 @objc(NSUnitFrequency)
 open class UnitFrequency: Dimension, @unchecked Sendable {
+    // docs/spec/Foundation/NSCoding.md, Y15. The dimension class opts in to secure decoding.
     open override class var supportsSecureCoding: Bool { true }
 
     private static let base = UnitFrequency(symbol: "Hz", coefficient: 1, specifier: 4096)
@@ -526,6 +530,7 @@ open class UnitFrequency: Dimension, @unchecked Sendable {
 
 @objc(NSUnitPower)
 open class UnitPower: Dimension, @unchecked Sendable {
+    // docs/spec/Foundation/NSCoding.md, Y15. The dimension class opts in to secure decoding.
     open override class var supportsSecureCoding: Bool { true }
 
     private static let base = UnitPower(symbol: "W", coefficient: 1, specifier: 1792)
@@ -537,6 +542,7 @@ open class UnitPower: Dimension, @unchecked Sendable {
 
 @objc(NSUnitPressure)
 open class UnitPressure: Dimension, @unchecked Sendable {
+    // docs/spec/Foundation/NSCoding.md, Y15. The dimension class opts in to secure decoding.
     open override class var supportsSecureCoding: Bool { true }
 
     private static let base = UnitPressure(symbol: "N/m²", coefficient: 1, specifier: -1)
@@ -548,6 +554,7 @@ open class UnitPressure: Dimension, @unchecked Sendable {
 
 @objc(NSUnitSpeed)
 open class UnitSpeed: Dimension, @unchecked Sendable {
+    // docs/spec/Foundation/NSCoding.md, Y15. The dimension class opts in to secure decoding.
     open override class var supportsSecureCoding: Bool { true }
 
     private static let base = UnitSpeed(symbol: "m/s", coefficient: 1, specifier: 2304)
@@ -559,6 +566,7 @@ open class UnitSpeed: Dimension, @unchecked Sendable {
 
 @objc(NSUnitVolume)
 open class UnitVolume: Dimension, @unchecked Sendable {
+    // docs/spec/Foundation/NSCoding.md, Y15. The dimension class opts in to secure decoding.
     open override class var supportsSecureCoding: Bool { true }
 
     private static let base = UnitVolume(symbol: "L", coefficient: 1, specifier: 2816)

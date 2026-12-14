@@ -2,6 +2,9 @@
 // https://developer.apple.com/documentation/foundation/nscalendar: the class, also used as
 // `Calendar.ReferenceType` (docs/spec/Foundation/Calendar.md, "On the target"). The page lists
 // the conformance to `NSCopying`, which `ReferenceConvertible.ReferenceType` requires.
+// For the Calendar bridge and CF identifier spelling, see swiftlang/swift-foundation
+// Sources/FoundationInternationalization/Calendar/Calendar_ObjC.swift and
+// Sources/FoundationEssentials/Calendar/Calendar.swift.
 
 import ObjectiveC
 @_spi(SwiftCorelibsFoundation) import FoundationEssentials
@@ -33,7 +36,7 @@ open class NSCalendar: NSObject, NSCopying, NSSecureCoding {
         public static let islamicUmmAlQura = Self(rawValue: Calendar.Identifier.islamicUmmAlQura._cfCalendarIdentifier)
     }
 
-    // Keyed fields follow DateComponents.md U12 and NSCoding.md R9.
+    // Keyed fields follow docs/spec/Foundation/DateComponents.md U12 and Foundation/NSCoding.md R9.
     open class var supportsSecureCoding: Bool { true }
     internal private(set) var value: Calendar
 

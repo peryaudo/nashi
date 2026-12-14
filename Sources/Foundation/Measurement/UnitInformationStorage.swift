@@ -6,6 +6,7 @@ import ObjectiveC
 
 @objc(NSUnitInformationStorage)
 open class UnitInformationStorage: Dimension, @unchecked Sendable {
+    // docs/spec/Foundation/NSCoding.md, Y15. The concrete dimension opts in to secure decoding.
     open override class var supportsSecureCoding: Bool { true }
 
     open override class func baseUnit() -> Self {

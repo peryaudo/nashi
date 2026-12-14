@@ -508,6 +508,7 @@ internal func indexSetDescription(_ set: NSIndexSet) -> NSString {
 
 @objc(NSMutableIndexSet)
 open class NSMutableIndexSet: NSIndexSet {
+    // docs/spec/Foundation/NSCoding.md, Y15. The concrete class opts in to secure decoding.
     open override class var supportsSecureCoding: Bool { true }
 
     @objc(addIndex:)
