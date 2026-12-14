@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Locale/nslocale_current_bridge_equality",
+  "records": [
+    {
+      "key": "fixedEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "explicitEqualFixed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fixedHashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "autoupdatingEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "explicitEqualAutoupdating",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "autoupdatingHashEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca0f3d29aa1df0a488c76303cd863fbcd7200f0092ad05bfa4ba6a4ec848f478"
+}

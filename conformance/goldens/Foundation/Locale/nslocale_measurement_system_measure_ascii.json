@@ -1,0 +1,483 @@
+{
+  "probe": "Foundation/Locale/nslocale_measurement_system_measure_ascii",
+  "records": [
+    {
+      "key": "ascii_32",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_33",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "ascii_34",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "ascii_35",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "ascii_36",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "ascii_37",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "ascii_38",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "ascii_39",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "ascii_40",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "ascii_41",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "ascii_42",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "ascii_43",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_44",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "ascii_45",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_46",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "ascii_47",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_48",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_49",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_50",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_51",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_52",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_53",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_54",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_55",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_56",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_57",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_58",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "ascii_59",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "ascii_60",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "ascii_61",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "ascii_62",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "ascii_63",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "ascii_64",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "ascii_65",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_66",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_67",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_68",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_69",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_70",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_71",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_72",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_73",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_74",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_75",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_76",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_77",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_78",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_79",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_80",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_81",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_82",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_83",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_84",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_85",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_86",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_87",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_88",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_89",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_90",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_91",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "ascii_92",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "ascii_93",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "ascii_94",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "ascii_95",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_96",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "ascii_97",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_98",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_99",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_100",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_101",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_102",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_103",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_104",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_105",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_106",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_107",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_108",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_109",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_110",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_111",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_112",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_113",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_114",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_115",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_116",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_117",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_118",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_119",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_120",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_121",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_122",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ascii_123",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "ascii_124",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "ascii_125",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "ascii_126",
+      "kind": "value",
+      "value": "U.S."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b8fbe4c59d3f36b53f78c6c1e5e8068eec2e982d5c8da4ff984dabc6388f15a"
+}
