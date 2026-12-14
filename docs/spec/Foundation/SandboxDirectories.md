@@ -63,8 +63,7 @@ The `SearchPathDirectory` and `SearchPathDomainMask` types, their cases and raw 
   `applicationSupportDirectory`, `cachesDirectory`, `desktopDirectory`, `documentsDirectory`,
   `downloadsDirectory`, `libraryDirectory`, `moviesDirectory`, `musicDirectory`,
   `picturesDirectory`, `sharedPublicDirectory`, `temporaryDirectory`, `trashDirectory`,
-  `userDirectory`. The added entries have no `compileProbe` yet; the probe author adds one per
-  entry.
+  `userDirectory`. Each added entry points to its own compile probe in this area.
 
 Declarations: the six global functions, `URL.init(for:in:appropriateFor:create:)` and the
 thirteen static properties other than `temporaryDirectory` are declared in
@@ -254,8 +253,9 @@ The search paths
   domain `NSCocoaErrorDomain` code 256 (D17) or another? `URL(for:in:)` with the same inputs:
   the same answer (one boolean each, or the error record when they differ).
 - U11. `url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create:
-  true)` after removing `~H/Library/Application Support` if present: the URL record, whether the
-  directory exists afterwards, and its `posixPermissions` (0o700 by D17, or another). With
+  true)`: the URL record, whether the directory exists afterwards, and its
+  `posixPermissions` (0o700 by D17 for a newly created directory, or another). The probe
+  preserves any pre-existing directory and its contents, and removes a directory it created. With
   `create: true` for `documentDirectory` and `cachesDirectory`: the same record as with `false`?
 - U12. `itemReplacementDirectory` in `userDomainMask` with `appropriateFor` a file URL below
   `~H/tmp/` and below `~H/Documents/`, `create` false: the recorded path (its components after
@@ -280,6 +280,18 @@ Crashes
   and bounds nothing else. If the oracle's run ends the process, the memo will record only that the
   process ended, the precondition (the input) and the probe's name, and the probe is handled by
   the quarantine rules.
+
+## Probe coverage
+
+The public tables cover U7–U10. The holdout exercises the same search-path behavior with
+combinations of domain masks, initializer parity with a non-nil reference for ordinary lookups,
+replacement-directory creation with a reference on the same volume, and unentitled app-group
+lookup with different identifiers. Oracle feedback for this area will be available under
+`conformance/goldens/_holdout/`.
+
+`URL.currentDirectory()` is also checked after switching the process to known directories inside
+the home and restoring its original working directory. The path mask preserves an unexpanded
+leading tilde for U8 and replaces username components outside the home.
 
 ## Not probed
 

@@ -1,0 +1,37 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+private func maskedComponent(_ component: String) -> String {
+    if component == NSUserName() || component == NSFullUserName() { return "<USER>" }
+    return UUID(uuidString: component) == nil ? component : "<UUID>"
+}
+
+private func maskedPath(_ path: String) -> String {
+    let home = NSHomeDirectory()
+    if path == home { return "~H" }
+    if path.hasPrefix(home + "/") { return "~H" + path.dropFirst(home.count) }
+    if path == "/" { return "OUT:/" }
+    if path == "~" || path.hasPrefix("~/") { return path }
+    let components = path.split(separator: "/").suffix(2)
+    return "OUT:" + components.map { maskedComponent(String($0)) }.joined(separator: "/")
+}
+
+func probe_Foundation_SandboxDirectories_search_allLibraries(_ r: Recorder) {
+    let directory: FileManager.SearchPathDirectory = .allLibrariesDirectory
+    let domains: [(String, FileManager.SearchPathDomainMask)] = [
+        ("user", .userDomainMask), ("local", .localDomainMask),
+        ("network", .networkDomainMask), ("system", .systemDomainMask),
+        ("all", .allDomainsMask), ("empty", []),
+    ]
+    for (label, domain) in domains {
+        let expanded = NSSearchPathForDirectoriesInDomains(directory, domain, true)
+        let literal = NSSearchPathForDirectoriesInDomains(directory, domain, false)
+        let urls = FileManager.default.urls(for: directory, in: domain)
+        r.record(label + "Expanded", expanded.map(maskedPath))
+        r.record(label + "Literal", literal.map(maskedPath))
+        r.record(label + "MatchesURL", expanded.enumerated().map { index, path in
+            urls.indices.contains(index) && path == urls[index].path
+        })
+    }
+}

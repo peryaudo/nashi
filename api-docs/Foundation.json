@@ -109207,7 +109207,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nshomedirectory()",
-      "area": "Foundation/SandboxDirectories"
+      "area": "Foundation/SandboxDirectories",
+      "compileProbe": "Foundation/SandboxDirectories/compile_NSHomeDirectory"
     },
     {
       "name": "NSHomeDirectoryForUser(_:)",
@@ -109224,7 +109225,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nshomedirectoryforuser(_:)",
-      "area": "Foundation/SandboxDirectories"
+      "area": "Foundation/SandboxDirectories",
+      "compileProbe": "Foundation/SandboxDirectories/compile_NSHomeDirectoryForUser"
     },
     {
       "name": "NSUserName()",
@@ -109241,7 +109243,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsusername()",
-      "area": "Foundation/SandboxDirectories"
+      "area": "Foundation/SandboxDirectories",
+      "compileProbe": "Foundation/SandboxDirectories/compile_NSUserName"
     },
     {
       "name": "NSFullUserName()",
@@ -109258,7 +109261,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsfullusername()",
-      "area": "Foundation/SandboxDirectories"
+      "area": "Foundation/SandboxDirectories",
+      "compileProbe": "Foundation/SandboxDirectories/compile_NSFullUserName"
     },
     {
       "name": "NSOpenStepRootDirectory()",
@@ -109275,7 +109279,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsopensteprootdirectory()",
-      "area": "Foundation/SandboxDirectories"
+      "area": "Foundation/SandboxDirectories",
+      "compileProbe": "Foundation/SandboxDirectories/compile_NSOpenStepRootDirectory"
     },
     {
       "name": "NSSearchPathForDirectoriesInDomains(_:_:_:)",
@@ -109292,7 +109297,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nssearchpathfordirectoriesindomains(_:_:_:)",
-      "area": "Foundation/SandboxDirectories"
+      "area": "Foundation/SandboxDirectories",
+      "compileProbe": "Foundation/SandboxDirectories/compile_NSSearchPathForDirectoriesInDomains"
     },
     {
       "name": "URL.init(for:in:appropriateFor:create:)",
@@ -109309,7 +109315,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/url/init(for:in:appropriatefor:create:)",
-      "area": "Foundation/SandboxDirectories"
+      "area": "Foundation/SandboxDirectories",
+      "compileProbe": "Foundation/SandboxDirectories/compile_URL_init_for_in_appropriateFor_create"
     },
     {
       "name": "URL.currentDirectory()",
@@ -109326,7 +109333,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/url/currentdirectory()",
-      "area": "Foundation/SandboxDirectories"
+      "area": "Foundation/SandboxDirectories",
+      "compileProbe": "Foundation/SandboxDirectories/compile_URL_currentDirectory"
     },
     {
       "name": "URL.homeDirectory",
@@ -109343,7 +109351,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/url/homedirectory",
-      "area": "Foundation/SandboxDirectories"
+      "area": "Foundation/SandboxDirectories",
+      "compileProbe": "Foundation/SandboxDirectories/compile_URL_homeDirectory"
     },
     {
       "name": "URL.homeDirectory(forUser:)",
@@ -109360,7 +109369,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/url/homedirectory(foruser:)",
-      "area": "Foundation/SandboxDirectories"
+      "area": "Foundation/SandboxDirectories",
+      "compileProbe": "Foundation/SandboxDirectories/compile_URL_homeDirectory_forUser"
     },
     {
       "name": "URL.applicationDirectory",
@@ -109377,7 +109387,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/url/applicationdirectory",
-      "area": "Foundation/SandboxDirectories"
+      "area": "Foundation/SandboxDirectories",
+      "compileProbe": "Foundation/SandboxDirectories/compile_URL_applicationDirectory"
     },
     {
       "name": "URL.applicationSupportDirectory",
@@ -109394,7 +109405,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/url/applicationsupportdirectory",
-      "area": "Foundation/SandboxDirectories"
+      "area": "Foundation/SandboxDirectories",
+      "compileProbe": "Foundation/SandboxDirectories/compile_URL_applicationSupportDirectory"
     },
     {
       "name": "URL.cachesDirectory",
@@ -109411,7 +109423,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/url/cachesdirectory",
-      "area": "Foundation/SandboxDirectories"
+      "area": "Foundation/SandboxDirectories",
+      "compileProbe": "Foundation/SandboxDirectories/compile_URL_cachesDirectory"
     },
     {
       "name": "URL.desktopDirectory",
@@ -109428,7 +109441,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/url/desktopdirectory",
-      "area": "Foundation/SandboxDirectories"
+      "area": "Foundation/SandboxDirectories",
+      "compileProbe": "Foundation/SandboxDirectories/compile_URL_desktopDirectory"
     },
     {
       "name": "URL.documentsDirectory",
@@ -109445,7 +109459,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/url/documentsdirectory",
-      "area": "Foundation/SandboxDirectories"
+      "area": "Foundation/SandboxDirectories",
+      "compileProbe": "Foundation/SandboxDirectories/compile_URL_documentsDirectory"
     },
     {
       "name": "URL.downloadsDirectory",
@@ -109462,7 +109477,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/url/downloadsdirectory",
-      "area": "Foundation/SandboxDirectories"
+      "area": "Foundation/SandboxDirectories",
+      "compileProbe": "Foundation/SandboxDirectories/compile_URL_downloadsDirectory"
     },
     {
       "name": "URL.libraryDirectory",
@@ -109479,7 +109495,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/url/librarydirectory",
-      "area": "Foundation/SandboxDirectories"
+      "area": "Foundation/SandboxDirectories",
+      "compileProbe": "Foundation/SandboxDirectories/compile_URL_libraryDirectory"
     },
     {
       "name": "URL.moviesDirectory",
@@ -109496,7 +109513,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/url/moviesdirectory",
-      "area": "Foundation/SandboxDirectories"
+      "area": "Foundation/SandboxDirectories",
+      "compileProbe": "Foundation/SandboxDirectories/compile_URL_moviesDirectory"
     },
     {
       "name": "URL.musicDirectory",
@@ -109513,7 +109531,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/url/musicdirectory",
-      "area": "Foundation/SandboxDirectories"
+      "area": "Foundation/SandboxDirectories",
+      "compileProbe": "Foundation/SandboxDirectories/compile_URL_musicDirectory"
     },
     {
       "name": "URL.picturesDirectory",
@@ -109530,7 +109549,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/url/picturesdirectory",
-      "area": "Foundation/SandboxDirectories"
+      "area": "Foundation/SandboxDirectories",
+      "compileProbe": "Foundation/SandboxDirectories/compile_URL_picturesDirectory"
     },
     {
       "name": "URL.sharedPublicDirectory",
@@ -109547,7 +109567,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/url/sharedpublicdirectory",
-      "area": "Foundation/SandboxDirectories"
+      "area": "Foundation/SandboxDirectories",
+      "compileProbe": "Foundation/SandboxDirectories/compile_URL_sharedPublicDirectory"
     },
     {
       "name": "URL.temporaryDirectory",
@@ -109564,7 +109585,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/url/temporarydirectory",
-      "area": "Foundation/SandboxDirectories"
+      "area": "Foundation/SandboxDirectories",
+      "compileProbe": "Foundation/SandboxDirectories/compile_URL_temporaryDirectory"
     },
     {
       "name": "URL.trashDirectory",
@@ -109581,7 +109603,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/url/trashdirectory",
-      "area": "Foundation/SandboxDirectories"
+      "area": "Foundation/SandboxDirectories",
+      "compileProbe": "Foundation/SandboxDirectories/compile_URL_trashDirectory"
     },
     {
       "name": "URL.userDirectory",
@@ -109598,7 +109621,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/url/userdirectory",
-      "area": "Foundation/SandboxDirectories"
+      "area": "Foundation/SandboxDirectories",
+      "compileProbe": "Foundation/SandboxDirectories/compile_URL_userDirectory"
     }
   ]
 }

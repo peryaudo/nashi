@@ -1,0 +1,81 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+private func maskedComponent(_ component: String) -> String {
+    if component == NSUserName() || component == NSFullUserName() { return "<USER>" }
+    return UUID(uuidString: component) == nil ? component : "<UUID>"
+}
+
+private func maskedPath(_ path: String) -> String {
+    let home = NSHomeDirectory()
+    if path == home { return "~H" }
+    if path.hasPrefix(home + "/") { return "~H" + path.dropFirst(home.count) }
+    if path == "/" { return "OUT:/" }
+    if path == "~" || path.hasPrefix("~/") { return path }
+    let components = path.split(separator: "/").suffix(2)
+    return "OUT:" + components.map { maskedComponent(String($0)) }.joined(separator: "/")
+}
+
+private func urlRecord(_ url: URL) -> [String: Any] {
+    let path = url.path
+    let encoded = path.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed)
+    let trailingSlash = url.hasDirectoryPath && !path.hasSuffix("/") ? "/" : ""
+    return [
+        "isFileURL": url.isFileURL,
+        "hasDirectoryPath": url.hasDirectoryPath,
+        "path": maskedPath(path),
+        "matchesFileURLSpelling": encoded.map { url.absoluteString == "file://" + $0 + trailingSlash } ?? false,
+    ]
+}
+
+private func errorRecord(_ error: Error) -> [String: Any] {
+    let error = error as NSError
+    var record: [String: Any] = [
+        "domain": error.domain,
+        "code": error.code,
+        "userInfoKeys": error.userInfo.keys.sorted(),
+    ]
+    if let path = error.userInfo[NSFilePathErrorKey] as? String {
+        record["filePath"] = maskedPath(path)
+    }
+    return record
+}
+
+func probe_Foundation_SandboxDirectories_lookup_downloads(_ r: Recorder) {
+    let directory: FileManager.SearchPathDirectory = .downloadsDirectory
+    let domains: [(String, FileManager.SearchPathDomainMask)] = [
+        ("user", .userDomainMask), ("local", .localDomainMask), ("system", .systemDomainMask),
+    ]
+    let manager = FileManager.default
+    let appropriate: URL? = nil
+    for (label, domain) in domains {
+        let lookup = Result { try manager.url(for: directory, in: domain, appropriateFor: appropriate, create: false) }
+        let initializer = Result { try URL(for: directory, in: domain) }
+        let matches: Bool
+        switch (lookup, initializer) {
+        case let (.success(url), .success(other)):
+            matches = url == other
+        case let (.failure(error), .failure(other)):
+            matches = NSDictionary(dictionary: errorRecord(error)).isEqual(to: errorRecord(other))
+        default:
+            matches = false
+        }
+        switch lookup {
+        case let .success(url):
+            r.record(label, urlRecord(url))
+            let urls = manager.urls(for: directory, in: domain)
+            r.record(label + "MatchesFirst", url == urls.first)
+            r.record(label + "MatchesLast", url == urls.last)
+        case let .failure(error):
+            r.record(label, errorRecord(error))
+        }
+        r.record(label + "MatchesInitializer", matches)
+        if !matches {
+            switch initializer {
+            case let .success(url): r.record(label + "Initializer", urlRecord(url))
+            case let .failure(error): r.record(label + "Initializer", errorRecord(error))
+            }
+        }
+    }
+}
