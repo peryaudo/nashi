@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/pow_int_min_plus_one_base_zero",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "is_nan",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "exponent",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ea45b73fe7ffb706b817fe104e7ffea5d2a4dcc5b06c491ec860387ccc942d9"
+}
