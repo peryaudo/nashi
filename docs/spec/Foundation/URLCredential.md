@@ -505,8 +505,11 @@ Probe IDs below are relative to `Foundation/URLCredential`.
 
 - Stable full XML for multiple error user-info entries and for challenges
   carrying a response. The simulator runs disagreed, and the unstable probes
-  were discarded. Nashi orders user-info entries by key and uses its earlier
-  keyed representation for a challenge with a response.
+  were discarded. To settle the layout, capture the keyed archive for a
+  challenge with an HTTP failure response and for an error with two string
+  entries, recording field order and shared objects. The same archive capture
+  is needed for a single URL or underlying error in user info. Nashi traps
+  when encoding these cases.
 - Whether `.permanent` or `.synchronizable` puts the credential in the keychain at creation:
   would need reading the keychain or `URLCredentialStorage`, which this area does not cover;
   settled by a probe of `URLCredentialStorage.shared.credentials(for:)` after making such a
@@ -531,11 +534,6 @@ can name `SecTrust` and `SecIdentity`, as recorded in `docs/known-gaps.md`. Thes
 `c_identity_password`, `compile_URLCredential_identity`, `compile_URLCredential_init_trust`,
 `compile_URLCredential_init_forTrust`, `compile_URLCredential_init_identity_certificates_persistence`,
 and `compile_URLProtectionSpace_serverTrust`.
-
-The target's area judge reported 259 of 267 public probes passing. The six probes above failed
-to build at the `Security` import. `e_copy_credential` and `e_copy_space` differed in their
-Swift reflected class names. The copy probes that record identity, equality and
-`NSStringFromClass` passed, as did the recorded XML archive comparisons.
 
 The holdout repeats public observations with other inputs for password credentials (empty
 strings, Unicode, persistence and certificates), invalid persistence integers, host and proxy

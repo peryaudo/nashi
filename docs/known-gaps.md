@@ -448,9 +448,12 @@ can acquire it first. The simulator golden records `returned` followed by
   `e_copy_credential_class` and `e_copy_space_class`, which record those three values.
 - 2026-12-14 `Foundation/URLCredential`: Simulator runs disagreed on captures
   of challenges with a response or multiple error user-info entries. Those
-  unstable probes were discarded. Challenges with a response or error
-  user-info values outside strings and numeric scalars use
-  Nashi's earlier keyed representation.
+  unstable probes were discarded. Encoding a challenge with a response, more
+  than one error user-info entry, or a user-info value outside strings and
+  numeric scalars traps. `a_challenge_with_response_error`,
+  `a_restore_challenge_all_members`, `a_restore_challenge_response_only` and
+  `a_restore_challenge_error_user_info_two_strings` require stable oracle
+  observations of those layouts.
 
 
 ## ObjC runtime (`ThirdParty/objc4`, the ELF port)
