@@ -107,11 +107,9 @@ THIRD_PARTY_NOTICES.md:
   CFStringEncodingConverter.c, CFBuiltinConverters.c and Sources/Foundation/NSString.swift also supply
   String's folding, localized comparison and formatting, transforms,
   non-lossy ASCII length, character sets, Latin precomposition and substitution,
-  Windows Latin 1 tables and option values (StringICU.swift,
-  CFStringMembers.swift and CFStringComparison.swift in the same Foundation
-  directory). CFString.c also supplies the ICU setup in
-  ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFStringLocalizedFormat.swift.
-  Sources/CoreFoundation/CFBasicHash.c, for the
+  and option values (StringICU.swift, CFStringMembers.swift,
+  CFStringLocalizedFormat.swift and CFStringComparison.swift in the same
+  Foundation directory). Sources/CoreFoundation/CFBasicHash.c, for the
   sizes and capacities of the hash table of NSDictionary and the set
   classes and how it grows, shrinks and is made again (CFBasicHash.m of
   the same directory); Sources/CoreFoundation/CFLocaleIdentifier.c, for

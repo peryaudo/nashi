@@ -249,7 +249,8 @@ extension String {
                 return Array("(null)".utf8)
             }
             let bytes = filled(percent + [conversion]) { formatPointer($0, $1, $2, pointer) }
-            return Array(String(bytes: bytes, encoding: .macOSRoman)!.utf8)
+            let units = bytes.withUnsafeBytes { decodeText($0, .macRoman)! }
+            return Array(String(decoding: units, as: UTF16.self).utf8)
         case UInt8(ascii: "p"):
             // A pointer is its address in base 16 after `0x`. The C library prints one that is
             // not null so and writes a word for the null one, which is printed here.
@@ -263,8 +264,6 @@ extension String {
             if let locale, let point = bytes.firstIndex(of: UInt8(ascii: ".")) {
                 if let separator = locale.decimalSeparator {
                     bytes.replaceSubrange(point...point, with: separator.utf8)
-                } else if locale.groupingSeparator == nil {
-                    bytes.remove(at: point)
                 }
             }
             return bytes

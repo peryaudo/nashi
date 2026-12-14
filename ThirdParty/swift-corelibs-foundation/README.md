@@ -32,12 +32,12 @@ Of the row CFString, the string functions behind `NSString` and `StringProtocol`
   `CFStringTransform.c` for ICU identifiers, `CFUniChar.c` for newlines, `CFString.c` for padding,
   folding, normalization and formatting, `CFStringEncodings.c` for non-lossy ASCII length,
   `CFStringUtilities.c` for localized comparison and
-  `CFBuiltinConverters.c` for Windows Latin 1 and the Latin combining set, with
+  `CFBuiltinConverters.c` for the Latin combining set, with
   `CFStringEncodingConverter.c` for composition and lossy conversion of those marks.
-  String formatting uses printf when the locale reports neither separator,
-  as recorded in String.md under “Locale spelling, explicit numbering and grouping widths.”
 - `StringICU.swift` uses `CFStringTransform.c`, `CFStringUtilities.c` and `CFString.c` for
-  transliteration, collation, normalization and localized number formatting.
+  transliteration, collation and normalization.
+- `CFStringLocalizedFormat.swift` uses `CFString.c` for localized number formatting
+  with ICU symbols and grouping widths.
 
 - `CFStringComparison.swift`, from `CFString.c` (`CFStringCompareWithOptionsAndLocale`,
   `CFStringFindWithOptionsAndLocale`, `__CFStringFoldCharacterClusterAtIndex`) and

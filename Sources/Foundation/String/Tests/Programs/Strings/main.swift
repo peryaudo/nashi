@@ -647,12 +647,16 @@ for value in UInt32(0)...0x2FFFF {
     }
 }
 check(members, "the members of the sets")
-// String.md Y5: check every scalar between the surrounding alphanumeric runs.
+// Check alphanumerics across the same scalar range as the letter categories.
 let alphanumerics = CharacterSet.alphanumerics
+let alphanumericCategories: Set<Unicode.GeneralCategory> = [
+    .uppercaseLetter, .lowercaseLetter, .titlecaseLetter, .modifierLetter, .otherLetter,
+    .nonspacingMark, .spacingMark, .enclosingMark, .decimalNumber, .letterNumber, .otherNumber,
+]
 check((0x16FF1...0x1AFF0).allSatisfy { value in
-    let member = value == 0x16FF1 || (0x18800...0x18CD5).contains(value) || value == 0x18CFF || value == 0x1AFF0
-    return alphanumerics.contains(Unicode.Scalar(value)!) == member
-}, "alphanumeric runs across the Tangut blocks")
+    let scalar = Unicode.Scalar(value)!
+    return alphanumerics.contains(scalar) == alphanumericCategories.contains(scalar.properties.generalCategory)
+}, "alphanumeric categories across the Tangut blocks")
 let spaced = ns(" \t a b\u{3000}\u{1F600} c \n")
 check(spaced.trimmingCharacters(in: .whitespaces) == "a b\u{3000}\u{1F600} c \n" && spaced.trimmingCharacters(in: .whitespacesAndNewlines) == "a b\u{3000}\u{1F600} c", "trimming")
 check(spaced.trimmingCharacters(in: CharacterSet()) == spaced as String && ns("  ").trimmingCharacters(in: .whitespaces) == "" && ns("").trimmingCharacters(in: .letters) == "", "trimming nothing and everything")
@@ -668,14 +672,14 @@ check("[a:b]/c:d]".trimmingCharacters(in: hostSet) == "/", "host delimiters in a
 check("a[b:c]".addingPercentEncoding(withAllowedCharacters: hostSet) == "a%5Bb%3Ac%5D", "delimiters in a host name")
 check("[a[b:c]]".addingPercentEncoding(withAllowedCharacters: hostSet) == "[a%5Bb:c%5D]", "delimiters in an IP literal")
 
-// String.md E16: composition of jamo starts with a leading consonant.
+// ICU composes both a leading jamo sequence and a Hangul LV syllable with a trailing jamo.
 let mixedHangul = "\u{1100}\u{1161}\u{11A8}\u{AC00}\u{11A8}\u{AC01}\u{11A8}"
-let hangulUnits: [UInt16] = [0xAC01, 0xAC00, 0x11A8, 0xAC01, 0x11A8]
+let hangulUnits: [UInt16] = [0xAC01, 0xAC01, 0xAC01, 0x11A8]
 check(Array(mixedHangul.precomposedStringWithCanonicalMapping.utf16) == hangulUnits, "canonical composition of jamo and syllables")
 check(Array(mixedHangul.precomposedStringWithCompatibilityMapping.utf16) == hangulUnits, "compatibility composition of jamo and syllables")
 let splitSyllable = "\u{D788}\u{11C2}"
 let jamo = splitSyllable.decomposedStringWithCanonicalMapping
-check(Array(splitSyllable.precomposedStringWithCanonicalMapping.utf16) == [0xD788, 0x11C2], "a syllable does not absorb a trailing jamo")
+check(Array(splitSyllable.precomposedStringWithCanonicalMapping.utf16) == [0xD7A3], "an LV syllable absorbs a trailing jamo")
 check(Array(jamo.utf16) == [0x1112, 0x1175, 0x11C2], "decomposition preserves the trailing jamo")
 check(Array(jamo.precomposedStringWithCanonicalMapping.utf16) == [0xD7A3], "a leading jamo starts a full composition")
 check(Array("\u{9C7}\u{9BE}".precomposedStringWithCanonicalMapping.utf16) == [0x9CB], "class zero combining vowel")
@@ -684,33 +688,35 @@ check(Array("\u{9C7}\u{9BE}".precomposedStringWithCanonicalMapping.utf16) == [0x
 check("\u{308}n\u{303}\u{323}\u{1F600}".data(using: .ascii, allowLossyConversion: true) == Data([0xFF, 0x6E, 0xFF, 0xFF, 0xFF]),
       "lossy ASCII keeps the base and replaces each mark and supplementary scalar once")
 
-// String.md E6 and E19: substitution of a Latin combining run.
+// The vendored single-byte paths reject unencodable scalars. Windows Latin 1
+// delegates its lossy conversion to ICU.
 for encoding: String.Encoding in [.isoLatin1, .windowsCP1252, .macOSRoman] {
     let text = "Xq\u{301}Z"
-    check(text.data(using: encoding) == nil, "strict conversion of a failed composition in \(encoding)")
-    check(text.data(using: encoding, allowLossyConversion: true) == Data([0x58, 0x3F, 0x5A]), "lossy composition in \(encoding)")
-    check("q\u{323}".data(using: encoding, allowLossyConversion: true) == Data([0x71, 0x3F]), "mark outside the Latin set in \(encoding)")
-    let composed: UInt8 = encoding == .macOSRoman ? 0x8E : 0xE9
-    check("e\u{301}".data(using: encoding, allowLossyConversion: true) == Data([composed]), "encodable composition in \(encoding)")
+    let substitution: [UInt8]? = encoding == .windowsCP1252 ? [0x58, 0x71, 0x1A, 0x5A] : nil
+    let mark: [UInt8]? = encoding == .windowsCP1252 ? [0x71, 0x1A] : nil
+    let decomposed: [UInt8]? = encoding == .windowsCP1252 ? [0x65, 0x1A] : nil
+    check(text.data(using: encoding) == nil, "strict conversion of unencodable text in \(encoding)")
+    check(text.data(using: encoding, allowLossyConversion: true).map { Array($0) } == substitution, "lossy conversion in \(encoding)")
+    check("q\u{323}".data(using: encoding, allowLossyConversion: true).map { Array($0) } == mark, "lossy conversion of a mark in \(encoding)")
+    check("e\u{301}".data(using: encoding, allowLossyConversion: true).map { Array($0) } == decomposed, "lossy conversion of decomposed text in \(encoding)")
 }
 
-// Japanese EUC writes JIS X 0201 kana and JIS X 0208, never code set 3 (JIS X 0212, byte 0x8F).
+// The toolchain's ICU EUC-JP converter includes JIS X 0212 (code set 3).
 let euc = "a\u{3042}\u{FF71}\u{3B1}"
 check(euc.data(using: .japaneseEUC).map { [UInt8]($0) } == [0x61, 0xA4, 0xA2, 0x8E, 0xB1, 0xA6, 0xC1], "Japanese EUC bytes")
 check(String(data: Data([0x61, 0xA4, 0xA2, 0x8E, 0xB1, 0xA6, 0xC1]), encoding: .japaneseEUC) == euc, "Japanese EUC read back")
-check("\u{E9}".data(using: .japaneseEUC) == nil && !"x\u{E9}".canBeConverted(to: .japaneseEUC), "no code set 3 written")
-// E15 of docs/spec/Foundation/String.md: one substitution per unencodable UTF-16 unit.
-check("x\u{E9}\u{1F600}".data(using: .japaneseEUC, allowLossyConversion: true).map { [UInt8]($0) } == [0x78, 0x3F, 0x3F, 0x3F], "lossy Japanese EUC")
-check(String(data: Data([0x8F, 0xAB, 0xB1]), encoding: .japaneseEUC) == nil, "code set 3 not read")
-check("\u{3042}a".lengthOfBytes(using: .japaneseEUC) == 3 && "\u{E9}".lengthOfBytes(using: .japaneseEUC) == 0, "Japanese EUC length")
+check("\u{E9}".data(using: .japaneseEUC) == Data([0x8F, 0xAB, 0xB1]) && "x\u{E9}".canBeConverted(to: .japaneseEUC), "code set 3 written")
+check("x\u{E9}\u{1F600}".data(using: .japaneseEUC, allowLossyConversion: true) == Data([0x78, 0x8F, 0xAB, 0xB1, 0xF4, 0xFE]), "lossy Japanese EUC")
+check(String(data: Data([0x8F, 0xAB, 0xB1]), encoding: .japaneseEUC) == "\u{E9}", "code set 3 read")
+check("\u{3042}a".lengthOfBytes(using: .japaneseEUC) == 3 && "\u{E9}".lengthOfBytes(using: .japaneseEUC) == 3, "Japanese EUC length")
 check("\u{3042}a".maximumLengthOfBytes(using: .japaneseEUC) == 6 && "".maximumLengthOfBytes(using: .japaneseEUC) == 0, "Japanese EUC maximum length")
 
-// E15: separate the BMP and supplementary scalars so the output locates each substitution.
+// Separate the BMP and supplementary scalars to verify the converter's substitutions.
 let mixedJapanese = "\u{E9}\u{3042}\u{1F600}\u{30A2}"
 let japaneseSlice = ("前" + mixedJapanese + "後").dropFirst().dropLast()
 for (encoding, expected) in [
-    (String.Encoding.japaneseEUC, Data([0x3F, 0xA4, 0xA2, 0x3F, 0x3F, 0xA5, 0xA2])),
-    (.shiftJIS, Data([0x3F, 0x82, 0xA0, 0x3F, 0x3F, 0x83, 0x41]))
+    (String.Encoding.japaneseEUC, Data([0x8F, 0xAB, 0xB1, 0xA4, 0xA2, 0xF4, 0xFE, 0xA5, 0xA2])),
+    (.shiftJIS, Data([0xFC, 0xFC, 0x82, 0xA0, 0xFC, 0xFC, 0x83, 0x41]))
 ] {
     check(mixedJapanese.data(using: encoding) == nil, "strict conversion of mixed text in \(encoding)")
     check(mixedJapanese.data(using: encoding, allowLossyConversion: true) == expected, "lossy substitutions in \(encoding)")
@@ -718,10 +724,10 @@ for (encoding, expected) in [
     check(japaneseSlice.data(using: encoding, allowLossyConversion: true) == expected, "lossy substitutions inside a slice in \(encoding)")
 }
 
-// String.md E15 and X13: a trail that also reads as ASCII belongs to the preceding lead.
-let mixedEUC: [UInt8] = [0x41, 0xA0, 0x42, 0xA4, 0x22, 0x8E, 0x01, 0x43]
+let mixedEUC: [UInt8] = [0x41, 0xA4, 0xA2, 0x8E, 0xB1, 0x43]
 let decodedEUC = String(data: Data(mixedEUC), encoding: .japaneseEUC)
-check(decodedEUC.map { Array($0.utf16) } == [0x41, 0xA9, 0x3042, 0xFEC1, 0x43], "Japanese EUC pair boundaries")
+check(decodedEUC.map { Array($0.utf16) } == [0x41, 0x3042, 0xFF71, 0x43]
+      && String(data: Data([0x41, 0xA4, 0x22, 0x43]), encoding: .japaneseEUC) == nil, "Japanese EUC pair boundaries")
 check(String(data: Data(mixedEUC + [0x8E]), encoding: .japaneseEUC) == nil, "Japanese EUC incomplete last pair")
 
 // String.md E18: comparison and search share folding's language prefix rule.

@@ -11,7 +11,7 @@
 // `Sources/CoreFoundation/CFString.c` (padding, folding, normalization and formatting),
 // `Sources/CoreFoundation/CFStringEncodings.c` (non-lossy ASCII length),
 // `Sources/CoreFoundation/CFStringUtilities.c` (localized comparison) and
-// `Sources/CoreFoundation/CFBuiltinConverters.c` (Windows Latin 1 and combining characters),
+// `Sources/CoreFoundation/CFBuiltinConverters.c` (the Latin combining set),
 // `Sources/CoreFoundation/CFStringEncodingConverter.c` (Latin precomposition and substitution).
 // Changed by Nashi to use Swift code unit arrays, the module's comparison flags
 // and the ICU services of StringICU.swift.
@@ -134,9 +134,8 @@ extension StringProtocol {
         case .standard(.utf8): return count * 3
         case .standard(.utf16): return count * 2
         case .standard(.utf32): return count * 4
-        case .standard, .windows1252: return count
-        case .shiftJIS: return count * 2
-        case .japaneseEUC: return count * 3
+        case .standard: return count
+        case .legacy(let encoding): return count * encoding.maximumBytesPerUnit
         case .nonLossyASCII: return count * 6
         }
     }
@@ -159,16 +158,8 @@ extension StringProtocol {
 
     public var precomposedStringWithCompatibilityMapping: String { normalized(.nfkc) }
 
-    /// CFStringNormalize normalizes each character with the marks that follow it on its own,
-    /// so a mark that a compatibility mapping makes from a character of class zero is not
-    /// composed with the character before it.
     private func normalized(_ form: ICU.Form) -> String {
-        let units = nashiUnits
-        var result: [UInt16] = []
-        for cluster in normalizationClusters(units) {
-            result += ICU.normalize(units[cluster], form)
-        }
-        return String(decoding: result, as: UTF16.self)
+        String(decoding: ICU.normalize(nashiUnits[...], form), as: UTF16.self)
     }
 }
 
@@ -210,8 +201,8 @@ extension String {
             return nil
         }
         let (flags, width, precision) = formatFields(layout)
-        let value: ICU.NumberValue
-        let style: ICU.NumberStyle
+        let value: LocalizedFormatNumber.NumberValue
+        let style: LocalizedFormatNumber.NumberStyle
         switch conversion {
         case UInt8(ascii: "d"), UInt8(ascii: "i"):
             value = .integer(integer(signed: true, modifier: modifier, word: word))
@@ -231,7 +222,7 @@ extension String {
         default:
             return nil
         }
-        return ICU.localizedNumber(value, style: style, locale: locale, flags: flags, width: width, precision: precision)
+        return LocalizedFormatNumber.localizedNumber(value, style: style, locale: locale, flags: flags, width: width, precision: precision)
             .map { Array(String(decoding: $0, as: UTF16.self).utf8) }
     }
 }
@@ -289,34 +280,6 @@ func foldText(_ units: [UInt16], _ flags: ComparisonFlags) -> [UInt16] {
     return result
 }
 
-/// The runs of code units CFStringNormalize treats one at a time: a character of combining
-/// class zero with the characters of other classes after it, and with each character of class
-/// zero that is a composable non-base character (memo, E16), and the conjoining jamo
-/// of one Hangul syllable, a leading consonant with its vowel and trailing consonant.
-private func normalizationClusters(_ units: [UInt16]) -> [Range<Int>] {
-    var result: [Range<Int>] = []
-    var start = 0
-    var index = 0
-    var previous: UInt32 = 0
-    while index < units.count {
-        let current = scalar(in: units, at: index)
-        let joins = ICU.combiningClass(current.value) != 0
-            || (current.value >= 0x1161 && current.value <= 0x1175 && previous >= 0x1100 && previous <= 0x1112)
-            || (current.value >= 0x11A8 && current.value <= 0x11C2 && previous >= 0x1161 && previous <= 0x1175 && index - start == 2)
-            || (index > start && isMark(current.value) && ICU.composed(previous, current.value) != nil)
-        if index > start && !joins {
-            result.append(start..<index)
-            start = index
-        }
-        previous = current.value
-        index += current.count
-    }
-    if start < units.count {
-        result.append(start..<units.count)
-    }
-    return result
-}
-
 /// CFStringEncodingIsValidCombiningCharacterForLatin1, shared by ISO Latin 1,
 /// Windows Latin 1 and Mac Roman. Only these marks trigger precomposition.
 private let latinCombiningBitmap: [UInt32] = [0xFBB94010, 0x01800000, 0]
@@ -365,20 +328,4 @@ func latinBytes(_ units: [UInt16], lossy: Bool, encode: (UInt16) -> UInt8?) -> [
         }
     }
     return bytes
-}
-
-/// Bytes 0x80 to 0x9F of Windows Latin 1 as code units; U+FFFD marks a byte with no character.
-let windows1252HighUnits: [UInt16] = [
-    0x20AC, 0xFFFD, 0x201A, 0x0192, 0x201E, 0x2026, 0x2020, 0x2021, 0x02C6, 0x2030, 0x0160, 0x2039, 0x0152, 0xFFFD, 0x017D, 0xFFFD,
-    0xFFFD, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2013, 0x2014, 0x02DC, 0x2122, 0x0161, 0x203A, 0x0153, 0xFFFD, 0x017E, 0x0178,
-]
-
-func windows1252Byte(_ unit: UInt16) -> UInt8? {
-    if unit < 0x80 || (unit > 0x9F && unit <= 0xFF) {
-        return UInt8(unit)
-    }
-    guard unit != 0xFFFD, let offset = windows1252HighUnits.firstIndex(of: unit) else {
-        return nil
-    }
-    return UInt8(0x80 + offset)
 }

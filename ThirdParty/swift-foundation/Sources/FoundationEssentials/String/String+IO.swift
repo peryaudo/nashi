@@ -176,7 +176,6 @@ extension String {
             // ISO Latin 1 bytes are always valid since it's an 8-bit encoding that maps scalars 0x0 through 0xFF
             // Simply extend each byte to 16 bits and decode as UTF-16
             self.init(decoding: bytes.lazy.map { UInt16($0) }, as: UTF16.self)
-        #if !(os(iOS) && canImport(Glibc))
         case .macOSRoman:
             func buildString(_ bytes: UnsafeBufferPointer<UInt8>) -> String {
                 String(unsafeUninitializedCapacity: bytes.count * 3) { buffer in
@@ -193,6 +192,7 @@ extension String {
                 }
             }
             self = bytes.withContiguousStorageIfAvailable(buildString) ?? Array(bytes).withUnsafeBufferPointer(buildString)
+        #if !(os(iOS) && canImport(Glibc))
         case .japaneseEUC:
             // Here we catch encodings that are supported by Foundation Framework
             // but are not supported by corelibs-foundation.
@@ -205,7 +205,7 @@ extension String {
             }
             self = string
         #endif
-        #endif
+#endif
         default:
 #if FOUNDATION_FRAMEWORK
             // In the framework, we can fall back to NS/CFString to handle more esoteric encodings.

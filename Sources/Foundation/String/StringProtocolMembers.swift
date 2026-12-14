@@ -18,25 +18,6 @@
 
 @_spi(SwiftCorelibsFoundation) import FoundationEssentials
 internal import NashiRuntime
-internal import Synchronization
-
-private struct StringSearchPattern: Hashable {
-    let text: String
-    let ignoresCase: Bool
-
-    // String equality reuses a compiled pattern across equivalent scalar spellings (String.md).
-    private static let compiled = Mutex<[Self: Regex<AnyRegexOutput>]>([:])
-
-    func expression() -> Regex<AnyRegexOutput>? {
-        Self.compiled.withLock { expressions in
-            if let existing = expressions[self] { return existing }
-            guard let regex = try? Regex(text) else { return nil }
-            let configured = regex.wordBoundaryKind(.simple).ignoresCase(ignoresCase)
-            expressions[self] = configured
-            return configured
-        }
-    }
-}
 
 extension NSString {
     @frozen
@@ -102,11 +83,11 @@ extension StringProtocol {
 
 extension StringProtocol {
     public func components(separatedBy separator: CharacterSet) -> [String] {
-        nashiObject.components(separatedBy: separator)
+        nashiObject.components(where: separator.holds)
     }
 
     public func trimmingCharacters(in set: CharacterSet) -> String {
-        nashiObject.trimmingCharacters(in: set)
+        nashiObject.trimmingCharacters(where: set.holds)
     }
 
     public func replacingCharacters<T, R>(in range: R, with replacement: T) -> String
@@ -116,53 +97,20 @@ extension StringProtocol {
 
     public func rangeOfCharacter(from aSet: CharacterSet, options mask: String.CompareOptions = [],
                                  range aRange: Range<Self.Index>? = nil) -> Range<Self.Index>? {
-        var range = nashiNSRange(aRange)
-        guard range.length > 0 else { return nil }
-        let units = utf16
-        let end = nashiIndex(range.location + range.length)
-        if end != units.endIndex, isLowSurrogate(UInt32(units[end])),
-           isHighSurrogate(UInt32(units[units.index(before: end)])) {
-            range.length -= 1
+        let text = Substring(self)
+        let scalars = (aRange.map { text[$0] } ?? text).unicodeScalars
+        guard !scalars.isEmpty else { return nil }
+        let backwards = mask.contains(.backwards)
+        let found: String.Index?
+        if mask.contains(.anchored) {
+            let boundary = backwards ? scalars.index(before: scalars.endIndex) : scalars.startIndex
+            found = aSet.contains(scalars[boundary]) ? boundary : nil
+        } else if backwards {
+            found = scalars.lastIndex(where: aSet.contains)
+        } else {
+            found = scalars.firstIndex(where: aSet.contains)
         }
-        var splitStart: Int?
-        var splitStarter: Int?
-        if range.location > 0 {
-            let start = nashiIndex(range.location)
-            if isLowSurrogate(UInt32(units[start])),
-               isHighSurrogate(UInt32(units[units.index(before: start)])) {
-                // A bound inside a following grapheme leaves the initial low surrogate
-                // alone for membership, but a match still starts at the scalar boundary.
-                let base = Substring(self).base
-                let pairEnd = units.index(after: start)
-                let scalarEnd = end.samePosition(in: base.unicodeScalars) ?? base.utf16.index(after: end)
-                if !aSet.usesSupplementaryScalarSearch,
-                   pairEnd.samePosition(in: base) != nil, end > pairEnd,
-                   scalarEnd.samePosition(in: base.unicodeScalars) != nil {
-                    var starter = base.unicodeScalars.index(before: scalarEnd)
-                    while starter > pairEnd, starter.samePosition(in: base) == nil {
-                        base.unicodeScalars.formIndex(before: &starter)
-                    }
-                    let graphemeEnd = base.index(after: starter)
-                    let afterStarter = base.unicodeScalars.index(after: starter)
-                    if afterStarter < graphemeEnd, end < graphemeEnd,
-                       base.unicodeScalars[afterStarter..<graphemeEnd]
-                           .allSatisfy({ isMark($0.value) || $0.value == 0x200D
-                               || $0.properties.isEmojiModifier || $0.properties.isEmoji }) {
-                        splitStart = range.location
-                        splitStarter = nashiOffset(starter)
-                    }
-                }
-                if splitStart == nil {
-                    range.location -= 1
-                    range.length += 1
-                }
-            }
-        }
-        let found = nashiObject.rangeOfCharacter(from: aSet, options: mask, range: range, splitStarter: splitStarter)
-        if let splitStart, found.location == splitStart {
-            return nashiIndexes((splitStart - 1)..<(splitStart + found.length))
-        }
-        return nashiIndexes(found)
+        return found.map { $0..<scalars.index(after: $0) }
     }
 
     public func caseInsensitiveCompare<T>(_ aString: T) -> ComparisonResult where T: StringProtocol {
@@ -300,30 +248,13 @@ extension StringProtocol {
 
     /// The first occurrence of `aString` inside the range, or nil: without a locale as
     /// swift-foundation searches (StringUnlocalizedComparison.swift); with one as the string
-    /// class finds it, with the same locale casing as folding; with
-    /// `regularExpression` prefers Swift Regex without a locale (String memo Y18).
+    /// class finds it, with the same locale casing as folding. Regular expressions use ICU.
     public func range<T>(of aString: T, options mask: String.CompareOptions = [], range searchRange: Range<Self.Index>? = nil,
                          locale: Locale? = nil) -> Range<Self.Index>? where T: StringProtocol {
         let units = nashiUnits, wanted = Array(aString.utf16)
         let range = searchRange.map(nashiOffsets) ?? 0..<units.count
         if mask.contains(.regularExpression) {
-            // Regex search uses only anchoring and case insensitivity (String memo Y18).
-            if locale == nil, let expression = StringSearchPattern(
-                text: String(aString), ignoresCase: mask.contains(.caseInsensitive)
-            ).expression() {
-                let text = Substring(self)[nashiIndexes(range)]
-                if mask.contains(.anchored) {
-                    return text.prefixMatch(of: expression)?.range
-                }
-                return text.firstMatch(of: expression)?.range
-            }
-            // ICU can compile lookbehind and search the range with context from the receiver.
-            var end = range.upperBound
-            if !range.isEmpty, end < units.count, isHighSurrogate(UInt32(units[end - 1])),
-               isLowSurrogate(UInt32(units[end])) {
-                end += 1
-            }
-            let matches = expressionMatches(wanted, in: units, range: range.lowerBound..<end, mask, first: true)
+            let matches = expressionMatches(wanted, in: units, range: range, mask, first: true)
             guard let match = matches.first, let bounds = match[0] else { return nil }
             return nashiIndexes(bounds)
         }
@@ -347,12 +278,7 @@ extension StringProtocol {
         var found: [(range: Range<Int>, text: [UInt16])] = []
         if options.contains(.regularExpression) {
             // Regex replacement uses only anchoring and case insensitivity (String memo X24).
-            var end = range.upperBound
-            if !range.isEmpty, end < units.count, isHighSurrogate(UInt32(units[end - 1])),
-               isLowSurrogate(UInt32(units[end])) {
-                end += 1
-            }
-            for match in expressionMatches(wanted, in: units, range: range.lowerBound..<end, options, first: false) {
+            for match in expressionMatches(wanted, in: units, range: range, options, first: false) {
                 found.append((match[0]!, expandTemplate(inserted, match: match, in: units)))
             }
         } else {
@@ -508,17 +434,17 @@ private func expandTemplate(_ template: [UInt16], match: [Range<Int>?], in units
 // MARK: Encodings
 
 /// The encodings of String.Encoding that the members of this file convert to: those of the
-/// string class, Windows Latin 1 (CFStringMembers.swift), Shift JIS and Japanese EUC (the oracle's
-/// tables, StringJapanese.swift), and the non-lossy ASCII, which writes every character. Any other encoding is not implemented.
+/// string class, Windows Latin 1, Shift JIS and Japanese EUC (toolchain ICU), and the non-lossy ASCII, which writes every character. Any other encoding is not implemented.
 enum StringConversion {
     case standard(StringEncoding)
-    case windows1252, shiftJIS, japaneseEUC, nonLossyASCII
+    case legacy(ICUStringEncoding)
+    case nonLossyASCII
 
     init(_ encoding: String.Encoding, for api: String) {
         switch encoding {
-        case .windowsCP1252: self = .windows1252
-        case .shiftJIS: self = .shiftJIS
-        case .japaneseEUC: self = .japaneseEUC
+        case .windowsCP1252: self = .legacy(.windows1252)
+        case .shiftJIS: self = .legacy(.shiftJIS)
+        case .japaneseEUC: self = .legacy(.japaneseEUC)
         case .nonLossyASCII: self = .nonLossyASCII
         case .ascii, .utf8, .isoLatin1, .macOSRoman, .utf16, .utf16BigEndian, .utf16LittleEndian, .utf32, .utf32BigEndian, .utf32LittleEndian:
             self = .standard(StringEncoding(encoding.rawValue, for: api))
@@ -542,12 +468,8 @@ enum StringConversion {
             default:
                 return encodeText(units, encoding, lossy: lossy, external: external)
             }
-        case .windows1252:
-            return latinBytes(units, lossy: lossy, encode: windows1252Byte)
-        case .shiftJIS:
-            return JapaneseTable.shiftJIS.encode(units, lossy: lossy)
-        case .japaneseEUC:
-            return JapaneseTable.japaneseEUC.encode(units, lossy: lossy)
+        case .legacy(let encoding):
+            return encoding.encode(units, lossy: lossy)
         case .nonLossyASCII:
             return encodeNonLossyASCII(units)
         }
@@ -557,20 +479,8 @@ enum StringConversion {
         switch self {
         case .standard(let encoding):
             return decodeText(bytes, encoding)
-        case .windows1252:
-            var units: [UInt16] = []
-            for byte in bytes {
-                let unit = byte < 0x80 || byte > 0x9F ? UInt16(byte) : windows1252HighUnits[Int(byte) - 0x80]
-                guard unit != 0xFFFD else {
-                    return nil
-                }
-                units.append(unit)
-            }
-            return units
-        case .shiftJIS:
-            return JapaneseTable.shiftJIS.decode(bytes)
-        case .japaneseEUC:
-            return JapaneseTable.japaneseEUC.decode(bytes)
+        case .legacy(let encoding):
+            return encoding.decode(bytes)
         case .nonLossyASCII:
             nashiUnimplemented("String.Encoding.nonLossyASCII")
         }

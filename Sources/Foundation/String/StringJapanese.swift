@@ -1,116 +1,79 @@
 // SPDX-License-Identifier: Apache-2.0
-// Shift JIS and Japanese EUC by the tables the oracle recorded (StringJapaneseTables.swift;
-// docs/spec/Foundation/String.md, E15).
+// Legacy string conversions use the toolchain's ICU (String.md, ADR-0156).
 
-/// One of the two Japanese encodings: what each byte and each pair of bytes reads as, and the
-/// bytes each code unit is written as.
-struct JapaneseTable {
-    private var singles: [UInt8: UInt16] = [:]
-    private var pairs: [UInt16: UInt16] = [:]
-    private var written: [UInt16: [UInt8]] = [:]
+internal import _FoundationICU
 
-    static let shiftJIS = JapaneseTable(decoding: shiftJISDecodingText, encoding: shiftJISEncodingText)
-    static let japaneseEUC: JapaneseTable = {
-        var table = JapaneseTable(decoding: japaneseEUCDecodingText, encoding: japaneseEUCEncodingText)
-        // E15: the JIS rows ignore the trail's high bit. The other two rows use all 256 trails.
-        for (code, unit) in table.pairs {
-            table.pairs[code & ~0x80] = unit
-        }
-        for trail in UInt16(0)...0xFF {
-            table.pairs[0x8E00 | trail] = 0xFEC0 + trail
-            table.pairs[0xA000 | trail] = 0x00A9
-        }
-        return table
-    }()
+enum ICUStringEncoding: String {
+    case windows1252 = "windows-1252"
+    case shiftJIS = "Shift_JIS"
+    case japaneseEUC = "EUC-JP"
 
-    private init(decoding: String, encoding: String) {
-        for line in decoding.split(separator: "\n") {
-            let parts = line.split(separator: ":")
-            let code = UInt16(parts[0], radix: 16)!
-            let values = Array(parts[1].utf8)
-            for offset in 0..<(values.count / 4) {
-                let digits = String(decoding: values[(offset * 4)..<(offset * 4 + 4)], as: UTF8.self)
-                guard let unit = UInt16(digits, radix: 16) else {
-                    continue
-                }
-                if parts[0].count == 2 {
-                    singles[UInt8(code) + UInt8(offset)] = unit
-                } else {
-                    pairs[code + UInt16(offset)] = unit
-                }
-            }
+    var maximumBytesPerUnit: Int {
+        var status = U_ZERO_ERROR
+        guard let converter = swift_ucnv_open(rawValue, &status) else {
+            preconditionFailure("The toolchain's ICU is missing the \(rawValue) converter")
         }
-        for entry in encoding.split(whereSeparator: { $0 == ";" || $0 == "\n" }) {
-            let parts = entry.split(separator: ":")
-            let digits = Array(parts[1].utf8)
-            written[UInt16(parts[0], radix: 16)!] = stride(from: 0, to: digits.count, by: 2).map {
-                UInt8(String(decoding: digits[$0..<($0 + 2)], as: UTF8.self), radix: 16)!
-            }
-        }
+        defer { swift_ucnv_close(converter) }
+        return Int(swift_ucnv_getMaxCharSize(converter))
     }
 
-    /// The code units of the bytes: a byte that reads as a character alone is that character,
-    /// any other starts a pair with the byte after it; nil where a byte or pair is no text.
     func decode(_ bytes: UnsafeRawBufferPointer) -> [UInt16]? {
-        var units: [UInt16] = []
-        var index = 0
-        while index < bytes.count {
-            if let unit = singles[bytes[index]] {
-                units.append(unit)
-                index += 1
-            } else if index + 1 < bytes.count, let unit = pairs[UInt16(bytes[index]) << 8 | UInt16(bytes[index + 1])] {
-                units.append(unit)
-                index += 2
-            } else {
-                return nil
-            }
+        if self == .windows1252 {
+            // Share the strict code-page decoder's rejection of undefined bytes.
+            return decodePropertyListText(bytes, codePage: 1252)
         }
-        return units
+        return decodeICUText(bytes, encoding: rawValue)
     }
 
-    /// The bytes of the code units; a unit the table does not write (each half of a surrogate
-    /// pair among them) is a question mark when `lossy` and makes the result nil otherwise.
     func encode(_ units: [UInt16], lossy: Bool) -> [UInt8]? {
-        var bytes: [UInt8] = []
-        var remaining = units[...]
-        let voicingMarks: ClosedRange<UInt16> = 0x3099...0x309A
-        if lossy, let first = remaining.first, voicingMarks.contains(first) {
-            // A leading mark is replaced on its own. The rest of the initial run
-            // shares a replacement in both Japanese encodings (String.md).
-            remaining.removeFirst()
-            bytes.append(0x3F)
-            if let next = remaining.first, voicingMarks.contains(next) {
-                remaining = remaining.drop(while: voicingMarks.contains)
-                bytes.append(0x3F)
+        var status = U_ZERO_ERROR
+        guard let converter = swift_ucnv_open(rawValue, &status) else { return nil }
+        defer { swift_ucnv_close(converter) }
+        if !lossy {
+            swift_ucnv_setFromUCallBack(converter, swift_UCNV_FROM_U_CALLBACK_STOP, nil, nil, nil, &status)
+        }
+        guard status.rawValue <= 0, let count = Int32(exactly: units.count) else { return nil }
+        guard count > 0 else { return [] }
+        let size = swift_ucnv_fromUChars(converter, nil, 0, units, count, &status)
+        guard size >= 0, status == U_BUFFER_OVERFLOW_ERROR || status.rawValue <= 0 else { return nil }
+        status = U_ZERO_ERROR
+        var bytes = [UInt8](repeating: 0, count: Int(size))
+        let written = bytes.withUnsafeMutableBufferPointer { output in
+            output.withMemoryRebound(to: CChar.self) {
+                swift_ucnv_fromUChars(converter, $0.baseAddress, size, units, count, &status)
             }
         }
-        while let unit = remaining.popFirst() {
-            if let mark = remaining.first, voicingMarks.contains(mark), !voicingMarks.contains(unit) {
-                remaining.removeFirst()
-                let afterMarks = remaining.drop(while: voicingMarks.contains)
-                let baseBytes = written[unit]
-                // String.md: a canonical pair can encode, but trailing voicing marks
-                // cause that conversion to fail. An unencodable base has its own replacement.
-                if let composed = ICU.composed(UInt32(unit), UInt32(mark)),
-                   let composedUnit = UInt16(exactly: composed), let composedBytes = written[composedUnit] {
-                    guard afterMarks.startIndex == remaining.startIndex else { return nil }
-                    bytes += composedBytes
-                } else {
-                    guard lossy else { return nil }
-                    if baseBytes == nil {
-                        bytes.append(0x3F)
-                    }
-                    bytes.append(0x3F)
-                }
-                remaining = afterMarks
-            } else if let unitBytes = written[unit] {
-                bytes += unitBytes
-            } else if lossy {
-                bytes.append(0x3F)
-            } else {
-                return nil
-            }
-        }
+        guard status.rawValue <= 0, written == size else { return nil }
         return bytes
     }
+}
+
+/// Decode the whole buffer with ICU, rejecting malformed or unmappable input.
+func decodeICUText(_ bytes: UnsafeRawBufferPointer, encoding name: String) -> [UInt16]? {
+    var status = U_ZERO_ERROR
+    guard let converter = swift_ucnv_open(name, &status) else { return nil }
+    defer { swift_ucnv_close(converter) }
+    swift_ucnv_setToUCallBack(converter, swift_UCNV_TO_U_CALLBACK_STOP, nil, nil, nil, &status)
+    guard status.rawValue <= 0 else { return nil }
+    let input = bytes.bindMemory(to: CChar.self)
+    guard !input.isEmpty, let start = input.baseAddress else { return [] }
+    let end = start + input.count
+    var source: UnsafePointer<CChar>? = start
+    var result: [UInt16] = []
+    // Keep incomplete multibyte characters and shift state in the same converter.
+    let chunk = 4096
+    var buffer = [UInt16](repeating: 0, count: min(input.count, chunk))
+    repeat {
+        let limit = source! + min(end - source!, chunk)
+        status = U_ZERO_ERROR
+        let written = buffer.withUnsafeMutableBufferPointer { output in
+            var target = output.baseAddress
+            swift_ucnv_toUnicode(converter, &target, output.baseAddress! + output.count,
+                                 &source, limit, nil, limit == end ? 1 : 0, &status)
+            return target! - output.baseAddress!
+        }
+        guard status.rawValue <= 0 || status == U_BUFFER_OVERFLOW_ERROR else { return nil }
+        result.append(contentsOf: buffer.prefix(written))
+    } while source != end || status == U_BUFFER_OVERFLOW_ERROR
+    return result
 }

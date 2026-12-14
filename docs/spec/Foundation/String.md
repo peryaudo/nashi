@@ -204,7 +204,9 @@ library or ICU, at their Unicode version.
 Some goldens disagree with these definitions, and those probes become [G] known gaps. Y5
 records Todhri letters U+105C0 to U+105F3, which are Lo, as no members of `letters` or
 `alphanumerics`. That difference comes from the Unicode version, which is general text
-behavior.
+behavior. The Swift sets use the standard library's categories. The existing
+`NSString` methods retain their membership rules from the public probes in
+[NSString.md](NSString.md), A19 and A38.
 
 ### Unspecified, oracle answers and the target's notes
 
@@ -1700,8 +1702,11 @@ release 5.4); `THIRD_PARTY_NOTICES.md` records the sources. The shared compariso
 `CFStringMembers.swift` and `StringICU.swift` live under `ThirdParty/swift-corelibs-foundation/Sources/Foundation/`.
 The unlocalized comparison and percent-encoding files live under `ThirdParty/swift-foundation/Sources/Foundation/`.
 
-- The string class's engines (`Foundation/NSString`): `components(separatedBy:)` with a set,
-  `trimmingCharacters(in:)`, `replacingCharacters(in:with:)`, `rangeOfCharacter`,
+- The string class shares the engines for `components(separatedBy:)` with a set,
+  `trimmingCharacters(in:)` and `replacingCharacters(in:with:)`. The first two use the
+  Swift sets' Unicode categories for `StringProtocol`. `rangeOfCharacter` searches the
+  sliced Unicode scalar view as in swift-foundation's `StringProtocol+Essentials.swift`
+  and `String+Comparison.swift`. The string class also supplies the engines for
   `caseInsensitiveCompare(_:)`, `commonPrefix(with:options:)` (composed character sequences, or
   Unicode scalars with `literal`), `folding` (CFStringFold: the clusters folded with only the
   case, diacritic and width options), `replacingOccurrences` without `regularExpression`, and
@@ -1712,35 +1717,25 @@ The unlocalized comparison and percent-encoding files live under `ThirdParty/swi
   search two more, which this order and search give: `compare_locale` (`noLocale`: `"\u{E4}"`
   after `"z"`), `compare_non_bmp` (`literalEmojiVsBMP`: U+1F600 after U+FF5E), and
   `range_partial_grapheme` (`markOnly` null), `range_zwj_sequence` (`firstPerson` null).
-- Regex search uses Swift Regex on the search slice with grapheme semantics
-  (E3), following the matcher and word boundary mode in swift-foundation's
-  `String+Comparison.swift` and `RegexPatternCache.swift`.
 - ICU (`StringICU.swift`, linked from `_FoundationICU`): `applyingTransform` (each constant's
   raw value is its Core Foundation constant name and stands for the ICU identifier of
   `__CFStringTransformNameMap`), word and sentence pieces of `enumerateSubstrings`, the
-  collator of a comparison with a locale (`__CompareTextDefault`), regex replacement, NFC, NFKC
-  and NFKD (each character with the marks after it normalized on its own, as
-  CFStringNormalize does), and the numbers of a format with a locale
-  (`__CFStringFormatLocalizedNumber`).
+  collator of a comparison with a locale (`__CompareTextDefault`), regex search and replacement,
+  and NFC, NFKC and NFKD over the entire string. Localized formatting uses the vendored
+  `CFStringLocalizedFormat.swift` and the ICU formatter's locale data.
 - Encodings: `lengthOfBytes`, `maximumLengthOfBytes` (the length in UTF-16 code units times 3
   for UTF-8, 2 for UTF-16, 4 for UTF-32, 6 for non-lossy ASCII, as
   `CFStringGetMaximumSizeForEncoding` in `CFString.c` does; 2 for Shift JIS and 3 for Japanese
   EUC, where the simulator contradicts that function's default of 1 (E12, E14); 1 for the
   others, Windows Latin 1 among them),
-  `canBeConverted`; Windows Latin 1 from the tables of `CFBuiltinConverters.c`; Shift JIS and
-  Japanese EUC by the toolchain's ICU converters under ADR-0156 (the tables the oracle
+  `canBeConverted`; Windows Latin 1, Shift JIS and Japanese EUC use the toolchain's
+  ICU converters under ADR-0156 (the tables the oracle
   recorded whole, E15, are no longer used). E13 to E15 record that the simulator's Japanese EUC
   writes ASCII, JIS X 0201 kana and JIS X 0208 and rejects 0x8F as a lead byte. Where ICU
-  differs, the probe is a known gap. The encodings
-  of one byte per character compose a letter with its marks where that gives one character of
-  the encoding. swift-foundation hands what it has no code for to
-  `_cfStringEncodingConvert` and `_cfMakeStringFromBytes`, which Nashi's `Foundation` replaces
-  (`@_dynamicReplacement`); on the target it also hands ISO Latin 1, Mac OS Roman and Japanese
-  EUC to the first, and Mac OS Roman and Japanese EUC to the second
-  (`ThirdParty/swift-foundation/README.md`, `string-data-cf-encodings`): upstream's own table reads byte 0x80 of
-  Mac OS Roman as U+00A0, where the simulator reads U+00C4 (`macOSRoman_decode_single_bytes`),
-  and upstream hands Japanese EUC to an ICU converter, which on the target read no input of
-  `euc_jp_decode_single_bytes` as text, ASCII included.
+  differs, the probe is a known gap. The ICU converters report maximum widths of two
+  and three bytes respectively. String uses swift-foundation's ISO Latin 1, Mac OS Roman,
+  ASCII and non-lossy ASCII paths. Windows Latin 1 and Japanese conversions use Nashi's
+  replacements for `_cfStringEncodingConvert` and `_cfMakeStringFromBytes`.
 - `String` conforms to `CVarArg` by the string object it bridges to, autoreleased.
 
 Answered by the oracle run (public goldens), as the implementation uses them:
@@ -2085,9 +2080,8 @@ Oracle results for the target:
   For `fr_FR`, `%05d` groups `00` and `007` with U+202F, while nil locale gives `00007`
   (`format_locale_flags_mixed`). See E8 for `%@` with an `NSNumber`.
   For `fr_CH` and `de_CH`, `%ld|%ld` groups both signs with U+2019
-  (`format_locale_integer_grouping_swiss`). Nashi takes separators from
-  `Locale`, which uses the recorded default locale symbols in “Format symbols
-  of each locale identifier.” The probes
+  (`format_locale_integer_grouping_swiss`). Nashi takes locale symbols and grouping
+  widths from ICU. The probes
   `format_locale_swiss_separators_french`, `format_locale_swiss_separators_german`
   and `format_locale_swiss_separators_italian` record both properties and the
   formatted text for each language's default, `arab` and `arabext` numbering.

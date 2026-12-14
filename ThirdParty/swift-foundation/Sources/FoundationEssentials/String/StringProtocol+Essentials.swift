@@ -233,7 +233,7 @@ extension String {
             }
             
             return data + swapped
-#if !FOUNDATION_FRAMEWORK && !(os(iOS) && canImport(Glibc))
+#if !FOUNDATION_FRAMEWORK
         case .isoLatin1:
             // ISO Latin 1 encodes code points 0x0 through 0xFF (a maximum of 2 UTF-8 scalars per ISO Latin 1 Scalar)
             // The UTF-8 count is a cheap, reasonable starting capacity as it is precise for the all-ASCII case and it will only over estimate by 1 byte per non-ASCII character
@@ -254,13 +254,13 @@ extension String {
                     buffer.appendElement(value)
                 }
             }
-#endif
-#if !FOUNDATION_FRAMEWORK && !(os(iOS) && canImport(Glibc))
+#if !(os(iOS) && canImport(Glibc))
         case .japaneseEUC:
             // Here we catch encodings that are supported by Foundation Framework
             // but are not supported by corelibs-foundation.
             // We delegate conversion to ICU.
             return _icuStringEncodingConvert(string: self, using: encoding, allowLossyConversion: allowLossyConversion)
+#endif
 #endif
         default:
 #if FOUNDATION_FRAMEWORK
@@ -317,12 +317,6 @@ extension StringProtocol {
     /// the `String` encoded using a given encoding.
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
     public func data(using encoding: String.Encoding, allowLossyConversion: Bool = false) -> Data? {
-#if !FOUNDATION_FRAMEWORK
-        if encoding == .nonLossyASCII || (encoding == .ascii && allowLossyConversion),
-           let data = _cfStringEncodingConvert(string: String(self), using: encoding.rawValue, allowLossyConversion: allowLossyConversion) {
-            return data
-        }
-#endif
         switch encoding {
         case .utf8:
             return Data(self.utf8)

@@ -949,22 +949,6 @@ directly to FileManager.
 
 Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Directories.swift`, `Sources/FoundationEssentials/URL/URL.swift`.
 
-### `string-data-cf-encodings`
-
-`String.data(using:allowLossyConversion:)` converts to ISO Latin 1 and Mac OS Roman, and hands
-Japanese EUC to ICU, only outside the target, which, as the framework build hands these
-encodings to Core Foundation, hands them to `_cfStringEncodingConvert(string:using:allowLossyConversion:)`;
-likewise `String.init(bytes:encoding:)` reads Mac OS Roman by its own table, and Japanese EUC
-by ICU, only outside the target, which hands both to `_cfMakeStringFromBytes(_:encoding:)`.
-Nashi's `Foundation` replaces those functions (`Sources/Foundation/String/StringProtocolMembers.swift`).
-Upstream's own code writes no lossy conversion, which the oracle records
-(`docs/spec/Foundation/String.md`, `data_iso_latin1_lossy`), its Mac OS Roman table reads byte
-0x80 as U+00A0 where the simulator reads U+00C4, and its hand-off of Japanese EUC to ICU read
-no input as text on the target (memo, "Engines", and E15).
-
-Files changed: `Sources/FoundationEssentials/String/StringProtocol+Essentials.swift`,
-`Sources/FoundationEssentials/String/String+IO.swift`.
-
 ### `string-comparison-and-encoding`
 
 Nashi compiles two adaptations into the Foundation module. `StringUnlocalizedComparison.swift`
@@ -979,37 +963,18 @@ Files changed: none.
 Files added: `Sources/Foundation/StringUnlocalizedComparison.swift`,
 `Sources/Foundation/StringPercentEncoding.swift`.
 
-### `string-protocol-lossy-ascii`
+### `japanese-euc-icu-bridge`
 
-The protocol's lossy ASCII conversion uses the existing Core Foundation
-conversion bridge when available. The concrete `String` overload replaces
-non-ASCII scalars with 0xFF (String.md, Y9).
+On the Nashi target, send Japanese EUC through the Core Foundation encoding hooks.
+The target supplies these hooks and opens the toolchain's ICU converters for Japanese
+EUC and Shift JIS (String.md, ADR-0156).
 
-Files changed: `Sources/FoundationEssentials/String/StringProtocol+Essentials.swift`.
+Files changed: `Sources/FoundationEssentials/String/StringProtocol+Essentials.swift`,
+`Sources/FoundationEssentials/String/String+IO.swift`.
 
-### `string-protocol-non-lossy-ascii`
+### `locale-number-symbols-from-icu`
 
-Route protocol calls to the existing Core Foundation encoding hook for non-lossy ASCII.
-Concrete String retains the scalar conversion in FoundationEssentials. The receiver-specific
-behavior is recorded by `data_non_lossy_ascii_receivers` (Foundation/String).
+Restore the vendored ICU implementation of decimal and grouping separators.
+String formatting also takes grouping widths from its ICU formatter (ADR-0156).
 
-Files changed: `Sources/FoundationEssentials/String/StringProtocol+Essentials.swift`.
-
-### `locale-number-separators`
-
-Use the simulator's recorded default locale separators and observed grouping widths
-for String formatting. Locale keeps ICU symbols for numbering overrides that change
-them. The implementation returns nil separators for explicit Latin numbering where
-Latin is the locale's ICU native numbering system, following the sampled cases. See String.md,
-“Format symbols of each locale identifier.”
-
-Files changed: `Sources/FoundationInternationalization/Locale/Locale_ICU.swift`, `Sources/FoundationInternationalization/Locale/Locale_NumberSeparators.swift`.
-
-### `explicit-native-number-separators`
-
-Use the native numbering system and root separator symbols to identify
-explicit numbering with absent separators. Preserve ICU separators for
-Latin numbering with a region override. See String.md, “Locale spelling,
-explicit numbering and grouping widths.”
-
-Files changed: `Sources/FoundationInternationalization/Locale/Locale_ICU.swift`.
+Files changed: none.

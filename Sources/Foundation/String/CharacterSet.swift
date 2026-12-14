@@ -2,8 +2,6 @@
 // The character set as far as the members of the string types name it, declared from
 // https://developer.apple.com/documentation/foundation/characterset and the pages of the members
 // below (docs/spec/Foundation/NSString.md, D74; docs/spec/Foundation/String.md, "Declarations").
-// The members of the two sets of whitespace beyond the documented categories are the oracle's
-// answers (NSString.md, A19).
 
 public struct CharacterSet: Sendable {
     private indirect enum Members: Sendable {
@@ -14,23 +12,26 @@ public struct CharacterSet: Sendable {
         case inverted(Members)
 
         func holds(_ scalar: UInt32) -> Bool {
+            let category = Unicode.Scalar(scalar)?.properties.generalCategory
             switch self {
             case .scalars(let set):
                 return set.contains(scalar)
             case .whitespaces:
-                return scalar == 0x09 || scalar == 0x200B || isSpaceSeparator(scalar)
+                return scalar == 0x09 || category == .spaceSeparator
             case .whitespacesAndNewlines:
-                return (scalar >= 0x09 && scalar <= 0x0D) || scalar == 0x85 || scalar == 0x200B || scalar == 0x2028 || scalar == 0x2029 || isSpaceSeparator(scalar)
+                return scalar == 0x09 || isNewlineScalar(scalar)
+                    || category == .spaceSeparator || category == .lineSeparator || category == .paragraphSeparator
             case .decimalDigits:
-                return assignedScalar(scalar)?.properties.generalCategory == .decimalNumber
+                return category == .decimalNumber
             case .letters:
-                return isLetter(scalar)
+                return Self.isLetterCategory(category)
             case .alphanumerics:
-                return isAlphanumeric(scalar)
+                return Self.isLetterCategory(category) || category == .decimalNumber
+                    || category == .letterNumber || category == .otherNumber
             case .newlines:
                 return isNewlineScalar(scalar)
             case .punctuation:
-                switch assignedScalar(scalar)?.properties.generalCategory {
+                switch category {
                 case .connectorPunctuation, .dashPunctuation, .openPunctuation, .closePunctuation,
                      .initialPunctuation, .finalPunctuation, .otherPunctuation:
                     return true
@@ -41,6 +42,32 @@ public struct CharacterSet: Sendable {
                 return component.contains(scalar)
             case .inverted(let members):
                 return !members.holds(scalar)
+            }
+        }
+
+        // NSString.md A19 and A38 describe the existing reference-string sets.
+        func holdsForNSString(_ scalar: UInt32) -> Bool {
+            switch self {
+            case .whitespaces, .whitespacesAndNewlines:
+                return scalar == 0x200B || holds(scalar)
+            case .letters:
+                return isLetterOrMark(scalar) && !isLetterLeftOutOnTarget(scalar)
+            case .decimalDigits:
+                return assignedScalar(scalar)?.properties.generalCategory == .decimalNumber
+            case .inverted(let members):
+                return !members.holdsForNSString(scalar)
+            default:
+                return holds(scalar)
+            }
+        }
+
+        private static func isLetterCategory(_ category: Unicode.GeneralCategory?) -> Bool {
+            switch category {
+            case .uppercaseLetter, .lowercaseLetter, .titlecaseLetter, .modifierLetter, .otherLetter,
+                 .nonspacingMark, .spacingMark, .enclosingMark:
+                return true
+            default:
+                return false
             }
         }
     }
@@ -104,17 +131,8 @@ public struct CharacterSet: Sendable {
         members.holds(scalar)
     }
 
-    /// An explicit supplementary-only set (or its inverse) searches whole scalars
-    /// at a split lower bound even when the upper bound is inside a grapheme.
-    var usesSupplementaryScalarSearch: Bool {
-        let explicit: Members
-        if case .inverted(let underlying) = members {
-            explicit = underlying
-        } else {
-            explicit = members
-        }
-        guard case .scalars(let scalars) = explicit, !scalars.isEmpty else { return false }
-        return scalars.allSatisfy { $0 > 0xFFFF }
+    func holdsForNSString(_ scalar: UInt32) -> Bool {
+        members.holdsForNSString(scalar)
     }
 
     /// The URL component whose predefined set this is, if it is one.
@@ -123,22 +141,5 @@ public struct CharacterSet: Sendable {
             return component
         }
         return nil
-    }
-}
-
-/// String.md Y5: letters also omits the Tangut ideographs in both blocks.
-private func isLetter(_ scalar: UInt32) -> Bool {
-    isLetterOrMark(scalar) && !isLetterLeftOutOnTarget(scalar)
-        && !(0x17000...0x187F7).contains(scalar) && !(0x18D00...0x18D08).contains(scalar)
-}
-
-/// String.md Y5: alphanumerics adds the number categories to letters.
-private func isAlphanumeric(_ scalar: UInt32) -> Bool {
-    if isLetter(scalar) {
-        return true
-    }
-    switch assignedScalar(scalar)?.properties.generalCategory {
-    case .decimalNumber, .letterNumber, .otherNumber: return true
-    default: return false
     }
 }

@@ -177,13 +177,17 @@ extension NSString {
 
     @discardableResult
     public func components(separatedBy separator: CharacterSet) -> [String] {
+        components(where: separator.holdsForNSString)
+    }
+
+    func components(where isSeparator: (UInt32) -> Bool) -> [String] {
         let units = units
         var pieces: [String] = []
         var start = 0
         var index = 0
         while index < units.count {
             let current = scalar(in: units, at: index)
-            if separator.holds(current.value) {
+            if isSeparator(current.value) {
                 pieces.append(string(of: units[start..<index]))
                 start = index + current.count
             }
@@ -195,19 +199,23 @@ extension NSString {
 
     @discardableResult
     public func trimmingCharacters(in set: CharacterSet) -> String {
+        trimmingCharacters(where: set.holdsForNSString)
+    }
+
+    func trimmingCharacters(where shouldTrim: (UInt32) -> Bool) -> String {
         let units = units
         var start = 0
         var end = units.count
         while start < end {
             let current = scalar(in: units, at: start)
-            guard set.holds(current.value) else {
+            guard shouldTrim(current.value) else {
                 break
             }
             start += current.count
         }
         while end > start {
             let last = scalar(in: Array(units[start..<end]), before: end - start)
-            guard set.holds(last.value) else {
+            guard shouldTrim(last.value) else {
                 break
             }
             end -= last.count
@@ -276,11 +284,6 @@ extension NSString {
 
     @discardableResult
     public func rangeOfCharacter(from searchSet: CharacterSet, options mask: NSString.CompareOptions = [], range rangeOfReceiverToSearch: NSRange) -> NSRange {
-        rangeOfCharacter(from: searchSet, options: mask, range: rangeOfReceiverToSearch, splitStarter: nil)
-    }
-
-    func rangeOfCharacter(from searchSet: CharacterSet, options mask: NSString.CompareOptions,
-                          range rangeOfReceiverToSearch: NSRange, splitStarter: Int?) -> NSRange {
         let all = units
         let range = checkedRange(rangeOfReceiverToSearch, in: all.count, "NSString.rangeOfCharacter(from:options:range:)")
         let units = Array(all[range])
@@ -289,10 +292,8 @@ extension NSString {
         while backwards ? index > 0 : index < units.count {
             let current = backwards ? scalar(in: units, before: index) : scalar(in: units, at: index)
             let start = backwards ? index - current.count : index
-            let location = range.lowerBound + start
-            let member = location == splitStarter && current.count == 2 ? UInt32(units[start + 1]) : current.value
-            if searchSet.holds(member) {
-                return NSRange(location: location, length: current.count)
+            if searchSet.holdsForNSString(current.value) {
+                return NSRange(location: range.lowerBound + start, length: current.count)
             }
             if anchored {
                 break
