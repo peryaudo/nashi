@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Bundle/class_bundle_anycancellable",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "com.apple.combine"
+    },
+    {
+      "key": "main",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "foundation",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d52ebe7fb8c6ecf892ecb40a7683c834f3d964aaa3c0dcd95db5e82c1d28fd7"
+}

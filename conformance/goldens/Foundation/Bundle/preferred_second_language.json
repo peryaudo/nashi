@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Bundle/preferred_second_language",
+  "records": [
+    {
+      "key": "explicit",
+      "kind": "value",
+      "value": ["fr"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01ace3e3437bc988f29b5069b9ef2ef92410db9e603617524dbb9f6af5760c21"
+}

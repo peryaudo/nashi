@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Bundle/auxiliary_executable_contents",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "Contents/MacOS/Helper"
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "Contents/MacOS/Helper"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db7f17555b45e3196c762533d911a9db64918fb6d029f625139bbb4b10f1d84f"
+}

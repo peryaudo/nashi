@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Bundle/resource_regional_variant",
+  "records": [
+    {
+      "key": "resource",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49baf6426462ef501baa573f7fdd53ebb2b4875497a7a33f46345f51b29560d6"
+}

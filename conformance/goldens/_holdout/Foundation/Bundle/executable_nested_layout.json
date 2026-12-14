@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Bundle/executable_nested_layout",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "Contents/MacOS/Runner"
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "Contents/MacOS/Runner"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61b09c6181d75db2c93609295957121aba5017bd937654f56588f3b8a3b00ebf"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Bundle/preferred_later_language",
+  "records": [
+    {
+      "key": "explicit",
+      "kind": "value",
+      "value": ["de"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e318e124d3be468d1bb6b9ee34605d2a2fca634acdd11d4818e9705ecb12a152"
+}

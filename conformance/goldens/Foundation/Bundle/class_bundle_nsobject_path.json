@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Bundle/class_bundle_nsobject_path",
+  "records": [
+    {
+      "key": "samePath",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "objectInsideStringBundle",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stringInsideObjectBundle",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a259dab8e362d36af60882ca10eb8db6fb32f92fea99ae59256e00dc1224ecaf"
+}

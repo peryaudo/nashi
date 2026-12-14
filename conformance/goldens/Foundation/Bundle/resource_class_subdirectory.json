@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Bundle/resource_class_subdirectory",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "nested/sample.txt"
+    },
+    {
+      "key": "urls",
+      "kind": "value",
+      "value": ["nested/sample.txt"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e22975f5ea2e0f6665c3bcfa44c146affd189eebce549a34bce15e8f2f4eebf9"
+}

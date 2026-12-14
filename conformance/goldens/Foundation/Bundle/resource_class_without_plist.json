@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Bundle/resource_class_without_plist",
+  "records": [
+    {
+      "key": "urls",
+      "kind": "value",
+      "value": ["sample.txt"]
+    },
+    {
+      "key": "paths",
+      "kind": "value",
+      "value": ["sample.txt"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d761f3fa377b4d0daee3943194bc5e67257e026bd28ac9a0386d374d758efd71"
+}

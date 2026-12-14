@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Bundle/resources_creation_order",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": ["fig.txt", "mango.txt", "grape.txt", "peach.txt", "lime.txt", "plum.txt", "kiwi.txt", "apple.txt", "melon.txt", "pear.txt"]
+    },
+    {
+      "key": "forwardFirst",
+      "kind": "value",
+      "value": "fig.txt"
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": ["fig.txt", "mango.txt", "grape.txt", "peach.txt", "lime.txt", "plum.txt", "kiwi.txt", "apple.txt", "melon.txt", "pear.txt"]
+    },
+    {
+      "key": "reverseFirst",
+      "kind": "value",
+      "value": "fig.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eaf56a554a4f85ae15e32ff1b0e21a5c630aca7c36bacaa8bd01535266a26cca"
+}

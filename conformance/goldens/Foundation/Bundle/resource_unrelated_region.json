@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Bundle/resource_unrelated_region",
+  "records": [
+    {
+      "key": "resource",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd2e04b1006096624cc64dbd55f85f90279150bc503a30ac924f72203dc7cad9"
+}

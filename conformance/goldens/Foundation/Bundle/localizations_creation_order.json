@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Bundle/localizations_creation_order",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": ["de", "ja", "en", "es", "it", "sv", "ko", "pt-BR", "fr", "nl"]
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": ["de", "ja", "en", "es", "it", "sv", "ko", "pt-BR", "fr", "nl"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48af8de3418a1ec07a6310cf8f9e9a4f34049049982c33d2ae5a2111960de189"
+}

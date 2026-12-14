@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Bundle/executable_contents",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "Contents/MacOS/Launcher"
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "Contents/MacOS/Launcher"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c9a3dfff5b0ffe4f03701405d041f1f381bf417d65fcde4bd84f168c08e8da5"
+}

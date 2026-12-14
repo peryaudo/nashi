@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Bundle/resource_english_region",
+  "records": [
+    {
+      "key": "resource",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed42cb4505909e2c4bc66c62a379f68439ee2123f5ba2ed439eda29badd33d2b"
+}

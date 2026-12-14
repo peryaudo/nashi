@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Bundle/preferred_script_region",
+  "records": [
+    {
+      "key": "explicit",
+      "kind": "value",
+      "value": ["zh-Hant"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96f88a774c15f3360bb6ead6a9c83494c3d33514ef5697b771d8b375a4a4e269"
+}

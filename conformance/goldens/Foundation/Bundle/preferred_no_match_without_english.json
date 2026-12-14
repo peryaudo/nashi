@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Bundle/preferred_no_match_without_english",
+  "records": [
+    {
+      "key": "explicit",
+      "kind": "value",
+      "value": ["fr"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53b4647561c4687b7553ea6ebb926ff8e466044c685bd3765707854af9de32ed"
+}
