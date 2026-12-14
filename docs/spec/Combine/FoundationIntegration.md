@@ -394,6 +394,10 @@ main run loop for a bounded time and allow a range, since firing is timed.
 - Q14 Repeating with a 40 ms interval on a suspended queue: after several deadlines,
   `operation_repeat_suspended` records that multiple operations do not accumulate
   before the queue resumes.
+- Q15 With concurrency set to two and a 40 ms interval, `operation_repeat_overlap`
+  records that the first action starts and that a second action does not start
+  during the 250 ms observation window while the first is blocked. The target
+  keeps one operation outstanding per repeating schedule.
 
 ### DispatchQueue scheduler (D)
 
@@ -614,7 +618,7 @@ Probe names below are relative to `Combine/FoundationIntegration`.
   options received an interval constructed by `.nanoseconds(-1)`. The adjacent
   zero interval returned and delivered twice, and the one-nanosecond interval
   has its own golden. `dispatch_stride_minus_one_nanosecond` records the stride's
-  magnitude before the scheduling call. These observations leave the general
+  magnitude as −1 without making the scheduling call. These observations leave the general
   precondition for repeating intervals unspecified.
 
 ## Not probed
@@ -628,7 +632,7 @@ Probe names below are relative to `Combine/FoundationIntegration`.
 
 ## Target results
 
-`make conform FILTER=Combine/FoundationIntegration` reported 174 of 177 public probes
+`make conform FILTER=Combine/FoundationIntegration` reported 176 of 179 public probes
 passing on the Nashi target, with 9 of 9 regression cases passing. The three R25
 probes could not compile because their setup imports CoreFoundation.
 
