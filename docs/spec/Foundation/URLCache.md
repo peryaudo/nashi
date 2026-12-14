@@ -285,11 +285,12 @@ in this area.
   retrieves the stored payload after a run-loop turn without a writer lookup. The discarded
   `directory_visibility_first_lookup` recorded immediate lookups and disk state together,
   and its three oracle runs disagreed. The replacement `directory_visibility_immediate_payload`
-  records false for whether the reader's first immediate lookup returns the exact 800-byte
+  originally recorded false for whether the reader's first immediate lookup returns the exact 800-byte
   HTTP 200 payload. Both caches use the same fresh explicit directory, 8,192 bytes of memory
   capacity, and 10 MiB of disk capacity. The lookup follows the store with no intervening
-  writer lookup, disk-state sampling, or run-loop turn. The recorded Boolean leaves the
-  difference between a miss and a different payload open. Nashi gives the writer its local
+  writer lookup, disk-state sampling, or run-loop turn. The revised probe records response
+  presence and exact payload equality from that same lookup. A fresh oracle result is needed
+  to distinguish a miss from a response with a different payload. Nashi gives the writer its local
   entry immediately and makes an eligible entry visible to peers when the writer looks it
   up or when the storing thread's run loop processes its queued publication.
 - O17: The `response_*` constructor goldens preserve response identity and data, distinguish

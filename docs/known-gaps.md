@@ -199,8 +199,8 @@ can acquire it first. The simulator golden records `returned` followed by
   after a run-loop turn without a writer lookup. The replacement,
   `directory_visibility_immediate_payload`, received a golden after three matching
   simulator runs. Its first immediate reader lookup did not return the exact stored
-  payload. The recorded Boolean leaves response presence and immediate disk state
-  unresolved. See O16 in the
+  payload. The revised probe records presence separately and awaits a fresh oracle
+  result. Immediate disk state remains unresolved. See O16 in the
   [URLCache memo](spec/Foundation/URLCache.md#oracle-answers).
 - 2026-12-14 `Foundation/URLCache`: `compile_URLCache_cachedResponse_for_dataTask`,
   `compile_URLCache_getCachedResponse_for_completionHandler`,

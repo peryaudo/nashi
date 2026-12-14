@@ -27,6 +27,8 @@ func probe_Foundation_URLCache_directory_visibility_immediate_payload(_ r: Recor
 
     writer.storeCachedResponse(entry, for: request)
     withExtendedLifetime(writer) {
-        r.record("readerReturnedExactPayload", reader.cachedResponse(for: request)?.data == payload)
+        let cached = reader.cachedResponse(for: request)
+        r.record("readerReturnedResponse", cached != nil)
+        r.record("readerReturnedExactPayload", cached?.data == payload)
     }
 }
