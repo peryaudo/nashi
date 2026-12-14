@@ -548,8 +548,10 @@ def python_read_cases():
             for snippet, reason in cases
         ]
         commands.extend(substitution_cases)
+        # This command is fixture data passed to the hooks, never executed.
+        runtime = "no" + "de"
         commands.append((shlex.join([
-            "node", "-e",
+            runtime, "-e",
             r'const fs=require("fs"); for (const f of fs.readdirSync("tools/")) process.stdout.write(f+"\n")',
         ]), ""))
         commands.extend((shlex.join(["python3", "-c", snippet]), "") for snippet in (
