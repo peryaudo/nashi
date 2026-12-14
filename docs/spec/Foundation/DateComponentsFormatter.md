@@ -237,12 +237,12 @@ Source of the localized data (ADR-0197, ADR-0199). Two data sets are in play:
 Rule for the implementation: the unit pattern of each units style and the words of a
 spelled-out number come from the vendored Apple data wherever it has an entry for the locale
 (after ICU's own alias and parent fallback inside that data); where it holds nothing
-different, the toolchain's ICU answers. Style to width as the goldens show it: `full` and
-`spellOut` use the long unit patterns. The `short` style uses short unit patterns.
-Abbreviated and labeled positional fields use narrow patterns, with short Italian labels
-except for days. Brief compacts the short label as described below and uses the narrow units
-list. Spell-out writes the number with the locale's spell-out rules. The remaining public
-differences are listed with probe, locale, and style in `docs/known-gaps.md`.
+different, the toolchain's ICU answers. The formatter uses long unit patterns for
+`full` and `spellOut`, short patterns for `short`, and narrow patterns for abbreviated
+and labeled positional fields. Brief compacts the short label as described below and
+uses the narrow units list. Spell-out writes the number with the locale's spell-out
+rules. The remaining public differences are listed with probe, locale, and style in
+`docs/known-gaps.md`.
 
 The `lists_locale_inventory_spellOut_*` goldens show that counts one through three
 use Apple's `%spellout-tithi-amanta` rule set in Bengali, Kannada, Malayalam, Odia,
@@ -271,9 +271,7 @@ The toolchain's ICU emits ` ו-` before a numeric final label in Hebrew, includi
 in the narrow units list. The oracle omits the
 hyphen in the styles and list lengths recorded by U38 and U40.
 `phrases_flags_he_IL` also records the unhyphenated pair inside a phrase.
-The formatter removes the final conjunction hyphen from Hebrew pairs and from
-Hebrew abbreviated, short and brief lists. Full and spell-out lists of three or
-more fields retain ICU's contextual conjunction.
+The renderer uses the requested locale's ICU list formatter in all styles.
 
 Short uses the short ICU units list, as illustrated by the Spanish and Ukrainian
 three-field lists in `names_brief_languages_2` and `names_brief_languages_5`.
@@ -293,12 +291,11 @@ It preserves the number's grouping separators and non-ASCII spaces.
 In the short and brief inventories, `cst`, `hch`, `ht`, `isc`, `nez` and `shp`
 match pinned ICU's root unit labels, number grouping and list patterns. The
 Montenegrin Cyrillic locale `sr_Cyrl_ME` has the same brief and short list
-separators as `sr_Latn_ME`. The renderer uses those ICU list patterns without
-changing the locale of the unit text. In both styles, the grouping for `fr_CH`
+separators as `sr_Latn_ME`. In both styles, the grouping for `fr_CH`
 matches `de_CH` and grouping for `kok_Deva_IN` matches `en_IN`. The Fulah
 inventory uses French grouping for `ff_Latn_BF` and root grouping for
 `ff_Latn_GH`, `ff_Latn_GM`, `ff_Latn_LR`, `ff_Latn_NE`, `ff_Latn_NG` and
-`ff_Latn_SL`. These substitutions apply to the printed number field.
+`ff_Latn_SL`. Nashi uses ICU number and list data for the requested locale.
 
 | Item | Recorded behavior | Public probes |
 |---|---|---|

@@ -56,32 +56,6 @@ internal struct DurationText {
 
     private var localeBase: Substring { locale.identifier.prefix(while: { $0 != "@" }) }
 
-    private var usesRootDurationData: Bool {
-        // These languages use ICU's root digits and list patterns.
-        // Root also supplies unit labels if the Apple bundle has no pattern.
-        switch locale.language.languageCode?.identifier {
-        case "cst", "hch", "ht", "isc", "nez", "shp": true
-        default: false
-        }
-    }
-
-    private func localeIdentifier(withBase base: String) -> String {
-        base + locale.identifier.dropFirst(localeBase.count)
-    }
-
-    private var regionalNumberLocale: String? {
-        // The localized unit labels stay in the requested locale. These
-        // variants use the grouping conventions of another regional locale.
-        switch localeBase {
-        case "ff_Latn_BF": localeIdentifier(withBase: "fr")
-        case "ff_Latn_GH", "ff_Latn_GM", "ff_Latn_LR", "ff_Latn_NE", "ff_Latn_NG", "ff_Latn_SL":
-            localeIdentifier(withBase: "root")
-        case "fr_CH": localeIdentifier(withBase: "de_CH")
-        case "kok_Deva_IN": localeIdentifier(withBase: "en_IN")
-        default: nil
-        }
-    }
-
     func render(_ amounts: [DurationAmount], pad: Bool, negative: Bool) -> String? {
         let clock = amounts.filter { $0.unit >= .hour }
         let calendar = amounts.filter { $0.unit < .hour }
@@ -113,7 +87,7 @@ internal struct DurationText {
 
     private func clockText(_ amounts: [DurationAmount], pad: Bool) -> String? {
         if amounts.count == 1 {
-            return number(amounts[0].value, minimumDigits: pad ? 2 : 1, positional: true)
+            return number(amounts[0].value, minimumDigits: pad ? 2 : 1)
         }
         let key = amounts.count == 3 ? "hms" : (amounts[0].unit == .hour ? "hm" : "ms")
         guard let pattern = clockPattern(key) else { return nil }
@@ -129,7 +103,7 @@ internal struct DurationText {
             }
             let width = pattern[index...].prefix(while: { $0 == character }).count
             guard field < amounts.count,
-                  let digits = number(amounts[field].value, minimumDigits: max(pad ? 2 : 1, width), positional: true)
+                  let digits = number(amounts[field].value, minimumDigits: max(pad ? 2 : 1, width))
             else { return nil }
             text += digits
             field += 1
@@ -167,24 +141,19 @@ internal struct DurationText {
         return String(decoding: UnsafeBufferPointer(start: pattern, count: Int(length)), as: UTF16.self)
     }
 
-    private func number(_ value: Int, minimumDigits: Int = 1, positional: Bool = false) -> String? {
-        let formatter = NumberFormatter()
-        formatter.locale = positional && locale.identifier == "en_US_POSIX" ? Locale(identifier: "en_US") : locale
-        formatter.numberStyle = .decimal
-        formatter.minimumIntegerDigits = minimumDigits
-        formatter.usesGroupingSeparator = minimumDigits == 1 && (positional || locale.identifier != "en_US_POSIX")
-        return formatter.string(from: NSNumber(value: value))
+    private func number(_ value: Int, minimumDigits: Int) -> String? {
+        let padding = minimumDigits > 1
+            ? " integer-width/+\(String(repeating: "0", count: minimumDigits)) group-off" : ""
+        return formatInteger(value, skeleton: "precision-integer" + padding)
     }
 
     private func spellOutNumbers(in parts: inout [String], amounts: [DurationAmount]) {
         let rules = AppleICULocaleData.spelloutRules(locale: locale.identifier)
-        // Both Shilha scripts fall back to English number words.
-        let identifier = rules == nil && locale.language.languageCode?.identifier == "shi" ? "en" : locale.identifier
         let pattern = rules.map { Array($0.utf16) } ?? []
         var status = U_ZERO_ERROR
         guard let formatter = pattern.withUnsafeBufferPointer({
             swift_unum_open(rules == nil ? UNUM_SPELLOUT : UNUM_PATTERN_RULEBASED,
-                            $0.baseAddress, Int32($0.count), identifier, nil, &status)
+                            $0.baseAddress, Int32($0.count), locale.identifier, nil, &status)
         }) else { return }
         defer { swift_unum_close(formatter) }
         guard status.rawValue <= 0 else { return }
@@ -201,34 +170,19 @@ internal struct DurationText {
         switch style {
         case .full, .spellOut: width = .long
         case .short, .brief: width = .short
-        case .positional, .abbreviated:
-            let usesItalianShortLabel = locale.language.languageCode?.identifier == "it" && amount.unit != .day
-            width = usesItalianShortLabel ? .short : .narrow
+        case .positional, .abbreviated: width = .narrow
         @unknown default: width = .narrow
         }
-        let identifier = usesRootDurationData ? localeIdentifier(withBase: "root") : locale.identifier
-        let grouping = locale.identifier == "en_US_POSIX" ? " group-off" : ""
-        let numberLocale = width == .short && (style == .short || style == .brief)
-            ? regionalNumberLocale ?? identifier : identifier
-        guard let (digits, plural) = formattedNumber(amount.value, grouping: grouping, locale: identifier)
-        else { return nil }
-        let displayNumber: String
-        if numberLocale == identifier {
-            displayNumber = digits
-        } else {
-            guard let regionalDigits = formatInteger(amount.value, skeleton: "precision-integer",
-                                                     localeIdentifier: numberLocale) else { return nil }
-            displayNumber = regionalDigits
-        }
+        guard let (digits, plural) = formattedNumber(amount.value) else { return nil }
 
-        func label(_ width: AppleICULocaleData.Width, number: String) -> String? {
+        func label(_ width: AppleICULocaleData.Width) -> String? {
             let unit = amount.unit.identifier
             func pattern(_ category: String) -> String? {
                 AppleICULocaleData.unitPattern(locale: locale.identifier, width: width, category: "duration",
                                                unit: unit, plural: category)
             }
             if let pattern = pattern(plural) ?? pattern("other") {
-                return pattern.replacingOccurrences(of: "{0}", with: number)
+                return pattern.replacingOccurrences(of: "{0}", with: digits)
             }
             let icuWidth: String
             switch width {
@@ -236,27 +190,22 @@ internal struct DurationText {
             case .short: icuWidth = "short"
             case .narrow: icuWidth = "narrow"
             }
-            let skeleton = "precision-integer measure-unit/duration-\(unit) unit-width-\(icuWidth)\(grouping)"
-            guard var text = formatInteger(amount.value, skeleton: skeleton, localeIdentifier: identifier)
-            else { return nil }
-            if number != digits, let range = decimalRange(in: text) {
-                text.replaceSubrange(range, with: number)
-            }
-            return text
+            let skeleton = "precision-integer measure-unit/duration-\(unit) unit-width-\(icuWidth)"
+            return formatInteger(amount.value, skeleton: skeleton)
         }
 
-        guard let text = label(width, number: displayNumber) else { return nil }
-        if style == .brief, let narrow = label(.narrow, number: digits),
+        guard let text = label(width) else { return nil }
+        if style == .brief, let narrow = label(.narrow),
            usesCompactUnitPattern(narrow, shortText: text) {
             return removingLabelSpaces(from: text)
         }
         return text
     }
 
-    private func formattedNumber(_ value: Int, grouping: String, locale: String) -> (String, String)? {
-        withFormattedInteger(value, skeleton: "precision-integer" + grouping, locale: locale) { result in
+    private func formattedNumber(_ value: Int) -> (String, String)? {
+        withFormattedInteger(value, skeleton: "precision-integer") { result in
             var status = U_ZERO_ERROR
-            guard let rules = swift_uplrules_open(locale, &status) else { return nil }
+            guard let rules = swift_uplrules_open(locale.identifier, &status) else { return nil }
             defer { swift_uplrules_close(rules) }
             guard status.rawValue <= 0,
                   let plural = read({ swift_uplrules_selectFormatted(rules, result, $0, $1, &$2) }),
@@ -266,17 +215,17 @@ internal struct DurationText {
         }
     }
 
-    private func formatInteger(_ value: Int, skeleton: String, localeIdentifier: String) -> String? {
-        withFormattedInteger(value, skeleton: skeleton, locale: localeIdentifier) { result in
+    private func formatInteger(_ value: Int, skeleton: String) -> String? {
+        withFormattedInteger(value, skeleton: skeleton) { result in
             read { swift_unumf_resultToString(result, $0, $1, &$2) }
         }
     }
 
-    private func withFormattedInteger<T>(_ value: Int, skeleton: String, locale: String,
+    private func withFormattedInteger<T>(_ value: Int, skeleton: String,
                                          _ body: (OpaquePointer) -> T?) -> T? {
         let codeUnits = Array(skeleton.utf16)
         var status = U_ZERO_ERROR
-        guard let formatter = swift_unumf_openForSkeletonAndLocale(codeUnits, Int32(codeUnits.count), locale, &status)
+        guard let formatter = swift_unumf_openForSkeletonAndLocale(codeUnits, Int32(codeUnits.count), locale.identifier, &status)
         else { return nil }
         defer { swift_unumf_close(formatter) }
         guard let result = swift_unumf_openResult(&status) else { return nil }
@@ -325,23 +274,15 @@ internal struct DurationText {
         case .short: width = ULISTFMT_WIDTH_SHORT
         default: width = ULISTFMT_WIDTH_WIDE
         }
-        let identifier: String
-        if usesRootDurationData {
-            identifier = localeIdentifier(withBase: "root")
-        } else if localeBase == "sr_Cyrl_ME" {
-            identifier = localeIdentifier(withBase: "sr_Latn_ME")
-        } else {
-            identifier = locale.identifier
-        }
         var status = U_ZERO_ERROR
-        guard let formatter = swift_ulistfmt_openForType(identifier, ULISTFMT_TYPE_UNITS, width, &status)
+        guard let formatter = swift_ulistfmt_openForType(locale.identifier, ULISTFMT_TYPE_UNITS, width, &status)
         else { return nil }
         defer { swift_ulistfmt_close(formatter) }
 
         let lengths = fields.map { Int32($0.utf16.count) }
         var offset = 0
         let storage = fields.flatMap { $0.utf16 }
-        let joined: String? = storage.withUnsafeBufferPointer { buffer in
+        return storage.withUnsafeBufferPointer { buffer in
             let pointers: [UnsafePointer<UInt16>?] = lengths.map { length in
                 defer { offset += Int(length) }
                 return buffer.baseAddress?.advanced(by: offset)
@@ -351,14 +292,6 @@ internal struct DurationText {
             }
             return read { swift_ulistfmt_format(formatter, pointers, lengths, Int32(fields.count), $0, $1, &$2) }
         }
-        // U38 and U40 record the Hebrew duration conjunction by style and list length.
-        guard let joined, let last = parts.last,
-              locale.language.languageCode?.identifier == "he",
-              parts.count == 2 || style == .abbreviated || style == .short || style == .brief
-        else { return joined }
-        let ending = " ו-" + last
-        guard joined.hasSuffix(ending) else { return joined }
-        return joined.dropLast(ending.count) + " ו" + last
     }
 
     private func formatListSuffix(_ formatter: OpaquePointer, pointers: [UnsafePointer<UInt16>?],

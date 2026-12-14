@@ -238,60 +238,76 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
 - 2026-12-13 `Foundation/UUID` (spec): `UUID.random(using:)` (iOS 26.4) is not declared by the SDK of the iOS 26.2 oracle, so neither its signature nor its behavior is observed; its compile probe `compile_random_using_guarded` names it on Darwin only when built by Swift 6.3 or later (Xcode 26.4), so the golden of Xcode 26.3 attests nothing about the signature; only an oracle pinned to the iOS 26.4 SDK or later can (`docs/spec/Foundation/UUID.md`, "Not probed").
 - 2026-12-13 `Foundation/KVO` (spec): the observer overrides of the collections (`NSArray.addObserver(_:toObjectsAt:forKeyPath:options:context:)` and its removal and plain-observer members, and the corresponding members of `NSOrderedSet` and `NSSet`) are not in `api-docs` or declared; they belong to the collection areas. The methods `willChange(_:valuesAt:forKey:)`/`didChange(_:valuesAt:forKey:)` cannot be overridden while `IndexSet` has no Objective-C bridge.
 - 2026-12-14 `Foundation/DateComponentsFormatter`: The target run of
-  `make conform FILTER=Foundation/DateComponentsFormatter` reported 760/858 public
-  probes passing and 98 failing with the vendored Apple ICU locale data.
-  Brief labels can differ in spacing when Apple's narrow pattern guides compaction
-  of the short label. Spell-out can inherit words in a different script from
-  Apple's rule bundle where the simulator uses digits or English words.
-  The following probes still differ in the listed styles and locales.
+  `make conform FILTER=Foundation/DateComponentsFormatter` reported 706/858 public
+  probes passing and 152 failing with the vendored Apple ICU locale data
+  and the toolchain's ICU. The remaining differences include brief spacing,
+  abbreviated unit labels, spell-out fallback, list separators, and number grouping.
 
   | Public probe | Style | Locale identifiers with differences |
   | --- | --- | --- |
+  | `language_list_he_IL_abbreviated_pairs` | `abbreviated` | `he_IL` |
+  | `language_list_he_IL_abbreviated_word_forms` | `abbreviated` | `he_IL` |
+  | `language_list_he_IL_long_abbreviated` | `abbreviated` | `he_IL` |
+  | `lists_locale_inventory_abbreviated_01` | `abbreviated` | `hch` |
+  | `lists_locale_inventory_abbreviated_02` | `abbreviated` | `he` |
+  | `lists_locale_inventory_abbreviated_03` | `abbreviated` | `he_IL`, `isc` |
+  | `lists_locale_inventory_abbreviated_04` | `abbreviated` | `nez` |
+  | `lists_locale_inventory_abbreviated_15` | `abbreviated` | `ht` |
+  | `lists_locale_inventory_abbreviated_20` | `abbreviated` | `sr_Cyrl_ME` |
+  | `lists_locale_inventory_abbreviated_23` | `abbreviated` | `shp` |
+  | `lists_locale_inventory_abbreviated_28` | `abbreviated` | `cst` |
+  | `language_list_he_IL_brief_pairs` | `brief` | `he_IL` |
+  | `language_list_he_IL_long_brief` | `brief` | `he_IL` |
   | `lists_locale_inventory_00` | `brief` | `ps_AF` |
-  | `lists_locale_inventory_01` | `brief` | `cy`, `ps_PK` |
-  | `lists_locale_inventory_02` | `brief` | `ar_SA`, `cy_GB` |
-  | `lists_locale_inventory_03` | `brief` | `ga` |
-  | `lists_locale_inventory_04` | `brief` | `ga_GB` |
+  | `lists_locale_inventory_01` | `brief` | `cy`, `hch`, `ps_PK` |
+  | `lists_locale_inventory_02` | `brief` | `ar_SA`, `cy_GB`, `he` |
+  | `lists_locale_inventory_03` | `brief` | `ga`, `he_IL`, `isc` |
+  | `lists_locale_inventory_04` | `brief` | `ga_GB`, `nez` |
   | `lists_locale_inventory_05` | `brief` | `ga_IE` |
   | `lists_locale_inventory_10` | `brief` | `or` |
   | `lists_locale_inventory_11` | `brief` | `ceb`, `fil`, `or_IN` |
   | `lists_locale_inventory_12` | `brief` | `ceb_PH`, `fil_PH` |
   | `lists_locale_inventory_14` | `brief` | `zu` |
-  | `lists_locale_inventory_15` | `brief` | `zu_ZA` |
+  | `lists_locale_inventory_15` | `brief` | `ht`, `zu_ZA` |
+  | `lists_locale_inventory_20` | `brief` | `sr_Cyrl_ME` |
   | `lists_locale_inventory_21` | `brief` | `kn` |
   | `lists_locale_inventory_22` | `brief` | `kn_IN` |
+  | `lists_locale_inventory_23` | `brief` | `shp` |
   | `lists_locale_inventory_27` | `brief` | `ha` |
-  | `lists_locale_inventory_28` | `brief` | `ha_GH` |
+  | `lists_locale_inventory_28` | `brief` | `cst`, `ha_GH` |
   | `lists_locale_inventory_29` | `brief` | `ha_NE` |
   | `lists_locale_inventory_30` | `brief` | `ha_NG` |
   | `lists_locale_inventory_31` | `brief` | `ps` |
-  | `lists_locale_inventory_brief_01` | `brief` | `cy` |
-  | `lists_locale_inventory_brief_02` | `brief` | `ar_SA`, `cy_GB` |
-  | `lists_locale_inventory_brief_03` | `brief` | `ga` |
-  | `lists_locale_inventory_brief_04` | `brief` | `ga_GB` |
+  | `lists_locale_inventory_brief_01` | `brief` | `cy`, `hch` |
+  | `lists_locale_inventory_brief_02` | `brief` | `ar_SA`, `cy_GB`, `he` |
+  | `lists_locale_inventory_brief_03` | `brief` | `ga`, `he_IL`, `isc` |
+  | `lists_locale_inventory_brief_04` | `brief` | `ga_GB`, `nez` |
   | `lists_locale_inventory_brief_05` | `brief` | `ga_IE` |
   | `lists_locale_inventory_brief_11` | `brief` | `ceb`, `fil` |
   | `lists_locale_inventory_brief_12` | `brief` | `ceb_PH`, `fil_PH` |
+  | `lists_locale_inventory_brief_15` | `brief` | `ht` |
+  | `lists_locale_inventory_brief_20` | `brief` | `sr_Cyrl_ME` |
   | `lists_locale_inventory_brief_21` | `brief` | `kn` |
   | `lists_locale_inventory_brief_22` | `brief` | `kn_IN` |
+  | `lists_locale_inventory_brief_23` | `brief` | `shp` |
   | `lists_locale_inventory_brief_27` | `brief` | `ha` |
-  | `lists_locale_inventory_brief_28` | `brief` | `ha_GH` |
+  | `lists_locale_inventory_brief_28` | `brief` | `cst`, `ha_GH` |
   | `lists_locale_inventory_brief_29` | `brief` | `ha_NE` |
   | `lists_locale_inventory_brief_30` | `brief` | `ha_NG` |
   | `names_brief_languages_1` | `brief` | `ar`, `cy` |
-  | `names_brief_languages_2` | `brief` | `fil`, `ga`, `ha` |
+  | `names_brief_languages_2` | `brief` | `fil`, `ga`, `ha`, `he` |
   | `names_brief_languages_3` | `brief` | `kn` |
   | `names_brief_languages_4` | `brief` | `or`, `ps` |
   | `names_brief_languages_5` | `brief` | `ti` |
   | `names_brief_languages_6` | `brief` | `zu` |
-  | `names_brief_locale_inventory_00` | `brief` | `ar_PS`, `ps_AF` |
-  | `names_brief_locale_inventory_01` | `brief` | `ar_QA`, `cy`, `ps_PK`, `ti` |
+  | `names_brief_locale_inventory_00` | `brief` | `ar_PS`, `ff_Latn_GM`, `ps_AF` |
+  | `names_brief_locale_inventory_01` | `brief` | `ar_QA`, `cy`, `hch`, `ps_PK`, `ti` |
   | `names_brief_locale_inventory_02` | `brief` | `ar_SA`, `cy_GB`, `ti_ER` |
-  | `names_brief_locale_inventory_03` | `brief` | `ar_SD`, `ga`, `ti_ET` |
-  | `names_brief_locale_inventory_04` | `brief` | `ar_SO`, `ga_GB` |
-  | `names_brief_locale_inventory_05` | `brief` | `ar_SS`, `ga_IE` |
-  | `names_brief_locale_inventory_06` | `brief` | `ar_SY` |
-  | `names_brief_locale_inventory_07` | `brief` | `ar_TD` |
+  | `names_brief_locale_inventory_03` | `brief` | `ar_SD`, `ff_Latn_LR`, `ga`, `isc`, `ti_ET` |
+  | `names_brief_locale_inventory_04` | `brief` | `ar_SO`, `ga_GB`, `nez` |
+  | `names_brief_locale_inventory_05` | `brief` | `ar_SS`, `ff_Latn_NE`, `ga_IE` |
+  | `names_brief_locale_inventory_06` | `brief` | `ar_SY`, `ff_Latn_NG` |
+  | `names_brief_locale_inventory_07` | `brief` | `ar_TD`, `ff_Latn_SL` |
   | `names_brief_locale_inventory_08` | `brief` | `ar_TN` |
   | `names_brief_locale_inventory_09` | `brief` | `ar_YE` |
   | `names_brief_locale_inventory_10` | `brief` | `or` |
@@ -299,7 +315,7 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
   | `names_brief_locale_inventory_12` | `brief` | `ceb_PH`, `fil_PH` |
   | `names_brief_locale_inventory_13` | `brief` | `ar` |
   | `names_brief_locale_inventory_14` | `brief` | `ar_001`, `zu` |
-  | `names_brief_locale_inventory_15` | `brief` | `ar_AE`, `ff_Adlm`, `zu_ZA` |
+  | `names_brief_locale_inventory_15` | `brief` | `ar_AE`, `ff_Adlm`, `ht`, `zu_ZA` |
   | `names_brief_locale_inventory_16` | `brief` | `ar_BH`, `ff_Adlm_BF` |
   | `names_brief_locale_inventory_17` | `brief` | `ar_DJ`, `ff_Adlm_CM` |
   | `names_brief_locale_inventory_18` | `brief` | `ar_DZ`, `ff_Adlm_GH` |
@@ -307,15 +323,15 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
   | `names_brief_locale_inventory_20` | `brief` | `ar_EH`, `ff_Adlm_GN` |
   | `names_brief_locale_inventory_21` | `brief` | `ar_ER`, `ff_Adlm_GW`, `kn` |
   | `names_brief_locale_inventory_22` | `brief` | `ar_IL`, `ff_Adlm_LR`, `kn_IN` |
-  | `names_brief_locale_inventory_23` | `brief` | `ar_IQ`, `ff_Adlm_MR` |
+  | `names_brief_locale_inventory_23` | `brief` | `ar_IQ`, `ff_Adlm_MR`, `shp` |
   | `names_brief_locale_inventory_24` | `brief` | `ar_JO`, `ff_Adlm_NE` |
   | `names_brief_locale_inventory_25` | `brief` | `ar_KM`, `ff_Adlm_NG` |
-  | `names_brief_locale_inventory_26` | `brief` | `ar_KW`, `ff_Adlm_SL` |
+  | `names_brief_locale_inventory_26` | `brief` | `ar_KW`, `ff_Adlm_SL`, `fr_CH` |
   | `names_brief_locale_inventory_27` | `brief` | `ar_LB`, `ff_Adlm_SN`, `ha` |
-  | `names_brief_locale_inventory_28` | `brief` | `ar_LY`, `ha_GH` |
-  | `names_brief_locale_inventory_29` | `brief` | `ar_MA`, `ha_NE` |
+  | `names_brief_locale_inventory_28` | `brief` | `ar_LY`, `cst`, `ha_GH` |
+  | `names_brief_locale_inventory_29` | `brief` | `ar_MA`, `ff_Latn_BF`, `ha_NE`, `kok_Deva_IN` |
   | `names_brief_locale_inventory_30` | `brief` | `ar_MR`, `ha_NG` |
-  | `names_brief_locale_inventory_31` | `brief` | `ar_OM`, `ps` |
+  | `names_brief_locale_inventory_31` | `brief` | `ar_OM`, `ff_Latn_GH`, `ps` |
   | `names_brief_spacing_arabic` | `brief` | `ar` |
   | `names_brief_spacing_filipino` | `brief` | `fil` |
   | `names_brief_spacing_hausa` | `brief` | `ha` |
@@ -324,6 +340,47 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
   | `names_brief_spacing_tigrinya` | `brief` | `ti` |
   | `names_brief_spacing_welsh` | `brief` | `cy` |
   | `names_brief_spacing_zulu` | `brief` | `zu` |
+  | `language_list_he_IL_full_pairs` | `full` | `he_IL` |
+  | `language_list_he_IL_full_word_forms` | `full` | `he_IL` |
+  | `lists_locale_inventory_full_02` | `full` | `he` |
+  | `lists_locale_inventory_full_03` | `full` | `he_IL` |
+  | `lists_locale_inventory_full_15` | `full` | `ht` |
+  | `lists_locale_inventory_full_20` | `full` | `sr_Cyrl_ME` |
+  | `phrases_flags_he_IL` | `full` | `he_IL` |
+  | `language_list_he_IL_long_positional` | `positional` | `he_IL` |
+  | `lists_locale_inventory_positional_01` | `positional` | `hch` |
+  | `lists_locale_inventory_positional_02` | `positional` | `he` |
+  | `lists_locale_inventory_positional_03` | `positional` | `he_IL`, `isc` |
+  | `lists_locale_inventory_positional_04` | `positional` | `nez` |
+  | `lists_locale_inventory_positional_15` | `positional` | `ht` |
+  | `lists_locale_inventory_positional_20` | `positional` | `sr_Cyrl_ME` |
+  | `lists_locale_inventory_positional_23` | `positional` | `shp` |
+  | `lists_locale_inventory_positional_28` | `positional` | `cst` |
+  | `names_en_US_POSIX_positional` | `positional` | `en_US_POSIX` |
+  | `language_list_he_IL_long_short` | `short` | `he_IL` |
+  | `language_list_he_IL_short_pairs` | `short` | `he_IL` |
+  | `lists_locale_inventory_02` | `short` | `he` |
+  | `lists_locale_inventory_03` | `short` | `he_IL` |
+  | `lists_locale_inventory_15` | `short` | `ht` |
+  | `lists_locale_inventory_20` | `short` | `sr_Cyrl_ME` |
+  | `lists_locale_inventory_short_02` | `short` | `he` |
+  | `lists_locale_inventory_short_03` | `short` | `he_IL` |
+  | `lists_locale_inventory_short_15` | `short` | `ht` |
+  | `lists_locale_inventory_short_20` | `short` | `sr_Cyrl_ME` |
+  | `names_brief_languages_2` | `short` | `he` |
+  | `names_short_locale_inventory_00` | `short` | `ff_Latn_GM` |
+  | `names_short_locale_inventory_01` | `short` | `hch` |
+  | `names_short_locale_inventory_03` | `short` | `ff_Latn_LR`, `isc` |
+  | `names_short_locale_inventory_04` | `short` | `nez` |
+  | `names_short_locale_inventory_05` | `short` | `ff_Latn_NE` |
+  | `names_short_locale_inventory_06` | `short` | `ff_Latn_NG` |
+  | `names_short_locale_inventory_07` | `short` | `ff_Latn_SL` |
+  | `names_short_locale_inventory_15` | `short` | `ht` |
+  | `names_short_locale_inventory_23` | `short` | `shp` |
+  | `names_short_locale_inventory_26` | `short` | `fr_CH` |
+  | `names_short_locale_inventory_28` | `short` | `cst` |
+  | `names_short_locale_inventory_29` | `short` | `ff_Latn_BF`, `kok_Deva_IN` |
+  | `names_short_locale_inventory_31` | `short` | `ff_Latn_GH` |
   | `lists_locale_inventory_spellOut_01` | `spellOut` | `ur_Arab` |
   | `lists_locale_inventory_spellOut_02` | `spellOut` | `ur_Arab_IN` |
   | `lists_locale_inventory_spellOut_03` | `spellOut` | `ur_Arab_PK` |
@@ -331,12 +388,12 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
   | `lists_locale_inventory_spellOut_05` | `spellOut` | `ms_Arab_BN` |
   | `lists_locale_inventory_spellOut_06` | `spellOut` | `hi_Latn`, `ms_Arab_MY` |
   | `lists_locale_inventory_spellOut_07` | `spellOut` | `hi_Latn_IN` |
-  | `lists_locale_inventory_spellOut_15` | `spellOut` | `ff_Adlm` |
+  | `lists_locale_inventory_spellOut_15` | `spellOut` | `ff_Adlm`, `ht` |
   | `lists_locale_inventory_spellOut_16` | `spellOut` | `ff_Adlm_BF` |
   | `lists_locale_inventory_spellOut_17` | `spellOut` | `ff_Adlm_CM` |
   | `lists_locale_inventory_spellOut_18` | `spellOut` | `ff_Adlm_GH`, `pa_Arab` |
-  | `lists_locale_inventory_spellOut_19` | `spellOut` | `az_Cyrl`, `ff_Adlm_GM`, `pa_Arab_PK` |
-  | `lists_locale_inventory_spellOut_20` | `spellOut` | `az_Cyrl_AZ`, `ff_Adlm_GN`, `pa_Aran_PK` |
+  | `lists_locale_inventory_spellOut_19` | `spellOut` | `az_Cyrl`, `ff_Adlm_GM`, `pa_Arab_PK`, `shi_Latn` |
+  | `lists_locale_inventory_spellOut_20` | `spellOut` | `az_Cyrl_AZ`, `ff_Adlm_GN`, `pa_Aran_PK`, `shi_Latn_MA`, `sr_Cyrl_ME` |
   | `lists_locale_inventory_spellOut_21` | `spellOut` | `ff_Adlm_GW` |
   | `lists_locale_inventory_spellOut_22` | `spellOut` | `ff_Adlm_LR` |
   | `lists_locale_inventory_spellOut_23` | `spellOut` | `ff_Adlm_MR` |
