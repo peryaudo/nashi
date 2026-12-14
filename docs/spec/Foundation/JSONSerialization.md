@@ -241,22 +241,25 @@ The names below refer to public goldens in this area.
 - `validity_with_unpaired_utf16` records false for an array containing an
   NSString that retains those same code units.
 
-## Probes awaiting oracle observations
-
-- `write_stream_compact_chunks` and `write_stream_pretty_chunks` record
-  the bytes for each write call when serializing `[123, "abc"]` in compact
-  and pretty-printed form. The individual payloads give the boundaries and
-  lengths of the write calls.
-- `write_stream_zero_without_space` starts with space available. Its first
-  write returns zero and makes the stream report no space. Any subsequent
-  write accepts bytes. The probe records the call count, accepted bytes,
-  return value, and error to distinguish a retry from an early stop.
-- `validity_key_with_unpaired_utf16` records the stored dictionary key's
-  code units and calls `isValidJSONObject` when they retain the unpaired
-  surrogate. The dictionary's value is a valid JSON number.
+- `write_stream_compact_chunks` records separate writes for the brackets,
+  number, comma, and quoted string in the array, totaling 11 bytes.
+  `write_stream_pretty_chunks` records additional writes for each line
+  break and each two-space indent, totaling 18 bytes. Both succeed without
+  an error.
+- `write_stream_zero_without_space` records four write calls and a
+  successful three-byte result for `[1]` when the first write returns zero
+  and the stream stops reporting space. The next call retries that write.
+- `validity_key_with_unpaired_utf16` records true for a dictionary whose
+  stored key retains `[0x0061, 0xD800, 0x0062]` and whose value is a valid
+  JSON number. The writer still throws error 3852 for such a key, as
+  recorded in `write_key_with_unpaired_utf16`.
 
 ## Not probed
 
+- Pretty stream output nested more than one level needs per-write payloads
+  to determine whether deeper indentation is sent in a single write.
+- A stream that keeps returning zero needs an oracle observation to
+  determine whether the writer ever stops retrying.
 - Array EOF following an opening bracket and whitespace, and an exponent
   ending immediately after its marker, need diagnostics recorded separately.
 - D2 thread safety has no probe because a single deterministic record

@@ -122,7 +122,7 @@ open class JSONSerialization: NSObject {
                         // A nonempty write to an exhausted buffer records ENOMEM.
                         let length = min(remaining, max(1, capacity))
                         let count = stream.write(buffer.baseAddress! + offset, maxLength: length)
-                        if count == 0, stream.hasSpaceAvailable { continue }
+                        if count == 0 { continue }
                         guard (1...length).contains(count) else { return false }
                         offset += count
                     }
@@ -168,7 +168,7 @@ private enum JSONSerializationValue {
         case .array(let values):
             return values.allSatisfy { $0.hasValidStrings }
         case .object(let members):
-            return members.allSatisfy { jsonString($0.0) != nil && $0.1.hasValidStrings }
+            return members.allSatisfy { $0.1.hasValidStrings }
         case .string(let string):
             return jsonString(string) != nil
         case .number, .null:
@@ -278,7 +278,8 @@ private struct JSONSerializationWriter {
     }
 
     mutating func newline(_ depth: Int) {
-        chunks.append("\n" + String(repeating: "  ", count: depth))
+        chunks.append("\n")
+        if depth > 0 { chunks.append(String(repeating: "  ", count: depth)) }
     }
 
     mutating func quote(_ object: NSString) throws {
