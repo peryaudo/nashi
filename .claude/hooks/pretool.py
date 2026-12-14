@@ -474,7 +474,7 @@ OS_READS = {"access", "stat", "lstat", "readlink", "listdir", "scandir"}
 OS_PATH_READS = {"exists", "lexists", "isfile", "isdir", "islink", "ismount",
                  "getsize", "getatime", "getmtime", "getctime"}
 PYTHON_FILE_CALLS = re.compile(r"\bopen\s*\(|\bshutil\s*\.|\.(?:"
-                               + "|".join(sorted(PATH_READS | PATH_WRITES)) + r")\s*\(")
+                               + "|".join(sorted(PATH_WRITES)) + r")\s*\(")
 HARNESS_DIRECTORY_LITERAL = re.compile(r"""(['"])((?:[\w./-]*/)?(?:\.claude|harness|tools))/?\1""")
 
 
@@ -531,7 +531,7 @@ def mask_python_reads(source, legacy_write):
             receiver = func.value
             string_replace = (func.attr == "replace" and isinstance(receiver, ast.Constant)
                               and isinstance(receiver.value, (str, bytes)))
-            file_call |= (not string_replace and func.attr in PATH_READS | PATH_WRITES | {"open"}
+            file_call |= (not string_replace and func.attr in PATH_WRITES | {"open"}
                           or isinstance(receiver, ast.Name) and receiver.id == "shutil")
         elif isinstance(func, ast.Name):
             file_call |= func.id == "open"

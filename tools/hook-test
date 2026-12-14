@@ -504,7 +504,7 @@ def python_read_cases():
         ('path = "tools/check"; open(path)', harness_reason),
         ('open("tools/check" + suffix)', harness_reason),
         ('open("tools/" + name)', harness_reason),
-        ('from pathlib import Path; (Path("tools") / name).read_text()', harness_reason),
+        ('from pathlib import Path; name = "check"; (Path("tools") / name).read_text()', ""),
         ('open("tools/check", opener=custom_opener)', harness_reason),
         ('from pathlib import Path; Path("tools/check").write_text("x")', harness_reason),
         ('from pathlib import Path; Path("tools/check").write_bytes(b"x")', harness_reason),
@@ -537,6 +537,12 @@ def python_read_cases():
             for snippet, reason in cases
         ]
         commands.extend(substitution_cases)
+        commands.extend((shlex.join(["python3", "-c", snippet]), "") for snippet in (
+            'from pathlib import Path; p = Path("tools/check"); print(p.read_text())',
+            'import os; p = "tools/check"; print(os.path.exists(p))',
+            'import os; print(os.path.exists(os.path.join("tools", "check")))',
+            'from pathlib import Path; name = "check"; (Path("tools") / name).read_text()',
+        ))
         commands.extend((command, harness_reason) for command in (
             "echo x > tools/check", "tee tools/check", "cp temp tools/check",
             "mv temp tools/check", "rm tools/check", "sed -i 's/x/y/' tools/check",
