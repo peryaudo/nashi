@@ -5600,6 +5600,7 @@ class CommittedBacklogTest(Scratch):
             "starved": True, "planner_decision": "paused", "planner_cause": None,
             "planner_inbox": 0, "planner_results": 0, "planner_batch_due": None,
             "planner_review_started": None, "planner_review_due": None, "planner_review_answer": None,
+            "monitor": {"last": None, "next": None, "running": False},
             "events": [], "flaky_tests": [], "flaky_probes": [], "alarms": [],
         })
 
@@ -5634,6 +5635,7 @@ class CommittedBacklogTest(Scratch):
                 self.assertEqual(status.stderr, "")
                 tail = [f"stuck: {stuck}   planner inbox: {inbox}", "planner results: 0   batch due: none",
                         "planner review: last started none   next due none", "planner review answer: none",
+                        "harness monitor: last start none   next due none",
                         "flaky unit tests: none", "varying probes: none", "quarantined probes: none", "standing alarms: none", "last events:"]
                 tail.extend("  " + line for line in events)
                 self.assertEqual(status.stdout.splitlines()[-len(tail):], tail)
