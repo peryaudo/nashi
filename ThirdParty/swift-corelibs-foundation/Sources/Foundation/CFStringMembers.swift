@@ -70,9 +70,7 @@ extension StringProtocol {
         }
     }
 
-    public var precomposedStringWithCanonicalMapping: String {
-        String(decoding: ICU.normalizeCanonicalSegments(nashiUnits), as: UTF16.self)
-    }
+    public var precomposedStringWithCanonicalMapping: String { normalized(.nfc) }
 
     public var decomposedStringWithCompatibilityMapping: String { normalized(.nfkd) }
 

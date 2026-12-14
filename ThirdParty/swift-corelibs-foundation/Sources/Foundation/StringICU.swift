@@ -315,28 +315,6 @@ enum ICU {
         } ?? source
     }
 
-    /// CFStringNormalize joins trailing jamo only to a syllable formed from leading jamo
-    /// in the input (String memo E16 and the CFString.c Hangul composition path).
-    static func normalizeCanonicalSegments(_ units: [UInt16]) -> [UInt16] {
-        var result: [UInt16] = []
-        var start = 0
-        var index = 0
-        var previous: UInt32 = 0
-        while index < units.count {
-            let current = scalar(in: units, at: index)
-            // ICU composes a preformed Hangul syllable only when it is LV and followed by T.
-            if (0xAC00...0xD7A3).contains(previous), composed(previous, current.value) != nil {
-                result += normalize(units[start..<index], .nfc)
-                start = index
-            }
-            previous = current.value
-            index += current.count
-        }
-        if start == 0 { return normalize(units[...], .nfc) }
-        result += normalize(units[start...], .nfc)
-        return result
-    }
-
     /// CFStringNormalize composes compatibility results within canonical segments.
     /// Ask ICU for the canonical boundaries and use its NFKC mappings within each.
     static func normalizeCompatibilitySegments(_ units: [UInt16]) -> [UInt16] {

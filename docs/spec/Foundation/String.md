@@ -235,7 +235,7 @@ the category-based sets.
 | E2 where a word or sentence ends, CR LF as two sequences, which punctuation a word encloses | G | ICU segmentation |
 | E3 `range(of:)` with `regularExpression` ignores `backwards`; empty matches; anchored replacement; an invalid pattern leaves the string unchanged; X15 and X24 template and option combinations | A | swift-corelibs-foundation `NSString.swift` and `NSRegularExpression.swift` (the vendored implementation); `apps/kickstarter-ios-oss/src/Library/Sources/Library/Library/Format.swift:317` |
 | E4, Y4 URL allowed sets, and the colon and bracket rules of the path and host sets | A | swift-foundation `URLEncoder.swift`, `URLParser.swift`; `apps/raivo-otp-ios-application/src/Raivo/Models/Password.swift:97`, `apps/dimeApp/src/app/dime/Models/SupportEmail.swift:26` |
-| E5, E16, "E16 follow-up": compatibility and canonical composition of half-width kana, starter pairs and Hangul LV plus a trailing jamo | G | ICU normalization with the existing Core Foundation composition boundaries preserved for passing public probes |
+| E5, E16, "E16 follow-up": compatibility and canonical composition of half-width kana, starter pairs and Hangul LV plus a trailing jamo | G | normalization |
 | E6, E19, Y9, Y12, "Lossy `data(using:)` after a successful composition", "Conversion with a supplementary combining mark between two marks", "E6 and E19 follow-up": receiver dispatch, Latin precomposition and loss bytes | G | swift-foundation and ICU legacy converters |
 | Single-byte encoding repertoire and canonical composition | G | ICU legacy converters and swift-foundation. The existing NSString Mac OS Roman table is tracked under `Foundation/NSStringTables` (ADR-0156 (3)). |
 | E7, E18, X8 (now E18), "Bounds, mark runs and dotted I ordering": Turkic folding and search by language code, Swedish and German order | G | ICU case folding and collation |
@@ -1801,9 +1801,7 @@ The unlocalized comparison and percent-encoding files live under `ThirdParty/swi
   raw value is its Core Foundation constant name and stands for the ICU identifier of
   `__CFStringTransformNameMap`), word and sentence pieces of `enumerateSubstrings`, the
   collator of a comparison with a locale (`__CompareTextDefault`), regex search and replacement,
-  and NFKD over the entire string. Canonical precomposition uses ICU NFC with a
-  segment boundary before a trailing jamo that ICU would join to an LV syllable
-  already present in the input (E16). NFKC uses ICU within canonical segments,
+  and NFC and NFKD over the entire string. NFKC uses ICU within canonical segments,
   preserving the Core Foundation behavior recorded by `precomposedCompatibility_voiced_kana`
   and `normalization_idempotent`. Localized formatting uses the vendored
   `CFStringLocalizedFormat.swift` and the ICU formatter's locale data.
@@ -2018,8 +2016,7 @@ Answered by the oracle run (public goldens), as the implementation uses them:
   leading consonant and vowel. Canonical composition leaves it unchanged
   with U+11A8, U+11AB or two U+11A8 following it, preserving the trailing
   units separately (`precomposedCanonical_hangul_lv_trailing`). This differs
-  from [nfc]. The target preserves that input boundary and lets ICU compose
-  sequences that start with a leading jamo. Canonical decomposition gives U+1100 U+1161 for U+AC00 alone
+  from [nfc]. Canonical decomposition gives U+1100 U+1161 for U+AC00 alone
   and U+1100 U+1161 U+11A8 for U+AC00 U+11A8
   (`decomposedCanonical_hangul_lv_trailing`).
 - E17. `compare` with a locale and `forcedOrdering` (X5): Oracle answers: with `en_US`, `"a"` and
