@@ -371,6 +371,11 @@ entries, not as members.
   contain "a" and "b" and exclude the sampled "c". This confirms that the
   receiver's repeated original units do not consume append capacity.
 
+- Mixed receivers and receivers containing two supplementary scalars are
+  exercised through insertion, both union forms, and mutable reference
+  addition. Short BMP and supplementary appends and combined UTF-16 lengths
+  63–65 sample representation and membership, including BMP projections.
+
 ## Probe coverage
 
 `make conform FILTER=Foundation/CharacterSet` reported 533/533 public probes
