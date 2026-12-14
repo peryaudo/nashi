@@ -153,7 +153,7 @@ Only the judges decide pass or fail: `make check`, `make conform`, the fuzzers, 
 
 Items never write `PASSING.txt`, `STATUS.json` or the holdout passing list; only the nightly does.
 
-**Flaky tests.** A test or probe that passes and fails on the same tree is disabled as soon as it is found: a probe is quarantined or its line leaves the passing list (the nightly and `tools/conform` do this), a unit test is skipped with a comment that names its backlog item. A flaky test never blocks product work, and a `fix` item to repair and re-enable it is always queued, after the product items.
+**Flaky tests.** A test or probe that passes and fails on the same tree is disabled as soon as it is found: a probe is quarantined or its line leaves the passing list (the nightly and `tools/conform` do this), a unit test is put on a quarantine list that `make check` reads, so that its failure does not fail the check. For both, the loop itself does this, with no model and no one watching (ADR-0162): the judges that already rerun a failure (the nightly, `tools/conform`, the failure-origin judge of a failed landing) detect a test or probe that passes and fails on the same tree, the loop quarantines it, and the loop queues a `fix` item to repair and re-enable it. A flaky test never blocks product work or a landing; its `fix` item is not put first, but it is always in `BACKLOG.md`, after the product items, until the test is repaired and re-enabled. The checks that enforce §2 (the hook tests, `tools/lint-integrity`, `tools/claudemd-check`) are never quarantined.
 
 ### 4.3 Items, branches and landing
 
