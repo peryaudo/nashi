@@ -487,7 +487,9 @@ and URL error equality, failure URLs and reason accessors. Sampled casing compar
 header spelling with opposite-case lookup and the MIME-derived extension. The registry
 holdout samples both domains using different response URLs, and uses a different header value
 for the field-name sweep. HTTP archive shape coverage varies the MIME type, charset, length,
-and HTTP version with alternate input values. The public set covers each of these behaviors.
+and HTTP version with alternate input values. Alternate parameter values also cover
+duplicate charset precedence and the precedence of literal and extended disposition filenames.
+The public set covers each of these behaviors.
 The protected coverage is under `conformance/holdout/`.
 
 The public `http_iana_field_names_*` probes cover all 260 field names in U30 and test both
@@ -792,7 +794,9 @@ Nothing recorded yet.
 - N12 O16 records the pinned English locale. To establish behavior in another locale, record
   at least a specific status, a generic status, and the empty result for status 600.
 - N13 O12 and O15 leave parameter precedence and quoting edges open. Probe duplicate
-  `charset` attributes, `filename` and `filename*` together, quoted leading and trailing
-  spaces, and an extended filename in a charset other than UTF-8.
+  `charset` attributes and `filename` with `filename*` in both orders. The public
+  `http_charset_precedence` and `http_disposition_precedence` probes record the selected
+  encoding and filename. Quoted leading and trailing spaces and an extended filename
+  in a charset other than UTF-8 remain unprobed.
 - N14 O3 always finds a URL path component or a host. Probe an empty relative URL and a
   hostless URL with an empty path to check the documented `unknown` fallback.
