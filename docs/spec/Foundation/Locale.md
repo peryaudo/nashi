@@ -913,8 +913,8 @@ and [SF] (`String+SortComparator.swift`, `SortDescriptor.swift`).
   `"a2"`. `bridge_localized_standard_width_ordering` gives 1 for `"Ａ2"` against `"A2"` through a
   `SortDescriptor` converted from an `NSSortDescriptor` with `localizedStandardCompare:`.
   On the oracle the current locale is `en_US_POSIX` (U6).
-- U57. Unspecified: confirm with a probe. The probes make the same three comparisons with the same
-  strings and option set, under `Locale(identifier: "en_US_POSIX")` given explicitly. They use
+- U57. Unspecified until the oracle answers. The public probes make the same three comparisons
+  with the same strings and option set under explicit `Locale(identifier: "en_US_POSIX")`. They use
   `String.Comparator(options: [.numeric, .caseInsensitive, .widthInsensitive, .forcedOrdering],
   locale: Locale(identifier: "en_US_POSIX"))` for the two `String` probes. For the bridged probe
   they use `NSString.compare(_:options:range:locale:)` with the full range. Each pair is its own
@@ -923,12 +923,15 @@ and [SF] (`String+SortComparator.swift`, `SortDescriptor.swift`).
   by one rule wherever the locale comes from;
   (b) some record differs from the current locale's golden, so the explicit locale and the
   current one collate differently.
-  The probe author adds holdout twins.
+  The public probes are `explicit_posix_string_standard_width_ordering`,
+  `explicit_posix_string_standard_forced_ordering`, and
+  `explicit_posix_nsstring_standard_width_ordering`. The holdout covers the same width,
+  case and leading-zero comparisons through the same API entry points with different inputs.
 - Rule once answered. Under (a), Nashi uses one collation rule for `en_US_POSIX`, whether the
   locale is `current` or explicit. The three `Foundation/SortDescriptor` probes pass as on `main`
   with no change specific to the current locale. Under (b), the implementation reproduces the
   difference that U57's goldens show between the current locale and the explicit one, and this
-  memo cites those goldens here. Not probed until the oracle answers U57.
+  memo cites those goldens here.
 - No other collation probe is added. Any other order or equality is the toolchain ICU's (the text
   row of PROMPT.md §3). If a public probe of this area differs from its golden for another
   collation reason, it stays unchanged and failing, and `docs/known-gaps.md` names it.
