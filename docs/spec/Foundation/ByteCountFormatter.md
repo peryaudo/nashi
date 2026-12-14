@@ -243,6 +243,17 @@ English (`environment_language`).
   predefined instances are reused. `storage_cross_family` and `storage_arithmetic` show
   cross-family conversion and arithmetic in the byte base unit.
 
+## Asked, without a golden yet
+
+- Coding [NSCoding conformance on C]: whether a keyed-archive round trip keeps the nine settings
+  (`archive_keeps_properties`) and the output (`archive_formats_alike`), and whether secure
+  coding is accepted (`archive_secure_coding`).
+- Rounding of binary whole units near the signed limits: `binary_limit_kb_positive`,
+  `binary_limit_kb_negative` and `binary_limit_larger_units`. Rounding the exact integer and
+  rounding after a conversion to floating point give different counts for some of the inputs.
+- Non-finite measurements with one part hidden: `measurement_nonfinite_without_count` and
+  `measurement_nonfinite_without_unit`.
+
 ## Not probed
 
 - Formatting when the mask contains only unknown bits, or only some bits of
@@ -250,12 +261,8 @@ English (`environment_language`).
 - Formatting with an unknown count style, such as 1000 bytes with raw style 4.
 - Nonadaptive fractional precision below the smallest permitted unit. Try 123 bytes
   with `.useKB` and `zeroPadsFractionDigits` enabled.
-- The transition near the signed limit for whole binary units. Nashi rounds within the
-  signed byte range before dividing. Try `.useKB` at `Int64.max - 511`,
-  `Int64.max - 512`, and `Int64.min + 1` to bound the behavior.
-- Nonfinite measurements with count or unit hidden, and number formatting and unit labels
-  in other locales. Try ±infinity and NaN with each part hidden, and 0, 2, and 1500 bytes
-  in a French locale.
-- Coding behavior. Keyed-archive a formatter with nondefault settings and decode it.
+- Number formatting and unit labels in other locales. The class page [C] lists no locale
+  setting, and a probe may not depend on or change the host's defaults (R20), so output is
+  observed only in the recorded English (`environment_language`).
 - [sf] documents an exception for an NSMeasurement whose unit is outside
   `UnitInformationStorage`. Test 1 meter, 1 byte, and a non-measurement object.
