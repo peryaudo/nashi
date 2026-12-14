@@ -76,7 +76,7 @@ then keeps only the probe digest. A failed area with no named failure
 still contributes its own unit. The judges and the reader share the
 rules in `harness/check_details.py`.
 
-## Sealed landing reports (ADR-0201)
+## Sealed landing reports for probe authors
 
 During a landing, `harness/land` sets `NASHI_LANDING_HOLDOUT_REPORT=1`.
 For each checked prefix with holdout ratchet violations, `tools/conform`

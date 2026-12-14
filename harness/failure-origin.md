@@ -152,7 +152,9 @@ lands, the dispatcher schedules a confirmation. `harness/flaky probe-status`
 returns all currently listed areas, kinds, repair IDs, and committed repair
 lines (null if absent).
 
-### Probe repair records (version 2, ADR-0183 and ADR-0188)
+### Probe repair records (version 2)
+
+Requeue only after a fresh judgment, subject to recorded explanations.
 
 Main's first-parent history carries one `Probe-Repair-Record` Git trailer per
 record commit. Its value is a JSON object in one of these forms.

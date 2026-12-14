@@ -503,7 +503,7 @@ def check_checkout_source(errors, path, source):
             if expression in allowed:
                 allowed.remove(expression)
             else:
-                errors.append(f"{path}:{node.lineno}: unreviewed in-process load or module path (ADR-0178)")
+                errors.append(f"{path}:{node.lineno}: unreviewed in-process load or module path (use the worktree's own modules)")
 
 
 def check_checkout_loads(errors, root):
@@ -922,14 +922,14 @@ class SelfTest(unittest.TestCase):
                 errors = []
                 check_checkout_source(errors, "harness/new-judge", source)
                 self.assertEqual(len(errors), 1)
-                self.assertTrue(errors[0].endswith("unreviewed in-process load or module path (ADR-0178)"))
+                self.assertTrue(errors[0].endswith("unreviewed in-process load or module path (use the worktree's own modules)"))
 
     def test_checkout_loads_do_not_allow_an_extra_copy_of_an_audited_call(self):
         errors = []
         path = "harness/preland-lints"
         source = "runpy.run_path(regular(root / 'harness/land'))"
         check_checkout_source(errors, path, source + "\n" + source)
-        self.assertEqual(errors, [f"{path}:2: unreviewed in-process load or module path (ADR-0178)"])
+        self.assertEqual(errors, [f"{path}:2: unreviewed in-process load or module path (use the worktree's own modules)"])
 
     def docs(self, module, *names, conformances=()):
         symbols = [{"name": n, "kind": "method"} for n in names] + [{"name": c, "kind": "conformance"} for c in conformances]

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Withheld open points, version 1
 
-Under ADR-0202, the flow asks an author who names a holdout probe in an open
+Before withholding an open point, the flow asks an author who names a holdout probe in an open
 point to answer by area once. If the next answer still names a holdout probe
 in an open point, the flow stores the whole point. The accepted answer keeps
 the other points in order. A shared answer to a finding still triggers refusal

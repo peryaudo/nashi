@@ -409,7 +409,7 @@ to regenerate its status block on main after installing the record. When a regre
 line is supplied, the path list includes `BACKLOG.md`. The installer removes lines with
 the same regression prefix, through the ` -- ` separator, and inserts the supplied line
 before the first item in main's backlog. The commit message identifies the measured
-commit, and a clean full run tags that commit with `nightly-good`. See ADR-0179.
+commit, and a clean full run tags that commit with `nightly-good`.
 
 ## STATUS.json
 

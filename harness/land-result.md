@@ -28,7 +28,7 @@ object maps each unmerged path to `driver` (the executable basename),
 `kind` (`conflict` or `malformed`), and `messages` (all diagnostic lines for
 that path). The effective Git merge attribute identifies the driver. The
 flow reads the index and resolves the stop through the
-[shared owner rules](item-result.md#rebase-owners-adr-0177-adr-0182).
+[shared owner rules](item-result.md#resolve-rebase-conflicts-by-path-and-owner).
 During a flow-owned rebase the Nashi drivers report a malformed side as a
 conflict. The flow validates the completed file using the driver command
 `--validate <file> <path>`. Exit 0 means the driver reader accepted it,
@@ -76,11 +76,10 @@ after its owner answered it in this run, the run ends `stuck` even when
 other units changed. Conflicts preserve the answered units.
 `judge-changed` stops immediately.
 
-The ownership table is `CHECK_OWNERS` in `harness/flow_common.py`
-(ADR-0186). The spec author gets memo and API documentation checks,
-including incomplete transcription and type index entries. The probe
+The flow routes failures by check using `CHECK_OWNERS` in `harness/flow_common.py`.
+The spec author gets memo and API documentation checks, including incomplete transcription and type index entries. The probe
 author gets missing compile probes, probe lint failures and holdout ratchet failures with a
-[sealed report](check-signature.md#sealed-landing-reports-adr-0201). The
+[sealed report](check-signature.md#sealed-landing-reports-for-probe-authors). The
 implementer gets build, unit test, source lint and behavior failures,
 and any check missing from the table. Each owner sees the original
 check name and its assigned diagnostics. The fix flow delegates the
@@ -93,7 +92,7 @@ author returns every area needing a request. An area spec repair also
 refreshes the item's area. Review runs again before the next landing.
 A worker's `unmet` answer stops the run.
 
-For a holdout ratchet failure assigned to the item (ADR-0201), the probe
+For a holdout ratchet failure assigned to the item, the probe
 author reads the sealed report and commits public probes that exercise
 the same member and kind of input, using original source. The answer
 reports only public coverage and areas. The flow stops if the author

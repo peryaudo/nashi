@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Check target areas for type and compile-probe coverage (ADR-0142, ADR-0189).
+"""Check target areas for type and compile-probe coverage (ADR-0142).
 
 Compare the worktree with its merge base with main, as tools/check does. An area
 is selected by a new target listing or an entry added, changed, moved or removed.
 The check examines all current entries of a selected area for missing compile
 probe references, and all its member entries for type metadata left incomplete.
-Report existing findings separately outside the areas and types the item owns.
+Outside the areas and types the item owns, report findings already present at
+the merge base without failing the check.
 """
 import argparse
 from collections import Counter, defaultdict

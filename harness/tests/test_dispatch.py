@@ -5357,7 +5357,7 @@ class DispatcherWatchTest(Scratch):
         self.assertEqual(json.loads(status.stdout)["held"], {})
 
     def december_14_records(self):
-        # Verbatim journal rows and the matching first-parent Git observations.
+        # Journal rows and first-parent Git observations with backlog citations paraphrased.
         fixtures = Path(HARNESS, "tests", "fixtures")
         records = json.loads((fixtures / "dispatch-watch-2026-12-14.git.json").read_text())
         events = self.watch.EventReader().read(fixtures / "dispatch-watch-2026-12-14.jsonl", 0)

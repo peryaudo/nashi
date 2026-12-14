@@ -47,7 +47,7 @@ Before an author's answer enters implementer history, the driver checks
 the formatted answer with the same holdout-name matcher used for review
 findings. The driver also checks open points and explanations of rebase
 stops during validation. A match refuses the answer and asks the worker
-once more in its session to describe the probe by area only (ADR-0193).
+once more in its session to describe the probe by area only.
 The refusal omits the answer and the probe name. This correction is
 available after a retry for another failure. A second match ends the item
 stuck. The runner captures raw harness output and the Codex final answer

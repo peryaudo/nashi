@@ -30,7 +30,7 @@ identifies the step for the [dispatcher event journal](dispatch-journal.md).
   bounded, redacted diagnostic in `forPlanner.reason`. Every other
   rebase error ends `stuck` with the diagnostic in `reason`.
 - `conflict-limit` means the run reached four rebases requiring owners
-  across Start, pre-landing lints and landing (ADR-0105 and ADR-0177). The dispatcher parks the branch, records `requeued` and leaves
+  across Start, pre-landing lints and landing (ADR-0105). The dispatcher parks the branch, records `requeued` and leaves
   the backlog line and missing-result count unchanged. The next run can
   start after the normal retry hold with a fresh conflict count.
 
@@ -76,7 +76,7 @@ from the live root checkout. The area and fix flows run
 `tools/conform --goldens` from the item worktree. The existing versioned
 contracts govern the results these processes return.
 
-## Start rebase (ADR-0175)
+## Rebase kept branches before the first build
 
 After `harness/item start` and before the first build, both flows rebase a
 kept branch that lacks main's tip using the [pre-landing rebase command](preland-lints.md).
@@ -85,7 +85,7 @@ Each attempt logs the branch tips and appends a `{before, after}` record to
 `start_rebases` in the run's `meta.json`, with the item ID, flow, and process ID.
 An aborted rebase keeps the original tip.
 
-## Rebase owners (ADR-0177, ADR-0182)
+## Resolve rebase conflicts by path and owner
 
 Start, pre-landing lints and landing use the same rebase procedure. A
 pending conflict leaves Git paused. The flow reads the unmerged paths from
@@ -159,7 +159,7 @@ protected. Main adds entries through the flaky loop, and only the named
 repair item can remove one. Quarantined commands contribute no failure
 units. [List and report format](check-signature.md#flaky-test-list).
 
-## Repeated failures within one run (ADR-0122 and ADR-0186)
+## Repeated failures after repair by the check owner (ADR-0122)
 
 For pre-landing lints, on the second occurrence the repair prompt
 says the previous repair changed nothing of that failure. A third
@@ -183,9 +183,8 @@ a new streak. Goal findings have the separate stopping rule below.
   (ADR-0219). A second `unmet` stops the run with that answer and the
   recorded message.
 - Otherwise, if the implementer returns `unmet` without `probeFindings`, the flow
-  asks once in the same session whether a probe could settle the issue
-  (ADR-0205). If the second answer still has `unmet` without findings,
-  the flow stops with that reason. Findings go through the regular probe
+  asks once in the same session whether a probe could settle the issue. If the second answer still has `unmet`
+  without findings, the flow stops with that reason. Findings go through the regular probe
   repair loop. An answered finding raised again still stops immediately.
 - The flow compares nonempty `probeFindings` reports from Work as sets
   of finding strings across the run. As with lint failures, a report
@@ -323,7 +322,7 @@ three-run limit. The dispatcher parks the branch and retries after the
 retry hold (five minutes by default). The third such failure marks the
 item stuck.
 
-## Kept-branch phase records, version 1 (ADR-0177)
+## Kept-branch phase records for resuming work, version 1
 
 After Start rebases a kept branch, the flow may begin immediately after its
 last completed phase. A readable, consistent completion record must exist.
@@ -381,7 +380,7 @@ commit must have author and committer timestamps strictly before the recorded
 phase end. Incomplete, ambiguous or later evidence starts at the first phase.
 
 After an item-owned landing check failure, the fix flow remembers the patch-id
-and its saved judge output for the run (ADR-0217). If that patch-id returns,
+and its saved judge output for the run. If that patch-id returns,
 the flow sends the saved output back for repair before another landing.
 Before entering Land again, it judges the public probes supplied for holdout
 repairs using the [filtered public JSON verdict](../tools/comparator/README.md).
