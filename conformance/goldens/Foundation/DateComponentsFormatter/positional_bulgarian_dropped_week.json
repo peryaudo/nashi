@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/positional_bulgarian_dropped_week",
+  "records": [
+    {
+      "key": "withClock",
+      "kind": "value",
+      "value": "1 мес., 2 д 3:04"
+    },
+    {
+      "key": "calendarOnly",
+      "kind": "value",
+      "value": "1 мес. и 2 д"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80f40965b9d63c55a696bec6eb46be89ce62736c1c40c027e614050ab37e63b2"
+}
