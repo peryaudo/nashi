@@ -461,6 +461,7 @@ Probe names below refer to the public goldens for this area.
   single-label request host with a document host ending in that label are accepted.
   Both IPv6 pairs fail the `.always` control, so these cases do not establish
   the main-document policy for IPv6.
+  Nashi's two-label suffix comparison still accepts both tested cross-site pairs.
 
 ## Not probed
 
