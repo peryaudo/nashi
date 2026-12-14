@@ -63,24 +63,20 @@
                     }
                   }
                 },
-                "NS.keys": {
-                  "array": [
-                    {
+                "entries": [
+                  {
+                    "key": {
                       "reference": {
                         "string": "formatterBehavior"
                       }
-                    }
-                  ]
-                },
-                "NS.objects": {
-                  "array": [
-                    {
+                    },
+                    "value": {
                       "reference": {
                         "integer": 1040
                       }
                     }
-                  ]
-                }
+                  }
+                ]
               }
             }
           }
@@ -149,68 +145,38 @@
                     }
                   }
                 },
-                "NS.keys": {
-                  "array": [
-                    {
-                      "reference": {
-                        "string": "calendar"
-                      }
-                    },
-                    {
+                "entries": [
+                  {
+                    "key": {
                       "reference": {
                         "string": "AMSymbol"
                       }
                     },
-                    {
+                    "value": {
                       "reference": {
-                        "string": "timeStyle"
+                        "string": "before noon"
                       }
-                    },
-                    {
-                      "reference": {
-                        "string": "monthSymbols"
-                      }
-                    },
-                    {
-                      "reference": {
-                        "string": "locale"
-                      }
-                    },
-                    {
-                      "reference": {
-                        "string": "lenient"
-                      }
-                    },
-                    {
-                      "reference": {
-                        "string": "timeZone"
-                      }
-                    },
-                    {
+                    }
+                  },
+                  {
+                    "key": {
                       "reference": {
                         "string": "PMSymbol"
                       }
                     },
-                    {
+                    "value": {
                       "reference": {
-                        "string": "formatterBehavior"
-                      }
-                    },
-                    {
-                      "reference": {
-                        "string": "dateStyle"
-                      }
-                    },
-                    {
-                      "reference": {
-                        "string": "dateFormat"
+                        "string": "after noon"
                       }
                     }
-                  ]
-                },
-                "NS.objects": {
-                  "array": [
-                    {
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "calendar"
+                      }
+                    },
+                    "value": {
                       "reference": {
                         "dictionary": {
                           "$class": {
@@ -310,18 +276,100 @@
                           }
                         }
                       }
-                    },
-                    {
+                    }
+                  },
+                  {
+                    "key": {
                       "reference": {
-                        "string": "before noon"
+                        "string": "dateFormat"
                       }
                     },
-                    {
+                    "value": {
                       "reference": {
-                        "integer": 1
+                        "string": "MMMM d, h a"
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "dateStyle"
                       }
                     },
-                    {
+                    "value": {
+                      "reference": {
+                        "integer": 3
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "formatterBehavior"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "integer": 1040
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "lenient"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "boolean": true
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "locale"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "dictionary": {
+                          "$class": {
+                            "reference": {
+                              "dictionary": {
+                                "$classes": {
+                                  "array": [
+                                    {
+                                      "string": "NSLocale"
+                                    },
+                                    {
+                                      "string": "NSObject"
+                                    }
+                                  ]
+                                },
+                                "$classname": {
+                                  "string": "NSLocale"
+                                }
+                              }
+                            }
+                          },
+                          "NS.identifier": {
+                            "reference": {
+                              "string": "en_US_POSIX"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "monthSymbols"
+                      }
+                    },
+                    "value": {
                       "reference": {
                         "dictionary": {
                           "$class": {
@@ -409,43 +457,27 @@
                           }
                         }
                       }
-                    },
-                    {
+                    }
+                  },
+                  {
+                    "key": {
                       "reference": {
-                        "dictionary": {
-                          "$class": {
-                            "reference": {
-                              "dictionary": {
-                                "$classes": {
-                                  "array": [
-                                    {
-                                      "string": "NSLocale"
-                                    },
-                                    {
-                                      "string": "NSObject"
-                                    }
-                                  ]
-                                },
-                                "$classname": {
-                                  "string": "NSLocale"
-                                }
-                              }
-                            }
-                          },
-                          "NS.identifier": {
-                            "reference": {
-                              "string": "en_US_POSIX"
-                            }
-                          }
-                        }
+                        "string": "timeStyle"
                       }
                     },
-                    {
+                    "value": {
                       "reference": {
-                        "boolean": true
+                        "integer": 1
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "timeZone"
                       }
                     },
-                    {
+                    "value": {
                       "reference": {
                         "dictionary": {
                           "$class": {
@@ -479,29 +511,1809 @@
                           }
                         }
                       }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "extended.read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extended.keys",
+      "kind": "value",
+      "value": ["$class", "NS.attributes"]
+    },
+    {
+      "key": "extended.root",
+      "kind": "value",
+      "value": {
+        "dictionary": {
+          "$class": {
+            "reference": {
+              "dictionary": {
+                "$classes": {
+                  "array": [
+                    {
+                      "string": "NSDateFormatter"
                     },
                     {
+                      "string": "NSFormatter"
+                    },
+                    {
+                      "string": "NSObject"
+                    }
+                  ]
+                },
+                "$classname": {
+                  "string": "NSDateFormatter"
+                }
+              }
+            }
+          },
+          "NS.attributes": {
+            "reference": {
+              "dictionary": {
+                "$class": {
+                  "reference": {
+                    "dictionary": {
+                      "$classes": {
+                        "array": [
+                          {
+                            "string": "NSMutableDictionary"
+                          },
+                          {
+                            "string": "NSDictionary"
+                          },
+                          {
+                            "string": "NSObject"
+                          }
+                        ]
+                      },
+                      "$classname": {
+                        "string": "NSMutableDictionary"
+                      }
+                    }
+                  }
+                },
+                "entries": [
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "AMSymbol"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "string": "before noon"
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "PMSymbol"
+                      }
+                    },
+                    "value": {
                       "reference": {
                         "string": "after noon"
                       }
-                    },
-                    {
+                    }
+                  },
+                  {
+                    "key": {
                       "reference": {
-                        "integer": 1040
+                        "string": "calendar"
                       }
                     },
-                    {
+                    "value": {
                       "reference": {
-                        "integer": 3
+                        "dictionary": {
+                          "$class": {
+                            "reference": {
+                              "dictionary": {
+                                "$classes": {
+                                  "array": [
+                                    {
+                                      "string": "NSCalendar"
+                                    },
+                                    {
+                                      "string": "NSObject"
+                                    }
+                                  ]
+                                },
+                                "$classname": {
+                                  "string": "NSCalendar"
+                                }
+                              }
+                            }
+                          },
+                          "NS.firstwkdy": {
+                            "integer": 1
+                          },
+                          "NS.identifier": {
+                            "reference": {
+                              "string": "gregorian"
+                            }
+                          },
+                          "NS.locale": {
+                            "reference": {
+                              "dictionary": {
+                                "$class": {
+                                  "reference": {
+                                    "dictionary": {
+                                      "$classes": {
+                                        "array": [
+                                          {
+                                            "string": "NSLocale"
+                                          },
+                                          {
+                                            "string": "NSObject"
+                                          }
+                                        ]
+                                      },
+                                      "$classname": {
+                                        "string": "NSLocale"
+                                      }
+                                    }
+                                  }
+                                },
+                                "NS.identifier": {
+                                  "reference": {
+                                    "string": "en_US_POSIX"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "NS.mindays": {
+                            "integer": 1
+                          },
+                          "NS.timezone": {
+                            "reference": {
+                              "dictionary": {
+                                "$class": {
+                                  "reference": {
+                                    "dictionary": {
+                                      "$classes": {
+                                        "array": [
+                                          {
+                                            "string": "NSTimeZone"
+                                          },
+                                          {
+                                            "string": "NSObject"
+                                          }
+                                        ]
+                                      },
+                                      "$classname": {
+                                        "string": "NSTimeZone"
+                                      }
+                                    }
+                                  }
+                                },
+                                "NS.data": {
+                                  "reference": {
+                                    "data": ""
+                                  }
+                                },
+                                "NS.name": {
+                                  "reference": {
+                                    "string": "GMT+0530"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "dateFormat"
                       }
                     },
-                    {
+                    "value": {
                       "reference": {
                         "string": "MMMM d, h a"
                       }
                     }
-                  ]
-                }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "dateStyle"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "integer": 3
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "defaultDate"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "dictionary": {
+                          "$class": {
+                            "reference": {
+                              "dictionary": {
+                                "$classes": {
+                                  "array": [
+                                    {
+                                      "string": "NSDate"
+                                    },
+                                    {
+                                      "string": "NSObject"
+                                    }
+                                  ]
+                                },
+                                "$classname": {
+                                  "string": "NSDate"
+                                }
+                              }
+                            }
+                          },
+                          "NS.time": {
+                            "real": 12345.0
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "doesRelativeDateFormatting"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "boolean": true
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "eraSymbols"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "dictionary": {
+                          "$class": {
+                            "reference": {
+                              "dictionary": {
+                                "$classes": {
+                                  "array": [
+                                    {
+                                      "string": "NSArray"
+                                    },
+                                    {
+                                      "string": "NSObject"
+                                    }
+                                  ]
+                                },
+                                "$classname": {
+                                  "string": "NSArray"
+                                }
+                              }
+                            }
+                          },
+                          "NS.objects": {
+                            "array": [
+                              {
+                                "reference": {
+                                  "string": "era 1"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "era 2"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "formatterBehavior"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "integer": 1040
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "formattingContext"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "integer": 260
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "generatesCalendarDates"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "boolean": true
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "gregorianStartDate"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "dictionary": {
+                          "$class": {
+                            "reference": {
+                              "dictionary": {
+                                "$classes": {
+                                  "array": [
+                                    {
+                                      "string": "NSDate"
+                                    },
+                                    {
+                                      "string": "NSObject"
+                                    }
+                                  ]
+                                },
+                                "$classname": {
+                                  "string": "NSDate"
+                                }
+                              }
+                            }
+                          },
+                          "NS.time": {
+                            "real": -12000000000.0
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "lenient"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "boolean": true
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "locale"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "dictionary": {
+                          "$class": {
+                            "reference": {
+                              "dictionary": {
+                                "$classes": {
+                                  "array": [
+                                    {
+                                      "string": "NSLocale"
+                                    },
+                                    {
+                                      "string": "NSObject"
+                                    }
+                                  ]
+                                },
+                                "$classname": {
+                                  "string": "NSLocale"
+                                }
+                              }
+                            }
+                          },
+                          "NS.identifier": {
+                            "reference": {
+                              "string": "en_US_POSIX"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "longEraSymbols"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "dictionary": {
+                          "$class": {
+                            "reference": {
+                              "dictionary": {
+                                "$classes": {
+                                  "array": [
+                                    {
+                                      "string": "NSArray"
+                                    },
+                                    {
+                                      "string": "NSObject"
+                                    }
+                                  ]
+                                },
+                                "$classname": {
+                                  "string": "NSArray"
+                                }
+                              }
+                            }
+                          },
+                          "NS.objects": {
+                            "array": [
+                              {
+                                "reference": {
+                                  "string": "long era 1"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "long era 2"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "monthSymbols"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "dictionary": {
+                          "$class": {
+                            "reference": {
+                              "dictionary": {
+                                "$classes": {
+                                  "array": [
+                                    {
+                                      "string": "NSArray"
+                                    },
+                                    {
+                                      "string": "NSObject"
+                                    }
+                                  ]
+                                },
+                                "$classname": {
+                                  "string": "NSArray"
+                                }
+                              }
+                            }
+                          },
+                          "NS.objects": {
+                            "array": [
+                              {
+                                "reference": {
+                                  "string": "Month 1"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "Month 2"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "Month 3"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "Month 4"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "Month 5"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "Month 6"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "Month 7"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "Month 8"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "Month 9"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "Month 10"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "Month 11"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "Month 12"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "quarterSymbols"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "dictionary": {
+                          "$class": {
+                            "reference": {
+                              "dictionary": {
+                                "$classes": {
+                                  "array": [
+                                    {
+                                      "string": "NSArray"
+                                    },
+                                    {
+                                      "string": "NSObject"
+                                    }
+                                  ]
+                                },
+                                "$classname": {
+                                  "string": "NSArray"
+                                }
+                              }
+                            }
+                          },
+                          "NS.objects": {
+                            "array": [
+                              {
+                                "reference": {
+                                  "string": "quarter 1"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "quarter 2"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "quarter 3"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "quarter 4"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "shortMonthSymbols"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "dictionary": {
+                          "$class": {
+                            "reference": {
+                              "dictionary": {
+                                "$classes": {
+                                  "array": [
+                                    {
+                                      "string": "NSArray"
+                                    },
+                                    {
+                                      "string": "NSObject"
+                                    }
+                                  ]
+                                },
+                                "$classname": {
+                                  "string": "NSArray"
+                                }
+                              }
+                            }
+                          },
+                          "NS.objects": {
+                            "array": [
+                              {
+                                "reference": {
+                                  "string": "short month 1"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short month 2"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short month 3"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short month 4"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short month 5"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short month 6"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short month 7"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short month 8"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short month 9"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short month 10"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short month 11"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short month 12"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "shortQuarterSymbols"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "dictionary": {
+                          "$class": {
+                            "reference": {
+                              "dictionary": {
+                                "$classes": {
+                                  "array": [
+                                    {
+                                      "string": "NSArray"
+                                    },
+                                    {
+                                      "string": "NSObject"
+                                    }
+                                  ]
+                                },
+                                "$classname": {
+                                  "string": "NSArray"
+                                }
+                              }
+                            }
+                          },
+                          "NS.objects": {
+                            "array": [
+                              {
+                                "reference": {
+                                  "string": "short quarter 1"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short quarter 2"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short quarter 3"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short quarter 4"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "shortStandaloneMonthSymbols"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "dictionary": {
+                          "$class": {
+                            "reference": {
+                              "dictionary": {
+                                "$classes": {
+                                  "array": [
+                                    {
+                                      "string": "NSArray"
+                                    },
+                                    {
+                                      "string": "NSObject"
+                                    }
+                                  ]
+                                },
+                                "$classname": {
+                                  "string": "NSArray"
+                                }
+                              }
+                            }
+                          },
+                          "NS.objects": {
+                            "array": [
+                              {
+                                "reference": {
+                                  "string": "short standalone month 1"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short standalone month 2"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short standalone month 3"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short standalone month 4"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short standalone month 5"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short standalone month 6"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short standalone month 7"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short standalone month 8"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short standalone month 9"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short standalone month 10"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short standalone month 11"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short standalone month 12"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "shortStandaloneQuarterSymbols"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "dictionary": {
+                          "$class": {
+                            "reference": {
+                              "dictionary": {
+                                "$classes": {
+                                  "array": [
+                                    {
+                                      "string": "NSArray"
+                                    },
+                                    {
+                                      "string": "NSObject"
+                                    }
+                                  ]
+                                },
+                                "$classname": {
+                                  "string": "NSArray"
+                                }
+                              }
+                            }
+                          },
+                          "NS.objects": {
+                            "array": [
+                              {
+                                "reference": {
+                                  "string": "short standalone quarter 1"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short standalone quarter 2"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short standalone quarter 3"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short standalone quarter 4"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "shortStandaloneWeekdaySymbols"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "dictionary": {
+                          "$class": {
+                            "reference": {
+                              "dictionary": {
+                                "$classes": {
+                                  "array": [
+                                    {
+                                      "string": "NSArray"
+                                    },
+                                    {
+                                      "string": "NSObject"
+                                    }
+                                  ]
+                                },
+                                "$classname": {
+                                  "string": "NSArray"
+                                }
+                              }
+                            }
+                          },
+                          "NS.objects": {
+                            "array": [
+                              {
+                                "reference": {
+                                  "string": "short standalone weekday 1"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short standalone weekday 2"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short standalone weekday 3"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short standalone weekday 4"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short standalone weekday 5"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short standalone weekday 6"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short standalone weekday 7"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "shortWeekdaySymbols"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "dictionary": {
+                          "$class": {
+                            "reference": {
+                              "dictionary": {
+                                "$classes": {
+                                  "array": [
+                                    {
+                                      "string": "NSArray"
+                                    },
+                                    {
+                                      "string": "NSObject"
+                                    }
+                                  ]
+                                },
+                                "$classname": {
+                                  "string": "NSArray"
+                                }
+                              }
+                            }
+                          },
+                          "NS.objects": {
+                            "array": [
+                              {
+                                "reference": {
+                                  "string": "short weekday 1"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short weekday 2"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short weekday 3"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short weekday 4"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short weekday 5"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short weekday 6"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "short weekday 7"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "standaloneMonthSymbols"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "dictionary": {
+                          "$class": {
+                            "reference": {
+                              "dictionary": {
+                                "$classes": {
+                                  "array": [
+                                    {
+                                      "string": "NSArray"
+                                    },
+                                    {
+                                      "string": "NSObject"
+                                    }
+                                  ]
+                                },
+                                "$classname": {
+                                  "string": "NSArray"
+                                }
+                              }
+                            }
+                          },
+                          "NS.objects": {
+                            "array": [
+                              {
+                                "reference": {
+                                  "string": "standalone month 1"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "standalone month 2"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "standalone month 3"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "standalone month 4"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "standalone month 5"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "standalone month 6"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "standalone month 7"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "standalone month 8"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "standalone month 9"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "standalone month 10"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "standalone month 11"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "standalone month 12"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "standaloneQuarterSymbols"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "dictionary": {
+                          "$class": {
+                            "reference": {
+                              "dictionary": {
+                                "$classes": {
+                                  "array": [
+                                    {
+                                      "string": "NSArray"
+                                    },
+                                    {
+                                      "string": "NSObject"
+                                    }
+                                  ]
+                                },
+                                "$classname": {
+                                  "string": "NSArray"
+                                }
+                              }
+                            }
+                          },
+                          "NS.objects": {
+                            "array": [
+                              {
+                                "reference": {
+                                  "string": "standalone quarter 1"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "standalone quarter 2"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "standalone quarter 3"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "standalone quarter 4"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "standaloneWeekdaySymbols"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "dictionary": {
+                          "$class": {
+                            "reference": {
+                              "dictionary": {
+                                "$classes": {
+                                  "array": [
+                                    {
+                                      "string": "NSArray"
+                                    },
+                                    {
+                                      "string": "NSObject"
+                                    }
+                                  ]
+                                },
+                                "$classname": {
+                                  "string": "NSArray"
+                                }
+                              }
+                            }
+                          },
+                          "NS.objects": {
+                            "array": [
+                              {
+                                "reference": {
+                                  "string": "standalone weekday 1"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "standalone weekday 2"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "standalone weekday 3"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "standalone weekday 4"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "standalone weekday 5"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "standalone weekday 6"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "standalone weekday 7"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "timeStyle"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "integer": 1
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "timeZone"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "dictionary": {
+                          "$class": {
+                            "reference": {
+                              "dictionary": {
+                                "$classes": {
+                                  "array": [
+                                    {
+                                      "string": "NSTimeZone"
+                                    },
+                                    {
+                                      "string": "NSObject"
+                                    }
+                                  ]
+                                },
+                                "$classname": {
+                                  "string": "NSTimeZone"
+                                }
+                              }
+                            }
+                          },
+                          "NS.data": {
+                            "reference": {
+                              "data": ""
+                            }
+                          },
+                          "NS.name": {
+                            "reference": {
+                              "string": "GMT+0530"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "twoDigitStartDate"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "dictionary": {
+                          "$class": {
+                            "reference": {
+                              "dictionary": {
+                                "$classes": {
+                                  "array": [
+                                    {
+                                      "string": "NSDate"
+                                    },
+                                    {
+                                      "string": "NSObject"
+                                    }
+                                  ]
+                                },
+                                "$classname": {
+                                  "string": "NSDate"
+                                }
+                              }
+                            }
+                          },
+                          "NS.time": {
+                            "real": -630720000.0
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "veryShortMonthSymbols"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "dictionary": {
+                          "$class": {
+                            "reference": {
+                              "dictionary": {
+                                "$classes": {
+                                  "array": [
+                                    {
+                                      "string": "NSArray"
+                                    },
+                                    {
+                                      "string": "NSObject"
+                                    }
+                                  ]
+                                },
+                                "$classname": {
+                                  "string": "NSArray"
+                                }
+                              }
+                            }
+                          },
+                          "NS.objects": {
+                            "array": [
+                              {
+                                "reference": {
+                                  "string": "very short month 1"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short month 2"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short month 3"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short month 4"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short month 5"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short month 6"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short month 7"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short month 8"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short month 9"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short month 10"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short month 11"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short month 12"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "veryShortStandaloneMonthSymbols"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "dictionary": {
+                          "$class": {
+                            "reference": {
+                              "dictionary": {
+                                "$classes": {
+                                  "array": [
+                                    {
+                                      "string": "NSArray"
+                                    },
+                                    {
+                                      "string": "NSObject"
+                                    }
+                                  ]
+                                },
+                                "$classname": {
+                                  "string": "NSArray"
+                                }
+                              }
+                            }
+                          },
+                          "NS.objects": {
+                            "array": [
+                              {
+                                "reference": {
+                                  "string": "very short standalone month 1"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short standalone month 2"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short standalone month 3"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short standalone month 4"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short standalone month 5"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short standalone month 6"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short standalone month 7"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short standalone month 8"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short standalone month 9"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short standalone month 10"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short standalone month 11"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short standalone month 12"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "veryShortStandaloneWeekdaySymbols"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "dictionary": {
+                          "$class": {
+                            "reference": {
+                              "dictionary": {
+                                "$classes": {
+                                  "array": [
+                                    {
+                                      "string": "NSArray"
+                                    },
+                                    {
+                                      "string": "NSObject"
+                                    }
+                                  ]
+                                },
+                                "$classname": {
+                                  "string": "NSArray"
+                                }
+                              }
+                            }
+                          },
+                          "NS.objects": {
+                            "array": [
+                              {
+                                "reference": {
+                                  "string": "very short standalone weekday 1"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short standalone weekday 2"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short standalone weekday 3"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short standalone weekday 4"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short standalone weekday 5"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short standalone weekday 6"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short standalone weekday 7"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "veryShortWeekdaySymbols"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "dictionary": {
+                          "$class": {
+                            "reference": {
+                              "dictionary": {
+                                "$classes": {
+                                  "array": [
+                                    {
+                                      "string": "NSArray"
+                                    },
+                                    {
+                                      "string": "NSObject"
+                                    }
+                                  ]
+                                },
+                                "$classname": {
+                                  "string": "NSArray"
+                                }
+                              }
+                            }
+                          },
+                          "NS.objects": {
+                            "array": [
+                              {
+                                "reference": {
+                                  "string": "very short weekday 1"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short weekday 2"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short weekday 3"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short weekday 4"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short weekday 5"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short weekday 6"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "very short weekday 7"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "key": {
+                      "reference": {
+                        "string": "weekdaySymbols"
+                      }
+                    },
+                    "value": {
+                      "reference": {
+                        "dictionary": {
+                          "$class": {
+                            "reference": {
+                              "dictionary": {
+                                "$classes": {
+                                  "array": [
+                                    {
+                                      "string": "NSArray"
+                                    },
+                                    {
+                                      "string": "NSObject"
+                                    }
+                                  ]
+                                },
+                                "$classname": {
+                                  "string": "NSArray"
+                                }
+                              }
+                            }
+                          },
+                          "NS.objects": {
+                            "array": [
+                              {
+                                "reference": {
+                                  "string": "weekday 1"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "weekday 2"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "weekday 3"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "weekday 4"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "weekday 5"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "weekday 6"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "weekday 7"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
               }
             }
           }
@@ -511,5 +2323,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "8b7cc4361f523a4eea721f2e43a0e4fe96eab939473ae126f62ae421ea187d25"
+  "source_sha256": "5cbe80b12671a512b89d5dfa2014bbfd432a4c039c2a5e6253e5bdd5eb48107e"
 }
