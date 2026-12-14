@@ -91,9 +91,11 @@ def oracle_record(root, area, measured, result_path):
         if (type(result["result"]) is not int or result["result"] != 1
                 or result["kind"] != "run" or result["id"] != path.stem
                 or type(result["exit"]) is not int or result["exit"] not in (0, 1)
+                or result["ok"] is not (result["exit"] == 0)
                 or not isinstance(result["probes"], list) or not result["probes"]):
             raise ValueError
         seen = set()
+        all_golden = True
         quarantined = []
         for row in result["probes"]:
             probe, cached, status = row["id"], row["cached"], row["status"]
@@ -102,8 +104,11 @@ def oracle_record(root, area, measured, result_path):
                     or status not in ("golden", "quarantined", "build_error", "crash", "timeout")):
                 raise ValueError
             seen.add(probe)
+            all_golden &= status == "golden"
             if status == "quarantined" and not cached:
                 quarantined.append(fingerprint(probe))
+        if all_golden != result["ok"]:
+            raise ValueError
     except (KeyError, TypeError, ValueError):
         raise ValueError(f"{result_path}: invalid or duplicate oracle result entries") from None
     if quarantined:

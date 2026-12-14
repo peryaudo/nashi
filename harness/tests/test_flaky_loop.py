@@ -510,7 +510,7 @@ class ProbeLoopTest(dispatch_tests.Scratch):
             (self.path / QUARANTINE).write_text("")
             reply.update(status="golden", golden=f"conformance/goldens/{probe}.json")
         dispatch_tests.write(self.path / result_path, json.dumps(dict(
-            result=1, kind="run", id="oracle-fixture", exit=0 if clears else 1, probes=[reply])))
+            result=1, kind="run", id="oracle-fixture", exit=0 if clears else 1, ok=clears, probes=[reply])))
         self.run_scratch("harness/commit-goldens", "4", AREA, measured, result_path)
         self.git("switch", "-q", "main")
         self.git("merge", "--ff-only", "item/oracle-fixture")
@@ -551,6 +551,45 @@ class ProbeLoopTest(dispatch_tests.Scratch):
         line, = self.repair_lines("Quarantined")
         self.assertIn(f"`{PROBE}`", line)
         self.assertNotIn(f"`{other}`", line)
+
+    def test_invalid_oracle_results_fail_before_recording(self):
+        head = self.git("rev-parse", "HEAD")
+        self.git("switch", "-qc", "item/oracle-fixture")
+        directory = self.path / "oracle/results"
+        directory.mkdir(parents=True)
+        path = directory / "oracle-fixture.json"
+        entry = dict(id=PROBE, status="quarantined", cached=False)
+        duplicate = json.dumps(dict(result=1, kind="run", id=path.stem, exit=1,
+                                    ok=False, probes=[entry, entry]))
+        for kind in ("missing", "case-only", "hidden", "directory", "symlink", "fifo", "duplicate", "invalid"):
+            with self.subTest(kind=kind):
+                arg = path
+                if kind == "case-only":
+                    path.write_text(duplicate)
+                    arg = path.with_name(path.name.upper())
+                elif kind == "hidden":
+                    arg = path.with_name("." + path.name)
+                    arg.write_text(duplicate)
+                elif kind == "directory":
+                    path.mkdir()
+                elif kind == "symlink":
+                    path.symlink_to(self.path / "BACKLOG.md")
+                elif kind == "fifo":
+                    os.mkfifo(path)
+                elif kind in ("duplicate", "invalid"):
+                    path.write_text(duplicate if kind == "duplicate" else "[")
+                done = subprocess.run(["harness/commit-goldens", "4", AREA, head,
+                                       str(arg.relative_to(self.path))],
+                                      cwd=self.root, env=dispatch_tests.scratch_env(), capture_output=True,
+                                      text=True, timeout=5)
+                self.assertEqual((done.returncode, done.stdout), (1, ""))
+                self.assertTrue(done.stderr.startswith("probe-repairs: "), done.stderr)
+                self.assertEqual(self.git("rev-parse", "HEAD"), head)
+                if kind == "directory":
+                    path.rmdir()
+                else:
+                    path.unlink(missing_ok=True)
+                    arg.unlink(missing_ok=True)
 
     def test_later_oracle_clears_quarantine(self):
         self.commit(QUARANTINE, f"{PROBE} oracle: 3 runs did not agree\n")
