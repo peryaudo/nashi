@@ -6,6 +6,7 @@ internal import Synchronization
 public struct CharacterSet: Sendable {
     static let limit = 0x110000
     static let planeBytes = 8192
+    private static let stringBitmapThreshold = 64
     private static let wordCount = limit / UInt64.bitWidth
 
     // CF builtin identifiers used by the keyed archive format (memo D24).
@@ -122,7 +123,7 @@ public struct CharacterSet: Sendable {
         let hasBMP = points.contains { $0 <= 0xFFFF }
         let hasSupplementary = points.contains { $0 > 0xFFFF }
         // The string-storage sweeps in memo Q21 change representation at 64 UTF-16 units.
-        let usesBitmap = units.count >= 64
+        let usesBitmap = units.count >= Self.stringBitmapThreshold
         let usesBMPProjection = !usesBitmap && projectingMixedString && hasBMP && hasSupplementary
         if usesBMPProjection {
             points = Self.bmpProjection(of: points)
@@ -148,9 +149,38 @@ public struct CharacterSet: Sendable {
                 self = other
                 bridgesAsMutable = preserveMutableBridge
             }
-        } else {
+        } else if !appendToBMPString(other, countsSupplementaryUTF16: true) {
             formUnion(other)
         }
+    }
+
+    mutating func unionMembership(_ other: Self) {
+        if !appendToBMPString(other, countsSupplementaryUTF16: false) {
+            combine(projectedStringOperand(other), |)
+        }
+    }
+
+    private mutating func appendToBMPString(_ other: Self, countsSupplementaryUTF16: Bool) -> Bool {
+        guard !isInverted, !other.isInverted,
+              case .string(_, let wasProjected) = representation,
+              case .points(let existing) = membership,
+              existing.allSatisfy({ $0 <= 0xFFFF }),
+              case .points(let incoming) = other.membership else { return false }
+        guard !incoming.isEmpty else { return true }
+
+        // The append sweeps in memo Q24 distinguish string insertion from set union.
+        let appended = existing.union(Self.bmpProjection(of: incoming))
+        let supplementary = incoming.filter { $0 > 0xFFFF }
+        let extraUnits = countsSupplementaryUTF16 ? supplementary.count : 0
+        if appended.count + extraUnits >= Self.stringBitmapThreshold {
+            combine(other, |)
+        } else if appended != existing {
+            membership = .points(appended)
+            representation = .string(appended.sorted().map(UInt16.init),
+                                     usesBMPProjection: wasProjected || !supplementary.isEmpty)
+            bridgeCache = BridgeCache()
+        }
+        return true
     }
 
     private static func bmpProjection(of points: Set<UInt32>) -> Set<UInt32> {

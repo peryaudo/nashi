@@ -354,9 +354,27 @@ entries, not as members.
   produces populated blocks in all supplementary planes. The populated
   plane-one bitmap compares equal to the corresponding supplementary singleton.
 
+- Q24. The four `append_string_storage_*` probes retain Items and the NSString
+  archive key for short BMP appends. Distinct BMP members promote to Bitmap
+  and NSBitmap at 64 combined units. Repeated inputs with the same three
+  members retain Items through 66 input units. With BMP storage first and
+  U+1F600 appended, union and formUnion retain the BMP projection at a combined
+  input length of 64 and promote at 65. String insertion and mutable addition
+  promote at 64. After promotion the supplementary scalar is a
+  member and its BMP projection is absent in those samples. Starting from
+  the supplementary singleton and appending BMP text yields Bitmap and
+  preserves the supplementary scalar throughout the sampled lengths.
+
+## Not probed
+
+- The append sweeps do not distinguish counting all original receiver units
+  from counting only its unique members when the receiver alone approaches
+  the transition. Start with 63 repetitions of "a" and append "b" by string
+  insertion and set union. Record description, archive keys, and membership.
+
 ## Probe coverage
 
-`make conform FILTER=Foundation/CharacterSet` reported 528/528 public probes
+`make conform FILTER=Foundation/CharacterSet` reported 532/532 public probes
 passing on the Nashi target. The related runs reported 2071/2071 for
 Foundation/NSString, 464/464 for Foundation/Locale, and 1010/1132 for Foundation/String.
 None of the String failures appear in the recorded passing list.

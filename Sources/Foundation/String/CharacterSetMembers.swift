@@ -53,7 +53,7 @@ extension CharacterSet: SetAlgebra, Hashable {
         return result
     }
 
-    public mutating func formUnion(_ other: Self) { combine(projectedStringOperand(other), |) }
+    public mutating func formUnion(_ other: Self) { unionMembership(other) }
 
     public func intersection(_ other: Self) -> Self {
         var result = self
