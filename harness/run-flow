@@ -56,6 +56,8 @@ def read_answer(out, validate):
         answer = parse_json(line.decode("utf-8"))
     except (ValueError, RecursionError):
         return None, "the answer was not one JSON line"
+    if isinstance(answer, dict) and answer.get("cappedCommand", "") != "":
+        return answer, "run the command through harness/long-run in your session"
     if validate:
         return answer, validate(answer)
     if not isinstance(answer, str) or not answer.strip():
