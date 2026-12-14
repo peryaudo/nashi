@@ -150,7 +150,8 @@ final class ValueTypesTests: XCTestCase {
             XCTAssertEqual(all, widened, file.path)
             asked += widened
         }
-        XCTAssertEqual(files, 304)
+        // The inventory includes the three Swift files added for TimeZone.
+        XCTAssertEqual(files, 307)
         XCTAssertEqual(asked, 15)
     }
 
