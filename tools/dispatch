@@ -595,14 +595,10 @@ class Loop:
                        and any(dispatch_watch.start_has_cpu_sample(row) for _, row in events))
             load, results, stuck = {}, [], []
             waiting = (set(), set())
-            if starved:
-                planner = found.get(PLANNER, {})
-                active = planner["meta"] if planner.get("alive") else {}
-                upto = 0 if planner_requests_only(active) else active.get("inbox_upto", 0)
+            if starved and not found.get(PLANNER, {}).get("alive"):
                 with control_lock():
-                    queued = [row for row in read_inbox() if "forPlanner" in row and row["n"] > upto]
-                unplanned = set(work["stuck"]).difference(self.memory.get("planned_stuck", []),
-                                                         active.get("stuck", []))
+                    queued = [row for row in read_inbox() if "forPlanner" in row]
+                unplanned = set(work["stuck"]).difference(self.memory.get("planned_stuck", []))
                 waiting = ({row["n"] for row in queued}, unplanned)
                 # Give the ordinary planner start a tick to take each new result or stuck line.
                 prior_results, prior_stuck = self.starvation_waiting

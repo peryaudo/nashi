@@ -6196,6 +6196,29 @@ class PlannerBatchTest(Scratch):
         self.assertEqual([row["cause"] for row in self.events() if row["event"] == "planner-started"],
                          ["request"])
 
+    def test_result_arriving_during_planner_run_waits_for_ordinary_starved_start(self):
+        for cause in ("starved", "request"):
+            with self.subTest(cause=cause):
+                if cause == "starved":
+                    before = self.queue_stuck_result()
+                    meta = self.assert_plan(self.plan(idle=True), cause, results=[before])
+                else:
+                    request = self.queue({"request": "queue the demo"})
+                    meta = self.assert_plan(self.plan(idle=True), cause, requests=[request])
+                active = {self.dispatcher.PLANNER: {"alive": True, "meta": meta}}
+                result = self.queue_stuck_result()
+                self.assertGreater(result["n"], meta["inbox_upto"])
+                self.assertEqual(self.watch_starvation(active), [])
+                self.plan(idle=True, planner_running=True).assert_not_called()
+                self.assertEqual(self.watch_starvation(active), [])
+                self.finish(meta, 0)
+                self.assertEqual(self.watch_starvation(), [])
+                followup = self.assert_plan(self.plan(idle=True), "starved", results=[result])
+                self.finish(followup, 0)
+                self.assertEqual(self.loop.inbox(), [])
+                self.assertEqual(self.watch_starvation(), [])
+                self.plan(idle=True).assert_not_called()
+
     def make_review_due(self):
         self.plan().assert_not_called()
         self.now += self.dispatcher.PLANNER_REVIEW_S
