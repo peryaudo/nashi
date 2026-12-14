@@ -38,8 +38,9 @@ class HoldoutAnswer:
 
 
 class HoldoutOpenPoints(HoldoutAnswer):
+    stop_reason = "an open goal point names a holdout probe"
+
     def __init__(self, indexes):
-        super().__init__("an open goal point names a holdout probe")
         self.indexes = indexes
 
 
