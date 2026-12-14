@@ -71,7 +71,7 @@ internal struct DurationText {
             }
             var parts = calendar.compactMap { unitText($0, style: .abbreviated) }
             guard parts.count == calendar.count else { return nil }
-            if language == "he" && parts.count > 1 {
+            if parts.count > 1 {
                 guard let labels = join(parts, style: .abbreviated) else { return nil }
                 parts = [labels]
             }
@@ -117,8 +117,21 @@ internal struct DurationText {
         guard status.rawValue <= 0,
               var text = read({ swift_unumf_resultToString(result, $0, $1, &$2) })
         else { return nil }
-        if style == .brief && (language == "de" || language == "en") {
-            text = String(text.filter { !$0.isWhitespace })
+        if style == .brief, let narrow = unitText(amount, style: .abbreviated),
+           let digits = number(value) {
+            let shortNumber = text.range(of: digits)
+            let narrowNumber = narrow.range(of: digits)
+            if let shortNumber, let narrowNumber {
+                let narrowLabel = narrow[..<narrowNumber.lowerBound] + narrow[narrowNumber.upperBound...]
+                if !narrowLabel.contains(where: { $0.isWhitespace }) {
+                    let prefix = text[..<shortNumber.lowerBound].filter { $0 != " " }
+                    let suffix = text[shortNumber.upperBound...].filter { $0 != " " }
+                    text = prefix + digits + suffix
+                }
+            } else if shortNumber == nil, narrowNumber == nil,
+                      !narrow.contains(where: { $0.isWhitespace }) {
+                text = String(text.filter { $0 != " " })
+            }
         }
         if style == .spellOut, let digits = number(value), let words = number(value, spellOut: true),
            let range = text.range(of: digits) {
@@ -128,7 +141,12 @@ internal struct DurationText {
     }
 
     private func join(_ parts: [String], style: DateComponentsFormatter.UnitsStyle) -> String? {
-        let width = style == .abbreviated || style == .brief ? ULISTFMT_WIDTH_NARROW : ULISTFMT_WIDTH_WIDE
+        let width: UListFormatterWidth
+        switch style {
+        case .abbreviated, .brief: width = ULISTFMT_WIDTH_NARROW
+        case .short: width = ULISTFMT_WIDTH_SHORT
+        default: width = ULISTFMT_WIDTH_WIDE
+        }
         var status = U_ZERO_ERROR
         guard let formatter = swift_ulistfmt_openForType(locale.identifier, ULISTFMT_TYPE_UNITS, width, &status)
         else { return nil }

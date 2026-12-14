@@ -224,6 +224,22 @@ the four-unit lists in French, German and Japanese. The implementation uses the 
 data (ADR-0041) for numbers, spell-out, unit patterns and list joining, with duration-specific
 adjustments where the recorded output differs.
 
+Positional formatting uses the narrow ICU units list for the calendar labels and
+appends any clock with a space. Pinned ICU emits ` ו-` before a numeric final
+label in Hebrew, including in the narrow units list. The formatter removes the
+hyphen except in full and spell-out lists of three or more labels, as recorded
+by U38 and U40. `phrases_flags_he_IL` also records the unhyphenated pair inside a
+phrase.
+
+Short uses the short ICU units list, as illustrated by the Spanish and Ukrainian
+three-field lists in `names_brief_languages_2` and `names_brief_languages_5`.
+Brief uses the short ICU unit labels and the narrow units list. For unit spacing
+it uses the pinned narrow pattern as a guide, compacting ASCII spaces when the
+narrow label is compact and both widths agree on whether the number is present.
+The short label's digits and non-ASCII spacing are preserved. This is an
+inference from the oracle comparisons below, with differences where the pinned
+patterns do not account for Apple's brief text.
+
 | Item | Recorded behavior | Public probes |
 |---|---|---|
 | U24 | With a leading value of one, minute/second and hour/minute collapse at remainders 0–5 and 55–59. A gapped hour/second mask collapses at 0–5 and 55–60. Day/hour collapses at 0–2 and 22–23. From the default reference date, month/day collapses at remainders 1–3 and 27, and year/month collapses at 1–2. Exact months and years in those sweeps keep their unit names. The sweeps record no collapses with leading values of two or ten. | `collapses_sweep_minute_second`, `collapses_sweep_minute_second_ten`, `collapses_sweep_hour_minute`, `collapses_sweep_day_hour`, `collapses_sweep_month_day`, `collapses_sweep_hour_second`, `collapses_sweep_year_month`, `collapses_sweep_components_minute_second` |
@@ -278,10 +294,26 @@ month/day, year/month). Month/day and year/day are also asked of the Hebrew cale
 America/Los_Angeles (`collapses_range_month_day_los_angeles`,
 `collapses_range_year_day_los_angeles`).
 
+For the Gregorian gapped masks from day, week, month or year to minutes or
+seconds, the dense opening sweeps (including `collapses_range_day_minute`)
+record collapse for remainders 0–5 and 55–60, then retain the leading unit.
+The week/hour and month/hour sweeps record collapse at 0–2 and 22–24.
+The year/hour sweep samples every three hours and records collapse at 0 and
+24, with the intervening sampled remainders retaining the year.
+`collapses_range_month_week` collapses at one remainder week, while
+`collapses_range_year_week` collapses at one through seven. Both retain
+the exact first leading unit.
+
 Brief spacing by language (R68). `names_brief_languages_1` to `names_brief_languages_6` record,
 for a fixed list of locale identifiers given in their sources, brief and short texts of each of
 the seven units with values 1 and 2 and one hour/minute/second text. Locales outside that list
-are not observed.
+are not observed. The sweeps show that brief can keep the short spacing for
+one unit and remove it for another in the same locale. For example,
+`names_brief_languages_3` records Indonesian `1mnt` in brief and `1 mnt` in short,
+while the hour is `1 j` in both. The sweeps also show that the brief list can
+differ independently of its unit labels. The brief case page describes it as
+shorter than short, but the sampled Azerbaijani outputs are identical in both
+styles (`names_brief_languages_1`).
 
 Date pair at the positional mask boundary. After the crash recorded below,
 `fromTo_positional_gap` keeps the same dates and fills the gap with minute.
@@ -289,6 +321,10 @@ Date pair at the positional mask boundary. After the crash recorded below,
 
 ## Not probed
 
+- Brief and short duration labels in locale variants outside the sweeps, and
+  plural cases beyond one and two. Compare single units at zero, three, five,
+  eleven and grouped values, as well as two-, three- and four-unit lists, to
+  separate plural and list patterns from width-specific spacing.
 - A general collapse rule over calendar, reference date, time zone and unit set. For
   month/day the implementation infers windows of one seventh and one fourteenth of the
   next month. For year/day it infers windows of one tenth of the next year, with the
@@ -296,7 +332,11 @@ Date pair at the positional mask boundary. After the crash recorded below,
   Gregorian years around a leap day. The probes under "Probes for review findings" ask further
   unit pairs, the Hebrew calendar and one other time zone; further calendars and time zones,
   other reference dates for those pairs and sets of three or more units beyond those of U31
-  stay open.
+  stay open. In particular, sweep Hebrew month/day at the opening and closing boundaries
+  from the start and middle of both 29- and 30-day months. The current proportional rule
+  disagrees with `collapses_range_month_day_hebrew` at four and twenty-eight remainder
+  days. For year/hour, sample remainder hours 1, 2, 22 and 23 to check the windows inferred
+  from week/hour and month/hour.
 - Moving archive bytes written on one platform to the other: a probe runs on one side and
   cannot read what the other side produced. U35 instead decodes, on both, an archive written
   by the probe with the keys and value types U30 recorded; its calendar entry is left out.

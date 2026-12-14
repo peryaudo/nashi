@@ -204,6 +204,8 @@ open class DateComponentsFormatter: Formatter, @unchecked Sendable {
         let remainder = next.value
         switch (leading, next.unit) {
         case (.year, .month): return (1...2).contains(remainder)
+        case (.year, .week): return (1...7).contains(remainder)
+        case (.month, .week): return remainder == 1
         case (.month, .day), (.year, .day):
             guard remainder > 0,
                   let firstBoundary = calendar.date(byAdding: leading.component, value: 1, to: start),
@@ -215,9 +217,8 @@ open class DateComponentsFormatter: Formatter, @unchecked Sendable {
                 return remainder <= (days + 9) / 10 || days - remainder < tenth
             }
             return remainder * 7 < days || (days - remainder) * 14 < days
-        case (.month, .hour): return remainder < 3
-        case (.day, .hour): return remainder < 3 || remainder >= 22
-        case (.hour, .minute), (.hour, .second), (.minute, .second):
+        case (_, .hour): return remainder < 3 || (22...24).contains(remainder)
+        case (_, .minute), (_, .second):
             return remainder < 6 || (55...60).contains(remainder)
         default: return false
         }
