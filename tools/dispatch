@@ -132,11 +132,16 @@ def monitor_period(setting, default):
 MONITOR_DENSE_S = monitor_period("DENSE", 20 * 60)
 MONITOR_WINDOW_S = monitor_period("WINDOW", 3 * 3600)
 MONITOR_SPARSE_S = monitor_period("SPARSE", 4 * 3600)
+MONITOR_RETRY_S = 5 * 60
 
 
-def monitor_next(state, now):
-    if state.get("alarms"):
-        return {"at": now, "cause": "alarm"}
+def monitor_next(state, now, in_flight=None):
+    active = in_flight or {}
+    retry = state.get("retry_at", 0) if not active else 0
+    if state.get("alarms", {}).keys() - active.get("alarm_ids", []):
+        return {"at": max(now, retry), "cause": "alarm"}
+    if retry:
+        return {"at": max(now, retry), "cause": "retry"}
     last = state.get("last", {}).get("at", state.get("baseline", now))
     if landing := state.get("landing"):
         end = landing["at"] + MONITOR_WINDOW_S
@@ -145,7 +150,7 @@ def monitor_next(state, now):
             return {"at": max(now, due), "cause": "harness-landing"}
     else:
         end = now
-    if state.get("runs"):
+    if len(state.get("runs", [])) > active.get("run_count", 0):
         return {"at": max(now, end, last + MONITOR_SPARSE_S), "cause": "run-ended"}
     return None
 
@@ -400,15 +405,17 @@ class Loop:
     def record(self, slug, run):
         meta, result = run["meta"], run["result"]
         if slug == MONITOR:
+            error_text = None
             try:
                 with regular_file(os.path.join(run["dir"], "exit"), "r") as report:
                     code = json.load(report)
                 if type(code) is not int or not 0 <= code <= 255:
                     raise ValueError("expected an integer monitor exit code from 0 through 255")
             except (OSError, ValueError) as error:
-                event("harness-monitor-ended", ok=False, exit_code=None, error=str(error))
-            else:
-                event("harness-monitor-ended", ok=code == 0, exit_code=code)
+                code, error_text = None, str(error)
+            self.finish_monitor_pass(meta, code)
+            details = {"error": error_text} if error_text is not None else {}
+            event("harness-monitor-ended", ok=code == 0, exit_code=code, **details)
             return True
         if meta.get("flow") == PLANNER:
             ok = meta.get("exit_file") and read_json(os.path.join(run["dir"], "exit"), 1) == 0
@@ -682,11 +689,23 @@ class Loop:
         last = meta["monitor_start"]
         if self.monitor.get("last") != last:
             self.monitor["last"] = last
+            self.save()
+
+    def finish_monitor_pass(self, meta, code):
+        attempt = meta.get("monitor_attempt")
+        if attempt is None or self.monitor.get("last_recorded_attempt") == attempt:
+            return
+        if code == 0:
             alarms = self.monitor.get("alarms", {})
             for alarm_id in meta["alarm_ids"]:
                 alarms.pop(alarm_id, None)
             del self.monitor.get("runs", [])[:meta["run_count"]]
-            self.save()
+            self.monitor["last_success"] = meta["monitor_start"]["at"]
+            self.monitor.pop("retry_at", None)
+        else:
+            self.monitor["retry_at"] = time.time() + MONITOR_RETRY_S
+        self.monitor["last_recorded_attempt"] = attempt
+        self.save()
 
     def start_monitor(self, found, now):
         if MONITOR in found:
@@ -697,22 +716,24 @@ class Loop:
         cause = next_start["cause"]
         alarms = self.monitor.get("alarms", {})
         completed = self.monitor.get("runs", [])
-        since = self.monitor.get("last", {}).get("at", self.monitor["baseline"])
+        since = self.monitor.get("last_success", self.monitor["baseline"])
         task = (
             f"Review harness activity since {status_time(since)}. Start cause: {cause}. "
             "Read dispatcher events and the run records for activity since that time.\n"
             f"Latest harness landing: {json.dumps(self.monitor.get('landing'))}\n"
-            f"Runs ended since the preceding start: {json.dumps(completed)}\n"
-            f"New dispatcher alarms with evidence: {json.dumps(list(alarms.values()))}\n"
+            f"Pending run completions: {json.dumps(completed)}\n"
+            f"Pending dispatcher alarms with evidence: {json.dumps(list(alarms.values()))}\n"
             "ITEM: harness-monitor\n"
         )
         meta = {"flow": MONITOR, "id": "harness-monitor", "monitor_start": next_start,
-                "alarm_ids": list(alarms), "run_count": len(completed)}
+                "monitor_attempt": uuid.uuid4().hex, "alarm_ids": list(alarms), "run_count": len(completed)}
         command = ('harness/agent-run harness-monitor; code=$?; '
                    'printf "%s\\n" "$code" > "$NASHI_RUN_DIR/exit" && exit "$code"')
         try:
             pid = start(MONITOR, meta, ["bash", "-c", command], stdin=task)
         except OSError as error:
+            self.monitor["retry_at"] = time.time() + MONITOR_RETRY_S
+            self.save()
             self.once("monitor-start", "harness-monitor-start-failed", cause=cause, error=str(error))
             return
         self.said.discard("monitor-start")
@@ -1413,7 +1434,9 @@ def status(as_json):
         "planner_review_started": review.get("started"),
         "planner_review_due": review_due,
         "planner_review_answer": review.get("answer"),
-        "monitor": {"last": monitor_last, "next": monitor_next(monitor, now), "running": monitor_running},
+        "monitor": {"last": monitor_last,
+                    "next": monitor_next(monitor, now, monitor_run["meta"] if monitor_running else None),
+                    "running": monitor_running},
         "events": events,
         "alarms": list(memory.get("alarms", {}).values()),
         "flaky_tests": flaky,

@@ -5336,6 +5336,7 @@ class DispatcherWatchTest(Scratch):
             self.dispatcher.Loop().tick()
             monitor, = start.call_args_list
             self.assertEqual(monitor.args[0], self.dispatcher.MONITOR)
+            finish_monitor(self.dispatcher, monitor)
             write(state / "control.json", '{"paused": false}')
             self.dispatcher.Loop().tick()
             monitor, planner = start.call_args_list
@@ -5345,7 +5346,7 @@ class DispatcherWatchTest(Scratch):
         self.assertEqual([row["event"] for row in self.events()].count("dispatcher-alarm"), 1)
         evidence = json.loads(request["request"].split(": ", 1)[1])
         alarm_line, = [line for line in monitor.kwargs["stdin"].splitlines()
-                       if line.startswith("New dispatcher alarms with evidence: ")]
+                       if line.startswith("Pending dispatcher alarms with evidence: ")]
         self.assertEqual(json.loads(alarm_line.split(": ", 1)[1]), [evidence])
         self.assertIn("Dispatcher alarms:\n- " + request["request"], planner.kwargs["stdin"])
         self.assertNotIn("The human asks:", planner.kwargs["stdin"])
@@ -5398,6 +5399,12 @@ class DispatcherWatchTest(Scratch):
         self.assertEqual(len(loop.inbox()), 1)
 
 
+def finish_monitor(dispatch, started, code=0):
+    directory = Path(dispatch.RUNS, dispatch.MONITOR)
+    write(directory / "meta.json", json.dumps(started.args[1]))
+    write(directory / "exit", f"{code}\n")
+
+
 class MonitorScheduleTest(Scratch):
     def setUp(self):
         super().setUp()
@@ -5431,12 +5438,12 @@ class MonitorScheduleTest(Scratch):
         self.landed("harness/first")
         self.tick(0)
         self.tick(1199)
-        self.tick(1200, "harness-landing")
-        self.tick(2400, "harness-landing")
+        finish_monitor(self.dispatcher, self.tick(1200, "harness-landing"))
+        finish_monitor(self.dispatcher, self.tick(2400, "harness-landing"))
         self.landed("harness/second")
-        self.tick(10000, "harness-landing")
-        self.tick(11200, "harness-landing")
-        self.tick(20000, "harness-landing")
+        finish_monitor(self.dispatcher, self.tick(10000, "harness-landing"))
+        finish_monitor(self.dispatcher, self.tick(11200, "harness-landing"))
+        finish_monitor(self.dispatcher, self.tick(20000, "harness-landing"))
         self.tick(20800)
         self.tick(21200)
         self.tick(34400)
@@ -5450,10 +5457,10 @@ class MonitorScheduleTest(Scratch):
         self.tick(0)
         self.tick(14400)
         self.landed("Foundation/Other")
-        self.tick(14500, "run-ended")
+        finish_monitor(self.dispatcher, self.tick(14500, "run-ended"))
         self.tick(28900)
         self.landed("Foundation/Another")
-        self.tick(29000, "run-ended")
+        finish_monitor(self.dispatcher, self.tick(29000, "run-ended"))
         self.landed("Foundation/Third")
         self.tick(29100)
         self.tick(43399)
@@ -5475,21 +5482,53 @@ class MonitorScheduleTest(Scratch):
         monitor_status = json.loads(status.stdout)["monitor"]
         self.assertTrue(monitor_status["running"])
         self.assertEqual(monitor_status["next"]["cause"], "alarm")
-        write(directory / "exit", "0\n")
-        write(directory / "meta.json", json.dumps(started.args[1]))
+        finish_monitor(dispatch, started)
         started = self.tick(40, "alarm")
         alarm_line, = [line for line in started.kwargs["stdin"].splitlines()
-                       if line.startswith("New dispatcher alarms with evidence: ")]
+                       if line.startswith("Pending dispatcher alarms with evidence: ")]
         row, = json.loads(alarm_line.split(": ", 1)[1])
         self.assertEqual(row["alarm"], second)
         run_line, = [line for line in started.kwargs["stdin"].splitlines()
-                     if line.startswith("Runs ended since the preceding start: ")]
+                     if line.startswith("Pending run completions: ")]
         self.assertEqual(json.loads(run_line.split(": ", 1)[1]),
                          [{"at": self.epoch + 20, "flow": "fix",
                            "item": "Foundation/WhileMonitorRuns", "status": "landed"}])
         ended, = [event for event in self.events() if event["event"] == "harness-monitor-ended"]
         self.assertEqual((ended["ok"], ended["exit_code"]), (True, 0))
+        finish_monitor(dispatch, started)
         self.tick(60)
+
+    def test_failed_pass_retries_pending_evidence_and_completions(self):
+        dispatch = self.dispatcher
+        first = dict(kind="reason-phrase", subject="first", evidence={"item": "A/One"})
+        second = dict(kind="reason-phrase", subject="second", evidence={"item": "A/Two"})
+        dispatch.Loop().publish_alarms({"reason-phrase:first": first}, [])
+        self.landed("Foundation/BeforeFailure")
+        started = self.tick(0, "alarm")
+        finish_monitor(dispatch, started, 75)
+        self.tick(20)
+        self.assertEqual(dispatch.monitor_next(dispatch.Loop().monitor, self.epoch + 20),
+                         {"at": self.epoch + 320, "cause": "alarm"})
+        dispatch.Loop().publish_alarms({"reason-phrase:second": second}, [])
+        self.landed("Foundation/DuringHold")
+        self.tick(319)
+        state = dispatch.Loop().monitor
+        self.assertEqual(dispatch.monitor_next(state, self.epoch + 319),
+                         {"at": self.epoch + 320, "cause": "alarm"})
+        retried = self.tick(320, "alarm")
+        self.assertEqual(retried.args[1]["alarm_ids"][:1], started.args[1]["alarm_ids"])
+        lines = dict(line.split(": ", 1) for line in retried.kwargs["stdin"].splitlines() if ": " in line)
+        self.assertEqual([row["alarm"] for row in json.loads(lines["Pending dispatcher alarms with evidence"])],
+                         [first, second])
+        self.assertEqual([row["item"] for row in json.loads(lines["Pending run completions"])],
+                         ["Foundation/BeforeFailure", "Foundation/DuringHold"])
+        finish_monitor(dispatch, retried)
+        self.tick(321)
+        state = dispatch.Loop().monitor
+        self.assertEqual((state["alarms"], state["runs"]), ({}, []))
+        self.assertNotIn("retry_at", state)
+        ended = [row for row in self.events() if row["event"] == "harness-monitor-ended"]
+        self.assertEqual([(row["ok"], row["exit_code"]) for row in ended], [(False, 75), (True, 0)])
 
     def test_monitor_launch_passes_the_alarm_to_agent_run(self):
         alarm = dict(kind="reason-phrase", subject="incident", evidence={"item": ITEM})
@@ -5500,7 +5539,7 @@ class MonitorScheduleTest(Scratch):
         agent, = self.calls()
         self.assertEqual(agent["argv"], ["harness-monitor"])
         alarm_line, = [line for line in agent["task"].splitlines()
-                       if line.startswith("New dispatcher alarms with evidence: ")]
+                       if line.startswith("Pending dispatcher alarms with evidence: ")]
         row, = json.loads(alarm_line.split(": ", 1)[1])
         self.assertEqual(row["alarm"], alarm)
 
@@ -6153,6 +6192,9 @@ class NightlyHoldTest(Scratch):
                 patch.object(self.dispatcher, "start", return_value=123) as start:
             self.dispatcher.Loop().tick()
         self.assertEqual([call.args[1]["flow"] for call in start.call_args_list], expected)
+        for started in start.call_args_list:
+            if started.args[0] == self.dispatcher.MONITOR:
+                finish_monitor(self.dispatcher, started)
         return start
 
     def ended(self, status, reason="", date="2026-12-12"):

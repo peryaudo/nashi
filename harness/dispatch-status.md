@@ -38,7 +38,8 @@ without consulting the queue, processes or load itself.
   if the hold has been cleared). `planner_review_answer` is the last line
   of the latest successful review's answer, or null before one has succeeded.
 - `monitor` contains `last` and `next`, each null or an object with a Unix
-  timestamp `at` and a `cause` of `alarm`, `harness-landing`, or `run-ended`.
+  timestamp `at` and a `cause` of `alarm`, `harness-landing`, `run-ended`,
+  or `retry`.
   `running` is true while the monitor process is alive. When the next pass is
   due during a live pass, `next` shows its eligibility and it waits for that
   process to end. Text status shows the same information.
@@ -79,11 +80,13 @@ schedule to three hours after that landing. The first frequent pass is due
 20 minutes after the window opens and subsequent passes are spaced by
 20 minutes from the last start. Outside the window a pass is due four hours
 after the last start (or the first tick), when at least one other run ended
-after the last start. The environment settings
+since the last successful pass began. The environment settings
 `NASHI_DISPATCH_MONITOR_DENSE_S`, `NASHI_DISPATCH_MONITOR_WINDOW_S`, and
 `NASHI_DISPATCH_MONITOR_SPARSE_S` override those three durations in seconds.
-The dispatcher gives the monitor newly delivered alarms with their evidence
-and run completions recorded since the preceding start. Pending inputs and
+The dispatcher keeps alarms with their evidence and run completions pending
+until a pass that received them exits successfully. After a failed pass, the
+dispatcher waits five minutes before retrying with all pending inputs,
+including arrivals during the failed pass and the wait. Pending inputs and
 the schedule survive dispatcher restarts. A `harness-monitor-started` event
 records the cause and delivered alarm IDs. A `harness-monitor-ended` event
 records whether the command succeeded and its exit code, or null if the
