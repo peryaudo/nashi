@@ -10,8 +10,7 @@ the five members that sort a collection by an array of sort descriptors:
 
 Every statement under "Documented behavior" is an own-words summary of the cited source; nothing
 is quoted. "Unspecified: confirm with a probe" marks what the sources do not say; each item names
-the inputs that make the open answers differ and the value that tells them apart. The oracle
-observations for calls that ended the process are recorded below.
+the inputs that make the open answers differ and the value that tells them apart. Oracle observations are recorded below, including the calls that ended the process.
 
 In short, the sources say: a sort descriptor is immutable and describes an order by the value of
 one property common to the objects (named by a key-value-coding key path), a direction, and the
@@ -47,6 +46,8 @@ open-source files from their repositories at the tags named. The exact URL of ea
 | [G] | https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/SortDescriptors/Articles/Creating.html (archived "Sort Descriptor Programming Topics", chapter "Creating and Using Sort Descriptors", updated 2012) |
 | [Ov] | https://github.com/apple/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSSortDescriptor.swift (Apple's official open source, Apache-2.0 with the runtime library exception: the Swift overlay's additions to the class, as last published in source form) |
 | [CL] | https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.0.3-RELEASE/Sources/Foundation/NSSortDescriptor.swift (Apple's official open source: the class as swift-corelibs-foundation, the Foundation of non-Apple platforms, writes it) |
+| [SF] | https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationInternationalization/String/SortDescriptor.swift (Apple’s official open source, including the Darwin conversion and its preconditions) |
+| [SC] | https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationInternationalization/String/String%2BSortComparator.swift (Apple’s official open source for the standard Swift string comparators) |
 
 The class pages of `NSArray`, `NSMutableArray`, `NSSet`, `NSOrderedSet` and
 `NSMutableOrderedSet` were read only to find the URLs of [AS], [MAS], [SS], [OS] and [MOS]. The
@@ -81,8 +82,7 @@ Nashi's shape only, and never decide behavior against the documentation or the o
 - The five sorting members [AS], [MAS], [SS], [OS], [MOS], each taking `[NSSortDescriptor]`. The
   first two share their names with the forms taking a `Selector` (area `Foundation/NSArray`).
 
-Nashi declares all of them in `Sources/Foundation/SortDescriptor/NSSortDescriptor.swift`, every body
-`nashiUnimplemented("<Type.member>")`.
+Nashi implements these declarations in `Sources/Foundation/SortDescriptor/NSSortDescriptor.swift`.
 
 ### Outside the area
 
@@ -151,91 +151,87 @@ Nashi declares all of them in `Sources/Foundation/SortDescriptor/NSSortDescripto
   applies the comparator and swaps `.orderedAscending` and `.orderedDescending` when `ascending`
   is false. `reversedSortDescriptor` makes a new descriptor with the same key path (and comparator,
   if any) and the opposite direction. (Different platform; see Sources.)
+- O3. [SF] Conversion uses the Swift descriptor’s KVC key string, direction, and selector.
+  The deprecated overload traps if the Swift descriptor has no KVC key string.
+- O4. [SC] The Darwin Swift localized standard comparator maps to `localizedStandardCompare:`.
+  Its Swift implementation uses the current locale with numeric, case-insensitive,
+  width-insensitive and forced comparison options.
 
-## Unspecified: confirm with a probe
+## Oracle answers
 
-Each item names the inputs and the answers that tell the possible behaviors apart. The fixtures
-are an `NSObject` subclass `P` with `@objc` properties `name: String`, `age: NSNumber` (or `Int`)
-and `nick: String?`, and arrays of `NSNumber`, `NSString` and `NSDictionary`.
+These observations come from the public goldens for this area.
 
-- U1. The default selector. For `NSSortDescriptor(key: "age", ascending: true)`, is
-  `NSStringFromSelector(selector!)` `"compare:"` (D2) or is `selector` nil? For
-  `init(key:ascending:selector: nil)`, is `selector` nil or `"compare:"`? For the comparator
-  form, is `selector` nil, `"compare:"` or another name?
-- U2. `comparator` of the forms D5 does not cover. Reading `comparator` of
-  `NSSortDescriptor(key: "age", ascending: true)` and calling it with `NSNumber(1)`,
-  `NSNumber(2)`: does it answer `.orderedAscending` (a block comparing by the selector), another
-  value, or does the process end? Same for the selector form with `caseInsensitiveCompare:` and
-  `"a"`, `"B"`.
-- U3. Direction with a comparator. For `init(key: "self", ascending: false, comparator:)` with a
-  block answering `$0 < $1` as numbers, does `compare(NSNumber(1), to: NSNumber(2))` answer
-  `.orderedDescending` (the direction inverts the block, as [CL] does) or `.orderedAscending`?
-  Same question for the selector form: `compare` of 1 and 2 with `ascending: false`.
-- U4. The key `"self"` and a `nil` key. Does `NSSortDescriptor(key: "self", ascending: true)`
-  sort `[3, 1, 2]` (as `NSArray` of `NSNumber`) to `[1, 2, 3]`? For `key: nil`: does it compare
-  the objects themselves (`[1, 2, 3]`), leave the order `[3, 1, 2]`, or end the process? What do
-  `key` and `description` answer for it?
-- U5. Stability. `sortedArray(using:)` with `[key "age" ascending]` of `P` objects in the input
-  order `(b, 1), (a, 1), (c, 0)` (name, age): `[c, b, a]` (stable) or `[c, a, b]`? Check the same
-  with 50 objects of 3 distinct ages, so that a non-stable algorithm shows. Repeat for
-  `NSMutableArray.sort(using:)`, `NSOrderedSet.sortedArray(using:)` and
-  `NSMutableOrderedSet.sort(using:)`.
-- U6. Several descriptors and the tie-breaking (D12): `[age ascending, name descending]` on
-  `(a,1), (b,1), (c,0)` must answer `[c, b, a]`; confirm. And an empty descriptor array on
-  `[3, 1, 2]`: the receiver's order `[3, 1, 2]`, or some other order? For an `NSSet` with an empty
-  array: the order of `allObjects`, or another?
-- U7. `nil` values. Arrays of `NSDictionary` where one dictionary lacks the key, or `P` objects
-  whose `nick` is nil, sorted by that key ascending and descending: does the missing value come
-  first, last, or end the process? Does `NSNull` as a value behave the same?
-- U8. Key paths with dots. `key: "inner.age"` on objects whose `inner` is a `P`: sorted by the
-  nested value; confirm. On `NSDictionary` elements, `key: "a.b"` through nested dictionaries.
-- U9. Mixed value classes. Sorting `NSNumber` and `NSString` values together with `compare:`:
-  an order (which), or the process ends?
-- U10. `reversedSortDescriptor`. For each of the string, selector (`caseInsensitiveCompare:`),
-  comparator and key-path forms: is the answer an `NSSortDescriptor`, is it a new object
-  (`!==`), are `key`, `selector` and `keyPath` the receiver's, is `ascending` flipped, does it
-  keep the comparator (compare 1 and 2 through it), and is the reverse of the reverse `isEqual` to
-  the original?
-- U11. Equality and hashing. Is `NSSortDescriptor(key: "a", ascending: true)` `isEqual` to a second
-  one made the same way (and are their `hash` values equal)? Not equal when the key, direction or
-  selector differ? For two comparator descriptors with the same key and the same block, and with
-  different blocks: equal or not? A key-path descriptor and a string descriptor with the same
-  key: equal or not?
-- U12. Copying. Does `copy()` answer the receiver itself (`===`, as [CL]) or a new object, and is
-  it `isEqual` to the receiver?
-- U13. Description. The exact text of `description` (and `debugDescription`, `String(describing:)`)
-  for: `key "age"` ascending; descending; with selector `localizedStandardCompare:`; the comparator
-  form; the key-path form; a `nil` key. Is the class name or an address part of it? The text
-  must be recorded for each of these inputs, since no source gives its format.
-- U14. Key-path forms (D6, O1). For `init(keyPath: \P.name, ascending: true)`: is `key`
-  `"name"`, is `keyPath == \P.name`, is `selector` `"compare:"`? For a key path to a property not
-  exposed to Objective-C (a plain Swift class or struct, `\S.x`): what is `key` (nil?), and does
-  sorting an array of such values work, answer the input order, or end the process? Does a copy,
-  a reversed descriptor and a decoded descriptor keep `keyPath` or answer nil?
-- U15. `init(_:)` from a `SortDescriptor<P>` with `P: NSObject`: for
-  `SortDescriptor(\P.name)`, `SortDescriptor(\P.name, order: .reverse)` and
-  `SortDescriptor(\P.age)`: what are `key`, `ascending` and the selector name (`compare:`,
-  `localizedStandardCompare:`, or other), and does sorting with it agree with
-  `[P].sorted(using: the SortDescriptor)`?
-- U16. Coding. Is `NSSortDescriptor.supportsSecureCoding` true? Does
-  `NSKeyedArchiver.archivedData(withRootObject:requiringSecureCoding: true)` succeed for the
-  string and selector forms and for the comparator form (or fail with an error, which code)? Does
-  the decoded descriptor (`unarchivedObject(ofClass:from:)`) have the same `key`, `ascending`,
-  `selector`, and is it `isEqual` to the original?
-- U17. Evaluation after secure decoding (D10). For a descriptor decoded by secure coding: does
-  `compare(_:to:)` or `sortedArray(using: [it])` end the process, answer `.orderedSame` / the input
-  order, or work as if allowed? After `allowEvaluation()`, does it sort `[3,1,2]` by `"self"` to
-  `[1,2,3]`? Does a descriptor decoded without secure coding (`NSKeyedUnarchiver` with
-  `requiresSecureCoding = false`) evaluate without the call? Does `allowEvaluation()` on a
-  descriptor never archived do anything visible?
-- U18. Result classes and receivers. Is the answer of `NSArray.sortedArray(using:)` a new array
-  even when already in order (`[Any]` bridged, so compare contents only), and does
-  `NSSet.sortedArray(using:)` of `{3, 1, 2}` with `"self"` answer `[1, 2, 3]`? Does
-  `NSMutableOrderedSet.sort(using:)` keep membership (`count`, `contains`) and only reorder?
-- U19. Strings with the selectors of D4 on the inputs `["b", "a", "B", "A", "file10", "file2",
-  "é", "e"]`: the full order for each of `compare:`, `caseInsensitiveCompare:`, `localizedCompare:`,
-  `localizedCaseInsensitiveCompare:`, `localizedStandardCompare:`, ascending and descending. The
-  five selectors of D4 are the whole set the documentation names; each must be recorded.
+- U1. Default and explicitly nil selectors become `compare:`. The comparator initializer
+  leaves `selector` nil (`properties_default`, `properties_nil_selector`, `properties_comparator`).
+- U2. Calling a comparator descriptor's block returns its forward result even when the
+  descriptor is descending (`read_comparator_comparator`, `read_comparator_key_path_comparator`).
+  See “Ended the process” for selector descriptors.
+- U3–U4. Descending comparison inverts selector and block results. Both a nil key and
+  `"self"` compare the objects directly (`compare_descending_selector`,
+  `compare_descending_comparator`, `sort_nil_key`, `sort_array_numbers`).
+- U5–U6. Array and ordered-set sorts are stable, including the mutable forms
+  (`stability_array_fifty`, `stability_mutable_array_fifty`, `stability_ordered_set_fifty`,
+  `stability_mutable_ordered_set_fifty`). The `sort_tie_break` probes show that the second
+  descriptor breaks ties in each of the five collection methods. Empty descriptor lists
+  preserve the original sequence, including the sequence from `NSSet.allObjects`
+  (`sort_array_empty_descriptors`, `sort_mutable_array_empty_descriptors`,
+  `sort_ordered_set_empty_descriptors`, `sort_mutable_ordered_set_empty_descriptors`,
+  `sort_set_empty_descriptors`).
+- U7–U8. Missing dictionary values, nil properties and NSNull sort before present values
+  in ascending order and after them in descending order (`sort_missing_ascending`,
+  `sort_missing_descending`, `sort_optional_ascending`, `sort_optional_descending`,
+  `sort_null_ascending`, `sort_null_descending`). Dotted paths reach nested object and
+  dictionary values (`sort_nested_object`, `sort_nested_dictionary`).
+- U9. A comparator can order mixed values (`sort_mixed_classes_comparator`). See “Ended
+  the process” for default selector comparison.
+- U10. Reversal creates a new descriptor and preserves the key and comparison mechanism.
+  It drops the attached Swift key path, unlike the key-path preservation described in [CL].
+  Reversing twice compares equal to the original, including the comparator form
+  (`reverse_default`, `reverse_selector`, `reverse_comparator`, `reverse_key_path`, `reverse_nil_key`).
+- U11. Equality checks key, direction and selector. An attached Swift key path does not
+  affect equality, and separate comparator initializations compare unequal even with the
+  same closure. The two equal pairs tested have unequal hashes
+  (`equality_same_state`, `equality_key_path`, `equality_different_key`,
+  `equality_different_direction`, `equality_different_selector`, `equality_same_comparator`,
+  `equality_different_comparator`).
+- U12. Copying returns the receiver, including for Swift key paths and blocks
+  (`copy_string`, `copy_key_path`, `copy_comparator`, `copy_nil_key`).
+- U13. All three description forms use `(key, direction, NO, selector)`. The nil key is
+  empty and the block form uses `BLOCK(address)` in the selector position
+  (`description_ascending`, `description_descending`, `description_nil_key`,
+  `description_selector`, `description_key_path`, `description_comparator`).
+- U14. An exposed Swift key path provides its KVC name and remains attached to the
+  initialized descriptor and its copy. It is absent after reversal or keyed decoding
+  (`properties_key_path`, `properties_key_path_comparator`, `copy_key_path`,
+  `reverse_key_path`, `secure_archive_key_path`).
+- U15. Converting the tested Swift descriptors uses `localizedStandardCompare:` for a
+  default string order and `compare:` for an integer. Direction carries over in both cases
+  and the collection order matches Swift for the tested inputs
+  (`convert_name`, `convert_name_reverse`, `convert_age`, `convert_age_reverse`).
+- U16. Secure coding is supported. Round trips preserve key, direction and selector for
+  the selector forms. Encoding a block descriptor fails with Cocoa error 4866. A keyed
+  decoder with no fields constructs a nil-key descending descriptor
+  (`supports_secure_coding`, `secure_archive_string`, `secure_archive_selector`,
+  `secure_archive_nil_key`, `secure_archive_key_path`, `secure_archive_comparator`,
+  `explicit_coding_absent`).
+- U17. Insecurely decoded and freshly made descriptors can evaluate immediately.
+  Securely decoded descriptors can compare and sort after `allowEvaluation()`, and
+  repeating that call on a fresh descriptor leaves comparison unchanged
+  (`evaluation_insecure_without_allow`, `evaluation_secure_compare_after_allow`,
+  `evaluation_secure_after_allow`, `evaluation_fresh_double_allow`).
+- U18. Immutable array sorting leaves the receiver unchanged. Sorting a mutable ordered set
+  preserves membership (`sort_array_preserves_receiver`, `sort_mutable_ordered_set_membership`).
+- U19. The paired `strings_<selector>_ascending` and `strings_<selector>_descending` goldens
+  give these orders for the selectors in D4. The case-insensitive forms preserve the input
+  order of case ties.
+
+  | Selector | Ascending | Descending |
+  |---|---|---|
+  | `compare:` | A, B, a, b, e, é, file10, file2 | file2, file10, é, e, b, a, B, A |
+  | `caseInsensitiveCompare:` | a, A, b, B, e, é, file10, file2 | file2, file10, é, e, b, B, a, A |
+  | `localizedCompare:` | a, A, b, B, e, é, file10, file2 | file2, file10, é, e, B, b, A, a |
+  | `localizedCaseInsensitiveCompare:` | a, A, b, B, e, é, file10, file2 | file2, file10, é, e, b, B, a, A |
+  | `localizedStandardCompare:` | a, A, b, B, e, é, file2, file10 | file10, file2, é, e, B, b, A, a |
 
 ## Ended the process
 
@@ -277,3 +273,18 @@ ended, the precondition it shows, and the probes that bound it are recorded.
 ## Not probed
 
 The deprecated `init(_:)` without the `NSObject` constraint has compile-only coverage.
+
+Additional observations would settle the following cases.
+
+- Keyed archive field names and representations, by decoding an oracle-produced archive
+  with a recording keyed coder or inspecting its property-list fields.
+- Reversal of a securely decoded descriptor before evaluation is enabled, and the
+  description marker before and after enabling it. The implementation preserves the
+  evaluation restriction when reversing.
+- A comparator descriptor given a nil property or NSNull, with a block that records
+  whether it received an argument for the missing value. The implementation orders missing
+  values before present values in forward order before invoking the comparator.
+- Localized string collation in a nondefault locale and with width variants, canonically
+  equivalent strings, punctuation, and equal numeric runs of different lengths.
+- Conversion of explicitly chosen Swift string comparators, including the lexical and localized
+  comparators, with values whose case and numeric order distinguish their selectors.

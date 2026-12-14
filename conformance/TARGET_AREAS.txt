@@ -58,3 +58,4 @@ Foundation/ByteCountFormatter
 Foundation/NSRegularExpression
 Foundation/NSSet
 Foundation/NSArray
+Foundation/NSSortDescriptor
