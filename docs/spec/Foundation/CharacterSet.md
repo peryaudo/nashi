@@ -312,6 +312,17 @@ entries, not as members.
   percent is excluded. `compile_substring_members` records successful compilation
   of the same API families on Substring.
 
+- Supplementary-only string and range sets record plane membership through both
+  value and reference APIs, including plane zero.
+- Explicit plane blocks are probed with supplementary-only membership and with
+  an all-zero block through intersection, subtraction, symmetric difference,
+  inversion, Codable, and keyed archiving. The probes record plane membership,
+  emptiness, equality, and the serialized block layout.
+- Strings longer than 64 UTF-16 units exercise value construction, value
+  insertion, and reference construction with ASCII and mixed supplementary
+  input. The probes record the value description, reference class, bitmap,
+  sampled membership, and keyed-archive fields.
+
 ## Probe coverage
 
 `make conform FILTER=Foundation/CharacterSet` reported 504/504 public probes
