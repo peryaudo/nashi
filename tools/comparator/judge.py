@@ -595,9 +595,10 @@ def package_targets(root):
     if not present:
         raise ConformError("there is no %s, so it cannot be told whether a module has a target of its own" % PACKAGE_FILE)
     with tempfile.TemporaryDirectory(prefix="conform-package-") as scratch:
+        env = dict(os.environ, CLANG_MODULE_CACHE_PATH=os.path.join(scratch, "clang-module-cache"))
         try:
             proc = subprocess.run([swift_command(), "package", "--package-path", root, "--scratch-path", scratch, "dump-package"],
-                                  stdin=subprocess.DEVNULL, capture_output=True, timeout=PACKAGE_TIMEOUT)
+                                  env=env, stdin=subprocess.DEVNULL, capture_output=True, timeout=PACKAGE_TIMEOUT)
         except subprocess.TimeoutExpired:
             raise ConformError("swift package dump-package did not answer within %d seconds" % PACKAGE_TIMEOUT)
         except OSError as error:

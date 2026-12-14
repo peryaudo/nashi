@@ -123,9 +123,6 @@ import unittest.mock
 TABLE_FORMAT = 2
 MAX_SOURCE_BYTES = 16 * 1024 * 1024
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.dont_write_bytecode = True
-sys.path.insert(0, os.path.join(ROOT, "harness"))
-from checkout_env import checkout_env
 TREES = (("conformance/probes", False), ("conformance/holdout", True))
 COMPONENT = re.compile(r"[A-Za-z0-9_]+\Z")
 LEADING = re.compile(r"[A-Za-z]")
@@ -281,9 +278,11 @@ def swift_release(root):
 def compiler(arguments, paths, extra=b""):
     base = os.environ.get("NASHI_TOOLCHAIN_DIR") or os.path.expanduser("~/.local/toolchains")
     swiftc = os.path.join(base, swift_release(ROOT), "usr", "bin", "swiftc")
+    # The oracle ships this script without the harness Python modules.
+    env = dict(os.environ, CLANG_MODULE_CACHE_PATH=os.path.join(os.path.realpath(ROOT), ".build", "clang-module-cache"))
     # Neither the syntax trees nor raw diagnostics may reach the caller's output.
     try:
-        ran = subprocess.run([swiftc, *FRONTEND, *arguments], input=extra, capture_output=True, env=checkout_env(ROOT))
+        ran = subprocess.run([swiftc, *FRONTEND, *arguments], input=extra, capture_output=True, env=env)
     except OSError as error:
         raise CheckFailure("cannot run pinned swiftc (%s)" % type(error).__name__) from error
     diagnostics = []
