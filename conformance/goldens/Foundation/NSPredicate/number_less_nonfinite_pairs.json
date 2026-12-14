@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/NSPredicate/number_less_nonfinite_pairs",
+  "records": [
+    {
+      "key": "nan_nan",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nan_negativeInfinity",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nan_positiveInfinity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeInfinity_nan",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeInfinity_negativeInfinity",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeInfinity_positiveInfinity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "positiveInfinity_nan",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "positiveInfinity_negativeInfinity",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "positiveInfinity_positiveInfinity",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45abd5f71ffb0e3efa3b29cfe0cce796a6de29de7a426e33e662e402bca24201"
+}
