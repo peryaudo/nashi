@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
 
+internal import NashiRuntime
+
 internal struct ItemProviderTransfer<Value>: @unchecked Sendable {
     let value: Value
 }
 
 internal enum ItemProviderTypes {
-    // Foundation/NSItemProvider.md U-Q1, U-Q3 and U-T5.
+    // Foundation/NSItemProvider.md, “Type declarations and registry coverage”.
     private static let parents: [String: [String]] = [
         "public.utf8-plain-text": ["public.plain-text"],
         "public.utf16-plain-text": ["public.plain-text"],
@@ -13,6 +15,12 @@ internal enum ItemProviderTypes {
         "public.plain-text": ["public.text"],
         "public.text": ["public.data", "public.content"],
         "public.data": ["public.item"],
+        "public.composite-content": ["public.content"],
+        "public.url": ["public.data"],
+        "public.html": ["public.text"],
+        "public.rtf": ["public.text"],
+        "com.adobe.pdf": ["public.data", "public.composite-content"],
+        "public.jpeg": ["public.image"],
         "public.file-url": ["public.url"],
         "public.json": ["public.text"],
         "public.png": ["public.image"],
@@ -32,6 +40,12 @@ internal enum ItemProviderTypes {
         "txt": "public.plain-text",
         "json": "public.json",
         "png": "public.png",
+        "htm": "public.html",
+        "html": "public.html",
+        "jpeg": "public.jpeg",
+        "jpg": "public.jpeg",
+        "pdf": "com.adobe.pdf",
+        "rtf": "public.rtf",
     ]
 
     static func identifier(for filenameExtension: String) -> String {
@@ -59,9 +73,8 @@ internal enum ItemProviderTypes {
         return String(decoding: encoded, as: UTF8.self)
     }
 
-    static func filenameExtension(for identifier: String) -> String? {
-        let identifier = identifier.lowercased()
-        if conforms(identifier, to: "public.plain-text") { return "txt" }
-        return filenameTypes.first { $0.value == identifier }?.key
+    static func filenameExtension(for identifier: String) -> String {
+        if identifier.lowercased() == "public.utf8-plain-text" { return "txt" }
+        nashiUnimplemented("ItemProviderTypes.filenameExtension(for:)")
     }
 }

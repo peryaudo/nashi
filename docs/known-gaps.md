@@ -327,6 +327,9 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   `Foundation/NSItemProvider/activity_protocol_round_trip` need such a payload and stay failing,
   unskipped and unedited, until the `NSAttributedString` and `NSUserActivity` areas implement
   the formats; no further probe of these payloads is written or asked for in this area.
+  Filename tags and type ancestry use a partial registry. Unmatched tags receive dynamic
+  identifiers and unrecorded ancestry can give false negatives. See the memo’s
+  “Type declarations and registry coverage.”
 
 - 2026-12-14 `Foundation/Bundle` (listed in `conformance/TARGET_AREAS.txt`): the public probe `class_bundle_uikit_identifier` names `UIView`, which Nashi's UIKit declares in M5; it stays unchanged and fails to compile on the target until then, and every other public probe of the area is expected to pass there. Its golden records the identifier `com.apple.UIKitCore` (memo A-C9).
 - 2026-11-30 `M4/foundation-value-types` (ADR-0041): Nashi's `Foundation` for the target now exports swift-foundation (`Data`, `Date`, `URL`, `URLComponents`, `TimeZone`, `Locale`, `Calendar`, `JSONEncoder`, `JSONDecoder`, the property-list coders, `UUID`, `Decimal`, `IndexPath`, `AttributedString`, the format styles, `FileManager`, `ProcessInfo`) and the C library. Not yet provided, each checked by compiling `import Foundation` and the name for the target:

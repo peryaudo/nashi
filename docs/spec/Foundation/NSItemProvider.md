@@ -136,15 +136,16 @@ Left out, each with its reason; none has an entry here:
 - The platform's filename-tag and type-conformance registries, including declarations supplied
   by other applications, are outside this area's implementation scope. The string-based APIs
   have the following limits until a registry is available:
-  - For `init(contentsOf:)`, the known filename mappings are TXT, PNG and JSON, with the
-    case behavior recorded below. The recorded dynamic-identifier rule applies to unregistered
-    tags, including the empty tag. Additional registered filename extensions and their
-    mappings are unimplemented. A dynamic identifier is a fallback for an unregistered tag,
-    and does not establish that an unlisted extension is unregistered on iOS.
-  - For synthesized temporary filenames, the preferred-extension mapping is covered for
-    `public.utf8-plain-text`. Preferred extensions for other identifiers are unimplemented.
+  - `init(contentsOf:)` resolves the documented and observed mappings described in
+    “Type declarations and registry coverage.” It uses the recorded dynamic-identifier rule
+    when the local registry has no entry, including for the empty tag. The local registry
+    cannot establish whether an unmatched extension is declared on iOS.
+  - When a temporary representation has neither a usable suggested name nor a source
+    filename, the target uses the preferred extension recorded for
+    `public.utf8-plain-text`. Preferred extension lookup for other identifiers traps
+    with `nashiUnimplemented`.
   - Identifier queries support case-insensitive equality, the file-option filter, and the
-    conformance relationships established by the oracle answers below. Object queries also
+    conformance relationships from “Type declarations and registry coverage.” Object queries also
     support the registered class and its declared identifiers. Further registry-derived
     relationships are unimplemented in `hasItemConformingToTypeIdentifier`,
     `hasRepresentationConforming`, and `canLoadObject(ofClass:)`. An unsuccessful lookup
@@ -502,6 +503,21 @@ The probe names below are relative to Foundation/NSItemProvider.
   with Cocoa error 4864. The title entry has the dynamic class NSConcreteMutableData and
   bridges to Data.
 
+## Type declarations and registry coverage
+
+[System-Declared Uniform Type Identifiers (archived)](https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/UTIRef/Articles/System-DeclaredUniformTypeIdentifiers.html)
+lists JPEG, HTML, PDF and RTF extensions and describes their ancestry. The target adds
+JPEG under image, HTML and RTF under text, PDF under data and composite content,
+composite content under content, and URL under data. TXT, PNG and JSON lookup and the
+dynamic filename encoding also have the U-T5 oracle observations above. The archived
+declarations are historical and their added rows have no iOS oracle verification here.
+
+Neither the archived declarations nor the oracle answers supply a complete registry for
+the simulator. In particular, an initializer that receives a filename cannot distinguish an
+unregistered tag from a missing system declaration using the available data. A conformance
+query for an unrecorded relationship has the same limitation. See the FileManager memo,
+“Documented package types” and “Not probed,” for the limits of public registry enumeration.
+
 ## Not probed
 
 The compile probes exercise the declarations available on iOS. The macOS-only `.group` case
@@ -516,10 +532,12 @@ Temporary-file probes record the extension, the match with the supplied name, th
 and removal. They do not compare a generated filename literally. Error descriptions are
 recorded for the oracle's configured locale.
 
-The filename mappings and conformance probes establish the bounded compatibility scope
-under “Not in this area.” Apple’s documentation for the string-based APIs describes registry
-lookups without defining a closed list of extensions, reverse mappings or ancestry pairs
-[InitURL][Has][HasRep][Can]. Expanding the samples would leave the registry domain open.
+Apple’s documentation for the string-based APIs describes registry lookups without
+defining a closed list of extensions, reverse mappings or ancestry pairs
+[InitURL][Has][HasRep][Can]. The simulator has not confirmed the registration order for
+`a.jpg`, `a.html` or `a.pdf`, or the result of querying `public.html` or `public.rtf`
+against `public.text` and `public.url` against `public.data`. Those observations
+would settle the named inputs. The open registry domain still needs a declaration source.
 The activity probe establishes the binary plist signature and public round trip. It does not
 establish the plist schema or cross-platform interchange. The attributed-string payload
 signature alone does not establish its archive schema.

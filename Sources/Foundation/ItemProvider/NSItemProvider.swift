@@ -321,10 +321,10 @@ open class NSItemProvider: NSObject, NSCopying {
                 }
                 let manager = FileManager.default
                 let directory = manager.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
-                let suffix = ItemProviderTypes.filenameExtension(for: identifier)
                 let requestedName = name.map { URL(fileURLWithPath: $0).lastPathComponent }
-                let fallback = source?.lastPathComponent ?? (suffix.map { "file." + $0 } ?? "file")
-                let filename = requestedName.flatMap { $0.isEmpty || $0 == "." || $0 == ".." || $0 == "/" ? nil : $0 } ?? fallback
+                let filename = requestedName.flatMap { $0.isEmpty || $0 == "." || $0 == ".." || $0 == "/" ? nil : $0 }
+                    ?? source?.lastPathComponent
+                    ?? "file." + ItemProviderTypes.filenameExtension(for: identifier)
                 let destination = directory.appendingPathComponent(filename)
                 do {
                     try manager.createDirectory(at: directory, withIntermediateDirectories: false)
