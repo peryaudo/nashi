@@ -118,7 +118,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 
 ## Foundation/String
 
-`make conform FILTER=Foundation/String` reported **991/1132 PASS (141 FAIL)** on the Nashi target. None of the 496 probes listed for this area in `conformance/PASSING.txt` appeared among the failures. The enabled failures below are general text differences under ADR-0155 and ADR-0156.
+`make conform FILTER=Foundation/String` reported **992/1132 PASS (140 FAIL)** on the Nashi target. None of the 496 probes listed for this area in `conformance/PASSING.txt` appeared among the failures. The enabled failures below are general text differences under ADR-0155 and ADR-0156.
 
 - `canBeConverted(to:)`. Legacy encoding repertoire and decomposed inputs.
 
@@ -229,10 +229,6 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   - `shift_jis_decode_pairs_lead_81_9f`
   - `shift_jis_decode_pairs_lead_e0_fc`
   - `shift_jis_decode_single_bytes`
-
-- `precomposedStringWithCanonicalMapping`. ICU canonical composition of Hangul.
-
-  - `precomposedCanonical_hangul_lv_trailing`
 
 - `rangeOfCharacter(from:options:range:)`. Swift scalar search when UTF-16 bounds split a scalar or grapheme.
 

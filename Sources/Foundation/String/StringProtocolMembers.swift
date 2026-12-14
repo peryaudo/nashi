@@ -546,7 +546,7 @@ private func encodeSingleByteString(_ string: String, using encoding: String.Enc
     }
 
     return encode(string, substituting: false)
-        ?? encode(string.precomposedStringWithCanonicalMapping, substituting: lossy)
+        ?? encode(String(decoding: ICU.normalize(string.nashiUnits[...], .nfc), as: UTF16.self), substituting: lossy)
 }
 
 /// Uses the shared string conversions, ICU legacy converters, and

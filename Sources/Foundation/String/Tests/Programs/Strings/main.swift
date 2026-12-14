@@ -672,14 +672,16 @@ check("[a:b]/c:d]".trimmingCharacters(in: hostSet) == "/", "host delimiters in a
 check("a[b:c]".addingPercentEncoding(withAllowedCharacters: hostSet) == "a%5Bb%3Ac%5D", "delimiters in a host name")
 check("[a[b:c]]".addingPercentEncoding(withAllowedCharacters: hostSet) == "[a%5Bb:c%5D]", "delimiters in an IP literal")
 
-// ICU composes both a leading jamo sequence and a Hangul LV syllable with a trailing jamo.
+// Canonical composition preserves a trailing jamo after a preformed Hangul LV syllable.
 let mixedHangul = "\u{1100}\u{1161}\u{11A8}\u{AC00}\u{11A8}\u{AC01}\u{11A8}"
 let hangulUnits: [UInt16] = [0xAC01, 0xAC01, 0xAC01, 0x11A8]
-check(Array(mixedHangul.precomposedStringWithCanonicalMapping.utf16) == hangulUnits, "canonical composition of jamo and syllables")
+check(Array(mixedHangul.precomposedStringWithCanonicalMapping.utf16) == [0xAC01, 0xAC00, 0x11A8, 0xAC01, 0x11A8],
+      "canonical composition distinguishes conjoining jamo from preformed syllables")
 check(Array(mixedHangul.precomposedStringWithCompatibilityMapping.utf16) == hangulUnits, "compatibility composition of jamo and syllables")
 let splitSyllable = "\u{D788}\u{11C2}"
 let jamo = splitSyllable.decomposedStringWithCanonicalMapping
-check(Array(splitSyllable.precomposedStringWithCanonicalMapping.utf16) == [0xD7A3], "an LV syllable absorbs a trailing jamo")
+check(Array(splitSyllable.precomposedStringWithCanonicalMapping.utf16) == [0xD788, 0x11C2],
+      "a preformed LV syllable keeps a trailing jamo separate")
 check(Array(jamo.utf16) == [0x1112, 0x1175, 0x11C2], "decomposition preserves the trailing jamo")
 check(Array(jamo.precomposedStringWithCanonicalMapping.utf16) == [0xD7A3], "a leading jamo starts a full composition")
 check(Array("\u{9C7}\u{9BE}".precomposedStringWithCanonicalMapping.utf16) == [0x9CB], "class zero combining vowel")

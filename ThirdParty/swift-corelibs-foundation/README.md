@@ -32,7 +32,9 @@ Of the row CFString, the string functions behind `NSString` and `StringProtocol`
   for newlines, `CFString.c` for folding and normalization, `CFStringEncodings.c` for non-lossy
   ASCII length, and `CFStringUtilities.c` for localized comparison.
 - `StringICU.swift` uses `CFStringTransform.c`, `CFStringUtilities.c` and `CFString.c` for
-  transliteration, collation and normalization.
+  transliteration, collation and normalization. Canonical precomposition retains the
+  Core Foundation boundary between a preformed Hangul LV syllable and a trailing jamo
+  (String memo E16), using ICU NFC within each segment.
 
 - `CFStringComparison.swift`, from `CFString.c` (`CFStringCompareWithOptionsAndLocale`,
   `CFStringFindWithOptionsAndLocale`, `__CFStringFoldCharacterClusterAtIndex`) and
