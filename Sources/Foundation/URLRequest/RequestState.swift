@@ -5,6 +5,8 @@ import FoundationEssentials
 
 // Defaults, header operations, and comparison follow the observations in URLRequest.md.
 internal struct RequestState: Sendable {
+    // Request copies retain property objects without operating on them.
+    nonisolated(unsafe) var protocolProperties: [String: AnyObject] = [:]
     var archivedRequestMarker: Bool?
     var archivedBaseFlag = false
     var url: URL? = nil
@@ -129,7 +131,14 @@ internal struct RequestState: Sendable {
         requiresDNSSECValidation == other.requiresDNSSECValidation &&
         allowsPersistentDNS == other.allowsPersistentDNS &&
         httpShouldHandleCookies == other.httpShouldHandleCookies &&
-        attribution == other.attribution
+        attribution == other.attribution &&
+        matchesProtocolProperties(other)
+    }
+
+    private func matchesProtocolProperties(_ other: Self) -> Bool {
+        guard protocolProperties.count == other.protocolProperties.count else { return false }
+        if protocolProperties.isEmpty { return true }
+        return NSDictionary(dictionary: protocolProperties).isEqual(NSDictionary(dictionary: other.protocolProperties))
     }
 
     func hash(into hasher: inout Hasher) {

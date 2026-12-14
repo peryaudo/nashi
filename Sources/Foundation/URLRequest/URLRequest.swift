@@ -15,6 +15,10 @@ public struct URLRequest: ReferenceConvertible, Hashable, Sendable {
         self.state = state
     }
 
+    internal func protocolProperty(forKey key: String) -> Any? {
+        state.protocolProperties[key]
+    }
+
     public init(url: URL, cachePolicy: CachePolicy = .useProtocolCachePolicy, timeoutInterval: TimeInterval = 60) {
         state = RequestState(url: url, cachePolicy: cachePolicy, timeoutInterval: timeoutInterval)
     }

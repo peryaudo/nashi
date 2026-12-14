@@ -21,6 +21,7 @@ extension NSURLRequest: NSSecureCoding {
 }
 
 // URLRequest.md U33. URL request archives have separate positional layouts.
+private let protocolPropertiesKey = "__nsurlrequest_proto_props"
 private let securePropertyPrefix = "__nsurlrequest_proto_prop_obj_"
 
 private let falseArchiveFields = [
@@ -126,10 +127,14 @@ private func encodeRequestArchive(_ state: RequestState, isMutable: Bool, with c
             coder.encode(property)
         }
     }
+    let protocolProperties = state.protocolProperties.filter {
+        PropertyListSerialization.propertyList($0.value, isValidFor: .binary)
+    }
+    let archivedProperties = protocolProperties.isEmpty ? nil : NSDictionary(dictionary: protocolProperties)
     if secure {
-        coder.encode(nil, forKey: "__nsurlrequest_proto_props")
+        coder.encode(archivedProperties, forKey: protocolPropertiesKey)
     } else {
-        coder.encode(nil as Any?)
+        coder.encode(archivedProperties)
     }
     guard keyed else { return }
     for key in falseArchiveFields { coder.encode(false, forKey: key) }
@@ -162,6 +167,10 @@ private func decodeRequestArchive(_ coder: NSKeyedUnarchiver) -> RequestStorage?
           let count = coder.decodePositionalInteger(at: 2),
           count == 16 || count == 22,
           var state = decodeRequestProperties(count: Int(count), read: read) else { return nil }
+    let propertiesKey = secureLayout ? protocolPropertiesKey : "$" + String(Int(count) + 3)
+    if coder.containsValue(forKey: propertiesKey) {
+        state.protocolProperties = protocolProperties(from: coder.decodeObject(of: protocolPropertyClasses, forKey: propertiesKey))
+    }
     state.cookiePartitionIdentifier = coder.decodeObject(of: NSString.self, forKey: "cookiePartitionIdentifier") as String?
     let attribution = UInt(truncatingIfNeeded: coder.decodeInt64(forKey: "attribution"))
     decodeNamedRequestProperties(
@@ -222,6 +231,14 @@ private func decodeNamedRequestProperties(
     }
 }
 
+private var protocolPropertyClasses: [AnyClass] {
+    [NSDictionary.self, NSArray.self, NSString.self, NSNumber.self, NSData.self, NSDate.self]
+}
+
+private func protocolProperties(from object: Any?) -> [String: AnyObject] {
+    (object as? [String: AnyObject]) ?? [:]
+}
+
 private func decodeCustomRequestArchive(_ coder: NSCoder) -> RequestStorage? {
     func readInteger() -> Int32 {
         var value: Int32 = 0
@@ -235,16 +252,18 @@ private func decodeCustomRequestArchive(_ coder: NSCoder) -> RequestStorage? {
     let keyed = coder.allowsKeyedCoding
     let secure = keyed && coder.requiresSecureCoding
     let properties: [Any?]
+    let archivedProperties: Any?
     if secure {
         properties = (0..<count).map { coder.decodeObject(of: [], forKey: securePropertyPrefix + String($0)) }
-        _ = coder.decodeObject(of: [], forKey: "__nsurlrequest_proto_props")
+        archivedProperties = coder.decodeObject(of: [], forKey: protocolPropertiesKey)
     } else {
         properties = (0..<count).map { _ in coder.decodeObject() }
-        _ = coder.decodeObject()
+        archivedProperties = coder.decodeObject()
     }
     guard var state = decodeRequestProperties(count: count, read: { index, _ in properties[index] }) else {
         return nil
     }
+    state.protocolProperties = protocolProperties(from: archivedProperties)
     if secure {
         decodeSecureCustomRequestFields(coder, into: &state)
     } else if keyed {

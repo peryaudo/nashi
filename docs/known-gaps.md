@@ -375,7 +375,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   masks outside the recorded table trap as unimplemented. The memo lists the
   coverage and the observations needed to extend the table.
 
-- 2026-12-14 `Foundation/URLProtocol` (spec): `URLSessionTask`, `CachedURLResponse`, `URLCache` and `URLAuthenticationChallenge` are declared as empty `NSObject` subclasses so that the signatures of `URLProtocol` and `URLProtocolClient` compile; their type entries stay in `Foundation/TypeIndex` with members not transcribed, for `Foundation/URLSession` and later items. `URLCache.StoragePolicy` is declared with its cases and has `api-docs` entries under the area `Foundation/URLCache`, which no line lists yet: `tools/api-docs-check` refuses a member of `URLCache` in a listed area while the type entry is in the index. Its raw values are U12 of [the memo](spec/Foundation/URLProtocol.md).
+- 2026-12-14 `Foundation/URLProtocol` (spec): `URLSessionTask`, `CachedURLResponse`, `URLCache` and `URLAuthenticationChallenge` are declared as empty `NSObject` subclasses so that the signatures of `URLProtocol` and `URLProtocolClient` compile; their type entries stay in `Foundation/TypeIndex` with members not transcribed, for `Foundation/URLSession` and later items. `URLCache.StoragePolicy` is declared with its cases and has `api-docs` entries under the area `Foundation/URLCache`, which no line lists yet: `tools/api-docs-check` refuses a member of `URLCache` in a listed area while the type entry is in the index. The recorded raw-value behavior is in U12 of [the memo](spec/Foundation/URLProtocol.md). The task-based URLProtocol initializer and admission method, and the session-side delivery of URLProtocolClient callbacks, depend on the URLSession loading system.
 
 ## Foundation/ProcessInfo
 
@@ -649,3 +649,4 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
   | `lists_locale_inventory_spellOut_26` | `spellOut` | `ff_Adlm_SL` |
   | `lists_locale_inventory_spellOut_27` | `spellOut` | `bs_Cyrl`, `ff_Adlm_SN` |
   | `lists_locale_inventory_spellOut_28` | `spellOut` | `bs_Cyrl_BA` |
+- 2026-12-14 `Foundation/URLProtocol/description_subclass` compares the literal subclass module name. The oracle compiles the subclass into `OracleHost` and the target compiles it into `ProbeStage`. The probe needs to record the class name relative to its own module.

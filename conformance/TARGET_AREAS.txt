@@ -77,3 +77,4 @@ Foundation/String
 Foundation/UserDefaults
 Foundation/LocalizedStrings
 Combine/FoundationIntegration
+Foundation/URLProtocol

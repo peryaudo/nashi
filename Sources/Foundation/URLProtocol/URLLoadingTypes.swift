@@ -15,11 +15,5 @@ open class URLAuthenticationChallenge: NSObject {}
 
 @objc(NSURLCache)
 open class URLCache: NSObject {
-    // Raw values are open (U12 of docs/spec/Foundation/URLProtocol.md); the cases follow the
-    // order of https://developer.apple.com/documentation/foundation/urlcache/storagepolicy
-    public enum StoragePolicy: UInt, Sendable {
-        case allowed
-        case allowedInMemoryOnly
-        case notAllowed
-    }
+    public typealias StoragePolicy = NSURLCacheStoragePolicy
 }

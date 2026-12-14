@@ -91,9 +91,8 @@ raw values. The public probes cover the same behaviors with independent inputs.
   describes the setter. The Swift properties are read-only, so it is recorded in `api-docs` only.
 - `URLProtocolClient` is an Objective-C protocol (`NSURLProtocolClient`) with all eight members
   required.
-- The raw values of `URLCache.StoragePolicy` are not on any page (U12). The declaration lists the
-  cases in the documentation's order, so their implicit raw values are 0, 1, 2 until a golden says
-  otherwise.
+- `URLCache.StoragePolicy` is an open Objective-C enumeration. The oracle recorded raw values
+  0, 1 and 2 for the named cases and preserved the unnamed raw values tested (U12).
 
 ## Behavior the documentation states
 
@@ -179,71 +178,49 @@ Storage policy (D-policy and its case pages)
   that iOS before 5 treated it as memory-only, which is irrelevant to iOS 26.2.
 - S2. `init(rawValue:)` is failable and takes a `UInt`.
 
-## Unspecified: confirm with a probe
+## Oracle answers to unspecified behavior
 
-Each item names the answers a probe must tell apart. All of these can be observed with no
-loading system: the probe calls the API directly, implementing `URLProtocolClient` itself where
-it needs a client (C1 says apps should not, but the compiler allows it).
-
-- U1. Registration results. `registerClass(_:)` with: a subclass (expected `true` by R1); the same
-  subclass a second time (`true` or `false`); `URLProtocol.self` itself (`true` or `false`); a
-  class that is not a subclass, such as `NSObject.self` (`false` by R1, or the process ends).
-  `unregisterClass(_:)` of a class that was never registered: it returns normally, or the process
-  ends.
-- U2. `URLProtocol.canInit(with:)` (request form) called on the base class, and on a subclass that
-  does not override it: it returns `false`, it returns `true`, or the process ends. The same
-  question for the task form needs a task and is under "Not probed".
-- U3. `URLProtocol.canonicalRequest(for:)` on the base class and on a subclass that does not
-  override it: it returns a request equal to the input (`==` and every property the same), a
-  changed request (which properties), or the process ends.
-- U4. Base `requestIsCacheEquivalent(_:to:)` (E2), for pairs with: the same URL and a different
-  method, header, body or cache policy (`true` by E2, or `false`); URLs that differ only in the
-  fragment, in the case of the scheme or host, or by `http://h` against `http://h/`; a relative URL
-  against the absolute URL with the same `absoluteString`. Each pair answers `true` or `false`.
-- U5. Request properties, using `NSMutableURLRequest`:
-  - a. A value set and read back is the same object (`===`), an equal copy, or something else.
-    Test with an `NSMutableString`, whose copy is a different object.
-  - b. Accepted value kinds: an `NSString`, an `NSNumber`, an `NSData`, an `NSDate`, an array,
-    a dictionary, and an instance of a program's own `NSObject` subclass. Each is stored and read
-    back, is read back as nil, or the process ends.
-  - c. Keys are compared with case (`"k"` against `"K"`), and the empty string is a key (stored,
-    ignored, or process ends).
-  - d. Setting a key twice keeps the last value. Removing an absent key changes nothing.
-  - e. After `setProperty`, the request bridged to `URLRequest` (`m as URLRequest`), a
-    `copy()`, and a `mutableCopy()` all give the value back, or some lose it.
-  - f. Two requests that differ only by a property: `==` and `isEqual(_:)` answer `true` or
-    `false`. Their `hash` values are equal or not.
-  - g. A property survives `NSKeyedArchiver` with and without secure coding, is lost, or makes
-    archiving fail, for a plist value (`NSString`) and for a non-coding value.
-  - h. Changing a `URLRequest` copy (`var r = m as URLRequest; r.url = ...`) keeps the property, or
-    drops it.
-  - i. The property does or does not appear in the request's `description`, its
-    `allHTTPHeaderFields`, or its mirror.
-- U6. `init(request:cachedResponse:client:)` called directly with a request, nil cached response and
-  a probe-made client: `request` equals the given request, or not (and if not, how it differs).
-  `client` is the same object (`===`), wrapped, or nil. `cachedResponse` is nil. `task` is nil.
-  Whether `request` is the canonical form of the input (U3) is the same question asked through a
-  subclass that overrides `canonicalRequest(for:)`.
-- U7. A subclass's `request` after the program changes its own copy of the input request: the
-  protocol's value changes too, or does not.
-- U8. `startLoading()` and `stopLoading()` on an instance of a subclass that does not override them:
-  each returns normally (no client call), or the process ends.
-- U9. Which request `init(task:cachedResponse:client:)` passes to the designated initializer:
-  `task.currentRequest`, `task.originalRequest`, or another. This needs a task and is under
-  "Not probed".
-- U10. `description` of an instance of `URLProtocol` and of a program's subclass: the
-  `<ClassName: 0x…>` form of `NSObject`, with the Objective-C name `NSURLProtocol` for the base,
-  or another form. Mask the address.
-- U11. Equality and hash of protocol objects: identity (`NSObject`'s default), or something based on
-  the request.
-- U12. `URLCache.StoragePolicy` raw values. The probe records `rawValue` of each case, and
-  `init(rawValue:)` for 0, 1, 2, 3 and `UInt.max`. The answers to tell apart: 0/1/2 in documentation
-  order, another assignment, and which raw values give nil.
-- U13. `String(describing:)` and `String(reflecting:)` of each storage-policy case
-  (`allowed` against `URLCache.StoragePolicy.allowed` against `NSURLCacheStoragePolicy(rawValue: 0)`
-  or another form).
-- U14. The class's Objective-C name: `NSStringFromClass(URLProtocol.self)` is `NSURLProtocol`, or
-  another name.
+- U1. `register_subclass` and `register_twice` return true for concrete subclass registration,
+  including a repeated registration. `register_base` and `register_unrelated` return false.
+  `unregister_absent` returns normally. `unregister_then_register` succeeds both times.
+- U2. The inherited request overload ends the process as detailed below. `can_init_override`
+  records the concrete override accepting one request and declining another.
+- U3. `canonical_base` records the base class returning an unequal HTTPS request with Accept,
+  Accept-Encoding and Accept-Language defaults added alongside the existing header. It disables
+  HTTP pipelining and preserves the remaining recorded fields. The inherited subclass call ends the process. `canonical_override`
+  records an idempotent concrete override.
+- U4. `equivalence_identical`, `equivalence_method`, `equivalence_header`, `equivalence_body` and
+  `equivalence_policy` return true. `equivalence_host_case`, `equivalence_scheme_case`,
+  `equivalence_root_slash` and `equivalence_relative` also return true. `equivalence_path` and
+  `equivalence_fragment` return false.
+- U5. `property_identity` records the same retained mutable string. The `property_value_*`
+  probes record strings, numbers, data, dates, arrays, dictionaries and custom objects surviving
+  lookup. `property_case_sensitive` distinguishes case and `property_empty_key` accepts an empty
+  key. `property_overwrite` keeps the last value, `property_missing` returns nil, and
+  `property_remove_absent` and `property_remove_present` preserve unrelated values.
+  `property_copies` preserves properties through bridging and both kinds of copy.
+  `property_equality` records unequal requests with equal object hashes when one request has an
+  extra property. `property_archive_secure_string` and `property_archive_nonsecure_string`
+  preserve the string. `property_archive_secure_object` and `property_archive_nonsecure_object`
+  successfully round-trip the request and drop the non-coding object. `property_mutate_url` keeps
+  a property after changing the URL. `property_visibility` finds no sign of the property in
+  descriptions, headers or mirrors.
+- U6. `init_attributes` records an equal request, the identical client, nil cached response and
+  nil task. `init_nil_client` keeps nil. `init_canonical_override` keeps the original request.
+- U7. `init_request_mutation` records separate URL and header values after changing the caller's
+  request.
+- U8. Inherited loading methods end the process as detailed below. `start_override` and
+  `stop_override` run the concrete implementations.
+- U9. Task-based initialization is deferred to N10 below.
+- U10. `description_base` and `description_subclass` record the normal NSObject address form
+  with `NSURLProtocol` and the module-qualified subclass name, respectively.
+- U11. `object_equality` records identity equality and stable hashing within the run.
+- U12. `raw_policy` records named cases at 0, 1 and 2. The failable initializer also succeeds
+  for 3 and UInt.max and preserves each raw value. The documentation's failable signature
+  permits these successful initializations.
+- U13. `policy_description` records `NSURLCacheStoragePolicy(rawValue: …)`.
+  `policy_reflection` records the same form with the `__C.` module prefix.
+- U14. `objc_class_name` records `NSURLProtocol`.
 
 ## Ended the process
 
@@ -294,3 +271,15 @@ them, each by a session whose configuration's `protocolClasses` holds a probe su
   made, and `init(task:cachedResponse:client:)` (U9).
 - N11. Challenges (C7).
 - N12. The class and identity of the client object the session passes.
+
+Additional direct-call cases remain unprobed.
+
+- Base canonicalization of an HTTP request with caller-specified Accept headers, an HTTPS
+  request under another preferred language, or a request with a custom scheme. The implementation
+  preserves explicit headers and applies the observed defaults only to HTTP and HTTPS.
+- Base cache equivalence for nil URLs, explicit default ports, and escapes in paths, queries or
+  hosts. Normalization is limited to scheme and host case and empty HTTP(S) root paths.
+- Property archives containing coding objects outside the property-list types, or nested
+  property lists mixing dates, data and containers. The implementation archives property-list
+  values. Equal-but-distinct custom property objects should also be compared to determine the
+  exact effect of their equality implementations.

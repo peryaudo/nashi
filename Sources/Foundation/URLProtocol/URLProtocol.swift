@@ -4,12 +4,25 @@
 import ObjectiveC
 import FoundationEssentials
 internal import NashiRuntime
+internal import Synchronization
 
 @objc(NSURLProtocol)
 open class URLProtocol: NSObject {
+    private static let registry = Mutex<[URLProtocol.Type]>([])
+    private let storedRequest: URLRequest
+    private let storedCachedResponse: CachedURLResponse?
+    private let storedClient: (any URLProtocolClient)?
+
+    internal static var registeredClasses: [URLProtocol.Type] {
+        registry.withLock { Array($0.reversed()) }
+    }
+
     public init(request: URLRequest, cachedResponse: CachedURLResponse?,
                 client: (any URLProtocolClient)?) {
-        nashiUnimplemented("URLProtocol.init(request:cachedResponse:client:)")
+        storedRequest = request
+        storedCachedResponse = cachedResponse
+        storedClient = client
+        super.init()
     }
 
     public convenience init(task: URLSessionTask, cachedResponse: CachedURLResponse?,
@@ -18,15 +31,21 @@ open class URLProtocol: NSObject {
     }
 
     open class func registerClass(_ protocolClass: AnyClass) -> Bool {
-        nashiUnimplemented("URLProtocol.registerClass(_:)")
+        guard let type = protocolClass as? URLProtocol.Type, type != URLProtocol.self else { return false }
+        registry.withLock { classes in
+            if !classes.contains(where: { $0 == type }) {
+                classes.append(type)
+            }
+        }
+        return true
     }
 
     open class func unregisterClass(_ protocolClass: AnyClass) {
-        nashiUnimplemented("URLProtocol.unregisterClass(_:)")
+        registry.withLock { $0.removeAll { $0 == protocolClass } }
     }
 
     open class func canInit(with request: URLRequest) -> Bool {
-        nashiUnimplemented("URLProtocol.canInit(with:)")
+        preconditionFailure("Subclass must override canInit(with:) for a request")
     }
 
     open class func canInit(with task: URLSessionTask) -> Bool {
@@ -34,47 +53,68 @@ open class URLProtocol: NSObject {
     }
 
     open class func property(forKey key: String, in request: URLRequest) -> Any? {
-        nashiUnimplemented("URLProtocol.property(forKey:in:)")
+        request.protocolProperty(forKey: key)
     }
 
     open class func setProperty(_ value: Any, forKey key: String, in request: NSMutableURLRequest) {
-        nashiUnimplemented("URLProtocol.setProperty(_:forKey:in:)")
+        request.requestStorage.value.protocolProperties[key] = value as AnyObject
     }
 
     open class func removeProperty(forKey key: String, in request: NSMutableURLRequest) {
-        nashiUnimplemented("URLProtocol.removeProperty(forKey:in:)")
+        request.requestStorage.value.protocolProperties[key] = nil
     }
 
     open class func canonicalRequest(for request: URLRequest) -> URLRequest {
-        nashiUnimplemented("URLProtocol.canonicalRequest(for:)")
+        precondition(self == URLProtocol.self, "Subclass must override canonicalRequest(for:)")
+        var canonical = request
+        canonical.httpShouldUsePipelining = false
+        if let scheme = request.url?.scheme?.lowercased(), scheme == "http" || scheme == "https" {
+            for (field, value) in [
+                ("Accept", "*/*"), ("Accept-Encoding", "gzip, deflate, br"), ("Accept-Language", "en-US,en;q=0.9"),
+            ] where canonical.value(forHTTPHeaderField: field) == nil {
+                canonical.setValue(value, forHTTPHeaderField: field)
+            }
+        }
+        return canonical
     }
 
     open class func requestIsCacheEquivalent(_ a: URLRequest, to b: URLRequest) -> Bool {
-        nashiUnimplemented("URLProtocol.requestIsCacheEquivalent(_:to:)")
+        cacheURL(a.url) == cacheURL(b.url)
+    }
+
+    private static func cacheURL(_ url: URL?) -> URL? {
+        guard let url, var components = URLComponents(url: url, resolvingAgainstBaseURL: true)
+        else { return url }
+        components.scheme = components.scheme?.lowercased()
+        components.percentEncodedHost = components.percentEncodedHost?.lowercased()
+        if components.percentEncodedPath.isEmpty, components.scheme == "http" || components.scheme == "https" {
+            components.percentEncodedPath = "/"
+        }
+        return components.url ?? url
     }
 
     open func startLoading() {
-        nashiUnimplemented("URLProtocol.startLoading()")
+        preconditionFailure("Subclass must override startLoading()")
     }
 
     open func stopLoading() {
-        nashiUnimplemented("URLProtocol.stopLoading()")
+        preconditionFailure("Subclass must override stopLoading()")
     }
 
     open var cachedResponse: CachedURLResponse? {
-        nashiUnimplemented("URLProtocol.cachedResponse")
+        storedCachedResponse
     }
 
     open var client: (any URLProtocolClient)? {
-        nashiUnimplemented("URLProtocol.client")
+        storedClient
     }
 
     open var request: URLRequest {
-        nashiUnimplemented("URLProtocol.request")
+        storedRequest
     }
 
     open var task: URLSessionTask? {
-        nashiUnimplemented("URLProtocol.task")
+        nil
     }
 }
 
