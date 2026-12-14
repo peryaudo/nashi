@@ -852,11 +852,12 @@ https://developer.apple.com/documentation/foundation/nsstring/localizedcompare(_
   `Locale.Collation` names the ordering (`standard`, `searchRules`, a `co` keyword such as
   `phonebook`), and `collationIdentifier` / `collatorIdentifier` report it.
 - Rule for Nashi: ordering and equality of strings under a locale are general text behavior
-  (PROMPT.md §3, the text row; ADR-0155). They are the collation of the toolchain's ICU opened for
-  that locale's identifier (its `co` keyword included), with the strength and options the
-  comparison options map to. The current locale and a locale given explicitly go through the same
-  code path: the result depends only on the locale's identifier and the options, never on which
-  locale is current or whether the locale given equals the current one.
+  (PROMPT.md §3, the text row; ADR-0155), which Nashi takes from the toolchain's ICU and the
+  Swift standard library. This area specifies no rule for them and changes nothing in how strings
+  are compared and sorted under a locale: that code, `String+SortComparator.swift` of the vendored
+  swift-foundation among it, stays as `main` has it, so every probe `conformance/PASSING.txt`
+  lists (those of `Foundation/SortDescriptor` and `Foundation/String` among them) passes as it
+  does on `main`. A change of collation belongs to an item of the text areas, not to this one.
 - No Apple-specific difference is recorded for collation: none of the pages cited here states one,
   and this memo marks none. No probe is added to find a rule for it.
 - Consequence for the probes: a public probe of this area or of another whose golden records an
