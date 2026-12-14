@@ -65,9 +65,18 @@ golden exists the item stays open.
 The dictionaries are `NSMutableDictionary` objects with `NSString` keys, not Swift dictionaries,
 whose order may differ from one process to the next.
 
+## Not probed
+
+The NSSet Z8 write probe records `[null]` with empty options. To settle scalar
+formatting in arrays, record the UTF-8 output for strings containing a slash,
+quotes, backslashes and control characters, both booleans, signed and unsigned
+integer bounds, and numbers boxed from `Float(0.1)`, `Double(0.1)` and
+`Double(1.0)`. The dictionary member probes record some small integer spellings
+in dictionaries.
+
 ## What is observed
 
-The goldens of this area so far are those of compile probes: they show that the recorded
-declarations build against the simulator's SDK. The `r` and `w` probes above observe behavior and
-have no golden yet. The round trip of JSON null is recorded by Z8 of `Foundation/NSSet`. Every
-behavior a holdout probe of this area observes also has a public probe.
+The compile goldens show that the recorded declarations build against the simulator's
+SDK. The public `r` and `w` goldens record the read errors and dictionary writes
+described above. The round trip of JSON null is recorded by Z8 of `Foundation/NSSet`.
+Every behavior a holdout probe of this area observes also has a public probe.

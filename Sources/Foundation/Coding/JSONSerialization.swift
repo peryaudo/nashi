@@ -44,15 +44,15 @@ open class JSONSerialization: NSObject {
         guard opt.isEmpty else {
             nashiUnimplemented("JSONSerialization.data(withJSONObject:options:)")
         }
-        let value = JSONCollectionValue(object: obj as AnyObject, depth: 0)
-        guard value.isContainer else {
+        let value = JSONWritableValue(object: obj as AnyObject, depth: 0)
+        guard case .array = value else {
             nashiUnimplemented("JSONSerialization.data(withJSONObject:options:)")
         }
         return try JSONEncoder().encode(value)
     }
 }
 
-private enum JSONCollectionValue: Codable {
+private enum JSONCollectionValue: Decodable {
     case array([JSONCollectionValue])
     case dictionary([String: JSONCollectionValue])
     case string(String)
@@ -82,32 +82,6 @@ private enum JSONCollectionValue: Codable {
         }
     }
 
-    init(object: AnyObject, depth: Int) {
-        switch object {
-        case let array as NSArray where depth < 512:
-            self = .array((0..<array.count).map {
-                Self(object: array.object(at: $0) as AnyObject, depth: depth + 1)
-            })
-        case let string as NSString:
-            self = .string(string as String)
-        case let number as NSNumber:
-            if number.isBoolean {
-                self = .boolean(number.boolValue)
-            } else {
-                switch number.contents {
-                case .integer(let value): self = .integer(value)
-                case .unsigned(let value): self = .unsigned(value)
-                case .float(let value): self = .real(Double(value))
-                case .double(let value): self = .real(value)
-                }
-            }
-        case is NSNull:
-            self = .null
-        default:
-            nashiUnimplemented("JSONSerialization.data(withJSONObject:options:)")
-        }
-    }
-
     init(from decoder: any Decoder) throws {
         let container = try decoder.singleValueContainer()
         if container.decodeNil() {
@@ -132,22 +106,29 @@ private enum JSONCollectionValue: Codable {
             self = .dictionary(try container.decode([String: Self].self))
         }
     }
+}
+
+private enum JSONWritableValue: Encodable {
+    case array([JSONWritableValue])
+    case null
+
+    init(object: AnyObject, depth: Int) {
+        switch object {
+        case let array as NSArray where depth < 512:
+            self = .array((0..<array.count).map {
+                Self(object: array.object(at: $0) as AnyObject, depth: depth + 1)
+            })
+        case is NSNull:
+            self = .null
+        default:
+            nashiUnimplemented("JSONSerialization.data(withJSONObject:options:)")
+        }
+    }
 
     func encode(to encoder: any Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
         case .array(let value): try container.encode(value)
-        case .dictionary:
-            nashiUnimplemented("JSONSerialization.data(withJSONObject:options:)")
-        case .string(let value): try container.encode(value)
-        case .boolean(let value): try container.encode(value)
-        case .integer(let value): try container.encode(value)
-        case .unsigned(let value): try container.encode(value)
-        case .real(let value):
-            guard value.isFinite else {
-                nashiUnimplemented("JSONSerialization.data(withJSONObject:options:)")
-            }
-            try container.encode(value)
         case .null: try container.encodeNil()
         }
     }
