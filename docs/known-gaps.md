@@ -441,10 +441,11 @@ can acquire it first. The simulator golden records `returned` followed by
   equality and `NSStringFromClass` records match. The area judge passes
   `e_copy_credential_class` and `e_copy_space_class`, which record those three values.
 - 2026-12-14 `Foundation/URLCredential`: `a_capture_xml_password`, `a_capture_xml_host`,
-  `a_capture_xml_proxy`, and `a_capture_xml_challenge_nil_fields` fail the raw XML comparison.
-  Nashi and the simulator use different keyed archive representations. The simulator payloads
-  were captured as fixtures for separate decoding probes. `a_capture_xml_challenge_with_fields`
-  is quarantined.
+  `a_capture_xml_proxy`, and `a_capture_xml_challenge_nil_fields` compare full XML strings,
+  including dictionary entry order and archive object numbering. The simulator captures are
+  also exercised by fixed-input decoding probes. `a_capture_xml_challenge_with_fields` is
+  quarantined. Challenges with a credential, response, or error use Nashi's earlier keyed
+  representation pending observations of the corresponding simulator fields.
 
 ## ObjC runtime (`ThirdParty/objc4`, the ELF port)
 

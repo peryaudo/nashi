@@ -384,22 +384,37 @@ Probe IDs below are relative to `Foundation/URLCredential`.
   `__nsurlauthenticationchallenge_proto_plist`, respectively. The password sample
   archives persistence as 2 for the public `forSession` raw value 1.
 
-## Follow-up probes awaiting oracle answers
-
-- The four `a_decode_fixture_*` probes feed the captured simulator archives to the
-  secure keyed unarchiver, which dispatches to each root class's `init(coder:)`.
-  They record decode success and public fields, including the challenge's nested
-  protection space and the presence of its optional fields.
-- The three `a_encode_*` probes call `encode(with:)` and read the emitted keyed
-  dictionaries for all four password persistence cases, the three host and four proxy
-  schemes, and all eight authentication methods. They record dictionary fields by key
-  independently of XML order and archive object numbering. The original XML captures
-  remain available as fixture provenance.
-- `s_unknown_method_http` and `s_unknown_method_https` pass the same unknown method
-  to the host initializer and record the returned method and credential security.
+- The host initializer maps an unknown method to Default for HTTP and HTTPS.
+  HTTP reports insecure and HTTPS reports secure (`s_unknown_method_http`,
+  `s_unknown_method_https`).
+- All four fixed simulator archives decode successfully. The password credential exposes
+  the archived strings and public persistence raw value 1. The host and proxy expose
+  HTTPS and their original port, with the host realm present and the proxy realm absent.
+  The challenge exposes its nested host space, a count of 2, and nil credential,
+  response, error, and sender (`a_decode_fixture_*`).
+- The version 3 password archive uses kind `credential`, credential kind 0, and
+  persistence codes 1 through 4 in public case order (`a_encode_password_persistence`).
+  The protection-space archive uses kind `protection_space`. Its `type` codes are
+  1, 2, 3 for HTTP, HTTPS, FTP host spaces, and 5, 6, 7, 8 for HTTP, HTTPS, FTP, SOCKS
+  proxy spaces. Its `scheme` codes are 1 through 8 for Default, Basic, Digest, HTMLForm,
+  NTLM, Negotiate, ClientCertificate and ServerTrust in order. The proxy archives omit
+  the realm (`a_encode_space_schemes`, `a_encode_space_methods`).
+- The version 3 challenge with absent optional fields uses kind `auth_challenge`,
+  `count`, and `space`. The nested space pairs `keys` and `vals` by their common
+  index keys. Each dictionary has a `count` entry with the number of pairs.
+  Each member is wrapped with `kind` and `valu`; the observed string
+  and integer tags are 2031619 and 1966083
+  (`a_capture_xml_challenge_nil_fields`, `a_decode_fixture_challenge_nil_fields`).
 
 ## Not probed
 
+- Keyed coding of an unknown persistence value. Initialize with raw values 4 and
+  `UInt.max`, then record whether encoding and decoding succeed and which value
+  returns. Nashi uses its earlier keyed format for unknown values.
+- The version 3 challenge dictionary with a populated proposed credential, failure
+  response, or error. Record its named fields and nested value types with each member
+  present individually and together. Nashi preserves the earlier keyed format for
+  these challenges to keep its existing round trips.
 - Whether `.permanent` or `.synchronizable` puts the credential in the keychain at creation:
   would need reading the keychain or `URLCredentialStorage`, which this area does not cover;
   settled by a probe of `URLCredentialStorage.shared.credentials(for:)` after making such a
