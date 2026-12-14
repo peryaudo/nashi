@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_storage_conversions",
+  "records": [
+    {
+      "key": "gibiToMega",
+      "kind": "value",
+      "value": 2147.483648
+    },
+    {
+      "key": "teraToTebibits",
+      "kind": "value",
+      "value": 36.379788
+    },
+    {
+      "key": "nibblesToBits",
+      "kind": "value",
+      "value": 12.0
+    },
+    {
+      "key": "zettaToExbi",
+      "kind": "value",
+      "value": 867.361738
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe78e6b6d2308e1aadd7d14c86b32c7b4db545705d3c2db836abde99a6b890fb"
+}

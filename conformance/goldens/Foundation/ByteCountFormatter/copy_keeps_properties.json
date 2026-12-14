@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ByteCountFormatter/copy_keeps_properties",
+  "records": [
+    {
+      "key": "isFormatter",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "properties",
+      "kind": "value",
+      "value": ["2", "3", "false", "true", "false", "6", "false", "false", "true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7593c24e5ae5d8e40053231fa46e4d9b3f4cb5f0dee7adcfcf88a5bd163c3a08"
+}

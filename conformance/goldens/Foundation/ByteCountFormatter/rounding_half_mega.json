@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/rounding_half_mega",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["1.3 MB", "1.4 MB", "2.5 MB", "-1.3 MB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66c21e261a8c9a530e97cee7b1ecfc077eb7e354fa8b752d069a464a08807e15"
+}

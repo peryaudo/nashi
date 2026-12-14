@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/allowed_negative",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": ["-1 byte", "-1,234,567 bytes"]
+    },
+    {
+      "key": "kb",
+      "kind": "value",
+      "value": ["-0 KB", "-1,235 KB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "790eb7cd2c58ddd31ce02f9ca96bc200da6a8abfd0e34739addd17d7a4e3a54a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_parts_both_off",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["Zero KB", "-5 bytes", "6.7 MB (7,000,000 bytes)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "237fb8d0993a4f404061c98b54e968ef82643a443de74737e2ea4fad916ddc5a"
+}

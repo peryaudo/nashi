@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/near_mega_file",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["999 KB", "1 MB", "1 MB", "1 MB", "1 MB", "1 MB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74048c492050248a4c008c5913205731a26108fbb226872bb5b0aae81cadd329"
+}

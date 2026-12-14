@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/measurement_1e18_bytes",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["1 EB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e94ba660b0c075d3007ecaa4e0de8bfdd3198f6b84c13be6e2d33833ca97b147"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/padded_memory_style",
+  "records": [
+    {
+      "key": "adaptive",
+      "kind": "value",
+      "value": ["1 KB", "1.0 MB", "1.00 GB"]
+    },
+    {
+      "key": "fixed",
+      "kind": "value",
+      "value": ["1.00 KB", "1.00 MB", "1.00 GB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56d6424e0bd970bae3a4c77847d1940604d9d1c7b0cac3a77e2464086600fd3f"
+}

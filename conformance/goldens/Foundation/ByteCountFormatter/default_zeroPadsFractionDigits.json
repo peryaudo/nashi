@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/default_zeroPadsFractionDigits",
+  "records": [
+    {
+      "key": "zeroPadsFractionDigits",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "196ba94b738b650d2e4c57b0d200994c3aa94742d96fe29c91b0dca4350d97f9"
+}

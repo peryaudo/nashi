@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/compile_string_from_countStyle",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d7611701fa320541ce122b3875dc9566d5931cbf4efaed1bcc735cc856e3750"
+}

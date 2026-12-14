@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/environment_language",
+  "records": [
+    {
+      "key": "language",
+      "kind": "value",
+      "value": "en"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65b45c8a4d4cb04b48d3291de3249a13ce8943f87cc57d4aa3fc8b9c4eb1f9d0"
+}

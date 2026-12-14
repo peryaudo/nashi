@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/compile_conforms_cvararg",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3b4d4bd8e4a28380a4b1cdb868da4c93cb962b6d7797c9833eb886757c35c01"
+}

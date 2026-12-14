@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/negative_counts_binary",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["-2 bytes", "-1,023 bytes", "-1 KB", "-2 KB", "-1 MB", "-1 TB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "005357982d05f70d003739bf53b707b203b7df9382081df51358bea4bd7803c8"
+}

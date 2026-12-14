@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/measurement_nan",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["NaN bytes"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5672783597bc822a01d5cf60347a615950ab1720df26a48f43fe06a5c4fbe09"
+}

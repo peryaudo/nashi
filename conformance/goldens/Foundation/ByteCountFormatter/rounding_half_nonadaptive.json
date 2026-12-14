@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/rounding_half_nonadaptive",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["1.01 KB", "1.02 KB", "10.1 KB", "10.2 KB", "101 KB", "102 KB", "1.01 MB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "390a3065a11236a709d1ef4f07c3c5042d5c1779cbcf385665e29453db84e540"
+}

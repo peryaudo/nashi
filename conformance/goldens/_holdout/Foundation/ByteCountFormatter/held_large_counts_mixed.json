@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_large_counts_mixed",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["7.34 GB", "52.1 TB", "3.21 PB", "4.56 EB"]
+    },
+    {
+      "key": "memory",
+      "kind": "value",
+      "value": ["6.84 GB", "47.38 TB", "2.85 PB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9550011d7d876b40718af616df897052164eb08b938867377b9d2ad31eecc65a"
+}

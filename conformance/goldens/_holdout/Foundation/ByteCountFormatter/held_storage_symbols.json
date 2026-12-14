@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_storage_symbols",
+  "records": [
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": ["Yib", "kb", "nibble", "EB"]
+    },
+    {
+      "key": "coefficient",
+      "kind": "value",
+      "value": [1.5111572745182865e+23, 125.0, 0.5, 1e+18]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de756fb4865e9609a2ed098e852bb6ed7f0f4ce4be07d03185d787fa772c98a6"
+}

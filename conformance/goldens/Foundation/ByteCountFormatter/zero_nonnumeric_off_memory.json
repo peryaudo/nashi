@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/zero_nonnumeric_off_memory",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["0 bytes", "1 byte"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "419a7f35144a980065c3742269d8b6c844aa7817e1b4a8c1e1eb2ce9cec6683d"
+}

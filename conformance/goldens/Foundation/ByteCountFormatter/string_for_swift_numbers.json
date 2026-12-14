@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/string_for_swift_numbers",
+  "records": [
+    {
+      "key": "int",
+      "kind": "value",
+      "value": "2 KB"
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": "2 KB"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d073a3ffcdd35de9fbe0279f89568f44d984220cca9830d728ad39e8a44a92d5"
+}

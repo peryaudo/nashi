@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/measurement_yotta_useBytes",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["99,999,999,999,999,990,000,000,000,000,000,000,000,000,000 bytes"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e64f0a05e922e55c359e03d7d6aabbd76e30373826cb6115f872bb1503c39c1"
+}

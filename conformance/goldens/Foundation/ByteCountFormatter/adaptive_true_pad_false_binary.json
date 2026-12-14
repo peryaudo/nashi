@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/adaptive_true_pad_false_binary",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["1 KB", "2 KB", "1 MB", "12 MB", "123.5 MB", "1 GB", "1.2 GB", "1 TB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79ced67fc877731a374a7a9d9844932e83f5b7ce646f2918483d24d9315e6d31"
+}

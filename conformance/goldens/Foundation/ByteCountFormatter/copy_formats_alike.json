@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/copy_formats_alike",
+  "records": [
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": "4.77 MB (5,000,000 bytes)"
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "4.77 MB (5,000,000 bytes)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a46f97bed8577a216540e5b3b705cd9be1b531bab06af051988eb508e992a9a"
+}

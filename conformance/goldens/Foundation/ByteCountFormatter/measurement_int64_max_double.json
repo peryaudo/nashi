@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/measurement_int64_max_double",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["9.22 EB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71d60f9c2680ca801c0df385fb9ddc9b85bbd316514adad54164df2d0b7ebb5e"
+}

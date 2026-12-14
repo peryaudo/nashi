@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/allowed_useTB",
+  "records": [
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": ["Zero KB", "0 TB", "0 TB", "0 TB", "0 TB", "0 TB", "1.1 TB", "9,223,372.04 TB"]
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": ["Zero KB", "0 TB", "0 TB", "0 TB", "0 TB", "0 TB", "1 TB", "8,388,608 TB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "675c0a0f7c186191c85b241b589a2e542e8763a6d40fd25cd298ff26b10c8c5b"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/units_init_rawValue",
+  "records": [
+    {
+      "key": "kept",
+      "kind": "value",
+      "value": [0, 1, 6, 65280, 65535, 65536, 18446744073709551615]
+    },
+    {
+      "key": "kbmb",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee78f1d14740bd7f169a6324be945d6e409110ce74edfd567f56f072ee448092"
+}

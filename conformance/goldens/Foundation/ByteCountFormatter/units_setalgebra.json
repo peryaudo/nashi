@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/ByteCountFormatter/units_setalgebra",
+  "records": [
+    {
+      "key": "containsKB",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "containsMB",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "union",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "intersection",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "symmetric",
+      "kind": "value",
+      "value": 18
+    },
+    {
+      "key": "inserted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "subset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "updatedNew",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "updatedHeld",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "subtracted",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "formed",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96fce62cc92e42a4fd2bf71609e1f141e5b3fdb667938830292961565811a824"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_measurement_class_method",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["2.5 MB", "2.6 MB", "2.5 MB", "2.6 MB"]
+    },
+    {
+      "key": "small",
+      "kind": "value",
+      "value": ["2 bytes", "2 bytes", "2 bytes", "2 bytes"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bdc3910425dfff650af2f17677983eb7ae53e829abc8eaf3318354924d27802"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/measurement_uses_receiver_style",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["1 KB", "1 KB", "1 KB", "1 KB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ffbb8598fc4adca494e2f4351f9bbde7b37adcbc6e749b1d979a2a81eb7e364"
+}

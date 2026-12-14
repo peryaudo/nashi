@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/ByteCountFormatter/storage_arithmetic",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 2024.0
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "B"
+    },
+    {
+      "key": "less",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "byteIsEightBits",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3a08d709e85e9b4d7bae203fda6b40c938969ab4c50a0dd7fc0c968a1e9ec6c"
+}

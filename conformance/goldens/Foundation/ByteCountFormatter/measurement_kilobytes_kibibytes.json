@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/ByteCountFormatter/measurement_kilobytes_kibibytes",
+  "records": [
+    {
+      "key": "kilo",
+      "kind": "value",
+      "value": ["Zero KB", "1 KB", "2 KB", "1 MB"]
+    },
+    {
+      "key": "kibi",
+      "kind": "value",
+      "value": ["Zero KB", "1 KB", "2 KB", "1 MB"]
+    },
+    {
+      "key": "kiloBinary",
+      "kind": "value",
+      "value": ["1 KB"]
+    },
+    {
+      "key": "kibiBinary",
+      "kind": "value",
+      "value": ["1 KB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c65850ba29b67579043e25121286ea5c13a72f85b0fa8c14ea3c2ed5442e09f"
+}

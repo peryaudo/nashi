@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_measurement_bytes",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["2 bytes", "-4 KB", "Zero KB", "2 bytes", "2.9 MB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4f4320e308c1061860601066f6148b5655b6600c3f6d069557fccf3638a79ed"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/allowed_useZB",
+  "records": [
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": ["Zero KB", "0 ZB", "0 ZB", "0 ZB", "0 ZB", "0 ZB", "0 ZB", "0.01 ZB"]
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": ["Zero KB", "0 ZB", "0 ZB", "0 ZB", "0 ZB", "0 ZB", "0 ZB", "0.01 ZB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a621beeb07973acee9a7417eaf5f8913a206f0f71615afea1bf6fd5399c9121c"
+}

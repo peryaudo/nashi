@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/allowed_useAll",
+  "records": [
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": ["Zero KB", "1 byte", "1 KB", "1 KB", "1.5 MB", "1 GB", "1.1 TB", "9.22 EB"]
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": ["Zero KB", "1 byte", "1,023 bytes", "1 KB", "1.4 MB", "953.7 MB", "1 TB", "8 EB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a957c87b5c56002c67284db40073af6e66dda337b9b24590cb3445345aee794c"
+}

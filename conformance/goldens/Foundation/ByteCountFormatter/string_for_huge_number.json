@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/string_for_huge_number",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "9.22 EB"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b498b8fa48ea58bca6f31ad76d1effc43c8180d3fc700b8824de8360510f5052"
+}

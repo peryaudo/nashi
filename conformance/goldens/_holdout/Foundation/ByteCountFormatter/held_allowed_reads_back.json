@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_allowed_reads_back",
+  "records": [
+    {
+      "key": "read",
+      "kind": "value",
+      "value": [65, 2147483648, 65538]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc9519e4b7573c52e12fd17993ab8d53ff3561ff1ab5eabf56b77f77b44f0e31"
+}

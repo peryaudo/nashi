@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_small_counts_memory",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["5 bytes", "640 bytes", "1,001 bytes", "1 KB", "2 KB", "2 KB", "64 KB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73c26a521a354c23b550c840bdd37ec099d74c8cb75b479d3032bf928e00bc93"
+}

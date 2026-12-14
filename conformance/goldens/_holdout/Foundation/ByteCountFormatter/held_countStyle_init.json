@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_countStyle_init",
+  "records": [
+    {
+      "key": "made",
+      "kind": "value",
+      "value": [-9223372036854775808, -2, 3, 0, 5, 256]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9dfe2e8e2c5ddc234a8f5f1dca93345f9477d4ac0cf7800a2af97e46ed87ec95"
+}

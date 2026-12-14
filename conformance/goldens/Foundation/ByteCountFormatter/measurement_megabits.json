@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/measurement_megabits",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["125 KB", "8 GB", "1.1 TB", "250 TB", "1.15 EB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d2a4905fa6e72dc6894d16801914cd967a17dd96a3376635dbac1147056aa83"
+}

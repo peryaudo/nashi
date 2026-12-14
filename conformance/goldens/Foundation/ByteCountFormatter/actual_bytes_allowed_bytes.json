@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/actual_bytes_allowed_bytes",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["Zero bytes", "1 byte", "999 bytes", "1,000 bytes", "1,500 bytes", "722,842 bytes", "1,000,000,000 bytes"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "101a032db7db2d1137b7c1c11966ae88911f564a7bb41806da013f4a27a34776"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/parts_excluded_adaptive_off",
+  "records": [
+    {
+      "key": "number",
+      "kind": "value",
+      "value": ["1.50", "2.00"]
+    },
+    {
+      "key": "unit",
+      "kind": "value",
+      "value": ["MB", "GB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "344971244c757551bf617e25207263470116e1bb713b4a017e0d2caa53640672"
+}

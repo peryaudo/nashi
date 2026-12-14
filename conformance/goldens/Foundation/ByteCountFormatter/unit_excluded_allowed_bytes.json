@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/unit_excluded_allowed_bytes",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["1", "1,000", "1,234,567"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbdc26fad672680da147020a4658f3573dd056dea1cfba04ffd91088c1f3faee"
+}

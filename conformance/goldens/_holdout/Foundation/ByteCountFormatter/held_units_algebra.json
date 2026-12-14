@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_units_algebra",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 145
+    },
+    {
+      "key": "subset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subtracted",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "updated",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 32
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "653d57d56f952472f2ea778d423585f4d2e56399a69d0c23fb24f1a740d1895f"
+}

@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_context",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": [
+        ["Zero KB", "1 byte", "4 KB"],
+        ["Zero KB", "1 byte", "4 KB"],
+        ["Zero KB", "1 byte", "4 KB"],
+        ["Zero KB", "1 byte", "4 KB"],
+        ["Zero KB", "1 byte", "4 KB"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eca633408a9e4f9e8f321a21a9ebe9d90cbc772de273281c361222a0c787cd32"
+}

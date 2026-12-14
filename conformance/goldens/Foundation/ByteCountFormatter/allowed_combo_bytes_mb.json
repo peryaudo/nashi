@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/allowed_combo_bytes_mb",
+  "records": [
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": ["Zero bytes", "1 byte", "999 bytes", "1,000 bytes", "1 MB", "1 MB", "500 MB", "1,000 MB", "1,000 MB", "2,000,000 MB", "9,223,372,036,854.8 MB"]
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": ["1 byte", "1,023 bytes", "1,024 bytes", "1 MB", "1,024 MB", "1,048,576 MB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9c414b955b7df25439466d796c4cbfd071eed3396690fae194b5c9c0ae5a85d"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_class_method_values",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": [
+        ["7 bytes", "-512 bytes", "4 KB", "31.5 MB", "2 TB"],
+        ["7 bytes", "-512 bytes", "4 KB", "33 MB", "2.2 TB"],
+        ["7 bytes", "-512 bytes", "4 KB", "31.5 MB", "2 TB"],
+        ["7 bytes", "-512 bytes", "4 KB", "33 MB", "2.2 TB"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "957d2488f32957fd39f39755252a5015645dde038c1076960dc79a0d4bc74ed4"
+}

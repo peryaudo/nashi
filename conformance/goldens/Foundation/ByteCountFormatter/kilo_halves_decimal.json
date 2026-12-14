@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/kilo_halves_decimal",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["1 KB", "2 KB", "3 KB", "4 KB", "1.5 MB", "11 KB", "1 MB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02b812f4aa30dcb20d202a0e6cefcce12551ad8523e1d8b8cb06fff7c28c9d61"
+}

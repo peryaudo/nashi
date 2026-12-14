@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_digits_nonadaptive",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": ["2 KB", "45 KB", "8.07 MB", "3.1 GB"]
+    },
+    {
+      "key": "padded",
+      "kind": "value",
+      "value": ["2.00 KB", "45.0 KB", "8.07 MB", "3.10 GB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73ecb26337e2d079a617cb11c05d12cbb281b7ec7dee4b96f02e8ddf9edb0e45"
+}

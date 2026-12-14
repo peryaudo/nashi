@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/string_for_nsmeasurement",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": "2 KB"
+    },
+    {
+      "key": "kibibytes",
+      "kind": "value",
+      "value": "2 KB"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41cc2b45ea244d231f9050c30e0b99e1e892e9548cb8e2db7c2776d2c8958658"
+}

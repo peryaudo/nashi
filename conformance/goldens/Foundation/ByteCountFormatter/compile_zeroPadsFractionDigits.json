@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/compile_zeroPadsFractionDigits",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f81573d861e0e7f4371ad375545333afa9e43a75d4fd101bd7a465fad7b3a50f"
+}

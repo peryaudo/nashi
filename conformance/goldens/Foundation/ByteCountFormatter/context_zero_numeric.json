@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/context_zero_numeric",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["0 bytes", "0 bytes", "0 bytes", "0 bytes", "0 bytes", "0 bytes"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53041d8a96e6f80cef305547c36f706fe56a1e7b2519166317303b14cf6db75e"
+}

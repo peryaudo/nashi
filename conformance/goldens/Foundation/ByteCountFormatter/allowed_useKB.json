@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/allowed_useKB",
+  "records": [
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": ["Zero KB", "0 KB", "1 KB", "1 KB", "1,500 KB", "1,000,000 KB", "1,099,511,628 KB", "9,223,372,036,854,776 KB"]
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": ["Zero KB", "0 KB", "1 KB", "1 KB", "1,465 KB", "976,563 KB", "1,073,741,824 KB", "9,007,199,254,740,991 KB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbc4648ac5fb043dfc335c8803aea8c45e7e52f481df10f7f5175a2f52537599"
+}

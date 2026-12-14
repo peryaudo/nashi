@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_negative_mixed",
+  "records": [
+    {
+      "key": "file",
+      "kind": "value",
+      "value": ["-7 bytes", "-2 KB", "-45.6 MB"]
+    },
+    {
+      "key": "memory",
+      "kind": "value",
+      "value": ["-7 bytes", "-2 KB", "-43.5 MB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0db10d240d5ca51a992a0c46b7c0415864d48e7f0859d9a79aa829ec103e4d1"
+}

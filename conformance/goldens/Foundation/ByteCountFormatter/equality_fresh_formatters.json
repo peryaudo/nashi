@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ByteCountFormatter/equality_fresh_formatters",
+  "records": [
+    {
+      "key": "self",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "other",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f7062b4959659a479b1e39129841c2f0a64ad976d3cc815e6f6ca6c484b9efd"
+}

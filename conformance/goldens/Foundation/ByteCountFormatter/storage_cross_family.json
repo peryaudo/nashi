@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/ByteCountFormatter/storage_cross_family",
+  "records": [
+    {
+      "key": "kibiToBytes",
+      "kind": "value",
+      "value": 1024.0
+    },
+    {
+      "key": "kiloToKibi",
+      "kind": "value",
+      "value": 0.976563
+    },
+    {
+      "key": "byteToNibbles",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "yobiToYotta",
+      "kind": "value",
+      "value": 1.208926
+    },
+    {
+      "key": "mebibitsToKilobytes",
+      "kind": "value",
+      "value": 131.072
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3201cf83632cd93340a0b5106736cf6ef801d21f2c1bf93489c40f62f79ff38"
+}

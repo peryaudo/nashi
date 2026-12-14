@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ByteCountFormatter/set_allowsNonnumericFormatting",
+  "records": [
+    {
+      "key": "afterFalse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterTrue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSecondFalse",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69c6af71c825d8e700e17da43a346317b00dbf716f85fe47887e163c60c3fde6"
+}

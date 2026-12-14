@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ByteCountFormatter/set_isAdaptive",
+  "records": [
+    {
+      "key": "afterFalse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterTrue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSecondFalse",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a6a0f40f77e6f17e543942d1020670152556744698aa77a89dcc48478871375"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_measurement_units",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["3 MB", "2 bytes", "2 bytes", "875 bytes", "2.33 GB", "128 GB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7c77b55a455a7ba4c8715940749a5d309d5de52d5a7878d104413e0f0e43995"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_string_for",
+  "records": [
+    {
+      "key": "number",
+      "kind": "value",
+      "value": "-5.0 MB"
+    },
+    {
+      "key": "int",
+      "kind": "value",
+      "value": "Zero KB"
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": "2 KB"
+    },
+    {
+      "key": "measurement",
+      "kind": "value",
+      "value": "610 KB"
+    },
+    {
+      "key": "dictionary",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e5611850ce8d60cfe1e41054879877d939f645840c175317f5b4b8d9ef6fcf6"
+}

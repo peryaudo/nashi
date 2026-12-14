@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/allowed_useYBOrHigher",
+  "records": [
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": ["Zero KB", "0 YB", "0 YB", "0 YB", "0 YB", "0 YB", "0 YB", "0 YB"]
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": ["Zero KB", "0 YB", "0 YB", "0 YB", "0 YB", "0 YB", "0 YB", "0 YB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15a8e4346cde592b5e319d06210afacd4fd7e6cd0c88f06b71932ca014c7c2d4"
+}

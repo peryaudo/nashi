@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ByteCountFormatter/measurement_uses_receiver_settings",
+  "records": [
+    {
+      "key": "kb",
+      "kind": "value",
+      "value": ["2,000 KB"]
+    },
+    {
+      "key": "actual",
+      "kind": "value",
+      "value": ["2,000 KB (2,000,000 bytes)"]
+    },
+    {
+      "key": "noUnit",
+      "kind": "value",
+      "value": ["2,000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a23abe32c3cb289b236a5c4c21ea8fbf0685c1e438a5054ef26f82c5100db6d"
+}

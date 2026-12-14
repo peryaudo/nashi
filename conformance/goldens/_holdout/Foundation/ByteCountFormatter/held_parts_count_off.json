@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_parts_count_off",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["bytes", "KB", "TB"]
+    },
+    {
+      "key": "kb",
+      "kind": "value",
+      "value": ["KB", "KB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "141b26e38ccdb86a8cf52ff14e455470ffd8da8f641bec54463d1fd51a2252d6"
+}

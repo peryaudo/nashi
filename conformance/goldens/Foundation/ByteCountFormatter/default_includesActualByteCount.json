@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/default_includesActualByteCount",
+  "records": [
+    {
+      "key": "includesActualByteCount",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eee25371e19acf2dd79243d73cd85669ca3cfde734750de8d096ce77001f2149"
+}

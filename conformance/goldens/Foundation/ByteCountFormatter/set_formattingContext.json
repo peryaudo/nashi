@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/set_formattingContext",
+  "records": [
+    {
+      "key": "read",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fff2c250d6e373d0731305eac78a4aa83cf05f291bad0ef7e71d8f32651309e"
+}

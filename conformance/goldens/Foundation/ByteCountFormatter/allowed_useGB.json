@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/allowed_useGB",
+  "records": [
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": ["Zero KB", "0 GB", "0 GB", "0 GB", "0 GB", "1 GB", "1,099.51 GB", "9,223,372,036.85 GB"]
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": ["Zero KB", "0 GB", "0 GB", "0 GB", "0 GB", "0.93 GB", "1,024 GB", "8,589,934,592 GB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d410f76affbbba1620d1bf01f84874d6020d75047ad507f4a6c4574d9f4864bc"
+}

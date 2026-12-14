@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/storage_base_unit",
+  "records": [
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "B"
+    },
+    {
+      "key": "isBits",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1595785a5c692001fcd6444c5fe9691676ba68f9eb628a49bb2ed6c850c62f0"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/ByteCountFormatter/copy_is_independent",
+  "records": [
+    {
+      "key": "copyStyle",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "copyUnit",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyText",
+      "kind": "value",
+      "value": "1 KB"
+    },
+    {
+      "key": "originalText",
+      "kind": "value",
+      "value": "1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d69900c1796d5e4b75f068577685ac23bfdbb9cd91715780f57edd0848ecba9a"
+}

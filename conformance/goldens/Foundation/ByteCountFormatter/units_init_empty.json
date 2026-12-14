@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ByteCountFormatter/units_init_empty",
+  "records": [
+    {
+      "key": "made",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEmpty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a3fedb8ebbd1e1dd38a75cbaff43d48a4c6acec2e42c0bf342d5558fecbc159"
+}

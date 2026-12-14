@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/allowed_useBytes",
+  "records": [
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": ["Zero bytes", "1 byte", "1,023 bytes", "1,024 bytes", "1,500,000 bytes", "1,000,000,000 bytes", "1,099,511,627,776 bytes", "9,223,372,036,854,775,807 bytes"]
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": ["Zero bytes", "1 byte", "1,023 bytes", "1,024 bytes", "1,500,000 bytes", "1,000,000,000 bytes", "1,099,511,627,776 bytes", "9,223,372,036,854,775,807 bytes"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7b876663f6e00359cf7d5ec8b3165b17384d1d711c5f6139426d7a5586bf67d"
+}

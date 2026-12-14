@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_allowed_bytes_large",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["2 bytes", "-4,096 bytes", "98,765,432,109 bytes"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4e2ab5b3b30757041603a7dd287549f67bd7ca81c453495fbe6bb47d35e285d"
+}

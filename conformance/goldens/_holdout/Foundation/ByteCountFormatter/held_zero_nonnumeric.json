@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_zero_nonnumeric",
+  "records": [
+    {
+      "key": "off",
+      "kind": "value",
+      "value": ["0 bytes"]
+    },
+    {
+      "key": "on",
+      "kind": "value",
+      "value": ["Zero KB"]
+    },
+    {
+      "key": "decimalOn",
+      "kind": "value",
+      "value": ["Zero KB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8176a3e1b856ba2c4946d23f12f32e65d265ad423ef52544558bb5087118e93b"
+}

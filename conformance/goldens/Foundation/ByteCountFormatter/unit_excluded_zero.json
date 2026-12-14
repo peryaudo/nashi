@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/unit_excluded_zero",
+  "records": [
+    {
+      "key": "on",
+      "kind": "value",
+      "value": ["0"]
+    },
+    {
+      "key": "off",
+      "kind": "value",
+      "value": ["0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fa08e5be6b8dfb33912e6140c9d8a2ac5b547963e745857df014ffc8c399f58"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/compile_allowsNonnumericFormatting",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b24af4405e777174a941aa3815d2b434f0278e6e53b4e1a7ebba0e2e05d907a"
+}

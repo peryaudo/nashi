@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/actual_bytes_decimal",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["Zero KB", "1 byte", "999 bytes", "1 KB (1,000 bytes)", "2 KB (1,500 bytes)", "723 KB (722,842 bytes)", "1 GB (1,000,000,000 bytes)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f02aadfe7774876fe4b40d6dab7e4f5598fd0202a5b4c616ad08838a47e88454"
+}

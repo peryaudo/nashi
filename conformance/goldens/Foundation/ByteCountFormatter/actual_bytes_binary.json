@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/actual_bytes_binary",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["1 byte", "1,023 bytes", "1 KB (1,024 bytes)", "2 KB (1,536 bytes)", "1 MB (1,048,576 bytes)", "-2 KB (-1,536 bytes)", "-1 byte"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e8f74d4ad0bf1d250b1e746771a2e5a34f55a5978c1775dabca2b298acd7f2d"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ByteCountFormatter/countStyle_equality_hashing",
+  "records": [
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "fileIsDecimal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "memoryIsBinary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdf339c7fff21b1d19a3e8b2132eb6e127eaf61ebc889863fd2b1a387b20a0c5"
+}

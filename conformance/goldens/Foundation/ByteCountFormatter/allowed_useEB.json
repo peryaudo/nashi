@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/allowed_useEB",
+  "records": [
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": ["Zero KB", "0 EB", "0 EB", "0 EB", "0 EB", "0 EB", "0 EB", "9.22 EB"]
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": ["Zero KB", "0 EB", "0 EB", "0 EB", "0 EB", "0 EB", "0 EB", "8 EB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7527eda950fd5e8023163b2687e11ef4a3c999b91b54d398be65655be06448b2"
+}

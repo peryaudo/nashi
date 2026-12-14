@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_digits_memory",
+  "records": [
+    {
+      "key": "adaptive",
+      "kind": "value",
+      "value": ["3 KB", "5.0 MB", "3.00 GB"]
+    },
+    {
+      "key": "fixed",
+      "kind": "value",
+      "value": ["3.00 KB", "5.00 MB", "3.00 GB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "188de1b4234fd69ff44dd40cf1e3ea319e507f46e0972e7234ae0c59331e8564"
+}

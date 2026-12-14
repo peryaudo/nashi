@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/string_for_uses_settings",
+  "records": [
+    {
+      "key": "number",
+      "kind": "value",
+      "value": "2,930 KB (3,000,000 bytes)"
+    },
+    {
+      "key": "measurement",
+      "kind": "value",
+      "value": "3,072 KB (3,145,728 bytes)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e180f6a211e8ba55c75cdf09b1abdbb5cd2bc481a7e29fdc2e3237dcc53004d"
+}

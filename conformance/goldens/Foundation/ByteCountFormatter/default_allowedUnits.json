@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/default_allowedUnits",
+  "records": [
+    {
+      "key": "allowedUnits",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e30913748fedabf352cde3f5ae76bf0a206ccf34ea91dec15b7c81cc8a21668a"
+}

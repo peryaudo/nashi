@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/string_for_fractions",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["Zero KB", "1 byte", "-1 byte", "999 bytes", "2 KB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb295650ade5070ffa6d7e9bbbf8ec9542132fe4b613584816446c0864bf13d3"
+}

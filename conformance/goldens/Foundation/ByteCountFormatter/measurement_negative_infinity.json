@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/measurement_negative_infinity",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["-∞ bytes"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9485bb71121a297c257798f884e4d3958b059c4733822736b2d91abe535605ff"
+}

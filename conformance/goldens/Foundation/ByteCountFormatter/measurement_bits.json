@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/measurement_bits",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["Zero KB", "Zero KB", "1 byte", "1 byte", "1 KB", "Zero KB"]
+    },
+    {
+      "key": "nibbles",
+      "kind": "value",
+      "value": ["Zero KB", "1 byte", "1 byte", "1 KB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e3b3e430ae1d5a47919e6a1b10a2fd6a05e726858c5143737bdd7626de45537"
+}

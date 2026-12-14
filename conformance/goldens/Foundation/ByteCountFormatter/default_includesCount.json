@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/default_includesCount",
+  "records": [
+    {
+      "key": "includesCount",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c4e695f3f340ea4480125685e8dac2df438fc038d23a0922c1469a56a4f478f"
+}

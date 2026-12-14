@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/units_useAll_members",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "unionIsAll",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7fdb1e0dc88bddacc9a66c84203db0a70b58ba36679cd6a152c59e6691a729e6"
+}

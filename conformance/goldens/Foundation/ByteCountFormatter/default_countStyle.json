@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/default_countStyle",
+  "records": [
+    {
+      "key": "countStyle",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09125fe239b19f04b6512a399fcbbd90cda1b698cc17d402d188b65d7e707184"
+}

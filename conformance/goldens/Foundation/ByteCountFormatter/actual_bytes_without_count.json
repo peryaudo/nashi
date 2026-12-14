@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/actual_bytes_without_count",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["byte", "KB", "KB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce3ae7b113818e24bb61a13383f7d3bee3a0d7b4a1a60a1d8e98052880c5e294"
+}

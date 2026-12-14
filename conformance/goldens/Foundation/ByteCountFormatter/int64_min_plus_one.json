@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/int64_min_plus_one",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["-8 EB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9169400d1497202e88c968242a515588576fbd432170d669f7724c6faa7c22ac"
+}

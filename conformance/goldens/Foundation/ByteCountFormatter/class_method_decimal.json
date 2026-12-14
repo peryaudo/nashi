@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/class_method_decimal",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["Zero KB", "1 byte", "1 KB", "1 KB", "1.5 MB", "-2 KB", "5.37 GB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4a0f65109c6f1e6049f28fb269f5524d589c7c12a648278b7f3376ee2209ca9"
+}

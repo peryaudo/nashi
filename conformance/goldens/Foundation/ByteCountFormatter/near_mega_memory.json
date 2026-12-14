@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/near_mega_memory",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["976 KB", "976 KB", "977 KB", "977 KB", "1 MB", "1 MB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f7a42a1cb47b94881258f3d6e03714fe7a2e97ddcc823596534fddb8ed300f5"
+}

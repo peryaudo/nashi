@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/default_isAdaptive",
+  "records": [
+    {
+      "key": "isAdaptive",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2da1d945ad86b8899b7e623d3e97d4950c5c7a9a3776bd42e872458b57dd177"
+}

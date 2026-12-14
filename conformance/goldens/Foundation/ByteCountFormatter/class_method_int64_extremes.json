@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/class_method_int64_extremes",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": "9.22 EB"
+    },
+    {
+      "key": "negativeMax",
+      "kind": "value",
+      "value": "-8 EB"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7eaf2692678a831314334288879323f6b3b2ac727387e5a9ee90e4af36c60f1f"
+}

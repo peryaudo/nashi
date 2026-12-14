@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ByteCountFormatter/set_zeroPadsFractionDigits",
+  "records": [
+    {
+      "key": "afterFalse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterTrue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSecondFalse",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53d01e232b55f9346be0de90fe78630069b3b50ddb4a9112d9ddbc93888b6070"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/allowed_small_below_unit",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["0 GB", "0 GB", "0 GB", "0 GB", "0 GB", "0.01 GB", "0.01 GB", "-0 GB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc1eecc87dd10f8848be9e7a8b8f15d5125e5ee23892d41e9d2056e7bfe57c0c"
+}

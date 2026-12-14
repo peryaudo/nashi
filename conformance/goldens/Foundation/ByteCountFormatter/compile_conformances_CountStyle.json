@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/compile_conformances_CountStyle",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": [true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b87f6e17f3d7ceb3d3cb51c8ea88c1cdd5edd11f3e1355a95f5b588c0af478e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/countStyle_init_rawValue",
+  "records": [
+    {
+      "key": "made",
+      "kind": "value",
+      "value": [-1, 0, 1, 2, 3, 4, 9223372036854775807]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46f6d4171f3bb216bc4696e881a3e464a4a1d3875a9e987113a81c91dfe166be"
+}

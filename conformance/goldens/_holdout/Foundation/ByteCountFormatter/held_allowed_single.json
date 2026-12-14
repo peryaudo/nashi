@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_allowed_single",
+  "records": [
+    {
+      "key": "tb",
+      "kind": "value",
+      "value": ["0.01 TB", "7.65 TB"]
+    },
+    {
+      "key": "pb",
+      "kind": "value",
+      "value": ["0.01 PB", "2.5 PB"]
+    },
+    {
+      "key": "mb",
+      "kind": "value",
+      "value": ["0 MB", "87.7 MB", "87,654.3 MB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3904f5dfdaea39a90f9a59d0cb473a6d084dc506c5a62dd523ac65b1b03d91be"
+}

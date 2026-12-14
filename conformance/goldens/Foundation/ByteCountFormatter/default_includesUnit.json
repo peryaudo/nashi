@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/default_includesUnit",
+  "records": [
+    {
+      "key": "includesUnit",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "187e9ccec4cb680edc3cbf86a63c76020ff43ced1f5787c153ac3b563eeffc38"
+}

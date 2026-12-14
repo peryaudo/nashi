@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/measurement_infinity",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["+∞ bytes"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e1cc01b3e012c03b8360139f369961adadd1e0188f249b3fe6cefa4630acb04"
+}

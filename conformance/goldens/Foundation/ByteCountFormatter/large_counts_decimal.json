@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/large_counts_decimal",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["1 GB", "1.07 GB", "1 TB", "1.1 TB", "1 PB", "1.13 PB", "1 EB", "1.15 EB", "9.22 EB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3df51d01e4a6825b3a8fc2565f4099c291a72394e308aa4b5e905c5101fd79b2"
+}

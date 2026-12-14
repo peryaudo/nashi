@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/allowedUnits_unknown_bits",
+  "records": [
+    {
+      "key": "single",
+      "kind": "value",
+      "value": 1048576
+    },
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 4294967295
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1e7e1106b6f53ce54b0460c3fa9cb9b63f242e9da9feb0d16895ca3eb963111"
+}

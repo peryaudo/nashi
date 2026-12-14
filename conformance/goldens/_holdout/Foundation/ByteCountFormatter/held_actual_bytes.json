@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_actual_bytes",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["2 bytes", "512 bytes", "2 KB (2,048 bytes)", "4.8 MB (5,000,000 bytes)", "11.5 GB (12,345,678,901 bytes)", "-4.8 MB (-5,000,000 bytes)"]
+    },
+    {
+      "key": "padded",
+      "kind": "value",
+      "value": ["2.00 KB (2,048 bytes)", "4.77 MB (5,000,000 bytes)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec89f06638649a14a8b52c918f4b033a4c2de0c9a477129fdd3aff54918d4321"
+}

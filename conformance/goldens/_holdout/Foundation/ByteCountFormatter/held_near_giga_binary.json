@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_near_giga_binary",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["998 KB", "1 MB", "1,022.3 MB", "1 GB", "1,023.52 GB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "313370c5d9a5c8c55fc93aabafd79a7ad1c16a8d37d2bbdd9b15916b8b3f0e57"
+}

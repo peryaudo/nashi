@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_allowed_kb_mb",
+  "records": [
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": ["Zero KB", "0 KB", "4 KB", "1 MB", "1 MB", "7,700 MB"]
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": ["0 KB", "4 KB", "1 MB", "7,343.3 MB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de3c824c90b04075e73968529cdb1435012e498d8ac6a49b02397057ce2369f6"
+}

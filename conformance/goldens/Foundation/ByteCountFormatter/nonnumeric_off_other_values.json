@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/nonnumeric_off_other_values",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["1 byte", "-1 byte", "1 KB", "1.5 MB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d79a909481f5a50b7064fd1eeb8de7989a88fbddb1d2d188634ad1cc0cbedfd3"
+}

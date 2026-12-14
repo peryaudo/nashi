@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/allowed_usePB",
+  "records": [
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": ["Zero KB", "0 PB", "0 PB", "0 PB", "0 PB", "0 PB", "0 PB", "9,223.37 PB"]
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": ["Zero KB", "0 PB", "0 PB", "0 PB", "0 PB", "0 PB", "0 PB", "8,192 PB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "881fe1a9df2d0353a65448f922a96da4a4bf4848c48d7e90d6d03a0b5751b8a1"
+}

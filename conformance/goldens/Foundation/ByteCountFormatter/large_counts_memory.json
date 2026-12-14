@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/large_counts_memory",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["953.7 MB", "1 GB", "931.32 GB", "1 TB", "909.49 TB", "1 PB", "888.18 PB", "1 EB", "8 EB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b88312d7569647fdfa70e740b8b10b1b7867f378007f16d75fc2b11708730b2"
+}

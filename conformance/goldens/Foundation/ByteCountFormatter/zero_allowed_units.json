@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/zero_allowed_units",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": ["Zero bytes", "Zero KB", "Zero KB", "Zero KB", "Zero bytes", "Zero KB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec10c30165315c4fb1f8996518c8705208721229aa1eac9fa2886489990d4b30"
+}

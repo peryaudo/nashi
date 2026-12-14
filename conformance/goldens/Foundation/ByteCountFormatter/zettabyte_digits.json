@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/zettabyte_digits",
+  "records": [
+    {
+      "key": "zb",
+      "kind": "value",
+      "value": ["0 ZB", "0 ZB", "0 ZB", "0.01 ZB"]
+    },
+    {
+      "key": "yb",
+      "kind": "value",
+      "value": ["0 YB", "0 YB", "0 YB", "0 YB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "782a0eaef3dc7f95960289b2bfb54637618f74149bffb18b74a52169a4158d09"
+}

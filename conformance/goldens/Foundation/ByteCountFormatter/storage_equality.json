@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/storage_equality",
+  "records": [
+    {
+      "key": "equalToBytes",
+      "kind": "value",
+      "value": [false, false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "isDimension",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0035e4ddfb89ed5c66f431d87f79164a48ab23ccda94e244a8b09a381b1c1219"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/actual_bytes_nonadaptive",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["1.50 KB (1,500 bytes)", "2.00 MB (2,000,000 bytes)", "-3.00 MB (-3,000,000 bytes)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd0973df919c9cd23861905ac998284893080ab90aac09889869ace8a55a010a"
+}

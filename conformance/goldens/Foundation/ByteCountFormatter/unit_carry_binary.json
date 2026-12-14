@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/unit_carry_binary",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["999 KB", "1,000 KB", "1 MB", "1,023.9 MB", "1 GB", "1 TB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42db88486b0215b53957e1673f2a0a4168f3a6046907d83f83bba68349a5cd7a"
+}

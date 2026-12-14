@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/ByteCountFormatter/string_for_other_objects",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f183589079d30c299c5d1c5aabd1911fccbeeedac869a3ec4356d7d3a36e32f1"
+}

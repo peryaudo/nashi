@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/storage_symbols",
+  "records": [
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": ["bit", "nibble", "B", "Kib", "KiB", "Mib", "MiB", "Gib", "GiB", "Tib", "TiB", "Pib", "PiB", "Eib", "EiB", "Zib", "ZiB", "Yib", "YiB", "kb", "kB", "Mb", "MB", "Gb", "GB", "Tb", "TB", "Pb", "PB", "Eb", "EB", "Zb", "ZB", "Yb", "YB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "781cd32b5ba148bce68b1792544cebb194e380df887dbd33e879425e54a57ab3"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_copy_settings",
+  "records": [
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": "2,930 KB (3,000,000 bytes)"
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "2,930 KB (3,000,000 bytes)"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5dcad7ec80af63bac3712772b4682fb81bd6fdde413ac1e06a119290f239fe69"
+}

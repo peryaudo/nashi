@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ByteCountFormatter/set_includesCount",
+  "records": [
+    {
+      "key": "afterFalse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterTrue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSecondFalse",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77f70f573403f460635ebd9e9b91e71e19d893603778c4fa65be05a18f9b0331"
+}
