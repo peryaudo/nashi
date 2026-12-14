@@ -825,8 +825,12 @@ All probe names in this section are under `Foundation/Locale`.
   `components_region_override` records GB after assignment over language region US.
   `components_region_clear_override` records GB from the parsed override and US after
   clearing it. `components_region_clear_override_with_currency` records that the explicit
-  `jpy` currency survives clearing the region override. The vendored implementation
-  already matches these results.
+  `jpy` currency survives clearing the region override.
+  `components_region_clear_override_measurement` records `uksystem` with the GB
+  override and `ussystem` after clearing it back to the US language region.
+  `components_region_clear_override_explicit_measurement` records `metric` both
+  before and after clearing the region override when the measurement system is
+  set explicitly. The vendored implementation matches these results.
 
 - `CharacterSet.contains(_:)` is in `api-docs/Foundation.json` under `Foundation/CharacterSet`. Its behavior is not specified here.
 
