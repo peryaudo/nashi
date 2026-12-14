@@ -3602,6 +3602,7 @@ class AgentRunTest(ScratchDirectory):
 
     def setUp(self):
         super().setUp()
+        git(self.root, "init", "-qb", "main")
         os.makedirs(os.path.join(self.root, "harness"))
         for name in ("agent-run", "flow_common.py", "long_run_client.py"):
             shutil.copy2(Path(HARNESS, name), Path(self.root, "harness", name))
@@ -3725,7 +3726,6 @@ if turn < 2:
     def make_rebase(self, commits, *, conflict):
         root = Path(self.root)
         wt = root / ".worktrees/harness_demo"
-        git(root, "init", "-qb", "main")
         git(root, "config", "user.name", "Test")
         git(root, "config", "user.email", "test@example.invalid")
         write(root / "base.txt", "base\n")
