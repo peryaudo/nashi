@@ -336,6 +336,14 @@ process ended. Patterns that may backtrack heavily run on bounded input under
   And whether a partial candidate that reaches the end of the range after a match adds
   `hitEnd` to completion (6) or not (2): `"ab"` on `"aba"` with `anchored` and
   `reportCompletion` (`m4_anchored_reporting_partial`).
+  Under `anchorsMatchLines`, whether an anchored search can begin anywhere but the start of the
+  range, such as after a line terminator (`[{1, 1}]` for `^b` on `"\nb"` if so, empty if not),
+  each with and without `useUnixLineSeparators`: a range that begins with a terminator
+  (`m4_anchored_lines_leading_terminator`), lines on which only a later one matches or that
+  follow each other (`m4_anchored_lines_later_line`), patterns that start with a set
+  (`m4_anchored_lines_class`), a literal (`m4_anchored_lines_literal`) or an assertion
+  (`m4_anchored_lines_assertion`); and, without the Unix option, ranges that start inside the
+  string at or after a terminator (`m4_anchored_lines_range_start`).
 - M5. Bounds: `"\bb"` on `"ab"` with range `{1, 1}` with and without `withTransparentBounds`;
   `"(?<=a)b"` likewise; `"^b$"` on `"abc"` with range `{1, 1}` with and without
   `withoutAnchoringBounds`; and the same three on a range that is the whole string (documented:
