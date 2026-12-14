@@ -51,6 +51,8 @@ def area_error(areas):
 
 
 def work_error(answer):
+    if isinstance(answer, dict) and answer.get("cappedCommand", "") != "":
+        return "run the command through harness/long-run in your session"
     if not isinstance(answer, dict) or not text(answer.get("summary")):
         return "missing or invalid summary"
     if not isinstance(answer.get("unmet", ""), str):

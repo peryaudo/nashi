@@ -58,25 +58,6 @@ def parsed(ran):
         return None
 
 
-def work_error(answer):
-    if isinstance(answer, dict) and answer.get("cappedCommand", "") != "":
-        return "run the command through harness/long-run in your session"
-    if not isinstance(answer, dict) or not text(answer.get("summary")):
-        return "missing or invalid summary"
-    if not isinstance(answer.get("unmet", ""), str):
-        return "expected a string in unmet"
-    for key in ("probeFindings", "areas"):
-        values = answer.get(key, [])
-        if not isinstance(values, list) or not all(isinstance(v, str) for v in values):
-            return f"expected an array of strings in {key}"
-
-
-def author_error(answer):
-    if error := work_error(answer):
-        return error
-    return area_error(answer.get("areas", []))
-
-
 def finding_number_error(answer, key, available):
     numbers = answer.get(key, [])
     if not isinstance(numbers, list) or any(type(n) is not int or n not in available for n in numbers):
