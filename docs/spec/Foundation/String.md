@@ -1615,6 +1615,9 @@ widths come from the ICU number formatter. Unlocalized comparison and search
 call the vendored swift-foundation algorithms. The String API supplies ranges
 and options to those algorithms and uses the shared Core Foundation text
 helpers and ICU for localized comparison and search.
+`replacingOccurrences(of:with:options:range:)` shares the `NSString` replacement
+implementation for non-regex searches, including `.literal`. The Swift wrapper
+converts the requested range to UTF-16 offsets in the receiver.
 
 Main at `bd9328b78ae2` lists 496 protected String probes. The item branch has
 byte-identical sources and goldens for 477. The comparator judged all 19

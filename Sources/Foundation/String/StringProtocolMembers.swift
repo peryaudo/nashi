@@ -386,29 +386,23 @@ extension StringProtocol {
     /// text of group n and a backslash takes the next character as it is.
     public func replacingOccurrences<Target, Replacement>(of target: Target, with replacement: Replacement, options: String.CompareOptions = [],
                                                           range searchRange: Range<Self.Index>? = nil) -> String where Target: StringProtocol, Replacement: StringProtocol {
-        let units = nashiUnits, wanted = Array(target.utf16), inserted = Array(replacement.utf16)
-        let range = searchRange.map(nashiOffsets) ?? 0..<units.count
-        var found: [(range: Range<Int>, text: [UInt16])] = []
-        if options.contains(.regularExpression) {
-            // Regex replacement uses only anchoring and case insensitivity (String memo X24).
-            for match in expressionMatches(wanted, in: units, range: range, options, first: false) {
-                found.append((match[0]!, expandTemplate(inserted, match: match, in: units)))
-            }
-        } else {
-            let flags = ComparisonFlags(options)
-            var remaining = range
-            while let match = findText(units, wanted, in: remaining, flags), !match.isEmpty {
-                found.append((match, inserted))
-                remaining = flags.backwards ? remaining.lowerBound..<match.lowerBound : match.upperBound..<remaining.upperBound
-            }
-            found.sort { $0.range.lowerBound < $1.range.lowerBound }
+        let range = searchRange.map(nashiOffsets) ?? 0..<utf16.count
+        guard options.contains(.regularExpression) else {
+            return nashiObject.replacingOccurrences(
+                of: String(target), with: String(replacement), options: options,
+                range: NSRange(location: range.lowerBound, length: range.count))
         }
+
+        let units = nashiUnits, wanted = Array(target.utf16), inserted = Array(replacement.utf16)
+        // Regex replacement uses only anchoring and case insensitivity (String memo X24).
+        let matches = expressionMatches(wanted, in: units, range: range, options, first: false)
         var result: [UInt16] = []
         var start = 0
-        for match in found {
-            result += units[start..<match.range.lowerBound]
-            result += match.text
-            start = match.range.upperBound
+        for match in matches {
+            let bounds = match[0]!
+            result += units[start..<bounds.lowerBound]
+            result += expandTemplate(inserted, match: match, in: units)
+            start = bounds.upperBound
         }
         result += units[start...]
         return String(decoding: result, as: UTF16.self)
