@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+// Compile probe for the declaration recorded in api-docs.
+import Foundation
+import ProbeKit
+
+func probe_Foundation_FileManager_compile_SearchPathDomainMask_localDomainMask(_ r: Recorder) {
+    func value() -> FileManager.SearchPathDomainMask { FileManager.SearchPathDomainMask.localDomainMask }
+    r.record("compiled", true)
+}

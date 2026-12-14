@@ -1044,9 +1044,18 @@ The option, policy and message types named by the signatures ([D-sig])
 
 ## Probes
 
-The probe author writes the compile probes the `compileProbe` fields name, and behavior probes
-for U1–U44. Every behavior probe works only below a directory it makes under
-`FileManager.default.temporaryDirectory` and masks that prefix in what it records.
+The compile probes follow the `compileProbe` fields. Behavior probes cover U1–U49.
+Probes that touch the filesystem stay below a directory they make in the temporary directory
+and mask that prefix in their records.
+
+For U45–U47, the raw-value probes record each documented iOS option or case and the
+specified initializer boundaries for the enums. For U48, the public probe records the
+string, equality and hash agreement of the two service name initializer forms. Holdout
+coverage includes the same initializer comparison with a different string. For U49, the
+public probe records whether constructing the message returns. The compile probes for the
+service connection method and the message conformance require `NSXPCConnection` and
+`NotificationCenter.MainActorMessage`, respectively. Those declarations are target gaps
+listed in [Known gaps](../../known-gaps.md).
 
 ## State on the target
 
