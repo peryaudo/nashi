@@ -11,9 +11,9 @@ the localization members (`localizations`, `preferredLocalizations`, `developmen
 
 Every statement under "Documented behavior" is an own-words summary of the cited page; nothing is
 quoted. "Unspecified: confirm with a probe" items name the inputs that make the possible answers
-differ and what a probe records to tell them apart. No golden of this area exists when this memo
-is written; nothing below is an oracle answer. All open questions are therefore under "Not
-probed" until the oracle has run the area's probes.
+differ and what a probe records to tell them apart. Oracle answers are stated only under "Oracle
+answers", each citing its golden `conformance/goldens/Foundation/Bundle/<name>.json` as
+`[G:<name>]`; what no golden records stays under "Not probed".
 
 ## Sources
 
@@ -229,17 +229,20 @@ bundle with `init(path:)` or `init(url:)`, and remove the directory at the end. 
 
 The Foundation/Bundle oracle run `001797231333244-2c09c96a` observed these terminations:
 
-- `Bundle(url:)` raised an invalid-argument exception when given `https://example.com/x`.
-  The initializer has no existing bundle receiver and requires a file URL. The public probes
-  check the input's file-URL status before calling the initializer and exercise a file URL for
-  an existing directory named `x` under the temporary fixture.
-- The identifier probe raised an invalid-argument exception while constructing or inspecting a
-  `Bundle` for an existing `Sample.bundle` directory whose `Info.plist` contains only the
-  integer `CFBundleIdentifier` value `42`. The probe called `Bundle(path:)` and then attempted
-  to read `infoDictionary` and `bundleIdentifier`. The result does not isolate the call.
-  When supplying `CFBundleIdentifier`, use a property-list string. The public probes verify
-  the malformed value's type before constructing a bundle and read `bundleIdentifier` with the
-  same digits supplied as a string.
+- The process ended when `Bundle(url:)` was given the non-file URL `https://example.com/x`.
+  Precondition, as far as observed: the URL passed to `init(url:)` is a file URL. Bounding
+  probes: `url_non_file` (records only that the input is not a file URL, `[G:url_non_file]`)
+  and `url_file_directory` (a file URL of an existing directory makes a bundle,
+  `[G:url_file_directory]`).
+- The process ended in a probe that made `Bundle(path:)` on a directory whose `Info.plist` held
+  the integer `42` under `CFBundleIdentifier` and then read `infoDictionary` and
+  `bundleIdentifier`; the run does not tell which of the three calls ended it. Precondition, as
+  far as observed: `CFBundleIdentifier`, when present, is a property-list string. Bounding
+  probes: `info_identifier_number` (records only that the decoded fixture value is not a string,
+  `[G:info_identifier_number]`) and `info_identifier_numeric_string` (the same digits as a
+  string answer `"42"`, `[G:info_identifier_numeric_string]`). Not probed: which of the three
+  calls ends the process. Any probe that settles it ends the oracle host's process, so it is
+  not run; Nashi treats a non-string `CFBundleIdentifier` as outside the precondition.
 
 ### Probe coverage
 
@@ -252,111 +255,229 @@ The locale-dependent probes use the oracle host's pinned language and locale. Th
 probes temporarily enter their fixture directory and restore the previous working directory.
 The fixture directory's unique name is never recorded.
 
-## Awaiting oracle observations
+## Oracle answers
 
-Every item is "Unspecified: confirm with a probe".
+Observed on the oracle host (simulator language English) in the area's runs; each statement
+cites the golden that records it. Paths are given relative to the probe's fixture directory,
+which holds `Sample.bundle` unless said otherwise; "found" means the path and the URL forms both
+answer that file, the URL is a file URL whose `path` equals the path form and starts with
+`bundlePath` followed by `/`.
 
-### Creation
+### Creation and identity
 
-- U-C1 `init(path:)` on an existing directory with no `Info.plist` and no files: `nil`, or a
-  bundle (then record `bundleIdentifier`, `infoDictionary` keys, `localizations`).
-- U-C2 `init(path:)` on a regular file; on an empty string; on a relative path (`"."`, a name
-  in the current directory): `nil` or a bundle, and if a bundle, its `bundlePath`.
-- U-C3 Path spelling: `bundlePath` after a trailing `/`, a doubled `//`, a `.` or `..`
-  component, and a symbolic-link component (the temporary directory itself may be reached through
-  one): kept as given, standardized, or resolved. Whether the bundle from the spelled variant is
-  `===` the one from the plain path.
-- U-C4 Reuse: two `init(path:)` calls with the same path are `===` (documented; confirm); a
-  bundle from `init(path:)` and one from `init(url:)` of the same directory are `===` or not;
-  after the directory is removed and made again, a new call answers the old object or a new one.
-- U-C5 With a file URL lacking the trailing slash: does `bundleURL.absoluteString` end in `/`?
-  See “Ended the process” for non-file URLs.
-- U-C6 `init(for:)` with a class defined in the probe app: `=== Bundle.main` (documented;
-  confirm). With `NSObject.self` and `NSString.self`: `bundleIdentifier` of the answer, and whether
-  it is `=== Bundle.main`.
-- U-C7 `Bundle.main === Bundle.main`; `Bundle(path: Bundle.main.bundlePath) === Bundle.main`.
+- A-C1 `init(path:)` answers `nil` for a missing directory, a regular file and `""`; it answers a
+  bundle for an existing directory with no `Info.plist` (then `bundleIdentifier` is `nil`,
+  `infoDictionary` is empty and `localizations` is `[]`) [G:path_missing] [G:path_file]
+  [G:path_empty_string] [G:path_empty_directory].
+- A-C2 Relative paths are taken against the current directory: `"."` inside the bundle directory
+  and `"Sample.bundle"` beside it both answer the bundle with an absolute `bundlePath`; a
+  relative name that does not exist answers `nil` [G:path_relative_dot] [G:path_relative_name]
+  [G:path_relative_missing].
+- A-C3 Spellings `dir/`, `root//Sample.bundle`, `root/./Sample.bundle`,
+  `root/sibling/../Sample.bundle` and a path through a symbolic link to `root` all answer the
+  very bundle (`===`) made from the plain path, and its `bundlePath` is the plain path, not the
+  input; for the symbolic-link spelling `bundlePath` equals the input with links resolved but not
+  the input merely standardized [G:path_spelling_trailing_slash] [G:path_spelling_double_slash]
+  [G:path_spelling_dot] [G:path_spelling_parent] [G:path_spelling_symlink].
+- A-C4 Reuse: two `init(path:)`, `init(path:)` and `init(url:)`, and two `init(url:)` calls of
+  one directory answer the same object; after the directory is removed and made again with a
+  different `Info.plist`, `init(path:)` still answers the old object [G:reuse_initializers]
+  [G:reuse_recreated_directory].
+- A-C5 `init(url:)` with a file URL without the trailing slash makes the bundle, and its
+  `bundleURL.absoluteString` ends in `/` [G:url_without_directory_marker]. A file URL of a
+  regular file, and of a missing directory, answers `nil` [G:url_file] [G:url_missing].
+- A-C6 `init(for:)`: a class of the probe app answers `Bundle.main` (identifier
+  `dev.nashi.OracleHost`); `NSObject.self` answers a bundle that is not `main` and has a `nil`
+  identifier; `NSString.self` answers a bundle that is not `main` with identifier
+  `com.apple.Foundation`; a second call with the same class answers the same object
+  [G:class_bundle_probe_class] [G:class_bundle_nsobject] [G:class_bundle_nsstring].
+- A-C7 `Bundle.main === Bundle.main`, and `init(path: main.bundlePath)` and
+  `init(url: main.bundleURL)` answer `main` [G:main_identity]. `main.bundleIdentifier` equals
+  `infoDictionary["CFBundleIdentifier"]` and `object(forInfoDictionaryKey:)` of that key
+  [G:main_info].
 
-### Paths of a temporary bundle
+### Paths
 
-- U-L1 Layout detection: for a flat directory (only `Info.plist` at the top) and for one with
-  `Contents/Info.plist` and `Contents/Resources`, record `resourcePath`, `executablePath`,
-  `privateFrameworksPath`, `sharedFrameworksPath`, `sharedSupportPath`, `builtInPlugInsPath`
-  relative to `bundlePath` (or `nil`), and which `Info.plist` `infoDictionary` reads.
-- U-L2 `executablePath` when `CFBundleExecutable` names a file that exists, one that does not, and
-  when the key is absent: the path or `nil`. Same for `path(forAuxiliaryExecutable:)` with an
-  existing and a missing name.
-- U-L3 For `Bundle.main`: each of the paths above as the suffix after `bundlePath`
-  (`""` for the bundle itself, `"/Frameworks"`, `"/SharedFrameworks"`, `"/SharedSupport"`,
-  `"/PlugIns"` or anything else, or `nil`), and whether each URL's `path` equals its path form.
+- A-L1 Flat layout (`Info.plist` at the top): `resourcePath` is `bundlePath` itself;
+  `privateFrameworksPath`, `sharedFrameworksPath`, `sharedSupportPath` and `builtInPlugInsPath`
+  are `bundlePath` plus `/Frameworks`, `/SharedFrameworks`, `/SharedSupport`, `/PlugIns`,
+  answered whether or not those directories exist; each URL form is present and its `path`
+  equals the path form; `bundleURL` is a file URL whose `path` equals `bundlePath`, and
+  `bundlePath` equals the input path [G:layout_flat] [G:layout_flat_standard_directories].
+- A-L2 With `Contents/Info.plist`: `infoDictionary` is read from `Contents/Info.plist`;
+  `resourcePath` is `Contents/Resources` and the other four are under `Contents/` with the same
+  names as in A-L1 [G:layout_contents].
+- A-L3 `executablePath`/`executableURL`: `CFBundleExecutable` naming an existing file answers
+  that file; naming a missing file answers `nil`; with the key absent, a file named like the
+  bundle without its extension (`Sample`) is answered; with neither, `nil`
+  [G:executable_present] [G:executable_missing] [G:executable_without_key] [G:layout_flat].
+  `path(forAuxiliaryExecutable:)` and `url(forAuxiliaryExecutable:)` answer an existing file at
+  the top of the bundle and `nil` for a missing name [G:executable_present]
+  [G:executable_missing].
+- A-L4 `Bundle.main`: `resourcePath` equals `bundlePath`; the executable is `/OracleHost` below it
+  (the app's executable name); the four others are `/Frameworks`, `/SharedFrameworks`,
+  `/SharedSupport`, `/PlugIns`; every URL form is present and agrees with its path [G:layout_main].
 
 ### Information property list
 
-- U-I1 The keys of `infoDictionary` (sorted) for: a plist with only `CFBundleIdentifier`; an
-  empty plist dictionary; no `Info.plist`; a file that is not a property list; a binary plist with
-  the same content as an XML one. Tells apart `nil`, empty, the file's keys alone, and the file's
-  keys plus added ones (record the added keys' names and, for string values, whether each is the
-  bundle path or a fixed string).
-- U-I2 `bundleIdentifier` when `CFBundleIdentifier` is absent, is an empty string, or is a
-  string of digits: `nil`, `""`, or a nonempty string. See “Ended the process” for a numeric
-  property-list value.
-- U-I3 Caching: read `infoDictionary`, rewrite `Info.plist` with another identifier, read again
-  from the same object and from a new `init(path:)` of the same path.
-- U-I4 `object(forInfoDictionaryKey:)` for a missing key (`nil` expected), and for a key that
-  `en.lproj/InfoPlist.strings` (and another localization's) overrides: the localized or the plain
-  value; `localizedInfoDictionary` in the same bundles: `nil`, the strings file's keys only, or
-  merged with `Info.plist`.
-- U-I5 The kind of value answered for plist strings, integers, reals, Booleans, dates, data,
-  arrays and dictionaries (`type(of:)` name and value).
+- A-I1 `infoDictionary` keys are exactly the file's keys for an XML and for a binary plist with
+  only `CFBundleIdentifier`; an empty plist dictionary, a missing `Info.plist` and a file that is
+  not a property list all give an empty dictionary (not `nil`) and a `nil` identifier
+  [G:info_identifier_only] [G:info_binary] [G:info_empty] [G:info_missing] [G:info_invalid].
+- A-I2 `bundleIdentifier` is `""` for an empty-string value and `"42"` for the string `"42"`
+  [G:info_identifier_empty] [G:info_identifier_numeric_string].
+- A-I3 After `Info.plist` is rewritten, the same object and a new `init(path:)` (which answers
+  the same object, A-C4) both still answer the old identifier [G:info_cache].
+- A-I4 With `en.lproj/InfoPlist.strings` and `fr.lproj/InfoPlist.strings` overriding a key:
+  `infoDictionary` keeps the plain value, `object(forInfoDictionaryKey:)` answers the English
+  value, `localizedInfoDictionary` holds only the strings file's keys; without strings files
+  `localizedInfoDictionary` is `nil`; a missing key answers `nil` [G:info_localized]
+  [G:info_plain].
+- A-I5 Value kinds through `object(forInfoDictionaryKey:)`: strings, integers (as `NSNumber`,
+  value 17), reals (`NSNumber`, 2.5), Booleans (`NSNumber` whose Boolean test holds), dates (the
+  same instant), data (the same bytes), arrays and dictionaries (the same contents); the dynamic
+  class names recorded are Apple's private classes and are not a target for Nashi
+  [G:info_value_kinds].
 
 ### Resource lookup
 
-Each with a temporary bundle whose files are named in the probe:
+Instance forms, unlocalized (`url(forResource:withExtension:[subdirectory:])`, `path(…)`):
 
-- U-R1 Name with its extension and `nil` extension (`"a.txt"`, `nil`): found or `nil`. Extension
-  with a leading dot (`"a"`, `".txt"`). Name with a slash (`"sub/a"`, `"txt"`).
-- U-R2 Empty name `""` versus `nil` name with an extension.
-- U-R3 Case: file `a.txt`, lookup `"A"`, `"txt"` and `"a"`, `"TXT"`: found or `nil`
-  (the guide says case-sensitive; the oracle host's file system may not be).
-- U-R4 `nil` name with two matching files: which one, recorded as its file name; and the order of
-  the plural forms' results as answered.
-- U-R5 Precedence: the same name at the top level and in `en.lproj`: which path; a file only in
-  `fr.lproj` while `en.lproj` exists and the simulator prefers English: found or `nil`; a file only
-  in `fr.lproj` with no other `.lproj`: found or `nil`; `Base.lproj` holding the file.
-- U-R6 `urls(forResourcesWithExtension:subdirectory:)` when the subdirectory does not exist, and
-  when it exists with no match: `nil` or `[]` in each case; same for the localized and class forms
-  and for `paths(…)`.
-- U-R7 `nil` extension: `path(forResource: nil, ofType: nil, inDirectory: "sub")` with
-  `sub/x`, `sub/y.txt`, `sub/deep/z`: which file; `paths(forResourcesOfType: nil, inDirectory:
-  "sub")`: whether `deep` itself, `deep/z`, and `y.txt` appear (recursion and "no extension"
-  readings differ).
-- U-R8 Subdirectory forms: `"sub"`, `"sub/"`, `"sub/deep"`, `"/sub"`, `"../outside"` (a file outside
-  the bundle): found or `nil`.
-- U-R9 A directory as the resource (`url(forResource: "sub", withExtension: nil)`): found (with or
-  without a trailing slash in the URL) or `nil`. A symbolic link to a file as the resource.
-- U-R10 Localization argument: `"fr"` with `fr.lproj` present and absent, `"Base"`, `"fr.lproj"`,
-  `""`: which of the top-level and the localized file is answered.
-- U-R11 Results' form: `url.isFileURL`, whether `url.path` equals the matching `path(…)` result,
-  whether the prefix is the `bundlePath` spelling or a resolved one.
-- U-R12 The class forms (`in:` / `inDirectory:`) give the same answers as the instance forms on the
-  same directory, and answer `nil`/`[]` for a missing directory (documented; confirm).
+- A-R1 Found: name+extension (`a`,`txt`); name with the extension and `nil` extension
+  (`a.txt`,`nil`); extension with a leading dot (`a`,`.txt`); name with a slash (`sub/a`,`txt`)
+  answers `sub/a.txt` [G:resource_explicit_extension] [G:resource_extension_in_name]
+  [G:resource_leading_dot_extension] [G:resource_slash_in_name].
+- A-R2 Name `""` with `txt` finds `a.txt` like a `nil` name; with `a.txt` and `b.txt`, a `nil`
+  name answers `b.txt`; `nil` name and `nil` extension answer `nil`; extension `""` with files
+  `a` and `a.txt` answers `a` [G:resource_empty_name] [G:resource_nil_name]
+  [G:resource_nil_name_and_extension] [G:resource_empty_extension].
+- A-R3 Case-sensitive: `A`/`txt` and `a`/`TXT` answer `nil` for `a.txt`; a missing name answers
+  `nil` [G:resource_name_case] [G:resource_extension_case] [G:resource_missing_name].
+- A-R4 Precedence: a top-level file wins over `en.lproj`; a file only in `Base.lproj` is found
+  there; a file only in `fr.lproj` is not found, whether `en.lproj` exists or `fr.lproj` is the
+  only localization (development region `en`) [G:resource_global_precedence]
+  [G:resource_base_language] [G:resource_other_language] [G:resource_sole_language]. With the
+  development region `fr` and only `fr.lproj/a.txt`, it is found [G:resource_class_development].
+- A-R5 Subdirectory: `sub` and `sub/` answer `sub/a.txt` (no doubled slash); `/sub` answers the
+  path with `//sub/a.txt` after the bundle path; `sub/deep` answers the nested file;
+  `../outside` answers `nil` though the file exists; the top-level forms without the
+  subdirectory answer `nil` in all these [G:resource_subdirectory]
+  [G:resource_subdirectory_trailing_slash] [G:resource_subdirectory_leading_slash]
+  [G:resource_subdirectory_nested] [G:resource_subdirectory_parent].
+- A-R6 A directory is a resource: `sub`/`nil` answers `sub`, and its URL's `absoluteString`
+  ends in `/`; a symbolic link `link.txt` is answered at the link's own path, not its target
+  [G:resource_directory_entry] [G:resource_symbolic_link].
+
+Localized forms (`…localization:` / `…forLocalization:`):
+
+- A-R7 `"fr"` with `fr.lproj/a.txt` answers it; `"fr"` with only `en.lproj/a.txt` answers `nil`;
+  `"fr"` with `fr.lproj/sub/a.txt` and subdirectory `sub` answers it; `"fr"` with a top-level
+  `a.txt` and `fr.lproj/a.txt` answers the top-level file; `"Base"` answers `Base.lproj/a.txt`;
+  `""`, `"fr.lproj"` and `nil` answer `nil` with files only in `en.lproj` and `fr.lproj`
+  [G:resource_localized_present] [G:resource_localized_absent]
+  [G:resource_localized_subdirectory] [G:resource_localized_global_precedence]
+  [G:resource_localized_base] [G:resource_localized_empty] [G:resource_localized_with_suffix]
+  [G:resource_localized_nil].
+
+Plural forms:
+
+- A-R8 Top-level `z.txt`, `a.txt`, `b.txt`, `ignored.dat` (created in that order), extension
+  `txt`: every plural form (instance URL/path, localized with `nil`, class URL/path) answers the
+  three `.txt` files in the order `z`, `b`, `a` [G:resources_ordered_matches].
+- A-R9 In `sub` holding `x`, `y.txt` and `deep/z`, extension `nil` and `""` both answer `deep`,
+  `y.txt`, `x` in that order (the directory `deep` itself, not its contents; no recursion)
+  [G:resources_nil_extension] [G:resources_empty_extension].
+- A-R10 With `a.txt`, `en.lproj/b.txt`, `fr.lproj/c.txt`: the unlocalized forms answer `a.txt`
+  and `en.lproj/b.txt`; the forms with `"fr"` answer `a.txt` and `fr.lproj/c.txt`
+  [G:resources_explicit_localization].
+- A-R11 No match answers `[]` (not `nil`): an existing subdirectory without the extension, a
+  missing subdirectory, in all instance and localized forms and in the class URL form
+  [G:resources_missing_extension] [G:resources_missing_subdirectory].
+
+Class forms (`in:` / `inDirectory:`):
+
+- A-R12 On an existing bundle directory the class URL and path forms answer as the instance forms
+  [G:resource_class_present] [G:resource_class_absent] [G:resource_class_development]. On a
+  missing directory the single forms answer `nil`, `urls(forResourcesWithExtension:subdirectory:in:)`
+  answers `nil`, and `paths(forResourcesOfType:inDirectory:)` answers `[]`
+  [G:resource_class_missing_directory].
 
 ### Localizations
 
-- U-N1 `localizations` for a bundle with `en.lproj`, `fr.lproj`, `Base.lproj`, `pt-BR.lproj` and a
-  `de.lproj` that is a file, not a directory: the array as answered; whether `Base` appears;
-  whether `CFBundleLocalizations` in `Info.plist` adds entries; with no `.lproj` at all: `[]` or the
-  development localization.
-- U-N2 `developmentLocalization` with `CFBundleDevelopmentRegion` set to `"fr"`, set to `""`, and
-  absent: `"fr"`, `""`, `nil`, or a default such as `"en"`.
-- U-N3 `preferredLocalizations` of the bundles of U-N1 and of a bundle with only `fr.lproj` and
-  `ja.lproj` under the oracle simulator's language settings.
-- U-N4 `preferredLocalizations(from:forPreferences:)`: a table of `(available, preferences)` pairs
-  whose answers tell exact matching, region fallback, script handling, case and separator
-  normalization, and the no-match choice apart, for example: `(["en","fr","de"], ["fr"])`,
-  `(["fr","fr-CA"], ["fr-CA"])`, `(["fr","fr-CA"], ["fr-FR"])`, `(["en","fr"], ["ja"])`,
-  `(["fr","en"], ["ja"])`, `(["en","en-GB"], ["en-AU"])`, `(["zh-Hans","zh-Hant"], ["zh-TW"])`,
-  `(["pt","pt-BR"], ["pt-PT"])`, `(["EN","fr"], ["en"])`, `(["en_GB","en"], ["en-GB"])`,
-  `(["Base","fr"], ["en"])`, `([], ["en"])`, `(["en","fr"], [])`. The `nil` preferences case and
-  `preferredLocalizations(from:)` with the same lists under the simulator's settings.
-  The matching follows rules the probes are meant to reveal; if the answers show no rule across
-  locales, the table of answers must be recorded whole.
+- A-N1 `localizations` takes one entry per `.lproj` name (a file named `de.lproj` counts) plus the
+  development region when no `.lproj` exists (`["fr"]`), `[]` when `CFBundleDevelopmentRegion`
+  is `""` and none exists; `Base` is listed; `CFBundleLocalizations` entries come first in the
+  answer, followed by the directory names, with a duplicate kept (`fr` twice)
+  [G:localizations_directories] [G:localizations_declared_languages]
+  [G:localizations_no_directories] [G:localizations_empty_development].
+  Recorded orders: directories `en`,`fr`,`Base`,`pt-BR`,`de` (made in that order) answer
+  `de, en, Base, pt-BR, fr`; with `CFBundleLocalizations` `["ja","fr","it"]` the answer is
+  `ja, fr, it, de, en, Base, pt-BR, fr`; `fr`,`ja` answer `ja, fr`
+  [G:localizations_absent_development].
+- A-N2 `developmentLocalization`: `"fr"` when set to `"fr"`; `nil` when set to `""` and when
+  absent [G:localizations_directories] [G:localizations_empty_development]
+  [G:localizations_absent_development].
+- A-N3 `preferredLocalizations`: `["en"]` for the bundles of A-N1 that hold `en`, and for the one
+  with no localization and an empty development region; `["fr"]` for the one with only the
+  development region `fr`; `["ja"]` for the bundle with `fr.lproj` and `ja.lproj` and no
+  development region [G:localizations_directories] [G:localizations_declared_languages]
+  [G:localizations_empty_development] [G:localizations_no_directories]
+  [G:localizations_absent_development].
+- A-N4 `preferredLocalizations(from:forPreferences:)` (explicit) and `preferredLocalizations(from:)`
+  (current; the `nil`-preferences form answered the same in every row):
+
+  | available | preferences | explicit | current / nil |
+  |---|---|---|---|
+  | en, fr, de | fr | fr | en |
+  | fr, fr-CA | fr-CA | fr-CA, fr | fr |
+  | fr, fr-CA | fr-FR | fr | fr |
+  | en, fr | ja | en | en |
+  | fr, en | ja | en | en |
+  | en, en-GB | en-AU | en-GB, en | en |
+  | zh-Hans, zh-Hant | zh-TW | zh-Hant | zh-Hans |
+  | pt, pt-BR | pt-PT | pt | pt |
+  | EN, fr | en | EN | EN |
+  | en_GB, en | en-GB | en_GB, en | en |
+  | Base, fr | en | Base | Base |
+  | (empty) | en | en | en |
+  | en, fr | (empty) | en | en |
+  | fr, en, en-GB | nil | en | en |
+
+  Sources: [G:preferred_exact] [G:preferred_exact_region] [G:preferred_region_fallback]
+  [G:preferred_no_match] [G:preferred_no_match_reversed] [G:preferred_alternate_region]
+  [G:preferred_script] [G:preferred_portuguese_region] [G:preferred_case]
+  [G:preferred_separator] [G:preferred_base] [G:preferred_empty_available]
+  [G:preferred_empty_preferences] [G:preferred_nil_preferences]. These rows show region
+  fallback to the region-less entry, case-insensitive and `_`/`-`-insensitive matching that
+  answers the entry as spelled in `available`, `en` when nothing matches even if `en` is not
+  listed first (and when `available` is empty), and `Base` standing in for a missing `en`. They
+  do not determine one general rule (for example the `en-AU` row prefers `en-GB` over a plain
+  `en`), so the matching is a table: until more rows are recorded, the answers outside it are
+  not specified, and the table must be extended with each row a client relies on.
+
+## Not probed
+
+Every item is "Unspecified: confirm with a probe".
+
+- N-1 Enumeration order. The orders of A-N1, A-R2 (`b.txt` for a `nil` name), A-R8 and A-R9
+  are neither creation order nor sorted; they look like the oracle file system's directory
+  order, which no documented rule generates. A probe that makes the same names in two
+  different creation orders, and one that makes ten names, tells apart "fixed by the set of
+  names" from "depends on creation"; until then Nashi can match only the recorded sets.
+- N-2 `localizedInfoDictionary` and `object(forInfoDictionaryKey:)` under a user preferring
+  French; `preferredLocalizations(from:)` and `preferredLocalizations` under any other simulator
+  language. The probes run only under English.
+- N-3 `executablePath` in the `Contents` layout with `CFBundleExecutable` set (expected readings:
+  `Contents/MacOS/<name>`, `Contents/<name>`, or `nil`); auxiliary executables in the `Contents`
+  layout.
+- N-4 `url(forResource:…)` with an `en-GB.lproj` or `pt-BR.lproj` holding the file when the
+  user language is English: found or `nil`.
+- N-5 `urls(forResourcesWithExtension:subdirectory:in:)` and `paths(forResourcesOfType:inDirectory:)`
+  on an existing directory that is not a bundle (no `Info.plist`); the class forms with a
+  subdirectory that exists.
+- N-6 `preferredLocalizations(from:forPreferences:)` rows beyond A-N4: several preferences
+  (`["ja","fr"]` with `fr, en`), a script with region (`zh-Hant-HK`), and `available` without
+  `en` and without a match (`fr, de` with `ja`), which tells "first entry" from "development
+  language" from "empty".
+- N-7 `bundleIdentifier` of `init(for:)` with a class from another framework than Foundation and
+  of `NSObject.self` beyond `nil` (its `bundlePath` relation to the Foundation bundle).
