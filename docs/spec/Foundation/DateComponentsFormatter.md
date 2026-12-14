@@ -556,14 +556,23 @@ four days to `31d` through `34d`. Remainders of five through twenty days
 retain both units, and the exact month boundaries retain `1mo` and
 `2mo`. The opening window agrees with the reported day-range count.
 
+## Pending oracle observations for non-finite dates
+
+The public `nonfinite_date_*` probes isolate NaN, positive infinity and
+negative infinity in each endpoint of `string(from:to:)` and in
+`referenceDate` before formatting either 31 day components or a finite
+interval of 2,678,400 seconds. The other endpoint of each date pair is
+finite. Each formatting probe records the optional string if the call
+returns. Separate controls construct each date and read its interval, or
+assign it as the reference date and read it back, to distinguish a failure
+during setup from a failure during formatting. The receiver uses the
+Gregorian calendar, en_US, GMT, the abbreviated style, and month and day
+units. Finite comparisons are covered by `fromTo_month_end`,
+`referenceDate_components`, and `referenceDate_january`. The precondition
+for a non-finite interval argument itself is recorded below.
+
 ## Not probed
 
-- Non-finite dates passed to the date-pair overload, or assigned as a
-  reference date before formatting components or an interval. The formatter
-  returns nil for a non-finite endpoint or reference date. Isolated calls with
-  NaN and both infinities in each endpoint, then in `referenceDate`, would
-  establish the behavior for each entry point. The interval argument's
-  non-finite precondition is recorded below.
 - Arbitrary locale keywords and unit combinations outside the inventory
   masks. The list inputs exercise script fallback where the formatter
   produces it. Numbering-system overrides would
