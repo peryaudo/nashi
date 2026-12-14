@@ -162,7 +162,7 @@ extension SortDescriptor where Compared: NSObject {
 
 @_spi(Nashi) extension NSObject: _SortDescriptorObject {
     public static func _compareForSortDescriptor(
-        _ lhs: Any, _ rhs: Any, key: String, order: SortOrder, comparator: String.StandardComparator?
+        _ lhs: Any, _ rhs: Any, key: String?, order: SortOrder, comparator: String.StandardComparator?
     ) -> ComparisonResult {
         NSSortDescriptor(key: key, ascending: order == .forward, selector: sortSelector(for: comparator))
             .compare(lhs, to: rhs)

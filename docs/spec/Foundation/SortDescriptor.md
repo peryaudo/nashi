@@ -340,10 +340,12 @@ The follow-up public goldens record these results:
   infinity, and positive infinity equal to itself. `object_double_nan` records NaN
   below its finite operand and equal to NaN.
 - `decode_selector_object` and `decode_selector_struct` accept the recorded
-  `compare:` payload with or without a key. Their goldens record decoding alone.
-
+  `compare:` payload with or without a key. `decode_selector_keyless_nsstring`
+  also records successful decoding for NSString. These goldens record decoding alone.
 - The keyed `NSObject` descriptor in `compare_decoded_selector_object` returns
   ascending after decoding a `compare:` payload with the KVC key `key`.
+  `compare_decoded_selector_nsstring_length` returns descending for “alpha”
+  and “beta” with the key `length`.
 - The localized-standard width probes record “Ａ2” after “A2” through
   `String.StandardComparator.localizedStandard` and through a Swift
   `SortDescriptor` converted from an `NSSortDescriptor` using
@@ -376,6 +378,10 @@ Their key path must supply a KVC key string.
 
 ## Not probed
 
+- The scope of the keyless comparison exit above needs separate comparisons
+  using decoded keyless descriptors, including another NSObject subclass with
+  `compare:` and NSString inputs with `localizedStandardCompare:`.
+
 - The direct `NSObject` optional primitive key-path initializers have compile coverage.
   A runtime fixture needs a Swift optional primitive key path with a KVC key string
   (O6 and O7). The boxed integer probe reaches the selector through a nullable
@@ -390,6 +396,8 @@ Their key path must supply a KVC key string.
 The value-type implementations come from the vendored swift-foundation (ADR-0099).
 The NSObject overloads and conversions share the KVC and selector evaluation of
 NSSortDescriptor. Selector-based descriptors keep the KVC key for coding and
-conversion. Swift key-path descriptors keep their typed comparison and reject encoding.
+conversion. For a decoded NSObject descriptor with no key, Nashi passes the nil key
+to NSSortDescriptor, which compares the objects directly (NSSortDescriptor memo U3).
+Swift key-path descriptors keep their typed comparison and reject encoding.
 The localized string comparators and the corresponding selector comparisons
 share the bundled ICU collation implementation.

@@ -747,3 +747,11 @@ run length and collation for forced ties. See
 `docs/spec/Foundation/SortDescriptor.md`.
 
 File changed: `Sources/FoundationInternationalization/String/String+SortComparator.swift`.
+
+### `optional-sort-descriptor-key`
+
+Carry the optional key of decoded selector comparisons to the Foundation
+overlay. See `docs/spec/Foundation/SortDescriptor.md` for the simulator
+observation and the comparison behavior used by the overlay.
+
+File changed: `Sources/FoundationInternationalization/String/SortDescriptor.swift`.
