@@ -566,8 +566,9 @@ no further probe or finding asks for them.
   slots in sorted source-key order and writes each dictionary's count before its indexed entries,
   as the stable single-entry captures do; decoding restores every entry
   (`a_restore_challenge_error_user_info_two_strings`).
-- Encoding never traps for these cases: the recorded coder-call probes
-  (`a_record_root_calls_challenge_*`) fix the keys and their order, which Nashi follows.
+- Encoding completes for these cases. The root recorders show the single keyed
+  coder call and report the dictionary's field names in sorted order. The
+  stable XML captures above establish traversal order for the layouts they cover.
 
 ## Not probed
 
