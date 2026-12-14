@@ -693,6 +693,23 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   as `10000000` (`e6_value_float_large`). In all three probes, boxed and native
   values agree, and the user-info text retains the more precise floating-point
   value.
+- E6, Float notation cutoff. The localized text prints the Float immediately
+  below `1e7` as `9999999` and the one immediately above it as `1E+07`.
+  The negative cases print `-10000000` at `-1e7` and `-1E+07` at the next
+  greater magnitude (`e6_value_float_cutoff`). The sampled integral Floats
+  from 10000010 through 16777215 use scientific notation with up to seven
+  significant digits (`e6_value_float_above_cutoff`). Native and boxed values
+  agree, and user info retains the exact integer spellings in both probes.
+- E6, Doubles near whole numbers. The localized text rounds both immediate
+  neighbors of ±2 and ±10 to the whole number (`e6_value_double_whole_neighbors`).
+  It also rounds the sampled neighbor above `1e6` and both neighbors of `1e15`
+  to the whole number. The sampled integral neighbor below `1e16` in magnitude
+  keeps its full integer spelling for either sign, and the negative neighbor
+  above `1e16` in magnitude prints as `-1E+16`
+  (`e6_value_double_whole_neighbors_large`). At the sampled distances of 2,
+  4, 8, 16 and 64 representable steps above 3, the localized text retains
+  fractional digits (`e6_value_double_whole_distance`). Native and boxed
+  values agree, and user info retains the more precise spelling.
 - E7. Each tested key, code and domain renders the native and boxed values as
   `true`, `+infinity` and `0.10000000149011612` in the user-info portion of
   `description` (the `e7_other_key_`, `e7_other_code_` and `e7_custom_domain_`
