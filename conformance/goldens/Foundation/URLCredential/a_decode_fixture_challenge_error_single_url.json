@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLCredential/a_decode_fixture_challenge_error_single_url",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasEntry",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://archive.example/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34706e590a424d1db0c12e4f937dc1d9694bfa27048dbbe932d88cfd552916a0"
+}

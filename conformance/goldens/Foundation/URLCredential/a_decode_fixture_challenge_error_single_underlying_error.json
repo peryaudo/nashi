@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/URLCredential/a_decode_fixture_challenge_error_single_underlying_error",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasEntry",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isNSError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSURLErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": -1001
+    },
+    {
+      "key": "userInfoJSON",
+      "kind": "value",
+      "value": "{}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c723fead90fa34c7d58315674fa47956b5d2ee93590d775f8e2665ccd1e1504"
+}
