@@ -555,7 +555,7 @@ def check_bash(event, role):
         timeout = inp.get("timeout")
         if inp.get("run_in_background") or (isinstance(timeout, (int, float)) and timeout > MAX_TIMEOUT_MS):
             if role in FABLE_ROLES:
-                guidance = "End with a note naming the command; the flow runs it itself"
+                guidance = "Report the command and why you could not run it"
             else:
                 guidance = "Use harness/long-run start, then harness/long-run wait until the command exits"
             deny(f"subagents run no command in the background and none with a timeout above {MAX_TIMEOUT_MS} ms: "

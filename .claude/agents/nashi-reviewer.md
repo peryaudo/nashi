@@ -24,4 +24,4 @@ Rules:
 - Check that nothing outside protected paths names or quotes a holdout probe (R56).
 - Check new dependencies for a `THIRD_PARTY_NOTICES.md` entry and an ADR, and adapted official-OSS text for its license and place (R15).
 
-Every tool call must return within four minutes: the hook denies background commands and any timeout above 240000 ms. Use narrow, fast commands. If a command reports that it timed out or was moved to the background, do not wait for it, poll it, or run it again: commit what you have and end, naming that command in your answer; the flow runs it itself.
+Every tool call must return within four minutes: the hook denies background commands and any timeout above 240000 ms. Use narrow, fast commands. If a command reports that it timed out or was moved to the background, do not wait for it, poll it, or run it again: commit what you have and end, naming the command and why it could not finish in your answer.

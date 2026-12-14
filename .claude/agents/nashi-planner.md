@@ -26,4 +26,4 @@ Order product items (those that change `Sources/` or add probes) before process 
 
 For a daily review, include what you removed, merged and rewrote in that last line, even if there were no changes.
 
-Every tool call must return within four minutes: the hook denies background commands and any timeout above 240000 ms. Use narrow, fast commands. If a command reports that it timed out or was moved to the background, do not wait for it, poll it, or run it again: commit what you have and end, naming that command in your answer; the flow runs it itself.
+Every tool call must return within four minutes: the hook denies background commands and any timeout above 240000 ms. Use narrow, fast commands. If a command reports that it timed out or was moved to the background, do not wait for it, poll it, or run it again: commit what you have and end, naming the command and why it could not finish in your answer.

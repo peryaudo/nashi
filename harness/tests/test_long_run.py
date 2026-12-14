@@ -731,10 +731,10 @@ event("turn.completed")
 
 
 class CheckFlowSteps(Steps):
-    def __init__(self, repo, env, *, rebase=False, capped=False):
+    def __init__(self, repo, env, *, rebase=False, dirty=False):
         super().__init__(Path(HARNESS, "flows/fix.py"))
         self.repo, self.env, self.rebase = repo, env, rebase
-        self.capped = capped
+        self.dirty = dirty
 
     def branch_changes(self, directory, paths):
         if directory != ".worktrees/harness_fixture":
@@ -745,9 +745,7 @@ class CheckFlowSteps(Steps):
     def answer(self, role, prompt):
         if role == "nashi-implementer":
             self.implementers += 1
-            if self.capped and self.implementers == 1:
-                return {"summary": "awaiting command", "cappedCommand": "git status --short"}
-            if self.capped and self.implementers == 3:
+            if self.dirty and self.implementers == 2:
                 subprocess.run(["git", "commit", "-qm", "commit fixture edit", "--", "harness/long_run_client.py"],
                                cwd=self.repo, env=self.env, check=True, timeout=5)
             return {"summary": "implemented"}
@@ -928,16 +926,16 @@ class CodexSessionCheckTest(unittest.TestCase):
                 self.assertIn("stderr before deadline", answer["reason"])
         self.assertEqual(list((self.repo / ".harness").iterdir()), [])
 
-    def flow_case(self, case, *, watched=True, rebase=False, capped=False):
+    def flow_case(self, case, *, watched=True, rebase=False, dirty=False):
         path = "harness/long_run_client.py" if watched else "unrelated.txt"
         with (self.repo / path).open("a") as stream:
             stream.write("# fixture branch change\n")
         self.git("add", "--", path)
         self.git("commit", "-qm", "branch edit")
-        if capped:
+        if dirty:
             with (self.repo / path).open("a") as stream:
                 stream.write("# uncommitted fixture change\n")
-        steps = CheckFlowSteps(self.repo, dict(self.env, TEST_CHECK_CASE=case), rebase=rebase, capped=capped)
+        steps = CheckFlowSteps(self.repo, dict(self.env, TEST_CHECK_CASE=case), rebase=rebase, dirty=dirty)
         return steps.run(dict(id="harness/fixture", kind="fix", goal="test", milestone=4, started=True))
 
     def test_flow_judges_the_branch_before_review_and_rechecks_after_preland_rebase(self):
@@ -962,14 +960,18 @@ class CodexSessionCheckTest(unittest.TestCase):
         self.assert_no_review_or_land(run)
         self.assertEqual(self.sessions.read_text().splitlines(), ["session"] * 3)
 
-    def test_flow_runs_capped_command_then_requests_dirty_path_repair(self):
-        run = self.flow_case("works", capped=True)
+    def test_flow_requests_repair_before_checking_dirty_long_run_paths(self):
+        run = self.flow_case("works", dirty=True)
         self.assertEqual(run["result"]["status"], "landed", run["result"])
         prompts = [event["prompt"] for event in run["events"] if event["type"] == "nashi-implementer"]
-        self.assertEqual(len(prompts), 3)
-        self.assertIn('Capped command: "git status --short"\nexit 0', prompts[1])
+        self.assertEqual(len(prompts), 2)
+        self.assertIn("Commit or remove uncommitted changes to the Codex long-run paths", prompts[1])
         self.assertIn("M harness/long_run_client.py", prompts[1])
-        self.assertIn("Commit or remove uncommitted changes to the Codex long-run paths", prompts[2])
+        events = [event.get("command", event["type"]) for event in run["events"]]
+        self.assertLess(
+            max(i for i, event in enumerate(events) if event == "nashi-implementer"),
+            events.index("harness/agent-run --check-long-run"),
+        )
         self.assertEqual(self.sessions.read_text().splitlines(), ["session"])
 
     def test_flow_bounds_varying_check_failures_and_dirty_path_repairs_together(self):
