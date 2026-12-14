@@ -672,6 +672,16 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   scientific notation and exact integer digits holds for the sampled `5e16`,
   the Double immediately below `1e17`, and the two sampled negative values,
   for both native and boxed numbers (`e6_value_double_seventeen_digits`).
+- E6, fractional precision and large Floats. The Doubles immediately above and
+  below 1 both appear as `1` in the localized text, and the sum of 0.1 and 0.2
+  appears as `0.3`. The square root of 2 and one third retain 16 significant
+  digits (`e6_value_double_fraction_digits`). For Floats, one third and the
+  square root of 2 appear as `0.3333333` and `1.414214`, and the Float immediately
+  above 1 appears as `1` (`e6_value_float_fraction_digits`). The large Float samples
+  use seven significant digits in scientific notation, except that 10^7 appears
+  as `10000000` (`e6_value_float_large`). In all three probes, boxed and native
+  values agree, and the user-info text retains the more precise floating-point
+  value.
 - E7. Each tested key, code and domain renders the native and boxed values as
   `true`, `+infinity` and `0.10000000149011612` in the user-info portion of
   `description` (the `e7_other_key_`, `e7_other_code_` and `e7_custom_domain_`
@@ -747,6 +757,14 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
 
 ## Not probed
 
+- Localized rounding of Double neighbors of whole numbers beyond the E6
+  samples. Nashi rounds the immediate neighbors with the whole value within
+  the fixed-integer range. Both neighbors of 2, 10, and 10^16, with their
+  negatives, would test where this rule applies.
+- Float notation immediately above the localized fixed-integer boundary.
+  Nashi uses fixed notation through 10^7, then general formatting at seven
+  significant digits. Probing the Floats immediately above and below 10^7,
+  and their negatives, would distinguish the exact cutoff from a later one.
 - Floating-point formatting outside Cocoa code 2048 beyond the E7 samples: the integer
   limits and zeros at other codes and domains. Probing those values at code 2049 and in a
   custom domain would settle it.

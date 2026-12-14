@@ -177,18 +177,18 @@ internal enum SystemErrorDomains {
             case let string as String:
                 rendered = "“\(string)”"
             case let number as Float where type(of: invalid) == Float.self:
-                rendered = floatingFormattingText(number, fallback: String(number))
+                rendered = floatingFormattingText(number, significantDigits: 7, fixedIntegerLimit: 1e7)
             case let number as NSNumber:
                 switch number.contents {
                 case .float(let value):
-                    rendered = floatingFormattingText(value, fallback: String(value))
+                    rendered = floatingFormattingText(value, significantDigits: 7, fixedIntegerLimit: 1e7)
                 case .double(let value):
-                    rendered = floatingFormattingText(value, fallback: String(value))
+                    rendered = floatingFormattingText(value, significantDigits: 16, fixedIntegerLimit: 1e16)
                 case .integer, .unsigned:
                     rendered = number.stringValue
                 }
             case let number as any BinaryFloatingPoint:
-                rendered = floatingFormattingText(number, fallback: ErrorText.of(invalid))
+                rendered = floatingFormattingText(number)
             case is any BinaryInteger:
                 rendered = ErrorText.of(invalid)
             default:
@@ -208,18 +208,26 @@ internal enum SystemErrorDomains {
         }
     }
 
-    private static func floatingFormattingText(_ number: any BinaryFloatingPoint, fallback: @autoclosure () -> String) -> String {
+    private static func floatingFormattingText(
+        _ number: any BinaryFloatingPoint, significantDigits: Int32? = nil, fixedIntegerLimit: Double = 1e16
+    ) -> String {
         if number.isNaN { return "NaN" }
         if number.isInfinite { return number.sign == .minus ? "-INF" : "INF" }
         if number.isZero { return number.sign == .minus ? "-0" : "0" }
-        // The localized value uses 16 significant digits above the fixed-notation boundary.
-        if let value = number as? Double, value.magnitude > 1e16 {
-            return String(format: "%.16G", value)
-        }
-        if Double(number.magnitude) < 1e17, let integer = Int64(exactly: number) {
+        if Double(number.magnitude) <= fixedIntegerLimit, let integer = Int64(exactly: number) {
             return String(integer)
         }
-        return fallback().replacingOccurrences(of: "e", with: "E")
+        if let significantDigits {
+            let value = Double(number)
+            let whole = value.rounded()
+            // Round the immediate floating-point neighbors of a whole value with it.
+            if value.magnitude <= fixedIntegerLimit, whole != 0,
+               value == whole.nextDown || value == whole.nextUp {
+                return String(Int64(whole))
+            }
+            return String(format: "%.*G", significantDigits, value)
+        }
+        return String(describing: number).replacingOccurrences(of: "e", with: "E")
     }
 
     // MARK: POSIX
