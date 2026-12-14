@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLCredential/a_record_root_calls_challenge_error_two_short_strings",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["encode(object) __nsurlauthenticationchallenge_proto_plist __NSDictionaryM", "  string keys: _kind, _version, count, error, space"]
+    },
+    {
+      "key": "userInfoKeys",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6f7dda8b958b8735b001b2bec48a2faa58e940438dedfed57a8d697a96dd741"
+}

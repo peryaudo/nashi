@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/a_record_root_calls_challenge_nil_fields",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["encode(object) __nsurlauthenticationchallenge_proto_plist __NSDictionaryM", "  string keys: _kind, _version, count, space"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f334bb9575535516458c086989184feb21e115dfe705c69f72f94e6100f125bf"
+}

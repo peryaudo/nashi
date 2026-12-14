@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/a_record_root_calls_challenge_http_401_only",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["encode(object) __nsurlauthenticationchallenge_proto_plist __NSDictionaryM", "  string keys: _kind, _version, count, response, space"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4b3b7bf74cc456dc79a7c490c1d7806f67d3f5aa742ebb786ae90998480e964"
+}
