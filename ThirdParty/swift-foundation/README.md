@@ -951,17 +951,14 @@ Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Directories
 
 ### `string-comparison-and-encoding`
 
-Nashi compiles two adaptations into the Foundation module. `StringUnlocalizedComparison.swift`
-uses `Sources/FoundationEssentials/String/String+Comparison.swift` and
-`Sources/FoundationEssentials/String/BidirectionalCollection.swift` for comparison and search
-without a locale. `StringPercentEncoding.swift` uses `Sources/FoundationEssentials/URL/URLEncoder.swift`
+Nashi compiles `StringPercentEncoding.swift` into the Foundation module. It uses
+`Sources/FoundationEssentials/URL/URLEncoder.swift`
 and `Sources/FoundationEssentials/URL/URLParser.swift` for percent-encoding, decoding and URL
-character masks. Both are recorded under the row swift-foundation (String comparison).
+character masks. It is recorded under the row swift-foundation (String percent encoding).
 
 Files changed: none.
 
-Files added: `Sources/Foundation/StringUnlocalizedComparison.swift`,
-`Sources/Foundation/StringPercentEncoding.swift`.
+Files added: `Sources/Foundation/StringPercentEncoding.swift`.
 
 ### `legacy-string-encoding-bridge`
 
@@ -978,3 +975,12 @@ Restore the vendored ICU implementation of decimal and grouping separators.
 String formatting also takes grouping widths from its ICU formatter (ADR-0156).
 
 Files changed: none.
+
+### `use-foundationessentials-string-comparison`
+
+Make the vendored comparison and search operations available within the SwiftFoundation
+package. Nashi's Foundation supplies their Core Foundation scalar operations for
+width conversion, canonical decomposition and case folding through dynamic replacements.
+
+Files changed: `Sources/FoundationEssentials/String/String+Comparison.swift`,
+`Sources/FoundationEssentials/String/UnicodeScalar.swift`.

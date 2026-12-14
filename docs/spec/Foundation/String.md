@@ -1732,8 +1732,9 @@ The unlocalized comparison and percent-encoding files live under `ThirdParty/swi
   case, diacritic and width options), `replacingOccurrences` without `regularExpression`, and
   `compare` and `range(of:)` with a locale.
 - swift-foundation's comparison and search (`Substring._unlocalizedCompare(other:options:)`
-  and `Substring._range(of:options:)`, `StringUnlocalizedComparison.swift`): `compare` and
-  `range(of:)` without a locale. The string class's order contradicts two goldens and its
+  and `Substring._range(of:options:)` in `String+Comparison.swift`): `compare` and
+  `range(of:)` without a locale. Foundation supplies the width, decomposition and case-folding
+  operations those helpers need. The string class's order contradicts two goldens and its
   search two more, which this order and search give: `compare_locale` (`noLocale`: `"\u{E4}"`
   after `"z"`), `compare_non_bmp` (`literalEmojiVsBMP`: U+1F600 after U+FF5E), and
   `range_partial_grapheme` (`markOnly` null), `range_zwj_sequence` (`firstPerson` null).

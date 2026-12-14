@@ -46,6 +46,27 @@ public struct StringTransform: Hashable, RawRepresentable, Sendable {
     }
 }
 
+// Supply the Core Foundation scalar operations used by swift-foundation's comparison.
+extension Unicode.Scalar {
+    @_dynamicReplacement(for: _toHalfWidth())
+    func nashiHalfWidth() -> Self {
+        guard (0xFF00..<0xFFEF).contains(value) else { return self }
+        return Unicode.Scalar(narrowForm(value)) ?? self
+    }
+
+    @_dynamicReplacement(for: _stripDiacritics())
+    func nashiStripDiacritics() -> Self {
+        guard let first = canonicalDecomposition(value)?.first, first < 0x0510 else { return self }
+        return Unicode.Scalar(first) ?? self
+    }
+
+    @_dynamicReplacement(for: _caseFoldMapping)
+    var nashiCaseFoldMapping: String {
+        guard let folded = caseFolding(value) else { return String(self) }
+        return String(String.UnicodeScalarView(folded.compactMap(Unicode.Scalar.init)))
+    }
+}
+
 // MARK: Indexes
 
 extension StringProtocol {
@@ -117,13 +138,13 @@ extension StringProtocol {
         nashiObject.compare(String(aString), options: .caseInsensitive, range: NSRange(location: 0, length: utf16.count))
     }
 
-    /// Without a locale as swift-foundation compares (StringUnlocalizedComparison.swift); with
+    /// Without a locale as swift-foundation compares; with
     /// one as the string class compares, a difference decided by the locale's collator, and
     /// `forcedOrdering` dropping `diacriticInsensitive` (CFStringCompareWithOptionsAndLocale).
     public func compare<T>(_ aString: T, options mask: String.CompareOptions = [], range: Range<Self.Index>? = nil,
                            locale: Locale? = nil) -> ComparisonResult where T: StringProtocol {
         guard let locale else {
-            return unlocalizedCompare(Substring(self)[range ?? startIndex..<endIndex], Substring(aString), mask)
+            return Substring(self)[range ?? startIndex..<endIndex]._unlocalizedCompare(other: Substring(aString), options: mask)
         }
         let units = nashiUnits, other = Array(aString.utf16)
         let range = range.map(nashiOffsets) ?? 0..<units.count
@@ -258,7 +279,7 @@ extension StringProtocol {
     }
 
     /// The first occurrence of `aString` inside the range, or nil: without a locale as
-    /// swift-foundation searches (StringUnlocalizedComparison.swift); with one as the string
+    /// swift-foundation searches; with one as the string
     /// class finds it, with the same locale casing as folding. Regular expressions use ICU.
     public func range<T>(of aString: T, options mask: String.CompareOptions = [], range searchRange: Range<Self.Index>? = nil,
                          locale: Locale? = nil) -> Range<Self.Index>? where T: StringProtocol {
@@ -271,7 +292,7 @@ extension StringProtocol {
         }
         guard let locale else {
             let text = Substring(self)[nashiIndexes(range)]
-            return unlocalizedRange(of: Substring(aString), in: text, mask).map { nashiIndexes(($0.lowerBound + range.lowerBound)..<($0.upperBound + range.lowerBound)) }
+            return try? text._range(of: Substring(aString), options: mask)
         }
         var flags = ComparisonFlags(mask)
         flags.turkic = isTurkic(locale)

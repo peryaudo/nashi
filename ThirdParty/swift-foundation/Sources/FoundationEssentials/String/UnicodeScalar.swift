@@ -16,7 +16,7 @@ internal import CoreFoundation_Private.CFString
 #endif // FOUNDATION_FRAMEWORK
 
 extension UnicodeScalar {
-    func _toHalfWidth() -> Self {
+    dynamic package func _toHalfWidth() -> Self {
 #if FOUNDATION_FRAMEWORK // TODO: Implement `CFUniCharCompatibilityDecompose` in Swift
         if value >= 0xFF00 && value < 0xFFEF {
             var halfWidth = value
@@ -38,7 +38,7 @@ extension UnicodeScalar {
         return BuiltInUnicodeScalarSet.canonicalDecomposables.contains(self)
     }
 
-    func _stripDiacritics() -> Self {
+    dynamic package func _stripDiacritics() -> Self {
         guard _isCanonicalDecomposable else {
             return self
         }
@@ -63,7 +63,7 @@ extension UnicodeScalar {
 #endif // FOUNDATION_FRAMEWORK
     }
 
-    var _caseFoldMapping : String {
+    dynamic package var _caseFoldMapping : String {
 #if FOUNDATION_FRAMEWORK // TODO: Expose Case Mapping Data without @_spi(_Unicode)
         return self.properties._caseFolded
 #else

@@ -210,11 +210,9 @@ THIRD_PARTY_NOTICES.md:
   Sources/FoundationEssentials/URL/URLComponents_ObjC.swift, for the
   bridges of URLComponents and URLQueryItem and their concrete classes
   (URLComponentsBridging.swift of the same directory).
-  Sources/FoundationEssentials/String/String+Comparison.swift,
-  String/BidirectionalCollection.swift, URL/URLEncoder.swift and
-  URL/URLParser.swift, for comparison and search without a locale and
-  for percent-encoding (StringUnlocalizedComparison.swift and
-  StringPercentEncoding.swift of the same directory).
+  Sources/FoundationEssentials/URL/URLEncoder.swift and
+  URL/URLParser.swift, for percent-encoding (StringPercentEncoding.swift
+  of the same directory).
 
   llvm-project (https://github.com/swiftlang/llvm-project), part of the
   LLVM Project, Copyright the LLVM Project contributors. Apache License,

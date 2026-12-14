@@ -559,7 +559,7 @@ internal struct _StringCompareOptionsIterableBuffer<StorageType: _StringCompareO
 
 // MARK: Comparison Implementations
 extension Substring {
-    func _unlocalizedCompare(other: Substring, options: String.CompareOptions) -> ComparisonResult {
+    package func _unlocalizedCompare(other: Substring, options: String.CompareOptions) -> ComparisonResult {
         if options.isEmpty {
             return ComparisonResult(self, other)
         }
@@ -599,7 +599,7 @@ extension Substring {
         return unicodeScalars._rangeOfCharacter(anchored: options.contains(.anchored), backwards: options.contains(.backwards), matchingPredicate: set.contains)
     }
 
-    func _range(of strToFind: Substring, options: String.CompareOptions) throws -> Range<Index>? {
+    package func _range(of strToFind: Substring, options: String.CompareOptions) throws -> Range<Index>? {
         #if !NO_REGEX
         if options.contains(.regularExpression) {
             guard let regex = try RegexPatternCache.cache.regex(for: String(strToFind), caseInsensitive: options.contains(.caseInsensitive)) else {
