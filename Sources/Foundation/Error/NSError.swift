@@ -192,8 +192,16 @@ internal enum ErrorText {
         if let number = value as? NSNumber {
             if number.isBoolean { return String(number.boolValue) }
             let scalar = number.doubleValue
+            if scalar.isNaN { return "nan" }
             if scalar.isInfinite { return scalar.sign == .minus ? "-infinity" : "+infinity" }
-            if case .float = number.contents { return String(scalar) }
+            switch number.contents {
+            case .float, .double:
+                if scalar == 0 { return "0.0" }
+                if let integer = Int64(exactly: scalar) { return String(integer) }
+                return String(format: "%.17g", scalar)
+            case .integer, .unsigned:
+                break
+            }
         }
         return of(value)
     }

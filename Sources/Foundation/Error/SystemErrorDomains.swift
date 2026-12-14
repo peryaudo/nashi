@@ -177,11 +177,16 @@ internal enum SystemErrorDomains {
             case let string as String:
                 rendered = "“\(string)”"
             case let number as Float where type(of: invalid) == Float.self:
-                rendered = nonfiniteFormattingText(number) ?? String(number)
+                rendered = floatingFormattingText(number, fallback: String(number))
             case let number as NSNumber:
-                rendered = nonfiniteFormattingText(number.doubleValue) ?? number.stringValue
+                switch number.contents {
+                case .float, .double:
+                    rendered = floatingFormattingText(number.doubleValue, fallback: number.stringValue)
+                case .integer, .unsigned:
+                    rendered = number.stringValue
+                }
             case let number as any BinaryFloatingPoint:
-                rendered = nonfiniteFormattingText(number) ?? ErrorText.of(invalid)
+                rendered = floatingFormattingText(number, fallback: ErrorText.of(invalid))
             case is any BinaryInteger:
                 rendered = ErrorText.of(invalid)
             default:
@@ -201,10 +206,12 @@ internal enum SystemErrorDomains {
         }
     }
 
-    private static func nonfiniteFormattingText(_ number: any BinaryFloatingPoint) -> String? {
+    private static func floatingFormattingText(_ number: any BinaryFloatingPoint, fallback: @autoclosure () -> String) -> String {
         if number.isNaN { return "NaN" }
         if number.isInfinite { return number.sign == .minus ? "-INF" : "INF" }
-        return nil
+        if number.isZero, number.sign == .minus { return "-0" }
+        if let integer = Int64(exactly: number) { return String(integer) }
+        return fallback().replacingOccurrences(of: "e", with: "E")
     }
 
     // MARK: POSIX

@@ -620,6 +620,15 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   The native minimum integer keeps all its signed digits (`e6_native_value_integer_min`).
   The native Float reads as `0.1` in the localized text and as `0.10000000149011612`
   in user info (`e6_native_value_float`).
+- E6, floating-point spellings. Native and boxed integral values of `2` print as
+  `2` in both places. Negative zero prints as `-0` in the localized text and as
+  `0.0` in user info (`e6_value_double_integral`). The sampled doubles `1e15`
+  and `1e16` print as integers, while `1e20` prints as `1E+20` in the localized
+  text and `1e+20` in user info (`e6_value_double_large`). For `0.1`, `1e-4`,
+  `1e-5` and `1e-7`, the localized text uses `0.1`, `0.0001`, `1E-05` and
+  `1E-07`. The corresponding user-info values are `0.10000000000000001`,
+  `0.0001`, `1.0000000000000001e-05` and `9.9999999999999995e-08`
+  (`e6_value_double_small`).
 - E7. Each tested key, code and domain renders the native and boxed values as
   `true`, `+infinity` and `0.10000000149011612` in the user-info portion of
   `description` (the `e7_other_key_`, `e7_other_code_` and `e7_custom_domain_`
@@ -691,6 +700,13 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
 
 ## Not probed
 
+- Floating-point formatting near the integer conversion boundary and outside
+  Cocoa code 2048. Nashi writes exact signed 64-bit integers in decimal and
+  uses general floating-point formatting for other finite values. To locate
+  the simulator's transition, compare the adjacent representable doubles on
+  either side of `2^63` and `-2^63`, both as invalid values and under a
+  different user-info key. Probe positive floating zero to check whether it
+  shares the user-info spelling of negative zero.
 - Matching input longer than `Int32.max` UTF-16 code units. A bounded oracle run with
   `Int32.max + 1` copies of `a`, pattern `a`, and a range covering the first code unit
   would show whether enumeration delivers a match and completion with `.reportCompletion`.
