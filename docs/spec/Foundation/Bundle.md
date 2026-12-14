@@ -497,7 +497,8 @@ Class forms (`in:` / `inDirectory:`):
 - A-R16 Named and plural lookup return a symbolic link entry whose target was removed
   [G:resource_dangling_link].
 - A-R17 Implicit plural lookup returns the global, English and Base copies of the same name
-  in that order. Explicit French lookup returns the global and French copies
+  in that order, omitting the German development copy. Explicit French lookup returns
+  the global and French copies
   [G:resources_duplicate_localized_names]. Implicit lookup finds a file present only in
   the selected localization, while explicit nil localization returns an empty array
   [G:resources_nil_localization_without_global].
@@ -525,6 +526,8 @@ Every item is "Unspecified: confirm with a probe".
   names in opposite orders and compare the resulting enumeration.
 - Localized information and implicit resource and localization matching with French as the
   first user preference. The oracle configuration pins English.
+- Implicit plural lookup with a selected localization directory and a matching resource
+  only in the development localization. Compare single and plural lookup for that resource.
 - Regional tie-breaking beyond the English pair in A-N6. Compare other sets of sibling
   locales with reversed available arrays.
 

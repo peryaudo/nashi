@@ -216,7 +216,8 @@ open class Bundle: NSObject {
         !path.utf8.contains(0) && !path.split(separator: "/").contains("..")
     }
 
-    private func searchDirectories(_ subpath: String?, language: SearchLanguage) -> [String] {
+    private func searchDirectories(_ subpath: String?, language: SearchLanguage,
+                                   includeDevelopmentFallback: Bool) -> [String] {
         let subpath = subpath ?? ""
         guard Self.isRelativeResourcePath(subpath) else { return [] }
         var suffix = subpath
@@ -230,8 +231,8 @@ open class Bundle: NSObject {
             let available = localizations
             let preferences = Self.userLanguages
             let selected = Self.match(available, preferences: preferences)
-            // An implicit search may fall back to the development language and Base.
-            languages = selected + ["Base"] + [developmentLocalization].compactMap { $0 }
+            let development = includeDevelopmentFallback || selected.isEmpty ? developmentLocalization : nil
+            languages = selected + ["Base"] + [development].compactMap { $0 }
         }
 
         var seen: Set<String> = []
@@ -272,7 +273,7 @@ open class Bundle: NSObject {
                               language: SearchLanguage) -> String? {
         let ext = Self.resourceExtension(ext)
         guard !ext.contains("/"), !ext.utf8.contains(0) else { return nil }
-        let directories = searchDirectories(subpath, language: language)
+        let directories = searchDirectories(subpath, language: language, includeDevelopmentFallback: true)
         guard let name, !name.isEmpty else {
             guard !ext.isEmpty else { return nil }
             return firstResource(withExtension: ext, in: directories)
@@ -299,7 +300,7 @@ open class Bundle: NSObject {
     private func findResources(_ ext: String?, subpath: String?, language: SearchLanguage) -> [String] {
         let ext = Self.resourceExtension(ext)
         guard !ext.contains("/"), !ext.utf8.contains(0) else { return [] }
-        return searchDirectories(subpath, language: language).flatMap { directory in
+        return searchDirectories(subpath, language: language, includeDevelopmentFallback: false).flatMap { directory in
             Self.directoryEntries(directory).compactMap { name in
                 guard ext.isEmpty || name.hasSuffix("." + ext) else { return nil }
                 return Self.child(name, of: directory)
