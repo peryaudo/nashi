@@ -588,12 +588,11 @@ Probe names below are relative to `Combine/FoundationIntegration`.
 
 ## Target results
 
-`make conform FILTER=Combine/FoundationIntegration` reported 159 of 160 public probes
+`make conform FILTER=Combine/FoundationIntegration` reported 160 of 160 public probes
 passing on the Nashi target, with 9 of 9 regression cases passing.
 
 - `dispatch_receive_on` passes with the main run loop servicing the Dispatch main queue
   as described by X17 in `docs/spec/Foundation/RunLoop.md`.
-- In that run, `timer_description` trapped in `StringProtocol.range(of:options:range:locale:)`
-  while checking for the private-context address. The probe now splits on the literal
-  context marker and checks whether the next byte is a hexadecimal digit. It records
-  the same Boolean and awaits a refreshed oracle golden.
+- `timer_description` passes against the refreshed golden. The timer and Print
+  subscriptions are nested types, so Swift reflection supplies the qualified type
+  names and the private-context marker whose presence T12 records.

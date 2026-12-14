@@ -24,7 +24,7 @@ extension Timer {
             func offer(_ date: Date)
         }
 
-        private final class Inner<S: Subscriber>: IntegrationSubscription<S>, TimerSubscription, @unchecked Sendable
+        final class Inner<S: Subscriber>: IntegrationSubscription<S>, TimerSubscription, @unchecked Sendable
             where S.Input == Date {}
 
         private let lock = NSLock()
