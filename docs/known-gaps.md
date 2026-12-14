@@ -432,7 +432,10 @@ can acquire it first. The simulator golden records `returned` followed by
   `c_identity_password` fail to compile on the target until a `Security` module supplies
   `SecTrust` and `SecIdentity`. The probe with the historical `forTrust` spelling in its
   ID checks the current `init(trust:)` call. The identity- and trust-backed
-  initializers and getters need those Security types. `URLCredential.certificates`
+  initializers and getters need those Security types. This blocks the area's
+  target-pass goal. Once Security is available, `c_identity_password` expects
+  the simulator's nil result when reading `identity` on a password credential.
+  A getter that always traps would fail that probe. `URLCredential.certificates`
   and `URLProtectionSpace.distinguishedNames` return the observed empty results
   for the supported password credentials and manually initialized spaces.
   Certificate chains and issuer lists from real TLS challenges remain unavailable. See `docs/spec/Foundation/URLCredential.md`.
