@@ -636,9 +636,8 @@ each from the golden named:
 - `supportsSecureCoding` is true (`secureCoding_supportsSecureCoding`).
 
 The area is listed in `conformance/TARGET_AREAS.txt`. On 2026-12-14,
-`make conform FILTER=Foundation/ISO8601DateFormatter` printed `public 333/334 PASS (1 FAIL)` on
-the Nashi target. `coding_keyed_field_types` failed to build because its field classifier
-imports CoreFoundation, which the target lacks. The target's keyed coder stores the time zone as an `NSTimeZone` and the option set
+`make conform FILTER=Foundation/ISO8601DateFormatter` printed `public 334/334 PASS` and
+`regression cases: 10/10 PASS` on the Nashi target. The target's keyed coder stores the time zone as an `NSTimeZone` and the option set
 as its integer raw value. The keyed initializer uses an empty option set when the options
 field is omitted and GMT when the time zone field is omitted. It applies the same option
 validation as the setter and uses the coder's secure class check for the time zone.
