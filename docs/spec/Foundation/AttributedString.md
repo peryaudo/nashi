@@ -365,3 +365,24 @@ The holdout uses different inputs for construction, text views and edits, attrib
 writes, container operations, run boundaries and equality, searching and index conversions,
 descriptions and hashing, scope filtering, copy on write, and the Objective-C conversions.
 Each behavior also has a public probe.
+
+## Follow-up oracle questions
+
+- U1: The oracle quarantined two public probes when the order of attributes in a run's
+  description varied across runs. The replacements record the opening and closing lines and a
+  sorted array of the verbatim attribute lines. Sorting preserves each line's spacing, key,
+  and value while ignoring the order.
+- D-objc and U22: Use a scoped custom key whose Swift value is an `Int` and whose Objective-C
+  value is an `NSString` with a prefix. Probe the two conversion directions independently,
+  including a converter throwing in each direction.
+- U23: Check whether a negative UTF-16 location, a negative length, or an end offset that
+  overflows `Int` gives a nil range.
+- U21: Put a Foundation attribute boundary between the UTF-16 halves of a supplementary
+  scalar. Record the Swift scalar and its attributes when both halves have different values
+  and when only the trailing half has a value.
+- U22: Give the default and Foundation-scoped container initializers an `NSNumber` holding
+  NaN, positive infinity, negative infinity, a fractional value, or the first unsigned
+  integer above `Int.max`. Record the optional converted integer and any scoped error.
+- D-md: Record each Markdown option case's raw value and the raw type on the oracle. The
+  target declarations need the documented `RawRepresentable` conformances for these probes
+  to compile there. The probes exercise the enum values without initializing a parser.
