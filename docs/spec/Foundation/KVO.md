@@ -336,35 +336,35 @@ say `null` for visionOS.
 
 ## Ended the process
 
-Public oracle observations from run `001797222915500-39bf4a78`:
+From oracle run `001797222915500-39bf4a78`. Each entry gives only that the process ended, the
+precondition, and the public probes that bound it (R66). No golden records an exception name.
+The documented exception kinds stay in B5 and N5 as documentation statements and are not oracle
+answers.
 
-- E1. A fresh `Model: NSObject` raised `NSRangeException` on
-  `removeObserver(_:forKeyPath:)` for an unregistered observer and key `value`. A `Model`
-  with one registration for `value` at context A also raised it on
-  `removeObserver(_:forKeyPath:context:)` when passed context B. Removal requires a matching
-  observer and key, and the context overload also requires a matching context (B5).
-  The updated E1 probes remove existing registrations, and `b4_remove_with_context`
-  removes one of two registrations with distinct contexts.
-- E2. A plain `NSObject` registered for `Model.value` with empty options and nil context
-  raised `NSInternalInconsistencyException` in its inherited
-  `observeValue(forKeyPath:of:change:context:)` when the model changed from 1 to 2.
-  The observer must handle the delivered notification (N5). The updated E2 probe stops
-  at registration before any delivery. `u3_setting_none` changes the property with an
-  observer that handles the callback.
-- U23. On a `Tagged: NSObject` with an observer requesting old and new values for the
-  scalar string property `tag` (value `"t"`),
-  `willChangeValue(for:withSetMutation:using:)` with that key path, `.union`, and
-  `["x"]` raised `NSInvalidArgumentException`. For this old-value set-mutation path
-  the observed property must supply a set. The updated union probe uses an `NSSet`
-  property and the same options. The simulator compiler requires `Set<NSSet>` for
-  this key path, so the probe inserts an `NSSet` containing `"x"`.
-  `u23_key_path_set_mutation_minus`
-  covers a nearby scalar input with a different operation and options.
+- E1. The process ended when `removeObserver(_:forKeyPath:)` was sent to a fresh
+  `Model: NSObject` for an observer that had never been registered for key `value`. It also
+  ended when a `Model` with one registration for `value` at context A was sent
+  `removeObserver(_:forKeyPath:context:)` with context B. Precondition: removal needs a
+  registration with a matching observer and key, and the context overload also needs a
+  matching context (B5). Bounding probes: `e1_remove_unregistered` and
+  `e1_remove_unregistered_context` remove registrations that exist and survive, and
+  `b4_remove_with_context` removes one of two registrations with distinct contexts.
+- E2. The process ended when a model changed from 1 to 2 while a plain `NSObject` was
+  registered for `Model.value` with empty options and a nil context. That observer did not
+  override `observeValue(forKeyPath:of:change:context:)`. Precondition: an observer that gets a
+  delivery must handle it (N5). Bounding probes: `e2_observer_without_override` stops after
+  registration, before any delivery, and survives. `u3_setting_none` makes the same change with
+  an observer that handles the callback.
+- E4. The process ended on a `Tagged: NSObject` whose scalar `String` property `tag` (value
+  `"t"`) was observed with old and new values. The call was
+  `willChangeValue(for:withSetMutation:using:)` with that key path, `.union` and `["x"]`.
+  Precondition: with old values requested, a set mutation needs a property that holds a set.
+  Bounding probes: `u23_key_path_set_mutation` makes the union on an `NSSet` property with the
+  same options. `u23_key_path_set_mutation_minus` uses a scalar property with `.minus` and only
+  `.prior`, and survives.
 
-E3 survived and delivered no callback despite the unmatched `didChangeValue(forKey:)` and
-an active observer (`e3_did_without_will`). The repaired E1 removal and E2 registration
-cases also survived (`e1_remove_unregistered`, `e1_remove_unregistered_context`,
-`e2_observer_without_override`).
+E3 survived. An unmatched `didChangeValue(forKey:)` with an active observer delivered no
+callback (`e3_did_without_will`).
 
 ## Oracle answers
 
