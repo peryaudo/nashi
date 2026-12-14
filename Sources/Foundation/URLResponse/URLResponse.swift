@@ -232,7 +232,7 @@ open class HTTPURLResponse: URLResponse, @unchecked Sendable {
         if let extended = parameter("filename*", in: parameters) {
             let pieces = extended.split(separator: "'", maxSplits: 2, omittingEmptySubsequences: false)
             if pieces.count == 3, pieces[0].lowercased() == "utf-8",
-               let decoded = String(pieces[2]).removingPercentEncoding, !decoded.isEmpty {
+               let decoded = URLComponents(string: "#\(pieces[2])")?.fragment, !decoded.isEmpty {
                 return decoded
             }
         }
