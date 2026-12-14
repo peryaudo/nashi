@@ -327,6 +327,11 @@ entries, not as members.
   membership and bitmap agreement, and keyed-archive fields. Separate probes
   sweep UTF-16 lengths through 66 using distinct and repeated BMP units and
   mixed BMP and supplementary input to locate any storage transition.
+- Combining two nonempty string-built sets is probed through value insertion,
+  both union forms, and mutable reference addition. Combined UTF-16 lengths
+  60 through 66 cover disjoint BMP input, repeated units shared across operands,
+  and BMP and supplementary input in both operand orders. The probes record
+  descriptions, membership, bitmap layout, archive keys, and public mutable casts.
 
 - Q21. The nine `string_storage_*` sweeps change from Items to Bitmap and
   from the NSString archive key to NSBitmap at 64 UTF-16 units for distinct,
