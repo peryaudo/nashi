@@ -98,9 +98,12 @@ struct Problem: CustomNSError {
     var errorUserInfo: [String: Any] { ["key": "message"] }
 }
 
-// D1, D14, Y15. Check which inherited encoders preserve the application class.
+// D1, D14, Y15 and Measurement.md U13–U14.
+// Cluster subclasses select their own class explicitly for these round trips.
 final class AppError: NSError, @unchecked Sendable {}
 final class AppNumber: NSNumber, @unchecked Sendable {
+    override var classForKeyedArchiver: AnyClass? { AppNumber.self }
+    override class var supportsSecureCoding: Bool { true }
     required init?(coder: NSCoder) {
         guard let value = NSNumber(coder: coder) else { return nil }
         super.init(value: value.uint64Value)
@@ -110,8 +113,11 @@ final class AppNumber: NSNumber, @unchecked Sendable {
     required init(booleanLiteral value: Bool) { super.init(value: Int8(value ? 1 : 0)) }
     override init(value: UInt64) { super.init(value: value) }
 }
-final class AppMutableString: NSMutableString {}
+final class AppMutableString: NSMutableString {
+    override var classForKeyedArchiver: AnyClass? { AppMutableString.self }
+}
 final class EmptyString: NSString {
+    override var classForKeyedArchiver: AnyClass? { EmptyString.self }
     override var length: Int { 0 }
 }
 final class AppArray: NSArray {

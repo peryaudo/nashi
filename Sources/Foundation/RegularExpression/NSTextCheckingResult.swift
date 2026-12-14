@@ -126,13 +126,22 @@ private class RegexCheckingResult: NSTextCheckingResult {
 }
 
 @objc(NSSimpleRegularExpressionCheckingResult)
-private final class SimpleRegexResult: RegexCheckingResult {}
+private final class SimpleRegexResult: RegexCheckingResult {
+    // docs/spec/Foundation/NSRegularExpression.md R9.
+    override class var supportsSecureCoding: Bool { true }
+}
 
 @objc(NSExtendedRegularExpressionCheckingResult)
-private final class ExtendedRegexResult: RegexCheckingResult {}
+private final class ExtendedRegexResult: RegexCheckingResult {
+    // docs/spec/Foundation/NSRegularExpression.md R9.
+    override class var supportsSecureCoding: Bool { true }
+}
 
 @objc(NSComplexRegularExpressionCheckingResult)
-private final class ComplexRegexResult: RegexCheckingResult {}
+private final class ComplexRegexResult: RegexCheckingResult {
+    // docs/spec/Foundation/NSRegularExpression.md R9.
+    override class var supportsSecureCoding: Bool { true }
+}
 
 internal func regexResult(_ ranges: [NSRange], _ expression: NSRegularExpression) -> NSTextCheckingResult {
     // NSRegularExpression.md R9 records the class transitions at four and eight ranges.
