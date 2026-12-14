@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Locale/components_region_clear_override_explicit_measurement",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": "metric"
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": "metric"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d69b01e40537dcdacc46f44cb76318699c221a5efdad994f22f2eac188db275f"
+}
