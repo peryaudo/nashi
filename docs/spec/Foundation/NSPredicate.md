@@ -367,6 +367,9 @@ No rule generates the rendering; each construct below is its own datum, recorded
   NaN, negative infinity, and positive infinity. The oracle orders negative infinity below
   NaN, and NaN below positive infinity, in both operand directions. Each of the three values
   compares equal to itself only within this set.
+  `number_nan_less_finite` and `number_nan_greater_finite` check both operand directions
+  against the most negative finite Double, −1, −0.5, zero, and 1. Together the two
+  operators distinguish strict ordering from an unordered pair.
 - E2. Strings: `==`, `<`, `>` between `"a"`, `"B"`, `"b"`, `"é"`, `"e"`, with and without `[c]`,
   `[d]`, `[cd]`; case folding of `"ß"`/`"SS"`, `"İ"`/`"i"`, `"Σ"`/`"ς"`; precomposed `"é"`
   against decomposed `"e\u{301}"` with no option, `[d]` and `[n]`; `[n]` with mixed case.
@@ -390,6 +393,13 @@ No rule generates the rendering; each construct below is its own datum, recorded
   an array of dictionaries.
 - E10. Arithmetic: `a + 1 == 3`, `a / 0 == 0` (result or ended), `2 ** 10 == 1024`, `-a == -2`,
   integer vs floating division `7 / 2 == 3.5`.
+  The arithmetic boundary probes evaluate `divide:by:` with `Int64.min` and divisors
+  −2 and −1, and `modulus:by:` with `Int64.min` and −1 and with 7 and divisors
+  −1, 0, and 1. They also evaluate addition, subtraction, and multiplication with
+  exact integer results beyond 2^53 that a Double cannot represent, and both shifts
+  of 3 by 63, 64, and 65. Each call runs in a separate probe and records whether
+  evaluation returned and, for an NSNumber result, its string value and Objective-C
+  type encoding. The string preserves distinctions that converting to Double would erase.
 - E11. Compounds: AND of none true, OR of none false (K1 confirmation), NOT of none (constructed
   with `init(type: .not, subpredicates: [])`: result or ended, [CL] ends), NOT of two (which one
   counts), short-circuit counted with block subpredicates (D11: does `false AND block` call the
@@ -629,8 +639,7 @@ from the crashing run. Recorder conversion errors are probe errors.
 - The repaired inputs record valid calls, while the original process-ending inputs remain
   documented above. The negative compile results for plain `Sendable` on the two predicate
   subclasses and for the `forBlock:` spelling still need compile-failure measurements.
-- Numeric overflow remains open. Record the results of arithmetic, bitwise, and indexing
-  expressions at their bounds.
+- Other numeric overflow and indexing bounds remain open.
 - `NSCoding` records establish round-trip behavior and the evaluation gate. Interoperability
   would require recording the archive keys and allowed classes for each expression kind and
   predicate class, including nested classes and absent bindings.

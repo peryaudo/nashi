@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+func probe_Foundation_NSPredicate_function_rightshift_65(_ r: Recorder) {
+    let args = [
+        NSExpression(forConstantValue: NSNumber(value: Int64(3))),
+        NSExpression(forConstantValue: NSNumber(value: Int64(65))),
+    ]
+    let expression = NSExpression(forFunction: "rightshift:by:", arguments: args)
+    r.record("beforeEvaluation", true)
+    let result = expression.expressionValue(with: nil, context: nil)
+    r.record("returned", true)
+    let number = result as? NSNumber
+    r.record("value", number?.stringValue)
+    r.record("objCType", number.map { String(cString: $0.objCType) })
+}
