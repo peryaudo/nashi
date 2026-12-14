@@ -1,0 +1,619 @@
+{
+  "probe": "Foundation/CharacterSet/inverted_string_insertion_neighbors_mutable",
+  "records": [
+    {
+      "key": "bmp.bmpFirst.before",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "bmp.bmpFirst.beforeProjections",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "bmp.bmpFirst.membership",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "bmp.bmpFirst.projectionMembership",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "bmp.bmpFirst.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "bmp.bmpFirst.planeOneByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [7872, 254],
+        [7873, 255]
+      ]
+    },
+    {
+      "key": "bmp.bmpFirst.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "bmp.supplementaryFirst.before",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "bmp.supplementaryFirst.beforeProjections",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "bmp.supplementaryFirst.membership",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "bmp.supplementaryFirst.projectionMembership",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "bmp.supplementaryFirst.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "bmp.supplementaryFirst.planeOneByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [7872, 254],
+        [7873, 255]
+      ]
+    },
+    {
+      "key": "bmp.supplementaryFirst.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "bmp.repeatedFirst.before",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "bmp.repeatedFirst.beforeProjections",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "bmp.repeatedFirst.membership",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "bmp.repeatedFirst.projectionMembership",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "bmp.repeatedFirst.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "bmp.repeatedFirst.planeOneByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255]
+      ]
+    },
+    {
+      "key": "bmp.repeatedFirst.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "bmp.receiverBMPFirst.before",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "bmp.receiverBMPFirst.beforeProjections",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "bmp.receiverBMPFirst.membership",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "bmp.receiverBMPFirst.projectionMembership",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "bmp.receiverBMPFirst.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "bmp.receiverBMPFirst.planeOneByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [7872, 253],
+        [7873, 255]
+      ]
+    },
+    {
+      "key": "bmp.receiverBMPFirst.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "bmp.receiverSupplementaryFirst.before",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "bmp.receiverSupplementaryFirst.beforeProjections",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "bmp.receiverSupplementaryFirst.membership",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "bmp.receiverSupplementaryFirst.projectionMembership",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "bmp.receiverSupplementaryFirst.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "bmp.receiverSupplementaryFirst.planeOneByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [7872, 252],
+        [7873, 255]
+      ]
+    },
+    {
+      "key": "bmp.receiverSupplementaryFirst.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "mixed.bmpFirst.before",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "mixed.bmpFirst.beforeProjections",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "mixed.bmpFirst.membership",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "mixed.bmpFirst.projectionMembership",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "mixed.bmpFirst.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "mixed.bmpFirst.planeOneByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [7872, 254],
+        [7873, 255]
+      ]
+    },
+    {
+      "key": "mixed.bmpFirst.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "mixed.supplementaryFirst.before",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "mixed.supplementaryFirst.beforeProjections",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "mixed.supplementaryFirst.membership",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "mixed.supplementaryFirst.projectionMembership",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "mixed.supplementaryFirst.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "mixed.supplementaryFirst.planeOneByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [7872, 254],
+        [7873, 255]
+      ]
+    },
+    {
+      "key": "mixed.supplementaryFirst.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "mixed.repeatedFirst.before",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "mixed.repeatedFirst.beforeProjections",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "mixed.repeatedFirst.membership",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "mixed.repeatedFirst.projectionMembership",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "mixed.repeatedFirst.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "mixed.repeatedFirst.planeOneByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255]
+      ]
+    },
+    {
+      "key": "mixed.repeatedFirst.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "mixed.receiverBMPFirst.before",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "mixed.receiverBMPFirst.beforeProjections",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "mixed.receiverBMPFirst.membership",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "mixed.receiverBMPFirst.projectionMembership",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "mixed.receiverBMPFirst.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "mixed.receiverBMPFirst.planeOneByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [7872, 253],
+        [7873, 255]
+      ]
+    },
+    {
+      "key": "mixed.receiverBMPFirst.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "mixed.receiverSupplementaryFirst.before",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "mixed.receiverSupplementaryFirst.beforeProjections",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "mixed.receiverSupplementaryFirst.membership",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "mixed.receiverSupplementaryFirst.projectionMembership",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "mixed.receiverSupplementaryFirst.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "mixed.receiverSupplementaryFirst.planeOneByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [7872, 252],
+        [7873, 255]
+      ]
+    },
+    {
+      "key": "mixed.receiverSupplementaryFirst.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "supplementary.bmpFirst.before",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "supplementary.bmpFirst.beforeProjections",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "supplementary.bmpFirst.membership",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "supplementary.bmpFirst.projectionMembership",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "supplementary.bmpFirst.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "supplementary.bmpFirst.planeOneByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [128, 254],
+        [129, 255]
+      ]
+    },
+    {
+      "key": "supplementary.bmpFirst.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "supplementary.supplementaryFirst.before",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "supplementary.supplementaryFirst.beforeProjections",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "supplementary.supplementaryFirst.membership",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "supplementary.supplementaryFirst.projectionMembership",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "supplementary.supplementaryFirst.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "supplementary.supplementaryFirst.planeOneByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [128, 254],
+        [129, 255]
+      ]
+    },
+    {
+      "key": "supplementary.supplementaryFirst.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "supplementary.repeatedFirst.before",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "supplementary.repeatedFirst.beforeProjections",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "supplementary.repeatedFirst.membership",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "supplementary.repeatedFirst.projectionMembership",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "supplementary.repeatedFirst.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "supplementary.repeatedFirst.planeOneByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255]
+      ]
+    },
+    {
+      "key": "supplementary.repeatedFirst.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "supplementary.receiverBMPFirst.before",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "supplementary.receiverBMPFirst.beforeProjections",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "supplementary.receiverBMPFirst.membership",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "supplementary.receiverBMPFirst.projectionMembership",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "supplementary.receiverBMPFirst.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "supplementary.receiverBMPFirst.planeOneByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [128, 254],
+        [129, 255],
+        [7872, 254],
+        [7873, 255]
+      ]
+    },
+    {
+      "key": "supplementary.receiverBMPFirst.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "supplementary.receiverSupplementaryFirst.before",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "supplementary.receiverSupplementaryFirst.beforeProjections",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "supplementary.receiverSupplementaryFirst.membership",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "supplementary.receiverSupplementaryFirst.projectionMembership",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "supplementary.receiverSupplementaryFirst.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "supplementary.receiverSupplementaryFirst.planeOneByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [128, 254],
+        [129, 255]
+      ]
+    },
+    {
+      "key": "supplementary.receiverSupplementaryFirst.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c89e57708963fbcb1ef88fc94b4f4c4268427ef13a8d05246f0181a78e149e7"
+}
