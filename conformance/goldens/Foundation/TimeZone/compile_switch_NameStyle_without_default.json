@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TimeZone/compile_switch_NameStyle_without_default",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff62d02caec2a45745cb0f694aea007b085d40cbe3e564d3155c42207a9cfcdf"
+}
