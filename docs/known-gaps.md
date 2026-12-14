@@ -465,7 +465,7 @@ can acquire it first. The simulator golden records `returned` followed by
   and the deprecated members. `URLCredential` is an empty class, so its members are not
   declared either. The delegate requirements are declared only in their completion-handler form.
   A conforming type may implement only the `async` form. Whether Nashi then calls it is open.
-  Resume-data factories and authentication challenge delivery have declaration coverage.
+  Nonempty resume data and authentication challenge delivery have declaration coverage.
   The offline loader runs custom protocols. Background transfers, resource timeouts,
   connectivity waiting, and delayed starts have no runtime coverage in this area.
   See [the memo](spec/Foundation/URLSession.md#scope).

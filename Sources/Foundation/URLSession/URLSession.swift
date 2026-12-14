@@ -91,7 +91,7 @@ open class URLSession: NSObject, @unchecked Sendable {
         }
     }
 
-    private func make<T: URLSessionTask>(_ task: T, request: URLRequest,
+    private func make<T: URLSessionTask>(_ task: T, request: URLRequest?,
                                          body: SessionTransfer.Body = .request,
                                          handler: SessionTransfer.Handler? = nil,
                                          delegate: (any URLSessionTaskDelegate)? = nil) -> T {
@@ -101,16 +101,22 @@ open class URLSession: NSObject, @unchecked Sendable {
             $0.currentRequest = request
             $0.incremental = handler == nil && !(task is URLSessionDownloadTask)
             $0.delegate = delegate
-            if let header = request.value(forHTTPHeaderField: "Content-Length"),
+            if case .invalidUploadResume = body {
+                $0.state = .running
+                $0.invalidUploadResume = true
+            }
+            if let header = request?.value(forHTTPHeaderField: "Content-Length"),
                let length = Int64(header), length >= 0 {
                 $0.expectedToSend = length
             } else {
                 switch body {
                 case .request:
-                    $0.expectedToSend = request.httpBody.map { Int64($0.count) }
-                        ?? (request.httpBodyStream == nil ? 0 : NSURLSessionTransferSizeUnknown)
+                    $0.expectedToSend = request?.httpBody.map { Int64($0.count) }
+                        ?? (request?.httpBodyStream == nil ? 0 : NSURLSessionTransferSizeUnknown)
                 case .data(let data):
                     $0.expectedToSend = data.map { Int64($0.count) } ?? 0
+                case .invalidDownloadResume, .invalidUploadResume:
+                    break
                 case .file, .streamed:
                     $0.expectedToSend = NSURLSessionTransferSizeUnknown
                 }
@@ -124,7 +130,7 @@ open class URLSession: NSObject, @unchecked Sendable {
             $0.nextIdentifier += 1
             $0.live[task.taskIdentifier] = WeakSessionTask(task)
         }
-        (self.delegate as? any URLSessionTaskDelegate)?.urlSession?(self, didCreateTask: task)
+        (delegate ?? (self.delegate as? any URLSessionTaskDelegate))?.urlSession?(self, didCreateTask: task)
         return task
     }
 
@@ -209,12 +215,14 @@ open class URLSession: NSObject, @unchecked Sendable {
     }
 
     open func uploadTask(withResumeData resumeData: Data) -> URLSessionUploadTask {
-        nashiUnimplemented("URLSession.uploadTask(withResumeData:)")
+        guard resumeData.isEmpty else { nashiUnimplemented("URLSession.uploadTask(withResumeData:)") }
+        return make(URLSessionUploadTask(), request: nil, body: .invalidUploadResume)
     }
 
     open func uploadTask(withResumeData resumeData: Data,
                          completionHandler: @escaping @Sendable (Data?, URLResponse?, (any Error)?) -> Void) -> URLSessionUploadTask {
-        nashiUnimplemented("URLSession.uploadTask(withResumeData:completionHandler:)")
+        guard resumeData.isEmpty else { nashiUnimplemented("URLSession.uploadTask(withResumeData:completionHandler:)") }
+        return make(URLSessionUploadTask(), request: nil, body: .invalidUploadResume, handler: .data(completionHandler))
     }
 
     // MARK: Download tasks
@@ -238,12 +246,14 @@ open class URLSession: NSObject, @unchecked Sendable {
     }
 
     open func downloadTask(withResumeData resumeData: Data) -> URLSessionDownloadTask {
-        nashiUnimplemented("URLSession.downloadTask(withResumeData:)")
+        guard resumeData.isEmpty else { nashiUnimplemented("URLSession.downloadTask(withResumeData:)") }
+        return make(URLSessionDownloadTask(), request: nil, body: .invalidDownloadResume)
     }
 
     open func downloadTask(withResumeData resumeData: Data,
                            completionHandler: @escaping @Sendable (URL?, URLResponse?, (any Error)?) -> Void) -> URLSessionDownloadTask {
-        nashiUnimplemented("URLSession.downloadTask(withResumeData:completionHandler:)")
+        guard resumeData.isEmpty else { nashiUnimplemented("URLSession.downloadTask(withResumeData:completionHandler:)") }
+        return make(URLSessionDownloadTask(), request: nil, body: .invalidDownloadResume, handler: .download(completionHandler))
     }
 
     // MARK: Managing the session
@@ -366,7 +376,11 @@ extension URLSession {
 
     public func download(resumeFrom resumeData: Data,
                          delegate: (any URLSessionTaskDelegate)? = nil) async throws -> (URL, URLResponse) {
-        nashiUnimplemented("URLSession.download(resumeFrom:delegate:)")
+        guard resumeData.isEmpty else { nashiUnimplemented("URLSession.download(resumeFrom:delegate:)") }
+        return try await transferValue { completion in
+            self.make(URLSessionDownloadTask(), request: nil, body: .invalidDownloadResume,
+                      handler: .download(completion, keepFile: true), delegate: delegate)
+        }
     }
 }
 

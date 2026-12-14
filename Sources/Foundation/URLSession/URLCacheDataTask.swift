@@ -8,11 +8,12 @@ import Dispatch
 
 extension URLCache {
     private func cacheRequest(for task: URLSessionDataTask) -> URLRequest? {
-        task.status.withLock { $0.started ? $0.currentRequest : nil }
+        task.currentRequest
     }
 
     @objc open func storeCachedResponse(_ cachedResponse: CachedURLResponse, for dataTask: URLSessionDataTask) {
-        if let request = cacheRequest(for: dataTask) { storeCachedResponse(cachedResponse, for: request) }
+        guard cachedResponse.response is HTTPURLResponse, let request = cacheRequest(for: dataTask) else { return }
+        storeCachedResponse(cachedResponse, for: request)
     }
 
     @objc open func getCachedResponse(for dataTask: URLSessionDataTask,

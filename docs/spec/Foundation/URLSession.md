@@ -438,59 +438,51 @@ Probe names below are under `Foundation/URLSession`.
   existing shared-session probe creates and runs a task after calling the same invalidation method
   on `URLSession.shared`.
 
-## Follow-up observations awaiting the oracle
+## Follow-up oracle observations
 
-- The task-based cache probes cross the request schemes (HTTP and a custom scheme) with
-  never-resumed and completed tasks. HTTP responses come from the fixture protocol. For each
-  store and remove, the probes compare the request lookup and both task lookup forms.
-- Priority probes start at 0.75 and individually assign NaN, positive infinity, and negative
-  infinity. The records classify non-finite values so the probe can write JSON.
-- A chunked fixture withholds its second chunk across suspension and resumption. The probe
-  records the task and byte-count snapshots and logs protocol lifecycle and delegate calls.
-- Async data, upload, and download probes record each delegate's own callbacks relative to
-  the observed async return.
-- Failure and cancellation probes inspect the values of the two task-related diagnostic
-  keys observed in the first oracle run. They record types and identity comparisons without
-  storing object descriptions or addresses.
-- Resume-data probes try empty input separately for upload and download, and cancel a stalled
-  fixture task with the corresponding resume-data callback. They try a returned token only
-  when one exists. They never record token bytes or use external URLs.
+- The four `task_cache_custom_scheme_*` and `task_cache_http_*` probes store an HTTP
+  response through a never-resumed or completed task. For both schemes, all three lookups
+  find the stored response, then miss after removal. The earlier `task_cache_overloads`
+  probe uses a plain `URLResponse` and misses after the store. The target uses the response
+  type when admitting a task-based store. The probes vary the response type across fixtures
+  without holding the other inputs fixed.
+- `priority_nan` records NaN after assignment, while `priority_positive_infinity` and
+  `priority_negative_infinity` preserve the prior value of 0.75.
+- `suspend_resume_between_chunks` sends one of three advertised bytes before blocking.
+  The delegate receives no chunk before release and the task reports zero received bytes
+  while suspended. After resume the task reports running. The delegate receives the three
+  bytes together, then completion. The protocol records one start and one stop. The earlier
+  `running_task_suspend` resumes before a response has arrived and still reads suspended
+  immediately after that call.
+- `async_data_delegates`, `async_upload_delegates` and `async_download_delegates` each
+  record creation on the explicit task delegate. The session delegate receives invalidation.
+  Both logs record the async return and neither records a transfer-completion delegate call.
+- `task_error_identity_failure` and `task_error_identity_cancel` record an NSString label
+  with runtime class `__NSCFString` and a one-element `__NSSingleObjectArrayI` containing
+  the matching label. Both labels end in the bracketed task identifier. Neither value is the
+  task object. Neither diagnostic key is on `task.error`.
+- `download_resume_empty` and `download_resume_empty_delegate` return a suspended task
+  with nil requests. After resume they report NSURLErrorDomain code -1002 and no response.
+  `upload_resume_empty` and `upload_resume_empty_delegate` return a running task with
+  nil requests. They record no completion during the bounded waits after resume and
+  cancellation, and state remains running at the end of both waits. These observations do
+  not establish the terminal behavior of the upload.
+- The four `download_resume_produced*` and `upload_resume_produced*` probes record nil
+  resume data after canceling a stalled custom-protocol task. No token is passed into a
+  factory in those probes.
 
 ## Not probed
 
 Background transfers, connectivity waiting, the scheduling effect of `earliestBeginDate`,
-informational responses and challenges have compile coverage where applicable.
-The resume-data factories and challenge dispatch remain unimplemented. For each resume
-factory, pass empty data and a resume token produced by a canceled custom-protocol task.
-Record whether the factory returns a task, its initial state and request, and any error at
-completion. Record the delegate selected and the resulting task behavior for a protocol
-that sends and then cancels a public authentication challenge.
-The fixture suite exercises background configuration without starting a background session.
-The cancellation probes record error type, domain, code and keys. A localized description
-would depend on process language, so the probes do not record it.
+informational responses and challenges have compile coverage where applicable. The fixture
+suite exercises background configuration without starting a background session. Nonempty
+resume data still has no runtime observation. A localized cancellation description depends
+on process language and the probes record only its key.
 
-For the task-based cache overloads, the fixture combines a never-resumed task with a
-custom scheme. Separately try suspended and completed HTTP tasks served by a custom
-protocol and compare task and request lookups before and after a task-based store and remove.
-Test priority assignments of NaN and either infinity after setting a valid non-default value.
-Test delivery with protocol data chunks emitted from separate turns before sending a finish
-event, including a transfer paused and resumed between chunks. Record the task state before a
-new chunk arrives and inside its delegate callback, and record any protocol start and stop
-calls. For the async transfers accepting `delegate:`, give the task and session delegates
-overlapping and disjoint task methods. Record which callbacks run and their order relative
-to the async return. The failure goldens record the two session-task error key names without
-recording their value types. To settle their representation, record the types and their
-relationship to the failing task.
-
-### Bounded callback observations
-
-In oracle request `001797289622915-f2cc7c6f`, the suspension fixture and both empty upload
-resume-data probes stopped at their own callback preconditions. The suspension probe now
-records whether the initial chunk arrived before release and whether completion arrived after
-release or cancellation. The upload probes record completion separately after resume and
-after cancellation, and snapshot the task state at the end. These records are bounded
-observations of callback delivery. The failed run did not establish the terminal behavior
-of any of these tasks.
+For task-based cache admission, try identical request, cache and task inputs with a plain
+`URLResponse` and an `HTTPURLResponse`, and compare all three lookups after the store.
+For incremental delivery, repeat the suspended transfer without a Content-Length and
+compare the delivered chunks and byte counts before and after resume.
 
 ### Authentication challenge fixture
 

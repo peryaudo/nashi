@@ -27,6 +27,7 @@ open class URLSessionTask: NSObject, NSCopying, @unchecked Sendable {
         var error: (any Error)?
         var suspensionCount = 1
         var started = false
+        var invalidUploadResume = false
         var awaitingResponseDisposition = false
         var clientExpectsToSend: Int64 = -1
         var clientExpectsToReceive: Int64 = -1
@@ -54,7 +55,7 @@ open class URLSessionTask: NSObject, NSCopying, @unchecked Sendable {
     open var priority: Float {
         get { status.withLock { $0.priority } }
         set {
-            guard (0...1).contains(newValue) else { return }
+            guard newValue.isNaN || (0...1).contains(newValue) else { return }
             status.withLock { $0.priority = newValue }
         }
     }
@@ -99,7 +100,7 @@ open class URLSessionTask: NSObject, NSCopying, @unchecked Sendable {
             guard value.state == .suspended, value.suspensionCount > 0 else { return false }
             value.suspensionCount -= 1
             guard value.suspensionCount == 0 else { return false }
-            if !value.started && !value.awaitingResponseDisposition { value.state = .running }
+            if (!value.started || value.response != nil) && !value.awaitingResponseDisposition { value.state = .running }
             return true
         }
         if shouldResume {
@@ -109,7 +110,7 @@ open class URLSessionTask: NSObject, NSCopying, @unchecked Sendable {
 
     open func suspend() {
         status.withLock {
-            guard $0.state == .running || $0.state == .suspended else { return }
+            guard !$0.invalidUploadResume, $0.state == .running || $0.state == .suspended else { return }
             $0.suspensionCount += 1
             $0.state = .suspended
         }
@@ -118,7 +119,7 @@ open class URLSessionTask: NSObject, NSCopying, @unchecked Sendable {
     open func cancel() {
         guard let owner, let transfer else { return }
         let shouldCancel = status.withLock {
-            guard $0.state != .completed && $0.state != .canceling else { return false }
+            guard !$0.invalidUploadResume, $0.state != .completed && $0.state != .canceling else { return false }
             $0.state = .canceling
             return true
         }

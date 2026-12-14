@@ -12,6 +12,8 @@ internal final class SessionTransfer: @unchecked Sendable {
         case data(Data?)
         case file(URL)
         case streamed
+        case invalidDownloadResume
+        case invalidUploadResume
     }
 
     enum Handler {
@@ -69,7 +71,7 @@ internal final class SessionTransfer: @unchecked Sendable {
             prepare(task)
         } else {
             drain()
-            if !undelivered.isEmpty { scheduleDataDelivery() }
+            scheduleDataDelivery()
         }
     }
 
@@ -88,11 +90,11 @@ internal final class SessionTransfer: @unchecked Sendable {
 
     private func prepare(_ task: URLSessionTask) {
         guard var request = task.currentRequest else {
-            complete(task, error: urlError(.badURL, task: task))
+            complete(task, error: urlError(.unsupportedURL, task: task))
             return
         }
         switch bodySource {
-        case .request:
+        case .request, .invalidDownloadResume, .invalidUploadResume:
             break
         case .data(let data):
             if let data { request.httpBodyStream = InputStream(data: data) }
@@ -174,8 +176,11 @@ internal final class SessionTransfer: @unchecked Sendable {
             case .data(let data):
                 bytes.append(data)
                 undelivered.append(data)
-                task.status.withLock { $0.received += Int64(data.count) }
-                scheduleDataDelivery()
+                if handler != nil {
+                    task.status.withLock { $0.received += Int64(data.count) }
+                } else {
+                    scheduleDataDelivery()
+                }
             case .finish:
                 finish(task)
             case .failure(let error):
@@ -192,8 +197,9 @@ internal final class SessionTransfer: @unchecked Sendable {
     }
 
     private func scheduleDataDelivery() {
-        guard handler == nil, !deliveryScheduled,
-              task is URLSessionDownloadTask || task?.prefersIncrementalDelivery == true else { return }
+        guard let task, handler == nil, !undelivered.isEmpty, !deliveryScheduled,
+              task is URLSessionDownloadTask || task.prefersIncrementalDelivery,
+              Int64(bytes.count) >= task.countOfBytesExpectedToReceive else { return }
         deliveryScheduled = true
         session.work.async {
             self.deliveryScheduled = false
@@ -263,13 +269,14 @@ internal final class SessionTransfer: @unchecked Sendable {
         }
         awaitingDecision = false
         drain()
-        if !undelivered.isEmpty { scheduleDataDelivery() }
+        scheduleDataDelivery()
     }
 
     private func deliverData(_ task: URLSessionTask) {
         guard !undelivered.isEmpty, handler == nil else { return }
         let data = undelivered
         undelivered = Data()
+        task.status.withLock { $0.received += Int64(data.count) }
         if let download = task as? URLSessionDownloadTask {
             let write = (task.delegate as? any URLSessionDownloadDelegate)?
                 .urlSession(_:downloadTask:didWriteData:totalBytesWritten:totalBytesExpectedToWrite:)
@@ -399,9 +406,11 @@ internal final class SessionTransfer: @unchecked Sendable {
         }
         guard completed else { return }
         originalTask?.status.withLock { $0.state = .completed; $0.error = error }
+        let finishedLoader = loader
         loader = nil
         client = nil
         pending.removeAll()
+        finishedLoader?.stopLoading()
         let reported = error.map { reportedError($0, task: task) }
         let response = task.response
         let callback = handler
@@ -435,8 +444,9 @@ internal final class SessionTransfer: @unchecked Sendable {
     private func reportedError(_ error: any Error, task: URLSessionTask) -> NSError {
         let error = error as NSError
         var info = error.userInfo
-        info["_NSURLErrorFailingURLSessionTaskErrorKey"] = task.description
-        info["_NSURLErrorRelatedURLSessionTaskErrorKey"] = [task.description]
+        let label = __NSCFString(task.description)
+        info["_NSURLErrorFailingURLSessionTaskErrorKey"] = label
+        info["_NSURLErrorRelatedURLSessionTaskErrorKey"] = __NSSingleObjectArrayI(label)
         return NSError(domain: error.domain, code: error.code, userInfo: info)
     }
 }
@@ -480,5 +490,42 @@ private final class SessionProtocolClient: NSObject, URLProtocolClient, @uncheck
 
     func urlProtocol(_ loader: URLProtocol, didCancel challenge: URLAuthenticationChallenge) {
         nashiUnimplemented("URLProtocolClient.urlProtocol(_:didCancel:)")
+    }
+}
+
+
+// The callback error carries an NSString label, with the concrete class observed in
+// the task error identity probes.
+@objc(__NSCFString)
+private final class __NSCFString: NSString {
+    private var text = ""
+
+    convenience init(_ text: String) {
+        self.init()
+        self.text = text
+    }
+
+    override var length: Int { text.utf16.count }
+
+    override func character(at index: Int) -> unichar {
+        text.utf16[text.utf16.index(text.utf16.startIndex, offsetBy: index)]
+    }
+}
+
+
+@objc(__NSSingleObjectArrayI)
+private final class __NSSingleObjectArrayI: NSArray {
+    private var element: NSString!
+
+    convenience init(_ element: NSString) {
+        self.init()
+        self.element = element
+    }
+
+    override var count: Int { 1 }
+
+    override func object(at index: Int) -> Any {
+        precondition(index == 0, "Array index out of bounds")
+        return element!
     }
 }
