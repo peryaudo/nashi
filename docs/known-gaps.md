@@ -119,7 +119,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 
 ## Foundation/String
 
-`make conform FILTER=Foundation/String` reported **928/1061 PASS (133 FAIL)** on the Nashi target. All 477 probes listed for the area in `conformance/PASSING.txt` passed. The following public probes remain enabled under ADR-0155 and ADR-0156.
+`make conform FILTER=Foundation/String` reported **928/1061 PASS (133 FAIL)** on the Nashi target. All 477 Foundation/String probes on the item branch’s protected list passed in that run. The review identifies 496 protected probes on main. Their verification is pending because rebasing stopped on a conflicting public probe. The following public probes remain enabled under ADR-0155 and ADR-0156.
 
 - `canBeConverted(to:)`. Legacy encoding repertoire and decomposed inputs.
 

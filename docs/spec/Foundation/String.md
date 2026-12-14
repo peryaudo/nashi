@@ -1573,7 +1573,7 @@ With the mixed character-set and regex replacement bounds changes,
 
 Under ADR-0155 and ADR-0156, `make conform FILTER=Foundation/String` reported
 **928/1061 PASS (133 FAIL)** on the Nashi target. All 477 probes in the public
-passing list for this area passed. The remaining public probes are enabled and
+passing list for this area on the item branch passed in that run. The remaining public probes are enabled and
 listed by member and difference in [Known gaps](../../known-gaps.md#foundationstring).
 
 Every one of the 41 entries has one compile
@@ -2373,6 +2373,12 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   (`init_data_non_lossy_ascii_raw_bytes`).
 
 ### Not probed
+
+String and NSString share the membership rules for whitespace, decimal digits
+and letters recorded through NSString (NSString.md, A19 and A38). A public probe
+could check agreement across `contains`, trimming, splitting and character
+search using U+200B with both whitespace sets, a post-Unicode-16 decimal digit
+with `decimalDigits`, and U+105C0 with `letters`.
 
 The three questions on split-bound backwards search, spacing voicing marks in Japanese EUC
 and tr_TR ordering of supplementary digits now have probes; they are listed under
