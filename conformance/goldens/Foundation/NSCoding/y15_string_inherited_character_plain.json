@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/y15_string_inherited_character_plain",
+  "records": [
+    {
+      "key": "archive_classes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "contains_text",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "write_failed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae22afc79ae3c7476c9826436a0e1f253c3604ac20392714f0da92d6f09b952c"
+}

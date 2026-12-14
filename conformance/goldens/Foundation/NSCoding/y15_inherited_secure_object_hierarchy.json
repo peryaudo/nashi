@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/y15_inherited_secure_object_hierarchy",
+  "records": [
+    {
+      "key": "hierarchy",
+      "kind": "value",
+      "value": ["Y15HierarchyObject", "Y15HierarchyBase", "NSObject"]
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_subclass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error_code",
+      "kind": "value",
+      "value": 4864
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ebb17f3a353756a7091b7e0f4cfe8e2aa46bd9330a3f0531400611c4d00d57e"
+}
