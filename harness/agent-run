@@ -206,7 +206,9 @@ def codex_command(role, front, schema_file, answer_file, session=None, *, cwd=RO
         # The tool shell can have a different environment from the Codex process.
         command += ["-c", f"shell_environment_policy.set.{SOCKET_ENV}={json.dumps(listener.getsockname())}"]
     if sandbox:
-        command += ["-c", 'approval_policy="never"', "-c", "sandbox_workspace_write.network_access=true"]
+        # Workers run non-interactively and cannot escalate beyond the sandbox.
+        command += ["-c", 'approval_policy="never"',
+                    "-c", "sandbox_workspace_write.network_access=true"]
     else:
         command += ["--dangerously-bypass-approvals-and-sandbox"]
     if front.get("effort"):

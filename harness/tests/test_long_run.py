@@ -561,6 +561,7 @@ if args[0] == "sandbox":
 
 assert args[0] == "exec" and args[args.index("-s") + 1] == "workspace-write"
 assert [args[index + 1] for index, arg in enumerate(args) if arg == "--add-dir"] == expected_roots
+assert "--dangerously-bypass-approvals-and-sandbox" not in args
 assert args[args.index("-m") + 1] == "test-implementer-model"
 assert "--output-schema" in args and "--json" in args
 assert "NASHI_ITEM" not in os.environ
