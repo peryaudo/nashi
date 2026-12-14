@@ -728,13 +728,21 @@ function models(r){
   const rows=list.map(([m,v],i)=>{
     const all=v.input_tokens+v.cache_read_input_tokens+v.cache_creation_input_tokens;
     const segs=Object.entries(KEYS).map(([k,[n,c]])=>[n,v[k],c,`${m} ${n}: ${num(v[k])} tokens (${pct(v[k],totals[i]||1)})`]);
-    return `<div class="model"><span>${esc(m)}</span> <span class="dim">${num(totals[i])} tokens · cache-read ratio ${all?pct(v.cache_read_input_tokens,all):"–"} · ${v.requests} requests · </span><span class="${v.expiries?"red":"dim"}">${v.expiries} cache expiries</span>${stacked(segs,max)}</div>`}).join("");
-  const ex=r.expiries.map(e=>`<div class="red" title="${esc(e.command)}">cache expiry: ${esc(e.role)} ${esc(e.agent)} waited ${dur(e.gap)} after: ${esc(e.command.slice(0,110))||"(no command)"}</div>`).join("");
-  return (rows?`<details data-k="${esc(r.name)}"${OPEN.has(r.name)?" open":""}><summary class="label">tokens by model <span class="key">${key}</span></summary>${rows}</details>`:"")+ex}
+    return `<div class="model"><span>${esc(m)}</span> <span class="dim">${num(totals[i])} tokens · cache-read ratio ${all?pct(v.cache_read_input_tokens,all):"–"} · ${v.requests} requests</span>${stacked(segs,max)}</div>`}).join("");
+  return rows?`<details data-k="${esc(r.name)}"${OPEN.has(r.name)?" open":""}><summary class="label">tokens by model <span class="key">${key}</span></summary>${rows}</details>`:""}
+function cacheExpiry(r){
+  const counts=new Map();
+  for(const {role} of r.expiries){
+    const name=role.replace(/^nashi-/,"");
+    counts.set(name,(counts.get(name)||0)+1);
+  }
+  const labels=[...counts].sort(([a,ac],[b,bc])=>bc-ac||a.localeCompare(b))
+    .map(([role,count])=>`${esc(role)} ${count}`);
+  return labels.length?`<div class="dim">cache expiry: ${labels.join(", ")}</div>`:""}
 function row(r){
   const u=r.util?` · avg CPU ${r.util.cpu.toFixed(0)}%, memory ${r.util.mem.toFixed(0)}%`:"";
   const when=r.start?` <span class="dim">${new Date(r.start*1000).toLocaleString()}${r.running?" · running":""}${u}</span>`:`<span class="dim">${u}</span>`;
-  return `<div class="row"><span class="name">${esc(r.name)}</span>${when}${roles(r)}${roleCost(r)}${modelShare(r)}${bar(r)}${models(r)}</div>`}
+  return `<div class="row"><span class="name">${esc(r.name)}</span>${when}${roles(r)}${roleCost(r)}${modelShare(r)}${bar(r)}${models(r)}${cacheExpiry(r)}</div>`}
 function strip(d){
   const t1=d.now,t0=t1-86400,X=t=>(t-t0)/86400*1000,Y=v=>88-v*0.86;
   const line=i=>d.machine.filter(s=>s[0]>=t0).map(s=>X(s[0]).toFixed(1)+","+Y(s[i]).toFixed(1)).join(" ");

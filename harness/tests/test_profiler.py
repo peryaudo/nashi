@@ -8,6 +8,7 @@ programs write them (the Codex lines are cut from a rollout of codex-cli 0.177.1
 import importlib.util
 import json
 import os
+import re
 import select
 import signal
 import socket
@@ -189,6 +190,61 @@ const setTimeout=()=>print("poll");
         self.assertRegex(self.log_line(), r"^profiler: keeping current code: invalid syntax ")
         self.assertEqual(self.served(), (self.page, self.version))
         self.install_update()
+
+
+class CacheExpiry(LiveServer):
+    def transcript(self, agent, role, gap):
+        start = int(time.time()) - 600
+        command = "echo prior-command-" + agent
+        lines = [{"type": "agent-setting", "agentSetting": "nashi-" + role}]
+        for i, at in enumerate((start, start + gap)):
+            timestamp = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(at))
+            content = [{"type": "tool_use", "name": "Bash", "id": agent, "input": {"command": command}}] if i == 0 else []
+            lines.extend([
+                {"type": "user", "timestamp": timestamp, "message": {"content": TASK}},
+                {"type": "assistant", "timestamp": timestamp, "message": {
+                    "id": f"{agent}-{i}", "model": "claude-opus-5-5", "content": content}},
+            ])
+        write(self.home / "projects data" / (agent + ".jsonl"), lines)
+        return {"at": start + gap, "agent": agent, "role": "nashi-" + role, "gap": gap,
+                "command": command, "model": "claude-opus-5-5"}
+
+    def assert_summary(self, events, expected):
+        self.start_server()
+        data = self.get("/api/data")
+        [loop] = json.loads(data)["loops"]
+        self.assertEqual(loop["name"], ITEM)
+        self.assertCountEqual(loop["expiries"], events)
+        browser = """
+const data=JSON.parse(ARGV[0]), loops={};
+const document={addEventListener(){},getElementById(id){return id==="loops"?loops:{}}};
+const fetch=async path=>({json:async()=>path==="/api/data"?data:null});
+const setTimeout=()=>print(JSON.stringify(loops.innerHTML));
+"""
+        [rendered] = self.run_page(self.get("/"), data, browser)
+        html = json.loads(rendered)
+        self.assertIn(f'<span class="name">{ITEM}</span>', html)
+        self.assertEqual(re.findall(r"cache expiry: ([^<]*)", html), expected)
+        self.assertNotIn("cache expiries", html)
+        for event in events:
+            self.assertNotIn(event["agent"], html)
+            self.assertNotIn(event["command"], html)
+        self.assertNotIn(" waited ", html)
+
+    def test_cache_expiries_are_one_line_with_counts_for_several_roles(self):
+        events = [self.transcript("session-a", "probe-author", 301),
+                  self.transcript("session-b", "implementer", 302),
+                  self.transcript("session-c", "implementer", 303)]
+        self.transcript("session-d", "reviewer", 300)
+        self.assert_summary(events, ["implementer 2, probe-author 1"])
+
+    def test_cache_expiry_is_one_line_for_one_role(self):
+        event = self.transcript("session-a", "implementer", 301)
+        self.assert_summary([event], ["implementer 1"])
+
+    def test_no_cache_expiry_line_when_nothing_expired(self):
+        self.transcript("session-a", "implementer", 300)
+        self.assert_summary([], [])
 
 
 class DispatcherStatus(LiveServer):
