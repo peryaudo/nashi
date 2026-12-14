@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Locale/coding_autoupdating_discriminator_foreign_identifier",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "equalsPayloadLocale",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsCurrent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsAutoupdatingCurrent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "296e613569f737dde7eb791c27f63089a0e8b7acafafa58c54a781a4f37c2f20"
+}
