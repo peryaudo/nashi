@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSAttributedString/w12_array_base_result",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": "decoded"
+    },
+    {
+      "key": "base",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2961c8015bc2859d51be659b623e4ef1d6f10fa07489cc22dfbd009ffdbe0d0d"
+}

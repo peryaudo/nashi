@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/w12_attributed_mutable_result_other",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2197ebd0342b153175e117febce19a4c4811e625e11f4a16c6e31ac81cbf81bc"
+}

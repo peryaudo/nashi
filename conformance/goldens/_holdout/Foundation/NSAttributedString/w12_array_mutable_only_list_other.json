@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSAttributedString/w12_array_mutable_only_list_other",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": "decoded"
+    },
+    {
+      "key": "base",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9490cdff0621842d0dd00cb97e0297130f49e0ed6c04e7be5d4bb4a02871db0f"
+}
