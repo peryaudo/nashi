@@ -59,8 +59,9 @@ Version 3 adds `unremovedAppleLanguages` for check 16 of `tools/lint-integrity`.
 - `unremovedAppleLanguages` lists the lines of direct `setVolatileDomain` statements that pass
   a dictionary literal with the key `"AppleLanguages"` or a local dictionary assigned that key
   in the same block. The domain can be `UserDefaults.argumentDomain` (also Foundation-qualified),
-  `"NSArgumentDomain"`, or a local constant bound to the domain. A direct removal on the same
-  receiver later in the block or in a direct `defer` in that block counts as cleanup. Review
+  `"NSArgumentDomain"`, or a local constant bound to the domain. A direct restore on the same
+  receiver later in the block or in a direct `defer` in that block counts as cleanup when it
+  passes a local constant saved from `volatileDomain(forName:)` before the domain changed. Review
   covers state passed through helpers and cleanup that depends on control flow.
 
 The tests are `tools/swift-decls/Tests` (the suite `SwiftDeclsTests`, which `make check` requires)

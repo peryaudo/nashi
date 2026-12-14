@@ -13,6 +13,8 @@ final class ArgumentDomainVisitor: SyntaxVisitor {
     override func visit(_ node: CodeBlockItemListSyntax) -> SyntaxVisitorContinueKind {
         var domains: Set<String> = []
         var languageDictionaries: Set<String> = []
+        var snapshots: [String: String] = [:]
+        var changed: Set<String> = []
         var deferred: Set<String> = []
         var pending: [String: [Int]] = [:]
         for statement in node {
@@ -20,10 +22,18 @@ final class ArgumentDomainVisitor: SyntaxVisitor {
                 for binding in declaration.bindings {
                     guard let name = binding.pattern.as(IdentifierPatternSyntax.self)?.identifier.text else { continue }
                     domains.remove(name)
+                    snapshots.removeValue(forKey: name)
                     languageDictionaries.remove(name)
                     guard let value = binding.initializer?.value else { continue }
                     if declaration.bindingSpecifier.tokenKind == .keyword(.let), isArgumentDomain(value, domains: domains) {
                         domains.insert(name)
+                    }
+                    if declaration.bindingSpecifier.tokenKind == .keyword(.let),
+                       let call = value.as(FunctionCallExprSyntax.self),
+                       call.arguments.count == 1,
+                       let receiver = argumentDomainReceiver(call, method: "volatileDomain", domains: domains),
+                       !changed.contains(receiver) {
+                        snapshots[name] = receiver
                     }
                     if hasLanguageKey(value, dictionaries: languageDictionaries) {
                         languageDictionaries.insert(name)
@@ -33,40 +43,50 @@ final class ArgumentDomainVisitor: SyntaxVisitor {
             trackAssignment(statement, dictionaries: &languageDictionaries)
             if let cleanup = statement.item.as(DeferStmtSyntax.self) {
                 for item in cleanup.body.statements {
-                    if let receiver = removal(item, domains: domains) {
+                    if let call = item.item.as(FunctionCallExprSyntax.self),
+                       let receiver = restoration(call, domains: domains, snapshots: snapshots) {
                         deferred.insert(receiver)
-                        pending.removeValue(forKey: receiver)
                     }
                 }
-            } else if let receiver = removal(statement, domains: domains) {
-                pending.removeValue(forKey: receiver)
-            } else if let (call, receiver) = argumentDomainCall(statement, method: "setVolatileDomain", domains: domains),
-                      call.arguments.count == 2,
-                      let value = call.arguments.first?.expression,
-                      hasLanguageKey(value, dictionaries: languageDictionaries),
-                      !deferred.contains(receiver) {
-                let line = converter.location(for: call.positionAfterSkippingLeadingTrivia).line
-                pending[receiver, default: []].append(line)
+            } else if let call = statement.item.as(FunctionCallExprSyntax.self) {
+                if let receiver = restoration(call, domains: domains, snapshots: snapshots) {
+                    pending.removeValue(forKey: receiver)
+                    changed.remove(receiver)
+                } else if call.arguments.count == 2,
+                          let receiver = argumentDomainReceiver(call, method: "setVolatileDomain", domains: domains),
+                          let value = call.arguments.first?.expression {
+                    changed.insert(receiver)
+                    if hasLanguageKey(value, dictionaries: languageDictionaries) {
+                        let line = converter.location(for: call.positionAfterSkippingLeadingTrivia).line
+                        pending[receiver, default: []].append(line)
+                    }
+                } else if call.arguments.count == 1,
+                          let receiver = argumentDomainReceiver(call, method: "removeVolatileDomain", domains: domains) {
+                    changed.insert(receiver)
+                }
             }
         }
-        lines.append(contentsOf: pending.values.flatMap { $0 })
+        for (receiver, overrides) in pending where !deferred.contains(receiver) {
+            lines.append(contentsOf: overrides)
+        }
         return .visitChildren
     }
 
-    private func removal(_ item: CodeBlockItemSyntax, domains: Set<String>) -> String? {
-        guard let (call, receiver) = argumentDomainCall(item, method: "removeVolatileDomain", domains: domains),
-              call.arguments.count == 1 else { return nil }
+    private func restoration(_ call: FunctionCallExprSyntax, domains: Set<String>, snapshots: [String: String]) -> String? {
+        guard call.arguments.count == 2,
+              let receiver = argumentDomainReceiver(call, method: "setVolatileDomain", domains: domains),
+              let value = call.arguments.first?.expression,
+              let name = localName(value), snapshots[name] == receiver else { return nil }
         return receiver
     }
 
-    private func argumentDomainCall(_ item: CodeBlockItemSyntax, method: String, domains: Set<String>) -> (FunctionCallExprSyntax, String)? {
-        guard let call = item.item.as(FunctionCallExprSyntax.self),
-              let member = call.calledExpression.as(MemberAccessExprSyntax.self),
+    private func argumentDomainReceiver(_ call: FunctionCallExprSyntax, method: String, domains: Set<String>) -> String? {
+        guard let member = call.calledExpression.as(MemberAccessExprSyntax.self),
               member.declName.baseName.text == method,
               let receiver = member.base,
               let domain = call.arguments.last, domain.label?.text == "forName",
               isArgumentDomain(domain.expression, domains: domains) else { return nil }
-        return (call, receiver.tokens(viewMode: .sourceAccurate).map(\.text).joined())
+        return receiver.tokens(viewMode: .sourceAccurate).map(\.text).joined()
     }
 
     private func isArgumentDomain(_ expression: ExprSyntax, domains: Set<String>) -> Bool {

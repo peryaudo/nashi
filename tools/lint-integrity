@@ -17,7 +17,7 @@
 13. No file names one of the two old rule files whose rules PROMPT.md and the agent definitions now state.
 14. The harness, tools, .claude and Makefile have no JavaScript files or Node invocations.
 15. An item branch carries no changes to the nightly's varying lists.
-16. A public probe that sets AppleLanguages in the argument domain removes the override (ADR-0227).
+16. A public probe that sets AppleLanguages in the argument domain restores the saved domain (ADR-0227).
 
     tools/lint-integrity                         run the self-test, then check this tree (make check)
     tools/lint-integrity --self-test             run the self-test only
@@ -696,7 +696,7 @@ def check_probe_process_state(errors, root):
             if not isinstance(lines, list) or any(type(line) is not int or line < 1 for line in lines):
                 raise CannotCheck("%s: invalid unremovedAppleLanguages in the swift-decls report" % path)
             for line in lines:
-                errors.append("%s:%d: remove the AppleLanguages override from the UserDefaults argument domain before returning (ADR-0227)"
+                errors.append("%s:%d: restore the saved UserDefaults argument domain after overriding AppleLanguages (ADR-0227)"
                               % (path, line))
 
 
@@ -945,30 +945,38 @@ class SelfTest(unittest.TestCase):
         check_public_symbols(errors, self.root, reports)
         return errors
 
-    def test_public_probe_must_remove_its_argument_domain_language_override(self):
+    def test_public_probe_must_restore_its_argument_domain_after_a_language_override(self):
         base = "conformance/probes/Foundation/Defaults/"
         domain = "forName: UserDefaults.argumentDomain"
         override = 'defaults.setVolatileDomain(["AppleLanguages": ["fr"]], %s)' % domain
         remove = "defaults.removeVolatileDomain(%s)" % domain
+        save = "let saved = defaults.volatileDomain(%s)" % domain
+        restore = "defaults.setVolatileDomain(saved, %s)" % domain
         for name, body in {
-            "Leaking": override + "\n// " + remove,
-            "EarlyRemoval": remove + "\n" + override,
-            "WrongReceiver": override + "\nother.removeVolatileDomain(%s)" % domain,
-            "WrongDomain": override + "\n" + remove.replace("argumentDomain", "registrationDomain"),
-            "Clean": override + "\n" + remove,
-            "Deferred": "defer { " + remove + " }\n" + override,
+            "Leaking": override + "\n// " + restore,
+            "EarlyRestore": save + "\n" + restore + "\n" + override,
+            "LateSave": override + "\n" + save + "\n" + restore,
+            "WrongReceiver": save + "\n" + override + "\n" + restore.replace("defaults.", "other."),
+            "WrongDomain": save + "\n" + override + "\n" + restore.replace("argumentDomain", "registrationDomain"),
+            "Removal": override + "\n" + remove,
+            "DeferredRemoval": "defer { " + remove + " }\n" + override,
+            "Clean": save + "\n" + override + "\n" + restore,
+            "Deferred": save + "\ndefer { " + restore + " }\n" + override,
             "Unrelated": override.replace("AppleLanguages", "OtherKey"),
             "Comment": "// " + override,
         }.items():
             self.swift(base + name + ".swift", "func test() {\n" + body + "\n}\n")
         errors = []
         check_probe_process_state(errors, self.root)
-        message = "remove the AppleLanguages override from the UserDefaults argument domain before returning (ADR-0227)"
+        message = "restore the saved UserDefaults argument domain after overriding AppleLanguages (ADR-0227)"
         self.assertEqual(errors, [
-            base + "EarlyRemoval.swift:4: " + message,
+            base + "DeferredRemoval.swift:4: " + message,
+            base + "EarlyRestore.swift:5: " + message,
+            base + "LateSave.swift:3: " + message,
             base + "Leaking.swift:3: " + message,
-            base + "WrongDomain.swift:3: " + message,
-            base + "WrongReceiver.swift:3: " + message,
+            base + "Removal.swift:3: " + message,
+            base + "WrongDomain.swift:4: " + message,
+            base + "WrongReceiver.swift:4: " + message,
         ])
 
     def test_public_probe_tracks_the_local_argument_domain_and_language_dictionary(self):
@@ -976,20 +984,21 @@ class SelfTest(unittest.TestCase):
         setup = """func test() {
     let defaults = UserDefaults.standard
     let domain = UserDefaults.argumentDomain
-    var arguments = defaults.volatileDomain(forName: domain)
+    let saved = defaults.volatileDomain(forName: domain)
+    var arguments = saved
     arguments["AppleLanguages"] = ["fr"]
 """
         override = "    defaults.setVolatileDomain(arguments, forName: domain)\n"
-        remove = "    defaults.removeVolatileDomain(forName: domain)\n"
+        restore = "    defaults.setVolatileDomain(saved, forName: domain)\n"
         self.swift(base + "Leaking.swift", setup + override + "}\n")
-        self.swift(base + "Clean.swift", setup + override + remove + "}\n")
-        self.swift(base + "Deferred.swift", setup + "    defer { " + remove.strip() + " }\n" + override + "}\n")
+        self.swift(base + "Clean.swift", setup + override + restore + "}\n")
+        self.swift(base + "Deferred.swift", setup + "    defer { " + restore.strip() + " }\n" + override + "}\n")
         self.swift(base + "OtherDomain.swift", setup.replace("UserDefaults.argumentDomain", "UserDefaults.registrationDomain") + override + "}\n")
         self.swift(base + "OtherKey.swift", setup.replace("AppleLanguages", "OtherKey") + override + "}\n")
         errors = []
         check_probe_process_state(errors, self.root)
         self.assertEqual(errors, [
-            base + "Leaking.swift:7: remove the AppleLanguages override from the UserDefaults argument domain before returning (ADR-0227)",
+            base + "Leaking.swift:8: restore the saved UserDefaults argument domain after overriding AppleLanguages (ADR-0227)",
         ])
 
     def test_public_probe_process_state_requires_regular_swift_files(self):
