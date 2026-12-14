@@ -704,7 +704,9 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   appears as `0.3`. The square root of 2 and one third retain 16 significant
   digits (`e6_value_double_fraction_digits`). For Floats, one third and the
   square root of 2 appear as `0.3333333` and `1.414214`, and the Float immediately
-  above 1 appears as `1` (`e6_value_float_fraction_digits`). The large Float samples
+  above 1 appears as `1`. The sampled Float just below 1 in magnitude
+  on the negative side appears as `-0.9999999`
+  (`e6_value_float_fraction_digits`). The large Float samples
   use seven significant digits in scientific notation, except that 10^7 appears
   as `10000000` (`e6_value_float_large`). In all three probes, boxed and native
   values agree, and the user-info text retains the more precise floating-point
@@ -807,9 +809,9 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
 ## Not probed
 
 - The localized precision for other large fractional values under Cocoa code
-  2048. Nashi rounds to the nearest whole number, with ties going to even,
-  when the difference fits within half a unit at the whole number's decimal
-  precision (seven significant digits for Float and sixteen for Double).
+  2048. Nashi rounds a Double to the nearest whole number, with ties going to
+  even, when the difference fits within half a unit at the whole number's
+  sixteen-digit decimal precision. Floats use seven significant digits.
   Samples around `999999999999999.25`, `1000000000000001.5` and
   `1000000.25 as Float` would distinguish the precision and tie rules.
 

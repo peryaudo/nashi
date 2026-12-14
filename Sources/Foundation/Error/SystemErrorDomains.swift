@@ -225,7 +225,7 @@ internal enum SystemErrorDomains {
             if let integer = Int64(exactly: number) {
                 return String(integer)
             }
-            if let significantDigits {
+            if let significantDigits, number is Double {
                 let whole = Int64(value.rounded(.toNearestOrEven))
                 if whole != 0 {
                     let digits = String(whole.magnitude).count
