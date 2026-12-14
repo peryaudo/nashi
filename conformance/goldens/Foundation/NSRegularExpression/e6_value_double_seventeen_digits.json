@@ -1,0 +1,188 @@
+{
+  "probe": "Foundation/NSRegularExpression/e6_value_double_seventeen_digits",
+  "records": [
+    {
+      "key": "native_above_1e16_localized",
+      "kind": "value",
+      "value": "The value 1E+16 is invalid."
+    },
+    {
+      "key": "native_above_1e16_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 1E+16 is invalid.\" UserInfo={NSInvalidValue=10000000000000002}"
+    },
+    {
+      "key": "native_above_1e16_failureReason",
+      "kind": "value",
+      "value": "The value 1E+16 is invalid."
+    },
+    {
+      "key": "boxed_above_1e16_localized",
+      "kind": "value",
+      "value": "The value 1E+16 is invalid."
+    },
+    {
+      "key": "boxed_above_1e16_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 1E+16 is invalid.\" UserInfo={NSInvalidValue=10000000000000002}"
+    },
+    {
+      "key": "boxed_above_1e16_failureReason",
+      "kind": "value",
+      "value": "The value 1E+16 is invalid."
+    },
+    {
+      "key": "native_2p54_localized",
+      "kind": "value",
+      "value": "The value 1.801439850948198E+16 is invalid."
+    },
+    {
+      "key": "native_2p54_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 1.801439850948198E+16 is invalid.\" UserInfo={NSInvalidValue=18014398509481984}"
+    },
+    {
+      "key": "native_2p54_failureReason",
+      "kind": "value",
+      "value": "The value 1.801439850948198E+16 is invalid."
+    },
+    {
+      "key": "boxed_2p54_localized",
+      "kind": "value",
+      "value": "The value 1.801439850948198E+16 is invalid."
+    },
+    {
+      "key": "boxed_2p54_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 1.801439850948198E+16 is invalid.\" UserInfo={NSInvalidValue=18014398509481984}"
+    },
+    {
+      "key": "boxed_2p54_failureReason",
+      "kind": "value",
+      "value": "The value 1.801439850948198E+16 is invalid."
+    },
+    {
+      "key": "native_5e16_localized",
+      "kind": "value",
+      "value": "The value 5E+16 is invalid."
+    },
+    {
+      "key": "native_5e16_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 5E+16 is invalid.\" UserInfo={NSInvalidValue=50000000000000000}"
+    },
+    {
+      "key": "native_5e16_failureReason",
+      "kind": "value",
+      "value": "The value 5E+16 is invalid."
+    },
+    {
+      "key": "boxed_5e16_localized",
+      "kind": "value",
+      "value": "The value 5E+16 is invalid."
+    },
+    {
+      "key": "boxed_5e16_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 5E+16 is invalid.\" UserInfo={NSInvalidValue=50000000000000000}"
+    },
+    {
+      "key": "boxed_5e16_failureReason",
+      "kind": "value",
+      "value": "The value 5E+16 is invalid."
+    },
+    {
+      "key": "native_below_1e17_localized",
+      "kind": "value",
+      "value": "The value 9.999999999999998E+16 is invalid."
+    },
+    {
+      "key": "native_below_1e17_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 9.999999999999998E+16 is invalid.\" UserInfo={NSInvalidValue=99999999999999984}"
+    },
+    {
+      "key": "native_below_1e17_failureReason",
+      "kind": "value",
+      "value": "The value 9.999999999999998E+16 is invalid."
+    },
+    {
+      "key": "boxed_below_1e17_localized",
+      "kind": "value",
+      "value": "The value 9.999999999999998E+16 is invalid."
+    },
+    {
+      "key": "boxed_below_1e17_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 9.999999999999998E+16 is invalid.\" UserInfo={NSInvalidValue=99999999999999984}"
+    },
+    {
+      "key": "boxed_below_1e17_failureReason",
+      "kind": "value",
+      "value": "The value 9.999999999999998E+16 is invalid."
+    },
+    {
+      "key": "native_negative_above_1e16_localized",
+      "kind": "value",
+      "value": "The value -1E+16 is invalid."
+    },
+    {
+      "key": "native_negative_above_1e16_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value -1E+16 is invalid.\" UserInfo={NSInvalidValue=-10000000000000002}"
+    },
+    {
+      "key": "native_negative_above_1e16_failureReason",
+      "kind": "value",
+      "value": "The value -1E+16 is invalid."
+    },
+    {
+      "key": "boxed_negative_above_1e16_localized",
+      "kind": "value",
+      "value": "The value -1E+16 is invalid."
+    },
+    {
+      "key": "boxed_negative_above_1e16_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value -1E+16 is invalid.\" UserInfo={NSInvalidValue=-10000000000000002}"
+    },
+    {
+      "key": "boxed_negative_above_1e16_failureReason",
+      "kind": "value",
+      "value": "The value -1E+16 is invalid."
+    },
+    {
+      "key": "native_negative_below_1e17_localized",
+      "kind": "value",
+      "value": "The value -9.999999999999998E+16 is invalid."
+    },
+    {
+      "key": "native_negative_below_1e17_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value -9.999999999999998E+16 is invalid.\" UserInfo={NSInvalidValue=-99999999999999984}"
+    },
+    {
+      "key": "native_negative_below_1e17_failureReason",
+      "kind": "value",
+      "value": "The value -9.999999999999998E+16 is invalid."
+    },
+    {
+      "key": "boxed_negative_below_1e17_localized",
+      "kind": "value",
+      "value": "The value -9.999999999999998E+16 is invalid."
+    },
+    {
+      "key": "boxed_negative_below_1e17_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value -9.999999999999998E+16 is invalid.\" UserInfo={NSInvalidValue=-99999999999999984}"
+    },
+    {
+      "key": "boxed_negative_below_1e17_failureReason",
+      "kind": "value",
+      "value": "The value -9.999999999999998E+16 is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc4216f3dc1980738224424e9f41a18dd1089e1ff157631b6f21f893164675b7"
+}
