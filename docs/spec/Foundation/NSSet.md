@@ -1601,7 +1601,7 @@ Not a statement about Apple's behavior.
   `Set`. The coding and key-value members share Foundation's collection infrastructure.
 - The `Foundation/NSSet` entry in `conformance/TARGET_AREAS.txt` makes
   `make conform FILTER=Foundation/NSSet` judge the Nashi target against the public goldens.
-  The target judge reported all 742 public probes passing.
+  The target judge reported `Foundation/NSSet: public 743/743 PASS`.
 - The data overloads of
   [`jsonObject(with:options:)`](https://developer.apple.com/documentation/foundation/jsonserialization/jsonobject(with:options:)-8demi)
   and [`data(withJSONObject:options:)`](https://developer.apple.com/documentation/foundation/jsonserialization/data(withjsonobject:options:))
