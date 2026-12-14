@@ -501,6 +501,7 @@ class AgentLongRunTest(unittest.TestCase):
             else:
                 self.assertEqual(continuations, [])
 
+    @unittest.skip("flaky under a full machine: fails and passes on the same tree (ADR-0161); harness/long-run-test-flaky repairs and re-enables it")
     def test_codex_worker_waits_for_its_run_between_commands(self):
         for sandbox in ("on", "off"):
             with self.subTest(sandbox=sandbox):
@@ -519,6 +520,7 @@ class AgentLongRunTest(unittest.TestCase):
             with self.subTest(sandbox=sandbox):
                 self.run_case(sandbox, "deadline")
 
+    @unittest.skip("flaky under a full machine: fails and passes on the same tree (ADR-0161); harness/long-run-test-flaky repairs and re-enables it")
     def test_codex_session_runs_survive_tool_cleanup(self):
         for sandbox in ("on", "off"):
             for case in ("wait", "early", "deadline"):
