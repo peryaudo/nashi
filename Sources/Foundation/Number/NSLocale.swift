@@ -22,7 +22,7 @@ open class NSLocale: NSObject, NSSecureCoding {
         super.init()
     }
 
-    // NSCoding.md K5, R9 and swift-foundation Locale_ObjC.swift.
+    // docs/spec/Foundation/NSCoding.md K5 records support for secure coding.
     open class var supportsSecureCoding: Bool { true }
 
     @objc(initWithCoder:)
