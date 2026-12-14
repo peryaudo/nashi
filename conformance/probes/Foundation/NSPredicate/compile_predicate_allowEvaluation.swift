@@ -4,6 +4,6 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_NSPredicate_compile_predicate_allowEvaluation(_ r: Recorder) {
-    let _: (NSPredicate) -> () -> Void = NSPredicate.allowEvaluation()
+    let _: (NSPredicate) -> () -> Void = NSPredicate.allowEvaluation
     r.record("compiles", true)
 }
