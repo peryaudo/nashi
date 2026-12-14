@@ -359,7 +359,9 @@ main run loop for a bounded time and allow a range, since firing is timed.
   The target build reports `no such module 'CoreFoundation'` for these probes.
   Foundation can attach a timer to the common set, but it has no public API to add
   a custom mode to that set. The probes need CoreFoundation support on the target
-  to exercise the same common-mode setup as the oracle.
+  to exercise the same common-mode setup as the oracle. Running an ordinary
+  private mode tests delivery outside default mode without testing membership in
+  the common set. R14 and R17 already cover that case.
 
 ### OperationQueue scheduler (Q)
 
@@ -440,6 +442,9 @@ to the host's tick unit and back is exact on every simulator host.
 - D23 Repeating intervals constructed from zero, minus one second, NaN, and both
   infinities: use Q13's delivery observation. D21 separately observes the stride
   conversion for each infinity, and D8 observes conversion of NaN.
+- D24 Schedule with a minus-one-nanosecond interval on a fresh serial queue,
+  a deadline 20 ms ahead, zero tolerance and nil options. If the call returns,
+  record whether any action runs within 0.2 s.
   `dispatch_repeat_interval_zero` and `dispatch_repeat_interval_one_nanosecond`
   reach the cap of two deliveries, and `dispatch_repeat_interval_positive_infinity`
   records one delivery. The other inputs ended the process as described below.
@@ -614,14 +619,6 @@ Probe names below are relative to `Combine/FoundationIntegration`.
 - Subscription mirror children, observable via `Mirror(reflecting: subscription)`.
 - RunLoop repeating delivery after missing several due dates. Block the run-loop thread for
   more than two intervals, then count deliveries before the next interval.
-- DispatchQueue repeating scheduling with an interval of exactly minus one nanosecond.
-  With the same deadline and tolerance as D23, record whether the call returns,
-  whether any action runs within the bounded observation window, or whether the
-  process ends. The implementation currently clamps intervals below one nanosecond.
-- Whether a repeating OperationQueue action can overlap itself on a concurrent queue.
-  Block the first action across several deadlines and record whether a second action
-  starts before the first returns. The implementation allows one outstanding
-  operation per repeating schedule.
 - URLSession.dataTaskPublisher is covered by the separate backlog item.
 
 ## Target results
