@@ -2224,7 +2224,7 @@ class AreaConflictTest(FixConflictTest):
                 self.assertIn(f"{role}:\n{point}\n", call["task"])
 
     def test_open_goal_finding_goes_to_implementer_and_lands_when_closed(self):
-        point = "Landing must verify the implementation against the new golden."
+        point = "The implementation still needs to handle the behavior recorded in the new golden."
         finding = dict(file="Sources/demo.txt", problem="Goal unmet: " + point, where="other", mustFix=True)
         self.scenario({"probe-author": {"output": json.dumps(dict(summary="s", open=[point]))},
                        "reviewer": {"turns": [{"findings": [finding]}]}})
@@ -2237,7 +2237,7 @@ class AreaConflictTest(FixConflictTest):
         self.assertEqual(json.loads(repair["task"].splitlines()[1]), [finding])
 
     def test_open_goal_finding_twice_stops_before_landing(self):
-        point = "Landing must verify the implementation against the new golden."
+        point = "The implementation still needs to handle the behavior recorded in the new golden."
         finding = dict(file="Sources/demo.txt", problem="Goal unmet: " + point, where="other", mustFix=True)
         self.scenario({"probe-author": {"output": json.dumps(dict(summary="s", open=[point]))},
                        "reviewer": {"findings": [finding]}})

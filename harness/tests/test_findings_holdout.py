@@ -297,6 +297,50 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
         self.assertEqual(len(prompts(out, "nashi-implementer")), 2)
         self.assert_no_leak(out)
 
+    def test_open_point_naming_a_holdout_probe_stops_before_implementation(self):
+        check = runpy.run_path(os.path.join(HARNESS, "run-flow"))["Driver"].names_holdout
+
+        class OpenPointSteps(ReviewSteps):
+            names_holdout = check
+
+            def answer(self, role, prompt):
+                if role == "nashi-probe-author":
+                    return dict(summary="Committed", open=[FINDINGS[0]["problem"]])
+                return super().answer(role, prompt)
+
+        steps = OpenPointSteps(os.path.join(WORKFLOWS, "area.py"),
+                               dict(root=self.root, findings=[], unwritten=False))
+        with patch.dict(check.__globals__, ROOT=Path(self.root)):
+            out = steps.run(AREA_ARGS)
+        self.assertEqual(out["result"]["status"], "stuck")
+        self.assertEqual(out["result"]["reason"], "an open goal point names a holdout probe")
+        self.assertEqual(len(prompts(out, "nashi-probe-author")), 1)
+        self.assertEqual(prompts(out, "nashi-implementer"), [])
+        self.assertEqual(prompts(out, "nashi-reviewer"), [])
+
+    def test_reviewer_defers_implementer_open_point_to_landing_judges(self):
+        point = "The landing judges must verify the affected modules."
+        test = self
+
+        class LandingPointSteps(ReviewSteps):
+            def answer(self, role, prompt):
+                if role == "nashi-implementer":
+                    return dict(summary="Committed", open=[point])
+                if role == "nashi-reviewer":
+                    test.assertIn(f"implementer:\n{point}\n", prompt)
+                    test.assertIn("Defer an open point whose only remaining requirement is verification "
+                                  "by the landing judges.", prompt)
+                return super().answer(role, prompt)
+
+        steps = LandingPointSteps(os.path.join(WORKFLOWS, "fix.py"),
+                                  dict(root=self.root, findings=[], unwritten=False))
+        out = steps.run(FIX_ARGS)
+        self.assertEqual(out["result"]["status"], "landed")
+        self.assertEqual(steps.reviews, 1)
+        self.assertEqual([event["command"] for event in out["events"]
+                          if event.get("command", "").startswith("harness/land ")],
+                         ["harness/land Foundation/NSSet"])
+
     def test_a_code_finding_naming_a_public_probe_a_holdout_file_shares_its_name_with_reaches_the_implementer(self):
         twin = {"file": "Sources/Foundation/NSSet.swift", "line": 4, "problem": "fails the public probe %s" % TWIN, "mustFix": True, "where": "code"}
         for path, args in self.cases():

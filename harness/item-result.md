@@ -85,9 +85,11 @@ with the role that reported it and gives the list to every later
 implementer and reviewer. An open point by itself never stops the run.
 
 The reviewer receives the backlog goal as printed by `tools/next-work`.
-It checks each open point against the diff and judges' results and raises
-a goal finding for each point the branch as it would land still leaves
-open. Points a later phase closed get no finding.
+It checks each open point against the diff and any available judge results
+and raises a goal finding for each concrete gap the evidence shows.
+Points a later phase closed get no finding. When only verification by
+the landing judges remains, the reviewer defers the point to landing.
+The landing judges run after review.
 A must-fix finding with `where` set to `other` and problem text starting
 with `Goal unmet: ` goes to the implementer after the holdout-name check.
 If two consecutive reviews have such a finding, the flow ends `stuck`

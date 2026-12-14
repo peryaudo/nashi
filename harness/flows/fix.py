@@ -543,7 +543,11 @@ class Item:
                 "below the repository root, with the Write tool, as harness/review-findings.md states.")
         task = with_history(task, "Earlier reviews and implementer answers:",
                             ("\n".join(exchange) for exchange in self.review_history))
-        task = self.with_open_points(task)
+        if self.open_points:
+            task = self.with_open_points(task)
+            task += ("\nDefer an open point whose only remaining requirement is verification by the landing judges. "
+                     "The judges run after review. Report any concrete gap the available evidence shows in the branch "
+                     "as a must-fix Goal unmet: finding.")
         review = self.steps.agent("nashi-reviewer", f"{task}\nGoal of the item: {self.goal}\nITEM: {self.item}",
                                   self.phase, f"review {self.reviews}: {self.item}", REVIEW, validate=review_error)
         findings = review["findings"]
