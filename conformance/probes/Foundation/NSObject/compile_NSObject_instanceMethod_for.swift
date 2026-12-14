@@ -4,7 +4,7 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_NSObject_compile_NSObject_instanceMethod_for(_ r: Recorder) {
-    let f = { (s: Selector) in NSObject.instanceMethod(for: s) }
+    let f: (Selector?) -> IMP? = { NSObject.instanceMethod(for: $0) }
     _ = f
     r.record("compiled", true)
 }

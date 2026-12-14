@@ -103,14 +103,14 @@ iOS 2.0 as the introduction. Each entry names a compile probe of `Foundation/NSO
 
 | Entry | Page | Probe id (`Foundation/NSObject/…`) | What the probe names, without calling it |
 |---|---|---|---|
-| `NSObject.doesNotRecognizeSelector(_:)` | [Odnr] | `compile_NSObject_doesNotRecognizeSelector` | the instance method, as `(Selector?) -> Void` |
-| `NSObject.forwardingTarget(for:)` | [Ofwd] | `compile_NSObject_forwardingTarget_for` | the instance method, as `(Selector?) -> Any?` |
+| `NSObject.doesNotRecognizeSelector(_:)` | [Odnr] | `compile_NSObject_doesNotRecognizeSelector` | the instance method, as `(NSObject) -> (Selector) -> Void` |
+| `NSObject.forwardingTarget(for:)` | [Ofwd] | `compile_NSObject_forwardingTarget_for` | the instance method, as `(NSObject, Selector) -> Any?` |
 | `NSObject.initialize()` | [Oinit] | `compile_NSObject_initialize` | the class method, as `() -> Void` |
 | `NSObject.load()` | [Oload] | `compile_NSObject_load` | the class method, as `() -> Void` |
-| `NSObject.method(for:)` | [Oimp] | `compile_NSObject_method_for` | the instance method, as `(Selector?) -> IMP?` |
+| `NSObject.method(for:)` | [Oimp] | `compile_NSObject_method_for` | the instance method, as `(NSObject, Selector?) -> IMP?` |
 | `NSObject.instanceMethod(for:)` | [OimpI] | `compile_NSObject_instanceMethod_for` | the class method, as `(Selector?) -> IMP?` |
-| `NSObject.resolveClassMethod(_:)` | [OresC] | `compile_NSObject_resolveClassMethod` | the class method, as `(Selector?) -> Bool` |
-| `NSObject.resolveInstanceMethod(_:)` | [OresI] | `compile_NSObject_resolveInstanceMethod` | the class method, as `(Selector?) -> Bool` |
+| `NSObject.resolveClassMethod(_:)` | [OresC] | `compile_NSObject_resolveClassMethod` | the class method, as `(Selector) -> Bool` |
+| `NSObject.resolveInstanceMethod(_:)` | [OresI] | `compile_NSObject_resolveInstanceMethod` | the class method, as `(Selector) -> Bool` |
 
 Each probe has the form of the existing compile probes of the area (for example
 `compile_NSObject_isSubclass_of.swift`). It holds a closure of the stated function type, whose body
@@ -125,9 +125,10 @@ abandoned branch supplied the eight Root compile probes.
 - Oracle answer (U2). Swift source can name both `NSObject.initialize()` and `NSObject.load()`
   in the closures listed above. The goldens for `compile_NSObject_initialize` and
   `compile_NSObject_load` each record `compiled` = `true` [G].
-- Oracle answer (U3). Swift source can name `IMP?` with the imports Foundation and ProbeKit
-  and without a separate ObjectiveC import. The goldens for `compile_NSObject_method_for`
-  and `compile_NSObject_instanceMethod_for` each record `compiled` = `true` [G].
+- Unspecified: confirm with the oracle (U3). Can Swift source with only Foundation and ProbeKit
+  imported name `IMP?` and type-check both method calls with a `Selector?` argument and an
+  `IMP?` result? The two typed probes above record `compiled` = `true` if they build. The prior
+  goldens [G] came from probes that inferred the return type and never named `IMP`.
 
 ## D3. Compile probes of the `Foundation/NSObject` and `Foundation/KVC` entries
 
