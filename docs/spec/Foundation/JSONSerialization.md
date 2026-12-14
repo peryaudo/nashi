@@ -207,17 +207,27 @@ The names below refer to public goldens in this area.
 - `write_repaired_utf16` records the replacement character as its three
   UTF-8 bytes in the JSON string.
 
+## Pending oracle observations
+
+- Writer validity probes test a number inside 511 arrays and an empty array
+  at depths 511 through 513. Together with the recorded scalar cases at
+  depths 512 and 513, these distinguish counting containers from counting
+  the scalar leaf.
+- Custom open output streams return zero or −1, each with and without a
+  stream error. The probes record the write count, error domain and code,
+  and number of write calls. A stream that first returns zero returns −1
+  on a retry so that it never repeatedly returns zero.
+- The embedded unpaired UTF-16 probe first records the code units stored
+  by NSString. It calls the writer only if the original surrogate is
+  present and records bytes or the error domain and code. Oracle result
+  `001797237557518-f200aba7` reported disagreement across three runs for
+  the discarded lone-surrogate probe. The repaired UTF-16 control covers
+  the writer after repair. The planner needs to queue the follow-up to
+  verify repeatability and restore stable coverage for a preserved
+  surrogate.
+
 ## Not probed
 
-- Writing an NSString that still contains an unpaired surrogate needs
-  a follow-up. Oracle result `001797237557518-f200aba7` reported
-  disagreement across three runs. The repaired UTF-16 control above
-  covers the writer once the input is valid Unicode.
-- The writer's exact validity boundary needs calls with 511 arrays around a
-  number and with 512 arrays ending in an empty array. The implementation
-  counts each visited value, including a scalar leaf, against its depth limit.
-- Stream write failures beyond fixed-buffer exhaustion need a custom open
-  output stream returning zero or −1, with and without a stream error.
 - Array EOF following an opening bracket and whitespace, and an exponent
   ending immediately after its marker, need diagnostics recorded separately.
 - D2 thread safety has no probe because a single deterministic record
