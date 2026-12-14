@@ -644,6 +644,8 @@ All probe names in this section are under `Foundation/Locale`.
 - U26. `compile_NSLocale_supportsSecureCoding` confirms that the class property is readable
   as a `Bool`. `nslocale_secure_coding` records secure coding support, identity-preserving copy,
   and the keyed archive field `NS.identifier` for an explicitly initialized reference.
+  `compile_NSLocale_copy_with` and `compile_NSLocale_encode_with` confirm direct
+  calls to `copy(with:)` and `encode(with:)`.
   `nslocale_secure_coding_bridged_fixed` records the class list `NSLocale`,
   `NSObject` and the identifier `en_GB@calendar=japanese`. The decoded value
   equals the original fixed locale. `nslocale_secure_coding_bridged_current`
