@@ -433,7 +433,12 @@ Records named below are public goldens under `conformance/goldens/Foundation/NSP
   then 99 and 100. `raw_expression` records 0 through 7, then 13, 14, 15, 19, and 20, all
   in declaration order. Each accepts the first value after its highest known case and
   `UInt.max`. `raw_options` records 1, 2, and 4, and preserves all bits of `UInt.max`.
-  These values take precedence over the ordinals in [CL].
+  These values take precedence over the ordinals in [CL]. The documented enum shape
+  (see “The declarations” and [CP], [KP], [X]) and the observed acceptance of unnamed
+  raw values both apply to the four types. The raw-value probes establish the latter.
+  A switch over the known cases with an `@unknown default` accommodates unnamed values
+  in Swift 6, but that switch syntax alone does not distinguish an imported enum from
+  a struct whose static members can be used as expression patterns.
 - P1–P4. The `format_*` operator records show symbolic equality and ordering and uppercase
   word operators. `parser_reordered_options` canonicalizes `[dc]` to `[cd]` and
   `parser_unknown_option` omits the unknown flag. `format_quantifiers` uses `ANY` for
@@ -505,7 +510,12 @@ Records named below are public goldens under `conformance/goldens/Foundation/NSP
   `function_*` records give one result per predefined function, including the
   `randomn:` name in `function_random_bound` and the return classes for time and randomness.
   `expression_object_selector_arguments` records object arguments in source order at
-  arities zero through three. `expression_object_selector_nil` records nil for the empty
+  arities zero through three. Pending oracle measurement:
+  `expression_string_selector_availability` uses the public
+  [`responds(to:)`](https://developer.apple.com/documentation/objectivec/nsobjectprotocol/responds(to:))
+  API to check whether an NSString receiver exposes its prefix, suffix, uppercase, and
+  lowercase selectors independently of predicate evaluation.
+  `expression_object_selector_nil` records nil for the empty
   argument and a nonnil result from the same selector for the nonempty argument.
   `expression_object_selector_four_arguments` records successful evaluation, the
   returned object, and all four distinct object arguments in source order.
