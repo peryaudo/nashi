@@ -373,7 +373,10 @@ Probe identifiers below are relative to `Foundation/Decimal`.
   the unit bases 1 and −1 retain their signs and have exponent zero. At −1001
   those bases also retain their signs, and at −1000 the result for −1 is 1
   (`pow_int_min_plus_one_base_one`, `pow_int_min_plus_one_base_minus_one`,
-  `pow_negative_thousand_unit_bases`).
+  `pow_negative_thousand_unit_bases`). At `Int.min + 1`, zero, NaN, 2 and 0.5 give NaN, as do
+  zero and NaN at `Int.min`, with exponent zero
+  (`pow_int_min_plus_one_base_zero`, `…_base_nan`, `…_base_two`, `…_base_half`,
+  `pow_int_min_of_zero`, `pow_int_min_of_nan`); for other bases at `Int.min` see E5.
 - U15 and U16. The tested integer initializers preserve their exact values,
   including signed minima and unsigned maxima. The exact initializer also
   accepts the full tested Int128 and UInt128 extremes
@@ -410,9 +413,9 @@ Probe identifiers below are relative to `Foundation/Decimal`.
   process (E5). The bases 1 and −1 are asked one step above it, each in a probe of its own
   (`pow_int_min_plus_one_base_one`, `pow_int_min_plus_one_base_minus_one`), and at −1001 and
   −1000 (`pow_negative_thousand_unit_bases`; U14). Whether what ends the process depends on the
-  base is asked with 0, NaN, 2 and 0.5 at `Int.min`, each in a probe of its own so that each
-  runs in its own oracle process (`pow_int_min_of_zero`, `pow_int_min_of_nan`,
-  `pow_int_min_of_two`, `pow_int_min_of_half`), and with the same bases one step above it
+  base was asked with 0, NaN, 2 and 0.5 at `Int.min`, each in a probe of its own so that each
+  ran in its own oracle process (`pow_int_min_of_zero`, `pow_int_min_of_nan`; the probes for 2
+  and 0.5 ended the process and were discarded, E5), and with the same bases one step above it
   (`pow_int_min_plus_one_base_zero`, `…_base_nan`, `…_base_two`, `…_base_half`).
 - How a user's `switch` over the two enumerations compiles is asked with every named case,
   once with `@unknown case _` and once with `@unknown default`
@@ -491,15 +494,17 @@ E4. `NSDecimalRound` of zero or NaN at scale `Int.min + 1`.
 - Bounded by `nsdecimalround_scale_minus_100000_zero_nan` (same values, a nearer scale).
 
 E5. `pow(_:_:)` with the exponent `Int.min`.
-- Recorded call (oracle run of 2026-12-13; the probes `pow_int_min_base_one` and
-  `pow_int_min_base_minus_one` were discarded): the free function `pow(x, Int.min)`, one
-  probe with `x` equal to `Decimal(1)` and one with `Decimal(-1)`. It has no receiver state;
-  nothing preceded the call. Each probe ended the process.
-- Both terminations used `Int.min`. The observations do not establish whether
-  the precondition depends on the base; `pow_int_min_of_zero`, `pow_int_min_of_nan`,
-  `pow_int_min_of_two` and `pow_int_min_of_half` ask it.
-- Bounded by `pow_int_min_plus_one_base_one`, `pow_int_min_plus_one_base_minus_one` (one
-  step above) and `pow_negative_thousand_unit_bases`.
+- Recorded calls (oracle runs of 2026-12-13; the probes `pow_int_min_base_one`,
+  `pow_int_min_base_minus_one`, `pow_int_min_of_two` and `pow_int_min_of_half` were
+  discarded): the free function `pow(x, Int.min)`, one probe each with `x` equal to
+  `Decimal(1)`, `Decimal(-1)`, `Decimal(2)` and 0.5 (parsed from `"0.5"` with `en_US_POSIX`).
+  It has no receiver state; nothing preceded the call. Each probe ended the process.
+- Precondition: the exponent is `Int.min` and the base is a number other than zero. Zero and
+  NaN bases returned NaN (`pow_int_min_of_zero`, `pow_int_min_of_nan`); of the other bases only
+  1, −1, 2 and 0.5 were observed.
+- Bounded by those two probes, by `pow_int_min_plus_one_base_one`,
+  `pow_int_min_plus_one_base_minus_one`, `…_base_two`, `…_base_half`, `…_base_zero` and
+  `…_base_nan` (one step above) and by `pow_negative_thousand_unit_bases`.
 
 ## Implementation notes
 
