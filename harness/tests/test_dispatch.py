@@ -2549,6 +2549,21 @@ fi
         self.assertNotIn(self.repeat, first)
         self.assertIn(self.repeat, second)
 
+    def test_probe_only_landing_diagnostic_stays_out_of_fresh_implementer_task(self):
+        command = "tools/license-check"
+        diagnostic = "conformance/probes/Foundation/Demo/p.swift: missing license"
+        self.scenario({"implementer": {"turns": [{}, {"loseSession": True}]},
+                       "probe-author": {"areas": [ITEM]}})
+        result = self.run_item([dict(self.check, command=command, probes=[], diagnostics=[diagnostic])])
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_route(self.clean + self.repair + self.clean)
+        author, worker = self.calls()[-3:-1]
+        prompt, = json.loads(author["task"].splitlines()[1])
+        self.assertEqual(json.loads(prompt.splitlines()[1]), [[command, diagnostic]])
+        self.assertEqual(worker["mode"], "fresh")
+        self.assertIn("Goal of the item:", worker["task"])
+        self.assertNotIn(diagnostic, worker["task"])
+
     def test_mixed_check_sends_each_worker_its_own_failures(self):
         command = "tools/license-check"
         probe = "conformance/probes/Foundation/Demo/p.swift: missing license"

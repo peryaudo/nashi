@@ -498,7 +498,8 @@ class Item(ItemStart):
                 self.failed_landings += 1
                 if self.failed_landings == MAX_FAILED_LANDINGS:
                     self.stuck(f"{MAX_FAILED_LANDINGS} failed landings, failed differently each time", failure=task)
-                self.last_judge = task
+                if task:
+                    self.last_judge = task
                 return task, probes
             elif status == "judge-changed":
                 paths = land.get("paths")
