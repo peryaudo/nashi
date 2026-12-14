@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_error_boundary_value",
+  "records": [
+    {
+      "key": "native_inside_localized",
+      "kind": "value",
+      "value": "The value 5E+18 is invalid."
+    },
+    {
+      "key": "native_inside_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 5E+18 is invalid.\" UserInfo={NSInvalidValue=5e+18}"
+    },
+    {
+      "key": "boxed_outside_localized",
+      "kind": "value",
+      "value": "The value 2E+19 is invalid."
+    },
+    {
+      "key": "boxed_outside_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 2E+19 is invalid.\" UserInfo={NSInvalidValue=2e+19}"
+    },
+    {
+      "key": "native_negative_inside_localized",
+      "kind": "value",
+      "value": "The value -1E+18 is invalid."
+    },
+    {
+      "key": "native_negative_inside_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value -1E+18 is invalid.\" UserInfo={NSInvalidValue=-1e+18}"
+    },
+    {
+      "key": "boxed_negative_outside_localized",
+      "kind": "value",
+      "value": "The value -1E+19 is invalid."
+    },
+    {
+      "key": "boxed_negative_outside_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value -1E+19 is invalid.\" UserInfo={NSInvalidValue=-1e+19}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8b4359975d74ef311fd485b2742f0b1e006b1cb3374fb50eb5dc854832491e8"
+}

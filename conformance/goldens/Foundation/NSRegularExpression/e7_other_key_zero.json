@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSRegularExpression/e7_other_key_zero",
+  "records": [
+    {
+      "key": "native_double_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value is invalid.\" UserInfo={NSOtherKey=0.0}"
+    },
+    {
+      "key": "boxed_double_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value is invalid.\" UserInfo={NSOtherKey=0.0}"
+    },
+    {
+      "key": "native_float_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value is invalid.\" UserInfo={NSOtherKey=0.0}"
+    },
+    {
+      "key": "boxed_float_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value is invalid.\" UserInfo={NSOtherKey=0.0}"
+    },
+    {
+      "key": "native_negative_double_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value is invalid.\" UserInfo={NSOtherKey=0.0}"
+    },
+    {
+      "key": "boxed_negative_double_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value is invalid.\" UserInfo={NSOtherKey=0.0}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5eaff90cad34c3a4faa987f8872de2ba1300fb7124f8fd5a5e5c13b5c536ce6a"
+}

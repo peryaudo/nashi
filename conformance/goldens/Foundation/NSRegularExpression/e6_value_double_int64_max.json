@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/NSRegularExpression/e6_value_double_int64_max",
+  "records": [
+    {
+      "key": "native_below_localized",
+      "kind": "value",
+      "value": "The value 9.223372036854775E+18 is invalid."
+    },
+    {
+      "key": "native_below_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 9.223372036854775E+18 is invalid.\" UserInfo={NSInvalidValue=9.2233720368547748e+18}"
+    },
+    {
+      "key": "native_below_failureReason",
+      "kind": "value",
+      "value": "The value 9.223372036854775E+18 is invalid."
+    },
+    {
+      "key": "boxed_below_localized",
+      "kind": "value",
+      "value": "The value 9.223372036854775E+18 is invalid."
+    },
+    {
+      "key": "boxed_below_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 9.223372036854775E+18 is invalid.\" UserInfo={NSInvalidValue=9.2233720368547748e+18}"
+    },
+    {
+      "key": "boxed_below_failureReason",
+      "kind": "value",
+      "value": "The value 9.223372036854775E+18 is invalid."
+    },
+    {
+      "key": "native_at_localized",
+      "kind": "value",
+      "value": "The value 9.223372036854776E+18 is invalid."
+    },
+    {
+      "key": "native_at_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 9.223372036854776E+18 is invalid.\" UserInfo={NSInvalidValue=9.2233720368547758e+18}"
+    },
+    {
+      "key": "native_at_failureReason",
+      "kind": "value",
+      "value": "The value 9.223372036854776E+18 is invalid."
+    },
+    {
+      "key": "boxed_at_localized",
+      "kind": "value",
+      "value": "The value 9.223372036854776E+18 is invalid."
+    },
+    {
+      "key": "boxed_at_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 9.223372036854776E+18 is invalid.\" UserInfo={NSInvalidValue=9.2233720368547758e+18}"
+    },
+    {
+      "key": "boxed_at_failureReason",
+      "kind": "value",
+      "value": "The value 9.223372036854776E+18 is invalid."
+    },
+    {
+      "key": "native_above_localized",
+      "kind": "value",
+      "value": "The value 9.223372036854778E+18 is invalid."
+    },
+    {
+      "key": "native_above_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 9.223372036854778E+18 is invalid.\" UserInfo={NSInvalidValue=9.2233720368547779e+18}"
+    },
+    {
+      "key": "native_above_failureReason",
+      "kind": "value",
+      "value": "The value 9.223372036854778E+18 is invalid."
+    },
+    {
+      "key": "boxed_above_localized",
+      "kind": "value",
+      "value": "The value 9.223372036854778E+18 is invalid."
+    },
+    {
+      "key": "boxed_above_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 9.223372036854778E+18 is invalid.\" UserInfo={NSInvalidValue=9.2233720368547779e+18}"
+    },
+    {
+      "key": "boxed_above_failureReason",
+      "kind": "value",
+      "value": "The value 9.223372036854778E+18 is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "331ec6889bd7ad486f2c7fdc2540db6b6af5d5c09dd24fd44f615aeef31a1b45"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/NSRegularExpression/e6_value_positive_zero",
+  "records": [
+    {
+      "key": "native_double_localized",
+      "kind": "value",
+      "value": "The value 0 is invalid."
+    },
+    {
+      "key": "native_double_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 0 is invalid.\" UserInfo={NSInvalidValue=0.0}"
+    },
+    {
+      "key": "native_double_failureReason",
+      "kind": "value",
+      "value": "The value 0 is invalid."
+    },
+    {
+      "key": "boxed_double_localized",
+      "kind": "value",
+      "value": "The value 0 is invalid."
+    },
+    {
+      "key": "boxed_double_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 0 is invalid.\" UserInfo={NSInvalidValue=0.0}"
+    },
+    {
+      "key": "boxed_double_failureReason",
+      "kind": "value",
+      "value": "The value 0 is invalid."
+    },
+    {
+      "key": "native_float_localized",
+      "kind": "value",
+      "value": "The value 0 is invalid."
+    },
+    {
+      "key": "native_float_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 0 is invalid.\" UserInfo={NSInvalidValue=0.0}"
+    },
+    {
+      "key": "native_float_failureReason",
+      "kind": "value",
+      "value": "The value 0 is invalid."
+    },
+    {
+      "key": "boxed_float_localized",
+      "kind": "value",
+      "value": "The value 0 is invalid."
+    },
+    {
+      "key": "boxed_float_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 0 is invalid.\" UserInfo={NSInvalidValue=0.0}"
+    },
+    {
+      "key": "boxed_float_failureReason",
+      "kind": "value",
+      "value": "The value 0 is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eeace3695356063a02142073b6581605b07b24858e249a35c1d3b6ceeb4471d8"
+}
