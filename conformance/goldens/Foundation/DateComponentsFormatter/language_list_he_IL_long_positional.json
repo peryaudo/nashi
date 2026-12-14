@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/language_list_he_IL_long_positional",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["י׳ 2:03:04", "3 י׳ 4:05:01", "4 י׳ 5:06:02", "שבוע 1 ויומיים 3:04", "3 ח׳, 2 שבועות, יומיים ו5 שע׳", "3 שבועות ו6 י׳ 7:08:09", "2 ש′, 3 ח׳, שבוע 1 ו4 י׳ 5:06:07"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "583fa899426a34ba453e2fd964c7ec0123f41b6d5820feb6b1de8a39326e188b"
+}

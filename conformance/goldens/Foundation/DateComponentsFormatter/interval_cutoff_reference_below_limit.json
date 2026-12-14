@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/interval_cutoff_reference_below_limit",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["1d", "5d", "9d", "9d 23h", "10d", "10d", "10d", "10d", "10d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5028666ae70169cf182e10fddf0a9a7a79d7fd19b72d94f84f13addf2fc1d93a"
+}

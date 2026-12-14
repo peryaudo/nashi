@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/language_list_he_IL_long_spellOut_other",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["שש ימ׳, אחת עשרה שעות, שתים עשרה דקות ו-חמש עשרה שניות", "יומיים, אחת שעה, שתי דקות ו-אחת שניה", "שבועיים, חמש ימ׳, תשע שעות ו-אחת דקה", "ארבע שנים, חמש חודשים, שבועיים, שלוש ימ׳, שעתיים, אחת דקה ו-שתי שניות"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af8db99755ff0bd4a1bc85ebd0acff760f57e56b17c4fbb41865f14ead1fd223"
+}

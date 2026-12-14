@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/interval_cutoff_reference_far_below_limit",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["11,574,073d 1h", "11,574,074d", "11,574,074d 1h", "11,574,074d 1h", "11,574,074d 1h", "11,574,074d 1h", "11,574,074d 1h"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80f86b8949021c927ac6b3b997aa62678c6f050ec1e1628b92224593b419cd8e"
+}

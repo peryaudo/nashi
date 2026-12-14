@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_sweep_year_day_after_leap_start",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["360d", "361d", "362d", "363d", "364d", "365d", "1y", "367d", "368d", "369d", "370d", "371d", "372d", "373d", "374d", "375d", "376d", "377d", "378d", "379d", "380d", "381d", "382d", "383d", "384d", "385d", "386d", "387d", "388d", "389d", "390d", "391d", "392d", "393d", "394d", "395d", "396d", "397d", "398d", "399d", "400d", "401d", "402d", "403d", "1y 38d", "1y 39d", "1y 40d", "1y 41d", "1y 42d", "1y 43d", "1y 44d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13f945b3e424d84fd87f555faefba6fa1fbbe7dd31e3dfbe47669343823101fd"
+}

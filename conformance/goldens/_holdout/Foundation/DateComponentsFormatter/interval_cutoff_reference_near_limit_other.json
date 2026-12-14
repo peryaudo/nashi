@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/interval_cutoff_reference_near_limit_other",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["1,200h", "2,376h", "2,398h", "2,400h", "2,400h", "2,400h"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b457af51c1f39f4e0571b84a87cad2781bc85c8d8c70b8f16e7ff7d5abc3b271"
+}

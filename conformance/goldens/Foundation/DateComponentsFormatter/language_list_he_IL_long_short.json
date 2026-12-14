@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/language_list_he_IL_long_short",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["1 יום, שעתיים, 3 דק׳ ו4 שנ׳", "3 ימ׳, 4 שע׳, 5 דק׳ ו1 שנ׳", "4 ימ׳, 5 שע׳, 6 דק׳ ו2 שנ׳", "1 שבוע, יומיים, 3 שע׳ ו4 דק׳", "3 ח׳, שבועיים, יומיים ו5 שע׳", "3 שבועות, 6 ימ׳, 7 שע׳, 8 דק׳ ו9 שנ׳", "שנתיים, 3 ח׳, 1 שבוע, 4 ימ׳, 5 שע׳, 6 דק׳ ו7 שנ׳"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68f90404508fb33dd5f4c6ab6e42bce387f8e3c4318163c7134becf70f6785e6"
+}

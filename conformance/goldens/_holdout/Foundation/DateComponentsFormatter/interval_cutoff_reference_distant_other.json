@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/interval_cutoff_reference_distant_other",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["4,629,629d", "5,787,035d", "5,787,037d", "5,787,037d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06ab4d83c1ec7df7d297e7cba93c7ba3a792ba00885b9041fc40610ec4102da2"
+}
