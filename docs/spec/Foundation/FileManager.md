@@ -290,14 +290,12 @@ types that have no documented extension, has a golden in the U27 and U20 suffix 
 `resource_values_is_package_key`). Those probes also record extensions that are on no list, for
 example `txt`. Where the documentation and a golden disagree (for `framework` the two pages already
 disagree with each other), the golden decides.
-Unspecified: confirm with a probe — for each of the five types without a documented extension,
-whether the candidate name is a package on the oracle (a probe tells `true` from `false` for each
-name; the goldens named above record it).
-
-The implementation holds exactly the classification those goldens record for these extensions
-(directory, last extension, case-insensitive as observed). This table bounds what the
-documentation offers, and the goldens settle each of its entries. An extension that is in neither
-the table nor a golden has no source (see "Package classification").
+`resource_values_package_suffixes` records all five candidate extensions as packages.
+`enumerator_url_documented_package_types` records children skipped for every documented
+extension and `bundle` except `framework`. It visits children under `framework` and the
+`txt` control. The simulator's `framework` result differs from the conformance through
+`pluginBundle` indicated by [D-sysuti]. Its `bundle` result treats the suffix as a package
+even though the documented bundle type does not conform to the package type.
 
 ## Package classification
 
@@ -309,11 +307,11 @@ add declarations through its `Info.plist` in either form of B24.
 `enumerator_url_package_metadata` records that adding `Contents/Info.plist`
 does not make a directory with an unknown extension a package.
 
-The target applies the directory and extension prerequisites. For a directory
-with an extension, both entry points report an unimplemented operation.
-Classification needs a system type registry and access to the running app's
-declarations. U20 and U27 sample the registry, and the target has no app
-bundle metadata.
+Both target entry points share the classification for the documented types, their five
+candidate extensions, and the plain-text control. The classifier uses the last extension,
+ignores case, and applies only to directories. Other nonempty extensions remain
+unimplemented pending a source for the system declarations. The target has no app bundle
+metadata.
 
 The package goldens settle only the extensions and items they name. They are
 not a registry: a list of extensions taken from them would be sized to probe
@@ -340,16 +338,10 @@ what each asks for:
 | Paired app builds with and without the `Info.plist` declaration | A `harness/` item that gives one oracle build the declaration (B24); this area can then add a public and a holdout probe comparing a declared with an undeclared extension. |
 | A relaunch between writing and reading a creation date | A `harness/` item that relaunches the oracle host between the two (see "Not probed"). |
 
-At `main` `f92c5468a` (checked 2026-12-13), `oracle/`, `harness/`, `tools/` and `BACKLOG.md`
-name neither a package type declaration key nor such a relaunch. Both `harness/` items have
-to be planned before another pass over this area can close their findings. Until then, the
-public probes that record the classification of a directory with an extension (the
-`resource_values_package_suffixes*` and `enumerator_url_package_suffixes*` probes among them)
-cannot be expected to pass on a target that answers those directories as unimplemented. Their
-goldens stand as oracle observations. The 14 public traps in the latest target run (see "State
-on the target"), the U42 package post-order probe among them, all come from that answer. They
-ask for no probe repair: a U42 package case needs a package directory, so it cannot avoid the
-classification.
+At `main` `f92c5468a` (checked 2026-12-13), `oracle/`, `harness/`, `tools/` and
+`BACKLOG.md` name neither a package type declaration key nor such a relaunch.
+The broad suffix probes still require a system source. Their goldens stand as oracle
+observations.
 
 `resource_values_is_package_no_extension_or_directory` records `false` for each
 extensionless directory, including the one with `Contents/Info.plist`, and for each
@@ -1600,3 +1592,14 @@ compile-failure record lock. Both TypeIndex entries match main in field
 order and values, and the target list contains the area once. The remaining
 classification requires the system package declarations described under
 "Package classification".
+
+The target judge for the documented package classification reported
+`Foundation/FileManager: public 321/333 PASS (1 FAIL, 11 TRAP)` and the
+long run exited with status 2. The documented-suffix enumeration passed.
+The 11 traps named `URLResourceValues.isPackage` for suffixes outside the
+implemented classification. The build failure recorded for
+`subpaths_symlink_argument` named the `Bundle` caller that passed a Swift
+`Bool` pointer to the public `ObjCBool` overload. The shared compile-failure
+record lock could not be opened.
+After correcting the caller, the focused target rerun of
+`subpaths_symlink_argument` reported `1/1 PASS` and exited with status 0.

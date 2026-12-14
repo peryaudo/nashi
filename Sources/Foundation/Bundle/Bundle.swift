@@ -221,8 +221,8 @@ open class Bundle: NSObject {
     }
 
     private static func isDirectory(_ path: String) -> Bool {
-        var directory = false
-        return FileManager.default.fileExists(atPath: path, isDirectory: &directory) && directory
+        var directory = ObjCBool(false)
+        return FileManager.default.fileExists(atPath: path, isDirectory: &directory) && directory.boolValue
     }
 
     private static func isRegularFile(_ path: String) -> Bool {

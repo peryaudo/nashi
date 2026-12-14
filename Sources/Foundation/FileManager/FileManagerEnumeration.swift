@@ -184,8 +184,16 @@ extension URL {
     }
 
     fileprivate var isPackageDirectory: Bool {
-        guard !pathExtension.isEmpty else { return false }
-        nashiUnimplemented("URLResourceValues.isPackage")
+        // See "Documented package types" in docs/spec/Foundation/FileManager.md.
+        switch pathExtension.lowercased() {
+        case "app", "plugin", "rtfd", "mdimporter", "wdgt", "key", "kth",
+             "scptd", "prefpane", "xpc", "qlgenerator", "appex", "bundle":
+            return true
+        case "", "framework", "txt":
+            return false
+        default:
+            nashiUnimplemented("URLResourceValues.isPackage")
+        }
     }
 }
 
