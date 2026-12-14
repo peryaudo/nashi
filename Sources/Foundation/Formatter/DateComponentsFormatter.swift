@@ -210,13 +210,15 @@ open class DateComponentsFormatter: Formatter, @unchecked Sendable {
             guard remainder > 0,
                   let days = calendar.range(of: .day, in: .month, for: end)?.count
             else { return false }
-            let isLongMonth = days >= 31
-            return remainder <= (isLongMonth ? 4 : 3) || days - remainder <= (isLongMonth ? 2 : 1)
+            let openingWindow = (days + 9) / 10
+            let closingWindow = openingWindow - 2
+            return remainder <= openingWindow || (closingWindow > 0 && days - remainder <= closingWindow)
         case (.year, .day):
             guard remainder > 0,
                   let days = calendar.range(of: .dayOfYear, in: .year, for: end)?.count
             else { return false }
-            return remainder <= (days + 9) / 10 || days - remainder < days / 10
+            let remainingDays = days - remainder
+            return remainder <= (days + 9) / 10 || (remainingDays >= 0 && remainingDays < days / 10)
         case (_, .hour): return remainder < 3 || (22...24).contains(remainder)
         case (_, .minute), (_, .second):
             return remainder < 6 || (55...60).contains(remainder)

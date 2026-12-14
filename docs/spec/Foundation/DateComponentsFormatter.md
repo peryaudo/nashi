@@ -438,10 +438,11 @@ Date pair at the positional mask boundary. After the crash recorded below,
   result where a clock change puts the normalized end into the next month
   before the calendar difference reaches two months. For month/day, a
   31-day end month collapses the first four and last two positive remainders.
-  Shorter end months collapse the first three and the last positive remainder.
+  The sampled 28–30-day end months collapse the first three and the last
+  positive remainder. The Coptic sweeps below extend the length range.
   For year/day, the opening limit is one tenth of the end year rounded up.
-  The closing window begins when the number of days left is strictly less
-  than one tenth of the end year rounded down.
+  The closing window uses the number of days left and one tenth of the end
+  year rounded down. The explicit-start sweeps below bound that comparison.
 
 ## Integer plural coverage for brief and short
 
@@ -491,24 +492,41 @@ For example, Arabic has all six categories, with witnesses at 0, 1, 2, 3,
 Catalan and the other locales with the plain million-multiple `many` rule
 have `one` and `other` in year, and gain `many` in the other units.
 
-## Collapse sweeps awaiting oracle observations
+## Collapse with explicit start dates
 
 The public `_explicit_reference` and `_date_pair` calendar sweeps repeat the
 original month/day and year/day inputs. The first sets `referenceDate` to each
 start before formatting the elapsed interval. The second supplies the same
-start and end directly. Both record strings with collapse enabled and disabled
-to show where each overload changes units.
+start and end directly. For each sampled calendar and time zone, the two
+variants record identical strings with collapse enabled and also with it
+disabled.
 
-The public Coptic month/day sweeps start on day one of month twelve in two
-years. They record the length of month thirteen and visit every day in it,
-from one day before its start through one day after the next month begins.
-The two variants use elapsed intervals with an explicit reference and date
-pairs. The paired collapse
-settings show whether each positive remainder in month thirteen drops the
-month label and what happens at the adjacent boundaries.
+In the Chinese calendar sweep starting February 29, 2000,
+`collapses_sweep_year_day_calendar_chinese_gmt_explicit_reference` and
+`collapses_sweep_year_day_calendar_chinese_gmt_date_pair` collapse the
+closing remainders from 347 through 359 days. Remainders 360 through 383
+retain the year, and the next boundary gives `2y`. The implementation applies
+the year closing window only when the end-year length minus the remainder
+is nonnegative and strictly less than one tenth of that length rounded down.
+
+`collapses_sweep_month_day_coptic_short_month_explicit_reference` and
+`collapses_sweep_month_day_coptic_short_month_date_pair` visit every day of
+Coptic month thirteen in two years, one with a five-day month and one with a
+six-day month. Both overloads collapse `1mo 1d` to `31d` and retain the month
+label for every other sampled remainder. The exact month boundaries retain
+`1mo` and `2mo`.
+
+The implementation uses one tenth of the end month rounded up for the
+opening window. For the closing window it subtracts two from that rounded
+value. A positive result gives the upper limit for the end-month length
+minus the remainder.
+This accounts for the sampled Coptic and longer months.
 
 ## Not probed
 
+- Month/day collapse when the end month has a length between the sampled
+  short and ordinary months. A sweep of each positive remainder in such a
+  month would test the inferred windows between those lengths.
 - Locale-inventory lists in the remaining text styles and arbitrary locale
   keywords. The list inputs exercise script fallback where the formatter
   produces it. The inventory does not establish which labels fall back in
