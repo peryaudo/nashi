@@ -102,7 +102,7 @@ open class JSONSerialization: NSObject {
     }
 
     open class func isValidJSONObject(_ obj: Any) -> Bool {
-        JSONSerializationValue.root(obj, fragments: false) != nil
+        JSONSerializationValue.root(obj, fragments: false)?.hasValidStrings == true
     }
 
     open class func writeJSONObject(
@@ -110,28 +110,31 @@ open class JSONSerialization: NSObject {
     ) -> Int {
         precondition(stream.streamStatus != .notOpen, "JSON output stream must be open")
         do {
-            let data = try data(withJSONObject: obj, options: opt)
-            return data.withUnsafeBytes { raw in
-                let buffer = raw.bindMemory(to: UInt8.self)
-                var offset = 0
-                while offset < buffer.count {
-                    let remaining = buffer.count - offset
-                    let capacity = stream.remainingBufferCapacity ?? remaining
-                    // A nonempty write to an exhausted buffer records ENOMEM.
-                    let length = min(remaining, max(1, capacity))
-                    let bytes = buffer.baseAddress! + offset
-                    var count = stream.write(bytes, maxLength: length)
-                    if count == 0 {
-                        count = stream.write(bytes, maxLength: length)
+            let writer = try makeWriter(for: obj, options: opt)
+            var total = 0
+            for chunk in writer.chunks {
+                let bytes = Array(chunk.utf8)
+                let written = bytes.withUnsafeBufferPointer { buffer in
+                    var offset = 0
+                    while offset < buffer.count {
+                        let remaining = buffer.count - offset
+                        let capacity = stream.remainingBufferCapacity ?? remaining
+                        // A nonempty write to an exhausted buffer records ENOMEM.
+                        let length = min(remaining, max(1, capacity))
+                        let count = stream.write(buffer.baseAddress! + offset, maxLength: length)
+                        if count == 0, stream.hasSpaceAvailable { continue }
+                        guard (1...length).contains(count) else { return false }
+                        offset += count
                     }
-                    guard (1...length).contains(count) else {
-                        error?.pointee = NSError(domain: NSCocoaErrorDomain, code: 512)
-                        return -1
-                    }
-                    offset += count
+                    return true
                 }
-                return offset
+                guard written else {
+                    error?.pointee = NSError(domain: NSCocoaErrorDomain, code: 512)
+                    return -1
+                }
+                total += bytes.count
             }
+            return total
         } catch let failure {
             error?.pointee = failure as NSError
             return 0
@@ -139,12 +142,17 @@ open class JSONSerialization: NSObject {
     }
 
     open class func data(withJSONObject obj: Any, options opt: WritingOptions = []) throws -> Data {
+        let writer = try makeWriter(for: obj, options: opt)
+        return Data(writer.chunks.joined().utf8)
+    }
+
+    private class func makeWriter(for obj: Any, options opt: WritingOptions) throws -> JSONSerializationWriter {
         guard let value = JSONSerializationValue.root(obj, fragments: opt.contains(.fragmentsAllowed)) else {
             preconditionFailure("Invalid object for JSON serialization")
         }
         var writer = JSONSerializationWriter(options: opt)
         try writer.write(value, depth: 0)
-        return Data(writer.text.utf8)
+        return writer
     }
 }
 
@@ -154,6 +162,19 @@ private enum JSONSerializationValue {
     case string(NSString)
     case number(NSNumber)
     case null
+
+    var hasValidStrings: Bool {
+        switch self {
+        case .array(let values):
+            return values.allSatisfy { $0.hasValidStrings }
+        case .object(let members):
+            return members.allSatisfy { jsonString($0.0) != nil && $0.1.hasValidStrings }
+        case .string(let string):
+            return jsonString(string) != nil
+        case .number, .null:
+            return true
+        }
+    }
 
     static func root(_ value: Any, fragments: Bool) -> Self? {
         let object = value as AnyObject
@@ -192,16 +213,22 @@ private enum JSONSerializationValue {
     }
 }
 
+private func jsonString(_ object: NSString) -> String? {
+    let units = (0..<object.length).map { object.character(at: $0) }
+    let string = String(decoding: units, as: UTF16.self)
+    return string.utf16.elementsEqual(units) ? string : nil
+}
+
 private struct JSONSerializationWriter {
     let options: JSONSerialization.WritingOptions
-    var text = ""
+    var chunks: [String] = []
 
     var pretty: Bool { options.contains(.prettyPrinted) }
 
     mutating func write(_ value: JSONSerializationValue, depth: Int) throws {
         switch value {
         case .array(let values):
-            text += "["
+            chunks.append("[")
             for (index, member) in values.enumerated() {
                 separator(index, depth: depth + 1)
                 try write(member, depth: depth + 1)
@@ -211,11 +238,11 @@ private struct JSONSerializationWriter {
             let ordered = options.contains(.sortedKeys) ? members.sorted {
                 String.StandardComparator.localizedStandard.compare($0.0 as String, $1.0 as String) == .orderedAscending
             } : members
-            text += "{"
+            chunks.append("{")
             for (index, member) in ordered.enumerated() {
                 separator(index, depth: depth + 1)
                 try quote(member.0)
-                text += pretty ? " : " : ":"
+                chunks.append(pretty ? " : " : ":")
                 try write(member.1, depth: depth + 1)
             }
             close("}", empty: members.isEmpty, depth: depth)
@@ -223,44 +250,42 @@ private struct JSONSerializationWriter {
             try quote(string)
         case .number(let number):
             if number.isBoolean {
-                text += number.boolValue ? "true" : "false"
+                chunks.append(number.boolValue ? "true" : "false")
             } else if number is NSDecimalNumber {
-                text += number.stringValue
+                chunks.append(number.stringValue)
             } else {
                 switch number.contents {
-                case .float, .double: text += String(format: "%.17g", number.doubleValue)
-                default: text += number.stringValue
+                case .float, .double: chunks.append(String(format: "%.17g", number.doubleValue))
+                default: chunks.append(number.stringValue)
                 }
             }
         case .null:
-            text += "null"
+            chunks.append("null")
         }
     }
 
     mutating func separator(_ index: Int, depth: Int) {
-        if index > 0 { text += "," }
+        if index > 0 { chunks.append(",") }
         if pretty { newline(depth) }
     }
 
     mutating func close(_ token: String, empty: Bool, depth: Int) {
         if pretty {
-            if empty { text += "\n" }
+            if empty { chunks.append("\n") }
             newline(depth)
         }
-        text += token
+        chunks.append(token)
     }
 
     mutating func newline(_ depth: Int) {
-        text += "\n" + String(repeating: "  ", count: depth)
+        chunks.append("\n" + String(repeating: "  ", count: depth))
     }
 
     mutating func quote(_ object: NSString) throws {
-        let units = (0..<object.length).map { object.character(at: $0) }
-        let string = String(decoding: units, as: UTF16.self)
-        guard string.utf16.elementsEqual(units) else {
+        guard let string = jsonString(object) else {
             throw NSError(domain: NSCocoaErrorDomain, code: 3852)
         }
-        text += "\""
+        var text = "\""
         for scalar in string.unicodeScalars {
             switch scalar.value {
             case 0x22: text += "\\\""
@@ -278,5 +303,6 @@ private struct JSONSerializationWriter {
             }
         }
         text += "\""
+        chunks.append(text)
     }
 }

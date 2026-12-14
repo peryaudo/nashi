@@ -229,20 +229,30 @@ The names below refer to public goldens in this area.
   `read_stream_negative_with_error` also records one read attempt and no
   debug description.
 
-## Awaiting oracle observations
-
-- `read_stream_error_after_value` delivers a complete array and then offers
-  a failed read with a stream error. It records whether that read happened
-  and whether parsing returned the array or threw an error.
-- `write_stream_two_zero_writes` returns zero on its first two write calls.
-  It records whether the writer makes another attempt and delivers the bytes.
-- `write_key_with_unpaired_utf16` records the dictionary's stored key code
-  units and, if the unpaired surrogate survived key insertion, the resulting
-  bytes or error from writing the dictionary.
-- `validity_with_unpaired_utf16` checks the validity of an array containing an
-  NSString after confirming that the string retains the unpaired surrogate.
+- `read_stream_error_after_value` records that a failed read after the bytes
+  of a complete array still throws Cocoa error 3840. The underlying error is
+  the one supplied by the stream.
+- `write_stream_two_zero_writes` records five write calls when the first two
+  return zero. Writing `[1]` succeeds with all three bytes, a return of 3,
+  and no error.
+- `write_key_with_unpaired_utf16` records the original code units
+  `[0x0061, 0xD800, 0x0062]` in the stored dictionary key and Cocoa error
+  3852 when writing the dictionary.
+- `validity_with_unpaired_utf16` records false for an array containing an
+  NSString that retains those same code units.
 
 ## Not probed
+
+- The write call lengths and payloads for compact `[123,"abc"]` and the
+  same array with `prettyPrinted` would establish output chunk boundaries.
+  The writer currently sends punctuation, formatting, and values as they are
+  encoded. A stream returning zero while reporting no space available,
+  then accepting the next write, would establish whether to retry in that
+  state. The writer currently retries zero while the stream reports space.
+- A dictionary with an unpaired surrogate in its stored key has a write
+  observation above. Calling `isValidJSONObject` on the same dictionary
+  would directly test validity for that key. Validity currently requires
+  well-formed UTF-16 in both keys and values.
 
 - Array EOF following an opening bracket and whitespace, and an exponent
   ending immediately after its marker, need diagnostics recorded separately.
