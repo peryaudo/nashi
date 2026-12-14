@@ -11,8 +11,7 @@ and for the class `NSExtensionItem` (attachments, the two attributed strings, `u
 three keys) (BACKLOG.md `## M4`, ADR-0142 Decision 2). Every statement under "Documented behavior"
 is an own-words summary of the cited page; nothing is quoted. "Unspecified: confirm with a probe"
 lists what the pages leave open, each item with the inputs that tell the possible answers apart.
-No golden of this area exists yet, so this memo states no oracle answer; "Oracle answers" stays
-empty until the probe author's probes have goldens.
+The public oracle recordings used by the implementation are listed under "Oracle answers".
 
 The reference pages frame item providers around drag and drop, the pasteboard and app extensions,
 which a headless process cannot show. What a probe can observe is the provider inside one process:
@@ -96,25 +95,26 @@ answered 404); the conformances are documented only by the "Conforming Types" li
 
 ### What Nashi declares
 
-`Sources/Foundation/ItemProvider/NSItemProvider.swift` declares every entry above that needs a
-declaration, each body `nashiUnimplemented("<Type.member>")`: the two classes as `open` subclasses
-of `NSObject` exported to Objective-C under their own names, the two `@objc` protocols (the
-instance `writableTypeIdentifiersForItemProvider` and both visibility methods `optional`, as [W]
-declares them), the generic forms of `canLoadObject`, `loadObject` and `registerObject(ofClass:…)`
-in an extension, and the conformances of the five classes as extensions in the same file, with the
-four required members of each (`NSMutableString` gets them from `NSString`).
+The item provider and extension item are open NSObject subclasses with their Objective-C class names.
+The writing protocol exports its three optional requirements to Objective-C. The generic
+forms of `canLoadObject`, `loadObject` and `registerObject(ofClass:…)` bridge their Swift
+value types through the protocol-conforming classes. NSMutableString inherits the string
+conformances from NSString.
 
 Notes on the shapes:
 
-- `NSItemProviderRepresentationVisibility` must be an `@objc` enumeration because optional
-  requirements of the `@objc` protocol return it; its `rawValue` and `init(rawValue:)` are declared
-  explicitly with unimplemented bodies, since no page gives the raw values (U-R1). `group` is
-  marked unavailable on iOS, as [Vis] lists it for macOS only. `NSItemProvider.ErrorCode` likewise
-  declares `RawRepresentable` by hand (U-R2).
+- The imported Objective-C visibility enum preserves unlisted raw values and can be returned by
+  the optional writing requirements. `group` is marked unavailable on iOS, as [Vis] lists it for
+  macOS only. The imported file option set also fits Objective-C method arguments.
+  `NSItemProvider.ErrorCode` uses a Swift raw-value wrapper to preserve unlisted values.
+- The reading protocol retains the throwing factory's `Self` result in Swift. The target compiler
+  rejects exposing that Swift requirement to Objective-C, so the reading protocol and the two
+  class-based methods that take it currently have Swift entry points.
 - `errorDomain` is a page `class let`; Swift classes cannot hold class stored constants, so it is a
   read-only static computed property.
-- `attributedTitle` and `attributedContentText` are `@NSCopying` on the pages; the declarations are
-  computed, so the implementation must store a copy (U-X3 checks that).
+- `attributedTitle` and `attributedContentText` store copied values in opaque entries in the
+  userInfo dictionary (U-X3–X5). Secure decoding applies the userInfo class allowlist to
+  dictionary values, including entries written by either attributed property.
 - `NSExtensionItem` restates `init()` (the inherited initializer of `NSObject`, no page of its own)
   because declaring `init(coder:)` would otherwise hide it. `NSItemProvider` and `NSExtensionItem`
   declare `copy(with:)` and `NSExtensionItem` the `NSSecureCoding` members for the conformances.
@@ -378,7 +378,74 @@ Each item names the inputs and what to record; the possible answers are listed w
 
 ## Oracle answers
 
-None yet. Every item above stays open until a golden of this area records it.
+The probe names below are relative to Foundation/NSItemProvider.
+
+- For U-T1–T3, `empty_identifiers` records an empty array. The `object_identifiers_*`,
+  `writable_*` and `readable_*` probes record the lists in full and in order.
+  `instance_writable_file_url` adds `public.file-url` ahead of `public.url`;
+  `instance_writable_web_url` and `writable_nsurl` list only `public.url`.
+- For U-T4–T5, `typed_item_identifiers` reports the supplied identifier alone and
+  `nil_item_identifiers` reports no registrations. Contrary to the documented nil-on-error
+  and fallback descriptions, `contents_nil` produces an empty provider. The
+  `contents_identifiers_*` probes report a filename-derived type followed by
+  `public.file-url` and `public.url`, including for a nonexistent path and a directory.
+  The three unknown extensions carry dynamic identifiers consistent with a leading version
+  digit and a base-32 encoding of the bytes of the filename-extension tag (`1=`
+  followed by the extension). This rule reproduces all three observations. The oracle
+  has not established whether tags are normalized before encoding.
+- For U-T6–T9, `data_duplicate_order` retains the first position, and
+  `data_load_duplicate_object` retains the original data loader. `lazy_class_identifiers`
+  exposes the class identifiers before calling its loader. `file_option_identifiers` limits
+  open-in-place queries to the file registration with that option. `data_visibility_*`
+  report the same identifier and load result inside the process for all three iOS values.
+- For U-Q1–Q3, `type_conformance_text` records the text ancestry and case-independent
+  matching; `type_conformance_custom` shows case-independent equality for its custom type
+  and no conformance to data, item or content. `file_option_conformance` requires the
+  open-in-place flag. The `can_load_*` probes record the class and value-type query matrix.
+- For U-L1–L2, `completion_thread_data`, `completion_thread_file`, and both
+  `completion_thread_object_*` record off-main completion observable during a blocking
+  main-thread wait. `completion_thread_item` records an off-main completion only after
+  the main run loop is driven. `registered_handler_data`, `registered_handler_file` and
+  `registered_handler_object` observe their handlers inline on main, once per call in two
+  loads. `registered_handler_item` records a main-thread handler after the call returns,
+  once per load.
+- For U-L3–L6, `provider_string_bytes` records UTF-8. `data_load_missing` and
+  `load_item_missing` report error -1000 in the provider domain with a description naming
+  the requested type. `load_item_same_item` returns an equivalent distinct string.
+  `load_item_registered_data` and `load_item_object_*` return NSData.
+  `legacy_handler_options_*` record nil expected class and forward options.
+  `load_class_*` and `load_bridged_*` record the decoded value on success and
+  error -1200 naming NSString for invalid bytes or a missing representation.
+- For U-L7–L9, `load_temporary_file_*` record a temporary text file with the supplied name when
+  set, readable bytes during the callback, and removal afterward. `file_load_copy`
+  and `file_load_in_place` record copied URLs when the registered callback's flag is false.
+  `file_loader_fallback` records a URL and false in-place status for a data representation.
+  `data_load_handler_error` records a provider error -1000 naming the type, and
+  `data_handler_without_completion` records no delivery during the bounded wait.
+- For U-R1–R4, `visibility_raw_values` records 0, 1 and 3 and retains unknown raw value 99.
+  `error_raw_values` records -1, -1000, -1100 and -1200 and retains raw value 0.
+  `file_option_raw_value` records 1. `error_domain` records NSItemProviderErrorDomain.
+  `error_descriptions` records the standard NSError fallback description for each code.
+- For U-N1–N2, `suggested_name_default` and `suggested_name_file` report nil.
+  `suggested_name_round_trip` and `suggested_name_empty` retain the assigned name,
+  including an empty name, and allow clearing. `data_load_copy` records a distinct provider
+  with the original name and identifier order, and invokes the original handler on load.
+- For U-P1–P3, `reader_string_factory` decodes UTF-8 and plain text, interprets the UTF-16
+  sample in little-endian order, and reports Cocoa error 4864 for the unknown type.
+  `reader_url_factory` parses the URL bytes for both URL and plain text identifiers.
+  `writer_bytes` reports UTF-8, an inline callback on main and nil progress.
+- For U-X1–X6, `extension_defaults` records nil title, text and attachments, and an empty
+  userInfo. `extension_info_round_trip` records nil after explicitly clearing userInfo.
+  `extension_attachment_order` preserves attachment identity and order;
+  `extension_empty_attachments` preserves an empty array. The `extension_copies_*`
+  probes record copied attributed values. `extension_property_updates_info_*` records
+  the matching dictionary entries, and `extension_user_info_replaces_*` records that
+  replacement discards old properties and accepts values in the representation written by
+  the setter. `extension_keys` records all three strings in full.
+- For U-X7–X8, `extension_secure_coding` records true. The combined archive and unarchive
+  operations in `extension_archive_metadata` and `extension_archive_attachment` report
+  Cocoa errors 4864 and 4866, respectively. `extension_copy` records distinct extension
+  item and attachment provider instances.
 
 ## Not probed
 
@@ -394,10 +461,21 @@ Temporary-file probes record the extension, the match with the supplied name, th
 and removal. They do not compare a generated filename literally. Error descriptions are
 recorded for the oracle's configured locale.
 
-The holdout coverage in `conformance/holdout/` samples registration order and file options,
-type conformance, object identifiers and loads, data and file loads, protocol conversions,
-suggested names, and extension-item attachment identity, copied strings and keyed properties.
-Each behavior is also observed in the public set.
+- `init(contentsOf:)` with a mixed-case, non-ASCII or extensionless name needs recordings of
+  the identifier list to settle tag normalization and the empty-tag case. The known mappings
+  cover the demonstrated filename types. The identifier conformance probes do not establish
+  a registry for types outside the recorded inheritance relationships.
+- `loadInPlaceFileRepresentation` after an open-in-place file registration whose callback's
+  coordination flag is true needs the URL identity and the result flag. A contents-of provider
+  for a directory needs an archive recording (entry names and bytes) from
+  `loadDataRepresentation` to establish directory encoding.
+- An extension item archive with just `userInfo = ["k": "v"]`, and one with just an attributed
+  string property, need separate archive and unarchive outcomes. For the attributed input,
+  read the dynamic class of the entry the setter puts in userInfo before archiving.
+- The NSUserActivity writer and factory need records of emitted bytes and decoded public
+  properties for an activity with a title and userInfo. The NSAttributedString writer and
+  factory need rich-text samples with an attribute and records of the format, result and error
+  for each advertised rich-text identifier.
 
 ## Ended the process
 

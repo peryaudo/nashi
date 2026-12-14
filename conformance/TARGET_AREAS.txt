@@ -35,6 +35,7 @@ Foundation/NSOrderedSet
 Foundation/NSIndexSet
 Foundation/URLComponents
 Foundation/NSAttributedString
+Foundation/NSItemProvider
 Foundation/NSURL
 Foundation/ValueClasses
 Foundation/NSObject
