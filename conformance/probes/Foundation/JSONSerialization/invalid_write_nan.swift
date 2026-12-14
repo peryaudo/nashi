@@ -3,25 +3,14 @@
 import Foundation
 import ProbeKit
 
-private func describe(_ error: Error) -> [String: Any] {
-    let error = error as NSError
-    var result: [String: Any] = [
-        "domain": error.domain,
-        "code": error.code,
-        "userInfo": error.userInfo.mapValues { String(describing: $0) },
-    ]
-    if let index = error.userInfo["NSJSONSerializationErrorIndex"] as? NSNumber {
-        result["index"] = index.intValue
-    }
-    return result
-}
-
 func probe_Foundation_JSONSerialization_invalid_write_nan(_ r: Recorder) {
+    let object = [Double.nan]
+    r.record("isValidWithoutFragments", JSONSerialization.isValidJSONObject(object))
     do {
-        let data = try JSONSerialization.data(withJSONObject: [Double.nan], options: [])
-        r.record("text", String(decoding: data, as: UTF8.self))
-        r.record("byteCount", data.count)
+        let bytes = try JSONSerialization.data(withJSONObject: [0.5], options: [])
+        r.record("neighborBytes", Array(bytes))
     } catch {
-        r.record("error", describe(error))
+        let error = error as NSError
+        r.record("neighborError", ["domain": error.domain, "code": error.code] as [String: Any])
     }
 }

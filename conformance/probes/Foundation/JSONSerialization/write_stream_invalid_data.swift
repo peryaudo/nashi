@@ -3,29 +3,17 @@
 import Foundation
 import ProbeKit
 
-private func describe(_ error: Error) -> [String: Any] {
-    let error = error as NSError
-    var result: [String: Any] = [
-        "domain": error.domain,
-        "code": error.code,
-        "userInfo": error.userInfo.mapValues { String(describing: $0) },
-    ]
-    if let index = error.userInfo["NSJSONSerializationErrorIndex"] as? NSNumber {
-        result["index"] = index.intValue
-    }
-    return result
-}
-
 func probe_Foundation_JSONSerialization_write_stream_invalid_data(_ r: Recorder) {
-    let object = [NSData()]
-    let options: JSONSerialization.WritingOptions = []
     let stream = OutputStream(toMemory: ())
+    let object = [NSData()]
+    r.record("isValidWithoutFragments", JSONSerialization.isValidJSONObject(object))
     stream.open()
     defer { stream.close() }
     var error: NSError?
-    let count = JSONSerialization.writeJSONObject(object, to: stream, options: options, error: &error)
-    r.record("count", count)
-    r.record("error", error.map { describe($0) })
+    let count = JSONSerialization.writeJSONObject([""], to: stream, options: [], error: &error)
+    r.record("neighborCount", count)
+    r.record("neighborErrorDomain", error?.domain)
+    r.record("neighborErrorCode", error?.code)
     let bytes = stream.property(forKey: .dataWrittenToMemoryStreamKey) as? Data
-    r.record("streamBytes", bytes.map { Array($0) })
+    r.record("neighborBytes", bytes.map { Array($0) })
 }

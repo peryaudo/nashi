@@ -260,14 +260,44 @@ options, and nested arrays on either side of the supported depth limit.
 
 ## Not probed
 
-Nothing beyond the U items above is known to be open. D2 (thread safety) has no probe: a race
-cannot be decided by a single deterministic record.
+The U22 write case for an unpaired surrogate in an `NSString` has no stable recording.
+The iOS oracle result `001797237557518-f200aba7` reported disagreement across three runs.
+D2 (thread safety) has no probe because a single deterministic record cannot decide a race.
+
+## Ended the process
+
+The iOS oracle result `001797237557518-f200aba7` reports uncaught
+`NSInvalidArgumentException` for the following class calls on `JSONSerialization`.
+All these calls used empty options.
+
+- `data(withJSONObject:options:)` received top-level `"a"`, `1`, `true`, or
+  `NSNull()`. With empty options the top level must be an array or dictionary.
+  The probes check validity and write the same scalar with `fragmentsAllowed`.
+- `data(withJSONObject:options:)` received an array containing a NaN, positive
+  infinity, a reference-date `NSDate`, empty `NSData`, or a custom `NSObject`.
+  It also received `[1: 1] as NSDictionary` and `[1: true] as [Int: Any]`.
+  Container members must be JSON values, numbers must be finite, and object
+  keys must be strings. The probes check validity and replace the invalid member
+  or key before writing.
+- `jsonObject(with:options:)` received an unopened memory input stream containing
+  the UTF-8 bytes of `[1]`. The input stream must already be open. The probe
+  records its initial status and reads from the same stream after opening it.
+- `writeJSONObject(_:to:options:error:)` received `[1]` and an unopened memory
+  output stream. The output stream must already be open. The probe records its
+  initial status and writes to it after opening it.
+- `writeJSONObject(_:to:options:error:)` received an open memory stream and
+  top-level `"a"`, `[1: 1] as NSDictionary`, or an array containing a NaN,
+  positive infinity, a reference-date `NSDate`, empty `NSData`, or `NSObject()`.
+  With empty options the top level must be an array or dictionary, container
+  members must be JSON values, numbers must be finite, and object keys must be
+  strings. The probes check validity and write the wrapped scalar or replace the
+  invalid member or key.
 
 ## Probe coverage
 
-The public set includes declaration checks and the U1–U32 experiments. Potential process exits
-are isolated in individual public probes, so another case can still return its records. The
-depth search caps each input at 10,000 levels, and the string escaping probe covers all 32 C0
+The public set includes declaration checks and experiments for U1–U32. The preflight and
+nearby valid calls above bracket the process exits documented by the initial oracle run.
+The depth search caps each input at 10,000 levels, and the string escaping probe covers all 32 C0
 control scalars. The number probes preserve integer values and record a string representation
 of the double to retain overflow and signed-zero distinctions. The stream probes use fixed
 in-memory bytes. They compare both reading overloads and compare stream output with data output.
