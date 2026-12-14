@@ -64,18 +64,13 @@ internal struct RequestState: Sendable {
         if allHTTPHeaderFields == nil { allHTTPHeaderFields = [:] }
         if let value, value.utf8.contains(where: { $0 == 10 || $0 == 13 }) { return }
         let folded = field.lowercased()
-        let name = headerNamesBeforeAppend[folded] ?? headerName(for: field, folded: folded)
+        let name = headerNamesBeforeAppend[folded] ?? field
         storeHeader(value, for: name)
         if value == nil {
             setHeaderNames.remove(folded)
         } else {
             setHeaderNames.insert(folded)
         }
-    }
-
-    // URLRequest.md U55–U56. Accept has a canonical spelling; custom fields keep their casing.
-    private func headerName(for field: String, folded: String) -> String {
-        folded == "accept" ? "Accept" : field
     }
 
     private mutating func storeHeader(_ value: String?, for field: String, nameBeforeAppend: String? = nil) {
@@ -90,10 +85,9 @@ internal struct RequestState: Sendable {
         guard !value.utf8.contains(where: { $0 == 10 || $0 == 13 }) else { return }
         let combined = self.value(for: field).map { $0 + "," + value } ?? value
         let folded = field.lowercased()
-        let name = headerName(for: field, folded: folded)
         let previousWasSet = setHeaderNames.remove(folded) != nil
         let previousName = previousWasSet ? headerKey(for: field) : nil
-        storeHeader(combined, for: name, nameBeforeAppend: previousName == name ? nil : previousName)
+        storeHeader(combined, for: field, nameBeforeAppend: previousName == field ? nil : previousName)
     }
 
     mutating func mergeHeaders(_ fields: [String: String]?) {

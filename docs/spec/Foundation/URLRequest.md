@@ -560,12 +560,14 @@ The overlay's storage and forwarding details are historical implementation detai
 
 ### Not probed
 
-- The target uses `Accept` as the canonical spelling across header writes,
-  following U37, U39, U55 and U56. Those observations do not establish which
-  other standard fields may have canonical spellings, or whether a first
-  write of `accept` without an earlier `Accept` takes the same path. A first
-  lowercase write and a mixed-case set/append sequence for each field, with
-  both request and archive keys recorded, would distinguish these cases.
+- U37, U39, U55 and U56 record cases where the simulator retains `Accept`.
+  They do not establish the rule for an initial lowercase `accept` or which
+  other standard fields follow the same rule. A first lowercase write and
+  matched set/append sequences starting with both lowercase and conventional
+  spellings of standard and custom fields would distinguish these cases.
+  Record the public dictionary, outer archive and decoded payload after each
+  write. Where the distinction is unresolved, the target applies its general
+  header spelling rule and archives the stored spelling.
 
 - The UID probes mask both addresses. The target uses the UID object address
   and a shared type address for the two positions.
