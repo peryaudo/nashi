@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/coding_keyed_field_types",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": {
+        "NS.formatOptions": "integer",
+        "NS.timeZone": "object reference"
+      }
+    },
+    {
+      "key": "timeZoneObjectFields",
+      "kind": "value",
+      "value": ["NS.timeZone"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9520a8150a9f6dd8fae93ac507a5a5df4886437d5ca7e73c1787a0edd677bc71"
+}

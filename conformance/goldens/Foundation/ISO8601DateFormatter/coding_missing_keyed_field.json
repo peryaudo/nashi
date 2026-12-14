@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/coding_missing_keyed_field",
+  "records": [
+    {
+      "key": "readFields",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "omissions",
+      "kind": "value",
+      "value": {
+        "NS.formatOptions": {
+          "decoded": true,
+          "options": 0,
+          "zone": "Europe/Paris"
+        },
+        "NS.timeZone": {
+          "decoded": true,
+          "options": 275,
+          "zone": "GMT"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95b7e06273c81d7ad25961d39b7d485af6b237003caccc875324612ad9687bbe"
+}
