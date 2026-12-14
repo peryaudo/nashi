@@ -281,6 +281,13 @@ process ended. Patterns that may backtrack heavily run on bounded input under
   and small ones (`e6_value_double_small`: 0.1, 1e-4, 1e-5 and 1e-7; `1e-07` or
   `9.999999999999999e-08` tells the shortest digits from 16 or 17 significant ones). The values
   are samples of a rendering rule, not a domain recorded whole.
+  Where integral doubles stop reading as integers, between the sampled `1e16` and `1e20` and at
+  the signed 64-bit limits, each native and boxed under code 2048: `1e17`, `1e18` and `1e19`
+  (`e6_value_double_decades`), `2^63` with its adjacent doubles (`e6_value_double_int64_max`)
+  and `-2^63` with its adjacent doubles (`e6_value_double_int64_min`). All digits or an exponent
+  in either spelling tells a change at 17 digits from one at the integer conversion limit.
+  Positive zero as `Double` and `Float` (`e6_value_positive_zero`: `0` or `0.0` in user info;
+  negative zero reads there as `0.0`).
 - E7. Whether the user-info spellings of E6 apply across keys, codes and domains.
   What `description` reads for a
   Boolean, an infinite `Double` and a fractional `Float`, each native and as an `NSNumber` box,
@@ -290,6 +297,9 @@ process ended. Patterns that may backtrack heavily run on bounded input under
   (`e7_custom_domain_boolean`, `e7_custom_domain_infinity`, `e7_custom_domain_float`). `true`,
   `+infinity` and `0.10000000149011612` would tell the spellings of E6 from others such as `1`,
   `inf` and `0.1`.
+  Under another key at code 2048, the same readings of `description` for the doubles at and next
+  to `2^63` (`e7_other_key_int64_max`) and `-2^63` (`e7_other_key_int64_min`) and for zero of
+  either sign (`e7_other_key_zero`).
 
 ### C: creating and reading back
 
@@ -700,13 +710,9 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
 
 ## Not probed
 
-- Floating-point formatting near the integer conversion boundary and outside
-  Cocoa code 2048. Nashi writes exact signed 64-bit integers in decimal and
-  uses general floating-point formatting for other finite values. To locate
-  the simulator's transition, compare the adjacent representable doubles on
-  either side of `2^63` and `-2^63`, both as invalid values and under a
-  different user-info key. Probe positive floating zero to check whether it
-  shares the user-info spelling of negative zero.
+- Floating-point formatting outside Cocoa code 2048 beyond the E7 samples: the integer
+  limits and zeros at other codes and domains. Probing those values at code 2049 and in a
+  custom domain would settle it.
 - Matching input longer than `Int32.max` UTF-16 code units. A bounded oracle run with
   `Int32.max + 1` copies of `a`, pattern `a`, and a range covering the first code unit
   would show whether enumeration delivers a match and completion with `.reportCompletion`.
