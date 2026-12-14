@@ -1,0 +1,147 @@
+# SPDX-License-Identifier: Apache-2.0
+import json
+import unittest
+from pathlib import Path
+
+from flow_steps import Steps
+from flow_common import canonical, compact, digest
+
+FINDING = "Missing case: naïve input\nOnly the oracle can settle it."
+REFUSAL = "The pinned oracle cannot run this API.\nThe memo already records the gap."
+NEXT = "A new finding about memo coverage."
+SECOND = "Added the missing coverage note."
+REVIEW = dict(file="Sources/Demo.swift", line=12, problem="Wrong state after callback",
+              mustFix=True, where="code")
+PROBE_REVIEW = dict(file="docs/spec/Foundation/Demo.md", problem=FINDING,
+                    mustFix=True, where="probe")
+
+
+class HandoffSteps(Steps):
+    def __init__(self, implementers, authors, reviews, lands):
+        super().__init__(Path(__file__).resolve().parents[1] / "flows/fix.py")
+        self.answers = {
+            "nashi-implementer": iter(implementers),
+            "nashi-probe-author": iter(authors),
+            "nashi-reviewer": iter(reviews + [{"findings": []}]),
+        }
+        self.findings = []
+        self.lands = iter(lands)
+
+    def agent(self, role, prompt, phase, label, schema=None, *, validate=None):
+        answer = super().agent(role, prompt, phase, label, schema, validate=validate)
+        if problem := validate(answer):
+            raise AssertionError(f"{role}: {problem}")
+        return answer
+
+    def answer(self, role, prompt):
+        answer = next(self.answers[role])
+        if role == "nashi-reviewer":
+            self.findings = answer["findings"]
+        return answer
+
+    def command(self, directory, command):
+        if command.startswith("../../harness/findings-holdout "):
+            expected = digest(canonical(self.findings))
+            if command.split()[-1] != expected:
+                raise AssertionError(command)
+            return dict(exit=0, json=json.dumps(dict(count=len(self.findings), digest=expected, holdout=[])))
+        if command == "../../harness/carrier-areas":
+            return dict(exit=0, json=json.dumps(dict(sources=False, listed=[])))
+        if command.startswith("harness/land ") and (report := next(self.lands, None)):
+            return dict(exit=1, json=json.dumps(report), tail="")
+        return super().command(directory, command)
+
+
+def work(summary="Committed.", **fields):
+    return dict(summary=summary, **fields)
+
+
+class RoleHandoffs(unittest.TestCase):
+    def run_flow(self, implementers, authors, reviews=(), lands=()):
+        steps = HandoffSteps(implementers, authors, list(reviews), lands)
+        run = steps.run(dict(id="Foundation/Demo", kind="fix", milestone=4, goal="Demo"))
+        self.result = run["result"]
+        self.events = run["events"]
+
+    def tasks(self, role):
+        return [event["prompt"] for event in self.events if event["type"] == "nashi-" + role]
+
+    def assert_exchange(self, task, number, finding, summary):
+        self.assertIn(f"Probe finding {number}:\n{finding}\nProbe author's answer:\nsummary:\n{summary}", task)
+
+    def test_refusal_reaches_next_implementer_verbatim(self):
+        self.run_flow([work(probeFindings=[FINDING]), work()],
+                      [work(REFUSAL, probeFindings=["Current runtime excludes the API."], areas=[])])
+        self.assertEqual(self.result["status"], "landed")
+        _, repair = self.tasks("implementer")
+        self.assert_exchange(repair, 1, FINDING, REFUSAL)
+        self.assertIn("probeFindings[0]:\nCurrent runtime excludes the API.\nareas:\n[]", repair)
+
+    def test_new_finding_goes_to_author_and_both_answers_reach_third_implementer(self):
+        self.run_flow([work(probeFindings=[FINDING]), work(probeFindings=[NEXT]), work()],
+                      [work(REFUSAL), work(SECOND)])
+        self.assertEqual(self.result["status"], "landed")
+        _, author = self.tasks("probe-author")
+        self.assertEqual(json.loads(author.splitlines()[1]), [NEXT])
+        self.assert_exchange(author, 1, FINDING, REFUSAL)
+        _, _, repair = self.tasks("implementer")
+        self.assert_exchange(repair, 1, FINDING, REFUSAL)
+        self.assert_exchange(repair, 2, NEXT, SECOND)
+
+    def test_reviewer_receives_previous_findings_and_implementer_answer(self):
+        summary = "Fixed callback order.\nThe coverage question remains."
+        self.run_flow([work(), work(summary, probeFindings=[FINDING]), work()],
+                      [work(SECOND)], [{"findings": [REVIEW]}])
+        self.assertEqual(self.result["status"], "landed")
+        _, reviewer = self.tasks("reviewer")
+        self.assertIn("\nReview findings:\n" + compact([REVIEW]), reviewer)
+        self.assertIn(f"Implementer's answer:\nsummary:\n{summary}\nprobeFindings[0]:\n{FINDING}",
+                      reviewer)
+        _, _, implementer = self.tasks("implementer")
+        self.assertIn(REVIEW["problem"], implementer)
+
+    def assert_answered_stop(self):
+        self.assertEqual(self.result["status"], "stuck")
+        self.assertEqual(self.result["reason"], f"answered probe finding raised again: {FINDING}\n"
+                                                f"Probe author's answer:\nsummary:\n{REFUSAL}")
+
+    def test_implementer_raises_answered_finding_by_number(self):
+        self.run_flow([work(probeFindings=[FINDING]), work(raisedAgain=[1])], [work(REFUSAL)])
+        self.assert_answered_stop()
+        self.assertEqual(len(self.tasks("probe-author")), 1)
+
+    def test_author_identifies_reworded_finding(self):
+        self.run_flow([work(probeFindings=[FINDING]), work(probeFindings=["Could this API be probed?"])],
+                      [work(REFUSAL), work("Same question", alreadyAnswered=[1])])
+        self.assert_answered_stop()
+        self.assertEqual(len(self.tasks("probe-author")), 2)
+
+    def test_author_identifies_finding_whose_answer_implementer_never_received(self):
+        self.run_flow([work(), work(probeFindings=[FINDING]), work()],
+                      [work(REFUSAL), work("Same question", alreadyAnswered=[1])],
+                      [{"findings": [PROBE_REVIEW]}])
+        self.assertEqual(self.result["status"], "landed")
+        _, before_answer, after_answer = self.tasks("implementer")
+        self.assertNotIn(REFUSAL, before_answer)
+        self.assert_exchange(after_answer, 2, FINDING, "Same question")
+        self.assertIn(REFUSAL, self.tasks("probe-author")[1])
+
+
+    def test_landing_diagnostic_survives_later_probe_handoff(self):
+        dirty = dict(status="dirty", item="Foundation/Demo", protected=False, paths=["Sources/Demo.swift"])
+        self.run_flow([work(), work(probeFindings=[FINDING]), work()], [work(REFUSAL)],
+                      [{"findings": []}], [dirty])
+        self.assertEqual(self.result["status"], "landed")
+        _, landing_repair, probe_repair = self.tasks("implementer")
+        diagnostic = 'Landing found uncommitted changes in ["Sources/Demo.swift"].'
+        self.assertIn(diagnostic, landing_repair)
+        self.assertIn(diagnostic, probe_repair)
+        self.assert_exchange(probe_repair, 1, FINDING, REFUSAL)
+
+    def test_finding_numbers_must_be_distinct_integers_from_the_task(self):
+        for numbers in ([True], [1.0], [float("nan")], [float("inf")], [0], [2], [1, 1], "1"):
+            with self.subTest(numbers=numbers):
+                message = ("duplicate finding number in raisedAgain" if numbers == [1, 1] else
+                           "expected an array of available finding numbers in raisedAgain")
+                with self.assertRaisesRegex(AssertionError, message):
+                    self.run_flow([work(probeFindings=[FINDING]), work(raisedAgain=numbers)], [work(REFUSAL)])

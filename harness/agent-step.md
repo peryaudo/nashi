@@ -14,6 +14,22 @@ for this field. An omitted or empty `unmet` lets the flow continue.
 Codex structured output requires the field, so use an empty string
 when there is no such limitation. See [item flow result](item-result.md).
 
+The optional
+`raisedAgain` (implementer) and `alreadyAnswered` (probe author) fields
+are arrays of distinct finding numbers from the earlier exchanges in
+the task. An absent field and an empty array both report no repeats.
+Codex's strict schema requires all fields, so give an empty array for
+each unused field.
+
+The implementer uses `raisedAgain` once for each answered finding it
+still raises and leaves that finding out of `probeFindings`. The probe
+author uses `alreadyAnswered` to identify the earlier finding number
+for any current finding it has already answered, including reworded
+findings. The [item result](item-result.md) defines when this stops the
+flow. The tasks carry the exchanges regardless of session continuity.
+Each reviewer starts fresh and receives its previous findings and the
+implementer's following summary and probe findings, when available.
+
 Exit 0 supplies an answer. Exit 1 reports no answer and exit 2 reports
 bad arguments. Exit 143 reports a stopped session. Exit 75 means every session in the configured batch hit
 a usage limit or service overload and the runner has already waited.

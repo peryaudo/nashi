@@ -25,7 +25,7 @@ An optional `forPlanner` object goes to the planner's inbox.
 
 ## Repeated failures within one run (ADR-0122)
 
-Each repair gets a fresh worker. On the second occurrence the prompt
+On the second occurrence the repair prompt
 says the previous repair changed nothing of that failure. A third
 consecutive occurrence ends the run `stuck`. A changed failure starts
 a new streak. Goal findings have the separate stopping rule below.
@@ -79,6 +79,27 @@ with `Goal unmet: ` goes to the implementer after the holdout-name check.
 If two consecutive reviews have such a finding, the flow ends `stuck`
 with the latest finding's problem text as the reason and keeps the branch.
 A review without a goal finding clears the streak.
+
+## Role handoffs (ADR-0153 and ADR-0154)
+
+The run retains earlier handoffs for each role. The implementer gets the
+review findings routed to it and the landing repair diagnostics. Each
+probe finding it raised is numbered and paired with the probe author's
+whole answer. The probe author gets the current findings and its earlier
+numbered findings and answers. The reviewer starts a fresh session with
+its earlier findings and the following implementer step's `summary` and
+`probeFindings`, when there was such a step. Protected findings stay
+with the roles allowed to see them.
+
+An implementer that still disagrees with a probe answer raises it once
+by number in `raisedAgain`, without rewording it in `probeFindings`.
+The probe author can also identify an earlier finding by number in
+`alreadyAnswered` when the current findings raise it again. If either
+role identifies a repeat and the implementer received the earlier answer
+before raising it, the run ends `stuck` with a reason starting
+`answered probe finding raised again:` and containing the original
+finding and whole answer for the planner. The flow uses the roles'
+numbers for this decision. The separate three-in-a-row rule still applies.
 
 ## Codex long-run check (ADR-0151)
 

@@ -108,6 +108,10 @@ else:
 '''
 
 
+def current_repair(task):
+    return task.partition("\n\nEarlier implementer handoffs:\n")[0]
+
+
 def git(where, *argv):
     return subprocess.run(["git", "-C", where, *argv], check=True, capture_output=True, text=True).stdout
 
@@ -382,7 +386,7 @@ class RunFlowTest(Scratch):
         self.assertEqual(git(wt, "status", "--porcelain"), "")
         self.assertEqual(git(wt, "show", "HEAD:Sources/demo.txt"), "x\n" * 4)
         tasks = [c["task"] for c in self.calls() if c["role"] == "implementer"]
-        self.assertEqual([t.count('rebase conflict in ["Sources/demo.txt"]') for t in tasks], [0, 1, 1, 1])
+        self.assertEqual([current_repair(t).count('rebase conflict in ["Sources/demo.txt"]') for t in tasks], [0, 1, 1, 1])
         run = Path(self.root, "harness/state/runs/Foundation_Demo")
         self.assertEqual(list(run.glob("*.judge.out")), [])
         self.assertNotIn(f"shell start [.] harness/land {ITEM}\n", (run / "log").read_text())
@@ -1969,7 +1973,7 @@ if [ "$lines" -le {failures} ]; then exit 1; fi
         result = self.run_item([self.conflict] * 4)
         self.assertEqual(result["status"], "conflict-limit", result)
         tasks = self.assert_rounds(4)
-        self.assertEqual([task.count("run `git rebase main`") for task in tasks], [0, 1, 1, 1])
+        self.assertEqual([current_repair(task).count("run `git rebase main`") for task in tasks], [0, 1, 1, 1])
         d = self.dispatcher
         d.RETRY_HOLD_S = 30
         fails = {ITEM: d.RUNS_WITHOUT_RESULT - 1}
@@ -1997,7 +2001,7 @@ if [ "$lines" -le {failures} ]; then exit 1; fi
         self.assertEqual((result["status"], result["reason"]),
                          ("landed", git(self.root, "rev-parse", "--short", "main").strip()))
         tasks = self.assert_rounds(count + 1)
-        self.assertEqual([task.count("Its output is failed-check.out;") for task in tasks], [0] + [1] * count)
+        self.assertEqual([current_repair(task).count("Its output is failed-check.out;") for task in tasks], [0] + [1] * count)
         self.assertNotIn(self.repeat, "\n".join(tasks))
         self.assertEqual(git(self.root, "show", "main:Sources/demo.txt"), "x\n" * (count + 1))
 
@@ -2028,7 +2032,8 @@ if [ "$lines" -le {failures} ]; then exit 1; fi
         result = self.run_item([pair, pair, self.check, self.check])
         self.assertEqual(result["status"], "landed", result)
         tasks = self.assert_rounds(5)
-        self.assertEqual([self.repeat in task for task in tasks], [False, False, True, False, True])
+        self.assertEqual([self.repeat in current_repair(task) for task in tasks], [False, False, True, False, True])
+        self.assertIn(current_repair(tasks[2]), tasks[3].split("Earlier implementer handoffs:\n", 1)[1])
 
     def test_eight_different_failures_do_not_start_a_ninth_landing(self):
         result = self.run_item([dict(self.check, probes=[f"demo{i}"]) for i in range(8)])
@@ -2124,9 +2129,11 @@ exit 2
         result = self.run_item([dirty, self.check, dirty, {"leave": third}])
         self.assertEqual(result["status"], "landed", result)
         tasks = self.assert_rounds(6, preland_stops=[4])
-        self.assertIn(json.dumps(third, separators=(",", ":")), tasks[4])
-        self.assertIn(json.dumps(fourth), tasks[5])
-        self.assertNotIn(self.repeat, tasks[4] + tasks[5])
+        self.assertIn(json.dumps(third, separators=(",", ":")), current_repair(tasks[4]))
+        self.assertIn(json.dumps(fourth), current_repair(tasks[5]))
+        for task in tasks[4:]:
+            self.assertNotIn(self.repeat, current_repair(task))
+            self.assertIn(current_repair(tasks[3]), task.split("Earlier implementer handoffs:\n", 1)[1])
 
     def test_same_dirty_paths_three_times_warn_then_stop(self):
         paths = ["Sources/a.txt", "Sources/b.txt"]

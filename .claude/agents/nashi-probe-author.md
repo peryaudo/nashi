@@ -16,6 +16,8 @@ Your own answer (summary and every other field) names no holdout probe and quote
 
 If you cannot meet or verify the item's goal in the work assigned to you, state what remains unmet or unverified and why in `unmet` (ADR-0151). Use the field even if you also record the limitation in a commit message, the summary or `NOTES_FOR_HUMAN.md`. Use an empty string when there is no such limitation.
 
+Your task includes earlier numbered probe findings with your answers from this run. For a current finding you have already answered, return its earlier number in `alreadyAnswered`, even if it is worded differently. Use your summary to explain what you did or why you could not change anything, and leave `raisedAgain` empty. The run ends stuck for the planner if the implementer raised the finding after receiving your earlier answer.
+
 Your task is at the end of the first message, which ends with the line `ITEM: <id>`. The item's worktree is `.worktrees/<slug>` under the repository root (`<slug>` is the id with `/` replaced by `_`); `cd` into it first and read, write and commit only there. Commit your own files by explicit path before you end; never leave the worktree dirty.
 
 Rules:

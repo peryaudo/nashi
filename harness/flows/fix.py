@@ -12,6 +12,16 @@ META = {
     'phases': [{ 'title': 'Start' }, { 'title': 'Spec and probes' }, { 'title': 'Oracle' }, { 'title': 'Work' }, { 'title': 'Review' }, { 'title': 'Land' }],
 }
 
+RAISED_AGAIN = "raisedAgain"
+ALREADY_ANSWERED = "alreadyAnswered"
+HANDOFF_WORK = {
+    **WORK,
+    'properties': {
+        **WORK['properties'],
+        RAISED_AGAIN: { 'type': 'array', 'items': { 'type': 'integer' }, 'description': 'implementer only: numbers of answered probe findings you still raise, empty when none' },
+        ALREADY_ANSWERED: { 'type': 'array', 'items': { 'type': 'integer' }, 'description': 'probe author only: prior finding numbers that the present findings raise again' },
+    },
+}
 FINDING_LOCATIONS = ['code', 'probe', 'other']
 REVIEW = {
     'type': 'object',
@@ -47,6 +57,14 @@ def parsed(ran):
         return None
 
 
+def finding_number_error(answer, key, available):
+    numbers = answer.get(key, [])
+    if not isinstance(numbers, list) or any(type(n) is not int or n not in available for n in numbers):
+        return f"expected an array of available finding numbers in {key}"
+    if len(set(numbers)) != len(numbers):
+        return f"duplicate finding number in {key}"
+
+
 def review_error(answer):
     if not isinstance(answer, dict) or not isinstance(answer.get("findings"), list):
         return "missing or invalid findings array"
@@ -62,6 +80,21 @@ def review_error(answer):
             return f"invalid or missing findings[{index}].where"
         if "line" in finding and type(finding["line"]) is not int:
             return f"findings[{index}].line must be an integer"
+
+
+def work_answer_text(answer):
+    fields = []
+    for key, value in answer.items():
+        if key == "probeFindings" and value:
+            fields.extend(f"probeFindings[{index}]:\n{finding}" for index, finding in enumerate(value))
+        else:
+            fields.append(f"{key}:\n{value if isinstance(value, str) else compact(value)}")
+    return "\n".join(fields).encode("utf-8", "backslashreplace").decode("utf-8")
+
+
+def with_history(task, heading, entries):
+    history = "\n\n".join(entries)
+    return f"{task}\n\n{heading}\n{history}" if history else task
 
 
 def oracle_path(ran):
@@ -134,6 +167,11 @@ class Item:
         self.planner = {}
         self.step = self.reviews = 0
         self.previous_goal_finding = False
+        self.probe_answers = {}
+        self.work_probe_numbers = set()
+        self.work_history = []
+        self.review_history = []
+        self.review_pending = False
         self.checks, self.lints = History(), History()
         self.failed_landings = self.conflicts = 0
         self.last_dirty, self.dirty_warned = None, False
@@ -167,8 +205,14 @@ class Item:
 
     def author(self, task):
         self.enter("Spec and probes")
+
+        def validate(answer):
+            return author_error(answer) or finding_number_error(answer, ALREADY_ANSWERED, self.probe_answers)
+
+        task = with_history(task, "Earlier probe findings and your answers:",
+                            (f"Probe finding {number}:\n{exchange}" for number, exchange in self.probe_answers.items()))
         answer = self.steps.agent("nashi-probe-author", self.prompt(f"{task}\n{QUARANTINED}"),
-                                  self.phase, f"probe-author: {self.item}", WORK, validate=author_error)
+                                self.phase, f"probe-author: {self.item}", HANDOFF_WORK, validate=validate)
         if unmet := answer.get("unmet"):
             self.stuck(unmet)
         return answer
@@ -276,10 +320,29 @@ class Item:
         if paths:
             self.oracle_paths = paths
 
-    def probes(self, findings, task=None, *, warn=False):
+    def stop_on_answered(self, numbers, given):
+        for number in numbers:
+            if number in given:
+                self.stuck("answered probe finding raised again: " + self.probe_answers[number])
+
+    def probes(self, findings, task=None, *, warn=False, given=None):
         warning = "\n" + REPEAT if warn else ""
         authored = self.author("Answer these findings in the probes or the spec memo of the item (repair, add, or say why not), and commit. "
-                               "Return every Module/Area needing an oracle request in areas.\n" + compact(findings) + warning)
+                               "Return every Module/Area needing an oracle request in areas. "
+                               "In alreadyAnswered, give the earlier numbers of any findings here that you have already answered.\n"
+                               + compact(findings) + warning)
+        if given is not None:
+            self.stop_on_answered(authored.get(ALREADY_ANSWERED, []), given)
+        answer = work_answer_text(authored)
+        for finding in findings:
+            number = len(self.probe_answers) + 1
+            original = finding if isinstance(finding, str) else compact(finding)
+            exchange = f"{original}\nProbe author's answer:\n{answer}"
+            self.probe_answers[number] = exchange
+            # Findings routed directly to the author can include protected review text.
+            if given is not None:
+                self.work_history.append(f"Probe finding {number}:\n{exchange}")
+                self.work_probe_numbers.add(number)
         self.request_goldens(authored.get("areas", []))
         self.require_goldens(self.check_goldens())
         if self.args.get("baseline"):
@@ -292,12 +355,23 @@ class Item:
         self.enter("Work")
         if self.args.get("baseline"):
             task += "\nThis is a baseline repair. Write nothing under Sources/."
+        given = frozenset(self.work_probe_numbers)
+
+        def validate(answer):
+            return work_error(answer) or finding_number_error(answer, RAISED_AGAIN, given)
+
         findings, prompt = [], task
         while True:
+            prompt = with_history(prompt, "Earlier implementer handoffs:", self.work_history)
             done = self.steps.agent("nashi-implementer", self.prompt(prompt), self.phase, f"implementer: {self.item}",
-                                    WORK, validate=work_error)
+                                    HANDOFF_WORK, validate=validate)
             if unmet := done.get("unmet"):
                 self.stuck(unmet)
+            self.stop_on_answered(done.get(RAISED_AGAIN, []), given)
+            if self.review_pending:
+                response = {"summary": done["summary"], "probeFindings": done.get("probeFindings", [])}
+                self.review_history[-1].append("Implementer's answer:\n" + work_answer_text(response))
+                self.review_pending = False
             findings.extend(done.get("probeFindings", []))
             command = done.get("cappedCommand", "")
             if command == "":
@@ -314,7 +388,7 @@ class Item:
                 outcome = f"{status}\n{ran['tail']}"
             prompt = (f"{task}\nContinue from the previous implementer's work. Use the result below to finish the task and fix any failure. "
                       f"Respect any hook refusal.\nCapped command: {compact(command)}\n{outcome}")
-        return findings
+        return findings, given
 
     def record_long_run_failure(self, detail):
         self.long_run_failures += 1
@@ -452,12 +526,15 @@ class Item:
         self.enter("Review")
         self.reviews += 1
         file = f"{self.wt}/conformance/holdout/.review-findings.json"
-        review = self.steps.agent("nashi-reviewer",
-                                  f"Review the item's diff. Before you answer, write the findings of your answer to {file}, "
-                                  f"below the repository root, with the Write tool, as harness/review-findings.md states.\n"
-                                  f"Goal of the item: {self.goal}\nITEM: {self.item}",
+        task = (f"Review the item's diff. Before you answer, write the findings of your answer to {file}, "
+                "below the repository root, with the Write tool, as harness/review-findings.md states.")
+        task = with_history(task, "Earlier reviews and implementer answers:",
+                            ("\n".join(exchange) for exchange in self.review_history))
+        review = self.steps.agent("nashi-reviewer", f"{task}\nGoal of the item: {self.goal}\nITEM: {self.item}",
                                   self.phase, f"review {self.reviews}: {self.item}", REVIEW, validate=review_error)
         findings = review["findings"]
+        self.review_history.append(["Review findings:\n" + compact(findings)])
+        self.review_pending = False
         must = [(i, f) for i, f in enumerate(findings) if f.get("mustFix")]
         if not must:
             self.previous_goal_finding = False
@@ -477,6 +554,7 @@ class Item:
         if code:
             task = ("Apply these must-fix review findings and commit. Report under probeFindings any you cannot settle without changing a probe.\n"
                     + compact(code))
+        self.review_pending = bool(task or probes)
         return task, [f for _, f in probes]
 
     def land_answer(self, directory, command):
@@ -644,24 +722,29 @@ class Item:
 
     def cycle(self):
         task, probes = self.start(), []
+        repair = None
         reported = History()
         while True:
             if probes:
                 task = self.probes(probes, task)
             while task:
-                findings = self.implement(task)
+                findings, given = self.implement(task)
+                if repair:
+                    self.work_history.append(repair)
+                    repair = None
                 if not findings:
                     break
                 state = reported.record((finding,) for finding in findings)
                 if state == "stuck":
                     self.stuck("implementer probe findings repeated three times in a row")
-                task = self.probes(findings, warn=state == "warn")
+                task = self.probes(findings, warn=state == "warn", given=given)
             if task := self.check_long_run():
-                probes = []
+                repair, probes = task, []
                 continue
             task, probes = self.review()
             if not task and not probes:
                 task, probes = self.land()
+            repair = task
 
 
 def flow(args, steps):
