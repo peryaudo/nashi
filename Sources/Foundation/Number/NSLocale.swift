@@ -44,16 +44,10 @@ open class NSLocale: NSObject, NSSecureCoding {
 
     open override func isEqual(_ object: Any?) -> Bool {
         guard let other = object as? NSLocale else { return false }
-        if locale == .autoupdatingCurrent || other.locale == .autoupdatingCurrent {
-            return locale == other.locale
-        }
         return locale.identifier == other.locale.identifier
     }
 
-    open override var hash: Int {
-        if locale == .autoupdatingCurrent { return locale.hashValue }
-        return locale.identifier.hashValue
-    }
+    open override var hash: Int { locale.identifier.hashValue }
 }
 
 // The value's reference keeps the underlying locale, including its updating behavior.

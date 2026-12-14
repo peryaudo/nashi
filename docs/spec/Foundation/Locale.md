@@ -634,6 +634,10 @@ All probe names in this section are under `Foundation/Locale`.
   of the original value through the bridge, including autoupdating current.
   `nslocale_equality_hash` records unequal references for `en_US` and `en-US`, and
   equality between `en_US` and the corresponding bridged value.
+  `nslocale_current_bridge_equality` records symmetric equality and matching hashes
+  between the explicit reference and each bridge with the same identifier, including
+  the autoupdating bridge. The target uses the identifier for reference equality and
+  hashing. U26 records that the corresponding Locale values can still compare unequal.
 - U29. `available_identifiers_many_reads` records more than two distinct orders
   across 20 reads of each API.
 - U30. `canonical_script_adding_aliases` records that both classes preserve `sh`,
@@ -750,6 +754,12 @@ All probe names in this section are under `Foundation/Locale`.
   `imperial` and `Metric` for uppercase `IMPERIAL`. The unknown values containing
   hyphen, underscore, digits, plus sign, slash, or an interior space return `Metric`.
   The values containing a period leave the U.S. and U.K. regional results intact.
+  `nslocale_measurement_system_measure_ascii` records the complete printable ASCII
+  sweep with the character between two letters. The metric result occurs for letters,
+  digits, space, `+`, `-`, `/`, and `_`. All other printable characters retain the
+  U.S. regional result. `nslocale_measurement_system_measure_case` records that all
+  256 capitalizations of each of `ussystem` and `uksystem` select their respective
+  measurement systems.
 - U53. `nslocale_measurement_system_long_language_codes` records `U.S.` for the
   four-letter language-only examples, `Metric` for `abcde` and `abcdefgh`, and different
   results for `english` (`Metric`) and `English` (`U.S.`). It also records `Metric`
@@ -785,6 +795,9 @@ All probe names in this section are under `Foundation/Locale`.
 - The text of the deprecation warnings of the members deprecated in iOS 16 and of
   `NSLocale.countryCode`: compiler diagnostics, which an oracle compile probe would record; until
   then the declarations carry the deprecation version without a message.
+- Legacy `measure` with non-printable bytes or non-ASCII scalars inside a value.
+  Inserting each into an otherwise valid unknown `measure` value on a U.S. locale
+  would distinguish a metric fallback from an ignored override.
 - Behavior of `NSLocale` subclasses.
 - Whether any member ends the process: no page names a precondition. If a probe ends the process
   on the oracle, only that fact, its input and the bounding inputs are recorded (R66).

@@ -156,20 +156,18 @@ extension NSLocale {
                 let pair = entry.split(separator: "=", maxSplits: 1)
                 guard pair.count == 2, pair[0].lowercased() == "measure" else { continue }
                 let value = (String(pair[1]) as NSString).trimmingCharacters(in: .whitespaces)
-                guard !value.isEmpty else { continue }
-                switch value {
-                case "ussystem": return .us
-                case "uksystem", "imperial": return .uk
-                default:
-                    // Locale.md U52 records which punctuation can reach the metric fallback.
-                    if value.utf8.allSatisfy({ byte in
-                        switch byte {
-                        case 65...90, 97...122, 48...57, 32, 43, 45, 47, 95: return true
-                        default: return false
-                        }
-                    }) {
-                        return .metric
+                // Locale.md U52 records the accepted printable ASCII characters.
+                guard !value.isEmpty, value.utf8.allSatisfy({ byte in
+                    switch byte {
+                    case 65...90, 97...122, 48...57, 32, 43, 45, 47, 95: return true
+                    default: return false
                     }
+                }) else { continue }
+                switch value.lowercased() {
+                case "ussystem": return .us
+                case "uksystem": return .uk
+                case "imperial" where value == "imperial": return .uk
+                default: return .metric
                 }
             }
         }
