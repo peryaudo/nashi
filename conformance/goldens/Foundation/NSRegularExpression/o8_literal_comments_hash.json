@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/o8_literal_comments_hash",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["{0, 1}", "{4, 1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a8cf35096ada6a2f2b90a6fe00eb31c69dd738fa282aedb2f03da11d1fc8f2b"
+}

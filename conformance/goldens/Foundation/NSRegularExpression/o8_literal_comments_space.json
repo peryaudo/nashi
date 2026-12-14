@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/o8_literal_comments_space",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["{0, 2}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3cae18f143cde37e5c68c431281a0026e237d1b8595059e1a3839c966145153"
+}

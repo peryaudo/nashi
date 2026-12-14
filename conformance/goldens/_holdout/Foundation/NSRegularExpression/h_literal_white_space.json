@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_literal_white_space",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["{0, 1}", "{2, 1}", "{9, 1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "263cf3eca2a2ed6b338253177d65664c7ba66bfc366f1a838ef0a9034bc9e0d4"
+}

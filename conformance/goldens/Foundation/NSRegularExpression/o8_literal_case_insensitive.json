@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/o8_literal_case_insensitive",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["{0, 4}", "{5, 4}", "{10, 4}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f03cc6d1509965af66676f944190c4cc6235193b6dc47a2cbd955b539c165da"
+}

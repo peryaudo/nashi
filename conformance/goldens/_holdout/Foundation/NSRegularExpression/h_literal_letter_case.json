@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_literal_letter_case",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["{0, 4}", "{8, 4}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51543454ea9a1f0f95103c5830fad15ce9281b4580bbb2fec3761c1f56ad879b"
+}
