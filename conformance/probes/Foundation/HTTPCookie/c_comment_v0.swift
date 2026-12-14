@@ -6,7 +6,7 @@ func probe_Foundation_HTTPCookie_c_comment_v0(_ r: Recorder) {
     let required: [HTTPCookiePropertyKey: Any] = [.name: "a", .value: "1", .path: "/", .domain: "example.com"]
     let cases: [(String, [HTTPCookiePropertyKey: Any?])] = [
         ("string", [.version: "0", .comment: "c", .commentURL: "https://example.com/c"]),
-        ("url", [.version: "0", .comment: "c", .commentURL: URL(string: "https://example.com/c")!])
+        ("absent", [.version: "0", .comment: "c"])
     ]
     for (label, changes) in cases {
         var properties = required

@@ -29,6 +29,6 @@ func probe_Foundation_HTTPCookie_s_batch_url(_ r: Recorder) {
     storage.setCookies([cookie], for: request, mainDocumentURL: request)
     r.record("different_host", own(storage.cookies).count)
     for existing in own(storage.cookies) { storage.deleteCookie(existing) }
-    storage.setCookies([cookie], for: nil, mainDocumentURL: request)
-    r.record("nil_url", own(storage.cookies).count)
+    storage.setCookies([cookie], for: URL(string: "https://other.com/")!, mainDocumentURL: request)
+    r.record("matching_host", own(storage.cookies).count)
 }

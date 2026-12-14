@@ -13,6 +13,6 @@ func probe_Foundation_HTTPCookie_r_attr_same_site(_ r: Recorder) {
     for (label, headers, address) in inputs {
         let cookies = HTTPCookie.cookies(withResponseHeaderFields: headers, for: URL(string: address)!)
         r.record(label + "_count", cookies.count)
-        r.record(label + "_same_site", cookies.map { $0.sameSitePolicy?.rawValue as Any? ?? NSNull() })
+        r.record(label + "_same_site", cookies.map { $0.sameSitePolicy?.rawValue })
     }
 }

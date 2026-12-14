@@ -223,9 +223,9 @@ Unspecified: confirm with a probe. Each item names the inputs and the answers a 
   `originURL` as a `String` versus a `URL`; `version` as `"1"`, `1` (Int), `"2"`, `"x"`: `nil` or
   a cookie, and `version` read back (0, 1, 2). A value of a kind the page does not list ends the
   process or gives `nil`: record which.
-- U-C4. Expiry. `expires` as a `Date` 1 day ahead, as a `Date` in the past, as a string in
+- U-C4. Expiry. `expires` as a fixed future `Date`, as a fixed past `Date`, and as a string in
   RFC 1123 form (`"Wed, 21 Oct 2037 07:28:00 GMT"`) and as an unparsable string: `expiresDate`
-  read back (`nil` or the seconds), `isSessionOnly`. `maximumAge` `"3600"` with `version` `"0"` and
+  presence and whether it matches the fixed date, and `isSessionOnly`. `maximumAge` `"3600"` with `version` `"0"` and
   with `"1"`, and `"0"`, `"-1"`, `"x"`: `expiresDate` (`nil` or a date about creation + 3600 s,
   recorded as whether it lies within 10 s of that) and `isSessionOnly`. Neither key: `expiresDate`
   `nil`, `isSessionOnly` `true` or `false`.
@@ -236,7 +236,8 @@ Unspecified: confirm with a probe. Each item names the inputs and the answers a 
 - U-C7. `port` `"80"`, `"80,443"`, `"80, 443"`, `""`, `"x"`, each with version 0 and 1: `portList`
   (`nil`, `[]`, or the integers).
 - U-C8. `comment` `"c"` and `commentURL` `"https://example.com/c"` (string) and as a `URL`, each with
-  version 0 and 1: `comment`, `commentURL?.absoluteString` (`nil` or the value).
+  version 0 and 1: `comment`, `commentURL?.absoluteString` (`nil` or the value). See the
+  process exits below for the `URL` object cases.
 - U-C9. `sameSitePolicy` `"lax"`, `"strict"`, `"Lax"`, `"none"`, `"bogus"`, absent: `sameSitePolicy`
   (`nil`, or a policy and its `rawValue`).
 - U-C10. Domain form. `domain` `"Example.COM"`, `".example.com"`, `"example.com."`, `"localhost"`,
@@ -326,8 +327,8 @@ Each item cleans up as "Means of observation" states.
   `https://www.example.com/`, `https://other.com/` and `nil`; and `setCookie(_:)` alone: stored or
   not, each. `cookieAcceptPolicy` read back after each assignment.
 - U-S9. `setCookies(_:for:mainDocumentURL:)` with policy `always`: a cookie whose `domain` differs
-  from the `for` URL's host (`other.com` for `https://example.com/`): stored or not; `for` `nil`:
-  stored or not.
+  from or matches the `for` URL's host (`other.com` for `https://example.com/` or
+  `https://other.com/`): stored or not. See the process exit below for a nil `for` URL.
 - U-S10. `removeCookies(since:)`: set `a`, take date `d` after a 1.1 s pause, set `b`; then
   `removeCookies(since: d)`: which of `a`, `b` remain. With `Date.distantPast`: whether every
   probe cookie is gone (and, for that reason, such a probe sets and reads only its own names).
@@ -350,13 +351,26 @@ Each item cleans up as "Means of observation" states.
 
 ## Ended the process
 
-None observed yet: the area has no goldens. Calls that may end the process and must be bounded by
-probes are the value-type cases of U-C3 and U-C6 (`Bool` for `secure`).
+The iOS simulator oracle request `001797232512176-4795a5e2` observed these process exits:
+
+- `HTTPCookie.init(properties:)` ended the process while constructing a cookie with name `a`,
+  value `1`, domain `example.com`, path `/`, comment `c`, and a `URL` object for
+  `commentURL` (`https://example.com/c`), with version `"0"` and with version `"1"`. The
+  full property dictionary with version `"1"`, an origin URL, expiry, maximum age, discard,
+  secure, port, same-site and JavaScript attributes also ended the process with a `URL`
+  object for `commentURL`. Supply comment URLs as strings or omit the key. The probes
+  exercise both forms across versions and inspect the full returned dictionary before reuse.
+- `HTTPCookieStorage.shared.setCookies(_:for:mainDocumentURL:)` ended the process with
+  policy `.always`, an empty set of the probe's own cookies, a batch containing one
+  `other.com` cookie (path `/`, value `1`), a nil request URL, and main document URL
+  `https://example.com/`. Supply a non-nil request URL for a nonempty batch under
+  `.always`. The probe exercises a request URL whose host matches the cookie domain
+  and one whose host differs, keeping the main document URL fixed.
 
 ## Oracle answers
 
-None yet; no golden of this area exists. Every item above stays open until a cited golden
-records it.
+The oracle produced goldens for this area. The process exits above are observations from
+the same request. The repaired probes still need an oracle run.
 
 ## Not probed
 

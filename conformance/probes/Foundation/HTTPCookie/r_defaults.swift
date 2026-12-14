@@ -16,6 +16,6 @@ func probe_Foundation_HTTPCookie_r_defaults(_ r: Recorder) {
         r.record(label + "_paths", cookies.map { $0.path })
         r.record(label + "_versions", cookies.map { $0.version })
         r.record(label + "_sessions", cookies.map { $0.isSessionOnly })
-        r.record(label + "_expiry", cookies.map { $0.expiresDate.map { $0.timeIntervalSince1970 as Any } ?? NSNull() })
+        r.record(label + "_expiry", cookies.map { $0.expiresDate?.timeIntervalSince1970 })
     }
 }

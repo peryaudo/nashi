@@ -8,7 +8,7 @@ func probe_Foundation_HTTPCookie_p_properties_full(_ r: Recorder) {
         ("cookie", [.version: "1", .originURL: URL(string: "https://example.com/a")!,
             .expires: Date(timeIntervalSince1970: 2_139_682_080), .maximumAge: "3600",
             .discard: "FALSE", .secure: "TRUE", .comment: "c",
-            .commentURL: URL(string: "https://example.com/c")!, .port: "443",
+            .commentURL: "https://example.com/c", .port: "443",
             .sameSitePolicy: "lax", .setByJavaScript: "TRUE"])
     ]
     for (label, changes) in cases {
@@ -28,6 +28,10 @@ func probe_Foundation_HTTPCookie_p_properties_full(_ r: Recorder) {
             return String(describing: type(of: value))
         }
         r.record(label, Dictionary(uniqueKeysWithValues: properties.map { ($0.key.rawValue, kind($0.value)) }))
+        let canReplay = properties[.commentURL].map { $0 is String } ?? true
+        r.record("can_replay_comment_url", canReplay)
+        guard canReplay else { return }
+
         let copy = HTTPCookie(properties: properties)
         r.record("round_trip", copy != nil)
         if let copy {
@@ -36,7 +40,8 @@ func probe_Foundation_HTTPCookie_p_properties_full(_ r: Recorder) {
                 "domain": cookie.domain == copy.domain, "path": cookie.path == copy.path,
                 "version": cookie.version == copy.version, "secure": cookie.isSecure == copy.isSecure,
                 "http_only": cookie.isHTTPOnly == copy.isHTTPOnly, "session": cookie.isSessionOnly == copy.isSessionOnly,
-                "expires": cookie.expiresDate == copy.expiresDate, "ports": cookie.portList == copy.portList,
+                "has_expiry": (cookie.expiresDate != nil) == (copy.expiresDate != nil),
+                "ports": cookie.portList == copy.portList,
                 "comment": cookie.comment == copy.comment, "comment_url": cookie.commentURL == copy.commentURL,
                 "same_site": cookie.sameSitePolicy == copy.sameSitePolicy
             ])

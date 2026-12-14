@@ -11,6 +11,6 @@ func probe_Foundation_HTTPCookie_r_attr_expires(_ r: Recorder) {
     for (label, headers, address) in inputs {
         let cookies = HTTPCookie.cookies(withResponseHeaderFields: headers, for: URL(string: address)!)
         r.record(label + "_count", cookies.count)
-        r.record(label + "_expiry", cookies.map { $0.expiresDate.map { $0.timeIntervalSince1970 as Any } ?? NSNull() })
+        r.record(label + "_expiry", cookies.map { $0.expiresDate?.timeIntervalSince1970 })
     }
 }
