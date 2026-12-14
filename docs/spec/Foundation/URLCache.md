@@ -280,8 +280,10 @@ in this area.
 - O16: `directory_reopen` records misses in all caches, including the original disk-only cache.
   `directory_reopen_after_hit` records a writer hit, a hit in a second cache created before the
   store, and a hit in a cache reopened after the writer is released. All three use the same
-  explicit directory in one process. Nashi makes an eligible entry available to other caches
-  in the process after the writer's lookup.
+  explicit directory in one process. These observations do not establish what makes the entry
+  visible. The oracle quarantine for `directory_visibility_first_lookup` says three runs did
+  not agree. That probe recorded immediate visibility and disk state together, so the
+  disagreement does not identify which observation varied.
 - O17: The `response_*` constructor goldens preserve response identity and data, distinguish
   nil from empty user info, and preserve the supplied policy and fields.
 - O18: The three `equality_*` goldens record unequal objects and hashes for distinct
@@ -296,10 +298,10 @@ in this area.
 - Compare consecutive inserts whose total size exceeds capacity, replacement with a larger
   response and lookups before subsequent inserts to determine eviction. The implementation
   rejects inserts that exceed the remaining budget.
-- The area judge reports `directory_visibility_first_lookup` as quarantined, and the probe has
-  no public golden. It checks the second cache's hit or miss before the writer's first lookup,
-  directory existence, and both caches' disk usage after the store and after each lookup.
-  O16 establishes visibility only after the writer's lookup.
+- `directory_visibility_after_run_loop` awaits an oracle result. It checks whether a second
+  cache can retrieve an allowed response after a bounded run-loop turn with the writer still
+  alive and without any lookup by the writer. It records only whether the reader gets the
+  stored payload.
 - Cross-process persistence remains open. The probe interface executes a recorder callback
   inside the iOS test app. Checking persistence requires the oracle runner to launch a second
   process with access to the first launch's cache directory and carry the result back.
