@@ -1076,7 +1076,9 @@ optional results of casting the type attribute to `FileAttributeType` and
 `String` independently. Both cover a regular file, a directory and a symbolic
 link. The path enumerator probe reads `fileAttributes` and
 `directoryAttributes` at each visit and reads the root's `directoryAttributes`
-before iteration. The oracle still needs to settle which casts succeed.
+before iteration. Both goldens record the same raw type string from both
+casts at every recorded position. The enumerator's `directoryAttributes`
+records the directory type before iteration and throughout the visits.
 
 For U45–U47, the raw-value probes record each documented iOS option or case and the
 specified initializer boundaries for the enums. The new public probes also record
