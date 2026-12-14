@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+func probe_Foundation_NSAttributedString_w12_reverse_admission_set_other(_ r: Recorder) {
+    let original = NSSet(array: ["alder", 31])
+    do {
+        let data = try NSKeyedArchiver.archivedData(withRootObject: original, requiringSecureCoding: true)
+        let decoded = try NSKeyedUnarchiver.unarchivedObject(ofClasses: [NSMutableSet.self], from: data)
+        guard let decoded else {
+            r.record("status", "nil")
+            return
+        }
+        r.record("status", "decoded")
+        let object = decoded as? NSObject
+        r.record("base", object?.isKind(of: NSSet.self))
+        r.record("mutable", object?.isKind(of: NSMutableSet.self))
+        r.record("equal", object?.isEqual(original))
+    } catch {
+        let error = error as NSError
+        r.record("status", "error")
+        r.record("domain", error.domain)
+        r.record("code", error.code)
+    }
+}

@@ -801,12 +801,21 @@ convenience reads and keeps the stored class. The generic overload then casts th
 decoded object to its result type. This root admission is broader than the
 named-class check described in [NSC] D30. D8 describes the lower-level decoder.
 
-### Not probed
+### W12 class admission pending oracle observation
 
-- Reverse admission for other mutable and immutable class pairs or for nested
-  values. Repeat the W12 class-list read with an immutable dictionary and
-  NSMutableDictionary, and read a container holding an immutable attributed string
-  with only its mutable counterpart named for members.
+The `w12_reverse_admission_*` probes read immutable NSDictionary, NSString, NSData,
+and NSSet roots with only their respective mutable counterpart listed. They record
+whether a read returns nil, reports an error, or preserves the root's class and value.
+String and data follow the same public read as the other roots and can expose a
+difference between leaf values and archived objects with class records.
+
+A secure custom superclass instance read with only its secure subclass listed tests
+whether admission extends across an arbitrary superclass relationship. An NSArray
+holding an immutable attributed string, read with NSArray and NSMutableAttributedString
+listed, tests whether admission also applies to a nested member. The probes report the
+decoded class and payload or member value, or the error domain and code.
+
+### Not probed
 - Unkeyed coding: iOS gives no public sequential archiver for a probe to pass, so a call of
   `encode(with:)` on a coder that does not allow keyed coding has no input. [SCF] ends the process
   there; nothing is known of iOS.
