@@ -78,7 +78,7 @@ requirements are optional. The deprecated zero-argument initializer remains an u
 declaration until the target has main-bundle metadata lookup. The area is registered in
 `conformance/TARGET_AREAS.txt`.
 
-The target judge (`make conform FILTER=Foundation/NSUserActivity`) reports 221 of 222
+The target judge (`make conform FILTER=Foundation/NSUserActivity`) reports 232 of 233
 public probes passing. The sole failure is `c3_info_types_absent`, whose oracle golden records
 `absent: true`.
 The target judge reports `build_error` with `cannot find 'Bundle' in scope` at
@@ -461,11 +461,22 @@ observed.
   (`g4_invalidate_requested_save_settled`, `g4_twice_requested_save_settled`).
   With no delegate, a duplicate activation leaves the flag false after the spin
   (`g4_twice_no_delegate_settled`).
+  Writing true after activation and before the first delivery leaves the flag true
+  immediately, including after resignation (`g4_rewrite_current_read`,
+  `g4_rewrite_resign_read`). Replacement, invalidation, and duplicate activation clear
+  it immediately (`g4_rewrite_replace_read`, `g4_rewrite_invalidate_read`,
+  `g4_rewrite_twice_read`). Each of these five sequences delivers one callback and
+  ends with the flag false (`g4_rewrite_*_settled` with a delegate). The flag also
+  clears by the end of the spin without a delegate (`g4_rewrite_no_delegate_settled`).
 - U-S1: The class name is `NSUserActivity`. The tested descriptions omit the
   activity type, title and user-info contents (`s1_*`). The instance reports the
   expected class membership and answers the tested selectors (`s2_object_protocol`).
 
 ## Not probed
+
+- Set `needsSave = false`, activate, then set it to true and replace the activity
+  before the spin. Read the flag immediately and after delivery to verify whether
+  the write joins a queued save that started with the flag false.
 
 - The immediate `needsSave` read after `invalidate()` follows an explicit pre-activation
   `needsSave = true`, and after two `becomeCurrent()` calls before the first save with an

@@ -50,6 +50,7 @@ open class NSUserActivity: NSObject {
     }
 
     private var saveState = SaveState.requested
+    private var queuedSaves = 0
     private weak var storedDelegate: (any NSUserActivityDelegate)?
 
     @objc(initWithActivityType:)
@@ -255,7 +256,15 @@ open class NSUserActivity: NSObject {
 
     @objc open var needsSave: Bool {
         get { Self.lifecycleLock.withLock { saveState != .clean } }
-        set { Self.lifecycleLock.withLock { saveState = newValue ? .requested : .clean } }
+        set {
+            Self.lifecycleLock.withLock {
+                if newValue {
+                    saveState = queuedSaves == 0 ? .requested : .pending
+                } else {
+                    saveState = .clean
+                }
+            }
+        }
     }
 
     private var storedSupportsContinuationStreams: Bool = false
@@ -274,6 +283,7 @@ open class NSUserActivity: NSObject {
 
     // Each transition to current queues a save that survives resignation and invalidation.
     private func scheduleSave() {
+        queuedSaves += 1
         let save = Save(activity: self)
         RunLoop.main.perform {
             NSUserActivity.saveQueue.async { save.deliver() }
@@ -282,6 +292,7 @@ open class NSUserActivity: NSObject {
 
     private func deliverSave() {
         let delegate = Self.lifecycleLock.withLock {
+            queuedSaves -= 1
             saveState = .clean
             return storedDelegate
         }
