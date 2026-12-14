@@ -7,6 +7,7 @@ its seconds while the command goes on and says so, the end of a run gives its ex
 output, a second start of a live run is refused, and a run that was killed is reported as killed.
 Each agent definition that may wait for a long command must name the script.
 """
+import errno
 import glob
 import json
 import os
@@ -30,6 +31,26 @@ from flow_steps import Steps
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LONG_RUN = os.path.join(HARNESS, "long-run")
 AGENTS = os.path.join(os.path.dirname(HARNESS), ".claude", "agents")
+CLIENT = os.path.join(HARNESS, "long_run_client.py")
+REQUEST_LIMIT = 128 * 1024  # Protocol v1 in harness/agent-step.md.
+
+
+def command_shapes(cwd):
+    script = Path(cwd, "local script")
+    script.write_text('#!/bin/sh\nprintf "script: %s\\n" "$0"\nexit 19\n')
+    script.chmod(0o755)
+    shell_line = 'printf "shell: %s\\n" "$0"; exit 23 #'
+    missing = "./" + "x" * 298
+    too_long = f"state=exited\nexit=126\nlong-run: [Errno {errno.ENAMETOOLONG}] "
+    too_long += f"{os.strerror(errno.ENAMETOOLONG)}: {missing!r}\n"
+    return [
+        (f"shell-{size}", [shell_line.ljust(size, "x")], "state=exited\nexit=23\nshell: bash\n")
+        for size in (300, 5000)
+    ] + [
+        ("single", [missing], too_long),
+        ("script", ["./local script"], "state=exited\nexit=19\nscript: ./local script\n"),
+        ("argv", [missing, "two words", "third"], too_long),
+    ]
 
 FAKE_CODEX = """#!/usr/bin/env python3
 import ctypes
@@ -67,7 +88,7 @@ def run_with_tree_cleanup(command, **kwargs):
 args = sys.argv[1:]
 if args[0] == "sandbox":
     command = args[args.index("--") + 1:]
-    if "worker" in command:
+    if "worker" in command or os.environ["TEST_CASE"] == "command-shapes":
         assert os.environ.get("NASHI_LONG_RUN_SUPERVISED") == "1"
         assert "-c" in args and 'sandbox_mode="workspace-write"' in args
         assert Path.cwd() == Path(os.environ["TEST_WORKSPACE"]), Path.cwd()
@@ -93,7 +114,31 @@ def run(*argv):
 def status():
     return run("wait", "worker", "5")
 
-if "resume" in args:
+if case == "command-shapes":
+    cases = json.loads(Path(repo, "command-shapes.json").read_text())
+    for name, argv, expected in cases:
+        assert run("start", name, *argv) == "start=ok\\n", name
+        observed = run("wait", name, "5")
+        assert observed == expected, (name, observed)
+    assert Path(repo, "sandbox-started-worker").exists() == (mode == "on")
+    client = os.environ["TEST_LONG_RUN_CLIENT"]
+    # Put the packet exactly at the v1 limit, including cwd and JSON framing.
+    line = 'printf "boundary: %s\\\\n" "$0"; exit 29 #'
+    limit = int(os.environ["TEST_REQUEST_LIMIT"])
+    packet_size = len(json.dumps([repo, "boundary", line]).encode())
+    remaining = limit - packet_size
+    # Exercise both SDK-path patterns on long text that contains no SDK path.
+    line += ("Xcode" * (remaining // 10)).ljust(remaining, "x")
+    started = subprocess.run([sys.executable, client, "boundary", line], cwd=repo,
+                             capture_output=True, text=True, timeout=10)
+    assert (started.returncode, started.stdout, started.stderr) == (0, "start=ok\\n", ""), started.stderr
+    assert run("wait", "boundary", "5") == "state=exited\\nexit=29\\nboundary: bash\\n"
+    refused = subprocess.run([sys.executable, client, "boundary", line + "x"], cwd=repo,
+                             capture_output=True, text=True, timeout=10)
+    assert (refused.returncode, refused.stdout, refused.stderr) == (
+        1, "", f"long-run: supervisor request failed: start request exceeds the {limit}-byte JSON packet limit\\n")
+    answer = "command shapes verified"
+elif "resume" in args:
     assert case == "early", case
     assert "Reaped process results: exit 7." in prompt, prompt
     answer = status()
@@ -135,6 +180,19 @@ class LongRunTest(unittest.TestCase):
     def run_it(self, *argv, env=None):
         return subprocess.run([LONG_RUN, *argv], cwd=self.repo, capture_output=True, text=True,
                               timeout=60, env=env)
+
+    def test_command_shapes_without_supervisor(self):
+        env = dict(os.environ)
+        env.pop("NASHI_LONG_RUN_SOCKET", None)
+        env.pop("NASHI_LONG_RUN_SUPERVISED", None)
+        for name, argv, expected in command_shapes(self.repo):
+            with self.subTest(name=name):
+                started = self.run_it("start", name, *argv, env=env)
+                self.assertEqual((started.returncode, started.stdout, started.stderr),
+                                 (0, "start=ok\n", ""))
+                waited = self.run_it("wait", name, "5", env=env)
+                self.assertEqual((waited.returncode, waited.stdout, waited.stderr),
+                                 (0, expected, ""))
 
     def test_a_run_is_started_waited_for_and_read(self):
         began = time.time()
@@ -433,6 +491,21 @@ class LongRunZombieTest(unittest.TestCase):
 
 
 class AgentLongRunTest(unittest.TestCase):
+    def test_names_file_handles_component_and_total_path_limits(self):
+        with patch.object(sys, "path", [HARNESS, *sys.path]):
+            names_file = runpy.run_path(os.path.join(HARNESS, "agent-run"))["names_file"]
+        with tempfile.TemporaryDirectory() as temp:
+            cwd = Path(temp)
+            existing = cwd / "local script"
+            existing.touch()
+            path_max = os.pathconf(cwd, "PC_PATH_MAX")
+            beyond_path_max = cwd.joinpath(*(["segment"] * (path_max // 8 + 1)))
+            self.assertGreater(len(os.fsencode(beyond_path_max)), path_max)
+            for path, expected in ((cwd / ("x" * 300), False), (beyond_path_max, False),
+                                   (existing, True), (cwd / "missing", False)):
+                with self.subTest(expected=expected, path_bytes=len(os.fsencode(path))):
+                    self.assertIs(names_file(path), expected)
+
     def run_case(self, sandbox, case, *, tool_cleanup=False):
         scratch = Path(HARNESS).parent / ".harness"
         scratch.mkdir(exist_ok=True)
@@ -474,10 +547,18 @@ class AgentLongRunTest(unittest.TestCase):
             env.pop("NASHI_ITEM", None)
             if case == "subdirectory":
                 env["NASHI_ITEM"] = repo.name
+            if case == "command-shapes":
+                (repo / "command-shapes.json").write_text(json.dumps(command_shapes(repo)))
+                env.update(TEST_LONG_RUN_CLIENT=CLIENT, TEST_REQUEST_LIMIT=str(REQUEST_LIMIT))
             done = subprocess.run([os.path.join(HARNESS, "agent-run"), "implementer"],
                                   input="test a long command", capture_output=True,
                                   env=env, text=True, timeout=20)
             record = json.loads((root / "steps.jsonl").read_text())
+            if case == "command-shapes":
+                self.assertEqual(done.returncode, 0, done.stderr)
+                self.assertEqual(json.loads(done.stdout), "command shapes verified")
+                self.assertEqual(record.get("continuations", []), [])
+                return
             settled = subprocess.run([LONG_RUN, "wait", "worker", "0"], cwd=repo,
                                      capture_output=True, text=True, timeout=5)
             self.assertEqual(settled.returncode, 0, done.stderr + settled.stderr)
@@ -510,6 +591,11 @@ class AgentLongRunTest(unittest.TestCase):
 
     def test_sandbox_uses_item_workspace_for_a_start_from_a_subdirectory(self):
         self.run_case("on", "subdirectory")
+
+    def test_codex_worker_starts_command_shapes_and_enforces_packet_limit(self):
+        for sandbox in ("on", "off"):
+            with self.subTest(sandbox=sandbox):
+                self.run_case(sandbox, "command-shapes")
 
     def test_codex_worker_is_continued_after_early_answer(self):
         for sandbox in ("on", "off"):

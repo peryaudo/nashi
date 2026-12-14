@@ -14,7 +14,7 @@ MAX_REQUEST = 128 * 1024
 def main():
     request = json.dumps([os.getcwd(), *sys.argv[1:]]).encode()
     if len(request) > MAX_REQUEST:
-        raise ValueError("start request is too large")
+        raise ValueError(f"start request exceeds the {MAX_REQUEST}-byte JSON packet limit")
     with socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as conn:
         conn.settimeout(25)
         path = os.environ[SOCKET_ENV]

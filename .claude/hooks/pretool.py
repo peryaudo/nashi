@@ -41,8 +41,10 @@ HARNESS_PROTECTED = re.compile(r"(^|/)(\.claude/|harness/|tools/|Makefile$|Packa
 RULES_MESSAGE = "only the supervisor edits PROMPT.md and CLAUDE.md (PROMPT.md §2.4)."
 HARNESS_MESSAGE = "workers edit .claude/, harness/, tools/, Makefile, or Package.swift only in the worktree of a fix item whose id is under harness/ (PROMPT.md §8.3)."
 # Locations of Apple's SDK, Xcode, and simulator runtimes, and API-description files inside them.
-APPLE_PLACE = r"(\.sdk(/|$)|Xcode[^/\s]*\.app|CoreSimulator|\.simruntime|iPhone(OS|Simulator)\.platform|/Library/Developer|/Applications/Xcode)"
-SDK_PATH = re.compile(APPLE_PLACE + r"|xcrun\s+--show-sdk|[A-Za-z]+\.framework/\S|(^|/)(UIKit|SwiftUI|Foundation|CoreGraphics|QuartzCore|CoreText|Combine)[^/]*\.(swiftinterface|tbd)$")
+# Start the Xcode.app match at the last Xcode in the component to bound scanning.
+APPLE_PLACE = r"(\.sdk(/|$)|Xcode(?:(?!Xcode)[^/\s])*\.app|CoreSimulator|\.simruntime|iPhone(OS|Simulator)\.platform|/Library/Developer|/Applications/Xcode)"
+# With search(), matching one letter before the suffix covers every longer letter run.
+SDK_PATH = re.compile(APPLE_PLACE + r"|xcrun\s+--show-sdk|[A-Za-z]\.framework/\S|(^|/)(UIKit|SwiftUI|Foundation|CoreGraphics|QuartzCore|CoreText|Combine)[^/]*\.(swiftinterface|tbd)$")
 # Network sources that would deliver SDK contents or a third-party reimplementation (§2.1.2, §2.2.1).
 FORBIDDEN_SOURCE = re.compile(
     r"(\.sdk(/|\b)|\.tbd\b|\.swiftinterface\b|/Headers/\w+\.h\b|theos/sdks|xcode-?sdk|sdks?/iPhone|iPhoneOS\d|"
