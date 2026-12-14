@@ -7,9 +7,19 @@ internal import Synchronization
 
 @objc(NSURLCache)
 open class URLCache: NSObject, @unchecked Sendable {
-    private struct Entry {
+    private final class Entry: Sendable {
         let response: CachedURLResponse
         let size: Int
+
+        init(response: CachedURLResponse) {
+            self.response = response
+            size = response.data.count
+        }
+    }
+
+    private struct DirectoryEntry {
+        let entry: Entry
+        var isVisible = false
     }
 
     private struct State {
@@ -27,7 +37,7 @@ open class URLCache: NSObject, @unchecked Sendable {
     private static let removalAccountingOverhead = 512
 
     private let state: Mutex<State>
-    private static let directoryEntries = Mutex<[URL: [String: Entry]]>([:])
+    private static let directoryEntries = Mutex<[URL: [String: DirectoryEntry]]>([:])
     private static let sharedCache = Mutex(URLCache(memoryCapacity: 512_000,
                                                     diskCapacity: 10_000_000))
 
@@ -77,16 +87,24 @@ open class URLCache: NSObject, @unchecked Sendable {
     open func cachedResponse(for request: URLRequest) -> CachedURLResponse? {
         guard let key = Self.key(for: request) else { return nil }
         return state.withLock { state in
-            if let local = state.entries[key] { return local.response }
+            if let local = state.entries[key] {
+                if let directory = state.directory {
+                    Self.publish(local, for: key, in: directory)
+                }
+                return local.response
+            }
             guard let directory = state.directory, state.diskCapacity > 0 else { return nil }
-            return Self.directoryEntries.withLock { $0[directory]?[key]?.response }
+            return Self.directoryEntries.withLock {
+                guard let shared = $0[directory]?[key], shared.isVisible else { return nil }
+                return shared.entry.response
+            }
         }
     }
 
     open func storeCachedResponse(_ cachedResponse: CachedURLResponse, for request: URLRequest) {
         let policy = cachedResponse.storagePolicy
         guard let key = Self.key(for: request), policy != .notAllowed else { return }
-        let entry = Entry(response: cachedResponse, size: cachedResponse.data.count)
+        let entry = Entry(response: cachedResponse)
         let previous = state.withLock { state -> (Entry?, Entry?) in
             guard entry.size < state.memoryCapacity else { return (nil, nil) }
             let oldSize = state.entries[key]?.size ?? 0
@@ -94,16 +112,27 @@ open class URLCache: NSObject, @unchecked Sendable {
             guard !overflow, usage <= state.memoryCapacity else { return (nil, nil) }
             state.memoryUsage = usage
             let local = state.entries.updateValue(entry, forKey: key)
-            // O16 leaves the exact publication time open. Publish as part of the store.
             if let directory = state.directory, policy == .allowed, entry.size < state.diskCapacity {
                 let shared = Self.directoryEntries.withLock {
-                    $0[directory, default: [:]].updateValue(entry, forKey: key)
+                    $0[directory, default: [:]].updateValue(DirectoryEntry(entry: entry), forKey: key)
                 }
-                return (local, shared)
+                // O16 observes visibility after the writer's lookup or a run-loop turn.
+                RunLoop.current.perform { [weak entry] in
+                    guard let entry else { return }
+                    Self.publish(entry, for: key, in: directory)
+                }
+                return (local, shared?.entry)
             }
             return (local, Self.removeDirectoryEntry(for: key, in: state.directory))
         }
         withExtendedLifetime(previous) {}
+    }
+
+    private static func publish(_ entry: Entry, for key: String, in directory: URL) {
+        directoryEntries.withLock { directories in
+            guard directories[directory]?[key]?.entry === entry else { return }
+            directories[directory]?[key]?.isVisible = true
+        }
     }
 
     private static func removeDirectoryEntry(for key: String, in directory: URL?) -> Entry? {
@@ -113,7 +142,7 @@ open class URLCache: NSObject, @unchecked Sendable {
             if directories[directory]?.isEmpty == true {
                 directories.removeValue(forKey: directory)
             }
-            return removed
+            return removed?.entry
         }
     }
 
