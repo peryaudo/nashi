@@ -40,6 +40,8 @@ page is in `api-docs/Foundation.json` under `url`.
 | [SIP] | https://developer.apple.com/documentation/swift/stringinterpolationprotocol (requirements only) |
 | [RG] | Resource Programming Guide, "String Resources": https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/LoadingResources/Strings/Strings.html |
 | [PL] | "Localizing strings that contain plurals": https://developer.apple.com/documentation/xcode/localizing-strings-that-contain-plurals |
+| [LSF] | https://developer.apple.com/documentation/swift/string/localizedstringwithformat(_:_:) |
+| [SFL] | https://developer.apple.com/documentation/swift/string/init(format:locale:_:) |
 | [BM] | This repository's memo `docs/spec/Foundation/Bundle.md` (how a bundle picks its localization; its oracle answers A-N1 to A-N4 hold for the same bundles) |
 
 (`...` stands for `https://developer.apple.com/documentation/foundation`.)
@@ -92,8 +94,10 @@ Entries of `api-docs/Foundation.json` with `"area": "Foundation/LocalizedStrings
 - `Bundle.localizedAttributedString(forKey:value:table:)` and string catalogs (`.xcstrings`, which Xcode compiles at build time; a bundle made at run time
   holds no compiled catalog).
 - The `#bundle` macro (a macro, not a declaration of this area).
-- `String.localizedStringWithFormat(_:_:)`: Foundation/String; it is only used here as a means of
-  observation of `.stringsdict` results.
+- `String.localizedStringWithFormat(_:_:)` [LSF]: its `api-docs` entry carries the area
+  Foundation/String, which owns `String`'s members; this item adds that entry and its declaration
+  because the target lacked it, and this memo specifies it (below) as the means of observation of
+  `.stringsdict` results.
 
 ## Documented behavior
 
@@ -170,6 +174,20 @@ Entries of `api-docs/Foundation.json` with `"area": "Foundation/LocalizedStrings
   The categories and their numbers per language come from the CLDR plural rules [PL] — a domain
   given by a rule table, implemented from ICU's plural rules, not recorded per number.
 
+### Formatting a `.stringsdict` answer [LSF] [SFL] [PL]
+
+- `String.localizedStringWithFormat(_:_:)` (a type method of `String`, iOS 8.0) substitutes the
+  arguments into the format as `String(format:)` does, but with the user's current locale; it
+  answers the new string. `String(format:locale:_:)` does the same with the locale passed.
+- When the format is the answer of a lookup that found a `.stringsdict` entry, the formatted
+  result replaces each `%#@name@` variable by the text of the plural category that the
+  corresponding argument selects under the plural rules of the language [PL]. The pages do not say
+  which locale's rules apply (the format's localization or the locale used for formatting), nor
+  what a format string not read from a `.stringsdict` table gives for `%#@name@`.
+- On the target the plural categories come from the toolchain's ICU plural rules (a rule table
+  per language, not a value recorded per number); the oracle answers below fix the English
+  categories `one`, `other` and the explicit `zero` entry.
+
 ## Unspecified: confirm with a probe
 
 Each item lists inputs and the answers that tell the possibilities apart. All fixtures are made
@@ -222,6 +240,12 @@ by the probe (see "Means of observation"); the oracle's language is English.
 - U-C Caching: look a key up, rewrite the table file with another value, look up again on the
   same bundle object and on a new `Bundle(path:)` of the same directory (which Bundle answers the
   same object, [BM]); repeat with a table named `T.nocache`.
+- U-X Formatting route and locale: the `.stringsdict` key of U-S formatted with
+  `String(format: answer, locale: Locale(identifier: "en"), n)` for n = 0, 1, 2 (equal to
+  `localizedStringWithFormat` or not), and with locale `ru` for n = 1, 2, 5, 21 when the table
+  holds `one`, `few`, `many`, `other` texts (Russian categories applied, or English ones from the
+  `en.lproj` table's language); and a literal `"%#@v@"` format not read from a table (left as is,
+  `(null)`, or empty).
 - U-P Values are not formatted by lookup: `"k" = "%@ and %d%%";` is answered unchanged by
   `localizedString` and `NSLocalizedString`; record also `String(localized: "k", bundle: b)`.
 
@@ -306,6 +330,7 @@ and a missing directory.
 - Look up a missing key with a nonempty fallback while NSShowNonLocalizedStrings is true.
 - Put the preferred .strings table in one localization and a conflicting .stringsdict in another.
 - Resolve a resource for fr-CA with distinct values in fr-CA and fr tables.
+- U-X: the plural route through `String(format:locale:_:)` and non-English plural rules.
 - Interpolated arguments remain outside the documented API surface. See docs/known-gaps.md.
 
 ## Implementation status

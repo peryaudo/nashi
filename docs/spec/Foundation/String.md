@@ -108,14 +108,19 @@ in `api-docs/Foundation.json` because the module that declares them is Foundatio
   remaining members of `NSString.EnumerationOptions` ("Declarations") were added, and
   `StringTransform` and `NSString.EnumerationOptions` are marked `membersTranscribed: true`.
   The area has 94 entries.
+- Added 2026-12-14 by the item Foundation/LocalizedStrings: `String.localizedStringWithFormat(_:_:)`
+  (https://developer.apple.com/documentation/swift/string/localizedstringwithformat(_:_:)), a type
+  method of `String` in Foundation, so its entry carries this area. It is specified and probed
+  in `docs/spec/Foundation/LocalizedStrings.md`, where it formats the plural texts of
+  `.stringsdict` tables; it has no compile probe here. The area has 95 entries.
 
 Not in this area, and absent from `api-docs` until their own areas add them:
 
 - The three `contains(_:)` of [SP]. Which module's overload a call picks cannot be told from a
   probe, and two of the three have no description.
 - The localized members (`localizedCapitalized`, `localizedCompare(_:)`,
-  `localizedStandardContains(_:)`, `capitalized(with:)`, `lowercased(with:)`,
-  `localizedStringWithFormat(_:_:)`, and the like): they read the current locale, which a probe
+  `localizedStandardContains(_:)`, `capitalized(with:)`, `lowercased(with:)`, and the like;
+  `localizedStringWithFormat(_:_:)` was added later, see above): they read the current locale, which a probe
   may not depend on (PROMPT.md §7.1).
 - The file and URL members (`write(to:atomically:encoding:)`, `init(contentsOf:)`, ...), the
   path members of `NSString`, the C-string members (`cString(using:)`, `getCString`,
