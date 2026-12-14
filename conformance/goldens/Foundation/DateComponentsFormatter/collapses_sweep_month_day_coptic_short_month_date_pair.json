@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_sweep_month_day_coptic_short_month_date_pair",
+  "records": [
+    {
+      "key": "1739_monthLength",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "1739_uncollapsed",
+      "kind": "value",
+      "value": ["29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 5d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "1739_collapsed",
+      "kind": "value",
+      "value": ["29d", "1mo", "31d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 5d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "1740_monthLength",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "1740_uncollapsed",
+      "kind": "value",
+      "value": ["29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "2mo", "2mo 1d"]
+    },
+    {
+      "key": "1740_collapsed",
+      "kind": "value",
+      "value": ["29d", "1mo", "31d", "1mo 2d", "1mo 3d", "1mo 4d", "2mo", "2mo 1d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "721a3c5b47cb12346feabbb1afefc5e519002594b938cb50d52490f91454aee3"
+}
