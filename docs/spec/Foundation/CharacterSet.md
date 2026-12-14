@@ -415,9 +415,28 @@ entries, not as members.
   forms, and string insertion. They record incoming membership, description,
   plane-one bitmap bytes as runs, and keyed-archive keys.
 
+- Q27. The `inverted_supplementary_operand_*` probes sample 1, 2, 31, 32,
+  and 33 supplementary scalars. For the single-scalar operand, union adds
+  membership on the inverted predefined, range, and bitmap receivers, and
+  excludes the scalar on the inverted string receiver. The multi-scalar
+  operands are excluded by union on every sampled receiver, including at
+  and beyond the 64-UTF-16-unit transition. Symmetric difference excludes
+  all incoming scalars for each sample. Both operations produce bitmap
+  descriptions and archives. String insertion adds the incoming scalars
+  on the sampled non-string receivers. Insertion on the inverted string
+  receiver excludes the first scalar in all samples and includes the
+  remaining ones.
+
+## Not probed
+
+- The inverted-string insertion samples all start with U+1F600. Insert
+  U+10400 followed by U+1F600 into the inverse of the string set for "ab".
+  Record both memberships and the plane-one bitmap to distinguish the
+  first input scalar from a storage-order choice.
+
 ## Probe coverage
 
-`make conform FILTER=Foundation/CharacterSet` reported 542/542 public probes
+`make conform FILTER=Foundation/CharacterSet` reported 548/548 public probes
 passing on the Nashi target. The related runs reported 2071/2071 for
 Foundation/NSString, 464/464 for Foundation/Locale, and 1010/1132 for Foundation/String.
 None of the String failures appear in the recorded passing list.

@@ -152,20 +152,42 @@ public struct CharacterSet: Sendable {
             }
         } else {
             let other = Self(units: units, projectingMixedString: false)
-            if !appendToBMPString(other, countsSupplementaryUTF16: true) {
+            if isInverted, other.hasOnlySupplementaryMembers {
+                let wasString = isStringBacked
+                combine(other, forcingBitmap: true, usingMutableReference: true, |)
+                if wasString { mutatePoint(scalar(in: units, at: 0).value, inserting: false) }
+            } else if !appendToBMPString(other, countsSupplementaryUTF16: true) {
                 combine(other, usingMutableReference: true, |)
             }
         }
     }
 
+    private var isStringBacked: Bool {
+        if case .string = representation { return true }
+        return false
+    }
+
+    private var hasOnlySupplementaryMembers: Bool {
+        !hasSetBits(inPlane: 0) && (UInt8(1)...16).contains(where: hasSetBits(inPlane:))
+    }
+
     mutating func unionMembership(_ other: Self) {
-        if isInverted, !other.isInverted, case .string = other.representation,
-           case .points(let points) = other.membership,
-           !points.isEmpty, points.allSatisfy({ $0 > 0xFFFF }) {
-            // An inverted receiver unions the supplementary string into its exclusions (Q26).
-            combine(other, usingMutableReference: true) { $0 & ~$1 }
+        if isInverted, !other.isInverted, other.hasOnlySupplementaryMembers {
+            if case .range = other.representation, !isStringBacked {
+                combine(other, forcingBitmap: true, usingMutableReference: true, |)
+            } else {
+                combine(other, forcingBitmap: true, usingMutableReference: true) { $0 & ~$1 }
+            }
         } else if !appendToBMPString(other, countsSupplementaryUTF16: false) {
             combine(projectedStringOperand(other), usingMutableReference: true, |)
+        }
+    }
+
+    mutating func symmetricDifferenceMembership(_ other: Self) {
+        if isInverted, !other.isInverted, other.hasOnlySupplementaryMembers {
+            combine(other, forcingBitmap: true) { $0 & ~$1 }
+        } else {
+            combine(other, ^)
         }
     }
 
@@ -373,12 +395,13 @@ public struct CharacterSet: Sendable {
     }
 
     mutating func combine(
-        _ other: Self, usingMutableReference: Bool = false, _ operation: (UInt64, UInt64) -> UInt64
+        _ other: Self, forcingBitmap: Bool = false, usingMutableReference: Bool = false,
+        _ operation: (UInt64, UInt64) -> UInt64
     ) {
         let left = words
         let right = other.words
         let result = zip(left, right).map { operation($0, $1) }
-        guard result != left else { return }
+        guard forcingBitmap || result != left else { return }
         membership = .bitmap(result)
         if usingMutableReference { usesMutableReferenceClass = true }
         bridgeCache = BridgeCache()

@@ -77,7 +77,7 @@ extension CharacterSet: SetAlgebra, Hashable {
         return result
     }
 
-    public mutating func formSymmetricDifference(_ other: Self) { combine(other, ^) }
+    public mutating func formSymmetricDifference(_ other: Self) { symmetricDifferenceMembership(other) }
 }
 
 extension CharacterSet: CustomStringConvertible, CustomDebugStringConvertible {
