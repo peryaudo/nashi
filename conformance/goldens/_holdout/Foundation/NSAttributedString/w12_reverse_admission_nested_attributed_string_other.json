@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSAttributedString/w12_reverse_admission_nested_attributed_string_other",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": "decoded"
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "member_mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "member_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b741a8030ff17b1a3885fc42ba66cd9fee5677df343e34ee558fa68c2516873"
+}

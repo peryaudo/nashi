@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSAttributedString/w12_reverse_admission_data_other",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": "decoded"
+    },
+    {
+      "key": "base",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e50f230015a9738c4b2b70cc3631e6e7abe5eb21be998be9454e1a603838eccd"
+}

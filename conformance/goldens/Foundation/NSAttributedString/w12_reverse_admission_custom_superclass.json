@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSAttributedString/w12_reverse_admission_custom_superclass",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": "error"
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 4864
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b51bd63e16d0d54c1fc2acbb6e8e04ab5e89db8f72029456ea9aaf4cf5aea661"
+}
