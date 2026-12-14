@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+private struct Row {
+    var key: Int = 0
+    var other: Int = 0
+    var optional: Int? = nil
+    var text: String = ""
+    var optionalText: String? = nil
+}
+
+func probe_Foundation_SortDescriptor_compile_descriptor_compare(_ r: Recorder) {
+    let compare: (Row, Row) -> ComparisonResult = SortDescriptor(\Row.key).compare
+    _ = compare
+    r.record("compiled", true)
+}

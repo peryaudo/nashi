@@ -269,8 +269,20 @@ From public goldens already recorded (other areas):
   (`Foundation/NSSortDescriptor/convert_age`, `convert_age_reverse`, `convert_name`,
   `convert_name_reverse`).
 
-Nothing else of this area has a golden. The probes for Q1–Q12 and for D1–D11 are still to be
-written and run on the oracle.
+The area's probes await their first oracle run.
+
+## Probe coverage
+
+The public probes cover stability, order mutation, nil placement, numeric string ordering,
+descriptor properties, equality, coding, selector conversion, comparator chains, NaN, and
+string comparator defaults. Default string ordering uses lowercase ASCII words with digit
+runs. The default-locale checks compare locale values directly and do not record the host
+locale identifier.
+
+Holdout coverage includes stability, order mutation, nil placement, numeric string ordering,
+coding, selector conversion, comparator chains, explicit-locale string comparison, and
+compilation of the optional scalar and value-type descriptor overloads. These behaviors each
+have a public probe.
 
 ## Ended the process
 
@@ -281,7 +293,11 @@ stored property of the same class (expected to end).
 
 ## Not probed
 
-- Q1–Q12 above, with the inputs named there.
+- Nil placement for the `NSObject` `Int?` overload awaits a KVC-backed optional scalar
+  fixture. Its declaration has a compile probe. Runtime probes cover nil placement for
+  `NSObject` optional strings and Swift optional integers.
+- The default string probes distinguish numeric from lexical ordering. Localized case
+  ordering uses an explicit locale in the custom string comparator probe.
 - Whether `SortComparator.localized` and `String.StandardComparator.localized` follow a change of
   the current locale made after first use (both are fixed objects in [OSS-STR]); settling it needs
   a probe that compares `"ä"` and `"z"` under two locales, which the oracle app cannot set at run
