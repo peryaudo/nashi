@@ -197,9 +197,6 @@ extension String {
     /// the locale writes it; nil for the other conversions, which the locale does not change.
     static func localizedNumber(_ conversion: UInt8, layout: [UInt8], modifier: [UInt8], word: Int, locale: Locale,
                                 negativeStarWidth: Bool) -> [UInt8]? {
-        if locale.decimalSeparator == nil, locale.groupingSeparator == nil {
-            return nil
-        }
         let (flags, width, precision) = formatFields(layout)
         let value: LocalizedFormatNumber.NumberValue
         let style: LocalizedFormatNumber.NumberStyle

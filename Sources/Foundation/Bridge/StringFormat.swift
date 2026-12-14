@@ -171,8 +171,8 @@ extension String {
                         appendUTF16String(word, layout: layout, to: &units)
                     default:
                         if let locale, let localized = localizedNumber(
-                            conversion, layout: layout, negativeDynamicWidth: negativeDynamicWidth,
-                            modifier: modifier, word: word, locale: locale
+                            conversion, layout: layout, modifier: modifier, word: word, locale: locale,
+                            negativeStarWidth: negativeDynamicWidth
                         ) {
                             result.append(contentsOf: localized)
                         } else {
@@ -282,53 +282,6 @@ extension String {
 }
 
 extension String {
-    private static func formatFields(_ layout: [UInt8]) -> (flags: [UInt8], width: Int32, precision: Int32?) {
-        let flags = Array(layout.prefix { "-+ #0'".utf8.contains($0) })
-        let rest = layout.dropFirst(flags.count)
-        let widthDigits = rest.prefix { $0 != UInt8(ascii: ".") }
-        let width = Int32(String(decoding: widthDigits, as: UTF8.self)) ?? 0
-        let precisionText = rest.dropFirst(widthDigits.count)
-        let precision = precisionText.isEmpty ? nil : Int32(String(decoding: precisionText.dropFirst(), as: UTF8.self)) ?? 0
-        return (flags, width, precision)
-    }
-
-    /// The number of a decimal integer or a decimal or scientific floating-point conversion as
-    /// the locale writes it; nil falls back to printf formatting.
-    private static func localizedNumber(
-        _ conversion: UInt8, layout: [UInt8], negativeDynamicWidth: Bool,
-        modifier: [UInt8], word: Int, locale: Locale
-    ) -> [UInt8]? {
-        let value: LocalizedFormatNumber.NumberValue
-        let style: LocalizedFormatNumber.NumberStyle
-        switch conversion {
-        case UInt8(ascii: "d"), UInt8(ascii: "i"):
-            value = .integer(integer(signed: true, modifier: modifier, word: word))
-            style = .decimal
-        case UInt8(ascii: "u"):
-            // The String memo's localized unsigned results narrow and sign-extend the
-            // argument before formatting its bits as an unsigned 64-bit value.
-            value = .unsigned(UInt64(bitPattern: integer(signed: true, modifier: modifier, word: word)))
-            style = .decimal
-        case UInt8(ascii: "f"), UInt8(ascii: "F"), UInt8(ascii: "e"), UInt8(ascii: "E"), UInt8(ascii: "g"), UInt8(ascii: "G"):
-            value = .double(Double(bitPattern: UInt64(UInt(bitPattern: word))))
-            switch conversion | 0x20 {
-            case UInt8(ascii: "e"): style = .scientific
-            case UInt8(ascii: "g"): style = .decimalOrScientific
-            default: style = .decimal
-            }
-        default:
-            return nil
-        }
-        let (flags, width, precision) = formatFields(layout)
-        guard let units = LocalizedFormatNumber.localizedNumber(
-            value, style: style, locale: locale, flags: flags,
-            width: negativeDynamicWidth ? 0 : width, precision: precision
-        ) else {
-            return nil
-        }
-        return Array(String(decoding: units, as: UTF16.self).utf8)
-    }
-
     /// The null pointer as `%p` prints it: `0x`, then as many zeros as the precision asks for
     /// (one without a precision), in the width and on the side the flags name; zeros asked for
     /// by the flag `0` go after the `0x`, and a precision or the flag `-` puts that flag aside.
