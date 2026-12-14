@@ -521,18 +521,19 @@ Every item uses a mode of the probe's own; "the limit" is the date given to the 
 
 - T1. A timer that is due when `limitDate(forMode:)` is called (D15 says one pass is made):
   whether the pass fires it. Record the count of calls of the block after one call of
-  `limitDate(forMode:)`, and after a second. This asks about a pass without waiting; if three
-  runs of the oracle disagree, the item moves to "Not probed".
+  `limitDate(forMode:)`, and after a second. Before the first pass, drive a separate mode
+  with a port to let the timer become overdue without processing its mode. C7 and the two
+  overdue cases of T2 use the same preparation.
 - T2. What `limitDate(forMode:)` returns:
   - for an empty mode (`nil` is documented);
   - for a mode with one timer whose fire date is a far-future constant F: whether the result
     equals F, and its `timeIntervalSinceReferenceDate` if it does;
   - for a mode with two such timers at F1 < F2, added in both orders: which date;
   - for a mode with one repeating timer whose first date is a past constant and whose interval
-    is 1000 seconds: whether the result is `nil`, whether it is later than `Date()`, and the
-    count of firings after the call (T1);
-  - for a mode with one nonrepeating timer that is due: whether the result is `nil` after the
-    call that may have fired it, and after one more call;
+    is 1000 seconds: whether the result is `nil`, the original date, or the timer's fire date
+    after the pass, whether it is later than the start of the pass, and the firing count;
+  - for a mode with one nonrepeating timer that is due: classify each of two successive
+    results as `nil`, the original date, the distant future, or another date;
   - for a mode that holds only a queued block (`perform(inModes:block:)`): whether the result
     is `nil`, whether it equals `Date.distantFuture`, and whether the block ran;
   - for a mode that holds only an invalidated timer.
@@ -593,22 +594,21 @@ Every item uses a mode of the probe's own; "the limit" is the date given to the 
   later than `Date()` read before the run. The same read inside the block.
 - F8. `fireDate` of a timer invalidated before it ever fired, made with the constant F: whether
   it equals F.
-- F9. `fireDate` of a repeating timer made with the first date
-  `Date(timeIntervalSinceReferenceDate: 0)` and the interval 1000, after it has fired in a run
-  (D33): the count of firings after running 0.1 seconds more (1: missed points are not made
-  up), whether `fireDate` is later than `Date()`, whether it is at most 1000 seconds later, and
-  whether `fireDate.timeIntervalSinceReferenceDate` is a whole multiple of 1000 (the remainder
-  of the division, rounded to three places, is 0).
+- F9. After a repeating timer fires from an overdue first date, record the firing count
+  through one more bounded run, whether the next fire date is in the future, whether it
+  lies on the original date's interval grid, and whether it lies one interval after the
+  timer's creation. Choose the first date several intervals and a fixed offset before
+  creation so the two candidate schedules have separated phases.
 - F10. Setting `fireDate` (D37):
   - on a timer in no loop: read back, equal to the constant set;
   - on a scheduled nonrepeating timer that is due, to a far-future constant before any run:
     that it does not fire in a run of 0.1 seconds, and stays valid;
   - on a scheduled timer that is never due, to `Date.distantPast` and to a past constant: that
     it fires in the next run;
-  - on the repeating timer of F9 after its first firing, to a past constant G that is not on
-    its schedule (G = 500.25): after the next firing, whether
-    `fireDate.timeIntervalSinceReferenceDate` minus G is a whole multiple of 1000 (the schedule
-    restarts at the date set) or the date is a whole multiple of 1000 (the schedule stays);
+  - on the repeating timer of F9 after its first firing, assign an overdue date off the
+    original grid. After the second firing, compare the next date to both date grids and
+    to the creation and assignment windows shifted by one interval. A bounded run separates
+    the two windows, and the comparisons allow a small margin for clock conversion;
   - from inside the timer's own block, on a repeating timer, to a far-future constant: read
     back after the block returned and after the run (does the rescheduling after the firing
     overwrite it?);
@@ -780,7 +780,7 @@ probe whose golden shows it. The implementation uses every answer here. Six prob
 quarantined by the oracle because three runs did not agree (`c7_mode_during_limitDate`,
 `t1_limitDate_fires_due`, `t2_limitDate_due_nonrepeating`, `t2_limitDate_repeating_past`,
 `f9_repeating_schedule_kept`, `f10_set_fire_date_restart_schedule`): C7, T1, F9, and the cases
-of T2 and F10 they held stay unobserved and are listed under "Not probed" (X13).
+of T2 and F10 they held still await stable observations from the replacement probes (X13).
 
 Statements of "Documented behavior" that the simulator contradicts or narrows:
 
@@ -1084,17 +1084,12 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 - X12. `RunLoop.Mode.common` given to a method that runs the loop (D6 forbids it for Core
   Foundation's function).
 
-- X13. What the six quarantined probes asked (three runs of the oracle did not agree): whether
-  a pass without waiting fires a timer that is due, the mode seen during it, and the limit date
-  after it (C7, T1, two cases of T2); and the fire date of a repeating timer after it fired
-  late and after its date was set off its schedule (F9, one case of F10). Nashi fires a due
-  timer in such a pass. It counts a repeating timer's schedule from the time the timer was last
-  due at by a date given, which for a date that had passed is the moment the timer was made or
-  the date was set, not the date ([CFsrc]; D33 under "Answered by the oracle run"): the timer
-  of F9 reads a next date one interval after the moment it was made, and no whole multiple of
-  1000. The probes of F9 and F10 cannot settle it while their runs disagree; a probe that
-  records only whether the remainder is zero, and whether the next date is within 1 second of
-  the moment the timer was made plus the interval, would.
+- X13. The original probes for C7, T1, the two overdue cases of T2, F9, and the
+  overdue assignment case of F10 disagreed across three simulator runs. Their replacements
+  await oracle confirmation. The limit passes process a mode containing only the timer
+  under test after a short run in a separate mode. The schedule probes compare dates to the
+  candidate interval grids and to windows around creation and assignment. The official
+  Core Foundation source basis for the current implementation is recorded under D33.
 - X14. The fire date an invalid timer reads. The goldens say only what it is not (D37 under
   "Answered by the oracle run"). Nashi reads the reference date, as [CFsrc] answers 0 for a
   timer that is not valid. Settled by recording `fireDate.timeIntervalSinceReferenceDate` of a
@@ -1148,8 +1143,8 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   `d41_port_object_protocols` record Booleans and counts for D41 (X6).
 - Every probe that schedules anything uses modes named `"probe.RunLoop.<probe>.<letter>"`,
   except where its item asks of the default mode, the common modes, a constant declared in an
-  extension (K3), or the empty name (L5). Probes follow "Means of observation": constant dates,
-  the clock read only for limits, margins and the comparisons the items name, weak references
+  extension (K3), or the empty name (L5). Probes follow "Means of observation": fixed inputs
+  or relative offsets, the clock read only for limits and the comparisons the items name, weak references
   read after a pool of the probe's own drained, and every timer, message, port and block put
   away or made a no-op before the probe returns.
 - The holdout (kept under the protected paths) holds, for most behaviors observed by a public
