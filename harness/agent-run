@@ -218,6 +218,9 @@ def codex_command(role, front, schema_file, answer_file, session=None, *, cwd=RO
     if listener is not None:
         # The tool shell can have a different environment from the Codex process.
         command += ["-c", f"shell_environment_policy.set.{SOCKET_ENV}={json.dumps(listener.getsockname())}"]
+    if role == "implementer":
+        # Use direct shell calls for long-run start and wait.
+        command += ["-c", "features.code_mode=false", "-c", "features.code_mode_only=false"]
     if sandbox:
         # Workers run non-interactively and cannot escalate beyond the sandbox.
         command += ["-c", 'approval_policy="never"',
@@ -776,7 +779,7 @@ def run_codex(role, front, body, schema, task, cleanup, deadline, saved_session=
             if session:
                 if record.get("session", session) != session:
                     raise ContinuationFailed("Codex resumed a different session")
-                if turn and answer is None and waited is None:
+                if turn and answer is None:
                     raise ContinuationFailed(f"Codex continuation gave no answer: {reason or 'missing or null answer'}")
             else:
                 session = record.get("session")
@@ -964,8 +967,6 @@ def run_long_run_check(scratch):
           LongRunDiagnostics() as diagnostics):
         command = codex_command(role, front, schema_file, os.path.join(tmp, "answer-0"), cwd=scratch,
                                 listener=listener)
-        # The judge consumes command_execution events for individual shell calls.
-        command += ["-c", "features.code_mode=false", "-c", "features.code_mode_only=false"]
         cleanup = {}
         try:
             done, _, _ = run_session(command, task, role, cleanup, time.monotonic() + min(STEP_CAP_S, 200),

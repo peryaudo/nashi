@@ -4016,6 +4016,11 @@ if turn < 2:
 """)
         self.assertEqual((ran.returncode, json.loads(ran.stdout)), (0, {"summary": "answer from turn 2"}), ran.stderr)
         self.assertEqual(len(turns), 3)
+        for turn in turns:
+            argv = turn["argv"]
+            settings = [argv[i + 1] for i, arg in enumerate(argv) if arg == "-c"]
+            self.assertIn("features.code_mode=false", settings)
+            self.assertIn("features.code_mode_only=false", settings)
         for turn in turns[1:]:
             self.assertIn("still running when you answered", turn["prompt"])
             self.assertIn("exit 7", turn["prompt"])
@@ -4140,6 +4145,19 @@ else:
         self.assertIn("Codex continuation gave no answer: exit 1: session unavailable", ran.stderr)
         self.assertEqual(len(turns), 2)
         self.assertEqual(len(step["continuations"]), 1)
+        self.assertIs(step["ok"], False)
+
+    def test_codex_continuation_requires_an_answer_even_if_a_command_is_running(self):
+        ran, turns, step = self.codex_turns("""
+subprocess.Popen([sys.executable, "-c", "import time; time.sleep(0.25)"])
+if turn:
+    raise SystemExit(0)
+""", stored=True)
+        self.assertEqual((ran.returncode, ran.stdout), (1, ""))
+        self.assertIn("Codex continuation gave no answer", ran.stderr)
+        self.assertEqual(len(turns), 2)
+        self.assertEqual(len(step["continuations"]), 1)
+        self.assertEqual(len(step["descendant_waits"]), 2)
         self.assertIs(step["ok"], False)
 
     def test_codex_fails_after_three_continuations_that_keep_leaving_commands_running(self):
