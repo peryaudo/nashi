@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCache/directory_visibility_after_run_loop",
+  "records": [
+    {
+      "key": "readerHit",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "200b90ffa736da07d672e604c62561a83f98bdc3f02528c072e8b0d285f1ef37"
+}
