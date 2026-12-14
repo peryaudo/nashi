@@ -632,6 +632,10 @@ Probe names below are relative to `Combine/FoundationIntegration`.
 - Subscription mirror children, observable via `Mirror(reflecting: subscription)`.
 - RunLoop repeating delivery after missing several due dates. Block the run-loop thread for
   more than two intervals, then count deliveries before the next interval.
+- DispatchQueue's general precondition for negative repeating intervals. Schedule on a fresh
+  serial queue with an interval of `.nanoseconds(-2)`, a deadline 20 ms ahead, zero tolerance,
+  and nil options. Record whether scheduling returns and, if it does, whether the action runs
+  within a bounded wait. Compare with the adjacent inputs in D24.
 - URLSession.dataTaskPublisher is covered by the separate backlog item.
 
 ## Target results
