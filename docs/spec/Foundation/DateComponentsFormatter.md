@@ -321,6 +321,19 @@ though pinned narrow has no space (`names_brief_languages_1` and
 a period, which is absent from the pinned ICU short unit pattern
 (`names_brief_languages_4`).
 
+Pending oracle results, the Welsh, Filipino and Indonesian follow-up probes
+compare brief and short output for single units at varied counts, including
+zero and a grouped value, and contiguous lists of two through seven units.
+The Marathi follow-up varies the second count with zero through six preceding
+units to test whether the final period depends on quantity or list length.
+
+The Hebrew month/day follow-up sweeps 25–65 elapsed days from day 1 and day 15
+of four months in Hebrew year 5784. It records the lengths of the reference
+month and its successor alongside the collapsed and uncollapsed outputs.
+The uncollapsed output identifies the remainder at each reference date, so
+the transitions at four and twenty-eight remainder days can be compared
+across reference positions and month lengths once the oracle runs.
+
 Date pair at the positional mask boundary. After the crash recorded below,
 `fromTo_positional_gap` keeps the same dates and fills the gap with minute.
 `fromTo_abbreviated_gap` keeps the original gapped mask in the abbreviated style.
@@ -328,9 +341,7 @@ Date pair at the positional mask boundary. After the crash recorded below,
 ## Not probed
 
 - Brief and short duration labels in locale variants outside the sweeps, and
-  plural cases beyond one and two. Compare single units at zero, three, five,
-  eleven and grouped values, as well as two-, three- and four-unit lists, to
-  separate plural and list patterns from width-specific spacing.
+  plural cases beyond the sampled quantities and styles.
 - A general collapse rule over calendar, reference date, time zone and unit set. For
   month/day the implementation infers windows of one seventh and one fourteenth of the
   next month. For year/day it infers windows of one tenth of the next year, with the
@@ -338,8 +349,7 @@ Date pair at the positional mask boundary. After the crash recorded below,
   Gregorian years around a leap day. The probes under "Probes for review findings" ask further
   unit pairs, the Hebrew calendar and one other time zone; further calendars and time zones,
   other reference dates for those pairs and sets of three or more units beyond those of U31
-  stay open. In particular, sweep Hebrew month/day at the opening and closing boundaries
-  from the start and middle of both 29- and 30-day months. The current proportional rule
+  stay open. The current proportional rule
   disagrees with `collapses_range_month_day_hebrew` at four and twenty-eight remainder
   days. For year/hour, sample remainder hours 1, 2, 22 and 23 to check the windows inferred
   from week/hour and month/hour.
