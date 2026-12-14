@@ -272,6 +272,12 @@ Each item names the answers a probe tells apart.
 
 ### Ends of the process
 
+The oracle process ended while evaluating `Range(invalidRange, in: value)` for the plain
+`AttributedString("abc")`, where `invalidRange` was `NSRange(location: 1, length: Int.max)`.
+The location and length must have a sum representable as an `Int`. The bounding probes
+keep the sum representable by decreasing either length or location by one, or end the
+range exactly at the end of the text with the original location.
+
 Record only that the process ended, its precondition, and the bounding probes (R66). Candidates:
 an index past `endIndex` given to the range subscript, `insert(_:at:)` or `index(_:offsetBy…:)`; a
 range of one string used on another, unrelated string; `index(afterCharacter: endIndex)`. Each
