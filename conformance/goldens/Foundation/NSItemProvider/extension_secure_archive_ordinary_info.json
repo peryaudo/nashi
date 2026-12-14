@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSItemProvider/extension_secure_archive_ordinary_info",
+  "records": [
+    {
+      "key": "archive",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "unarchive",
+      "kind": "value",
+      "value": "error"
+    },
+    {
+      "key": "unarchive_error",
+      "kind": "value",
+      "value": ["NSCocoaErrorDomain", "4864", "The data couldn’t be read because it isn’t in the correct format."]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68f4accc68391df4ab5adcd89ee2e7d6f09293ac854c4e12ce8520a258c6218e"
+}

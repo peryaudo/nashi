@@ -1,0 +1,148 @@
+{
+  "probe": "Foundation/NSItemProvider/attributed_protocol_round_trip",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": ["com.apple.uikit.attributedstring", "com.apple.rtfd", "com.apple.flat-rtfd", "public.utf8-plain-text"]
+    },
+    {
+      "key": "readable",
+      "kind": "value",
+      "value": ["com.apple.uikit.attributedstring", "com.apple.rtfd", "com.apple.flat-rtfd", "public.rtf", "com.apple.webarchive", "public.html", "public.utf8-plain-text", "public.plain-text"]
+    },
+    {
+      "key": "format_0_completed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format_0_write_error",
+      "kind": "value",
+      "value": [null, null, null]
+    },
+    {
+      "key": "format_0_has_payload",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format_0_payload_signature",
+      "kind": "value",
+      "value": "bplist00"
+    },
+    {
+      "key": "format_0_read",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "format_0_text",
+      "kind": "value",
+      "value": "Café"
+    },
+    {
+      "key": "format_0_attribute",
+      "kind": "value",
+      "value": "marked"
+    },
+    {
+      "key": "format_0_attribute_keys",
+      "kind": "value",
+      "value": ["com.example.provider.review"]
+    },
+    {
+      "key": "format_1_completed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format_1_write_error",
+      "kind": "value",
+      "value": [null, null, null]
+    },
+    {
+      "key": "format_2_completed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format_2_write_error",
+      "kind": "value",
+      "value": [null, null, null]
+    },
+    {
+      "key": "format_2_has_payload",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format_2_payload_signature",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "format_2_read",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "format_2_text",
+      "kind": "value",
+      "value": "Café"
+    },
+    {
+      "key": "format_2_attribute",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "format_2_attribute_keys",
+      "kind": "value",
+      "value": ["NSFont", "NSParagraphStyle"]
+    },
+    {
+      "key": "format_3_completed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format_3_write_error",
+      "kind": "value",
+      "value": [null, null, null]
+    },
+    {
+      "key": "format_3_has_payload",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format_3_payload_signature",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "format_3_read",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "format_3_text",
+      "kind": "value",
+      "value": "Café"
+    },
+    {
+      "key": "format_3_attribute",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "format_3_attribute_keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cd284dbce71559972310a9de5a40e5a8fcbe96551b1a74cfd61acea23d0fe41"
+}

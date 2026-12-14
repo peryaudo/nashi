@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSItemProvider/directory_load_archive",
+  "records": [
+    {
+      "key": "provider",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": ["dyn.age8u", "public.file-url", "public.url"]
+    },
+    {
+      "key": "load_error",
+      "kind": "value",
+      "value": ["NSItemProviderErrorDomain", "-1000", "Cannot load representation of type dyn.age8u"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e40a689d2bc7df691b09065101e83426934ee7291bcc3eb9404d5dc3c19493b0"
+}

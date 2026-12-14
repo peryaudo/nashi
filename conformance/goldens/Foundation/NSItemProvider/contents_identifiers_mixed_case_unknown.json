@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/contents_identifiers_mixed_case_unknown",
+  "records": [
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": ["dyn.age8062pxrby1a6xtqmwu", "public.file-url", "public.url"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3241a3bf6eb2822b2d7a827a673fdbdca789dac4c15f870cce332831f969fca"
+}

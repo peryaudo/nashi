@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/file_load_in_place_coordinated",
+  "records": [
+    {
+      "key": "same_url_in_place_and_error",
+      "kind": "value",
+      "value": ["false", "false", null, null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a371b1791f5278cdf904c2a7721b3319aa9b5ad4b0597456fc1226e7f8ec7e44"
+}

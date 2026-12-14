@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/contents_identifiers_extensionless",
+  "records": [
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": ["dyn.age8u", "public.file-url", "public.url"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f37a25239a53e7b6c994a6e6759d65a0a6eb5a430d12be680241328cc87a0bc"
+}

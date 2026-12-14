@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/contents_identifiers_mixed_case_known",
+  "records": [
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": ["public.plain-text", "public.file-url", "public.url"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee2826e0fefedb26ab994813d39dd8aab65ef32984a1ae82cf86610edd7dd603"
+}

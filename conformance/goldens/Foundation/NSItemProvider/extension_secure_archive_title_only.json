@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSItemProvider/extension_secure_archive_title_only",
+  "records": [
+    {
+      "key": "title_entry_class",
+      "kind": "value",
+      "value": "NSConcreteMutableData"
+    },
+    {
+      "key": "title_entry_is_data",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "title_entry_is_attributed_string",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "archive",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "unarchive",
+      "kind": "value",
+      "value": "error"
+    },
+    {
+      "key": "unarchive_error",
+      "kind": "value",
+      "value": ["NSCocoaErrorDomain", "4864", "The data couldn’t be read because it isn’t in the correct format."]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5116137ebb5121bc03189ded0457af3ddc49be0aaf83a767e86f72432fedf865"
+}

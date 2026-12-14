@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/NSItemProvider/activity_protocol_round_trip",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": ["com.apple.uikit.useractivity"]
+    },
+    {
+      "key": "readable",
+      "kind": "value",
+      "value": ["com.apple.uikit.useractivity"]
+    },
+    {
+      "key": "format_0_completed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format_0_write_error",
+      "kind": "value",
+      "value": [null, null, null]
+    },
+    {
+      "key": "format_0_has_payload",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format_0_payload_signature",
+      "kind": "value",
+      "value": "bplist00"
+    },
+    {
+      "key": "format_0_read",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "format_0_activity_type",
+      "kind": "value",
+      "value": "com.example.provider.review"
+    },
+    {
+      "key": "format_0_title",
+      "kind": "value",
+      "value": "Reading list"
+    },
+    {
+      "key": "format_0_section",
+      "kind": "value",
+      "value": "books"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f91e754d7d1749a1e09d29ebabb89e74a4efd5c07b070f900920b05927f4f0f"
+}
