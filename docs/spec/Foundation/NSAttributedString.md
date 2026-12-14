@@ -783,9 +783,11 @@ written as one depends on A2's history; the W probes therefore build every multi
   arrays. Three oracle runs disagreed for each public case and established no stable order.
   The replacement probes resolve the root's attribute dictionary and match each key reference
   with the value reference at the same position, using the dictionary layout observed in W3.
-  They sort the resolved pairs by key for recording. The public and holdout sets cover both
-  classes and both insertion directions with different inputs. Oracle agreement on the
-  replacement observations remains to be verified.
+  They sort the resolved pairs by key for recording. The four public oracle goldens
+  (`w16_key_associations_immutable_forward`, `w16_key_associations_immutable_reverse`,
+  `w16_key_associations_mutable_forward`, `w16_key_associations_mutable_reverse`) record
+  the same associations for both classes and insertion directions: `w.z` maps to 11,
+  `w.` followed by U+E000 maps to 22, and `w.` followed by U+10000 maps to 33.
 
 ### W12 secure root class admission
 
@@ -933,7 +935,7 @@ item (`u27`) means every probe whose name begins with it.
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
 - Public probes are in `conformance/probes/Foundation/NSAttributedString/`: 77 compile probes,
-  271 earlier behavior probes and 94 archiving probes, four of them quarantined. Behavior probe
+  271 earlier behavior probes and 94 archiving probes. Behavior probe
   names begin with the item
   they observe in lower case (`c1_`, `u27_`); the enumeration probes `e3_reverse_*` also
   observe U18 and `e3_default_joins_*` U19. By group: C (16), S (8), A (13), L (10), E (13),
