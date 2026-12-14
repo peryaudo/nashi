@@ -312,9 +312,15 @@ internal enum ItemProviderTypes {
         return String(decoding: encoded, as: UTF8.self)
     }
 
+    // Preferred tags recorded for unnamed temporary representations.
+    private static let preferredFilenameExtensions = [
+        "public.jpeg": "jpeg",
+        "public.utf8-plain-text": "txt",
+    ]
+
     static func filenameExtension(for identifier: String) -> String? {
         let identifier = identifier.lowercased()
-        let taggedIdentifier = identifier == "public.utf8-plain-text" ? "public.plain-text" : identifier
-        return declarationsByIdentifier[taggedIdentifier]?.filenameExtensions.first
+        return preferredFilenameExtensions[identifier]
+            ?? declarationsByIdentifier[identifier]?.filenameExtensions.first
     }
 }
