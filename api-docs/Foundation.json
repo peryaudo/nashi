@@ -112972,6 +112972,4181 @@
       "url": "https://developer.apple.com/documentation/swift/string/localizedstringwithformat(_:_:)",
       "area": "Foundation/String",
       "compileProbe": "Foundation/String/compile_localizedStringWithFormat"
+    },
+    {
+      "name": "NotificationCenter.publisher(for:object:)",
+      "kind": "method",
+      "declaration": "func publisher(for name: Notification.Name, object: AnyObject? = nil) -> NotificationCenter.Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/publisher(for:object:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "NotificationCenter.Publisher",
+      "kind": "struct",
+      "declaration": "struct Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/publisher",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "NotificationCenter.Publisher:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NotificationCenter.Publisher : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/publisher",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "NotificationCenter.Publisher:Publisher",
+      "kind": "conformance",
+      "declaration": "extension NotificationCenter.Publisher : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/publisher",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "NotificationCenter.Publisher.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Notification",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/publisher/output",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "NotificationCenter.Publisher.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Never",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/publisher/failure",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "NotificationCenter.Publisher.init(center:name:object:)",
+      "kind": "init",
+      "declaration": "init(center: NotificationCenter, name: Notification.Name, object: AnyObject? = nil)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/publisher/init(center:name:object:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "NotificationCenter.Publisher.center",
+      "kind": "property",
+      "declaration": "let center: NotificationCenter",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/publisher/center",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "NotificationCenter.Publisher.name",
+      "kind": "property",
+      "declaration": "let name: Notification.Name",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/publisher/name",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "NotificationCenter.Publisher.object",
+      "kind": "property",
+      "declaration": "let object: AnyObject?",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/publisher/object",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "NotificationCenter.Publisher.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, S.Failure == Never, S.Input == Notification",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/Publishers+NotificationCenter.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "NotificationCenter.Publisher.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: NotificationCenter.Publisher, rhs: NotificationCenter.Publisher) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/Publishers+NotificationCenter.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "Timer.publish(every:tolerance:on:in:options:)",
+      "kind": "method",
+      "declaration": "static func publish(every interval: TimeInterval, tolerance: TimeInterval? = nil, on runLoop: RunLoop, in mode: RunLoop.Mode, options: RunLoop.SchedulerOptions? = nil) -> Timer.TimerPublisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timer/publish(every:tolerance:on:in:options:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "Timer.TimerPublisher",
+      "kind": "class",
+      "declaration": "final class TimerPublisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timer/timerpublisher",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "Timer.TimerPublisher:ConnectablePublisher",
+      "kind": "conformance",
+      "declaration": "extension Timer.TimerPublisher : ConnectablePublisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timer/timerpublisher",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "Timer.TimerPublisher:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Timer.TimerPublisher : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timer/timerpublisher",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "Timer.TimerPublisher.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Date",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/Publishers+Timer.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "Timer.TimerPublisher.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Never",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/Publishers+Timer.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "Timer.TimerPublisher.init(interval:tolerance:runLoop:mode:options:)",
+      "kind": "init",
+      "declaration": "init(interval: TimeInterval, tolerance: TimeInterval? = nil, runLoop: RunLoop, mode: RunLoop.Mode, options: RunLoop.SchedulerOptions? = nil)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timer/timerpublisher/init(interval:tolerance:runloop:mode:options:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "Timer.TimerPublisher.interval",
+      "kind": "property",
+      "declaration": "final let interval: TimeInterval",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timer/timerpublisher/interval",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "Timer.TimerPublisher.tolerance",
+      "kind": "property",
+      "declaration": "final let tolerance: TimeInterval?",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timer/timerpublisher/tolerance",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "Timer.TimerPublisher.runLoop",
+      "kind": "property",
+      "declaration": "final let runLoop: RunLoop",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timer/timerpublisher/runloop",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "Timer.TimerPublisher.mode",
+      "kind": "property",
+      "declaration": "final let mode: RunLoop.Mode",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timer/timerpublisher/mode",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "Timer.TimerPublisher.options",
+      "kind": "property",
+      "declaration": "final let options: RunLoop.SchedulerOptions?",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timer/timerpublisher/options",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "Timer.TimerPublisher.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, S.Failure == Never, S.Input == Date",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/Publishers+Timer.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "Timer.TimerPublisher.connect()",
+      "kind": "method",
+      "declaration": "func connect() -> any Cancellable",
+      "requirementOf": "ConnectablePublisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/Publishers+Timer.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop:Scheduler",
+      "kind": "conformance",
+      "declaration": "extension RunLoop : Scheduler",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType",
+      "kind": "struct",
+      "declaration": "struct SchedulerTimeType",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType:Comparable",
+      "kind": "conformance",
+      "declaration": "extension RunLoop.SchedulerTimeType : Comparable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType:Decodable",
+      "kind": "conformance",
+      "declaration": "extension RunLoop.SchedulerTimeType : Decodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType:Encodable",
+      "kind": "conformance",
+      "declaration": "extension RunLoop.SchedulerTimeType : Encodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType:Equatable",
+      "kind": "conformance",
+      "declaration": "extension RunLoop.SchedulerTimeType : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType:Hashable",
+      "kind": "conformance",
+      "declaration": "extension RunLoop.SchedulerTimeType : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType:Sendable",
+      "kind": "conformance",
+      "declaration": "extension RunLoop.SchedulerTimeType : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension RunLoop.SchedulerTimeType : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType:Strideable",
+      "kind": "conformance",
+      "declaration": "extension RunLoop.SchedulerTimeType : Strideable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ date: Date)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/init(_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.date",
+      "kind": "property",
+      "declaration": "var date: Date",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/date",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.distance(to:)",
+      "kind": "method",
+      "declaration": "func distance(to other: RunLoop.SchedulerTimeType) -> RunLoop.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/distance(to:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.advanced(by:)",
+      "kind": "method",
+      "declaration": "func advanced(by n: RunLoop.SchedulerTimeType.Stride) -> RunLoop.SchedulerTimeType",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/advanced(by:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: RunLoop.SchedulerTimeType, rhs: RunLoop.SchedulerTimeType) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.<(_:_:)",
+      "kind": "operator",
+      "declaration": "static func < (lhs: RunLoop.SchedulerTimeType, rhs: RunLoop.SchedulerTimeType) -> Bool",
+      "requirementOf": "Comparable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/comparable/_(_:_:)-9jp4d",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride",
+      "kind": "struct",
+      "declaration": "struct Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride:AdditiveArithmetic",
+      "kind": "conformance",
+      "declaration": "extension RunLoop.SchedulerTimeType.Stride : AdditiveArithmetic",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride:Comparable",
+      "kind": "conformance",
+      "declaration": "extension RunLoop.SchedulerTimeType.Stride : Comparable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride:Decodable",
+      "kind": "conformance",
+      "declaration": "extension RunLoop.SchedulerTimeType.Stride : Decodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride:Encodable",
+      "kind": "conformance",
+      "declaration": "extension RunLoop.SchedulerTimeType.Stride : Encodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride:Equatable",
+      "kind": "conformance",
+      "declaration": "extension RunLoop.SchedulerTimeType.Stride : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride:ExpressibleByFloatLiteral",
+      "kind": "conformance",
+      "declaration": "extension RunLoop.SchedulerTimeType.Stride : ExpressibleByFloatLiteral",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride:ExpressibleByIntegerLiteral",
+      "kind": "conformance",
+      "declaration": "extension RunLoop.SchedulerTimeType.Stride : ExpressibleByIntegerLiteral",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride:Numeric",
+      "kind": "conformance",
+      "declaration": "extension RunLoop.SchedulerTimeType.Stride : Numeric",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride:SchedulerTimeIntervalConvertible",
+      "kind": "conformance",
+      "declaration": "extension RunLoop.SchedulerTimeType.Stride : SchedulerTimeIntervalConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride:Sendable",
+      "kind": "conformance",
+      "declaration": "extension RunLoop.SchedulerTimeType.Stride : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension RunLoop.SchedulerTimeType.Stride : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride:SignedNumeric",
+      "kind": "conformance",
+      "declaration": "extension RunLoop.SchedulerTimeType.Stride : SignedNumeric",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride.FloatLiteralType",
+      "kind": "typealias",
+      "declaration": "typealias FloatLiteralType = TimeInterval",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/Schedulers+RunLoop.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride.IntegerLiteralType",
+      "kind": "typealias",
+      "declaration": "typealias IntegerLiteralType = TimeInterval",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/Schedulers+RunLoop.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride.Magnitude",
+      "kind": "typealias",
+      "declaration": "typealias Magnitude = TimeInterval",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/Schedulers+RunLoop.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride.magnitude",
+      "kind": "property",
+      "declaration": "var magnitude: TimeInterval",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride/magnitude",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride.timeInterval",
+      "kind": "property",
+      "declaration": "var timeInterval: TimeInterval { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride/timeinterval",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ timeInterval: TimeInterval)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride/init(_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride.init(exactly:)",
+      "kind": "init",
+      "declaration": "init?<T>(exactly source: T)",
+      "where": "T : BinaryInteger",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride/init(exactly:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride.init(floatLiteral:)",
+      "kind": "init",
+      "declaration": "init(floatLiteral value: TimeInterval)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride/init(floatliteral:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride.init(integerLiteral:)",
+      "kind": "init",
+      "declaration": "init(integerLiteral value: TimeInterval)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride/init(integerliteral:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride.seconds(_:)",
+      "kind": "method",
+      "declaration": "static func seconds(_ s: Int) -> RunLoop.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride/seconds(_:)-48wwk",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride.seconds(_:)",
+      "kind": "method",
+      "declaration": "static func seconds(_ s: Double) -> RunLoop.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride/seconds(_:)-4kk8j",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride.milliseconds(_:)",
+      "kind": "method",
+      "declaration": "static func milliseconds(_ ms: Int) -> RunLoop.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride/milliseconds(_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride.microseconds(_:)",
+      "kind": "method",
+      "declaration": "static func microseconds(_ us: Int) -> RunLoop.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride/microseconds(_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride.nanoseconds(_:)",
+      "kind": "method",
+      "declaration": "static func nanoseconds(_ ns: Int) -> RunLoop.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride/nanoseconds(_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: RunLoop.SchedulerTimeType.Stride, rhs: RunLoop.SchedulerTimeType.Stride) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride.<(_:_:)",
+      "kind": "operator",
+      "declaration": "static func < (lhs: RunLoop.SchedulerTimeType.Stride, rhs: RunLoop.SchedulerTimeType.Stride) -> Bool",
+      "requirementOf": "Comparable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride/_(_:_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride.+(_:_:)",
+      "kind": "operator",
+      "declaration": "static func + (lhs: RunLoop.SchedulerTimeType.Stride, rhs: RunLoop.SchedulerTimeType.Stride) -> RunLoop.SchedulerTimeType.Stride",
+      "requirementOf": "AdditiveArithmetic",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride/+(_:_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride.-(_:_:)",
+      "kind": "operator",
+      "declaration": "static func - (lhs: RunLoop.SchedulerTimeType.Stride, rhs: RunLoop.SchedulerTimeType.Stride) -> RunLoop.SchedulerTimeType.Stride",
+      "requirementOf": "AdditiveArithmetic",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride/-(_:_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride.*(_:_:)",
+      "kind": "operator",
+      "declaration": "static func * (lhs: RunLoop.SchedulerTimeType.Stride, rhs: RunLoop.SchedulerTimeType.Stride) -> RunLoop.SchedulerTimeType.Stride",
+      "requirementOf": "Numeric",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride/*(_:_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride.+=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func += (lhs: inout RunLoop.SchedulerTimeType.Stride, rhs: RunLoop.SchedulerTimeType.Stride)",
+      "requirementOf": "AdditiveArithmetic",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride/+=(_:_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride.-=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func -= (lhs: inout RunLoop.SchedulerTimeType.Stride, rhs: RunLoop.SchedulerTimeType.Stride)",
+      "requirementOf": "AdditiveArithmetic",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride/-=(_:_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerTimeType.Stride.*=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func *= (lhs: inout RunLoop.SchedulerTimeType.Stride, rhs: RunLoop.SchedulerTimeType.Stride)",
+      "requirementOf": "Numeric",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedulertimetype/stride/*=(_:_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerOptions",
+      "kind": "struct",
+      "declaration": "struct SchedulerOptions",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/scheduleroptions",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerOptions:Sendable",
+      "kind": "conformance",
+      "declaration": "extension RunLoop.SchedulerOptions : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/scheduleroptions",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.SchedulerOptions:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension RunLoop.SchedulerOptions : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/scheduleroptions",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.now",
+      "kind": "property",
+      "declaration": "var now: RunLoop.SchedulerTimeType { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/now",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.minimumTolerance",
+      "kind": "property",
+      "declaration": "var minimumTolerance: RunLoop.SchedulerTimeType.Stride { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/minimumtolerance",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.schedule(options:_:)",
+      "kind": "method",
+      "declaration": "func schedule(options: RunLoop.SchedulerOptions?, _ action: @escaping () -> Void)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedule(options:_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.schedule(after:tolerance:options:_:)",
+      "kind": "method",
+      "declaration": "func schedule(after date: RunLoop.SchedulerTimeType, tolerance: RunLoop.SchedulerTimeType.Stride, options: RunLoop.SchedulerOptions?, _ action: @escaping () -> Void)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedule(after:tolerance:options:_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "RunLoop.schedule(after:interval:tolerance:options:_:)",
+      "kind": "method",
+      "declaration": "func schedule(after date: RunLoop.SchedulerTimeType, interval: RunLoop.SchedulerTimeType.Stride, tolerance: RunLoop.SchedulerTimeType.Stride, options: RunLoop.SchedulerOptions?, _ action: @escaping () -> Void) -> any Cancellable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/runloop/schedule(after:interval:tolerance:options:_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue:Scheduler",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue : Scheduler",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType",
+      "kind": "struct",
+      "declaration": "struct SchedulerTimeType",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType:Comparable",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue.SchedulerTimeType : Comparable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType:Decodable",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue.SchedulerTimeType : Decodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType:Encodable",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue.SchedulerTimeType : Encodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType:Equatable",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue.SchedulerTimeType : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType:Hashable",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue.SchedulerTimeType : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType:Sendable",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue.SchedulerTimeType : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue.SchedulerTimeType : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType:Strideable",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue.SchedulerTimeType : Strideable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ date: Date)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype/init(_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.date",
+      "kind": "property",
+      "declaration": "var date: Date",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype/date",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.distance(to:)",
+      "kind": "method",
+      "declaration": "func distance(to other: OperationQueue.SchedulerTimeType) -> OperationQueue.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype/distance(to:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.advanced(by:)",
+      "kind": "method",
+      "declaration": "func advanced(by n: OperationQueue.SchedulerTimeType.Stride) -> OperationQueue.SchedulerTimeType",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype/advanced(by:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: OperationQueue.SchedulerTimeType, rhs: OperationQueue.SchedulerTimeType) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.<(_:_:)",
+      "kind": "operator",
+      "declaration": "static func < (lhs: OperationQueue.SchedulerTimeType, rhs: OperationQueue.SchedulerTimeType) -> Bool",
+      "requirementOf": "Comparable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/comparable/_(_:_:)-9jp4d",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride",
+      "kind": "struct",
+      "declaration": "struct Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype/stride",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride:AdditiveArithmetic",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue.SchedulerTimeType.Stride : AdditiveArithmetic",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype/stride",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride:Comparable",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue.SchedulerTimeType.Stride : Comparable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype/stride",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride:Decodable",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue.SchedulerTimeType.Stride : Decodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype/stride",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride:Encodable",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue.SchedulerTimeType.Stride : Encodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype/stride",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride:Equatable",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue.SchedulerTimeType.Stride : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype/stride",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride:ExpressibleByFloatLiteral",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue.SchedulerTimeType.Stride : ExpressibleByFloatLiteral",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype/stride",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride:ExpressibleByIntegerLiteral",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue.SchedulerTimeType.Stride : ExpressibleByIntegerLiteral",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype/stride",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride:Numeric",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue.SchedulerTimeType.Stride : Numeric",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype/stride",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride:SchedulerTimeIntervalConvertible",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue.SchedulerTimeType.Stride : SchedulerTimeIntervalConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype/stride",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride:Sendable",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue.SchedulerTimeType.Stride : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype/stride",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue.SchedulerTimeType.Stride : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype/stride",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride:SignedNumeric",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue.SchedulerTimeType.Stride : SignedNumeric",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype/stride",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride.FloatLiteralType",
+      "kind": "typealias",
+      "declaration": "typealias FloatLiteralType = TimeInterval",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/Schedulers+OperationQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride.IntegerLiteralType",
+      "kind": "typealias",
+      "declaration": "typealias IntegerLiteralType = TimeInterval",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/Schedulers+OperationQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride.Magnitude",
+      "kind": "typealias",
+      "declaration": "typealias Magnitude = TimeInterval",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/Schedulers+OperationQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride.magnitude",
+      "kind": "property",
+      "declaration": "var magnitude: TimeInterval",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype/stride/magnitude",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride.timeInterval",
+      "kind": "property",
+      "declaration": "var timeInterval: TimeInterval { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype/stride/timeinterval",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ timeInterval: TimeInterval)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype/stride/init(_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride.init(exactly:)",
+      "kind": "init",
+      "declaration": "init?<T>(exactly source: T)",
+      "where": "T : BinaryInteger",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype/stride/init(exactly:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride.init(floatLiteral:)",
+      "kind": "init",
+      "declaration": "init(floatLiteral value: TimeInterval)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype/stride/init(floatliteral:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride.init(integerLiteral:)",
+      "kind": "init",
+      "declaration": "init(integerLiteral value: TimeInterval)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedulertimetype/stride/init(integerliteral:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride.seconds(_:)",
+      "kind": "method",
+      "declaration": "static func seconds(_ s: Int) -> OperationQueue.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/Schedulers+OperationQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride.seconds(_:)",
+      "kind": "method",
+      "declaration": "static func seconds(_ s: Double) -> OperationQueue.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/Schedulers+OperationQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride.milliseconds(_:)",
+      "kind": "method",
+      "declaration": "static func milliseconds(_ ms: Int) -> OperationQueue.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/Schedulers+OperationQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride.microseconds(_:)",
+      "kind": "method",
+      "declaration": "static func microseconds(_ us: Int) -> OperationQueue.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/Schedulers+OperationQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride.nanoseconds(_:)",
+      "kind": "method",
+      "declaration": "static func nanoseconds(_ ns: Int) -> OperationQueue.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/Schedulers+OperationQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: OperationQueue.SchedulerTimeType.Stride, rhs: OperationQueue.SchedulerTimeType.Stride) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride.<(_:_:)",
+      "kind": "operator",
+      "declaration": "static func < (lhs: OperationQueue.SchedulerTimeType.Stride, rhs: OperationQueue.SchedulerTimeType.Stride) -> Bool",
+      "requirementOf": "Comparable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/comparable/_(_:_:)-9jp4d",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride.+(_:_:)",
+      "kind": "operator",
+      "declaration": "static func + (lhs: OperationQueue.SchedulerTimeType.Stride, rhs: OperationQueue.SchedulerTimeType.Stride) -> OperationQueue.SchedulerTimeType.Stride",
+      "requirementOf": "AdditiveArithmetic",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/additivearithmetic/+(_:_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride.-(_:_:)",
+      "kind": "operator",
+      "declaration": "static func - (lhs: OperationQueue.SchedulerTimeType.Stride, rhs: OperationQueue.SchedulerTimeType.Stride) -> OperationQueue.SchedulerTimeType.Stride",
+      "requirementOf": "AdditiveArithmetic",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/additivearithmetic/-(_:_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride.*(_:_:)",
+      "kind": "operator",
+      "declaration": "static func * (lhs: OperationQueue.SchedulerTimeType.Stride, rhs: OperationQueue.SchedulerTimeType.Stride) -> OperationQueue.SchedulerTimeType.Stride",
+      "requirementOf": "Numeric",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/numeric/*(_:_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride.+=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func += (lhs: inout OperationQueue.SchedulerTimeType.Stride, rhs: OperationQueue.SchedulerTimeType.Stride)",
+      "requirementOf": "AdditiveArithmetic",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/additivearithmetic/+=(_:_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride.-=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func -= (lhs: inout OperationQueue.SchedulerTimeType.Stride, rhs: OperationQueue.SchedulerTimeType.Stride)",
+      "requirementOf": "AdditiveArithmetic",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/additivearithmetic/-=(_:_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerTimeType.Stride.*=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func *= (lhs: inout OperationQueue.SchedulerTimeType.Stride, rhs: OperationQueue.SchedulerTimeType.Stride)",
+      "requirementOf": "Numeric",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/numeric/*=(_:_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerOptions",
+      "kind": "struct",
+      "declaration": "struct SchedulerOptions",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/scheduleroptions",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerOptions:Sendable",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue.SchedulerOptions : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/scheduleroptions",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.SchedulerOptions:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue.SchedulerOptions : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/scheduleroptions",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.now",
+      "kind": "property",
+      "declaration": "var now: OperationQueue.SchedulerTimeType { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/now",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.minimumTolerance",
+      "kind": "property",
+      "declaration": "var minimumTolerance: OperationQueue.SchedulerTimeType.Stride { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/minimumtolerance",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.schedule(options:_:)",
+      "kind": "method",
+      "declaration": "func schedule(options: OperationQueue.SchedulerOptions?, _ action: @escaping () -> Void)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedule(options:_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.schedule(after:tolerance:options:_:)",
+      "kind": "method",
+      "declaration": "func schedule(after date: OperationQueue.SchedulerTimeType, tolerance: OperationQueue.SchedulerTimeType.Stride, options: OperationQueue.SchedulerOptions?, _ action: @escaping () -> Void)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedule(after:tolerance:options:_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "OperationQueue.schedule(after:interval:tolerance:options:_:)",
+      "kind": "method",
+      "declaration": "func schedule(after date: OperationQueue.SchedulerTimeType, interval: OperationQueue.SchedulerTimeType.Stride, tolerance: OperationQueue.SchedulerTimeType.Stride, options: OperationQueue.SchedulerOptions?, _ action: @escaping () -> Void) -> any Cancellable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/schedule(after:interval:tolerance:options:_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue:Scheduler",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue : Scheduler",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType",
+      "kind": "struct",
+      "declaration": "struct SchedulerTimeType",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType:Comparable",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType : Comparable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType:Decodable",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType : Decodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType:Encodable",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType : Encodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType:Equatable",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType:Hashable",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType:Sendable",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType:Strideable",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType : Strideable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ time: DispatchTime)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype/init(_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.dispatchTime",
+      "kind": "property",
+      "declaration": "var dispatchTime: DispatchTime",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype/dispatchtime",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.distance(to:)",
+      "kind": "method",
+      "declaration": "func distance(to other: DispatchQueue.SchedulerTimeType) -> DispatchQueue.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype/distance(to:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.advanced(by:)",
+      "kind": "method",
+      "declaration": "func advanced(by n: DispatchQueue.SchedulerTimeType.Stride) -> DispatchQueue.SchedulerTimeType",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype/advanced(by:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: DispatchQueue.SchedulerTimeType, rhs: DispatchQueue.SchedulerTimeType) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.<(_:_:)",
+      "kind": "operator",
+      "declaration": "static func < (lhs: DispatchQueue.SchedulerTimeType, rhs: DispatchQueue.SchedulerTimeType) -> Bool",
+      "requirementOf": "Comparable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/comparable/_(_:_:)-9jp4d",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride",
+      "kind": "struct",
+      "declaration": "struct Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride:AdditiveArithmetic",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType.Stride : AdditiveArithmetic",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride:Comparable",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType.Stride : Comparable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride:Decodable",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType.Stride : Decodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride:Encodable",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType.Stride : Encodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride:Equatable",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType.Stride : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride:ExpressibleByFloatLiteral",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType.Stride : ExpressibleByFloatLiteral",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride:ExpressibleByIntegerLiteral",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType.Stride : ExpressibleByIntegerLiteral",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride:Hashable",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType.Stride : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride:Numeric",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType.Stride : Numeric",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride:SchedulerTimeIntervalConvertible",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType.Stride : SchedulerTimeIntervalConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride:Sendable",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType.Stride : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType.Stride : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride:SignedNumeric",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType.Stride : SignedNumeric",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.FloatLiteralType",
+      "kind": "typealias",
+      "declaration": "typealias FloatLiteralType = Double",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.IntegerLiteralType",
+      "kind": "typealias",
+      "declaration": "typealias IntegerLiteralType = Int",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.Magnitude",
+      "kind": "typealias",
+      "declaration": "typealias Magnitude = Int",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.magnitude",
+      "kind": "property",
+      "declaration": "var magnitude: Int",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.timeInterval",
+      "kind": "property",
+      "declaration": "var timeInterval: DispatchTimeInterval { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ timeInterval: DispatchTimeInterval)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.init(exactly:)",
+      "kind": "init",
+      "declaration": "init?<T>(exactly source: T)",
+      "where": "T : BinaryInteger",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.init(floatLiteral:)",
+      "kind": "init",
+      "declaration": "init(floatLiteral value: Double)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.init(integerLiteral:)",
+      "kind": "init",
+      "declaration": "init(integerLiteral value: Int)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.seconds(_:)",
+      "kind": "method",
+      "declaration": "static func seconds(_ s: Int) -> DispatchQueue.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.seconds(_:)",
+      "kind": "method",
+      "declaration": "static func seconds(_ s: Double) -> DispatchQueue.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.milliseconds(_:)",
+      "kind": "method",
+      "declaration": "static func milliseconds(_ ms: Int) -> DispatchQueue.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.microseconds(_:)",
+      "kind": "method",
+      "declaration": "static func microseconds(_ us: Int) -> DispatchQueue.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.nanoseconds(_:)",
+      "kind": "method",
+      "declaration": "static func nanoseconds(_ ns: Int) -> DispatchQueue.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: DispatchQueue.SchedulerTimeType.Stride, rhs: DispatchQueue.SchedulerTimeType.Stride) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.<(_:_:)",
+      "kind": "operator",
+      "declaration": "static func < (lhs: DispatchQueue.SchedulerTimeType.Stride, rhs: DispatchQueue.SchedulerTimeType.Stride) -> Bool",
+      "requirementOf": "Comparable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.+(_:_:)",
+      "kind": "operator",
+      "declaration": "static func + (lhs: DispatchQueue.SchedulerTimeType.Stride, rhs: DispatchQueue.SchedulerTimeType.Stride) -> DispatchQueue.SchedulerTimeType.Stride",
+      "requirementOf": "AdditiveArithmetic",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.-(_:_:)",
+      "kind": "operator",
+      "declaration": "static func - (lhs: DispatchQueue.SchedulerTimeType.Stride, rhs: DispatchQueue.SchedulerTimeType.Stride) -> DispatchQueue.SchedulerTimeType.Stride",
+      "requirementOf": "AdditiveArithmetic",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.*(_:_:)",
+      "kind": "operator",
+      "declaration": "static func * (lhs: DispatchQueue.SchedulerTimeType.Stride, rhs: DispatchQueue.SchedulerTimeType.Stride) -> DispatchQueue.SchedulerTimeType.Stride",
+      "requirementOf": "Numeric",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.+=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func += (lhs: inout DispatchQueue.SchedulerTimeType.Stride, rhs: DispatchQueue.SchedulerTimeType.Stride)",
+      "requirementOf": "AdditiveArithmetic",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.-=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func -= (lhs: inout DispatchQueue.SchedulerTimeType.Stride, rhs: DispatchQueue.SchedulerTimeType.Stride)",
+      "requirementOf": "AdditiveArithmetic",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.*=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func *= (lhs: inout DispatchQueue.SchedulerTimeType.Stride, rhs: DispatchQueue.SchedulerTimeType.Stride)",
+      "requirementOf": "Numeric",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerOptions",
+      "kind": "struct",
+      "declaration": "struct SchedulerOptions",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/scheduleroptions",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerOptions:Sendable",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerOptions : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/scheduleroptions",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerOptions:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerOptions : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/scheduleroptions",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerOptions.init(qos:flags:group:)",
+      "kind": "init",
+      "declaration": "init(qos: DispatchQoS = .unspecified, flags: DispatchWorkItemFlags = [], group: DispatchGroup? = nil)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/scheduleroptions/init(qos:flags:group:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerOptions.qos",
+      "kind": "property",
+      "declaration": "var qos: DispatchQoS",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/scheduleroptions/qos",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerOptions.flags",
+      "kind": "property",
+      "declaration": "var flags: DispatchWorkItemFlags",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/scheduleroptions/flags",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerOptions.group",
+      "kind": "property",
+      "declaration": "var group: DispatchGroup?",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/scheduleroptions/group",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.now",
+      "kind": "property",
+      "declaration": "var now: DispatchQueue.SchedulerTimeType { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.minimumTolerance",
+      "kind": "property",
+      "declaration": "var minimumTolerance: DispatchQueue.SchedulerTimeType.Stride { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.schedule(options:_:)",
+      "kind": "method",
+      "declaration": "func schedule(options: DispatchQueue.SchedulerOptions?, _ action: @escaping () -> Void)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.schedule(after:tolerance:options:_:)",
+      "kind": "method",
+      "declaration": "func schedule(after date: DispatchQueue.SchedulerTimeType, tolerance: DispatchQueue.SchedulerTimeType.Stride, options: DispatchQueue.SchedulerOptions?, _ action: @escaping () -> Void)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "DispatchQueue.schedule(after:interval:tolerance:options:_:)",
+      "kind": "method",
+      "declaration": "func schedule(after date: DispatchQueue.SchedulerTimeType, interval: DispatchQueue.SchedulerTimeType.Stride, tolerance: DispatchQueue.SchedulerTimeType.Stride, options: DispatchQueue.SchedulerOptions?, _ action: @escaping () -> Void) -> any Cancellable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "_KeyValueCodingAndObservingPublishing",
+      "kind": "protocol",
+      "declaration": "protocol _KeyValueCodingAndObservingPublishing",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/Publishers+KeyValueObserving.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "NSObject:_KeyValueCodingAndObservingPublishing",
+      "kind": "conformance",
+      "declaration": "extension NSObject : _KeyValueCodingAndObservingPublishing",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/Publishers+KeyValueObserving.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "_KeyValueCodingAndObservingPublishing.publisher(for:options:)",
+      "kind": "method",
+      "declaration": "func publisher<Value>(for keyPath: KeyPath<Self, Value>, options: NSKeyValueObservingOptions = [.initial, .new]) -> NSObject.KeyValueObservingPublisher<Self, Value>",
+      "where": "Self : NSObject",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/publisher(for:options:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "NSObject.KeyValueObservingPublisher",
+      "kind": "struct",
+      "declaration": "struct KeyValueObservingPublisher<Subject, Value>",
+      "where": "Subject : NSObject",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keyvalueobservingpublisher",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "NSObject.KeyValueObservingPublisher:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSObject.KeyValueObservingPublisher : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keyvalueobservingpublisher",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "NSObject.KeyValueObservingPublisher:Publisher",
+      "kind": "conformance",
+      "declaration": "extension NSObject.KeyValueObservingPublisher : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keyvalueobservingpublisher",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "NSObject.KeyValueObservingPublisher.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Value",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/Publishers+KeyValueObserving.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "NSObject.KeyValueObservingPublisher.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Never",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/Publishers+KeyValueObserving.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "NSObject.KeyValueObservingPublisher.init(object:keyPath:options:)",
+      "kind": "init",
+      "declaration": "init(object: Subject, keyPath: KeyPath<Subject, Value>, options: NSKeyValueObservingOptions)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keyvalueobservingpublisher/init(object:keypath:options:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "NSObject.KeyValueObservingPublisher.object",
+      "kind": "property",
+      "declaration": "let object: Subject",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keyvalueobservingpublisher/object",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "NSObject.KeyValueObservingPublisher.keyPath",
+      "kind": "property",
+      "declaration": "let keyPath: KeyPath<Subject, Value>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keyvalueobservingpublisher/keypath",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "NSObject.KeyValueObservingPublisher.options",
+      "kind": "property",
+      "declaration": "let options: NSKeyValueObservingOptions",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keyvalueobservingpublisher/options",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "NSObject.KeyValueObservingPublisher.didChange()",
+      "kind": "method",
+      "declaration": "func didChange() -> Publishers.Map<NSObject.KeyValueObservingPublisher<Subject, Value>, Void>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keyvalueobservingpublisher/didchange()",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "NSObject.KeyValueObservingPublisher.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, S.Failure == Never, S.Input == Value",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/Publishers+KeyValueObserving.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "NSObject.KeyValueObservingPublisher.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: NSObject.KeyValueObservingPublisher<Subject, Value>, rhs: NSObject.KeyValueObservingPublisher<Subject, Value>) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/Publishers+KeyValueObserving.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "JSONEncoder:TopLevelEncoder",
+      "kind": "conformance",
+      "declaration": "extension JSONEncoder : TopLevelEncoder",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "JSONDecoder:TopLevelDecoder",
+      "kind": "conformance",
+      "declaration": "extension JSONDecoder : TopLevelDecoder",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "PropertyListEncoder:TopLevelEncoder",
+      "kind": "conformance",
+      "declaration": "extension PropertyListEncoder : TopLevelEncoder",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistencoder",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "PropertyListDecoder:TopLevelDecoder",
+      "kind": "conformance",
+      "declaration": "extension PropertyListDecoder : TopLevelDecoder",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistdecoder",
+      "area": "Foundation/CombineIntegration"
     }
   ]
 }
