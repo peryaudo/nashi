@@ -7,9 +7,54 @@
       "value": true
     },
     {
-      "key": "beforeSynchronize",
+      "key": "beforeSynchronize.persistentDomainExists",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "beforeSynchronize.persistentKeyExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beforeSynchronize.persistentValue",
+      "kind": "value",
+      "value": "application"
+    },
+    {
+      "key": "beforeSynchronize.fileExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beforeSynchronize.readSucceeded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beforeSynchronize.header",
+      "kind": "value",
+      "value": [98, 112, 108, 105, 115, 116, 48, 48]
+    },
+    {
+      "key": "beforeSynchronize.decodeSucceeded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beforeSynchronize.dictionaryRoot",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beforeSynchronize.decodedType",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "beforeSynchronize.decodedValue",
+      "kind": "value",
+      "value": null
     },
     {
       "key": "synchronized",
@@ -17,17 +62,52 @@
       "value": true
     },
     {
-      "key": "afterSynchronize",
+      "key": "afterSynchronize.persistentDomainExists",
       "kind": "value",
       "value": true
     },
     {
-      "key": "header",
+      "key": "afterSynchronize.persistentKeyExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSynchronize.persistentValue",
+      "kind": "value",
+      "value": "application"
+    },
+    {
+      "key": "afterSynchronize.fileExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSynchronize.readSucceeded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSynchronize.header",
       "kind": "value",
       "value": [98, 112, 108, 105, 115, 116, 48, 48]
     },
     {
-      "key": "stored",
+      "key": "afterSynchronize.decodeSucceeded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSynchronize.dictionaryRoot",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSynchronize.decodedType",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterSynchronize.decodedValue",
       "kind": "value",
       "value": null
     },
@@ -39,5 +119,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7195203a40ff86dc6d7bd54828435ad08e7cf5c7b72fb11c97e968592b12c91f"
+  "source_sha256": "edc262d127223677a0d56a0a63cbf28048206ac854454b20fc353f86091cf5c9"
 }
