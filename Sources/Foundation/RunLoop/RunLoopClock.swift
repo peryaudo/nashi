@@ -17,8 +17,16 @@ internal func runLoopMakeWakeFD() -> Int32
 @_silgen_name("_NashiRunLoopSignalWakeFD")
 internal func runLoopSignalWakeFD(_ fd: Int32)
 
-@_silgen_name("_NashiRunLoopWaitForDispatch")
-private func runLoopWaitForDispatch(_ fd: Int32, _ nanoseconds: Int64) -> Int32
+@_silgen_name("_NashiRunLoopDispatchFD")
+private func runLoopDispatchFD() -> Int32
+
+@_silgen_name("_NashiRunLoopAcknowledgeFD")
+private func runLoopAcknowledgeFD(_ fd: Int32)
+
+// Glibc's Swift module does not import this GNU extension.
+@_silgen_name("ppoll")
+private func ppoll(_ fds: UnsafeMutablePointer<pollfd>, _ count: nfds_t,
+                   _ timeout: UnsafePointer<timespec>, _ mask: UnsafePointer<sigset_t>?) -> CInt
 
 @_silgen_name("_NashiRunLoopDrainDispatch")
 internal func runLoopDrainDispatch()
@@ -65,10 +73,27 @@ internal enum RunLoopClock {
     /// Waits for the main queue, a run-loop wake, or the deadline. The caller
     /// publishes the wake fd under the lock before letting other threads signal it.
     static func waitForDispatch(wakeFD: Int32, until deadline: Int64, from now: RunLoopInstant) -> Bool {
+        let (seconds, rest) = max(0, deadline - now.nanoseconds).quotientAndRemainder(dividingBy: 1_000_000_000)
+        var timeout = timespec(tv_sec: Int(seconds), tv_nsec: Int(rest))
+        var fds = [
+            pollfd(fd: wakeFD, events: Int16(POLLIN), revents: 0),
+            pollfd(fd: runLoopDispatchFD(), events: Int16(POLLIN), revents: 0),
+        ]
         RunLoopLock.unlock()
-        let ready = runLoopWaitForDispatch(wakeFD, max(0, deadline - now.nanoseconds))
-        RunLoopLock.lock()
-        return ready != 0
+        defer { RunLoopLock.lock() }
+        let ready = fds.withUnsafeMutableBufferPointer { fds in
+            ppoll(fds.baseAddress!, nfds_t(fds.count), &timeout, nil)
+        }
+        if ready < 0 {
+            if errno == EINTR { return false }
+            abort()
+        }
+        // Acknowledge readiness before the callout so a new submission can wake the next pass.
+        for fd in fds {
+            if fd.revents & Int16(POLLERR | POLLHUP | POLLNVAL) != 0 { abort() }
+            if fd.revents & Int16(POLLIN) != 0 { runLoopAcknowledgeFD(fd.fd) }
+        }
+        return fds[1].revents & Int16(POLLIN) != 0
     }
 
     /// Waits on `condition`, with the lock of the run loops held, until it is signalled or the

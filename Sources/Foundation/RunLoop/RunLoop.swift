@@ -305,7 +305,11 @@ open class RunLoop: NSObject {
                     // An expired limit still allows an already-ready input source.
                     let deadline = wakePending || !(now.seconds < limit)
                         ? now.nanoseconds : RunLoopClock.nanoseconds(limit - now.seconds, after: now)
-                    if waitForDispatch(until: min(deadline, next ?? deadline), from: now) {
+                    waitingForDispatch = true
+                    let dispatchReady = RunLoopClock.waitForDispatch(wakeFD: Self.mainWakeFD,
+                                                                    until: min(deadline, next ?? deadline), from: now)
+                    waitingForDispatch = false
+                    if dispatchReady {
                         drainDispatch()
                         runBlocks(in: name)
                         return .handledSource
@@ -338,12 +342,6 @@ open class RunLoop: NSObject {
                 return .finished
             }
         }
-    }
-
-    private func waitForDispatch(until deadline: Int64, from now: RunLoopInstant) -> Bool {
-        waitingForDispatch = true
-        defer { waitingForDispatch = false }
-        return RunLoopClock.waitForDispatch(wakeFD: Self.mainWakeFD, until: deadline, from: now)
     }
 
     private func drainDispatch() {
