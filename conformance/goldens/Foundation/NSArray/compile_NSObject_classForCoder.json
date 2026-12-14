@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/compile_NSObject_classForCoder",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68adfd1d25d5838e4fba99702689daa11fdd3e8a931df180dadf8764013156ce"
+}
