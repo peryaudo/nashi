@@ -569,8 +569,9 @@ substitution is taken here (`Foundation/NSCoding` leaves it to an area of its ow
   a class, an `@objc` protocol, or a type that bridges to a Foundation type; the page's example
   says the compiler refuses the cast of an array of optional strings, whose element type does
   not bridge [SwA]. Answer of the oracle (item B12), which decides over the page: the cast of a
-  `[String?]` builds; the `NSArray` has the two elements and the second is `NSNull`, as B8 shows
-  for optionals reaching an `NSArray` through `[Any]`.
+  `[String?]` builds in `b12_optional_strings_builds`. The direct cast in
+  `b12_optional_strings` yields two elements: an `NSString` with text `a` and an `NSNull`.
+  B8 separately shows `NSNull` for a missing optional bridged through `[Any]`.
 - D69. Bridging an `Array` to `NSArray` takes constant time when the elements are already
   instances of a class or an `@objc` protocol, and time and space proportional to the count
   otherwise [SwA].
@@ -581,7 +582,9 @@ substitution is taken here (`Foundation/NSCoding` leaves it to an area of its ow
   for one), the elements are copied into contiguous storage, each bridged once [SwA].
 - D71. `ContiguousArray` and `ArraySlice` do not bridge [SwA]. The oracle's compiler refuses
   `as NSArray` on both (item B12; "What the oracle's build refused"). The B12 run-time casts
-  also fail for the values tested.
+  through `Any` return `nil` in `b12_contiguous` and `b12_slice`. The `AnyObject`
+  conversions in `b12_contiguous_builds` and `b12_slice_builds` both record `false`
+  for `is NSArray`.
 
 ## Means of observation
 
@@ -1507,7 +1510,9 @@ the array class does not throw in `r4_unarchive_only_nsarray`. See
   `withVaList` does not apply; `NSString(format:arguments:)` has no entry and is not used. What
   the probe records: whether the formatted text equals `description`, and the formatted text
   itself. The oracle records equality with `description` in `x9_format_strings`,
-  `x9_format_empty`, `x9_format_mutable_one` and `x9_format_arguments`. Each case has a
+  `x9_format_empty`, `x9_format_mutable_one` and `x9_format_arguments`. Each golden also
+  records the formatted text and its UTF-16 code units. The empty array formats as `"(\n)"`
+  in `x9_format_empty`. Each case has a
   holdout twin of other elements.
 - X10. `NSObjectProtocol` used on purpose through a value of that type,
   `let o: NSObjectProtocol = a` on the strings `a`, `b`: `o.isEqual(NSArray(array: ["a", "b"]))`,
