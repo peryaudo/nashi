@@ -53,6 +53,7 @@ Rules:
 - When a public probe ends the oracle host's process through no fault of its own code: record under "Ended the process" the call, receiver type and state, and inputs, with a precondition stated as a general property (or that none can be given), and add public probes one step short of the call and at the nearest other inputs; for a holdout probe write all of it only under protected paths (R64).
 - Never record a value or order that depends on which of several subscribers is served first; give each subscriber its own log and key (R65).
 - Never record what the host's state decides: reuse of a released object's address (keep objects alive), an undrained autorelease pool (drain your own), or which thread runs the probe (R67).
+- The oracle runs the probes of a request in one process (ADR-0227). Before returning, restore any process-wide state the probe changes, including user defaults and their argument domain, the environment, the current directory, registered classes and shared singleton settings. Record a value the simulator fixes once per process only under the process's standing state, and note that constraint in the spec memo.
 - Where an API answers with one datum per point of a domain no rule generates, record the domain whole over its documented range in public probes (R68).
 - In code both Mac and Linux run, decide boolean / integer / float in a way that agrees under Darwin's Foundation and swift-corelibs-foundation, never by `NSNumber` identity or a one-platform bridging cast (R58).
 

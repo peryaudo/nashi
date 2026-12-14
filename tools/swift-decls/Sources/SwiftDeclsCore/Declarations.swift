@@ -51,11 +51,12 @@ public struct FileReport: Codable, Equatable, Sendable {
     public var stubs: [Stub] = []
     public var inheritance: [Inheritance] = []
     public var comments: [Comment] = []
+    public var unremovedAppleLanguages: [Int] = []
 }
 
 public struct Report: Codable, Equatable, Sendable {
     /// The version of the format tools/swift-decls/README.md states.
-    public var format = 2
+    public var format = 3
     public var files: [FileReport] = []
 }
 
@@ -80,6 +81,9 @@ public func scan(_ sources: [(path: String, source: String)]) throws -> Report {
         file.stubs = walker.stubs
         file.inheritance = walker.inheritance
         file.comments = comments(tree, converter)
+        let domainVisitor = ArgumentDomainVisitor(converter: converter)
+        domainVisitor.walk(tree)
+        file.unremovedAppleLanguages = domainVisitor.lines.sorted()
         report.files.append(file)
     }
     return report

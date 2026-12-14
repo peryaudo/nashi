@@ -273,7 +273,7 @@ final class SwiftDeclsTests: XCTestCase {
         }
         let answer = try SwiftDeclsCore.run([directory + "/good.swift"])
         let report = try JSONDecoder().decode(Report.self, from: Data(answer.utf8))
-        XCTAssertEqual(report.format, 2)
+        XCTAssertEqual(report.format, 3)
         XCTAssertEqual(report.files.map(\.path), [directory + "/good.swift"])
         XCTAssertEqual(report.files[0].declarations.map(\.name), ["f()"])
     }

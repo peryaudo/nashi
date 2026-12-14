@@ -13,19 +13,19 @@ directory, a FIFO), a file that is not UTF-8, or one the parser reports syntax e
 run with exit status 1 and one line on standard error; a wrong command line exits 2. On success
 the answer is one JSON object on standard output, exit status 0.
 
-## Format, version 2
+## Format, version 3
 
 ```
-{"format": 2, "files": [<file>...]}            one <file> per argument, in the order given
-<file>        {"path", "declarations", "stubs", "inheritance", "comments"}
+{"format": 3, "files": [<file>...]}            one <file> per argument, in the order given
+<file>        {"path", "declarations", "stubs", "inheritance", "comments", "unremovedAppleLanguages"}
 declaration   {"name", "kind", "line", "enclosing"}
 stub          {"name", "what", "line"}
 inheritance   {"type", "inherits", "line"}
 comment       {"kind", "line", "endLine", "text"}
+unremovedAppleLanguages   [<line>...]
 ```
 
-Version 2 changed only which bodies are stubs (a comment must name a source) and made a type
-declared without an access level in a `public extension` public for later extensions of it.
+Version 3 adds `unremovedAppleLanguages` for check 16 of `tools/lint-integrity`.
 
 - `path` is the argument as given. Lines count from 1.
 - A **declaration** is one other modules can see: written `public` or `open`, or written without
@@ -56,6 +56,11 @@ declared without an access level in a `public extension` public for later extens
 - A **comment** is one piece of trivia: `kind` is `line` (`//`), `block` (`/* */`), `docLine`
   (`///`) or `docBlock` (`/** */`); `endLine` is the line of its last character; `text` is the
   comment as written. Comments inside string literals are not comments.
+- `unremovedAppleLanguages` lists the lines of direct `setVolatileDomain` statements that pass
+  a dictionary literal with the key `"AppleLanguages"` and name `UserDefaults.argumentDomain`
+  (also Foundation-qualified) or `"NSArgumentDomain"`. A direct removal on the same receiver
+  later in the same block or in a direct `defer` in that block counts as cleanup. The check
+  recognizes these source forms. Review covers aliases, helpers, and control flow.
 
 The tests are `tools/swift-decls/Tests` (the suite `SwiftDeclsTests`, which `make check` requires)
 and the self-test of `tools/lint-integrity`, which reads this format.
