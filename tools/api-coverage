@@ -160,7 +160,7 @@ def parse_symbols(data, module, what):
         if type(entry.get("deprecated")) is not bool:
             raise Unusable("%s: \"deprecated\" must be true or false" % here)
         if "membersTranscribed" in entry and type(entry["membersTranscribed"]) is not bool:
-            raise Unusable("%s: \"membersTranscribed\" must be true or false" % here)
+            raise Unusable(f"{what}: {entry['name']}: membersTranscribed must be true or false")
         availability = entry.get("availability")
         if type(availability) is not dict:
             raise Unusable("%s: \"availability\" must be an object" % here)

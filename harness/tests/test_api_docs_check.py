@@ -119,8 +119,8 @@ class APIDocsCheckTests(unittest.TestCase):
         for flag in (0, 0.0, "false", None):
             with self.subTest(flag=flag):
                 self.write_symbols(symbol("Widget", "struct", AREA, membersTranscribed=flag), self.member)
-                self.judge(2, 'api-docs-check: api-docs/Example.json: symbols[0] (Widget): '
-                           '"membersTranscribed" must be true or false')
+                self.judge(2, "api-docs-check: api-docs/Example.json: Widget: "
+                           "membersTranscribed must be true or false")
 
     def test_nonregular_inputs_are_invalid(self):
         self.targets(AREA)

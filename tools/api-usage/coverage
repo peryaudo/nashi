@@ -186,9 +186,6 @@ def gaps_for(entries, targets, public, why_not_passing, trapped):
 def report(root, module, tally, verdicts_path):
     counts, unattributed = load_tally(tally)
     symbols = coverage.load_symbols(root, module)
-    for entry in symbols:
-        if "membersTranscribed" in entry and type(entry["membersTranscribed"]) is not bool:
-            raise coverage.Unusable(f"api-docs/{module}.json: {entry['name']}: membersTranscribed must be true or false")
     data = coverage.read(root, judge.TARGET_AREAS_FILE, judge.TARGET_AREAS)
     if data is None:
         raise coverage.Unusable(f"{judge.TARGET_AREAS} is missing")
