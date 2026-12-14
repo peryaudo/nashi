@@ -216,7 +216,9 @@ English (`environment_language`).
   `parts_both_excluded_actual_bytes` show full output when both flags are false. The
   `actual_bytes_*` probes show the exact grouped byte total for scaled nonzero values when
   both parts are shown, even when the scaled value represents the exact amount. No
-  parenthetical is shown for zero or for bytes. Each tested formatting context produces the
+  parenthetical is shown for word-form zero or when the main unit is bytes.
+  `archive_formats_alike` shows “0 KB (0 bytes)” when zero is numeric, KB is the smallest
+  allowed unit, and the actual byte count is enabled. Each tested formatting context produces the
   same capitalization (`context_value`, `context_zero`, `context_zero_numeric`,
   `context_zero_without_count`).
 - U24–U27. `measurement_bytes`, `measurement_bits`, `measurement_fractional_bytes`,
@@ -227,7 +229,8 @@ English (`environment_language`).
   `measurement_int64_max_double`, `measurement_1e30_bytes`, and `measurement_yotta_useBytes`
   show that finite measurements outside the integer range can still be formatted.
   `measurement_infinity`, `measurement_negative_infinity`, and `measurement_nan` show
-  “+∞ bytes”, “-∞ bytes”, and “NaN bytes”.
+  “+∞ bytes”, “-∞ bytes”, and “NaN bytes”. `measurement_nonfinite_without_count` shows
+  “bytes” for all three values. `measurement_nonfinite_without_unit` shows “+∞”, “-∞”, and “NaN”.
 - U28. `string_for_fractions` shows truncation toward zero. `string_for_huge_number`
   shows “9.22 EB” for the tested out-of-range positive NSNumber. `string_for_nsmeasurement`
   and `string_for_uses_settings` show information-storage measurements in the receiver's
@@ -243,18 +246,26 @@ English (`environment_language`).
   predefined instances are reused. `storage_cross_family` and `storage_arithmetic` show
   cross-family conversion and arithmetic in the byte base unit.
 
-## Asked, without a golden yet
-
-- Coding [NSCoding conformance on C]: whether a keyed-archive round trip keeps the nine settings
-  (`archive_keeps_properties`) and the output (`archive_formats_alike`), and whether secure
-  coding is accepted (`archive_secure_coding`).
-- Rounding of binary whole units near the signed limits: `binary_limit_kb_positive`,
-  `binary_limit_kb_negative` and `binary_limit_larger_units`. Rounding the exact integer and
-  rounding after a conversion to floating point give different counts for some of the inputs.
-- Non-finite measurements with one part hidden: `measurement_nonfinite_without_count` and
-  `measurement_nonfinite_without_unit`.
+- `archive_keeps_properties` shows that a nonsecure keyed archive decodes to a distinct
+  formatter and retains all nine settings. `archive_formats_alike` shows the same output
+  before and after decoding. `archive_secure_coding` shows that requiring secure coding
+  rejects the formatter. Nashi uses its own keyed representation for these settings.
+- In `binary_limit_kb_positive`, all sampled results match truncation of the exact byte
+  count divided by 1024. In `binary_limit_kb_negative`, all sampled counts near
+  `Int64.min` produce the same positive “9,007,199,254,740,992 KB”. In
+  `binary_limit_larger_units`, the sampled positive MB and GB results round to one
+  and two fractional digits respectively, including carries to the next whole value.
 
 ## Not probed
+
+- The range where binary KB behavior changes near the signed limits. Sample both signs
+  around byte magnitudes `2^52 * 1024` and `2^53 * 1024` where representable, using counts
+  immediately below, at, and above half-KB steps. Include offsets of several whole KB
+  from each signed endpoint and compare adaptive KB with nonadaptive MB to distinguish
+  a limit on whole-unit rounding from behavior specific to KB.
+- Coding with an unkeyed coder or interoperability with keyed archives written by Apple
+  Foundation. Try a round trip through an unkeyed coder and decoding a keyed archive
+  produced by the simulator with default and nondefault settings.
 
 - Formatting when the mask contains only unknown bits, or only some bits of
   `.useYBOrHigher`. Try 0 bytes and 1 TB with masks `1 << 20` and `1 << 9`.

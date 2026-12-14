@@ -51,8 +51,33 @@ open class ByteCountFormatter: Formatter {
         super.init()
     }
 
+    @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
-        nashiUnimplemented("ByteCountFormatter.init(coder:)")
+        guard coder.allowsKeyedCoding else { return nil }
+        super.init()
+        let context = coder.decodeInteger(forKey: "formattingContext")
+        formattingContext = Formatter.Context(rawValue: context) ?? .unknown
+        countStyle = CountStyle(rawValue: coder.decodeInteger(forKey: "countStyle"))!
+        allowedUnits = Units(rawValue: UInt(truncatingIfNeeded: coder.decodeInt64(forKey: "allowedUnits")))
+        allowsNonnumericFormatting = !coder.decodeBool(forKey: "numericOnly")
+        includesActualByteCount = coder.decodeBool(forKey: "includesActualByteCount")
+        isAdaptive = !coder.decodeBool(forKey: "nonadaptive")
+        includesCount = !coder.decodeBool(forKey: "excludesCount")
+        includesUnit = !coder.decodeBool(forKey: "excludesUnit")
+        zeroPadsFractionDigits = coder.decodeBool(forKey: "zeroPadsFractionDigits")
+    }
+
+    @objc(encodeWithCoder:)
+    open override func encode(with coder: NSCoder) {
+        coder.encode(formattingContext.rawValue, forKey: "formattingContext")
+        coder.encode(countStyle.rawValue, forKey: "countStyle")
+        coder.encode(Int64(truncatingIfNeeded: allowedUnits.rawValue), forKey: "allowedUnits")
+        coder.encode(!allowsNonnumericFormatting, forKey: "numericOnly")
+        coder.encode(includesActualByteCount, forKey: "includesActualByteCount")
+        coder.encode(!isAdaptive, forKey: "nonadaptive")
+        coder.encode(!includesCount, forKey: "excludesCount")
+        coder.encode(!includesUnit, forKey: "excludesUnit")
+        coder.encode(zeroPadsFractionDigits, forKey: "zeroPadsFractionDigits")
     }
 
     open class func string(fromByteCount byteCount: Int64, countStyle: CountStyle) -> String {
@@ -201,7 +226,7 @@ open class ByteCountFormatter: Formatter {
         }
         let text = formatter.string(from: number)!
         guard showUnit else { return text }
-        if includesActualByteCount, unit != 0, value != 0 {
+        if includesActualByteCount, unit != 0 {
             formatter.minimumFractionDigits = 0
             formatter.maximumFractionDigits = 0
             return "\(text) \(label) (\(formatter.string(from: count)!) bytes)"
