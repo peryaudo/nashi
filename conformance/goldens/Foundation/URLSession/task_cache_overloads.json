@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLSession/task_cache_overloads",
+  "records": [
+    {
+      "key": "taskLookup",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "requestLookup",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "callbackLookup",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "remains",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4955dc489f3e4f31da851732b4c8e7de504a56532acfa942cbf97cc8f40563b4"
+}

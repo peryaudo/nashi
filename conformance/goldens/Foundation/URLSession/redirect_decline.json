@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URLSession/redirect_decline",
+  "records": [
+    {
+      "key": "redirectStatus",
+      "kind": "value",
+      "value": 302
+    },
+    {
+      "key": "proposedPath",
+      "kind": "value",
+      "value": "/destination"
+    },
+    {
+      "key": "originalPath",
+      "kind": "value",
+      "value": "/original"
+    },
+    {
+      "key": "redirectCallback",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "currentPath",
+      "kind": "value",
+      "value": "/original"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "beeab85e4c3abaf860038856fbd928f196fd9e1a4ef96e7eaa5cc44b15ec9b3e"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLSession/task_before_invalidation",
+  "records": [
+    {
+      "key": "createdState",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "cancelCode",
+      "kind": "value",
+      "value": -999
+    },
+    {
+      "key": "invalidationCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "finalState",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d35b0b3ca33c3d89a663478ba8a56fa531904146a99d57c7e86b908fc9bff0d5"
+}
