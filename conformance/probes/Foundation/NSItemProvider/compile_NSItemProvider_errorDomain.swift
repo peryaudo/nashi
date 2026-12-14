@@ -3,6 +3,6 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_NSItemProvider_compile_NSItemProvider_errorDomain(_ r: Recorder) {
-    let _: NSItemProvider.errorDomain.Type = NSItemProvider.errorDomain.self
+    let _: String = NSItemProvider.errorDomain
     r.record("compiled", true)
 }

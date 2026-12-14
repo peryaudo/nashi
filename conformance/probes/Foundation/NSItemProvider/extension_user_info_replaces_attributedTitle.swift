@@ -7,6 +7,10 @@ func probe_Foundation_NSItemProvider_extension_user_info_replaces_attributedTitl
     item.attributedTitle = NSAttributedString(string: "t")
     item.userInfo = ["k": "v"]
     r.record("after_unrelated_info", item.attributedTitle?.string)
-    item.userInfo = [NSExtensionItemAttributedTitleKey: NSAttributedString(string: "t")]
+    let donor = NSExtensionItem()
+    donor.attributedTitle = NSAttributedString(string: "t replacement")
+    let encoded = donor.userInfo?[NSExtensionItemAttributedTitleKey]
+    r.record("donor_has_key", encoded != nil)
+    item.userInfo = encoded.map { [NSExtensionItemAttributedTitleKey: $0] }
     r.record("after_keyed_info", item.attributedTitle?.string)
 }

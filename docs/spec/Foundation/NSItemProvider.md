@@ -398,3 +398,35 @@ The holdout coverage in `conformance/holdout/` samples registration order and fi
 type conformance, object identifiers and loads, data and file loads, protocol conversions,
 suggested names, and extension-item attachment identity, copied strings and keyed properties.
 Each behavior is also observed in the public set.
+
+## Ended the process
+
+The iOS simulator oracle reported these public observations for request
+`001797275156447-4045aaf1`:
+
+- Initializing `NSItemProvider(item:typeIdentifier:)` with the non-nil
+  `NSString` value “x” and a nil identifier ended the process. Supply a
+  non-nil identifier when supplying a non-nil item. Nearby probes cover
+  the same item with an identifier, and a nil item with and without one.
+- Calling `loadItem(forTypeIdentifier:options:completionHandler:)` on an
+  `NSItemProvider` initialized with the `NSString` value “x” and
+  `public.plain-text` ended the process when requesting that identifier
+  with nil options and a nil completion. Supply a completion when loading
+  a registered item. The nearby probes check the registration before loading
+  and repeat the request with a completion.
+- Reading `attributedTitle` or `attributedContentText` on an
+  `NSExtensionItem` ended the process after assigning `userInfo` with an
+  `NSAttributedString` value (“t” or “c”) directly under the corresponding
+  key. In each case the property was first set through its setter and
+  `userInfo` was then replaced with an unrelated dictionary before assigning
+  the keyed value. When populating the dictionary directly, use the
+  representation produced by the property setter. The nearby probes
+  inspect the dictionary before reading the property, and read the
+  property after transferring the keyed representation from a donor
+  extension item.
+
+The oracle compiler accepted the documented visibility method signatures
+and rejected applying optional chaining directly to their returned enum.
+The repaired probes first bind the result of the optional call to an
+optional enum, then read its raw value. The error-domain compile probe
+now checks the documented `String` property as a value.

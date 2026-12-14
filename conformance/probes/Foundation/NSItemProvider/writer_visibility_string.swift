@@ -6,6 +6,10 @@ func probe_Foundation_NSItemProvider_writer_visibility_string(_ r: Recorder) {
     let value: any NSItemProviderWriting = "value" as NSString
     let writerType = Swift.type(of: value)
     let identifier = "public.utf8-plain-text"
-    r.record("class", writerType.itemProviderVisibilityForRepresentation?(withTypeIdentifier: identifier)?.rawValue)
-    r.record("instance", value.itemProviderVisibilityForRepresentation?(withTypeIdentifier: identifier)?.rawValue)
+    let classVisibility: NSItemProviderRepresentationVisibility? =
+        writerType.itemProviderVisibilityForRepresentation?(withTypeIdentifier: identifier)
+    let instanceVisibility: NSItemProviderRepresentationVisibility? =
+        value.itemProviderVisibilityForRepresentation?(withTypeIdentifier: identifier)
+    r.record("class", classVisibility?.rawValue)
+    r.record("instance", instanceVisibility?.rawValue)
 }
