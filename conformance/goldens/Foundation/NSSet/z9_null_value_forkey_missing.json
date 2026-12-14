@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/z9_null_value_forkey_missing",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_nsnull",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd056f707f23bd0a9242d11bfdbb284233727691e3bb02e55b50f0651feaf7e1"
+}
