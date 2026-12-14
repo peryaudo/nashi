@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCache/compile_URLCache_storeCachedResponse_for_dataTask",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03098753be4449c6a16ec7f55aecaa88bc11891569442d331fd4b4755ec2b78f"
+}
