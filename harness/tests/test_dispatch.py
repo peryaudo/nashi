@@ -35,7 +35,7 @@ from unittest.mock import Mock, call, patch
 
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
-COPIED = ["tools/dispatch", "tools/next-work", "tools/check", "harness/run-flow", "harness/flow_common.py",
+COPIED = ["tools/dispatch", "harness/dispatch_watch.py", "harness/dispatch-alarm-phrases.txt", "tools/next-work", "tools/check", "harness/run-flow", "harness/flow_common.py",
           "harness/checkout_env.py", "harness/check_worker.py", "harness/phase_resume.py",
           "harness/item", "harness/land", "harness/commit-main", "harness/commit-goldens",
           "harness/check-signature", "harness/check_details.py",
@@ -4790,6 +4790,224 @@ exec harness/real-item "$@"
         self.assert_recorded(result)
 
 
+class DispatcherWatchTest(Scratch):
+    def setUp(self):
+        super().setUp()
+        self.dispatcher = self.load_script("tools/dispatch")
+        self.watch = self.dispatcher.dispatch_watch
+        self.now = self.watch.epoch("2026-12-14T03:40:00-08:00")
+        self.phrases = (Path(self.root, "harness/dispatch-alarm-phrases.txt")
+                        .read_text().splitlines()[1:])
+
+    def row(self, stamp, event, **fields):
+        return self.watch.epoch(stamp), dict(t=stamp, event=event, **fields)
+
+    def collect(self, **overrides):
+        work = dict(listed=[], stuck=[], runnable=[], backlog_hash="backlog-under-test")
+        args = dict(now=self.now, events=[], changes=[], nightlies=[], status=None, timings=[],
+                    work=work, load={}, results=[], phrases=self.phrases, starved=False)
+        return self.watch.detect(**(args | overrides))
+
+    def assert_report(self, alarms, key, evidence):
+        self.assertEqual(list(alarms), [key])
+        alarm = alarms[key]
+        for name, value in evidence.items():
+            self.assertEqual(alarm["evidence"][name], value)
+        self.assertEqual(self.collect(), {})
+        self.dispatcher.Loop().publish_alarms(alarms, [])
+        self.dispatcher.Loop().publish_alarms(alarms, [])
+        row, = self.events()
+        self.assertEqual((row["event"], row["alarm"]), ("dispatcher-alarm", alarm))
+        request, = self.dispatcher.Loop().inbox()
+        self.assertEqual(request["source"], "dispatcher-alarm")
+        self.assertEqual(request["alarm_id"], row["alarm_id"])
+        self.assertEqual(json.loads(request["request"].split(": ", 1)[1]), row)
+        status = self.dispatch("status", "--json")
+        self.assertEqual(status.returncode, 0, status.stderr)
+        self.assertEqual(json.loads(status.stdout)["alarms"], [alarm])
+        self.assertEqual(json.loads(status.stdout)["held"], {})
+
+    def test_december_14_repair_queue_replay(self):
+        # BACKLOG.md first-parent history. Close and immediate restoration of the
+        # same line, then another close (the incident fixed by ADR-0182).
+        item = "Foundation/ThreadingQuarantined"
+        line = f"- [ ] fix {item} -- repair"
+        changes = []
+        for sha, stamp, sign, changed in [
+            ("9678d87e5", "2026-12-14T02:54:06-08:00", "+", line.replace("Threading", "IndexSet")),
+            ("ed02cb7fa", "2026-12-14T02:56:59-08:00", "-", line),
+            ("3dfddfc6b", "2026-12-14T02:57:02-08:00", "+", line),
+            ("6a9bf5356", "2026-12-14T03:09:00-08:00", "-", line),
+        ]:
+            title = f"[M4][backlog] Close {item}" if sign == "-" else "[M4][harness] Queue flaky probe repairs"
+            changes.extend(self.watch.backlog_changes(
+                f"\x1e{sha} {int(self.watch.epoch(stamp))} {title}\n{sign}{changed}"))
+        # An ordinary close by itself is quiet. Requeue fires before another landing.
+        self.assertEqual(self.collect(changes=changes[:2]), {})
+        key = "repeated-item:" + item
+        immediate = self.collect(changes=changes[:3])
+        self.assertEqual(immediate[key]["evidence"]["close_and_requeue"], changes[1:3])
+        landed = [self.row(stamp, "item-ended", item=item, status="landed", reason=sha)
+                  for stamp, sha in [("2026-12-14T02:56:59-08:00", "first"),
+                                     ("2026-12-14T03:09:00-08:00", "second")]]
+        self.assertEqual(self.collect(events=landed[:1]), {})
+        self.assertEqual(self.collect(events=landed)[key]["evidence"]["landed"], [row for _, row in landed])
+        self.assert_report(self.collect(changes=changes, events=landed), key,
+                           {"backlog_closes": [changes[1], changes[3]]})
+
+    def test_december_14_nightly_replay(self):
+        # ADR-0179 records the attempt from 00:25 to 00:44 and f92c5468a.
+        start = self.row("2026-12-14T00:25:00-08:00", "nightly-started", date="2026-12-14")
+        end = self.row("2026-12-14T00:44:00-08:00", "nightly-ended",
+                       result=dict(status="failed", reason="main advanced during the nightly"))
+        status = dict(at=1797204616, commit="f92c5468a")
+        self.assertEqual(self.collect(events=[start], status=status), {})
+        # A failed action after a record commit (such as a tag or push) is quiet.
+        commit = dict(at=end[0] - 1, date="2026-12-14", commit="recorded")
+        self.assertEqual(self.collect(events=[start, end], nightlies=[commit], status=status), {})
+        self.assert_report(self.collect(events=[start, end], status=status), "nightly-uncommitted:nightly",
+                           {"attempts": [dict(start=start[1], end=dict(t=end[1]["t"], **end[1]["result"]))],
+                            "last_status": status})
+
+    def test_stale_status_uses_nightly_period(self):
+        status = dict(at=self.now - self.watch.NIGHTLY_PERIOD, commit="status-commit")
+        self.assertEqual(self.collect(status=status), {})
+        self.assert_report(self.collect(now=self.now + 1, status=status), "nightly-status-stale:STATUS.json",
+                           {"record": status, "period": self.watch.NIGHTLY_PERIOD})
+
+    def test_shared_reason_counts_distinct_stuck_and_blocked_items(self):
+        line = "- [!] fix A/One -- repair -- stuck: checkout unavailable"
+        row = self.row("2026-12-14T03:00:00-08:00", "item-ended", item="B/Two",
+                       status="blocked", reason="Checkout  unavailable")
+        work = dict(stuck=[], listed=["A/One", "B/Two"])
+        self.assertEqual(self.collect(work=work, events=[row, row]), {})
+        work["stuck"] = [line]
+        self.assert_report(self.collect(work=work, events=[row]), "shared-reason:checkout unavailable",
+                           {"items": [row[1], dict(item="A/One", status="stuck",
+                                                  reason="checkout unavailable", line=line)]})
+
+    def test_phrase_alarm_uses_the_configured_phrase_and_reason(self):
+        row = self.row("2026-12-14T03:00:00-08:00", "item-ended", item="A/One",
+                       status="blocked", reason="OSError: [Errno 28] No space left")
+        work = dict(stuck=[], listed=["A/One"])
+        self.assertEqual(self.collect(work=work, events=[(row[0], row[1] | {"status": "landed"})]), {})
+        self.assert_report(self.collect(work=work, events=[row]), "reason-phrase:Errno", {"items": [row[1]]})
+
+    def test_starvation_compares_cpu_to_recent_starts(self):
+        start = self.row("2026-12-14T03:00:00-08:00", "item-started", item="A/One",
+                         load=dict(room=True, cpu_busy=40))
+        work = dict(stuck=[], listed=[], runnable=[], backlog_hash="queue-commit")
+        data = dict(events=[start], work=work, results=[dict(n=23)], starved=True)
+        self.assertEqual(self.collect(load=dict(room=True, cpu_busy=60), **data), {})
+        load = dict(room=True, cpu_busy=20)
+        self.assertEqual(self.collect(load=load, **(data | {"results": []})), {})
+        self.assert_report(self.collect(load=load, **data), "starvation:queue",
+                           {"load": load, "results": [23], "starts": [start[1]]})
+
+    def timings(self, kind, duration):
+        short = dict(kind=kind, run="history/older", attempt="older", start=0,
+                     end=4, done=True, seconds=4, peers=1)
+        busy = short | dict(run="history/busy", attempt="busy", end=15, seconds=15, peers=7)
+        current = dict(kind=kind, run="runs/current", attempt="current", start=30,
+                       end=30 + duration, done=False, seconds=duration, peers=1)
+        return [short, busy, current]
+
+    def test_slow_land_uses_timings_at_comparable_load(self):
+        self.assertEqual(self.collect(timings=self.timings("Land", 12)), {})
+        short, busy, current = records = self.timings("Land", 13)
+        self.assert_report(self.collect(timings=records), "slow-Land:current",
+                           {"interval": current, "comparable": [short], "typical_seconds": 4})
+
+    def test_slow_failure_origin_uses_its_own_run_samples(self):
+        self.assertEqual(self.collect(timings=self.timings("Land", 4)), {})
+        short, busy, current = records = self.timings("failure-origin", 13)
+        self.assert_report(self.collect(timings=records + self.timings("Land", 4)), "slow-failure-origin:current",
+                           {"interval": current, "comparable": [short], "typical_seconds": 4})
+
+    def test_run_log_replay_tracks_the_live_attempt_through_retirement(self):
+        state = Path(self.root, "harness/state")
+        run = state / "runs" / "A_One"
+        start = "2026-12-14T03:39:"
+        command = "[.] NASHI_CHECK_OUTPUT=/tmp/check harness/failure-origin A/One"
+        log = f"{start}00Z phase Land\n{start}10Z shell start {command}\n"
+        write(run / "log", log)
+        now = self.watch.epoch(start + "20Z")
+        active = list(self.watch.timing_records(state / "history", {"one": {"dir": run, "alive": True}}, now, 0, {}))
+        self.assertEqual([(row["kind"], row["seconds"], row["done"]) for row in active],
+                         [("Land", 20, False), ("failure-origin", 10, False)])
+        write(run / "log", log + f"{start}20Z shell end 10s exit 0 {command}\n{start}30Z result {{}}\n")
+        history = state / "history"
+        history.mkdir()
+        run.rename(history / "A_One.123")
+        done = list(self.watch.timing_records(history, {}, now, 0, {}))
+        self.assertEqual({row["kind"]: (row["attempt"], row["seconds"], row["done"]) for row in done},
+                         {row["kind"]: (row["attempt"], 30 if row["kind"] == "Land" else 10, True) for row in active})
+
+    def test_paused_tick_reports_an_alarm_and_planner_sees_its_source(self):
+        state = Path(self.root, "harness/state/dispatch")
+        write(state / "control.json", '{"paused": true}')
+        self.dispatcher.event("dispatcher-started", pid=123)
+        write(Path(self.root, "BACKLOG.md"), "- [!] fix A/One -- repair -- stuck: agent gave no answer\n")
+        self.commit_backlog()
+        with patch.object(self.dispatcher, "start", return_value=123) as start:
+            self.dispatcher.Loop().tick()
+            start.assert_not_called()
+            write(state / "control.json", '{"paused": false}')
+            self.dispatcher.Loop().tick()
+        request, = self.dispatcher.Loop().inbox()
+        self.assertEqual(request["source"], "dispatcher-alarm")
+        self.assertEqual([row["event"] for row in self.events()].count("dispatcher-alarm"), 1)
+        self.assertIn("Dispatcher alarms:\n- " + request["request"], start.call_args.kwargs["stdin"])
+        self.assertNotIn("The human asks:", start.call_args.kwargs["stdin"])
+
+    def test_watch_record_paths_require_exact_regular_files(self):
+        root = Path(self.root)
+        path = root / "events.jsonl"
+        write(root / ".events.jsonl", "hidden")
+        write(root / "Events.jsonl", "case-only")
+        reader = self.watch.EventReader()
+        with self.assertRaises(FileNotFoundError):
+            reader.read(path, 0)
+        path.symlink_to(root / "Events.jsonl")
+        with self.assertRaises(OSError):
+            reader.read(path, 0)
+        path.unlink()
+        path.mkdir()
+        with self.assertRaises(IsADirectoryError):
+            reader.read(path, 0)
+        path.rmdir()
+        os.mkfifo(path)
+        with self.assertRaisesRegex(ValueError, "expected a regular file"):
+            reader.read(path, 0)
+        path.unlink()
+        write(path, '{"t":"2026-12-14T00:00:00Z","event":"a","event":"b"}\n')
+        with self.assertRaisesRegex(ValueError, "duplicate JSON key"):
+            reader.read(path, 0)
+
+    def test_cpu_percentage_bounds(self):
+        for value in (float("nan"), float("inf"), -float("inf"), -0.01, 100.01, "40", True):
+            with self.subTest(value=value):
+                self.assertFalse(self.watch.cpu_percent(value))
+        self.assertTrue(self.watch.cpu_percent(0))
+        self.assertTrue(self.watch.cpu_percent(100))
+
+    def test_alarm_delivery_resumes_without_a_second_event_or_request(self):
+        alarms = {"reason-phrase:Errno": dict(kind="reason-phrase", subject="Errno", evidence={})}
+        loop = self.dispatcher.Loop()
+        real_add = self.dispatcher.add_inbox
+
+        def interrupted(entry):
+            real_add(entry)
+            raise OSError("interrupted after writing inbox")
+
+        with patch.object(self.dispatcher, "add_inbox", side_effect=interrupted):
+            with self.assertRaisesRegex(OSError, "interrupted"):
+                loop.publish_alarms(alarms, [])
+        self.dispatcher.Loop().publish_alarms(alarms, [])
+        self.assertEqual(len(self.events()), 1)
+        self.assertEqual(len(loop.inbox()), 1)
+
+
 class CommittedBacklogTest(Scratch):
     def starts(self):
         dispatch = self.load_script("tools/dispatch")
@@ -4843,7 +5061,7 @@ class CommittedBacklogTest(Scratch):
             "starved": True, "planner_decision": "paused", "planner_cause": None,
             "planner_inbox": 0, "planner_results": 0, "planner_batch_due": None,
             "planner_review_started": None, "planner_review_due": None, "planner_review_answer": None,
-            "events": [], "flaky_tests": [], "flaky_probes": [],
+            "events": [], "flaky_tests": [], "flaky_probes": [], "alarms": [],
         })
 
     def test_status_shows_the_phase_the_run_began_from_and_why(self):
@@ -4877,7 +5095,7 @@ class CommittedBacklogTest(Scratch):
                 self.assertEqual(status.stderr, "")
                 tail = [f"stuck: {stuck}   planner inbox: {inbox}", "planner results: 0   batch due: none",
                         "planner review: last started none   next due none", "planner review answer: none",
-                        "flaky unit tests: none", "varying probes: none", "quarantined probes: none", "last events:"]
+                        "flaky unit tests: none", "varying probes: none", "quarantined probes: none", "standing alarms: none", "last events:"]
                 tail.extend("  " + line for line in events)
                 self.assertEqual(status.stdout.splitlines()[-len(tail):], tail)
 
@@ -5428,7 +5646,8 @@ class NightlyHoldTest(Scratch):
             self.tick(["_planner"])
             self.tick(["_planner"] if day == 14 else ["nightly", "_planner"], 3600)
         self.tick(["_planner"], 86400)
-        self.assertEqual([line["forPlanner"]["reason"] for line in self.dispatcher.Loop().inbox()],
+        inbox = self.dispatcher.Loop().inbox()
+        self.assertEqual([line["forPlanner"]["reason"] for line in inbox if "forPlanner" in line],
                          ["failure 12", "failure 13", "failure 14"])
 
     def test_third_failure_waits_for_main_even_with_unchanged_backlog(self):
@@ -5454,7 +5673,8 @@ class NightlyHoldTest(Scratch):
         self.ended("failed", "again")
         self.tick(["_planner"])
         self.tick(["nightly", "_planner"], 3600)
-        self.assertEqual([line["forPlanner"]["reason"] for line in self.dispatcher.Loop().inbox()],
+        inbox = self.dispatcher.Loop().inbox()
+        self.assertEqual([line["forPlanner"]["reason"] for line in inbox if "forPlanner" in line],
                          ["first", "second", "again"])
 
     def test_clean_resets_count(self):
@@ -5624,7 +5844,11 @@ class Loop(Loop):
         stamp = self.script.stat().st_mtime_ns
         os.utime(replacement, ns=(stamp, stamp))
         replacement.replace(self.script)
-        return hashlib.sha256(updated.encode()).hexdigest()
+        return self.version()
+
+    def version(self):
+        watcher = Path(self.root, "harness/dispatch_watch.py")
+        return hashlib.sha256(self.script.read_bytes() + b"\0" + watcher.read_bytes()).hexdigest()
 
     def tick(self, version, minimum=1):
         tick = self.wait_for(lambda e: e["event"] == "test-tick" and e["version"] == version
@@ -5694,6 +5918,18 @@ echo '{"item":"Foundation/Demo","status":"landed"}' > "$NASHI_RUN_DIR/result.jso
         self.assertEqual([(e["old"], e["new"]) for e in self.events() if e["event"] == "dispatcher-replacing"],
                          [(self.original, updated)])
 
+    def test_replacement_reloads_changed_alarm_detectors(self):
+        self.assertEqual(self.dispatch("pause").returncode, 0)
+        self.start()
+        self.tick("old")
+        watcher = Path(self.root, "harness/dispatch_watch.py")
+        watcher.write_text(watcher.read_text() + "\n# Change to alarm detectors\n")
+        replacement = self.wait_for(lambda e: e["event"] == "dispatcher-replacing", seconds=5)
+        self.assertEqual((replacement["old"], replacement["new"]), (self.original, self.version()))
+        self.tick("old", 2)
+        self.stop()
+        self.assertEqual(self.daemon.returncode, 0)
+
     def check_stop_during_replacement(self, hook, replacements):
         self.install("old", hook)
         self.assertEqual(self.dispatch("pause").returncode, 0)
@@ -5739,7 +5975,7 @@ os.execv = stop_then_fail
         self.script.rename(self.script.with_name("Dispatch"))
         self.script.with_name(".dispatch").write_text(self.source)
         with self.assertRaises(FileNotFoundError):
-            dispatcher.dispatch_source()
+            dispatcher.dispatch_sources()
         real_open = os.open
 
         def nonblocking(name, flags):

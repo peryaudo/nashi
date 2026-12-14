@@ -70,6 +70,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import uuid
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -79,6 +80,7 @@ SCRIPT = os.path.abspath(__file__)
 ROOT = os.path.dirname(os.path.dirname(SCRIPT))
 sys.path.insert(0, os.path.join(ROOT, "harness"))
 from check_details import AREA
+import dispatch_watch
 from flaky_observations import record_areas
 
 MAIN_LOCK = os.path.join(ROOT, ".git", "nashi-main.lock")
@@ -259,6 +261,9 @@ class Loop:
         for key in ("fails", "hold", "confirm_started", "confirm_seen", "confirm_repairs"):
             self.memory.setdefault(key, {})
         self.said = set()
+        self.watch_events = dispatch_watch.EventReader()
+        self.watch_tip = None
+        self.watch_timings = {}
 
     def save(self):
         write_json(path("memory.json"), self.memory)
@@ -286,7 +291,7 @@ class Loop:
                                if until > now and (item in (PLANNER, NIGHTLY) or item in listed)}
 
     # -- 1. record
-    def record_nightly(self, item, result):
+    def record_nightly(self, item, result, started=None):
         status = result.get("status") if isinstance(result, dict) else None
         if status in ("clean", "regressed"):
             self.release(NIGHTLY)
@@ -311,7 +316,7 @@ class Loop:
             self.memory["fails"][NIGHTLY] = fails
             self.memory["hold"][NIGHTLY] = until
             self.add_inbox({"from": item, "forPlanner": {"status": "failed", "reason": reason, "failures": fails}})
-        event("nightly-ended", result=result if isinstance(result, dict) else None)
+        event("nightly-ended", item=item, started=started, result=result if isinstance(result, dict) else None)
 
     def record_confirm(self, meta, result):
         areas = meta["areas"]
@@ -408,7 +413,7 @@ class Loop:
             self.record_confirm(meta, result)
             return True
         if meta.get("flow") == NIGHTLY:
-            self.record_nightly(item, result)
+            self.record_nightly(item, result, meta.get("started"))
             return True
         if isinstance(result, dict) and result.get("item") != item:
             event("result-mismatch", item=item, result_item=result.get("item"))
@@ -494,6 +499,76 @@ class Loop:
             except OSError as log_error:
                 print(f"dispatch: cannot queue {entry!r}: {error} (event failed: {log_error})", file=sys.stderr)
 
+    def watch(self, found, work, enabled):
+        try:
+            now = time.time()
+            since = now - dispatch_watch.LOOKBACK
+            tip = main_commit()
+            if tip != self.watch_tip:
+                self.watch_git = dispatch_watch.git_records(ROOT, tip, since)
+                self.watch_tip = tip
+            changes, nightlies, status_record = self.watch_git
+            changes = [change for change in changes if change["at"] >= since]
+            events = self.watch_events.read(Path(path("events.jsonl")), since)
+            try:
+                timings = list(dispatch_watch.timing_records(Path(HISTORY), found, now, since, self.watch_timings))
+            except (OSError, ValueError) as error:
+                timings = None
+                self.once("watch-timing", "dispatcher-watch-failed", source="run timing", error=str(error))
+            else:
+                self.said.discard("watch-timing")
+            with dispatch_watch.record_file(Path(ROOT, "harness", "dispatch-alarm-phrases.txt")) as file:
+                phrases = [line for raw in file if (line := raw.decode().strip()) and not line.startswith("#")]
+            if not phrases or len(set(phrase.casefold() for phrase in phrases)) != len(phrases):
+                raise ValueError("dispatch-alarm-phrases.txt: expected unique phrases")
+            have_work = work is not None
+            if not have_work:
+                work = {"listed": [], "stuck": []}
+            starved = (enabled and have_work and work_starved(work, self.memory["hold"])
+                       and any(dispatch_watch.start_has_cpu_sample(row) for _, row in events))
+            load, results = {}, []
+            if starved:
+                with control_lock():
+                    results = [row for row in read_inbox() if "forPlanner" in row]
+                if results or work["stuck"]:
+                    load = current_load()
+            alarms = dispatch_watch.detect(now, events, changes, nightlies, status_record,
+                                           timings or [], work, load, results, phrases, starved=starved)
+            for alarm in alarms.values():
+                if alarm["kind"].startswith("nightly-"):
+                    alarm["evidence"]["checked_main"] = tip
+            for key, alarm in self.memory.get("alarms", {}).items():
+                kind = alarm["kind"]
+                if (timings is None and kind.startswith("slow-")
+                        or not have_work and kind in ("shared-reason", "reason-phrase", "starvation")):
+                    alarms[key] = alarm
+            self.publish_alarms(alarms, events)
+        except (OSError, ValueError, KeyError, TypeError, RecursionError, subprocess.CalledProcessError) as error:
+            self.once("watch", "dispatcher-watch-failed", error=str(error))
+        else:
+            self.said.discard("watch")
+
+    def publish_alarms(self, alarms, events):
+        old = self.memory.get("alarms", {})
+        pending = self.memory.setdefault("alarm_requests", {})
+        for key, alarm in alarms.items():
+            if key not in old:
+                pending[uuid.uuid4().hex] = {"alarm": alarm}
+        if alarms != old or pending:
+            self.memory["alarms"] = alarms
+            self.save()
+        logged = {row["alarm_id"]: row for _, row in events if row["event"] == "dispatcher-alarm"}
+        for alarm_id, delivery in list(pending.items()):
+            row = delivery.get("event") or logged.get(alarm_id)
+            if row is None:
+                row = event("dispatcher-alarm", alarm_id=alarm_id, alarm=delivery["alarm"])
+            delivery["event"] = row
+            self.save()
+            request = f"Investigate this dispatcher alarm: {json.dumps(row, sort_keys=True)}"
+            add_inbox({"source": "dispatcher-alarm", "alarm_id": alarm_id, "request": request})
+            del pending[alarm_id]
+            self.save()
+
     # -- 3. nightly
     def nightly_due(self, found):
         if NIGHTLY in self.memory["hold"] or any(run["meta"].get("flow") in (NIGHTLY, CONFIRM) for run in found.values()):
@@ -543,7 +618,14 @@ class Loop:
                 f"Commits from git log --since-as-filter={stamp} -- harness/ tools/ .claude/ PROMPT.md CLAUDE.md"
             )
         if requests:
-            parts.append("The human asks:\n" + "\n".join("- " + line["request"] for line in requests))
+            for source, title in ((None, "The human asks"), ("dispatcher-alarm", "Dispatcher alarms")):
+                group = [line["request"] for line in requests if line.get("source") == source]
+                if group:
+                    parts.append(title + ":\n" + "\n".join("- " + request for request in group))
+            other = [line for line in requests if line.get("source") not in (None, "dispatcher-alarm")]
+            if other:
+                parts.append("Other requests:\n" + "\n".join(
+                    f'- {line["source"]}: {line["request"]}' for line in other))
         else:
             if results:
                 parts.append("Results of runs that are yours to turn into work:\n" + "\n".join(json.dumps(line) for line in results))
@@ -621,6 +703,7 @@ class Loop:
             work = next_work()
         except ValueError as error:
             self.once("next-work", "next-work-failed", error=str(error)[-300:])
+            self.watch(found, None, False)
             return
         self.said.discard("next-work")
         self.prune_holds(work)
@@ -630,7 +713,9 @@ class Loop:
             self.once("disk", "disk-short", free_gib=round(usage.free / 2 ** 30, 1))
         else:
             self.said.discard("disk")
-        if not control.get("paused") and not short:
+        enabled = not control.get("paused") and not short
+        self.watch(found, work, enabled)
+        if enabled:
             for item in work["runnable"]:
                 slug = item["id"].replace("/", "_")
                 if slug in found or item["id"] in self.memory["hold"]:
@@ -641,7 +726,7 @@ class Loop:
                 args = {"id": item["id"], "kind": item["kind"], "goal": item["goal"], "milestone": work["milestone"]}
                 pid = start(slug, {"flow": FLOW_OF[item["kind"]], "id": item["id"], "kind": item["kind"]},
                             [os.path.join(ROOT, "harness", "run-flow"), FLOW_OF[item["kind"]], json.dumps(args)])
-                event("item-started", item=item["id"], kind=item["kind"], pid=pid)
+                event("item-started", item=item["id"], kind=item["kind"], pid=pid, load=load)
                 live.add(slug)
                 break
             confirming = observed is not None and self.start_confirm(found, observed)
@@ -679,6 +764,18 @@ def read_json_text(text):
         return value if isinstance(value, dict) else {}
     except ValueError:
         return {}
+
+
+def current_load():
+    result = tool("tools/load")
+    if result.returncode:
+        raise ValueError(f"tools/load exited {result.returncode}: {result.stderr.strip()}")
+    load = json.loads(result.stdout, object_pairs_hook=dispatch_watch.unique)
+    if not isinstance(load, dict) or type(load.get("room")) is not bool:
+        raise ValueError("tools/load: expected a boolean room decision")
+    if "cpu_busy" in load and not dispatch_watch.cpu_percent(load["cpu_busy"]):
+        raise ValueError("tools/load: expected a finite CPU percentage")
+    return load
 
 
 def main_commit():
@@ -819,6 +916,8 @@ def write_inbox(lines):
 def add_inbox(entry):
     with control_lock():
         entries = read_inbox(lambda error: event("inbox-line-skipped", error=str(error)))
+        if "alarm_id" in entry and any(row.get("alarm_id") == entry["alarm_id"] for row in entries):
+            return
         last = max((line["n"] for line in entries), default=0)
         counter = read_json(path("inbox.n"), 0)
         if type(counter) is not int or counter < 0:
@@ -885,9 +984,16 @@ def regular_file(filename, mode):
         yield file
 
 
-def dispatch_source():
-    with regular_file(SCRIPT, "rb") as script:
-        return script.read()
+def dispatch_sources():
+    sources = {}
+    for filename in (SCRIPT, os.path.join(ROOT, "harness", "dispatch_watch.py")):
+        with regular_file(filename, "rb") as script:
+            sources[filename] = script.read()
+    return sources
+
+
+def dispatch_version(sources):
+    return hashlib.sha256(b"\0".join(sources.values())).hexdigest()
 
 
 def exec_dispatch(lock, main):
@@ -905,12 +1011,12 @@ def exec_dispatch(lock, main):
 
 def replace_if_changed(loop, lock, current, seen, stopping):
     try:
-        source = dispatch_source()
+        sources = dispatch_sources()
     except OSError as error:
         loop.once("dispatch-source", "dispatcher-replace-failed", old=current, error=str(error))
         return seen
     loop.said.discard("dispatch-source")
-    version = hashlib.sha256(source).hexdigest()
+    version = dispatch_version(sources)
     if version in (current, seen):
         return version
     try:
@@ -920,11 +1026,12 @@ def replace_if_changed(loop, lock, current, seen, stopping):
                 fcntl.flock(main, fcntl.LOCK_SH | fcntl.LOCK_NB)
             except BlockingIOError:
                 return seen
-            if not source.strip():
-                raise SyntaxError("empty script")
-            compile(source, SCRIPT, "exec")
+            for filename, source in sources.items():
+                if not source.strip():
+                    raise SyntaxError(f"{filename}: empty script")
+                compile(source, filename, "exec")
             loop.save()
-            if dispatch_source() != source:
+            if dispatch_sources() != sources:
                 return seen
             # Keep later stop signals pending across exec until the new handlers are ready.
             previous = signal.pthread_sigmask(signal.SIG_BLOCK, STOP_SIGNALS)
@@ -951,7 +1058,7 @@ def reap_children():
 
 def run_loop():
     os.makedirs(DISPATCH, exist_ok=True)
-    current = seen = hashlib.sha256(dispatch_source()).hexdigest()
+    current = seen = dispatch_version(dispatch_sources())
     inherited = os.environ.pop("NASHI_DISPATCH_LOCKS", None)
     if inherited:
         loop_fd, main_fd = map(int, inherited.split())
@@ -1107,6 +1214,7 @@ def status(as_json):
         "planner_review_due": review_due,
         "planner_review_answer": review.get("answer"),
         "events": events,
+        "alarms": list(memory.get("alarms", {}).values()),
         "flaky_tests": flaky,
         "flaky_probes": probe_repairs,
     }
@@ -1142,6 +1250,9 @@ def status(as_json):
         print(kind + " probes:" + ("" if rows else " none"))
         for row in rows:
             print(f'  {row["area"]} → {row["line"] or row["repair"] + " (no backlog line)"}')
+    print("standing alarms:" + ("" if answer["alarms"] else " none"))
+    for alarm in answer["alarms"]:
+        print("  " + json.dumps(alarm))
     print("last events:")
     for line in answer["events"]:
         print("  " + json.dumps(line))

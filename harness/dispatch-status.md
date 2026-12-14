@@ -95,3 +95,48 @@ the product items and deletion belongs to the loop's repair workflow.
   IDs and holdout areas for entries taken off the passing lists).
   Sync puts missing repairs after product work, deferring a landed
   varying repair until confirmation shows whether it is still needed.
+
+## Dispatcher alarms
+
+Every tick, including while paused, the dispatcher compares its events, main's
+backlog history and retained run logs. Its JSON status adds `alarms`, an array
+of standing alarms. Each has `kind`, `subject` and `evidence`. Text status
+prints the same entries. An alarm clears when its condition is absent. The
+dispatcher refreshes evidence while the condition stands and records only the
+first notification of the episode as a `dispatcher-alarm` event, with an
+`alarm_id` and the alarm object. It queues that event as a planner request
+with `source: "dispatcher-alarm"` and the same `alarm_id`. The planner sees
+these requests under “Dispatcher alarms”. Delivery retries after a write
+failure. Alarms make no changes to the backlog, run holds or pause state.
+
+The lookback is seven nightly periods, using the records still available in
+each source.
+
+- `repeated-item` names the landing events or committed backlog closures for
+  an item. It also fires for a queued line restored within one median interval
+  between preceding backlog changes. Evidence includes the two commits and
+  the measured interval used as the threshold.
+- `shared-reason` groups current stuck and blocked items by reason, ignoring
+  case and repeated whitespace. It compares distinct items sharing a reason
+  with 1.5 times the median size of groups for other recent reasons. A single item is
+  the baseline before there are other groups to compare.
+  `reason-phrase` reports matches from `harness/dispatch-alarm-phrases.txt`
+  case-insensitively and includes the reasons and item IDs.
+- `starvation` requires an empty runnable queue or one held until released,
+  waiting stuck lines or planner results, and room according to `tools/load`.
+  CPU busy must be at most the median measured at recent item starts with room
+  and the nearest recorded item worktree count.
+  The detector needs that history and does not fire during a pause or disk
+  space stop. Evidence includes the load and queue snapshot and the inbox
+  numbers of waiting results.
+- `nightly-uncommitted` compares a completed nightly's start and end events
+  with full-run record commits for that date on main. A later completed
+  nightly with a matching commit clears the condition. `nightly-status-stale`
+  reports the last commit that changed `conformance/STATUS.json` when it is
+  older than the nightly period. It uses main's history so a checkout cannot
+  make an old record appear fresh.
+- `slow-Land` and `slow-failure-origin` compare completed or in-progress run
+  intervals with earlier complete intervals of the same kind. They use the
+  nearest recorded load, measured by other runs overlapping the start.
+  The threshold is three times the median for those samples. The evidence
+  identifies the run log, the interval and the samples used in the comparison.

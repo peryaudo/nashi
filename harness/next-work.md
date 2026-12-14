@@ -14,3 +14,9 @@ a diagnostic and a nonzero exit. On success stdout contains one JSON object.
   backlog order. It includes every open item without a worktree or a listed
   prerequisite. Only the dispatcher knows which of these items are held,
   so the command's usual 20-item limit does not apply to this snapshot.
+
+Item lines start with `- [ ]`, `- [!]` for stuck, or `- [x]` for completed.
+The checkbox is followed by the kind (`area`, `baseline`, `fix`, `fuzz` or `app`),
+the item ID, an optional `after=<id>,...` field, and ` -- ` plus the goal.
+Stuck lines written by the tool append ` -- stuck: <reason>`. The dispatcher
+watch uses this format when reading queue transitions from main's history.

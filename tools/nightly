@@ -32,7 +32,9 @@ RECORD = ["conformance/STATUS.json"] + [
     for filename in ("PASSING.txt", "VARYING.txt")
 ]
 AREA = re.compile(r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*")
-DAY = 24 * 3600
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.join(ROOT, "harness"))
+from dispatch_watch import NIGHTLY_PERIOD as DAY
 
 
 def git(*args, where=ROOT, ok=(0,)):

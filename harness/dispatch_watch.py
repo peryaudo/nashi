@@ -1,0 +1,371 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Read-only detectors for ADR-0204(B). Publication belongs to tools/dispatch."""
+
+from collections import defaultdict
+from contextlib import contextmanager
+from datetime import datetime
+import json
+import os
+from pathlib import Path
+import re
+import stat
+from statistics import median
+import subprocess
+
+NIGHTLY_PERIOD = 24 * 3600
+LOOKBACK = 7 * NIGHTLY_PERIOD
+SLOW_RATIO = 3
+SHARED_RATIO = 1.5
+# harness/next-work.md, version 1.
+BACKLOG_LINE = re.compile(r"^- \[([ !x])\] (?:area|baseline|fix|fuzz|app) (\S+)(?: after=\S+)? -- .*")
+NIGHTLY_SUBJECT = re.compile(r"^\[M\d+\]\[nightly\] Record the full run of (\d{4}-\d{2}-\d{2})$")
+ORIGIN = re.compile(r"\] (?:.* )?harness/failure-origin \S+$")
+
+
+def epoch(stamp):
+    time = datetime.fromisoformat(stamp)
+    if time.tzinfo is None:
+        raise ValueError(f"timestamp has no offset: {stamp!r}")
+    return time.timestamp()
+
+
+def unique(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("duplicate JSON key")
+    return result
+
+
+@contextmanager
+def record_file(path):
+    def opener(name, flags):
+        return os.open(name, flags | os.O_NOFOLLOW | os.O_NONBLOCK)
+
+    with open(path, "rb", opener=opener) as stream:
+        if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+            raise ValueError(f"{path}: expected a regular file")
+        yield stream
+
+
+class EventReader:
+    """Remember the offset of complete records. Reopen when the journal is replaced."""
+
+    def __init__(self):
+        self.identity = None
+        self.offset = 0
+        self.records = []
+
+    def read(self, path, since):
+        with record_file(path) as stream:
+            info = os.fstat(stream.fileno())
+            identity = (info.st_dev, info.st_ino)
+            if self.identity != identity or info.st_size < self.offset:
+                self.identity, self.offset, self.records = identity, 0, []
+            stream.seek(self.offset)
+            added = []
+            for raw in stream:
+                if not raw.endswith(b"\n"):
+                    raise ValueError(f"{path} at byte {stream.tell() - len(raw)}: incomplete event")
+                try:
+                    row = json.loads(raw, object_pairs_hook=unique)
+                    if not isinstance(row, dict) or not isinstance(row.get("event"), str):
+                        raise ValueError("expected an event object")
+                    added.append((epoch(row["t"]), row))
+                except (TypeError, KeyError, ValueError) as error:
+                    raise ValueError(f"{path} at byte {stream.tell() - len(raw)}: {error}") from error
+            self.offset = stream.tell()
+        self.records = [entry for entry in (*self.records, *added) if entry[0] >= since]
+        return self.records
+
+
+def git(root, *args):
+    result = subprocess.run(["git", "-C", root, *args], capture_output=True, text=True)
+    if result.returncode:
+        raise ValueError(f"git {args[0]} exited {result.returncode}: {result.stderr.strip()}")
+    return result.stdout
+
+
+def backlog_changes(patch):
+    """Read queue transitions from first-parent patches, ignoring edits to a queued line."""
+    for record in patch.split("\x1e"):
+        if not record.strip():
+            continue
+        header, _, diff = record.strip().partition("\n")
+        sha, ts, subject = header.split(" ", 2)
+        closing = re.match(r"^\[M\d+\]\[backlog\] Close ", subject) is not None
+        before, after = {}, {}
+        for line in diff.splitlines():
+            if line.startswith(("+", "-")) and (match := BACKLOG_LINE.fullmatch(line[1:])):
+                target = after if line.startswith("+") else before
+                state, item = match.groups()
+                if item in target:
+                    raise ValueError(f"{sha}: duplicate backlog transition for {item}")
+                target[item] = state
+        closed = [item for item, state in before.items()
+                  if state == " " and (after.get(item) == "x" or (closing and item not in after))]
+        queued = [item for item, state in after.items() if state == " " and before.get(item) != " "]
+        yield dict(commit=sha, at=int(ts), closed=closed, queued=queued)
+
+
+def git_records(root, tip, since):
+    # An extra period lets the oldest retained ended event match its start and commit.
+    recent = f"--since-as-filter=@{int(since - NIGHTLY_PERIOD)}"
+    patch = git(root, "log", "--first-parent", "--reverse", recent, "--format=%x1e%H %ct %s",
+                "--diff-merges=first-parent", "-p", "-U0", "--no-ext-diff", "--no-textconv", tip, "--", "BACKLOG.md")
+    rows = git(root, "log", "--first-parent", recent, "--format=%ct %H %s",
+               "--grep=^\\[M[0-9]*\\]\\[nightly\\]", tip)
+    nightlies = []
+    for row in rows.splitlines():
+        ts, sha, subject = row.split(" ", 2)
+        if match := NIGHTLY_SUBJECT.fullmatch(subject):
+            nightlies.append({"commit": sha, "at": int(ts), "date": match[1]})
+    status = git(root, "log", "--first-parent", "-1", "--format=%ct %H", tip, "--",
+                 "conformance/STATUS.json").split()
+    recorded = dict(at=int(status[0]), commit=status[1]) if status else None
+    return list(backlog_changes(patch)), nightlies, recorded
+
+
+def read_timing(path, now, live):
+    """Use run-flow timestamps only. Never copy arbitrary log lines into an alarm."""
+    land = origin = first = last = None
+    finished = []
+    try:
+        with record_file(path) as file:
+            for raw in file:
+                if not raw.endswith(b"\n"):
+                    if live:
+                        break
+                    raise ValueError(f"{path}: incomplete log record")
+                stamp, _, message = raw.decode("utf-8").rstrip("\n").partition(" ")
+                at = epoch(stamp)
+                first = at if first is None else first
+                last = at
+                if message.startswith("phase "):
+                    if land is not None:
+                        finished.append(("Land", land, at, True))
+                    land = at if message == "phase Land" else None
+                elif message.startswith("shell start ") and ORIGIN.search(message):
+                    if origin is not None:
+                        raise ValueError(f"{path}: overlapping failure-origin calls")
+                    origin = at
+                elif message.startswith("shell end ") and ORIGIN.search(message):
+                    if origin is None:
+                        raise ValueError(f"{path}: failure-origin end without start")
+                    finished.append(("failure-origin", origin, at, True))
+                    origin = None
+                elif message.startswith("result ") and land is not None:
+                    finished.append(("Land", land, at, True))
+                    land = None
+    except FileNotFoundError:
+        # A flow can exit before run-flow opens its log.
+        return None
+    if first is None:
+        if live:
+            return None
+        raise ValueError(f"{path}: empty run log")
+    for name, start in (("Land", land), ("failure-origin", origin)):
+        if start is not None:
+            finished.append((name, start, now if live else last, False))
+    return first, now if live else last, finished
+
+
+def timing_records(history, runs, now, since, cache):
+    logs = {}
+    if history.is_symlink():
+        raise ValueError(f"{history}: expected a history directory")
+    try:
+        with os.scandir(history) as entries:
+            for entry in entries:
+                if entry.name.startswith("."):
+                    continue
+                if not entry.is_dir(follow_symlinks=False):
+                    raise ValueError(f"{entry.path}: expected a run directory")
+                if entry.stat(follow_symlinks=False).st_mtime >= since:
+                    logs[Path(entry.path) / "log"] = False
+    except FileNotFoundError:
+        if history.exists() or history.is_symlink():
+            raise
+    logs.update({Path(run["dir"]) / "log": run["alive"] for run in runs.values()})
+    new_cache = {}
+    spans = []
+    for path, live in logs.items():
+        # Planner runs log to out rather than run-flow's log.
+        if path.parent.name.split(".", 1)[0] == "_planner":
+            continue
+        if path.parent.is_symlink():
+            raise ValueError(f"{path.parent}: expected a run directory")
+        data = cache.get(path)
+        if data is None:
+            data = read_timing(path, now, live)
+        if data is None:
+            continue
+        if path.parent.parent == history:
+            new_cache[path] = data
+        spans.append((path, *data))
+    cache.clear()
+    cache.update(new_cache)
+    for path, _, _, intervals in spans:
+        for name, start, end, done in intervals:
+            if end >= since and end > start:
+                peers = sum(other != path and left <= start < right for other, left, right, _ in spans)
+                slug = path.parent.name
+                if path.parent.parent == history:
+                    slug = slug.rsplit(".", 1)[0]
+                yield dict(kind=name, run=str(path.parent), attempt=f"{slug}@{start}", start=start, end=end, done=done,
+                           seconds=round(end - start, 3), peers=peers)
+
+
+def cpu_percent(value):
+    return type(value) in (int, float) and 0 <= value <= 100
+
+
+def start_has_cpu_sample(row):
+    load = row.get("load")
+    return (row["event"] == "item-started" and isinstance(load, dict)
+            and load.get("room") is True and cpu_percent(load.get("cpu_busy")))
+
+
+def normalized_reason(row):
+    reason = row.get("reason", "")
+    if not isinstance(reason, str):
+        raise ValueError("item-ended reason must be a string")
+    return " ".join(reason.casefold().split())
+
+
+def detect(now, events, changes, nightlies, status, timings, work, load, results, phrases, *, starved):
+    """Evaluate one snapshot. Each key identifies a standing condition, not a notification."""
+    alarms = {}
+
+    def alarm(kind, key, **evidence):
+        alarms[f"{kind}:{key}"] = dict(kind=kind, subject=key, evidence=evidence)
+
+    ends = defaultdict(list)
+    latest = {}
+    past_reasons = defaultdict(set)
+    nightly_start = None
+    uncommitted = []
+    starts = []
+    for timestamp, row in events:
+        name = row["event"]
+        if name == "item-ended":
+            item = row["item"]
+            latest[item] = row
+            if row.get("status") == "landed":
+                ends[item].append(row)
+            elif row.get("status") in ("stuck", "blocked"):
+                reason = normalized_reason(row)
+                if reason:
+                    past_reasons[reason].add(item)
+        elif name == "item-started" and "load" in row:
+            if not isinstance(row["load"], dict):
+                raise ValueError("item-started load must be an object")
+            starts.append(row)
+        elif name == "nightly-started":
+            nightly_start = (timestamp, row)
+        elif name == "nightly-ended":
+            item = row.get("item")
+            if nightly_start and item in (None, "nightly-" + nightly_start[1]["date"]):
+                started, start_row = nightly_start
+            elif isinstance(item, str) and type(row.get("started")) is int:
+                started = row["started"]
+                start_row = dict(date=item.removeprefix("nightly-"), at=started, item=item)
+            else:
+                continue
+            date = start_row["date"]
+            commits = [record for record in nightlies if record["date"] == date
+                       and started <= record["at"] <= timestamp]
+            if commits:
+                uncommitted.clear()
+            else:
+                result = row.get("result")
+                if result is not None and not isinstance(result, dict):
+                    raise ValueError("nightly-ended result must be an object or null")
+                end = {"t": row["t"], "status": result.get("status") if result else None,
+                       "reason": result.get("reason") if result else None}
+                uncommitted.append(dict(start=start_row, end=end))
+            nightly_start = None
+    if uncommitted:
+        alarm("nightly-uncommitted", "nightly", attempts=uncommitted, last_status=status)
+    if status and now - status["at"] > NIGHTLY_PERIOD:
+        alarm("nightly-status-stale", "STATUS.json", record=status,
+              age=now - status["at"], period=NIGHTLY_PERIOD)
+
+    closes = defaultdict(list)
+    requeues = {}
+    gaps = []
+    previous = None
+    for change in changes:
+        for item in change["queued"]:
+            if closes[item] and gaps:
+                close = closes[item][-1]
+                cadence = median(gaps)
+                if 0 <= change["at"] - close["at"] <= cadence:
+                    requeues[item] = ([close, change], cadence)
+        if previous is not None and change["at"] > previous:
+            gaps.append(change["at"] - previous)
+        previous = change["at"]
+        for item in change["closed"]:
+            closes[item].append(change)
+    for item in sorted(ends.keys() | closes.keys() | requeues.keys()):
+        if len(ends[item]) > 1 or len(closes[item]) > 1 or item in requeues:
+            pair, cadence = requeues.get(item, (None, None))
+            alarm("repeated-item", item, landed=ends[item], backlog_closes=closes[item],
+                  close_and_requeue=pair, backlog_median_gap=cadence)
+
+    reasons = {item: row for item, row in latest.items()
+               if row.get("status") == "blocked" and item in work["listed"]}
+    for line in work["stuck"]:
+        match = BACKLOG_LINE.fullmatch(line)
+        if match:
+            reason = re.search(r" -- stuck: (.*)$| \(stuck: (.*)\)$", line)
+            if reason:
+                reasons[match[2]] = dict(item=match[2], status="stuck", reason=reason[1] or reason[2], line=line)
+    groups = defaultdict(list)
+    phrase_matches = defaultdict(list)
+    for row in reasons.values():
+        reason = normalized_reason(row)
+        if reason:
+            groups[reason].append(row)
+        for phrase in phrases:
+            if phrase.casefold() in reason:
+                phrase_matches[phrase].append(row)
+    for reason, rows in groups.items():
+        past_reasons[reason].update(row["item"] for row in rows)
+    sizes = {reason: len(items) for reason, items in past_reasons.items()}
+    for reason, rows in groups.items():
+        peers = {key: size for key, size in sizes.items() if key != reason}
+        normal = median(peers.values()) if peers else 1
+        if len(rows) > normal * SHARED_RATIO:
+            alarm("shared-reason", reason, items=rows, typical_group=normal, other_group_sizes=peers,
+                  ratio=SHARED_RATIO)
+    for phrase, rows in phrase_matches.items():
+        alarm("reason-phrase", phrase, items=rows)
+
+    cpu = load.get("cpu_busy")
+    if starved and load.get("room") is True and cpu_percent(cpu) and (work["stuck"] or results):
+        comparable = [row for row in starts if start_has_cpu_sample(row)]
+        items = load.get("items")
+        measured = [row for row in comparable if type(row["load"].get("items")) is int
+                    and row["load"]["items"] >= 0]
+        if measured and type(items) is int and items >= 0:
+            distance = min(abs(row["load"]["items"] - items) for row in measured)
+            comparable = [row for row in measured if abs(row["load"]["items"] - items) == distance]
+        if comparable:
+            baseline = median(row["load"]["cpu_busy"] for row in comparable)
+            if cpu <= baseline:
+                alarm("starvation", "queue", load=load, typical_start_cpu=baseline,
+                      starts=comparable, runnable=work["runnable"], backlog=work["backlog_hash"],
+                      stuck=work["stuck"], results=[row["n"] for row in results])
+
+    completed = [row for row in timings if row["done"]]
+    for row in timings:
+        peers = [sample for sample in completed if sample["kind"] == row["kind"]
+                 and sample["run"] != row["run"] and sample["end"] <= row["start"]]
+        if peers:
+            distance = min(abs(sample["peers"] - row["peers"]) for sample in peers)
+            baseline = [sample for sample in peers if abs(sample["peers"] - row["peers"]) == distance]
+            typical = median(sample["seconds"] for sample in baseline)
+            if typical > 0 and row["seconds"] > SLOW_RATIO * typical:
+                alarm("slow-" + row["kind"], row["attempt"], interval=row, comparable=baseline,
+                      typical_seconds=typical, ratio=SLOW_RATIO)
+    return alarms
