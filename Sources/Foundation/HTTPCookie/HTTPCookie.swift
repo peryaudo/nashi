@@ -410,7 +410,7 @@ open class HTTPCookieStorage: NSObject {
     open func sortedCookies(using sortOrder: [NSSortDescriptor]) -> [HTTPCookie] {
         (cookies ?? []).sorted { lhs, rhs in
             for descriptor in sortOrder {
-                let comparison = descriptor.compareValues(lhs, rhs)
+                let comparison = descriptor.compare(lhs, to: rhs)
                 if comparison != .orderedSame { return comparison == .orderedAscending }
             }
             return false

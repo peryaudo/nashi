@@ -82,8 +82,8 @@ with its two initializers, `rawValue`, 15 constants and five conformances [Keys]
 
 The Swift initializer accepts typed property keys. The Objective-C selector uses a
 string-keyed dictionary and converts the keys before calling the Swift initializer.
-`sortedCookies(using:)` uses the key-and-direction descriptor form exercised by `s_sorted`.
-The other descriptor forms belong to Foundation/NSSortDescriptor.
+`sortedCookies(using:)` applies descriptors in order through `NSSortDescriptor.compare(_:to:)`.
+`s_sorted` exercises the key-and-direction form.
 
 ### Not in this area
 
