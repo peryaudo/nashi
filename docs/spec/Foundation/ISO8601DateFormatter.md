@@ -462,13 +462,14 @@ U20. Whether the type method leaves anything behind.
 U21. The conformances, of which [I] lists the names only.
 - `NSCopying`: `copy_is_distinct_object`, `copy_keeps_settings`, `copy_is_independent`,
   `copy_original_change_leaves_copy`.
-- `NSCoding` and `NSSecureCoding` [sec]: what an archive keeps
-  (`coding_round_trip_formatOptions`, `coding_round_trip_timeZone`,
-  `coding_round_trip_output`, `coding_round_trip_default_formatter`), whether the class
-  archives under secure coding (`secureCoding_supportsSecureCoding`,
-  `secureCoding_round_trip`), and whether the archive decodes as another formatter class
-  (`secureCoding_decoding_as_other_class_fails`, which also records that the archive was
-  made, so that a refusal to decode is not mistaken for a failure to archive).
+- `NSCoding` and `NSSecureCoding` [sec]: keyed archives preserve the configured options,
+  the Europe/Paris zone identifier, and the week-date text
+  (`coding_round_trip_formatOptions`, `coding_round_trip_timeZone`, `coding_round_trip_output`).
+  The default formatter retains its options, zero offset and text
+  (`coding_round_trip_default_formatter`). Secure coding is supported and restores the configured
+  week-date text (`secureCoding_supportsSecureCoding`, `secureCoding_round_trip`). A secure
+  archive is made successfully and yields no DateFormatter when decoded as that class
+  (`secureCoding_decoding_as_other_class_fails`).
 - `Equatable`: by identity or by settings. `equal_fresh_formatters` and
   `equal_distinct_with_same_settings` compare two objects with the same settings,
   `equal_distinct_with_other_formatOptions` and `equal_distinct_with_other_timeZone` two that
@@ -521,6 +522,11 @@ U22. Agreement with the neighbours that claim the same format.
   probe `formatOptions_unlisted_bit_on_formatter` (the default options with bit 20 added)
   ended the process in the simulator in oracle job `001795585648118-0ef9715b`, in the
   setter, so it got no golden and was discarded (PROMPT.md §7.2 item 5). The option set itself keeps such a bit: `Options_init_rawValue_unlisted_bit`.
+- The keyed field names and value types, missing fields, and errors when decoding invalid
+  option bits. To settle these, record the fields and their types in a keyed archive of a
+  formatter configured with Europe/Paris and `[.withFullDate]`, then decode copies with each
+  field removed and with the raw option mask replaced by one containing bit 3. Record the
+  resulting settings or the error domain and code.
 - Thread safety, of which the pages say nothing.
 - The text of `description` beyond the yes/no facts named under U21.
 - `CVarArg`, `NSObjectProtocol`, and for `Options` `BitwiseCopyable` and `Sendable`, have a
@@ -621,16 +627,12 @@ each from the golden named:
   `date_from_empty_string_*_option`; see "Not probed").
 - `supportsSecureCoding` is true (`secureCoding_supportsSecureCoding`).
 
-Every other answer of U1 to U22 comes out of ICU so set up: `make conform
-FILTER=Foundation/ISO8601DateFormatter` with the area listed in `conformance/TARGET_AREAS.txt`
-gave public 314 of 324 PASS on the target on 2026-12-08, the 10 that fail being the probes
-below that do not compile there; the six `date_from_empty_string_*_option` probes added since
-then record `nil`, which `date(from:)` returns for any empty text, and await a run of all 330. The area is therefore not listed yet: listing it would turn
-nine probes that pass against the toolchain's Foundation (`coding_round_trip_*`,
-`secureCoding_round_trip`, `init_default_matches_documented_pattern` and the three
-`date_from_*_beside_date_formatter_pattern`) into failures. The BACKLOG orders this item before Foundation/NSCodingSources and
-Foundation/DateFormatter, so the line of the area in `TARGET_AREAS.txt` lands only after both;
-the ten probes stay as they are, since each observes a documented behavior.
+The area is listed in `conformance/TARGET_AREAS.txt`. On 2026-12-14,
+`make conform FILTER=Foundation/ISO8601DateFormatter` printed `public 330/330 PASS` on the
+Nashi target. The target's keyed coder stores the time zone as an `NSTimeZone` and the option set
+as its integer raw value. An omitted field
+keeps the corresponding initializer default. The decoder rejects unknown option bits and
+uses the coder's secure class check for the time zone.
 
 What the pages give for the target:
 
@@ -651,8 +653,7 @@ What the pages give for the target:
   `NSCoding.encode(with:)`, `NSSecureCoding.supportsSecureCoding`, area Foundation/NSCoding);
   `copy(with:)` is `NSCopying.copy(with:)` (area Foundation/Root).
 
-What the public probes need beside this area's API on the target (a probe whose input type the
-target lacks cannot pass until that type is there):
+Other target APIs exercised by the public probes:
 
 - `NSKeyedArchiver.archivedData(withRootObject:requiringSecureCoding:)` and
   `NSKeyedUnarchiver.unarchivedObject(ofClass:from:)`, area Foundation/NSCoding:

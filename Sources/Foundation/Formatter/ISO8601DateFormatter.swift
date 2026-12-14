@@ -5,8 +5,7 @@
 // A member whose signature names Date, TimeZone or Options has no selector yet, since those
 // value types convert to no Objective-C object on the target. `init(coder:)`,
 // `encode(with:)` and `supportsSecureCoding` come from NSCoding and NSSecureCoding
-// (https://developer.apple.com/documentation/foundation/nssecurecoding); the first two trap until the
-// archivers are (Foundation/NSCoding).
+// (https://developer.apple.com/documentation/foundation/nssecurecoding).
 //
 // The text is that of an ICU date format with the pattern the options stand for
 // (ISO8601Pattern.swift and ICUDateFormat.swift of ThirdParty/swift-corelibs-foundation), made again
@@ -14,12 +13,13 @@
 
 import ObjectiveC
 import FoundationEssentials
-internal import NashiRuntime
 
 @objc(NSISO8601DateFormatter)
 open class ISO8601DateFormatter: Formatter, NSSecureCoding {
     @frozen
-    public struct Options: OptionSet, Sendable, BitwiseCopyable {
+    public struct Options: BitwiseCopyable, Equatable, ExpressibleByArrayLiteral,
+        OptionSet, RawRepresentable, Sendable, SetAlgebra
+    {
         public let rawValue: UInt
 
         public init(rawValue: UInt) {
@@ -82,12 +82,33 @@ open class ISO8601DateFormatter: Formatter, NSSecureCoding {
 
     @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
-        nashiUnimplemented("ISO8601DateFormatter.init(coder:)")
+        guard coder.allowsKeyedCoding else {
+            coder.failWithError(codingError())
+            return nil
+        }
+
+        if coder.containsValue(forKey: "NS.timeZone") {
+            guard let decodedZone = coder.decodeObject(of: NSTimeZone.self, forKey: "NS.timeZone")
+            else { return nil }
+            zone = decodedZone.value
+        }
+        if coder.containsValue(forKey: "NS.formatOptions") {
+            let decodedOptions = Options(rawValue: UInt(truncatingIfNeeded: coder.decodeInt64(forKey: "NS.formatOptions")))
+            guard Options.named.isSuperset(of: decodedOptions) else {
+                if coder.error == nil { coder.failWithError(codingError()) }
+                return nil
+            }
+            options = decodedOptions
+        }
+        guard coder.error == nil else { return nil }
+        super.init()
     }
 
     @objc(encodeWithCoder:)
     open override func encode(with coder: NSCoder) {
-        nashiUnimplemented("ISO8601DateFormatter.encode(with:)")
+        guard coder.allowsKeyedCoding else { return coder.failWithError(codingError()) }
+        coder.encode(NSTimeZone.archiveObject(for: zone), forKey: "NS.timeZone")
+        coder.encode(Int64(bitPattern: UInt64(options.rawValue)), forKey: "NS.formatOptions")
     }
 
     /// True, as the oracle answered (docs/spec/Foundation/ISO8601DateFormatter.md).

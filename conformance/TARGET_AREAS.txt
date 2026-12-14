@@ -30,6 +30,7 @@ Foundation/CGFloat
 Foundation/JSONDecoder
 Foundation/JSONSerialization
 Foundation/DateFormatter
+Foundation/ISO8601DateFormatter
 Foundation/NSOrderedSet
 Foundation/NSIndexSet
 Foundation/URLComponents
