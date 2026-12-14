@@ -114,22 +114,28 @@ open class JSONSerialization: NSObject {
             var total = 0
             for chunk in writer.chunks {
                 let bytes = Array(chunk.utf8)
-                let written = bytes.withUnsafeBufferPointer { buffer in
+                let writeError: CocoaError.Code? = bytes.withUnsafeBufferPointer { buffer in
                     var offset = 0
+                    var consecutiveEmptyWrites = 0
                     while offset < buffer.count {
                         let remaining = buffer.count - offset
                         let capacity = stream.remainingBufferCapacity ?? remaining
                         // A nonempty write to an exhausted buffer records ENOMEM.
                         let length = min(remaining, max(1, capacity))
                         let count = stream.write(buffer.baseAddress! + offset, maxLength: length)
-                        if count == 0 { continue }
-                        guard (1...length).contains(count) else { return false }
+                        if count == 0 {
+                            consecutiveEmptyWrites += 1
+                            if consecutiveEmptyWrites > 10 { return .fileWriteOutOfSpace }
+                            continue
+                        }
+                        guard (1...length).contains(count) else { return .fileWriteUnknown }
+                        consecutiveEmptyWrites = 0
                         offset += count
                     }
-                    return true
+                    return nil
                 }
-                guard written else {
-                    error?.pointee = NSError(domain: NSCocoaErrorDomain, code: 512)
+                if let writeError {
+                    error?.pointee = CocoaError(writeError) as NSError
                     return -1
                 }
                 total += bytes.count

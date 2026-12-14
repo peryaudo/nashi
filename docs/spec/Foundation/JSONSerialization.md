@@ -246,6 +246,12 @@ The names below refer to public goldens in this area.
   `write_stream_pretty_chunks` records additional writes for each line
   break and each two-space indent, totaling 18 bytes. Both succeed without
   an error.
+- `write_stream_pretty_deep_chunks` records each indent as one write, with
+  two, four, or six spaces at depths one through three. Line breaks are
+  separate writes. The call returns 31 bytes and reports no error.
+- `write_stream_repeated_zero_writes` records 11 zero-byte writes while
+  the stream reports space. The writer accepts no bytes, returns −1, and
+  reports Cocoa error 640.
 - `write_stream_zero_without_space` records four write calls and a
   successful three-byte result for `[1]` when the first write returns zero
   and the stream stops reporting space. The next call retries that write.
@@ -256,14 +262,11 @@ The names below refer to public goldens in this area.
 
 ## Not probed
 
-- Oracle results are pending for `write_stream_pretty_deep_chunks`, which
-  records each write's bytes for three nested arrays to distinguish one
-  indentation write from multiple writes at depth two and greater.
-- Oracle results are pending for `write_stream_repeated_zero_writes`, which
-  records the number of zero-byte writes, bytes accepted, and the writer's
-  return and error. The stream returns zero for up to 64 calls while
-  reporting space, then accepts bytes to bound the probe. If it accepts
-  bytes, retries beyond that limit remain unobserved.
+- Whether successful writes reset the zero-write count is unobserved. A
+  stream that returns zero ten times, accepts one byte, then returns zero
+  again before accepting the remaining bytes would distinguish a
+  consecutive limit from a cumulative limit. The implementation resets
+  the count after progress.
 - Array EOF following an opening bracket and whitespace, and an exponent
   ending immediately after its marker, need diagnostics recorded separately.
 - D2 thread safety has no probe because a single deterministic record
