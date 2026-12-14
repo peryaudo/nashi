@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/archive_keys_negative_count",
+  "records": [
+    {
+      "key": "entries",
+      "kind": "value",
+      "value": {
+        "NS.allowedUnits": "<integer>96</integer>",
+        "NS.calendar": "reference",
+        "NS.maximumUnitCount": "<integer>-1</integer>",
+        "NS.unitsStyle": "<integer>3</integer>"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e49dd3eee1b154015cf8bc17cba7c8d1f199313cd20aa077b75d697374441f9"
+}

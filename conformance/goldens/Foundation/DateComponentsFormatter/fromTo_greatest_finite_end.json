@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fromTo_greatest_finite_end",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "184,342,309d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "274c23a85993a0adf2d44db51fc64d7d1ba96630af39850688e8064186a1ff31"
+}

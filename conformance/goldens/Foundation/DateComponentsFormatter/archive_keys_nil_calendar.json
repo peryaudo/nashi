@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/archive_keys_nil_calendar",
+  "records": [
+    {
+      "key": "entries",
+      "kind": "value",
+      "value": {
+        "NS.allowedUnits": "<integer>96</integer>",
+        "NS.calendar": "reference",
+        "NS.unitsStyle": "<integer>3</integer>"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "986292976a93ee1ed294a4d9b810330e6ed52456ed9e849cf0eb80a1af2faf2a"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/phrases_flags_fa_IR",
+  "records": [
+    {
+      "key": "none",
+      "kind": "value",
+      "value": ["۲ ساعت و ۵ دقیقه", "۲ ساعت و ۵ دقیقه"]
+    },
+    {
+      "key": "approximation",
+      "kind": "value",
+      "value": ["About ⁨۲ ساعت و ۵ دقیقه⁩", "About ⁨۲ ساعت و ۵ دقیقه⁩"]
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": ["About ⁨۲ ساعت و ۵ دقیقه⁩ remaining", "About ⁨۲ ساعت و ۵ دقیقه⁩ remaining"]
+    },
+    {
+      "key": "remaining",
+      "kind": "value",
+      "value": ["⁨۲ ساعت و ۵ دقیقه⁩ remaining", "⁨۲ ساعت و ۵ دقیقه⁩ remaining"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b39f154899de7d5311649cfba6f3935f90e045697586421a71217b12cf754ab"
+}

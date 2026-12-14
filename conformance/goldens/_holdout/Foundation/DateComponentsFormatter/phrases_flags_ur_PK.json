@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/phrases_flags_ur_PK",
+  "records": [
+    {
+      "key": "none",
+      "kind": "value",
+      "value": ["3 گھنٹے، 40 منٹ", "3 گھنٹے، 40 منٹ"]
+    },
+    {
+      "key": "approximation",
+      "kind": "value",
+      "value": ["About ⁨3 گھنٹے، 40 منٹ⁩", "About ⁨3 گھنٹے، 40 منٹ⁩"]
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": ["About ⁨3 گھنٹے، 40 منٹ⁩ remaining", "About ⁨3 گھنٹے، 40 منٹ⁩ remaining"]
+    },
+    {
+      "key": "remaining",
+      "kind": "value",
+      "value": ["⁨3 گھنٹے، 40 منٹ⁩ remaining", "⁨3 گھنٹے، 40 منٹ⁩ remaining"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcd50a7d1ec7f3da7e9c3995c2de61f861790bdaad2076ed386d0f7fb3cfddd3"
+}

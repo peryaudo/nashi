@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fromTo_huge_end",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "184,342,309d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3e969155a273d0b8a5ab4f400350ced52ce4371bdd831158912781b7f9ba015"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/components_calendar_hebrew_month",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "⁨29 ימ׳⁩ remaining"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11be373c95af918a55a794eb2f17190a8eaa9004715f3738994f73696f15f174"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/archive_keys_empty_behavior",
+  "records": [
+    {
+      "key": "entries",
+      "kind": "value",
+      "value": {
+        "NS.allowedUnits": "<integer>96</integer>",
+        "NS.calendar": "reference",
+        "NS.unitsStyle": "<integer>3</integer>",
+        "NS.zeroFormattingBehavior": "<integer>0</integer>"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8dcfa8ac2130e9767baa56b4bbd018a10b41dfcd05390d758dad78be00b2c035"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/interval_huge_powers",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["0h", "0h", "0h", "0h"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce319a4387dd37fe3d00170628688423d2b799d398cfbb967e7ca9f9f443bb24"
+}

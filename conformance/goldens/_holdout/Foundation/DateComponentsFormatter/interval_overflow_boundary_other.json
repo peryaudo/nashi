@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/interval_overflow_boundary_other",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["0h", "-2,451,910d 12h", "0h"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c48e15acfdfcc0c6daeb0a9e79d7f514c22bb49dd1efb9265ef29a68837cf55"
+}

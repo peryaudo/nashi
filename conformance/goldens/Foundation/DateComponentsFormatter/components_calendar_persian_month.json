@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/components_calendar_persian_month",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "⁨۳۰ روز⁩ remaining"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b31eae0b3db212a25d360169404225a5799c51182c0a7154725665c4913ae6b9"
+}

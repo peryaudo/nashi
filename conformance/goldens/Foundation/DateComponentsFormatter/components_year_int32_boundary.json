@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/components_year_int32_boundary",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["504,712y 1mo", "504,712y 1mo", "-6,712y 11mo", "-6,712y 11mo"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82e249933badcdeeb2da64af01c6f49e1391787323302277629f15fc553991f0"
+}

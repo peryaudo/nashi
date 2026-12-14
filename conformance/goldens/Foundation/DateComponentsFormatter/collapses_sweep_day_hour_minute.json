@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_sweep_day_hour_minute",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["23h 40m", "23h 41m", "23h 42m", "23h 43m", "23h 44m", "23h 45m", "23h 46m", "23h 47m", "23h 48m", "23h 49m", "23h 50m", "23h 51m", "23h 52m", "23h 53m", "23h 54m", "23h 55m", "23h 56m", "23h 57m", "23h 58m", "23h 59m", "24h", "24h 1m", "24h 2m", "24h 3m", "24h 4m", "24h 5m", "24h 6m", "24h 7m", "24h 8m", "24h 9m", "24h 10m", "24h 11m", "24h 12m", "24h 13m", "24h 14m", "24h 15m", "24h 16m", "24h 17m", "24h 18m", "24h 19m", "24h 20m", "24h 21m", "24h 22m", "24h 23m", "24h 24m", "24h 25m", "24h 26m", "24h 27m", "24h 28m", "24h 29m", "24h 30m", "24h 31m", "24h 32m", "24h 33m", "24h 34m", "24h 35m", "24h 36m", "24h 37m", "24h 38m", "24h 39m", "24h 40m", "24h 41m", "24h 42m", "24h 43m", "24h 44m", "24h 45m", "24h 46m", "24h 47m", "24h 48m", "24h 49m", "24h 50m", "24h 51m", "24h 52m", "24h 53m", "24h 54m", "24h 55m", "24h 56m", "24h 57m", "24h 58m", "24h 59m", "25h", "25h 1m", "25h 2m", "25h 3m", "25h 4m", "25h 5m", "25h 6m", "25h 7m", "25h 8m", "25h 9m", "25h 10m", "25h 11m", "25h 12m", "25h 13m", "25h 14m", "25h 15m", "25h 16m", "25h 17m", "25h 18m", "25h 19m", "25h 20m"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "915468bbf2ff447f6e2bad063ffc002c9b8db7d993513b564f2fdcc98ab4cd2e"
+}

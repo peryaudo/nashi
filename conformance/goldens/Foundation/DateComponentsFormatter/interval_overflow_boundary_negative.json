@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/interval_overflow_boundary_negative",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["-2,451,910d 12h", "-2,451,910d 12h", "-2,451,910d 12h"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd021779572546317670bc587e6b721f2d5a2c691620225c1494e49790b4ebd5"
+}

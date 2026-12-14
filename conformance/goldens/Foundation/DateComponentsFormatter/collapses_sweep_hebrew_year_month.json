@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_sweep_hebrew_year_month",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["11mo", "11mo", "11mo", "11mo", "11mo", "11mo", "11mo", "11mo", "11mo", "11mo", "11mo", "11mo", "11mo", "11mo", "11mo", "11mo", "12mo", "12mo", "12mo", "12mo", "12mo", "12mo", "12mo", "12mo", "12mo", "12mo", "12mo", "12mo", "12mo", "12mo", "12mo", "12mo", "12mo", "12mo", "12mo", "12mo", "12mo", "12mo", "12mo", "12mo", "12mo", "12mo", "12mo", "12mo", "12mo", "1y", "1y", "1y", "1y", "1y", "1y", "1y", "1y", "1y", "1y", "1y", "1y", "1y", "1y", "1y", "1y", "1y", "1y", "1y", "1y", "1y", "1y", "1y", "1y", "1y", "1y", "1y", "1y", "1y", "1y", "14mo", "14mo", "14mo", "14mo", "14mo", "14mo", "14mo", "14mo", "14mo", "14mo", "14mo", "14mo", "14mo", "14mo", "14mo", "14mo", "14mo", "14mo", "14mo", "14mo", "14mo", "14mo", "14mo", "14mo", "14mo", "14mo", "14mo", "14mo", "14mo", "14mo", "15mo", "15mo", "15mo", "15mo", "15mo", "15mo"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3ff7b3a38a03df79f67b6f2e56b48d2e676d8f6f8b90a7962281e471177940c"
+}

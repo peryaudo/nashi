@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_sweep_minute_three_units",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["47h 40m", "47h 41m", "47h 42m", "47h 43m", "47h 44m", "47h 45m", "47h 46m", "47h 47m", "47h 48m", "47h 49m", "47h 50m", "47h 51m", "47h 52m", "47h 53m", "47h 54m", "47h 55m", "47h 56m", "47h 57m", "47h 58m", "47h 59m", "2d", "2d 1m", "2d 2m", "2d 3m", "2d 4m", "2d 5m", "2d 6m", "2d 7m", "2d 8m", "2d 9m", "2d 10m", "2d 11m", "2d 12m", "2d 13m", "2d 14m", "2d 15m", "2d 16m", "2d 17m", "2d 18m", "2d 19m", "2d 20m"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca5209b2329a05a37624144c5cf0dad3fe14eea4b75ecd57c7d91f341e4a28d7"
+}

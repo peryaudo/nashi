@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/archive_keys_single_flags",
+  "records": [
+    {
+      "key": "allowsFractionalUnits",
+      "kind": "value",
+      "value": {
+        "NS.allowedUnits": "<integer>96</integer>",
+        "NS.allowsFractionalUnits": "<true/>",
+        "NS.calendar": "reference",
+        "NS.unitsStyle": "<integer>3</integer>"
+      }
+    },
+    {
+      "key": "collapsesLargestUnit",
+      "kind": "value",
+      "value": {
+        "NS.allowedUnits": "<integer>96</integer>",
+        "NS.calendar": "reference",
+        "NS.collapsesLargestUnit": "<true/>",
+        "NS.unitsStyle": "<integer>3</integer>"
+      }
+    },
+    {
+      "key": "includesApproximationPhrase",
+      "kind": "value",
+      "value": {
+        "NS.allowedUnits": "<integer>96</integer>",
+        "NS.calendar": "reference",
+        "NS.includesApproximationPhrase": "<true/>",
+        "NS.unitsStyle": "<integer>3</integer>"
+      }
+    },
+    {
+      "key": "includesTimeRemainingPhrase",
+      "kind": "value",
+      "value": {
+        "NS.allowedUnits": "<integer>96</integer>",
+        "NS.calendar": "reference",
+        "NS.includesTimeRemainingPhrase": "<true/>",
+        "NS.unitsStyle": "<integer>3</integer>"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39fa99cc09bb3bbfce5bf2c6d9ea683bcdcff3478c6536dcfe597e1228c88a29"
+}

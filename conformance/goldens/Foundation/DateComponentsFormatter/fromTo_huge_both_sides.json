@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fromTo_huge_both_sides",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "186,794,219d 12h"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54bcd9676daf0d8febe82c079463fbc50dade1c150941687ce03667c3690a470"
+}

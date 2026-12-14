@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_sweep_month_day_february",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["20d", "21d", "22d", "23d", "24d", "25d", "26d", "27d", "1mo", "29d", "30d", "31d", "32d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "57d", "58d", "2mo", "2mo 1d", "2mo 2d", "2mo 3d", "2mo 4d", "2mo 5d", "2mo 6d", "2mo 7d", "2mo 8d", "2mo 9d", "2mo 10d", "2mo 11d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21614c9df2cb0901a050d1754d3a8fdf0f92fb28ce0f2d6e0a40ebf1b5df835b"
+}

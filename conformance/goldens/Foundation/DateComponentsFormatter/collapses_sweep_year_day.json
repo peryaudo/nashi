@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_sweep_year_day",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["360d", "361d", "362d", "363d", "364d", "1y", "366d", "367d", "368d", "369d", "370d", "371d", "372d", "373d", "374d", "375d", "376d", "377d", "378d", "379d", "380d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d35e08a5b520a937e79422a5e458310f3b09842835052f7108ed9a5b55e0b7b8"
+}

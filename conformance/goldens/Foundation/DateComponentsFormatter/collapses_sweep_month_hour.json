@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_sweep_month_hour",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["738h", "739h", "740h", "741h", "742h", "743h", "744h", "745h", "746h", "1mo 3h", "1mo 4h", "1mo 5h", "1mo 6h", "1mo 7h", "1mo 8h", "1mo 9h", "1mo 10h", "1mo 11h", "1mo 12h", "1mo 13h", "1mo 14h", "1mo 15h", "1mo 16h", "1mo 17h", "1mo 18h", "1mo 19h", "1mo 20h"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd2e2be670261997eac0733510c04351ace85b1c3094adb689aecf86090c3785"
+}
