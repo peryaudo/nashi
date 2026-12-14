@@ -302,6 +302,17 @@ process ended. Patterns that may backtrack heavily run on bounded input under
   `Float(2).squareRoot() * 1e17`: `0.3333333`, `0.33333334`, `0.333333343` or the widened
   double's digits tell 7, shortest, 9 and 16 digits apart, and `10000000` or `1E+07` for
   `Float(1e7)` shows where a Float turns to an exponent.
+  Where a `Float` leaves fixed digits, between the sampled `1e7` (`10000000`) and `2^24`
+  (exponent form), each native and boxed under code 2048: `e6_value_float_cutoff` gives the
+  Floats immediately below and above `1e7` and the negatives of `1e7` and of the one above;
+  `e6_value_float_above_cutoff` gives integral Floats from 10000010 to 16777215. `10000001`
+  or `1E+07` for the Float above `1e7` tells a later cutoff from one at `10^7`.
+  How the localized text rounds a `Double` next to a whole number, each native and boxed under
+  code 2048: the neighbors of 2 and 10 and their negatives (`e6_value_double_whole_neighbors`),
+  neighbors of `1e6`, `1e15` and `1e16` (`e6_value_double_whole_neighbors_large`) and Doubles
+  2 to 64 units in the last place above 3 (`e6_value_double_whole_distance`). The whole number
+  alone, 16 significant digits or an exponent tell rounding to 15 or 16 significant digits
+  from a rule of another kind.
 - E7. Whether the user-info spellings of E6 apply across keys, codes and domains.
   What `description` reads for a
   Boolean, an infinite `Double` and a fractional `Float`, each native and as an `NSNumber` box,
@@ -757,14 +768,6 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
 
 ## Not probed
 
-- Localized rounding of Double neighbors of whole numbers beyond the E6
-  samples. Nashi rounds the immediate neighbors with the whole value within
-  the fixed-integer range. Both neighbors of 2, 10, and 10^16, with their
-  negatives, would test where this rule applies.
-- Float notation immediately above the localized fixed-integer boundary.
-  Nashi uses fixed notation through 10^7, then general formatting at seven
-  significant digits. Probing the Floats immediately above and below 10^7,
-  and their negatives, would distinguish the exact cutoff from a later one.
 - Floating-point formatting outside Cocoa code 2048 beyond the E7 samples: the integer
   limits and zeros at other codes and domains. Probing those values at code 2049 and in a
   custom domain would settle it.
