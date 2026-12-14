@@ -19,12 +19,12 @@ func probe_Foundation_HTTPCookie_s_delete_same(_ r: Recorder) {
         storage.cookieAcceptPolicy = originalPolicy
     }
     storage.cookieAcceptPolicy = .always
-    guard let original = make(prefix + "a"), let target = Optional(original) else {
+    guard let original = make(prefix + "a") else {
         r.record("created", false)
         return
     }
     storage.setCookie(original)
     r.record("before", own(storage.cookies).count)
-    storage.deleteCookie(target)
+    storage.deleteCookie(original)
     r.record("after", own(storage.cookies).count)
 }

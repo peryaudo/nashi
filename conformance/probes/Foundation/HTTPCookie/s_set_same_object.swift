@@ -19,12 +19,12 @@ func probe_Foundation_HTTPCookie_s_set_same_object(_ r: Recorder) {
         storage.cookieAcceptPolicy = originalPolicy
     }
     storage.cookieAcceptPolicy = .always
-    guard let first = make(prefix + "a"), let second = Optional(first) else {
+    guard let first = make(prefix + "a") else {
         r.record("created", false)
         return
     }
     storage.setCookie(first)
     r.record("first", own(storage.cookies).map(\.value))
-    storage.setCookie(second)
+    storage.setCookie(first)
     r.record("second", own(storage.cookies).map(\.value).sorted())
 }
