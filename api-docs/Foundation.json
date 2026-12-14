@@ -85352,7 +85352,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/main",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_main"
     },
     {
       "name": "Bundle.init(path:)",
@@ -85369,7 +85370,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/init(path:)",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_init_path"
     },
     {
       "name": "Bundle.init(url:)",
@@ -85386,7 +85388,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/init(url:)-3n9rf",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_init_url"
     },
     {
       "name": "Bundle.init(for:)",
@@ -85403,7 +85406,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/init(for:)",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_init_for"
     },
     {
       "name": "Bundle.bundleIdentifier",
@@ -85420,7 +85424,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/bundleidentifier",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_bundleIdentifier"
     },
     {
       "name": "Bundle.bundlePath",
@@ -85437,7 +85442,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/bundlepath",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_bundlePath"
     },
     {
       "name": "Bundle.bundleURL",
@@ -85454,7 +85460,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/bundleurl",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_bundleURL"
     },
     {
       "name": "Bundle.resourcePath",
@@ -85471,7 +85478,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/resourcepath",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_resourcePath"
     },
     {
       "name": "Bundle.resourceURL",
@@ -85488,7 +85496,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/resourceurl",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_resourceURL"
     },
     {
       "name": "Bundle.executablePath",
@@ -85505,7 +85514,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/executablepath",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_executablePath"
     },
     {
       "name": "Bundle.executableURL",
@@ -85522,7 +85532,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/executableurl",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_executableURL"
     },
     {
       "name": "Bundle.privateFrameworksPath",
@@ -85539,7 +85550,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/privateframeworkspath",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_privateFrameworksPath"
     },
     {
       "name": "Bundle.privateFrameworksURL",
@@ -85556,7 +85568,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/privateframeworksurl",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_privateFrameworksURL"
     },
     {
       "name": "Bundle.sharedFrameworksPath",
@@ -85573,7 +85586,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/sharedframeworkspath",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_sharedFrameworksPath"
     },
     {
       "name": "Bundle.sharedFrameworksURL",
@@ -85590,7 +85604,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/sharedframeworksurl",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_sharedFrameworksURL"
     },
     {
       "name": "Bundle.sharedSupportPath",
@@ -85607,7 +85622,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/sharedsupportpath",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_sharedSupportPath"
     },
     {
       "name": "Bundle.sharedSupportURL",
@@ -85624,7 +85640,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/sharedsupporturl",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_sharedSupportURL"
     },
     {
       "name": "Bundle.builtInPlugInsPath",
@@ -85641,7 +85658,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/builtinpluginspath",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_builtInPlugInsPath"
     },
     {
       "name": "Bundle.builtInPlugInsURL",
@@ -85658,7 +85676,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/builtinpluginsurl",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_builtInPlugInsURL"
     },
     {
       "name": "Bundle.path(forAuxiliaryExecutable:)",
@@ -85675,7 +85694,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/path(forauxiliaryexecutable:)",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_auxiliary_path"
     },
     {
       "name": "Bundle.url(forAuxiliaryExecutable:)",
@@ -85692,7 +85712,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/url(forauxiliaryexecutable:)",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_auxiliary_url"
     },
     {
       "name": "Bundle.infoDictionary",
@@ -85709,7 +85730,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/infodictionary",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_infoDictionary"
     },
     {
       "name": "Bundle.localizedInfoDictionary",
@@ -85726,7 +85748,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/localizedinfodictionary",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_localizedInfoDictionary"
     },
     {
       "name": "Bundle.object(forInfoDictionaryKey:)",
@@ -85743,7 +85766,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/object(forinfodictionarykey:)",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_info_object"
     },
     {
       "name": "Bundle.url(forResource:withExtension:)",
@@ -85760,7 +85784,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/url(forresource:withextension:)",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_resource_url"
     },
     {
       "name": "Bundle.url(forResource:withExtension:subdirectory:)",
@@ -85777,7 +85802,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/url(forresource:withextension:subdirectory:)",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_subdirectory_url"
     },
     {
       "name": "Bundle.url(forResource:withExtension:subdirectory:localization:)",
@@ -85794,7 +85820,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/url(forresource:withextension:subdirectory:localization:)",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_localized_url"
     },
     {
       "name": "Bundle.urls(forResourcesWithExtension:subdirectory:)",
@@ -85811,7 +85838,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/urls(forresourceswithextension:subdirectory:)",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_resource_urls"
     },
     {
       "name": "Bundle.urls(forResourcesWithExtension:subdirectory:localization:)",
@@ -85828,7 +85856,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/urls(forresourceswithextension:subdirectory:localization:)",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_localized_urls"
     },
     {
       "name": "Bundle.url(forResource:withExtension:subdirectory:in:)",
@@ -85845,7 +85874,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/url(forresource:withextension:subdirectory:in:)",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_class_url"
     },
     {
       "name": "Bundle.urls(forResourcesWithExtension:subdirectory:in:)",
@@ -85862,7 +85892,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/urls(forresourceswithextension:subdirectory:in:)",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_class_urls"
     },
     {
       "name": "Bundle.path(forResource:ofType:)",
@@ -85879,7 +85910,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/path(forresource:oftype:)",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_resource_path"
     },
     {
       "name": "Bundle.path(forResource:ofType:inDirectory:)",
@@ -85896,7 +85928,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/path(forresource:oftype:indirectory:)-swift.method",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_subdirectory_path"
     },
     {
       "name": "Bundle.path(forResource:ofType:inDirectory:forLocalization:)",
@@ -85913,7 +85946,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/path(forresource:oftype:indirectory:forlocalization:)",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_localized_path"
     },
     {
       "name": "Bundle.paths(forResourcesOfType:inDirectory:)",
@@ -85930,7 +85964,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/paths(forresourcesoftype:indirectory:)-swift.method",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_resource_paths"
     },
     {
       "name": "Bundle.paths(forResourcesOfType:inDirectory:forLocalization:)",
@@ -85947,7 +85982,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/paths(forresourcesoftype:indirectory:forlocalization:)",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_localized_paths"
     },
     {
       "name": "Bundle.path(forResource:ofType:inDirectory:)",
@@ -85964,7 +86000,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/path(forresource:oftype:indirectory:)-swift.type.method",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_class_path"
     },
     {
       "name": "Bundle.paths(forResourcesOfType:inDirectory:)",
@@ -85981,7 +86018,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/paths(forresourcesoftype:indirectory:)-swift.type.method",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_class_paths"
     },
     {
       "name": "Bundle.localizations",
@@ -85998,7 +86036,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/localizations",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_localizations"
     },
     {
       "name": "Bundle.preferredLocalizations",
@@ -86015,7 +86054,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/preferredlocalizations",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_preferredLocalizations"
     },
     {
       "name": "Bundle.developmentLocalization",
@@ -86032,7 +86072,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/developmentlocalization",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_developmentLocalization"
     },
     {
       "name": "Bundle.preferredLocalizations(from:)",
@@ -86049,7 +86090,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/preferredlocalizations(from:)",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_preferred_from"
     },
     {
       "name": "Bundle.preferredLocalizations(from:forPreferences:)",
@@ -86066,7 +86108,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/preferredlocalizations(from:forpreferences:)",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_preferred_for"
     },
     {
       "name": "Bundle:CVarArg",
@@ -86083,7 +86126,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_conforms_CVarArg"
     },
     {
       "name": "Bundle:CustomDebugStringConvertible",
@@ -86100,7 +86144,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_conforms_CustomDebugStringConvertible"
     },
     {
       "name": "Bundle:CustomStringConvertible",
@@ -86117,7 +86162,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_conforms_CustomStringConvertible"
     },
     {
       "name": "Bundle:Equatable",
@@ -86134,7 +86180,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_conforms_Equatable"
     },
     {
       "name": "Bundle:Hashable",
@@ -86151,7 +86198,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_conforms_Hashable"
     },
     {
       "name": "Bundle:NSObjectProtocol",
@@ -86168,7 +86216,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_conforms_NSObjectProtocol"
     },
     {
       "name": "Bundle:Sendable",
@@ -86185,7 +86234,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_conforms_Sendable"
     },
     {
       "name": "Bundle:SendableMetatype",
@@ -86202,7 +86252,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle",
-      "area": "Foundation/Bundle"
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/Bundle/compile_conforms_SendableMetatype"
     }
   ]
 }

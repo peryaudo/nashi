@@ -219,7 +219,8 @@ bundle with `init(path:)` or `init(url:)`, and remove the directory at the end. 
 
 - paths and URLs relative to the probe's own directory (the prefix differs between hosts), and
   separately whether a path equals the input string exactly;
-- arrays of results sorted, and in a second line as answered (to learn the order);
+- plural resource results both in the returned order and sorted, keeping a missing array
+  distinguishable from an empty one;
 - object identity (`===`) between two bundles, never an address or a `description` with one;
 - for `Bundle.main` and `init(for:)` only what the probe app fixes: the identifier, the relation
   of each path to `bundlePath` (the suffix after it), whether `infoDictionary` holds a key.
@@ -227,9 +228,20 @@ bundle with `init(path:)` or `init(url:)`, and remove the directory at the end. 
 A call that may end the process (a non-file URL, a malformed input) is a probe of its own with a
 sibling that differs only in that input and returns normally.
 
-## Not probed
+### Probe coverage
 
-Every item is "Unspecified: confirm with a probe". No golden exists yet.
+Compile probes record the types and labels from the declarations above. Public behavior probes
+exercise the open questions below. The protected set samples creation and reuse, class lookup,
+flat layout and executable paths, plist parsing and localized overrides, resource lookup and
+enumeration, and localization selection using alternate inputs to the same public cases.
+
+The locale-dependent probes use the oracle host's pinned language and locale. The relative-path
+probes temporarily enter their fixture directory and restore the previous working directory.
+The fixture directory's unique name is never recorded.
+
+## Awaiting oracle observations
+
+Every item is "Unspecified: confirm with a probe".
 
 ### Creation
 
