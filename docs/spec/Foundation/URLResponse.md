@@ -656,26 +656,30 @@ Nothing recorded yet.
   belongs to `Foundation/URLProtocol` and the URLSession areas.
 - N3 `failureURLPeerTrust` needs `SecTrust`, which Nashi does not have.
 - N4 U23 requires the undocumented URL error code matcher. U24 and U25 use Swift's cast syntax.
-- N5 No golden records the diagnostics for the obsoleted initializer spellings or for the
-  unavailable `NSErrorFailingURLStringKey` (see Scope). A compile-failure probe for each name
-  would record them, if the probe format admits expected diagnostics.
+- N5 The oracle build log records the diagnostics for the obsoleted initializer spellings and
+  `NSErrorFailingURLStringKey` (see Scope). The current probe format records values after a
+  successful build and treats a compiler rejection as a build error. Diagnostic goldens would
+  require harness support for expected compiler failures. The existing compile goldens check
+  the supported spellings.
 - N6 (settled by O21a.)
 - N7 (settled by O7 and `http_status_reduction`.)
 - N8 the canonical header names of O9 beyond the 17 recorded: whether other well-known names
   (`accept`, `content-encoding`, `content-disposition`, `date`, `expires`, `host`, `location`,
   `server`, `user-agent`, `vary`, `connection`, `transfer-encoding`, `content-language`,
-  `pragma`, `age`, `allow`) are rewritten, and to what spelling. Record the sorted keys for
-  these names given in lower case and in upper case. The existing grouped probe
-  `http_standard_header_spelling` was quarantined after its oracle runs disagreed.
-  The set is a table (R68) and must be recorded whole for the names a probe can list.
-- N9 O3 and O3a record preferred extensions for the tested MIME types. The remaining
-  mappings are unspecified. Probe additional registered types such as `image/gif`,
-  `image/webp`, `audio/mpeg`, `video/mp4`, `application/xml`, and additional
-  unrecognized types with the same URL path lacking an extension.
-- N10 O6 records archive keys and property round trips. The archive slot values and types
-  need oracle coverage before interchange with simulator archives can be verified. Record
-  each slot for distinct nonempty MIME and encoding strings, a negative and a large length,
-  and HTTP responses with different versions and with empty and nonempty headers.
+  `pragma`, `age`, `allow`) are rewritten, and to what spelling.
+  `http_header_spelling_isolated` records the sorted keys for every listed name in lower
+  case and upper case, using a fresh one-field response per spelling. It replaces the discarded
+  grouped probe, whose oracle runs disagreed. The replacement awaits oracle confirmation.
+- N9 O3 and O3a record preferred extensions for the tested MIME types.
+  `plain_mime_filename_extension_additional` records the filename for `image/gif`,
+  `image/webp`, `audio/mpeg`, `video/mp4`, `application/xml`, and two synthetic types
+  with the same URL path lacking an extension. The additional mappings await oracle confirmation.
+- N10 O6 records archive keys and property round trips. `response_secure_coding_slots`
+  records typed values in the secure XML keyed archive, following references from the root
+  and pairing archived dictionary keys and values so object indices and enumeration order
+  can vary. It covers distinct nonempty MIME and encoding strings, negative and large
+  lengths, and two HTTP versions with empty and nonempty headers. Oracle slot values and
+  decoding of archives across the simulator and target remain to be verified.
 - N11 O14 records decimal strings. Probe Content-Length with a nonfinite spelling, a
   fraction, and a nonnumeric prefix to distinguish prefix parsing from strict validation.
   For reason accessors, probe boxed NaN, infinity, fractions, and integers outside Int.
