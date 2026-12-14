@@ -54,6 +54,7 @@ public class NSKeyValueObservation: NSObject {
 
     fileprivate init(observer: KeyPathObserver) {
         self.observer = observer
+        super.init()
     }
 
     fileprivate func start(_ root: NSObject, path: String, options: NSKeyValueObservingOptions,
@@ -77,6 +78,7 @@ private final class KeyPathObserver: NSObject {
 
     init(_ handler: @escaping (Any, [NSKeyValueChangeKey: Any]) -> Void) {
         self.handler = handler
+        super.init()
     }
 
     override func observeValue(forKeyPath keyPath: String?, of object: Any?,
