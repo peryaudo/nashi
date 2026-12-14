@@ -323,6 +323,8 @@ def start_long_run(request, role, deadline, sandboxed, scratch=None, diagnostics
     env.pop(SOCKET_ENV, None)
     if scratch is not None:
         env.pop("NASHI_ITEM", None)
+        # Give the check's 20-second payload time to finish independently of caller settings.
+        env["NASHI_LONG_RUN_LIMIT_S"] = "30"
     env["NASHI_LONG_RUN_SUPERVISED"] = "1"
     checked = args
     if len(args) == 1 and " " in args[0] and not (cwd / args[0]).exists():
@@ -870,6 +872,8 @@ def run_long_run_check(scratch):
             status, reason = "fails", f"could not run the Codex session: {error}"
         else:
             status, reason = check_long_run_evidence(done, scratch, script)
+            if status == "works" and [child.returncode for child, _ in diagnostics.launches] != [7]:
+                status, reason = "fails", "expected one long-run worker wrapper to exit with status 7"
         if status == "fails":
             socket_path = listener.getsockname()
             daemon_path = Path(tempfile.gettempdir(), f"codex-daemon-{os.getuid()}")

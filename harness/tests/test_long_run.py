@@ -539,7 +539,12 @@ if args[0] == "sandbox":
     assert json.loads(config.split("=", 1)[1]) == expected_roots
     if case == "fails":
         sys.exit("test sandbox lost the worker")
+    assert os.environ["NASHI_AGENT_SESSION"] == "1"
+    assert 15 < int(os.environ["NASHI_LONG_RUN_LIMIT_S"]) <= 3600
     command = args[args.index("--") + 1:]
+    if case == "wrapper-status":
+        assert subprocess.run(command, check=False).returncode == 7
+        sys.exit(8)
     os.execvp(command[0], command)
 
 assert args[0] == "exec" and args[args.index("-s") + 1] == "workspace-write"
@@ -678,6 +683,8 @@ class CodexSessionCheckTest(unittest.TestCase):
                         NASHI_AGENT_STEP_CAP_S="10", TEST_CHECK_ROOT=str(self.repo),
                         GIT_AUTHOR_NAME="Test", GIT_AUTHOR_EMAIL="test@example.invalid",
                         GIT_COMMITTER_NAME="Test", GIT_COMMITTER_EMAIL="test@example.invalid")
+        self.env.pop("NASHI_LONG_RUN_LIMIT_S", None)
+        self.env.pop("NASHI_AGENT_SESSION", None)
         self.git("init", "-qb", "main")
         self.git("add", "--", "harness", ".claude", "CLAUDE.md")
         self.git("commit", "-qm", "base")
@@ -714,15 +721,21 @@ class CodexSessionCheckTest(unittest.TestCase):
     def test_sandbox_preflight_requires_the_detached_run_to_survive(self):
         for case, code, detail in (
                 ("works", 0, ""),
+                ("wrapper-status", 1, "supervisor worker wrapper exit 8"),
                 ("preflight-killed", 1, "state=exited\nexit=killed"),
                 ("undetermined", 0, "warning: Codex long-run check undetermined")):
             with self.subTest(case=case):
+                env = dict(self.env, TEST_CHECK_CASE=case, NASHI_LONG_RUN_LIMIT_S="invalid")
                 done = subprocess.run(["harness/agent-run", "--preflight"], cwd=self.repo,
-                                      env=dict(self.env, TEST_CHECK_CASE=case),
+                                      env=env,
                                       capture_output=True, text=True, timeout=15)
                 self.assertEqual(done.returncode, code, done.stdout + done.stderr)
                 if case == "works":
                     self.assertEqual((done.stdout, done.stderr), ("", ""))
+                elif case == "wrapper-status":
+                    self.assertIn("expected one long-run worker wrapper to exit with status 7", done.stdout)
+                    self.assertIn(detail, done.stdout)
+                    self.assertEqual(done.stderr, "")
                 elif case == "preflight-killed":
                     self.assertIn("Codex long-run check failed", done.stdout)
                     self.assertIn(detail, done.stdout)
@@ -734,7 +747,7 @@ class CodexSessionCheckTest(unittest.TestCase):
                 else:
                     self.assertIn(detail, done.stderr)
                     self.assertIn("usage limit reached", done.stderr)
-        self.assertEqual(self.sessions.read_text().splitlines(), ["session"] * 3)
+        self.assertEqual(self.sessions.read_text().splitlines(), ["session"] * 4)
 
     def test_preflight_refuses_check_machinery_failures(self):
         git = self.repo / "bin" / "git"
