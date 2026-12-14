@@ -1,0 +1,336 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Foundation/URLSession
+
+This is the spec memo for the area `Foundation/URLSession` (PROMPT.md §7.6 step 2). It covers
+`URLSession`, `URLSessionConfiguration`, the task classes (`URLSessionTask`, `URLSessionDataTask`,
+`URLSessionUploadTask`, `URLSessionDownloadTask`), the delegate protocols (`URLSessionDelegate`,
+`URLSessionTaskDelegate`, `URLSessionDataDelegate`, `URLSessionDownloadDelegate`) and the
+enumerations those signatures use. It also gives the task semantics of the four `URLCache`
+overloads that take a `URLSessionDataTask`; the URLCache memo owns their entries.
+Everything below is written in our own words. Pages are cited by URL and not quoted. The pinned oracle is
+iOS 26.2 (`oracle/ORACLE_ENV.json`).
+
+Nashi has no network access (PROMPT.md §8, L2 `URLSession`). Every load in this area, on the
+simulator and on the target, is answered by a `URLProtocol` subclass. The subclass is listed in
+`URLSessionConfiguration.protocolClasses` or registered with `URLProtocol.registerClass(_:)` for
+the shared session. The URLProtocol memo ([URLProtocol.md](URLProtocol.md)) specifies that seam.
+A probe must never name a host that a real network could resolve. It uses a scheme of its own
+that only its protocol class accepts.
+
+## Sources
+
+Fetched 2026-12-14, one page at a time, at least 1.2 s apart, as the page data the documentation
+site renders (`https://developer.apple.com/tutorials/data/documentation/<path>.json` for the page
+`https://developer.apple.com/documentation/<path>`).
+
+| Tag | Source |
+|---|---|
+| D-session | https://developer.apple.com/documentation/foundation/urlsession |
+| D-config | https://developer.apple.com/documentation/foundation/urlsessionconfiguration |
+| D-task | https://developer.apple.com/documentation/foundation/urlsessiontask |
+| D-data | https://developer.apple.com/documentation/foundation/urlsessiondatatask |
+| D-upload | https://developer.apple.com/documentation/foundation/urlsessionuploadtask |
+| D-download | https://developer.apple.com/documentation/foundation/urlsessiondownloadtask |
+| D-state | https://developer.apple.com/documentation/foundation/urlsessiontask/state-swift.enum and its case pages |
+| D-prio | https://developer.apple.com/documentation/foundation/url-session-task-priority and the pages `urlsessiontask/defaultpriority`, `lowpriority`, `highpriority`, `priority` |
+| D-sdel | https://developer.apple.com/documentation/foundation/urlsessiondelegate |
+| D-tdel | https://developer.apple.com/documentation/foundation/urlsessiontaskdelegate |
+| D-ddel | https://developer.apple.com/documentation/foundation/urlsessiondatadelegate |
+| D-dldel | https://developer.apple.com/documentation/foundation/urlsessiondownloaddelegate |
+| D-resp | https://developer.apple.com/documentation/foundation/urlsession/responsedisposition and its case pages |
+| D-auth | https://developer.apple.com/documentation/foundation/urlsession/authchallengedisposition and its case pages |
+| D-delay | https://developer.apple.com/documentation/foundation/urlsession/delayedrequestdisposition and its case pages |
+| D-member | The member pages under the pages above. Their exact URLs are the `url` fields of the area's entries in `api-docs/Foundation.json`. |
+
+No WWDC session or Apple OSS was used. swift-corelibs-foundation has a `URLSession`, but it does
+not claim to match Darwin, so this memo takes nothing from it.
+
+### Oracle coverage
+
+None yet. The area has no goldens, so no statement below is an oracle answer. Each open point
+under [Unspecified](#unspecified-confirm-with-a-probe) names the inputs a probe needs to settle it.
+
+## Scope
+
+Declared under `Sources/Foundation/URLSession/` and listed in `api-docs/Foundation.json` with
+area `Foundation/URLSession`. The type entries of `URLSession` and `URLSessionTask` move out of
+`Foundation/TypeIndex` into this area.
+
+- `URLSession`: `shared`, `init(configuration:)`, `init(configuration:delegate:delegateQueue:)`,
+  `configuration`, `delegate`, `delegateQueue`, `sessionDescription`; the four `dataTask`, seven
+  `uploadTask` and six `downloadTask` factories; `finishTasksAndInvalidate()`,
+  `invalidateAndCancel()`, `flush(completionHandler:)` and `flush()`,
+  `reset(completionHandler:)` and `reset()`, `getTasksWithCompletionHandler(_:)` and `tasks`,
+  `getAllTasks(completionHandler:)` and `allTasks`; the `async` transfers `data(for:)`,
+  `data(from:)`, `data(for:delegate:)`, `data(from:delegate:)`, `upload(for:from:)`,
+  `upload(for:fromFile:)`, the two `upload` forms with `delegate:`, and `download(for:delegate:)`,
+  `download(from:delegate:)`, `download(resumeFrom:delegate:)`. The nested enums
+  `ResponseDisposition`, `AuthChallengeDisposition` and `DelayedRequestDisposition` are in scope.
+  D-session lists these conformances: `CVarArg`, `CustomDebugStringConvertible`,
+  `CustomStringConvertible`, `Equatable`, `Hashable`, `NSObjectProtocol`, `Sendable` and
+  `SendableMetatype`.
+- `URLSessionConfiguration`: `default`, `ephemeral`, `background(withIdentifier:)` and the
+  properties listed in api-docs. D-config adds `NSCopying` to the NSObject set.
+- `URLSessionTask`: `cancel()`, `resume()`, `suspend()`, `state`, `State`, `priority` and the
+  three priority constants, the six byte counts, `currentRequest`, `originalRequest`, `response`,
+  `taskDescription`, `taskIdentifier`, `error`, `prefersIncrementalDelivery`, `delegate`,
+  `earliestBeginDate`, and the global `NSURLSessionTransferSizeUnknown`. The three subclasses are
+  in scope too; the upload and download tasks add `cancel(byProducingResumeData:)` and
+  `cancelByProducingResumeData()`. Every task class lists `NSCopying` and `Sendable` with the
+  NSObject set.
+- The four delegate protocols with every requirement D-sdel, D-tdel, D-ddel and D-dldel list,
+  except those named under "Not in this area".
+  Only `urlSession(_:downloadTask:didFinishDownloadingTo:)` is required. Every other requirement
+  is optional.
+- `URLCredential` is declared as an empty class so that the challenge requirements compile.
+  `URLAuthenticationChallenge` was already declared that way. Their entries stay in
+  `Foundation/TypeIndex`.
+- The `URLCache` overloads `storeCachedResponse(_:for:)`, `getCachedResponse(for:completionHandler:)`,
+  `cachedResponse(for:)` and `removeCachedResponse(for:)` that take a `URLSessionDataTask`
+  (area `Foundation/URLCache`; their compile probes are already in that area).
+
+### Declaration choices the implementer must keep or settle
+
+- Each delegate requirement that has an `async` alternative on its page is declared once, in the
+  completion-handler form. On the simulator a conforming type may implement either form. Whether
+  Nashi accepts and calls an `async` implementation is a known gap (`docs/known-gaps.md`).
+- Every enumeration lists its cases in the order of its documentation page. The pages give no raw
+  values, so the order in the source is no claim (U1).
+
+### Not in this area (recorded in `docs/known-gaps.md`)
+
+`bytes(for:delegate:)`, `bytes(from:delegate:)` and `URLSession.AsyncBytes`; stream and
+WebSocket tasks, their factories and delegates, and `urlSession(_:dataTask:didBecome:)` for a
+stream task; `URLSessionTaskMetrics` and `urlSession(_:task:didFinishCollecting:)`;
+`URLSessionTask.progress` and the `ProgressReporting` conformance, because `Progress` is not
+declared yet; `URLSessionConfiguration.urlCredentialStorage`, because `URLCredentialStorage` is
+not declared; the TLS-version, multipath and `proxyConfigurations` properties; the deprecated
+members (`init()`, `new()`, `backgroundSessionConfiguration(_:)`,
+`shouldUseExtendedBackgroundIdleMode`, `httpShouldUsePipelining`, `streamTask(with:)`); and the
+Combine publisher (BACKLOG `Combine/URLSessionPublisher`).
+
+## Documented behavior
+
+S = session, T = task, C = configuration. Each item cites its page.
+
+### Sessions
+
+- S1 `shared` is a singleton. It has no delegate. It uses the shared `URLCache`, the shared
+  `HTTPCookieStorage` and the protocol classes registered with `URLProtocol.registerClass(_:)`,
+  and it behaves like a default configuration. Calls to `finishTasksAndInvalidate()` or
+  `invalidateAndCancel()` on it do nothing. [D-member `shared`, `finishtasksandinvalidate()`,
+  `invalidateandcancel()`]
+- S2 `init(configuration:)` is the same as the three-argument initializer with a nil delegate and
+  a nil queue. [D-member]
+- S3 With a nil `delegateQueue`, the session makes its own serial `OperationQueue`. Every delegate
+  call and every completion handler of the session runs on `delegateQueue`. Neither the delegate
+  nor the queue can change after creation. The session holds the delegate strongly until it is
+  invalidated. [D-member `init(configuration:delegate:delegatequeue:)`, `delegate`,
+  `delegatequeue`]
+- S4 The session keeps a copy of the configuration it was given. Later changes to the original
+  object, or to the object `configuration` returns, do not affect the session. [D-member
+  `configuration`]
+- S5 When an app copies a session or a task, it gets the same object back. Copying a
+  configuration makes an independent new object. [D-session, "Foundation copying behavior"]
+- S6 `finishTasksAndInvalidate()` returns at once. Existing tasks run to their end and new tasks
+  cannot be made. After the last task's last delegate call, the delegate receives
+  `urlSession(_:didBecomeInvalidWithError:)` with a nil error. The session then drops its
+  delegate. `invalidateAndCancel()` cancels every outstanding task and invalidates the session.
+  It sends `didBecomeInvalidWithError` at once. [D-member, D-sdel]
+- S7 `getTasksWithCompletionHandler(_:)` passes the tasks made in the session, without those
+  that have finished, failed or been cancelled. Its handler, and the handlers of `flush` and
+  `reset`, run on the delegate queue. [D-member]
+- S8 `sessionDescription` starts as nil, and the session ignores its value. [D-member]
+- S9 The session API is thread-safe. When a delegate method calls a completion handler, the work
+  is scheduled on the correct delegate queue. [D-session, "Thread safety"]
+
+### Configurations
+
+- C1 Each read of `default` gives a configuration that later reads do not share. Changing it
+  changes no other configuration and no session. [D-member `default`]
+- C2 Documented initial values of a default configuration: `allowsCellularAccess` true,
+  `httpShouldSetCookies` true, `httpCookieAcceptPolicy` `.onlyFromMainDocumentDomain`,
+  `httpMaximumConnectionsPerHost` 6, `timeoutIntervalForRequest` 60,
+  `timeoutIntervalForResource` seven days, `requestCachePolicy` `.useProtocolCachePolicy`,
+  `isDiscretionary` false, `sessionSendsLaunchEvents` true, `connectionProxyDictionary` nil,
+  `urlCache` the shared cache, and `httpCookieStorage` the shared storage. The pages of
+  `httpAdditionalHeaders` and `protocolClasses` call the default "an empty array". [D-member]
+- C3 For an ephemeral configuration, `urlCache` and `httpCookieStorage` are private in-memory
+  objects. For a background configuration, `urlCache` is nil. `identifier` is set only by
+  `background(withIdentifier:)`. [D-member `urlcache`, `httpcookiestorage`, `identifier`]
+- C4 `httpAdditionalHeaders` are added to every request of the session. A header that the
+  request also sets keeps the request's value. [D-member]
+- C5 Before handling a request, a session tries its built-in protocols first and then the classes
+  in `protocolClasses`. It uses the first class whose `canInit(with:)` returns true. Custom
+  protocol classes cannot be used with background sessions. [D-member `protocolclasses`]
+
+### Tasks
+
+- T1 A new task starts suspended. `resume()` starts it. While a task is suspended it sends no
+  traffic and is not subject to timeouts. [D-member `resume()`, `suspend()`, D-state]
+- T2 `cancel()` returns at once and marks the task as cancelled. The task delegate then receives
+  `urlSession(_:task:didCompleteWithError:)` with an error in `NSURLErrorDomain` whose code is
+  `NSURLErrorCancelled`. A suspended task can be cancelled. Some delegate messages may arrive
+  before the cancellation takes effect. [D-member `cancel()`]
+- T3 States: `running` means the session is servicing the task. `suspended` means the app
+  suspended it. `canceling` means it received `cancel()`; `didCompleteWithError` may still be
+  pending. `completed` means it ended without being cancelled. [D-state]
+- T4 `error` is nil while the task is active and after a successful transfer. [D-member]
+- T5 `taskIdentifier` is unique within its session only. [D-member]
+- T6 `priority` lies in 0.0...1.0. The default is `defaultPriority`, documented as 0.5.
+  `lowPriority` lies above 0 and below the default; `highPriority` lies above the default and
+  below 1.0. [D-prio]
+- T7 `countOfBytesExpectedToReceive` comes from the response's `Content-Length`. Without that
+  header it is `NSURLSessionTransferSizeUnknown`. `countOfBytesExpectedToSend` is the length of a
+  body that is data, a file or an explicit `Content-Length`. Otherwise it is
+  `NSURLSessionTransferSizeUnknown`, documented as -1, when a stream or body was given, and 0
+  when no body was given. `countOfBytesSent` counts only body bytes. [D-member]
+- T8 `originalRequest` and `currentRequest` are the same unless a redirect happened. [D-member]
+- T9 `prefersIncrementalDelivery` defaults to true. It defaults to false for tasks that report to
+  a completion handler and for download tasks. [D-member]
+- T10 A task's own `delegate` receives each message before the session delegate. [D-member
+  `urlsessiontask/delegate`]
+- T11 `earliestBeginDate` has an effect only in background sessions. [D-member]
+
+### Completion handlers and the order of delegate calls
+
+- O1 A task made with a completion handler does not deliver the response and data delegate
+  messages; authentication challenges still go to the delegate. On success the handler receives
+  the data (or file URL) and a nil error. On failure the data is nil and the error is set. The
+  response is passed whenever one was received. [D-member `datatask(with:completionhandler:)`]
+- O2 Documented order for a data task with a delegate: `didSendBodyData` (zero or more times,
+  while a body uploads), then `dataTask:didReceive:completionHandler:` with the response, then
+  `dataTask:didReceive:` with the data (one or more times, each with only the new bytes), then
+  `willCacheResponse` when the protocol chose to cache, then `task:didCompleteWithError:`.
+  [D-data, D-ddel]
+- O3 Without `dataTask:didReceive:completionHandler:`, the task continues as if `.allow` was
+  passed. `.cancel` acts like `cancel()`. `.becomeDownload` is followed by
+  `dataTask:didBecome:` with the new download task; the original data task gets no further
+  messages. [D-ddel, D-resp]
+- O4 Download task: `didWriteData` (periodically), then `didFinishDownloadingTo` with a
+  temporary file URL that is valid only until that method returns, then
+  `task:didCompleteWithError:`. [D-download, D-dldel]
+- O5 Upload task: `didSendBodyData` while the body uploads, then the data-task sequence.
+  `uploadTask(withStreamedRequest:)` asks the delegate for its body through
+  `task:needNewBodyStream:`. [D-upload, D-tdel]
+- O6 The `async` forms create and resume a task internally. The call returns the whole body
+  (or file URL) with the response once the transfer completes. The `delegate:` argument
+  receives the task-level callbacks. [D-member `data(for:delegate:)`, `data(for:)`]
+- O7 Session-level challenges (NTLM, Negotiate, client certificate, server trust) go to
+  `urlSession(_:didReceive:completionHandler:)` when the delegate implements it, and to the task
+  method otherwise. Every other challenge goes only to the task method. [D-sdel, D-tdel]
+
+## Unspecified: confirm with a probe
+
+Every item names the inputs that would settle it. Unless an item says otherwise, the inputs are a
+`URLProtocol` subclass in `protocolClasses` of an ephemeral configuration. It answers a fixed
+custom-scheme URL with a fixed `HTTPURLResponse` and body, delivered through
+`URLProtocolClient` from `startLoading()`. A probe waits for callbacks with a bounded semaphore
+or run-loop wait and prints what it observed in the order observed.
+
+- U1 Raw values of every case of `ResponseDisposition`, `AuthChallengeDisposition`,
+  `DelayedRequestDisposition` and `URLSessionTask.State`, and what `init(rawValue:)` returns
+  for -1 and for one past the last case. The domains are small and no rule generates them, so
+  record each whole: every case's raw value.
+- U2 The exact `Float` values of `lowPriority` and `highPriority`, the value of
+  `defaultPriority`, and `NSURLSessionTransferSizeUnknown`. Also: what `priority` reads back
+  after it is set to 1.5 or -0.5 (clamped, stored, or the process ends; run in isolation).
+- U3 Initial values of the configuration properties the pages leave open, read from `default`,
+  `ephemeral` and `background(withIdentifier: "x")`: `waitsForConnectivity`,
+  `allowsExpensiveNetworkAccess`, `allowsConstrainedNetworkAccess`,
+  `allowsUltraConstrainedNetworkAccess`, `networkServiceType`, `sharedContainerIdentifier`,
+  `usesClassicLoadingMode`, `enablesEarlyData`, `requiresDNSSECValidation`, and `identifier`
+  for the non-background kinds. Also check the C2 values on all three kinds.
+- U4 Whether `httpAdditionalHeaders` and `protocolClasses` of a fresh `default` read as nil, as
+  empty, or as a non-empty list of system classes. If the list is non-empty, record its count and
+  each element's `NSStringFromClass`.
+- U5 Object identity: `default === default`, `ephemeral === ephemeral`; whether
+  `session.configuration` is the passed object, and whether two reads return the same object;
+  whether `config.copy()` gives a new object that keeps every property. Also whether
+  `task.copy() as AnyObject === task` and `session.copy` behave as S5 says.
+- U6 The shared session: what its `configuration` reports for the properties of U3 and C2 and
+  `protocolClasses`; whether `delegate` is nil; whether `delegateQueue` is the same object on two
+  reads; its `maxConcurrentOperationCount`; whether it is `OperationQueue.main`.
+- U7 With `delegateQueue: nil`: `maxConcurrentOperationCount` of the created queue, and whether
+  `OperationQueue.current === session.delegateQueue` inside each delegate call and completion
+  handler. Also whether the main thread runs any of them. Repeat with a caller-supplied queue.
+- U8 State sequence. Read `state` right after creation, after `resume()`, inside each delegate
+  call, inside the completion handler, and after completion. Cases: a successful task, a task
+  cancelled before `resume()`, a task cancelled while the protocol has not yet answered, and a
+  task suspended before `resume()`. Settles whether a cancelled task ends in `.canceling` or
+  `.completed`, and what `suspend()` does to a task that has not started.
+- U9 `taskIdentifier`: the values of the first three tasks of a new session, and of the first task
+  of a second session (start value, step, whether sessions share a counter). Also whether the
+  shared session's identifiers continue after a configured session's.
+- U10 The cancellation error: its type (`URLError` or `NSError`), `code` (-999 expected from T2's
+  constant), and the `userInfo` keys present, by key name only, sorted. Record also
+  `localizedDescription` for the `en` locale, and `task.error` after completion.
+- U11 Exact delegate order for a data task whose delegate implements every `URLSessionDataDelegate`
+  and `URLSessionTaskDelegate` method. Variants: body delivered by one `didLoad` versus three,
+  `cacheStoragePolicy` `.allowed` versus `.notAllowed`, `urlCache` nil versus present. It settles
+  whether `urlSession(_:didCreateTask:)` comes first and when it comes, whether the `didReceive`
+  data calls map one-to-one to the protocol's `didLoad` calls, and when `willCacheResponse`
+  occurs.
+- U12 For a completion-handler task in a session with a delegate: which delegate methods run
+  (`didCreateTask`, `didCompleteWithError`, `didReceive` response or data), and whether the
+  completion handler runs before or after `didCompleteWithError`.
+- U13 Task delegate versus session delegate when both implement the same method: whether only the
+  task delegate is called, or both (and in which order). Also whether the session delegate still
+  gets methods that the task delegate lacks.
+- U14 `finishTasksAndInvalidate()` with one task in flight: the order of the task's
+  `didCompleteWithError` and the session's `didBecomeInvalidWithError`, and the error passed.
+  `invalidateAndCancel()` with one task in flight: the same order, and the task's error code.
+  Making a task after invalidation is run in isolation: it either returns a task (record its
+  state and its completion error) or the process ends. The probe records which.
+- U15 `URLSession.shared.finishTasksAndInvalidate()` followed by a data task on `shared`: the
+  task completes normally (S1).
+- U16 `ResponseDisposition`: `.cancel` gives the completion error code and final state.
+  `.becomeDownload` gives the type of the new task, the order of `didBecome` relative to the
+  later calls, the new task's `taskIdentifier` relative to the old one, and which of the two
+  tasks gets `didCompleteWithError`.
+- U17 Protocol failure: the protocol calls `didFailWithError` with an `NSError` of a custom domain
+  and code. Record the error seen by the completion handler, by `didCompleteWithError` and by
+  `data(for:)` (domain, code, and the sorted `userInfo` key names). Record whether the handler's
+  `response` is nil when the protocol sent none.
+- U18 The `async` forms: `data(for:)` on success (data, response class and status code), on a
+  protocol failure (what is thrown), and under Swift task cancellation before the protocol
+  answers (`URLError.cancelled`, `CancellationError` or another error).
+- U19 Response object: whether `task.response` and the handler's response are the very object the
+  protocol passed to `didReceive(_:cacheStoragePolicy:)`; `countOfBytesExpectedToReceive` with
+  and without a `Content-Length` header; `countOfBytesReceived` after completion.
+- U20 Requests seen by the protocol: whether `self.request` contains the configuration's
+  `httpAdditionalHeaders` and the request's own headers, which value wins on a clash, and
+  whether `task.originalRequest` and `task.currentRequest` contain the added headers. Also
+  whether the protocol's `task` property is the task (`===`), and how many times `canInit(with:)`
+  is called on the request and on the task overload.
+- U21 Upload tasks: what the protocol sees for an upload from `Data` (`httpBody` nil or the
+  bytes; `httpBodyStream` nil or not); `countOfBytesExpectedToSend` and `countOfBytesSent`;
+  whether `didSendBodyData` is called at all when a protocol serves the request.
+- U22 Download tasks: whether the file at the location passed to `didFinishDownloadingTo` exists
+  during the call and after it returns; its contents equal to the protocol's body; the
+  `pathExtension` of the location; for `download(for:)`, whether the returned file still exists
+  after the call returns. The probe never prints paths.
+- U23 Redirects: the protocol calls `wasRedirectedTo` with a 302 `HTTPURLResponse`. Record whether
+  `willPerformHTTPRedirection` is called. Passing the new request versus nil changes what is
+  delivered: record the final `response` status, `currentRequest.url` and `originalRequest.url`.
+- U24 `getTasksWithCompletionHandler` and `getAllTasks`: the count with a created, never resumed
+  task, with a running task, and after its completion.
+- U25 Initial values of a new task: `taskDescription`, `priority`, `earliestBeginDate`,
+  `countOfBytesClientExpectsToSend` and `countOfBytesClientExpectsToReceive`,
+  `prefersIncrementalDelivery` for each factory kind (T9), `delegate`, `response`, `error`.
+- U26 `background(withIdentifier: "")`, run in isolation: it either returns a configuration
+  (record `identifier`) or the process ends.
+- U27 `description` of a session, a configuration and a task. The format is not documented. The
+  probe records only whether it begins with `<` and contains the class name.
+
+### Bounding probes for process-ending cases
+
+U2, U14 and U26 may end the process. Each such case is in its own probe that prints a marker
+before the call, so the golden decides between "returned" and "ended". No crash has been
+recorded yet.
+
+## Not probed
+
+All of U1 to U27 (no golden exists yet). Background sessions, `waitsForConnectivity`,
+`earliestBeginDate`, informational responses, challenges and resume data cannot be driven
+without a real network or a background daemon. Their delegate methods get compile probes only.

@@ -92,6 +92,9 @@ Left out, with the reason:
   substituting `URLRequest` would check a different API. The four signature probes
   stay unchanged and are absent from `conformance/PASSING.txt`. Recheck them on
   the target after Foundation declares `URLSessionDataTask` and the overloads.
+  The `Foundation/URLSession` item now declares `URLSessionDataTask` and the four overloads
+  (`Sources/Foundation/URLSession/URLCacheDataTask.swift`). The URLSession memo gives
+  their task semantics.
 - No page documents an argument-less `URLCache()`, `isEqual`/`hash` overrides of either class, or
   the text of `description`; they have no `api-docs` entry (U21, U18, U22).
 

@@ -428,8 +428,8 @@ version. Its URL is in `api-docs/Foundation.json`.
 - `URLProtectionSpace` (class, iOS 2.0)
 - `URLRequest` (struct, iOS 8.0)
 - `URLResponse` (class, iOS 2.0)
-- `URLSession` (class, iOS 7.0)
-- `URLSessionTask` (class, iOS 7.0)
+- `URLSession` (class, iOS 7.0; its entry has since moved to `Foundation/URLSession`)
+- `URLSessionTask` (class, iOS 7.0; its entry has since moved to `Foundation/URLSession`)
 
 ### Bonjour
 

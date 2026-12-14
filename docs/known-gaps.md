@@ -394,7 +394,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   masks outside the recorded table trap as unimplemented. The memo lists the
   coverage and the observations needed to extend the table.
 
-- 2026-12-14 `Foundation/URLProtocol` (spec): `URLSessionTask` and `URLAuthenticationChallenge` are declared as empty `NSObject` subclasses so that the signatures of `URLProtocol` and `URLProtocolClient` compile; their type entries stay in `Foundation/TypeIndex` with members not transcribed, for `Foundation/URLSession` and later items. `URLCache`, `CachedURLResponse` and `URLCache.StoragePolicy` are declared and listed by the `Foundation/URLCache` area. The recorded raw-value behavior is in U12 of [the memo](spec/Foundation/URLProtocol.md). The task-based URLProtocol initializer and admission method, and the session-side delivery of URLProtocolClient callbacks, depend on the URLSession loading system.
+- 2026-12-14 `Foundation/URLProtocol` (spec): `URLSessionTask` and `URLAuthenticationChallenge` are declared as empty `NSObject` subclasses so that the signatures of `URLProtocol` and `URLProtocolClient` compile; their type entries stay in `Foundation/TypeIndex` with members not transcribed, for `Foundation/URLSession` and later items. `URLCache`, `CachedURLResponse` and `URLCache.StoragePolicy` are declared and listed by the `Foundation/URLCache` area. The recorded raw-value behavior is in U12 of [the memo](spec/Foundation/URLProtocol.md). The task-based URLProtocol initializer and admission method, and the session-side delivery of URLProtocolClient callbacks, depend on the URLSession loading system. (`Foundation/URLSession` has since declared `URLSessionTask` with its members.)
 
 ## Foundation/ProcessInfo
 
@@ -457,6 +457,17 @@ can acquire it first. The simulator golden records `returned` followed by
   finding asks for it. See "Nashi's own layout" in `docs/spec/Foundation/URLCredential.md`.
   The target area judge reported 284 of 292 public probes passing; the eight failures are the
   Security and Swift reflection differences listed above.
+- 2026-12-14 `Foundation/URLSession` (spec): left out of the area and not declared:
+  `bytes(for:delegate:)`, `bytes(from:delegate:)` and `URLSession.AsyncBytes`; stream and
+  WebSocket tasks with their factories, delegates and `ResponseDisposition.becomeStream`'s
+  `dataTask:didBecome:` stream overload; `URLSessionTaskMetrics` and
+  `urlSession(_:task:didFinishCollecting:)`; `URLSessionTask.progress` and `ProgressReporting`
+  (no `Progress` yet); `URLSessionConfiguration.urlCredentialStorage` (no
+  `URLCredentialStorage` yet); the TLS-version, multipath and `proxyConfigurations` properties;
+  and the deprecated members. `URLCredential` is an empty class, so its members are not
+  declared either. The delegate requirements are declared only in their completion-handler form.
+  A conforming type may implement only the `async` form. Whether Nashi then calls it is open.
+  See [the memo](spec/Foundation/URLSession.md#scope).
 
 ## ObjC runtime (`ThirdParty/objc4`, the ELF port)
 

@@ -61010,44 +61010,6 @@
       "membersTranscribed": false
     },
     {
-      "name": "URLSession",
-      "kind": "class",
-      "declaration": "class URLSession",
-      "availability": {
-        "iOS": "7.0",
-        "iPadOS": "7.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.9",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/urlsession",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_URLSession",
-      "membersTranscribed": false
-    },
-    {
-      "name": "URLSessionTask",
-      "kind": "class",
-      "declaration": "class URLSessionTask",
-      "availability": {
-        "iOS": "7.0",
-        "iPadOS": "7.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.9",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_URLSessionTask",
-      "membersTranscribed": false
-    },
-    {
       "name": "URLRequest",
       "kind": "struct",
       "declaration": "struct URLRequest",
@@ -120614,6 +120576,4256 @@
       "url": "https://developer.apple.com/documentation/foundation/urlprotocolclient/urlprotocoldidfinishloading(_:)",
       "area": "Foundation/URLProtocol",
       "compileProbe": "Foundation/URLProtocol/compile_URLProtocolClient_didFinishLoading"
+    },
+    {
+      "name": "NSURLSessionTransferSizeUnknown",
+      "kind": "property",
+      "declaration": "let NSURLSessionTransferSizeUnknown: Int64",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlsessiontransfersizeunknown",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_NSURLSessionTransferSizeUnknown"
+    },
+    {
+      "name": "URLSession",
+      "kind": "class",
+      "declaration": "class URLSession",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_type_URLSession"
+    },
+    {
+      "name": "URLSession:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension URLSession : CVarArg",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSession_CVarArg"
+    },
+    {
+      "name": "URLSession:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension URLSession : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSession_CustomDebugStringConvertible"
+    },
+    {
+      "name": "URLSession:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension URLSession : CustomStringConvertible",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSession_CustomStringConvertible"
+    },
+    {
+      "name": "URLSession:Equatable",
+      "kind": "conformance",
+      "declaration": "extension URLSession : Equatable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSession_Equatable"
+    },
+    {
+      "name": "URLSession:Hashable",
+      "kind": "conformance",
+      "declaration": "extension URLSession : Hashable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSession_Hashable"
+    },
+    {
+      "name": "URLSession:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension URLSession : NSObjectProtocol",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSession_NSObjectProtocol"
+    },
+    {
+      "name": "URLSession:Sendable",
+      "kind": "conformance",
+      "declaration": "extension URLSession : Sendable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSession_Sendable"
+    },
+    {
+      "name": "URLSession:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension URLSession : SendableMetatype",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSession_SendableMetatype"
+    },
+    {
+      "name": "URLSession.AuthChallengeDisposition",
+      "kind": "enum",
+      "declaration": "enum AuthChallengeDisposition",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/authchallengedisposition",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_type_URLSession_AuthChallengeDisposition"
+    },
+    {
+      "name": "URLSession.AuthChallengeDisposition:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension URLSession.AuthChallengeDisposition : BitwiseCopyable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/authchallengedisposition",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSession_AuthChallengeDisposition_BitwiseCopyable"
+    },
+    {
+      "name": "URLSession.AuthChallengeDisposition:Equatable",
+      "kind": "conformance",
+      "declaration": "extension URLSession.AuthChallengeDisposition : Equatable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/authchallengedisposition",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSession_AuthChallengeDisposition_Equatable"
+    },
+    {
+      "name": "URLSession.AuthChallengeDisposition:Hashable",
+      "kind": "conformance",
+      "declaration": "extension URLSession.AuthChallengeDisposition : Hashable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/authchallengedisposition",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSession_AuthChallengeDisposition_Hashable"
+    },
+    {
+      "name": "URLSession.AuthChallengeDisposition:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension URLSession.AuthChallengeDisposition : RawRepresentable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/authchallengedisposition",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSession_AuthChallengeDisposition_RawRepresentable"
+    },
+    {
+      "name": "URLSession.AuthChallengeDisposition:Sendable",
+      "kind": "conformance",
+      "declaration": "extension URLSession.AuthChallengeDisposition : Sendable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/authchallengedisposition",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSession_AuthChallengeDisposition_Sendable"
+    },
+    {
+      "name": "URLSession.AuthChallengeDisposition:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension URLSession.AuthChallengeDisposition : SendableMetatype",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/authchallengedisposition",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSession_AuthChallengeDisposition_SendableMetatype"
+    },
+    {
+      "name": "URLSession.AuthChallengeDisposition.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/authchallengedisposition",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_AuthChallengeDisposition_rawValue"
+    },
+    {
+      "name": "URLSession.AuthChallengeDisposition.cancelAuthenticationChallenge",
+      "kind": "case",
+      "declaration": "case cancelAuthenticationChallenge",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/authchallengedisposition/cancelauthenticationchallenge",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_AuthChallengeDisposition_cancelAuthenticationChallenge"
+    },
+    {
+      "name": "URLSession.AuthChallengeDisposition.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/authchallengedisposition/init(rawvalue:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_AuthChallengeDisposition_init_rawValue"
+    },
+    {
+      "name": "URLSession.AuthChallengeDisposition.performDefaultHandling",
+      "kind": "case",
+      "declaration": "case performDefaultHandling",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/authchallengedisposition/performdefaulthandling",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_AuthChallengeDisposition_performDefaultHandling"
+    },
+    {
+      "name": "URLSession.AuthChallengeDisposition.rejectProtectionSpace",
+      "kind": "case",
+      "declaration": "case rejectProtectionSpace",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/authchallengedisposition/rejectprotectionspace",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_AuthChallengeDisposition_rejectProtectionSpace"
+    },
+    {
+      "name": "URLSession.AuthChallengeDisposition.useCredential",
+      "kind": "case",
+      "declaration": "case useCredential",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/authchallengedisposition/usecredential",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_AuthChallengeDisposition_useCredential"
+    },
+    {
+      "name": "URLSession.configuration",
+      "kind": "property",
+      "declaration": "@NSCopying var configuration: URLSessionConfiguration { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/configuration",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_configuration"
+    },
+    {
+      "name": "URLSession.data(for:)",
+      "kind": "method",
+      "declaration": "func data(for request: URLRequest) async throws -> (Data, URLResponse)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/data(for:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_data_for"
+    },
+    {
+      "name": "URLSession.data(for:delegate:)",
+      "kind": "method",
+      "declaration": "func data(for request: URLRequest, delegate: (any URLSessionTaskDelegate)? = nil) async throws -> (Data, URLResponse)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/data(for:delegate:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_data_for_delegate"
+    },
+    {
+      "name": "URLSession.data(from:)",
+      "kind": "method",
+      "declaration": "func data(from url: URL) async throws -> (Data, URLResponse)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/data(from:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_data_from"
+    },
+    {
+      "name": "URLSession.data(from:delegate:)",
+      "kind": "method",
+      "declaration": "func data(from url: URL, delegate: (any URLSessionTaskDelegate)? = nil) async throws -> (Data, URLResponse)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/data(from:delegate:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_data_from_delegate"
+    },
+    {
+      "name": "URLSession.dataTask(with:)",
+      "kind": "method",
+      "declaration": "func dataTask(with url: URL) -> URLSessionDataTask",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/datatask(with:)-10dy7",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_dataTask_with_url"
+    },
+    {
+      "name": "URLSession.dataTask(with:)",
+      "kind": "method",
+      "declaration": "func dataTask(with request: URLRequest) -> URLSessionDataTask",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/datatask(with:)-7jpys",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_dataTask_with_request"
+    },
+    {
+      "name": "URLSession.dataTask(with:completionHandler:)",
+      "kind": "method",
+      "declaration": "func dataTask(with url: URL, completionHandler: @escaping @Sendable (Data?, URLResponse?, (any Error)?) -> Void) -> URLSessionDataTask",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/datatask(with:completionhandler:)-52wk8",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_dataTask_with_url_completionHandler"
+    },
+    {
+      "name": "URLSession.dataTask(with:completionHandler:)",
+      "kind": "method",
+      "declaration": "func dataTask(with request: URLRequest, completionHandler: @escaping @Sendable (Data?, URLResponse?, (any Error)?) -> Void) -> URLSessionDataTask",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/datatask(with:completionhandler:)-e6xv",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_dataTask_with_request_completionHandler"
+    },
+    {
+      "name": "URLSession.DelayedRequestDisposition",
+      "kind": "enum",
+      "declaration": "enum DelayedRequestDisposition",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/delayedrequestdisposition",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_type_URLSession_DelayedRequestDisposition"
+    },
+    {
+      "name": "URLSession.DelayedRequestDisposition:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension URLSession.DelayedRequestDisposition : BitwiseCopyable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/delayedrequestdisposition",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSession_DelayedRequestDisposition_BitwiseCopyable"
+    },
+    {
+      "name": "URLSession.DelayedRequestDisposition:Equatable",
+      "kind": "conformance",
+      "declaration": "extension URLSession.DelayedRequestDisposition : Equatable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/delayedrequestdisposition",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSession_DelayedRequestDisposition_Equatable"
+    },
+    {
+      "name": "URLSession.DelayedRequestDisposition:Hashable",
+      "kind": "conformance",
+      "declaration": "extension URLSession.DelayedRequestDisposition : Hashable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/delayedrequestdisposition",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSession_DelayedRequestDisposition_Hashable"
+    },
+    {
+      "name": "URLSession.DelayedRequestDisposition:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension URLSession.DelayedRequestDisposition : RawRepresentable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/delayedrequestdisposition",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSession_DelayedRequestDisposition_RawRepresentable"
+    },
+    {
+      "name": "URLSession.DelayedRequestDisposition:Sendable",
+      "kind": "conformance",
+      "declaration": "extension URLSession.DelayedRequestDisposition : Sendable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/delayedrequestdisposition",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSession_DelayedRequestDisposition_Sendable"
+    },
+    {
+      "name": "URLSession.DelayedRequestDisposition:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension URLSession.DelayedRequestDisposition : SendableMetatype",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/delayedrequestdisposition",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSession_DelayedRequestDisposition_SendableMetatype"
+    },
+    {
+      "name": "URLSession.DelayedRequestDisposition.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/delayedrequestdisposition",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_DelayedRequestDisposition_rawValue"
+    },
+    {
+      "name": "URLSession.DelayedRequestDisposition.cancel",
+      "kind": "case",
+      "declaration": "case cancel",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/delayedrequestdisposition/cancel",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_DelayedRequestDisposition_cancel"
+    },
+    {
+      "name": "URLSession.DelayedRequestDisposition.continueLoading",
+      "kind": "case",
+      "declaration": "case continueLoading",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/delayedrequestdisposition/continueloading",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_DelayedRequestDisposition_continueLoading"
+    },
+    {
+      "name": "URLSession.DelayedRequestDisposition.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/delayedrequestdisposition/init(rawvalue:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_DelayedRequestDisposition_init_rawValue"
+    },
+    {
+      "name": "URLSession.DelayedRequestDisposition.useNewRequest",
+      "kind": "case",
+      "declaration": "case useNewRequest",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/delayedrequestdisposition/usenewrequest",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_DelayedRequestDisposition_useNewRequest"
+    },
+    {
+      "name": "URLSession.delegate",
+      "kind": "property",
+      "declaration": "var delegate: (any URLSessionDelegate)? { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/delegate",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_delegate"
+    },
+    {
+      "name": "URLSession.delegateQueue",
+      "kind": "property",
+      "declaration": "var delegateQueue: OperationQueue { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/delegatequeue",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_delegateQueue"
+    },
+    {
+      "name": "URLSession.download(for:delegate:)",
+      "kind": "method",
+      "declaration": "func download(for request: URLRequest, delegate: (any URLSessionTaskDelegate)? = nil) async throws -> (URL, URLResponse)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/download(for:delegate:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_download_for_delegate"
+    },
+    {
+      "name": "URLSession.download(from:delegate:)",
+      "kind": "method",
+      "declaration": "func download(from url: URL, delegate: (any URLSessionTaskDelegate)? = nil) async throws -> (URL, URLResponse)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/download(from:delegate:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_download_from_delegate"
+    },
+    {
+      "name": "URLSession.download(resumeFrom:delegate:)",
+      "kind": "method",
+      "declaration": "func download(resumeFrom resumeData: Data, delegate: (any URLSessionTaskDelegate)? = nil) async throws -> (URL, URLResponse)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/download(resumefrom:delegate:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_download_resumeFrom_delegate"
+    },
+    {
+      "name": "URLSession.downloadTask(with:)",
+      "kind": "method",
+      "declaration": "func downloadTask(with url: URL) -> URLSessionDownloadTask",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/downloadtask(with:)-1onj",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_downloadTask_with_url"
+    },
+    {
+      "name": "URLSession.downloadTask(with:)",
+      "kind": "method",
+      "declaration": "func downloadTask(with request: URLRequest) -> URLSessionDownloadTask",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/downloadtask(with:)-3fb7s",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_downloadTask_with_request"
+    },
+    {
+      "name": "URLSession.downloadTask(with:completionHandler:)",
+      "kind": "method",
+      "declaration": "func downloadTask(with request: URLRequest, completionHandler: @escaping @Sendable (URL?, URLResponse?, (any Error)?) -> Void) -> URLSessionDownloadTask",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/downloadtask(with:completionhandler:)-4a84s",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_downloadTask_with_request_completionHandler"
+    },
+    {
+      "name": "URLSession.downloadTask(with:completionHandler:)",
+      "kind": "method",
+      "declaration": "func downloadTask(with url: URL, completionHandler: @escaping @Sendable (URL?, URLResponse?, (any Error)?) -> Void) -> URLSessionDownloadTask",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/downloadtask(with:completionhandler:)-7cuje",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_downloadTask_with_url_completionHandler"
+    },
+    {
+      "name": "URLSession.downloadTask(withResumeData:)",
+      "kind": "method",
+      "declaration": "func downloadTask(withResumeData resumeData: Data) -> URLSessionDownloadTask",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/downloadtask(withresumedata:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_downloadTask_withResumeData"
+    },
+    {
+      "name": "URLSession.downloadTask(withResumeData:completionHandler:)",
+      "kind": "method",
+      "declaration": "func downloadTask(withResumeData resumeData: Data, completionHandler: @escaping @Sendable (URL?, URLResponse?, (any Error)?) -> Void) -> URLSessionDownloadTask",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/downloadtask(withresumedata:completionhandler:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_downloadTask_withResumeData_completionHandler"
+    },
+    {
+      "name": "URLSession.finishTasksAndInvalidate()",
+      "kind": "method",
+      "declaration": "func finishTasksAndInvalidate()",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/finishtasksandinvalidate()",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_finishTasksAndInvalidate"
+    },
+    {
+      "name": "URLSession.flush(completionHandler:)",
+      "kind": "method",
+      "declaration": "func flush(completionHandler: @escaping @Sendable () -> Void)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/flush(completionhandler:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_flush_completionHandler"
+    },
+    {
+      "name": "URLSession.flush()",
+      "kind": "method",
+      "declaration": "func flush() async",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/flush(completionhandler:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_flush_async"
+    },
+    {
+      "name": "URLSession.getAllTasks(completionHandler:)",
+      "kind": "method",
+      "declaration": "func getAllTasks(completionHandler: @escaping @Sendable ([URLSessionTask]) -> Void)",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/getalltasks(completionhandler:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_getAllTasks_completionHandler"
+    },
+    {
+      "name": "URLSession.allTasks",
+      "kind": "property",
+      "declaration": "var allTasks: [URLSessionTask] { get async }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/getalltasks(completionhandler:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_allTasks"
+    },
+    {
+      "name": "URLSession.getTasksWithCompletionHandler(_:)",
+      "kind": "method",
+      "declaration": "func getTasksWithCompletionHandler(_ completionHandler: @escaping @Sendable ([URLSessionDataTask], [URLSessionUploadTask], [URLSessionDownloadTask]) -> Void)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/gettaskswithcompletionhandler(_:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_getTasksWithCompletionHandler"
+    },
+    {
+      "name": "URLSession.tasks",
+      "kind": "property",
+      "declaration": "var tasks: ([URLSessionDataTask], [URLSessionUploadTask], [URLSessionDownloadTask]) { get async }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/gettaskswithcompletionhandler(_:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_tasks"
+    },
+    {
+      "name": "URLSession.init(configuration:)",
+      "kind": "init",
+      "declaration": "init(configuration: URLSessionConfiguration)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/init(configuration:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_init_configuration"
+    },
+    {
+      "name": "URLSession.init(configuration:delegate:delegateQueue:)",
+      "kind": "init",
+      "declaration": "init(configuration: URLSessionConfiguration, delegate: (any URLSessionDelegate)?, delegateQueue queue: OperationQueue?)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/init(configuration:delegate:delegatequeue:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_init_configuration_delegate_delegateQueue"
+    },
+    {
+      "name": "URLSession.invalidateAndCancel()",
+      "kind": "method",
+      "declaration": "func invalidateAndCancel()",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/invalidateandcancel()",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_invalidateAndCancel"
+    },
+    {
+      "name": "URLSession.reset(completionHandler:)",
+      "kind": "method",
+      "declaration": "func reset(completionHandler: @escaping @Sendable () -> Void)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/reset(completionhandler:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_reset_completionHandler"
+    },
+    {
+      "name": "URLSession.reset()",
+      "kind": "method",
+      "declaration": "func reset() async",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/reset(completionhandler:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_reset_async"
+    },
+    {
+      "name": "URLSession.ResponseDisposition",
+      "kind": "enum",
+      "declaration": "enum ResponseDisposition",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/responsedisposition",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_type_URLSession_ResponseDisposition"
+    },
+    {
+      "name": "URLSession.ResponseDisposition:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension URLSession.ResponseDisposition : BitwiseCopyable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/responsedisposition",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSession_ResponseDisposition_BitwiseCopyable"
+    },
+    {
+      "name": "URLSession.ResponseDisposition:Equatable",
+      "kind": "conformance",
+      "declaration": "extension URLSession.ResponseDisposition : Equatable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/responsedisposition",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSession_ResponseDisposition_Equatable"
+    },
+    {
+      "name": "URLSession.ResponseDisposition:Hashable",
+      "kind": "conformance",
+      "declaration": "extension URLSession.ResponseDisposition : Hashable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/responsedisposition",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSession_ResponseDisposition_Hashable"
+    },
+    {
+      "name": "URLSession.ResponseDisposition:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension URLSession.ResponseDisposition : RawRepresentable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/responsedisposition",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSession_ResponseDisposition_RawRepresentable"
+    },
+    {
+      "name": "URLSession.ResponseDisposition:Sendable",
+      "kind": "conformance",
+      "declaration": "extension URLSession.ResponseDisposition : Sendable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/responsedisposition",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSession_ResponseDisposition_Sendable"
+    },
+    {
+      "name": "URLSession.ResponseDisposition:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension URLSession.ResponseDisposition : SendableMetatype",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/responsedisposition",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSession_ResponseDisposition_SendableMetatype"
+    },
+    {
+      "name": "URLSession.ResponseDisposition.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/responsedisposition",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_ResponseDisposition_rawValue"
+    },
+    {
+      "name": "URLSession.ResponseDisposition.allow",
+      "kind": "case",
+      "declaration": "case allow",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/responsedisposition/allow",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_ResponseDisposition_allow"
+    },
+    {
+      "name": "URLSession.ResponseDisposition.becomeDownload",
+      "kind": "case",
+      "declaration": "case becomeDownload",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/responsedisposition/becomedownload",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_ResponseDisposition_becomeDownload"
+    },
+    {
+      "name": "URLSession.ResponseDisposition.becomeStream",
+      "kind": "case",
+      "declaration": "case becomeStream",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/responsedisposition/becomestream",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_ResponseDisposition_becomeStream"
+    },
+    {
+      "name": "URLSession.ResponseDisposition.cancel",
+      "kind": "case",
+      "declaration": "case cancel",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/responsedisposition/cancel",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_ResponseDisposition_cancel"
+    },
+    {
+      "name": "URLSession.ResponseDisposition.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/responsedisposition/init(rawvalue:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_ResponseDisposition_init_rawValue"
+    },
+    {
+      "name": "URLSession.sessionDescription",
+      "kind": "property",
+      "declaration": "var sessionDescription: String? { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/sessiondescription",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_sessionDescription"
+    },
+    {
+      "name": "URLSession.shared",
+      "kind": "property",
+      "declaration": "class var shared: URLSession { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/shared",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_shared"
+    },
+    {
+      "name": "URLSession.upload(for:from:)",
+      "kind": "method",
+      "declaration": "func upload(for request: URLRequest, from bodyData: Data) async throws -> (Data, URLResponse)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/upload(for:from:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_upload_for_from"
+    },
+    {
+      "name": "URLSession.upload(for:from:delegate:)",
+      "kind": "method",
+      "declaration": "func upload(for request: URLRequest, from bodyData: Data, delegate: (any URLSessionTaskDelegate)? = nil) async throws -> (Data, URLResponse)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/upload(for:from:delegate:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_upload_for_from_delegate"
+    },
+    {
+      "name": "URLSession.upload(for:fromFile:)",
+      "kind": "method",
+      "declaration": "func upload(for request: URLRequest, fromFile fileURL: URL) async throws -> (Data, URLResponse)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/upload(for:fromfile:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_upload_for_fromFile"
+    },
+    {
+      "name": "URLSession.upload(for:fromFile:delegate:)",
+      "kind": "method",
+      "declaration": "func upload(for request: URLRequest, fromFile fileURL: URL, delegate: (any URLSessionTaskDelegate)? = nil) async throws -> (Data, URLResponse)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/upload(for:fromfile:delegate:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_upload_for_fromFile_delegate"
+    },
+    {
+      "name": "URLSession.uploadTask(with:from:)",
+      "kind": "method",
+      "declaration": "func uploadTask(with request: URLRequest, from bodyData: Data) -> URLSessionUploadTask",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/uploadtask(with:from:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_uploadTask_with_from"
+    },
+    {
+      "name": "URLSession.uploadTask(with:from:completionHandler:)",
+      "kind": "method",
+      "declaration": "func uploadTask(with request: URLRequest, from bodyData: Data?, completionHandler: @escaping @Sendable (Data?, URLResponse?, (any Error)?) -> Void) -> URLSessionUploadTask",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/uploadtask(with:from:completionhandler:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_uploadTask_with_from_completionHandler"
+    },
+    {
+      "name": "URLSession.uploadTask(with:fromFile:)",
+      "kind": "method",
+      "declaration": "func uploadTask(with request: URLRequest, fromFile fileURL: URL) -> URLSessionUploadTask",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/uploadtask(with:fromfile:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_uploadTask_with_fromFile"
+    },
+    {
+      "name": "URLSession.uploadTask(with:fromFile:completionHandler:)",
+      "kind": "method",
+      "declaration": "func uploadTask(with request: URLRequest, fromFile fileURL: URL, completionHandler: @escaping @Sendable (Data?, URLResponse?, (any Error)?) -> Void) -> URLSessionUploadTask",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/uploadtask(with:fromfile:completionhandler:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_uploadTask_with_fromFile_completionHandler"
+    },
+    {
+      "name": "URLSession.uploadTask(withResumeData:)",
+      "kind": "method",
+      "declaration": "func uploadTask(withResumeData resumeData: Data) -> URLSessionUploadTask",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/uploadtask(withresumedata:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_uploadTask_withResumeData"
+    },
+    {
+      "name": "URLSession.uploadTask(withResumeData:completionHandler:)",
+      "kind": "method",
+      "declaration": "func uploadTask(withResumeData resumeData: Data, completionHandler: @escaping @Sendable (Data?, URLResponse?, (any Error)?) -> Void) -> URLSessionUploadTask",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/uploadtask(withresumedata:completionhandler:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_uploadTask_withResumeData_completionHandler"
+    },
+    {
+      "name": "URLSession.uploadTask(withStreamedRequest:)",
+      "kind": "method",
+      "declaration": "func uploadTask(withStreamedRequest request: URLRequest) -> URLSessionUploadTask",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/uploadtask(withstreamedrequest:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSession_uploadTask_withStreamedRequest"
+    },
+    {
+      "name": "URLSessionConfiguration",
+      "kind": "class",
+      "declaration": "class URLSessionConfiguration",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_type_URLSessionConfiguration"
+    },
+    {
+      "name": "URLSessionConfiguration:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension URLSessionConfiguration : CVarArg",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionConfiguration_CVarArg"
+    },
+    {
+      "name": "URLSessionConfiguration:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension URLSessionConfiguration : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionConfiguration_CustomDebugStringConvertible"
+    },
+    {
+      "name": "URLSessionConfiguration:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension URLSessionConfiguration : CustomStringConvertible",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionConfiguration_CustomStringConvertible"
+    },
+    {
+      "name": "URLSessionConfiguration:Equatable",
+      "kind": "conformance",
+      "declaration": "extension URLSessionConfiguration : Equatable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionConfiguration_Equatable"
+    },
+    {
+      "name": "URLSessionConfiguration:Hashable",
+      "kind": "conformance",
+      "declaration": "extension URLSessionConfiguration : Hashable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionConfiguration_Hashable"
+    },
+    {
+      "name": "URLSessionConfiguration:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension URLSessionConfiguration : NSCopying",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionConfiguration_NSCopying"
+    },
+    {
+      "name": "URLSessionConfiguration.copy(with:)",
+      "kind": "method",
+      "declaration": "func copy(with zone: NSZone? = nil) -> Any",
+      "requirementOf": "NSCopying",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionConfiguration_copy_with"
+    },
+    {
+      "name": "URLSessionConfiguration:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension URLSessionConfiguration : NSObjectProtocol",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionConfiguration_NSObjectProtocol"
+    },
+    {
+      "name": "URLSessionConfiguration:Sendable",
+      "kind": "conformance",
+      "declaration": "extension URLSessionConfiguration : Sendable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionConfiguration_Sendable"
+    },
+    {
+      "name": "URLSessionConfiguration:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension URLSessionConfiguration : SendableMetatype",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionConfiguration_SendableMetatype"
+    },
+    {
+      "name": "URLSessionConfiguration.allowsCellularAccess",
+      "kind": "property",
+      "declaration": "var allowsCellularAccess: Bool { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/allowscellularaccess",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionConfiguration_allowsCellularAccess"
+    },
+    {
+      "name": "URLSessionConfiguration.allowsConstrainedNetworkAccess",
+      "kind": "property",
+      "declaration": "var allowsConstrainedNetworkAccess: Bool { get set }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/allowsconstrainednetworkaccess",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionConfiguration_allowsConstrainedNetworkAccess"
+    },
+    {
+      "name": "URLSessionConfiguration.allowsExpensiveNetworkAccess",
+      "kind": "property",
+      "declaration": "var allowsExpensiveNetworkAccess: Bool { get set }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/allowsexpensivenetworkaccess",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionConfiguration_allowsExpensiveNetworkAccess"
+    },
+    {
+      "name": "URLSessionConfiguration.allowsUltraConstrainedNetworkAccess",
+      "kind": "property",
+      "declaration": "var allowsUltraConstrainedNetworkAccess: Bool { get set }",
+      "availability": {
+        "iOS": "26.1",
+        "iPadOS": "26.1",
+        "macCatalyst": "26.1",
+        "macOS": "26.1",
+        "tvOS": "26.1",
+        "visionOS": "26.1",
+        "watchOS": "26.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/allowsultraconstrainednetworkaccess",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionConfiguration_allowsUltraConstrainedNetworkAccess"
+    },
+    {
+      "name": "URLSessionConfiguration.background(withIdentifier:)",
+      "kind": "method",
+      "declaration": "class func background(withIdentifier identifier: String) -> URLSessionConfiguration",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/background(withidentifier:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionConfiguration_background_withIdentifier"
+    },
+    {
+      "name": "URLSessionConfiguration.connectionProxyDictionary",
+      "kind": "property",
+      "declaration": "var connectionProxyDictionary: [AnyHashable : Any]? { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/connectionproxydictionary",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionConfiguration_connectionProxyDictionary"
+    },
+    {
+      "name": "URLSessionConfiguration.default",
+      "kind": "property",
+      "declaration": "class var `default`: URLSessionConfiguration { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/default",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionConfiguration_default"
+    },
+    {
+      "name": "URLSessionConfiguration.enablesEarlyData",
+      "kind": "property",
+      "declaration": "var enablesEarlyData: Bool { get set }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/enablesearlydata",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionConfiguration_enablesEarlyData"
+    },
+    {
+      "name": "URLSessionConfiguration.ephemeral",
+      "kind": "property",
+      "declaration": "class var ephemeral: URLSessionConfiguration { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/ephemeral",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionConfiguration_ephemeral"
+    },
+    {
+      "name": "URLSessionConfiguration.httpAdditionalHeaders",
+      "kind": "property",
+      "declaration": "var httpAdditionalHeaders: [AnyHashable : Any]? { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/httpadditionalheaders",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionConfiguration_httpAdditionalHeaders"
+    },
+    {
+      "name": "URLSessionConfiguration.httpCookieAcceptPolicy",
+      "kind": "property",
+      "declaration": "var httpCookieAcceptPolicy: HTTPCookie.AcceptPolicy { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/httpcookieacceptpolicy",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionConfiguration_httpCookieAcceptPolicy"
+    },
+    {
+      "name": "URLSessionConfiguration.httpCookieStorage",
+      "kind": "property",
+      "declaration": "var httpCookieStorage: HTTPCookieStorage? { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/httpcookiestorage",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionConfiguration_httpCookieStorage"
+    },
+    {
+      "name": "URLSessionConfiguration.httpMaximumConnectionsPerHost",
+      "kind": "property",
+      "declaration": "var httpMaximumConnectionsPerHost: Int { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/httpmaximumconnectionsperhost",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionConfiguration_httpMaximumConnectionsPerHost"
+    },
+    {
+      "name": "URLSessionConfiguration.httpShouldSetCookies",
+      "kind": "property",
+      "declaration": "var httpShouldSetCookies: Bool { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/httpshouldsetcookies",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionConfiguration_httpShouldSetCookies"
+    },
+    {
+      "name": "URLSessionConfiguration.identifier",
+      "kind": "property",
+      "declaration": "var identifier: String? { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/identifier",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionConfiguration_identifier"
+    },
+    {
+      "name": "URLSessionConfiguration.isDiscretionary",
+      "kind": "property",
+      "declaration": "var isDiscretionary: Bool { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/isdiscretionary",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionConfiguration_isDiscretionary"
+    },
+    {
+      "name": "URLSessionConfiguration.networkServiceType",
+      "kind": "property",
+      "declaration": "var networkServiceType: NSURLRequest.NetworkServiceType { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/networkservicetype",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionConfiguration_networkServiceType"
+    },
+    {
+      "name": "URLSessionConfiguration.protocolClasses",
+      "kind": "property",
+      "declaration": "var protocolClasses: [AnyClass]? { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/protocolclasses",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionConfiguration_protocolClasses"
+    },
+    {
+      "name": "URLSessionConfiguration.requestCachePolicy",
+      "kind": "property",
+      "declaration": "var requestCachePolicy: NSURLRequest.CachePolicy { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/requestcachepolicy",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionConfiguration_requestCachePolicy"
+    },
+    {
+      "name": "URLSessionConfiguration.requiresDNSSECValidation",
+      "kind": "property",
+      "declaration": "var requiresDNSSECValidation: Bool { get set }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/requiresdnssecvalidation",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionConfiguration_requiresDNSSECValidation"
+    },
+    {
+      "name": "URLSessionConfiguration.sessionSendsLaunchEvents",
+      "kind": "property",
+      "declaration": "var sessionSendsLaunchEvents: Bool { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "11.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/sessionsendslaunchevents",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionConfiguration_sessionSendsLaunchEvents"
+    },
+    {
+      "name": "URLSessionConfiguration.sharedContainerIdentifier",
+      "kind": "property",
+      "declaration": "var sharedContainerIdentifier: String? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/sharedcontaineridentifier",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionConfiguration_sharedContainerIdentifier"
+    },
+    {
+      "name": "URLSessionConfiguration.timeoutIntervalForRequest",
+      "kind": "property",
+      "declaration": "var timeoutIntervalForRequest: TimeInterval { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/timeoutintervalforrequest",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionConfiguration_timeoutIntervalForRequest"
+    },
+    {
+      "name": "URLSessionConfiguration.timeoutIntervalForResource",
+      "kind": "property",
+      "declaration": "var timeoutIntervalForResource: TimeInterval { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/timeoutintervalforresource",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionConfiguration_timeoutIntervalForResource"
+    },
+    {
+      "name": "URLSessionConfiguration.urlCache",
+      "kind": "property",
+      "declaration": "var urlCache: URLCache? { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/urlcache",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionConfiguration_urlCache"
+    },
+    {
+      "name": "URLSessionConfiguration.usesClassicLoadingMode",
+      "kind": "property",
+      "declaration": "var usesClassicLoadingMode: Bool { get set }",
+      "availability": {
+        "iOS": "18.4",
+        "iPadOS": "18.4",
+        "macCatalyst": "18.4",
+        "macOS": "15.4",
+        "tvOS": "18.4",
+        "visionOS": "2.4",
+        "watchOS": "11.4"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/usesclassicloadingmode",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionConfiguration_usesClassicLoadingMode"
+    },
+    {
+      "name": "URLSessionConfiguration.waitsForConnectivity",
+      "kind": "property",
+      "declaration": "var waitsForConnectivity: Bool { get set }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/waitsforconnectivity",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionConfiguration_waitsForConnectivity"
+    },
+    {
+      "name": "URLSessionDataDelegate",
+      "kind": "protocol",
+      "declaration": "protocol URLSessionDataDelegate : URLSessionTaskDelegate",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondatadelegate",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_type_URLSessionDataDelegate"
+    },
+    {
+      "name": "URLSessionDataDelegate.urlSession(_:dataTask:didBecome:)",
+      "kind": "method",
+      "declaration": "optional func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didBecome downloadTask: URLSessionDownloadTask)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondatadelegate/urlsession(_:datatask:didbecome:)-60op5",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionDataDelegate_dataTask_didBecome_downloadTask"
+    },
+    {
+      "name": "URLSessionDataDelegate.urlSession(_:dataTask:didReceive:)",
+      "kind": "method",
+      "declaration": "optional func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondatadelegate/urlsession(_:datatask:didreceive:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionDataDelegate_dataTask_didReceive_data"
+    },
+    {
+      "name": "URLSessionDataDelegate.urlSession(_:dataTask:didReceive:completionHandler:)",
+      "kind": "method",
+      "declaration": "optional func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive response: URLResponse, completionHandler: @escaping @Sendable (URLSession.ResponseDisposition) -> Void)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondatadelegate/urlsession(_:datatask:didreceive:completionhandler:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionDataDelegate_dataTask_didReceive_response"
+    },
+    {
+      "name": "URLSessionDataDelegate.urlSession(_:dataTask:willCacheResponse:completionHandler:)",
+      "kind": "method",
+      "declaration": "optional func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, willCacheResponse proposedResponse: CachedURLResponse, completionHandler: @escaping @Sendable (CachedURLResponse?) -> Void)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondatadelegate/urlsession(_:datatask:willcacheresponse:completionhandler:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionDataDelegate_dataTask_willCacheResponse_completionHandler"
+    },
+    {
+      "name": "URLSessionDataTask",
+      "kind": "class",
+      "declaration": "class URLSessionDataTask",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondatatask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_type_URLSessionDataTask"
+    },
+    {
+      "name": "URLSessionDataTask:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension URLSessionDataTask : CVarArg",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondatatask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionDataTask_CVarArg"
+    },
+    {
+      "name": "URLSessionDataTask:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension URLSessionDataTask : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondatatask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionDataTask_CustomDebugStringConvertible"
+    },
+    {
+      "name": "URLSessionDataTask:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension URLSessionDataTask : CustomStringConvertible",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondatatask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionDataTask_CustomStringConvertible"
+    },
+    {
+      "name": "URLSessionDataTask:Equatable",
+      "kind": "conformance",
+      "declaration": "extension URLSessionDataTask : Equatable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondatatask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionDataTask_Equatable"
+    },
+    {
+      "name": "URLSessionDataTask:Hashable",
+      "kind": "conformance",
+      "declaration": "extension URLSessionDataTask : Hashable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondatatask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionDataTask_Hashable"
+    },
+    {
+      "name": "URLSessionDataTask:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension URLSessionDataTask : NSCopying",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondatatask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionDataTask_NSCopying"
+    },
+    {
+      "name": "URLSessionDataTask:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension URLSessionDataTask : NSObjectProtocol",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondatatask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionDataTask_NSObjectProtocol"
+    },
+    {
+      "name": "URLSessionDataTask:Sendable",
+      "kind": "conformance",
+      "declaration": "extension URLSessionDataTask : Sendable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondatatask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionDataTask_Sendable"
+    },
+    {
+      "name": "URLSessionDataTask:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension URLSessionDataTask : SendableMetatype",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondatatask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionDataTask_SendableMetatype"
+    },
+    {
+      "name": "URLSessionDelegate",
+      "kind": "protocol",
+      "declaration": "protocol URLSessionDelegate : NSObjectProtocol, Sendable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondelegate",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_type_URLSessionDelegate"
+    },
+    {
+      "name": "URLSessionDelegate.urlSession(_:didBecomeInvalidWithError:)",
+      "kind": "method",
+      "declaration": "optional func urlSession(_ session: URLSession, didBecomeInvalidWithError error: (any Error)?)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondelegate/urlsession(_:didbecomeinvalidwitherror:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionDelegate_didBecomeInvalidWithError"
+    },
+    {
+      "name": "URLSessionDelegate.urlSession(_:didReceive:completionHandler:)",
+      "kind": "method",
+      "declaration": "optional func urlSession(_ session: URLSession, didReceive challenge: URLAuthenticationChallenge, completionHandler: @escaping @Sendable (URLSession.AuthChallengeDisposition, URLCredential?) -> Void)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondelegate/urlsession(_:didreceive:completionhandler:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionDelegate_didReceive_challenge"
+    },
+    {
+      "name": "URLSessionDelegate.urlSessionDidFinishEvents(forBackgroundURLSession:)",
+      "kind": "method",
+      "declaration": "optional func urlSessionDidFinishEvents(forBackgroundURLSession session: URLSession)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "11.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondelegate/urlsessiondidfinishevents(forbackgroundurlsession:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionDelegate_DidFinishEvents_forBackgroundURLSession"
+    },
+    {
+      "name": "URLSessionDownloadDelegate",
+      "kind": "protocol",
+      "declaration": "protocol URLSessionDownloadDelegate : URLSessionTaskDelegate",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondownloaddelegate",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_type_URLSessionDownloadDelegate"
+    },
+    {
+      "name": "URLSessionDownloadDelegate.urlSession(_:downloadTask:didFinishDownloadingTo:)",
+      "kind": "method",
+      "declaration": "func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondownloaddelegate/urlsession(_:downloadtask:didfinishdownloadingto:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionDownloadDelegate_downloadTask_didFinishDownloadingTo"
+    },
+    {
+      "name": "URLSessionDownloadDelegate.urlSession(_:downloadTask:didResumeAtOffset:expectedTotalBytes:)",
+      "kind": "method",
+      "declaration": "optional func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didResumeAtOffset fileOffset: Int64, expectedTotalBytes: Int64)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondownloaddelegate/urlsession(_:downloadtask:didresumeatoffset:expectedtotalbytes:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionDownloadDelegate_downloadTask_didResumeAtOffset_expectedTotalBytes"
+    },
+    {
+      "name": "URLSessionDownloadDelegate.urlSession(_:downloadTask:didWriteData:totalBytesWritten:totalBytesExpectedToWrite:)",
+      "kind": "method",
+      "declaration": "optional func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondownloaddelegate/urlsession(_:downloadtask:didwritedata:totalbyteswritten:totalbytesexpectedtowrite:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionDownloadDelegate_downloadTask_didWriteData_totalBytesWritten_totalBytesExpectedToWrite"
+    },
+    {
+      "name": "URLSessionDownloadTask",
+      "kind": "class",
+      "declaration": "class URLSessionDownloadTask",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondownloadtask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_type_URLSessionDownloadTask"
+    },
+    {
+      "name": "URLSessionDownloadTask:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension URLSessionDownloadTask : CVarArg",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondownloadtask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionDownloadTask_CVarArg"
+    },
+    {
+      "name": "URLSessionDownloadTask:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension URLSessionDownloadTask : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondownloadtask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionDownloadTask_CustomDebugStringConvertible"
+    },
+    {
+      "name": "URLSessionDownloadTask:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension URLSessionDownloadTask : CustomStringConvertible",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondownloadtask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionDownloadTask_CustomStringConvertible"
+    },
+    {
+      "name": "URLSessionDownloadTask:Equatable",
+      "kind": "conformance",
+      "declaration": "extension URLSessionDownloadTask : Equatable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondownloadtask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionDownloadTask_Equatable"
+    },
+    {
+      "name": "URLSessionDownloadTask:Hashable",
+      "kind": "conformance",
+      "declaration": "extension URLSessionDownloadTask : Hashable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondownloadtask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionDownloadTask_Hashable"
+    },
+    {
+      "name": "URLSessionDownloadTask:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension URLSessionDownloadTask : NSCopying",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondownloadtask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionDownloadTask_NSCopying"
+    },
+    {
+      "name": "URLSessionDownloadTask:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension URLSessionDownloadTask : NSObjectProtocol",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondownloadtask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionDownloadTask_NSObjectProtocol"
+    },
+    {
+      "name": "URLSessionDownloadTask:Sendable",
+      "kind": "conformance",
+      "declaration": "extension URLSessionDownloadTask : Sendable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondownloadtask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionDownloadTask_Sendable"
+    },
+    {
+      "name": "URLSessionDownloadTask:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension URLSessionDownloadTask : SendableMetatype",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondownloadtask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionDownloadTask_SendableMetatype"
+    },
+    {
+      "name": "URLSessionDownloadTask.cancel(byProducingResumeData:)",
+      "kind": "method",
+      "declaration": "func cancel(byProducingResumeData completionHandler: @escaping @Sendable (Data?) -> Void)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondownloadtask/cancel(byproducingresumedata:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionDownloadTask_cancel_byProducingResumeData"
+    },
+    {
+      "name": "URLSessionDownloadTask.cancelByProducingResumeData()",
+      "kind": "method",
+      "declaration": "func cancelByProducingResumeData() async -> Data?",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondownloadtask/cancel(byproducingresumedata:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionDownloadTask_cancelByProducingResumeData_async"
+    },
+    {
+      "name": "URLSessionTask",
+      "kind": "class",
+      "declaration": "class URLSessionTask",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_type_URLSessionTask"
+    },
+    {
+      "name": "URLSessionTask:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension URLSessionTask : CVarArg",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionTask_CVarArg"
+    },
+    {
+      "name": "URLSessionTask:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension URLSessionTask : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionTask_CustomDebugStringConvertible"
+    },
+    {
+      "name": "URLSessionTask:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension URLSessionTask : CustomStringConvertible",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionTask_CustomStringConvertible"
+    },
+    {
+      "name": "URLSessionTask:Equatable",
+      "kind": "conformance",
+      "declaration": "extension URLSessionTask : Equatable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionTask_Equatable"
+    },
+    {
+      "name": "URLSessionTask:Hashable",
+      "kind": "conformance",
+      "declaration": "extension URLSessionTask : Hashable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionTask_Hashable"
+    },
+    {
+      "name": "URLSessionTask:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension URLSessionTask : NSCopying",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionTask_NSCopying"
+    },
+    {
+      "name": "URLSessionTask.copy(with:)",
+      "kind": "method",
+      "declaration": "func copy(with zone: NSZone? = nil) -> Any",
+      "requirementOf": "NSCopying",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_copy_with"
+    },
+    {
+      "name": "URLSessionTask:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension URLSessionTask : NSObjectProtocol",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionTask_NSObjectProtocol"
+    },
+    {
+      "name": "URLSessionTask:Sendable",
+      "kind": "conformance",
+      "declaration": "extension URLSessionTask : Sendable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionTask_Sendable"
+    },
+    {
+      "name": "URLSessionTask:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension URLSessionTask : SendableMetatype",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionTask_SendableMetatype"
+    },
+    {
+      "name": "URLSessionTask.cancel()",
+      "kind": "method",
+      "declaration": "func cancel()",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/cancel()",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_cancel"
+    },
+    {
+      "name": "URLSessionTask.countOfBytesClientExpectsToReceive",
+      "kind": "property",
+      "declaration": "var countOfBytesClientExpectsToReceive: Int64 { get set }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/countofbytesclientexpectstoreceive",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_countOfBytesClientExpectsToReceive"
+    },
+    {
+      "name": "URLSessionTask.countOfBytesClientExpectsToSend",
+      "kind": "property",
+      "declaration": "var countOfBytesClientExpectsToSend: Int64 { get set }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/countofbytesclientexpectstosend",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_countOfBytesClientExpectsToSend"
+    },
+    {
+      "name": "URLSessionTask.countOfBytesExpectedToReceive",
+      "kind": "property",
+      "declaration": "var countOfBytesExpectedToReceive: Int64 { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/countofbytesexpectedtoreceive",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_countOfBytesExpectedToReceive"
+    },
+    {
+      "name": "URLSessionTask.countOfBytesExpectedToSend",
+      "kind": "property",
+      "declaration": "var countOfBytesExpectedToSend: Int64 { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/countofbytesexpectedtosend",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_countOfBytesExpectedToSend"
+    },
+    {
+      "name": "URLSessionTask.countOfBytesReceived",
+      "kind": "property",
+      "declaration": "var countOfBytesReceived: Int64 { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/countofbytesreceived",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_countOfBytesReceived"
+    },
+    {
+      "name": "URLSessionTask.countOfBytesSent",
+      "kind": "property",
+      "declaration": "var countOfBytesSent: Int64 { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/countofbytessent",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_countOfBytesSent"
+    },
+    {
+      "name": "URLSessionTask.currentRequest",
+      "kind": "property",
+      "declaration": "var currentRequest: URLRequest? { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/currentrequest",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_currentRequest"
+    },
+    {
+      "name": "URLSessionTask.defaultPriority",
+      "kind": "property",
+      "declaration": "class let defaultPriority: Float",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/defaultpriority",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_defaultPriority"
+    },
+    {
+      "name": "URLSessionTask.delegate",
+      "kind": "property",
+      "declaration": "var delegate: (any URLSessionTaskDelegate)? { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/delegate",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_delegate"
+    },
+    {
+      "name": "URLSessionTask.earliestBeginDate",
+      "kind": "property",
+      "declaration": "var earliestBeginDate: Date? { get set }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/earliestbegindate",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_earliestBeginDate"
+    },
+    {
+      "name": "URLSessionTask.error",
+      "kind": "property",
+      "declaration": "var error: (any Error)? { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/error",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_error"
+    },
+    {
+      "name": "URLSessionTask.highPriority",
+      "kind": "property",
+      "declaration": "class let highPriority: Float",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/highpriority",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_highPriority"
+    },
+    {
+      "name": "URLSessionTask.lowPriority",
+      "kind": "property",
+      "declaration": "class let lowPriority: Float",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/lowpriority",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_lowPriority"
+    },
+    {
+      "name": "URLSessionTask.originalRequest",
+      "kind": "property",
+      "declaration": "var originalRequest: URLRequest? { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/originalrequest",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_originalRequest"
+    },
+    {
+      "name": "URLSessionTask.prefersIncrementalDelivery",
+      "kind": "property",
+      "declaration": "var prefersIncrementalDelivery: Bool { get set }",
+      "availability": {
+        "iOS": "14.5",
+        "iPadOS": "14.5",
+        "macCatalyst": "14.5",
+        "macOS": "11.3",
+        "tvOS": "14.5",
+        "visionOS": "1.0",
+        "watchOS": "7.4"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/prefersincrementaldelivery",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_prefersIncrementalDelivery"
+    },
+    {
+      "name": "URLSessionTask.priority",
+      "kind": "property",
+      "declaration": "var priority: Float { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/priority",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_priority"
+    },
+    {
+      "name": "URLSessionTask.response",
+      "kind": "property",
+      "declaration": "@NSCopying var response: URLResponse? { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/response",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_response"
+    },
+    {
+      "name": "URLSessionTask.resume()",
+      "kind": "method",
+      "declaration": "func resume()",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/resume()",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_resume"
+    },
+    {
+      "name": "URLSessionTask.State",
+      "kind": "enum",
+      "declaration": "enum State",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/state-swift.enum",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_type_URLSessionTask_State"
+    },
+    {
+      "name": "URLSessionTask.State:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension URLSessionTask.State : BitwiseCopyable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/state-swift.enum",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionTask_State_BitwiseCopyable"
+    },
+    {
+      "name": "URLSessionTask.State:Equatable",
+      "kind": "conformance",
+      "declaration": "extension URLSessionTask.State : Equatable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/state-swift.enum",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionTask_State_Equatable"
+    },
+    {
+      "name": "URLSessionTask.State:Hashable",
+      "kind": "conformance",
+      "declaration": "extension URLSessionTask.State : Hashable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/state-swift.enum",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionTask_State_Hashable"
+    },
+    {
+      "name": "URLSessionTask.State:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension URLSessionTask.State : RawRepresentable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/state-swift.enum",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionTask_State_RawRepresentable"
+    },
+    {
+      "name": "URLSessionTask.State:Sendable",
+      "kind": "conformance",
+      "declaration": "extension URLSessionTask.State : Sendable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/state-swift.enum",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionTask_State_Sendable"
+    },
+    {
+      "name": "URLSessionTask.State:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension URLSessionTask.State : SendableMetatype",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/state-swift.enum",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionTask_State_SendableMetatype"
+    },
+    {
+      "name": "URLSessionTask.State.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/state-swift.enum",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_State_rawValue"
+    },
+    {
+      "name": "URLSessionTask.State.canceling",
+      "kind": "case",
+      "declaration": "case canceling",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/state-swift.enum/canceling",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_State_canceling"
+    },
+    {
+      "name": "URLSessionTask.State.completed",
+      "kind": "case",
+      "declaration": "case completed",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/state-swift.enum/completed",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_State_completed"
+    },
+    {
+      "name": "URLSessionTask.State.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/state-swift.enum/init(rawvalue:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_State_init_rawValue"
+    },
+    {
+      "name": "URLSessionTask.State.running",
+      "kind": "case",
+      "declaration": "case running",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/state-swift.enum/running",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_State_running"
+    },
+    {
+      "name": "URLSessionTask.State.suspended",
+      "kind": "case",
+      "declaration": "case suspended",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/state-swift.enum/suspended",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_State_suspended"
+    },
+    {
+      "name": "URLSessionTask.state",
+      "kind": "property",
+      "declaration": "var state: URLSessionTask.State { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/state-swift.property",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_state"
+    },
+    {
+      "name": "URLSessionTask.suspend()",
+      "kind": "method",
+      "declaration": "func suspend()",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/suspend()",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_suspend"
+    },
+    {
+      "name": "URLSessionTask.taskDescription",
+      "kind": "property",
+      "declaration": "var taskDescription: String? { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/taskdescription",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_taskDescription"
+    },
+    {
+      "name": "URLSessionTask.taskIdentifier",
+      "kind": "property",
+      "declaration": "var taskIdentifier: Int { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/taskidentifier",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTask_taskIdentifier"
+    },
+    {
+      "name": "URLSessionTaskDelegate",
+      "kind": "protocol",
+      "declaration": "protocol URLSessionTaskDelegate : URLSessionDelegate",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontaskdelegate",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_type_URLSessionTaskDelegate"
+    },
+    {
+      "name": "URLSessionTaskDelegate.urlSession(_:didCreateTask:)",
+      "kind": "method",
+      "declaration": "optional func urlSession(_ session: URLSession, didCreateTask task: URLSessionTask)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontaskdelegate/urlsession(_:didcreatetask:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTaskDelegate_didCreateTask"
+    },
+    {
+      "name": "URLSessionTaskDelegate.urlSession(_:task:didCompleteWithError:)",
+      "kind": "method",
+      "declaration": "optional func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: (any Error)?)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontaskdelegate/urlsession(_:task:didcompletewitherror:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTaskDelegate_task_didCompleteWithError"
+    },
+    {
+      "name": "URLSessionTaskDelegate.urlSession(_:task:didReceive:completionHandler:)",
+      "kind": "method",
+      "declaration": "optional func urlSession(_ session: URLSession, task: URLSessionTask, didReceive challenge: URLAuthenticationChallenge, completionHandler: @escaping @Sendable (URLSession.AuthChallengeDisposition, URLCredential?) -> Void)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontaskdelegate/urlsession(_:task:didreceive:completionhandler:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTaskDelegate_task_didReceive_challenge"
+    },
+    {
+      "name": "URLSessionTaskDelegate.urlSession(_:task:didReceiveInformationalResponse:)",
+      "kind": "method",
+      "declaration": "optional func urlSession(_ session: URLSession, task: URLSessionTask, didReceiveInformationalResponse response: HTTPURLResponse)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontaskdelegate/urlsession(_:task:didreceiveinformationalresponse:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTaskDelegate_task_didReceiveInformationalResponse"
+    },
+    {
+      "name": "URLSessionTaskDelegate.urlSession(_:task:didSendBodyData:totalBytesSent:totalBytesExpectedToSend:)",
+      "kind": "method",
+      "declaration": "optional func urlSession(_ session: URLSession, task: URLSessionTask, didSendBodyData bytesSent: Int64, totalBytesSent: Int64, totalBytesExpectedToSend: Int64)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontaskdelegate/urlsession(_:task:didsendbodydata:totalbytessent:totalbytesexpectedtosend:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTaskDelegate_task_didSendBodyData_totalBytesSent_totalBytesExpectedToSend"
+    },
+    {
+      "name": "URLSessionTaskDelegate.urlSession(_:task:needNewBodyStream:)",
+      "kind": "method",
+      "declaration": "optional func urlSession(_ session: URLSession, task: URLSessionTask, needNewBodyStream completionHandler: @escaping @Sendable (InputStream?) -> Void)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontaskdelegate/urlsession(_:task:neednewbodystream:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTaskDelegate_task_needNewBodyStream"
+    },
+    {
+      "name": "URLSessionTaskDelegate.urlSession(_:task:needNewBodyStreamFrom:completionHandler:)",
+      "kind": "method",
+      "declaration": "optional func urlSession(_ session: URLSession, task: URLSessionTask, needNewBodyStreamFrom offset: Int64, completionHandler: @escaping @Sendable (InputStream?) -> Void)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontaskdelegate/urlsession(_:task:neednewbodystreamfrom:completionhandler:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTaskDelegate_task_needNewBodyStreamFrom_completionHandler"
+    },
+    {
+      "name": "URLSessionTaskDelegate.urlSession(_:task:willBeginDelayedRequest:completionHandler:)",
+      "kind": "method",
+      "declaration": "optional func urlSession(_ session: URLSession, task: URLSessionTask, willBeginDelayedRequest request: URLRequest, completionHandler: @escaping @Sendable (URLSession.DelayedRequestDisposition, URLRequest?) -> Void)",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontaskdelegate/urlsession(_:task:willbegindelayedrequest:completionhandler:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTaskDelegate_task_willBeginDelayedRequest_completionHandler"
+    },
+    {
+      "name": "URLSessionTaskDelegate.urlSession(_:task:willPerformHTTPRedirection:newRequest:completionHandler:)",
+      "kind": "method",
+      "declaration": "optional func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse, newRequest request: URLRequest, completionHandler: @escaping @Sendable (URLRequest?) -> Void)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontaskdelegate/urlsession(_:task:willperformhttpredirection:newrequest:completionhandler:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTaskDelegate_task_willPerformHTTPRedirection_newRequest_completionHandler"
+    },
+    {
+      "name": "URLSessionTaskDelegate.urlSession(_:taskIsWaitingForConnectivity:)",
+      "kind": "method",
+      "declaration": "optional func urlSession(_ session: URLSession, taskIsWaitingForConnectivity task: URLSessionTask)",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontaskdelegate/urlsession(_:taskiswaitingforconnectivity:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionTaskDelegate_taskIsWaitingForConnectivity"
+    },
+    {
+      "name": "URLSessionUploadTask",
+      "kind": "class",
+      "declaration": "class URLSessionUploadTask",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionuploadtask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_type_URLSessionUploadTask"
+    },
+    {
+      "name": "URLSessionUploadTask:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension URLSessionUploadTask : CVarArg",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionuploadtask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionUploadTask_CVarArg"
+    },
+    {
+      "name": "URLSessionUploadTask:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension URLSessionUploadTask : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionuploadtask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionUploadTask_CustomDebugStringConvertible"
+    },
+    {
+      "name": "URLSessionUploadTask:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension URLSessionUploadTask : CustomStringConvertible",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionuploadtask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionUploadTask_CustomStringConvertible"
+    },
+    {
+      "name": "URLSessionUploadTask:Equatable",
+      "kind": "conformance",
+      "declaration": "extension URLSessionUploadTask : Equatable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionuploadtask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionUploadTask_Equatable"
+    },
+    {
+      "name": "URLSessionUploadTask:Hashable",
+      "kind": "conformance",
+      "declaration": "extension URLSessionUploadTask : Hashable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionuploadtask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionUploadTask_Hashable"
+    },
+    {
+      "name": "URLSessionUploadTask:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension URLSessionUploadTask : NSCopying",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionuploadtask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionUploadTask_NSCopying"
+    },
+    {
+      "name": "URLSessionUploadTask:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension URLSessionUploadTask : NSObjectProtocol",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionuploadtask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionUploadTask_NSObjectProtocol"
+    },
+    {
+      "name": "URLSessionUploadTask:Sendable",
+      "kind": "conformance",
+      "declaration": "extension URLSessionUploadTask : Sendable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionuploadtask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionUploadTask_Sendable"
+    },
+    {
+      "name": "URLSessionUploadTask:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension URLSessionUploadTask : SendableMetatype",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionuploadtask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_conf_URLSessionUploadTask_SendableMetatype"
+    },
+    {
+      "name": "URLSessionUploadTask.cancel(byProducingResumeData:)",
+      "kind": "method",
+      "declaration": "func cancel(byProducingResumeData completionHandler: @escaping @Sendable (Data?) -> Void)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionuploadtask/cancel(byproducingresumedata:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionUploadTask_cancel_byProducingResumeData"
+    },
+    {
+      "name": "URLSessionUploadTask.cancelByProducingResumeData()",
+      "kind": "method",
+      "declaration": "func cancelByProducingResumeData() async -> Data?",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionuploadtask/cancel(byproducingresumedata:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSession/compile_URLSessionUploadTask_cancelByProducingResumeData_async"
     },
     {
       "name": "NSItemProvider.init()",
