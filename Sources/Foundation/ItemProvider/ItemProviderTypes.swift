@@ -265,6 +265,8 @@ internal enum ItemProviderTypes {
                 identifiers[tag] = declaration.identifier
             }
         }
+        // The oracle resolves the shared AIFF tag to the uncompressed audio type.
+        identifiers["aiff"] = "public.aiff-audio"
         return identifiers
     }()
 
@@ -310,8 +312,9 @@ internal enum ItemProviderTypes {
         return String(decoding: encoded, as: UTF8.self)
     }
 
-    static func filenameExtension(for identifier: String) -> String {
-        if identifier.lowercased() == "public.utf8-plain-text" { return "txt" }
-        nashiUnimplemented("ItemProviderTypes.filenameExtension(for:)")
+    static func filenameExtension(for identifier: String) -> String? {
+        let identifier = identifier.lowercased()
+        let taggedIdentifier = identifier == "public.utf8-plain-text" ? "public.plain-text" : identifier
+        return declarationsByIdentifier[taggedIdentifier]?.filenameExtensions.first
     }
 }

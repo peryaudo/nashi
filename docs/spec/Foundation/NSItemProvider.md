@@ -136,9 +136,6 @@ Left out, each with its reason; none has an entry here:
 - The string-based APIs use the internal table and undeclared-type rules in “Type declarations and
   registry coverage.” The simulator's full registry and declarations supplied by other applications
   are outside this area's scope.
-- When a temporary representation has neither a usable suggested name nor a source filename, the
-  target uses the preferred extension recorded for `public.utf8-plain-text`. Preferred extension
-  lookup for other identifiers traps with `nashiUnimplemented`.
 - CloudKit shares (`registerCloudKitShare…`, `registerCKShare…`), group activities
   (`registerGroupActivity…`), `Transferable` (`loadTransferable(type:…)`, `register(_:)`), the
   preview image (`previewImageHandler`, `loadPreviewImage(options:…)`), the presentation size and
@@ -440,6 +437,10 @@ The probe names below are relative to Foundation/NSItemProvider.
 - For U-L7–L9, `load_temporary_file_*` record a temporary text file with the supplied name when
   set, readable bytes during the callback, and removal afterward. `file_load_copy`
   and `file_load_in_place` record copied URLs when the registered callback's flag is false.
+  `load_temporary_file_unnamed_png` records a callback with an existing `.png` file and no error
+  for an unnamed `public.png` data representation. For unnamed data with no source URL, Nashi
+  uses the first documented filename tag, uses the plain-text tag for `public.utf8-plain-text`
+  as recorded by `load_temporary_file_default`, and omits the suffix when no tag is available.
   `file_loader_fallback` records a URL and false in-place status for a data representation.
   `data_load_handler_error` records a provider error -1000 naming the type, and
   `data_handler_without_completion` records no delivery during the bounded wait.
@@ -524,7 +525,7 @@ The rows below are the data of [UTIRef], one per declared identifier. "Conforms 
 direct parents. Conformance is the reflexive and transitive closure of this relation. Extensions are
 given without the dot and are matched without regard to case, as the oracle answers above show.
 For a tag shared by several rows, the target uses the first row unless an oracle result settles
-the choice, as for zip. The preferred identifier for shared tags such as `aiff` is unprobed.
+the choice. The oracle selects `public.aiff-audio` for `aiff` and `public.zip-archive` for `zip`.
 
 | Identifier | Conforms to | Extensions | MIME types |
 |---|---|---|---|
@@ -760,6 +761,8 @@ The process does not end on such a query.
   `public.c-source`, `public.c-plus-plus-source` and `public.objective-c-plus-plus-source`,
   followed by the two URL identifiers. `item_conformance_source_code` records that
   `public.c-source` conforms to source code, plain text and text, and returns false for image.
+- `contents_identifiers_aiff` records `public.aiff-audio`, `public.file-url` and `public.url`, in
+  that order, for an existing `.aiff` file.
 - A load that has to choose a representation takes an exact match first, then the first registered
   representation that conforms, in registration order.
 
@@ -774,9 +777,9 @@ The inline observation is limited to main-thread callbacks so that it does not d
 whether a background callback races the return of the load method.
 
 Temporary-file probes record the extension, the match with the supplied name, the bytes,
-and removal. They do not compare a generated filename literally. For an unnamed provider
-with a `public.png` data representation and no source URL, `loadFileRepresentation` has
-not been probed for successful materialization or the resulting filename extension.
+and removal. They do not compare a generated filename literally. Unnamed data representations
+with several documented filename tags (such as `public.jpeg`) or with no documented filename tag
+(such as `com.example.custom`) have not been probed for the resulting filename extension.
 Error descriptions are recorded for the oracle's configured locale.
 
 Apple’s documentation for the string-based APIs describes registry lookups without

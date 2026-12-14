@@ -330,7 +330,8 @@ open class NSItemProvider: NSObject, NSCopying {
                 let requestedName = name.map { URL(fileURLWithPath: $0).lastPathComponent }
                 let filename = requestedName.flatMap { $0.isEmpty || $0 == "." || $0 == ".." || $0 == "/" ? nil : $0 }
                     ?? source?.lastPathComponent
-                    ?? "file." + ItemProviderTypes.filenameExtension(for: identifier)
+                    ?? ItemProviderTypes.filenameExtension(for: identifier).map { "file.\($0)" }
+                    ?? "file"
                 let destination = directory.appendingPathComponent(filename)
                 do {
                     try manager.createDirectory(at: directory, withIntermediateDirectories: false)
