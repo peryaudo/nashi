@@ -28,7 +28,6 @@ struct LocalizedPluralFormat: Hashable, Sendable {
             switch argumentKind {
             case .floating:
                 let value = Double(bitPattern: UInt64(UInt(bitPattern: word)))
-                if value == 0, let zero = forms["zero"] { return zero }
                 guard value.isFinite else { return forms["other"] }
                 decimal = String(value)
             default:

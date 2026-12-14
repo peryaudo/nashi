@@ -299,6 +299,18 @@ directory's name. Lookups in `Bundle.main` only use keys no table of the probe a
   Explicit Russian selects one, few, many, one for 1, 2, 5, 21 using the same
   English localization. A literal `%#@v@` is returned unchanged.
   [G:stringsdict_format_english] [G:stringsdict_format_russian] [G:format_literal_plural_marker]
+- U-X follow-ups: Both formatting APIs select the variants of the individual lookup
+  at 1 and 2 even when the two raw texts are equal. Independently constructed equal
+  text retains the marker. [G:stringsdict_equal_format_text]
+  The tested sequential and positional formats each print 17 before the marker,
+  select `one:1` for the marker, and print 29 after it.
+  [G:stringsdict_sequential_arguments] [G:stringsdict_positional_arguments]
+  In the tested English floating-point format, 0, 1.5, NaN and both infinities select
+  `other`; -1 selects `one`. The explicit `zero` form does not override the floating-point
+  result at 0. In the tested Russian integer format, 0 selects the explicit `zero`
+  form and 5 selects `many`. [G:stringsdict_floating_counts] [G:stringsdict_russian_zero]
+  Omitted and nil locales both select `one` at 1 and `other` at 2 in the tested table.
+  [G:stringsdict_nil_locale]
 - U-G: The direct forms still read English when passed French. Resource resolution
   reads French for fr and fr-CA, and English for en and de.
   [G:string_lookup_locale] [G:resource_lookup_locale]
