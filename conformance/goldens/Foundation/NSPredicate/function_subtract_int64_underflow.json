@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSPredicate/function_subtract_int64_underflow",
+  "records": [
+    {
+      "key": "beforeEvaluation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "9223372036854775807"
+    },
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "q"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed10a1feec01d1c2b35c288dc49d902dd0f767978bd09030436a26db00e3f113"
+}

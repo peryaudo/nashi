@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSPredicate/function_subtract_uint64_signed",
+  "records": [
+    {
+      "key": "beforeEvaluation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "18446744073709551614"
+    },
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "Q"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5d97c318b54adbcc79c1589fcf3120e6c179162cb636c619a8f57c4c400d72b"
+}

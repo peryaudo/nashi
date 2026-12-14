@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_index_fractional",
+  "records": [
+    {
+      "key": "beforeEvaluation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isNSNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": "7"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af6c6511aeac03eb63913997b3ec8b483db404846bfbd62334cd5ec76e858e21"
+}

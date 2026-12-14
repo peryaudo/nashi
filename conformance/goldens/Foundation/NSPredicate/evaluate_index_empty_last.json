@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_index_empty_last",
+  "records": [
+    {
+      "key": "beforeEvaluation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isNSNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ee256b6b19cb3601c62f65f95f414a85f601927001fbc24ed104cb2dc61457d"
+}
