@@ -4,7 +4,7 @@ import ProbeKit
 
 func probe_Foundation_URLProtocol_canonical_accept_language_long(_ r: Recorder) {
     let defaults = UserDefaults.standard
-    let domain = NSArgumentDomain
+    let domain = UserDefaults.argumentDomain
     let saved = defaults.volatileDomain(forName: domain)
     defer { defaults.setVolatileDomain(saved, forName: domain) }
 
