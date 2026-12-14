@@ -489,7 +489,9 @@ Records named below are public goldens under `conformance/goldens/Foundation/NSP
   independent copies and compare replacement to direct evaluation.
   `variables_substituted_block` records that plain evaluation of the bound block
   sees no saved limit, explicit evaluation sees the supplied limit, and plain
-  evaluation of the original template still sees no limit.
+  evaluation of the original template still sees no limit. Pending oracle measurement:
+  `variables_substituted_block_keys` supplies two distinct keys and records whether plain
+  evaluation receives nil, an empty dictionary, or a dictionary with specific keys.
 - E13–E15. `comparison_custom_selector` exposes the selector and applies its Boolean
   result. `selector_name_explicit_operator` records the custom operator and the
   supplied `hasPrefix:` selector. For parsed and directly constructed built-in comparisons,
@@ -505,6 +507,9 @@ Records named below are public goldens under `conformance/goldens/Foundation/NSP
   `expression_object_selector_arguments` records object arguments in source order at
   arities zero through three. `expression_object_selector_nil` records nil for the empty
   argument and a nonnil result from the same selector for the nonempty argument.
+  Pending oracle measurement: `expression_object_selector_four_arguments` invokes a selector
+  with four distinct object arguments to distinguish rejection from a successful return
+  and records the arguments the receiver saw in order.
 - C1–C4. The `equality_*` records equate equivalent parsed and constructed comparisons,
   and distinguish blocks, including a block and its copy. The `copy_*` records show
   that a value predicate copies as itself and that comparison, compound, and expression
