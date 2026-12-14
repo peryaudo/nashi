@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/IndexSet/codable_json_default_encoding",
+  "records": [
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 65
+    },
+    {
+      "key": "topKeys",
+      "kind": "value",
+      "value": ["indexes"]
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        ["length=2", "location=2"],
+        ["length=1", "location=9"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ed8f7ff1a80b9364107398531469f4fa978680c458d50b443ae61993e2f5816"
+}
