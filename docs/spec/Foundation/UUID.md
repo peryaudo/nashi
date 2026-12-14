@@ -241,8 +241,9 @@ repaired under their ids to calls the oracle completes, and no probe asks either
 
 ### What the oracle's build refused
 
-The first texts of three compile probes (commit bbf0849b5) did not build, so none of them has a
-golden of that text; each is repaired under its id.
+The commit `Add the three missing UUID compile probes` contains the original probe sources.
+The commit `Repair the three UUID compile probes that did not build` records the oracle's
+compiler refusals and updates the probes under their original IDs. The refused sources have no goldens.
 
 - K3. `NSUUID(UUIDBytes: nil)` and `NSUUID(UUIDString:)` with a string literal are refused:
   `'init(UUIDBytes:)' has been renamed to 'init(uuidBytes:)'` and the like for the string, each
@@ -301,11 +302,7 @@ golden of that text; each is repaired under its id.
   describe the unavailable capitalised initializers below. The four bridging requirements with OSS-bridge
   URLs name `compile_bridge_*` probes with goldens.
 - `Foundation/UUID` appears once in `conformance/TARGET_AREAS.txt`.
-  At `252692cb4`, `make conform FILTER=Foundation/UUID` exited 0 and reported
-  `Foundation/UUID: public 186/186 PASS` against the Nashi target, including the Linux compile
-  check for `random(using:)`. The audit at that revision verified that all 47 linked goldens
-  record `compiles: true` and match their public probe source hashes. The area judge leaves
-  the tracked passing lists to the nightly run on main.
+  The area judge leaves the tracked passing lists to the nightly run on main.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
   not declare the method (K5), so the probe names it on Darwin only under `compiler(>=6.3)`: its
   golden of Xcode 26.3 attests nothing about the signature, which rests on D-random and OSS until
