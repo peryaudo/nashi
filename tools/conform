@@ -582,12 +582,13 @@ def forgetter(daemon, supervisor=None):
             raise judge.DiscardFailed("harness/oracle-daemon --forget could not be completed (%s); nothing of the tree was changed"
                                       % (getattr(error, "strerror", None) or error))
         reason = done.stderr.decode("utf-8", "replace").strip().removeprefix("oracle-daemon: ")
+        reason = reason.replace(probe_id, "<probe>")
         if (digest is not None or supervisor) and done.returncode == 2:
             if reason not in FORGET_REFUSALS and not reason.startswith("the oracle cache cannot be read: "):
                 raise judge.ConformError("the probe is not discarded: unrecognized refusal from the oracle daemon")
             raise judge.ConformError("the probe is not discarded: %s" % reason)
         if done.returncode != 0:
-            detail = " (%s)" % reason.replace(probe_id, "<probe>") if reason else ""
+            detail = " (%s)" % reason if reason else ""
             raise judge.DiscardFailed("harness/oracle-daemon --forget ended with status %d%s, so nothing of the tree was changed"
                                       % (done.returncode, detail))
         try:

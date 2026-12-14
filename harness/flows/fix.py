@@ -76,7 +76,6 @@ class Item(ItemStart):
             self.enter("Spec and probes")
         if oracle_repair:
             task += "\n" + QUARANTINED
-        task += "\nIf a cache failure blocks a discard, include the full diagnostic from tools/conform in unmet."
 
         available = frozenset(self.probe_answers)
         task += "\n" + finding_number_task(ALREADY_ANSWERED, available)

@@ -166,6 +166,8 @@ class OracleSteps(Steps):
     def answer(self, role, prompt):
         scenario = self.scenario
         if role == "nashi-probe-author":
+            if "discardFailure" in scenario:
+                return dict(unmet=scenario["discardFailure"])
             if "exits" in scenario or scenario["oracleExit"] == 2:
                 self.commit_repair()
             replies = scenario.get("replies", [])
@@ -279,6 +281,16 @@ class MissingGoldensTest(unittest.TestCase):
     request = [ORACLE + area, COMMIT + "4 " + area, CHECK]
     warning = ("The previous repair changed nothing of this failure. Each named probe must be changed, "
                "discarded with `tools/conform --discard` when allowed below, or answered with the reason it cannot be.")
+
+    def test_cache_discard_diagnostic_becomes_the_stuck_reason(self):
+        diagnostic = ("conform: harness/oracle-daemon --forget ended with status 1 "
+                      "(nothing was forgotten: the cache entry is not JSON)")
+        for kind in ("area", "fix"):
+            with self.subTest(kind=kind):
+                result, _, prompts = self.run_item(kind, [], discardFailure=diagnostic)
+                self.assertEqual((result["status"], result["reason"]), ("stuck", diagnostic))
+                self.assertIn("If a cache failure blocks a discard, include the full diagnostic from tools/conform in unmet.",
+                              prompts[0])
 
     def run_item(self, kind, missing, **options):
         scenario = dict(oracleExit=1, commitExit=0, areas=[self.area], follow=True,

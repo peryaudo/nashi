@@ -214,6 +214,21 @@ runpy.run_path(conform, run_name='__main__')
             f"oracle/cache/{broken}: the cache entry is not JSON (Expecting value)), so nothing of the tree was changed\n"))
         self.assertEqual((files(self.tree.root), files(self.cache)), before)
 
+    def test_failed_daemon_unlink_reaches_the_session_without_discarding(self):
+        self.quarantined("M/A/p")
+        entry = self.cached("M/A/p")
+        with open(self.daemon) as f:
+            script = f.read()
+        with open(self.daemon, "w") as f:
+            f.write(script.replace('            os.unlink(path)',
+                                   '            raise PermissionError(13, "Permission denied", path)'))
+        before = files(self.tree.root), files(self.cache)
+        self.assertEqual(self.supervised_discard("probe-author"), (
+            5, "", "conform: harness/oracle-daemon --forget ended with status 1 "
+            "(0 of the probe's 1 cache entries were removed and the next could not be unlinked "
+            f"(oracle/cache/{entry}: Permission denied); run the command again), so nothing of the tree was changed\n"))
+        self.assertEqual((files(self.tree.root), files(self.cache)), before)
+
 
 class Discard(Case):
     def test_it_removes_the_source_the_line_and_the_cache_entries_and_nothing_else(self):
@@ -575,6 +590,17 @@ class Unquarantined(Case):
         with open(self.daemon, "w") as f:
             f.write("import sys\nprint('oracle-daemon: ' + sys.argv[2], file=sys.stderr)\nsys.exit(2)\n")
         self.refused(probe, "unrecognized refusal from the oracle daemon")
+
+    def test_forwarded_daemon_diagnostics_redact_the_probe_id(self):
+        probe = "M/A/" + SECRET
+        self.answer("timeout", probe, HOLDOUT)
+        for status, reason, expected in (
+                (1, "could not unlink ", "could not unlink <probe>"),
+                (2, "the oracle cache cannot be read: ", "the oracle cache cannot be read: <probe>")):
+            with self.subTest(status=status):
+                with open(self.daemon, "w") as f:
+                    f.write(f"import sys\nprint({reason!r} + sys.argv[2], file=sys.stderr)\nsys.exit({status})\n")
+                self.refused(probe, expected, code=5 if status == 1 else 2)
 
     def test_discard_requires_confirmation_of_at_least_one_cache_removal(self):
         self.answer()
