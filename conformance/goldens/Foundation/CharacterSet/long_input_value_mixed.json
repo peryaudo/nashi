@@ -12,11 +12,6 @@
       "value": "<CFCharacterSet Bitmap>"
     },
     {
-      "key": "referenceClass",
-      "kind": "value",
-      "value": "__NSCFCharacterSet"
-    },
-    {
       "key": "referenceIsMutableClass",
       "kind": "value",
       "value": true
@@ -30,6 +25,21 @@
       "key": "referenceMembership",
       "kind": "value",
       "value": [true, false, false, true, true]
+    },
+    {
+      "key": "copyIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyMembership",
+      "kind": "value",
+      "value": [true, false, false, true, true]
+    },
+    {
+      "key": "copyBitmapMatches",
+      "kind": "value",
+      "value": true
     },
     {
       "key": "bitmapSize",
@@ -67,5 +77,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f16021bab34faa93b3d73c064de1d432858589faa42805930eb8f468b941f294"
+  "source_sha256": "8d5b05fc34f3cda64f0e4a579459752076bdbeb88b8a74b106852e0d2131579a"
 }

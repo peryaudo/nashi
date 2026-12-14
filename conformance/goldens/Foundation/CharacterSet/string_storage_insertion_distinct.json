@@ -1,0 +1,3581 @@
+{
+  "probe": "Foundation/CharacterSet/string_storage_insertion_distinct",
+  "records": [
+    {
+      "key": "0.length",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "0.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Empty>"
+    },
+    {
+      "key": "0.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.membership",
+      "kind": "value",
+      "value": [false, false, false, false, false]
+    },
+    {
+      "key": "0.referenceMembership",
+      "kind": "value",
+      "value": [false, false, false, false, false]
+    },
+    {
+      "key": "0.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "0.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "0.nonzeroBytes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "0.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "1.length",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "1.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041)>"
+    },
+    {
+      "key": "1.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.membership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "1.referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "1.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "1.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "1.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 2]
+      ]
+    },
+    {
+      "key": "1.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "2.length",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "2.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042)>"
+    },
+    {
+      "key": "2.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.membership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "2.referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "2.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "2.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "2.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 6]
+      ]
+    },
+    {
+      "key": "2.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "3.length",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "3.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043)>"
+    },
+    {
+      "key": "3.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.membership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "3.referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "3.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "3.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "3.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 14]
+      ]
+    },
+    {
+      "key": "3.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "4.length",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "4.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044)>"
+    },
+    {
+      "key": "4.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.membership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "4.referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "4.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "4.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "4.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 30]
+      ]
+    },
+    {
+      "key": "4.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "5.length",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "5.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045)>"
+    },
+    {
+      "key": "5.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.membership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "5.referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "5.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "5.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "5.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 62]
+      ]
+    },
+    {
+      "key": "5.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "6.length",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "6.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046)>"
+    },
+    {
+      "key": "6.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.membership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "6.referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "6.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "6.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "6.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 126]
+      ]
+    },
+    {
+      "key": "6.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "7.length",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "7.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047)>"
+    },
+    {
+      "key": "7.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "7.membership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "7.referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "7.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "7.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "7.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254]
+      ]
+    },
+    {
+      "key": "7.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "8.length",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "8.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048)>"
+    },
+    {
+      "key": "8.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "8.membership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "8.referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "8.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "8.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "8.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 1]
+      ]
+    },
+    {
+      "key": "8.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "9.length",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "9.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049)>"
+    },
+    {
+      "key": "9.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "9.membership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "9.referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "9.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "9.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "9.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 3]
+      ]
+    },
+    {
+      "key": "9.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "10.length",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "10.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A)>"
+    },
+    {
+      "key": "10.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "10.membership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "10.referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "10.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "10.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "10.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 7]
+      ]
+    },
+    {
+      "key": "10.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "11.length",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "11.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B)>"
+    },
+    {
+      "key": "11.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "11.membership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "11.referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "11.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "11.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "11.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 15]
+      ]
+    },
+    {
+      "key": "11.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "12.length",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "12.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C)>"
+    },
+    {
+      "key": "12.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "12.membership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "12.referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "12.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "12.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "12.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 31]
+      ]
+    },
+    {
+      "key": "12.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "13.length",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "13.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D)>"
+    },
+    {
+      "key": "13.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "13.membership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "13.referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "13.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "13.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "13.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 63]
+      ]
+    },
+    {
+      "key": "13.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "14.length",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "14.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E)>"
+    },
+    {
+      "key": "14.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "14.membership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "14.referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "14.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "14.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "14.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 127]
+      ]
+    },
+    {
+      "key": "14.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "15.length",
+      "kind": "value",
+      "value": 15
+    },
+    {
+      "key": "15.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F)>"
+    },
+    {
+      "key": "15.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "15.membership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "15.referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "15.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "15.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "15.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255]
+      ]
+    },
+    {
+      "key": "15.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "16.length",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "16.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050)>"
+    },
+    {
+      "key": "16.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "16.membership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "16.referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "16.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "16.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "16.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 1]
+      ]
+    },
+    {
+      "key": "16.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "17.length",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "17.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051)>"
+    },
+    {
+      "key": "17.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "17.membership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "17.referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "17.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "17.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "17.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 3]
+      ]
+    },
+    {
+      "key": "17.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "18.length",
+      "kind": "value",
+      "value": 18
+    },
+    {
+      "key": "18.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052)>"
+    },
+    {
+      "key": "18.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "18.membership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "18.referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "18.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "18.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "18.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 7]
+      ]
+    },
+    {
+      "key": "18.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "19.length",
+      "kind": "value",
+      "value": 19
+    },
+    {
+      "key": "19.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053)>"
+    },
+    {
+      "key": "19.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "19.membership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "19.referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "19.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "19.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "19.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 15]
+      ]
+    },
+    {
+      "key": "19.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "20.length",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "20.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054)>"
+    },
+    {
+      "key": "20.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "20.membership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "20.referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "20.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "20.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "20.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 31]
+      ]
+    },
+    {
+      "key": "20.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "21.length",
+      "kind": "value",
+      "value": 21
+    },
+    {
+      "key": "21.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055)>"
+    },
+    {
+      "key": "21.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "21.membership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "21.referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "21.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "21.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "21.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 63]
+      ]
+    },
+    {
+      "key": "21.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "22.length",
+      "kind": "value",
+      "value": 22
+    },
+    {
+      "key": "22.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056)>"
+    },
+    {
+      "key": "22.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "22.membership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "22.referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "22.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "22.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "22.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 127]
+      ]
+    },
+    {
+      "key": "22.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "23.length",
+      "kind": "value",
+      "value": 23
+    },
+    {
+      "key": "23.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057)>"
+    },
+    {
+      "key": "23.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "23.membership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "23.referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "23.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "23.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "23.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255]
+      ]
+    },
+    {
+      "key": "23.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "24.length",
+      "kind": "value",
+      "value": 24
+    },
+    {
+      "key": "24.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058)>"
+    },
+    {
+      "key": "24.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "24.membership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "24.referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "24.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "24.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "24.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 1]
+      ]
+    },
+    {
+      "key": "24.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "25.length",
+      "kind": "value",
+      "value": 25
+    },
+    {
+      "key": "25.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059)>"
+    },
+    {
+      "key": "25.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "25.membership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "25.referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "25.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "25.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "25.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 3]
+      ]
+    },
+    {
+      "key": "25.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "26.length",
+      "kind": "value",
+      "value": 26
+    },
+    {
+      "key": "26.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A)>"
+    },
+    {
+      "key": "26.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "26.membership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "26.referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "26.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "26.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "26.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7]
+      ]
+    },
+    {
+      "key": "26.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "27.length",
+      "kind": "value",
+      "value": 27
+    },
+    {
+      "key": "27.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061)>"
+    },
+    {
+      "key": "27.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "27.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "27.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "27.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "27.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "27.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 2]
+      ]
+    },
+    {
+      "key": "27.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "28.length",
+      "kind": "value",
+      "value": 28
+    },
+    {
+      "key": "28.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062)>"
+    },
+    {
+      "key": "28.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "28.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "28.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "28.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "28.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "28.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 6]
+      ]
+    },
+    {
+      "key": "28.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "29.length",
+      "kind": "value",
+      "value": 29
+    },
+    {
+      "key": "29.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063)>"
+    },
+    {
+      "key": "29.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "29.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "29.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "29.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "29.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "29.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 14]
+      ]
+    },
+    {
+      "key": "29.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "30.length",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "30.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064)>"
+    },
+    {
+      "key": "30.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "30.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "30.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "30.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "30.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "30.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 30]
+      ]
+    },
+    {
+      "key": "30.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "31.length",
+      "kind": "value",
+      "value": 31
+    },
+    {
+      "key": "31.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065)>"
+    },
+    {
+      "key": "31.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "31.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "31.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "31.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "31.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "31.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 62]
+      ]
+    },
+    {
+      "key": "31.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "32.length",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "32.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066)>"
+    },
+    {
+      "key": "32.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "32.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "32.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "32.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "32.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "32.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 126]
+      ]
+    },
+    {
+      "key": "32.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "33.length",
+      "kind": "value",
+      "value": 33
+    },
+    {
+      "key": "33.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067)>"
+    },
+    {
+      "key": "33.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "33.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "33.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "33.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "33.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "33.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254]
+      ]
+    },
+    {
+      "key": "33.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "34.length",
+      "kind": "value",
+      "value": 34
+    },
+    {
+      "key": "34.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068)>"
+    },
+    {
+      "key": "34.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "34.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "34.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "34.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "34.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "34.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 1]
+      ]
+    },
+    {
+      "key": "34.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "35.length",
+      "kind": "value",
+      "value": 35
+    },
+    {
+      "key": "35.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069)>"
+    },
+    {
+      "key": "35.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "35.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "35.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "35.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "35.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "35.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 3]
+      ]
+    },
+    {
+      "key": "35.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "36.length",
+      "kind": "value",
+      "value": 36
+    },
+    {
+      "key": "36.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A)>"
+    },
+    {
+      "key": "36.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "36.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "36.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "36.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "36.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "36.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 7]
+      ]
+    },
+    {
+      "key": "36.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "37.length",
+      "kind": "value",
+      "value": 37
+    },
+    {
+      "key": "37.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B)>"
+    },
+    {
+      "key": "37.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "37.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "37.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "37.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "37.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "37.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 15]
+      ]
+    },
+    {
+      "key": "37.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "38.length",
+      "kind": "value",
+      "value": 38
+    },
+    {
+      "key": "38.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C)>"
+    },
+    {
+      "key": "38.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "38.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "38.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "38.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "38.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "38.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 31]
+      ]
+    },
+    {
+      "key": "38.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "39.length",
+      "kind": "value",
+      "value": 39
+    },
+    {
+      "key": "39.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C U+006D)>"
+    },
+    {
+      "key": "39.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "39.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "39.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "39.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "39.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "39.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 63]
+      ]
+    },
+    {
+      "key": "39.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "40.length",
+      "kind": "value",
+      "value": 40
+    },
+    {
+      "key": "40.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C U+006D U+006E)>"
+    },
+    {
+      "key": "40.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "40.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "40.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "40.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "40.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "40.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 127]
+      ]
+    },
+    {
+      "key": "40.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "41.length",
+      "kind": "value",
+      "value": 41
+    },
+    {
+      "key": "41.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C U+006D U+006E U+006F)>"
+    },
+    {
+      "key": "41.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "41.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "41.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "41.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "41.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "41.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255]
+      ]
+    },
+    {
+      "key": "41.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "42.length",
+      "kind": "value",
+      "value": 42
+    },
+    {
+      "key": "42.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C U+006D U+006E U+006F U+0070)>"
+    },
+    {
+      "key": "42.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "42.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "42.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "42.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "42.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "42.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 1]
+      ]
+    },
+    {
+      "key": "42.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "43.length",
+      "kind": "value",
+      "value": 43
+    },
+    {
+      "key": "43.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C U+006D U+006E U+006F U+0070 U+0071)>"
+    },
+    {
+      "key": "43.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "43.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "43.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "43.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "43.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "43.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 3]
+      ]
+    },
+    {
+      "key": "43.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "44.length",
+      "kind": "value",
+      "value": 44
+    },
+    {
+      "key": "44.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C U+006D U+006E U+006F U+0070 U+0071 U+0072)>"
+    },
+    {
+      "key": "44.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "44.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "44.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "44.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "44.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "44.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 7]
+      ]
+    },
+    {
+      "key": "44.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "45.length",
+      "kind": "value",
+      "value": 45
+    },
+    {
+      "key": "45.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C U+006D U+006E U+006F U+0070 U+0071 U+0072 U+0073)>"
+    },
+    {
+      "key": "45.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "45.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "45.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "45.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "45.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "45.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 15]
+      ]
+    },
+    {
+      "key": "45.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "46.length",
+      "kind": "value",
+      "value": 46
+    },
+    {
+      "key": "46.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C U+006D U+006E U+006F U+0070 U+0071 U+0072 U+0073 U+0074)>"
+    },
+    {
+      "key": "46.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "46.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "46.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "46.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "46.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "46.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 31]
+      ]
+    },
+    {
+      "key": "46.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "47.length",
+      "kind": "value",
+      "value": 47
+    },
+    {
+      "key": "47.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C U+006D U+006E U+006F U+0070 U+0071 U+0072 U+0073 U+0074 U+0075)>"
+    },
+    {
+      "key": "47.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "47.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "47.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "47.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "47.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "47.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 63]
+      ]
+    },
+    {
+      "key": "47.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "48.length",
+      "kind": "value",
+      "value": 48
+    },
+    {
+      "key": "48.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C U+006D U+006E U+006F U+0070 U+0071 U+0072 U+0073 U+0074 U+0075 U+0076)>"
+    },
+    {
+      "key": "48.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "48.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "48.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "48.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "48.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "48.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 127]
+      ]
+    },
+    {
+      "key": "48.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "49.length",
+      "kind": "value",
+      "value": 49
+    },
+    {
+      "key": "49.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C U+006D U+006E U+006F U+0070 U+0071 U+0072 U+0073 U+0074 U+0075 U+0076 U+0077)>"
+    },
+    {
+      "key": "49.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "49.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "49.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "49.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "49.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "49.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 255]
+      ]
+    },
+    {
+      "key": "49.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "50.length",
+      "kind": "value",
+      "value": 50
+    },
+    {
+      "key": "50.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C U+006D U+006E U+006F U+0070 U+0071 U+0072 U+0073 U+0074 U+0075 U+0076 U+0077 U+0078)>"
+    },
+    {
+      "key": "50.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "50.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "50.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "50.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "50.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "50.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 1]
+      ]
+    },
+    {
+      "key": "50.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "51.length",
+      "kind": "value",
+      "value": 51
+    },
+    {
+      "key": "51.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C U+006D U+006E U+006F U+0070 U+0071 U+0072 U+0073 U+0074 U+0075 U+0076 U+0077 U+0078 U+0079)>"
+    },
+    {
+      "key": "51.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "51.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "51.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "51.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "51.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "51.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 3]
+      ]
+    },
+    {
+      "key": "51.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "52.length",
+      "kind": "value",
+      "value": 52
+    },
+    {
+      "key": "52.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C U+006D U+006E U+006F U+0070 U+0071 U+0072 U+0073 U+0074 U+0075 U+0076 U+0077 U+0078 U+0079 U+007A)>"
+    },
+    {
+      "key": "52.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "52.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "52.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "52.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "52.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "52.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 7]
+      ]
+    },
+    {
+      "key": "52.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "53.length",
+      "kind": "value",
+      "value": 53
+    },
+    {
+      "key": "53.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0030 U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C U+006D U+006E U+006F U+0070 U+0071 U+0072 U+0073 U+0074 U+0075 U+0076 U+0077 U+0078 U+0079 U+007A)>"
+    },
+    {
+      "key": "53.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "53.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "53.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "53.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "53.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "53.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [6, 1],
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 7]
+      ]
+    },
+    {
+      "key": "53.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "54.length",
+      "kind": "value",
+      "value": 54
+    },
+    {
+      "key": "54.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0030 U+0031 U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C U+006D U+006E U+006F U+0070 U+0071 U+0072 U+0073 U+0074 U+0075 U+0076 U+0077 U+0078 U+0079 U+007A)>"
+    },
+    {
+      "key": "54.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "54.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "54.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "54.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "54.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "54.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [6, 3],
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 7]
+      ]
+    },
+    {
+      "key": "54.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "55.length",
+      "kind": "value",
+      "value": 55
+    },
+    {
+      "key": "55.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0030 U+0031 U+0032 U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C U+006D U+006E U+006F U+0070 U+0071 U+0072 U+0073 U+0074 U+0075 U+0076 U+0077 U+0078 U+0079 U+007A)>"
+    },
+    {
+      "key": "55.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "55.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "55.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "55.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "55.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "55.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [6, 7],
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 7]
+      ]
+    },
+    {
+      "key": "55.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "56.length",
+      "kind": "value",
+      "value": 56
+    },
+    {
+      "key": "56.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0030 U+0031 U+0032 U+0033 U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C U+006D U+006E U+006F U+0070 U+0071 U+0072 U+0073 U+0074 U+0075 U+0076 U+0077 U+0078 U+0079 U+007A)>"
+    },
+    {
+      "key": "56.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "56.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "56.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "56.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "56.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "56.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [6, 15],
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 7]
+      ]
+    },
+    {
+      "key": "56.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "57.length",
+      "kind": "value",
+      "value": 57
+    },
+    {
+      "key": "57.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0030 U+0031 U+0032 U+0033 U+0034 U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C U+006D U+006E U+006F U+0070 U+0071 U+0072 U+0073 U+0074 U+0075 U+0076 U+0077 U+0078 U+0079 U+007A)>"
+    },
+    {
+      "key": "57.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "57.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "57.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "57.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "57.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "57.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [6, 31],
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 7]
+      ]
+    },
+    {
+      "key": "57.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "58.length",
+      "kind": "value",
+      "value": 58
+    },
+    {
+      "key": "58.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0030 U+0031 U+0032 U+0033 U+0034 U+0035 U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C U+006D U+006E U+006F U+0070 U+0071 U+0072 U+0073 U+0074 U+0075 U+0076 U+0077 U+0078 U+0079 U+007A)>"
+    },
+    {
+      "key": "58.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "58.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "58.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "58.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "58.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "58.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [6, 63],
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 7]
+      ]
+    },
+    {
+      "key": "58.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "59.length",
+      "kind": "value",
+      "value": 59
+    },
+    {
+      "key": "59.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0030 U+0031 U+0032 U+0033 U+0034 U+0035 U+0036 U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C U+006D U+006E U+006F U+0070 U+0071 U+0072 U+0073 U+0074 U+0075 U+0076 U+0077 U+0078 U+0079 U+007A)>"
+    },
+    {
+      "key": "59.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "59.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "59.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "59.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "59.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "59.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [6, 127],
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 7]
+      ]
+    },
+    {
+      "key": "59.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "60.length",
+      "kind": "value",
+      "value": 60
+    },
+    {
+      "key": "60.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0030 U+0031 U+0032 U+0033 U+0034 U+0035 U+0036 U+0037 U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C U+006D U+006E U+006F U+0070 U+0071 U+0072 U+0073 U+0074 U+0075 U+0076 U+0077 U+0078 U+0079 U+007A)>"
+    },
+    {
+      "key": "60.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "60.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "60.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "60.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "60.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "60.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [6, 255],
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 7]
+      ]
+    },
+    {
+      "key": "60.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "61.length",
+      "kind": "value",
+      "value": 61
+    },
+    {
+      "key": "61.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0030 U+0031 U+0032 U+0033 U+0034 U+0035 U+0036 U+0037 U+0038 U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C U+006D U+006E U+006F U+0070 U+0071 U+0072 U+0073 U+0074 U+0075 U+0076 U+0077 U+0078 U+0079 U+007A)>"
+    },
+    {
+      "key": "61.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "61.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "61.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "61.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "61.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "61.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [6, 255],
+        [7, 1],
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 7]
+      ]
+    },
+    {
+      "key": "61.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "62.length",
+      "kind": "value",
+      "value": 62
+    },
+    {
+      "key": "62.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0030 U+0031 U+0032 U+0033 U+0034 U+0035 U+0036 U+0037 U+0038 U+0039 U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C U+006D U+006E U+006F U+0070 U+0071 U+0072 U+0073 U+0074 U+0075 U+0076 U+0077 U+0078 U+0079 U+007A)>"
+    },
+    {
+      "key": "62.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "62.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "62.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "62.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "62.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "62.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [6, 255],
+        [7, 3],
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 7]
+      ]
+    },
+    {
+      "key": "62.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "63.length",
+      "kind": "value",
+      "value": 63
+    },
+    {
+      "key": "63.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+002D U+0030 U+0031 U+0032 U+0033 U+0034 U+0035 U+0036 U+0037 U+0038 U+0039 U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C U+006D U+006E U+006F U+0070 U+0071 U+0072 U+0073 U+0074 U+0075 U+0076 U+0077 U+0078 U+0079 U+007A)>"
+    },
+    {
+      "key": "63.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "63.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "63.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "63.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "63.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "63.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [5, 32],
+        [6, 255],
+        [7, 3],
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 7]
+      ]
+    },
+    {
+      "key": "63.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "64.length",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "64.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "64.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "64.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "64.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "64.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "64.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "64.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [5, 96],
+        [6, 255],
+        [7, 3],
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 7]
+      ]
+    },
+    {
+      "key": "64.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "65.length",
+      "kind": "value",
+      "value": 65
+    },
+    {
+      "key": "65.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "65.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "65.membership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "65.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, false, false]
+    },
+    {
+      "key": "65.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "65.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "65.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [5, 96],
+        [6, 255],
+        [7, 3],
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 135],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 7]
+      ]
+    },
+    {
+      "key": "65.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "66.length",
+      "kind": "value",
+      "value": 66
+    },
+    {
+      "key": "66.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "66.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "66.membership",
+      "kind": "value",
+      "value": [true, true, true, false, false]
+    },
+    {
+      "key": "66.referenceMembership",
+      "kind": "value",
+      "value": [true, true, true, false, false]
+    },
+    {
+      "key": "66.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "66.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "66.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [5, 96],
+        [6, 255],
+        [7, 3],
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 135],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 71]
+      ]
+    },
+    {
+      "key": "66.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdd4d1a0d0d2f54789118dc4fb398dc9cb410722e71d64dbcbcb8021e83900b2"
+}
