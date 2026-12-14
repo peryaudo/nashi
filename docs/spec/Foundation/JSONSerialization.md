@@ -260,7 +260,7 @@ options, and nested arrays on either side of the supported depth limit.
 
 ## Not probed
 
-The U22 write case for an unpaired surrogate in an `NSString` has no stable recording.
+The U21 write case for an unpaired surrogate in an `NSString` has no stable recording.
 The iOS oracle result `001797237557518-f200aba7` reported disagreement across three runs.
 D2 (thread safety) has no probe because a single deterministic record cannot decide a race.
 
