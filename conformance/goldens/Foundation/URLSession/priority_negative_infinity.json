@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URLSession/priority_negative_infinity",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 0.75
+    },
+    {
+      "key": "isNaN",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isNegative",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finiteValue",
+      "kind": "value",
+      "value": 0.75
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c5b6d8b2dd6be84c90c25c1feee90efe31f4bac36ca9a8b07c96d340b3a828c"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLSession/download_resume_produced_delegate",
+  "records": [
+    {
+      "key": "producedToken",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "producedEmptyToken",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a34494da9fc3df87a9dfcc3601e4302e2fb7306fdd305d321cfc5127751d587"
+}

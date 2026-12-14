@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLSession/upload_resume_produced_delegate",
+  "records": [
+    {
+      "key": "producedToken",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "producedEmptyToken",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d5c43408a9726bb901300287a3e6048e6ecd171f17298f91502e5a90a9d2cf6"
+}

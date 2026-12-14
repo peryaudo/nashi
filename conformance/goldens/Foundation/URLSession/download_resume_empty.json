@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/URLSession/download_resume_empty",
+  "records": [
+    {
+      "key": "beforeFactory",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returnedTask",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "originalScheme",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "originalPath",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "currentScheme",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "currentPath",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "initialState",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "completionHasValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "completionStatus",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "completionErrorDomain",
+      "kind": "value",
+      "value": "NSURLErrorDomain"
+    },
+    {
+      "key": "completionErrorCode",
+      "kind": "value",
+      "value": -1002
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7b8b2775792e2df434e4d43c77b9665d4a058e55317beba89557e8d56f6847a"
+}

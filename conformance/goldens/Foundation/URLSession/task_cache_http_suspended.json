@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/URLSession/task_cache_http_suspended",
+  "records": [
+    {
+      "key": "taskState",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterStoreRequest",
+      "kind": "value",
+      "value": "stored"
+    },
+    {
+      "key": "afterStoreAsync",
+      "kind": "value",
+      "value": "stored"
+    },
+    {
+      "key": "afterStoreCallback",
+      "kind": "value",
+      "value": "stored"
+    },
+    {
+      "key": "afterRemoveRequest",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterRemoveAsync",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterRemoveCallback",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03c051b7cb65270bfbba881f9a06ed352c1548953687395a5d68db6429c39d5e"
+}

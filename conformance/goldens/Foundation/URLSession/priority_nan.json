@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URLSession/priority_nan",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 0.75
+    },
+    {
+      "key": "isNaN",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isNegative",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finiteValue",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fe2f27f89f9a756fb78aedad3a512874a8174ca7002c6e165c5d26c9365664c"
+}

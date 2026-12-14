@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/URLSession/task_cache_custom_scheme_completed",
+  "records": [
+    {
+      "key": "transferError",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "taskState",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "afterStoreRequest",
+      "kind": "value",
+      "value": "stored"
+    },
+    {
+      "key": "afterStoreAsync",
+      "kind": "value",
+      "value": "stored"
+    },
+    {
+      "key": "afterStoreCallback",
+      "kind": "value",
+      "value": "stored"
+    },
+    {
+      "key": "afterRemoveRequest",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterRemoveAsync",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterRemoveCallback",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "819879516631e986b8c81433c4330ca29258916daeb351eefcb3f6bc827d1024"
+}

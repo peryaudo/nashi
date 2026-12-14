@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/URLSession/task_error_identity_cancel",
+  "records": [
+    {
+      "key": "callbackFailingType",
+      "kind": "value",
+      "value": "__NSCFString"
+    },
+    {
+      "key": "callbackRelatedType",
+      "kind": "value",
+      "value": "__NSSingleObjectArrayI"
+    },
+    {
+      "key": "callbackFailingIsTask",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "callbackRelatedIsTask",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "callbackRelatedEntryTypes",
+      "kind": "value",
+      "value": ["__NSCFString"]
+    },
+    {
+      "key": "callbackRelatedTaskMatches",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "callbackFailingStringEndsInTaskIdentifier",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "callbackRelatedStringMatchesFailing",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "callbackRelatedStringEndsInTaskIdentifier",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "taskErrorFailingType",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "taskErrorRelatedType",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "taskErrorFailingIsTask",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "taskErrorRelatedIsTask",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "taskErrorRelatedEntryTypes",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "taskErrorRelatedTaskMatches",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "taskErrorFailingStringEndsInTaskIdentifier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "taskErrorRelatedStringMatchesFailing",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "taskErrorRelatedStringEndsInTaskIdentifier",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d337ccdbcd1d0d942bfec886ecfc62a66e8f730f903b423f61ed19a7954d908"
+}

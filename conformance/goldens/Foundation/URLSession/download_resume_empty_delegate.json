@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/URLSession/download_resume_empty_delegate",
+  "records": [
+    {
+      "key": "beforeFactory",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returnedTask",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "originalScheme",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "originalPath",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "currentScheme",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "currentPath",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "initialState",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "completionStatus",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "completionErrorDomain",
+      "kind": "value",
+      "value": "NSURLErrorDomain"
+    },
+    {
+      "key": "completionErrorCode",
+      "kind": "value",
+      "value": -1002
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cd171fe427916598867cbd0bbb10fc8862aee9f217ed910bc17ff0401a68b8e"
+}

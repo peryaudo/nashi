@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLSession/async_download_delegates",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 200
+    },
+    {
+      "key": "sessionCallbacks",
+      "kind": "value",
+      "value": ["return", "invalidate"]
+    },
+    {
+      "key": "taskCallbacks",
+      "kind": "value",
+      "value": ["create", "return"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98e02d2da4d2f43c463085697c3a9f9c00f9c8fc6a93cf239e82a47cdfd80614"
+}

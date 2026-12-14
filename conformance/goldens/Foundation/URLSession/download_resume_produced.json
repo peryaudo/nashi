@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLSession/download_resume_produced",
+  "records": [
+    {
+      "key": "producedToken",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "producedEmptyToken",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14bd78c6b343242b75d057dc6b472040eee33db3f3372d0903198bd098c6860c"
+}
