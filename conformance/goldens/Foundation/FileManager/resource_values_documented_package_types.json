@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/FileManager/resource_values_documented_package_types",
+  "records": [
+    {
+      "key": "app",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "plugin",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "rtfd",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "framework",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "mdimporter",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "wdgt",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "kth",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "bundle",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "txt",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "nashipackagecontrol",
+      "kind": "value",
+      "value": "false"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d284662ae83e7b0266f3adcb46e1cbfa3a1bc9d59abf627b00990dce6cdb37f"
+}

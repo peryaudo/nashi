@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/FileManager/resource_values_documented_packages_case",
+  "records": [
+    {
+      "key": "RtFd",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "FRAMEWORK",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "Kth",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "BuNdLe",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "TxT",
+      "kind": "value",
+      "value": "false"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2dff22e35248380cf69ffcb868ce67c88d88bd287c68163d3f214b9eab933e0"
+}
