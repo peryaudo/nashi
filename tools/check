@@ -6,7 +6,8 @@ The lint jobs start at once and run beside everything else; the build comes firs
 --build-tests), then the unit tests and the probes run at once. The probes are those of the
 modules the change affects, public and holdout (tools/conform --changed), with the smoke list
 conformance/SMOKE.txt when a foundational path changed. The self-tests of a tool run when the
-change touches the tools (TOOL_PATHS) and with FULL=1; nothing else narrows a run. Any number of
+change touches the tools (TOOL_PATHS) and with FULL=1; the unit tests run when the change touches
+what the package's tests build or read (UNIT_PATHS) and with FULL=1; nothing else narrows a run. Any number of
 runs may execute at once, one in each worktree. Prints the seconds and the machine's CPU
 utilization of each phase, and writes them to .build/check-phases.json, which harness/land reads.
 """
@@ -39,6 +40,10 @@ LINT = ["harness/adr-purpose", "tools/claudemd-check", INTEGRITY, LICENSE, "tool
         "harness/holdout-names-check", SIMILARITY]
 # The self-tests of the tools and judges, run when a path of TOOL_PATHS changed.
 TOOL_PATHS = re.compile(r"(tools/|harness/|\.claude/|Makefile|conformance/ProbeKit/|oracle/|fuzz/)")
+# What the unit tests of the package (Package.swift) build or read: its targets, the sources the
+# Nashi target is built from and the tools that build it.
+UNIT_PATHS = re.compile(r"(Sources/|ThirdParty/|toolchain/|conformance/ProbeKit/|oracle/OracleHost/|tools/api-usage/"
+                        r"|tools/swift-decls/|tools/build$|tools/check$|harness/env\.sh$|Package\.(swift|resolved)$)")
 TOOL_TESTS = ["python3 -B tools/api-usage/Tests/test_coverage.py", "tools/gen-registry --self-test", "tools/clone-apps --self-test", "conformance/ProbeKit/check-suites --self-test",
               "python3 harness/tests/test_api_docs_merge.py", "python3 harness/tests/test_lines_merge.py", "python3 harness/tests/test_appends_merge.py", "python3 harness/tests/test_adr_number.py", "python3 harness/tests/test_adr_purpose.py", "python3 harness/tests/test_long_run.py", "python3 harness/tests/test_next_work.py", "python3 harness/tests/test_oracle_goldens.py", "python3 harness/tests/test_findings_holdout.py", "python3 harness/tests/test_holdout_names_check.py", "python3 harness/tests/test_r2_exists.py", "python3 harness/tests/test_quarantined_probe_repair.py", "python3 harness/tests/test_thirdparty_similarity.py", "python3 harness/tests/test_dispatch.py", "python3 harness/tests/test_profiler.py",
               "python3 harness/tests/test_role_handoffs.py",
@@ -103,7 +108,7 @@ def main():
     smoke = full or any(FOUNDATIONAL.match(path) for path in changed)
     lint = LINT + (TOOL_TESTS if full or any(TOOL_PATHS.match(path) for path in changed) else []) \
         + (TOOLCHAIN_TESTS if full or any(path.startswith("toolchain/") for path in changed) else [])
-    after_build = [SUITES]
+    after_build = [SUITES] if full or any(UNIT_PATHS.match(path) for path in changed) else []
     if full or any(path.startswith(("tools/api-usage/", "apps/", "docs/api-usage.md")) for path in changed):
         after_build.append(API_USAGE)
     probes = None
@@ -112,8 +117,9 @@ def main():
         area = branch[len("item/"):].replace("_", "/", 1) if branch.startswith("item/") else ""
         probes = "tools/conform" + (" --changed " + ",".join(modules) if modules else "") + (" --smoke conformance/SMOKE.txt" if smoke else "") \
             + (" --area " + area if modules and os.path.isdir(os.path.join(WT, "conformance", "probes", area)) and area.count("/") == 1 else "")
-    print("make check: %d changed paths; probes of: %s%s; tool self-tests: %s" % (
-        len(changed), ", ".join(modules) or "no module", " and the smoke list" if smoke else "", "yes" if len(lint) > len(LINT) else "no"), flush=True)
+    print("make check: %d changed paths; probes of: %s%s; tool self-tests: %s; unit tests: %s" % (
+        len(changed), ", ".join(modules) or "no module", " and the smoke list" if smoke else "", "yes" if len(lint) > len(LINT) else "no",
+        "yes" if SUITES in after_build else "no"), flush=True)
 
     phases, results = {}, []
     began = time.monotonic()
