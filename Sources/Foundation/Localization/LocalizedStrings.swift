@@ -80,7 +80,7 @@ extension String {
             // Swift requires an appendInterpolation declaration to validate the conformance.
             @_spi(CompilerSupport)
             @available(*, unavailable, message: "Interpolated localization values are unsupported")
-            public mutating func appendInterpolation(_ value: Never) {
+            public mutating func appendInterpolation(_ values: Never...) {
                 nashiUnimplemented("String.LocalizationValue.StringInterpolation.appendInterpolation")
             }
         }
