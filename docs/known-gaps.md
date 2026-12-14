@@ -118,7 +118,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 
 ## Foundation/String
 
-`make conform FILTER=Foundation/String` reported **985/1132 PASS (147 FAIL)** on the Nashi target. None of the 496 probes listed for this area in `conformance/PASSING.txt` appeared among the failures. The enabled failures below are general text differences under ADR-0155 and ADR-0156.
+`make conform FILTER=Foundation/String` reported **984/1132 PASS (148 FAIL)** on the Nashi target. None of the 496 probes listed for this area in `conformance/PASSING.txt` appeared among the failures. The enabled failures below are general text differences under ADR-0155 and ADR-0156.
 
 - `canBeConverted(to:)`. Legacy encoding repertoire and decomposed inputs.
 
@@ -126,6 +126,10 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   - `canBeConverted_euc_jp_kana`
   - `canBeConverted_japanese_euc_symbols`
   - `canBeConverted_japanese_euc_values`
+
+- `caseInsensitiveCompare(_:)`. Vendored unlocalized ordering of an umlaut relative to Z.
+
+  - `caseInsensitiveCompare_umlaut_before_z`
 
 - `CharacterSet.alphanumerics`. Unicode general-category membership.
 
@@ -142,6 +146,10 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 - `CharacterSet.punctuationCharacters`. Unicode general-category membership.
 
   - `characterSet_punctuation_plane1`
+
+- `String.init(bytes:encoding:)`. Vendored Mac Roman byte mappings.
+
+  - `macOSRoman_decode_single_bytes`
 
 - `String.init(data:encoding:)` and `String.init(bytes:encoding:)`. ICU EUC-JP byte mappings and code sets.
 
@@ -291,11 +299,10 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   - `data_lossy_composed_then_sheva_windows1252`
   - `data_lossy_latin1_ascii_variant`
   - `data_lossy_mac_roman`
-  - `data_lossy_stacked_acute_macRoman`
   - `data_lossy_stacked_acute_windows1252`
-  - `data_lossy_stacked_diaeresis_acute_macRoman`
   - `data_lossy_stacked_diaeresis_acute_windows1252`
   - `data_lossy_windows_1252`
+  - `data_mac_roman`
   - `data_mac_roman_lossy_receivers`
   - `data_mac_roman_precomposed`
   - `data_non_lossy_ascii_receivers`
