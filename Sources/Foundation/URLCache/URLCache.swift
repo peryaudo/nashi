@@ -10,6 +10,7 @@ open class URLCache: NSObject, @unchecked Sendable {
     private struct Entry {
         let response: CachedURLResponse
         let size: Int
+        let policy: StoragePolicy
     }
 
     private struct DiskRecord {
@@ -20,6 +21,7 @@ open class URLCache: NSObject, @unchecked Sendable {
     private struct State {
         var memoryCapacity: Int
         var diskCapacity: Int
+        var directory: URL?
         var memoryUsage = 0
         var entries: [String: Entry] = [:]
         // Direct stores leave the disk tier empty (O5, O16).
@@ -33,6 +35,7 @@ open class URLCache: NSObject, @unchecked Sendable {
     private static let removalAccountingOverhead = 512
 
     private let state: Mutex<State>
+    private static let directoryEntries = Mutex<[URL: [String: Entry]]>([:])
     private static let sharedCache = Mutex(URLCache(memoryCapacity: 512_000,
                                                     diskCapacity: 10_000_000))
 
@@ -67,6 +70,8 @@ open class URLCache: NSObject, @unchecked Sendable {
     @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
     public convenience init(memoryCapacity: Int, diskCapacity: Int, directory: URL? = nil) {
         self.init(memoryCapacity: memoryCapacity, diskCapacity: diskCapacity, diskPath: directory?.path)
+        let directory = directory?.standardizedFileURL
+        state.withLock { $0.directory = directory }
     }
 
     private static func key(for request: URLRequest) -> String? {
@@ -79,32 +84,62 @@ open class URLCache: NSObject, @unchecked Sendable {
 
     open func cachedResponse(for request: URLRequest) -> CachedURLResponse? {
         guard let key = Self.key(for: request) else { return nil }
-        return state.withLock { $0.entries[key]?.response }
+        let (response, replaced) = state.withLock { state -> (CachedURLResponse?, Entry?) in
+            let local = state.entries[key]
+            guard let directory = state.directory, state.diskCapacity > 0 else {
+                return (local?.response, nil)
+            }
+            return Self.directoryEntries.withLock { directories in
+                guard let local else { return (directories[directory]?[key]?.response, nil) }
+                // O16 observes directory reuse after a successful lookup by the writer.
+                guard local.policy == .allowed, local.size < state.diskCapacity else {
+                    return (local.response, nil)
+                }
+                let replaced = directories[directory, default: [:]].updateValue(local, forKey: key)
+                return (local.response, replaced)
+            }
+        }
+        withExtendedLifetime(replaced) {}
+        return response
     }
 
     open func storeCachedResponse(_ cachedResponse: CachedURLResponse, for request: URLRequest) {
-        guard let key = Self.key(for: request), cachedResponse.storagePolicy != .notAllowed else { return }
-        let entry = Entry(response: cachedResponse, size: cachedResponse.data.count)
-        let previous = state.withLock { state -> Entry? in
-            guard entry.size < state.memoryCapacity else { return nil }
+        let policy = cachedResponse.storagePolicy
+        guard let key = Self.key(for: request), policy != .notAllowed else { return }
+        let entry = Entry(response: cachedResponse, size: cachedResponse.data.count, policy: policy)
+        let previous = state.withLock { state -> (Entry?, Entry?) in
+            guard entry.size < state.memoryCapacity else { return (nil, nil) }
             let oldSize = state.entries[key]?.size ?? 0
             let (usage, overflow) = (state.memoryUsage - oldSize).addingReportingOverflow(entry.size)
-            guard !overflow, usage <= state.memoryCapacity else { return nil }
+            guard !overflow, usage <= state.memoryCapacity else { return (nil, nil) }
             state.memoryUsage = usage
-            return state.entries.updateValue(entry, forKey: key)
+            return (state.entries.updateValue(entry, forKey: key),
+                    Self.removeDirectoryEntry(for: key, in: state.directory))
         }
         withExtendedLifetime(previous) {}
     }
 
+    private static func removeDirectoryEntry(for key: String, in directory: URL?) -> Entry? {
+        guard let directory else { return nil }
+        return directoryEntries.withLock { directories in
+            let removed = directories[directory]?.removeValue(forKey: key)
+            if directories[directory]?.isEmpty == true {
+                directories.removeValue(forKey: directory)
+            }
+            return removed
+        }
+    }
+
     open func removeCachedResponse(for request: URLRequest) {
         guard let key = Self.key(for: request) else { return }
-        let removed = state.withLock { state -> Entry? in
+        let removed = state.withLock { state -> (Entry?, Entry?) in
             state.diskRecords.removeValue(forKey: key)
-            guard let entry = state.entries.removeValue(forKey: key) else { return nil }
+            let shared = Self.removeDirectoryEntry(for: key, in: state.directory)
+            guard let entry = state.entries.removeValue(forKey: key) else { return (nil, shared) }
             // Individual removal debits the payload and a fixed overhead (O12).
             state.memoryUsage -= entry.size
             state.memoryUsage -= Self.removalAccountingOverhead
-            return entry
+            return (entry, shared)
         }
         withExtendedLifetime(removed) {}
     }
@@ -123,7 +158,10 @@ open class URLCache: NSObject, @unchecked Sendable {
             state.entries = [:]
             state.memoryUsage = 0
             state.diskRecords.removeAll()
-            return entries
+            let shared = state.directory.flatMap { directory in
+                Self.directoryEntries.withLock { $0.removeValue(forKey: directory) }
+            }
+            return (entries, shared)
         }
         withExtendedLifetime(removed) {}
     }

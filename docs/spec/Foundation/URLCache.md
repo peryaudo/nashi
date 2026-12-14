@@ -274,13 +274,14 @@ in this area.
 - O14: The `remove_since_*` goldens preserve both entries and their usage even for dates
   before storage and for the tested HTTP Date header. This differs from D10 for those entries.
   Nashi applies the date cutoff to its disk records and reports the sum of their sizes.
-  Its direct storage path leaves the disk tier empty, as in the observations in O5 and O16.
+  The O5 observation records zero disk usage after direct storage.
 - O15: The `shrink_memory_*` goldens retain entries and usage after a reduction, including
   to zero, contrary to D12. The `shrink_disk_*` goldens start and finish with no hits or usage.
 - O16: `directory_reopen` records misses in all caches, including the original disk-only cache.
-  `directory_reopen_after_hit` checks whether a second cache over the same directory can find an
-  entry when the writer has enough memory to keep it, both while the writer lives and after
-  reopening the cache. This case awaits oracle observation.
+  `directory_reopen_after_hit` records a writer hit, a hit in a second cache created before the
+  store, and a hit in a cache reopened after the writer is released. All three use the same
+  explicit directory in one process. Nashi makes an eligible entry available to other caches
+  in the process after the writer's lookup.
 - O17: The `response_*` constructor goldens preserve response identity and data, distinguish
   nil from empty user info, and preserve the supplied policy and fields.
 - O18: The three `equality_*` goldens record unequal objects and hashes for distinct
@@ -295,8 +296,11 @@ in this area.
 - Compare consecutive inserts whose total size exceeds capacity, replacement with a larger
   response and lookups before subsequent inserts to determine eviction. The implementation
   rejects inserts that exceed the remaining budget.
+- With an explicit directory and an allowed entry that fits in memory, look up the entry in a
+  second cache before the writer's first lookup. Record the result, directory existence, and
+  disk usage before and after both lookups. Reopen in a separate process to check persistence.
 - Test disk-only caches across capacities, payload sizes and wait intervals, checking storage
-  and reopening. The implementation supports the observed direct memory store.
+  and reopening.
 - Inspect archive keys and decode a fixed simulator archive to determine cross-platform
   compatibility. O19 establishes local round trips for the tested types.
 - U21: An argument-less initializer has no documented declaration.
