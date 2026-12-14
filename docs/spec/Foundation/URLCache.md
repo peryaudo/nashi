@@ -5,9 +5,7 @@ Spec memo for the class `URLCache` with its nested enumeration `StoragePolicy`, 
 `CachedURLResponse` (PROMPT.md §7.6 step 2, ADR-0142). Every statement under "Documented
 behavior" is an own-words summary of the cited page; nothing is quoted. What Apple's open-source
 repositories say is under "What Apple's open source states" and is repeated as an Unspecified
-item, since it describes another platform's implementation and not the simulator. No golden exists
-yet for this area: there are no "Oracle answers", and every point a probe must settle is listed
-under "Unspecified" and "Not probed". The item's scope is the cache used directly, with no access
+item, since it describes another platform's implementation and not the simulator. The item's scope is the cache used directly, with no access
 to a network: no `URLSession` and no data task.
 
 ## Sources
@@ -92,13 +90,10 @@ Left out, with the reason:
 
 ## What Nashi declares
 
-`Sources/Foundation/URLCache/URLCache.swift`: `URLCache` (Objective-C name `NSURLCache`,
-`@unchecked Sendable`), its `StoragePolicy` (`@objc` enumeration of `UInt`, cases in page order),
-and `CachedURLResponse` (Objective-C name `NSCachedURLResponse`, `NSSecureCoding`, `NSCopying`,
-`@unchecked Sendable`). Every body is `nashiUnimplemented("<Type.member>")`. The `@NSCopying`
-attribute of `response` cannot be spelled on a computed property; the declaration is a read-only
-`open var`. The enumeration's raw values in the declaration are the implicit ones and are not a
-claim (U1); the implementer sets them from the golden.
+The implementation is in `Sources/Foundation/URLCache/URLCache.swift`. The Objective-C class
+names are `NSURLCache` and `NSCachedURLResponse`. Both classes use unchecked Sendable
+conformance. The Swift storage policy preserves unnamed UInt values through RawRepresentable
+(O1). The read-only response property retains the original response object (O17).
 
 ## Documented behavior
 
@@ -233,29 +228,64 @@ Each item names the observation that tells the open answers apart.
 
 ## Oracle answers
 
-None yet: the oracle has not run for this area.
+The numbered answers correspond to the questions above. Probe names refer to public goldens
+in this area.
+
+- O1: `storage_policy_raw_values` records 0, 1 and 2 and preserves unnamed value 3.
+  `storage_policy_invalid_max` records a non-nil result for UInt.max.
+- O2: `shared_identity` records 512,000 memory bytes, 10,000,000 disk bytes and stable
+  get and set identity. `shared_restore_identity` also verifies restoration.
+- O3: The initializer and setter goldens preserve the tested memory capacities, including -1.
+  `init_directory_negative`, `init_diskPath_negative`, `init_directory_positive` and
+  `init_diskPath_positive` record 20 MiB for disk input -1 or 1,024. The positive and
+  negative disk setter goldens record zero for those inputs from an initial capacity of zero.
+  Zero and 10 MiB read back unchanged.
+- O4: `init_directory_creation` and `init_relative_disk_path` observe no directory at
+  initialization or after a store, contrary to D6 for that relative path.
+  `init_default_directory_usable` records a hit.
+- O5: `usage_fresh_and_stored` records zero initial usage, 1,000 memory bytes for 1,000
+  bytes of data and zero disk usage both immediately and after a run-loop turn.
+- O6: `stored_response_round_trip` preserves identity and all inspected fields.
+- O7 and O8: The two `store_notAllowed_*` goldens record misses and unchanged usage.
+  The two `store_allowedInMemoryOnly_*` goldens record hits and account for the data bytes,
+  with zero disk usage and a miss in the second cache.
+- O9: The `lookup_key_*` goldens distinguish scheme, port, path, query and fragment.
+  Host case, method, header, policy and timeout changes preserve the hit.
+- O10: The `store_*` goldens for plain, file, custom scheme, empty, POST, HTTP 200/404/500
+  and no-store responses all record hits. D13 describes loading through a session.
+- O11: `equal_memory_only`, `oversize_memory_only` and `oversize_with_disk` record misses
+  and zero usage.
+- O12: `remove_one` records that only the selected entry disappears, with memory usage
+  changing from 400 to -312. `remove_missing` records no change.
+- O13: `remove_all` and `remove_all_empty` record no hits and zero usage after clearing.
+- O14: The `remove_since_*` goldens preserve both entries and their usage even for dates
+  before storage and for the tested HTTP Date header. This differs from D10 for those entries.
+- O15: The `shrink_memory_*` goldens retain entries and usage after a reduction, including
+  to zero, contrary to D12. The `shrink_disk_*` goldens start and finish with no hits or usage.
+- O16: `directory_reopen` records misses in all caches, including the original disk-only cache.
+- O17: The `response_*` constructor goldens preserve response identity and data, distinguish
+  nil from empty user info, and preserve the supplied policy and fields.
+- O18: The three `equality_*` goldens record unequal objects and hashes for distinct
+  instances, including those initialized with equal values.
+- O19: The three `coding_*` goldens record secure-coding support and round-trip the inspected
+  fields, including the distinction between nil and empty user info.
+- O20: The three `copy_*` goldens record receiver identity.
+- O22: `cache_description_prefix` and `response_description_prefix` record a matching prefix.
 
 ## Not probed
 
-Everything in U1 to U23. Out of scope for the item: the data-task members, loading through a
-session and the cache policies of requests, purging by the system, and the concurrent race D2
-names. A probe of this area must make its own cache over a directory below a temporary directory
-it creates, and remove it at the end, so that `shared` and earlier runs do not leak into its
-answers; probes that read `shared` record only identity and the values read at start.
-
-## Probe coverage before the oracle run
-
-The public suite links compile probes for the documented request-based API, cached-response
-members, storage policy and conformances. The two type entries retain their TypeIndex compile
-probes. The data-task overloads remain outside this area's direct-cache tests.
-
-The behavioral probes cover U1–U20 and U22. They record capacities and usage, separate the request
-key differences, and exercise policy filtering, removal, capacity reductions, and reopening the
-same cache directory. Cached-response probes inspect constructor defaults, equality, copying, and
-secure coding. The holdout samples the same public behaviors with other inputs in
-`conformance/holdout/`.
-
-For U21, no official page documents a zero-argument initializer for this class. The probes use
-the documented capacity initializers, including the directory initializer with its default
-argument. For U23, the disk-path signature has a compile probe. A compile golden records build
-success and cannot settle whether the compiler issued a warning.
+- U3: Sweep disk capacities between 1,024 and 10 MiB and repeat small assignments from a
+  nonzero capacity to determine normalization. The implementation retains nonnegative byte
+  counts and uses the observed initialization default for negative capacities.
+- U12: Measure the debit for removal across multiple payload lengths with fixed metadata,
+  then vary URL, headers and user info independently. The implementation debits the data length.
+- Compare consecutive inserts whose total size exceeds capacity, replacement with a larger
+  response and lookups before subsequent inserts to determine eviction. The implementation
+  rejects inserts that exceed the remaining budget.
+- Test disk-only caches across capacities, payload sizes and wait intervals, checking storage
+  and reopening. The implementation supports the observed direct memory store.
+- Inspect archive keys and decode a fixed simulator archive to determine cross-platform
+  compatibility. O19 establishes local round trips for the tested types.
+- U21: An argument-less initializer has no documented declaration.
+- U23: The disk-path compile golden records success. Warning text requires compiler diagnostics.
+- Data tasks, loading through a session, system purging and concurrent races are outside the item.

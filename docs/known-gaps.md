@@ -406,3 +406,4 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
   | `lists_locale_inventory_spellOut_26` | `spellOut` | `ff_Adlm_SL` |
   | `lists_locale_inventory_spellOut_27` | `spellOut` | `bs_Cyrl`, `ff_Adlm_SN` |
   | `lists_locale_inventory_spellOut_28` | `spellOut` | `bs_Cyrl_BA` |
+- 2026-12-14 `Foundation/URLCache` (four public target failures): `init_directory_positive`, `init_diskPath_positive` and `set_disk_capacity_positive` observe different normalization for a 1,024-byte disk capacity at initialization and assignment. The transition and behavior on assignment from a nonzero capacity need additional oracle measurements. `remove_one` observes a debit of 712 bytes for a 200-byte entry. The relationship between the debit, payload and metadata needs additional oracle measurements. See O3, O12 and “Not probed” in the memo.

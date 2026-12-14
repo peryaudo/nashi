@@ -1,23 +1,37 @@
 // SPDX-License-Identifier: Apache-2.0
-// URLCache, its StoragePolicy and CachedURLResponse, declared from
-// https://developer.apple.com/documentation/foundation/urlcache,
-// https://developer.apple.com/documentation/foundation/cachedurlresponse and their member pages
-// (docs/spec/Foundation/URLCache.md, "What Nashi declares"). The raw values of StoragePolicy are
-// open (U1 of the memo). The three members that take a URLSessionDataTask are not declared: the
-// target has no URLSessionDataTask (docs/known-gaps.md).
+// Simulator observations are recorded in docs/spec/Foundation/URLCache.md.
 
 import ObjectiveC
 import FoundationEssentials
-internal import NashiRuntime
+internal import Synchronization
 
 @objc(NSURLCache)
 open class URLCache: NSObject, @unchecked Sendable {
+    private struct Entry {
+        let response: CachedURLResponse
+        let size: Int
+    }
+
+    private struct State {
+        var memoryCapacity: Int
+        var diskCapacity: Int
+        var memoryUsage = 0
+        var entries: [String: Entry] = [:]
+    }
+
+    private let state: Mutex<State>
+    private static let sharedCache = Mutex(URLCache(memoryCapacity: 512_000,
+                                                    diskCapacity: 10_000_000))
+
     open class var shared: URLCache {
-        get {
-            nashiUnimplemented("URLCache.shared")
-        }
+        get { sharedCache.withLock { $0 } }
         set {
-            nashiUnimplemented("URLCache.shared")
+            let previous = sharedCache.withLock { cache in
+                let previous = cache
+                cache = newValue
+                return previous
+            }
+            withExtendedLifetime(previous) {}
         }
     }
 
@@ -27,110 +41,148 @@ open class URLCache: NSObject, @unchecked Sendable {
     @available(watchOS, introduced: 2.0, deprecated: 27.3)
     @available(visionOS, introduced: 1.0, deprecated: 27.3)
     public init(memoryCapacity: Int, diskCapacity: Int, diskPath path: String?) {
-        nashiUnimplemented("URLCache.init(memoryCapacity:diskCapacity:diskPath:)")
+        state = Mutex(State(memoryCapacity: memoryCapacity,
+                            diskCapacity: diskCapacity < 0 ? 20 * 1024 * 1024 : diskCapacity))
+        super.init()
     }
 
     @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
     public convenience init(memoryCapacity: Int, diskCapacity: Int, directory: URL? = nil) {
-        nashiUnimplemented("URLCache.init(memoryCapacity:diskCapacity:directory:)")
+        self.init(memoryCapacity: memoryCapacity, diskCapacity: diskCapacity, diskPath: directory?.path)
+    }
+
+    private static func key(for request: URLRequest) -> String? {
+        guard let url = request.url,
+              var components = URLComponents(url: url, resolvingAgainstBaseURL: true)
+        else { return nil }
+        components.percentEncodedHost = components.percentEncodedHost?.lowercased()
+        return components.string
     }
 
     open func cachedResponse(for request: URLRequest) -> CachedURLResponse? {
-        nashiUnimplemented("URLCache.cachedResponse(for:)")
+        guard let key = Self.key(for: request) else { return nil }
+        return state.withLock { $0.entries[key]?.response }
     }
 
     open func storeCachedResponse(_ cachedResponse: CachedURLResponse, for request: URLRequest) {
-        nashiUnimplemented("URLCache.storeCachedResponse(_:for:)")
+        guard let key = Self.key(for: request), cachedResponse.storagePolicy != .notAllowed else { return }
+        let entry = Entry(response: cachedResponse, size: cachedResponse.data.count)
+        let previous = state.withLock { state -> Entry? in
+            guard entry.size < state.memoryCapacity else { return nil }
+            let oldSize = state.entries[key]?.size ?? 0
+            let (usage, overflow) = (state.memoryUsage - oldSize).addingReportingOverflow(entry.size)
+            guard !overflow, usage <= state.memoryCapacity else { return nil }
+            state.memoryUsage = usage
+            return state.entries.updateValue(entry, forKey: key)
+        }
+        withExtendedLifetime(previous) {}
     }
 
     open func removeCachedResponse(for request: URLRequest) {
-        nashiUnimplemented("URLCache.removeCachedResponse(for:)")
+        guard let key = Self.key(for: request) else { return }
+        let removed = state.withLock { state -> Entry? in
+            guard let entry = state.entries.removeValue(forKey: key) else { return nil }
+            state.memoryUsage -= entry.size
+            return entry
+        }
+        withExtendedLifetime(removed) {}
     }
 
     @available(iOS 8.0, macOS 10.10, *)
     open func removeCachedResponses(since date: Date) {
-        nashiUnimplemented("URLCache.removeCachedResponses(since:)")
+        // O14: date-based removal leaves the directly stored memory entries in place.
     }
 
     open func removeAllCachedResponses() {
-        nashiUnimplemented("URLCache.removeAllCachedResponses()")
+        let removed = state.withLock { state in
+            let entries = state.entries
+            state.entries = [:]
+            state.memoryUsage = 0
+            return entries
+        }
+        withExtendedLifetime(removed) {}
     }
 
-    open var currentDiskUsage: Int {
-        nashiUnimplemented("URLCache.currentDiskUsage")
-    }
+    open var currentDiskUsage: Int { 0 }
 
     open var diskCapacity: Int {
-        get {
-            nashiUnimplemented("URLCache.diskCapacity")
-        }
-        set {
-            nashiUnimplemented("URLCache.diskCapacity")
-        }
+        get { state.withLock { $0.diskCapacity } }
+        set { state.withLock { $0.diskCapacity = max(0, newValue) } }
     }
 
-    open var currentMemoryUsage: Int {
-        nashiUnimplemented("URLCache.currentMemoryUsage")
-    }
+    open var currentMemoryUsage: Int { state.withLock { $0.memoryUsage } }
 
     open var memoryCapacity: Int {
-        get {
-            nashiUnimplemented("URLCache.memoryCapacity")
-        }
-        set {
-            nashiUnimplemented("URLCache.memoryCapacity")
-        }
+        get { state.withLock { $0.memoryCapacity } }
+        set { state.withLock { $0.memoryCapacity = newValue } }
     }
 }
 
 extension URLCache {
-    @objc public enum StoragePolicy: UInt, Sendable, BitwiseCopyable {
-        case allowed
-        case allowedInMemoryOnly
-        case notAllowed
+    // O1: the NSUInteger-backed policy preserves unnamed raw values.
+    @frozen public struct StoragePolicy: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public static let allowed = StoragePolicy(rawValue: 0)!
+        public static let allowedInMemoryOnly = StoragePolicy(rawValue: 1)!
+        public static let notAllowed = StoragePolicy(rawValue: 2)!
+
+        public let rawValue: UInt
+
+        public init?(rawValue: UInt) {
+            self.rawValue = rawValue
+        }
     }
 }
 
 @objc(NSCachedURLResponse)
 open class CachedURLResponse: NSObject, NSSecureCoding, NSCopying, @unchecked Sendable {
+    private let storedResponse: URLResponse
+    private let storedData: Data
+    private let storedUserInfo: [AnyHashable: Any]?
+    private let storedPolicy: URLCache.StoragePolicy
+
     public init(response: URLResponse, data: Data) {
-        nashiUnimplemented("CachedURLResponse.init(response:data:)")
+        storedResponse = response
+        storedData = data
+        storedUserInfo = nil
+        storedPolicy = .allowed
+        super.init()
     }
 
     public init(response: URLResponse, data: Data, userInfo: [AnyHashable: Any]? = nil,
                 storagePolicy: URLCache.StoragePolicy) {
-        nashiUnimplemented("CachedURLResponse.init(response:data:userInfo:storagePolicy:)")
+        storedResponse = response
+        storedData = data
+        storedUserInfo = userInfo
+        storedPolicy = storagePolicy
+        super.init()
     }
 
     public required init?(coder: NSCoder) {
-        nashiUnimplemented("CachedURLResponse.init(coder:)")
+        guard coder.allowsKeyedCoding,
+              let response = coder.decodeObject(of: URLResponse.self, forKey: "response"),
+              let data = coder.decodeObject(of: NSData.self, forKey: "data"),
+              let policy = URLCache.StoragePolicy(rawValue: UInt(bitPattern: coder.decodeInteger(forKey: "policy")))
+        else { return nil }
+        storedResponse = response
+        storedData = data as Data
+        storedPolicy = policy
+        storedUserInfo = coder.decodePropertyList(forKey: "userInfo") as? [AnyHashable: Any]
+        super.init()
     }
 
-    open class var supportsSecureCoding: Bool {
-        nashiUnimplemented("CachedURLResponse.supportsSecureCoding")
-    }
+    open class var supportsSecureCoding: Bool { true }
 
     open func encode(with coder: NSCoder) {
-        nashiUnimplemented("CachedURLResponse.encode(with:)")
+        coder.encode(storedResponse, forKey: "response")
+        coder.encode(storedData as NSData, forKey: "data")
+        coder.encode(Int(bitPattern: storedPolicy.rawValue), forKey: "policy")
+        coder.encode(storedUserInfo, forKey: "userInfo")
     }
 
-    open func copy(with zone: NSZone? = nil) -> Any {
-        nashiUnimplemented("CachedURLResponse.copy(with:)")
-    }
+    open func copy(with zone: NSZone? = nil) -> Any { self }
 
-    open var response: URLResponse {
-        nashiUnimplemented("CachedURLResponse.response")
-    }
-
-    open var data: Data {
-        nashiUnimplemented("CachedURLResponse.data")
-    }
-
-    open var userInfo: [AnyHashable: Any]? {
-        nashiUnimplemented("CachedURLResponse.userInfo")
-    }
-
-    open var storagePolicy: URLCache.StoragePolicy {
-        nashiUnimplemented("CachedURLResponse.storagePolicy")
-    }
+    open var response: URLResponse { storedResponse }
+    open var data: Data { storedData }
+    open var userInfo: [AnyHashable: Any]? { storedUserInfo }
+    open var storagePolicy: URLCache.StoragePolicy { storedPolicy }
 }
