@@ -235,11 +235,14 @@ in this area.
   `storage_policy_invalid_max` records a non-nil result for UInt.max.
 - O2: `shared_identity` records 512,000 memory bytes, 10,000,000 disk bytes and stable
   get and set identity. `shared_restore_identity` also verifies restoration.
-- O3: The initializer and setter goldens preserve the tested memory capacities, including -1.
-  `init_directory_negative`, `init_diskPath_negative`, `init_directory_positive` and
-  `init_diskPath_positive` record 20 MiB for disk input -1 or 1,024. The positive and
-  negative disk setter goldens record zero for those inputs from an initial capacity of zero.
-  Zero and 10 MiB read back unchanged.
+- O3: Initializers and setters preserve the tested memory capacities, including -1.
+  The negative initializer goldens record 20 MiB for a disk input of -1.
+  Both `disk_capacity_directory_sweep` and `disk_capacity_disk_path_sweep` record zero
+  for zero, 20 MiB for positive sampled inputs up through 15,000, and the supplied
+  capacity at 15,001 and larger sampled inputs. Both
+  `disk_capacity_setter_from_zero` and `disk_capacity_setter_from_ten_mib` record
+  that -1 and tested positive assignments through 5,242,879 preserve the previous
+  capacity. Zero and the tested assignments from 5,242,880 upward take effect.
 - O4: `init_directory_creation` and `init_relative_disk_path` observe no directory at
   initialization or after a store, contrary to D6 for that relative path.
   `init_default_directory_usable` records a hit.
@@ -256,7 +259,11 @@ in this area.
 - O11: `equal_memory_only`, `oversize_memory_only` and `oversize_with_disk` record misses
   and zero usage.
 - O12: `remove_one` records that only the selected entry disappears, with memory usage
-  changing from 400 to -312. `remove_missing` records no change.
+  changing from 400 to -312. `remove_memory_payload_sweep` records a debit equal to
+  the selected payload size plus 512 bytes for payloads of 0, 1, 200 and 1,000 bytes.
+  `remove_memory_metadata_variations` records the same 712-byte debit for a 200-byte
+  payload across the tested URL length, headers and user info variations.
+  `remove_missing` records no change.
 - O13: `remove_all` and `remove_all_empty` record no hits and zero usage after clearing.
 - O14: The `remove_since_*` goldens preserve both entries and their usage even for dates
   before storage and for the tested HTTP Date header. This differs from D10 for those entries.
@@ -271,19 +278,6 @@ in this area.
   fields, including the distinction between nil and empty user info.
 - O20: The three `copy_*` goldens record receiver identity.
 - O22: `cache_description_prefix` and `response_description_prefix` record a matching prefix.
-
-## Follow-up probes awaiting oracle observations
-
-- U3: The disk-capacity sweeps exercise both initializers and assignments on independent
-  caches created with 0 or 10 MiB of disk capacity. They sample 0, 1 byte, 64 KiB, 256 KiB,
-  512 KiB, 1 MiB, 2 MiB and 10 MiB. Where consecutive samples differ in normalization,
-  bounded bisection records adjacent inputs with different readback rules. The setter
-  also tests -1 and records the capacity before and after every recorded assignment.
-  Transitions that leave the sampled endpoints under the same rule require denser sampling.
-- U12: The removal probes vary payload length across 0, 1, 200 and 1,000 bytes with
-  fixed metadata and a fixed 200-byte companion entry. At 200 bytes they also vary URL
-  length, response headers and user info independently. Each trial records memory usage
-  and the lookup results for both entries before and after removal.
 
 ## Not probed
 

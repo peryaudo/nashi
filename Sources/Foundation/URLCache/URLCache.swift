@@ -19,6 +19,12 @@ open class URLCache: NSObject, @unchecked Sendable {
         var entries: [String: Entry] = [:]
     }
 
+    // Disk initialization and assignment use different limits (O3).
+    private static let minimumInitialDiskCapacity = 15_001
+    private static let defaultDiskCapacity = 20 * 1024 * 1024
+    private static let minimumAssignedDiskCapacity = 5 * 1024 * 1024
+    private static let removalAccountingOverhead = 512
+
     private let state: Mutex<State>
     private static let sharedCache = Mutex(URLCache(memoryCapacity: 512_000,
                                                     diskCapacity: 10_000_000))
@@ -41,8 +47,13 @@ open class URLCache: NSObject, @unchecked Sendable {
     @available(watchOS, introduced: 2.0, deprecated: 27.3)
     @available(visionOS, introduced: 1.0, deprecated: 27.3)
     public init(memoryCapacity: Int, diskCapacity: Int, diskPath path: String?) {
-        state = Mutex(State(memoryCapacity: memoryCapacity,
-                            diskCapacity: diskCapacity < 0 ? 20 * 1024 * 1024 : diskCapacity))
+        let initialDiskCapacity: Int
+        if diskCapacity == 0 || diskCapacity >= Self.minimumInitialDiskCapacity {
+            initialDiskCapacity = diskCapacity
+        } else {
+            initialDiskCapacity = Self.defaultDiskCapacity
+        }
+        state = Mutex(State(memoryCapacity: memoryCapacity, diskCapacity: initialDiskCapacity))
         super.init()
     }
 
@@ -82,7 +93,9 @@ open class URLCache: NSObject, @unchecked Sendable {
         guard let key = Self.key(for: request) else { return }
         let removed = state.withLock { state -> Entry? in
             guard let entry = state.entries.removeValue(forKey: key) else { return nil }
+            // Individual removal debits the payload and a fixed overhead (O12).
             state.memoryUsage -= entry.size
+            state.memoryUsage -= Self.removalAccountingOverhead
             return entry
         }
         withExtendedLifetime(removed) {}
@@ -107,7 +120,10 @@ open class URLCache: NSObject, @unchecked Sendable {
 
     open var diskCapacity: Int {
         get { state.withLock { $0.diskCapacity } }
-        set { state.withLock { $0.diskCapacity = max(0, newValue) } }
+        set {
+            guard newValue == 0 || newValue >= Self.minimumAssignedDiskCapacity else { return }
+            state.withLock { $0.diskCapacity = newValue }
+        }
     }
 
     open var currentMemoryUsage: Int { state.withLock { $0.memoryUsage } }
