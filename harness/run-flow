@@ -213,6 +213,7 @@ class Driver:
             raise Stuck("an open goal point names a holdout probe")
         patch, commits = self.branch_evidence(directory)
         self.journal.checkpoint(phase, self.goal_digest, patch, commits, points, work_result)
+        # Completion log record: harness/item-result.md, version 1.
         self.log(f"completed phase {phase} goal {self.goal_digest} patch-id {patch or '(empty)'}")
 
     def finish_journal(self, result):
@@ -563,8 +564,15 @@ class Driver:
 
     def public_probe_additions(self, directory, before, area):
         pathspec = f":(glob)conformance/probes/{area}/*.swift"
-        return bool(self.start_git(directory, "diff", "--name-only", "-z", "--no-renames",
-                                   "--diff-filter=A", before, "HEAD", "--", pathspec).stdout)
+        paths = self.start_git(directory, "diff", "--name-only", "-z", "--no-renames",
+                               "--diff-filter=A", before, "HEAD", "--", pathspec).stdout
+        probes = []
+        for path in paths.split("\0")[:-1]:
+            match = re.fullmatch(rf"conformance/probes/({re.escape(area)}/[A-Za-z0-9_]+)\.swift", path)
+            if not match or not self.existing_public_probe(directory, "HEAD", match[1]):
+                raise HarnessDefect(f"invalid public probe addition for {area}")
+            probes.append(match[1])
+        return probes
 
     def read_holdout_names(self, directory):
         try:

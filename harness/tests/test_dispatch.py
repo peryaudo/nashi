@@ -151,12 +151,16 @@ if role == "implementer":
         os.unlink(path)
     elif "move" in how:
         subprocess.run(["git", "-C", wt, "mv", "--", how["move"], path], check=True)
+    elif "contents" in how:
+        with open(path, "w") as f:
+            f.write(how["contents"])
     elif how.get("resolve") != "commit":
         with open(path, "a") as f:
             f.write("x\n")
     if not how.get("uncommitted") and how.get("resolve") not in ("drop", "rebase"):
         subprocess.run(["git", "-C", wt, "add", "--", path], check=True)
-        subprocess.run(["git", "-C", wt, "commit", "-q", "-m", "implement"], check=True)
+        options = ["--allow-empty"] if how.get("allowEmpty") else []
+        subprocess.run(["git", "-C", wt, "commit", "-q", *options, "-m", "implement"], check=True)
     if how.get("failAfterWrite"):
         sys.exit(how["failAfterWrite"])
 if role == "spec-author" and (path := how.get("align")):
@@ -3213,6 +3217,7 @@ echo '{{"sources":true,"listed":["{ITEM}"]}}'
 """, 0o755)
         write(root / "harness/oracle-request", "#!/bin/sh\necho '{\"id\":\"job\"}'\n", 0o755)
         write(root / "harness/commit-goldens", "#!/bin/sh\nexit 0\n", 0o755)
+        self.covering_probe("PASS", commit=False)
         # Inject only the failures. Once exhausted, let the real land merge the item.
         (root / "harness/land").rename(root / "harness/real-land")
         write(root / "harness/land", """#!/usr/bin/env python3
@@ -3268,8 +3273,9 @@ else:
             (wt / name).write_text("left behind")
     os.execv("harness/real-land", ["harness/real-land", *sys.argv[1:]])
 """, 0o755)
-        git(self.root, "add", "--", "BACKLOG.md", "harness", "conformance")
-        git(self.root, "commit", "-qm", "script landing failures", "--", "BACKLOG.md", "harness", "conformance")
+        paths = ("BACKLOG.md", "harness", "conformance", "tools/conform")
+        git(self.root, "add", "--", *paths)
+        git(self.root, "commit", "-qm", "script landing failures", "--", *paths)
         self.dispatcher = self.load_script("tools/dispatch")
         self.run_dir = Path(self.dispatcher.RUNS, ITEM.replace("/", "_"))
 
@@ -3648,25 +3654,46 @@ fi
         self.assert_route(self.clean + (self.repair + self.clean) * 2)
         self.assert_holdout_privacy(name, result)
 
-    def covering_probe(self, result):
+    def covering_probe(self, result, *, pass_after=None, commit=True):
         # Filtered public JSON verdict, version 1 (tools/comparator/README.md).
         probe = f"{ITEM}/p"
-        write(Path(self.root, "tools/conform"), f"""#!/bin/sh
-if [ "$*" = "--goldens" ]; then exit 0; fi
-[ "$*" = "--no-write --json --filter {probe}" ] || exit 2
-branch=$(git branch --show-current) || exit 2
-[ "$branch" = "item/{ITEM.replace('/', '_')}" ] || exit 2
-printf '%s\\n' 'comparator progress' '{json.dumps(dict(mode="plain", ok=result == "PASS", probes=[
-    dict(id=probe, result=result, details=[])
-]), indent=1)}'
-exit {0 if result == "PASS" else 1}
-""", 0o755)
-        git(self.root, "commit", "-qm", "script covering probe verdict", "--", "tools/conform")
+        path = Path(self.root, "tools/conform")
+        script = f"""#!/usr/bin/env python3
+import json, subprocess, sys
+from pathlib import Path
+
+args = sys.argv[1:]
+if args == ["--goldens"]:
+    sys.exit(0)
+if len(args) != 4 or args[:3] != ["--no-write", "--json", "--filter"]:
+    sys.exit(2)
+probe = args[3]
+expected = {probe!r}
+if probe != expected and not probe.startswith("{ITEM}/public_"):
+    sys.exit(2)
+if not Path(f"conformance/probes/{{probe}}.swift").is_file():
+    sys.exit(2)
+branch = subprocess.check_output(["git", "branch", "--show-current"], text=True).strip()
+if branch != "item/{ITEM.replace('/', '_')}":
+    sys.exit(2)
+result = {result!r}
+if (limit := {pass_after!r}) is not None and Path("Sources/demo.txt").read_text().count("x") >= limit:
+    result = "PASS"
+print("comparator progress")
+print(json.dumps(dict(mode="plain", ok=result == "PASS", probes=[
+    dict(id=probe, result=result, details=["observed fixture mismatch"] if result == "FAIL" else [])
+]), indent=1))
+sys.exit(0 if result == "PASS" else 1)
+"""
+        if path.read_text() != script:
+            write(path, script, 0o755)
+            if commit:
+                git(self.root, "commit", "-qm", "script covering probe verdict", "--", "tools/conform")
         return dict(areas=[], coveringProbes=[probe], summary="The behavior already has public coverage.")
 
     def test_holdout_repair_routes_a_failing_covering_probe_to_the_implementer(self):
         name = Path(HELD).stem
-        self.arrange_holdout_author(self.covering_probe("FAIL"))
+        self.arrange_holdout_author(self.covering_probe("FAIL", pass_after=2))
         result = self.run_item([self.holdout_failure(name)])
         self.assertEqual(result["status"], "landed", result)
         self.assert_route(self.clean + ["Spec and probes", "probe-author", "Oracle"] + self.clean)
@@ -3676,6 +3703,41 @@ exit {0 if result == "PASS" else 1}
         self.assertIn("passing-probe ratchet", worker["task"])
         self.assertNotIn(".holdout-names-landing-", worker["task"])
         self.assert_holdout_privacy(name, result)
+
+    def test_landing_repair_rejudges_named_probe_until_it_passes(self):
+        name = Path(HELD).stem
+        self.arrange_holdout_author(self.covering_probe("FAIL", pass_after=3))
+        result = self.run_item([self.holdout_failure(name)])
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_route(self.clean + ["Spec and probes", "probe-author", "Oracle"]
+                          + self.work + self.review + self.clean)
+        retry, _ = self.calls()[-2:]
+        self.assertIn('"observed fixture mismatch"', retry["task"])
+        self.assertIn(f'"id": "{ITEM}/p"', retry["task"])
+        self.assert_holdout_privacy(name, result)
+
+    def test_landing_repair_rejudges_new_public_probe(self):
+        name = Path(HELD).stem
+        self.covering_probe("FAIL", pass_after=3)
+        self.arrange_holdout_author(dict(areas=[ITEM], addPublic="public_observation"))
+        result = self.run_item([self.holdout_failure(name)])
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_route(self.clean + self.repair + self.work + self.review + self.clean)
+        retry, _ = self.calls()[-2:]
+        self.assertIn(f'"id": "{ITEM}/public_observation"', retry["task"])
+        self.assertIn('"observed fixture mismatch"', retry["task"])
+        self.assert_holdout_privacy(name, result)
+
+    def test_landing_repair_returns_saved_output_for_a_failed_patch(self):
+        self.scenario({"implementer": {"turns": [{}, {"contents": "x\n", "allowEmpty": True}, {}]}})
+        result = self.run_item([self.check])
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_route(self.clean + self.work + self.review + self.clean)
+        retry, _ = self.calls()[-2:]
+        signature, = self.run_dir.glob("*.judge.units.json")
+        saved = signature.with_name(signature.name.removesuffix(".units.json") + ".out")
+        self.assertIn(f"saved judge output at {saved}", retry["task"])
+        self.assertIn(f"RATCHET {ITEM}/demo is listed", saved.read_text())
 
     def test_holdout_repair_requests_goldens_after_passing_coverage_and_a_new_probe(self):
         name = Path(HELD).stem
@@ -5264,6 +5326,28 @@ class DispatcherWatchTest(Scratch):
         self.assertEqual(self.collect(timings=[row | dict(outcome="1") for row in short] + [current]), {})
         self.assert_report(self.collect(timings=short + busy + lands + [current]), "slow-failure-origin:current",
                            {"interval": current, "comparable": short, "typical_seconds": 4})
+
+    def test_land_reusing_a_failed_reviewed_patch_raises_an_alarm(self):
+        run = Path(self.root, "harness/state/runs", "A_One")
+        patch_id = "a" * 40
+
+        def report(second, exit_code):
+            messages = [
+                "phase Review", f"completed phase Review goal {'1' * 64} patch-id {patch_id}",
+                "phase Land", f"shell end 1s exit {exit_code} [.] harness/land A/One",
+                "phase Work", "phase Review", f"completed phase Review goal {'1' * 64} patch-id {second}",
+                "phase Land",
+            ]
+            write(run / "log", "".join(
+                f"{datetime.fromtimestamp(self.now + index, timezone.utc).isoformat()} {message}\n"
+                for index, message in enumerate(messages)))
+            return self.collect(timings=list(self.watch.timing_records(
+                run.parent / "history", {"one": {"dir": run, "alive": True}}, self.now + 8, 0, {}, {})))
+
+        self.assertEqual(report("b" * 40, 1), {})
+        self.assertEqual(report(patch_id, 0), {})
+        self.assert_report(report(patch_id, 1), f"repeated-landing-patch:A_One@{self.now + 7}",
+                           dict(run=str(run), patch_id=patch_id, at=self.now + 7, failed_at=self.now + 3))
 
     def test_full_land_compares_with_full_lands_and_ignores_early_refusals(self):
         history = Path(self.root, "harness/state/history")

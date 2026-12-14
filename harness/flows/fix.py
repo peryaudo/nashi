@@ -273,21 +273,54 @@ class Item(ItemStart):
                     and result in ("PASS", "FAIL", "TRAP")
                     and report["ok"] is (result == "PASS")
                     and ran["exit"] == (0 if result == "PASS" else 1)):
-                return result
+                return result, output
         except (AttributeError, KeyError, TypeError, ValueError, RecursionError):
             pass
         self.defect(f"tools/conform gave no valid covering-probe verdict for {probe} (exit {(ran or {}).get('exit')})")
 
+    def remember_landing_probes(self, before, area):
+        added = self.steps.public_probe_additions(self.wt, before, area)
+        self.landing_probes.update(added)
+        return added
+
+    def landing_probe_repair(self, patch):
+        failures = []
+        for probe in sorted(self.landing_probes):
+            result, output = self.covering_probe_result(probe)
+            if result != "PASS":
+                failures.append((probe, result, output))
+        if failures:
+            task = "Repair the failing public landing repair probes and commit. The judge printed:\n"
+            task += "\n".join(output for _, _, output in failures)
+            state = self.landing_probe_failures.record((patch, probe, result) for probe, result, _ in failures)
+            if state == "stuck":
+                self.stuck("public landing repair probes still fail", failure=task)
+            return task + ("\n" + REPEAT if state == "warn" else "")
+
+    def landing_repair(self, patch):
+        if patch in self.failed_landings:
+            output, origin, reports = self.failed_landings[patch]
+            if patch in self.returned_landings:
+                self.stuck("the landing repair returned the same failed patch-id again",
+                           failure=self.landing_repair_prompt(output, origin, origin["item"], replay=True))
+            self.returned_landings.add(patch)
+            return self.repair_landing(output, origin, reports, replay=True)
+        if task := self.landing_probe_repair(patch):
+            self.last_judge = task
+            return task, []
+
     def repair_holdout_coverage(self, holdouts, before, authored, areas, task):
         summary = authored["summary"]
         failed = {}
-        for probe in authored.get("coveringProbes", []):
-            result = self.covering_probe_result(probe)
+        named = authored.get("coveringProbes", [])
+        self.landing_probes.update(named)
+        for probe in named:
+            result, _ = self.covering_probe_result(probe)
             if result != "PASS":
                 failed[probe] = result
         retry = holdouts.keys() - set(areas) - {probe.rsplit("/", 1)[0] for probe in failed}
         for area in sorted(holdouts.keys() & set(areas)):
-            if not self.steps.public_probe_additions(self.wt, before, area):
+            if not self.remember_landing_probes(before, area):
                 self.stuck(f"holdout landing repair: no new public probe was committed for {area}")
         if retry:
             retry_before = self.steps.branch_tip(self.wt)
@@ -300,7 +333,7 @@ class Item(ItemStart):
                 + compact({area: holdouts[area][0] for area in sorted(retry)}),
                 sealed=True)
             for area in sorted(retry):
-                if not self.steps.public_probe_additions(self.wt, retry_before, area):
+                if not self.remember_landing_probes(retry_before, area):
                     self.stuck(f"holdout landing repair: no new public probe was committed for {area}")
                 if area not in areas:
                     areas.append(area)
@@ -642,26 +675,37 @@ class Item(ItemStart):
             summary = "See the committed changes in the item worktree."
         return f"{role}: {summary}"
 
-    def repair_landing(self, output, origin, reports):
+    def landing_repair_prompt(self, output, origin, units, *, replay=False):
+        if replay:
+            lead = ("This patch-id already failed at landing. Read the saved judge output at "
+                    f"{output} for context.")
+        else:
+            lead = f"`make check` failed at landing. Its output is {output}; read it for context."
+        task = f"{lead} Fix only the following item failures in the item worktree and commit.\n{compact(units)}"
+        if origin.get("unavailable"):
+            task += f"\nharness/failure-origin could not judge ({origin['unavailable']}). All failures count as the item's."
+        if origin["main"] or origin["varying"]:
+            task += "\nThese failures are not yours. Leave them alone.\n" + compact(dict(main=origin["main"], varying=origin["varying"]))
+        return task
+
+    def repair_landing(self, output, origin, reports, *, replay=False):
         def prompt(units):
-            task = (f"`make check` failed at landing. Its output is {output}; read it for context. "
-                    f"Fix only the following item failures in the item worktree and commit.\n{compact(units)}")
-            if origin.get("unavailable"):
-                task += f"\nharness/failure-origin could not judge ({origin['unavailable']}). All failures count as the item's."
-            if origin["main"] or origin["varying"]:
-                task += "\nThese failures are not yours. Leave them alone.\n" + compact(dict(main=origin["main"], varying=origin["varying"]))
-            return task
+            return self.landing_repair_prompt(output, origin, units, replay=replay)
 
         holdouts = {}
-        ordinary = []
+        ordinary, public_repairs = [], []
         for unit in origin["item"]:
             key = tuple(unit)
             if key in reports and check_owner(*unit, holdout=True) == "probe-author":
-                holdouts[unit[1]] = reports[key]
+                if replay:
+                    # The author already supplied the public repair for this failure.
+                    public_repairs.append(unit)
+                else:
+                    holdouts[unit[1]] = reports[key]
             else:
                 ordinary.append(unit)
         repeated = [unit for unit in ordinary if tuple(unit) in self.answered_checks]
-        if repeated:
+        if repeated and not replay:
             self.stuck("check-failed: item failure returned after its owner answered",
                        failure=prompt(repeated))
 
@@ -670,6 +714,7 @@ class Item(ItemStart):
             owner = check_owner(*unit) or "implementer"
             owned[owner].append(unit)
         spec, probes, code = owned.values()
+        code.extend(public_repairs)
         area_flow = self.kind in ("area", "baseline")
         if spec and not area_flow and not (probes or holdouts):
             code = spec + code
@@ -713,6 +758,11 @@ class Item(ItemStart):
         # Only a varying failure retries the same tree without another review.
         previous_varying = None
         while True:
+            reviewed_patch = None
+            if self.failed_landings:
+                reviewed_patch = self.steps.patch_id(self.wt)
+                if repair := self.landing_repair(reviewed_patch):
+                    return repair
             self.enter("Land")
             code, land = self.preland()
             if land["status"] == "failed":
@@ -732,6 +782,9 @@ class Item(ItemStart):
                 if repair := self.check_codex_sessions():
                     self.last_judge = repair
                     return repair, []
+                if reviewed_patch is not None and (patch := self.steps.patch_id(self.wt)) != reviewed_patch:
+                    if repair := self.landing_repair(patch):
+                        return repair
                 ran = self.run(".", f"harness/land {self.item}")
                 land = parsed(ran)
                 if land is None:
@@ -782,6 +835,8 @@ class Item(ItemStart):
                     union = {tuple(unit): unit for unit in (previous_varying or []) + varying}
                     self.planner.update(item=self.item, failures=dict(main=main, varying=list(union.values())))
                     self.finish("blocked", "check also failed on main" if main else "only varying failures on two consecutive landings")
+                saved = self.steps.step_output(judge).with_suffix(".judge.out")
+                self.failed_landings[self.steps.patch_id(self.wt)] = (saved, origin, reports)
                 return self.repair_landing(land["output"], origin, reports)
             elif status == "judge-changed":
                 paths = land.get("paths")
@@ -797,6 +852,10 @@ class Item(ItemStart):
         self.lints = History()
         self.answered_checks = set()
         self.answered_holdouts = set()
+        self.landing_probes = set()
+        self.landing_probe_failures = History()
+        self.failed_landings = {}
+        self.returned_landings = set()
         self.landing_summaries = []
         initial = self.args.get("initial")
         self.oracle_paths = [oracle_path(initial["oracle"])] if initial else []

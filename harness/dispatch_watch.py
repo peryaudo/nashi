@@ -23,6 +23,10 @@ BACKLOG_LINE = re.compile(r"^- \[([ !x])\] (?:area|baseline|fix|fuzz|app) (\S+)(
 BACKLOG_SUBJECT = re.compile(r"^\[M\d+\]\[backlog\] (.*)$")
 NIGHTLY_SUBJECT = re.compile(r"^\[M\d+\]\[nightly\] Record the full run of (\d{4}-\d{2}-\d{2})$")
 ORIGIN = re.compile(r"\] (?:.* )?harness/failure-origin \S+$")
+# Landing log records are documented in harness/item-result.md, version 1.
+LAND_END = re.compile(r"^shell end \S+s exit 1 \[\.\] harness/land \S+$")
+REVIEW_COMPLETED = re.compile(
+    r"completed phase Review goal [0-9a-f]{64} patch-id ([0-9a-f]{40}|[0-9a-f]{64}|\(empty\))")
 SHELL_EXIT = re.compile(r"^shell end \S+s exit (-?\d+) \[")
 
 
@@ -140,6 +144,9 @@ def read_timing(path, now, live):
     land = origin = first = last = None
     finished = []
     checked = False
+    reviewed_patch = landing_patch = None
+    failed_patches = {}
+    repetitions = []
     try:
         with record_file(path) as file:
             for raw in file:
@@ -156,6 +163,15 @@ def read_timing(path, now, live):
                         finished.append(("Land", land, at, "check-completed" if checked else "early"))
                     land = at if message == "phase Land" else None
                     checked = False
+                    landing_patch = reviewed_patch if land is not None else None
+                    reviewed_patch = None
+                    if landing_patch in failed_patches:
+                        repetitions.append(dict(at=at, patch_id=landing_patch,
+                                                failed_at=failed_patches[landing_patch]))
+                elif match := REVIEW_COMPLETED.fullmatch(message):
+                    reviewed_patch = match[1]
+                elif landing_patch is not None and LAND_END.fullmatch(message):
+                    failed_patches.setdefault(landing_patch, at)
                 elif land is not None and message.startswith("land "):
                     phases = json.loads(message.removeprefix("land "), object_pairs_hook=unique)
                     if not isinstance(phases, dict):
@@ -175,7 +191,7 @@ def read_timing(path, now, live):
                     origin = None
                 elif message.startswith("result ") and land is not None:
                     finished.append(("Land", land, at, "check-completed" if checked else "early"))
-                    land = None
+                    land = landing_patch = None
     except FileNotFoundError:
         # A flow can exit before run-flow opens its log.
         return None
@@ -187,7 +203,7 @@ def read_timing(path, now, live):
         for name, start in (("Land", land), ("failure-origin", origin)):
             if start is not None:
                 finished.append((name, start, now, None))
-    return first, now if live else last, finished
+    return first, now if live else last, finished, repetitions
 
 
 def timing_records(history, runs, now, since, cache, completed_peers):
@@ -228,18 +244,22 @@ def timing_records(history, runs, now, since, cache, completed_peers):
     for key, (end, _) in list(completed_peers.items()):
         if end < since:
             del completed_peers[key]
-    for path, _, _, intervals in spans:
+    for path, _, _, intervals, repetitions in spans:
+        slug = path.parent.name
+        if path.parent.parent == history:
+            slug = slug.rsplit(".", 1)[0]
+        for repeated in repetitions:
+            if repeated["at"] >= since:
+                yield dict(kind="repeated-landing-patch", run=str(path.parent),
+                           attempt=f"{slug}@{repeated['at']}", **repeated)
         for name, start, end, outcome in intervals:
             if end >= since and end > start:
-                slug = path.parent.name
-                if path.parent.parent == history:
-                    slug = slug.rsplit(".", 1)[0]
                 attempt = f"{slug}@{start}"
                 key = f"{name}:{attempt}"
                 if outcome is not None and key in completed_peers:
                     _, peers = completed_peers[key]
                 else:
-                    peers = sum(other != path and left <= start < right for other, left, right, _ in spans)
+                    peers = sum(other != path and left <= start < right for other, left, right, _, _ in spans)
                     # Later snapshots may miss peers that exited without logging their exit.
                     if outcome is not None:
                         completed_peers[key] = [end, peers]
@@ -270,6 +290,8 @@ def evidence_times(alarm, stuck_times):
     if kind.startswith("slow-"):
         # The interval's start identifies it even when its duration or outcome changes.
         yield evidence["interval"]["start"]
+    elif kind == "repeated-landing-patch":
+        yield evidence["at"]
     elif kind == "repeated-item":
         yield from (epoch(row["t"]) for row in evidence["landed"])
         yield from (row["at"] for row in evidence["backlog_closes"])
@@ -425,8 +447,15 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
                       stuck=work["stuck"], results=[row["n"] for row in results],
                       result_times=[row["arrived"] for row in results if "arrived" in row])
 
-    completed = [row for row in timings if row["done"]]
+    intervals = []
     for row in timings:
+        if row["kind"] == "repeated-landing-patch":
+            alarm(row["kind"], row["attempt"], run=row["run"], patch_id=row["patch_id"],
+                  at=row["at"], failed_at=row["failed_at"])
+        else:
+            intervals.append(row)
+    completed = [row for row in intervals if row["done"]]
+    for row in intervals:
         outcome = row["outcome"] if row["done"] else FULL_OUTCOME[row["kind"]]
         peers = [sample for sample in completed if sample["kind"] == row["kind"]
                  and sample["outcome"] == outcome

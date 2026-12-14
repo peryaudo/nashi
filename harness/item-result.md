@@ -314,7 +314,7 @@ On any doubt the driver clears the completion and starts an area or baseline
 at Spec and probes, or a fix, fuzz or app at Work. A skipped phase starts no
 worker or oracle request. The log identifies the record and all four conditions
 for each skip. The driver writes `start_phase` and `start_reason` to the run
-metadata for `tools/dispatch status`. Land always runs. Goals contain only
+metadata for `tools/dispatch status`. Resume never skips Land. Goals contain only
 the item's requirements since any change to the goal restarts the phases.
 
 The area flow records successful Spec and probes, Oracle, Work and Review
@@ -354,3 +354,15 @@ classified outside end. In old logs an accepted reviewer answer followed
 directly by Land proves Review. The log must have the same goal, and every
 commit must have author and committer timestamps strictly before the recorded
 phase end. Incomplete, ambiguous or later evidence starts at the first phase.
+
+After an item-owned landing check failure, the fix flow remembers the patch-id
+and its saved judge output for the run (ADR-0217). If that patch-id returns,
+the flow sends the saved output back for repair before another landing.
+Before entering Land again, it judges the public probes supplied for holdout
+repairs using the [filtered public JSON verdict](../tools/comparator/README.md).
+A failing verdict returns to Work with the output.
+
+The driver's log records `completed phase Review goal <digest> patch-id <patch>`,
+`phase Land`, and `shell end <seconds>s exit <status> [.] harness/land <item>`.
+The dispatcher watch uses these records to detect a Land entered with a
+reviewed patch-id from a Land whose command exited 1 in the same run.

@@ -164,6 +164,10 @@ each source.
   `conformance/STATUS.json` commit on main. The dispatcher persists when it
   first observed the nightly due for that record. A new record or a
   `not due` verdict clears the timer.
+- `repeated-landing-patch` reports entry into Land with the patch-id of a
+  completed Review when an earlier Land in the same run used that reviewed
+  patch-id and `harness/land` exited 1. Evidence includes the run and the
+  timestamps of the failed command and the repeated phase entry.
 - `slow-Land` and `slow-failure-origin` compare completed or in-progress
   intervals with earlier completed intervals of the same kind and outcome. A Land with a
   complete check timing record is compared with other Lands that reached
