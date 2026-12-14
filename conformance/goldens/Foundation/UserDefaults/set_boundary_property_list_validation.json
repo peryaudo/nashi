@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/UserDefaults/set_boundary_property_list_validation",
+  "records": [
+    {
+      "key": "object",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "struct",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dictionary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd10c084e42c3f10af53ea6251c2c36a9de8d5e6d36543109c1624562b807980"
+}

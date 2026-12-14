@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/set_boundary_archived_object",
+  "records": [
+    {
+      "key": "roundTrips",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80da8890ef71dbae67bbd71547b40183292926ce2bc6cb3fe8258d9837f5027c"
+}

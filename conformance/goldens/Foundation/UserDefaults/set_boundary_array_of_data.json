@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/set_boundary_array_of_data",
+  "records": [
+    {
+      "key": "roundTrips",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90ddff7fc5bc637309e1f3faef4ac33dae8dbae9c1b301ff199797d3a97d7dae"
+}

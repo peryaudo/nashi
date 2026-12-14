@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/set_boundary_encoded_struct",
+  "records": [
+    {
+      "key": "roundTrips",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86363eeaecea00b3cec2fe12f0983e5f23c1332d07e980c84b758c8247677935"
+}

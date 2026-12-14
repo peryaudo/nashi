@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/UserDefaults/dictionary_round_trip",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "k": ["v"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b79bae016b5b26079f37f2c69c8f9bef378dea346638aa1ff6efcec45ae0edaa"
+}

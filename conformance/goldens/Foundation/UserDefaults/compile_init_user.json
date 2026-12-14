@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/compile_init_user",
+  "records": [
+    {
+      "key": "isStandardObject",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25ebc85c2acc9dcefb6280ea802499b04721bc0fdc9302b77fd561277dfc4100"
+}

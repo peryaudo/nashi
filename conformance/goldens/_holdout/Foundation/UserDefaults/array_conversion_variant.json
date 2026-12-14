@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UserDefaults/array_conversion_variant",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": "[\"other\",{\"k\":8}]"
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "148227a93af8b949d9c07f64a57b0f2cd468a476c367d323f4ac8dbca4713026"
+}

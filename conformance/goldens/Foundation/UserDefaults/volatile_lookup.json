@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/UserDefaults/volatile_lookup",
+  "records": [
+    {
+      "key": "listed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "allPresent",
+      "kind": "value",
+      "value": "app"
+    },
+    {
+      "key": "appRemoved",
+      "kind": "value",
+      "value": "suite"
+    },
+    {
+      "key": "suiteRemoved",
+      "kind": "value",
+      "value": "registered"
+    },
+    {
+      "key": "contentKeys",
+      "kind": "value",
+      "value": ["nashi.defaults.volatile-lookup.key"]
+    },
+    {
+      "key": "replacementValue",
+      "kind": "value",
+      "value": "replacement"
+    },
+    {
+      "key": "replacedLookup",
+      "kind": "value",
+      "value": "registered"
+    },
+    {
+      "key": "volatileRemoved",
+      "kind": "value",
+      "value": "registered"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81a56be8e95060e08c3fe3eb2e43a29c1cd72eb6479ad032e2130d403e5b433f"
+}

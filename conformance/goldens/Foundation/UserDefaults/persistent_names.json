@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UserDefaults/persistent_names",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "568b4559de166865326e6134e24e22c2fa71e8b3b1ae97a92bf46d2622ce4434"
+}

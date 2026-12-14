@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/set_boundary_dictionary_string_key",
+  "records": [
+    {
+      "key": "roundTrips",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec7f1ee0112deda5127988230ebfc1860e19b9fc73e3f42e50a1864a8752b366"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/compile_persistentDomainNames",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "stored"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf456befdaaea761977d34d4ebb3547dd9c08ff139effbdeb8f52de31090933a"
+}
