@@ -153,14 +153,19 @@ public struct CharacterSet: Sendable {
         } else {
             let other = Self(units: units, projectingMixedString: false)
             if !appendToBMPString(other, countsSupplementaryUTF16: true) {
-                combine(other, |)
+                combine(other, usingMutableReference: true, |)
             }
         }
     }
 
     mutating func unionMembership(_ other: Self) {
-        if !appendToBMPString(other, countsSupplementaryUTF16: false) {
-            combine(projectedStringOperand(other), |)
+        if isInverted, !other.isInverted, case .string = other.representation,
+           case .points(let points) = other.membership,
+           !points.isEmpty, points.allSatisfy({ $0 > 0xFFFF }) {
+            // An inverted receiver unions the supplementary string into its exclusions (Q26).
+            combine(other, usingMutableReference: true) { $0 & ~$1 }
+        } else if !appendToBMPString(other, countsSupplementaryUTF16: false) {
+            combine(projectedStringOperand(other), usingMutableReference: true, |)
         }
     }
 
@@ -177,7 +182,7 @@ public struct CharacterSet: Sendable {
         let supplementary = incoming.filter { $0 > 0xFFFF }
         let incomingCount = countsSupplementaryUTF16 ? incoming.count + supplementary.count : projection.count
         if existing.count + incomingCount >= Self.stringBitmapThreshold {
-            combine(other, |)
+            combine(other, usingMutableReference: true, |)
             return true
         }
 
@@ -367,12 +372,15 @@ public struct CharacterSet: Sendable {
         return data
     }
 
-    mutating func combine(_ other: Self, _ operation: (UInt64, UInt64) -> UInt64) {
+    mutating func combine(
+        _ other: Self, usingMutableReference: Bool = false, _ operation: (UInt64, UInt64) -> UInt64
+    ) {
         let left = words
         let right = other.words
         let result = zip(left, right).map { operation($0, $1) }
         guard result != left else { return }
         membership = .bitmap(result)
+        if usingMutableReference { usesMutableReferenceClass = true }
         bridgeCache = BridgeCache()
         representation = .bitmap
         isInverted = false
