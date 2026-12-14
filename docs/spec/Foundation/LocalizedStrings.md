@@ -369,7 +369,8 @@ directory's name. Lookups in `Bundle.main` only use keys no table of the probe a
   [G:strings_line_comment] [G:strings_unquoted] [G:strings_key_only] [G:strings_escapes]
   [G:strings_unknown_escape] [G:strings_duplicate] [G:strings_no_semicolon]
   [G:strings_syntax_error] [G:strings_empty]
-- U-S: Raw lookup yields the format text and the dictionary wins a collision.
+- U-S: Raw lookup yields the format text and the dictionary wins a collision
+  between files in the same directory.
   Formatting selects the singular or plural, honors an explicit zero entry, and
   yields `(null)` for the tested missing plural. Invalid plist data misses.
   [G:stringsdict_plural] [G:stringsdict_collision] [G:stringsdict_zero_category]
@@ -398,6 +399,9 @@ directory's name. Lookups in `Bundle.main` only use keys no table of the probe a
 - U-G follow-up: For the key present in both the fr-CA plain table and the Base
   plural table, the fr-CA resource returns `regional %d`, which formats to
   `regional 2`. [G:resource_base_plural_collision]
+- U-G follow-up: When the fr-CA plain table contains a different key, a resource for
+  the Base-only plural key returns `baseCount` both raw and after formatting.
+  [G:resource_base_plural_fallback]
 - U-B: File URL resolution reads the fixture. A missing file URL, the tested class
   bundle and a nil Bundle in the direct initializer use the fallback. A resource
   retains a supplied file URL. A standalone description retains a non-file URL.
@@ -443,9 +447,6 @@ depend on the simulator installation.
 
 ## Not probed
 
-- Give the fr-CA plain table a different key from the Base plural table. Resolve the
-  Base-only key for fr-CA and format the result with integer argument 2 to distinguish
-  per-key precedence from selection of a single source directory for both file types.
 - Interpolated arguments remain outside the documented API surface. See docs/known-gaps.md.
 
 ## Implementation status
@@ -453,7 +454,7 @@ depend on the simulator installation.
 The target interns each distinct plural format and its rules with its own UTF-8
 storage for the process lifetime. This preserves the lookup text and lets the formatter
 distinguish a lookup result from an equal literal. ICU selects the category using
-the formatting locale. The target applies directory precedence to collisions between
-the selected plain and plural tables and sends missing-string diagnostics to syslog.
+the formatting locale. The target selects one source directory for both table files
+and sends missing-string diagnostics to syslog.
 Resource coding records the actual bundle URL on the target,
 which has no iOS sandbox extension token.

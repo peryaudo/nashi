@@ -484,34 +484,32 @@ open class Bundle: NSObject {
             guard let name, Self.isRelativeResourcePath(name), !name.contains("/") else { return nil }
             return Self.child(name + ".lproj", of: location.resources)
         }
-        func read(_ suffix: String) -> (rank: Int, entries: [String: Any])? {
-            for (rank, directory) in directories.enumerated() {
-                let path = Self.child(table.name + suffix, of: directory)
-                guard Self.isRegularFile(path) else { continue }
-                guard let data = try? Data(contentsOf: URL(fileURLWithPath: path)) else { return (rank, [:]) }
-                // String tables use BOM-marked UTF-16 or UTF-8, apart from binary property lists.
-                if suffix == ".strings", !data.starts(with: [0xFF, 0xFE]),
-                   !data.starts(with: [0xFE, 0xFF]), !data.starts(with: "bplist".utf8),
-                   data.contains(0) {
-                    return (rank, [:])
-                }
-                let entries = (try? PropertyListSerialization.propertyList(from: data, format: nil)) as? [String: Any]
-                return (rank, entries ?? [:])
+        func read(_ path: String, plain: Bool) -> [String: Any]? {
+            guard Self.isRegularFile(path) else { return nil }
+            guard let data = try? Data(contentsOf: URL(fileURLWithPath: path)) else { return [:] }
+            // String tables use BOM-marked UTF-16 or UTF-8, apart from binary property lists.
+            if plain, !data.starts(with: [0xFF, 0xFE]),
+               !data.starts(with: [0xFE, 0xFF]), !data.starts(with: "bplist".utf8),
+               data.contains(0) {
+                return [:]
             }
-            return nil
+            return (try? PropertyListSerialization.propertyList(from: data, format: nil)) as? [String: Any] ?? [:]
         }
 
-        let plain = read(".strings")
-        var strings = plain?.entries.compactMapValues { $0 as? String } ?? [:]
-        guard let plural = read(".stringsdict") else { return strings }
-        for (key, entry) in plural.entries {
-            if let plain, plain.rank < plural.rank, strings[key] != nil { continue }
-            if let dictionary = entry as? [String: Any],
-               let format = dictionary["NSStringLocalizedFormatKey"] as? String {
-                strings[key] = LocalizedPluralFormat.register(format, dictionary: dictionary)
+        for directory in directories {
+            let plain = read(Self.child(table.name + ".strings", of: directory), plain: true)
+            let plural = read(Self.child(table.name + ".stringsdict", of: directory), plain: false)
+            guard plain != nil || plural != nil else { continue }
+            var strings = plain?.compactMapValues { $0 as? String } ?? [:]
+            for (key, entry) in plural ?? [:] {
+                if let dictionary = entry as? [String: Any],
+                   let format = dictionary["NSStringLocalizedFormatKey"] as? String {
+                    strings[key] = LocalizedPluralFormat.register(format, dictionary: dictionary)
+                }
             }
+            return strings
         }
-        return strings
+        return [:]
     }
 
     open var localizations: [String] {
