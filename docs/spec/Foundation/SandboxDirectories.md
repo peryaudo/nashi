@@ -14,10 +14,8 @@ around them (`NSHomeDirectoryForUser(_:)`, `NSUserName()`, `NSFullUserName()`,
 
 Every statement under "Documented behavior" is an own-words summary of the cited page or of
 Apple's official OSS; nothing is quoted. "Unspecified: confirm with a probe" items name the inputs
-that make the possible answers differ and what a probe records to tell them apart. No golden of
-this area exists yet, so there is no "Oracle answers" section; everything the simulator answers
-stays unspecified until a golden `conformance/goldens/Foundation/SandboxDirectories/<name>.json`
-records it.
+that make the possible answers differ and what a probe records to tell them apart. The simulator answers are recorded in the oracle goldens under
+`conformance/goldens/Foundation/SandboxDirectories/`.
 
 ## Sources
 
@@ -281,12 +279,25 @@ Crashes
   process ended, the precondition (the input) and the probe's name, and the probe is handled by
   the quarantine rules.
 
+### Ended the process
+
+The simulator exited when the probe read `URL.trashDirectory`, before the probe could
+inspect the URL or derive its parent or child. This is a static getter on `URL.Type` with
+no arguments. In the probe app, the user-domain trash lookup had no result, as recorded
+by the oracle in `conformance/goldens/Foundation/SandboxDirectories/urls_trash.json`.
+The precondition for reading this getter is a nonempty user-domain trash search result,
+consistent with the first-element access in [OSS] (D12).
+
+The public `url_trash_precondition` probe checks that lookup before reading the getter.
+It also checks the nearest input with an available result, the caches directory in the
+same domain. The public `url_property_caches` probe records the corresponding getter.
+
 ## Probe coverage
 
 The public tables cover U7–U10. The holdout exercises the same search-path behavior with
 combinations of domain masks, initializer parity with a non-nil reference for ordinary lookups,
-replacement-directory creation with a reference on the same volume, and unentitled app-group
-lookup with different identifiers. Oracle feedback for this area will be available under
+and unentitled app-group
+lookup with different identifiers. Oracle feedback for this area is under
 `conformance/goldens/_holdout/`.
 
 `URL.currentDirectory()` is also checked after switching the process to known directories inside
@@ -294,6 +305,10 @@ the home and restoring its original working directory. The path mask preserves a
 leading tilde for U8 and replaces username components outside the home.
 
 ## Not probed
+
+- U12 with a non-nil reference has no stable record from this oracle run. The public
+  replacement-directory probes were quarantined after their three runs disagreed.
+  U10 still records the lookup with a nil reference.
 
 - What `Documents/Inbox` holds and the rule that the app may not create files there (D3): it needs
   another app to hand over a file. Settled by: a document handed in by `open-url` or a share, which
