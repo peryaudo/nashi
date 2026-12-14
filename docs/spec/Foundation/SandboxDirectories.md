@@ -330,8 +330,14 @@ Crashes
   system list. With the explicit union of the four public bits, application and
   all-applications use their local-plus-system contribution, and developer omits
   the standalone system contribution. Library and all-libraries retain their
-  standalone system contributions. The
-  explicit union therefore has its own records apart from `allDomainsMask`.
+  standalone system contributions. The explicit union has its own records apart
+  from `allDomainsMask`. The `search_paired_domains_*` and
+  `urls_paired_domains_*` goldens give local plus network for all 26 directories,
+  and user plus system and user plus local for the other 21 directories. Each
+  recorded pair concatenates the two standalone lists in domain order. Together
+  with the earlier system-combination goldens, this covers user plus system for
+  every directory in U7. The paired-domain results for trash and item replacement
+  are empty lists.
 - U9. The `url_property_*` probes record directory URLs. In particular,
   `url_property_application` and `url_property_user` find nonempty local-domain
   results. The guarded trash lookup has no result, contrary to the iOS sandbox location
@@ -400,9 +406,10 @@ leading tilde for U8 and replaces username components outside the home.
   on the target for every domain and either `create` value. U7 and U10 record
   the plain lookups. A probe using a reference inside the sandbox can record
   the returned URL, error or process exit for the separate trash route.
-- Partial masks outside the U7 table, such as user plus local plus system, have
-  no public oracle record. The new paired-domain cases in U7 await their first
-  oracle run.
+- Partial masks outside the U7 table are unimplemented. Examples include user
+  plus local plus system for any directory and user plus local for the five
+  directories in the earlier system-combination table. Probes of these pairs
+  and triples should record the URL list and both string lists in order.
 - For a supported partial mask, a single-result lookup selects the first
   enumerated path following D17. The partial-mask probes record enumeration.
   A single-result probe can compare the selected path and error with the
@@ -426,9 +433,9 @@ leading tilde for U8 and replaces username components outside the home.
 
 ## Target conformance
 
-With the system-combination goldens and exact mask selection,
-`make conform FILTER=Foundation/SandboxDirectories` reported 199/199 public
-probes and 10/10 regression cases passing on the Nashi target.
+With the paired-domain goldens, `make conform FILTER=Foundation/SandboxDirectories`
+reported 251/251 public probes and 10/10 regression cases passing on the Nashi
+target.
 
 In a configured-container smoke check, the target passed `home_directories`
 and `home_shape` in separate launches using the same `NASHI_DATA_CONTAINER`.

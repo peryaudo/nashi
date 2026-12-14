@@ -85,7 +85,7 @@ package enum SandboxPaths {
         }
     }
 
-    private static func locations(for directory: Directory) -> Locations {
+    private static func locations(for directory: Directory) -> Locations? {
         let system = "/System"
         let app = "/System/Cryptexes/App/System"
         let os = "/System/Cryptexes/OS/System"
@@ -158,7 +158,8 @@ package enum SandboxPaths {
         case .musicDirectory: return Locations("Music")
         case .picturesDirectory: return Locations("Pictures")
         case .sharedPublicDirectory: return Locations("Public")
-        default: return Locations()
+        case .itemReplacementDirectory, .trashDirectory: return Locations()
+        default: return nil
         }
     }
 
@@ -174,10 +175,16 @@ package enum SandboxPaths {
                          system: [base, app], allDomainSystem: [app, os, base])
     }
 
+    private static let unrecordedUserLocal: Set<Directory> = [
+        .applicationDirectory, .allApplicationsDirectory, .libraryDirectory,
+        .allLibrariesDirectory, .developerDirectory,
+    ]
+
     package static func search(
         _ directory: Directory, in domain: Domain, expandTilde: Bool, api: String
     ) -> [String] {
-        let paths = locations(for: directory)
+        let recordedPaths = locations(for: directory)
+        let paths = recordedPaths ?? Locations()
         let system: [String]
         switch domain {
         case [], .userDomainMask, .localDomainMask, .networkDomainMask:
@@ -186,12 +193,21 @@ package enum SandboxPaths {
             system = paths.system
         case .allDomainsMask:
             system = paths.allDomainSystem ?? paths.system
+        case [.userDomainMask, .localDomainMask]:
+            guard recordedPaths != nil, !unrecordedUserLocal.contains(directory) else { nashiUnimplemented(api) }
+            system = []
+        case [.localDomainMask, .networkDomainMask]:
+            guard recordedPaths != nil else { nashiUnimplemented(api) }
+            system = []
+        case [.userDomainMask, .systemDomainMask]:
+            guard recordedPaths != nil else { nashiUnimplemented(api) }
+            system = paths.system
         default:
             guard let partialMasks = paths.partialMasks else { nashiUnimplemented(api) }
             switch domain {
             case [.userDomainMask, .networkDomainMask]:
                 system = []
-            case [.userDomainMask, .systemDomainMask], [.networkDomainMask, .systemDomainMask]:
+            case [.networkDomainMask, .systemDomainMask]:
                 system = paths.system
             case [.localDomainMask, .systemDomainMask]:
                 system = partialMasks.localSystem ?? paths.system
@@ -236,9 +252,9 @@ package enum SandboxPaths {
 
     static func systemLookup(_ directory: Directory) -> String? {
         switch directory {
-        case .allApplicationsDirectory: return locations(for: .demoApplicationDirectory).system.last
-        case .allLibrariesDirectory: return locations(for: .developerDirectory).system.last
-        default: return locations(for: directory).system.first
+        case .allApplicationsDirectory: return locations(for: .demoApplicationDirectory)?.system.last
+        case .allLibrariesDirectory: return locations(for: .developerDirectory)?.system.last
+        default: return locations(for: directory)?.system.first
         }
     }
 }
