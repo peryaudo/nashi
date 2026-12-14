@@ -552,6 +552,25 @@ class ClaudemdCheckTest(ScratchDirectory):
                                       "instructions exactly once", ""))
             definition.write_text(original)
 
+    def test_definitions_require_role_specific_known_gap_instructions(self):
+        for role, label, prefix in (
+            ("implementer", "implementer", "Report the known gap in your summary"),
+            ("probe-author", "probe author", "Explain the known gap in your answer"),
+            ("reviewer", "reviewer", "Do not raise the known-gap probe"),
+        ):
+            path = f".claude/agents/nashi-{role}.md"
+            definition = Path(self.root, path)
+            original = definition.read_text()
+            guidance, = (line for line in original.splitlines() if line.startswith(prefix))
+            for copies in (0, 2):
+                with self.subTest(role=role, copies=copies):
+                    definition.write_text(original.replace(guidance, "\n".join([guidance] * copies)))
+                    result = self.check()
+                    self.assertEqual((result.returncode, result.stdout.strip(), result.stderr),
+                                     (1, f"claudemd-check: {path} must state the known-gap {label} "
+                                      "instructions exactly once", ""))
+            definition.write_text(original)
+
     def test_implementer_definition_requires_observation_guidance(self):
         path = ".claude/agents/nashi-implementer.md"
         definition = Path(self.root, path)
