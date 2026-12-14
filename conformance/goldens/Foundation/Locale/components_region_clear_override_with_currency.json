@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/components_region_clear_override_with_currency",
+  "records": [
+    {
+      "key": "currency",
+      "kind": "value",
+      "value": "jpy"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2644803558d6ff32f08d308318b0e0d68d667b070f7ff6436d6e3d2fe8086bd5"
+}

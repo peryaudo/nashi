@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Locale/components_region_clear_override",
+  "records": [
+    {
+      "key": "beforeClearing",
+      "kind": "value",
+      "value": "GB"
+    },
+    {
+      "key": "afterClearing",
+      "kind": "value",
+      "value": "US"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2737744868986286a30cc5a4d134149ae3085d343d4b26b4668d0ebf44dca73e"
+}

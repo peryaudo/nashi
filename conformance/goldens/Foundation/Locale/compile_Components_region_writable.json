@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_Components_region_writable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c21a6fd1aec03c8c45e62610281a61c457240ae0bb24cdf588b137cb59a5ae18"
+}

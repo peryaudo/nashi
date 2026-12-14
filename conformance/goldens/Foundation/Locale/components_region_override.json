@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/components_region_override",
+  "records": [
+    {
+      "key": "region",
+      "kind": "value",
+      "value": "GB"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd727ab2d3ba87041f6e334744fd40da131588d7e8e923943857becc03831df4"
+}

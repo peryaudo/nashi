@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/components_region_clear_override_with_currency_other",
+  "records": [
+    {
+      "key": "currency",
+      "kind": "value",
+      "value": "usd"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d16679c7652f5b3f2fee0ef8f470c2fafb92df0c015cd1973eee8d10bd2bcfa"
+}
