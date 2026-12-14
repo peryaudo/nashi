@@ -324,7 +324,8 @@ open class NSKeyedArchiver: NSCoder {
     }
 
     private static func codingClass(_ object: AnyObject) -> AnyClass {
-        (object as? NSObject)?.classForKeyedArchiver ?? defaultCodingClass(object)
+        let substitutedClass: AnyClass? = (object as? NSObject)?.classForKeyedArchiver
+        return substitutedClass ?? defaultCodingClass(object)
     }
 
     private func reference(to object: AnyObject, codingClass: AnyClass, shareString: Bool = true) -> KeyedArchiverUID? {
