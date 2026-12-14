@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/writer_depth_scalar_leaf",
+  "records": [
+    {
+      "key": "valid",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33fb699fc6f0d2fc8add07b9d682b339a66a0ff1680b73bcfcfb29c73f067a1a"
+}

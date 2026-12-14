@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/JSONSerialization/write_stream_zero_without_error",
+  "records": [
+    {
+      "key": "writeCalls",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": 512
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb281698f918c93795900f953436c4280441277e83fd7e924726e5cca20a3156"
+}

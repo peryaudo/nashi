@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONSerialization/writer_depth_empty_leaf",
+  "records": [
+    {
+      "key": "valid511",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "valid512",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "valid513",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08147ef192bb820b9cced7616d378e6b8b329045e34db32995f45e38f6ef3616"
+}
