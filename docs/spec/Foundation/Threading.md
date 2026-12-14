@@ -1525,8 +1525,10 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 - X25. Steps 4 and 5 of the priority scale, the inputs above 0.05 and below 0.1 (3.5/62 to
   5.5/62): the goldens of cycle 61 show that steps 0 to 3 are not returned from and step 6 is.
   These points are of the kind `nashi-probe-author.md` R68 names. A4's and A5's third lists asked
-  them with ten threads against one limit; three oracle runs did not agree, both probes are
-  quarantined and neither has a golden. S1 to S3 asked them again, one input on one thread per probe
+  them with ten threads against one limit. Three oracle runs disagreed, and both originals
+  were quarantined and later discarded. Their grouped replacements have goldens for the
+  observed steps outside step 4 and the unexpected-result flags at step 4 (see the public
+  replacements below). S1 to S3 also asked them, one input on one thread per probe
   (cycle 63): step 5 is returned from; of step 4 four probes were quarantined, three runs not
   agreeing although each made one thread, and two had runs that agreed ("Observed", S). S4's
   form with a record of the return or of the start of the block was then asked for the four
@@ -2220,8 +2222,11 @@ the next the 22 of cycle 63, and the last the 5 written after it for R26.
     `a5_priority_instance_observed_steps`, group the same ten inputs on each route under
     one 0.6-second deadline. For the six inputs outside step 4, each records the observed
     priority in whole steps or null when there was no read. For the four step-4 inputs,
-    each records only S4's unexpected-result flag for that route. The grouped replacements
-    await the oracle.
+    each records only S4's unexpected-result flag for that route. Three simulator runs
+    agreed for each replacement. Both goldens record steps `[5, 5, 5, 6, 6, 6]` for
+    `[4.5/62, 5/62, 0.08, 5.5/62, 0.09, 6/62]`. Both record
+    `[false, false, false, false]` for `[3.5/62, 0.06, 4/62, 0.07]`.
+    A false flag also covers reaching the deadline without a read (S4).
 - After cycle 63, for R26 (at least three probes per symbol): `init(target:selector:object:)`,
   `isAsynchronous`, `isConcurrent` and the `name` of an operation had fewer than three public
   behavior probes. Four public probes of items already listed, with the documented behavior of
