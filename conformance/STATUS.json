@@ -648,8 +648,8 @@
      "public": {
       "fail": 0,
       "no_golden": 0,
-      "pass": 349,
-      "quarantined": 1,
+      "pass": 350,
+      "quarantined": 0,
       "total": 350,
       "trap": 0
      }
@@ -856,8 +856,8 @@
      "public": {
       "fail": 0,
       "no_golden": 0,
-      "pass": 523,
-      "quarantined": 1,
+      "pass": 524,
+      "quarantined": 0,
       "total": 524,
       "trap": 0
      }
@@ -1235,8 +1235,8 @@
      "public": {
       "fail": 0,
       "no_golden": 0,
-      "pass": 421,
-      "quarantined": 2,
+      "pass": 423,
+      "quarantined": 0,
       "total": 423,
       "trap": 0
      }
@@ -1365,8 +1365,8 @@
     "trap": 1
    },
    "no_golden": 0,
-   "pass": 21335,
-   "quarantined": 10,
+   "pass": 21339,
+   "quarantined": 6,
    "total": 21898,
    "trap": 6
   }
@@ -1374,8 +1374,8 @@
  "total": {
   "fail": 547,
   "no_golden": 0,
-  "pass": 28301,
-  "quarantined": 10,
+  "pass": 28305,
+  "quarantined": 6,
   "total": 28864,
   "trap": 6
  }

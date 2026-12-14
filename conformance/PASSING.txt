@@ -11136,6 +11136,7 @@ Foundation/IndexSet/codable_decode_unsorted
 Foundation/IndexSet/codable_decode_wrong_shape
 Foundation/IndexSet/codable_decode_wrong_shape_error
 Foundation/IndexSet/codable_encode_set_holding_negative_one_and_5
+Foundation/IndexSet/codable_json_default_encoding
 Foundation/IndexSet/codable_json_encoding
 Foundation/IndexSet/codable_json_unsorted_contents
 Foundation/IndexSet/codable_round_trip
@@ -15516,6 +15517,7 @@ Foundation/NSError/q5_description_facts
 Foundation/NSError/q5_description_one_entry_text
 Foundation/NSError/q5_description_several_entries
 Foundation/NSError/q5_description_several_entries_facts
+Foundation/NSError/q5_description_two_entry_format
 Foundation/NSError/r10_error_created_before
 Foundation/NSError/r11_other_members
 Foundation/NSError/r12_wrong_type_description_int_answer
@@ -24688,8 +24690,10 @@ Foundation/Threading/a2_description_thread
 Foundation/Threading/a3_queue_default_name
 Foundation/Threading/a4_priority_mapping
 Foundation/Threading/a4_priority_mapping_fine
+Foundation/Threading/a4_priority_mapping_observed_steps
 Foundation/Threading/a5_priority_instance_before_start
 Foundation/Threading/a5_priority_instance_fine
+Foundation/Threading/a5_priority_instance_observed_steps
 Foundation/Threading/a6_dictionary_life
 Foundation/Threading/a7_dispatch_thread
 Foundation/Threading/a7_main_state
