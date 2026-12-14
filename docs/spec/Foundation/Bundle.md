@@ -508,6 +508,10 @@ Class forms (`in:` / `inDirectory:`):
   in that order, with combining accents in the returned URL path components
   [G:resources_accent_normalization]. Nashi uses the on-disk spelling for the returned
   Linux paths so that those paths can be used to open the enumerated entries.
+- A-R19 Two lowercase ASCII filenames with equal directory keys are returned in the same
+  order for both creation orders. The name made of 32 `a` characters followed by `.txt`
+  comes first, consistent with Nashi's UTF-8 lexicographic tie-break
+  [G:resources_equal_key_order].
 - A-N6 With available English variants `en-GB` and `en-NZ`, preference `en-AU` yields
   `en-GB` even when the available array is reversed [G:preferred_region_tie].
 
@@ -522,10 +526,9 @@ Every item is "Unspecified: confirm with a probe".
 - UIKit class bundle reuse. Compare the objects returned by two calls to
   `Bundle(for: UIView.self)` using identity.
 
-- Tie-breaking for distinct filenames with the same 22-bit directory key.
-  `resources_equal_key_order` enumerates two lowercase ASCII filenames with identical
-  CRC-32C checksums after creating them in opposite orders. The two lists show whether
-  enumeration follows creation order or consistently favors one name. Oracle result pending.
+- Tie-breaking for equal directory keys when case or Unicode normalization makes the raw
+  filename order differ from the normalized order. Use such a pair and reverse its creation
+  order.
 - Localized information and implicit resource and localization matching with French as the
   first user preference. The oracle configuration pins English.
 - Implicit plural lookup with a selected localization directory and a matching resource
