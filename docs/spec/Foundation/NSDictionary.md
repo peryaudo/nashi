@@ -14,8 +14,9 @@ Every statement under "Documented behavior" is an own-words summary of the cited
 is quoted. "Unspecified" marks what the sources do not say; each such item states the inputs that
 make the open answers differ and the value that tells them apart. The statements that rest on an
 observation are those of "What the oracle's build refused", "Ended the process" and the answers
-added to K1, K2, K5, K6, C9, L4 and O2, all from the oracle's first run of this area; the goldens
-answer the rest. Where a documented statement and a
+added to K1, K2, K5, K6, C9, L4 and O2, all from the oracle's first run of this area, and the
+answers added to F8 and T3, each citing its golden; the goldens answer the rest. Where a
+documented statement and a
 golden later disagree, the golden decides (PROMPT.md §3), and the statement is then marked so.
 
 This is a baseline area (PROMPT.md §7.6): `Foundation` has no target in
@@ -58,6 +59,8 @@ pages named. The exact URL of each symbol is in `api-docs/Foundation.json` under
 | [It] | https://developer.apple.com/documentation/foundation/nsdictionary/iterator and its member page `next()` |
 | [NM] | https://developer.apple.com/documentation/foundation/nsmutabledictionary (overview: primitive methods, subscripting; lists of members and conformances) |
 | [NMm] | the member pages under [NM] that `api-docs` lists for `NSMutableDictionary`: `init(capacity:)`, `init()`, `init(sharedkeyset:)`, `setobject(_:forkey:)`, `setvalue(_:forkey:)`, `addentries(from:)`, `setdictionary(_:)`, `removeobject(forkey:)`, `removeallobjects()`, `removeobjects(forkeys:)`, `init(coder:)`, `subscript(_:)`, `init(contentsofurl:)` |
+| [NMo] | https://developer.apple.com/documentation/foundation/nsmutabledictionary/initwithcontentsofurl: (fetched 2026-12-13: the Objective-C page of the mutable class's own URL initializer; declaration and availability only, no text; [NM] lists it only in its Objective-C variant) |
+| [OSS-ND] | https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSDictionary.swift (Apple's official OSS, fetched 2026-12-13: the Swift overlay's `_HasCustomAnyHashableRepresentation` conformance of `NSDictionary`) |
 | [En] | https://developer.apple.com/documentation/foundation/nsenumerator (overview) and its pages `allobjects`, `nextobject()`, `makeiterator()`; https://developer.apple.com/documentation/foundation/nsfastenumerationiterator and its page `init(_:)` |
 | [EO] | https://developer.apple.com/documentation/foundation/nsenumerationoptions and its pages `concurrent`, `reverse`, `init(rawvalue:)` |
 | [SO] | https://developer.apple.com/documentation/foundation/nssortoptions and its pages `concurrent`, `stable`, `init(rawvalue:)` |
@@ -77,7 +80,7 @@ retain and release messages describe memory management and are not taken as beha
 
 ### The declarations
 
-147 entries of `api-docs/Foundation.json` carry `"area": "Foundation/NSDictionary"`:
+150 entries of `api-docs/Foundation.json` carry `"area": "Foundation/NSDictionary"`:
 
 - `NSDictionary`, kind `class` [ND]; 61 members: `init()`, `init(objects:forKeys:)`,
   `init(objects:forKeys:count:)`, `init(object:forKey:)`, `init(dictionary:)` (two: one taking
@@ -104,10 +107,14 @@ retain and release messages describe memory management and are not taken as beha
   requirement of `CustomReflectable` (no page of its own); and 14 conformances: `CVarArg`,
   `CustomDebugStringConvertible`, `CustomReflectable`, `CustomStringConvertible`, `Equatable`,
   `ExpressibleByDictionaryLiteral`, `Hashable`, `NSCoding`, `NSCopying`, `NSFastEnumeration`,
-  `NSMutableCopying`, `NSObjectProtocol`, `NSSecureCoding`, `Sequence`.
+  `NSMutableCopying`, `NSObjectProtocol`, `NSSecureCoding`, `Sequence`. Two more entries come
+  from Apple's official OSS [OSS-ND] and have no page: the conformance
+  `_HasCustomAnyHashableRepresentation` and its requirement `_toCustomAnyHashable()`, which wraps
+  in an `AnyHashable` the receiver force-cast to a Swift dictionary whose keys and values are
+  `AnyHashable`.
 - `NSDictionary.Iterator`, kind `class` [It]; `next()`; the conformance `IteratorProtocol`.
-- `NSMutableDictionary`, kind `class` [NM]; 13 members: `init(capacity:)`, `init()`,
-  `init(sharedKeySet:)`, `init(coder:)`, `init(contentsOfURL:)`, `setObject(_:forKey:)`,
+- `NSMutableDictionary`, kind `class` [NM]; 14 members: `init(capacity:)`, `init()`,
+  `init(sharedKeySet:)`, `init(coder:)`, `init(contentsOfURL:)`, `init(contentsOf:)` [NMo], `setObject(_:forKey:)`,
   `setValue(_:forKey:)`, `addEntries(from:)`, `setDictionary(_:)`, `removeObject(forKey:)`,
   `removeAllObjects()`, `removeObjects(forKeys:)`, the overriding `subscript(_:)` with a key of
   type `Any` and a setter; and 15 conformances: the 14 of `NSDictionary` and `SendableMetatype`
@@ -152,6 +159,15 @@ the probes themselves are the probe author's stage.
   the throwing initializer, `init(contentsOf:error:)` and `init(contentsOfURL:error:)`, with the
   same text; both are entries, and which of the spellings builds is item K2 (answered there:
   only `init(contentsOf:error:)`).
+- `init(contentsOf:)` of `NSMutableDictionary` has no Swift page. [NMo] gives the mutable class
+  its own Objective-C URL initializer, available from iOS 2.0 and not deprecated, and the oracle's
+  build refused `NSMutableDictionary(contentsOfURL:)` as renamed to `init(contentsOf:)`, while
+  `NSMutableDictionary(contentsOf:)` built with an optional result (`f8_mutable_contentsOf`). The
+  entry takes the declaration `convenience init?(contentsOf url: URL)`, the form of the
+  initializer of `NSDictionary`, the availability of [NMo], `deprecated: false`, the URL of
+  [NMo], and the compile probe `compile_NSMutableDictionary_init_contentsOf`. Whether the
+  compiler gives the mutable class an initializer of its own or the inherited one is not
+  observable from source; what a probe tells apart is the class of the result (F8).
 - [NDm] gives the subscript with a key of type `any NSCopying` two declarations, one read-only
   and one with a setter, on the page of the immutable class; both were entries as given, and
   what builds is item K1. The oracle's build refused the setter, and the entry with it is
@@ -328,7 +344,9 @@ the probes themselves are the probe author's stage.
   key and value is rendered as: a string as it is; else through its own
   `description(withLocale:indent:)`, else its `description(withLocale:)`, else its
   `description`. When every key responds to `compare:`, the entries are in ascending key order;
-  otherwise the order is undefined [NDm].
+  otherwise the order is undefined [NDm]. For `description` with `NSNumber` keys the golden of
+  `t3_number_keys` records the entries unsorted (see T3); whether the locale forms sort them is
+  T11.
 - D38. `descriptionInStringsFileFormat` is the contents in the format of a `.strings` file, in an
   undefined order, and fails when the dictionary cannot be written in that format [NDm].
 
@@ -342,7 +360,8 @@ the probes themselves are the probe author's stage.
 - D40. The `init(contentsOf...)` and `init(contentsOfFile:)` members read a property list whose
   root is a dictionary and hold only property-list objects; the deprecated ones answer `nil` and
   the throwing ones throw when the file cannot be read or does not hold such a dictionary; the
-  objects inside are immutable even when the dictionary is mutable [NDm].
+  objects inside are immutable even when the dictionary is mutable [NDm]. The golden of
+  `f8_mutable_contentsOf` disagrees for the nested dictionary and decides (see F8).
 - D41. Each file-attribute accessor answers the value under one key of a file-attribute
   dictionary, or, when the key is missing, `0` (`fileSize()`, `filePosixPermissions()`,
   `fileSystemFileNumber()`, `fileSystemNumber()`, `fileHFSTypeCode()`, `fileHFSCreatorCode()`),
@@ -709,6 +728,16 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   equal. Each a `Bool`.
 - B10. `NSDictionary(dictionary:)` given a Swift `[String: Int]` and the overload given an
   `NSDictionary`: the counts, and `isEqual(_:)` with the source.
+- B11. `_toCustomAnyHashable()` [OSS-ND], reached through `AnyHashable`: for `d` an `NSDictionary`
+  of `{"a": 1}`, whether `AnyHashable(d) == AnyHashable(["a": 1] as [AnyHashable: AnyHashable])`,
+  whether `AnyHashable(d).base is [AnyHashable: AnyHashable]` and whether it `is NSDictionary`
+  (three `Bool`s); for two `NSDictionary`s of equal entries made apart, whether their
+  `AnyHashable`s are equal and their `hashValue`s equal; and for an `NSMutableDictionary` of
+  `{"a": 1}` put in a Swift `Set<AnyHashable>` and then changed by `setObject(_:forKey:)` of `2`
+  under `"a"`, whether the set still `contains` `AnyHashable(["a": 1] as [AnyHashable:
+  AnyHashable])` (the wrapped value being a copy taken when the `AnyHashable` was made, per
+  [OSS-ND] and D42). The probe names `_toCustomAnyHashable` in a comment so that
+  `tools/api-coverage` can count it; it does not call the underscored member.
 
 ### T: text
 
@@ -721,6 +750,8 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   where the item involves non-ASCII text); and the same with each of those strings as the key.
 - T3. `description` of `{3: "c", 1: "a", 2: "b"}` with `NSNumber` keys: the exact string (whether
   the entries are sorted is part of it).
+  Answer from the golden of `t3_number_keys` (keys 3, 1, 2 made in that order, values `v3`,
+  `v1`, `v2`): the entries come out in the order 3, 1, 2, not sorted.
 - T4. `description(withLocale: nil, indent:)` with `0`, `1` and `2` on `{"a": {"b": 1}}`: each exact
   string. With `-1`: the string, or the call ends the process. May end the process.
 - T5. `description(withLocale:)` of `{"a": NSNumber(value: 1.5)}` with `nil`,
@@ -739,6 +770,14 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   process.
 - T10. `description` of a dictionary bridged from `["b": 2, "a": 1]`: the exact string (whether it
   equals T1's).
+- T11. `description(withLocale:)` with `nil` and with `Locale(identifier: "en_US_POSIX")`, and
+  `description(withLocale: nil, indent: 0)` and `indent: 1`, of the dictionary of
+  `t3_number_keys` (the `NSNumber` keys 3, 1, 2 inserted in that order, the values `"v3"`,
+  `"v1"`, `"v2"`): each exact string. The open answers: the entries in the order 3, 1, 2 (as
+  `description` gives them, T3), in ascending order 1, 2, 3 (D37, since `NSNumber` responds to
+  `compare:`), or another order; and whether the number keys are rendered as `description`
+  renders them. A second dictionary with the keys 10, 9, 100 inserted in that order tells an
+  ascending numeric sort (9, 10, 100) from a sort of the rendered text (10, 100, 9).
 
 ### F: files
 
@@ -762,6 +801,20 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   code.
 - F8. `NSMutableDictionary(contentsOf:)` of the file F1 wrote: whether the result `isKind(of:
   NSMutableDictionary.self)`, and whether the nested dictionary inside it does.
+  Answer from the golden of `f8_mutable_contentsOf`: the read succeeds, the result is an
+  `NSMutableDictionary`, and so is the nested dictionary, against D40.
+- F8a. `NSDictionary(contentsOf:)`, `NSDictionary(contentsOfFile:)` and
+  `NSDictionary(contentsOf:error:)` of the file F1 writes: for each, whether the result
+  `isKind(of: NSMutableDictionary.self)`, and whether the nested dictionary under `"dict"` and
+  the array under `"array"` are mutable (`isKind(of: NSMutableDictionary.self)`,
+  `isKind(of: NSMutableArray.self)`). The open answers: everything immutable (D40 for the
+  immutable reader); the nested containers mutable as under F8 while the root is not; or the
+  root mutable too. Also `NSMutableDictionary(contentsOfFile:)` of the same file: the same three
+  `Bool`s, which tell whether the path reader of the mutable class behaves as F8 does.
+- F8b. After `NSMutableDictionary(contentsOf:)` of the same file, `setObject(_:forKey:)` of
+  `"z"` under `"zk"` on the nested dictionary when F8 says it is mutable (reached through
+  `as! NSMutableDictionary`): the nested count afterwards and whether the root `isEqual(_:)` a
+  second read of the file (a `Bool`; `false` when the change is held only by the first read).
 - F9. The file-attribute accessors on a dictionary built by hand under the raw values of the
   `FileAttributeKey` constants (`FileAttributeKey.size.rawValue` and the like, the dictionary
   made with those strings as keys): each of the sixteen accessors with its key holding an
@@ -780,6 +833,18 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   of 7 bytes the probe wrote, converted with `as NSDictionary`: the answer; `fileType()` of it
   (equal to `FileAttributeType.typeRegular.rawValue`, a `Bool`).
 
+- F12. A third case for each file-attribute accessor other than `fileSize()` and `fileType()`
+  (fourteen accessors; `tools/api-coverage` counts two probes for each): on an
+  `NSMutableDictionary` made by `mutableCopy()` of the F9 dictionary, after
+  `setObject(_:forKey:)` puts under the accessor's key a second value no other key holds (the
+  permissions `384`, the owner and group IDs `502` and `21`, the file and system numbers `8888`
+  and `4444`, the type and creator codes `0x494A4B4C` and `0x4D4E4F50`, the dates `3000` and
+  `4000` after the reference date, the names `"owner2"` and `"group2"`; for each `Bool` accessor
+  its own key set to `false` where F9 had `true`), and then after `removeObject(forKey:)` of
+  that key: the two answers of each accessor, one probe per accessor. They tell an accessor that
+  reads the current contents from one that kept an earlier value, and show the D41 default after
+  the removal.
+
 ### R: archiving
 
 - R1. `NSKeyedArchiver.archivedData(withRootObject:requiringSecureCoding: true)` of
@@ -789,6 +854,12 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   NSMutableDictionary.self)` (D35 says archiving keeps mutability).
 - R3. Unarchiving R1's archive with `ofClasses: [NSDictionary.self, NSString.self]` (numbers not
   allowed): `nil` or not, and the error's domain and code when the error-returning form throws.
+- R5. A secure keyed archive of an `NSMutableDictionary` holding, under `"inner"`, an
+  `NSMutableDictionary` of `{"k": "v"}` and, under `"plain"`, an immutable `NSDictionary` of
+  `{"k": "v"}`, unarchived with `ofClasses: [NSDictionary.self, NSString.self]`: whether the
+  value under `"inner"` `isKind(of: NSMutableDictionary.self)` and whether the value under
+  `"plain"` does (two `Bool`s). With R2 (the root kept mutable) and F8, it tells whether the
+  archive keeps the mutability of each level, makes every level mutable, or only the root.
 - R4. `NSDictionary(coder:)` reached through `unarchivedDictionary(ofKeyClass: NSString.self,
   objectClass: NSNumber.self, from:)` of the archive of `{"a": 1}`: the count and the value.
 
@@ -832,10 +903,11 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | `init(dictionary:)` (both) | C5 | B10 | X2 |
 | `init(dictionary:copyItems:)` | C6 | C7 | Q4 |
 | `init(dictionaryLiteral:)` | K3 | C3 | Y1 |
-| `init(contentsOf:)`, `init(contentsOfFile:)` | F5 | F6 | F8 |
+| `init(contentsOf:)`, `init(contentsOfFile:)` | F5 | F6 | F8a |
+| `init(contentsOf:)` of `NSMutableDictionary` | F8 | F8a (the path form) | F8b |
 | `init(contentsOf:error:)` | F1 | F7 | F1 |
 | `init(contentsOfURL:)` (both classes), `init(contentsOfURL:error:)` | K2 (refused) | — | — |
-| `init(coder:)` (both classes) | R1 | R3 | R2, R4 |
+| `init(coder:)` (both classes) | R1 | R3 | R2, R4, R5 |
 | `sharedKeySet(forKeys:)`, `init(sharedKeySet:)` | C11 | C11 (empty, duplicates) | M9, X2 |
 | `count` | M1 | A4 | X1 |
 | `isEqual(to:)` | Q1 | Q1 (empty) | B9, X3 |
@@ -851,8 +923,9 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | `keysSortedByValue` (three) | S1 | S2 | S3, S4, S5 |
 | `keysOfEntries` (both) | S6 | S6 (stop) | S7 |
 | `write(to:)`, `write(to:atomically:)`, `write(toFile:atomically:)` | F1, F5 | F3, F4 | F2 |
-| the sixteen file-attribute accessors | F9 | F9 (empty), F10 | F11 |
-| `description`, `description(withLocale:)`, `description(withLocale:indent:)` | T1 | T2, T4 | T3, T5, T10 |
+| the sixteen file-attribute accessors | F9 | F9 (empty), F10 | F11, F12 |
+| `description`, `description(withLocale:)`, `description(withLocale:indent:)` | T1 | T2, T4 | T3, T5, T10, T11 |
+| `_HasCustomAnyHashableRepresentation`, `_toCustomAnyHashable()` | B11 | B11 (equal, made apart) | B11 (mutated in a set) |
 | `descriptionInStringsFileFormat` | T6 | T6 (empty) | T6 (numbers) |
 | `customMirror` | T8 | T8 (empty) | T7 |
 | `NSMutableDictionary` (the class, its 15 conformances) | M1 | M8 | Q4 |
@@ -934,6 +1007,19 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   observes the same case of the same item with other inputs (`nashi-probe-author.md` R60); no item
   and no case is observed by the holdout alone.
 
+- Still asked for (2026-12-13), to be written by the probe author: the compile probe
+  `compile_NSMutableDictionary_init_contentsOf` of the new entry; F8a and F8b (the mutability
+  of what the readers return, F8, R2 and D40); R5; T11 (`description(withLocale:)` and
+  `description(withLocale:indent:)` with `NSNumber` keys, D37); B11; and F12, the third probe of
+  each of the fourteen file-attribute accessors that `tools/api-coverage Foundation` lists with
+  two probes (`fileCreationDate()`, `fileModificationDate()`, `filePosixPermissions()`,
+  `fileOwnerAccountID()`, `fileOwnerAccountName()`, `fileGroupOwnerAccountID()`,
+  `fileGroupOwnerAccountName()`, `fileExtensionHidden()`, `fileIsImmutable()`,
+  `fileIsAppendOnly()`, `fileSystemFileNumber()`, `fileSystemNumber()`, `fileHFSTypeCode()`,
+  `fileHFSCreatorCode()`), B11 being the third of `_toCustomAnyHashable()`, the fifteenth
+  symbol it lists. The symbols the tool does not count (subscripts, conformances, the
+  `requirementOf` members) take their three cases from the table above.
+
 ## For the implementer
 
 Not a statement about Apple's behavior.
@@ -941,3 +1027,10 @@ Not a statement about Apple's behavior.
 - The area is a baseline area; nothing under `Sources/` is written for it. The implementing line
   of BACKLOG.md that follows it lists the area in `conformance/TARGET_AREAS.txt` and is judged by
   the goldens of these probes; `Foundation/Threading` waits for it.
+- `NSMutableDictionary.init(contentsOf:)` got an `api-docs` entry but no new Swift declaration:
+  `NSMutableDictionary(contentsOf:)` should resolve to the convenience initializer that the
+  class inherits from `NSDictionary` (not checked by a build at this stage), and a second declaration in an extension of the subclass
+  would shadow it. If the build of its compile probe fails, the declaration to add is
+  `public convenience init?(contentsOf url: URL)` on `NSMutableDictionary`, with the body
+  `nashiUnimplemented("NSMutableDictionary.init(contentsOf:)")` until it is implemented. F8 and
+  F8a need it to answer a mutable root.
