@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/compare_struct_key_path",
+  "records": [
+    {
+      "key": "comparison",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7eec3140447181d5e990b2b702d0629bef02202bf20ab86a5f130f1841b96da"
+}

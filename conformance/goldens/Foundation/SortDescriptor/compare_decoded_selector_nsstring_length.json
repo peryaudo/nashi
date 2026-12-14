@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/compare_decoded_selector_nsstring_length",
+  "records": [
+    {
+      "key": "comparison",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5932bfb7dacaa446e0f97c36b1e4a0f3b96d9bdb02e0ef059293c69570c3c1fe"
+}

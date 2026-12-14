@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/decode_selector_keyless_nsstring",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4177651a08c2d0a2c9dc522bfe2db7b69a6a278686c2eb5598ebaff3cc31ba45"
+}
