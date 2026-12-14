@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSOrderedSet/y9_secure_mutable",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_array",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_set",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_ordered_set",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["c", "a", "b"]
+    },
+    {
+      "key": "members_after_add",
+      "kind": "value",
+      "value": ["c", "a", "b", "new"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0277f8ede8dc843fba4eb7ec18ebe75d31affc661a0894db4b45bbc4f89fdec"
+}

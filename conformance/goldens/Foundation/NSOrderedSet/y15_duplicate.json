@@ -1,0 +1,41 @@
+{
+  "probe": "Foundation/NSOrderedSet/y15_duplicate",
+  "records": [
+    {
+      "key": "edit_applied",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decode_error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_array",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_set",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_ordered_set",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85ec0fbd3e9af98916015f2fc255d353159470ce87dcce6c905e9207ad1bfd92"
+}

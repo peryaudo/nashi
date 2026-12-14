@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/y7_immutable_empty",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee30dd9cd041a51bf7cd89c14137abc48b84515c331bc81243c0b4c5affc3cdf"
+}

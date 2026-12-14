@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSOrderedSet/y8_immutable_from_mutable_log",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["containsValue NS.object.0", "decodeObject NS.object.0", "containsValue NS.object.1", "decodeObject NS.object.1", "containsValue NS.object.2", "decodeObject NS.object.2", "containsValue NS.object.3"]
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_array",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_set",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_ordered_set",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["c", "a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67dfcf6d33b01f4741506ca9ff10ca1546190c788ea4cfc511ae0d1a76c41b41"
+}

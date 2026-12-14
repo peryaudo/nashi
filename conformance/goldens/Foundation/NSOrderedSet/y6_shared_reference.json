@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSOrderedSet/y6_shared_reference",
+  "records": [
+    {
+      "key": "objects_count",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "references_found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same_reference",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1bd882766c8b6a42e1944311f10097b9dc1d58afa807cc95c0e9c2ee878fce74"
+}

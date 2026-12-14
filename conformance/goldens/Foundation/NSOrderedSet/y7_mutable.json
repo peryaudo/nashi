@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/y7_mutable",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["encode(_:forKey:) NS.object.0 NSString", "encode(_:forKey:) NS.object.1 NSString", "encode(_:forKey:) NS.object.2 NSString"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f370adac858ed11f20c174928dea37526d0f5ee53f9f183f29cc171b957e3f2"
+}

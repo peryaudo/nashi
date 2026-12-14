@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/y13_secure_support",
+  "records": [
+    {
+      "key": "immutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a63c95971949cb740a40981634f6a269a594b3514e33f72b2b6643519617b261"
+}
