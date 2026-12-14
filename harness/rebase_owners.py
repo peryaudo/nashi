@@ -20,6 +20,28 @@ DRIVERS = ("api-docs-merge", "lines-merge", "appends-merge")
 NOTICES = {"NOTICE", "THIRD_PARTY_NOTICES.md", "NOTES_FOR_HUMAN.md", "DECISIONS.md"}
 
 
+REBASE_READ_FORMS = (
+    "cat <path>", "head -n 10 <path>", "tail -n 10 <path>", "nl -ba <path>",
+    "wc <path>", "stat <path>", "cmp <ours> <theirs>", "diff -u <ours> <theirs>",
+    "grep -n '^<<<<<<<' <path>",
+    "rg -n '^(<<<<<<<|=======|>>>>>>>)' <path>",
+    "rg -n -F '<<<<<<<' <path>", "grep -n -A 2 '<<<<<<<' <path>",
+    "rg -n -B 2 '=======' <path>", "rg -n -C 2 '>>>>>>>' <path>",
+    "sed -n 638,647p <path>",
+    "git status --short -- <path>", "git diff -- <path>", "git ls-files --stage -- <path>",
+    "git show :1:<path>", "git show :2:<path>", "git show :3:<path>",
+    "git diff --no-ext-diff --no-textconv :2:<path> :3:<path>",
+)
+
+
+def rebase_read_help():
+    commands = "\n".join("  " + command for command in REBASE_READ_FORMS)
+    return ("Use one command at a time. Replace <path> with an assigned path. "
+            "Use two assigned files or the merge driver snapshots for <ours> and <theirs>. "
+            "Quote file paths that contain spaces. Read using these forms (adjust counts and patterns as needed):\n"
+            + commands + "\n")
+
+
 def judged(path):
     return path.startswith("conformance/goldens/") or path in {
         "conformance/PASSING.txt", "conformance/VARYING.txt", "conformance/STATUS.json",
@@ -273,13 +295,9 @@ def resolve(driver, root, item, error, report):
                 task = (f"Resolve this rebase stop for commit {head}. Your paths are {compact(owned)}. "
                         "Keep both sides' intent. Touch only these paths. Leave the resolutions unstaged. "
                         f"Run file commands from {worktree}. "
-                        "Use one command at a time. Read explicit files with cat, head -n, tail -n, "
-                        "nl -ba, wc, stat, cmp or diff. Search with grep -n or rg -n, optionally "
-                        "using -F or -A/-B/-C with a separate count, followed by one quoted pattern "
-                        "and explicit files. Print a range with sed -n 638,647p <path>. "
-                        "Use the edit tools or explicit paths with cp, rm, tee or file redirection "
-                        "for edits. Scope git status, git diff and git ls-files with -- <paths>. "
-                        "Read one assigned index stage with git show :1:<path>, :2:<path> or :3:<path>. "
+                        + rebase_read_help()
+                        + "Use the edit tools or explicit paths with cp, rm, tee or file redirection "
+                        "for edits. "
                         "To take a whole side, use git checkout or git restore with --ours or "
                         "--theirs and -- <paths>. "
                         "Run no git rebase command yourself. Answer with a summary and an empty unmet if "

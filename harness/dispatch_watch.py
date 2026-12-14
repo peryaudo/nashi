@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Read-only detectors for ADR-0204(B). Publication belongs to tools/dispatch."""
 
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, deque
 from contextlib import contextmanager
 from datetime import datetime
 import json
@@ -458,6 +458,23 @@ def evidence_times(alarm, stuck_times):
         yield from evidence.get("result_times", [])
 
 
+def refusal_bursts(refusals):
+    """Yield the first qualifying minute for each session."""
+    windows = defaultdict(deque)
+    reported = set()
+    for timestamp, row in sorted(refusals, key=lambda entry: entry[0]):
+        session = row["session"]
+        if session in reported:
+            continue
+        window = windows[session, row["message"]]
+        while window and timestamp - window[0][0] > 60:
+            window.popleft()
+        window.append((timestamp, row))
+        if len(window) == 5:
+            reported.add(session)
+            yield session, [refusal for _, refusal in window]
+
+
 def detect(now, events, changes, nightlies, status, timings, work, load, results, phrases, *,
            starved, starvation_stuck=None, nightly_due_since=None):
     """Evaluate one snapshot. Each key identifies a standing condition, not a notification."""
@@ -477,6 +494,7 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
     starts = []
     worker_rejections = defaultdict(list)
     rejection_ids = set()
+    session_refusals = []
     for timestamp, row in events:
         name = row["event"]
         if name in ("monitor-hook-rejection", "worker-hook-rejection"):
@@ -487,7 +505,7 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
                 required += ("role", "message")
             if row.get("run_id") is not None:
                 required += ("item",)
-            optional = ("session", "command", "role", "message", "item", "run_id", "step_id")
+            optional = ("session", "command", "command_shape", "role", "message", "item", "run_id", "step_id")
             if (any(not isinstance(row.get(field), str) for field in required)
                     or any(row.get(field) is not None and not isinstance(row[field], str) for field in optional)):
                 raise ValueError(f"{name}: invalid rejection fields")
@@ -497,8 +515,11 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
             rejection_ids.add(key)
             if name == "monitor-hook-rejection":
                 alarm(name, key, **{field: row[field] for field in (*optional, "tool", "t") if field in row})
-            elif run_id := row.get("run_id"):
-                worker_rejections[row["item"], run_id].append(row)
+            else:
+                if row.get("session") and timestamp <= now:
+                    session_refusals.append((timestamp, row))
+                if run_id := row.get("run_id"):
+                    worker_rejections[row["item"], run_id].append(row)
         elif name == "item-ended":
             item = row["item"]
             latest[item] = row
@@ -624,6 +645,9 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
                       starts=comparable, runnable=work["runnable"], backlog=work["backlog_hash"],
                       stuck=stuck, results=[row["n"] for row in results],
                       result_times=[row["arrived"] for row in results if "arrived" in row])
+
+    for session, refusals in refusal_bursts(session_refusals):
+        alarm("worker-hook-rejection-burst", session, rejections=refusals)
 
     intervals = []
     for row in timings:

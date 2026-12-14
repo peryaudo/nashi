@@ -19,8 +19,18 @@ and have a unique `rejection_id`. New records include a session ID when
 the hook event supplies one. New records can include `command` for
 implementers, the planner and the harness monitor. They omit it when a
 holdout rule refused the call or the command names a holdout path.
-Commands from roles that may refer to holdout probes by bare name are
-withheld. A journal write failure leaves the hook's verdict unchanged.
+For roles that may refer to holdout probes by bare name, `command_shape`
+contains recognized program names and option spellings, with operands and
+option values omitted. An unrecognized program is recorded as
+`(other program)`. A rebase refusal may end with an admitted command
+to inspect the assigned path. The journal stores the rule message without
+this path-specific guidance. A journal write failure leaves the hook's
+verdict unchanged.
+
+The watch also raises one `worker-hook-rejection-burst` alarm per session
+when five worker refusals with the same rule message fall within a rolling
+60-second window, including its endpoints. The session ID is the alarm
+subject and the first qualifying five refusals are the evidence.
 
 For dispatcher-launched items, a generated `run_id` is passed to the
 flow as `NASHI_DISPATCH_RUN_ID` and included in its refusal records and

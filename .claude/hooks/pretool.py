@@ -480,6 +480,12 @@ def check_rebase_git(args, cwd):
         if path not in json.loads(os.environ["NASHI_REBASE_PATHS"]):
             deny("during a rebase resolution, use only the paths assigned to this role")
         return
+    if sub == "diff" and rest[:2] == ["--no-ext-diff", "--no-textconv"] and len(rest) == 4:
+        ours, theirs = rest[2:]
+        if ours.startswith(":2:") and theirs == ":3:" + ours[3:]:
+            if ours[3:] not in json.loads(os.environ["NASHI_REBASE_PATHS"]):
+                deny("during a rebase resolution, use only the paths assigned to this role")
+            return
     if sub not in REBASE_GIT_OPTIONS or "--" not in rest:
         deny("during a rebase resolution, the flow owns Git's index and rebase. Scope Git output to assigned paths")
     split = rest.index("--")
@@ -494,6 +500,7 @@ def check_rebase_git(args, cwd):
 
 
 REBASE_QUOTED_WORD = r"""(?:'[^']*'|"[^"\x24\x60\\]*")"""
+REBASE_PATH_WORD = r"(?:[a-zA-Z0-9_./+@%-]|" + REBASE_QUOTED_WORD + r")+"
 
 
 def check_rebase_search(tokens, cwd):
@@ -521,7 +528,7 @@ def check_rebase_search(tokens, cwd):
             deny(message)
         paths = args[1:]
     for path in paths:
-        if not re.fullmatch(r"[a-zA-Z0-9_./+@%-]+|" + REBASE_QUOTED_WORD, path):
+        if not re.fullmatch(REBASE_PATH_WORD, path):
             deny(message)
         path = shlex.split(path)[0]
         if not path or path.startswith("-"):
@@ -1381,6 +1388,73 @@ def command_names_holdout(command, cwd):
                if "/" in word or word in {"holdout", "_holdout"})
 
 
+def rebase_read_hint(event, role):
+    inp = event.get("tool_input")
+    cwd = event.get("cwd") or ROOT
+    if not isinstance(inp, dict) or not isinstance(cwd, str):
+        return ""
+    cwd = os.path.abspath(cwd)
+    worktree = rebase_worktree()
+    if event.get("tool_name") == "Bash":
+        raw = inp.get("command")
+        if not isinstance(raw, str):
+            return ""
+        words = lex(raw.strip()) or []
+        candidates = [parts[0] for word in words if (parts := shlex.split(word))]
+    else:
+        candidates = [inp.get("file_path") or inp.get("notebook_path")]
+        if not isinstance(candidates[0], str):
+            return ""
+    assigned = set(json.loads(os.environ["NASHI_REBASE_PATHS"]))
+    for candidate in candidates:
+        if re.match(r":[123]:", candidate):
+            candidate = candidate[3:]
+        for base in (cwd, worktree):
+            path = os.path.relpath(os.path.join(base, candidate), worktree)
+            if path not in assigned:
+                continue
+            prefix = "" if cwd == worktree else shlex.join(["cd", "--", worktree]) + " && "
+            for args in (["cat", "--", "./" + path], ["sed", "-n", "1,80p", "./" + path],
+                         ["git", "status", "--short", "--", "./" + path]):
+                command = prefix + shlex.join(args)
+                try:
+                    check_bash(dict(event, tool_input={"command": command}), role)
+                except Rejection:
+                    continue
+                return " To inspect the assigned path, run: " + command
+    return ""
+
+
+# Keep only recognized program names and standalone flags. An argument may
+# be a bare probe identifier, including in an unknown or attached option.
+JOURNAL_OPTIONS = {
+    option for options in (*REBASE_GIT_OPTIONS.values(), *REBASE_FILE_OPTIONS.values())
+    for option in options if option.startswith("-")
+} | {"-F", "-A", "-B", "-C", "-E", "-nE", "-nF", "-i", "-r", "-R", "-f", "-q",
+     "--fixed-strings", "--after-context", "--before-context", "--context",
+     "--force", "--no-optional-locks", "--literal-pathspecs", "--no-pager"}
+JOURNAL_PROGRAMS = set(REBASE_FILE_OPTIONS) | {
+    "cd", "git", "grep", "rg", "sed", "ls", "find", "python3", "bash", "sh", "make",
+}
+
+
+def command_shape(command, tool):
+    if not isinstance(command, str):
+        return tool
+    shapes = []
+    for words, _, executable, _ in simple_commands(command):
+        if not words or not executable:
+            continue
+        program, *args = words
+        program = os.path.basename(program)
+        if program not in JOURNAL_PROGRAMS:
+            shapes.append("(other program)")
+            continue
+        options = args[:args.index("--")] if "--" in args else args
+        shapes.append(" ".join([program, *(arg for arg in options if arg in JOURNAL_OPTIONS)]))
+    return " | ".join(shapes) or tool
+
+
 def record_rejection(event, role, message):
     if not os.environ.get("NASHI_AGENT_SESSION"):
         return
@@ -1401,12 +1475,14 @@ def record_rejection(event, role, message):
         command = inp.get("command") if tool == "Bash" and isinstance(inp, dict) else None
         # A command can name a probe without naming its path.
         command_roles = {"implementer", PLANNER, HARNESS_MONITOR}
-        if (role in command_roles and os.environ.get("NASHI_ROLE") in command_roles
-                and "§7.4" not in message and "holdout" not in message.casefold()):
+        full_command = role in command_roles and os.environ.get("NASHI_ROLE") in command_roles
+        if full_command and "§7.4" not in message and "holdout" not in message.casefold():
             cwd = event.get("cwd")
             cwd = cwd if isinstance(cwd, str) and cwd else ROOT
             if not isinstance(command, str) or not command_names_holdout(command, cwd):
                 fields["command"] = command if isinstance(command, str) else tool
+        if not full_command:
+            fields["command_shape"] = command_shape(command, tool)
         state = os.environ.get("NASHI_STATE_DIR") or os.path.join(ROOT, "harness", "state")
         name = "monitor-hook-rejection" if role == HARNESS_MONITOR else "worker-hook-rejection"
         append_event(os.path.join(state, "dispatch"), name, **fields)
@@ -1460,7 +1536,13 @@ def main():
         role = caller or role
         check_tool(event, caller)
     except Rejection as error:
-        sys.stderr.write(f"REJECTED by .claude/hooks/pretool.py: {error}\n")
+        hint = ""
+        if "NASHI_REBASE_PATHS" in os.environ and str(error).startswith("during a rebase resolution"):
+            try:
+                hint = rebase_read_hint(event, role)
+            except (OSError, ValueError, KeyError) as hint_error:
+                sys.stderr.write(f"pretool: cannot suggest a rebase command ({type(hint_error).__name__})\n")
+        sys.stderr.write(f"REJECTED by .claude/hooks/pretool.py: {error}{hint}\n")
         record_rejection(event, role, error.journal_message)
         sys.exit(2)
     except Exception as error:  # a bug in the hook must not open the gate

@@ -5850,14 +5850,108 @@ class DispatcherWatchTest(Scratch):
         request, = loop.inbox()
         self.assertEqual(request["alarm_id"], notification["alarm_id"])
 
-    def worker_hook(self, command, *, run_id="run-under-test", hook="pretool.py", role="implementer", **extra_env):
+    def worker_hook(self, command, *, run_id="run-under-test", hook="pretool.py", role="implementer",
+                    cwd=None, **extra_env):
         env = dict(scratch_env(), NASHI_ROLE=role, NASHI_AGENT_SESSION="1",
                    NASHI_ITEM=ITEM, NASHI_DISPATCH_RUN_ID=run_id, CLAUDE_PROJECT_DIR=self.root,
                    **extra_env)
-        event = dict(cwd=self.root, session_id="worker-session", agent_type="nashi-" + role,
+        event = dict(cwd=str(cwd or self.root), session_id="worker-session", agent_type="nashi-" + role,
                      tool_name="Bash", tool_input={"command": command})
         return subprocess.run([sys.executable, Path(self.root, ".claude/hooks", hook)],
                               input=json.dumps(event), capture_output=True, text=True, env=env, timeout=5)
+
+    def test_rebase_task_read_forms_pass_both_hooks_for_every_owner(self):
+        owners = self.load_script("harness/rebase_owners.py")
+        worktree = Path(self.root, ".worktrees", ITEM.replace("/", "_"))
+        path = "api-docs/Assigned File.json"
+        ours, theirs = Path(self.root, "ours"), Path(self.root, "theirs")
+        for file in (worktree / path, ours, theirs):
+            write(file, "<<<<<<< ours\n=======\n>>>>>>> theirs\n")
+        forms = [line.strip() for line in owners.rebase_read_help().splitlines() if line.startswith("  ")]
+        self.assertGreater(len(forms), 0)
+        for role in owners.ROLES:
+            for hook in ("pretool.py", "codex.py"):
+                for form in forms:
+                    command = (form.replace("<path>", shlex.quote(path))
+                               .replace("<ours>", shlex.quote(str(ours)))
+                               .replace("<theirs>", shlex.quote(str(theirs))))
+                    with self.subTest(role=role, hook=hook, command=command):
+                        result = self.worker_hook(command, hook=hook, role=role, cwd=worktree,
+                                                  NASHI_REBASE_PATHS=json.dumps([path]),
+                                                  NASHI_REBASE_INPUTS=json.dumps([str(ours), str(theirs)]))
+                        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.events(), [])
+
+    def test_rebase_refusal_ends_with_one_admitted_command_on_named_assigned_path(self):
+        worktree = Path(self.root, ".worktrees", ITEM.replace("/", "_"))
+        path = "api-docs/Assigned File.json"
+        write(worktree / path, "fixture\n")
+        env = dict(cwd=worktree, NASHI_REBASE_PATHS=json.dumps([path]))
+        for role in ("spec-author", "probe-author", "implementer"):
+            with self.subTest(role=role):
+                command = "grep -nE '^<<<<<<<' " + shlex.quote(path)
+                result = self.worker_hook(command, role=role, **env)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                rule, hint = result.stderr.strip().split(" To inspect the assigned path, run: ")
+                self.assertTrue(rule.endswith("use a quoted search pattern or a literal sed range and assigned files"))
+                self.assertEqual(shlex.split(hint), ["cat", "--", "./" + path])
+                admitted = self.worker_hook(hint, role=role, **env)
+                self.assertEqual(admitted.returncode, 0, admitted.stderr)
+                refused = self.worker_hook("cat api-docs/neighbour.json", role=role, **env)
+                self.assertEqual(refused.returncode, 2, refused.stderr)
+                self.assertTrue(refused.stderr.strip().endswith("use only the paths assigned to this role"))
+        rows = self.events()
+        self.assertEqual(len(rows), 6)
+        for row in rows[::2]:
+            self.assertTrue(row["message"].endswith("use a quoted search pattern or a literal sed range and assigned files"))
+            if row["role"] == "implementer":
+                self.assertEqual(row["command"], command)
+            else:
+                self.assertEqual(row["command_shape"], "grep -nE")
+                self.assertNotIn(path, json.dumps(row))
+
+    def test_rebase_hint_for_quoted_path_is_admitted_from_root(self):
+        worktree = Path(self.root, ".worktrees", ITEM.replace("/", "_"))
+        path = "api-docs/It's a [file].json"
+        write(worktree / path, "fixture\n")
+        env = dict(NASHI_REBASE_PATHS=json.dumps([path]), hook="codex.py")
+        result = self.worker_hook("sed -n 638p " + shlex.quote(str(worktree / path)), **env)
+        self.assertEqual(result.returncode, 2, result.stderr)
+        _, hint = result.stderr.strip().split(" To inspect the assigned path, run: ")
+        self.assertEqual(shlex.split(hint),
+                         ["cd", "--", str(worktree), "&&", "sed", "-n", "1,80p", "./" + path])
+        admitted = self.worker_hook(hint, **env)
+        self.assertEqual(admitted.returncode, 0, admitted.stderr)
+
+    def test_worker_refusal_burst_uses_session_message_and_rolling_minute(self):
+        def refusals(seconds, *, messages=None, sessions=None):
+            return [
+                (at, dict(t=datetime.fromtimestamp(at, timezone.utc).isoformat(),
+                          event="worker-hook-rejection", rejection_id=str(index), tool="Bash",
+                          role="implementer", session=sessions[index] if sessions else "session",
+                          message=messages[index] if messages else "same rule"))
+                for index, offset in enumerate(seconds) for at in [self.now - 300 + offset]
+            ]
+
+        for events in (
+            refusals([0, 15, 30, 45, 61]),
+            refusals(range(6), messages=["first", "second"] * 3),
+            refusals(range(6), sessions=["first", "second"] * 3),
+        ):
+            with self.subTest(events=events):
+                self.assertEqual(self.collect(events=events), {})
+        events = refusals([0, 70, 85, 100, 115, 130, 131, 140, 141, 142, 143, 144],
+                          messages=["same rule"] * 7 + ["another rule"] * 5)
+        key = "worker-hook-rejection-burst:session"
+        self.assert_report(self.collect(events=events), key,
+                           {"rejections": [row for _, row in events[1:6]]})
+        loop = self.dispatcher.Loop()
+        loop.publish_alarms(self.collect(events=events[:6]), events[:6], now=self.now)
+        self.dispatcher.Loop().publish_alarms(self.collect(events=events), events + [
+            (self.now, row) for row in self.events() if row["event"] == "dispatcher-alarm"
+        ], now=self.now)
+        notification, = [row for row in self.events() if row["event"] == "dispatcher-alarm"]
+        self.assertEqual(notification["alarm"], self.collect(events=events)[key])
 
     def test_worker_hook_records_refusal_with_rule_and_command(self):
         command = "git push origin main"
@@ -5893,16 +5987,17 @@ class DispatcherWatchTest(Scratch):
 
     def test_worker_hook_withholds_bare_names_for_roles_with_holdout_access(self):
         synthetic_name = "synthetic_probe_identifier"
-        command = "git push origin " + synthetic_name
-        for role in ("probe-author", "reviewer"):
+        command = "git --no-pager push --force origin " + synthetic_name
+        for role in ("probe-author", "reviewer", "spec-author"):
             with self.subTest(role=role):
                 result = self.worker_hook(command, role=role)
                 self.assertEqual(result.returncode, 2, result.stderr)
         rows = self.events()
-        self.assertEqual([row["role"] for row in rows], ["probe-author", "reviewer"])
+        self.assertEqual([row["role"] for row in rows], ["probe-author", "reviewer", "spec-author"])
         for row in rows:
             self.assertIn("git push is prohibited", row["message"])
             self.assertNotIn("command", row)
+            self.assertEqual(row["command_shape"], "git --no-pager --force")
             self.assertNotIn(synthetic_name, json.dumps(row))
 
     def test_worker_hook_record_failure_keeps_refusal_verdict(self):
