@@ -562,13 +562,13 @@ CHECK_PROBES = (rf"tools/conform(?:{CHECK_SMOKE}| --changed {CHECK_MODULE}(?:,{C
 CHECK_FUZZ = rf"tools/conform --fuzz {CHECK_MODULE} --check"
 
 
-def _api_docs_owner(_command, detail):
+def _api_docs_owner(_command, detail, _holdout):
     if re.fullmatch(r"api-docs-check: [\w]+/[\w]+: .+ has no compile probe", detail):
         return "probe-author"
     return "spec-author"
 
 
-def _path_lint_owner(_command, detail):
+def _path_lint_owner(_command, detail, _holdout):
     prefixes = ("lint-integrity: ", "license-check: ", "thirdparty-similarity: ")
     for prefix in prefixes:
         if detail.startswith(prefix):
@@ -582,7 +582,7 @@ def _path_lint_owner(_command, detail):
     return "implementer"
 
 
-def _script_mode_owner(command, detail):
+def _script_mode_owner(command, detail, _holdout):
     if detail == f"lint: {command} has a shebang but is not executable":
         return "implementer"
 
@@ -598,7 +598,8 @@ CHECK_OWNERS = {
     r"tools/clone-apps --(?:check|self-test)|tools/gen-registry --self-test|tools/conform --selftest": "implementer",
     r"tools/check --validate-flaky-list": "implementer",
     r"python3 -B -m unittest discover -s fuzz/minimize/tests": "implementer",
-    CHECK_PROBES: "implementer",
+    # Only a sealed landing report distinguishes a holdout ratchet from other area failures.
+    CHECK_PROBES: lambda _command, _detail, holdout: "probe-author" if holdout else "implementer",
     CHECK_FUZZ: "implementer",
     rf"bash -n {CHECK_SCRIPT}": "implementer",
     r"""python3 -B -c 'import sys; compile\(open\(sys.argv\[1\]\).read\(\), sys.argv\[1\], "exec"\)' """ + CHECK_SCRIPT: "implementer",
@@ -613,9 +614,9 @@ CHECK_OWNERS = {
 }
 
 
-def check_owner(command, detail=""):
+def check_owner(command, detail="", *, holdout=False):
     """Return the owner of a listed check, or None for a new check."""
     for pattern, owner in CHECK_OWNERS.items():
         if re.fullmatch(pattern, command):
-            return owner(command, detail) if callable(owner) else owner
+            return owner(command, detail, holdout) if callable(owner) else owner
     return None

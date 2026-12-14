@@ -8,6 +8,7 @@ Publish one JSON line to result.json and stdout, including for a stuck item.
 Exit 0 with a result, 1 on driver failure, 2 on usage, 143 on cancellation.
 """
 import fcntl
+import hashlib
 import json
 import os
 import re
@@ -295,7 +296,7 @@ class Driver:
         if changed:
             raise Stuck("the implementer changed paths it may not change: " + ", ".join(changed[:5]))
 
-    def agent(self, agent_type, task, phase, label, schema=None, *, validate=None, fresh_task=None, owned=None, rebase_inputs=()):
+    def agent(self, agent_type, task, phase, label, schema=None, *, validate=None, fresh_task=None, owned=None, rebase_inputs=(), sealed=False):
         role = agent_type.removeprefix("nashi-")
         if not re.fullmatch("[a-z][a-z-]*", role):
             raise Stuck(f"a flow step names no role: {agent_type}")
@@ -323,6 +324,19 @@ class Driver:
                 raise Stuck(f"no worker session for {role}")
             argv.extend(["--session-file", f"{role}.session", "--task-pair"])
 
+        if sealed:
+            directory = ".worktrees/" + self.slug
+            held = self.read_holdout_names(directory)
+            public_validate = validate
+
+            def validate(answer):
+                reason = public_validate(answer)
+                if reason:
+                    return reason
+                text = self.common.compact(answer)
+                if held.named(text) or self.names_holdout(directory, text):
+                    return "the probe author's answer names a holdout probe"
+
         first_failure = None
         holdout_refused = False
         while True:
@@ -336,7 +350,7 @@ class Driver:
             if code == os.EX_TEMPFAIL:
                 outcome = "waited on a limit"
             elif code:
-                why = "" if owned is not None else err.decode(errors="replace").strip().split("\n")[-1]
+                why = "" if owned is not None or sealed else err.decode(errors="replace").strip().split("\n")[-1]
                 if why and fresh_task is not None and self.names_holdout(f".worktrees/{self.slug}", why):
                     why = "the worker diagnostic named a holdout probe"
                 why = why[-300:]
@@ -482,11 +496,65 @@ class Driver:
                 text = line.rstrip("\r\n")
                 dst.write(held.safe(text) + line[len(text):])
 
-    def names_holdout(self, directory, text):
+    def landing_holdouts(self, directory, judge):
+        """Read the sealed reports without returning any probe identifiers."""
+        reports = {}
+        commands = {}
+        evidence = {}
         try:
-            return bool(self.holdout_names(ROOT / directory).named(text))
+            output = self.step_output(judge).with_suffix(".judge.out").read_text(encoding="utf-8")
+            command = ""
+            for line in output.splitlines():
+                if line.startswith("$ "):
+                    command = line[2:]
+                elif line.startswith("make check: FAILED (status "):
+                    command = ""
+                if not re.fullmatch(self.common.CHECK_PROBES, command) or not line.startswith(
+                        "RATCHET a holdout probe of "):
+                    continue
+                match = self.check_details.HOLDOUT_RATCHET.fullmatch(line)
+                if not match or not match[2] or match[1] in reports:
+                    raise ValueError
+                reports[match[1]] = match[2]
+                commands[match[1]] = command
+
+            for relative in sorted(set(reports.values())):
+                report = ROOT / directory / relative
+                if not regular(report) or any(parent.is_symlink() for parent in report.parents):
+                    raise ValueError
+                body = report.read_text(encoding="utf-8")
+                ids = body.splitlines()
+                if (not ids or body != "\n".join(ids) + "\n"
+                        or len(set(probe.lower() for probe in ids)) != len(ids)):
+                    raise ValueError
+                areas = set()
+                for probe in ids:
+                    if not re.fullmatch(rf"{self.check_details.AREA}/[A-Za-z0-9_]+", probe):
+                        raise ValueError
+                    area = probe.rsplit("/", 1)[0]
+                    if reports.get(area) != relative:
+                        raise ValueError
+                    areas.add(area)
+                    evidence.setdefault(area, set()).add(hashlib.sha256(probe.encode()).digest())
+                if areas != {area for area, path in reports.items() if path == relative}:
+                    raise ValueError
+        except (OSError, ValueError):
+            raise HarnessDefect("missing or invalid sealed holdout landing report") from None
+        return {(commands[area], area): (path, evidence[area]) for area, path in reports.items()}
+
+    def public_probe_additions(self, directory, before, area):
+        pathspec = f":(glob)conformance/probes/{area}/*.swift"
+        return bool(self.start_git(directory, "diff", "--name-only", "-z", "--no-renames",
+                                   "--diff-filter=A", before, "HEAD", "--", pathspec).stdout)
+
+    def read_holdout_names(self, directory):
+        try:
+            return self.holdout_names(ROOT / directory)
         except (OSError, SystemExit) as error:
-            raise Stuck("could not check the probe author's answer for holdout names") from error
+            raise Stuck("could not check text for holdout names") from error
+
+    def names_holdout(self, directory, text):
+        return bool(self.read_holdout_names(directory).named(text))
 
     def keep_signature(self, judge, signature):
         """Pair the validated check-signature.md v1 answer with the report that produced it."""
@@ -527,6 +595,7 @@ class Driver:
             if self.name != "nightly":
                 self.resume = self.load_helper("phase_resume")
             self.common = self.load_helper("flow_common")
+            self.check_details = self.load_helper("check_details")
             self.rebase_owners = self.load_helper("rebase_owners")
             self.checkout_env = self.load_helper("checkout_env").checkout_env
             self.holdout_names = self.load_helper("holdout_names").HoldoutNames

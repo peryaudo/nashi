@@ -4,6 +4,14 @@ import re
 
 CUT = "make check: ... earlier output omitted ..."
 AREA = r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*"
+HOLDOUT_REPORT_DIR = "conformance/holdout"
+HOLDOUT_REPORT_PREFIX = ".holdout-names-landing-"
+HOLDOUT_REPORT_SUFFIX = ".txt"
+HOLDOUT_REPORT_PATH = (rf"{HOLDOUT_REPORT_DIR}/{re.escape(HOLDOUT_REPORT_PREFIX)}"
+                       rf"[A-Za-z0-9_-]+{re.escape(HOLDOUT_REPORT_SUFFIX)}")
+HOLDOUT_RATCHET = re.compile(
+    rf"RATCHET a holdout probe of ({AREA}) that passed no longer passes"
+    rf"(?:; report: ({HOLDOUT_REPORT_PATH}))?")
 DIGEST = r"sha256:[0-9a-f]{64}"
 AREA_FIELD = rf"({AREA}|{DIGEST})"
 PROBE_AREA = re.compile(rf"({AREA})/")

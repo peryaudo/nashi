@@ -291,7 +291,8 @@ def main():
     output = os.path.join(wt, ".build", "check.out")
     os.makedirs(os.path.dirname(output), exist_ok=True)
     with open(output, "w") as out:
-        status = subprocess.run(["make", "check"], cwd=wt, env=checkout_env(wt), stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT).returncode
+        status = subprocess.run(["make", "check"], cwd=wt, env=dict(checkout_env(wt), NASHI_LANDING_HOLDOUT_REPORT="1"),
+                                stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT).returncode
     try:
         with open(os.path.join(wt, ".build", "check-phases.json")) as f:
             answer["phases"] = json.load(f)

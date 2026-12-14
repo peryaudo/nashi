@@ -79,7 +79,8 @@ other units changed. Conflicts preserve the answered units.
 The ownership table is `CHECK_OWNERS` in `harness/flow_common.py`
 (ADR-0186). The spec author gets memo and API documentation checks,
 including incomplete transcription and type index entries. The probe
-author gets missing compile probes and probe lint failures. The
+author gets missing compile probes, probe lint failures and holdout ratchet failures with a
+[sealed report](check-signature.md#sealed-landing-reports-adr-0201). The
 implementer gets build, unit test, source lint and behavior failures,
 and any check missing from the table. Each owner sees the original
 check name and its assigned diagnostics. The fix flow delegates the
@@ -91,3 +92,12 @@ Oracle, and gives Work the preceding repair summaries. The probe
 author returns every area needing a request. An area spec repair also
 refreshes the item's area. Review runs again before the next landing.
 A worker's `unmet` answer stops the run.
+
+For a holdout ratchet failure assigned to the item (ADR-0201), the probe
+author reads the sealed report and commits public probes that exercise
+the same member and kind of input, using original source. The answer
+reports only public coverage and areas. The flow stops if the author
+reports existing coverage or if a previously answered holdout failure
+returns, even when the second report has a different path. Otherwise the
+flow requests and commits goldens for the affected areas, hands the new
+public probes to the implementer and runs Review before landing again.

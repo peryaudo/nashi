@@ -195,6 +195,12 @@ elif role == "reviewer":
 elif role == "spec-author" and "--schema" in sys.argv:
     emit({"summary": how.get("summary", "s")})
 elif role == "probe-author" and "--schema" in sys.argv:
+    if path := how.get("addPublic"):
+        path = os.path.join("conformance/probes", item, path + ".swift")
+        with open(os.path.join(wt, path), "w") as stream:
+            stream.write("// new public observation\n")
+        subprocess.run(["git", "-C", wt, "add", "--", path], check=True)
+        subprocess.run(["git", "-C", wt, "commit", "-qm", "add public observation", "--", path], check=True)
     answer = {"summary": how.get("summary", "s"), "areas": how.get("areas", [])}
     if "alreadyAnswered" in how:
         answer["alreadyAnswered"] = how["alreadyAnswered"]
@@ -3173,7 +3179,7 @@ class FixConflictTest(Scratch):
         root = Path(self.root)
         self.line = LINE.replace(" fix ", f" {self.kind} ")
         (root / "BACKLOG.md").write_text("# Backlog\n\n" + self.line + "\n")
-        write(root / ".git/info/exclude", "/failed-check.out\n")
+        write(root / ".git/info/exclude", "/failed-check.out\n/conformance/holdout/.holdout-names-landing-*.txt\n")
         shutil.copy2(Path(HARNESS, "findings-holdout"), root / "harness")
         write(root / "harness/carrier-areas", f"""#!/bin/sh
 echo '{{"sources":true,"listed":["{ITEM}"]}}'
@@ -3203,6 +3209,11 @@ else:
             records = failure.pop("records", None)
             lines = ["$ " + command]
             lines.extend(failure.pop("diagnostics", []))
+            if held := failure.pop("sealed", None):
+                report = f"conformance/holdout/.holdout-names-landing-{len(failures)}.txt"
+                (wt / report).write_text(held)
+                for area in sorted({probe.rsplit("/", 1)[0] for probe in held.splitlines()}):
+                    lines.append(f"RATCHET a holdout probe of {area} that passed no longer passes; report: {report}")
             for name in failure.pop("probes", ["demo"]):
                 if command == "tools/conform --goldens":
                     lines.append("NO_GOLDEN Foundation/Demo/" + name + ": there is no golden")
@@ -3528,6 +3539,86 @@ fi
         result = self.run_item([failure, failure])
         self.assertEqual((result["status"], result["reason"]), ("stuck", self.repeated_check))
         self.assert_route(self.clean + self.repair + self.clean)
+
+    def holdout_failure(self, name):
+        return dict(self.check, probes=[], sealed=f"{ITEM}/{name}\n")
+
+    def arrange_holdout_author(self, *repairs):
+        initial = [{"areas": [ITEM]}] if self.kind == "area" else []
+        self.scenario({"probe-author": {"turns": initial + list(repairs)}})
+
+    def assert_holdout_privacy(self, name, result):
+        self.assertNotIn(name, json.dumps(result))
+        self.assertNotIn(name, json.dumps(self.calls()))
+        for path in self.run_dir.iterdir():
+            if path.is_file():
+                self.assertNotIn(name.encode(), path.read_bytes(), path.name)
+
+    def test_holdout_landing_repairs_from_new_public_coverage(self):
+        name = Path(HELD).stem
+        self.arrange_holdout_author(dict(areas=[ITEM], addPublic="public_observation",
+                                         summary="Added public_observation."))
+        result = self.run_item([self.holdout_failure(name)])
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_route(self.clean + self.repair + self.clean)
+        author, worker = self.calls()[-3:-1]
+        self.assertIn("same member with the same kind of input", author["task"])
+        self.assertIn(".holdout-names-landing-0.txt", author["task"])
+        self.assertIn("Added public_observation.", worker["task"])
+        self.assertNotIn(".holdout-names-landing-", worker["task"])
+        self.assert_holdout_privacy(name, result)
+
+    def test_same_holdout_failure_stops_after_one_repair(self):
+        name = Path(HELD).stem
+        self.arrange_holdout_author(dict(areas=[ITEM], addPublic="public_observation"))
+        result = self.run_item([self.holdout_failure(name)] * 2)
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", f"holdout landing failure returned after its owner answered in {ITEM}"))
+        self.assert_route(self.clean + self.repair + self.clean)
+        self.assert_holdout_privacy(name, result)
+
+    def test_different_holdout_failure_in_same_area_gets_its_own_repair(self):
+        name = Path(HELD).stem
+        self.arrange_holdout_author(dict(areas=[ITEM], addPublic="public_first"),
+                                    dict(areas=[ITEM], addPublic="public_second"))
+        result = self.run_item([self.holdout_failure(name), self.holdout_failure(name + "_other")])
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_route(self.clean + (self.repair + self.clean) * 2)
+        self.assert_holdout_privacy(name, result)
+
+    def test_holdout_author_reports_existing_coverage_and_flow_stops_before_oracle(self):
+        name = Path(HELD).stem
+        self.arrange_holdout_author(dict(areas=[], summary="The behavior already has public coverage."))
+        result = self.run_item([self.holdout_failure(name)])
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", f"holdout landing repair: the probe author supplied no new public coverage for {ITEM}"))
+        self.assert_route(self.clean + ["Spec and probes", "probe-author"])
+        self.assert_holdout_privacy(name, result)
+
+    def test_holdout_name_in_unmet_answer_is_rejected_before_recording_it(self):
+        name = Path(HELD).stem
+        hidden = Path(HELD).parent.parent / ITEM / (name + ".swift")
+        write(Path(self.root, hidden), "// private fixture\n")
+        git(self.root, "add", "--", str(hidden))
+        git(self.root, "commit", "-qm", "add sealed fixture", "--", str(hidden))
+        leak = dict(output=json.dumps(dict(summary="s", areas=[], unmet=name)))
+        self.arrange_holdout_author(leak, leak)
+        result = self.run_item([self.holdout_failure(name)])
+        self.assertEqual(result["status"], "stuck", result)
+        self.assertIn("the probe-author gave no answer twice", result["reason"])
+        self.assertIn("the probe author's answer names a holdout probe", result["reason"])
+        self.assert_route(self.clean + ["Spec and probes", "probe-author", "probe-author"])
+        self.assert_holdout_privacy(name, result)
+
+    def test_holdout_report_with_duplicate_ids_stops_before_author(self):
+        name = Path(HELD).stem
+        failure = self.holdout_failure(name)
+        failure["sealed"] *= 2
+        result = self.run_item([failure])
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", "missing or invalid sealed holdout landing report"))
+        self.assert_route(self.clean)
+        self.assert_holdout_privacy(name, result)
 
     def test_missing_golden_at_landing_returns_directly_to_probes_and_stops_on_repeat(self):
         self.scenario({"probe-author": {"areas": [ITEM]}})

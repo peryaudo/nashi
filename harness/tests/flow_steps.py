@@ -54,7 +54,7 @@ class Steps:
     def follow(self, name, args):
         return runpy.run_path(str(self.path.with_name(name + ".py")))["flow"](args, self)
 
-    def agent(self, role, prompt, phase, label, schema=None, *, validate=None, fresh_task=None):
+    def agent(self, role, prompt, phase, label, schema=None, *, validate=None, fresh_task=None, sealed=False):
         mode = "fresh"
         if fresh_task is not None:
             if role in self.sessions:

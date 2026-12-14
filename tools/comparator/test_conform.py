@@ -2,15 +2,19 @@
 """Tests of the judge: the five results, the filter, the holdout, STATUS.json, the lists of passing
 probes, the ratchet, and the merge gate. Each test builds a small conformance tree in a temporary
 directory and judges it, mostly through the tools/conform command line."""
+from contextlib import redirect_stdout
 import hashlib
+import io
 import json
 import os
+import runpy
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 import unittest.mock
+from types import SimpleNamespace
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -1634,6 +1638,44 @@ class Ratchet(Case):
         code, out = self.tree.conform("--ratchet")
         self.assertEqual(code, 1)
         self.assertIn("RATCHET a holdout probe of M/A", out)
+
+    def test_changed_writes_sealed_ratchet_ids_only_for_landing(self):
+        hidden = f"M/A/{SECRET}"
+        self.tree.probe(hidden, HOLDOUT, actual=2)
+        self.tree.listing(HOLDOUT, ["M/A/h", hidden])
+        self.tree.probe("M/A/unlisted", HOLDOUT, actual=2)
+        self.tree.probe("M/A/q", actual=2)
+        changed = runpy.run_path(CONFORM)["changed"]
+        session = SimpleNamespace(results=self.tree.results, close=lambda: None)
+        marker = "RATCHET a holdout probe of M/A that passed no longer passes"
+
+        def run(landing):
+            out = io.StringIO()
+            args = SimpleNamespace(changed="M", smoke=None, area="M/A")
+            with unittest.mock.patch.dict(os.environ, {"NASHI_LANDING_HOLDOUT_REPORT": landing}), \
+                    unittest.mock.patch.dict(changed.__globals__, {"run_probes": lambda *args: (session, None)}), \
+                    redirect_stdout(out):
+                self.assertEqual(changed(args, self.tree.root), 1)
+            text = out.getvalue()
+            self.assertNotIn(SECRET, text)
+            self.assertIn("RATCHET M/A/q is listed in PASSING.txt", text)
+            line, = [line for line in text.splitlines() if line.startswith(marker)]
+            return line
+
+        before = self.tree.files()
+        self.assertEqual(run("0"), marker)
+        self.assertEqual(self.tree.files(), before)
+        first = run("1").removeprefix(marker + "; report: ")
+        self.assertRegex(first, r"^conformance/holdout/\.holdout-names-landing-[A-Za-z0-9_-]+\.txt$")
+        self.assertEqual(self.tree.read(first), f"{hidden}\n")
+
+        # A later check with a different failure in the same area gets a fresh report.
+        self.tree.probe(hidden, HOLDOUT)
+        self.tree.probe("M/A/h", HOLDOUT, actual=2)
+        second = run("1").removeprefix(marker + "; report: ")
+        self.assertNotEqual(first, second)
+        self.assertEqual(self.tree.read(second), "M/A/h\n")
+        self.assertEqual(self.tree.read(first), f"{hidden}\n")
 
     def test_a_plain_run_reports_violations_in_its_scope(self):
         self.tree.probe("M/B/p")

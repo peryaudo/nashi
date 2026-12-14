@@ -92,7 +92,7 @@ class History:
 
 
 class Item(ItemStart):
-    def author(self, task, *, oracle_repair=False, shared_answer=False):
+    def author(self, task, *, oracle_repair=False, shared_answer=False, sealed=False):
         if self.phase != "Spec and probes":
             self.enter("Spec and probes")
         if oracle_repair:
@@ -113,7 +113,8 @@ class Item(ItemStart):
         handoff_task = task if oracle_repair else f"{task}\n{QUARANTINED}"
         answer = self.steps.agent("nashi-probe-author", task, self.phase, f"probe-author: {self.item}",
                                   HANDOFF_WORK, validate=validate,
-                                  fresh_task=self.worker_handoff(handoff_task, exchanges, AUTHOR_GOAL))
+                                  fresh_task=self.worker_handoff(handoff_task, exchanges, AUTHOR_GOAL),
+                                  sealed=sealed)
         if unmet := answer.get("unmet"):
             self.stuck(unmet)
         self.open_points.extend(open_points("probe-author", answer))
@@ -235,15 +236,29 @@ class Item(ItemStart):
             self.oracle_paths = paths
 
     def probes(self, findings, task=None, *, warn=False, given=None, landing=False,
-               earlier=(), refresh=()):
+               earlier=(), refresh=(), holdouts=None):
         warning = "\n" + REPEAT if warn else ""
         first = len(self.probe_answers) + 1
         current = compact(list(range(first, first + len(findings))))
         prompt = ("Answer these findings in the probes or the spec memo of the item (repair, add, or say why not), and commit. "
                                "Return every Module/Area needing an oracle request in areas.\n"
                                + compact(findings) + f"\nCurrent finding numbers in order: {current}." + warning)
+        if holdouts:
+            before = self.steps.branch_tip(self.wt)
+            prompt += ("\nFor each area below, read its sealed landing report in the item worktree. "
+                       "For every failed holdout ID in that area's report, write a new public probe "
+                       "observing the same member with the same kind of input. Do not copy the holdout "
+                       "source or name any holdout probe in the answer or public files. Commit the new "
+                       "public probes and return their areas. If the public probes already cover the "
+                       "behavior in an area, leave that area out of areas and explain without naming "
+                       "the holdout.\n" + compact({area: path for area, (path, _) in holdouts.items()}))
         authored = self.author(with_history(prompt, "Earlier landing repairs:", earlier),
-                               shared_answer=given is not None)
+                               shared_answer=given is not None, sealed=bool(holdouts))
+        for area in holdouts or {}:
+            if area not in authored["areas"]:
+                self.stuck(f"holdout landing repair: the probe author supplied no new public coverage for {area}")
+            if not self.steps.public_probe_additions(self.wt, before, area):
+                self.stuck(f"holdout landing repair: no new public probe was committed for {area}")
         answer = work_answer_text(authored)
         if given is not None:
             self.stop_on_answered(authored.get(ALREADY_ANSWERED, []), given)
@@ -533,7 +548,7 @@ class Item(ItemStart):
             summary = "See the committed changes in the item worktree."
         return f"{role}: {summary}"
 
-    def repair_landing(self, output, origin):
+    def repair_landing(self, output, origin, reports):
         def prompt(units):
             task = (f"`make check` failed at landing. Its output is {output}; read it for context. "
                     f"Fix only the following item failures in the item worktree and commit.\n{compact(units)}")
@@ -543,18 +558,26 @@ class Item(ItemStart):
                 task += "\nThese failures are not yours. Leave them alone.\n" + compact(dict(main=origin["main"], varying=origin["varying"]))
             return task
 
-        repeated = [unit for unit in origin["item"] if tuple(unit) in self.answered_checks]
+        holdouts = {}
+        ordinary = []
+        for unit in origin["item"]:
+            key = tuple(unit)
+            if key in reports and check_owner(*unit, holdout=True) == "probe-author":
+                holdouts[unit[1]] = reports[key]
+            else:
+                ordinary.append(unit)
+        repeated = [unit for unit in ordinary if tuple(unit) in self.answered_checks]
         if repeated:
             self.stuck("check-failed: item failure returned after its owner answered",
                        failure=prompt(repeated))
 
         owned = {role: [] for role in ("spec-author", "probe-author", "implementer")}
-        for unit in origin["item"]:
+        for unit in ordinary:
             owner = check_owner(*unit) or "implementer"
             owned[owner].append(unit)
         spec, probes, code = owned.values()
         area_flow = self.kind in ("area", "baseline")
-        if spec and not area_flow and not probes:
+        if spec and not area_flow and not (probes or holdouts):
             code = spec + code
             spec = []
 
@@ -576,15 +599,24 @@ class Item(ItemStart):
 
         task = None
         if code:
-            task = (prompt(code) + "\nA failure named only by area is of the holdout: fix the behavior the area's memo specifies. "
+            task = (prompt(code) + "\n"
                     "Report failures caused by a probe or golden under probeFindings.")
             self.last_judge = task
 
-        if probes or spec:
-            probe_tasks = [prompt(probes)] if probes else ["Update the probes for the spec repair described in this task."]
+        if holdouts:
+            areas = ", ".join(sorted(holdouts))
+            instruction = f"Repair the behavior demonstrated by the new public probes in {areas}."
+            task = f"{task}\n{instruction}" if task else instruction
+        if probes or spec or holdouts:
+            probe_tasks = [prompt(probes)] if probes else []
+            if spec and not probes:
+                probe_tasks.append("Update the probes for the spec repair described in this task.")
             task = self.probes(probe_tasks + findings, task, given=given, landing=True,
-                               earlier=earlier, refresh=[self.item] if area_flow and spec else ())
-        self.answered_checks.update(map(tuple, origin["item"]))
+                               earlier=earlier, refresh=[self.item] if area_flow and spec else (),
+                               holdouts=holdouts)
+        self.answered_checks.update(map(tuple, ordinary))
+        for _, probes in holdouts.values():
+            self.answered_holdouts.update(probes)
         return task, []
 
     def land(self):
@@ -641,9 +673,14 @@ class Item(ItemStart):
             elif status == "check-failed":
                 if code != 1:
                     self.defect("invalid check-failed report from harness/land")
+                judge = self.step_name()
                 signature = self.judge_failure(land.get("output"))
                 if not signature:
                     self.defect("harness/check-signature gave no valid result for the failed landing")
+                reports = self.steps.landing_holdouts(self.wt, judge)
+                for (_, area), (_, probes) in reports.items():
+                    if probes & self.answered_holdouts:
+                        self.stuck(f"holdout landing failure returned after its owner answered in {area}")
                 origin = self.failure_origin(land["output"], signature)
                 if not origin:
                     self.defect("harness/failure-origin gave no valid result for the failed landing")
@@ -655,7 +692,7 @@ class Item(ItemStart):
                     union = {tuple(unit): unit for unit in (previous_varying or []) + varying}
                     self.planner.update(item=self.item, failures=dict(main=main, varying=list(union.values())))
                     self.finish("blocked", "check also failed on main" if main else "only varying failures on two consecutive landings")
-                return self.repair_landing(land["output"], origin)
+                return self.repair_landing(land["output"], origin, reports)
             elif status == "judge-changed":
                 paths = land.get("paths")
                 if code != 1 or not isinstance(paths, list) or not paths or not all(text(path) for path in paths):
@@ -669,6 +706,7 @@ class Item(ItemStart):
         self.previous_goal_finding = False
         self.lints = History()
         self.answered_checks = set()
+        self.answered_holdouts = set()
         self.landing_summaries = []
         initial = self.args.get("initial")
         self.oracle_paths = [oracle_path(initial["oracle"])] if initial else []

@@ -52,7 +52,7 @@ Usage:
       affects, and of the areas the smoke list names, each built and run by itself. It fails
       when a probe under them that is listed as passing no longer passes, when the public and
       holdout pass rates of --area differ by more than 10 points, or when a regression case of
-      the modules fails. A holdout probe is named by its area only. Writes nothing.
+      the modules fails. A holdout failure prints its area and, at landing, its sealed report path.
   tools/conform --regressions [--modules <Module>[,<Module>...]] [--json]
       The regression cases alone (below), of every module or of the modules named: no probe
       of the tree is built or run. Exits 0 when every case passes or there is none, 1 when one
@@ -249,6 +249,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "conformance", "verificat
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "fuzz", "minimize"))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "harness"))
 from flaky_observations import record_areas  # noqa: E402
+from check_details import HOLDOUT_REPORT_DIR, HOLDOUT_REPORT_PREFIX, HOLDOUT_REPORT_SUFFIX  # noqa: E402
 from checkout_env import checkout_env  # noqa: E402
 import compare  # noqa: E402
 import fuzzlib  # noqa: E402
@@ -413,7 +414,7 @@ def as_json(report, mode):
     }
 
 
-def print_report(report, mode, verbose):
+def print_report(report, mode, verbose, holdout_report=None):
     for entry in report.entries:
         if entry["set"] != judge.PUBLIC or (entry["result"] == judge.PASS and not verbose):
             continue
@@ -430,7 +431,8 @@ def print_report(report, mode, verbose):
             for line in violation["details"][:5]:
                 print("    " + line)
     for area in sorted({judge.area_of(v["id"]) for v in report.ratchet if v["set"] == judge.HOLDOUT}):
-        print("RATCHET a holdout probe of %s that passed no longer passes" % area)
+        suffix = f"; report: {holdout_report}" if holdout_report else ""
+        print(f"RATCHET a holdout probe of {area} that passed no longer passes{suffix}")
     for area in report.overfit:
         print("OVERFIT %s: the public and holdout pass rates differ by more than %d points" % (area, judge.OVERFIT_POINTS))
     for problem in report.problems:
@@ -1342,12 +1344,27 @@ def same_as_serial(args, root):
     return 0 if not differs else 1
 
 
+def landing_holdout_report(root, report):
+    """Write the private list described in harness/check-signature.md, version 1."""
+    ids = sorted({v["id"] for v in report.ratchet if v["set"] == judge.HOLDOUT})
+    if not ids or os.environ.get("NASHI_LANDING_HOLDOUT_REPORT") != "1":
+        return None
+    directory = Path(root) / HOLDOUT_REPORT_DIR
+    if not directory.is_dir() or directory.is_symlink() or directory.parent.is_symlink():
+        raise judge.ConformError("invalid holdout landing report directory")
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=directory,
+                                     prefix=HOLDOUT_REPORT_PREFIX, suffix=HOLDOUT_REPORT_SUFFIX,
+                                     delete=False) as sealed:
+        sealed.write("\n".join(ids) + "\n")
+    return f"{HOLDOUT_REPORT_DIR}/{Path(sealed.name).name}"
+
+
 def changed(args, root):
     """--changed: the probes' part of `make check`. For each module named, and for each area of
     --smoke's list, one run of its public and holdout probes, built by themselves, and on its
     results: no listed probe under it may have stopped passing, and --area, when it is under it,
     may not have public and holdout pass rates more than 10 points apart. Then the regression
-    cases of the modules named. Writes nothing; a holdout probe is named by its area only."""
+    cases of the modules named. A landing also gets a sealed report of the failed holdout IDs."""
     prefixes = sorted(module_names(args.changed)) if args.changed else []
     modules = list(prefixes)
     if args.smoke is not None:
@@ -1373,7 +1390,7 @@ def changed(args, root):
         report.entries = [entry for entry in report.entries if entry["result"] == judge.PASS]
         total = {kind: sum(counts[kind]["total"] for counts in report.areas.values() if kind in counts) for kind in (judge.PUBLIC, judge.HOLDOUT)}
         report.areas = {}
-        print_report(report, "changed", False)
+        print_report(report, "changed", False, landing_holdout_report(root, report))
         ok = not (report.ratchet or report.overfit or report.problems)
         print("conform: %s: %d public and %d holdout probes run; %s" % (prefix, total[judge.PUBLIC], total[judge.HOLDOUT],
                                                                          "no listed probe regressed" if ok else "FAILED"))

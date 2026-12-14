@@ -76,6 +76,28 @@ then keeps only the probe digest. A failed area with no named failure
 still contributes its own unit. The judges and the reader share the
 rules in `harness/check_details.py`.
 
+## Sealed landing reports (ADR-0201)
+
+During a landing, `harness/land` sets `NASHI_LANDING_HOLDOUT_REPORT=1`.
+For each checked prefix with holdout ratchet violations, `tools/conform`
+creates a fresh ignored file in
+`conformance/holdout/.holdout-names-landing-*.txt`. It contains one distinct
+`<Module>/<Area>/<name>` per line in UTF-8, terminated by a newline.
+The filename suffix before `.txt` uses letters, digits, underscores and
+hyphens. The regular file and its parent directories cannot be symlinks.
+The IDs in the report must belong to exactly the areas that reference
+the file. A landing's diagnostics retain only the area and report path.
+
+```text
+RATCHET a holdout probe of Demo/Example that passed no longer passes; report: conformance/holdout/.holdout-names-landing-example.txt
+```
+
+The public signature still uses the area as the unit. Replay does not
+need to write a sealed report. The flow reads the report from the worktree
+to compare probe identities across landings and passes the path only to
+the probe author for repair. Missing or malformed reports stop the flow.
+The run record never copies the sealed report.
+
 ## Flaky test list
 
 `harness/flaky-tests.txt` is a regular UTF-8 file. Each entry is the
