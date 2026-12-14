@@ -733,6 +733,17 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   (`e6_value_double_whole_distance_1e15`). At 1, 2, 4 and 8 steps on either
   side of `5e15`, it prints the exact integers for both native and boxed
   values (`e6_value_double_whole_distance_5e15`).
+- E6, localized rounding at decimal precision boundaries. Below 10^15, the
+  three adjacent Doubles around 999999999999999.25 print as
+  `999999999999999.1`, `999999999999999.2` and `999999999999999.4`
+  (`e6_value_double_below_1e15_precision`). Above 10^15, both half-integer
+  samples round to the even whole number 1000000000000002. The neighbors
+  immediately below and above the first tie round to 1000000000000001 and
+  1000000000000002, respectively (`e6_value_double_above_1e15_tie`).
+  The three adjacent Floats around 1000000.25 print as `1000000`.
+  At 1000000.5 and 1000001.5 they round to `1000000` and `1000002`
+  (`e6_value_float_million_precision`). Native and boxed inputs agree in
+  all three probes.
 - E7. Each tested key, code and domain renders the native and boxed values as
   `true`, `+infinity` and `0.10000000149011612` in the user-info portion of
   `description` (the `e7_other_key_`, `e7_other_code_` and `e7_custom_domain_`
@@ -808,22 +819,10 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
 
 ## Not probed
 
-- The localized precision for other large fractional values under Cocoa code
-  2048. Nashi rounds a Double to the nearest whole number, with ties going to
-  even, when the difference fits within half a unit at the whole number's
-  sixteen-digit decimal precision. Floats use seven significant digits.
-  Oracle results are pending for the native and boxed samples at and adjacent to
-  `999999999999999.25`, `1000000000000001.5` and `1000000.25 as Float`.
-  The localized text below the decade boundary distinguishes preserved
-  fractions from decimal rounding or whole-number conversion
-  (`e6_value_double_below_1e15_precision`). Above the boundary, the two
-  half-integers have opposite parity in their lower whole numbers, which
-  distinguishes ties-to-even from consistently rounding in one direction
-  (`e6_value_double_above_1e15_tie`). The Float samples include adjacent
-  fractions and half-integers of both parities to distinguish seven-digit
-  rounding from text that preserves the fractional digits
-  (`e6_value_float_million_precision`).
-
+- Localized rounding of fractions across other decimal decades. Native and
+  boxed Doubles at and immediately adjacent to 99999999999999.125 and
+  100000000000000.25 would distinguish how sixteen-digit rounding handles
+  ties on either side of 10^14.
 - Floating-point formatting outside Cocoa code 2048 beyond the E7 samples: the integer
   limits and zeros at other codes and domains. Probing those values at code 2049 and in a
   custom domain would settle it.
