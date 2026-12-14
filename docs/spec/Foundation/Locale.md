@@ -536,7 +536,9 @@ All probe names in this section are under `Foundation/Locale`.
   the language identifier of `zh-Hant-HK`, while the script code is `Hant`. The script
   code is nil for `en_US`, `fr_FR` and `ja_JP`. `nslocale_object_for_key`
   records a Calendar, a Boolean metric flag, a measurement-system string, and a CharacterSet
-  for the corresponding keys. `nslocale_key_raw_values` records the raw key spellings.
+  for the corresponding keys. On `en_US`, a key constructed from `nonsense` returns nil,
+  and one constructed from `kCFLocaleLanguageCodeKey` returns `en`.
+  `nslocale_key_raw_values` records the raw key spellings.
   `nslocale_language_identifier_scripts` records `zh-Hans-HK`, `sr-Latn-RS`,
   `uz-Arab-AF`, and `zh-Hant` for initializer inputs `zh_Hans_HK`, `sr_Latn_RS`,
   `uz_Arab_AF`, and `zh_Hant`, respectively, with each script also returned by
@@ -758,9 +760,7 @@ All probe names in this section are under `Foundation/Locale`.
 - The text of the deprecation warnings of the members deprecated in iOS 16 and of
   `NSLocale.countryCode`: compiler diagnostics, which an oracle compile probe would record; until
   then the declarations carry the deprecation version without a message.
-- Behavior of `NSLocale` subclasses and of `object(forKey:)` with a key made by
-  `Key(rawValue:)` that is not one of the 19: no page describes it; a probe would pass
-  `"kCFLocaleLanguageCodeKey"` and `"nonsense"` and record the result type and value.
+- Behavior of `NSLocale` subclasses.
 - Whether any member ends the process: no page names a precondition. If a probe ends the process
   on the oracle, only that fact, its input and the bounding inputs are recorded (R66).
 
