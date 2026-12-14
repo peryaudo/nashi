@@ -478,7 +478,8 @@ class ClaudemdCheckTest(ScratchDirectory):
         super().setUp()
         root = Path(self.root)
         for path in ("tools/claudemd-check", "PROMPT.md", "CLAUDE.md",
-                     ".claude/agents/nashi-implementer.md", ".claude/agents/nashi-probe-author.md"):
+                     ".claude/agents/nashi-implementer.md", ".claude/agents/nashi-probe-author.md",
+                     ".claude/agents/nashi-reviewer.md"):
             (root / path).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(Path(ROOT, path), root / path)
 
@@ -528,21 +529,26 @@ class ClaudemdCheckTest(ScratchDirectory):
                              (1, f"claudemd-check: {irregular}", ""))
             remove()
 
-    def test_both_definitions_require_missing_module_probe_instructions(self):
+    def test_definitions_require_all_four_known_gap_cases(self):
         result = self.check()
         self.assertEqual((result.returncode, result.stdout, result.stderr), (0, "", ""))
-        for role in ("implementer", "probe-author"):
+        for role in ("implementer", "probe-author", "reviewer"):
             path = f".claude/agents/nashi-{role}.md"
             definition = Path(self.root, path)
             original = definition.read_text()
             guidance, = (line for line in original.splitlines()
-                         if line.startswith("When a public probe fails to compile on the target"))
-            for replacement in ("", guidance + "\n" + guidance):
-                with self.subTest(role=role, copies=0 if not replacement else 2):
+                         if line.startswith("A public probe can stay failing"))
+            replacements = {"missing guidance": "", "duplicated guidance": guidance + "\n" + guidance}
+            for case in range(1, 5):
+                start = guidance.index(f"({case}) ")
+                end = guidance.index(". ", start) + 2
+                replacements[f"missing case {case}"] = guidance[:start] + guidance[end:]
+            for change, replacement in replacements.items():
+                with self.subTest(role=role, change=change):
                     definition.write_text(original.replace(guidance, replacement))
                     result = self.check()
                     self.assertEqual((result.returncode, result.stdout.strip(), result.stderr),
-                                     (1, f"claudemd-check: {path} must state the missing-module probe "
+                                     (1, f"claudemd-check: {path} must state the known-gap probe "
                                       "instructions exactly once", ""))
             definition.write_text(original)
 
@@ -570,20 +576,29 @@ class RunFlowTest(Scratch):
         self.assertEqual(result["status"], "landed", result)
         worker, = [call for call in self.calls() if call["role"] == "implementer"]
         self.assertEqual(worker["phase"], "Work")
-        guidance = ("Make every public probe of the area pass except those the item goal names as left failing. "
-                    "Name those probes in your summary and in `docs/known-gaps.md` as the goal directs. "
+        guidance = ("Make every public probe of the area pass except those the item goal names as left failing "
+                    "or the four known-gap cases below cover. "
+                    "Name the probes left failing in your summary and in `docs/known-gaps.md`. "
                     "Use `unmet` only for work the goal requires that you could not do.")
         self.assertIn(guidance, worker["handoff"].splitlines())
         self.assertIn(guidance, worker["delta"].splitlines())
-        missing_module = (
-            "When a public probe fails to compile on the target because it imports a module the target lacks, "
-            "report it in `probeFindings` rather than `unmet`. If the probe author confirms that the probe's "
-            "subject is a type from the missing module, name the probe in `docs/known-gaps.md` and in your "
-            "summary as failing until the module exists. Never leave a probe listed in "
-            "`conformance/PASSING.txt` failing this way."
+        known_gap = (
+            "A public probe can stay failing in four cases. "
+            "(1) Its subject is a type from a module the target lacks. "
+            "(2) Its setup needs a module the target lacks and has no substitute in a module the target has. "
+            "(3) It names a type from another area that the target does not declare yet. "
+            "(4) It records Swift's reflected name of a class whose Objective-C name differs. "
+            "Leave the probe unskipped and unedited. Leave any missing member undeclared or as "
+            "`nashiUnimplemented`, without a stand-in. Name the probe and what it waits for in "
+            "`docs/known-gaps.md`. Never leave a probe listed in `conformance/PASSING.txt` failing under this rule."
+        )
+        known_gap_answer = (
+            "Report the known gap in your summary and continue the run. Omit it from `unmet` and `probeFindings`. "
+            "Report a missing setup module in `probeFindings` when a substitute is available so the probe author can use it."
         )
         for key in ("handoff", "delta", "task"):
-            self.assertEqual(worker[key].splitlines().count(missing_module), 1, key)
+            self.assertEqual(worker[key].splitlines().count(known_gap), 1, key)
+            self.assertEqual(worker[key].splitlines().count(known_gap_answer), 1, key)
         observation = (
             "Return a rule the goldens do not establish, an input no probe covers, or a value a golden leaves out "
             "in `probeFindings`. Specify the member, the inputs, and what the probe should record. "

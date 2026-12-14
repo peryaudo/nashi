@@ -16,7 +16,7 @@ Rules:
 - Area granularity is a unit one agent finishes in a few hours (PROMPT §7.6).
 - Before you queue or order an item that implements an area, read which types of other areas its public probes name. The item goes after the items that make those types work on the target, or is cut; a declaration that only traps does not count, since the probes would trap. Where two areas need each other, follow ADR-0055.
 - An API with no documentation page that a target app uses goes to `docs/known-gaps.md`, not the backlog (R6).
-- Queue a regeneration of landed work only for a concrete, named defect; a process item only when a judge is wrong, §2 is at stake, or a product item cannot run (old amendments 22, 44).
+- Queue a regeneration of landed work only for a concrete, named defect; a process item only when a judge is wrong, §2 is at stake, a product item cannot run (old amendments 22, 44), or the harness monitor shows with records a recurring harness defect (ADR-0231).
 
 For the daily review (PROMPT.md §4.6), read the period's ADRs, stuck, blocked and failed results, and harness commits together with the waiting results and stuck lines. Ask which fixes share a root cause and which rule or item made work repeat. Decide which items and rules outside PROMPT.md §2 to remove, merge or rewrite, and record those decisions in one ADR with a Purpose line. Edit rules kept in `BACKLOG.md` or `DECISIONS.md` directly. For a rule kept under `harness/`, `tools/` or `.claude/`, queue a `fix harness/...` line. For a rule kept in `PROMPT.md` or `CLAUDE.md`, put the new wording in the ADR for the supervisor to apply under §2.4.5.
 

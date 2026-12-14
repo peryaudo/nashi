@@ -20,8 +20,9 @@ UNMET = ("In unmet, state what you could not do of the work this step was given,
 AUTHOR_GOAL = UNMET + " In open, list any points of the item's goal that a later phase still has to make true or verify."
 INITIAL_AUTHOR_GOAL = AUTHOR_GOAL + " The oracle has not run. Missing goldens and unverified probes belong in open."
 IMPLEMENTER_GOAL = UNMET + " In open, list any points of the item's goal that only the landing's judges can verify."
-PUBLIC_PROBE_GOAL = ("Make every public probe of the area pass except those the item goal names as left failing. "
-                     "Name those probes in your summary and in `docs/known-gaps.md` as the goal directs. "
+PUBLIC_PROBE_GOAL = ("Make every public probe of the area pass except those the item goal names as left failing "
+                     "or the four known-gap cases below cover. "
+                     "Name the probes left failing in your summary and in `docs/known-gaps.md`. "
                      "Use `unmet` only for work the goal requires that you could not do.")
 
 
@@ -30,9 +31,18 @@ OBSERVATION_GUIDANCE = ("Return a rule the goldens do not establish, an input no
                        "Use `unmet` only for work that neither a probe nor a later phase of the run can supply.")
 
 
-FOREIGN_MODULE_IMPLEMENTER = ("When a public probe fails to compile on the target because it imports a module the target lacks, report it in `probeFindings` rather than `unmet`. "
-                              "If the probe author confirms that the probe's subject is a type from the missing module, name the probe in `docs/known-gaps.md` and in your summary as failing until the module exists. "
-                              "Never leave a probe listed in `conformance/PASSING.txt` failing this way.")
+KNOWN_GAP_CASES = ("A public probe can stay failing in four cases. "
+                   "(1) Its subject is a type from a module the target lacks. "
+                   "(2) Its setup needs a module the target lacks and has no substitute in a module the target has. "
+                   "(3) It names a type from another area that the target does not declare yet. "
+                   "(4) It records Swift's reflected name of a class whose Objective-C name differs. "
+                   "Leave the probe unskipped and unedited. Leave any missing member undeclared or as `nashiUnimplemented`, without a stand-in. "
+                   "Name the probe and what it waits for in `docs/known-gaps.md`. "
+                   "Never leave a probe listed in `conformance/PASSING.txt` failing under this rule.")
+KNOWN_GAP_IMPLEMENTER = ("Report the known gap in your summary and continue the run. "
+                         "Omit it from `unmet` and `probeFindings`. "
+                         "Report a missing setup module in `probeFindings` when a substitute is available "
+                         "so the probe author can use it.")
 
 
 class HoldoutAnswer:
@@ -472,7 +482,7 @@ class ItemStart:
         if self.args.get("baseline"):
             task += "\nThis is a baseline repair. Write nothing under Sources/."
         elif phase == "Work":
-            task += "\n" + PUBLIC_PROBE_GOAL + "\n" + FOREIGN_MODULE_IMPLEMENTER
+            task += "\n" + "\n".join((PUBLIC_PROBE_GOAL, KNOWN_GAP_CASES, KNOWN_GAP_IMPLEMENTER))
         task += "\n" + OBSERVATION_GUIDANCE
         numbers = finding_number_task(RAISED_AGAIN, given)
         task += "\n" + numbers

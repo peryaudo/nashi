@@ -9,8 +9,10 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMPLEMENTER = ".claude/agents/nashi-implementer.md"
 PROBE_AUTHOR = ".claude/agents/nashi-probe-author.md"
-PUBLIC_PROBE_GOAL = ("Make every public probe of the area pass except those the item goal names as left failing. "
-                     "Name those probes in your summary and in `docs/known-gaps.md` as the goal directs. "
+REVIEWER = ".claude/agents/nashi-reviewer.md"
+PUBLIC_PROBE_GOAL = ("Make every public probe of the area pass except those the item goal names as left failing "
+                     "or the four known-gap cases below cover. "
+                     "Name the probes left failing in your summary and in `docs/known-gaps.md`. "
                      "Use `unmet` only for work the goal requires that you could not do.")
 
 
@@ -19,13 +21,21 @@ OBSERVATION_GUIDANCE = ("Return a rule the goldens do not establish, an input no
                        "Use `unmet` only for work that neither a probe nor a later phase of the run can supply.")
 
 
-FOREIGN_MODULE_IMPLEMENTER = ("When a public probe fails to compile on the target because it imports a module the target lacks, report it in `probeFindings` rather than `unmet`. "
-                              "If the probe author confirms that the probe's subject is a type from the missing module, name the probe in `docs/known-gaps.md` and in your summary as failing until the module exists. "
-                              "Never leave a probe listed in `conformance/PASSING.txt` failing this way.")
-FOREIGN_MODULE_PROBE_AUTHOR = ("When a public probe fails to compile on the target because it imports a module the target lacks, rewrite the probe without the module if it is only a helper. "
-                               "Record the same facts and report the changed area so the flow requests a fresh oracle answer. "
-                               "If the probe's subject is a type from the missing module, keep the probe unchanged and explain in your answer and the memo why it fails until the module exists. "
-                               "Never leave a probe listed in `conformance/PASSING.txt` failing this way.")
+KNOWN_GAP_CASES = ("A public probe can stay failing in four cases. "
+                   "(1) Its subject is a type from a module the target lacks. "
+                   "(2) Its setup needs a module the target lacks and has no substitute in a module the target has. "
+                   "(3) It names a type from another area that the target does not declare yet. "
+                   "(4) It records Swift's reflected name of a class whose Objective-C name differs. "
+                   "Leave the probe unskipped and unedited. Leave any missing member undeclared or as `nashiUnimplemented`, without a stand-in. "
+                   "Name the probe and what it waits for in `docs/known-gaps.md`. "
+                   "Never leave a probe listed in `conformance/PASSING.txt` failing under this rule.")
+KNOWN_GAP_IMPLEMENTER = ("Report the known gap in your summary and continue the run. "
+                         "Omit it from `unmet` and `probeFindings`. "
+                         "Report a missing setup module in `probeFindings` when a substitute is available so the probe author can use it.")
+KNOWN_GAP_PROBE_AUTHOR = ("Explain the known gap in your answer and the memo. "
+                          "When a setup module has a substitute, rewrite the probe using it, record the same facts, and report the changed area for a fresh oracle answer. "
+                          "For a reflected-name gap, record any other behavior the failing probe observes in a separate probe.")
+KNOWN_GAP_REVIEWER = ("Do not raise the known-gap probe as a finding when these conditions are met.")
 
 
 def definition_errors(definition, instructions):
@@ -73,11 +83,17 @@ def main():
                 errors.append("expected exactly one constraint line starting with '%s'" % tag)
     errors.extend(definition_errors(IMPLEMENTER, [
         ("public-probe goal", PUBLIC_PROBE_GOAL),
-        ("missing-module probe", FOREIGN_MODULE_IMPLEMENTER),
+        ("known-gap probe", KNOWN_GAP_CASES),
+        ("known-gap implementer", KNOWN_GAP_IMPLEMENTER),
         ("missing observation", OBSERVATION_GUIDANCE),
     ]))
     errors.extend(definition_errors(PROBE_AUTHOR, [
-        ("missing-module probe", FOREIGN_MODULE_PROBE_AUTHOR),
+        ("known-gap probe", KNOWN_GAP_CASES),
+        ("known-gap probe author", KNOWN_GAP_PROBE_AUTHOR),
+    ]))
+    errors.extend(definition_errors(REVIEWER, [
+        ("known-gap probe", KNOWN_GAP_CASES),
+        ("known-gap reviewer", KNOWN_GAP_REVIEWER),
     ]))
     for error in errors:
         print("claudemd-check: " + error)
