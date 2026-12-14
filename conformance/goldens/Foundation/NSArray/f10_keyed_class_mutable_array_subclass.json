@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSArray/f10_keyed_class_mutable_array_subclass",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_nsarray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_nsmutablearray",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_own_class",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b67b3d771412b19895635d07368e44618c5193a173f152f4e44bf4ca883d769"
+}
