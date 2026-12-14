@@ -10,8 +10,7 @@ private final class DefaultsNotificationLog_register: @unchecked Sendable {
     func append(_ notification: Notification, writer: ObjectIdentifier, standard: ObjectIdentifier) {
         let sender = (notification.object as? UserDefaults).map(ObjectIdentifier.init)
         lock.lock()
-        let originalRegistration = d.volatileDomain(forName: UserDefaults.registrationDomain)
-    defer { lock.unlock() }
+        defer { lock.unlock() }
         posts.append([
             "sender": sender == writer ? "writer" : sender == standard ? "standard"
                 : notification.object == nil ? "nil" : "other",
@@ -39,6 +38,7 @@ func probe_Foundation_UserDefaults_notification_register(_ r: Recorder) {
     let d = UserDefaults.standard
     let standard = UserDefaults.standard
     let key = domain + ".key"
+    let originalRegistration = d.volatileDomain(forName: UserDefaults.registrationDomain)
     defer {
         d.removeObject(forKey: key)
         d.removeVolatileDomain(forName: UserDefaults.registrationDomain)
