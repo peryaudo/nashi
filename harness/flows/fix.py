@@ -202,8 +202,9 @@ class Item:
         return self.steps.shell(self.step_name(), directory, command, self.phase,
                                 capture=capture, as_implementer=as_implementer)
 
-    def prompt(self, task):
-        return f"{task}\nGoal of the item: {self.goal}\nMilestone (for commit subjects): M{self.milestone}\nITEM: {self.item}"
+    def prompt(self, task, guidance):
+        return (f"{task}\nGoal of the item: {self.goal}\nMilestone (for commit subjects): M{self.milestone}"
+                f"\n{guidance}\nITEM: {self.item}")
 
     def with_open_points(self, task):
         return with_history(task, "Open goal points reported by workers:", self.open_points)
@@ -216,7 +217,7 @@ class Item:
 
         task = with_history(task, "Earlier probe findings and your answers:",
                             (f"Probe finding {number}:\n{exchange}" for number, exchange in self.probe_answers.items()))
-        answer = self.steps.agent("nashi-probe-author", self.prompt(f"{task}\n{QUARANTINED}\n{AUTHOR_GOAL}"),
+        answer = self.steps.agent("nashi-probe-author", self.prompt(f"{task}\n{QUARANTINED}", AUTHOR_GOAL),
                                 self.phase, f"probe-author: {self.item}", HANDOFF_WORK, validate=validate)
         if unmet := answer.get("unmet"):
             self.stuck(unmet)
@@ -373,8 +374,8 @@ class Item:
             prompt = with_history(prompt, "Earlier implementer handoffs:", self.work_history)
             if self.open_points and self.steps.names_holdout(self.wt, "\n".join(self.open_points)):
                 self.stuck("an open goal point names a holdout probe")
-            task_text = self.with_open_points(prompt + "\n" + IMPLEMENTER_GOAL)
-            done = self.steps.agent("nashi-implementer", self.prompt(task_text), self.phase, f"implementer: {self.item}",
+            task_text = self.prompt(self.with_open_points(prompt), IMPLEMENTER_GOAL)
+            done = self.steps.agent("nashi-implementer", task_text, self.phase, f"implementer: {self.item}",
                                     HANDOFF_WORK, validate=validate)
             if unmet := done.get("unmet"):
                 self.stuck(unmet)
