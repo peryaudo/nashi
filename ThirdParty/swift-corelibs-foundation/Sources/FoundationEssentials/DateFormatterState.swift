@@ -31,7 +31,8 @@ struct DateFormatterState {
     var assignedTwoDigitStartDate: Date? { didSet { made = nil } }
     var assignedGregorianStartDate: Date? { didSet { made = nil } }
     var defaultDate: Date? { didSet { made = nil } }
-    var formattingContext: Formatter.Context = .unknown { didSet { made = nil } }
+    var assignedFormattingContext: Formatter.Context? { didSet { made = nil } }
+    var formattingContext: Formatter.Context { assignedFormattingContext ?? .unknown }
     private(set) var assignedSymbols: [ICUDateFormatter.Symbols: [String]] = [:] { didSet { made = nil } }
     private(set) var assignedDayPeriods: [String?] = [nil, nil] { didSet { made = nil } }
     var generatesCalendarDates = false

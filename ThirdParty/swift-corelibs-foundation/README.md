@@ -180,7 +180,8 @@ Files changed: `Sources/Foundation/CFError.swift`.
 ### `date-formatter-coding`
 
 Expose the assigned pattern and symbols to DateFormatter's keyed settings snapshot.
-Symbol kinds have string raw values for stable snapshot keys.
+Symbol kinds have string raw values for stable snapshot keys. The state keeps explicit context
+assignments distinct from a fresh formatter’s default for keyed archives.
 
 Files changed: `Sources/FoundationEssentials/DateFormatterState.swift` and
 `Sources/FoundationEssentials/ICUDateFormatter.swift`.

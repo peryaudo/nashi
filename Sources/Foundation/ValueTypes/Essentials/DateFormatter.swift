@@ -141,7 +141,7 @@ open class DateFormatter: Formatter, @unchecked Sendable {
 
     open var formattingContext: Formatter.Context {
         get { held { $0.formattingContext } }
-        set { held { $0.formattingContext = newValue } }
+        set { held { $0.assignedFormattingContext = newValue } }
     }
 
     open var calendar: Calendar! {
@@ -295,10 +295,18 @@ private extension DateFormatter {
     enum Archive {
         static let key = "NS.attributes"
 
-        // The standalone context is stored as the ICU capitalization value (260).
-        private static let capitalizationContexts: [Context] = [
-            .standalone, .listItem, .beginningOfSentence, .middleOfSentence,
+        private static let contexts: [Context] = [
+            .unknown, .dynamic, .standalone, .listItem, .beginningOfSentence, .middleOfSentence,
         ]
+
+        // See the context integer mapping in the DateFormatter memo.
+        private static func archivedContext(_ context: Context) -> Int {
+            switch context {
+            case .unknown: return Int(UDISPCTX_CAPITALIZATION_NONE.rawValue)
+            case .dynamic: return -1
+            default: return context.icuContext.map { Int($0.rawValue) } ?? 0
+            }
+        }
 
         private static func key(for symbols: ICUDateFormatter.Symbols) -> String {
             symbols.rawValue.dropLast() + "Symbols"
@@ -308,8 +316,8 @@ private extension DateFormatter {
             var attributes: [String: Any] = ["formatterBehavior": settings.formatterBehavior.rawValue]
             if settings.dateStyle != .none { attributes["dateStyle"] = settings.dateStyle.rawValue }
             if settings.timeStyle != .none { attributes["timeStyle"] = settings.timeStyle.rawValue }
-            if let context = settings.formattingContext.icuContext {
-                attributes["formattingContext"] = Int(context.rawValue)
+            if let context = settings.assignedFormattingContext {
+                attributes["formattingContext"] = archivedContext(context)
             }
             if settings.doesRelativeDateFormatting { attributes["doesRelativeDateFormatting"] = true }
             if settings.generatesCalendarDates { attributes["generatesCalendarDates"] = true }
@@ -337,9 +345,8 @@ private extension DateFormatter {
             if let raw = attributes["timeStyle"] as? UInt, let style = Style(rawValue: raw) {
                 settings.timeStyle = style
             }
-            if let raw = attributes["formattingContext"] as? Int,
-               let context = capitalizationContexts.first(where: { $0.icuContext.map { Int($0.rawValue) } == raw }) {
-                settings.formattingContext = context
+            if let raw = attributes["formattingContext"] as? Int {
+                settings.assignedFormattingContext = contexts.first { archivedContext($0) == raw } ?? .unknown
             }
             if let raw = attributes["formatterBehavior"] as? UInt, let behavior = Behavior(rawValue: raw) {
                 settings.formatterBehavior = DateFormatter.stored(behavior)

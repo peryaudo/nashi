@@ -670,6 +670,12 @@ Conformances of the class (no member pages under [DF])
   It records whether `NS.attributes` contains `formattingContext`, the archived integer
   when present, and the decoded context's public raw value. The mapping for these
   inputs awaits the oracle.
+- `coding_round_trip_formatting_context` distinguishes an explicit context assignment from a
+  fresh formatter's omitted field in `coding_keyed_archive_layout`. The oracle wrote 256 for
+  `.unknown`, -1 for `.dynamic`, 259 for `.listItem`, 258 for `.beginningOfSentence`, and 257
+  for `.middleOfSentence`. These assignments decoded to their original public raw values.
+  The unnamed raw value 6 wrote 0 and decoded as `.unknown`. Nashi uses the same fallback for
+  unnamed values and reads unrecognized archive integers as `.unknown`.
 - `coding_round_trip_settings` compares a decoded fresh formatter's environment-dependent
   settings to the original. It also records decoded behavior, context, styles, pattern,
   leniency, calendar and week rules, date overrides, relative formatting, calendar-date
@@ -704,12 +710,10 @@ a fresh formatter's object archive in `coding_round_trip_settings`.
 
 ## Not probed
 
-- The keyed representation and restored values for contexts other than `.standalone`.
-  Archive formatters assigned `.unknown`, `.dynamic`, `.listItem`, `.beginningOfSentence`,
-  `.middleOfSentence`, and an unnamed value such as raw value 6. Record the presence and
-  integer value of `formattingContext` and the decoded context's public raw value. Nashi
-  uses the existing ICU capitalization mapping for the other contexts that have one and
-  otherwise omits the field.
+- A keyed archive supplied to `init(coder:)` with an unrecognized integer in the
+  `formattingContext` attribute, such as 265 or `Int.max`. A keyed coder can supply these
+  integers and record whether initialization succeeds and the decoded public raw value.
+  Nashi uses `.unknown` for an unrecognized integer.
 - The text of `localizedString(from:dateStyle:timeStyle:)` and of a relative phrase such as the
   one for tomorrow: they depend on the current locale, time zone, and date (PROMPT.md §7.1).
 - The defaults of `locale`, `timeZone`, and `calendar` as values, for the same reason; only the
@@ -932,7 +936,7 @@ Not probed (R62):
   flag, and one that sets the format, the flag, then `false`, each recording the text, settle
   them.
 
-On 2026-12-14, `make conform FILTER=Foundation/DateFormatter` reported 494 of 494 public
+On 2026-12-14, `make conform FILTER=Foundation/DateFormatter` reported 495 of 495 public
 probes passing on the Nashi target, including all six original coding round trips and the
 normalized archive layout. The object `getObjectValue(_:for:range:)` stores is the `Date`
 bridged to the target's `NSDate`.
