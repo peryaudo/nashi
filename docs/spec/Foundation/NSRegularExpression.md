@@ -274,6 +274,13 @@ process ended. Patterns that may backtrack heavily run on bounded input under
   `e6_native_value_nan`), `true` (`e6_native_value_boolean`), `Int.min`
   (`e6_native_value_integer_min`) and `Float(0.1)` (`e6_native_value_float`: `0.1` or the
   digits of the widened `Double`).
+  Floating values whose spelling 2.5 and `Float(0.1)` do not settle, each native and boxed
+  under code 2048: integral ones (`e6_value_double_integral`: `2.0`, `-0.0` and `Float(2)`;
+  `2`, `2.0`, `-0` or `0` tell a `%g`-like rendering from one that keeps the fraction), large ones
+  (`e6_value_double_large`: 1e15, 1e16 and 1e20; all digits or an exponent, and where it starts)
+  and small ones (`e6_value_double_small`: 0.1, 1e-4, 1e-5 and 1e-7; `1e-07` or
+  `9.999999999999999e-08` tells the shortest digits from 16 or 17 significant ones). The values
+  are samples of a rendering rule, not a domain recorded whole.
 - E7. Whether the user-info spellings of E6 apply across keys, codes and domains.
   What `description` reads for a
   Boolean, an infinite `Double` and a fractional `Float`, each native and as an `NSNumber` box,
