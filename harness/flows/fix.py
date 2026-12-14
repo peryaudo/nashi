@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Implement, review, repair and land one item (harness/item-result.md, version 1)."""
 import re
+from pathlib import PurePosixPath
 
 from flow_common import (ALREADY_ANSWERED, AREA, AUTHOR_GOAL, HANDOFF_WORK,
                          QUARANTINED, REPEAT, WORK, Finished, ItemStart, area_error,
@@ -30,6 +31,28 @@ REVIEW = {
 AREA_OF_FILE = re.compile(
     r"(?:^|/)(?:conformance/(?:probes|holdout|goldens(?:/_holdout)?|regressions)/([A-Za-z0-9_][^/\s]*/[A-Za-z0-9_][^/\s]*)/"
     r"|docs/spec/([A-Za-z0-9_][^/\s]*/[A-Za-z0-9_][^/\s]*)\.md\Z)")
+FUZZ_LIMIT = 10
+FUZZ_MODULE = r"[A-Za-z][A-Za-z0-9_]*"
+FUZZ_CASE = r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,59}"
+
+
+def fuzz_report(ran):
+    # fuzz/minimize/README.md. Progress lines precede the final JSON object.
+    output = ran.get("output") or ran.get("json") or ran.get("tail", "")
+    try:
+        report = parse_json(output[output.rfind("\n{") + 1:])
+    except (ValueError, RecursionError):
+        return None
+    return report if isinstance(report, dict) else None
+
+
+def diff_path(path):
+    if not isinstance(path, str) or not path.endswith(".json") or not path.isprintable():
+        return False
+    relative = PurePosixPath(path)
+    return not relative.is_absolute() and ".." not in relative.parts and path == str(relative)
+
+
 PROBE_REPEAT = ("The previous repair changed nothing of this failure. Each named probe must be changed, "
                 "discarded with `tools/conform --discard` when allowed below, or answered with the reason it cannot be.")
 
@@ -274,12 +297,106 @@ class Item(ItemStart):
             match = re.search(r"`([^`]+)`", self.goal)
             if not match:
                 self.stuck("the goal of a fuzz or app item must name its command between backquotes")
-            ran = self.run(self.wt, match[1])
+            ran = self.run(self.wt, match[1], capture=self.kind == "fuzz")
             if not ran:
                 self.defect("the run gave no answer")
             self.planner = dict(item=self.item, exit=ran["exit"], result=ran.get("json") or utf16_tail(ran["tail"], 1500))
+            if self.kind == "fuzz":
+                return self.fuzz_work(ran)
         elif not self.args.get("baseline"):
             return "Do the item: implement it in the item worktree and commit."
+
+    def fuzz_status(self, ran, command, accepted, *, oracle=False):
+        if ran and ran["exit"] in accepted:
+            return
+        if oracle and ran and ran["exit"] == 6:
+            self.finish("waiting-for-oracle", f"{command} is waiting for the oracle")
+        detail = f"exit {ran['exit']}: {utf16_tail(ran['tail'])}" if ran else "no answer"
+        self.defect(f"{command} failed: {detail}")
+
+    def fuzz_work(self, ran):
+        self.fuzz_status(ran, "the fuzz command", (0, 1), oracle=True)
+        report = fuzz_report(ran)
+        if report is None and ran["exit"] == 0 and not any(
+                line.startswith("{") for line in ran.get("output", "").splitlines()):
+            return  # A command with no fuzz report keeps the ordinary command result.
+        if report is None:
+            self.defect("the fuzz command did not give a valid summary")
+        module, cases, diffs, paths = (report.get(key) for key in ("module", "cases", "diffs", "diff_files"))
+        if (not isinstance(module, str) or not re.fullmatch(FUZZ_MODULE, module)
+                or type(cases) is not int or type(diffs) is not int or not 0 <= diffs <= cases
+                or bool(diffs) != (ran["exit"] == 1)
+                or not isinstance(paths, list) or len(paths) != diffs or not all(map(diff_path, paths))
+                or len(set(paths)) != diffs):
+            self.defect("the fuzz command gave an inconsistent summary")
+        stats = self.planner["fuzz"] = dict(module=module, cases=cases, diffs=diffs, minimized=0, passed=None)
+        if not diffs:
+            return
+        regressions = []
+        for path in paths:
+            minimized = self.minimize_fuzz_diff(module, path)
+            if minimized is None:
+                continue
+            if minimized in regressions:
+                self.defect(f"the minimizer reported the same regression twice: {minimized}")
+            regressions.append(minimized)
+            stats["minimized"] = len(regressions)
+            if len(regressions) == FUZZ_LIMIT:
+                break
+        if regressions:
+            self.commit_fuzz_regressions(regressions)
+            return self.fuzz_repair_task(module, "Repair these committed cases:\n" + "\n".join(regressions))
+
+    def minimize_fuzz_diff(self, module, path):
+        command = f"fuzz/minimize/minimize --module {module} -- {quote(path)}"
+        ran = self.run(self.wt, command, True)
+        self.fuzz_status(ran, command, (0,), oracle=True)
+        report = fuzz_report(ran) or {}
+        written, stale = report.get("regressions"), report.get("not_differing")
+        if report.get("module") == module and isinstance(written, list) and isinstance(stale, list):
+            if len(written) == 1 and not stale and isinstance(written[0], str) and re.fullmatch(
+                    rf"conformance/regressions/{module}/{FUZZ_CASE}\.json", written[0]):
+                return written[0]
+            if not written and len(stale) == 1 and isinstance(stale[0], str) and re.fullmatch(FUZZ_CASE, stale[0]):
+                return None
+        self.defect(f"the minimizer gave an invalid result for {path}")
+
+    def commit_fuzz_regressions(self, paths):
+        files = " ".join(map(quote, paths))
+        subject = quote(f"[M{self.milestone}][fuzz] Record minimized regression cases")
+        body = quote("Record the simulator results for the sampled differences before repairing them.")
+        # A kept branch may already contain identical cases from an earlier Work attempt.
+        command = (f"git add -- {files} && "
+                   f"{{ git diff --cached --quiet -- {files}; code=$?; "
+                   f'if [[ "$code" == 1 ]]; then git commit -m {subject} -m {body} -- {files}; '
+                   'else exit "$code"; fi; }')
+        ran = self.run(self.wt, command)
+        if not ran or ran["exit"] != 0:
+            detail = utf16_tail(ran["tail"]) if ran else "no answer"
+            self.defect(f"could not commit the minimized regression cases: {detail}")
+
+    def fuzz_repair_task(self, module, detail):
+        return ("Repair the framework behavior under Sources/ and commit. "
+                "The flow has recorded the simulator results as regression cases. "
+                f"Run `tools/conform --regressions --modules {module}` to verify the repair.\n{detail}")
+
+    def check_fuzz_regressions(self):
+        stats = self.planner.get("fuzz")
+        if not stats or not stats["diffs"]:
+            return None
+        module = stats["module"]
+        command = f"tools/conform --regressions --modules {module}"
+        ran = self.run(self.wt, command)
+        self.fuzz_status(ran, command, (0, 1))
+        stats["passed"] = ran["exit"] == 0
+        if stats["passed"]:
+            return None
+        failure = utf16_tail(ran["tail"])
+        state = self.regression_failures.record([(failure,)])
+        if state == "stuck":
+            self.stuck(f"{command} keeps failing:\n{failure}")
+        warning = f"\n{REPEAT}" if state == "warn" else ""
+        return self.fuzz_repair_task(module, f"{command} failed:\n{failure}{warning}")
 
     def review_check(self, command, prefix):
         ran = self.run(self.wt, command)
@@ -561,6 +678,7 @@ class Item(ItemStart):
         if self.resume == "Land":
             task, probes = self.land()
         reported = History()
+        self.regression_failures = History()
         while True:
             if probes:
                 task = self.probes(probes, task)
@@ -583,6 +701,9 @@ class Item(ItemStart):
                     probes = []
                     continue
             if work:
+                if task := self.check_fuzz_regressions():
+                    probes = []
+                    continue
                 self.completed("Work")
                 work = False
             self.resume = None

@@ -307,7 +307,7 @@ class ItemStart:
     def completed(self, phase):
         result = None
         if self.kind in ("app", "fuzz") and "exit" in self.planner:
-            result = {key: self.planner[key] for key in ("item", "exit", "result")}
+            result = {key: self.planner[key] for key in ("item", "exit", "result", "fuzz") if key in self.planner}
         self.steps.completed(phase, self.wt, self.open_points, result)
 
     def enter(self, phase):
@@ -590,7 +590,7 @@ CHECK_OWNERS = {
     (r"python3 harness/tests/test_(?:api_docs_merge|lines_merge|appends_merge|adr_number|adr_purpose|long_run"
      r"|next_work|oracle_goldens|findings_holdout|holdout_names_check|r2_exists|quarantined_probe_repair"
      r"|thirdparty_similarity|dispatch|profiler|role_handoffs|flaky_tests|flaky_loop|build_tools_silent)\.py"): "implementer",
-    r"python3 -B harness/tests/test_(?:api_docs_check|module_cache|check)\.py": "implementer",
+    r"python3 -B harness/tests/test_(?:api_docs_check|module_cache|check|fuzz_flow)\.py": "implementer",
     CHECK_SCRIPT: _script_mode_owner,
 }
 

@@ -102,9 +102,23 @@ def valid(state, item):
 
 
 def valid_work_result(result, item, flow):
-    return result is None or (
-        flow == "fix" and isinstance(result, dict) and result.keys() == {"item", "exit", "result"}
-        and result["item"] == item and type(result["exit"]) is int and isinstance(result["result"], str))
+    if result is None:
+        return True
+    return (
+        flow == "fix" and isinstance(result, dict)
+        and result.keys() in ({"item", "exit", "result"}, {"item", "exit", "result", "fuzz"})
+        and result["item"] == item and type(result["exit"]) is int and isinstance(result["result"], str)
+        and ("fuzz" not in result or valid_fuzz_stats(result["fuzz"], result["exit"])))
+
+
+def valid_fuzz_stats(stats, exit_code):
+    return (
+        isinstance(stats, dict) and stats.keys() == {"module", "cases", "diffs", "minimized", "passed"}
+        and isinstance(stats["module"], str) and re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", stats["module"])
+        and all(type(stats[key]) is int for key in ("cases", "diffs", "minimized"))
+        and 0 <= stats["minimized"] <= stats["diffs"] <= stats["cases"]
+        and ((exit_code == 0 and stats["diffs"] == 0 and stats["passed"] is None)
+             or (exit_code == 1 and stats["diffs"] > 0 and stats["passed"] is True)))
 
 
 def read_record(path, item):
@@ -257,7 +271,8 @@ def legacy_checkpoint(history, item, flow, goal, commit_dates):
             return None
         result = None
         if args.get("kind") in ("fuzz", "app"):
-            result = {key: end["forPlanner"][key] for key in ("item", "exit", "result")}
+            planner = end["forPlanner"]
+            result = {key: planner[key] for key in ("item", "exit", "result", "fuzz") if key in planner}
             if not valid_work_result(result, item, flow):
                 return None
         return end["reason"], result

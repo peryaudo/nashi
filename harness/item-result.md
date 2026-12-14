@@ -28,6 +28,23 @@ An optional `forPlanner` object goes to the planner's inbox.
   the backlog line and missing-result count unchanged. The next run can
   start after the normal retry hold with a fresh conflict count.
 
+## Fuzz results
+
+A fuzz item uses the run and minimizer reports in [the differential fuzzer
+contract](../fuzz/minimize/README.md). Work reads the diff paths in report order
+and invokes the minimizer once per path, stopping after ten regression files
+are written or the list is exhausted. A case that no longer differs does not
+count toward the limit. The flow commits the reported regression paths before
+handing them to the implementer and judges the resulting source repair with
+`tools/conform --regressions --modules <Module>` before Review.
+
+A fuzz summary adds `forPlanner.fuzz` with `module`, `cases`, `diffs`,
+`minimized` and `passed`. The counts are integers. `passed` is a boolean
+after a regression verdict and null before a verdict or for a run without
+diffs. `forPlanner.exit` remains the exit status of the original fuzz command,
+so 1 can accompany a landed fix. The Work checkpoint retains these fields
+along with the original command result for a resumed landing.
+
 ## Flow startup (ADR-0168)
 
 The driver eagerly loads the flow modules and their dependencies before it
