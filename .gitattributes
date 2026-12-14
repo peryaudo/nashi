@@ -6,6 +6,7 @@ api-docs/*.json merge=nashi-api-docs
 # quarantine list, whose lines the driver would quote where every role reads them;
 /conformance/quarantine.txt merge=nashi-lines
 /conformance/TARGET_AREAS.txt merge=nashi-lines
+/harness/flaky-tests.txt merge=nashi-lines
 # the files items append entries to merged as git merges lines, with two entries appended at one
 # place both kept (tools/appends-merge).
 /DECISIONS.md merge=nashi-appends

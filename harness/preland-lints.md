@@ -61,6 +61,8 @@ on stdin. For `item` and `main` replay it reads a JSON object mapping each
 command in report order to its diagnostic lines. The worker validates replay
 commands before executing any of them. It writes one UTF-8 JSON object on
 one stdout line and exits 0 with empty stderr for each defined answer.
+Replay uses the target checkout's [flaky test list](check-signature.md#flaky-test-list).
+A quarantined replay returns a successful row with empty output for that command.
 
 | `status` | Fields besides integer `version: 1` and `status` |
 | --- | --- |

@@ -66,6 +66,7 @@ import importlib.util
 import json
 import os
 import re
+import runpy
 import shutil
 import stat
 import subprocess
@@ -831,6 +832,11 @@ def check_old_rule_files(errors, root):
         errors.append("%s: names a rule file that is no more; name the section of PROMPT.md or the agent definition that states the rule" % where)
 
 
+def check_flaky_tests(root):
+    check = runpy.run_path(os.path.join(root, "tools/check"))
+    check["flaky_tests"].read(root, check["QUARANTINABLE"])
+
+
 def main(argv):
     if argv == ["--print-section2-hash"]:
         print(section2_hash())
@@ -838,6 +844,12 @@ def main(argv):
     if argv not in ([], ["--self-test"]):
         print("usage: tools/lint-integrity [--self-test | --print-section2-hash]", file=sys.stderr)
         return 2
+    if not argv:
+        try:
+            check_flaky_tests(ROOT)
+        except (OSError, ValueError, subprocess.CalledProcessError) as error:
+            print(f"lint-integrity: {error}")
+            return 1
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(SelfTest)
     result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)
     if not result.wasSuccessful() or result.skipped or result.testsRun == 0:

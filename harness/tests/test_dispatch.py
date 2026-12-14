@@ -36,6 +36,7 @@ ROOT = os.path.dirname(HARNESS)
 COPIED = ["tools/dispatch", "tools/next-work", "tools/check", "harness/run-flow", "harness/flow_common.py",
           "harness/checkout_env.py", "harness/check_worker.py",
           "harness/item", "harness/land", "harness/commit-main", "harness/check-signature", "harness/check_details.py",
+          "harness/flaky_tests.py",
           "harness/failure-origin", "harness/holdout_names.py", "harness/long_run_client.py",
           "harness/preland-lints", "harness/flows/area.py", "harness/flows/fix.py", "harness/flows/nightly.py", ".claude/hooks/pretool.py"]
 LINTS = ("tools/lint-integrity", "tools/license-check", "tools/thirdparty-similarity")
@@ -1671,6 +1672,7 @@ if [ -n "$names" ]; then echo "conform: Foundation/Demo: summary; FAILED"; fi
         (self.path / suites).parent.mkdir()
         shutil.copy2(Path(ROOT, suites), self.path / suites)
         write(self.path / "harness/git-hooks/.keep", "")
+        write(self.path / "harness/flaky-tests.txt", "# empty quarantine list\n")
         write(self.path / "Makefile", "build:\n\t@true\ncheck:\n\t@FULL= tools/check\n")
         lints = ["harness/adr-purpose", self.lint, "tools/hook-test", "tools/gen-registry", "tools/clone-apps",
                  "tools/readme-check", "harness/holdout-names-check"]
@@ -1707,7 +1709,7 @@ print("discarded context")
 print(("x" * 600 + "\n") * 45 + "last line")
 sys.exit(1)
 ''', 0o755)
-        git(self.root, "add", "--", suites, "Makefile", "harness/git-hooks/.keep", "tools/build", "tools/conform", *lints)
+        git(self.root, "add", "--", suites, "Makefile", "harness/git-hooks/.keep", "harness/flaky-tests.txt", "tools/build", "tools/conform", *lints)
         git(self.root, "commit", "-qm", "fail early in both logs")
         self.tip = git(self.root, "rev-parse", "main").strip()
         self.scenario({"implementer": {"write": "Sources/Foundation/demo.txt"}})

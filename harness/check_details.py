@@ -15,14 +15,17 @@ XCTEST = (
     re.compile(r"Test Case '([^']+)' failed\b"),
     re.compile(r".*?: error: ([\w.]+\.test\w+) : "),
 )
+UNITTEST = re.compile(r"(?:FAIL|ERROR): (\w+ \([\w.]+\))(?: \(.*\))?$")
+SUITE_FAILURE = re.compile(r"check-suites: the suite (\w+) did not pass \(log .+\)$")
 CASES = [
     re.compile(r"FAIL regression ([A-Za-z][A-Za-z0-9_]*/[A-Za-z0-9_][A-Za-z0-9_.-]*)$"),
+    UNITTEST,
     re.compile(r"(?:FAIL|ERROR): (.+)"),                    # Python unittest
     *XCTEST,
     re.compile(r"check-suites: failed test case (.+)$"),
     re.compile(r"check-suites: .*?the suite (\w+)"),
 ]
-LINTS = {"harness/adr-purpose", "tools/claudemd-check", "tools/lint-integrity", "tools/license-check", "tools/hook-test",
+LINTS = {"tools/check", "harness/adr-purpose", "tools/claudemd-check", "tools/lint-integrity", "tools/license-check", "tools/hook-test",
          "tools/readme-check", "harness/holdout-names-check", "tools/thirdparty-similarity"}
 
 

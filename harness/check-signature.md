@@ -71,6 +71,36 @@ then keeps only the probe digest. A failed area with no named failure
 still contributes its own unit. The judges and the reader share the
 rules in `harness/check_details.py`.
 
+## Flaky test list
+
+`harness/flaky-tests.txt` is a regular UTF-8 file. Each entry is the
+exact check command, the case ID from this signature, and the repair
+item ID, separated by tabs and terminated by a newline. Empty lines and
+lines beginning with `#` are comments. A command and case pair is unique.
+A repair item ID has the form `<Module>/<name>` or `harness/<name>`.
+Each of its two parts begins with an ASCII letter or digit and may also
+contain underscores, periods, plus signs, and hyphens.
+Python unittest failures name the method and its qualified class and
+method in parentheses. The additional parenthesized subtest parameters
+are omitted from the ID.
+
+Eligible commands come from the check's unit tests and tool self-tests,
+excluding tests of the hooks. Build, lints and probes are protected.
+The check and integrity lint both validate the list. The check also
+compares entries against main. The flaky loop adds entries on main and
+only the named repair item can delete an entry. The ADR-0161 repair
+landed before this list was introduced, so the initial list is empty.
+
+Every selected test runs. An eligible command that exits 1 and reports
+at least one failing case counts as passed if every failing case is listed.
+The check prints `make check: QUARANTINED (flaky): <command>: <ids>`,
+with IDs sorted and separated by comma and space. This line has no
+failure block and yields no signature units. Replay applies the same
+rule to each tree. A mixed failure keeps its full failure block. An
+XCTest suite failure that summarizes a named failing case of that suite
+does not count as an additional case. Missing, empty or fully skipped
+suites remain failures.
+
 ## Run record
 
 After validating the signature, the flow copies its JSON line verbatim

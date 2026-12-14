@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Git merge driver of the line lists conformance/quarantine.txt and conformance/TARGET_AREAS.txt:
+"""Git merge driver of the line lists named in .gitattributes:
 merges each as a set of lines against the base.
 
 Usage:
@@ -8,7 +8,7 @@ Usage:
   tools/lines-merge --register                        define the driver in this repository
 
 Items append lines at the end of these files, so a line merge reports a conflict whenever two
-items that both appended land one after the other. .gitattributes names this driver for the two
+items that both appended land one after the other. .gitattributes names this driver for those
 files; its definition is not versioned, so tools/setup sets it with --register, beside
 tools/api-docs-merge.
 

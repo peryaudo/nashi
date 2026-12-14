@@ -69,6 +69,15 @@ the run with the paths and an editable conflict goes to Work and is retried.
 Dirty and error reports follow the landing rules. Start and landing share the
 dirty history and the conflict count.
 
+## Flaky test quarantine (ADR-0162 and ADR-0163)
+
+Every selected test runs. A unit-test or tool self-test command that exits
+1 with named failing cases passes as quarantined when every case is listed
+in `harness/flaky-tests.txt`. Lints, build, probes and hook tests are
+protected. Main adds entries through the flaky loop, and only the named
+repair item can remove one. Quarantined commands contribute no failure
+units. [List and report format](check-signature.md#flaky-test-list).
+
 ## Repeated failures within one run (ADR-0122)
 
 On the second occurrence the repair prompt

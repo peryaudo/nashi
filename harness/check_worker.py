@@ -60,6 +60,8 @@ def validate(commands, check):
     # A diagnostic in a report must never become an arbitrary shell command.
     fixed = {check["BUILD"], check["SUITES"], check["API_USAGE"],
              *check["LINT"], *check["TOOL_TESTS"], *check["TOOLCHAIN_TESTS"]}
+    if flaky := check.get("flaky_tests"):
+        fixed.add(flaky.VALIDATE)
     for command, lines in commands.items():
         if command in fixed or re.fullmatch(PROBES, command) or script_lint(command, lines):
             continue
@@ -79,6 +81,8 @@ def replay(commands, check, main=False):
         raise Unavailable("could not set the check environment")
     env = checkout_env(tree, dict(os.environ, PATH=path))
     results = []
+    eligible = check.get("QUARANTINABLE", set())
+    entries = check["flaky_tests"].read(tree, eligible) if eligible.intersection(commands) else set()
     build = check["BUILD"]
     if main:
         built = check["step"](build, tree, env)
@@ -103,6 +107,8 @@ def replay(commands, check, main=False):
         if code not in (0, 1) and not (command == build and code == 3 or
                                        command.startswith(check["BASH_CHECK"]) and code == 2):
             raise Unavailable(f"command replay exited {code}")
+        if entries and check["flaky_tests"].quarantined(*result, entries):
+            result = (command, 0, "")
         results.append(result)
     return results
 
