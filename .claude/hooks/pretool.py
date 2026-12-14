@@ -9,6 +9,7 @@ The hook stops mistakes by cooperating agents; it parses shell text heuristicall
 sandbox. The judges (make check at landing, adversarial review, the nightly) are the second line.
 """
 import ast
+import fnmatch
 import getopt
 import json
 import os
@@ -17,6 +18,11 @@ import shlex
 import shutil
 import stat
 import sys
+from urllib.parse import unquote, urlsplit
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "harness"))
+from checkout_env import may_read_transcripts, transcript_roots
 
 ROOT = os.path.realpath(os.environ.get("CLAUDE_PROJECT_DIR") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 
@@ -605,6 +611,86 @@ def redirection(word):
     return bool(re.match(r"^\d*(&?[<>]+[&|]?\d*-?|<>)$", word))
 
 
+TRANSCRIPT_MESSAGE = "this role must not access session transcripts (ADR-0195)."
+TRANSCRIPT_PATH_VARS = re.compile(r"\$(?:\{(HOME|CODEX_HOME|CLAUDE_CONFIG_DIR)\}|(HOME|CODEX_HOME|CLAUDE_CONFIG_DIR)\b)")
+TRANSCRIPT_GREP_TOOLS = {"rg", "ag", "grep", "egrep", "fgrep"}
+
+
+def transcripts_restricted(role):
+    # The runner's role still applies when Claude omits agent_type.
+    return not (may_read_transcripts(role) and may_read_transcripts(os.environ.get("NASHI_ROLE", "")))
+
+
+def transcript_path(path, cwd):
+    if path.startswith("file://"):
+        path = unquote(urlsplit(path).path)
+    path = TRANSCRIPT_PATH_VARS.sub(lambda m: os.environ.get(m[1] or m[2], m[0]), path)
+    return os.path.join(cwd, os.path.expanduser(path))
+
+
+def check_transcript_path(path, cwd, roots, *, recursive=False, pattern=False):
+    path = transcript_path(path, cwd)
+    candidates = {os.path.normpath(path), os.path.realpath(path)}
+    if pattern:
+        # Resolve the literal prefix even when later components are wildcards.
+        literal = pattern_root(path)
+        if literal is not None:
+            candidates.add(os.path.realpath(literal) + path[len(literal):])
+        # Match braces without expanding their Cartesian product.
+        candidates.update(re.sub(r"\{[^{}]*\}", "*", p) for p in tuple(candidates))
+    for candidate in candidates:
+        for root in roots:
+            if (candidate == root or candidate.startswith(root + "/")
+                    or recursive and root.startswith(candidate.rstrip("/") + "/")):
+                deny(TRANSCRIPT_MESSAGE)
+            if pattern and SHELL_PATTERN.search(candidate):
+                prefixes = [candidate[:i] for i, char in enumerate(candidate) if char == "/" and i]
+                ancestors = [root[:i] for i, char in enumerate(root) if char == "/" and i]
+                if (any(fnmatch.fnmatchcase(root, p) for p in [*prefixes, candidate])
+                        or any(fnmatch.fnmatchcase(p, candidate) for p in ancestors)):
+                    deny(TRANSCRIPT_MESSAGE)
+
+
+def check_transcript_commands(commands, cwd, roots):
+    scopes = {(): cwd}
+    for words, scope, _ in commands:
+        for depth in range(1, len(scope) + 1):
+            scopes.setdefault(scope[:depth], scopes[scope[:depth - 1]])
+        cwd = scopes[scope]
+        start, prog = program(words)
+        args = words[start + 1:]
+        recursive = prog in {"rg", "ag", "find", "tree", "tar", "du", "zip"} or (
+            prog in SEARCHERS | {"rsync"} and any(
+                a == "--recursive" or re.fullmatch(r"-[a-zA-Z]*[rR][a-zA-Z]*", a) for a in args))
+        recursive |= prog in {"cp", "rsync"} and any(
+            a == "--archive" or re.fullmatch(r"-[a-zA-Z]*a[a-zA-Z]*", a) for a in args)
+        check_transcript_path(".", cwd, roots)
+        if recursive and searches_current_directory(prog, args):
+            check_transcript_path(".", cwd, roots, recursive=True)
+        for word in words:
+            check_transcript_path(word, cwd, roots, recursive=recursive, pattern=True)
+            # Attached options and paths quoted inside an interpreter argument.
+            _, equals, value = word.partition("=")
+            if equals:
+                check_transcript_path(value, cwd, roots, recursive=recursive, pattern=True)
+            for embedded in re.findall(r"""['"]([^'"\n]+)['"]""", word):
+                check_transcript_path(embedded, cwd, roots, recursive=recursive, pattern=True)
+        if prog == "cd":
+            targets = [a for a in args if not a.startswith("-")]
+            scopes[scope] = transcript_path(targets[0] if targets else "~", cwd)
+
+
+def searches_current_directory(prog, args):
+    if prog in TRANSCRIPT_GREP_TOOLS:
+        values = {i + 1 for i, arg in enumerate(args) if arg in FILTER_OPTIONS | PATTERN_OPTIONS}
+        operands = [arg for i, arg in enumerate(args) if i not in values and not arg.startswith("-")]
+        return len(operands) <= (0 if any(arg in PATTERN_OPTIONS for arg in args) else 1)
+    if prog == "find":
+        first = next((arg for arg in args if arg not in {"-H", "-L", "-P"}), "-")
+        return first.startswith("-") or first in {"!", "("}
+    return prog in {"ls", "tree", "du"} and all(arg.startswith("-") for arg in args)
+
+
 INLINE_WRITES = re.compile(r"open\(|write|unlink|remove|rename|truncate|copy|move")
 PATH_READS = {"read_text", "read_bytes", "exists", "stat", "lstat", "is_file", "is_dir",
               "is_symlink", "is_socket", "is_fifo", "is_block_device", "is_char_device", "readlink"}
@@ -876,10 +962,12 @@ def check_bash(event, role):
             deny(f"subagents run no command in the background and none with a timeout above {MAX_TIMEOUT_MS} ms: "
                  f"a context must not wait past its prompt cache. {guidance} (PROMPT.md §4).")
     cwd = event.get("cwd") or ROOT
+    commands = simple_commands(strip_heredocs(raw))
+    if transcripts_restricted(role):
+        check_transcript_commands(commands, cwd, transcript_roots())
     if "NASHI_REBASE_PATHS" in os.environ:
         check_rebase_bash(raw, os.path.abspath(cwd))
         return
-    commands = simple_commands(strip_heredocs(raw))
     image_message = "image files must not be written into conformance/ or docs/ (PROMPT.md §7.8). Only conformance/fixtures/ may hold self-made test inputs."
     write_rules = [
         (False, IMAGE_PATH, image_message),
@@ -1011,6 +1099,8 @@ def check_bash(event, role):
 
 def check_write(event, role, path):
     base = event.get("cwd") or ROOT
+    if path and transcripts_restricted(role):
+        check_transcript_path(path, base, transcript_roots())
     r = rel(path, base)
     if "NASHI_REBASE_PATHS" in os.environ:
         check_owned_path(path, base)
@@ -1052,6 +1142,8 @@ def check_write(event, role, path):
 
 def check_read(event, role, path, recursive):
     base = event.get("cwd") or ROOT
+    if transcripts_restricted(role):
+        check_transcript_path(path or ".", base, transcript_roots(), recursive=recursive)
     if "NASHI_REBASE_PATHS" in os.environ:
         if recursive:
             deny("during a rebase resolution, read assigned files directly")
@@ -1092,8 +1184,14 @@ def main():
     elif tool == "Read":
         check_read(event, role, inp.get("file_path") or "", False)
     elif tool in {"Grep", "Glob"}:
-        check_read(event, role, inp.get("path") or "", True)
+        path = inp.get("path") or ""
         pattern = (inp.get("glob") or "") + " " + ((inp.get("pattern") or "") if tool == "Glob" else "")
+        if transcripts_restricted(role):
+            base = os.path.join(event.get("cwd") or ROOT, path)
+            for glob in (inp.get("glob"), inp.get("pattern") if tool == "Glob" else None):
+                if glob:
+                    check_transcript_path(glob, base, transcript_roots(), pattern=True)
+        check_read(event, role, path, True)
         if is_implementer(role) and re.search(r"holdout|(^|[/\s{,])\.\.(/|$)|\boracle/queue\b", pattern, re.I):
             deny("implementers must not read conformance/holdout/ or its goldens (PROMPT.md §7.4).")
         if re.search(APPLE_PLACE + r"|\.swiftinterface|\.tbd\b", pattern):

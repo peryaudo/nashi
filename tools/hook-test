@@ -608,6 +608,64 @@ def run_python_read_cases():
     return ran, failures
 
 
+def run_transcript_cases():
+    ran = failures = 0
+    codex = os.path.join(ROOT, ".claude", "hooks", "codex.py")
+    with tempfile.TemporaryDirectory(prefix="nashi-transcript-test-") as home:
+        claude_config = os.path.join(home, "custom claude")
+        codex_home = os.path.join(home, "custom codex")
+        stores = [os.path.join(base, leaf) for base, leaf in
+                  ((os.path.join(home, ".claude"), "projects"), (claude_config, "projects"),
+                   (os.path.join(home, ".codex"), "sessions"), (codex_home, "sessions"),
+                   (codex_home, "archived_sessions"))]
+        for store in stores:
+            os.makedirs(store)
+        alias = os.path.join(home, "alias")
+        os.symlink(stores[-1], alias)
+        env = dict(os.environ, HOME=home, CLAUDE_CONFIG_DIR=claude_config, CODEX_HOME=codex_home,
+                   CLAUDE_PROJECT_DIR=ROOT)
+        event = dict(at(tool("Read", file_path=os.path.join(stores[0], "fixture.jsonl")), HARNESS_ITEM),
+                     hook_event_name="PreToolUse")
+        proc = subprocess.run([sys.executable, HOOK], input=json.dumps(event), text=True,
+                              capture_output=True, env=dict(env, NASHI_ROLE="spec-author"), timeout=60)
+        ran += 1
+        if proc.returncode != DENY or "ADR-0195" not in proc.stderr:
+            failures += 1
+            print(f"hook-test: FAIL Claude's runner role without agent_type: {proc.returncode} {proc.stderr.strip()}")
+        for role in ("implementer", "spec-author", "probe-author"):
+            for store in [*stores, alias]:
+                path = os.path.join(store, "fixture.jsonl")
+                sibling = os.path.join(os.path.dirname(store), os.path.basename(store) + "-notes")
+                quoted, pattern = shlex.quote(path), shlex.quote(store) + "/*.jsonl"
+                commands = [
+                    (f"cat {quoted}", True), (f"grep marker {quoted}", True),
+                    (f"ls {pattern}", True), (f"cp {quoted} /tmp/fixture-copy", True),
+                    (f"< {quoted} cat", True), (f"find {shlex.quote(store)}", True),
+                    (shlex.join(["python3", "-c", f"open({path!r}).read()"]), True),
+                    (f"cat {shlex.quote(sibling)}", False),
+                ]
+                shell = [(bash(command), tool("exec_command", command=command), protected)
+                         for command, protected in commands]
+                events = shell + [
+                    (tool("Read", file_path=path), tool("view_image", path=path), True),
+                    (tool("Glob", path=store, pattern="**/*.jsonl"),
+                     tool("exec_command", command=f"ls {pattern}"), True),
+                    (tool("Read", file_path=sibling), tool("view_image", path=sibling), False),
+                ]
+                for claude_event, codex_event, protected in events:
+                    expected = DENY if protected and role != "probe-author" else ALLOW
+                    for hook, event in ((HOOK, claude_event), (codex, codex_event)):
+                        ran += 1
+                        event = dict(at(event, HARNESS_ITEM), hook_event_name="PreToolUse", agent_type="nashi-" + role)
+                        proc = subprocess.run([sys.executable, hook], input=json.dumps(event), text=True,
+                                              capture_output=True, env=dict(env, NASHI_ROLE=role), timeout=60)
+                        if proc.returncode != expected or (expected == DENY and "ADR-0195" not in proc.stderr):
+                            failures += 1
+                            print(f"hook-test: FAIL {hook} {role} {event}: expected {expected}, "
+                                  f"got {proc.returncode} {proc.stderr.strip()}")
+    return ran, failures
+
+
 def run_cases():
     failures = ran = 0
     env = dict(os.environ, CLAUDE_PROJECT_DIR=ROOT)
@@ -647,8 +705,9 @@ def run_cases():
         failures += 1
         print("hook-test: FAIL malformed input must fail closed")
     python_ran, python_failures = run_python_read_cases()
-    failures += python_failures
-    print("hook-test: %d cases, %d failures" % (ran + 4 + python_ran, failures))
+    transcript_ran, transcript_failures = run_transcript_cases()
+    failures += python_failures + transcript_failures
+    print("hook-test: %d cases, %d failures" % (ran + 4 + python_ran + transcript_ran, failures))
     return 1 if failures else 0
 
 

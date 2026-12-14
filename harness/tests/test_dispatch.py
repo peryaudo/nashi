@@ -23,6 +23,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import tomllib
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -6048,7 +6049,8 @@ if (turn or Path("worker-session").exists()) and str(turn) != os.environ.get("TE
     assert sys.argv[-3:] == ["--", session, "-"]
     assert "resume" in sys.argv
     assert "--dangerously-bypass-hook-trust" in sys.argv
-    assert "-s" in sys.argv and "--add-dir" in sys.argv
+    assert 'default_permissions="nashi-worker"' in sys.argv
+    assert any(arg.startswith("permissions.nashi-worker=") for arg in sys.argv)
     assert "--output-schema" in sys.argv
 print(json.dumps({"type": "thread.started", "thread_id": session}), flush=True)
 answer = Path(sys.argv[sys.argv.index("-o") + 1])
@@ -6522,10 +6524,11 @@ else:
         self.assertEqual((ran.returncode, json.loads(ran.stdout)), (0, {"summary": "answer from turn 1"}), ran.stderr)
         self.assertEqual(len(turns), 2)
         first = turns[0]["argv"]
-        self.assertEqual(first, ["-p", "--agent", "nashi-planner", "--permission-mode", "auto",
-                                 "--output-format", "json", "--disallowedTools",
-                                 "Agent,Task,Workflow,CronCreate,RemoteTrigger", "--effort", "high",
-                                 "--json-schema", '{"type": "object"}'])
+        self.assertEqual(first[:10], ["-p", "--agent", "nashi-planner", "--permission-mode", "auto",
+                                      "--output-format", "json", "--disallowedTools",
+                                      "Agent,Task,Workflow,CronCreate,RemoteTrigger", "--settings"])
+        self.assertIs(json.loads(first[10])["sandbox"]["enabled"], True)
+        self.assertEqual(first[11:], ["--effort", "high", "--json-schema", '{"type": "object"}'])
         self.assertEqual(step["session"], "09b6ddfe-e753-4100-834a-54f7dc994582")
         self.assertEqual(turns[1]["argv"], first + ["--resume", step["session"]])
         self.assertIn("Reaped process results: exit 7.", turns[1]["prompt"])
@@ -6674,7 +6677,8 @@ exit 1
         self.assertEqual(shown["cwd"], self.root)
 
     def test_a_codex_role_runs_its_model_under_the_hook_with_the_sandbox_on(self):
-        shown = self.command("implementer")
+        codex_home = os.path.join(self.root, "codex config")
+        shown = self.command("implementer", env={"CODEX_HOME": codex_home})
         command = shown["command"]
         self.assertEqual(command[:2], ["codex", "exec"])
         self.assertEqual(command[command.index("-m") + 1], "gpt-6.3-astra")
@@ -6683,9 +6687,26 @@ exit 1
         self.assertEqual(len(hooks), 1)
         self.assertIn(os.path.join(self.root, ".claude/hooks/codex.py"), hooks[0])
         self.assertIn('matcher="*"', hooks[0])
-        self.assertEqual(command[command.index("-s") + 1], "workspace-write")
+        self.assertIn('default_permissions="nashi-worker"', command)
+        config = next(word for word in command if word.startswith("permissions.nashi-worker="))
+        filesystem = tomllib.loads(config)["permissions"]["nashi-worker"]["filesystem"]
+        self.assertEqual(filesystem[":workspace_roots"], "write")
+        self.assertEqual(filesystem[os.path.join(codex_home, "sessions")], "none")
+        self.assertEqual(filesystem[os.path.join(codex_home, "archived_sessions")], "none")
         self.assertNotIn("--dangerously-bypass-approvals-and-sandbox", command)
         self.assertIn('model_reasoning_effort="high"', command)
+
+    def test_claude_spec_author_cannot_run_bash_outside_the_transcript_sandbox(self):
+        config_dir = os.path.join(self.root, "claude config")
+        write(os.path.join(self.root, ".claude/agents/nashi-spec-author.md"),
+              "---\nname: nashi-spec-author\nmodel: claude-opus-5-5\n---\n\nSpecify.\n")
+        command = self.command("spec-author", env={"CLAUDE_CONFIG_DIR": config_dir})["command"]
+        settings = json.loads(command[command.index("--settings") + 1])["sandbox"]
+        self.assertIs(settings["enabled"], True)
+        self.assertIs(settings["failIfUnavailable"], True)
+        self.assertIs(settings["allowUnsandboxedCommands"], False)
+        self.assertIn(os.path.join(config_dir, "projects"), settings["filesystem"]["denyRead"])
+        self.assertIn(os.path.join(self.root, "home", ".codex", "sessions"), settings["filesystem"]["denyRead"])
 
     def test_the_sandbox_is_off_only_where_the_human_said_so(self):
         for env, home_line in (({"NASHI_CODEX_SANDBOX": "off"}, None), ({}, "export NASHI_CODEX_SANDBOX=off\n")):
@@ -6695,6 +6716,7 @@ exit 1
                 command = self.command("implementer", env=env)["command"]
                 self.assertIn("--dangerously-bypass-approvals-and-sandbox", command)
                 self.assertNotIn("-s", command)
+                self.assertNotIn('default_permissions="nashi-worker"', command)
                 self.assertEqual(len([word for word in command if word.startswith("hooks.PreToolUse=")]), 1)
         self.assertNotEqual(self.run_it("implementer", "--print-command", env={"NASHI_CODEX_SANDBOX": "maybe"}).returncode, 0)
 

@@ -84,14 +84,14 @@ if args[0] == "sandbox":
     command = args[args.index("--") + 1:]
     if "worker" in command or os.environ["TEST_CASE"] == "command-shapes":
         assert os.environ.get("NASHI_LONG_RUN_SUPERVISED") == "1"
-        assert "-c" in args and 'sandbox_mode="workspace-write"' in args
+        assert args[args.index("-P") + 1] == "nashi-worker"
         assert Path.cwd() == Path(os.environ["TEST_WORKSPACE"]), Path.cwd()
         Path(os.environ["TEST_REPO"], "sandbox-started-worker").write_text(str(os.getpid()))
     sys.exit(subprocess.run(command).returncode)
 
 mode, case, script, repo = (os.environ[k] for k in
                           ("NASHI_CODEX_SANDBOX", "TEST_CASE", "TEST_LONG_RUN", "TEST_REPO"))
-assert ("-s" in args) == (mode == "on"), args
+assert ('default_permissions="nashi-worker"' in args) == (mode == "on"), args
 assert ("--dangerously-bypass-approvals-and-sandbox" in args) == (mode == "off"), args
 assert [args[i + 1] for i, arg in enumerate(args) if arg == "--disable"] == ["code_mode", "code_mode_only"]
 prompt = sys.stdin.read()
@@ -677,6 +677,7 @@ import shlex
 import signal
 import subprocess
 import sys
+import tomllib
 
 args = sys.argv[1:]
 case = os.environ["TEST_CHECK_CASE"]
@@ -685,9 +686,16 @@ git_root = subprocess.check_output(["git", "-C", root, "rev-parse", "--path-form
                                     "--git-common-dir"], text=True).strip()
 expected_roots = [git_root, os.path.expanduser("~/.cache")]
 assert Path(git_root).is_dir()
+config = next(arg for arg in args if arg.startswith("permissions.nashi-worker="))
+permissions = tomllib.loads(config)["permissions"]["nashi-worker"]
+filesystem = permissions["filesystem"]
+assert filesystem[":workspace_roots"] == "write"
+assert [root for root in expected_roots if filesystem[root] == "write"] == expected_roots
+assert filesystem[os.path.expanduser("~/.claude/projects")] == "none"
+assert filesystem[os.path.expanduser("~/.codex/sessions")] == "none"
+assert permissions["network"]["enabled"] is True
 if args[0] == "sandbox":
-    config = next(arg for arg in args if arg.startswith("sandbox_workspace_write.writable_roots="))
-    assert json.loads(config.split("=", 1)[1]) == expected_roots
+    assert args[args.index("-P") + 1] == "nashi-worker"
     if case == "fails":
         sys.exit("test sandbox lost the worker")
     assert os.environ["NASHI_AGENT_SESSION"] == "1"
@@ -698,8 +706,7 @@ if args[0] == "sandbox":
         sys.exit(8)
     os.execvp(command[0], command)
 
-assert args[0] == "exec" and args[args.index("-s") + 1] == "workspace-write"
-assert [args[index + 1] for index, arg in enumerate(args) if arg == "--add-dir"] == expected_roots
+assert args[0] == "exec" and 'default_permissions="nashi-worker"' in args
 assert [args[i + 1] for i, arg in enumerate(args) if arg == "--disable"] == ["code_mode", "code_mode_only"]
 # Simulate a host configured for human approval in a noninteractive session.
 if 'approval_policy="never"' not in args:

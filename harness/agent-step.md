@@ -135,6 +135,16 @@ files under the item's `.harness/long-run/`, including when the branch
 predates the protocol. Tests started by `make test` or `make check` can
 exercise the worktree's own script.
 
+## Session transcript access (ADR-0195)
+
+The pre-tool hooks deny access to the Claude projects directory and the Codex
+session and archive directories for roles without holdout access. They cover
+the default directories and those under `CLAUDE_CONFIG_DIR` and `CODEX_HOME`.
+The runner configures the same exclusions for Claude Bash and for Codex's
+permission profile, including commands the Codex supervisor launches through
+long-run. When the human disables the Codex sandbox, the hook still applies.
+The runner and profiler read session records outside the worker tool boundary.
+
 ## Codex supervisor protocol, version 1
 
 The runner gives a Codex session a private Unix sequenced-packet socket in

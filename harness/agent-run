@@ -15,7 +15,8 @@ other place names a role's model. The session starts in the root checkout, as ev
            .claude/hooks/codex.py, which applies the rules of .claude/hooks/pretool.py for the role.
            Codex's own sandbox stays on (writes only below the root checkout and the caches of the
            build) unless the human set NASHI_CODEX_SANDBOX=off in ~/.nashi.env; then the hook is
-           the only guard, as it is for a Claude worker.
+           the only guard for that Codex worker. Claude Bash also uses transcript read exclusions
+           for roles without holdout access.
 
   harness/agent-run --preflight   checks that every role's harness can run on this machine: its
                                   program is installed and a real Codex session can start and
@@ -72,7 +73,7 @@ from stat import S_IMODE, S_ISREG
 
 sys.dont_write_bytecode = True
 
-from checkout_env import checkout_env
+from checkout_env import checkout_env, may_read_transcripts, transcript_roots
 from flow_common import RESUMABLE_GIT_OPERATIONS, parse_json
 from long_run_client import MAX_REQUEST, SOCKET_ENV  # harness/agent-step.md, long-run protocol v1
 
@@ -127,10 +128,20 @@ def codex_sandbox():
     return value == "on"
 
 
-def sandbox_command():
-    return ["codex", "sandbox", "-c", 'sandbox_mode="workspace-write"',
-            "-c", f"sandbox_workspace_write.writable_roots={json.dumps(codex_writable_roots())}",
-            "-c", "sandbox_workspace_write.network_access=true", "--"]
+CODEX_WORKER_PERMISSIONS = "nashi-worker"
+
+
+def codex_permissions(role):
+    access = {":root": "read", ":workspace_roots": "write", ":slash_tmp": "write", ":tmpdir": "write"}
+    access.update(dict.fromkeys(codex_writable_roots(), "write"))
+    if not may_read_transcripts(role):
+        access.update(dict.fromkeys(transcript_roots(), "none"))
+    filesystem = ", ".join(f"{json.dumps(path)}={json.dumps(mode)}" for path, mode in access.items())
+    return ["-c", f'permissions.{CODEX_WORKER_PERMISSIONS}={{filesystem={{{filesystem}}}, network={{enabled=true}}}}']
+
+
+def sandbox_command(role):
+    return ["codex", "sandbox", "-P", CODEX_WORKER_PERMISSIONS, *codex_permissions(role), "--"]
 
 
 def preflight():
@@ -191,6 +202,12 @@ def strict(schema):
 def claude_command(role, front, schema, session=None):
     command = ["claude", "-p", "--agent", "nashi-" + role, "--permission-mode", "auto", "--output-format", "json",
                "--disallowedTools", CLAUDE_DISALLOWED]
+    if not may_read_transcripts(role):
+        command += ["--settings", json.dumps({"sandbox": {
+            "enabled": True, "failIfUnavailable": True, "allowUnsandboxedCommands": False,
+            "autoAllowBashIfSandboxed": False,
+            "filesystem": {"denyRead": transcript_roots()},
+        }})]
     if front.get("effort"):
         command += ["--effort", front["effort"]]
     if schema is not None:
@@ -206,9 +223,7 @@ def codex_command(role, front, schema_file, answer_file, session=None, *, cwd=RO
     command = ["codex", "exec", "-C", cwd]
     sandbox = codex_sandbox()
     if sandbox:
-        command += ["-s", "workspace-write"]
-        for writable in codex_writable_roots():
-            command += ["--add-dir", writable]
+        command += [*codex_permissions(role), "-c", f'default_permissions="{CODEX_WORKER_PERMISSIONS}"']
     if session:
         command += ["resume"]
     # Use direct shell tools so the long-run judge can verify individual command results.
@@ -223,8 +238,7 @@ def codex_command(role, front, schema_file, answer_file, session=None, *, cwd=RO
         command += ["-c", "features.code_mode=false", "-c", "features.code_mode_only=false"]
     if sandbox:
         # Workers run non-interactively and cannot escalate beyond the sandbox.
-        command += ["-c", 'approval_policy="never"',
-                    "-c", "sandbox_workspace_write.network_access=true"]
+        command += ["-c", 'approval_policy="never"']
     else:
         command += ["--dangerously-bypass-approvals-and-sandbox"]
     if front.get("effort"):
@@ -414,7 +428,7 @@ def start_long_run(request, role, deadline, sandboxed, scratch=None, diagnostics
     command = [script, "start", name, *args]
     launch_cwd = cwd
     if sandboxed:
-        command = sandbox_command() + ["bash", "-c", 'cd -- "$1" && shift && exec "$@"',
+        command = sandbox_command(role) + ["bash", "-c", 'cd -- "$1" && shift && exec "$@"',
                                        "long-run", str(cwd), *command]
         launch_cwd = worktree
     with ExitStack() as launch_files:
