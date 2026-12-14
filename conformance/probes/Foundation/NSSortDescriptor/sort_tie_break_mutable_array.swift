@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+private final class Person: NSObject {
+    @objc dynamic var name: String
+    @objc dynamic var age: Int
+
+    init(_ name: String, _ age: Int) {
+        self.name = name
+        self.age = age
+    }
+}
+
+func probe_Foundation_NSSortDescriptor_sort_tie_break_mutable_array(_ r: Recorder) {
+    let values = NSMutableArray(array: [Person("a", 1), Person("b", 1), Person("c", 0)])
+    let descriptors = [
+        NSSortDescriptor(key: "age", ascending: true),
+        NSSortDescriptor(key: "name", ascending: false),
+    ]
+    values.sort(using: descriptors)
+    let ordered = (0..<values.count).map { values.object(at: $0) as! Person }
+    r.record("order", ordered.map { $0.name })
+}
