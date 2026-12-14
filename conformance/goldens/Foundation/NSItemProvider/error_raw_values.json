@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSItemProvider/error_raw_values",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": [-1, -1000, -1100, -1200]
+    },
+    {
+      "key": "round_trip",
+      "kind": "value",
+      "value": [-1, -1000, -1100, -1200]
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de2a7eec574b88e10bff13ad25cf3b14d3309388948e49f337d0d2f3bf9fb954"
+}

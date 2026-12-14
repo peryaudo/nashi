@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSItemProvider/alternate_extension_user_info_replaces_attachments",
+  "records": [
+    {
+      "key": "after_unrelated_info",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "after_keyed_info",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d253a61d7415e8f9b123d35a086d93653011cad9caee3968168f6495e34e0a7b"
+}

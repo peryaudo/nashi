@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/alternate_provider_string_bytes",
+  "records": [
+    {
+      "key": "public.utf8-plain-text",
+      "kind": "value",
+      "value": ["115,97,108,117,116", "false", null, null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbf72e8c850c33cd506efc81981c60c8bf5ec9c4da2c6e3f89613a356dcae3ee"
+}

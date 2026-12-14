@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/contents_identifiers_txt",
+  "records": [
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": ["public.plain-text", "public.file-url", "public.url"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20baf92f300e67015ba40aa892807f80272ab8842e8a9055a891a8337177adf2"
+}

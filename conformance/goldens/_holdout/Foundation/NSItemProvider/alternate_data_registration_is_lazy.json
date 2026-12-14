@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/alternate_data_registration_is_lazy",
+  "records": [
+    {
+      "key": "called",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d31f0785acec7a5c7b08b9e26a5820f2fb3da59368c03131f628da8d8c7c85ba"
+}

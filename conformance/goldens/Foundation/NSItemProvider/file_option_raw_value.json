@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/file_option_raw_value",
+  "records": [
+    {
+      "key": "open_in_place",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57dcda0c9f505649b02c2ef3fc58cc8cfe651e00abfdd3afb4881e4ec6239288"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/compile_NSItemProvider_Equatable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d64d8845ee74c2d0888e577868bb9900fe23b288fc90f86b985fe57af418d83"
+}

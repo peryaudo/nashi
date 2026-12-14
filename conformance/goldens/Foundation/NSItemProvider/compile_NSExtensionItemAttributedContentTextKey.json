@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/compile_NSExtensionItemAttributedContentTextKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2227176eca51dda0e272fb86d66ae3efe5386d921d5c16f4d2b64c9ed00fb63c"
+}

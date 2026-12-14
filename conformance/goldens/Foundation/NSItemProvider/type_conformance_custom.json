@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/type_conformance_custom",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": [true, false, false, false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10a389f3c2252d30222f287e77864622d9f28b9803e7a8bdaedb199f30dc95e3"
+}

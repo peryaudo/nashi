@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/compile_NSExtensionItem_NSCoding",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec387c160bd968b5b6848cfa114515c4d5c527ef8453c8aa0188e21157e474a5"
+}

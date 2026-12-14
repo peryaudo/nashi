@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSItemProvider/extension_attachment_order",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "original_identity_by_index",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6fa57f525c387649196cf99b59e828f7c376d47e9d2edcf4f65615a45129435c"
+}

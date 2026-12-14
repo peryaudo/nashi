@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSItemProvider/extension_property_updates_info_attributedContentText",
+  "records": [
+    {
+      "key": "dictionary_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "contains_key",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c27bd6df4d1e8d476bbda9ec5ab8ad643bdd6ebbd8805b5d6d7cff2a49cc2351"
+}

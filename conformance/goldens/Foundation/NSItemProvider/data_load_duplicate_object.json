@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/data_load_duplicate_object",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["65", null, null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b48a5d1e110b397bc695140776158158cf65ed7ba830c80e8b75066a83bf70bc"
+}

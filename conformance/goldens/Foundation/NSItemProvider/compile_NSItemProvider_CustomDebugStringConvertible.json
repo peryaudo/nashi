@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/compile_NSItemProvider_CustomDebugStringConvertible",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f0f718eaa70b8aa988d008d26cf7a1bb1ace963d39f080072d67b6b73d68730"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/compile_NSItemProvider_canLoadObject_ofClass_2",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00d1d0f3bc25a53cfc41188e2317ce2e70c9f4bcbfc24bf897ccb131719c0142"
+}

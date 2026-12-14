@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/compile_NSItemProvider_registeredTypeIdentifiers",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa79f2f6ae713c9e77dc28af967f5f4bdc63bea7e9a34c426c9da8cdabc11172"
+}

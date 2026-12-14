@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/empty_identifiers",
+  "records": [
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8338827dd3fb2a5819921e1ddd6d5bddc26ebb4ad6668c1e64876dc39cf6bf6"
+}

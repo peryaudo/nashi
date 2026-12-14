@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSItemProvider/writer_bytes",
+  "records": [
+    {
+      "key": "inline_on_main_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "no_progress_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "public.utf8-plain-text",
+      "kind": "value",
+      "value": ["104,195,169,108,108,111", "true", null, null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24d2deee223594e7411323288e040fd72a5ae50c0008e652b92b1f5f53898670"
+}

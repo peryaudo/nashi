@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSItemProvider/can_load_string",
+  "records": [
+    {
+      "key": "classes",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "bridged",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "814ee36ee7f1606ec2da66a4ee4e48436ca837d639c3e86780ad2b8fe9a74f9a"
+}

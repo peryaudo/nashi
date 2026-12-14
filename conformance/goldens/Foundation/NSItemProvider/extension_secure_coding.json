@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/extension_secure_coding",
+  "records": [
+    {
+      "key": "supports_secure_coding",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c508dfdc5306c4de4541fcf117132b0d15e0897d82081d4bd0a9b1f33f3997a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/alternate_data_load_registered",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["72,73", null, null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e99d1c7ebf4b0e218be728f4950282064374b114a615fcb9552588f6679df04e"
+}

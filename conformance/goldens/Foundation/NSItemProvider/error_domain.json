@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/error_domain",
+  "records": [
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSItemProviderErrorDomain"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4870a82df62300bf5a049827d7357d29faf66ce355138e7777ce376f0be004d7"
+}

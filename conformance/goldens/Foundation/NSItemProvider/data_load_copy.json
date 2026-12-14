@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSItemProvider/data_load_copy",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "source.dat"
+    },
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": ["com.example.first", "com.example.second"]
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["65", null, null, null]
+    },
+    {
+      "key": "original_handler_calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "caad2c15c70315f4dfd9f91c32f6ee761eac5026ec03e93478ef0c9ba0cc8124"
+}

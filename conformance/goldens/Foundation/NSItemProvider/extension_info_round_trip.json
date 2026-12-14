@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSItemProvider/extension_info_round_trip",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "value"
+    },
+    {
+      "key": "after_clearing",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50883eee822658ce18552c7f3372266a45cfe6762b31031d7b3098858cca4ceb"
+}

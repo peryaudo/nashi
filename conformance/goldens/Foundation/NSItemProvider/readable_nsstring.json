@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/readable_nsstring",
+  "records": [
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": ["public.utf8-plain-text", "public.utf16-external-plain-text", "public.utf16-plain-text", "public.plain-text", "public.url"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d71b89a8bc0652eeb689e69361171c16b357934121166b7d576f7398fdb2e399"
+}

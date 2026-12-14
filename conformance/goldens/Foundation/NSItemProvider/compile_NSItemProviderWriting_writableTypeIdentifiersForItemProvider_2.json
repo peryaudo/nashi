@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/compile_NSItemProviderWriting_writableTypeIdentifiersForItemProvider_2",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db69c2a32c369a7cd0427c05abf87aca5aee6a2e0ece8d3f88572c01e5dca921"
+}

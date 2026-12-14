@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/alternate_file_load_in_place",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["false", "false", null, null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08c8a679d2ae39055fd8e71f7fb291c14acc76445f19d37f099717ab684e9130"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/data_load_registered",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["65,66", null, null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bd96987147bc3bc717efad591d51d2d12f1651d6333b1a128cd56b4ea234fa7"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/file_loader_fallback",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["true", "false", null, null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b55c9ea7a1d44d29d44be482ab7b596711b4d9b2d3c4d273f7a676ecee8219a5"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSItemProvider/completion_thread_object_bridged",
+  "records": [
+    {
+      "key": "on_main",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "inline_on_main",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "completed_by_end_of_blocking_wait",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4025e2b4498438839712eddaeafa97d78543c14a885db8f2d97e78dcfe07d3fd"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/load_class_missing",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": [null, "NSItemProviderErrorDomain", "-1200", "Could not coerce an item to class NSString"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c98137dbf0bb2c5f1ac587512fe25981169d98be5a23b4f54b325daf8bcb5cfb"
+}

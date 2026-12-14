@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/compile_NSItemProvider_hasRepresentationConforming_toTypeIdentifier_fileOptions",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79f535990070b1060914a323496af189d5b61605bee1b1782c5939819e65eead"
+}

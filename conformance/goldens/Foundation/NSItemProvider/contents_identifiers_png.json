@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/contents_identifiers_png",
+  "records": [
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": ["public.png", "public.file-url", "public.url"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fcdce6f549156c7d078e467bda71f0606a96f483e9d6801ab5f469e16c010c4"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/error_descriptions",
+  "records": [
+    {
+      "key": "descriptions",
+      "kind": "value",
+      "value": ["The operation couldn’t be completed. (NSItemProviderErrorDomain error -1.)", "The operation couldn’t be completed. (NSItemProviderErrorDomain error -1000.)", "The operation couldn’t be completed. (NSItemProviderErrorDomain error -1100.)", "The operation couldn’t be completed. (NSItemProviderErrorDomain error -1200.)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d9c4b50bed488de0c2ceb894f0fce394964cc321ee53ce5cb6a5ddf74e94880"
+}

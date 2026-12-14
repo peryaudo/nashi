@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSItemProvider/extension_defaults",
+  "records": [
+    {
+      "key": "attachments",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "title",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "body",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "info",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "250b2ed88234a3a7b0d1e472fa58a8c710127ff3db4596de9fb2310e6eb15924"
+}

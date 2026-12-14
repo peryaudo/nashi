@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSItemProvider/extension_keys",
+  "records": [
+    {
+      "key": "title",
+      "kind": "value",
+      "value": "NSExtensionItemAttributedTitleKey"
+    },
+    {
+      "key": "body",
+      "kind": "value",
+      "value": "NSExtensionItemAttributedContentTextKey"
+    },
+    {
+      "key": "attachments",
+      "kind": "value",
+      "value": "NSExtensionItemAttachmentsKey"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00d0f6fff9ecd3236146ecb3bf48299c4ee3947a5c5c97011e377701f034a3a0"
+}

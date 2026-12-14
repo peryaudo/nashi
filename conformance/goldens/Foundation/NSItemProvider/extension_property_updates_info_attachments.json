@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSItemProvider/extension_property_updates_info_attachments",
+  "records": [
+    {
+      "key": "dictionary_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "contains_key",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0988d5bdb92d992c20387c4400b20cbe0ef2433bef6fa4b78fd395136f12ad34"
+}

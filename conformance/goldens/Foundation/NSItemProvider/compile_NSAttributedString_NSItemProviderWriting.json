@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/compile_NSAttributedString_NSItemProviderWriting",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d63129ce25af620d610dfc5c301ddb57f3191a3b0cd31780dcc650fb12b512f3"
+}

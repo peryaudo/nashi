@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/legacy_handler_options_dictionary",
+  "records": [
+    {
+      "key": "arguments",
+      "kind": "value",
+      "value": [null, "1", "1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf81c42bdd5887c3e98fd21c79b69b96159d79087d5c530e0eaeebfdf92da131"
+}

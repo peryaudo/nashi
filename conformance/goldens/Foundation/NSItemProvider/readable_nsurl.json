@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/readable_nsurl",
+  "records": [
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": ["public.url"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5025874f0b3f4dae7fd2af7a97dd03d12cab99a90bf830cd9c3afe4e0b5d7f7"
+}

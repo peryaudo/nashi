@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/compile_NSItemProvider_loadItem_forTypeIdentifier_options_completionHandler",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63e2d718999d6fe72cc31b0f2dced75128cb83bafa285629233392667a3a0f2d"
+}

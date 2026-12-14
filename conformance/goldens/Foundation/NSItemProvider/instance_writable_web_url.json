@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/instance_writable_web_url",
+  "records": [
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": ["public.url"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aeaa7633e75be0e4f298fbe5c6ce84a8024195b74d04485c63385a12d3c4be19"
+}

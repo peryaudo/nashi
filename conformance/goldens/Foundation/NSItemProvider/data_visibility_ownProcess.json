@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSItemProvider/data_visibility_ownProcess",
+  "records": [
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": ["public.utf8-plain-text"]
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["65", null, null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce8cf2889b4794fc5c81e4b5cd3197b80df3a72586bb7e8efc5d6c50ed3ecf04"
+}

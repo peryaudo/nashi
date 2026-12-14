@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/writable_nsurl",
+  "records": [
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": ["public.url"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f87c4c332abcca68612d9caf649ff14fa2de4c4a185e8b80cad102cc97ec079"
+}

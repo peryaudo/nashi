@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/extension_body_cleared",
+  "records": [
+    {
+      "key": "body",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4286bee2035ec8e49bcd19b43c1c71fe32cf7202bad76ff646de1a6914a5577"
+}

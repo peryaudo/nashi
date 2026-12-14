@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/compile_NSItemProvider_ErrorCode_itemUnavailableError",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c0e521891a27cf5f8c8400a8916e8d563a9930e28d4f7a77545a511d73dcdd0"
+}

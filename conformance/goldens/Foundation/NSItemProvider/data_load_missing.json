@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/data_load_missing",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": [null, "NSItemProviderErrorDomain", "-1000", "Cannot load representation of type com.example.missing"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d44740355bdae9e06b07fe691f7d624850ee1460823e99ad738c98febc73cb80"
+}

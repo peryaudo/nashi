@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/compile_NSItemProvider_ErrorCode_unexpectedValueClassError",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d6cdc4f71f724d9a344448f88d469395391d4bfef655aec0865ac6b286dd952"
+}

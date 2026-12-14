@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/contents_identifiers_missing",
+  "records": [
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": ["dyn.age8044pxsry0632", "public.file-url", "public.url"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3aa04bc46b374cf4aa82a02bd02f5861ef0d65f45a392eb4c74590e2bb4a80e4"
+}

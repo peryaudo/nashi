@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSItemProvider/reader_string_factory",
+  "records": [
+    {
+      "key": "public.utf8-plain-text",
+      "kind": "value",
+      "value": ["héllo"]
+    },
+    {
+      "key": "public.plain-text",
+      "kind": "value",
+      "value": ["héllo"]
+    },
+    {
+      "key": "public.utf16-plain-text",
+      "kind": "value",
+      "value": ["써沩潬"]
+    },
+    {
+      "key": "com.example.x",
+      "kind": "value",
+      "value": ["NSCocoaErrorDomain", "4864"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "945d1e3bc88156a4bff7244aba60fd0ed4911afba5c692a17c5ca58a5510324e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/compile_NSItemProvider_registerObject_ofClass_visibility_loadHandler_2",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aedc764fb7e6d4dc9eac4369f3d11ec4a1653174f75ca0a24afee848aeaff306"
+}

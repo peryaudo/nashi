@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSItemProvider/alternate_reader_url_factory",
+  "records": [
+    {
+      "key": "public.url",
+      "kind": "value",
+      "value": ["https://example.com/b"]
+    },
+    {
+      "key": "public.plain-text",
+      "kind": "value",
+      "value": ["https://example.com/b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12062ee4e52b945686d98a6f9888bc6aafa95d79fd9422da1d9820625c16ca69"
+}

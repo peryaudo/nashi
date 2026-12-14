@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSItemProvider/extension_copy",
+  "records": [
+    {
+      "key": "same_item",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "same_provider",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb7127982fc1dfdfae010aa744187aeb6f5815dcb0af4bff79b830a526831b1f"
+}

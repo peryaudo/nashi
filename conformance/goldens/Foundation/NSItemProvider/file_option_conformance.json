@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/file_option_conformance",
+  "records": [
+    {
+      "key": "in_place",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d26eab8424b066b45d7b534f95d767b7cbab5ab1247e7ff1b93a9a65a368f6be"
+}

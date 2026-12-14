@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/writable_nsstring",
+  "records": [
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": ["public.utf8-plain-text"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "202cc85fdd6d7ebb5109776e9d6d21718ce02b51d57d0f4b1e3207a905aa6200"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/readable_nsuseractivity",
+  "records": [
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": ["com.apple.uikit.useractivity"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98e5e96d7902258124a4d623f198fb54798e4daed0830dacd9aa83f739ae3728"
+}

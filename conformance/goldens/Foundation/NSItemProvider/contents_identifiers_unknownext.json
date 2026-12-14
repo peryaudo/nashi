@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/contents_identifiers_unknownext",
+  "records": [
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": ["dyn.age81n5xpr311s5xftb4a", "public.file-url", "public.url"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17ad945b317b78068f4bad74ddff3aedff775e8087c5128a35f5809b741543ad"
+}

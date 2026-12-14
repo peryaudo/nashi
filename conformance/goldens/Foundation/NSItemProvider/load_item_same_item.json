@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/load_item_same_item",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["NSString", "item", null, "false", null, null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4e10716a8a4b713415728a8adb11b3ef2ad5e82ed11669b892f32ff9b15fe8d"
+}

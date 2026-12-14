@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/compile_NSItemProviderWriting_itemProviderVisibilityForRepresentation_withTypeIdentifier_2",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "679ad222c2f95b3894dd2935887b49b8965e086e8a904606d81b1ab2d0f9f8e6"
+}

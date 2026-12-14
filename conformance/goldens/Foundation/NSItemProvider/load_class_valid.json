@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/load_class_valid",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["hé", null, null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe2975fb6a3b15c406a4f98b246697ccd2ef5f29958fbe1082852feb782eac74"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSItemProvider/extension_copies_attributedContentText",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "assigned",
+      "kind": "value",
+      "value": "initial"
+    },
+    {
+      "key": "after_mutation",
+      "kind": "value",
+      "value": "initial"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b0c01938c8637cd4edb0ae137c50120f4a0fb098e8c9e76214d98e7d6781678"
+}

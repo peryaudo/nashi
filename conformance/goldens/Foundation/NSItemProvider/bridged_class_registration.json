@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSItemProvider/bridged_class_registration",
+  "records": [
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": ["public.utf8-plain-text"]
+    },
+    {
+      "key": "called",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd962f9a94d3bd59cf4af19640343902444702b9fc76a26b80f31b6beb037bde"
+}

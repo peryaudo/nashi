@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/nil_item_identifiers",
+  "records": [
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f87bf6df8dc1903c8f3d7395649cf42a9dcbd40d414e861e835c81d6a87dba4e"
+}

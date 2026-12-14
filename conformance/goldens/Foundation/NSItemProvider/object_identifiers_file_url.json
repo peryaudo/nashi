@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/object_identifiers_file_url",
+  "records": [
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": ["public.file-url", "public.url"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8633efb552870d286b9ed767dbdb9f35c2f0b58993f5c0d773f95cb5aae445b1"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSItemProvider/suggested_name_round_trip",
+  "records": [
+    {
+      "key": "assigned",
+      "kind": "value",
+      "value": "b.dat"
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2365b55b2e1940d4a8917ddcbc47566394e6e9dc9e4e8e33621b7d9ec4e3abae"
+}

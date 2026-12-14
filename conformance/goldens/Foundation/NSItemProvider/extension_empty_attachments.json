@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/extension_empty_attachments",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1bf7ec509e7bdc3ad26ffdd70bc83ec841c08a29d67e0e59b2834c7690545296"
+}

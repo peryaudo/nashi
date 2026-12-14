@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/alternate_data_duplicate_order",
+  "records": [
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": ["com.sample.a", "com.sample.b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e62eecc4fb6335212ef085470c5e47ce3502dc90d063f8154f6c75899d11db04"
+}

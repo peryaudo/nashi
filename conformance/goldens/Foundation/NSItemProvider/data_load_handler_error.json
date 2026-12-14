@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/data_load_handler_error",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": [null, "NSItemProviderErrorDomain", "-1000", "Cannot load representation of type public.data"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70de337705374fae737455f0ba9c2c0618fdbd380bdb2597577c082242566b24"
+}

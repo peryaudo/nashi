@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSItemProvider/file_option_identifiers",
+  "records": [
+    {
+      "key": "all",
+      "kind": "value",
+      "value": ["com.example.a", "com.example.b", "com.example.a.file"]
+    },
+    {
+      "key": "in_place",
+      "kind": "value",
+      "value": ["com.example.b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6eb06956e6d3a4f63314b4df64ae0d8e94ba0c3d7550554316bc69a5214e678a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/file_load_copy",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["false", null, null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8472e48bc923707be8abf83c8631a080ea7a550a9a04843e580fd4bebc87808b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/typed_item_identifiers",
+  "records": [
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": ["public.plain-text"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8e18549b7f6f1f6803376b35c64966b830c45024546d24dffd8835baaab9d32"
+}

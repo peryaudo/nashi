@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSItemProvider/suggested_name_default",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "object",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "961c560909c84d927892c43e86fae50b03feefe3811262e2d12b63932cdf9eb0"
+}

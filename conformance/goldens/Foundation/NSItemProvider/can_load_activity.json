@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSItemProvider/can_load_activity",
+  "records": [
+    {
+      "key": "classes",
+      "kind": "value",
+      "value": [false, false, false, true]
+    },
+    {
+      "key": "bridged",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5867db4c20969e480e9f497627f2f2ca4d2ab2fb0ef58f18686782ee1faa9d64"
+}

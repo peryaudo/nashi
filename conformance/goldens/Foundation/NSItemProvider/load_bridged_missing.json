@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/load_bridged_missing",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": [null, "NSItemProviderErrorDomain", "-1200", "Could not coerce an item to class NSString"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a1f22cb4ffd8fa2811024196cd434a591dc24488289b4632151456730ffe236"
+}

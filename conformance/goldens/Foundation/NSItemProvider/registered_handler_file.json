@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSItemProvider/registered_handler_file",
+  "records": [
+    {
+      "key": "calls_after_registration",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "inline_on_main_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls_after_load_1",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "inline_on_main_2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls_after_load_2",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "on_main",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61c2412b5c7bb1ce75c169e9cdeaf7c394968888b7ddd932263fc3bcef47b3e3"
+}

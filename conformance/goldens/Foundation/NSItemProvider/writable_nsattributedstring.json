@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/writable_nsattributedstring",
+  "records": [
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": ["com.apple.uikit.attributedstring", "com.apple.rtfd", "com.apple.flat-rtfd", "public.utf8-plain-text"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc343840b2cbdb5405acb254125c9690580fde1c669a052d3c94c8abc3fb84fe"
+}

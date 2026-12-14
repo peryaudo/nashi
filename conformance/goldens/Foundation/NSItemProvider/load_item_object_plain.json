@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/load_item_object_plain",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["NSData", null, "120", null, null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93416ae2208ac8fc7dc6bd74baf2df265e5d9842d0168e18706a180d80bccbb0"
+}

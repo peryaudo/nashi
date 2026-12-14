@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSItemProvider/load_temporary_file_named",
+  "records": [
+    {
+      "key": "inside_callback",
+      "kind": "value",
+      "value": ["true", "65,66", "txt", "true", null, null, null]
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f68d1ff6387196b80ad115c17c65f66a3fe31207af76740d44dce9415b6159b"
+}

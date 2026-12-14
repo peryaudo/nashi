@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/load_bridged_valid",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["hé", null, null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "324e4a97d369c9963cfb58526c39c7b66bdcbebf581da2da822c21d8bd099ee7"
+}

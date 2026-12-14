@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/compile_NSItemProviderReading_readableTypeIdentifiersForItemProvider",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be1bc5a8ee0d0fad8ccf873e3c69a4351a09ab4eb0b204ce4bcb99bbb738d4c2"
+}

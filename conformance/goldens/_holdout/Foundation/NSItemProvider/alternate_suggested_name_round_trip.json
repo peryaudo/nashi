@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSItemProvider/alternate_suggested_name_round_trip",
+  "records": [
+    {
+      "key": "assigned",
+      "kind": "value",
+      "value": "receipt.json"
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d563024e3ece2b5061bcd1624f1504a526f93adb9f345f5cf60881111f2f557"
+}

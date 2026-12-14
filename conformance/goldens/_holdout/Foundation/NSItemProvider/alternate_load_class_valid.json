@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/alternate_load_class_valid",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["bye", null, null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "414af12f79d354f2e77bb4e612f5b3f54eebd1f871cf4edd491225e545fc1468"
+}

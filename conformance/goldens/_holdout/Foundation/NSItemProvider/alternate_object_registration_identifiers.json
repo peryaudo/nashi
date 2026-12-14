@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/alternate_object_registration_identifiers",
+  "records": [
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": ["public.url"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0d59b0e74bff7313d0df9ad482ca5509cc5af30441e14d3e1caba3069d5f605"
+}

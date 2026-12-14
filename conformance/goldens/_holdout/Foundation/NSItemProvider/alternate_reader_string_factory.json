@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSItemProvider/alternate_reader_string_factory",
+  "records": [
+    {
+      "key": "public.utf8-plain-text",
+      "kind": "value",
+      "value": ["salut"]
+    },
+    {
+      "key": "public.plain-text",
+      "kind": "value",
+      "value": ["salut"]
+    },
+    {
+      "key": "public.utf16-plain-text",
+      "kind": "value",
+      "value": ["慳畬"]
+    },
+    {
+      "key": "com.example.x",
+      "kind": "value",
+      "value": ["NSCocoaErrorDomain", "4864"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e98c6b896cbeaad18c730f538db1ed7e651b6b8d41ba87bf9142ea921a7ebed3"
+}

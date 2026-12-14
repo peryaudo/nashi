@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSItemProvider/lazy_class_identifiers",
+  "records": [
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": ["public.utf8-plain-text"]
+    },
+    {
+      "key": "called",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfd3d52afae87325b2ddd91fe477e7918ced810dc1451efdaf7da0162b22e7f9"
+}

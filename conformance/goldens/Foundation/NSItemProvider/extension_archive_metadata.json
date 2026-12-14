@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSItemProvider/extension_archive_metadata",
+  "records": [
+    {
+      "key": "error_domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "error_code",
+      "kind": "value",
+      "value": 4864
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d335be728c28b9d40bec132afc46b8269e1df8c873b7edfce370f4e6ad43343c"
+}

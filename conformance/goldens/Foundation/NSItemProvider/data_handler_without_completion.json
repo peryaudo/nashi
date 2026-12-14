@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/data_handler_without_completion",
+  "records": [
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c05fdaa56a84c2a90e281b3b65a1f83c43b8eb48415fd98cc26b8159d2efc38"
+}
