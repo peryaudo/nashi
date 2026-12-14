@@ -1314,6 +1314,10 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 
 - Z9 beyond the recorded keys. NSNull uses the same null result for other key lookups.
   Looking up `debugDescription` would test another inherited accessor.
+- Z8 beyond the null round trip. Inputs for the separate JSONSerialization area include
+  a top-level scalar, malformed input such as `[null,`, a nested dictionary containing null,
+  a nonempty option, and arrays containing NaN, infinity, or integers at and beyond the
+  signed and unsigned 64-bit boundaries.
 
 - N1. The exceptions the sources document: `init(set:copyItems: true)` with a member that does
   not adopt `NSCopying` (D12); changing a set while an enumerator or a `for`-`in` loop runs
@@ -1573,18 +1577,15 @@ Not a statement about Apple's behavior.
   `Set`. The coding and key-value members share Foundation's collection infrastructure.
 - The `Foundation/NSSet` entry in `conformance/TARGET_AREAS.txt` makes
   `make conform FILTER=Foundation/NSSet` judge the Nashi target against the public goldens.
-  The target judge reported 740 of 742 public probes passing. `z8_json_null` and
-  `z8_json_write_null` both failed to compile because `JSONSerialization` was out of scope.
-  The judge also reported `z8_json_write_null` as a regression against `conformance/PASSING.txt`.
-- Z8 needs the data overload of `JSONSerialization.jsonObject(with:options:)`
-  (https://developer.apple.com/documentation/foundation/jsonserialization/jsonobject(with:options:)-8demi)
-  and `data(withJSONObject:options:)`
-  (https://developer.apple.com/documentation/foundation/jsonserialization/data(withjsonobject:options:)),
-  whose `options` both default to `[]`. `api-docs/Foundation.json` records them, with
-  `ReadingOptions` and `WritingOptions` (the type, its `OptionSet` conformance, `init(rawValue:)`
-  and `rawValue`), in the area `Foundation/JSONSerialization` with compile probes there. The
-  target has to declare and implement these for the two Z8 probes; the option values, the stream
-  overload and the other members are not recorded and stay with that area.
+  The target judge reported all 742 public probes passing.
+- The data overloads of
+  [`jsonObject(with:options:)`](https://developer.apple.com/documentation/foundation/jsonserialization/jsonobject(with:options:)-8demi)
+  and [`data(withJSONObject:options:)`](https://developer.apple.com/documentation/foundation/jsonserialization/data(withjsonobject:options:))
+  use FoundationEssentials' JSON decoder and encoder. The Foundation layer maps JSON null to
+  `NSNull()` and back. The public Z8 goldens record singleton identity on read and the exact
+  compact text `[null]` on write.
+- The separate `Foundation/JSONSerialization` area owns the stream methods and option
+  constants. The data overloads currently support empty options.
 - The one-character answers of T2 are a table recorded whole; hold them as the goldens give them.
   For strings of several units hold only the sampled cases the `t2_control_` goldens record.
 - A statement of this memo marked [Ov] describes the overlay as published for Swift 5.4; where a
