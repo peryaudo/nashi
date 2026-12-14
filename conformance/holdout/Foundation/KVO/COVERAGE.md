@@ -14,7 +14,7 @@ Each holdout probe observes a behavior that a public probe also observes with ot
 - `u10_remove_without_context_other`: `u10_remove_without_context_two`, `b3_nil_context`.
 - `b4_remove_second_context_other`: `b4_remove_with_context`.
 - `a3_manual_string_other`: `a3_manual_pair`.
-- `u11_crossed_pairs_other`: `a4_u11_nested_two_keys`, whose pairs of two keys it closes in the other order.
+- `u11_crossed_pairs_other`: `u11_manual_pairs_closed_in_opening_order`.
 - `u12_manual_two_removals_other`: `u12_manual_removal`, `u12_manual_two_indexes`.
 - `u12_manual_two_insertions_other`: `u12_manual_insert`, `u12_manual_two_indexes`.
 - `u12_proxy_insert_end_other`: `u12_proxy_insert`, `u12_proxy_remove`, `u12_proxy_replace`.
@@ -23,7 +23,7 @@ Each holdout probe observes a behavior that a public probe also observes with ot
 - `u13_set_overlap_other`: `u13_set`.
 - `u13_proxy_union_other`: `u13_proxy_add_remove`, `u13_union`, `u13_minus`.
 - `u14_dependent_three_other`: `u14_dependent_class_method`.
-- `u15_deep_path_other`: `u15_path_replace_middle`, `b1_u15_path_change_leaf`.
+- `u15_deep_path_other`: `u15_three_component_path`.
 - `u16_class_method_false_other`: `u16_class_method_false`, `n2_set_value_for_key`.
 - `u17_observation_info_two_observers_other`: `u17_observation_info`, `u8_two_observers`.
 - `u19_observe_string_other`: `u19_observe_initial`, `u21_invalidate_then_change`.
