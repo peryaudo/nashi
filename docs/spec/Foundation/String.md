@@ -121,9 +121,8 @@ PROMPT.md §3 (the text row), ADR-0155 and ADR-0156 end exact match for general 
 This section marks every rule of the memo as one of two kinds. Marking adds no observation. The
 goldens and the probe names below stay as they were recorded.
 
-- **[A] Apple-specific, sourced.** A documentation page states it, Apple's official OSS
-  (swift-foundation or swift-corelibs-foundation, which the target vendors) is the only source
-  for it, or a target app's source depends on it. Each row gives the URL or the app's file and
+- **[A] Apple-specific, sourced.** A documentation page states it or a target app's
+  source depends on it. Each row gives the URL or the app's file and
   line, under `apps/<App>/src/` at the commit `apps/PINS.json` pins. Nashi's own code keeps
   these rules, or the vendored sources where they already give them.
 - **[G] General text behavior.** Unicode properties, normalization, case mapping and folding,
@@ -216,15 +215,14 @@ the category-based sets.
 
 | Item | Kind | Source or reason |
 |---|---|---|
-| E1, Y1 `NSString.EnumerationOptions` raw values; `[]` is by lines | A | swift-corelibs-foundation `Sources/Foundation/NSString.swift` (Apple OSS, the only source) |
-| Y2 `StringTransform` raw values | A | Core Foundation `CFStringTransform.c` (Apple OSS, the only source) |
+| E1, Y1 enumeration options and Y2 transform constants | A | [EnumOpt], [ST] document the API. The vendored declarations supply the raw values. |
 | E2 enclosing ranges, the pieces taken from the range alone, `reverse` and `stop` | A | [enumSub]; `apps/pocket-casts-ios/src/podcasts/Bookmarks/BookmarkTranscriptSnippetExtractor.swift:271` |
 | E2 where a word or sentence ends, CR LF as two sequences, which punctuation a word encloses | G | ICU segmentation |
 | E3 `range(of:)` with `regularExpression` ignores `backwards`; empty matches; anchored replacement; an invalid pattern leaves the string unchanged; X15 and X24 template and option combinations | A | swift-corelibs-foundation `NSString.swift` and `NSRegularExpression.swift` (the vendored implementation); `apps/kickstarter-ios-oss/src/Library/Sources/Library/Library/Format.swift:317` |
 | E4, Y4 URL allowed sets, and the colon and bracket rules of the path and host sets | A | swift-foundation `URLEncoder.swift`, `URLParser.swift`; `apps/raivo-otp-ios-application/src/Raivo/Models/Password.swift:97`, `apps/dimeApp/src/app/dime/Models/SupportEmail.swift:26` |
 | E5, E16, "E16 follow-up": compatibility and canonical composition of half-width kana, starter pairs and Hangul LV plus a trailing jamo | G | normalization |
-| E6, E19, Y9, Y12, "Lossy `data(using:)` after a successful composition", "Conversion with a supplementary combining mark between two marks", "E6 and E19 follow-up": receiver dispatch, Latin precomposition and loss bytes | A | `CFBuiltinConverters.c`, `CFStringEncodingConverter.c` and the public conversion probes |
-| Single-byte encoding repertoire and canonical composition | G | ICU Windows Latin 1 mapping and Unicode composition. Main's Mac OS Roman table stays until `Foundation/NSStringTables` (ADR-0156 (3)) |
+| E6, E19, Y9, Y12, "Lossy `data(using:)` after a successful composition", "Conversion with a supplementary combining mark between two marks", "E6 and E19 follow-up": receiver dispatch, Latin precomposition and loss bytes | G | swift-foundation and ICU legacy converters |
+| Single-byte encoding repertoire and canonical composition | G | ICU legacy converters and swift-foundation. The existing NSString Mac OS Roman table is tracked under `Foundation/NSStringTables` (ADR-0156 (3)). |
 | E7, E18, X8 (now E18), "Bounds, mark runs and dotted I ordering": Turkic folding and search by language code, Swedish and German order | G | ICU case folding and collation |
 | E8, X4, Y7, Y13, "Swiss French separators ...", "Format symbols of each locale identifier", "Locale spelling, explicit numbering and grouping widths": which symbols and widths each locale uses | G | ICU locale data. The separators table of the branch (`ThirdParty/swift-foundation/.../Locale_NumberSeparators.swift`) is removed under ADR-0156 |
 | E8 that a locale is applied, and that the argument-array and variadic forms agree | A | [fmtLoc], [fmtLocArgs]; `apps/damus/src/damus/Core/Nostr/Mentions.swift:311` |
@@ -236,7 +234,7 @@ the category-based sets.
 | E13, E14, E15, X13, X21, "Shift JIS `data(using:)` of half-width katakana ...", "Shift JIS voicing marks", "Split bounds, Japanese marks ...", "Japanese voicing runs", "Japanese EUC slices": Shift JIS and Japanese EUC bytes in both directions, code sets 2 and 3, lossy substitutions | G | ICU converters (ADR-0134). `StringJapaneseTables.swift` is removed under ADR-0156; where ICU differs, the difference is a known gap |
 | E17 `forcedOrdering` with a locale | A as an option ([CmpOpt]); G for the order it gives | ICU collation |
 | X1 an out-of-range `padding` argument traps | A | [pad] names an exception |
-| X2, Y11, Y16 non-lossy ASCII escape widths and receiver dispatch | A | `CFStringEncodings.c`, swift-foundation overloads and the public receiver probes |
+| X2, Y11, Y16 non-lossy ASCII escape widths and receiver dispatch | G | swift-foundation gives both overloads the same ASCII conversion |
 | X6 `localized` enumeration | A | [EnumOpt] |
 | X7, Y3 `newlines` | A | the `newlines` page above |
 | Y5, Y6 `alphanumerics`, `letters` and `punctuationCharacters` beyond their categories | G | Unicode version of the general categories |
@@ -1742,24 +1740,15 @@ The unlocalized comparison and percent-encoding files live under `ThirdParty/swi
   preserving the Core Foundation behavior recorded by `precomposedCompatibility_voiced_kana`
   and `normalization_idempotent`. Localized formatting uses the vendored
   `CFStringLocalizedFormat.swift` and the ICU formatter's locale data.
-- Encodings: `lengthOfBytes`, `maximumLengthOfBytes` (the length in UTF-16 code units times 3
-  for UTF-8, 2 for UTF-16, 4 for UTF-32, 6 for non-lossy ASCII, as
-  `CFStringGetMaximumSizeForEncoding` in `CFString.c` does; 2 for Shift JIS and 3 for Japanese
-  EUC, where the simulator contradicts that function's default of 1 (E12, E14); 1 for the
-  others, Windows Latin 1 among them),
-  `canBeConverted`; Windows Latin 1 shares the Latin precomposition and loss handling
-  from `CFStringEncodingConverter.c`. Its byte repertoire comes from the strict ICU-backed
-  decoder shared with PropertyList. Shift JIS and Japanese EUC use the toolchain's
-  ICU converters under ADR-0156. E13 to E15 record that the simulator's Japanese EUC
-  writes ASCII, JIS X 0201 kana and JIS X 0208 and rejects 0x8F as a lead byte. Where ICU
-  differs, the probe is a known gap. The ICU converters report maximum widths of two
-  and three bytes respectively. Concrete String uses swift-foundation's fast paths for
-  strict ISO Latin 1, ASCII, and non-lossy ASCII. Lossy ISO Latin 1 uses the shared Latin
-  encoder. The protocol overload uses the Core Foundation encoding bridge for lossy ASCII
-  and for non-lossy ASCII (Y9, Y11, Y12 and Y16). Mac OS Roman uses the existing table from
-  the NSString area.
-  These legacy encodings reach Nashi through replacements for `_cfStringEncodingConvert`
-  and `_cfMakeStringFromBytes`.
+- Encodings: swift-foundation supplies ASCII, non-lossy ASCII and ISO Latin 1
+  data conversion and shares it across String and StringProtocol receivers.
+  Non-lossy ASCII byte counts and convertibility follow the strict data conversion.
+  ICU supplies Windows Latin 1, Mac OS Roman, Shift JIS and Japanese EUC.
+  Windows Latin 1 decoding uses the shared strict ICU-backed decoder.
+  The latter two report maximum widths of two and three bytes respectively.
+  E13 to E15 record that the simulator's Japanese EUC writes ASCII, JIS X 0201
+  kana and JIS X 0208 and rejects 0x8F as a lead byte. Differences are listed
+  in [known gaps](../../known-gaps.md#foundationstring).
 - `String` conforms to `CVarArg` by the string object it bridges to, autoreleased.
 
 Answered by the oracle run (public goldens), as the implementation uses them:
@@ -2019,25 +2008,17 @@ assumes least, and the probe that would settle it:
   did not establish which combining sequences convert successfully. Check
   `e\u{301}` and `q\u{323}` separately and compare with Windows Latin 1 and
   Mac Roman on those inputs, `q\u{301}`, `I\u{307}` and `e\u{301}\u{301}`.
-  Nashi uses the Latin combining set of [CFBuiltinConverters.c](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFBuiltinConverters.c)
-  and the conversion rule of [CFStringEncodingUnicodeToBytes](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFStringEncodingConverter.c).
-  An unsuccessful composition with a mark in that set substitutes one question
-  mark for the base and its run of such marks. An unrelated mark gets its own
-  substitution. Strict conversion fails when composition leaves further Latin
-  combining marks. Lossy conversion emits the composed byte and one question
-  mark for the remaining run. Check both modes with `e\u{301}\u{301}x` in
+  Check both modes with `e\u{301}\u{301}x` in
   ISO Latin 1, Windows Latin 1, and Mac Roman. One probe per mode and encoding
   does so, so that a conversion ending the process does not hide the others:
   `data_strict_stacked_acute_isoLatin1`, `data_lossy_stacked_acute_isoLatin1`,
   `data_strict_stacked_acute_windows1252`, `data_lossy_stacked_acute_windows1252`,
   `data_strict_stacked_acute_macRoman` and `data_lossy_stacked_acute_macRoman`.
-  All six oracle records give nil. In lossy mode the simulator differs from the
-  source rule above, which would emit a composed byte followed by a question mark.
-  The simulator also gives nil in lossy mode for the sampled diaeresis followed
-  by acute in all three encodings (`data_lossy_stacked_diaeresis_acute_isoLatin1`,
+  All six oracle records give nil. The simulator also gives nil in lossy
+  mode for the sampled diaeresis followed by acute in all three encodings
+  (`data_lossy_stacked_diaeresis_acute_isoLatin1`,
   `data_lossy_stacked_diaeresis_acute_windows1252` and
-  `data_lossy_stacked_diaeresis_acute_macRoman`). Nashi returns nil in either
-  mode when an encodable composition leaves another Latin combining mark.
+  `data_lossy_stacked_diaeresis_acute_macRoman`).
 - X18. Nashi applies [range] and [replOcc] to embedded U+0000 like any other
   unit. Check localized search and replacement of `a\0` in `ba\0` both over
   the whole receiver and over just the first two UTF-16 units.
@@ -2088,7 +2069,7 @@ Oracle results for the target:
   orders after its counterpart. The sampled sharp-S pairs with equal runs
   order after their counterparts in both tr_TR and ar_EG.
 
-- X2. Nashi counts non-lossy ASCII bytes using the UTF-16 escape widths in
+- X2. The recorded non-lossy ASCII length matches the UTF-16 escape widths in
   `__CFStringEncodeByteStream` in swift-corelibs-foundation's
   `Sources/CoreFoundation/CFStringEncodings.c` at swift-6.4.3-RELEASE. Printable
   ASCII, tab, LF and CR cost one byte, except a backslash costs two. The remaining
@@ -2324,9 +2305,7 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   [97, 255, 101, 255, 255, 122] for ASCII surrounding precomposed and
   decomposed é and a supplementary scalar. The `Substring` and both
   generic `StringProtocol` calls give [97, 101, 101, 63, 63, 122].
-  Nashi keeps the concrete scalar substitution and uses the existing
-  Core Foundation encoding bridge for lossy ASCII on the protocol,
-  consistent with the framework path's use of `NSString` for this encoding.
+  The target uses swift-foundation’s scalar substitution for all receivers.
 
 - Y10. `rangeOfCharacter_surrogate_end_string` and
   `rangeOfCharacter_surrogate_end_substring` record the preceding BMP scalar for
@@ -2342,8 +2321,7 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   `Substring` and generic `StringProtocol` calls emit lowercase Unicode
   escapes per UTF-16 code unit for both loss settings. The FoundationEssentials
   framework path calls into NSString for the protocol overload
-  (`StringProtocol+Essentials.swift`). The ASCII controls and octal escapes
-  follow the existing non-lossy ASCII byte-count rules.
+  (`StringProtocol+Essentials.swift`). See X2 for the recorded byte counts.
 - Y12. `data_ascii_lossy_receivers_combining` records 0xFF substitutions in
   concrete calls and question marks in protocol calls for unrelated and
   stacked combining marks and a musical symbol. `data_ascii_strict_receivers`

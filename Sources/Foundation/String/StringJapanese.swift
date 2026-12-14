@@ -4,6 +4,8 @@
 internal import _FoundationICU
 
 enum ICUStringEncoding: String {
+    case windows1252 = "windows-1252"
+    case macRoman = "macintosh"
     case shiftJIS = "Shift_JIS"
     case japaneseEUC = "EUC-JP"
 

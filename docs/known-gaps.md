@@ -118,7 +118,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 
 ## Foundation/String
 
-`make conform FILTER=Foundation/String` reported **953/1061 PASS (108 FAIL)** on the Nashi target after the encoding fixes. All 477 String probes on the item branch’s protected list passed. The enabled failures are listed below under ADR-0155 and ADR-0156.
+`make conform FILTER=Foundation/String` reported **911/1061 PASS (150 FAIL)** on the Nashi target after the encoding review. The enabled failures are listed below under ADR-0155 and ADR-0156. The judge also flagged these protected probes as regressions: `canBeConverted_decomposed`, `canBeConverted_non_lossy_ascii`, `lengthOfBytes_decomposed`.
 
 - `canBeConverted(to:)`. Legacy encoding repertoire and decomposed inputs.
 
@@ -263,6 +263,57 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 
   - `range_regex_replacing_word_boundary_combining_adjacent`
   - `range_regex_replacing_word_boundary_split_supplementary_mark`
+
+- `canBeConverted(to:)`. Strict ASCII and Latin-1 convertibility for non-ASCII and decomposed input.
+
+  - `canBeConverted_decomposed`
+  - `canBeConverted_mac_roman_values`
+  - `canBeConverted_non_lossy_ascii`
+
+- `data(using:allowLossyConversion:)`. Legacy encoding repertoire, combining sequences, loss bytes and non-lossy ASCII receiver behavior.
+
+  - `data_ascii_lossy_receivers`
+  - `data_ascii_lossy_receivers_combining`
+  - `data_isoLatin1_lossy_cyrillic_ligature`
+  - `data_iso_latin1_lossy`
+  - `data_iso_latin1_lossy_receivers`
+  - `data_latin1_lossy_other`
+  - `data_lossy_composed_outside_latin_isoLatin1`
+  - `data_lossy_composed_outside_latin_macRoman`
+  - `data_lossy_composed_outside_latin_windows1252`
+  - `data_lossy_composed_then_musical_mark_isoLatin1`
+  - `data_lossy_composed_then_musical_mark_macRoman`
+  - `data_lossy_composed_then_musical_mark_windows1252`
+  - `data_lossy_composed_then_overline_isoLatin1`
+  - `data_lossy_composed_then_overline_macRoman`
+  - `data_lossy_composed_then_overline_windows1252`
+  - `data_lossy_composed_then_sheva_isoLatin1`
+  - `data_lossy_composed_then_sheva_macRoman`
+  - `data_lossy_composed_then_sheva_windows1252`
+  - `data_lossy_latin1_ascii_variant`
+  - `data_lossy_mac_roman`
+  - `data_lossy_stacked_acute_macRoman`
+  - `data_lossy_stacked_acute_windows1252`
+  - `data_lossy_stacked_diaeresis_acute_macRoman`
+  - `data_lossy_stacked_diaeresis_acute_windows1252`
+  - `data_lossy_windows_1252`
+  - `data_mac_roman_lossy_receivers`
+  - `data_mac_roman_precomposed`
+  - `data_non_lossy_ascii_receivers`
+  - `data_non_lossy_ascii_receivers_ascii`
+  - `data_non_lossy_ascii_receivers_controls_marks`
+  - `data_non_lossy_ascii_receivers_latin1_marks`
+  - `macOSRoman_encode_scalars_0000_02ff`
+  - `macOSRoman_encode_scalars_0300_ffff`
+  - `windows_1252_encode_scalars_0000_02ff`
+  - `windows_1252_encode_scalars_0300_ffff`
+
+- `lengthOfBytes(using:)` and `maximumLengthOfBytes(using:)`. Decomposed Latin-1 input and non-lossy ASCII byte widths.
+
+  - `lengthOfBytes_decomposed`
+  - `lengthOfBytes_mac_roman`
+  - `lengthOfBytes_non_lossy_ascii_receivers`
+  - `maximumLengthOfBytes_every_encoding`
 
 ## Foundation on the target (for `M4/probe-stage-on-target`)
 

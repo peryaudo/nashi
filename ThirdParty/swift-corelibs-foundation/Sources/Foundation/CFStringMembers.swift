@@ -9,10 +9,7 @@
 // `Sources/CoreFoundation/CFStringTransform.c` (transliterator names),
 // `Sources/CoreFoundation/CFUniChar.c` (newlines),
 // `Sources/CoreFoundation/CFString.c` (padding, folding, normalization and formatting),
-// `Sources/CoreFoundation/CFStringEncodings.c` (non-lossy ASCII length),
-// `Sources/CoreFoundation/CFStringUtilities.c` (localized comparison) and
-// `Sources/CoreFoundation/CFBuiltinConverters.c` (the Latin combining set),
-// `Sources/CoreFoundation/CFStringEncodingConverter.c` (Latin precomposition and substitution).
+// `Sources/CoreFoundation/CFStringUtilities.c` (localized comparison).
 // Changed by Nashi to use Swift code unit arrays, the module's comparison flags
 // and the ICU services of StringICU.swift.
 
@@ -126,29 +123,15 @@ extension StringProtocol {
 
     /// CFStringGetMaximumSizeForEncoding: the length in code units times 3 for UTF-8, 2 for
     /// UTF-16 and Shift JIS (maximumLengthOfBytes_shift_jis), 3 for Japanese EUC
-    /// (maximumLengthOfBytes_euc_jp), 4 for UTF-32, 6 for non-lossy ASCII, and 1 for every
-    /// other encoding.
+    /// (maximumLengthOfBytes_euc_jp), 4 for UTF-32, and 1 for single-byte encodings.
     public func maximumLengthOfBytes(using encoding: String.Encoding) -> Int {
         let count = utf16.count
         switch StringConversion(encoding, for: "StringProtocol.maximumLengthOfBytes(using:)") {
         case .standard(.utf8): return count * 3
         case .standard(.utf16): return count * 2
         case .standard(.utf32): return count * 4
-        case .standard, .windows1252: return count
+        case .standard, .nonLossyASCII: return count
         case .legacy(let encoding): return count * encoding.maximumBytesPerUnit
-        case .nonLossyASCII: return count * 6
-        }
-    }
-
-    /// __CFStringEncodeByteStream counts escapes separately for each UTF-16 unit.
-    func nonLossyASCIILength() -> Int {
-        utf16.reduce(0) { length, unit in
-            switch unit {
-            case 0x5C: return length + 2
-            case 0x20...0x7E, 0x09, 0x0A, 0x0D: return length + 1
-            case 0...0xFF: return length + 4
-            default: return length + 6
-            }
         }
     }
 
@@ -283,54 +266,4 @@ func foldText(_ units: [UInt16], _ flags: ComparisonFlags) -> [UInt16] {
         index += folded.used
     }
     return result
-}
-
-/// CFStringEncodingIsValidCombiningCharacterForLatin1, shared by ISO Latin 1,
-/// Windows Latin 1 and Mac Roman. Only these marks trigger precomposition.
-private let latinCombiningBitmap: [UInt32] = [0xFBB94010, 0x01800000, 0]
-
-private func isLatinCombiningMark(_ unit: UInt16) -> Bool {
-    guard unit >= 0x300 && unit < 0x360 else { return false }
-    let bit = Int(unit - 0x300)
-    return latinCombiningBitmap[bit / 32] & (1 << (31 - bit % 32)) != 0
-}
-
-/// CFStringEncodingUnicodeToBytes backs up over the preceding unit when it
-/// encounters a Latin combining mark. A failed composition takes one loss
-/// byte for the entire run. Other unencodable units each take their own.
-func latinBytes(_ units: [UInt16], lossy: Bool, encode: (UInt16) -> UInt8?) -> [UInt8]? {
-    var bytes: [UInt8] = []
-    bytes.reserveCapacity(units.count)
-    var index = 0
-    while index < units.count {
-        var character = units[index]
-        index += 1
-        if index < units.count && isLatinCombiningMark(units[index]) {
-            var end = index
-            while end < units.count, isMark(UInt32(units[end])),
-                  let composed = ICU.composed(UInt32(character), UInt32(units[end])),
-                  let unit = UInt16(exactly: composed) {
-                character = unit
-                end += 1
-            }
-            if end > index, let byte = encode(character) {
-                guard end == units.count || !isLatinCombiningMark(units[end]) else { return nil }
-                bytes.append(byte)
-                index = end
-                continue
-            }
-            guard lossy else { return nil }
-            while index < units.count && isLatinCombiningMark(units[index]) {
-                index += 1
-            }
-            bytes.append(0x3F)
-        } else if let byte = encode(character) {
-            bytes.append(byte)
-        } else if lossy {
-            bytes.append(0x3F)
-        } else {
-            return nil
-        }
-    }
-    return bytes
 }

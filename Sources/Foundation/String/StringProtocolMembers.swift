@@ -192,16 +192,13 @@ extension StringProtocol {
 
     public func lengthOfBytes(using encoding: String.Encoding) -> Int {
         let conversion = StringConversion(encoding, for: "StringProtocol.lengthOfBytes(using:)")
-        if case .nonLossyASCII = conversion {
-            return nonLossyASCIILength()
-        }
         return conversion.encode(nashiUnits, lossy: false, external: false)?.count ?? 0
     }
 
     public func canBeConverted(to encoding: String.Encoding) -> Bool {
         let conversion = StringConversion(encoding, for: "StringProtocol.canBeConverted(to:)")
         switch conversion {
-        case .standard(.utf8), .nonLossyASCII: return true
+        case .standard(.utf8): return true
         default: return conversion.encode(nashiUnits, lossy: false, external: false) != nil
         }
     }
@@ -433,52 +430,36 @@ private func expandTemplate(_ template: [UInt16], match: [Range<Int>?], in units
 
 // MARK: Encodings
 
-/// The encodings of String.Encoding that the members of this file convert to: those of the
-/// string class, Windows Latin 1, Shift JIS and Japanese EUC (toolchain ICU),
-/// and non-lossy ASCII.
+/// Uses the shared string conversions, ICU legacy converters, and
+/// swift-foundation’s non-lossy ASCII handling.
 enum StringConversion {
     case standard(StringEncoding)
-    case windows1252
     case legacy(ICUStringEncoding)
     case nonLossyASCII
 
     init(_ encoding: String.Encoding, for api: String) {
         switch encoding {
-        case .windowsCP1252: self = .windows1252
+        case .windowsCP1252: self = .legacy(.windows1252)
+        case .macOSRoman: self = .legacy(.macRoman)
         case .shiftJIS: self = .legacy(.shiftJIS)
         case .japaneseEUC: self = .legacy(.japaneseEUC)
         case .nonLossyASCII: self = .nonLossyASCII
-        case .ascii, .utf8, .isoLatin1, .macOSRoman, .utf16, .utf16BigEndian, .utf16LittleEndian, .utf32, .utf32BigEndian, .utf32LittleEndian:
+        case .ascii, .utf8, .isoLatin1, .utf16, .utf16BigEndian, .utf16LittleEndian, .utf32, .utf32BigEndian, .utf32LittleEndian:
             self = .standard(StringEncoding(encoding.rawValue, for: api))
         default:
             nashiUnimplemented(api)
         }
     }
 
-    /// Latin encoders share Core Foundation's precomposition and question-mark substitution.
-    /// Japanese encoders use the toolchain's ICU conversion.
     func encode(_ units: [UInt16], lossy: Bool, external: Bool) -> [UInt8]? {
         switch self {
         case .standard(let encoding):
-            switch encoding {
-            case .latin1:
-                return latinBytes(units, lossy: lossy) { UInt8(exactly: $0) }
-            case .macRoman:
-                return latinBytes(units, lossy: lossy) { $0 < 0x80 ? UInt8($0) : macOSRomanBytes[$0] }
-            default:
-                return encodeText(units, encoding, lossy: lossy, external: external)
-            }
-        case .windows1252:
-            return latinBytes(units, lossy: lossy) { unit in
-                if unit < 0x80 || (0xA0...0xFF).contains(unit) {
-                    return UInt8(unit)
-                }
-                return windows1252C1Bytes[unit]
-            }
+            return encodeText(units, encoding, lossy: lossy, external: external)
         case .legacy(let encoding):
             return encoding.encode(units, lossy: lossy)
         case .nonLossyASCII:
-            return encodeNonLossyASCII(units)
+            return String(decoding: units, as: UTF16.self)
+                .data(using: .nonLossyASCII, allowLossyConversion: lossy).map { Array($0) }
         }
     }
 
@@ -486,53 +467,14 @@ enum StringConversion {
         switch self {
         case .standard(let encoding):
             return decodeText(bytes, encoding)
-        case .windows1252:
+        case .legacy(.windows1252):
             return decodePropertyListText(bytes, codePage: 1252)
         case .legacy(let encoding):
             return encoding.decode(bytes)
         case .nonLossyASCII:
-            guard bytes.allSatisfy({ $0 < 0x80 }) else { return nil }
-            return decodeText(bytes, .ascii)
+            return String(bytes: bytes, encoding: .nonLossyASCII).map { Array($0.utf16) }
         }
     }
-}
-
-/// Windows Latin 1 differs from ISO Latin 1 in the C1 byte range.
-private let windows1252C1Bytes: [UInt16: UInt8] = {
-    var inverse: [UInt16: UInt8] = [:]
-    for byte in UInt8(0x80)...UInt8(0x9F) {
-        let unit = withUnsafeBytes(of: byte) { decodePropertyListText($0, codePage: 1252)?.first }
-        if let unit {
-            inverse[unit] = byte
-        }
-    }
-    return inverse
-}()
-
-/// Encodes each UTF-16 code unit. Supplementary scalars use two Unicode escapes.
-private func encodeNonLossyASCII(_ units: [UInt16]) -> [UInt8] {
-    var bytes: [UInt8] = []
-    bytes.reserveCapacity(units.count)
-    for unit in units {
-        switch unit {
-        case 0x5C:
-            bytes.append(contentsOf: [0x5C, 0x5C])
-        case 0x20...0x7E, 0x09, 0x0A, 0x0D:
-            bytes.append(UInt8(unit))
-        case 0...0xFF:
-            bytes.append(0x5C)
-            for shift in [6, 3, 0] {
-                bytes.append(0x30 + UInt8((unit >> shift) & 7))
-            }
-        default:
-            bytes.append(contentsOf: [0x5C, 0x75])
-            for shift in [12, 8, 4, 0] {
-                let digit = UInt8((unit >> shift) & 15)
-                bytes.append(digit < 10 ? 0x30 + digit : 0x61 + digit - 10)
-            }
-        }
-    }
-    return bytes
 }
 
 /// swift-foundation sends the conversions it has no code for to this function, which

@@ -103,12 +103,10 @@ THIRD_PARTY_NOTICES.md:
   and CFStringHash.m) and the model of that hash in a test
   (ThirdParty/swift-corelibs-foundation/Tests/Strings/
   StringHashModel.swift). Sources/CoreFoundation/CFString.c,
-  CFStringTransform.c, CFStringUtilities.c, CFStringEncodings.c, CFUniChar.c,
-  CFStringEncodingConverter.c, CFBuiltinConverters.c and Sources/Foundation/NSString.swift also supply
+  CFStringTransform.c, CFStringUtilities.c, CFUniChar.c, and
+  Sources/Foundation/NSString.swift also supply
   String's folding, localized comparison and formatting, transforms,
-  non-lossy ASCII escapes and length, character sets, the Latin combining set,
-  Latin precomposition and substitution,
-  and option values (StringICU.swift, CFStringMembers.swift,
+  character sets and option values (StringICU.swift, CFStringMembers.swift,
   CFStringLocalizedFormat.swift and CFStringComparison.swift in the same
   Foundation directory). Sources/CoreFoundation/CFBasicHash.c, for the
   sizes and capacities of the hash table of NSDictionary and the set
