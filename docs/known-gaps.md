@@ -121,7 +121,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 
 ## Foundation/String
 
-`make conform FILTER=Foundation/String` reported **996/1132 PASS (136 FAIL)** on the Nashi target. None of the 496 probes listed for this area in `conformance/PASSING.txt` appeared among the failures. The enabled failures below are general text differences under ADR-0155 and ADR-0156.
+`make conform FILTER=Foundation/String` reported **1010/1132 PASS (122 FAIL)** on the Nashi target. None of the 496 probes listed for this area in `conformance/PASSING.txt` appeared among the failures. The enabled failures below are general text differences under ADR-0155 and ADR-0156.
 
 - `canBeConverted(to:)`. Legacy encoding repertoire and decomposed inputs.
 
@@ -133,22 +133,6 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 - `caseInsensitiveCompare(_:)`. Vendored unlocalized ordering of an umlaut relative to Z.
 
   - `caseInsensitiveCompare_umlaut_before_z`
-
-- `CharacterSet.alphanumerics`. Unicode general-category membership.
-
-  - `characterSet_alphanumerics_astral_sample`
-  - `characterSet_alphanumerics_plane1`
-  - `characterSet_alphanumerics_plane2`
-  - `characterSet_alphanumerics_plane3`
-  - `characterSet_alphanumerics_whole_bmp`
-
-- `CharacterSet.letters`. The standard library classifies Tangut ideographs U+17000 through U+187F7 and U+18D00 through U+18D08 as letters. The oracle excludes both ranges. The target preserves main's Todhri exclusion.
-
-  - `characterSet_letters_plane1`
-
-- `CharacterSet.punctuationCharacters`. Unicode general-category membership.
-
-  - `characterSet_punctuation_plane1`
 
 - `String.init(bytes:encoding:)`. Vendored Mac Roman byte mappings.
 
@@ -232,16 +216,6 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   - `shift_jis_decode_pairs_lead_81_9f`
   - `shift_jis_decode_pairs_lead_e0_fc`
   - `shift_jis_decode_single_bytes`
-
-- `rangeOfCharacter(from:options:range:)`. Swift scalar search when UTF-16 bounds split a scalar or grapheme.
-
-  - `rangeOfCharacter_surrogate_receiver_in_pair_unanchored`
-  - `rangeOfCharacter_surrogate_start_base_end`
-  - `rangeOfCharacter_surrogate_start_extended_grapheme_end`
-  - `rangeOfCharacter_surrogate_start_ideograph_variation_backwards`
-  - `rangeOfCharacter_surrogate_start_noncomposing_end`
-  - `rangeOfCharacter_surrogate_start_plane_mixed_sets_grapheme_end`
-  - `rangeOfCharacter_surrogate_start_supplementary_grapheme_mixed_sets`
 
 - `range(of:options:range:locale:)`. ICU regex matching, grapheme boundaries, canonical equivalence, or split search ranges.
 
@@ -721,4 +695,5 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
 ## Foundation/CharacterSet
 
 - 2026-12-14 `UTF32Char`, the parameter type of `NSCharacterSet.longCharacterIsMember(_:)`, has no documentation page (`foundation/utf32char`, `kernel/utf32char` and `corefoundation/utf32char` answered 404), so it is not declared (R6). The method is declared with `UInt32`, so a client that spells the type `UTF32Char` does not compile.
-- 2026-12-14 `NSOpenStepUnicodeReservedBase` has a page that shows no Swift declaration and no value; it is not declared (`docs/spec/Foundation/CharacterSet.md` D19, Q19).
+- 2026-12-14 `NSCharacterSet.init(charactersInString:)` is documented and the simulator compiler diagnoses it as obsoleted in Swift 3. The supported spelling is `init(charactersIn:)` (`docs/spec/Foundation/CharacterSet.md` Q16).
+- 2026-12-14 The simulator compiler rejects `NSMutableCharacterSet` instance `Sendable` conformance. The metatype compiles as `SendableMetatype` (`docs/spec/Foundation/CharacterSet.md` D15).

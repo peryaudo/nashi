@@ -6,15 +6,17 @@ Spec memo for the structure `CharacterSet` and the classes `NSCharacterSet` and
 inversion, the bitmap representation, the bridge between the structure and the classes,
 `Codable`, keyed archiving, hashing and the text descriptions. It also gathers what is known of
 the members of `String` (`StringProtocol`) and `NSString` that take a character set; their
-api-docs entries stay with `Foundation/String` and `Foundation/NSString`, whose memos
+existing api-docs entries stay with `Foundation/String` and `Foundation/NSString`, whose memos
 (`docs/spec/Foundation/String.md`, `docs/spec/Foundation/NSString.md` D30, D35, D36, D74, A19)
 remain the record of what their own goldens answered.
 
 This area owns the api-docs entries of the three types (`api-docs/Foundation.json`). Their
-entries point to compile probes in `Foundation/CharacterSet`. The established NSString
-compile probes and Locale exemplar probe remain at their existing paths.
+current Swift entries point to compile probes in `Foundation/CharacterSet`. The new
+`NSString.addingPercentEncoding(withAllowedCharacters:)` entry uses this area’s NSString
+compile probe. The established NSString compile probes and Locale exemplar probe remain
+at their existing paths.
 
-The simulator observations below come from the first oracle run of Foundation/CharacterSet.
+The simulator observations below come from the public Foundation/CharacterSet oracle runs.
 The other behavior descriptions cite documentation or Apple's official OSS.
 
 ## Sources
@@ -192,92 +194,106 @@ entries, not as members.
   receiver against the set. The `StringProtocol` page of `rangeOfCharacter(from:options:range:)`
   returns a `Range<String.Index>?`. Their goldens are those of their areas.
 
-## Unspecified: confirm with a probe
+## Simulator observations
 
-Each item names inputs whose answers tell the open possibilities apart.
+- Q1. The 21 `domain_*` goldens record the complete membership of each predefined set
+  as maximal inclusive ranges over U+0000–U+10FFFF. The probes use reference membership
+  for surrogates. The implementation stores these ranges in `CharacterSetPredefined.swift`.
+- Q2. `domain_illegalCharacters` excludes U+0221 and U+1F600 from the illegal set and
+  includes U+FDD0. `domain_decomposables` includes U+00E9 and U+AC00 and excludes U+FB01.
+  These results differ from the Unicode 3.2 and compatibility-decomposition descriptions in D12.
+- Q3. `lone_surrogate_string` retains U+D83D and does not substitute U+FFFD.
+  `value_string_2` and `reference_string_2` exclude U+1F600 in mixed strings.
+  `bitmap_layout_2` records U+F600 in the BMP block and omits plane 1 for
+  `"a\u{1F600}"`. Foundation/String's `rangeOfCharacter_surrogate_start_base_end`
+  similarly finds the BMP member instead of the supplementary scalar in the mixed set.
+  This differs from a scalar-by-scalar reading of D3.
+  `surrogate_membership` records U+1F600 for the pure singleton, and `bitmap_layout_7`
+  records both planes when a string contains only supplementary scalars from two planes.
+  `remove_range_closed_2` records a nonempty result after both supplementary members
+  are removed, without recording the remaining membership. The implementation retains
+  the low 16-bit projection for multi-member supplementary strings.
+  `insert_string_2`, `mutable_add_string_2`, and `mutable_formUnion_2` record that
+  adding the supplementary scalar to the mixed set does not make it a member.
+- Q4. `surrogate_membership` reports U+1F600 as a member and both surrogate halves as
+  nonmembers when the set is made from the paired input. `long_membership_past_last`
+  and `long_membership_uint32_max` both report false.
+- Q5. `full_scalar_range` records 1,112,064 scalar members and an empty inverse.
+  `reference_range_surrogates` records both surrogate endpoints as members.
+  `reference_range_last` and `reference_range_past_last` include U+10FFFF.
+  `reference_range_not_found` exercises the empty range at U+10FFFF.
+- Q6. `bitmap_layout_*` record the 8192-byte BMP block even for empty sets. Supplementary
+  planes in these output records appear in increasing order. The inverse of the empty
+  set emits all sixteen supplementary planes. `bitmap_layout_6` also emits all sixteen
+  for `.illegalCharacters`, although `domain_illegalCharacters` has no members in
+  planes 15 and 16.
+- Q7. `bitmap_init_CharacterSet_empty`, `bitmap_init_CharacterSet_one_byte` and
+  `bitmap_init_CharacterSet_short` record zero-padding of the BMP. The
+  `trailing_plane` and `plane_17` cases record only BMP membership and output.
+  `bitmap_init_CharacterSet_valid_plane` records an exact round trip.
+- Q8. The `file_*` probes report nil for missing paths and successful reads for both
+  extensions and empty files. The simulator does not require the `.bitmap` suffix in D16.
+- Q9. All three `insert_scalar_*` calls report true, including insertion of an existing
+  member. All three `update_scalar_*` calls return the input scalar, including when
+  the set was empty. These results differ from the SetAlgebra contract in D7.
+  `remove_scalar_*` returns the removed member when present and nil otherwise.
+- Q10. `equality_*` and `reference_equality_*` record equality and matching hashes
+  across constructions. The latter also record matching AnyHashable values after bridging.
+- Q11. `subtracting_predefined`, `superset_*`, and `planes_*` record algebra and
+  plane membership. Plane indices 17 and 255 report false.
+- Q12. `bridge_copy_*` records a mutable reference type after bridging a snapshot
+  back. Later mutation of the source does not affect that snapshot.
+  `bridge_mutated_factory` records the already-mutated membership after bridging.
+- Q13. The `factory_*_independence` probes report distinct objects and independent
+  membership. `bridge_copy_*` reports that copying the sampled mutable sets also
+  yields mutable objects, contrary to D15.
+- Q14. `codable_json_*` and `codable_plist_*` record the `bitmap` data field and
+  successful round trips. `decode_missing_key` records `bitmap` as missing.
+  `decode_empty_bitmap` and `decode_one_byte` record an 8192-byte output.
+- Q15. `description_*` record stable value descriptions and only an address marker
+  for the reference descriptions. The stable forms observed are Empty, Items,
+  Predefined Letter Set (also when inverted), and Bitmap within the CFCharacterSet wrapper.
+- Q16. The simulator compiler diagnosed the old initializer spelling as obsoleted
+  in Swift 3 and directed callers to `init(charactersIn:)`.
+- Q17. `keyed_archive_0` through `keyed_archive_4` record secure coding and
+  round trips for string, range, predefined, inverted predefined and mutable string
+  sets. They record the keys `NSString`, `NSRange`, `NSBuiltinID`, and
+  `NSIsInverted` for those representations. They record the class lists but
+  do not record values for the numeric archive fields.
+- Q18. `trim_inverted_0` yields `abc`, `search_non_bmp_2` finds a two-unit range,
+  and `percent_encode_empty_3` encodes both ASCII and non-ASCII bytes.
+- Q19. `compile_openstep_unicode_reserved_base` imports the constant and records
+  62464 after converting it to Int.
 
-- Q1. Membership of each predefined set (D12, D13) on the target. Each scalar's membership is
-  one datum that no rule known here generates (the Unicode version, and the URL sets' lists,
-  are unstated), so the domain must be recorded whole (R68): for each of the 21 sets, every
-  scalar from U+0000 to U+10FFFF, recorded compactly as the list of maximal member ranges
-  `[[lo, hi], ...]` obtained by walking `contains(_:)` (bounded: 1,114,112 calls per set,
-  surrogate values U+D800 to U+DFFF reached through `Unicode.Scalar` being impossible, so
-  through `NSCharacterSet.longCharacterIsMember(_:)` instead). Open per scalar: member or not.
-- Q2. `decomposables` and `illegalCharacters`: whether they follow Unicode 3.2 as stated or a
-  later version: U+0220 (assigned in 3.2), U+0221 (assigned in 4.0), U+1F600 (6.1), U+AC00
-  (Hangul syllable), U+FDD0 (noncharacter), U+00E9 and U+FB01 in `decomposables`. Covered by
-  Q1; listed so a smaller probe can tell the versions apart.
-- Q3. `init(charactersIn:)` with a string holding a non-BMP scalar (U+1F600), a decomposed
-  `e` + U+0301, and a lone surrogate made through `NSString(characters:length:)`: whether
-  U+1F600 is a member (or its two surrogate units are, checked with
-  `characterIsMember(0xD83D)`), whether both `e` and U+0301 are members.
-- Q4. `NSCharacterSet.characterIsMember(_:)` with a surrogate unit for a set holding U+1F600:
-  true or false. `longCharacterIsMember(_:)` with 0x110000 and 0xFFFFFFFF: false or a trap.
-- Q5. `init(charactersIn:)` with `Range`/`ClosedRange` of scalars: the empty half-open range
-  `"a"..<"a"` (empty set or not); the closed range U+0000...U+10FFFF (`count` of members via
-  Q1's walk, and `inverted` is empty or not); `NSCharacterSet(range:)` with location 0x10FFFF
-  length 2, with location 0xD800 length 0x800, with length 0, and with location
-  `NSNotFound`: the members, or that the process ended (record only that).
-- Q6. `bitmapRepresentation.count` for: the empty set (8192 or else), `["a"]`, `["a",
-  U+1F600]` (16385 by D20), `[U+10FFFF]`, `inverted` of the empty set, `.letters`,
-  `.illegalCharacters`; and for a set with members in planes 2 and 1 inserted in that order,
-  the plane bytes at offsets 8192 and 16385 (order of planes). The whole bytes of the small
-  cases (as `[Int]`) for comparison.
-- Q7. `init(bitmapRepresentation:)` with: empty `Data`; 1 byte `0x01`; 8191 bytes; 8192 bytes
-  with byte 12 = 0x02 (expect U+0061 member); 8193 bytes; 16385 bytes whose plane byte is 0x11
-  (out of range) or 0x00; then `contains("a")`, `contains(U+1F600)`, `bitmapRepresentation`
-  round trip. Open: empty set, partial read, or the process ended.
-- Q8. `init?(contentsOfFile:)` on a missing path (`nil` by D5), on an empty file, and on a file
-  holding Q7's 8192-byte bitmap, with and without the `.bitmap` extension.
-- Q9. `insert(_:)` answers: a new scalar `(true, s)`, an existing one `(false, s)`;
-  `update(with:)` for absent (`nil`) and present (`s` or `nil`); `remove(_:)` for present and
-  absent; the same on a predefined set (`.letters` removing `"a"`) and on an inverted one.
-- Q10. Equality across construction: `CharacterSet(charactersIn: "ab") ==
-  CharacterSet(charactersIn: "a"..."b")`; `.letters == .letters.inverted.inverted`;
-  `CharacterSet() == CharacterSet(charactersIn: "")`; `hashValue` equal for each equal pair
-  (true/false), and `Set<CharacterSet>` of the three spellings of `"ab"` has count 1 or more.
-  `NSCharacterSet.isEqual(_:)` between `NSCharacterSet(charactersIn: "ab")` and an
-  `NSMutableCharacterSet` with the same members; `hash` equal or not.
-- Q11. The algebra on inverted and predefined sets: `.letters.subtracting(.lowercaseLetters)
-  .contains("a")`, `.decimalDigits.isSuperset(of: CharacterSet(charactersIn: "0123"))`,
-  `CharacterSet().isSuperset(of: CharacterSet())`, `.whitespaces.symmetricDifference(
-  .whitespacesAndNewlines)` membership of `"\n"` and `" "`, `isEmpty` and `isSubset(of:)` of
-  the default implementations, `hasMember(inPlane:)` for planes 0, 1, 2, 14, 16, 17 and 255 on
-  `.letters`, `CharacterSet()`, `CharacterSet().inverted`.
-- Q12. The bridge: the class name (`String(describing: type(of: x as NSCharacterSet))`) of a
-  bridged value is private, so record only `x as NSCharacterSet is NSMutableCharacterSet`;
-  whether mutating an `NSMutableCharacterSet` after `let v = m as CharacterSet` changes `v`
-  (D21 says no); `CharacterSet` from `NSMutableCharacterSet.letter()` after
-  `removeCharacters(in: "a")`; `AnyHashable(ns) == AnyHashable(ns as CharacterSet)`.
-- Q13. `NSMutableCharacterSet` factory results are fresh objects: `letter() !== letter()`;
-  mutating one leaves `CharacterSet.letters` unchanged. `copy()` of a mutable set answers an
-  object that is not an `NSMutableCharacterSet`, and `mutableCopy()` of an immutable one is.
-- Q14. `Codable`: `JSONEncoder` text of `CharacterSet(charactersIn: "a")` and of
-  `CharacterSet()` (with `.sortedKeys`); `PropertyListEncoder` XML of the same; decoding
-  `{"bitmap":""}`, `{}` (a `keyNotFound` error or else) and `{"bitmap":"AA=="}`; round trip of
-  `.letters`. Open: the key, the Base64 length (8192 bytes → 10924 characters), the error.
-- Q15. `description`, `debugDescription`, `String(describing:)` and `"\(x)"` of
-  `CharacterSet()`, `CharacterSet(charactersIn: "ab")`, `.letters`, `.urlQueryAllowed`,
-  `.letters.inverted`, and of the `NSCharacterSet` forms; recorded as text (private class
-  names and addresses, if any, make an item unstable: record whether the text contains
-  `"0x"`).
-- Q16. `NSCharacterSet.init(charactersInString:)`: whether the target compiles it (a compile
-  probe) and whether its set equals `init(charactersIn:)`'s.
-- Q17. `NSKeyedArchiver.archivedData(withRootObject:requiringSecureCoding: true)` of
-  `NSCharacterSet(charactersIn: "abc")`, of `NSCharacterSet(range: NSRange(location: 97,
-  length: 3))`, of `CharacterSet.letters as NSCharacterSet`, of its `inverted`, and of an
-  `NSMutableCharacterSet` with `"x"`, decoded back with `NSKeyedUnarchiver` (equality, members),
-  and the archive read as a property list: the keys of the root object's dictionary (sorted)
-  and the class names of `$classes`.
-- Q18. String members with sets beyond their areas' records: `trimmingCharacters(in:)` with
-  an inverted set; `components(separatedBy: CharacterSet())` of `"abc"`;
-  `rangeOfCharacter(from: CharacterSet(charactersIn: "\u{1F600}"))` on `"a\u{1F600}"` (String
-  and NSString forms: a range of 1 or 2 UTF-16 units, or not found);
-  `addingPercentEncoding(withAllowedCharacters: CharacterSet())` of `"aé"`.
-- Q19. Whether `NSOpenStepUnicodeReservedBase` is visible to Swift on the target (a compile
-  probe); if it is, its value (the page does not give one).
+## Not probed
+
+- For `init(charactersIn:)` and string mutation, record both supplementary and
+  projected BMP membership, before and after range removal, on a supplementary singleton,
+  repeated singleton, two different supplementary scalars within one plane, and across
+  planes. For mixed strings, vary ordering and length, then record plane membership and
+  bytes after union with a supplementary range, bitmap and string set.
+- `init(bitmapRepresentation:)` with two complete blocks for the same supplementary
+  plane, and with different bits in the two blocks. Record membership from each block
+  and the serialized plane count. The implementation uses the last complete block.
+- `CharacterSet.description` for a non-BMP string, a range, and a mutated predefined
+  set. Record stable text for those constructions and their inverses.
+- `NSCharacterSet.encode(with:)` for a bitmap-backed set, the empty set, and a
+  mutated factory result. Record the keyed archive fields, numerical builtin/range
+  payloads, and round-trip membership. For archives with both `NSBuiltinID2` and a
+  bitmap, record how `NSIsInverted2` affects each component.
+- Bridge identity for an immutable value cast twice to `NSCharacterSet`, and for a
+  value copied from a mutable reference. Record reference identity and whether a
+  mutable bridged reference can change subsequent value membership. The implementation
+  returns independent references to preserve value semantics.
+- `NSOpenStepUnicodeReservedBase` has no public probe recording its inferred Swift
+  type. Record the type without an explicit Int conversion.
 
 ## Probe coverage
+
+`make conform FILTER=Foundation/CharacterSet` reported 463/463 public probes
+passing on the Nashi target. The related runs reported 2071/2071 for
+Foundation/NSString, 464/464 for Foundation/Locale, and 1010/1132 for Foundation/String.
+None of the String failures appear in the recorded passing list.
 
 Public probes cover predefined membership across the Unicode domain, value and reference
 operations, bitmap input and output, file loading, equality, bridging, coding, and the
@@ -287,17 +303,20 @@ The protected coverage under `conformance/holdout/` samples predefined membershi
 initializers, mutation and algebra, inversion and planes, bitmap and file handling,
 equality, bridging, descriptions, coding, and string interactions with other inputs.
 
+The earlier Foundation/String plane goldens agree with the new domain ranges for
+letters (plane 1), alphanumerics (planes 1–16), and punctuation (planes 1–16).
+The String unit program derives letter and alphanumeric membership from general
+categories across the Tangut blocks and uses scalar membership for mixed strings.
+Those expectations differ from the oracle's domain ranges and mixed-string records.
+
 The simulator compiler diagnosed `NSCharacterSet.init(charactersInString:)` as obsoleted
 in Swift 3 and directed callers to `init(charactersIn:)` (Q16). The simulator compiler
 also rejected using a `NSMutableCharacterSet` instance as `Sendable` because the inherited
 `NSCharacterSet` conformance is unavailable, despite the conformance listed by [MCS].
 The compile probe now exercises the mutable class's metatype separately.
+The Nashi Swift 6 compiler diagnoses both the renamed initializer and the missing
+instance Sendable conformance.
 The Q19 visibility probe compiled and recorded `NSOpenStepUnicodeReservedBase` as 62464.
-
-The Nashi target typecheck reported missing CharacterSet members and conformances,
-missing NSCharacterSet and NSMutableCharacterSet types, and missing
-`NSString.addingPercentEncoding(withAllowedCharacters:)`. These are subjects of the
-probes. The repaired probes need fresh simulator observations.
 
 ## Ended the process
 
@@ -309,22 +328,17 @@ probes. The repaired probes need fresh simulator observations.
 - Q7. The simulator ended while calling `CharacterSet(bitmapRepresentation:)`
   before the initializer returned a value. The 16385-byte input had byte 12 set
   to 2 and a supplementary block marked plane zero, with one bit set at the offset
-  corresponding to U+F600. Supplementary blocks must have plane numbers from 1
-  through 16 because the leading block already represents plane zero. The repaired
+  corresponding to U+F600. A complete supplementary block cannot be marked plane
+  zero because the leading block already represents that plane. The repaired
   probe uses a plane-one block, and a separate probe inspects the malformed input
   immediately before the initializer would be called.
 
-## Declarations
+## Implementation
 
-- `Sources/Foundation/String/CharacterSet.swift` (existing) holds the structure and the members
-  `Foundation/NSString` needed.
-- `Sources/Foundation/String/CharacterSetMembers.swift` declares the rest of [CSm] and the
-  conformances [CS] lists (with the witnesses `hash(into:)`, `description`,
-  `debugDescription`, `init(from:)`, `encode(to:)` and the four bridge requirements of [Ov]),
-  bodies `nashiUnimplemented`.
-- `Sources/Foundation/String/NSCharacterSet.swift` declares `NSCharacterSet` and
-  `NSMutableCharacterSet` with the members of [NCSm] and [MCSm] and the requirements of
-  `NSCopying`, `NSMutableCopying` and `NSSecureCoding`. The four initializers of
-  `NSMutableCharacterSet` [MCSm] are the inherited ones of `NSCharacterSet`.
-  `NSCharacterSet` also overrides `NSObject.init()` (no page of its own, 404), since its
-  required `init(coder:)` would otherwise hide the inherited one.
+- `Sources/Foundation/String/CharacterSet.swift` holds membership and bitmap storage.
+  `CharacterSetPredefined.swift` holds the recorded domain ranges and
+  `CharacterSetMembers.swift` supplies algebra, descriptions, Codable and bridging.
+- `Sources/Foundation/String/NSCharacterSet.swift` supplies the reference classes
+  and the inherited initializers. `CharacterSetCoding.swift` handles keyed archiving.
+- `Sources/Foundation/String/NSString.swift` uses the shared percent encoder for
+  `addingPercentEncoding(withAllowedCharacters:)`.

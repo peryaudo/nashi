@@ -1,127 +1,315 @@
 // SPDX-License-Identifier: Apache-2.0
-// The character set as far as the members of the string types name it, declared from
-// https://developer.apple.com/documentation/foundation/characterset and the pages of the members
-// below (docs/spec/Foundation/NSString.md, D74; docs/spec/Foundation/String.md, "Declarations").
+
+import FoundationEssentials
 
 public struct CharacterSet: Sendable {
-    private indirect enum Members: Sendable {
-        case scalars(Set<UInt32>)
-        case whitespaces, whitespacesAndNewlines, decimalDigits, letters, alphanumerics, newlines
-        case punctuation
-        case url(URLComponent)
-        case inverted(Members)
+    static let limit = 0x110000
+    static let planeBytes = 8192
+    private static let wordCount = limit / UInt64.bitWidth
 
-        func holds(_ scalar: UInt32) -> Bool {
-            let category = Unicode.Scalar(scalar)?.properties.generalCategory
+    // CF builtin identifiers used by the keyed archive format (memo D24).
+    enum Predefined: Int, Sendable {
+        case controlCharacters = 1, whitespaces, whitespacesAndNewlines, decimalDigits, letters
+        case lowercaseLetters, uppercaseLetters, nonBaseCharacters, decomposables, alphanumerics
+        case punctuationCharacters, illegalCharacters, capitalizedLetters, symbols, newlines
+        case urlUserAllowed, urlPasswordAllowed, urlHostAllowed, urlPathAllowed
+        case urlQueryAllowed, urlFragmentAllowed
+
+        var set: CharacterSet {
             switch self {
-            case .scalars(let set):
-                return set.contains(scalar)
-            // NSString.md A19 records U+200B in both whitespace sets.
-            case .whitespaces:
-                return scalar == 0x09 || scalar == 0x200B || category == .spaceSeparator
-            case .whitespacesAndNewlines:
-                return scalar == 0x09 || scalar == 0x200B || isNewlineScalar(scalar)
-                    || category == .spaceSeparator || category == .lineSeparator || category == .paragraphSeparator
-            case .decimalDigits:
-                return assignedScalar(scalar)?.properties.generalCategory == .decimalNumber
-            case .letters:
-                // NSString.md A38 records the target’s assigned letters and marks.
-                return isLetterOrMark(scalar) && !isLetterLeftOutOnTarget(scalar)
-            case .alphanumerics:
-                return Self.isLetterCategory(category) || category == .decimalNumber
-                    || category == .letterNumber || category == .otherNumber
-            case .newlines:
-                return isNewlineScalar(scalar)
-            case .punctuation:
-                switch category {
-                case .connectorPunctuation, .dashPunctuation, .openPunctuation, .closePunctuation,
-                     .initialPunctuation, .finalPunctuation, .otherPunctuation:
-                    return true
-                default:
-                    return false
-                }
-            case .url(let component):
-                return component.contains(scalar)
-            case .inverted(let members):
-                return !members.holds(scalar)
-            }
-        }
-
-        private static func isLetterCategory(_ category: Unicode.GeneralCategory?) -> Bool {
-            switch category {
-            case .uppercaseLetter, .lowercaseLetter, .titlecaseLetter, .modifierLetter, .otherLetter,
-                 .nonspacingMark, .spacingMark, .enclosingMark:
-                return true
-            default:
-                return false
+            case .controlCharacters: return .controlCharacters
+            case .whitespaces: return .whitespaces
+            case .whitespacesAndNewlines: return .whitespacesAndNewlines
+            case .decimalDigits: return .decimalDigits
+            case .letters: return .letters
+            case .lowercaseLetters: return .lowercaseLetters
+            case .uppercaseLetters: return .uppercaseLetters
+            case .nonBaseCharacters: return .nonBaseCharacters
+            case .decomposables: return .decomposables
+            case .alphanumerics: return .alphanumerics
+            case .punctuationCharacters: return .punctuationCharacters
+            case .illegalCharacters: return .illegalCharacters
+            case .capitalizedLetters: return .capitalizedLetters
+            case .symbols: return .symbols
+            case .newlines: return .newlines
+            case .urlUserAllowed: return .urlUserAllowed
+            case .urlPasswordAllowed: return .urlPasswordAllowed
+            case .urlHostAllowed: return .urlHostAllowed
+            case .urlPathAllowed: return .urlPathAllowed
+            case .urlQueryAllowed: return .urlQueryAllowed
+            case .urlFragmentAllowed: return .urlFragmentAllowed
             }
         }
     }
 
-    private let members: Members
-
-    private init(_ members: Members) {
-        self.members = members
+    enum Representation: Sendable {
+        case empty, string([UInt16], usesBMPProjection: Bool), range(Range<Int>), predefined(Predefined), bitmap
     }
 
-    public init() {
-        self.init(.scalars([]))
+    var representation: Representation = .empty
+    var isInverted = false
+    var bridgesAsMutable = false
+    // Sparse string sets stay small. Dense sets use a copy-on-write Unicode-domain bitmap.
+    private enum Membership: Sendable {
+        case points(Set<UInt32>)
+        case bitmap([UInt64])
     }
+
+    private var membership: Membership = .points([])
+
+    private var words: [UInt64] {
+        switch membership {
+        case .bitmap(let words): return words
+        case .points(let points):
+            var words = [UInt64](repeating: 0, count: Self.wordCount)
+            for point in points { Self.setBit(Int(point), in: &words) }
+            return words
+        }
+    }
+
+    public init() {}
 
     public init(charactersIn string: String) {
-        self.init(.scalars(Set(string.unicodeScalars.map { $0.value })))
+        self.init(units: string._bridgeToObjectiveC().units)
     }
 
-    public static var whitespaces: CharacterSet { CharacterSet(.whitespaces) }
+    init(units: [UInt16]) {
+        var points = Set<UInt32>()
+        var index = 0
+        while index < units.count {
+            let member = scalar(in: units, at: index)
+            points.insert(member.value)
+            index += member.count
+        }
+        // String construction can keep a BMP projection independently of its supplementary
+        // planes. See the mixed-string bitmap and range-removal observations in memo Q3.
+        let hasBMP = points.contains { $0 <= 0xFFFF }
+        let hasSupplementary = points.contains { $0 > 0xFFFF }
+        let usesBMPProjection = hasBMP && hasSupplementary
+        if usesBMPProjection {
+            points = Self.bmpProjection(of: points)
+        } else if hasSupplementary && points.count > 1 {
+            points.formUnion(Self.bmpProjection(of: points))
+        }
+        membership = .points(points)
+        if !units.isEmpty { representation = .string(units, usesBMPProjection: usesBMPProjection) }
+    }
 
-    public static var whitespacesAndNewlines: CharacterSet { CharacterSet(.whitespacesAndNewlines) }
+    private static func bmpProjection(of points: Set<UInt32>) -> Set<UInt32> {
+        Set(points.map { $0 & 0xFFFF })
+    }
 
-    public static var decimalDigits: CharacterSet { CharacterSet(.decimalDigits) }
+    func projectedStringOperand(_ operand: Self) -> Self {
+        guard !isInverted, !operand.isInverted,
+              case .string(_, usesBMPProjection: true) = representation,
+              case .string = operand.representation,
+              case .points(let points) = operand.membership else { return operand }
+        var projected = operand
+        projected.membership = .points(Self.bmpProjection(of: points))
+        return projected
+    }
 
-    public static var letters: CharacterSet { CharacterSet(.letters) }
+    init(predefined: Predefined, ranges: [Int]) {
+        var words = [UInt64](repeating: 0, count: Self.wordCount)
+        for index in stride(from: 0, to: ranges.count, by: 2) {
+            Self.setRange(ranges[index]..<(ranges[index + 1] + 1), in: &words)
+        }
+        membership = .bitmap(words)
+        representation = .predefined(predefined)
+    }
 
-    public static var alphanumerics: CharacterSet { CharacterSet(.alphanumerics) }
+    init(points: Range<Int>) {
+        guard !points.isEmpty else { return }
+        var words = [UInt64](repeating: 0, count: Self.wordCount)
+        Self.setRange(points, in: &words)
+        membership = .bitmap(words)
+        representation = .range(points)
+    }
 
-    public static var newlines: CharacterSet { CharacterSet(.newlines) }
+    init(range: NSRange) {
+        if range.length == 0 {
+            self.init()
+        } else {
+            precondition(range.location >= 0 && range.location < Self.limit &&
+                         range.length > 0 && range.length <= Self.limit - range.location)
+            self.init(points: range.location..<(range.location + range.length))
+        }
+    }
 
-    // https://developer.apple.com/documentation/foundation/characterset/punctuationcharacters
-    public static var punctuationCharacters: CharacterSet { CharacterSet(.punctuation) }
+    private static func setBit(_ point: Int, in words: inout [UInt64]) {
+        words[point >> 6] |= UInt64(1) << (point & 63)
+    }
 
-    public static var urlQueryAllowed: CharacterSet { CharacterSet(.url(.query)) }
+    private static func setRange(_ range: Range<Int>, in words: inout [UInt64]) {
+        let last = range.upperBound - 1
+        let firstWord = range.lowerBound >> 6
+        let lastWord = last >> 6
+        let firstMask = UInt64.max << (range.lowerBound & 63)
+        let lastMask = UInt64.max >> (63 - (last & 63))
+        if firstWord == lastWord {
+            words[firstWord] |= firstMask & lastMask
+        } else {
+            words[firstWord] |= firstMask
+            for word in (firstWord + 1)..<lastWord { words[word] = .max }
+            words[lastWord] |= lastMask
+        }
+    }
 
-    public static var urlPathAllowed: CharacterSet { CharacterSet(.url(.path)) }
+    public func contains(_ member: Unicode.Scalar) -> Bool { holds(member.value) }
 
-    public static var urlUserAllowed: CharacterSet { CharacterSet(.url(.user)) }
-
-    public static var urlPasswordAllowed: CharacterSet { CharacterSet(.url(.password)) }
-
-    public static var urlHostAllowed: CharacterSet { CharacterSet(.url(.host)) }
-
-    public static var urlFragmentAllowed: CharacterSet { CharacterSet(.url(.fragment)) }
+    func holds(_ scalar: UInt32) -> Bool {
+        guard scalar < UInt32(Self.limit) else { return false }
+        switch membership {
+        case .points(let points): return points.contains(scalar)
+        case .bitmap(let words): return words[Int(scalar) >> 6] & (UInt64(1) << (scalar & 63)) != 0
+        }
+    }
 
     public var inverted: CharacterSet {
-        if case .inverted(let members) = members {
-            return CharacterSet(members)
+        var result = self
+        result.invert()
+        return result
+    }
+
+    public mutating func invert() {
+        membership = .bitmap(words.map { ~$0 })
+        isInverted.toggle()
+    }
+
+    public var isEmpty: Bool {
+        switch membership {
+        case .points(let points): return points.isEmpty
+        case .bitmap(let words): return words.allSatisfy { $0 == 0 }
         }
-        return CharacterSet(.inverted(members))
     }
 
-    /// Scalar membership (docs/spec/Foundation/Locale.md, U12).
-    public func contains(_ member: Unicode.Scalar) -> Bool {
-        holds(member.value)
+    public func hasMember(inPlane plane: UInt8) -> Bool {
+        guard plane <= 16 else { return false }
+        switch membership {
+        case .points(let points): return points.contains { $0 >> 16 == UInt32(plane) }
+        case .bitmap(let words):
+            let start = Int(plane) * Self.planeBytes / 8
+            return words[start..<(start + Self.planeBytes / 8)].contains { $0 != 0 }
+        }
     }
 
-    /// Whether the set holds the scalar value; a surrogate without its partner is in no set
-    /// but one made of it.
-    func holds(_ scalar: UInt32) -> Bool {
-        members.holds(scalar)
-    }
-
-    /// The URL component whose predefined set this is, if it is one.
     var urlComponent: URLComponent? {
-        if case .url(let component) = members {
-            return component
+        guard !isInverted, case .predefined(let set) = representation else { return nil }
+        switch set {
+        case .urlQueryAllowed: return .query
+        case .urlPathAllowed: return .path
+        case .urlUserAllowed: return .user
+        case .urlPasswordAllowed: return .password
+        case .urlHostAllowed: return .host
+        case .urlFragmentAllowed: return .fragment
+        default: return nil
         }
-        return nil
     }
+
+    public init(bitmapRepresentation data: Data) {
+        let bytes = Array(data)
+        func load(_ start: Int, _ count: Int) -> [UInt64] {
+            var planeWords = [UInt64](repeating: 0, count: Self.planeBytes / 8)
+            for index in 0..<count {
+                planeWords[index >> 3] |= UInt64(bytes[start + index]) << ((index & 7) * 8)
+            }
+            return planeWords
+        }
+        var words = [UInt64](repeating: 0, count: Self.wordCount)
+        let width = Self.planeBytes
+        words.replaceSubrange(0..<(width / 8), with: load(0, min(bytes.count, width)))
+        var offset = width
+        while offset + width < bytes.count {
+            let plane = Int(bytes[offset])
+            precondition(plane != 0)
+            if plane <= 16 {
+                let start = plane * width / 8
+                words.replaceSubrange(start..<(start + width / 8), with: load(offset + 1, width))
+            }
+            offset += width + 1
+        }
+        membership = .bitmap(words)
+        representation = .bitmap
+    }
+
+    public var bitmapRepresentation: Data {
+        var data = Data()
+        let words = words
+        let emitsAllPlanes: Bool
+        if case .predefined(.illegalCharacters) = representation {
+            // The serialized builtin includes empty planes (memo Q6).
+            emitsAllPlanes = true
+        } else {
+            emitsAllPlanes = false
+        }
+        for plane in UInt8(0)...16 where plane == 0 || emitsAllPlanes || hasMember(inPlane: plane) {
+            if plane != 0 { data.append(plane) }
+            let start = Int(plane) * Self.planeBytes / 8
+            for word in words[start..<(start + Self.planeBytes / 8)] {
+                var littleEndian = word.littleEndian
+                withUnsafeBytes(of: &littleEndian) { data.append(contentsOf: $0) }
+            }
+        }
+        return data
+    }
+
+    mutating func combine(_ other: Self, _ operation: (UInt64, UInt64) -> UInt64) {
+        let left = words
+        let right = other.words
+        let result = zip(left, right).map { operation($0, $1) }
+        guard result != left else { return }
+        membership = .bitmap(result)
+        representation = .bitmap
+        isInverted = false
+    }
+
+    @discardableResult
+    public mutating func insert(_ character: Unicode.Scalar) -> (inserted: Bool, memberAfterInsert: Unicode.Scalar) {
+        if !contains(character) {
+            mutatePoint(character.value, inserting: true)
+            representation = .bitmap
+            isInverted = false
+        }
+        // The scalar insertion reports success even for an existing member (memo Q9).
+        return (true, character)
+    }
+
+    @discardableResult
+    public mutating func remove(_ character: Unicode.Scalar) -> Unicode.Scalar? {
+        guard contains(character) else { return nil }
+        mutatePoint(character.value, inserting: false)
+        representation = .bitmap
+        isInverted = false
+        return character
+    }
+
+    private mutating func mutatePoint(_ scalar: UInt32, inserting: Bool) {
+        switch membership {
+        case .points(var points):
+            if inserting { points.insert(scalar) } else { points.remove(scalar) }
+            membership = .points(points)
+        case .bitmap(var words):
+            let point = Int(scalar)
+            if inserting {
+                Self.setBit(point, in: &words)
+            } else {
+                words[point >> 6] &= ~(UInt64(1) << (point & 63))
+            }
+            membership = .bitmap(words)
+        }
+    }
+
+    public func isSuperset(of other: CharacterSet) -> Bool {
+        if case .points(let points) = other.membership { return points.allSatisfy(holds) }
+        return zip(words, other.words).allSatisfy { $0 & $1 == $1 }
+    }
+
+    public static func == (lhs: CharacterSet, rhs: CharacterSet) -> Bool {
+        if case .points(let left) = lhs.membership, case .points(let right) = rhs.membership {
+            return left == right
+        }
+        return lhs.words == rhs.words
+    }
+
+    public func hash(into hasher: inout Hasher) { hasher.combine(words) }
 }

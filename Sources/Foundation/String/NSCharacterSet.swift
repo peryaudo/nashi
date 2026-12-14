@@ -9,170 +9,196 @@
 import ObjectiveC
 import FoundationEssentials
 
+// The public constant's value was recorded by the simulator (memo Q19).
+public var NSOpenStepUnicodeReservedBase: Int { 0xF400 }
+
 @objc(NSCharacterSet)
 open class NSCharacterSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
+    var value: CharacterSet
+
     public override init() {
-        nashiUnimplemented("NSCharacterSet.init()")
+        value = CharacterSet()
+        super.init()
+    }
+
+    init(value: CharacterSet) {
+        self.value = value
+        super.init()
     }
 
     public required init(coder: NSCoder) {
-        nashiUnimplemented("NSCharacterSet.init(coder:)")
+        value = Self.decodedValue(from: coder)
+        super.init()
     }
 
     public convenience init(charactersIn aString: String) {
-        nashiUnimplemented("NSCharacterSet.init(charactersIn:)")
+        self.init(value: CharacterSet(charactersIn: aString))
     }
 
+    @available(swift, obsoleted: 3, renamed: "init(charactersIn:)")
     public convenience init(charactersInString aString: String) {
-        nashiUnimplemented("NSCharacterSet.init(charactersInString:)")
+        self.init(charactersIn: aString)
     }
 
     public convenience init(range aRange: NSRange) {
-        nashiUnimplemented("NSCharacterSet.init(range:)")
+        self.init(value: CharacterSet(range: aRange))
     }
 
     public convenience init(bitmapRepresentation data: Data) {
-        nashiUnimplemented("NSCharacterSet.init(bitmapRepresentation:)")
+        self.init(value: CharacterSet(bitmapRepresentation: data))
     }
 
     public convenience init?(contentsOfFile fName: String) {
-        nashiUnimplemented("NSCharacterSet.init(contentsOfFile:)")
+        guard let value = CharacterSet(contentsOfFile: fName) else { return nil }
+        self.init(value: value)
     }
 
-    open class var supportsSecureCoding: Bool { nashiUnimplemented("NSCharacterSet.supportsSecureCoding") }
+    open class var supportsSecureCoding: Bool { true }
 
     open func encode(with coder: NSCoder) {
-        nashiUnimplemented("NSCharacterSet.encode(with:)")
+        encodeValue(with: coder)
     }
 
     open func copy(with zone: NSZone? = nil) -> Any {
-        nashiUnimplemented("NSCharacterSet.copy(with:)")
+        self is NSMutableCharacterSet ? NSMutableCharacterSet(value: value) : self
     }
 
     open func mutableCopy(with zone: NSZone? = nil) -> Any {
-        nashiUnimplemented("NSCharacterSet.mutableCopy(with:)")
+        NSMutableCharacterSet(value: value)
     }
 
-    open class var alphanumerics: CharacterSet { nashiUnimplemented("NSCharacterSet.alphanumerics") }
+    open class var alphanumerics: CharacterSet { .alphanumerics }
 
-    open class var capitalizedLetters: CharacterSet { nashiUnimplemented("NSCharacterSet.capitalizedLetters") }
+    open class var capitalizedLetters: CharacterSet { .capitalizedLetters }
 
-    open class var controlCharacters: CharacterSet { nashiUnimplemented("NSCharacterSet.controlCharacters") }
+    open class var controlCharacters: CharacterSet { .controlCharacters }
 
-    open class var decimalDigits: CharacterSet { nashiUnimplemented("NSCharacterSet.decimalDigits") }
+    open class var decimalDigits: CharacterSet { .decimalDigits }
 
-    open class var decomposables: CharacterSet { nashiUnimplemented("NSCharacterSet.decomposables") }
+    open class var decomposables: CharacterSet { .decomposables }
 
-    open class var illegalCharacters: CharacterSet { nashiUnimplemented("NSCharacterSet.illegalCharacters") }
+    open class var illegalCharacters: CharacterSet { .illegalCharacters }
 
-    open class var letters: CharacterSet { nashiUnimplemented("NSCharacterSet.letters") }
+    open class var letters: CharacterSet { .letters }
 
-    open class var lowercaseLetters: CharacterSet { nashiUnimplemented("NSCharacterSet.lowercaseLetters") }
+    open class var lowercaseLetters: CharacterSet { .lowercaseLetters }
 
-    open class var newlines: CharacterSet { nashiUnimplemented("NSCharacterSet.newlines") }
+    open class var newlines: CharacterSet { .newlines }
 
-    open class var nonBaseCharacters: CharacterSet { nashiUnimplemented("NSCharacterSet.nonBaseCharacters") }
+    open class var nonBaseCharacters: CharacterSet { .nonBaseCharacters }
 
-    open class var punctuationCharacters: CharacterSet { nashiUnimplemented("NSCharacterSet.punctuationCharacters") }
+    open class var punctuationCharacters: CharacterSet { .punctuationCharacters }
 
-    open class var symbols: CharacterSet { nashiUnimplemented("NSCharacterSet.symbols") }
+    open class var symbols: CharacterSet { .symbols }
 
-    open class var uppercaseLetters: CharacterSet { nashiUnimplemented("NSCharacterSet.uppercaseLetters") }
+    open class var uppercaseLetters: CharacterSet { .uppercaseLetters }
 
-    open class var whitespacesAndNewlines: CharacterSet { nashiUnimplemented("NSCharacterSet.whitespacesAndNewlines") }
+    open class var whitespacesAndNewlines: CharacterSet { .whitespacesAndNewlines }
 
-    open class var whitespaces: CharacterSet { nashiUnimplemented("NSCharacterSet.whitespaces") }
+    open class var whitespaces: CharacterSet { .whitespaces }
 
-    open class var urlFragmentAllowed: CharacterSet { nashiUnimplemented("NSCharacterSet.urlFragmentAllowed") }
+    open class var urlFragmentAllowed: CharacterSet { .urlFragmentAllowed }
 
-    open class var urlHostAllowed: CharacterSet { nashiUnimplemented("NSCharacterSet.urlHostAllowed") }
+    open class var urlHostAllowed: CharacterSet { .urlHostAllowed }
 
-    open class var urlPasswordAllowed: CharacterSet { nashiUnimplemented("NSCharacterSet.urlPasswordAllowed") }
+    open class var urlPasswordAllowed: CharacterSet { .urlPasswordAllowed }
 
-    open class var urlPathAllowed: CharacterSet { nashiUnimplemented("NSCharacterSet.urlPathAllowed") }
+    open class var urlPathAllowed: CharacterSet { .urlPathAllowed }
 
-    open class var urlQueryAllowed: CharacterSet { nashiUnimplemented("NSCharacterSet.urlQueryAllowed") }
+    open class var urlQueryAllowed: CharacterSet { .urlQueryAllowed }
 
-    open class var urlUserAllowed: CharacterSet { nashiUnimplemented("NSCharacterSet.urlUserAllowed") }
+    open class var urlUserAllowed: CharacterSet { .urlUserAllowed }
 
-    open var bitmapRepresentation: Data { nashiUnimplemented("NSCharacterSet.bitmapRepresentation") }
+    open var bitmapRepresentation: Data { value.bitmapRepresentation }
 
-    open var inverted: CharacterSet { nashiUnimplemented("NSCharacterSet.inverted") }
+    open var inverted: CharacterSet { value.inverted }
 
     open func characterIsMember(_ aCharacter: unichar) -> Bool {
-        nashiUnimplemented("NSCharacterSet.characterIsMember(_:)")
+        value.holds(UInt32(aCharacter))
     }
 
     open func longCharacterIsMember(_ theLongChar: UInt32) -> Bool {
-        nashiUnimplemented("NSCharacterSet.longCharacterIsMember(_:)")
+        value.holds(theLongChar)
     }
 
     open func hasMemberInPlane(_ thePlane: UInt8) -> Bool {
-        nashiUnimplemented("NSCharacterSet.hasMemberInPlane(_:)")
+        value.hasMember(inPlane: thePlane)
     }
 
     open func isSuperset(of theOtherSet: CharacterSet) -> Bool {
-        nashiUnimplemented("NSCharacterSet.isSuperset(of:)")
+        value.isSuperset(of: theOtherSet)
     }
+
+    open override func isEqual(_ object: Any?) -> Bool {
+        guard let other = object as? NSCharacterSet else { return false }
+        return value == other.value
+    }
+
+    open override var hash: Int { value.hashValue }
+
 }
 
 @objc(NSMutableCharacterSet)
-open class NSMutableCharacterSet: NSCharacterSet, @unchecked Sendable {
-    open class func alphanumeric() -> NSMutableCharacterSet { nashiUnimplemented("NSMutableCharacterSet.alphanumeric()") }
+open class NSMutableCharacterSet: NSCharacterSet {
+    open class func alphanumeric() -> NSMutableCharacterSet { NSMutableCharacterSet(value: .alphanumerics) }
 
-    open class func capitalizedLetter() -> NSMutableCharacterSet { nashiUnimplemented("NSMutableCharacterSet.capitalizedLetter()") }
+    open class func capitalizedLetter() -> NSMutableCharacterSet { NSMutableCharacterSet(value: .capitalizedLetters) }
 
-    open class func control() -> NSMutableCharacterSet { nashiUnimplemented("NSMutableCharacterSet.control()") }
+    open class func control() -> NSMutableCharacterSet { NSMutableCharacterSet(value: .controlCharacters) }
 
-    open class func decimalDigit() -> NSMutableCharacterSet { nashiUnimplemented("NSMutableCharacterSet.decimalDigit()") }
+    open class func decimalDigit() -> NSMutableCharacterSet { NSMutableCharacterSet(value: .decimalDigits) }
 
-    open class func decomposable() -> NSMutableCharacterSet { nashiUnimplemented("NSMutableCharacterSet.decomposable()") }
+    open class func decomposable() -> NSMutableCharacterSet { NSMutableCharacterSet(value: .decomposables) }
 
-    open class func illegal() -> NSMutableCharacterSet { nashiUnimplemented("NSMutableCharacterSet.illegal()") }
+    open class func illegal() -> NSMutableCharacterSet { NSMutableCharacterSet(value: .illegalCharacters) }
 
-    open class func letter() -> NSMutableCharacterSet { nashiUnimplemented("NSMutableCharacterSet.letter()") }
+    open class func letter() -> NSMutableCharacterSet { NSMutableCharacterSet(value: .letters) }
 
-    open class func lowercaseLetter() -> NSMutableCharacterSet { nashiUnimplemented("NSMutableCharacterSet.lowercaseLetter()") }
+    open class func lowercaseLetter() -> NSMutableCharacterSet { NSMutableCharacterSet(value: .lowercaseLetters) }
 
-    open class func newline() -> NSMutableCharacterSet { nashiUnimplemented("NSMutableCharacterSet.newline()") }
+    open class func newline() -> NSMutableCharacterSet { NSMutableCharacterSet(value: .newlines) }
 
-    open class func nonBase() -> NSMutableCharacterSet { nashiUnimplemented("NSMutableCharacterSet.nonBase()") }
+    open class func nonBase() -> NSMutableCharacterSet { NSMutableCharacterSet(value: .nonBaseCharacters) }
 
-    open class func punctuation() -> NSMutableCharacterSet { nashiUnimplemented("NSMutableCharacterSet.punctuation()") }
+    open class func punctuation() -> NSMutableCharacterSet { NSMutableCharacterSet(value: .punctuationCharacters) }
 
-    open class func symbol() -> NSMutableCharacterSet { nashiUnimplemented("NSMutableCharacterSet.symbol()") }
+    open class func symbol() -> NSMutableCharacterSet { NSMutableCharacterSet(value: .symbols) }
 
-    open class func uppercaseLetter() -> NSMutableCharacterSet { nashiUnimplemented("NSMutableCharacterSet.uppercaseLetter()") }
+    open class func uppercaseLetter() -> NSMutableCharacterSet { NSMutableCharacterSet(value: .uppercaseLetters) }
 
-    open class func whitespaceAndNewline() -> NSMutableCharacterSet { nashiUnimplemented("NSMutableCharacterSet.whitespaceAndNewline()") }
+    open class func whitespaceAndNewline() -> NSMutableCharacterSet { NSMutableCharacterSet(value: .whitespacesAndNewlines) }
 
-    open class func whitespace() -> NSMutableCharacterSet { nashiUnimplemented("NSMutableCharacterSet.whitespace()") }
+    open class func whitespace() -> NSMutableCharacterSet { NSMutableCharacterSet(value: .whitespaces) }
 
     open func addCharacters(in aRange: NSRange) {
-        nashiUnimplemented("NSMutableCharacterSet.addCharacters(in:)")
+        value.formUnion(CharacterSet(range: aRange))
     }
 
     open func removeCharacters(in aRange: NSRange) {
-        nashiUnimplemented("NSMutableCharacterSet.removeCharacters(in:)")
+        value.subtract(CharacterSet(range: aRange))
     }
 
     open func addCharacters(in aString: String) {
-        nashiUnimplemented("NSMutableCharacterSet.addCharacters(in:)")
+        value.insert(charactersIn: aString)
     }
 
     open func removeCharacters(in aString: String) {
-        nashiUnimplemented("NSMutableCharacterSet.removeCharacters(in:)")
+        value.remove(charactersIn: aString)
     }
 
     open func formUnion(with otherSet: CharacterSet) {
-        nashiUnimplemented("NSMutableCharacterSet.formUnion(with:)")
+        value.formUnion(otherSet)
     }
 
     open func formIntersection(with otherSet: CharacterSet) {
-        nashiUnimplemented("NSMutableCharacterSet.formIntersection(with:)")
+        value.formIntersection(otherSet)
     }
 
     open func invert() {
-        nashiUnimplemented("NSMutableCharacterSet.invert()")
+        value.invert()
     }
+}
+
+extension NSCharacterSet: _HasCustomAnyHashableRepresentation {
+    @nonobjc public func _toCustomAnyHashable() -> AnyHashable? { AnyHashable(value) }
 }

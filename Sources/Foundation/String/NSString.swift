@@ -197,6 +197,10 @@ extension NSString {
         return pieces
     }
 
+    public func addingPercentEncoding(withAllowedCharacters allowedCharacters: CharacterSet) -> String? {
+        (self as String).addingPercentEncoding(withAllowedCharacters: allowedCharacters)
+    }
+
     @discardableResult
     public func trimmingCharacters(in set: CharacterSet) -> String {
         let units = units

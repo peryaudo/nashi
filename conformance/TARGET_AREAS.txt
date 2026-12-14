@@ -83,3 +83,4 @@ Foundation/URLProtocol
 Foundation/AttributedString
 Foundation/URLSession
 Combine/URLSessionPublisher
+Foundation/CharacterSet

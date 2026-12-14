@@ -130696,6 +130696,26 @@
       "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset",
       "area": "Foundation/CharacterSet",
       "compileProbe": null
+    },
+    {
+      "name": "NSOpenStepUnicodeReservedBase",
+      "kind": "property",
+      "declaration": "var NSOpenStepUnicodeReservedBase: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/1560803-nsopenstepunicodereservedbase",
+      "area": "Foundation/CharacterSet",
+      "compileProbe": "Foundation/CharacterSet/compile_openstep_unicode_reserved_base"
+    },
+    {
+      "name": "NSString.addingPercentEncoding(withAllowedCharacters:)",
+      "kind": "method",
+      "declaration": "func addingPercentEncoding(withAllowedCharacters allowedCharacters: CharacterSet) -> String?",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/addingpercentencoding(withallowedcharacters:)",
+      "area": "Foundation/CharacterSet",
+      "compileProbe": "Foundation/CharacterSet/compile_nsstring_members"
     }
   ]
 }

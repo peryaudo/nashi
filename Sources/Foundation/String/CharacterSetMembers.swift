@@ -1,159 +1,141 @@
 // SPDX-License-Identifier: Apache-2.0
-// The members of CharacterSet that CharacterSet.swift does not declare, and its conformances,
-// from https://developer.apple.com/documentation/foundation/characterset and the pages of its
-// members (docs/spec/Foundation/CharacterSet.md). The witnesses without a page of their own
-// (hash(into:), the descriptions, Codable, the bridge) have the shape the memo cites from
-// Apple's Darwin overlay [Ov].
 
 import ObjectiveC
 import FoundationEssentials
 
-extension CharacterSet {
-    public static var capitalizedLetters: CharacterSet { nashiUnimplemented("CharacterSet.capitalizedLetters") }
-
-    public static var controlCharacters: CharacterSet { nashiUnimplemented("CharacterSet.controlCharacters") }
-
-    public static var decomposables: CharacterSet { nashiUnimplemented("CharacterSet.decomposables") }
-
-    public static var illegalCharacters: CharacterSet { nashiUnimplemented("CharacterSet.illegalCharacters") }
-
-    public static var lowercaseLetters: CharacterSet { nashiUnimplemented("CharacterSet.lowercaseLetters") }
-
-    public static var nonBaseCharacters: CharacterSet { nashiUnimplemented("CharacterSet.nonBaseCharacters") }
-
-    public static var symbols: CharacterSet { nashiUnimplemented("CharacterSet.symbols") }
-
-    public static var uppercaseLetters: CharacterSet { nashiUnimplemented("CharacterSet.uppercaseLetters") }
-
+extension CharacterSet: SetAlgebra, Hashable {
     public init(charactersIn range: Range<Unicode.Scalar>) {
-        nashiUnimplemented("CharacterSet.init(charactersIn:)")
+        self.init(points: Int(range.lowerBound.value)..<Int(range.upperBound.value))
     }
 
     public init(charactersIn range: ClosedRange<Unicode.Scalar>) {
-        nashiUnimplemented("CharacterSet.init(charactersIn:)")
-    }
-
-    public init(bitmapRepresentation data: Data) {
-        nashiUnimplemented("CharacterSet.init(bitmapRepresentation:)")
+        self.init(points: Int(range.lowerBound.value)..<(Int(range.upperBound.value) + 1))
     }
 
     public init?(contentsOfFile file: String) {
-        nashiUnimplemented("CharacterSet.init(contentsOfFile:)")
-    }
-
-    public var bitmapRepresentation: Data { nashiUnimplemented("CharacterSet.bitmapRepresentation") }
-
-    public mutating func invert() {
-        nashiUnimplemented("CharacterSet.invert()")
-    }
-
-    public func hasMember(inPlane plane: UInt8) -> Bool {
-        nashiUnimplemented("CharacterSet.hasMember(inPlane:)")
+        guard let data = try? Data(_contentsOfFile: file, options: []) else { return nil }
+        self.init(bitmapRepresentation: data)
     }
 
     public mutating func insert(charactersIn range: Range<Unicode.Scalar>) {
-        nashiUnimplemented("CharacterSet.insert(charactersIn:)")
+        formUnion(CharacterSet(charactersIn: range))
     }
 
     public mutating func insert(charactersIn range: ClosedRange<Unicode.Scalar>) {
-        nashiUnimplemented("CharacterSet.insert(charactersIn:)")
+        formUnion(CharacterSet(charactersIn: range))
     }
 
     public mutating func insert(charactersIn string: String) {
-        nashiUnimplemented("CharacterSet.insert(charactersIn:)")
+        formUnion(CharacterSet(charactersIn: string))
     }
 
     public mutating func remove(charactersIn range: Range<Unicode.Scalar>) {
-        nashiUnimplemented("CharacterSet.remove(charactersIn:)")
+        subtract(CharacterSet(charactersIn: range))
     }
 
     public mutating func remove(charactersIn range: ClosedRange<Unicode.Scalar>) {
-        nashiUnimplemented("CharacterSet.remove(charactersIn:)")
+        subtract(CharacterSet(charactersIn: range))
     }
 
     public mutating func remove(charactersIn string: String) {
-        nashiUnimplemented("CharacterSet.remove(charactersIn:)")
-    }
-
-    @discardableResult
-    public mutating func insert(_ character: Unicode.Scalar) -> (inserted: Bool, memberAfterInsert: Unicode.Scalar) {
-        nashiUnimplemented("CharacterSet.insert(_:)")
+        subtract(CharacterSet(charactersIn: string))
     }
 
     @discardableResult
     public mutating func update(with character: Unicode.Scalar) -> Unicode.Scalar? {
-        nashiUnimplemented("CharacterSet.update(with:)")
+        insert(character).memberAfterInsert
     }
 
-    @discardableResult
-    public mutating func remove(_ character: Unicode.Scalar) -> Unicode.Scalar? {
-        nashiUnimplemented("CharacterSet.remove(_:)")
+    public func union(_ other: Self) -> Self {
+        var result = self
+        result.formUnion(other)
+        return result
     }
 
-    public func union(_ other: CharacterSet) -> CharacterSet {
-        nashiUnimplemented("CharacterSet.union(_:)")
+    public mutating func formUnion(_ other: Self) { combine(projectedStringOperand(other), |) }
+
+    public func intersection(_ other: Self) -> Self {
+        var result = self
+        result.formIntersection(other)
+        return result
     }
 
-    public mutating func formUnion(_ other: CharacterSet) {
-        nashiUnimplemented("CharacterSet.formUnion(_:)")
+    public mutating func formIntersection(_ other: Self) { combine(other, &) }
+
+    public func subtracting(_ other: Self) -> Self {
+        var result = self
+        result.subtract(other)
+        return result
     }
 
-    public func intersection(_ other: CharacterSet) -> CharacterSet {
-        nashiUnimplemented("CharacterSet.intersection(_:)")
+    public mutating func subtract(_ other: Self) { combine(other) { $0 & ~$1 } }
+
+    public func symmetricDifference(_ other: Self) -> Self {
+        var result = self
+        result.formSymmetricDifference(other)
+        return result
     }
 
-    public mutating func formIntersection(_ other: CharacterSet) {
-        nashiUnimplemented("CharacterSet.formIntersection(_:)")
-    }
-
-    public func subtracting(_ other: CharacterSet) -> CharacterSet {
-        nashiUnimplemented("CharacterSet.subtracting(_:)")
-    }
-
-    public mutating func subtract(_ other: CharacterSet) {
-        nashiUnimplemented("CharacterSet.subtract(_:)")
-    }
-
-    public func symmetricDifference(_ other: CharacterSet) -> CharacterSet {
-        nashiUnimplemented("CharacterSet.symmetricDifference(_:)")
-    }
-
-    public mutating func formSymmetricDifference(_ other: CharacterSet) {
-        nashiUnimplemented("CharacterSet.formSymmetricDifference(_:)")
-    }
-
-    public func isSuperset(of other: CharacterSet) -> Bool {
-        nashiUnimplemented("CharacterSet.isSuperset(of:)")
-    }
+    public mutating func formSymmetricDifference(_ other: Self) { combine(other, ^) }
 }
-
-extension CharacterSet: Equatable {
-    public static func == (lhs: CharacterSet, rhs: CharacterSet) -> Bool {
-        nashiUnimplemented("CharacterSet.==(_:_:)")
-    }
-}
-
-extension CharacterSet: Hashable {
-    public func hash(into hasher: inout Hasher) {
-        nashiUnimplemented("CharacterSet.hash(into:)")
-    }
-}
-
-extension CharacterSet: SetAlgebra {}
 
 extension CharacterSet: CustomStringConvertible, CustomDebugStringConvertible {
-    public var description: String { nashiUnimplemented("CharacterSet.description") }
+    public var description: String {
+        let contents: String
+        switch representation {
+        case .empty: contents = isInverted ? "All" : "Empty"
+        case .string(let units, _):
+            let items = Set(units).sorted().map { unit in
+                let hex = String(unit, radix: 16, uppercase: true)
+                return "U+" + String(repeating: "0", count: 4 - hex.count) + hex
+            }
+            contents = "Items(" + items.joined(separator: " ") + ")"
+        case .range(let range):
+            contents = "Range(" + String(range.lowerBound) + ", " + String(range.count) + ")"
+        case .predefined(let set):
+            contents = set.rawValue > Predefined.newlines.rawValue ? "Bitmap" : "Predefined \(set.title) Set"
+        case .bitmap: contents = "Bitmap"
+        }
+        return "<CFCharacterSet \(contents)>"
+    }
 
-    public var debugDescription: String { nashiUnimplemented("CharacterSet.debugDescription") }
+    public var debugDescription: String { description }
+}
+
+private extension CharacterSet.Predefined {
+    var title: String {
+        switch self {
+        case .controlCharacters: return "Control"
+        case .whitespaces: return "Whitespace"
+        case .whitespacesAndNewlines: return "WhitespaceAndNewline"
+        case .decimalDigits: return "DecimalDigit"
+        case .letters: return "Letter"
+        case .lowercaseLetters: return "LowercaseLetter"
+        case .uppercaseLetters: return "UppercaseLetter"
+        case .nonBaseCharacters: return "NonBase"
+        case .decomposables: return "Decomposable"
+        case .alphanumerics: return "AlphaNumeric"
+        case .punctuationCharacters: return "Punctuation"
+        case .illegalCharacters: return "Illegal"
+        case .capitalizedLetters: return "TitlecaseLetter"
+        case .symbols: return "Symbol"
+        case .newlines: return "Newline"
+        default: return ""
+        }
+    }
 }
 
 extension CharacterSet: Codable {
+    private enum CodingKeys: Int, CodingKey { case bitmap }
+
     public init(from decoder: Decoder) throws {
-        nashiUnimplemented("CharacterSet.init(from:)")
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(bitmapRepresentation: try container.decode(Data.self, forKey: .bitmap))
     }
 
     public func encode(to encoder: Encoder) throws {
-        nashiUnimplemented("CharacterSet.encode(to:)")
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(bitmapRepresentation, forKey: .bitmap)
     }
 }
 
@@ -161,18 +143,24 @@ extension CharacterSet: ReferenceConvertible {
     public typealias ReferenceType = NSCharacterSet
 
     public func _bridgeToObjectiveC() -> NSCharacterSet {
-        nashiUnimplemented("CharacterSet._bridgeToObjectiveC()")
+        bridgesAsMutable ? NSMutableCharacterSet(value: self) : NSCharacterSet(value: self)
     }
 
     public static func _forceBridgeFromObjectiveC(_ input: NSCharacterSet, result: inout CharacterSet?) {
-        nashiUnimplemented("CharacterSet._forceBridgeFromObjectiveC(_:result:)")
+        var snapshot = input.value
+        snapshot.bridgesAsMutable = input is NSMutableCharacterSet
+        result = snapshot
     }
 
     public static func _conditionallyBridgeFromObjectiveC(_ input: NSCharacterSet, result: inout CharacterSet?) -> Bool {
-        nashiUnimplemented("CharacterSet._conditionallyBridgeFromObjectiveC(_:result:)")
+        _forceBridgeFromObjectiveC(input, result: &result)
+        return true
     }
 
     public static func _unconditionallyBridgeFromObjectiveC(_ source: NSCharacterSet?) -> CharacterSet {
-        nashiUnimplemented("CharacterSet._unconditionallyBridgeFromObjectiveC(_:)")
+        guard let source else { return CharacterSet() }
+        var result: CharacterSet?
+        _forceBridgeFromObjectiveC(source, result: &result)
+        return result!
     }
 }
