@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/compile_NSCharacterSet_conforms_CVarArg",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb4a6e8c5f7e7a3dd40ae5954b87933a8031267fd3ee5437dfd02a0f0001daae"
+}

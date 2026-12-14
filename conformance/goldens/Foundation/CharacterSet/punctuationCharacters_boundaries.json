@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/punctuationCharacters_boundaries",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba2f45f77b5e5fecadd0a1756deea429307311e78a080f3f33670b41c845af0d"
+}

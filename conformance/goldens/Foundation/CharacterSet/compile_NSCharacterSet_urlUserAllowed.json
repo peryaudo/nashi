@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/compile_NSCharacterSet_urlUserAllowed",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba8dd42f4c887122a20b22cd635b81dd81d4d7a214e515a1d6808d8ab45964a6"
+}

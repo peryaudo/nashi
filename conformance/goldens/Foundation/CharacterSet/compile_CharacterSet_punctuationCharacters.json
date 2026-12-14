@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/compile_CharacterSet_punctuationCharacters",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d424dfbc48eb9901a102b7c584c1d380772cd6e3deedd31255b85a301299353"
+}

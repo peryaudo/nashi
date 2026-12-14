@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/compile_CharacterSet_formUnion",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "571f6bfa95c891450c55f467414264101113546ce24bcfa750e7bf3d90ea482c"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/remove_range_closed_2",
+  "records": [
+    {
+      "key": "endpoints",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "854089d91597f342946229f9112ce2275d0373a3896b3016b2f357729ed3771b"
+}

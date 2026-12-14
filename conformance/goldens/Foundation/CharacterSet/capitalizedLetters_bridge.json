@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/capitalizedLetters_bridge",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18ea5d34bac515d076f69d79e1baa46528151d31b51e07b63eb85e220b13185e"
+}

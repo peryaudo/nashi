@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/compile_NSCharacterSet_symbols",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d42c0f3de1ebf1a55d1c90d6d1380545e6bffccf427fd0904f3fb5d0ff570120"
+}

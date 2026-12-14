@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/compile_CharacterSet_conforms_Encodable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a8cd58e532c067608d037ff272082231b5b90cc5680563673ecade48943ac42"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/compile_CharacterSet_controlCharacters",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b711a8bd183e025e010e378e773177fc0d9cdd12a3983d558a72b5cfd678259b"
+}

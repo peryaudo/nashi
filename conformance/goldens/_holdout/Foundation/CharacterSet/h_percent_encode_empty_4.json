@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/h_percent_encode_empty_4",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "%7A%C3%B8"
+    },
+    {
+      "key": "reference",
+      "kind": "value",
+      "value": "%7A%C3%B8"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "823cf35987f36fa623b17187afb3873ed6a0b3b0b7a9a2144c3639c4b6789773"
+}

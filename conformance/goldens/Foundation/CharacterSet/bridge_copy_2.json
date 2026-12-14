@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CharacterSet/bridge_copy_2",
+  "records": [
+    {
+      "key": "bridgeIsMutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyIsMutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "snapshotMembership",
+      "kind": "value",
+      "value": [false, false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3370ed81373f179989809ecca85cf1d974c4208944831ab61fcfdf2c278c8409"
+}

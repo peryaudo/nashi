@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/remove_string_1",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "532b6e9dd3ab4678d62dd194dcf14889d6245df86872ad890bbadb5a945c1d88"
+}

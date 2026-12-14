@@ -1,0 +1,24 @@
+{
+  "probe": "Foundation/CharacterSet/domain_capitalizedLetters",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [453, 453],
+        [456, 456],
+        [459, 459],
+        [498, 498],
+        [8072, 8079],
+        [8088, 8095],
+        [8104, 8111],
+        [8124, 8124],
+        [8140, 8140],
+        [8188, 8188]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05ec277c7ece4fc32c95e7e0bdb5ed27466fcccea027a002f1bf80b80c241c45"
+}

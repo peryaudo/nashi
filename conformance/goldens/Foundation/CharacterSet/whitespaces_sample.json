@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/whitespaces_sample",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [true, false, true, true]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [true, false, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68b92bdb739706208ee2b901785e85706cbc808d511dcb364659c63f25ee9f76"
+}

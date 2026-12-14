@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/compile_CharacterSet_illegalCharacters",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3c00beae88496893e34c1df0f2d1a18fba9ebf12aae4a318a107b95365b2508"
+}

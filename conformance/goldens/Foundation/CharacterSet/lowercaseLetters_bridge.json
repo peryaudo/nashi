@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/lowercaseLetters_bridge",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "357b9c2fd3d320c6a78f2060b1e02629dec1b8f568093a73707f8ec31adaaf2f"
+}

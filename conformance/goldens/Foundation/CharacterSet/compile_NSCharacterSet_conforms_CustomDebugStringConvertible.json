@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/compile_NSCharacterSet_conforms_CustomDebugStringConvertible",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0af2fc2f824e630f09db1cd109a6206428d1d53ff9f78c8a40068edf758048bc"
+}

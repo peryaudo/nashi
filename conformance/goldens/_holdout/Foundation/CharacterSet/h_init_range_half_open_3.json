@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/h_init_range_half_open_3",
+  "records": [
+    {
+      "key": "endpoints",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b458138cffe83994027e7c532bd59166945689847e8a8076a12976d36fd11d90"
+}

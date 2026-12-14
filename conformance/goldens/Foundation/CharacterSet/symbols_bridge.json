@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/symbols_bridge",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1732a3bc8584b94af77a5f75567f1a8744f91ab3a89745a500f2afa1fda1c18"
+}

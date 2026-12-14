@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/urlPathAllowed_bridge",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, false, false, true, true, false, true, false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f010e899479d829f62ed8dfef6773a357256585737db1ae3acbf02a0072434a7"
+}

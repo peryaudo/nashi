@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/subtracting_1",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2ef5957c1b613aa99637382b179a3957dde99bbe5846543b523a782fa6baed3"
+}

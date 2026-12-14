@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/urlFragmentAllowed_sample",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [false, false, false, true, true, true, true, false, false, true, false]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [false, false, false, true, true, true, true, false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "910f890152fa709c392ea8ee88d8b3384683ac8264ab0488958ac814f674d39e"
+}

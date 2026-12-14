@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/h_factory_lowercaseLetters_other_points",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0c9e280204c549d38d7f52d233afb8b97dbd29aa898554de9460ff75ace7461"
+}

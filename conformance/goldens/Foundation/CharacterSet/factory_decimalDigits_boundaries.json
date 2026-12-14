@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/factory_decimalDigits_boundaries",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54b7a6e833f0a049e3c3b717126d5a2bc70d89017c742d21c506370a60aae0a8"
+}

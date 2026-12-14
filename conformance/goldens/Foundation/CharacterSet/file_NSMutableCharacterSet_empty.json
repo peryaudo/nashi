@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/file_NSMutableCharacterSet_empty",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "986291e0b0da395a0c496a69cfe6cecf56519de9160fdb5fc2546747be1af1e6"
+}

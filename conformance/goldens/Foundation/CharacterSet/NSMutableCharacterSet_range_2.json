@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/NSMutableCharacterSet_range_2",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e39c6ffeff498f436ccb59c2eb308279cda80c93167962f7bc469c063744c77c"
+}

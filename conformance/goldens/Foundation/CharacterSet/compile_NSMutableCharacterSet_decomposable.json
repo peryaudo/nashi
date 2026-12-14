@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/compile_NSMutableCharacterSet_decomposable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18df0e163ddfea9e6152877bab4cfff6465c5675bdfd9eed33900a906647d915"
+}

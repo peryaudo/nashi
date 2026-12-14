@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/factory_punctuationCharacters_sample",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, false, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa6ddfb3f2efef546afc6672b6b3725201dfc62ebe9ee38f1c18880b04859e63"
+}

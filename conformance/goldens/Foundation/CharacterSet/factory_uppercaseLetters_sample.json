@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/factory_uppercaseLetters_sample",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, false, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee7c35c738daf7558fe1dcd9f647b4e775209c7d20a413afd74209598a4951ce"
+}

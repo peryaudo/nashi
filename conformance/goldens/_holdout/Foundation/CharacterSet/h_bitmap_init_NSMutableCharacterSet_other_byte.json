@@ -1,0 +1,30 @@
+{
+  "probe": "Foundation/CharacterSet/h_bitmap_init_NSMutableCharacterSet_other_byte",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "exactRoundTrip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [12, 4]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcf43e74cfe418c7618051a005ba8d72575ce2e921ef51e563114380556da412"
+}

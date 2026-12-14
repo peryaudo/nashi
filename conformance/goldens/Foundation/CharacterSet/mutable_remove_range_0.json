@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/mutable_remove_range_0",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a7f113daa7e06efbf10de72886f3bc629ed74f7d765d502e46df6472266ed69"
+}

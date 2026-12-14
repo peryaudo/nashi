@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/whitespaces_boundaries",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb70c9a3afbcf40aa8c205ad3bb277adbf3d44bc3c48a47e6df13214b74f0fe2"
+}

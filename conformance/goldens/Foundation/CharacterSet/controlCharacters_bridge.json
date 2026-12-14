@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/controlCharacters_bridge",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02c8a0a6baf4183853e5146fa4e87195af0d6f3826db4eedcbfae6d4aae4a0c2"
+}

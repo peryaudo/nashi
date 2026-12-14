@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/insert_string_0",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, true, true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1423e1f38074b2a0617f8f82a9bec84220521f9f52356ea93ec3db438c03ff0b"
+}

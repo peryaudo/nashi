@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/lowercaseLetters_boundaries",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "435849240d498ed85a35623eec3adf0212dcb36b04233558f751b244ca1f6c44"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/compile_CharacterSet_conforms_ExpressibleByArrayLiteral",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f39d96291b41cb5f47198194767daa637739c6e71dfb345c7068b534571f9b8"
+}

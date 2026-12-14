@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/long_membership_uint32_max",
+  "records": [
+    {
+      "key": "isMember",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a199e486b4201ca08efac8c546a814323df91987c78ced011f9fd5920c545382"
+}

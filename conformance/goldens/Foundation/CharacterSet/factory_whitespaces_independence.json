@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/factory_whitespaces_independence",
+  "records": [
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7094d9917f867005ac12b03524ea6d91b2ab929931c65ef6c18a6e7e6b6fc7db"
+}

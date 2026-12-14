@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/compile_CharacterSet_insert_charactersIn_closed",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1f1c3536c800ed12796cac80246ab863b9c2753db7e3bca36bd2dd9deb3cd9d"
+}

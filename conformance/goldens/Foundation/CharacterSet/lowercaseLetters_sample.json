@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/lowercaseLetters_sample",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [true, false, false, true]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [true, false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6f726ca92211f950b690a3f576691ae4be05496b88de9ba96097276da1edffc"
+}

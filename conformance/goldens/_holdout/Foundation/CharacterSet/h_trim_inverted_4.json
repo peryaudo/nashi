@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/h_trim_inverted_4",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "cat"
+    },
+    {
+      "key": "reference",
+      "kind": "value",
+      "value": "cat"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57a05cd6b3981b08ad7023d02e02adb4a9e9bdcf7bc57ad9c91976cb07c96c9f"
+}

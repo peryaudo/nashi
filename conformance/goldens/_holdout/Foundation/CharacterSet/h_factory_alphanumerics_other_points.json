@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/h_factory_alphanumerics_other_points",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfe32b9621ebb2f37bebc9d739845cea46dfe35958da43a24e65ef77fcb87655"
+}

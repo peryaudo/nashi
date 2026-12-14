@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/compile_NSMutableCharacterSet_letter",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9a5366944dd94d88cc2304b18591a389dca292e2113385f8acdd1459776c077"
+}

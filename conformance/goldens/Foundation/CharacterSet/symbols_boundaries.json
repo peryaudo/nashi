@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/symbols_boundaries",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c6d00568c33671fc865f224563b192bdbddb071e28b59490ccdfb3a78805f7d"
+}

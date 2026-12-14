@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/controlCharacters_boundaries",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [true, true, true, false, false, false]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [true, true, true, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27b974ca328bb9a0037b29bd4485a1a22a1c76ec5d178e388b9b0e69cfaa1249"
+}

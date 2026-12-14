@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/decode_missing_key",
+  "records": [
+    {
+      "key": "missingKey",
+      "kind": "value",
+      "value": "bitmap"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40df8f06f16c0cd8335363258e03d90637f65bc649fb250275b87a856f557293"
+}

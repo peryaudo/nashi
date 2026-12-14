@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/factory_lowercaseLetters_independence",
+  "records": [
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "604edccae214e12fe7a64d96ffb6c2500468ec35e44ef3d58e386e1933bd3e2b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/h_factory_whitespaces_other_points",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65625ea5642b1e601bf00c0235529d28da7b528b6a8434ddae1813a7e8e6f6e3"
+}

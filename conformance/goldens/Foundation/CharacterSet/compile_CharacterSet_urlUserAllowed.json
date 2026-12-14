@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/compile_CharacterSet_urlUserAllowed",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46cb1e2b8c57fb0a681b76bd90f4dab58a6dd353adbcd8b4b3b6151b44bb21d4"
+}

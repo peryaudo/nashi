@@ -1,0 +1,24 @@
+{
+  "probe": "Foundation/CharacterSet/domain_whitespacesAndNewlines",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [9, 13],
+        [32, 32],
+        [133, 133],
+        [160, 160],
+        [5760, 5760],
+        [8192, 8203],
+        [8232, 8233],
+        [8239, 8239],
+        [8287, 8287],
+        [12288, 12288]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84390c70141c80982470445540de7fe1de820f4badd1795284abeda3d96be85d"
+}

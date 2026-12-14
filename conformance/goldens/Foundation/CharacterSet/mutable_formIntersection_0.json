@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/mutable_formIntersection_0",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, true, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7900528b648ec027b8a26467d814fffb5b11ab0179087a36857228a5ff2b8c6"
+}

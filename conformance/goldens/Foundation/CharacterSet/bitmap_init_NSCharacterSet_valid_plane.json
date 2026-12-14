@@ -1,0 +1,32 @@
+{
+  "probe": "Foundation/CharacterSet/bitmap_init_NSCharacterSet_valid_plane",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, true, false, true]
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 16385
+    },
+    {
+      "key": "exactRoundTrip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [12, 2],
+        [8192, 1],
+        [16065, 1]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa73c4cae732fc5ca717df485e76cf6f26b0d2f5e5a5ae5ea26e46ddbc7f876e"
+}

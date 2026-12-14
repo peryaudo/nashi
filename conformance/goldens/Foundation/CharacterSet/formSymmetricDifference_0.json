@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/formSymmetricDifference_0",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef85cdd497a3be77ec57aa8d3062d86e8702f93ba3e87c7f9474f562b6f32e3c"
+}

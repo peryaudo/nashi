@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/whitespacesAndNewlines_bridge",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "038bfb4bf23e701bcc17537228e484e0cd73275772406539e4b188dc5bd769dc"
+}

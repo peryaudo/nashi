@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/compile_NSMutableCharacterSet_illegal",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f809d4e4c24564a21c07d96269cd3b13f60904a14d51da3f4959f9be7fd42af"
+}

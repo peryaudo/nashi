@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/decomposables_sample",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [false, false, false, true, false, true, false]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [false, false, false, true, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3054edee23bc7e15a98f5c04694818c79728974f6ac083ca4495cf450fde4a09"
+}

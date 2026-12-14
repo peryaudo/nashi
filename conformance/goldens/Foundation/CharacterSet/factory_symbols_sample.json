@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/factory_symbols_sample",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53609443f82284141681022af992b073617ee71ca73fb8bf3e20944c92d4c9e3"
+}

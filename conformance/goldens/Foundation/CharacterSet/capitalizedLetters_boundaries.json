@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/capitalizedLetters_boundaries",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f2705127ce574c0a72307831aebf25d0ce3433104217535d6b75b74f91a53f6"
+}

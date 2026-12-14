@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/compile_nsstring_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7cd089e4b1aeec6a6a130d6813bd7128cb357682ffadfe922773b082b1410ef"
+}

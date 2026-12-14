@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/factory_newlines_sample",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "726acb4c4315bf1d2eb0a68d856c2618355983cf70ec65ecf73a2e851fad1893"
+}

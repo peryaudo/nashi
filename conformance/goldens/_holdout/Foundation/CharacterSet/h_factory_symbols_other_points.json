@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/h_factory_symbols_other_points",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8338199eb36860c3ff4df6997eff773f27a96a1f79833f45cfe3bae5a23c672"
+}

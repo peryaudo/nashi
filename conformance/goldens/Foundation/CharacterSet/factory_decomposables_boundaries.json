@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/factory_decomposables_boundaries",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8705128a2abd7c482b67f58194c821f9cf5be149b60852ebbc46d4fe0ca50e5"
+}

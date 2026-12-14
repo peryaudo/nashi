@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/percent_encode_empty_3",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "%61%C3%A9"
+    },
+    {
+      "key": "reference",
+      "kind": "value",
+      "value": "%61%C3%A9"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ac9c82ed16e2a8edddc527a66c800f6d9c7037c2250139c381f31171bb1ab58"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/factory_whitespacesAndNewlines_independence",
+  "records": [
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "635add533a3d0125510b87d89ef5b6a6a752c251b6877491002603cde718d323"
+}

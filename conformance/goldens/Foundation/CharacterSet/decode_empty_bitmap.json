@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/decode_empty_bitmap",
+  "records": [
+    {
+      "key": "bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "containsNUL",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "437ff4311fd63f80d3e6d64030732a61b45fe86289d702fa5a6c5db5ae4328d0"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/h_file_CharacterSet_another_extension",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1bbb5daa27aa0ebea49381fd4e0aa5c1c2f5d90ab7aba8be9cba1c9010c3859"
+}

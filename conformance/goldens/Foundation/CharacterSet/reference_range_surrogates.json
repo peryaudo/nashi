@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/reference_range_surrogates",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, false, true, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c33cf6358774b62a9f7f170a9bee5fdad01c429f95bc90337bae25cd48f49a8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/factory_illegalCharacters_sample",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, false, false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3342d225cebc3e6176b00bc9ede09d08cba9393d7b98037e7177e76b77ef4a8b"
+}

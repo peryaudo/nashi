@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/factory_uppercaseLetters_independence",
+  "records": [
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "333f455feb3f07571067f4cb93dbdc928b475dc110d0ad9460da6815c5f9eafc"
+}

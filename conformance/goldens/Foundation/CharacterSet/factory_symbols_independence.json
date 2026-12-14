@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/factory_symbols_independence",
+  "records": [
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cca6a7652cb981073e720a711eb57270c3965e36af388cab9f127a399822d3a2"
+}

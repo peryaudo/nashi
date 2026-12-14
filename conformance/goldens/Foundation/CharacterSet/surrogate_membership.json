@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CharacterSet/surrogate_membership",
+  "records": [
+    {
+      "key": "high",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "low",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scalar",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c04b1c63a4adc5e2ccea8c733a64dabc79c382a08b361312f13297756521c5d1"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/insert_range_half_open_0",
+  "records": [
+    {
+      "key": "endpoints",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f52db906fffa638b14004e229996f2895f95cdaa84f4a882c6f011d146c5c927"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/description_3",
+  "records": [
+    {
+      "key": "containsAddressMarker",
+      "kind": "value",
+      "value": [false, false, false, false, true, true, true, true]
+    },
+    {
+      "key": "stableText",
+      "kind": "value",
+      "value": ["<CFCharacterSet Bitmap>", "<CFCharacterSet Bitmap>", "<CFCharacterSet Bitmap>", "<CFCharacterSet Bitmap>", null, null, null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2557e7215669720117a2ca2e7ac5ab18d2b0878fc8b7e30451f0a215fb5eeae0"
+}

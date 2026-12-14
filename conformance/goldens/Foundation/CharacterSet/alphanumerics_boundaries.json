@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/alphanumerics_boundaries",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [false, false, false, false, true, false]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [false, false, false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bbb97bae913e6913a696f2df1df988b4cc61cd08041119a7c711f62ef42d78b"
+}

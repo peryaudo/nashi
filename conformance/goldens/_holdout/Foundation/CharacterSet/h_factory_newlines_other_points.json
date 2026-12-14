@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/h_factory_newlines_other_points",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d05bf420ccf471e2f576458b81f2ad8998616e3efeb9f0894563d75b0205902e"
+}

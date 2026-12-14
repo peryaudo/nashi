@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/factory_whitespacesAndNewlines_boundaries",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89bd83ec840702472bf7040cd92c260175fa94a1345e418c45288065308cb669"
+}

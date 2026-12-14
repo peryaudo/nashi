@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/h_update_scalar_3",
+  "records": [
+    {
+      "key": "member",
+      "kind": "value",
+      "value": 98
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9469aefa19b222ed1b9e7f5f0af44cc48564b80bc0d22fa05dcfc3deb71cc8e5"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CharacterSet/reference_equality_0",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "anyHashableBridge",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07e89d0b528d00f8f011471fc2e6a1c41d3c422f54df97fa1dbf1c7930a77de2"
+}

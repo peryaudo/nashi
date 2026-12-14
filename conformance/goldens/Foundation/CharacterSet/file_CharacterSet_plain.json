@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/file_CharacterSet_plain",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "378c6e46c0abcbb638c224b032532993f089407a7b77fb9927326b999f405266"
+}

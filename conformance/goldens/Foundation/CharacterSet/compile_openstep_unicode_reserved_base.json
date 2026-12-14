@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/compile_openstep_unicode_reserved_base",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 62464
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e69f0d3d9b959951fb337586c79450fb4a9535a5a206a0c7d99a196867d4ecd"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/factory_decimalDigits_independence",
+  "records": [
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "176f3879d17b610685abd6946b5ab5726bbed57b498d68c7d946f62e6e05260a"
+}

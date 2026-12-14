@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/alphanumerics_bridge",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8c8a8da6cc31b4fb9f518c795b0d50ae0c45e7723d2e95cbbfe6d0832aeec40"
+}

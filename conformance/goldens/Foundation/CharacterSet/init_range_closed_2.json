@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/init_range_closed_2",
+  "records": [
+    {
+      "key": "endpoints",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "381554b354864cb559a03e93baac3ad5ff0bb0be06d9b960224e18b77a14a51f"
+}

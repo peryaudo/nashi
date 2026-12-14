@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/capitalizedLetters_sample",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "644b5f9f282fc172e797e088a4b8f5bffa3f3841bca3d7ad4ce7e8ced1bfffd4"
+}

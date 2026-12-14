@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/factory_capitalizedLetters_sample",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f61187b55eeed7d2cea723acf0aca680d612e7fb9a70c724a3d5ffc576361b9b"
+}

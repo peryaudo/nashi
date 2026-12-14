@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CharacterSet/lone_surrogate_string",
+  "records": [
+    {
+      "key": "inputUTF16",
+      "kind": "value",
+      "value": [55357]
+    },
+    {
+      "key": "highSurrogate",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replacement",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9da0413ccfcdddc55f97a31c2ea776910306b87438c475dc76f987f5a8c503b"
+}

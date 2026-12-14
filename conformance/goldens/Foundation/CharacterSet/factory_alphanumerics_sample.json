@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/factory_alphanumerics_sample",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2022f9653fc32cea785c129d4675ed3b081382d1119397b0c811740c2e2044ba"
+}

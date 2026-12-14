@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/file_NSMutableCharacterSet_missing",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f14f4a4b5597be0e23f2de5076335999d610180511353b7fd1e77352903907ad"
+}

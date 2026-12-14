@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/h_factory_uppercaseLetters_other_points",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0728b0692746651ebc31fabc218eb5902b1889a34b7ba346135e6d7210904d6c"
+}

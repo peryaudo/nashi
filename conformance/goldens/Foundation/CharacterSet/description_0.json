@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/description_0",
+  "records": [
+    {
+      "key": "containsAddressMarker",
+      "kind": "value",
+      "value": [false, false, false, false, true, true, true, true]
+    },
+    {
+      "key": "stableText",
+      "kind": "value",
+      "value": ["<CFCharacterSet Empty>", "<CFCharacterSet Empty>", "<CFCharacterSet Empty>", "<CFCharacterSet Empty>", null, null, null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eefeda7859aac56e0b62d6c54e053a1a70c213dabd324e0346411ae0c12c34e0"
+}

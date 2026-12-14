@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/factory_decomposables_independence",
+  "records": [
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d76556f5cd4b572babcc242b356967c8f20578f7294729f2bc714fb16b3abddd"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/nonBaseCharacters_boundaries",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e23d71db4013120a55a9566db3d1adf5dde4cabde519fbba77e45db49a47258"
+}

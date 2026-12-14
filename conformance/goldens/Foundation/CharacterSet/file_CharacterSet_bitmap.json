@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/file_CharacterSet_bitmap",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d16bff4e65e9e9a35ee02ec1c432d116076a102074a0e25ab3bf334a3e54be5b"
+}

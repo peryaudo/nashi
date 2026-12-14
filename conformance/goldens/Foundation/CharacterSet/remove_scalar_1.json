@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/remove_scalar_1",
+  "records": [
+    {
+      "key": "member",
+      "kind": "value",
+      "value": 97
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b43621374409a99ce0a025a0b5db0fb241aeff647d2dbde100488799780ccf5"
+}

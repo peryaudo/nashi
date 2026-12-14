@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/uppercaseLetters_boundaries",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "deee6eedab6661cab2a2298dcd670aa67192cae4172457380f8cc4cbb7e18436"
+}

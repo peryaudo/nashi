@@ -1,0 +1,24 @@
+{
+  "probe": "Foundation/CharacterSet/domain_urlUserAllowed",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [33, 33],
+        [36, 36],
+        [38, 46],
+        [48, 57],
+        [59, 59],
+        [61, 61],
+        [65, 90],
+        [95, 95],
+        [97, 122],
+        [126, 126]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d93fef54a1086ee42704414aed99c2f955778eaeca67367e520f9e8b082f5a7"
+}

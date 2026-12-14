@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/newlines_bridge",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d00607e7e62d978d237723157597dd15fd2f8fc0399edbb4f15413ea1c4b67b2"
+}

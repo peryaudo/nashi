@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/uppercaseLetters_bridge",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, false, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2bf06884c0024d043dce9e0afb9ec722b0be2ac83f64d8d196a56e5d5cbdaf1a"
+}

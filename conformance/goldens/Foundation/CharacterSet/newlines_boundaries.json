@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/newlines_boundaries",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80065985f887d7083992b61c2b29d434d69d80b0f830f3796e89edffa8ebc454"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/decimalDigits_sample",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [true, true, false, true]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [true, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f782440d7daa8115c49355de4a6bd4d566abb68217a64d389659e552e19bd745"
+}

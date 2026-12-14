@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CharacterSet/h_search_non_bmp_4",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "reference",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "backwards",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "bounded",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6db734307dcc5a231862812e6ecaa97a56ed3351ddca53fc750418e141341ab6"
+}

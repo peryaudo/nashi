@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/nonBaseCharacters_bridge",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0dc0b05883e1b849702641bc06b3132a6b189048177012ec3b6d70c7140fc2e2"
+}

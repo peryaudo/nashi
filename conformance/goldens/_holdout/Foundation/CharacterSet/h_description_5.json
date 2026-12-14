@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/h_description_5",
+  "records": [
+    {
+      "key": "containsAddressMarker",
+      "kind": "value",
+      "value": [false, false, false, false, true, true, true, true]
+    },
+    {
+      "key": "stableText",
+      "kind": "value",
+      "value": ["<CFCharacterSet Items(U+0078 U+0079)>", "<CFCharacterSet Items(U+0078 U+0079)>", "<CFCharacterSet Items(U+0078 U+0079)>", "<CFCharacterSet Items(U+0078 U+0079)>", null, null, null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1163b3a2d145630dbea646a034acf5ea7b54d078c26f74981020d8b9ae4f3419"
+}

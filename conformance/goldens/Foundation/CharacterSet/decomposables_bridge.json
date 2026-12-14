@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/decomposables_bridge",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, false, false, true, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f0d47debe0a2691d975b868601827b1bf79572960d468357dc04496d06ac9d7"
+}

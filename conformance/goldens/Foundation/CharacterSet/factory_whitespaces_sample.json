@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/factory_whitespaces_sample",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, false, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9d4dea9e9a5c7019e0953b547d659e67694d0847e96de4b7933c1dab3abfa61"
+}

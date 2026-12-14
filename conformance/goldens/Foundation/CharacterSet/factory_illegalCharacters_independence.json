@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/factory_illegalCharacters_independence",
+  "records": [
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5d208ac408c4c4989fb4aebbd62b097017eaddd7dd3a07fa261046adbdd2a6e"
+}

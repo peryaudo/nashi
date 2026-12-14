@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/compile_NSMutableCharacterSet_addCharacters_in_nsrange",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9faeb496b243e687224a20bd11d8b59ffb596c68a4f4ea9b39a204a8cf0245d0"
+}

@@ -1,0 +1,37 @@
+{
+  "probe": "Foundation/CharacterSet/h_keyed_archive_5",
+  "records": [
+    {
+      "key": "objectKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "classes",
+      "kind": "value",
+      "value": [
+        ["NSCharacterSet", "NSObject"]
+      ]
+    },
+    {
+      "key": "supportsSecureCoding",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba49c6b31e2b2199378d8f41b4b792514b8322172ed8512bc8259e5b3674b9f5"
+}

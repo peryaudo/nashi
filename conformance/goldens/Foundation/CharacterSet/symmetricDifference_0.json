@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/symmetricDifference_0",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18e118f4b0dfee931ca5b217bfcfbb53ddd2ae2463a5512276d09e4da5b1d674"
+}

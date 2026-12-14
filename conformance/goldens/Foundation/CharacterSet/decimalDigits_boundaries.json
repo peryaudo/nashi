@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/decimalDigits_boundaries",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1eb9784b129379e58635cb879a2d795c6db76c0789a37a54a181274dec1fa0cb"
+}

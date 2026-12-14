@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/nonBaseCharacters_sample",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [true, true, false, true]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [true, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de98f187707bb1f80ccc48a5e77908bbab86a1b6021ea8cb95d76c30450c0ada"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/illegalCharacters_bridge",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, false, false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48f400f4bdbf988eed96f7143df398750e73dc1c074859d41c408da63b18f29f"
+}

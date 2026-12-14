@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CharacterSet/bitmap_layout_6",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 139280
+    },
+    {
+      "key": "planes",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    },
+    {
+      "key": "referenceMatches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02f0871130fc33140eecb566b531a5aa6ce8fec19053011d8e348e44c1052917"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/bridge_mutated_factory",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "035c3bf68a35d4963a8a5f8fc2ed08a861acb330bbf700f4b312f4d3ef2751e9"
+}

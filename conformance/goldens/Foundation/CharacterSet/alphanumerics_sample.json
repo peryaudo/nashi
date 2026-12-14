@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/alphanumerics_sample",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58bfb123b140b7b8f48f45153e226174aec0ea3f6f1acccf61d552ce3a2b0fc8"
+}

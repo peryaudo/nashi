@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/h_file_NSCharacterSet_another_extension",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5944b4eeab8ae0d286ef1c09322c0b9a6eebed987759f2b90f423b0bffd6f80e"
+}

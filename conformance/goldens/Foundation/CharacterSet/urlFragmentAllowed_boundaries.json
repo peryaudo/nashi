@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/urlFragmentAllowed_boundaries",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4756e10f627b6f3120ad7576c591d626fca3452849161c02f617f1cb6d7abc1c"
+}

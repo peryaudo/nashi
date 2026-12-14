@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/value_string_0",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a90e21fe04a87b29bbbff40a7fade6ac11b8d264a50e71de0a50a1f07eb17dc"
+}

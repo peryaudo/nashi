@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/urlPathAllowed_sample",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [false, false, false, true, true, false, true, false, false, true, false]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [false, false, false, true, true, false, true, false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1d8fc0a7b45fe6bdbe4cb1e298eee5d4086626c867c56d610e84202b9df8e28"
+}

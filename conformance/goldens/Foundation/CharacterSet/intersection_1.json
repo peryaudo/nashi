@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/intersection_1",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d8ec345be543ce7ac4022884f12f268803f02908bc02e37c8dfc9647362644b"
+}

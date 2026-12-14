@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/h_factory_decomposables_other_points",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "281334b6a02576748481dedcb455eeb2c49ccd584c5eeadf2876412c5e7a0d79"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/letters_sample",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [true, true, true, false]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [true, true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2966c818cf671ce9bb48339c20785a5d74f4a84de5ef6463d856ec721481949f"
+}

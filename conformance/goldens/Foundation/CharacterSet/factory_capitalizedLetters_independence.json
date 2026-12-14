@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/factory_capitalizedLetters_independence",
+  "records": [
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8c1f21dbb9222ee14e54a221260f9822320a53ff3ab6132bf818f70de8a9fdb"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/trim_inverted_0",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "abc"
+    },
+    {
+      "key": "reference",
+      "kind": "value",
+      "value": "abc"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "231707bf9175c3341582bee6295534c42501164cb55f00aca781b76bd8a6e8d4"
+}

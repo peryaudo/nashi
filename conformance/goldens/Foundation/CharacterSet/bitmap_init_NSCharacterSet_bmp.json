@@ -1,0 +1,30 @@
+{
+  "probe": "Foundation/CharacterSet/bitmap_init_NSCharacterSet_bmp",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, true, false, false]
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "exactRoundTrip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [12, 2]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17ed7694cf650f898cc027be7bd43266d58d68ccee2edd215122c316dbb0d2f6"
+}

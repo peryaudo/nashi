@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/controlCharacters_sample",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [true, true, false, true]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [true, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6ad87406ffdb8c5383d99feadd5b4d53441f671802e98c17ee5b66be5544c38"
+}

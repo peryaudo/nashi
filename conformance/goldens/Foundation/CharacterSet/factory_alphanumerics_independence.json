@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/factory_alphanumerics_independence",
+  "records": [
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88e6aae615897d5975e8285314fc86a4d4584556bfa4c43b7d67a243a6f4deed"
+}

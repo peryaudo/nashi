@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/compile_NSCharacterSet_capitalizedLetters",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81b31e7fa22efb1e7f72b54d3533847a22e5e1bf03f0b5a9ecab414ffcaf5d93"
+}

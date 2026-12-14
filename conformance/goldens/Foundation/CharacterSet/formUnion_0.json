@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/formUnion_0",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afb2845e42ec7464a78ed17ae8692237dade13a763b50ec7f2e7ac8611b0d3df"
+}

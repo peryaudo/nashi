@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/factory_lowercaseLetters_sample",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04a656d0985e0138a601495f47365cff34e75de0c92bf06834124142c9f9819e"
+}

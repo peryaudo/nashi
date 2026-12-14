@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/factory_alphanumerics_boundaries",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a84ae339d42bc2493b9576c34fb517bcb87b11d6a283937fff0f0db897eff60d"
+}

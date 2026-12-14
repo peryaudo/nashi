@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CharacterSet/h_equality_3",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "distinctCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed33c1a6747e03e15229dadf5b7b18544ac9f62ebff2c5d2b81dfd485dd90739"
+}

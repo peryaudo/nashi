@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/h_split_empty_4",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": ["zzcat!!"]
+    },
+    {
+      "key": "reference",
+      "kind": "value",
+      "value": ["zzcat!!"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a15d92b5a18ce90d0583b15585dfc807d59491c32aaf1044b38aa0e26ecc5449"
+}

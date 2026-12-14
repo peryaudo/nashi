@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/decomposables_boundaries",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b79d4a5aeb249b8b185bbb42b6d2929fb89226e6e21e3e53b77d81794ab27e83"
+}

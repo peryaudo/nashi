@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/invert_mutating_1",
+  "records": [
+    {
+      "key": "inverse",
+      "kind": "value",
+      "value": [false, true, true, true]
+    },
+    {
+      "key": "doubleInversion",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d57c22161632e47975bc1d0db8266f51cb6335d4297fe419fbc7d3787ba1e84"
+}

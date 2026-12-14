@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/h_factory_illegalCharacters_other_points",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e58f53b05be7386fcf530d4c340c4d29a00f9829c7e29acaf3b1f9837fdb2231"
+}

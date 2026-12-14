@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/compile_string_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7b81fce8e85a1ab5a2ef70380104be2ff5ca39f9d0836942b04cbec7635dfe9"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/uppercaseLetters_sample",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [true, false, true, true]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [true, false, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b91850ee055c6709aae9a71a09adf1699d5fed31227c7a7f6313293f7a821065"
+}

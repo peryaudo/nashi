@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/decimalDigits_bridge",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0001d49287b8b31936b19e70e62774d0a9d063a8641be88281e281269a1a339"
+}

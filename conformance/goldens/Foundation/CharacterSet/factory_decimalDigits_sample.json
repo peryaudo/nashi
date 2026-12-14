@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/factory_decimalDigits_sample",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab99875b350c6c229cd0c1840e7fb87d9661deefaa6281a83ae81a66077bdf4f"
+}

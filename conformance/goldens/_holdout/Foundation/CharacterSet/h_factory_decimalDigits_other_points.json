@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/h_factory_decimalDigits_other_points",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f20773d626672e5858433038eb887527a944b469f495acb8b50762044244d707"
+}

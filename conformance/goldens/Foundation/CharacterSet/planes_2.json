@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/planes_2",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [true, true, true, true, true, false, false]
+    },
+    {
+      "key": "reference",
+      "kind": "value",
+      "value": [true, true, true, true, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17a34dc30a73feaf4a7260b5868881567189ad0d5db0ee5e05f09e12b38fe9b2"
+}

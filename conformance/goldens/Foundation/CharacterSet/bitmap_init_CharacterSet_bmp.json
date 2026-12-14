@@ -1,0 +1,30 @@
+{
+  "probe": "Foundation/CharacterSet/bitmap_init_CharacterSet_bmp",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, true, false, false]
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "exactRoundTrip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [12, 2]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d29787c96d9999f4250503e8624b1950a2f3d9531edf088266a5334f1d05d06"
+}

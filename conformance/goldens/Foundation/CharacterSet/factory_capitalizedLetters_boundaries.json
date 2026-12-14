@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/factory_capitalizedLetters_boundaries",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae5598d20ed782ef29766a701a02c6e263c8e1650953ad7dab1688947ca035c1"
+}

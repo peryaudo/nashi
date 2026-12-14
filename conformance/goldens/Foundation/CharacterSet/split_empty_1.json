@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/split_empty_1",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": ["abc"]
+    },
+    {
+      "key": "reference",
+      "kind": "value",
+      "value": ["abc"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9511eef313dcbc6bcb328fbe4c66edd49cf42be3d93a3807d548c4a2494c5ace"
+}

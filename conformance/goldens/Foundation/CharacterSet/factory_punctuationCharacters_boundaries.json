@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/factory_punctuationCharacters_boundaries",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2017146d3aa86e32384909ca6626b440af05d9edad6fcc49318ec31365dad813"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/h_factory_punctuationCharacters_other_points",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd8b3082597489d3333fcfceb69f8cc4eb5d42d4371879e95b695126bafdd73c"
+}

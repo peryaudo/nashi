@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/compile_CharacterSet_whitespacesAndNewlines",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e50d98ea40ae02622762305f88177e0ecdf77bc4594cc1c3ecea69aa94b90cd9"
+}

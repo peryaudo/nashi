@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/factory_nonBaseCharacters_sample",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f2a09ed2f5cab070d0847ee3c1d4debc3bad041f76c4d7ab1f18e22198d0e2b"
+}

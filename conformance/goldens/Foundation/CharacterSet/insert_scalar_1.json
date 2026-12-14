@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CharacterSet/insert_scalar_1",
+  "records": [
+    {
+      "key": "inserted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "member",
+      "kind": "value",
+      "value": 97
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08e73da52e1a289e7641676ac7c555b711f03c31debf025acf05e36a7307b6ca"
+}

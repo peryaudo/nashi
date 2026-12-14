@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/full_scalar_range",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1112064
+    },
+    {
+      "key": "inverseEmpty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d70a88294d1030ab8d108b3ef983bf83337502f1042e5a6a1f282080e87e2748"
+}

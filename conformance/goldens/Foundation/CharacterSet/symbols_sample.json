@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/symbols_sample",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [true, true, false, true]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [true, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea5d0271de02e4e82f15dd4fae6f550bb3c364a002d2c14d518af649907f435e"
+}

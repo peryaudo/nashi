@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/factory_decomposables_sample",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, false, false, true, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e84f24f400ec16975ad894bf25e95f69356a52cc03ce09468cff0269af1b9ace"
+}

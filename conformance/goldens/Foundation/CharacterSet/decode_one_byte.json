@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/decode_one_byte",
+  "records": [
+    {
+      "key": "bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "containsNUL",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1216128a7f3cbaa4f6e0cc2178b75899bb66f13ce84dfea6283f5f1521ae3f15"
+}

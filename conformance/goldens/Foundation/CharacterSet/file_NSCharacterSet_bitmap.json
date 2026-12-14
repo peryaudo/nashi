@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/file_NSCharacterSet_bitmap",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab6e5cdaf532092287cfa374a50df0e1ee1ec861c1576bc7549234651f4b562a"
+}

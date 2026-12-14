@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/whitespacesAndNewlines_sample",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [true, true, false, true]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [true, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10c4c60088d2b133f9874789ee3e5a6a84699515c25d65219b7533ae92c6d637"
+}

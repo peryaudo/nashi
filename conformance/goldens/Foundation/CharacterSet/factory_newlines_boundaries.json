@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/factory_newlines_boundaries",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7fea844ad7196226f4b7d42efbad823476e7e81db5767c4bb99969399dff6834"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/compile_CharacterSet_insert_charactersIn_half_open",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5beea390d3a5dddfd11e80c89693eb321d695305bdc5b3b8855d600c58757ba8"
+}

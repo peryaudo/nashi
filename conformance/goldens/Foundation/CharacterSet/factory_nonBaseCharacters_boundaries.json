@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/factory_nonBaseCharacters_boundaries",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "704afb4cb2344b394b0309a464152689058ef3ef277e634b2b4c1db138528651"
+}

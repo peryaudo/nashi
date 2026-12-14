@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/h_insert_range_closed_3",
+  "records": [
+    {
+      "key": "endpoints",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6b49245922f5aeae4c7e2461e8a27d2681b4265473687824a9f701ebcb540da"
+}

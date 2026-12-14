@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/urlHostAllowed_boundaries",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "450007cbafdc415c03dda435abefdfc7e3b5243f4b1429e26665381949d6402d"
+}

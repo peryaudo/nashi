@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/factory_symbols_boundaries",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c8acc753beb9a4f84f00b0bb210c94ad69cfd5ff03d40da28dd3382e51b32c0"
+}

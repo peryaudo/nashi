@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/remove_range_half_open_1",
+  "records": [
+    {
+      "key": "endpoints",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a10c099f3b3c6c474a803d4d32e55c27468cebd64334c6f1f3db9e5e27aeef00"
+}

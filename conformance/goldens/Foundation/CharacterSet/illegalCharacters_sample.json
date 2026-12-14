@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/illegalCharacters_sample",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [false, false, false, false, true, false]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [false, false, false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2c07d6daef048003f83aedf2a6657f7d09f16f3f8a2ce4168abd0c447550637"
+}

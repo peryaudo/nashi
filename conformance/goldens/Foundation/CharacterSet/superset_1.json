@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CharacterSet/superset_1",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reference",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b34d0ef6047ffdaa2c6249f33552384212406150b14aab0c0e4fb306ba70c7a"
+}

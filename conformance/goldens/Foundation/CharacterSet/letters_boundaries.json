@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/letters_boundaries",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [false, false, false, false, true, false]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [false, false, false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e85ae92ef5956092896c0d15288f924db67824ec3670f3c97b1820b3e9387bd"
+}

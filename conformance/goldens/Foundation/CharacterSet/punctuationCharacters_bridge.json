@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/punctuationCharacters_bridge",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, false, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6c78cc20292065839ef3bcaa2f0bb4af3daaae2dfd2f9c30f9cd54a38531541"
+}

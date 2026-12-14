@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/letters_bridge",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01c38f6c6e9f3a57f02732e9c48a1da6b2cdae304753af54c74a91e83cf69906"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/factory_newlines_independence",
+  "records": [
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3d9bbc6b7115b75cd4aad477e8cdd10a9c947de3b84ccd07f4daa1766835475"
+}

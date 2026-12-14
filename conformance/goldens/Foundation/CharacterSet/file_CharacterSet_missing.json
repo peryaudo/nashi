@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/file_CharacterSet_missing",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7252a7fe327f92c76d0d5d2bec8338a872b14069b2a60291216ee7311da82dc"
+}

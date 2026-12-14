@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/compile_CharacterSet_remove_charactersIn_closed",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "326e91cbd9250a8d7bf5ec6aa4923f3e0c540f6e1c524000a201456ed4fb4f4e"
+}

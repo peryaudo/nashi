@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/factory_punctuationCharacters_independence",
+  "records": [
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52f40a70f93be4c800a2ba50e80c91e5d57404c040dd2db7903693780c997fc0"
+}

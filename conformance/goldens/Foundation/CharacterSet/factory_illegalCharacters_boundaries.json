@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/factory_illegalCharacters_boundaries",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1d157f65f46f2c7dc281b7cbb08d06bffe6c53e40b64bfd470dbba7437e80eb"
+}

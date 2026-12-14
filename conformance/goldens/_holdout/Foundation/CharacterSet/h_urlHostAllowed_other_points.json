@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/h_urlHostAllowed_other_points",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [true, true, true, true, true, false, false]
+    },
+    {
+      "key": "referenceProperty",
+      "kind": "value",
+      "value": [true, true, true, true, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f5f707df90f09bbe3714bfd917503532142939c69d03bb5d97f6f632e21263d"
+}
