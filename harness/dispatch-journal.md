@@ -17,7 +17,7 @@ Launched sessions record the role, item (null outside an item), tool and
 rule message. Worker refusals use the event name `worker-hook-rejection`
 and have a unique `rejection_id`. New records include a session ID when
 the hook event supplies one. New records can include `command` for
-implementers, the planner and the harness monitor. They omit it when a
+implementers and the harness monitor. They omit it when a
 holdout rule refused the call or the command names a holdout path.
 For roles that may refer to holdout probes by bare name, `command_shape`
 contains recognized program names and option spellings, with operands and

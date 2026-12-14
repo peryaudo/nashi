@@ -5910,6 +5910,16 @@ class DispatcherWatchTest(Scratch):
                 self.assertEqual(row["command_shape"], "grep -nE")
                 self.assertNotIn(path, json.dumps(row))
 
+    def test_rebase_hint_failure_keeps_blocking_verdict(self):
+        result = self.worker_hook("grep -nE '^<<<<<<<' api-docs/assigned.json",
+                                  NASHI_REBASE_PATHS=json.dumps([["api-docs/assigned.json"]]))
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("pretool: cannot suggest a rebase command (TypeError)", result.stderr.splitlines())
+        rule = "during a rebase resolution, use a quoted search pattern or a literal sed range and assigned files"
+        self.assertTrue(result.stderr.strip().endswith(rule))
+        record, = self.events()
+        self.assertEqual(record["message"], rule)
+
     def test_rebase_hint_for_quoted_path_is_admitted_from_root(self):
         worktree = Path(self.root, ".worktrees", ITEM.replace("/", "_"))
         path = "api-docs/It's a [file].json"
@@ -5978,12 +5988,15 @@ class DispatcherWatchTest(Scratch):
             self.assertNotIn("command", record)
             self.assertNotIn(HELD, json.dumps(record))
 
-    def test_planner_hook_records_safe_command(self):
-        command = "git push origin main"
+    def test_planner_hook_records_program_and_options(self):
+        identifier = "synthetic_probe_identifier"
+        command = "git --no-pager push --force origin " + identifier
         result = self.worker_hook(command, role="planner")
         self.assertEqual(result.returncode, 2, result.stderr)
         record, = self.events()
-        self.assertEqual((record["role"], record["command"]), ("planner", command))
+        self.assertEqual((record["role"], record["command_shape"]), ("planner", "git --no-pager --force"))
+        self.assertNotIn("command", record)
+        self.assertNotIn(identifier, json.dumps(record))
 
     def test_worker_hook_withholds_bare_names_for_roles_with_holdout_access(self):
         synthetic_name = "synthetic_probe_identifier"

@@ -1474,7 +1474,7 @@ def record_rejection(event, role, message):
         inp = event.get("tool_input")
         command = inp.get("command") if tool == "Bash" and isinstance(inp, dict) else None
         # A command can name a probe without naming its path.
-        command_roles = {"implementer", PLANNER, HARNESS_MONITOR}
+        command_roles = {"implementer", HARNESS_MONITOR}
         full_command = role in command_roles and os.environ.get("NASHI_ROLE") in command_roles
         if full_command and "§7.4" not in message and "holdout" not in message.casefold():
             cwd = event.get("cwd")
@@ -1540,7 +1540,7 @@ def main():
         if "NASHI_REBASE_PATHS" in os.environ and str(error).startswith("during a rebase resolution"):
             try:
                 hint = rebase_read_hint(event, role)
-            except (OSError, ValueError, KeyError) as hint_error:
+            except Exception as hint_error:  # A diagnostic cannot change the refusal verdict.
                 sys.stderr.write(f"pretool: cannot suggest a rebase command ({type(hint_error).__name__})\n")
         sys.stderr.write(f"REJECTED by .claude/hooks/pretool.py: {error}{hint}\n")
         record_rejection(event, role, error.journal_message)
