@@ -7,7 +7,8 @@ The lint jobs start at once and run beside everything else; the build comes firs
 modules the change affects, public and holdout (tools/conform --changed), with the smoke list
 conformance/SMOKE.txt when a foundational path changed. The self-tests of a tool run when the
 change touches the tools (TOOL_PATHS) and with FULL=1; the unit tests run when the change touches
-what the package's tests build or read (UNIT_PATHS) and with FULL=1; nothing else narrows a run. Any number of
+what the package's tests build or read (UNIT_PATHS) and with FULL=1. Fuzz self-checks run after
+the build for changes under fuzz/ or to tools/conform, and with FULL=1. Any number of
 runs may execute at once, one in each worktree. Prints the seconds and the machine's CPU
 utilization of each phase, and writes them to .build/check-phases.json, which harness/land reads.
 
@@ -54,9 +55,11 @@ TOOL_TESTS = ["python3 -B tools/api-usage/Tests/test_coverage.py", "tools/gen-re
               "python3 harness/tests/test_api_docs_merge.py", "python3 harness/tests/test_lines_merge.py", "python3 harness/tests/test_appends_merge.py", "python3 harness/tests/test_adr_number.py", "python3 harness/tests/test_adr_purpose.py", "python3 harness/tests/test_long_run.py", "python3 harness/tests/test_next_work.py", "python3 harness/tests/test_oracle_goldens.py", "python3 harness/tests/test_findings_holdout.py", "python3 harness/tests/test_holdout_names_check.py", "python3 harness/tests/test_r2_exists.py", "python3 harness/tests/test_quarantined_probe_repair.py", "python3 harness/tests/test_thirdparty_similarity.py", "python3 harness/tests/test_dispatch.py", "python3 harness/tests/test_profiler.py",
               "python3 harness/tests/test_role_handoffs.py", "python3 harness/tests/test_flaky_tests.py",
               "python3 -B harness/tests/test_module_cache.py",
+              "python3 -B harness/tests/test_check.py",
               "python3 harness/tests/test_build_tools_silent.py",
               "python3 oracle/OracleHost/pytests/test_run.py", "tools/conform --selftest"]
 TOOLCHAIN_TESTS = ["python3 toolchain/tests/test_fetch.py", "python3 toolchain/tests/test_build.py", "python3 toolchain/acceptance/runner-tests/test_run.py"]
+FUZZ_TESTS = "python3 -B -m unittest discover -s fuzz/minimize/tests"
 # A change below these runs the smoke list: probes sampled across all modules.
 FOUNDATIONAL = re.compile(r"(Sources/ObjCRuntime/|Sources/NashiRuntime/|toolchain/|conformance/ProbeKit/|tools/comparator/|tools/conform$|tools/gen-registry$|tools/build$)")
 MODULE = re.compile(r"(?:Sources|conformance/probes|conformance/holdout|conformance/goldens(?:/_holdout)?|conformance/regressions)/([A-Za-z][A-Za-z0-9_]*)/")
@@ -81,8 +84,27 @@ def apply_quarantine(results, entries):
             yield command, status, output
 
 
-def git(*args):
-    return subprocess.run(["git", "-C", WT] + list(args), capture_output=True, text=True).stdout
+def fuzz_checks(root, changed, full):
+    if not full and not any(path.startswith("fuzz/") or path == "tools/conform" for path in changed):
+        return []
+    directory = os.path.join(root, "fuzz")
+    if os.path.islink(directory):
+        raise ValueError("fuzz must be a real directory")
+    modules = []
+    with os.scandir(directory) as entries:
+        for entry in entries:
+            if entry.name.startswith(".") or entry.is_file(follow_symlinks=False):
+                continue
+            if not entry.is_dir(follow_symlinks=False) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", entry.name):
+                raise ValueError(f"invalid fuzzer directory {entry.name!r}")
+            if entry.name != "minimize":
+                modules.append(entry.name)
+    return [FUZZ_TESTS] + [f"tools/conform --fuzz {module} --check" for module in sorted(modules)]
+
+
+def git(*args, check=False):
+    return subprocess.run(["git", "-C", WT] + list(args), capture_output=True, text=True,
+                          errors="surrogateescape", check=check).stdout
 
 
 def cpu():
@@ -142,7 +164,13 @@ def main():
         return 0
     full = bool(os.environ.get("FULL"))
     base = git("merge-base", "main", "HEAD").strip() or "HEAD"
-    changed = sorted(set(git("diff", "--name-only", base).split()) | set(git("ls-files", "--others", "--exclude-standard").split()))
+    try:
+        tracked = git("diff", "--name-only", "--no-renames", "-z", base, check=True)
+        untracked = git("ls-files", "-z", "--others", "--exclude-standard", check=True)
+    except subprocess.CalledProcessError as error:
+        print(f"make check: git {error.cmd[3]} failed (status {error.returncode})", file=sys.stderr)
+        return 1
+    changed = sorted((set(tracked.split("\0")) | set(untracked.split("\0"))) - {""})
     with_probes = {name for name in os.listdir(os.path.join(WT, "conformance", "probes"))}
     modules = sorted({m.group(1) for m in map(MODULE.match, changed) if m} & with_probes)
     smoke = full or any(FOUNDATIONAL.match(path) for path in changed)
@@ -151,6 +179,11 @@ def main():
     after_build = [SUITES] if full or any(UNIT_PATHS.match(path) for path in changed) else []
     if full or any(path.startswith(("tools/api-usage/", "apps/", "docs/api-usage.md")) for path in changed):
         after_build.append(API_USAGE)
+    try:
+        after_build += fuzz_checks(WT, changed, full)
+    except (OSError, ValueError) as error:
+        print(f"make check: cannot plan fuzz self-checks: {error}", file=sys.stderr)
+        return 1
     probes = None
     if modules or smoke:
         branch = git("symbolic-ref", "--short", "-q", "HEAD").strip()

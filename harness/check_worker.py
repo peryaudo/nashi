@@ -17,6 +17,7 @@ SCRIPT = r"(?:tools|harness|\.claude/hooks|harness/git-hooks)/[\w.+-]+"
 MODULE = r"[A-Za-z][A-Za-z0-9_]*"
 SMOKE = r" --smoke conformance/SMOKE\.txt"
 PROBES = rf"tools/conform(?:{SMOKE}| --changed {MODULE}(?:,{MODULE})*(?:{SMOKE})?(?: --area {MODULE}/{MODULE})?)"
+FUZZ = rf"tools/conform --fuzz {MODULE} --check"
 
 
 class Unavailable(Exception):
@@ -62,8 +63,10 @@ def validate(commands, check):
              *check["LINT"], *check["TOOL_TESTS"], *check["TOOLCHAIN_TESTS"]}
     if flaky := check.get("flaky_tests"):
         fixed.add(flaky.VALIDATE)
+    if "FUZZ_TESTS" in check:
+        fixed.add(check["FUZZ_TESTS"])
     for command, lines in commands.items():
-        if command in fixed or re.fullmatch(PROBES, command) or script_lint(command, lines):
+        if command in fixed or re.fullmatch(PROBES, command) or re.fullmatch(FUZZ, command) or script_lint(command, lines):
             continue
         if not any(command.startswith(prefix) and re.fullmatch(SCRIPT, command[len(prefix):])
                    for prefix in (check["PYTHON_CHECK"], check["BASH_CHECK"])):

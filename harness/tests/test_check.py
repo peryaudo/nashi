@@ -1,0 +1,89 @@
+# SPDX-License-Identifier: Apache-2.0
+from contextlib import redirect_stdout
+import io
+import os
+from pathlib import Path
+import runpy
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "harness"))
+CHECK = runpy.run_path(str(ROOT / "tools/check"))
+from check_worker import UnknownCommand, validate
+
+TESTS = "python3 -B -m unittest discover -s fuzz/minimize/tests"
+COMBINE = "tools/conform --fuzz Combine --check"
+FOUNDATION = "tools/conform --fuzz Foundation --check"
+
+
+class FuzzChecks(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.fuzz = self.root / "fuzz"
+        (self.fuzz / "minimize" / "tests").mkdir(parents=True)
+        (self.fuzz / "Combine").mkdir()
+
+    def plan(self, *paths, full=False):
+        return CHECK["fuzz_checks"](self.root, paths, full)
+
+    def test_combine_change(self):
+        self.assertEqual(self.plan("fuzz/Combine/Generator.swift"), [TESTS, COMBINE])
+
+    def test_new_module_is_planned_even_without_check_script(self):
+        (self.fuzz / "Foundation").mkdir()
+        self.assertEqual(self.plan("fuzz/Foundation/Interpreter.swift"), [TESTS, COMBINE, FOUNDATION])
+
+    def test_conform_change(self):
+        self.assertEqual(self.plan("tools/conform"), [TESTS, COMBINE])
+
+    def test_unrelated_change(self):
+        self.assertEqual(self.plan("Sources/Combine/Publisher.swift", "tools/conform-notes"), [])
+
+    def test_full_check(self):
+        self.assertEqual(self.plan(full=True), [TESTS, COMBINE])
+
+    def test_listing_distinguishes_directories_from_files_and_preserves_case(self):
+        (self.fuzz / "combine").mkdir()
+        (self.fuzz / ".cache").mkdir()
+        (self.fuzz / "README.md").touch()
+        self.assertEqual(self.plan("tools/conform"), [TESTS, COMBINE, "tools/conform --fuzz combine --check"])
+
+    def test_invalid_entries_fail_planning(self):
+        for name, create in (
+            ("Alias", lambda path: path.symlink_to(self.fuzz / "Combine")),
+            ("Pipe", os.mkfifo),
+            ("README.md", Path.mkdir),
+        ):
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as root:
+                directory = Path(root) / "fuzz"
+                directory.mkdir()
+                create(directory / name)
+                with self.assertRaisesRegex(ValueError, f"invalid fuzzer directory {name!r}"):
+                    CHECK["fuzz_checks"](root, ["tools/conform"], False)
+
+    def test_failure_replay_accepts_only_command_shape(self):
+        validate({TESTS: [], COMBINE: []}, CHECK)
+        with self.assertRaises(UnknownCommand):
+            validate({COMBINE + " && false": []}, CHECK)
+
+    def test_failed_fuzzer_fails_check_and_names_module(self):
+        def git(*args, **options):
+            return {"merge-base": "base\n", "diff": "fuzz/Combine/Generator.swift\0", "ls-files": ""}[args[0]]
+
+        def phase(name, commands, phases):
+            return [(command, int(command == COMBINE), "") for command in commands]
+
+        main = CHECK["main"]
+        output = io.StringIO()
+        with patch.dict(main.__globals__, WT=self.root, git=git, phase=phase,
+                        HoldoutNames=lambda root: None, failed_output=lambda command, body, held: body), \
+             patch("os.listdir", return_value=[]), patch.dict("os.environ", {"FULL": ""}), redirect_stdout(output):
+            self.assertEqual(main(), 1)
+        self.assertIn("make check: FAILED (status 1): tools/conform --fuzz Combine --check", output.getvalue().splitlines())
+
+
+if __name__ == "__main__":
+    unittest.main()
