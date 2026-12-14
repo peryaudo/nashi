@@ -37,8 +37,9 @@ The baseline used the official toolchain's Foundation on Linux (PROMPT.md §7.6)
 With `Foundation/NSCoding` in `conformance/TARGET_AREAS.txt`, the same probes now
 exercise Nashi's Foundation on the target (PROMPT.md §6.3).
 The public conformance run (`make conform FILTER=Foundation/NSCoding`) reported
-`Foundation/NSCoding: public 610/610 PASS` on the Nashi target at `ba9a5fed0`. It
-covers the baseline probes, the Y3 class getter probes, the later collection and value coding probes
+`Foundation/NSCoding: public 614/614 PASS` on the Nashi target. It covers the
+baseline probes, the Y3 class getter probes, the Y15 secure coding and string
+subclass probes, the later collection and value coding probes
 (Y16–Y19), and the six file archive probes (Y1), including `y1_file_invalid_root`
 and `y1_file_corrupt_member`. It also covers the secure coding flag
 transitions and setter preconditions in S11 and the WritingOptions raw-value
@@ -1532,12 +1533,22 @@ and in Y18 also `init(coder:)` ([Cg]).
   subclass and its base and record the returned type, payload and error.
   The first subclass inherits secure coding from `NSError`. The second
   inherits it from an application class that adopts `NSSecureCoding`.
+  Both archives record the expected subclass, superclass and `NSObject`.
+  Both secure reads return nil with error 4864. Together with the renamed
+  class cases above, these observations support checking that the class
+  declares secure coding itself, regardless of the archive's class-name
+  mapping or superclass list. Nashi applies this check to the resolved
+  class along with the allowed-class and true-value checks. Built-in
+  concrete classes that support secure archives declare that support
+  on the class itself.
 
   `y15_string_inherited_character_plain` and
   `y15_string_inherited_character_mapped` archive a leaf string subclass
   that inherits `character(at:)` from an application superclass with its
   own UTF-16 storage. They record the class names written, whether the string
   appears as a property-list leaf and whether the write failed.
+  Both writes succeed and store the text as a property-list string without
+  writing a class record.
 
   A separate probe, `y15_error_empty_user_info`, securely round-trips
   `NSError` itself. With nil, empty and one-entry user info, the decoded
@@ -2139,8 +2150,8 @@ These cases lack direct observations. The inputs that would settle them are name
   dictionaries in the archives from `y15_error_empty_user_info`. Nashi
   writes a null reference for both.
 - Y18. Record the base `encode(_:)` of data and `decodeData()` with only
-  the sequential value methods overridden. Nashi uses the byte primitives
-  for that fallback. For the unkeyed array, record the bytes of the first
+  the sequential value methods overridden. As in D4, Nashi requires
+  concrete unkeyed coders to override both methods. For the unkeyed array, record the bytes of the first
   call for an empty and a two-member array. Replay both through
   `init(coder:)`, then try a negative count and a nil member. Also try
   clearing a mutable array in the count encoder. Nashi

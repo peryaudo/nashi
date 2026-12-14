@@ -1143,6 +1143,8 @@ static NSInteger compareUnits(NSString *one, NSString *other) {
 
 @implementation NSMutableDictionary
 
++ (BOOL)supportsSecureCoding { return YES; }
+
 + (instancetype)allocWithZone:(struct _NSZone *)zone {
     if (self == [NSMutableDictionary class]) {
         return [_NashiMutableDictionary allocWithZone:zone];

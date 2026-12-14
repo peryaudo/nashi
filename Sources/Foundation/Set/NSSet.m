@@ -861,6 +861,8 @@ static NSSet *adding(NSSet *set, const id *others, NSUInteger otherCount) {
 
 @implementation NSMutableSet
 
++ (BOOL)supportsSecureCoding { return YES; }
+
 + (instancetype)allocWithZone:(struct _NSZone *)zone {
     if (self == [NSMutableSet class]) {
         return [_NashiMutableSet allocWithZone:zone];
@@ -980,6 +982,8 @@ _Bool _NashiInsertCountedMember(NSCountedSet *set, id object, NSInteger count) {
 }
 
 @implementation NSCountedSet
+
++ (BOOL)supportsSecureCoding { return YES; }
 
 - (instancetype)init {
     return [self initWithCapacity:0];

@@ -29,6 +29,8 @@
     BOOL _wide;
 }
 
++ (BOOL)supportsSecureCoding { return YES; }
+
 - (instancetype)init {
     return [super init];
 }

@@ -6,6 +6,8 @@ import ObjectiveC
 
 @objc(NSUnitInformationStorage)
 open class UnitInformationStorage: Dimension, @unchecked Sendable {
+    open override class var supportsSecureCoding: Bool { true }
+
     open override class func baseUnit() -> Self {
         baseOfOwnClass()
     }

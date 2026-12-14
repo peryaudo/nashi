@@ -55,8 +55,10 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
     `tools/conform --filter Foundation/NSCoding --results .build/coding-review/results2 --no-write`
     reported `public 562/562 PASS`. Both secure subclass probes and both bounded
     multiplicity probes pass. The target now reads back merged counts above
-    `UInt32.max` in binary and XML. The upper limit and the effect of the secure
-    coding override alone remain open in [Y19 and Y15](spec/Foundation/NSCoding.md#not-probed).
+    `UInt32.max` in binary and XML. The upper limit remains open in
+    [Y19](spec/Foundation/NSCoding.md#not-probed). The later
+    [Y15 observations](spec/Foundation/NSCoding.md#y-what-the-archives-of-other-classes-hold-class-names-and-exception-names)
+    compare inherited and explicit secure-coding support.
 - 2026-12-08 `Foundation/PropertyList` (baseline; 697 public and 177 holdout probe files, goldens of item commit e8c400a3c): 248 public probes are FAIL or TRAP on Linux against the toolchain's Foundation, by the first letter of the memo item: compile 7, b 4, e 3, l 17, m 21, o 23, p 70, q 30, r 23, s 17, t 8, v 1, w 23, x 1 (`compile` the stream writer, the two obsolete methods, `NSPropertyListErrorMinimum` and `NSPropertyListErrorMaximum`, the `BitwiseCopyable` conformances; 133 differ from the golden only in the error's `localizedDescription`). The target run in `Foundation/PropertyListListing` below resolves these baseline failures.
 - 2026-12-12 `Foundation/ValueClasses` (listed on the target).
   `harness/limited make conform FILTER=Foundation/ValueClasses` reported

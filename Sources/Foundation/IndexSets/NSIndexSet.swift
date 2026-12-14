@@ -508,6 +508,8 @@ internal func indexSetDescription(_ set: NSIndexSet) -> NSString {
 
 @objc(NSMutableIndexSet)
 open class NSMutableIndexSet: NSIndexSet {
+    open override class var supportsSecureCoding: Bool { true }
+
     @objc(addIndex:)
     open func add(_ value: Int) {
         NSIndexSet.requireBelowNotFound(value, member: "NSMutableIndexSet.add(_:)")

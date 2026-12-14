@@ -727,6 +727,8 @@ NSArray *_NashiNewArray(const id *objects, NSUInteger count) {
 
 @implementation NSMutableArray
 
++ (BOOL)supportsSecureCoding { return YES; }
+
 + (instancetype)allocWithZone:(struct _NSZone *)zone {
     if (self == [NSMutableArray class]) {
         return [_NashiMutableObjectArray allocWithZone:zone];

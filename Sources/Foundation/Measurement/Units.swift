@@ -482,6 +482,8 @@ private final class PredefinedTemperature: UnitTemperature, @unchecked Sendable 
 // NSCoding.md Y10. Each of these dimensions has a linear base converter.
 @objc(NSUnitAngle)
 open class UnitAngle: Dimension, @unchecked Sendable {
+    open override class var supportsSecureCoding: Bool { true }
+
     private static let base = UnitAngle(symbol: "°", coefficient: 1, specifier: 256)
     @objc open class var degrees: UnitAngle { base }
 
@@ -491,6 +493,8 @@ open class UnitAngle: Dimension, @unchecked Sendable {
 
 @objc(NSUnitArea)
 open class UnitArea: Dimension, @unchecked Sendable {
+    open override class var supportsSecureCoding: Bool { true }
+
     private static let base = UnitArea(symbol: "m²", coefficient: 1, specifier: 512)
     @objc open class var squareMeters: UnitArea { base }
 
@@ -500,6 +504,8 @@ open class UnitArea: Dimension, @unchecked Sendable {
 
 @objc(NSUnitEnergy)
 open class UnitEnergy: Dimension, @unchecked Sendable {
+    open override class var supportsSecureCoding: Bool { true }
+
     private static let base = UnitEnergy(symbol: "J", coefficient: 1, specifier: 3074)
     @objc open class var joules: UnitEnergy { base }
 
@@ -509,6 +515,8 @@ open class UnitEnergy: Dimension, @unchecked Sendable {
 
 @objc(NSUnitFrequency)
 open class UnitFrequency: Dimension, @unchecked Sendable {
+    open override class var supportsSecureCoding: Bool { true }
+
     private static let base = UnitFrequency(symbol: "Hz", coefficient: 1, specifier: 4096)
     @objc open class var hertz: UnitFrequency { base }
 
@@ -518,6 +526,8 @@ open class UnitFrequency: Dimension, @unchecked Sendable {
 
 @objc(NSUnitPower)
 open class UnitPower: Dimension, @unchecked Sendable {
+    open override class var supportsSecureCoding: Bool { true }
+
     private static let base = UnitPower(symbol: "W", coefficient: 1, specifier: 1792)
     @objc open class var watts: UnitPower { base }
 
@@ -527,6 +537,8 @@ open class UnitPower: Dimension, @unchecked Sendable {
 
 @objc(NSUnitPressure)
 open class UnitPressure: Dimension, @unchecked Sendable {
+    open override class var supportsSecureCoding: Bool { true }
+
     private static let base = UnitPressure(symbol: "N/m²", coefficient: 1, specifier: -1)
     @objc open class var newtonsPerMetersSquared: UnitPressure { base }
 
@@ -536,6 +548,8 @@ open class UnitPressure: Dimension, @unchecked Sendable {
 
 @objc(NSUnitSpeed)
 open class UnitSpeed: Dimension, @unchecked Sendable {
+    open override class var supportsSecureCoding: Bool { true }
+
     private static let base = UnitSpeed(symbol: "m/s", coefficient: 1, specifier: 2304)
     @objc open class var metersPerSecond: UnitSpeed { base }
 
@@ -545,6 +559,8 @@ open class UnitSpeed: Dimension, @unchecked Sendable {
 
 @objc(NSUnitVolume)
 open class UnitVolume: Dimension, @unchecked Sendable {
+    open override class var supportsSecureCoding: Bool { true }
+
     private static let base = UnitVolume(symbol: "L", coefficient: 1, specifier: 2816)
     @objc open class var liters: UnitVolume { base }
 

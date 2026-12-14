@@ -226,6 +226,13 @@ open class NSKeyedUnarchiver: NSCoder {
     private func accepts(_ cls: AnyClass) -> Bool {
         guard secure else { return true }
         guard let allowed else { return false }
+        // Y15. The resolved class must opt in, including when reached by name mapping.
+        let support = sel_registerName("supportsSecureCoding")
+        if let superclass = class_getSuperclass(cls),
+           let method = class_getClassMethod(cls, support),
+           method == class_getClassMethod(superclass, support) {
+            return false
+        }
         return matchesAllowedClass(cls, allowed: allowed)
             && (cls as? NSSecureCoding.Type)?.supportsSecureCoding == true
     }
@@ -265,19 +272,7 @@ open class NSKeyedUnarchiver: NSCoder {
               let info = objects.object(at: Int(uid.value)) as? NSDictionary,
               let name = info.object(forKey: "$classname") as? String,
               !name.utf8.contains(0) else { return nil }
-        guard let mapped: AnyClass = self.class(forClassName: name) ?? Self.class(forClassName: name) else {
-            return objc_lookUpClass(name)
-        }
-        // Y15. For a name-only substitution, require the error subclass to
-        // declare secure coding itself. accepts(_:) checks the returned flag.
-        if secure, mapped is NSError.Type, mapped != NSError.self,
-           info.object(forKey: "$classes") == nil {
-            let support = sel_registerName("supportsSecureCoding")
-            if class_getClassMethod(mapped, support) == class_getClassMethod(NSError.self, support) {
-                return nil
-            }
-        }
-        return mapped
+        return self.class(forClassName: name) ?? Self.class(forClassName: name) ?? objc_lookUpClass(name)
     }
 
     open override func decodeObject(forKey key: String) -> Any? {
