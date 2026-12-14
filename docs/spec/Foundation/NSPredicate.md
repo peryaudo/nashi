@@ -499,6 +499,11 @@ substituted predicates, a compound built from comparison expressions, and a subq
 at and around its equality boundary. The protected set also covers independent bindings and
 array filtering with a bound predicate. See `conformance/holdout/`.
 
+Public probes also exercise binding a compound built from a variable expression
+and a parsed clause, and filtering immutable and mutable ordered sets with a
+bound predicate. The protected set covers binding a constructed compound with
+other inputs. See `conformance/holdout/`.
+
 ## Not probed
 
 The repaired inputs still need oracle values. The compile probes
