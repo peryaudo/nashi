@@ -24,6 +24,18 @@ class Steps:
     def kept_branch(self, slug):
         return False
 
+    def prepare_resume(self, directory, kept):
+        pass
+
+    def resume_from(self, directory, kept):
+        return ("Spec and probes" if self.path.stem == "area" else "Work"), {}
+
+    def repaired_start(self):
+        pass
+
+    def completed(self, phase, directory, points, work_result):
+        pass
+
     def branch_changes(self, directory, paths):
         return False
 

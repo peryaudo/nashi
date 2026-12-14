@@ -65,6 +65,10 @@ def read_answer(out, validate, parse_json):
     return answer, None
 
 
+class HarnessDefect(Stuck):
+    """A flow command or service failed to supply a usable result."""
+
+
 class Driver:
     def __init__(self, name, item):
         self.name, self.item = name, item
@@ -74,18 +78,27 @@ class Driver:
         self.flow_commit = None
         self.children = {}
         self.sessions = set()
+        self.journal = None
+        self.previous_failure = ""
+        self.old_checkpoint = None
+        self.start_repaired = False
+        self.state_dir = Path(os.environ.get("NASHI_STATE_DIR") or ROOT / "harness/state")
 
     def log(self, text):
         stamp = datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
         with (self.run_dir / "log").open("a", encoding="utf-8", errors="backslashreplace") as log:
             log.write(f"{stamp} {text}\n")
 
-    def start_git(self, directory, *args, exits=(0,)):
-        done = subprocess.run(["git", *args], cwd=ROOT / directory, capture_output=True,
-                              text=True, errors="replace", timeout=10)
+    def start_git(self, directory, *args, exits=(0,), data=None, binary=False):
+        try:
+            done = subprocess.run(["git", *args], cwd=ROOT / directory, capture_output=True,
+                                  input=data, text=not binary, errors=None if binary else "replace", timeout=10)
+        except (OSError, subprocess.TimeoutExpired) as error:
+            raise HarnessDefect(f"git {' '.join(args)} could not run: {error}") from error
         if done.returncode not in exits:
-            raise Stuck(f"git {' '.join(args)} failed (exit {done.returncode}): "
-                        + self.common.utf16_tail(done.stderr.strip()))
+            stderr = done.stderr.decode(errors="replace") if binary else done.stderr
+            raise HarnessDefect(f"git {' '.join(args)} failed (exit {done.returncode}): "
+                                + self.common.utf16_tail(stderr.strip()))
         return done
 
     def kept_branch(self, slug):
@@ -109,6 +122,86 @@ class Driver:
             meta.setdefault("start_rebases", []).append(dict(before=before, after=after))
 
         self.update_metadata(append_rebase)
+
+    def patch_id(self, directory):
+        diff = self.start_git(directory, "diff", "main...HEAD", binary=True).stdout
+        patch = self.start_git(directory, "patch-id", "--stable", data=diff, binary=True).stdout.strip()
+        if not diff and not patch:
+            return ""
+        match = re.fullmatch(rb"([0-9a-f]{40}|[0-9a-f]{64}) (?:[0-9a-f]{40}|[0-9a-f]{64})", patch)
+        if not match:
+            raise HarnessDefect("git patch-id --stable gave no valid patch-id for the branch diff")
+        return match[1].decode()
+
+    def branch_evidence(self, directory):
+        with (ROOT / ".git/nashi-main.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_SH)
+            patch = self.patch_id(directory)
+            # A clean rebase preserves authorship and messages. A new commit
+            # can leave the diff unchanged, including an explicitly empty commit.
+            commits = self.start_git(directory, "log", "--reverse", "-z",
+                                     "--format=%at%x00%an%x00%ae%x00%B", "main..HEAD", binary=True).stdout
+        return patch, self.resume.fingerprint(commits)
+
+    def prepare_resume(self, directory, kept):
+        if not kept or self.journal is None:
+            return
+        previous = self.journal.previous
+        end = previous and previous["end"]
+        if end and end["kind"] == "item":
+            self.previous_failure = end["failure"]
+        if self.journal.reason != "no phase record":
+            return
+        dates = self.start_git(directory, "log", "--format=%at %ct", "main..HEAD").stdout.split()
+        legacy = self.resume.legacy_checkpoint(self.state_dir / "history", self.item, self.name,
+                                               self.goal, list(map(int, dates)))
+        if legacy:
+            self.old_checkpoint = self.branch_evidence(directory), legacy
+
+    def resume_from(self, directory, kept):
+        if self.journal is None:
+            return self.resume.PHASES[self.name][0], {}
+        patch, commits = self.branch_evidence(directory) if kept else ("", "")
+        if self.old_checkpoint and not self.start_repaired:
+            evidence, (failure, result) = self.old_checkpoint
+            if evidence == (patch, commits):
+                self.journal.previous = dict(
+                    flow=self.name, end=dict(kind="outside", failure=failure),
+                    completed=dict(phase="Review", goal=self.goal_digest, patch=patch, commits=commits,
+                                   open=[], work_result=result))
+                self.log("recovered completed Review from the latest legacy run")
+        phase, reason, completed = self.journal.choose(kept, self.goal_digest, patch, commits, repaired=self.start_repaired)
+        for skipped in self.resume.PHASES[self.name] + ("Land",):
+            if skipped == phase:
+                break
+            self.log(f"skipped {skipped}: {reason}")
+        self.log(f"start from {phase}: {reason}")
+        self.update_metadata(lambda meta: meta.update(start_phase=phase, start_reason=reason))
+        return phase, completed
+
+    def repaired_start(self):
+        self.start_repaired = True
+        if self.journal is not None:
+            self.journal.invalidate(self.resume.PHASES[self.name][0])
+
+    def completed(self, phase, directory, points, work_result):
+        if self.journal is None or phase not in self.resume.PHASES[self.name]:
+            return
+        if points and self.names_holdout(directory, "\n".join(points)):
+            raise Stuck("an open goal point names a holdout probe")
+        patch, commits = self.branch_evidence(directory)
+        self.journal.checkpoint(phase, self.goal_digest, patch, commits, points, work_result)
+        self.log(f"completed phase {phase} goal {self.goal_digest} patch-id {patch or '(empty)'}")
+
+    def finish_journal(self, result):
+        if self.journal is None:
+            return
+        status = result["status"]
+        kind = result.pop("_end_kind", None)
+        if kind is None:
+            kind = ("landed" if status == "landed" else
+                    "outside" if status in ("blocked", "conflict-limit", "waiting-for-oracle") else "item")
+        self.journal.finish(kind, result.pop("_end_failure", result["reason"]))
 
     def branch_changes(self, directory, paths):
         """Whether the committed branch diff from main touches any of these paths."""
@@ -190,6 +283,10 @@ class Driver:
         argv = [AGENT_RUN, role]
         if schema is not None:
             argv.extend(["--schema", self.common.compact(schema)])
+        if role == "implementer" and self.previous_failure:
+            body, newline, item_line = task.rpartition("\n")
+            task = f"{body}{newline}Previous run's failure:\n{self.previous_failure}\n{item_line}"
+            self.previous_failure = ""
         first = None
         while True:
             before = self.protected_state() if role == "implementer" and self.name != "nightly" else None
@@ -213,7 +310,7 @@ class Driver:
             if not reason:
                 return answer
             if first is not None:
-                raise Stuck(f"the {role} gave no answer twice (first: {first}, second: {reason})")
+                raise HarnessDefect(f"the {role} gave no answer twice (first: {first}, second: {reason})")
             first = reason
             body, newline, item_line = task.rpartition("\n")
             task = f"{body}{newline}The previous session gave no valid answer ({reason}).\n{item_line}"
@@ -223,10 +320,10 @@ class Driver:
             child = subprocess.Popen(argv, cwd=ROOT, env=self.env, stdin=subprocess.PIPE,
                                      stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         except OSError as error:
-            raise Stuck(f"could not start {argv[1]}: {error}") from error
+            raise HarnessDefect(f"could not start {argv[1]}: {error}") from error
         self.sessions.add(child)
         try:
-            out, err = child.communicate(task.encode())
+            out, err = child.communicate(task.encode("utf-8", "backslashreplace"))
         finally:
             self.sessions.discard(child)
         return child.returncode, out, err
@@ -239,6 +336,9 @@ class Driver:
 
     def command(self, name, directory, command, capture):
         path = self.step_output(name)
+        # Direct runs can reuse their output directory and step numbers.
+        path.with_suffix(".judge.out").unlink(missing_ok=True)
+        path.with_suffix(".judge.units.json").unlink(missing_ok=True)
         argv = ["bash", "-c", command]
         result = {}
         with path.open("wb") as out:
@@ -330,6 +430,8 @@ class Driver:
             return [future.result() for future in futures]
 
     def phase(self, title):
+        if self.journal is not None:
+            self.journal.invalidate(title)
         self.log("phase " + title)
 
     def workflow(self, name, args):
@@ -346,6 +448,8 @@ class Driver:
             if revision.returncode:
                 raise Stuck(f"could not resolve main: {revision.stderr.strip()}")
             self.flow_commit = revision.stdout.strip()
+            if self.name != "nightly":
+                self.resume = self.load_helper("phase_resume")
             self.common = self.load_helper("flow_common")
             self.checkout_env = self.load_helper("checkout_env").checkout_env
             self.holdout_names = self.load_helper("holdout_names").HoldoutNames
@@ -391,7 +495,12 @@ class Driver:
             tmp.replace(path)
 
     def record_flow_commit(self):
-        self.update_metadata(lambda meta: meta.update(flowCommit=self.flow_commit))
+        def update(meta):
+            meta["flowCommit"] = self.flow_commit
+            meta.pop("start_phase", None)
+            meta.pop("start_reason", None)
+
+        self.update_metadata(update)
 
     def run(self, args, startup_error):
         self.run_dir.mkdir(parents=True, exist_ok=True)
@@ -401,6 +510,12 @@ class Driver:
             (self.run_dir / name).unlink(missing_ok=True)
         self.log(f"flow commit {self.flow_commit or 'unavailable'}")
         try:
+            if self.name != "nightly":
+                if not hasattr(self, "resume"):
+                    self.resume = self.load_helper("phase_resume")
+                self.journal = self.resume.Journal(self.state_dir, self.item, self.name)
+                self.goal = args["goal"]
+                self.goal_digest = self.resume.goal_hash(self.goal)
             self.record_flow_commit()
             if startup_error is not None:
                 raise Stuck(startup_error)
@@ -408,13 +523,16 @@ class Driver:
             result = dict(status="blocked", item=self.item, reason=str(error))
             if self.name != "nightly":
                 result["branch"] = "item/" + self.slug
+            self.finish_journal(result)
             line = json.dumps(result, separators=(",", ":"))
         else:
             (self.run_dir / "pid").write_text(str(os.getpid()))
             signal.signal(signal.SIGTERM, self.stop)
             signal.signal(signal.SIGINT, self.stop)
             self.log(f"run {self.name} {self.common.compact(args)}")
-            line = self.common.compact(self.execute(args))
+            result = self.execute(args)
+            self.finish_journal(result)
+            line = self.common.compact(result)
         tmp = target.with_suffix(".json.tmp")
         tmp.write_text(line + "\n", encoding="utf-8")
         tmp.replace(target)
@@ -431,6 +549,8 @@ class Driver:
                 result = dict(status="failed", item=self.item, reason=reason)
             else:
                 result = dict(status="stuck", item=self.item, branch="item/" + self.slug, reason=reason)
+                if isinstance(error, HarnessDefect):
+                    result["_end_kind"] = "outside"
         return result
 
 

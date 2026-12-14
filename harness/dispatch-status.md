@@ -15,7 +15,9 @@ without consulting the queue, processes or load itself.
   `phase`, integer elapsed `minutes`, and boolean `alive`. A run can remain
   listed after it ends. `ended_unrecorded` is then true. `last` is the
   last log line, truncated to 200 characters. Missing log text gives empty
-  strings for `phase` and `last`.
+  strings for `phase` and `last`. Once the item driver selects the first
+  phase after Start, `start_phase` and `start_reason` give that phase and
+  the reason it began there. [Item flow result](item-result.md).
 - `runnable` gives item IDs in queue order. `held` maps IDs to display
   strings in dispatcher local time (`HH:MM`) or `until released`. An item
   can appear in both.

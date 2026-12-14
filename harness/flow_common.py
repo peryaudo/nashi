@@ -229,14 +229,33 @@ class ItemStart:
         if self.codex_checks is None:
             self.codex_checks = {"long-run": CodexCheck(LONG_RUN_PATHS), "resume": CodexCheck(RESUME_PATHS)}
 
-    def finish(self, status, reason):
+    def finish(self, status, reason, *, kind=None, failure=None):
         result = dict(status=status, item=self.item, branch=f"item/{self.slug}", reason=reason)
+        if kind:
+            result["_end_kind"] = kind
+        if failure:
+            result["_end_failure"] = failure
         if self.planner:
             result["forPlanner"] = self.planner
         raise Finished(result)
 
-    def stuck(self, reason):
-        self.finish("stuck", reason)
+    def stuck(self, reason, *, failure=None):
+        self.finish("stuck", reason, failure=failure)
+
+    def defect(self, reason):
+        self.finish("stuck", reason, kind="outside")
+
+    def resume_from(self):
+        phase, completed = self.steps.resume_from(self.wt, self.kept)
+        self.open_points.extend(completed.get("open", []))
+        self.planner.update(completed.get("work_result") or {})
+        return phase
+
+    def completed(self, phase):
+        result = None
+        if self.kind in ("app", "fuzz") and "exit" in self.planner:
+            result = {key: self.planner[key] for key in ("item", "exit", "result")}
+        self.steps.completed(phase, self.wt, self.open_points, result)
 
     def enter(self, phase):
         self.phase = phase
@@ -309,10 +328,10 @@ class ItemStart:
         commit = head and head.get("output")
         if not head or head.get("exit") != 0 or not isinstance(commit, str) or not re.fullmatch(
                 r"[0-9a-f]{40}|[0-9a-f]{64}", commit):
-            self.stuck(f"git rev-parse could not identify the commit for the Codex {name} check")
+            self.defect(f"git rev-parse could not identify the commit for the Codex {name} check")
         status = self.run(self.wt, "git status --porcelain --untracked-files=all -- " + " ".join(check.paths), True)
         if not status or status.get("exit") != 0 or not isinstance(status.get("output"), str):
-            self.stuck(f"git status could not verify the Codex {name} paths are clean")
+            self.defect(f"git status could not verify the Codex {name} paths are clean")
         if status["output"]:
             detail = (f"Commit or remove uncommitted changes to the Codex {name} paths before judging them.\n"
                       + status["output"])
@@ -329,7 +348,7 @@ class ItemStart:
         if (not answer or answer.keys() != {"status", "reason"} or not text(answer["reason"])
                 or not isinstance(answer["status"], str) or answer["status"] not in exits
                 or ran["exit"] != exits[answer["status"]] or ran.get("output") != ran.get("json")):
-            self.stuck(f"{command} gave no valid result: " +
+            self.defect(f"{command} gave no valid result: " +
                        (utf16_tail(ran["tail"]) if ran else "no answer"))
         if answer["status"] == "works":
             check.commit = commit
@@ -355,7 +374,7 @@ class ItemStart:
                     work_history=self.work_history, codex_checks=self.codex_checks)
 
     def start_worktree(self):
-        kept = self.steps.kept_branch(self.slug)
+        self.kept = self.steps.kept_branch(self.slug)
         self.enter("Start")
         # Check stdout separately before the driver combines it with diagnostics.
         command = (f'worktree=$(harness/item start {self.item}) || '
@@ -365,10 +384,11 @@ class ItemStart:
                    f'{{ echo "expected worktree {self.wt}"; exit 1; }}')
         started = self.run(".", command)
         if not started:
-            self.stuck("harness/item start gave no answer")
+            self.defect("harness/item start gave no answer")
         if started["exit"] != 0:
-            self.stuck(f"harness/item start failed (exit {started['exit']}): {utf16_tail(started['tail'])}")
-        return kept and self.steps.behind_main(self.wt)
+            self.defect(f"harness/item start failed (exit {started['exit']}): {utf16_tail(started['tail'])}")
+        self.steps.prepare_resume(self.wt, self.kept)
+        return self.kept and self.steps.behind_main(self.wt)
 
     def start_rebase(self, *, defer_protected=False):
         if self.phase != "Start":
@@ -382,6 +402,7 @@ class ItemStart:
             status = land["status"]
             if status == "clean":
                 return []
+            self.steps.repaired_start()
             if status == "conflict" and land["protected"] and defer_protected:
                 return land["paths"]
             task = self.rebase_repair(land)
@@ -398,7 +419,7 @@ class ItemStart:
         if result.get("cause") in ("git-lock", "rebase-in-progress", "merge-driver"):
             self.planner.update(status="blocked", reason=reason)
             self.finish("blocked", reason)
-        self.stuck(reason)
+        self.defect(reason)
 
     def preland(self, *, rebase_only=False):
         """Read a result from the shared Start and pre-landing rebase command."""
@@ -407,7 +428,7 @@ class ItemStart:
         land = parsed(ran)
         if land is None or ran.get("output") != ran.get("json"):
             detail = f"exit {ran['exit']}: {utf16_tail(ran['tail'])}" if ran else "no answer"
-            self.stuck(f"harness/preland-lints gave no valid result: {detail}")
+            self.defect(f"harness/preland-lints gave no valid result: {detail}")
         output = text(land.get("output"))
         if output and "\0" in output:
             output = None
@@ -421,7 +442,7 @@ class ItemStart:
         if not rebase_only and status == "passed" and code == 0 and output:
             return code, land
         if code != 1 or status not in ("dirty", "conflict") or not valid_paths(land, self.item):
-            self.stuck(f"invalid report from harness/preland-lints (exit {code})")
+            self.defect(f"invalid report from harness/preland-lints (exit {code})")
         return code, land
 
     def count_conflict(self):

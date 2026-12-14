@@ -62,6 +62,8 @@ import tempfile
 import time
 from contextlib import contextmanager
 
+sys.dont_write_bytecode = True
+
 SCRIPT = os.path.abspath(__file__)
 ROOT = os.path.dirname(os.path.dirname(SCRIPT))
 MAIN_LOCK = os.path.join(ROOT, ".git", "nashi-main.lock")
@@ -154,6 +156,17 @@ def runs():
             result = read_json(os.path.join(where, "result.json"), False)
         found[slug] = {"meta": meta, "dir": where, "alive": alive(meta.get("pid")), "result": result}
     return found
+
+
+def record_cancel(item, flow, pid):
+    # Import the shared item-result.md record format from the live checkout.
+    sys.path.insert(0, os.path.join(ROOT, "harness"))
+    try:
+        from phase_resume import cancel
+        from pathlib import Path
+        cancel(Path(STATE), item, flow, pid)
+    finally:
+        sys.path.pop(0)
 
 
 def retire(run):
@@ -411,7 +424,8 @@ class Loop:
         else:
             return
 
-        parts = ["Decide what BACKLOG.md needs now, write it, and commit."]
+        parts = ["Decide what BACKLOG.md needs now, write it, and commit. "
+                 "Keep bookkeeping out of goal text. A changed goal starts the flow from its first phase."]
         if cause == "review":
             since = review.get("retry_since", review.get("started", review["baseline"]))
             stamp = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(since))
@@ -452,7 +466,11 @@ class Loop:
         for item in control.get("cancel", []):
             slug = item.replace("/", "_")
             if slug in found and found[slug]["alive"]:
-                stop_run(found[slug])
+                cancelled = found[slug]
+                stop_run(cancelled)
+                flow = cancelled["meta"].get("flow")
+                if flow in ("area", "fix") and not alive(cancelled["meta"]["pid"]):
+                    record_cancel(item, flow, cancelled["meta"]["pid"])
             tool("harness/item", "park", item)
             if slug in found:
                 retire(found[slug])
@@ -867,13 +885,18 @@ def status(as_json):
             with open(os.path.join(run["dir"], "log")) as f:
                 lines = f.read().splitlines()
             last = lines[-1][:200] if lines else ""
-            phases = [line.split(" phase ", 1)[1] for line in lines if " phase " in line]
+            events = [line.partition(" ")[2] for line in lines]
+            phases = [event[6:] for event in events if event.startswith("phase ")]
             phase = phases[-1] if phases else ""
         except OSError:
             pass
-        running.append({"item": run["meta"].get("id"), "flow": run["meta"].get("flow"), "alive": run["alive"],
-                        "minutes": round((now - run["meta"].get("started", now)) / 60), "phase": phase, "last": last,
-                        "ended_unrecorded": not run["alive"]})
+        meta = run["meta"]
+        snapshot = {"item": meta.get("id"), "flow": meta.get("flow"), "alive": run["alive"],
+                    "minutes": round((now - meta.get("started", now)) / 60), "phase": phase, "last": last,
+                    "ended_unrecorded": not run["alive"]}
+        if isinstance(meta.get("start_phase"), str) and isinstance(meta.get("start_reason"), str):
+            snapshot.update(start_phase=meta["start_phase"], start_reason=meta["start_reason"])
+        running.append(snapshot)
     try:
         work = next_work()
     except ValueError as error:
@@ -921,6 +944,8 @@ def status(as_json):
     print("runs:" + ("" if answer["runs"] else " none"))
     for run in answer["runs"]:
         print("  %-40s %-8s %4d min  %s%s" % (run["item"], run["flow"], run["minutes"], run["phase"], "" if run["alive"] else "  (ended, not yet recorded)"))
+        if run.get("start_phase"):
+            print("    began at %s (%s)" % (run["start_phase"], run["start_reason"]))
     print("runnable: %s" % (", ".join(answer["runnable"]) or "none"))
     if answer["held"]:
         print("held: %s" % ", ".join("%s (%s)" % pair for pair in answer["held"].items()))

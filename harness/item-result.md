@@ -35,7 +35,8 @@ writes the run's `pid` or starts a step. A load failure produces `blocked`
 with a diagnostic. The driver augments the dispatcher's `meta.json` with
 `flowCommit`, the full main commit at load time, and logs it on the first
 line. A null commit means the driver could not resolve main. Direct runs
-initially write metadata with only this field. The dispatcher tracks only entries
+initially write metadata with only this field. They add the start phase and
+reason once selected. The dispatcher tracks only entries
 with a registered item ID.
 
 The flow functions and their embedded schemas, prompts and lists stay in
@@ -213,3 +214,59 @@ A missing or mismatched result or an unknown status counts toward the
 three-run limit. The dispatcher parks the branch and retries after the
 retry hold (five minutes by default). The third such failure marks the
 item stuck.
+
+## Kept-branch phase records, version 1 (ADR-0177)
+
+After Start rebases a kept branch, the flow may begin immediately after its
+last completed phase. A readable, consistent completion record must exist.
+The SHA-256 of the exact goal from `tools/next-work` and the branch patch-id
+must match the record. The previous run must have recorded an outside cause.
+The driver computes the patch-id by passing `git diff main...HEAD` to
+`git patch-id --stable`. An empty diff has an empty patch-id. It also records a digest of the branch commits' author identities,
+author times and messages to detect a new commit with the same overall diff.
+A clean rebase can preserve this evidence. A repair during Start invalidates
+the prior completion even when the patch-id is unchanged.
+
+On any doubt the driver clears the completion and starts an area or baseline
+at Spec and probes, or a fix, fuzz or app at Work. A skipped phase starts no
+worker or oracle request. The log identifies the record and all four conditions
+for each skip. The driver writes `start_phase` and `start_reason` to the run
+metadata for `tools/dispatch status`. Land always runs. Goals contain only
+the item's requirements since any change to the goal restarts the phases.
+
+The area flow records successful Spec and probes, Oracle, Work and Review
+phases. The standalone fix flow records Work and Review. Probe and oracle
+repairs in the fix flow belong to the surrounding Work and Review cycle.
+The driver atomically replaces `harness/state/phases/<slug>.json` at run start,
+at each successful phase boundary and at run end. The object has `version` (integer 1), `item`, `flow`
+(`area` or `fix`), `pid` (the writer's process ID), `completed` and `end`.
+A completion is null or an object with `phase`, `goal` (the SHA-256 hex
+digest), `patch` (the patch-id), `commits` (the commit digest), `open`
+(the accumulated open goal points) and `work_result` (null or the completed
+fuzz or app command result for the planner). A repair that revisits a
+completed phase or an earlier phase invalidates that completion. A parked or removed
+worktree leaves this file in place.
+
+The driver clears the previous end at the beginning of a run. A crash or
+kill that leaves `end` null gives the run an unknown end. A recorded end is an
+object with `kind` and `failure`. Its kind is one of the following.
+
+- `landed` records the landed commit in `failure`.
+- `outside` records the reason for a block, an unavailable oracle, a
+  conflict limit, a dispatcher cancellation, or an explicitly identified
+  harness defect such as an invalid tool result. A block can follow a check
+  with only main or varying units. The dispatcher writes a cancellation end
+  only for the matching stopped process with no recorded end.
+- `item` records the item's own failure. This includes worker `unmet`, a
+  terminal `Goal unmet` finding, and stops for repeated item failures. When a
+  repair task describes the terminal failure, the driver saves its exact
+  text. The next run on the kept branch gives the saved text verbatim to its
+  first implementer, including when that implementer repairs a Start conflict.
+
+For a kept branch with no phase record on its first start, the driver can
+recover a completion from the newest matching archived run in
+`harness/state/history/`. The log must prove a successful phase and a
+classified outside end. In old logs an accepted reviewer answer followed
+directly by Land proves Review. The log must have the same goal, and every
+commit must have author and committer timestamps strictly before the recorded
+phase end. Incomplete, ambiguous or later evidence starts at the first phase.

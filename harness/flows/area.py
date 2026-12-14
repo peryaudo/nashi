@@ -2,6 +2,8 @@
 from flow_common import (INITIAL_AUTHOR_GOAL, QUARANTINED, WORK, Finished, ItemStart,
                          author_error, compact, open_points, text, utf16_tail, work_error)
 
+# After Start, resume from the checkpoint selected under harness/item-result.md.
+# Enter the first phase on any doubt. Land is always required.
 META = {
     'name': 'area',
     'description': 'One API area: spec, probes, oracle, implement, adversarial review, apply findings, land',
@@ -59,30 +61,36 @@ def run_area(startup):
                              "Spec and probes", f"probes: {item}", WORK, validate=author_error)
         return probes.get("unmet"), open_points("spec-author", spec) + open_points("probe-author", probes)
 
-    steps.phase("Spec and probes")
-    _, (unmet, points) = steps.parallel(lambda: run("build", wt, "make build", "Start"), write_area)
-    if unmet:
-        return result("stuck", unmet)
+    resume = startup.resume_from()
+    if resume == "Spec and probes":
+        steps.phase("Spec and probes")
+        _, (unmet, points) = steps.parallel(lambda: run("build", wt, "make build", "Start"), write_area)
+        if unmet:
+            return result("stuck", unmet)
+        startup.open_points.extend(points)
+        startup.completed("Spec and probes")
+        if paths:
+            startup.start_rebase()
+        resume = "Oracle"
 
-    startup.open_points.extend(points)
-    if paths:
-        startup.start_rebase()
+    follow = dict(id=item, kind=kind, goal=goal, milestone=milestone, started=True, baseline=baseline,
+                  open_points=startup.open_points, startup=startup.startup_state(), resume=resume)
+    if resume != "Oracle":
+        return steps.workflow("fix", follow)
     steps.phase("Oracle")
     oracle = run("oracle", wt, f"harness/oracle-request --area {item}", "Oracle")
     if not oracle:
-        return result("stuck", "the oracle run gave no answer")
-    follow = dict(id=item, kind=kind, goal=goal, milestone=milestone, started=True, baseline=baseline,
-                  open_points=startup.open_points, startup=startup.startup_state())
+        startup.defect("the oracle run gave no answer")
     if oracle["exit"] == 2:
         return steps.workflow("fix", dict(follow, refused=oracle))
     if oracle["exit"] == 6:
         return result("waiting-for-oracle", "the Mac is unreachable")
     if oracle["exit"] not in (0, 1):
-        return result("stuck", f"oracle-refused (exit {oracle['exit']}): {utf16_tail(oracle['tail'])}")
+        startup.defect(f"oracle-refused (exit {oracle['exit']}): {utf16_tail(oracle['tail'])}")
     # A parked branch may predate the commit script. Run the root checkout's.
     committed = run("goldens", wt, f"../../harness/commit-goldens {milestone} {item}", "Oracle")
     if not committed or committed["exit"] != 0:
         tail = utf16_tail(committed["tail"]) if committed else "no answer"
-        return result("stuck", f"the goldens could not be committed: {tail}")
+        startup.defect(f"the goldens could not be committed: {tail}")
     check = run("check", wt, "tools/conform --goldens", "Oracle")
     return steps.workflow("fix", dict(follow, initial=dict(oracle=oracle, check=check)))

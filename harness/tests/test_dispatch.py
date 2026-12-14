@@ -25,6 +25,7 @@ import tempfile
 import time
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
 from contextlib import contextmanager, redirect_stdout
 from importlib.machinery import SourceFileLoader
 from pathlib import Path
@@ -34,7 +35,7 @@ from unittest.mock import Mock, call, patch
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
 COPIED = ["tools/dispatch", "tools/next-work", "tools/check", "harness/run-flow", "harness/flow_common.py",
-          "harness/checkout_env.py", "harness/check_worker.py",
+          "harness/checkout_env.py", "harness/check_worker.py", "harness/phase_resume.py",
           "harness/item", "harness/land", "harness/commit-main", "harness/check-signature", "harness/check_details.py",
           "harness/flaky_tests.py",
           "harness/failure-origin", "harness/holdout_names.py", "harness/long_run_client.py",
@@ -1358,6 +1359,298 @@ class StartRebaseTest(Scratch):
         self.rebase_error("area")
 
 
+class PhaseResumeTest(Scratch):
+    """Drive the production driver and flows with real Git and deterministic workers."""
+
+    def setUp(self):
+        super().setUp()
+        self.slug = ITEM.replace("/", "_")
+        self.state = Path(self.root, "harness/state")
+        self.record = self.state / "phases" / (self.slug + ".json")
+        self.run_dir = self.state / "runs" / self.slug
+        self.wt = Path(self.root, ".worktrees", self.slug)
+        self.source = "Sources/resume.txt"
+        self.commit(self.root, self.source, "initial\n")
+        for name in ("oracle-request", "commit-goldens"):
+            path = "harness/" + name
+            script = "#!/bin/sh\nexit 0\n"
+            if name == "oracle-request":
+                script = ('#!/bin/sh\ncommon=$(git rev-parse --path-format=absolute --git-common-dir) || exit 2\n'
+                          '[ ! -e "$common/mac-offline" ] || exit 6\n')
+            write(Path(self.root, path), script, 0o755)
+            git(self.root, "add", "--", path)
+            git(self.root, "commit", "-qm", name, "--", path)
+        self.item("start")
+        self.commit(str(self.wt), self.source, "branch\n")
+
+    def commit(self, directory, path, data):
+        write(Path(directory, path), data)
+        git(directory, "add", "--", path)
+        git(directory, "commit", "-qm", path, "--", path)
+
+    def item(self, verb):
+        subprocess.run(["harness/item", verb, ITEM], cwd=self.root, env=scratch_env(),
+                       check=True, capture_output=True, timeout=15)
+
+    def block_landing(self):
+        path = Path(self.root, "harness/preland-lints")
+        path.rename(path.with_name(path.name + "-real"))
+        payload = json.dumps(dict(status="error", cause="git-lock", reason="driver unavailable"))
+        write(path, '#!/bin/sh\nif [ "$1" = "--rebase-only" ]; then exec harness/preland-lints-real "$@"; fi\n'
+                    f"echo '{payload}'\nexit 2\n", 0o755)
+
+    def restore_landing(self):
+        path = Path(self.root, "harness/preland-lints")
+        path.with_name(path.name + "-real").replace(path)
+
+    def run_item(self, flow, *, goal=ARGS["goal"]):
+        start = len(self.calls())
+        result = self.flow(flow, dict(ARGS, kind=flow, goal=goal))
+        roles = [call["role"] for call in self.calls()[start:]]
+        events = [line.partition(" ")[2] for line in (self.run_dir / "log").read_text().splitlines()]
+        metadata = json.loads((self.run_dir / "meta.json").read_text())
+        self.assertIn("start_phase", metadata, result)
+        self.assertEqual(events.count("start from " + metadata["start_phase"] + ": " + metadata["start_reason"]), 1)
+        return result["status"], roles, events, metadata
+
+    def prior_review(self, flow):
+        self.block_landing()
+        self.assertEqual(self.run_item(flow)[0], "blocked")
+        self.restore_landing()
+        record = self.read_record()
+        self.assertEqual(record["completed"]["phase"], "Review")
+        self.assertEqual(record["end"], {"kind": "outside", "failure": "harness/preland-lints: driver unavailable"})
+
+    def read_record(self):
+        return json.loads(self.record.read_text())
+
+    def assert_lands(self, flow, start, roles, *, goal=ARGS["goal"]):
+        status, actual_roles, events, meta = self.run_item(flow, goal=goal)
+        self.assertEqual((status, meta["start_phase"], actual_roles), ("landed", start, roles))
+        self.assertEqual(events.count(f"shell start [.] harness/land {ITEM}"), 1)
+        phases = ("Spec and probes", "Oracle", "Work", "Review", "Land") if flow == "area" else ("Work", "Review", "Land")
+        skipped = phases[:phases.index(start)]
+        reason = meta["start_reason"]
+        self.assertEqual([event for event in events if event.startswith("skipped ")],
+                         [f"skipped {phase}: {reason}" for phase in skipped])
+        if skipped:
+            self.assertEqual(reason, self.slug + ".json records completed " + skipped[-1] +
+                             "; record exists, goal hash matches, patch-id matches, previous end was outside the item")
+        wanted = int(flow == "area" and start in ("Spec and probes", "Oracle"))
+        self.assertEqual(sum(event.startswith("shell start") and "harness/oracle-request --area " in event
+                             for event in events), wanted)
+        return events, meta
+
+    def test_area_review_checkpoint_survives_parking_and_resumes_at_land(self):
+        self.prior_review("area")
+        original = self.record.read_bytes()
+        self.item("park")
+        self.assertFalse(self.wt.exists())
+        self.assertEqual(self.record.read_bytes(), original)
+        self.assert_lands("area", "Land", [])
+
+    def test_fix_review_checkpoint_survives_clean_start_rebase(self):
+        self.prior_review("fix")
+        old_tip = git(self.wt, "rev-parse", "HEAD").strip()
+        self.item("park")
+        self.commit(self.root, "unrelated.txt", "main changed\n")
+        _, meta = self.assert_lands("fix", "Land", [])
+        self.assertEqual(len(meta["start_rebases"]), 1)
+        self.assertEqual(meta["start_rebases"][0]["before"], old_tip)
+        self.assertNotEqual(meta["start_rebases"][0]["after"], old_tip)
+
+    def test_area_spec_checkpoint_resumes_at_oracle(self):
+        offline = Path(self.root, ".git/mac-offline")
+        offline.touch()
+        status, roles, _, _ = self.run_item("area")
+        self.assertEqual((status, roles), ("waiting-for-oracle", ["spec-author", "probe-author"]))
+        self.assertEqual(self.read_record()["completed"]["phase"], "Spec and probes")
+        offline.unlink()
+        self.item("park")
+        self.assert_lands("area", "Oracle", ["implementer", "reviewer"])
+
+    def test_area_oracle_checkpoint_resumes_at_work(self):
+        self.scenario({"implementer": {"fail": 17}})
+        status, roles, _, _ = self.run_item("area")
+        self.assertEqual((status, roles), ("stuck", ["spec-author", "probe-author", "implementer", "implementer"]))
+        record = self.read_record()
+        self.assertEqual(record["completed"]["phase"], "Oracle")
+        self.assertEqual(record["end"]["kind"], "outside")
+        self.scenario({})
+        self.item("park")
+        self.assert_lands("area", "Work", ["implementer", "reviewer"])
+
+    def work_checkpoint(self, flow):
+        self.scenario({"reviewer": {"output": "invalid"}})
+        self.assertEqual(self.run_item(flow)[0], "stuck")
+        record = self.read_record()
+        self.assertEqual(record["completed"]["phase"], "Work")
+        self.assertEqual(record["end"]["kind"], "outside")
+        self.scenario({})
+        self.item("park")
+        self.assert_lands(flow, "Review", ["reviewer"])
+
+    def test_area_work_checkpoint_resumes_at_review(self):
+        self.work_checkpoint("area")
+
+    def test_fix_work_checkpoint_resumes_at_review(self):
+        self.work_checkpoint("fix")
+
+    def test_changed_goal_restarts_area(self):
+        self.prior_review("area")
+        self.item("park")
+        self.assert_lands("area", "Spec and probes", ["spec-author", "probe-author", "implementer", "reviewer"],
+                          goal=ARGS["goal"] + " again")
+
+    def test_new_commit_restarts_fix(self):
+        self.prior_review("fix")
+        self.commit(str(self.wt), self.source, "new patch\n")
+        self.item("park")
+        self.assert_lands("fix", "Work", ["implementer", "reviewer"])
+
+    def test_new_empty_commit_restarts_fix(self):
+        self.prior_review("fix")
+        git(self.wt, "commit", "--allow-empty", "-qm", "new commit with the same diff")
+        self.item("park")
+        self.assert_lands("fix", "Work", ["implementer", "reviewer"])
+
+    def test_resolved_conflict_restarts_area(self):
+        self.prior_review("area")
+        self.item("park")
+        self.commit(self.root, self.source, "main\n")
+        self.scenario({"implementer": {"turns": [{}, {"resolve": "rebase", "write": self.source}]}})
+        self.assert_lands("area", "Spec and probes",
+                          ["implementer", "spec-author", "probe-author", "implementer", "reviewer"])
+        self.assertEqual(git(self.root, "show", f"main:{self.source}"), "both sides resolved\n")
+
+    def assert_restart_clears_record(self, reason):
+        self.item("park")
+        self.scenario({"implementer": {"output": json.dumps(dict(summary="s", unmet="stop before Work ends"))}})
+        status, roles, _, meta = self.run_item("fix")
+        self.assertEqual((status, roles, meta["start_phase"], meta["start_reason"]),
+                         ("stuck", ["implementer"], "Work", reason))
+        self.assertIsNone(self.read_record()["completed"])
+
+    def test_missing_record_clears_checkpoint(self):
+        self.prior_review("fix")
+        self.record.unlink()
+        self.assert_restart_clears_record("no phase record")
+
+    def test_unknown_end_clears_checkpoint(self):
+        self.prior_review("fix")
+        state = self.read_record()
+        state["end"] = None
+        self.record.write_text(json.dumps(state))
+        self.assert_restart_clears_record("the previous run has an unknown end")
+
+    def test_unreadable_record_clears_checkpoint(self):
+        self.prior_review("fix")
+        self.record.write_bytes(b"\xff")
+        self.assert_restart_clears_record("unreadable or inconsistent phase record")
+
+    def test_nonregular_record_clears_checkpoint(self):
+        self.prior_review("fix")
+        self.record.unlink()
+        self.record.mkdir()
+        self.assert_restart_clears_record("unreadable or inconsistent phase record")
+
+    def test_item_end_clears_checkpoint_and_hands_failure_back_verbatim(self):
+        self.prior_review("fix")
+        for failure in ("check-failed: item unit\n  detail", "Goal unmet: exact text\ncontinuation",
+                        "stuck: the same finding occurred again"):
+            with self.subTest(failure=failure):
+                state = self.read_record()
+                state["end"] = dict(kind="item", failure=failure)
+                self.record.write_text(json.dumps(state))
+                self.assert_restart_clears_record("the previous run ended as item")
+                self.assertTrue(self.calls()[-1]["task"].endswith(
+                    f"\nPrevious run's failure:\n{failure}\nITEM: {ITEM}"))
+                self.item("start")
+                self.scenario({})
+                self.prior_review("fix")
+
+    def test_fuzz_resume_keeps_the_command_result_for_the_planner(self):
+        self.block_landing()
+        args = dict(ARGS, kind="fuzz", goal="Run `echo fuzz-result`")
+        first = self.flow("fix", args)
+        self.assertEqual(first["status"], "blocked", first)
+        work = dict(item=ITEM, exit=0, result="fuzz-result")
+        self.assertEqual(self.read_record()["completed"]["work_result"], work)
+        self.restore_landing()
+        self.item("park")
+        calls = self.calls()
+        second = self.flow("fix", args)
+        self.assertEqual((second["status"], second["forPlanner"]), ("landed", work))
+        self.assertEqual(self.calls(), calls)
+        self.assertIn(" start from Land:", (self.run_dir / "log").read_text())
+
+    def test_malformed_phase_record_entries_all_restart(self):
+        for kind in ("fifo", "symlink", "duplicate", "hidden", "case"):
+            with self.subTest(kind=kind):
+                self.prior_review("fix")
+                good = self.record.read_bytes()
+                self.record.unlink()
+                reason = "unreadable or inconsistent phase record"
+                if kind == "fifo":
+                    os.mkfifo(self.record)
+                elif kind == "symlink":
+                    target = self.record.with_name("." + self.record.name)
+                    target.write_bytes(good)
+                    self.record.symlink_to(target.name)
+                elif kind == "duplicate":
+                    self.record.write_bytes(b'{"version":1,' + good[1:])
+                else:
+                    self.record.with_name("." + self.record.name if kind == "hidden"
+                                          else self.record.name.upper()).write_bytes(good)
+                    reason = "no phase record"
+                self.assert_restart_clears_record(reason)
+                self.item("start")
+                self.scenario({})
+
+    def test_cancelled_checkpoint_can_resume(self):
+        self.prior_review("fix")
+        state = self.read_record()
+        state["end"] = None
+        self.record.write_text(json.dumps(state))
+        dispatch = self.load_script("tools/dispatch")
+        dispatch.record_cancel(ITEM, "fix", state["pid"])
+        self.assertEqual(self.read_record()["end"], dict(kind="outside", failure="cancelled by the dispatcher"))
+        self.item("park")
+        self.assert_lands("fix", "Land", [])
+
+    def legacy_log(self, *, later=False, unfinished=False, unclassified=False, wrong_goal=False):
+        date = datetime.now(timezone.utc)
+        if later:
+            date -= timedelta(days=1)
+        else:
+            date += timedelta(seconds=3)
+        stamp = date.isoformat(timespec="milliseconds").replace("+00:00", "Z")
+        args = dict(ARGS, goal="old goal") if wrong_goal else ARGS
+        end = dict(item=ITEM, branch="item/" + self.slug, status="stuck" if unclassified else "blocked",
+                   reason="driver unavailable")
+        events = ["run fix " + json.dumps(args), "phase Start", "phase Work", "agent implementer start",
+                  "agent implementer end 1s ok", "phase Review", "agent reviewer start"]
+        if not unfinished:
+            events += ["agent reviewer end 1s ok", "phase Land"]
+        events.append("result " + json.dumps(end))
+        write(self.state / "history" / (self.slug + ".1") / "log",
+              "".join(f"{stamp} {event}\n" for event in events))
+
+    def test_legacy_log_proves_review(self):
+        self.legacy_log()
+        self.item("park")
+        events, _ = self.assert_lands("fix", "Land", [])
+        self.assertEqual(events.count("recovered completed Review from the latest legacy run"), 1)
+
+    def test_unclear_legacy_logs_do_not_create_checkpoints(self):
+        for condition in ("later", "unfinished", "unclassified", "wrong_goal"):
+            with self.subTest(condition=condition):
+                self.record.unlink(missing_ok=True)
+                self.legacy_log(**{condition: True})
+                self.assert_restart_clears_record("no phase record")
+                self.item("start")
+
+
 class FlowCommandTest(Scratch):
     def test_flow_command_timeout_kills_the_group_and_reaps_the_leader(self):
         with (patch.object(sys, "path", [os.path.join(self.root, "harness"), *sys.path]),
@@ -1656,15 +1949,19 @@ if [ -n "$names" ]; then echo "conform: Foundation/Demo: summary; FAILED"; fi
             self.assertEqual(d.Loop().memory["fails"], fails)
             self.assertEqual(len(d.Loop().inbox()), attempt)
             self.assertNotIn(name, json.dumps(d.Loop().inbox()))
-            self.assertEqual(git(self.root, "show", f"item/{self.wt.name}:Sources/demo.txt"), "x\n" * attempt)
+            self.assertEqual(git(self.root, "show", f"item/{self.wt.name}:Sources/demo.txt"), "x\n")
         records = list(Path(d.HISTORY).glob(self.wt.name + ".*/*.judge.units.json"))
         self.assertEqual(len(records), 3)
         for record in records:
             self.assertEqual(json.loads(record.read_bytes()), {"units": [[self.lint, "missing notice"], [self.command, digest]]})
             self.assertNotIn(name, record.with_name(record.name.replace(".units.json", ".out")).read_text())
-        self.assertEqual([c["role"] for c in self.calls()], ["implementer", "reviewer"] * 3)
+        self.assertEqual([c["role"] for c in self.calls()], ["implementer", "reviewer"])
         self.assertEqual([line.split("|")[-1] for line in self.log.read_text().splitlines()],
                          [self.command, self.lint, self.build, self.command, self.lint] * 3)
+        starts = [line.partition(" ")[2] for log in Path(d.HISTORY).glob(self.wt.name + ".*/log")
+                  for line in log.read_text().splitlines() if line.partition(" ")[2].startswith("start from ")]
+        self.assertEqual(sorted(event.split(":", 1)[0] for event in starts),
+                         ["start from Land", "start from Land", "start from Work"])
 
     def test_early_case_and_probe_reach_the_archived_landing_and_signature(self):
         # Run the real reporting paths with just the two failing commands in the scratch repository.
@@ -1762,6 +2059,9 @@ sys.exit(1)
         self.assertEqual([c["role"] for c in self.calls()], ["implementer", "reviewer"])
         self.assertEqual([line.split("|")[-1] for line in self.log.read_text().splitlines()],
                          [self.command, self.build, self.command] * 2)
+        self.assertEqual(self.run_reports([])["status"], "landed")
+        self.assertEqual([c["role"] for c in self.calls()], ["implementer", "reviewer"])
+        self.assertIn(" start from Land:", (self.run_dir / "log").read_text())
 
     def test_mixed_command_only_assigns_the_item_unit_and_replays_on_detached_tip(self):
         result = self.run_reports([self.report(["mine", "shared", "changed"])], "mine shared", "shared")
@@ -2080,6 +2380,11 @@ else:
         self.assert_route((self.work + self.review + ["findings-holdout"]) * 2)
         self.assertEqual(git(self.root, "rev-parse", "main"), main)
         self.assertEqual(git(self.root, "show", "item/Foundation_Demo:Sources/demo.txt"), "x\nx\n")
+        count = len(self.calls())
+        self.assertEqual(self.flow(self.kind, dict(ARGS, kind=self.kind))["status"], "landed")
+        next_work = next(call for call in self.calls()[count:] if call["role"] == "implementer")
+        self.assertTrue(next_work["task"].endswith(
+            f"\nPrevious run's failure:\n{second['problem']}\nITEM: {ITEM}"))
 
     def test_other_must_fix_finding_breaks_the_goal_finding_streak(self):
         goal = dict(file="Sources/demo.txt", problem="Goal unmet: the tests only run against a stand-in.",
@@ -2356,10 +2661,13 @@ if [ "$lines" -le {failures} ]; then exit 1; fi
         command, = self.tick(until)
         driver, flow, args = command
         self.assertEqual((driver, flow), (os.path.join(self.root, "harness/run-flow"), self.kind))
+        before_resume = self.calls()
         resumed = self.flow(flow, json.loads(args))
         self.assertEqual((resumed["item"], resumed["status"]), (ITEM, "landed"), resumed)
         self.assert_owners()
-        self.assertEqual(git(self.root, "show", "main:Sources/demo.txt"), "x\n" * 5)
+        self.assertEqual(self.calls(), before_resume)
+        self.assertIn(" start from Land:", (self.run_dir / "log").read_text())
+        self.assertEqual(git(self.root, "show", "main:Sources/demo.txt"), "x\n" * 4)
 
     def assert_different_checks_land(self, count):
         result = self.run_item([dict(self.check, probes=[f"demo{i}"]) for i in range(count)])
@@ -2386,6 +2694,15 @@ if [ "$lines" -le {failures} ]; then exit 1; fi
             self.assertIn("Its output is failed-check.out;", task)
         self.tick(1000)
         self.assertIn(self.line.replace("[ ]", "[!]") + " -- stuck: " + self.repeated_check, self.backlog().splitlines())
+        saved = json.loads((Path(self.root, "harness/state/phases") / (self.run_dir.name + ".json")).read_text())
+        self.assertEqual(saved["end"]["kind"], "item")
+        failure = saved["end"]["failure"]
+        self.assertIn("Its output is failed-check.out;", failure)
+        self.assertNotIn(self.repeat, failure)
+        prior = len(self.calls())
+        self.assertEqual(self.flow(self.kind, dict(ARGS, kind=self.kind))["status"], "landed")
+        next_work = next(call for call in self.calls()[prior:] if call["role"] == "implementer")
+        self.assertTrue(next_work["task"].endswith(f"\nPrevious run's failure:\n{failure}\nITEM: {ITEM}"))
 
     def test_superset_then_an_earlier_set_repeats_twice(self):
         result = self.run_item([self.check, dict(self.check, probes=["demo", "other"]), self.check])
@@ -3312,6 +3629,21 @@ class CommittedBacklogTest(Scratch):
             "events": [],
         })
 
+    def test_status_shows_the_phase_the_run_began_from_and_why(self):
+        run = Path(self.root, "harness/state/runs/demo")
+        reason = "Review completed on the same patch after an outside failure"
+        write(run / "meta.json", json.dumps(dict(id=ITEM, flow="fix", pid=os.getpid(),
+                                                 start_phase="Land", start_reason=reason)))
+        write(run / "log", "t phase Land\n")
+        status = self.dispatch("status")
+        self.assertEqual(status.returncode, 0, status.stderr)
+        self.assertIn(f"    began at Land ({reason})", status.stdout.splitlines())
+        status = self.dispatch("status", "--json")
+        self.assertEqual(status.returncode, 0, status.stderr)
+        record, = json.loads(status.stdout)["runs"]
+        self.assertEqual((record["alive"], record["phase"], record["start_phase"], record["start_reason"]),
+                         (True, "Land", "Land", reason))
+
     def test_text_status_prints_committed_stuck_count_inbox_and_last_events(self):
         state = Path(self.root, "harness/state/dispatch")
         events = ['{"event": "dispatcher-started", "pid": 123}', '{"event": "dispatcher-stopped", "pid": 123}']
@@ -4185,7 +4517,8 @@ with open(".git/writers", "a") as log:
             self.assertEqual((result["item"], result["status"]), ("harness/demo", "landed"))
             run = Path(self.root, "harness/state/runs/harness_demo")
             self.assertEqual(json.loads((run / "result.json").read_bytes()), result)
-            self.assertEqual(json.loads((run / "meta.json").read_bytes()), {"flowCommit": commit})
+            self.assertEqual(json.loads((run / "meta.json").read_bytes()),
+                             {"flowCommit": commit, "start_phase": "Work", "start_reason": "no kept branch"})
             self.assertTrue((run / "log").read_bytes())
             self.assertGreater(int((run / "pid").read_text()), 0)
             self.assertTrue(list(run.glob("*.out")))
