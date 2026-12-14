@@ -66,6 +66,15 @@ Apple's official open-source repositories (PROMPT.md §2.1.4), read 2026-12-13:
 other platforms, not the simulator's. Neither is a contract: every statement taken from them is
 repeated under "Unspecified" for the oracle, and the simulator decides (PROMPT.md §3).
 
+Two registries outside Apple define the input domains of U30 and U31. They are used only to name
+the inputs. What the simulator does with each input is known only from goldens. Both were read
+2026-12-14, one file at a time:
+
+| Tag | Registry |
+|---|---|
+| [IANA-F] | IANA "Hypertext Transfer Protocol (HTTP) Field Name Registry", https://www.iana.org/assignments/http-fields/http-fields.xhtml (CSV: https://www.iana.org/assignments/http-fields/field-names.csv), last updated 2026-11-02: 260 rows (permanent, provisional, deprecated and obsoleted together), including the reserved name `*` |
+| [IANA-M] | IANA "Media Types" registry, https://www.iana.org/assignments/media-types/media-types.xhtml (one CSV per top-level type: https://www.iana.org/assignments/media-types/<top>.csv for `application`, `audio`, `font`, `haptics`, `image`, `message`, `model`, `multipart`, `text`, `video`), last updated 2026-12-10: 2395 rows, each with a `type/subtype` in its Template column (application 1834, audio 166, font 6, haptics 3, image 89, message 27, model 46, multipart 17, text 110, video 97) |
+
 ## Scope
 
 246 entries of `api-docs/Foundation.json` carry `"area": "Foundation/URLResponse"`. Four of them
@@ -384,6 +393,40 @@ unless an item says otherwise.
 - U17 `allHeaderFields` types: record whether each key is a `String` and each value a `String`
   (`as? String`), and `allHeaderFields.count`, for the fields of U9.
 
+- U30 the canonical spelling `allHeaderFields` gives a header name. No rule generates it: O9
+  through O9b show a fixed set of rewritten names next to names kept as given, and the set does
+  not follow from the registry status or the shape of the name (`Etag` and `Www-Authenticate`
+  are rewritten, `If-Match` and `Allow` are not). So the domain must be recorded whole over a
+  public range (R68). The range is every Field Name of [IANA-F] at the date above, each sent once
+  in all lower case and once in all upper case, in a one-field response
+  (`HTTPURLResponse(url: u, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: [name: "v"])`).
+  Record the single key of `allHeaderFields` for each input, and whether
+  `value(forHTTPHeaderField:)` with the other case finds `"v"`. One field per response avoids U10's
+  collisions. The answers to tell apart for each name: kept as given / one canonical spelling for
+  both cases / a canonical spelling for one case only. A name outside [IANA-F] has no golden of
+  its own. It is treated as the goldens show unregistered names are treated: O9's
+  `x-custom-thing`, `X-UPPER`, `my_header` and `a-b-c` are kept as given. The goldens cite the
+  registry date; a newer registry revision is a new range and needs an oracle re-run.
+- U31 the extension `suggestedFilename` appends for a MIME type. No rule generates it: O3a through
+  O3c show registered types that get an extension next to registered types that do not
+  (`application/wasm`, `font/woff2`, `text/markdown`). So the domain must be recorded whole over a
+  public range (R68). The range is every Template value (`type/subtype`) of [IANA-M] at the date
+  above, as written in the registry, each as the MIME type of
+  `URLResponse(url: URL(string: "https://example.com/download")!, mimeType: type, expectedContentLength: -1, textEncodingName: nil)`.
+  Record `suggestedFilename` for each input. The answers to tell apart: `download` unchanged / `download.<ext>`
+  with the recorded extension. Whether the answer depends on the case of the type is a separate
+  question. Settle it with an upper-cased copy of the O3 to O3c types, kept apart from the whole
+  range. A type outside [IANA-M] has no golden of its own. It is treated as the goldens show
+  unregistered types are treated: O3a's `x/y` and O3b's two synthetic types leave the name
+  unchanged. The goldens cite the registry date; a newer revision needs an oracle re-run.
+- U32 the two archive probes in quarantine (`plain_secure_coding_fixture_capture`,
+  `response_secure_coding_slot_values`, see N10) disagreed over three oracle runs. A repair records
+  only what every run answers alike: the key sets and the property values after a round trip,
+  and the classes of the slot objects. The raw archive bytes and anything that can differ
+  between runs (UIDs, slot order, timestamps) are left out. If no run-stable form exists, they
+  stay quarantined with that reason. Either way they do not block the area: O6 already covers
+  the round trip.
+
 ### URLError
 
 - U18 the raw values: record `rawValue` of each of the 48 `URLError.Code` constants, each of the
@@ -684,12 +727,15 @@ Nothing recorded yet.
 - N7 (settled by O7 and `http_status_reduction`.)
 - N8 O9 through O9b record selected canonical spellings. Apple's
   [allHeaderFields documentation](https://developer.apple.com/documentation/foundation/httpurlresponse/allheaderfields)
-  does not enumerate the simulator's canonicalization table. One-field probes with lower-
-  and upper-case `Accept-Datetime` and `Content-Transfer-Encoding` would extend the sample.
+  does not enumerate the simulator's canonicalization table. U30 records it whole over [IANA-F].
+  Until a golden cites the registry date, the spelling of every other registered name is Not
+  probed.
 - N9 O3 through O3c record selected preferred extensions. Apple's
   [suggestedFilename documentation](https://developer.apple.com/documentation/foundation/urlresponse/suggestedfilename)
-  does not enumerate a supported MIME set or the preferred-extension mapping. Extensionless
-  paths with `text/rtf`, `application/x-bzip2`, and `image/jxl` would extend the sample.
+  does not enumerate a supported MIME set or the preferred-extension mapping. U31 records it
+  whole over [IANA-M]. Until a golden cites the registry date, the extension of every other
+  registered type is Not probed. Unregistered `x-` types such as `application/x-bzip2` fall
+  outside the range. They are treated as unregistered types (U31).
 - N10 O6 records archive key sets and property round trips.
   `response_secure_coding_slot_values` and `plain_secure_coding_fixture_capture` are
   quarantined because three oracle runs did not agree. No stable golden establishes the
