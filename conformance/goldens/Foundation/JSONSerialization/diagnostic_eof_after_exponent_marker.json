@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/JSONSerialization/diagnostic_eof_after_exponent_marker",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 3840
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Number with exponent followed by EoF around line 1, column 1."
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5c5ce13761ec893499a0101faeb874882f156d169ba1ac1f93a7571f24bd768"
+}

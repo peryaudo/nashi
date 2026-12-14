@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/JSONSerialization/diagnostic_eof_after_open_bracket_space",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 3840
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Unexpected end of file around line 1, column 2."
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1552815e352d4c94dc93691999db3b4d3c9e905da4048c073c3c8964d7d0e6c6"
+}

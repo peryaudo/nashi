@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/JSONSerialization/write_stream_zero_after_partial_write",
+  "records": [
+    {
+      "key": "writeResults",
+      "kind": "value",
+      "value": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+    },
+    {
+      "key": "acceptedBytes",
+      "kind": "value",
+      "value": [91, 49]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": 640
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "545e33fe8bf32deb1d8834d46e5df7fbaf86c53b5a65298c35334c7f547d0194"
+}
