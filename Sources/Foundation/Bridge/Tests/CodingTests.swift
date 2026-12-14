@@ -34,7 +34,7 @@ final class CodingTests: XCTestCase {
     func testInvalidOperationsEndTheProcess() throws {
         let program = try FrameworkBuild.made().program("Coders", in: codingPrograms)
         for argument in ["empty-reader", "format", "finish", "array", "fail", "conditional", "read",
-                         "disable-after-enable", "disable-after-read", "disable-required"] {
+                         "disable-after-read"] {
             let ended = try execute([program.path, argument])
             XCTAssertTrue(ended.signalled, "\(argument) returned \(ended.status)")
             XCTAssertEqual(ended.output, "", argument)
@@ -44,6 +44,17 @@ final class CodingTests: XCTestCase {
         XCTAssertEqual(normal.status, 0)
         XCTAssertEqual(normal.output, "returned from nothing\n")
         XCTAssertEqual(normal.errors, "")
+    }
+
+    func testSecureCodingCanBeDisabledBeforeDecoding() throws {
+        let program = try FrameworkBuild.made().program("Coders", in: codingPrograms)
+        for argument in ["disable-after-enable", "disable-required"] {
+            let result = try execute([program.path, argument])
+            XCTAssertFalse(result.signalled, argument)
+            XCTAssertEqual(result.status, 0, argument)
+            XCTAssertEqual(result.output, "requiresSecureCoding: false\nreturned from \(argument)\n", argument)
+            XCTAssertEqual(result.errors, "", argument)
+        }
     }
 }
 

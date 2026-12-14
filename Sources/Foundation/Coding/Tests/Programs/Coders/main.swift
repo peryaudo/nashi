@@ -74,10 +74,12 @@ if let argument = CommandLine.arguments.dropFirst().first {
             _ = reader.decodeInteger(forKey: "answer")
         }
         reader.requiresSecureCoding = false
+        print("requiresSecureCoding: \(reader.requiresSecureCoding)")
     case "disable-required":
         let reader = try NSKeyedUnarchiver(forReadingFrom: writer.encodedData)
         reader.requiresSecureCoding = true
         reader.requiresSecureCoding = false
+        print("requiresSecureCoding: \(reader.requiresSecureCoding)")
     case "read":
         let reader = try NSKeyedUnarchiver(forReadingFrom: writer.encodedData)
         reader.finishDecoding()
