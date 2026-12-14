@@ -773,8 +773,11 @@ All probe names in this section are under `Foundation/Locale`.
   measurement systems. `nslocale_measurement_system_measure_nonprintable` records the
   U.S. regional result for every tested control and non-ASCII scalar.
   `nslocale_measurement_system_measure_imperial_case` records `U.K.` for lowercase
-  `imperial` and `Metric` for all 255 other capitalizations. Oracle results
-  for the NUL inputs are pending.
+  `imperial` and `Metric` for all 255 other capitalizations.
+  `nslocale_measurement_system_measure_nul` records `Metric` for a NUL between
+  letters, `U.K.` for a trailing NUL after `uksystem`, and `U.S.` for a NUL
+  alone or after `ussystem` with a suffix. The unknown and U.K. prefixes
+  show that keyword lookup reads the prefix before the first NUL.
 - U53. `nslocale_measurement_system_long_language_codes` records `U.S.` for the
   four-letter language-only examples, `Metric` for `abcde` and `abcdefgh`, and different
   results for `english` (`Metric`) and `English` (`U.S.`). It also records `Metric`
