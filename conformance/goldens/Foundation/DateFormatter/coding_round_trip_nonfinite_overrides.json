@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/DateFormatter/coding_round_trip_nonfinite_overrides",
+  "records": [
+    {
+      "key": "defaultDate.nan.outcome",
+      "kind": "value",
+      "value": "decoded"
+    },
+    {
+      "key": "defaultDate.nan.interval",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "defaultDate.positiveInfinity.outcome",
+      "kind": "value",
+      "value": "decoded"
+    },
+    {
+      "key": "defaultDate.positiveInfinity.interval",
+      "kind": "value",
+      "value": "positive infinity"
+    },
+    {
+      "key": "defaultDate.negativeInfinity.outcome",
+      "kind": "value",
+      "value": "decoded"
+    },
+    {
+      "key": "defaultDate.negativeInfinity.interval",
+      "kind": "value",
+      "value": "negative infinity"
+    },
+    {
+      "key": "twoDigitStartDate.nan.outcome",
+      "kind": "value",
+      "value": "decoded"
+    },
+    {
+      "key": "twoDigitStartDate.nan.interval",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "twoDigitStartDate.positiveInfinity.outcome",
+      "kind": "value",
+      "value": "decoded"
+    },
+    {
+      "key": "twoDigitStartDate.positiveInfinity.interval",
+      "kind": "value",
+      "value": "positive infinity"
+    },
+    {
+      "key": "twoDigitStartDate.negativeInfinity.outcome",
+      "kind": "value",
+      "value": "decoded"
+    },
+    {
+      "key": "twoDigitStartDate.negativeInfinity.interval",
+      "kind": "value",
+      "value": "negative infinity"
+    },
+    {
+      "key": "gregorianStartDate.nan.outcome",
+      "kind": "value",
+      "value": "decoded"
+    },
+    {
+      "key": "gregorianStartDate.nan.interval",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "gregorianStartDate.positiveInfinity.outcome",
+      "kind": "value",
+      "value": "decoded"
+    },
+    {
+      "key": "gregorianStartDate.positiveInfinity.interval",
+      "kind": "value",
+      "value": "positive infinity"
+    },
+    {
+      "key": "gregorianStartDate.negativeInfinity.outcome",
+      "kind": "value",
+      "value": "decoded"
+    },
+    {
+      "key": "gregorianStartDate.negativeInfinity.interval",
+      "kind": "value",
+      "value": "negative infinity"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a22e64dd5d372d5b888caafee243c8d78bfe2d2b6b80b90af0461984efbe4f3"
+}

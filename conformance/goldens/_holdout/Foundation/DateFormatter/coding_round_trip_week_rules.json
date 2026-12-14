@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateFormatter/coding_round_trip_week_rules",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "firstWeekday",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "minimumDaysInFirstWeek",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e78619dcede23044d3a012e91f263fe71447d2773d3bbcd1d43b73ac0f5fec0a"
+}

@@ -1,0 +1,198 @@
+{
+  "probe": "Foundation/DateFormatter/coding_round_trip_settings",
+  "records": [
+    {
+      "key": "fresh.decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh.behavior",
+      "kind": "value",
+      "value": 1040
+    },
+    {
+      "key": "fresh.context",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "fresh.dateStyle",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "fresh.timeStyle",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "fresh.pattern",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "fresh.lenient",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh.relative",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh.generatesCalendarDates",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh.defaultDate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fresh.gregorianStart",
+      "kind": "value",
+      "value": -13197600000.0
+    },
+    {
+      "key": "fresh.localeMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh.calendarMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh.zoneMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh.twoDigitStartMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh.monthsMatch",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh.pmMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "explicit.decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "explicit.behavior",
+      "kind": "value",
+      "value": 1040
+    },
+    {
+      "key": "explicit.context",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "explicit.dateStyle",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "explicit.timeStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "explicit.pattern",
+      "kind": "value",
+      "value": "MMMM d, h a"
+    },
+    {
+      "key": "explicit.lenient",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "explicit.relative",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "explicit.generatesCalendarDates",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "explicit.defaultDate",
+      "kind": "value",
+      "value": 12345.0
+    },
+    {
+      "key": "explicit.gregorianStart",
+      "kind": "value",
+      "value": -12000000000.0
+    },
+    {
+      "key": "explicit.locale",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "explicit.calendar",
+      "kind": "value",
+      "value": "gregorian"
+    },
+    {
+      "key": "explicit.firstWeekday",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "explicit.minimumDaysInFirstWeek",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "explicit.zone",
+      "kind": "value",
+      "value": "GMT+0100"
+    },
+    {
+      "key": "explicit.twoDigitStart",
+      "kind": "value",
+      "value": -630720000.0
+    },
+    {
+      "key": "explicit.months",
+      "kind": "value",
+      "value": ["Month 1", "Month 2", "Month 3", "Month 4", "Month 5", "Month 6", "Month 7", "Month 8", "Month 9", "Month 10", "Month 11", "Month 12"]
+    },
+    {
+      "key": "explicit.am",
+      "kind": "value",
+      "value": "before noon"
+    },
+    {
+      "key": "explicit.pm",
+      "kind": "value",
+      "value": "after noon"
+    },
+    {
+      "key": "explicit.afterLocaleChange",
+      "kind": "value",
+      "value": "Month 1 1, 1 after noon"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17800b2a26113c3e0d848e889a518b06c0009d17e3eca702fa2c91a7f72b74dd"
+}

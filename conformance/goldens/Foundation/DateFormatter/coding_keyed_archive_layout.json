@@ -1,0 +1,515 @@
+{
+  "probe": "Foundation/DateFormatter/coding_keyed_archive_layout",
+  "records": [
+    {
+      "key": "fresh.read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh.keys",
+      "kind": "value",
+      "value": ["$class", "NS.attributes"]
+    },
+    {
+      "key": "fresh.root",
+      "kind": "value",
+      "value": {
+        "dictionary": {
+          "$class": {
+            "reference": {
+              "dictionary": {
+                "$classes": {
+                  "array": [
+                    {
+                      "string": "NSDateFormatter"
+                    },
+                    {
+                      "string": "NSFormatter"
+                    },
+                    {
+                      "string": "NSObject"
+                    }
+                  ]
+                },
+                "$classname": {
+                  "string": "NSDateFormatter"
+                }
+              }
+            }
+          },
+          "NS.attributes": {
+            "reference": {
+              "dictionary": {
+                "$class": {
+                  "reference": {
+                    "dictionary": {
+                      "$classes": {
+                        "array": [
+                          {
+                            "string": "NSMutableDictionary"
+                          },
+                          {
+                            "string": "NSDictionary"
+                          },
+                          {
+                            "string": "NSObject"
+                          }
+                        ]
+                      },
+                      "$classname": {
+                        "string": "NSMutableDictionary"
+                      }
+                    }
+                  }
+                },
+                "NS.keys": {
+                  "array": [
+                    {
+                      "reference": {
+                        "string": "formatterBehavior"
+                      }
+                    }
+                  ]
+                },
+                "NS.objects": {
+                  "array": [
+                    {
+                      "reference": {
+                        "integer": 1040
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "explicit.read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "explicit.keys",
+      "kind": "value",
+      "value": ["$class", "NS.attributes"]
+    },
+    {
+      "key": "explicit.root",
+      "kind": "value",
+      "value": {
+        "dictionary": {
+          "$class": {
+            "reference": {
+              "dictionary": {
+                "$classes": {
+                  "array": [
+                    {
+                      "string": "NSDateFormatter"
+                    },
+                    {
+                      "string": "NSFormatter"
+                    },
+                    {
+                      "string": "NSObject"
+                    }
+                  ]
+                },
+                "$classname": {
+                  "string": "NSDateFormatter"
+                }
+              }
+            }
+          },
+          "NS.attributes": {
+            "reference": {
+              "dictionary": {
+                "$class": {
+                  "reference": {
+                    "dictionary": {
+                      "$classes": {
+                        "array": [
+                          {
+                            "string": "NSMutableDictionary"
+                          },
+                          {
+                            "string": "NSDictionary"
+                          },
+                          {
+                            "string": "NSObject"
+                          }
+                        ]
+                      },
+                      "$classname": {
+                        "string": "NSMutableDictionary"
+                      }
+                    }
+                  }
+                },
+                "NS.keys": {
+                  "array": [
+                    {
+                      "reference": {
+                        "string": "calendar"
+                      }
+                    },
+                    {
+                      "reference": {
+                        "string": "AMSymbol"
+                      }
+                    },
+                    {
+                      "reference": {
+                        "string": "timeStyle"
+                      }
+                    },
+                    {
+                      "reference": {
+                        "string": "monthSymbols"
+                      }
+                    },
+                    {
+                      "reference": {
+                        "string": "locale"
+                      }
+                    },
+                    {
+                      "reference": {
+                        "string": "lenient"
+                      }
+                    },
+                    {
+                      "reference": {
+                        "string": "timeZone"
+                      }
+                    },
+                    {
+                      "reference": {
+                        "string": "PMSymbol"
+                      }
+                    },
+                    {
+                      "reference": {
+                        "string": "formatterBehavior"
+                      }
+                    },
+                    {
+                      "reference": {
+                        "string": "dateStyle"
+                      }
+                    },
+                    {
+                      "reference": {
+                        "string": "dateFormat"
+                      }
+                    }
+                  ]
+                },
+                "NS.objects": {
+                  "array": [
+                    {
+                      "reference": {
+                        "dictionary": {
+                          "$class": {
+                            "reference": {
+                              "dictionary": {
+                                "$classes": {
+                                  "array": [
+                                    {
+                                      "string": "NSCalendar"
+                                    },
+                                    {
+                                      "string": "NSObject"
+                                    }
+                                  ]
+                                },
+                                "$classname": {
+                                  "string": "NSCalendar"
+                                }
+                              }
+                            }
+                          },
+                          "NS.firstwkdy": {
+                            "integer": 1
+                          },
+                          "NS.identifier": {
+                            "reference": {
+                              "string": "gregorian"
+                            }
+                          },
+                          "NS.locale": {
+                            "reference": {
+                              "dictionary": {
+                                "$class": {
+                                  "reference": {
+                                    "dictionary": {
+                                      "$classes": {
+                                        "array": [
+                                          {
+                                            "string": "NSLocale"
+                                          },
+                                          {
+                                            "string": "NSObject"
+                                          }
+                                        ]
+                                      },
+                                      "$classname": {
+                                        "string": "NSLocale"
+                                      }
+                                    }
+                                  }
+                                },
+                                "NS.identifier": {
+                                  "reference": {
+                                    "string": "en_US_POSIX"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "NS.mindays": {
+                            "integer": 1
+                          },
+                          "NS.timezone": {
+                            "reference": {
+                              "dictionary": {
+                                "$class": {
+                                  "reference": {
+                                    "dictionary": {
+                                      "$classes": {
+                                        "array": [
+                                          {
+                                            "string": "NSTimeZone"
+                                          },
+                                          {
+                                            "string": "NSObject"
+                                          }
+                                        ]
+                                      },
+                                      "$classname": {
+                                        "string": "NSTimeZone"
+                                      }
+                                    }
+                                  }
+                                },
+                                "NS.data": {
+                                  "reference": {
+                                    "data": ""
+                                  }
+                                },
+                                "NS.name": {
+                                  "reference": {
+                                    "string": "GMT+0530"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "reference": {
+                        "string": "before noon"
+                      }
+                    },
+                    {
+                      "reference": {
+                        "integer": 1
+                      }
+                    },
+                    {
+                      "reference": {
+                        "dictionary": {
+                          "$class": {
+                            "reference": {
+                              "dictionary": {
+                                "$classes": {
+                                  "array": [
+                                    {
+                                      "string": "NSArray"
+                                    },
+                                    {
+                                      "string": "NSObject"
+                                    }
+                                  ]
+                                },
+                                "$classname": {
+                                  "string": "NSArray"
+                                }
+                              }
+                            }
+                          },
+                          "NS.objects": {
+                            "array": [
+                              {
+                                "reference": {
+                                  "string": "Month 1"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "Month 2"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "Month 3"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "Month 4"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "Month 5"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "Month 6"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "Month 7"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "Month 8"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "Month 9"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "Month 10"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "Month 11"
+                                }
+                              },
+                              {
+                                "reference": {
+                                  "string": "Month 12"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "reference": {
+                        "dictionary": {
+                          "$class": {
+                            "reference": {
+                              "dictionary": {
+                                "$classes": {
+                                  "array": [
+                                    {
+                                      "string": "NSLocale"
+                                    },
+                                    {
+                                      "string": "NSObject"
+                                    }
+                                  ]
+                                },
+                                "$classname": {
+                                  "string": "NSLocale"
+                                }
+                              }
+                            }
+                          },
+                          "NS.identifier": {
+                            "reference": {
+                              "string": "en_US_POSIX"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "reference": {
+                        "boolean": true
+                      }
+                    },
+                    {
+                      "reference": {
+                        "dictionary": {
+                          "$class": {
+                            "reference": {
+                              "dictionary": {
+                                "$classes": {
+                                  "array": [
+                                    {
+                                      "string": "NSTimeZone"
+                                    },
+                                    {
+                                      "string": "NSObject"
+                                    }
+                                  ]
+                                },
+                                "$classname": {
+                                  "string": "NSTimeZone"
+                                }
+                              }
+                            }
+                          },
+                          "NS.data": {
+                            "reference": {
+                              "data": ""
+                            }
+                          },
+                          "NS.name": {
+                            "reference": {
+                              "string": "GMT+0530"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "reference": {
+                        "string": "after noon"
+                      }
+                    },
+                    {
+                      "reference": {
+                        "integer": 1040
+                      }
+                    },
+                    {
+                      "reference": {
+                        "integer": 3
+                      }
+                    },
+                    {
+                      "reference": {
+                        "string": "MMMM d, h a"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b7cc4361f523a4eea721f2e43a0e4fe96eab939473ae126f62ae421ea187d25"
+}

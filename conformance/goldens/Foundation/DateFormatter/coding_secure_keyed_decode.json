@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/coding_secure_keyed_decode",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "threw"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c29d7fc526621f25c080abdd580e48df735f40f9b3b7bd4e06a1f280916b1041"
+}
