@@ -85,7 +85,7 @@ if args[0] == "sandbox":
         assert os.environ.get("NASHI_LONG_RUN_SUPERVISED") == "1"
         assert "-c" in args and 'sandbox_mode="workspace-write"' in args
         assert Path.cwd() == Path(os.environ["TEST_WORKSPACE"]), Path.cwd()
-        Path(os.environ["TEST_REPO"], "sandbox-started-worker").touch()
+        Path(os.environ["TEST_REPO"], "sandbox-started-worker").write_text(str(os.getpid()))
     sys.exit(subprocess.run(command).returncode)
 
 mode, case, script, repo = (os.environ[k] for k in
@@ -147,12 +147,15 @@ else:
         assert f"`{script} wait <name>" in prompt, prompt
 
     assert run("start", "worker", "bash", "-c", command, "gated", str(release)) == "start=ok\\n"
-    assert Path(repo, "sandbox-started-worker").exists() == (mode == "on")
+    sandbox_worker = Path(repo, "sandbox-started-worker")
+    assert sandbox_worker.exists() == (mode == "on")
     observed = status()
     if observed != "state=running\\n":
         sys.exit(f"long-run failed across tool calls: {observed.splitlines()!r}")
     if case in ("wait", "subdirectory"):
-        pid = int(Path(repo, ".harness/long-run/worker/pid").read_text())
+        # Wait for the supervisor's child, which in sandbox mode waits for the wrapper.
+        child_pid = sandbox_worker if mode == "on" else Path(repo, ".harness/long-run/worker/pid")
+        pid = int(child_pid.read_text())
         worker = os.pidfd_open(pid)
         try:
             release.write_text("finish\\n")
