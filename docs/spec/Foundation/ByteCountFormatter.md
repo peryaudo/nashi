@@ -325,6 +325,14 @@ English (`environment_language`).
   `coder_unkeyed_before_decode` show that creating an unkeyed coder and formatting a
   count make no coder requests. The results are “1.5 MB” and “1.6 MB”, respectively.
 
+## Awaiting the oracle
+
+- U33, the class measurement method with a style whose upper bits are set:
+  `measurement_class_method_upper_bits` compares raw values 1 and 2³² + 1 at byte values where
+  the decimal and binary radices give different text.
+- U14, numeric zero with adaptive precision and padding enabled:
+  `adaptive_zero_numeric_padded` formats zero in MB with the word form off.
+
 ## Ended the process
 
 Each case below ended the oracle host's process (`nashi-probe-author.md` R64) with an
@@ -342,12 +350,6 @@ probe was removed. Precondition for both: the coder's `allowsKeyedCoding` is tru
   `coder_decode_keyed_empty` (the same values from a keyed coder).
 
 ## Not probed
-
-- The class measurement method with a style whose upper bits are set. Compare
-  1,000 bytes with styles of raw value 1 and 2³² + 1.
-- Numeric zero with adaptive precision and padding enabled. Format zero with
-  `allowedUnits = .useMB`, `allowsNonnumericFormatting = false`, and
-  `zeroPadsFractionDigits = true`.
 
 - Number formatting and unit labels in other locales. The class page [C] lists no locale
   setting, and a probe may not depend on or change the host's defaults (R20), so output is
