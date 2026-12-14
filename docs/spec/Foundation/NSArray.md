@@ -1533,8 +1533,8 @@ the array class does not throw in `r4_unarchive_only_nsarray`. See
 ## Boundaries and interactions of each symbol
 
 Where the three kinds of case of §7.6 step 4 lie for each symbol; the item names are those above.
-The first 11 rows hold the 14 symbols that carry entries of `Foundation/Bridge`; the last row
-is not a symbol of this area's entries and is listed so that its cases are not lost.
+The first 11 rows cover the 14 catalog entries moved from `Foundation/Bridge` to
+`Foundation/NSArray`. The last row covers a symbol outside this area's catalog entries.
 
 | Symbols | Normal | Boundary | Interaction |
 |---|---|---|---|
