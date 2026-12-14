@@ -82,6 +82,12 @@ properties cannot be declared until Nashi has `SecTrust` and `SecIdentity`. See
 `docs/known-gaps.md` for the affected public probes. For locally constructed password credentials
 and protection spaces, `certificates` is empty and `distinguishedNames` is nil (U-C3, U-S6).
 
+Once `SecIdentity` is available, `URLCredential.identity` must return nil for a
+password credential. The oracle records `identityIsNil: true` in
+`c_identity_password`, consistent with [CId]. Scope the unimplemented trap to
+operations that require an actual client identity, such as constructing an
+identity-backed credential while that support is missing.
+
 ### Not in this area
 
 - `URLCredentialStorage` and the storing side of persistence (keychain, `synchronizable`): a later
