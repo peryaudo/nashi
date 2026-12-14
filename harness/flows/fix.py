@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
 """Implement, review, repair and land one item (harness/item-result.md, version 1)."""
-from dataclasses import dataclass
 import re
 
 from flow_common import (AREA, AUTHOR_GOAL, IMPLEMENTER_GOAL, QUARANTINED, WORK,
@@ -49,13 +48,13 @@ LONG_RUN_PATHS = (
 RESUME_PATHS = ("harness/agent-run", ".claude/hooks/codex.py")
 
 
-@dataclass
 class CodexCheck:
-    paths: tuple[str, ...]
-    commit: str | None = None
-    failure: str | None = None
-    repeats: int = 0
-    failures: int = 0
+    def __init__(self, paths):
+        self.paths = paths
+        self.commit = None
+        self.failure = None
+        self.repeats = 0
+        self.failures = 0
 
 
 REPEAT = "This failure repeated. The previous repair changed nothing of this failure. Reconsider the cause before trying again."
