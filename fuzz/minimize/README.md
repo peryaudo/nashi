@@ -146,7 +146,8 @@ is the one way a batch runs on Linux. The Linux probe runner builds
 `<Module>/Fuzz/Interpreter` and `<Module>/Fuzz/Generator` of a stage that holds no probe of the
 tree, under the runner's lock and after its self-check, and keeps what it keeps of such a run below
 `.build/conform/fuzz/<Module>/`. So the functions are `probe_<Module>_Fuzz_Interpreter` and
-`probe_<Module>_Fuzz_Generator`. It prints:
+`probe_<Module>_Fuzz_Generator`. Foundation stages on the Nashi target for Objective-C
+interop. Combine stages on the toolchain build. The command prints:
 
 ```json
 {"fuzz": 1, "module": "Combine", "source_sha256": "<of Interpreter.swift>", "batch": {}, "cases": {"s17": {"status": "ok", "record": {}}}}

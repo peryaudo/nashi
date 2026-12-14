@@ -14,6 +14,7 @@ import sys
 sys.dont_write_bytecode = True
 import fuzzlib  # noqa: E402
 import runner  # noqa: E402  (conformance/ProbeKit/Linux, on the path of tools/conform)
+import target  # noqa: E402
 
 AREA = "Fuzz"
 INTERPRETER = "Interpreter"
@@ -21,6 +22,9 @@ GENERATOR = "Generator"
 # One launch runs a whole batch, so a batch gets what a probe gets for itself, many times over.
 DEFAULT_TIMEOUT = 120.0
 MAX_GENERATED = 1000
+TARGET_MODULES = frozenset({"Foundation"})
+TARGET_OUT = (".build", "nashi-target")
+TARGET_WITHOUT = tuple(name for name, group in target.PROBE_SETS.items() if group not in target.TARGET_SETS)
 
 
 class FuzzRunner(runner.Runner):
@@ -31,7 +35,14 @@ class FuzzRunner(runner.Runner):
     apart from what it keeps of the probes of the tree."""
 
     def __init__(self, root, module, **options):
+        self.on_target = module in TARGET_MODULES
+        if self.on_target:
+            options.setdefault("host", os.path.join(root, *TARGET_OUT, "probes", "bin", "ProbeHost"))
         super().__init__(root, **options)
+        if self.on_target:
+            self.kind = "target"
+            self.stage_parts = TARGET_OUT + ("stage",)
+            self.stage = os.path.join(self.root, *self.stage_parts)
         self.module = module
         self.sealed_parts = self.work_parts + ("fuzz", module)
         self.sealed = os.path.join(self.root, *self.sealed_parts)
@@ -42,6 +53,32 @@ class FuzzRunner(runner.Runner):
         self.last_log = ""
         self.tasks = []
         self.answers = None
+
+    def settle(self, prefix, kinds, timeout, modules=None):
+        # The non-slot build sees both stages. Clear a stale stage while holding the common
+        # runner lock, which also guards ordinary conformance runs.
+        if self.real_build and self.on_target:
+            runner.Runner(self.root).unstage()
+        return super().settle(prefix, kinds, timeout, modules)
+
+    def own_probes(self, without=()):
+        return super().own_probes(TARGET_WITHOUT if self.on_target else without)
+
+    def self_check(self, own, token, timezone, without=()):
+        return super().self_check(own, token, timezone, TARGET_WITHOUT if self.on_target else without)
+
+    def stage_targets(self):
+        return None if self.on_target else super().stage_targets()
+
+    def write_stage(self, probes):
+        if self.on_target:
+            relative = ("conformance", "ProbeKit", "Linux", "Stage", "Stage.swift")
+            try:
+                source = runner.read_regular(os.path.join(self.root, *relative), "/".join(relative))
+            except ValueError as error:
+                raise runner.Stop(runner.FAILED, str(error))
+            self.replace(os.path.join(self.own(self.stage_parts), "Stage.swift"), source)
+        return super().write_stage(probes)
 
     def bases(self, probe):
         return (self.results,)
