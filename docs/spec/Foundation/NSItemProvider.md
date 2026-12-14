@@ -133,6 +133,22 @@ Left out, each with its reason; none has an entry here:
   `registerDataRepresentation(for:…)`, `registerFileRepresentation(for:visibility:openInPlace:…)`,
   `registeredContentTypes`, `registeredContentTypesForOpenInPlace`,
   `registeredContentTypes(conformingTo:)`.
+- The platform's filename-tag and type-conformance registries, including declarations supplied
+  by other applications, are outside this area's implementation scope. The string-based APIs
+  have the following limits until a registry is available:
+  - For `init(contentsOf:)`, the known filename mappings are TXT, PNG and JSON, with the
+    case behavior recorded below. The recorded dynamic-identifier rule applies to unregistered
+    tags, including the empty tag. Additional registered filename extensions and their
+    mappings are unimplemented. A dynamic identifier is a fallback for an unregistered tag,
+    and does not establish that an unlisted extension is unregistered on iOS.
+  - For synthesized temporary filenames, the preferred-extension mapping is covered for
+    `public.utf8-plain-text`. Preferred extensions for other identifiers are unimplemented.
+  - Identifier queries support case-insensitive equality, the file-option filter, and the
+    conformance relationships established by the oracle answers below. Object queries also
+    support the registered class and its declared identifiers. Further registry-derived
+    relationships are unimplemented in `hasItemConformingToTypeIdentifier`,
+    `hasRepresentationConforming`, and `canLoadObject(ofClass:)`. An unsuccessful lookup
+    in this limited graph does not establish a negative answer on iOS.
 - CloudKit shares (`registerCloudKitShare…`, `registerCKShare…`), group activities
   (`registerGroupActivity…`), `Transferable` (`loadTransferable(type:…)`, `register(_:)`), the
   preview image (`previewImageHandler`, `loadPreviewImage(options:…)`), the presentation size and
@@ -500,9 +516,11 @@ Temporary-file probes record the extension, the match with the supplied name, th
 and removal. They do not compare a generated filename literally. Error descriptions are
 recorded for the oracle's configured locale.
 
-The known filename mappings cover the demonstrated types. The conformance probes do
-not establish a registry for types outside the recorded inheritance relationships. The
-activity probe establishes the binary plist signature and public round trip. It does not
+The filename mappings and conformance probes establish the bounded compatibility scope
+under “Not in this area.” Apple’s documentation for the string-based APIs describes registry
+lookups without defining a closed list of extensions, reverse mappings or ancestry pairs
+[InitURL][Has][HasRep][Can]. Expanding the samples would leave the registry domain open.
+The activity probe establishes the binary plist signature and public round trip. It does not
 establish the plist schema or cross-platform interchange. The attributed-string payload
 signature alone does not establish its archive schema.
 
