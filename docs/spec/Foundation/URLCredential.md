@@ -608,7 +608,9 @@ The secure round trips `a_restore_challenge_response_only`,
 `a_restore_challenge_all_members`, `a_restore_challenge_error_user_info_two_strings`
 and `a_restore_challenge_plain_response` check restoration independently.
 
-The holdout also observes coder calls for a challenge with absent optional fields.
+The holdout also observes coder calls for a challenge with absent optional fields
+and stable error metadata for a challenge with two user-info entries. It records
+the encoded field counts and the source-key and value-tag pairs sorted by source key.
 The holdout repeats public observations with other inputs for password credentials
 (empty strings, Unicode, persistence and certificates), invalid persistence integers, host and proxy
 fields, scheme spelling and defaults, proxy security, distinguished names, equality, copying,

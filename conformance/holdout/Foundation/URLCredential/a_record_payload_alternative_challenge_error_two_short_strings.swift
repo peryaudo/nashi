@@ -19,22 +19,25 @@ private final class ChallengeRecordingCoder: NSCoder {
         guard depth < 16 else { return ["kind": "nesting limit"] }
         switch value {
         case let dictionary as NSDictionary:
-            var result: [String: Any] = [
-                "kind": "dictionary", "fields": fields(dictionary, depth: depth)
-            ]
             if let keys = dictionary["keys"] as? NSDictionary,
                let values = dictionary["vals"] as? NSDictionary {
-                result["slots"] = keys.allKeys.compactMap { $0 as? String }.sorted().compactMap { index -> [String: Any]? in
+                let entries = keys.allKeys.compactMap { $0 as? String }.compactMap { index -> (sourceKey: String, tag: Any?)? in
                     guard let key = keys[index] as? NSDictionary,
+                          let sourceKey = key["valu"] as? String,
                           let value = values[index] as? NSDictionary else { return nil }
-                    return [
-                        "index": index,
-                        "sourceKey": describe(key["valu"], depth: depth + 1),
-                        "valueTag": describe(value["kind"], depth: depth + 1)
-                    ]
+                    return (sourceKey, value["kind"])
                 }
+                return [
+                    "kind": "dictionary",
+                    "fieldNames": dictionary.allKeys.compactMap { $0 as? String }.sorted(),
+                    "keyCount": describe(keys["count"], depth: depth + 1),
+                    "valueCount": describe(values["count"], depth: depth + 1),
+                    "entries": entries.sorted { $0.sourceKey < $1.sourceKey }.map {
+                        ["sourceKey": $0.sourceKey, "valueTag": describe($0.tag, depth: depth + 1)]
+                    }
+                ]
             }
-            return result
+            return ["kind": "dictionary", "fields": fields(dictionary, depth: depth)]
         case let array as NSArray:
             return ["kind": "array", "values": array.map { describe($0, depth: depth + 1) }]
         case let string as NSString:
