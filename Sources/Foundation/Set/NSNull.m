@@ -4,6 +4,7 @@
 // `NSNull()` in Swift is it too; it is its own copy (Z4), equal to itself alone by the root
 // class's identity (Z2, Z3), and described as `<null>` (Z5).
 
+#import <Foundation/NSKeyValueCoding.h>
 #import <Foundation/NSNull.h>
 #import <Foundation/NSString.h>
 #include <objc/runtime.h>
@@ -36,6 +37,11 @@ static void makeNull(void) {
 
 - (id)copyWithZone:(NSZone *)zone {
     return [self retain];
+}
+
+// NSSet.md Z9: looking up an undefined key returns an NSNull value.
+- (id)valueForUndefinedKey:(NSString *)key {
+    return self;
 }
 
 - (NSString *)description {

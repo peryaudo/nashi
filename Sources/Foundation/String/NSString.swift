@@ -5,8 +5,7 @@
 // https://developer.apple.com/documentation/foundation/nsstringencoding and the pages of the
 // members (docs/spec/Foundation/NSString.md, "What Nashi declares"). The class, its primitive
 // members and init(string:) come from <Foundation/NSString.h>, the mutable class from
-// <Foundation/NSMutableString.h>, init(stringLiteral:) from Bridge/StringMembers.swift. None of
-// the members here carries a selector yet. The work is in the files beside this one.
+// <Foundation/NSMutableString.h>, and init(stringLiteral:) from Bridge/StringMembers.swift.
 
 import ObjectiveC
 import FoundationEssentials
@@ -96,6 +95,7 @@ extension NSString {
         }
     }
 
+    // docs/spec/Foundation/NSSet.md X1: NSArray sorting sends compare: to the member.
     @objc(compare:)
     @discardableResult
     public func compare(_ string: String) -> ComparisonResult {

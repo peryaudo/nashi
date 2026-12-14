@@ -1236,8 +1236,9 @@ quarantined under PROMPT.md §7.2, not re-read here.
 - Z7 (`z7_`): `is NSNull`; both casts `nil`; `Optional<Int>.none` bridges to the null object
   itself.
 - Z8 (`z8_`): the element is the null object itself; writing gives `[null]`.
-- Z9 (`z9_`): did not end the process; the answer is the null object, not `nil`.
-- X1 (`x1_`): 3; `a, b, c`; 4.
+- Z9 (`z9_null_value_forkey`): looking up the key `x` completes and returns an NSNull value.
+- X1 (`x1_`): 3; `a, b, c` when sorting with the `NSString.compare(_:)` selector
+  (`x1_sorted_allobjects`); 4.
 - X2 (`x2_`): 1.
 - X3 (`x3_`): 5; `the` 3, `and` 2, `cat` 1, `dog` 0.
 - X4 (`x4_`): `true`, `true`.
@@ -1302,6 +1303,10 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 ## Not probed
 
 Each case is left unobserved on purpose; the inputs that would settle it are named.
+
+- Z9. Whether an NSNull key that names an existing accessor returns the accessor value. A
+  lookup of `description` on NSNull would distinguish the two behaviors. Nashi uses ordinary
+  accessor lookup and returns the receiver for undefined keys.
 
 - N1. The exceptions the sources document: `init(set:copyItems: true)` with a member that does
   not adopt `NSCopying` (D12); changing a set while an enumerator or a `for`-`in` loop runs
