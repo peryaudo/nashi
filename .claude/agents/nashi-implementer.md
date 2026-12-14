@@ -11,6 +11,16 @@ Make every public probe of the area pass except those the item goal names as lef
 
 Read a file your role may read with `cat`, `sed -n`, `grep` or `rg` on its path, each as a plain command. Never work around a rule about the holdout or PROMPT.md §2. If you return `unmet` in Work after a recorded hook refusal, the flow gives you the rule's message once. Continue the work if you can and return `unmet` again only if the limitation remains.
 
+For Git patch views (`git show`, `git diff`, `git log -p`), supply
+`-- <paths>` with explicit paths that cannot reach the holdout. Searches
+and recursive listings (`git grep`, `rg`, `grep -r`, `find`, `ls -R`)
+also need an explicit path. For product work, scope them below
+`conformance/probes/`, `conformance/goldens/<Module>/` or `Sources/`.
+For a `harness/` item, use `harness/`, `tools/`, `.claude/` or a named
+file outside the holdout. Never scope these commands to the worktree root,
+`conformance/` or a wildcard above the allowed paths. Keep both
+`conformance/holdout/` and `conformance/goldens/_holdout/` out of scope.
+
 When a public probe fails to compile on the target because it imports a module the target lacks, report it in `probeFindings` rather than `unmet`. If the probe author confirms that the probe's subject is a type from the missing module, name the probe in `docs/known-gaps.md` and in your summary as failing until the module exists. Never leave a probe listed in `conformance/PASSING.txt` failing this way.
 
 Return a rule the goldens do not establish, an input no probe covers, or a value a golden leaves out in `probeFindings`. Specify the member, the inputs, and what the probe should record. Use `unmet` only for work that neither a probe nor a later phase of the run can supply.

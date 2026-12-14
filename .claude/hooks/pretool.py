@@ -141,6 +141,12 @@ def slug_of(path, base):
     return m.group(1) if m else ""
 
 
+def implementer_read_scope(cwd):
+    if slug_of(".", cwd).startswith("harness_"):
+        return "harness/, tools/, .claude/, or an explicit file outside the holdout"
+    return "conformance/probes/, conformance/goldens/<Module>/, or Sources/"
+
+
 def rel(path, base):
     """Path relative to the worktree root it lies in ("." for a root); other paths stay absolute."""
     p = os.path.normpath(path if os.path.isabs(path) else os.path.join(base, path))
@@ -487,8 +493,45 @@ def check_rebase_git(args, cwd):
         check_owned_path(path, cwd, link_entry=sub != "diff")
 
 
+REBASE_QUOTED_WORD = r"""(?:'[^']*'|"[^"\x24\x60\\]*")"""
+
+
+def check_rebase_search(tokens, cwd):
+    prog, *args = tokens
+    message = "during a rebase resolution, use a quoted search pattern or a literal sed range and assigned files"
+    if prog == "sed":
+        if len(args) < 3 or args[0] != "-n" or not re.fullmatch(r"""(['"]?)[0-9]+,[0-9]+p\1""", args[1]):
+            deny(message)
+        paths = args[2:]
+    else:
+        if not args or args.pop(0) != "-n":
+            deny(message)
+        while args and args[0] in {"-F", "--fixed-strings", "-A", "-B", "-C",
+                                   "--after-context", "--before-context", "--context"}:
+            option = args.pop(0)
+            if option not in {"-F", "--fixed-strings"} and (
+                    not args or not re.fullmatch(r"[0-9]+", args.pop(0))):
+                deny(message)
+        end_options = args[:1] == ["--"]
+        if end_options:
+            args.pop(0)
+        if len(args) < 2 or not re.fullmatch(REBASE_QUOTED_WORD, args[0]):
+            deny(message)
+        if not end_options and args[0][1:-1].startswith("-"):
+            deny(message)
+        paths = args[1:]
+    for path in paths:
+        if not re.fullmatch(r"[a-zA-Z0-9_./+@%-]+|" + REBASE_QUOTED_WORD, path):
+            deny(message)
+        path = shlex.split(path)[0]
+        if not path or path.startswith("-"):
+            deny(message)
+        check_owned_path(path, cwd, read=True)
+
+
 def check_rebase_bash(raw, cwd):
-    header, newline, body = raw.strip(" \t\n").partition("\n")
+    raw = raw.strip(" \t\n")
+    header, newline, body = raw.partition("\n")
     heredoc = re.search(r"<<[ \t]*'([a-zA-Z_][a-zA-Z0-9_]*)'[ \t]*$", header)
     if heredoc:
         lines = body.split("\n")
@@ -496,11 +539,11 @@ def check_rebase_bash(raw, cwd):
             deny("during a rebase resolution, use a single quoted here-document")
         header = header[:heredoc.start()]
     elif newline:
-        deny("during a rebase resolution, use one explicit file command at a time")
+        header = raw
     directory = None
     if header.startswith("cd "):
         prefix, _, header = header.partition(" && ")
-        if re.search(r"[;&|()$`*?\[\]{}~\\#\r]", prefix):
+        if "\n" in prefix or re.search(r"[;&|()$\x60*?\[\]{}~\\#\r]", prefix):
             deny("during a rebase resolution, use the literal item worktree directory")
         directory = shlex.split(prefix)[1:]
         if directory[:1] == ["--"]:
@@ -511,11 +554,18 @@ def check_rebase_bash(raw, cwd):
                 or os.path.realpath(rebase_worktree()) != rebase_worktree()):
             deny("during a rebase resolution, use the item worktree directory")
         cwd = rebase_worktree()
+    tokens = lex(header)
+    if tokens and tokens[0] in {"grep", "rg", "sed"}:
+        if heredoc or "\r" in re.sub(REBASE_QUOTED_WORD, "", header):
+            deny("during a rebase resolution, search and print assigned files directly")
+        check_rebase_search(tokens, cwd)
+        return
+    if newline and not heredoc:
+        deny("during a rebase resolution, use one explicit file command at a time")
     if re.search(r"[;&|()$`*?\[\]{}~\\#\r]", header):
         deny("during a rebase resolution, use literal paths and a single file command")
     if not header and directory is not None and not heredoc:
         return
-    tokens = lex(header)
     if not tokens:
         deny("during a rebase resolution, use an explicit file command")
     args = []
@@ -623,7 +673,8 @@ def check_git(args, role, cwd):
         if patch_view:
             pathspecs = rest[rest.index("--") + 1:] if "--" in rest else []
             if not pathspecs or any(exposes_holdout(rel(p, directory)) or re.search(r"[*?\[]", p) for p in pathspecs):
-                deny("implementers must give git %s explicit pathspecs after `--` (for example `-- Sources/`) so that holdout probes are not shown (PROMPT.md §7.4)." % sub)
+                deny(f"implementers must give git {sub} explicit pathspecs after `--` scoped to "
+                     f"{implementer_read_scope(directory)} so that holdout probes are not shown (PROMPT.md §7.4).")
 
 
 def redirection(word):
@@ -1165,7 +1216,8 @@ def check_bash(event, role):
                     unexpanded = targets
                 for a in targets or (["."] if recursive else []):
                     if a in {"*", "**"} or (a in unexpanded and pattern_reaches_holdout(a, cwd)) or exposes_holdout(rel(os.path.join(cwd, a), cwd)):
-                        deny("implementers must scope file commands below conformance/probes, conformance/goldens/<Module>, or Sources/, without a wildcard or brace that is expanded above them, so the holdout is not read (PROMPT.md §7.4).")
+                        deny(f"implementers must scope file commands to {implementer_read_scope(cwd)}, "
+                             "without a wildcard or brace that is expanded above them, so the holdout is not read (PROMPT.md §7.4).")
 
 
 def check_write(event, role, path):
@@ -1227,7 +1279,8 @@ def check_read(event, role, path, recursive):
         if HOLDOUT_PATH.search(r + "/"):
             deny("implementers must not read conformance/holdout/, its goldens, or the oracle's queue, which names holdout probes (PROMPT.md §7.4).")
         if recursive and exposes_holdout(r):
-            deny("implementers must give searches a path below conformance/probes, conformance/goldens/<Module>, or Sources/ so the holdout is not read (PROMPT.md §7.4).")
+            deny(f"implementers must give searches a path scoped to {implementer_read_scope(base)} "
+                 "so the holdout is not read (PROMPT.md §7.4).")
 
 
 # Only horizontal whitespace separates words. Unquoted shell syntax has no place in a word.

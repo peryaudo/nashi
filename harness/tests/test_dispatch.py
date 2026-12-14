@@ -8628,7 +8628,9 @@ class CodexHookTest(unittest.TestCase):
 
             for path, expected in ((owned, 0), (neighbor, 2), ("Sources/demo.txt", 2)):
                 for command in (f"cat {path}", f"echo x > {path}", f"git status --short -- {path}",
-                                f"git diff -- {path}", f"git show :2:{path}"):
+                                f"git diff -- {path}", f"git show :2:{path}",
+                                f"rg -n -C 4 '<<<<<<<|=======|>>>>>>>' {path}",
+                                f"grep -n -F '<<<<<<<' {path}", f"sed -n 638,647p {path}"):
                     check(self.bash(command, self.WT), expected)
                 event = (self.patch(f"Update File: {path}") if hook == "codex.py" else
                          dict(tool_name="Edit", cwd=self.WT, tool_input=dict(file_path=path)))
@@ -8642,8 +8644,23 @@ class CodexHookTest(unittest.TestCase):
             check(self.bash(f"cat > {owned} <<'EOF'\ncontents\nEOF", self.WT), 0)
             for command in ("git status", "git diff", "git show HEAD", f"git add -- {owned}",
                             f"git status -- ':(glob){owned}'", f"cat < {neighbor}",
-                            f"cat {owned}; cat {neighbor}"):
+                            f"cat {owned}; cat {neighbor}",
+                            f"rg -n 'x' {owned} | cat {neighbor}",
+                            f"grep -n \"$(cat {neighbor})\" {owned}",
+                            f"grep -n 'x' {owned} > {neighbor}",
+                            f"grep -n 'x' {owned}\ncat {neighbor}",
+                            f"rg -n 'x' {owned}\r",
+                            f"sed -n 1,2p {owned}; cat {neighbor}",
+                            f"sed -n '1,2p;w {neighbor}' {owned}"):
                 check(self.bash(command, self.WT), 2)
+            check(self.bash(f"grep -n -F '$(cat x); * | >' {owned}", self.WT), 0)
+            check(self.bash(f"grep -n -F 'first\nsecond' {owned}", self.WT), 0)
+
+    def test_harness_root_search_refusal_lists_harness_scopes(self):
+        cwd = os.path.join(ROOT, ".worktrees", "harness_demo")
+        ran = self.hook(self.bash("rg term .", cwd))
+        self.assertEqual(ran.returncode, 2, ran.stderr)
+        self.assertIn("scope file commands to harness/, tools/, .claude/", ran.stderr)
 
     def test_allowed_calls_pass(self):
         for event in (self.bash("ls Sources/Foundation"), self.patch("Add File: Sources/Foundation/Zed.swift"),
