@@ -278,8 +278,8 @@ say `null` for visionOS.
   (`NSNumber` true / absent in the second).
 - U7. Values of an optional object property going nil → "a" → nil with `[.old, .new]`: is the
   nil value given as `NSNull` or as an absent key?
-- U8. Order of several observers of one key: registration order or reverse. Register A then B,
-  change once, record the sequence.
+- U8. Relative order of several observers of one key remains unspecified. The two-observer
+  probe records each observer’s deliveries in its own log under R65.
 - U9. Registering the same observer twice with the same key path and context: one or two
   notifications per change; then one `removeObserver(_:forKeyPath:context:)`: does one remain?
 - U10. `removeObserver(_:forKeyPath:)` with two registrations of different contexts: which one
@@ -377,12 +377,14 @@ Probe IDs below refer to public goldens under `conformance/goldens/Foundation/KV
 | U23 | Key-path pairs notify string registrations. Indexed pairs carry the edit kind and slice. Set union on a set property reports the inserted set, and scalar minus with only prior requested delivers removal kind before and after without reading the scalar as a set. | `u23_key_path_pair`, `u23_key_path_pair_no_change`, `u23_key_path_to_string_pair`, `u23_key_path_indexed`, `u23_key_path_indexed_removal`, `u23_key_path_set_mutation`, `u23_key_path_set_mutation_minus` |
 | U24 | Swift observation consults key-path customization for the automatic switch and dependencies. String registration does not consult the Swift automatic customization. | `u24_customization_direct`, `u24_customization_observe`, `u24_customization_affecting`, `u24_customization_string` |
 
+The public probe `u13_set_overlap` replaces `{a, b}` with `{b, c}` and records the prior
+and final payloads to distinguish full sets from membership differences. Oracle results
+are pending.
+
 ## Not probed
 
-- Relative order across different observers. A shared callback log for two registrations
-  with the same options would distinguish registration order from reverse order.
-- Set replacement with overlapping sets. Replace `{a, b}` with `{b, c}` with old, new and
-  prior options to distinguish full sets from membership differences.
+- Relative order across different observers. R65 requires separate observer logs, so the
+  public probes leave relative order unspecified.
 - Registration changes during prior delivery. Remove one registration and add another in
   a prior callback to identify which callbacks receive the closing change.
 - Mixing typed and string registrations on a property with conflicting automatic answers.
