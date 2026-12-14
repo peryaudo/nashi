@@ -3,6 +3,9 @@
 import os
 import re
 import stat
+import subprocess
+import tempfile
+from pathlib import Path
 
 from flow_common import AREA, compact, parsed, work_error
 
@@ -13,12 +16,14 @@ MARKER = re.compile(rb"^(?P<run><+|\|+|=+|>+)(?:[ \t]|\r?$)")
 HARNESS_PATH = re.compile(r"(^|/)(\.claude/|harness/|tools/|Makefile$|Package\.swift$)")
 IMAGE_PATH = re.compile(r"(^|/)(conformance/(?!fixtures/)|docs/)(.*/)?[^/]*"
                         r"\.(png|jpe?g|gif|webp|heic|heif|tiff?|bmp|ico|icns)$", re.I)
+DRIVERS = ("api-docs-merge", "lines-merge", "appends-merge")
 NOTICES = {"NOTICE", "THIRD_PARTY_NOTICES.md", "NOTES_FOR_HUMAN.md", "DECISIONS.md"}
 
 
 def judged(path):
     return path.startswith("conformance/goldens/") or path in {
         "conformance/PASSING.txt", "conformance/VARYING.txt", "conformance/STATUS.json",
+        "conformance/quarantine.txt",
     }
 
 
@@ -31,8 +36,6 @@ def protected_reason(path, item):
         return "workers may edit it only in a harness item"
     if IMAGE_PATH.search(path):
         return "image files are prohibited at this path"
-    if path == "conformance/quarantine.txt":
-        return "only conformance tools may edit it"
     if path.startswith("oracle/queue/"):
         return "reserved for the oracle"
     if path.rsplit("/", 1)[-1] == "AGENTS.md":
@@ -122,6 +125,52 @@ def has_marker(worktree, path, width):
     return False
 
 
+def driver_task(driver, item, directory, number, path, detail, inputs, error):
+    name = detail["driver"]
+    kind = "malformed side" if detail["kind"] == "malformed" else (
+        "conflict of entries" if name == "api-docs-merge" else "merge conflict")
+    task = f"\n{name} refused {path} ({kind}). Write the whole merged document.\n"
+    if name != "appends-merge" or detail["kind"] == "malformed":
+        task += "The driver did not write conflict markers.\n"
+    task += "\n".join(detail["messages"]) + "\n"
+    result = driver.start_git(item.wt, "--literal-pathspecs", "ls-files", "--unmerged", "-z",
+                             "--", path, binary=True, private=True)
+    entries = [entry.partition(b"\t")[0].split() for entry in result.stdout.split(b"\0")[:-1]]
+    for stage, side in enumerate(("base", "main (ours)", "replayed (theirs)"), 1):
+        entry = next((entry for entry in entries if entry[2] == str(stage).encode()), None)
+        if entry is None and stage != 1:
+            raise error(f"missing {side} index stage for {path}")
+        data = (driver.start_git(item.wt, "--literal-pathspecs", "cat-file", "blob", entry[1].decode(),
+                                 binary=True, private=True).stdout if entry else b"")
+        snapshot = directory / f"{number}-{stage}"
+        snapshot.write_bytes(data)
+        snapshot.chmod(0o400)
+        inputs.append(str(snapshot))
+        task += f"{side}: {snapshot}" + (" (no common ancestor)" if entry is None else "") + "\n"
+    return task
+
+
+def validate_documents(root, worktree, paths, error):
+    problems = []
+    for path, detail in paths.items():
+        name = detail["driver"]
+        target = worktree / path
+        if not target.exists() and not target.is_symlink():
+            problems.append(f"{path}: the merged document is missing.")
+            continue
+        try:
+            checked = subprocess.run([root / "tools" / name, "--validate", target, path],
+                                     capture_output=True, text=True, errors="backslashreplace", timeout=10)
+        except (OSError, subprocess.TimeoutExpired) as failure:
+            raise error(f"{name}: could not validate {path}: {failure}") from failure
+        if checked.returncode == 2 and checked.stderr.strip():
+            problems.append(checked.stderr.strip())
+        elif checked.returncode != 0:
+            raise error(f"{name}: validation failed for {path} (exit {checked.returncode}): "
+                        + checked.stderr.strip())
+    return problems
+
+
 def resolve(driver, root, item, error, report):
     """Return restored golden areas, or None if no judged file was restored."""
     worktree = root / item.wt
@@ -205,9 +254,12 @@ def resolve(driver, root, item, error, report):
 
             diagnostics = report.get("diagnostics", {})
             if not isinstance(diagnostics, dict) or any(
-                    path not in paths or not path.startswith("api-docs/") or not isinstance(messages, list)
-                    or not messages or any(not isinstance(message, str) or not message for message in messages)
-                    for path, messages in diagnostics.items()):
+                    path not in paths or not isinstance(detail, dict)
+                    or detail.get("driver") not in DRIVERS
+                    or detail.get("kind") not in ("conflict", "malformed")
+                    or not isinstance(detail.get("messages"), list) or not detail["messages"]
+                    or any(not isinstance(message, str) or not message for message in detail["messages"])
+                    for path, detail in diagnostics.items()):
                 raise error("invalid merge driver diagnostics in the rebase report")
 
             index = git("ls-files", "--stage", "-z")
@@ -219,30 +271,37 @@ def resolve(driver, root, item, error, report):
                 change = change.encode("utf-8", "backslashreplace").decode()
                 task = (f"Resolve this rebase stop for commit {head}. Your paths are {compact(owned)}. "
                         "Keep both sides' intent. Touch only these paths. Leave the resolutions unstaged. "
+                        f"Run file commands from {worktree}. "
                         "Run no git rebase command yourself. Answer with a summary and an empty unmet if "
                         "resolved, or explain in unmet why you cannot resolve the paths.\n\n"
                         f"Changes on the main side for your paths:\n{change}")
-                messages = [message for path in owned for message in diagnostics.get(path, [])]
-                if messages:
-                    task += ("\nMerge driver diagnostics for your paths. Write a valid document "
-                             "with one entry per identity:\n" + "\n".join(messages))
-                retry = ""
-                for _ in range(2):
-                    answer = driver.agent(f"nashi-{role}", task + retry + f"\nITEM: {item.item}",
-                                          item.phase, f"rebase: {role}", driver.common.WORK,
-                                          validate=work_error, owned=owned)
-                    if git("ls-files", "--stage", "-z") != index:
-                        item.stuck(f"{role} changed the index while resolving {display(owned)}")
-                    if unmet := answer.get("unmet"):
-                        if (any(path.startswith("conformance/holdout/") for path in owned)
-                                and driver.names_holdout(item.wt, unmet)):
-                            unmet = "the probe author's explanation named a private probe"
-                        item.stuck(f"{role} could not resolve {display(owned)}\n{unmet}")
-                    if not markers(owned):
-                        break
-                    retry = "\nConflict markers remain. Remove them while resolving your paths."
-                else:
-                    item.stuck(f"{role} left conflict markers twice in {display(owned)}")
+                driver_paths = {path: diagnostics[path] for path in owned if path in diagnostics}
+                with tempfile.TemporaryDirectory(prefix="rebase-sides-", dir=driver.run_dir) as directory:
+                    inputs = []
+                    for number, (path, detail) in enumerate(driver_paths.items()):
+                        task += driver_task(driver, item, Path(directory), number, path, detail, inputs, error)
+                    retry = ""
+                    for _ in range(2):
+                        answer = driver.agent(f"nashi-{role}", task + retry + f"\nITEM: {item.item}",
+                                              item.phase, f"rebase: {role}", driver.common.WORK,
+                                              validate=work_error, owned=owned, rebase_inputs=inputs)
+                        if git("ls-files", "--stage", "-z") != index:
+                            item.stuck(f"{role} changed the index while resolving {display(owned)}")
+                        if unmet := answer.get("unmet"):
+                            if (any(path.startswith("conformance/holdout/") for path in owned)
+                                    and driver.names_holdout(item.wt, unmet)):
+                                unmet = "the probe author's explanation named a private probe"
+                            item.stuck(f"{role} could not resolve {display(owned)}\n{unmet}")
+                        problems = validate_documents(root, worktree, driver_paths, error)
+                        if markers(owned):
+                            problems.append("Conflict markers remain. Remove them while resolving your paths.")
+                        if not problems:
+                            break
+                        retry = "\n" + "\n".join(problems)
+                    else:
+                        if not driver_paths:
+                            item.stuck(f"{role} left conflict markers twice in {display(owned)}")
+                        item.stuck(f"{role} left an invalid resolution twice in {display(owned)}{retry}")
 
             if markers(resolved):
                 item.stuck("conflict markers remain in " + display(resolved))

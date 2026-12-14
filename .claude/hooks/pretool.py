@@ -15,6 +15,7 @@ import os
 import re
 import shlex
 import shutil
+import stat
 import sys
 
 ROOT = os.path.realpath(os.environ.get("CLAUDE_PROJECT_DIR") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -393,24 +394,142 @@ def git_subcommand(args):
     return "", []
 
 
-REBASE_FILE_COMMANDS = {
-    "cat", "cd", "cmp", "cp", "cut", "diff", "echo", "git", "grep", "head", "ls",
-    "mv", "nl", "printf", "pwd", "rg", "rm", "stat", "tail", "tee", "test", "true", "wc",
+def rebase_worktree():
+    return os.path.join(ROOT, ".worktrees", os.environ["NASHI_ITEM"].replace("/", "_"))
+
+
+def check_owned_path(path, cwd, *, read=False, link_entry=False):
+    worktree = rebase_worktree()
+    allowed = {os.path.join(worktree, name) for name in json.loads(os.environ["NASHI_REBASE_PATHS"])}
+    if read:
+        allowed.update(json.loads(os.environ.get("NASHI_REBASE_INPUTS", "[]")))
+    target = os.path.abspath(os.path.join(cwd, path))
+    parent = os.path.dirname(target)
+    message = "during a rebase resolution, use only the paths assigned to this role"
+    if (".." in path.split("/") or os.path.realpath(cwd) != cwd
+            or target not in allowed or os.path.realpath(parent) != parent):
+        deny(message)
+    try:
+        mode = os.lstat(target).st_mode
+    except FileNotFoundError:
+        return
+    if not stat.S_ISREG(mode) and not (link_entry and stat.S_ISLNK(mode)):
+        deny(message)
+
+
+
+REBASE_GIT_OPTIONS = {
+    "status": {"--short", "-s", "--porcelain", "--porcelain=v1", "--no-renames"},
+    "diff": {"--cached", "--staged", "--base", "--ours", "--theirs", "--cc",
+             "--no-color", "--no-ext-diff", "--no-textconv", "--no-renames", "--name-only", "--stat",
+             "HEAD", "REBASE_HEAD", "REBASE_HEAD^"},
+    "ls-files": {"--stage", "-s", "--unmerged", "-u"},
+    "checkout": {"--ours", "--theirs"},
+    "restore": {"--ours", "--theirs", "--worktree", "-W"},
+}
+REBASE_FILE_OPTIONS = {
+    "cat": {"-n"}, "head": {"-n"}, "tail": {"-n"}, "nl": {"-ba"}, "wc": {"-l", "-c"},
+    "stat": set(), "cmp": {"-s"}, "diff": {"-u"}, "cp": set(), "rm": {"-f"}, "tee": {"-a"},
 }
 
 
-def check_owned_write(path, cwd, *, directory=False, link_entry=False):
-    scope = os.environ.get("NASHI_REBASE_PATHS")
-    if scope is None:
+def check_rebase_git(args, cwd):
+    if cwd != rebase_worktree():
+        deny("during a rebase resolution, run Git from the item worktree")
+    while args and args[0] in {"--no-optional-locks", "--literal-pathspecs", "--no-pager"}:
+        args = args[1:]
+    if not args:
+        deny("during a rebase resolution, give a Git command scoped to the assigned paths")
+    sub, *rest = args
+    if sub == "show" and rest and re.fullmatch(r":[123]:.+", rest[0]):
+        path = rest[0][3:]
+        if rest[1:] not in ([], ["--"], ["--", path]):
+            deny("during a rebase resolution, show one assigned index-stage file")
+        if path not in json.loads(os.environ["NASHI_REBASE_PATHS"]):
+            deny("during a rebase resolution, use only the paths assigned to this role")
         return
-    owned = json.loads(scope)
-    worktree = os.path.join(ROOT, ".worktrees", os.environ["NASHI_ITEM"].replace("/", "_"))
-    allowed = {os.path.join(worktree, name) for name in owned}
-    target = os.path.abspath(os.path.join(cwd, path))
-    parent = os.path.dirname(target)
-    if (directory or target not in allowed or os.path.isdir(target) and not os.path.islink(target)
-            or os.path.realpath(parent) != parent or (not link_entry and os.path.islink(target))):
-        deny("during a rebase resolution, write only the paths assigned to this role")
+    if sub not in REBASE_GIT_OPTIONS or "--" not in rest:
+        deny("during a rebase resolution, the flow owns Git's index and rebase. Scope Git output to assigned paths")
+    split = rest.index("--")
+    options, paths = rest[:split], rest[split + 1:]
+    if (not paths or any(option not in REBASE_GIT_OPTIONS[sub] for option in options)
+            or sub in {"checkout", "restore"} and sum(option in {"--ours", "--theirs"} for option in options) != 1):
+        deny("during a rebase resolution, use explicit worktree paths and scoped Git options")
+    for path in paths:
+        if path.startswith((":", "/")) or any(part in ("", "..") for part in path.split("/")):
+            deny("during a rebase resolution, give literal relative Git paths")
+        check_owned_path(path, cwd, link_entry=sub != "diff")
+
+
+def check_rebase_bash(raw, cwd):
+    header, newline, body = raw.strip(" \t\n").partition("\n")
+    heredoc = re.search(r"<<[ \t]*'([a-zA-Z_][a-zA-Z0-9_]*)'[ \t]*$", header)
+    if heredoc:
+        lines = body.split("\n")
+        if not newline or lines[-1] != heredoc[1] or lines.count(heredoc[1]) != 1:
+            deny("during a rebase resolution, use a single quoted here-document")
+        header = header[:heredoc.start()]
+    elif newline:
+        deny("during a rebase resolution, use one explicit file command at a time")
+    directory = None
+    if header.startswith("cd "):
+        prefix, _, header = header.partition(" && ")
+        if re.search(r"[;&|()$`*?\[\]{}~\\#\r]", prefix):
+            deny("during a rebase resolution, use the literal item worktree directory")
+        directory = shlex.split(prefix)[1:]
+        if directory[:1] == ["--"]:
+            directory = directory[1:]
+        if (len(directory) != 1 or not directory[0].startswith(("/", "./"))
+                or ".." in directory[0].split("/")
+                or os.path.abspath(os.path.join(cwd, directory[0])) != rebase_worktree()
+                or os.path.realpath(rebase_worktree()) != rebase_worktree()):
+            deny("during a rebase resolution, use the item worktree directory")
+        cwd = rebase_worktree()
+    if re.search(r"[;&|()$`*?\[\]{}~\\#\r]", header):
+        deny("during a rebase resolution, use literal paths and a single file command")
+    if not header and directory is not None and not heredoc:
+        return
+    tokens = lex(header)
+    if not tokens:
+        deny("during a rebase resolution, use an explicit file command")
+    args = []
+    while tokens:
+        word = tokens.pop(0)
+        if word in {"<", ">", ">>"}:
+            if not tokens or tokens[0].startswith(("<", ">")):
+                deny("during a rebase resolution, redirections require assigned paths")
+            check_owned_path(shlex.split(tokens.pop(0))[0], cwd, read=word == "<")
+        elif word.startswith(("<", ">")):
+            deny("during a rebase resolution, use explicit file redirections")
+        else:
+            args.append(shlex.split(word)[0])
+    if not args:
+        deny("during a rebase resolution, use an explicit file command")
+    prog, *args = args
+    if prog == "git":
+        check_rebase_git(args, cwd)
+        return
+    if prog in {"echo", "printf"} or (prog == "pwd" and not args):
+        return
+    if prog not in REBASE_FILE_OPTIONS:
+        deny("during a rebase resolution, use edit tools or file commands with explicit paths")
+    while args and args[0].startswith("-") and args[0] != "-":
+        option = args.pop(0)
+        if option == "--":
+            break
+        if option not in REBASE_FILE_OPTIONS[prog]:
+            deny("during a rebase resolution, use explicit file commands with scoped options")
+        if option == "-n" and prog in {"head", "tail"}:
+            if not args or not args.pop(0).isdigit():
+                deny("during a rebase resolution, give a literal line count")
+    if prog == "cp" and len(args) != 2:
+        deny("during a rebase resolution, copy one file to an assigned path")
+    for index, path in enumerate(args):
+        if path.startswith("-") and path != "-":
+            deny("during a rebase resolution, options must precede file paths")
+        if path != "-" or prog in {"cp", "rm", "tee", "stat"}:
+            read = prog not in {"rm", "tee"} and not (prog == "cp" and index == 1)
+            check_owned_path(path, cwd, read=read, link_entry=prog == "rm")
 
 
 def check_git(args, role, cwd):
@@ -427,22 +546,6 @@ def check_git(args, role, cwd):
 
     def has(name):
         return any(long_opt(f, name) for f in flags)
-
-    if "NASHI_REBASE_PATHS" in os.environ:
-        if sub not in {"checkout", "restore", "diff", "show", "status", "ls-files", "log",
-                       "rev-parse", "merge-base", "cat-file", "check-attr"}:
-            deny("during a rebase resolution, the flow owns Git's index and rebase")
-        if sub in {"checkout", "restore"}:
-            if "--" not in rest or not rest[rest.index("--") + 1:] or has("--staged") or "-S" in flags:
-                deny("during a rebase resolution, checkout and restore require explicit worktree paths")
-            for path in rest[rest.index("--") + 1:]:
-                check_owned_write(path, directory, link_entry=True)
-        if sub in {"status", "ls-files", "diff", "show", "log"} and is_implementer(role):
-            paths = rest[rest.index("--") + 1:] if "--" in rest else []
-            if not paths:
-                deny("during a rebase resolution, scope Git output to the assigned paths")
-            for path in paths:
-                check_owned_write(path, directory)
 
     if sub == "stash":
         deny("git stash is prohibited (PROMPT.md §2.4).")
@@ -714,12 +817,6 @@ def planner_may_write(path):
 
 
 def check_bash_writes(words, start, cwd, role, write_rules):
-    if "NASHI_REBASE_PATHS" in os.environ:
-        paths, directories = paths_written(words, start, cwd, True, harness_rule=True)
-        for path in paths:
-            check_owned_write(path, cwd, link_entry=start < len(words) and os.path.basename(words[start]) == "rm")
-        for path in directories:
-            check_owned_write(path, cwd, directory=True)
     if role == PLANNER:
         paths, _ = paths_written(words, start, cwd, True)
         for path in paths:
@@ -778,8 +875,11 @@ def check_bash(event, role):
                 guidance = "Use harness/long-run start, then harness/long-run wait until the command exits"
             deny(f"subagents run no command in the background and none with a timeout above {MAX_TIMEOUT_MS} ms: "
                  f"a context must not wait past its prompt cache. {guidance} (PROMPT.md §4).")
-    commands = simple_commands(strip_heredocs(raw))
     cwd = event.get("cwd") or ROOT
+    if "NASHI_REBASE_PATHS" in os.environ:
+        check_rebase_bash(raw, os.path.abspath(cwd))
+        return
+    commands = simple_commands(strip_heredocs(raw))
     image_message = "image files must not be written into conformance/ or docs/ (PROMPT.md §7.8). Only conformance/fixtures/ may hold self-made test inputs."
     write_rules = [
         (False, IMAGE_PATH, image_message),
@@ -796,8 +896,6 @@ def check_bash(event, role):
             scope_cwds.setdefault(scope[:depth], scope_cwds[scope[:depth - 1]])
         command_cwd = scope_cwds[scope]
         start, prog = program(words)
-        if "NASHI_REBASE_PATHS" in os.environ and prog and prog not in REBASE_FILE_COMMANDS:
-            deny("during a rebase resolution, use edit tools or file commands with explicit paths")
         if not prog:
             # Only assignments and redirections: `> file` still truncates the file.
             check_bash_writes(words, len(words), cwd, role, write_rules)
@@ -914,7 +1012,9 @@ def check_bash(event, role):
 def check_write(event, role, path):
     base = event.get("cwd") or ROOT
     r = rel(path, base)
-    check_owned_write(path, base)
+    if "NASHI_REBASE_PATHS" in os.environ:
+        check_owned_path(path, base)
+        return
     if role == PLANNER:
         # Its two files in the root worktree; never a worktree's copy or a file outside the repository.
         if not path or not planner_may_write(os.path.join(base, path)):
@@ -952,6 +1052,11 @@ def check_write(event, role, path):
 
 def check_read(event, role, path, recursive):
     base = event.get("cwd") or ROOT
+    if "NASHI_REBASE_PATHS" in os.environ:
+        if recursive:
+            deny("during a rebase resolution, read assigned files directly")
+        check_owned_path(path, base, read=True)
+        return
     if SDK_PATH.search(path or ""):
         deny("reading or searching the Apple SDK, Xcode, or simulator runtime is prohibited (PROMPT.md §2.1 item 2).")
     if is_implementer(role):
@@ -972,6 +1077,10 @@ def main():
     tool = event.get("tool_name") or ""
     inp = event.get("tool_input") or {}
     role = role_of(event)
+    if "NASHI_REBASE_PATHS" in os.environ and tool not in {
+        "Bash", "Read", "Edit", "Write", "MultiEdit", "NotebookEdit",
+    }:
+        deny("during a rebase resolution, use only tools scoped to the assigned paths")
     if tool == "Bash":
         check_bash(event, role)
     elif tool in {"Write", "Edit", "MultiEdit"}:

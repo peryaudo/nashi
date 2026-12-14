@@ -64,7 +64,7 @@ An aborted rebase keeps the original tip.
 Start, pre-landing lints and landing use the same rebase procedure. A
 pending conflict leaves Git paused. The flow reads the unmerged paths from
 Git's index. It restores conflicted goldens and `conformance/PASSING.txt`,
-`conformance/VARYING.txt` and `conformance/STATUS.json` from the rebase
+`conformance/VARYING.txt`, `conformance/quarantine.txt` and `conformance/STATUS.json` from the rebase
 target tree, including when the target has deleted the path. It asks the
 remaining owners in this order, skipping empty groups.
 
@@ -91,16 +91,25 @@ implementer answer in ordinary Work sets `workFinished: true` in run
 metadata. Successful Work steps in older run logs also count.
 
 The flow supplies each role with its own paths, the replayed commit and
-the main-side diff for those paths. The API documentation driver reports
-malformed documents as conflicts during a flow-owned rebase. The owner
-receives its diagnostics and repairs the document using the existing
-entry identity rule. The worker continues its session of
-this run when available. The hook restricts writes to the assigned paths.
-The worker leaves the resolution unstaged and answers with a summary
-or `unmet`. If markers remain, the flow asks that owner once more. A
-second marker failure, an owner that cannot resolve, or a protected path
-aborts the rebase and ends the run `stuck` for the planner. Reports name
-holdout areas down to the area directory.
+the main-side diff for those paths. For a merge driver refusal, the flow
+also supplies the kind, all diagnostics and three read-only files made
+from index stages 1, 2 and 3 (base, current main side and replayed side).
+A missing stage 1 is represented by a labelled empty file when both sides
+added the path. The task tells the owner when the driver did not leave
+markers. The owner writes the entire merged document. Both hooks scope
+reads and writes to the assignment, with the three snapshots available
+only for reading. The flow passes the assigned paths as a JSON array in
+`NASHI_REBASE_PATHS` and the absolute snapshot paths as a JSON array in
+`NASHI_REBASE_INPUTS`. The worker continues its session of this run when
+available, leaves the resolution unstaged and answers with a summary or
+`unmet`.
+
+The flow invokes the driver's own reader on the resulting document. If
+the reader rejects it or conflict markers remain, the flow asks the
+owner once more with the diagnostic. A second invalid resolution, an
+owner that cannot resolve, or a protected path aborts the rebase and
+ends the run `stuck` for the planner. Reports name holdout areas down
+to the area directory.
 
 The flow checks for markers, stages the resolutions, verifies the index
 has no unmerged paths, and continues the rebase. Later stops repeat the

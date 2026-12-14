@@ -4,6 +4,7 @@
 
 Usage:
   tools/api-docs-merge <base> <ours> <theirs> [<path>]   what git hands a merge driver (%O %A %B %P)
+  tools/api-docs-merge --validate <file> <path>    read an owner's resolution (harness/land-result.md)
   tools/api-docs-merge --register                        define the driver in this repository
 
 Every area of a module appends its entries at the end of the one array `symbols`, so a line merge
@@ -349,6 +350,9 @@ def register():
 
 
 def main(argv):
+    if len(argv) == 3 and argv[0] == "--validate":
+        Side("resolution", argv[1], argv[2])
+        return 0
     if argv == ["--register"]:
         return register()
     if len(argv) not in (3, 4) or any(arg.startswith("--") for arg in argv[:1]):
@@ -358,7 +362,7 @@ def main(argv):
     try:
         return drive(argv[0], argv[1], argv[2], shown)
     except Malformed as error:
-        if os.environ.get("NASHI_REBASE_API_DOCS_REPAIR") != "1" or not shown:
+        if os.environ.get("NASHI_REBASE_DRIVER_REPAIR") != "1" or not shown:
             raise
         print("api-docs-merge: %s" % error, file=sys.stderr)
         return 1

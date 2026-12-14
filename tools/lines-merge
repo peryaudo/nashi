@@ -5,6 +5,7 @@ merges each as a set of lines against the base.
 
 Usage:
   tools/lines-merge <base> <ours> <theirs> [<path>]   what git hands a merge driver (%O %A %B %P)
+  tools/lines-merge --validate <file> <path>    read an owner's resolution (harness/land-result.md)
   tools/lines-merge --register                        define the driver in this repository
 
 Items append lines at the end of these files, so a line merge reports a conflict whenever two
@@ -47,7 +48,8 @@ Exit status:
 
 Git takes every status of a driver from 1 to 128 for a conflict, and a higher one for a merge that
 failed. The command --register defines therefore passes 0 and 1 on and answers every other status
-with 129: 2 and 3 above, and the shell's 126 and 127 when this file is missing or cannot be run.
+with 129: 2 and 3 above, and the shell's 126 and 127 when this file is missing or cannot be run. During a flow-owned rebase, a malformed side
+becomes a conflict for the owner to resolve (harness/land-result.md).
 """
 import collections
 import json
@@ -228,12 +230,22 @@ def register():
 
 
 def main(argv):
+    if len(argv) == 3 and argv[0] == "--validate":
+        read("resolution", argv[1], argv[2])
+        return 0
     if argv == ["--register"]:
         return register()
     if len(argv) not in (3, 4) or argv[0].startswith("--"):
         print("usage: tools/lines-merge <base> <ours> <theirs> [<path>] | --register", file=sys.stderr)
         return 2
-    return drive(argv[0], argv[1], argv[2], argv[3] if len(argv) == 4 else None)
+    shown = argv[3] if len(argv) == 4 else None
+    try:
+        return drive(argv[0], argv[1], argv[2], shown)
+    except Malformed as error:
+        if os.environ.get("NASHI_REBASE_DRIVER_REPAIR") != "1" or not shown:
+            raise
+        print("lines-merge: %s" % error, file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":

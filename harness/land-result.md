@@ -23,10 +23,17 @@ immediately with the paths. Invalid reports stop without a retry.
 `harness/tests/test_dispatch.py` exercises both sides for area and fix items.
 
 With `NASHI_REBASE_OWNERS=1`, `conflict` carries `pending: true` and
-leaves the rebase paused. When the API documentation driver reports a
-malformed document, the optional `diagnostics` object maps the unmerged
-API documentation path to its driver messages. The flow reads the index and resolves the
-stop through the [shared owner rules](item-result.md#rebase-owners-adr-0177-adr-0182).
+leaves the rebase paused. For a driver refusal, the optional `diagnostics`
+object maps each unmerged path to `driver` (the executable basename),
+`kind` (`conflict` or `malformed`), and `messages` (all diagnostic lines for
+that path). The effective Git merge attribute identifies the driver. The
+flow reads the index and resolves the stop through the
+[shared owner rules](item-result.md#rebase-owners-adr-0177-adr-0182).
+During a flow-owned rebase the Nashi drivers report a malformed side as a
+conflict. The flow validates the completed file using the driver command
+`--validate <file> <path>`. Exit 0 means the driver reader accepted it,
+exit 2 gives a document diagnostic on standard error, and any other
+failure is a harness error.
 This covers both the initial rebase and the rebase under the main lock.
 The command releases the lock before the flow calls any owner. After the rebase completes,
 the flow runs the applicable Codex session checks and Review before

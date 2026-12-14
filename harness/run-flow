@@ -295,7 +295,7 @@ class Driver:
         if changed:
             raise Stuck("the implementer changed paths it may not change: " + ", ".join(changed[:5]))
 
-    def agent(self, agent_type, task, phase, label, schema=None, *, validate=None, fresh_task=None, owned=None):
+    def agent(self, agent_type, task, phase, label, schema=None, *, validate=None, fresh_task=None, owned=None, rebase_inputs=()):
         role = agent_type.removeprefix("nashi-")
         if not re.fullmatch("[a-z][a-z-]*", role):
             raise Stuck(f"a flow step names no role: {agent_type}")
@@ -314,6 +314,7 @@ class Driver:
         env = dict(self.env)
         if owned is not None:
             env["NASHI_REBASE_PATHS"] = self.common.compact(owned)
+            env["NASHI_REBASE_INPUTS"] = self.common.compact(list(rebase_inputs))
             fresh_task = task
         elif role in self.owner_only_sessions and fresh_task is not None:
             task = fresh_task

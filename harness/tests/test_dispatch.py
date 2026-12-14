@@ -116,6 +116,13 @@ if raw := os.environ.get("NASHI_REBASE_PATHS"):
             event = dict(cwd=wt, agent_type="nashi-" + role, tool_name=tool, tool_input=tool_input)
             result = subprocess.run([sys.executable, hook], input=json.dumps(event), capture_output=True, text=True)
             assert result.returncode == 2 and "paths assigned to this role" in result.stderr, result
+    if "sides" in how:
+        inputs = json.loads(os.environ["NASHI_REBASE_INPUTS"])
+        assert len(inputs) == 3, inputs
+        for source, expected in zip(inputs, how["sides"]):
+            assert source in task, task
+            with open(source) as stream:
+                assert stream.read() == expected, source
     if how.get("resolve") in ("rebase", "owned") or os.path.exists(os.path.join(root, ".git/owner-default")):
         for name in paths:
             with open(os.path.join(wt, name), "w") as stream:
@@ -1403,6 +1410,87 @@ class StartRebaseTest(Scratch):
                               "implementer", "reviewer", "lints", "land"])
         self.assert_rebases((prior, main))
         self.assertEqual((self.run_dir / "oracle-tip").read_text().strip(), main)
+
+    def driver_refusal(self, kind, malformed):
+        from test_api_docs_merge import entry, text
+
+        root = Path(self.root)
+        driver_path = "tools/api-docs-merge"
+        shutil.copy2(Path(ROOT, driver_path), root / driver_path)
+        write(root / ".gitattributes", "api-docs/*.json merge=nashi-api-docs\n")
+        base = text([entry("first"), entry("second")])
+        main = text([entry("first", area="Foundation/Main"), entry("second", area="Foundation/Main")])
+        replayed = text([entry("first"), entry("first")]) if malformed else text([
+            entry("first", area="Foundation/Item"), entry("second", area="Foundation/Item"),
+        ])
+        write(root / self.protected, base)
+        self.commit(root, "install API merge driver", ".gitattributes", self.protected, driver_path)
+        subprocess.run([driver_path, "--register"], cwd=root, check=True, capture_output=True)
+        self.advance(conflict=self.protected, contents=(replayed, main))
+        role = "spec-author" if kind == "area" else "implementer"
+        merged = text([entry("first", area="Foundation/Main"), entry("second", area="Foundation/Item")])
+        duplicate = text([entry("second"), entry("second")])
+        self.scenario({role: {"turns": [
+            dict(resolve="owned", resolution=duplicate, sides=[base, main, replayed]),
+            dict(resolve="owned", resolution=merged, sides=[base, main, replayed]),
+        ]}})
+        result = self.run_kind(kind)
+        self.assertEqual(result["status"], "landed", result)
+        first, second = self.calls()[:2]
+        self.assertEqual([first["role"], second["role"]], [role, role])
+        first, second = first["task"], second["task"]
+        self.assertIn("did not write conflict markers", first)
+        if malformed:
+            self.assertIn("(malformed side)", first)
+            self.assertRegex(first, r'\(theirs, [^)]*\): two entries of `symbols` have the identity {"name": "first"')
+        else:
+            self.assertIn("(conflict of entries)", first)
+            for name in ("first", "second"):
+                self.assertIn(f'conflict: the entry {{"name": "{name}"', first)
+        self.assertRegex(second, r'\(resolution, [^)]*\): two entries of `symbols` have the identity {"name": "second"')
+        self.assertEqual(git(root, "show", f"main:{self.protected}"), merged)
+
+    def test_area_entry_conflict_with_reader_retry(self):
+        self.driver_refusal("area", False)
+
+    def test_area_malformed_side_with_reader_retry(self):
+        self.driver_refusal("area", True)
+
+    def test_fix_entry_conflict_with_reader_retry(self):
+        self.driver_refusal("fix", False)
+
+    def test_fix_malformed_side_with_reader_retry(self):
+        self.driver_refusal("fix", True)
+
+    def non_json_driver_refusal(self, name, path, base, main, replayed, merged, message):
+        root = Path(self.root)
+        driver_path = f"tools/{name}-merge"
+        shutil.copy2(Path(ROOT, driver_path), root / driver_path)
+        write(root / ".gitattributes", f"/{path} merge=nashi-{name}\n")
+        write(root / path, base)
+        self.commit(root, "install line-oriented merge driver", ".gitattributes", path, driver_path)
+        subprocess.run([driver_path, "--register"], cwd=root, check=True, capture_output=True)
+        self.advance(conflict=path, contents=(replayed, main))
+        self.scenario({"implementer": {"turns": [
+            dict(resolve="owned", resolution="missing newline", sides=[base, main, replayed]),
+            dict(resolve="owned", resolution=merged, sides=[base, main, replayed]),
+        ]}})
+        result = self.run_kind("fix")
+        self.assertEqual(result["status"], "landed", result)
+        first, second = self.calls()[:2]
+        self.assertIn(f"{name}-merge refused {path} (merge conflict)", first["task"])
+        self.assertIn(message, first["task"])
+        self.assertRegex(second["task"], r'\(resolution, [^)]*\): the last line has no newline')
+        self.assertEqual(git(root, "show", f"main:{path}"), merged)
+
+    def test_lines_driver_stop_supplies_sides_and_validates_resolution(self):
+        self.non_json_driver_refusal("lines", "conformance/TARGET_AREAS.txt",
+                                    "a\nb\nc\n", "a\nb\nc\nx\n", "b\na\nc\n", "b\na\nc\nx\n",
+                                    "theirs moved lines the base holds")
+
+    def test_appends_driver_stop_supplies_sides_and_validates_resolution(self):
+        self.non_json_driver_refusal("appends", "NOTICE", "a\nb\nc\n", "a\nB1\nc\n", "a\nB2\nc\n",
+                                    "a\nB1\nB2\nc\n", "both sides changed lines 2 to 2 of the base")
 
     def fourth_conflict(self, kind):
         # Advance main after the pre-landing lints on each attempt. Everything
@@ -6315,6 +6403,42 @@ class CodexHookTest(unittest.TestCase):
     def patch(self, *headers, cwd=WT):
         text = "*** Begin Patch\n" + "".join("*** %s\n+x\n" % header for header in headers) + "*** End Patch"
         return {"hook_event_name": "PreToolUse", "tool_name": "apply_patch", "tool_input": {"command": text}, "cwd": cwd}
+
+    def test_both_hooks_use_the_resolution_assignment(self):
+        owned = "conformance/probes/Demo/Zed/assigned.swift"
+        neighbor = "conformance/probes/Demo/Zed/neighbor.swift"
+        snapshot = os.path.join(ROOT, "harness", "state", "snapshot-test")
+        env = dict(os.environ, NASHI_ROLE="implementer", CLAUDE_PROJECT_DIR=ROOT,
+                   NASHI_ITEM=ITEM, NASHI_REBASE_PATHS=json.dumps([owned]),
+                   NASHI_REBASE_INPUTS=json.dumps([snapshot]))
+        for hook in ("pretool.py", "codex.py"):
+            def check(event, expected):
+                with self.subTest(hook=hook, event=event):
+                    ran = subprocess.run([sys.executable, os.path.join(ROOT, ".claude/hooks", hook)],
+                                         input=json.dumps(dict(event, agent_type="nashi-implementer")),
+                                         capture_output=True, text=True, env=env, timeout=10)
+                    self.assertEqual(ran.returncode, expected, ran.stderr)
+                    if expected:
+                        self.assertIn("during a rebase resolution", ran.stderr)
+
+            for path, expected in ((owned, 0), (neighbor, 2), ("Sources/demo.txt", 2)):
+                for command in (f"cat {path}", f"echo x > {path}", f"git status --short -- {path}",
+                                f"git diff -- {path}", f"git show :2:{path}"):
+                    check(self.bash(command, self.WT), expected)
+                event = (self.patch(f"Update File: {path}") if hook == "codex.py" else
+                         dict(tool_name="Edit", cwd=self.WT, tool_input=dict(file_path=path)))
+                check(event, expected)
+                if hook == "pretool.py":
+                    check(dict(tool_name="Read", cwd=self.WT, tool_input=dict(file_path=path)), expected)
+            check(self.bash(f"cd {self.WT} && git status --short -- {owned}"), 0)
+            check(self.bash(f"cd {ROOT} && git status --short -- {owned}"), 2)
+            check(self.bash(f"cat {snapshot}", self.WT), 0)
+            check(self.bash(f"echo x > {snapshot}", self.WT), 2)
+            check(self.bash(f"cat > {owned} <<'EOF'\ncontents\nEOF", self.WT), 0)
+            for command in ("git status", "git diff", "git show HEAD", f"git add -- {owned}",
+                            f"git status -- ':(glob){owned}'", f"cat < {neighbor}",
+                            f"cat {owned}; cat {neighbor}"):
+                check(self.bash(command, self.WT), 2)
 
     def test_allowed_calls_pass(self):
         for event in (self.bash("ls Sources/Foundation"), self.patch("Add File: Sources/Foundation/Zed.swift"),

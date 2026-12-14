@@ -158,11 +158,13 @@ def rebase(root, wt, item, *, continuing=False):
         owned = os.environ.get("NASHI_REBASE_OWNERS") == "1"
         done = subprocess.run(argv, capture_output=True,
                               env=dict(os.environ, LC_ALL="C", GIT_TRACE2_EVENT=trace, GIT_EDITOR="true",
-                                       NASHI_REBASE_API_DOCS_REPAIR="1" if owned else "0"))
+                                       NASHI_REBASE_DRIVER_REPAIR="1" if owned else "0"))
         if not done.returncode:
             return None
 
-        stderr = os.fsdecode(done.stderr).splitlines()
+        # Git progress ends with a carriage return, including just before the first driver
+        # message. Split those records without splitting Unicode inside a diagnostic.
+        stderr = re.split(r"[\r\n]", os.fsdecode(done.stderr))
         already_running = any(line.startswith("fatal: It seems that there is already a rebase-")
                               for line in stderr)
         abort = None
@@ -175,14 +177,28 @@ def rebase(root, wt, item, *, continuing=False):
                 and unmerged.returncode == 0 and unmerged.stdout and rebase_in_progress(wt)
                 and "error: failed to execute internal merge" not in stderr
                 and not any(LOCKED.fullmatch(line) for line in stderr)):
-            # The driver reads the index directly. No private path enters the tool report.
+            paths = os.fsdecode(unmerged.stdout).split("\0")[:-1]
+            # Read the effective attributes without letting a path expand as a pathspec.
+            attrs = git(wt, "check-attr", "-z", "merge", "--", *paths, check=False, binary=True)
+            fields = os.fsdecode(attrs.stdout).split("\0")[:-1]
+            if attrs.returncode or fields[::3] != paths or len(fields) != 3 * len(paths):
+                git(wt, "rebase", "--abort", binary=True)
+                return "error", dict(reason="could not read Git merge attributes at the rebase stop")
             diagnostics = {}
-            for path in os.fsdecode(unmerged.stdout).split("\0")[:-1]:
-                if not re.fullmatch(r"api-docs/[A-Za-z0-9_+-]+\.json", path):
+            for path, attribute in zip(paths, fields[2::3]):
+                if attribute not in {"nashi-api-docs", "nashi-lines", "nashi-appends"}:
                     continue
-                messages = [line for line in stderr if line.startswith(f"api-docs-merge: {path} (")]
+                # Private paths and flow-owned judged files never reach a worker report.
+                if (path == "conformance/quarantine.txt"
+                        or path.startswith(("conformance/holdout/", "conformance/goldens/", "oracle/queue/"))):
+                    continue
+                driver = attribute.removeprefix("nashi-") + "-merge"
+                conflict = f"{driver}: {path}: conflict: "
+                malformed = f"{driver}: {path} ("
+                messages = [line for line in stderr if line.startswith((conflict, malformed))]
                 if messages:
-                    diagnostics[path] = messages
+                    diagnostics[path] = dict(driver=driver, messages=messages,
+                                             kind="conflict" if messages[0].startswith(conflict) else "malformed")
             return "conflict", dict(pending=True, **({"diagnostics": diagnostics} if diagnostics else {}))
         if not already_running and rebase_in_progress(wt):
             abort = git(wt, "rebase", "--abort", check=False, binary=True)
