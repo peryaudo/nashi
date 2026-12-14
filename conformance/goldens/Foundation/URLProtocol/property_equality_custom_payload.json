@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLProtocol/property_equality_custom_payload",
+  "records": [
+    {
+      "key": "matchingPayloadsEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differingPayloadsEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c27d564785db8f43b3fcafb39af5352cc40586671c813905b37768b7d37a2575"
+}
