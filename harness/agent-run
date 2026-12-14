@@ -337,13 +337,15 @@ def check_planner_session_loss(done, answer, reason, record):
         raise PlannerSessionLost("Claude refused the stored session id")
 
 
-def check_stored_session(harness, session, done, answer, reason, record):
+def check_stored_session(harness, session, done, answer, reason, record, waited):
+    reported = record.get("session")
+    if reported is not None and reported != session:
+        raise StoredSessionLost(f"{harness} resumed a different session")
     if answer is not None and (not isinstance(answer, str) or answer.strip()):
-        reported = record.get("session")
         if reported is None:
             raise StoredSessionLost(f"{harness} answered without the stored session id")
-        if reported != session:
-            raise StoredSessionLost(f"{harness} resumed a different session")
+        return
+    if waited is not None or (reported == session and reason.startswith("the answer is not of the schema")):
         return
     diagnostic = f"{reason}\n{done.stderr}"
     if not done.stdout.lstrip().startswith(("{", "[")):
@@ -354,7 +356,8 @@ def check_stored_session(harness, session, done, answer, reason, record):
         raise StoredSessionLost(f"{harness} exhausted the session context")
     if SESSION_REFUSED.search(diagnostic):
         raise StoredSessionLost(f"{harness} refused the stored session id")
-    raise StoredSessionLost(f"{harness} lost the stored session or gave no answer")
+    if reported is None:
+        raise StoredSessionLost(f"{harness} lost the stored session or gave no answer")
 
 
 def worker_session_path(argument):
@@ -616,7 +619,8 @@ def run_claude(role, front, schema, task, cleanup, deadline, saved_session=None,
         reported_session = record.get("session")
         different_session = reported_session is not None and reported_session != session
         if worker and saved_session is not None:
-            check_stored_session("Claude", saved_session, done, answer, reason, record)
+            if not turn:
+                check_stored_session("Claude", saved_session, done, answer, reason, record, waited)
         elif saved_session is not None:
             check_planner_session_loss(done, answer, reason, record)
             if different_session and (answer is not None or not reason):
@@ -767,14 +771,12 @@ def run_codex(role, front, body, schema, task, cleanup, deadline, saved_session=
                                     listener=listener)
             done, results, waited = run_session(command, prompt, role, cleanup, deadline, listener, scratch=scratch)
             answer, reason, record = codex_answer(done, answer_file, schema)
-            if saved_session is not None:
-                check_stored_session("Codex", saved_session, done, answer, reason, record)
-                if answer is None:
-                    return answer, reason, record
+            if saved_session is not None and not turn:
+                check_stored_session("Codex", saved_session, done, answer, reason, record, waited)
             if session:
                 if record.get("session", session) != session:
                     raise ContinuationFailed("Codex resumed a different session")
-                if answer is None:
+                if turn and answer is None and waited is None:
                     raise ContinuationFailed(f"Codex continuation gave no answer: {reason or 'missing or null answer'}")
             else:
                 session = record.get("session")

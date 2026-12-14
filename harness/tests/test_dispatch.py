@@ -3967,8 +3967,12 @@ else:
                 self.assertIs(step["ok"], False)
                 self.assertNotIn("continuations", step)
 
-    def codex_turns(self, script, *, item=None, **settings):
+    def codex_turns(self, script, *, item=None, stored=False, **settings):
         root = Path(self.root)
+        args = []
+        if stored:
+            write(root / "worker-session", "09b6ddfe-e753-4100-834a-54f7dc994582\n")
+            args = ["--session-file", "worker-session"]
         write(root / "codex", """#!/usr/bin/env python3
 import json, os, subprocess, sys, time
 from pathlib import Path
@@ -3979,13 +3983,13 @@ log = Path("turns.jsonl")
 turn = len(log.read_text().splitlines()) if log.exists() else 0
 with log.open("a") as stream:
     print(json.dumps({"prompt": prompt, "argv": sys.argv[1:]}), file=stream)
-if turn:
+if turn or Path("worker-session").exists():
     assert sys.argv[-3:] == ["--", session, "-"]
     assert "resume" in sys.argv
     assert "--dangerously-bypass-hook-trust" in sys.argv
     assert "-s" in sys.argv and "--add-dir" in sys.argv
     assert "--output-schema" in sys.argv
-print(json.dumps({"type": "thread.started", "thread_id": session}))
+print(json.dumps({"type": "thread.started", "thread_id": session}), flush=True)
 answer = Path(sys.argv[sys.argv.index("-o") + 1])
 """ + script + r"""
 answer.write_text(json.dumps({"summary": f"answer from turn {turn}"}))
@@ -3993,7 +3997,7 @@ answer.write_text(json.dumps({"summary": f"answer from turn {turn}"}))
         env = {"PATH": self.root + os.pathsep + os.environ["PATH"], **settings}
         if item:
             env["NASHI_ITEM"] = item
-        ran = self.run_it("implementer", "--schema", '{"type":"object"}', stdin="Work.", env=env)
+        ran = self.run_it("implementer", "--schema", '{"type":"object"}', *args, stdin="Work.", env=env)
         turns = [json.loads(line) for line in (root / "turns.jsonl").read_text().splitlines()]
         steps = [json.loads(line) for line in (root / "steps.jsonl").read_text().splitlines()]
         self.assertEqual(len(steps), 1)
@@ -4023,6 +4027,40 @@ if turn < 2:
         self.assertGreater(records[1]["seconds_waited"], 0)
         self.assertNotIn("terminated_descendants", step)
         self.assertIs(step["ok"], True)
+
+    def test_stored_codex_session_continues_after_a_running_command_without_an_answer(self):
+        ran, turns, step = self.codex_turns("""
+if turn == 0:
+    subprocess.Popen([sys.executable, "-c", "import time; time.sleep(0.5); raise SystemExit(7)"],
+                     start_new_session=True)
+    sys.exit(0)
+""", stored=True)
+        self.assertEqual(ran.returncode, 0, ran.stderr)
+        self.assertEqual(json.loads(ran.stdout),
+                         dict(answer={"summary": "answer from turn 1"}, session_mode="continued"))
+        first, continued = turns
+        self.assertEqual(first["prompt"], "Work.")
+        self.assertIn("Reaped process results: exit 7.", continued["prompt"])
+        self.assertEqual(step["session_mode"], "continued")
+        continuation, = step["continuations"]
+        self.assertEqual(continuation["reason"], "running command")
+
+    def test_stored_codex_session_fails_at_the_step_cap_without_replay(self):
+        ran, turns, step = self.codex_turns("time.sleep(10)", stored=True,
+                                         NASHI_AGENT_STEP_CAP_S="1")
+        self.assertEqual((ran.returncode, ran.stdout), (1, ""))
+        self.assertIn("the session ran past the 1-second step cap", ran.stderr)
+        self.assertEqual(len(turns), 1)
+        self.assertEqual(step["session_mode"], "continued")
+        self.assertIs(step["ok"], False)
+
+    def test_stored_codex_session_rejects_an_invalid_answer_without_replay(self):
+        ran, turns, step = self.codex_turns('answer.write_text("invalid JSON"); sys.exit(0)', stored=True)
+        self.assertEqual((ran.returncode, ran.stdout), (1, ""))
+        self.assertIn("the answer is not of the schema", ran.stderr)
+        self.assertEqual(len(turns), 1)
+        self.assertEqual(step["session_mode"], "continued")
+        self.assertIs(step["ok"], False)
 
     def make_rebase(self, commits, *, conflict):
         root = Path(self.root)

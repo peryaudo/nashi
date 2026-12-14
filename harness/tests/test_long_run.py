@@ -657,7 +657,7 @@ assert "--dangerously-bypass-approvals-and-sandbox" not in args
 assert args[args.index("-m") + 1] == "test-implementer-model"
 assert "--output-schema" in args and "--json" in args
 # A host with code mode enabled can complete the turn without direct command events.
-if not {"features.code_mode=false", "features.code_mode_only=false"} <= set(args):
+if case == "code-mode" and not {"features.code_mode=false", "features.code_mode_only=false"} <= set(args):
     print(json.dumps(dict(type="item.completed", item={"type": "agent_message", "text": "Wrapped tool output"})))
     print(json.dumps(dict(type="turn.completed")))
     sys.exit(0)
@@ -835,6 +835,7 @@ class CodexSessionCheckTest(unittest.TestCase):
                 ("unmatched-command", 1, "fails", "unmatched command (exit 127): harness/long-run start"),
                 ("undetermined", 75, "undetermined", "usage limit reached"),
                 ("no-tools", 1, "fails", "Shell tool was unavailable"),
+                ("code-mode", 1, "fails", "Wrapped tool output"),
                 ("no-wait", 1, "fails", "No successful start and later completed wait"),
                 ("unmatched", 1, "fails", "unmatched command (exit 0): pwd"),
                 ("missing-file", 1, "fails", "missing or invalid long-run exit file")):
