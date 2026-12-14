@@ -509,8 +509,12 @@ Probe names below are relative to `Combine/FoundationIntegration`.
   restore the former subscribers (`timer_reconnect`). These observations supersede the older
   OSS shared-subscription behavior. Zero and negative intervals both delivered all five
   requested values (`timer_zero_interval`, `timer_negative_interval`), and cancellation did
-  not complete the subscriber (`timer_completion`). The line in `timer_description` contains
-  the generic inner subscription type, including an address in the downstream type name.
+  not complete the subscriber (`timer_completion`). The repaired `timer_description` golden
+  records exactly one `receive subscription:` line, with the `x: receive subscription: (`
+  prefix, the `TimerPublisher.Inner<`, `Combine.Publishers.Print<` and
+  `Combine.Subscribers.Sink<Foundation.Date, Swift.Never>` type names, and a private-context
+  address (`unknown context at $` followed by hex digits) whose digits differ per process and
+  are not recorded (T12).
 - RunLoop date and stride follow R1–R12 and R21–R24 in the corresponding `run_loop_*` probes.
   In particular, `run_loop_exact` rejects integers that cannot convert exactly to Double,
   including Int.max, contradicting the documentation's Int conversion criterion.
