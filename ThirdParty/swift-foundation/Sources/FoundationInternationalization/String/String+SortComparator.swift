@@ -275,14 +275,7 @@ extension SortComparator where Self == String.Comparator {
 private func compareStrings(_ lhs: String, _ rhs: String, options: String.CompareOptions, locale: Locale?) -> ComparisonResult {
     let caseInsensitive = options.contains(.caseInsensitive)
     let diacriticInsensitive = options.contains(.diacriticInsensitive)
-    let collationIdentifier = locale.map { locale in
-        // U57: current POSIX standard comparison uses ordinary English collation.
-        if locale.identifier == "en_US_POSIX", locale.prefs != nil,
-           options == String.StandardComparator.localizedStandard.options {
-            return "en_001"
-        }
-        return locale.identifier
-    }
+    let collationIdentifier = locale.map { $0.collatorIdentifier ?? $0.identifier }
 
     func prepare(_ string: String) -> String {
         var text = options.contains(.widthInsensitive) ? foldWidth(string) : string

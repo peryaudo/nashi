@@ -824,10 +824,10 @@ string ends at the first NUL (U44–U46, U48–U49).
 
 Files changed: `Sources/FoundationEssentials/Locale/Locale.swift`.
 
-### `pinned-posix-standard-collation`
+### `locale-collator-identifier`
 
-Use ordinary English ICU collation for localized-standard comparisons under the pinned
-current POSIX locale. Keep ICU's POSIX tailoring for explicit comparisons. See U57 in
-`docs/spec/Foundation/Locale.md`.
+Open ICU's collator with the locale's collator identifier so comparisons honor its
+collation and language preferences. Fixed locales without preferences use their
+identifier. See U57 in `docs/spec/Foundation/Locale.md`.
 
 File changed: `Sources/FoundationInternationalization/String/String+SortComparator.swift`.

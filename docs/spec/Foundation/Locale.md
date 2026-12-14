@@ -863,16 +863,9 @@ https://developer.apple.com/documentation/foundation/nsstring/localizedcompare(_
   and a caller who wants the user's settings passes `Locale.current` explicitly.
   `Locale.Collation` names the ordering (`standard`, `searchRules`, a `co` keyword such as
   `phonebook`), and `collationIdentifier` / `collatorIdentifier` report it.
-- Rule for Nashi: ordering and equality of strings under a locale are general text behavior
-  (PROMPT.md §3, the text row; ADR-0155), which Nashi takes from the toolchain's ICU and the
-  Swift standard library. This area specifies no rule for them and changes nothing in how strings
-  are compared and sorted under a locale: that code, `String+SortComparator.swift` of the vendored
-  swift-foundation among it, stays as `main` has it, so every probe `conformance/PASSING.txt`
-  lists (those of `Foundation/SortDescriptor` and `Foundation/String` among them) passes as it
-  does on `main`. A change of collation belongs to an item of the text areas, not to this one.
-- No Apple-specific difference is recorded for collation: none of the pages cited here states one,
-  and this memo marks none. The only collation probes of this area are those of U57, which ask
-  whether `en_US_POSIX` given explicitly orders as the pinned current locale does.
+- Nashi uses the toolchain ICU and the Swift standard library for ordering and equality
+  (PROMPT.md §3, the text row; ADR-0155). U57 records different comparison results
+  for the pinned current locale and an explicitly constructed locale.
 - Consequence for the probes: a public probe of this area or of another whose golden records an
   order or an equality that the toolchain's ICU answers differently stays unchanged, unskipped and
   failing, and `docs/known-gaps.md` names it under the area with its member and "collation"
@@ -912,15 +905,24 @@ and [SF] (`String+SortComparator.swift`, `SortDescriptor.swift`).
   uppercase A against lowercase a and 1 for the leading-zero comparison. The String probes
   use `String.Comparator` with the four options above and an explicit locale. The NSString
   probe uses the same options and locale with the full receiver range.
-- Nashi uses the toolchain ICU's POSIX collation for the explicit locale. For the
-  localized-standard comparison under the pinned current locale, it uses ICU's ordinary
-  English collation (`en_001`), which the target used before the current identifier was
-  pinned. The current locale still reports `en_US_POSIX`.
+- Nashi opens ICU's collator using the locale's collator identifier for any comparison
+  with a locale. The upstream implementation resolves that identifier from a collation
+  preference, then the first preferred language, then the locale identifier.
+  [Apple's swift-foundation implementation](https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationInternationalization/Locale/Locale_ICU.swift)
+- U6's `current_pinned_locale` records `["en"]` as the pinned preferred languages and
+  `en_US_POSIX` as the current identifier. With those preferences the upstream rule
+  selects `en`. An explicit POSIX locale without preferences selects `en_US_POSIX`.
+  The U57 and SortDescriptor goldens record comparison results. The simulator's
+  collator identifier remains unobserved.
 - No other collation probe is added. Any other order or equality is the toolchain ICU's (the text
   row of PROMPT.md §3). If a public probe of this area differs from its golden for another
   collation reason, it stays unchanged and failing, and `docs/known-gaps.md` names it.
 
 ## Not probed
+
+- The direct collator identifiers for `Locale.current` and an explicit
+  `Locale(identifier: "en_US_POSIX")`, and how those locales order the U57 pairs
+  when compared with no options or with case-insensitive comparison alone.
 
 - The NSString locale overload with a nil locale, a bridged NSLocale, or a locale of a
   different type, and a receiver range that splits a UTF-16 surrogate pair. Cases to compare
