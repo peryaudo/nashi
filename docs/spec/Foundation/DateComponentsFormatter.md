@@ -570,14 +570,16 @@ retain both units, and the exact month boundaries retain `1mo` and
   among the displayed calendar units. For example, use a Bulgarian calendar
   with month through minute allowed, drop the middle zero, and compare a
   nonzero month and day followed by a clock with the same two labels alone.
-- Spell-out across the count domain for locales whose observed words differ
-  from pinned ICU. The spell-out inventories record lunar day names at counts
-  one through three in Bengali, Kannada, Malayalam, Odia, Telugu, Punjabi
-  (Gurmukhi), and Urdu (`ur` and the `ur_Aran` variants). Include zero,
-  both halves of the lunar month, and counts beyond that month to establish
-  the applicable range. The Marathi inventory uses Marathi number words at
-  the same three counts. Include compound counts, magnitudes and negative
-  durations to establish how those words compose.
+- Spell-out number words where the simulator's differ from pinned ICU's. The
+  `lists_locale_inventory_spellOut_*` goldens record, at counts one through
+  three, lunar day names in Bengali, Kannada, Malayalam, Odia, Telugu, Punjabi
+  (Gurmukhi) and Urdu (`ur` and the `ur_Aran` variants), and Marathi number
+  words that pinned ICU's spell-out rules do not produce. The words of a
+  spelled-out number are locale data Nashi takes from ICU (the Text row of
+  `PROMPT.md` §3, ADR-0155): no table of them recorded from the oracle goes
+  under `Sources/`, no probe is added to widen these counts (zero, the rest of
+  the lunar month, compound counts, negative durations), and the shards that
+  hold these locales stay failing; `docs/known-gaps.md` names them.
 - Moving archive bytes written on one platform to the other: a probe runs on one side and
   cannot read what the other side produced. U35 instead decodes, on both, an archive written
   by the probe with the keys and value types U30 recorded; its calendar entry is left out.
