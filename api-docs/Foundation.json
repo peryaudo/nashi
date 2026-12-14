@@ -109855,7 +109855,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/bylines",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_byLines"
     },
     {
       "name": "NSString.EnumerationOptions.byParagraphs",
@@ -109872,7 +109873,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/byparagraphs",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_byParagraphs"
     },
     {
       "name": "NSString.EnumerationOptions.byComposedCharacterSequences",
@@ -109889,7 +109891,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/bycomposedcharactersequences",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_byComposedCharacterSequences"
     },
     {
       "name": "NSString.EnumerationOptions.byWords",
@@ -109906,7 +109909,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/bywords",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_byWords"
     },
     {
       "name": "NSString.EnumerationOptions.bySentences",
@@ -109923,7 +109927,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/bysentences",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_bySentences"
     },
     {
       "name": "NSString.EnumerationOptions.reverse",
@@ -109940,7 +109945,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/reverse",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_reverse"
     },
     {
       "name": "NSString.EnumerationOptions.substringNotRequired",
@@ -109957,7 +109963,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/substringnotrequired",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_substringNotRequired"
     },
     {
       "name": "NSString.EnumerationOptions.localized",
@@ -109974,7 +109981,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/localized",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_localized"
     },
     {
       "name": "NSString.EnumerationOptions.init(rawValue:)",
@@ -109991,7 +109999,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/init(rawvalue:)",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_init_rawValue"
     },
     {
       "name": "NSString.EnumerationOptions.rawValue",
@@ -110009,7 +110018,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_rawValue"
     },
     {
       "name": "NSString.EnumerationOptions:BitwiseCopyable",
@@ -110026,7 +110036,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_conforms_BitwiseCopyable"
     },
     {
       "name": "NSString.EnumerationOptions:Equatable",
@@ -110043,7 +110054,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_conforms_Equatable"
     },
     {
       "name": "NSString.EnumerationOptions:ExpressibleByArrayLiteral",
@@ -110060,7 +110072,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_conforms_ExpressibleByArrayLiteral"
     },
     {
       "name": "NSString.EnumerationOptions:OptionSet",
@@ -110077,7 +110090,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_conforms_OptionSet"
     },
     {
       "name": "NSString.EnumerationOptions:RawRepresentable",
@@ -110094,7 +110108,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_conforms_RawRepresentable"
     },
     {
       "name": "NSString.EnumerationOptions:Sendable",
@@ -110111,7 +110126,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_conforms_Sendable"
     },
     {
       "name": "NSString.EnumerationOptions:SendableMetatype",
@@ -110128,7 +110144,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_conforms_SendableMetatype"
     },
     {
       "name": "NSString.EnumerationOptions:SetAlgebra",
@@ -110145,7 +110162,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_conforms_SetAlgebra"
     },
     {
       "name": "StringTransform.init(_:)",
@@ -110162,7 +110180,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stringtransform/init(_:)",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_StringTransform_init_unlabeled"
     },
     {
       "name": "StringTransform.init(rawValue:)",
@@ -110179,7 +110198,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stringtransform/init(rawvalue:)",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_StringTransform_init_rawValue"
     },
     {
       "name": "StringTransform.rawValue",
@@ -110197,7 +110217,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_StringTransform_rawValue"
     },
     {
       "name": "StringTransform.stripDiacritics",
@@ -110214,7 +110235,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stringtransform/stripdiacritics",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_StringTransform_stripDiacritics"
     },
     {
       "name": "StringTransform.stripCombiningMarks",
@@ -110231,7 +110253,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stringtransform/stripcombiningmarks",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_StringTransform_stripCombiningMarks"
     },
     {
       "name": "StringTransform.toLatin",
@@ -110248,7 +110271,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stringtransform/tolatin",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_StringTransform_toLatin"
     },
     {
       "name": "StringTransform.toXMLHex",
@@ -110265,7 +110289,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stringtransform/toxmlhex",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_StringTransform_toXMLHex"
     },
     {
       "name": "StringTransform.toUnicodeName",
@@ -110282,7 +110307,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stringtransform/tounicodename",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_StringTransform_toUnicodeName"
     },
     {
       "name": "StringTransform.latinToKatakana",
@@ -110299,7 +110325,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stringtransform/latintokatakana",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_StringTransform_latinToKatakana"
     },
     {
       "name": "StringTransform.hiraganaToKatakana",
@@ -110316,7 +110343,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stringtransform/hiraganatokatakana",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_StringTransform_hiraganaToKatakana"
     },
     {
       "name": "StringTransform.fullwidthToHalfwidth",
@@ -110333,7 +110361,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stringtransform/fullwidthtohalfwidth",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_StringTransform_fullwidthToHalfwidth"
     },
     {
       "name": "StringTransform:Equatable",
@@ -110350,7 +110379,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stringtransform",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_StringTransform_conforms_Equatable"
     },
     {
       "name": "StringTransform:Hashable",
@@ -110367,7 +110397,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stringtransform",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_StringTransform_conforms_Hashable"
     },
     {
       "name": "StringTransform:RawRepresentable",
@@ -110384,7 +110415,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stringtransform",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_StringTransform_conforms_RawRepresentable"
     },
     {
       "name": "StringTransform:Sendable",
@@ -110401,7 +110433,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stringtransform",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_StringTransform_conforms_Sendable"
     },
     {
       "name": "StringTransform:SendableMetatype",
@@ -110418,7 +110451,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stringtransform",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_StringTransform_conforms_SendableMetatype"
     },
     {
       "name": "CharacterSet.urlQueryAllowed",
@@ -110588,7 +110622,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stringtransform/latintoarabic",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_StringTransform_latinToArabic"
     },
     {
       "name": "StringTransform.latinToCyrillic",
@@ -110605,7 +110640,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stringtransform/latintocyrillic",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_StringTransform_latinToCyrillic"
     },
     {
       "name": "StringTransform.latinToGreek",
@@ -110622,7 +110658,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stringtransform/latintogreek",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_StringTransform_latinToGreek"
     },
     {
       "name": "StringTransform.latinToHangul",
@@ -110639,7 +110676,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stringtransform/latintohangul",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_StringTransform_latinToHangul"
     },
     {
       "name": "StringTransform.latinToHebrew",
@@ -110656,7 +110694,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stringtransform/latintohebrew",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_StringTransform_latinToHebrew"
     },
     {
       "name": "StringTransform.latinToHiragana",
@@ -110673,7 +110712,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stringtransform/latintohiragana",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_StringTransform_latinToHiragana"
     },
     {
       "name": "StringTransform.latinToThai",
@@ -110690,7 +110730,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stringtransform/latintothai",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_StringTransform_latinToThai"
     },
     {
       "name": "StringTransform.mandarinToLatin",
@@ -110707,7 +110748,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stringtransform/mandarintolatin",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_StringTransform_mandarinToLatin"
     },
     {
       "name": "CharacterSet.punctuationCharacters",
@@ -110741,7 +110783,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/init(_:)",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_init_unlabeled"
     },
     {
       "name": "NSString.EnumerationOptions.contains(_:)",
@@ -110758,7 +110801,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/contains(_:)",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_contains"
     },
     {
       "name": "NSString.EnumerationOptions.formIntersection(_:)",
@@ -110775,7 +110819,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/formintersection(_:)",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_formIntersection"
     },
     {
       "name": "NSString.EnumerationOptions.formSymmetricDifference(_:)",
@@ -110792,7 +110837,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/formsymmetricdifference(_:)",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_formSymmetricDifference"
     },
     {
       "name": "NSString.EnumerationOptions.formUnion(_:)",
@@ -110809,7 +110855,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/formunion(_:)",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_formUnion"
     },
     {
       "name": "NSString.EnumerationOptions.insert(_:)",
@@ -110826,7 +110873,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/insert(_:)",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_insert"
     },
     {
       "name": "NSString.EnumerationOptions.isSubset(of:)",
@@ -110843,7 +110891,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/issubset(of:)",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_isSubset_of"
     },
     {
       "name": "NSString.EnumerationOptions.remove(_:)",
@@ -110860,7 +110909,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/remove(_:)",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_remove"
     },
     {
       "name": "NSString.EnumerationOptions.byCaretPositions",
@@ -110877,7 +110927,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/bycaretpositions",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_byCaretPositions"
     },
     {
       "name": "NSString.EnumerationOptions.byDeletionClusters",
@@ -110894,7 +110945,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/bydeletionclusters",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_byDeletionClusters"
     }
   ]
 }
