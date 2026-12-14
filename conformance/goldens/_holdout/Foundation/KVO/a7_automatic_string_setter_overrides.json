@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVO/a7_automatic_string_setter_overrides",
+  "records": [
+    {
+      "key": "setter_hooks",
+      "kind": "value",
+      "value": ["will title", "did title"]
+    },
+    {
+      "key": "new_values",
+      "kind": "value",
+      "value": ["ready"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90f359699b36afc9b70937b8234c389c68afe9123e673774fbe5621715e8cd8d"
+}

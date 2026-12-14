@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVO/u26_mixed_automatic_customization",
+  "records": [
+    {
+      "key": "string_new_values",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "typed_new_values",
+      "kind": "value",
+      "value": [2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3bac1b1e3189426178ef5f55a14dc1892de9e96916e0f4d30444f5a733a7ea5"
+}

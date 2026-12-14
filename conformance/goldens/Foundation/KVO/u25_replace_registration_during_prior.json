@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVO/u25_replace_registration_during_prior",
+  "records": [
+    {
+      "key": "original_first_change",
+      "kind": "value",
+      "value": ["prior"]
+    },
+    {
+      "key": "replacement_first_change",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "original_second_change",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "replacement_second_change",
+      "kind": "value",
+      "value": ["prior", "after"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "205c50288df2a98ac8d8bc18e5448ea842385fc786eb94d685a44a3d44439c0a"
+}

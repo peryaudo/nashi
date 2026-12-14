@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVO/a7_automatic_setter_overrides",
+  "records": [
+    {
+      "key": "setter_hooks",
+      "kind": "value",
+      "value": ["will value", "did value"]
+    },
+    {
+      "key": "new_values",
+      "kind": "value",
+      "value": [2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47d148f77026230c832697a110bef08bbd323fbac5828fcc6eb252e6993894e3"
+}
