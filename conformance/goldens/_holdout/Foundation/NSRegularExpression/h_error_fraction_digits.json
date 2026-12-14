@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_error_fraction_digits",
+  "records": [
+    {
+      "key": "native_ten_up_localized",
+      "kind": "value",
+      "value": "The value 10 is invalid."
+    },
+    {
+      "key": "native_ten_up_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 10 is invalid.\" UserInfo={NSInvalidValue=10.000000000000002}"
+    },
+    {
+      "key": "native_ten_up_failureReason",
+      "kind": "value",
+      "value": "The value 10 is invalid."
+    },
+    {
+      "key": "boxed_ten_up_localized",
+      "kind": "value",
+      "value": "The value 10 is invalid."
+    },
+    {
+      "key": "boxed_ten_up_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 10 is invalid.\" UserInfo={NSInvalidValue=10.000000000000002}"
+    },
+    {
+      "key": "boxed_ten_up_failureReason",
+      "kind": "value",
+      "value": "The value 10 is invalid."
+    },
+    {
+      "key": "native_root3_localized",
+      "kind": "value",
+      "value": "The value 1.732050807568877 is invalid."
+    },
+    {
+      "key": "native_root3_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 1.732050807568877 is invalid.\" UserInfo={NSInvalidValue=1.7320508075688772}"
+    },
+    {
+      "key": "native_root3_failureReason",
+      "kind": "value",
+      "value": "The value 1.732050807568877 is invalid."
+    },
+    {
+      "key": "boxed_root3_localized",
+      "kind": "value",
+      "value": "The value 1.732050807568877 is invalid."
+    },
+    {
+      "key": "boxed_root3_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 1.732050807568877 is invalid.\" UserInfo={NSInvalidValue=1.7320508075688772}"
+    },
+    {
+      "key": "boxed_root3_failureReason",
+      "kind": "value",
+      "value": "The value 1.732050807568877 is invalid."
+    },
+    {
+      "key": "native_negative_two_thirds_localized",
+      "kind": "value",
+      "value": "The value -0.6666666666666666 is invalid."
+    },
+    {
+      "key": "native_negative_two_thirds_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value -0.6666666666666666 is invalid.\" UserInfo={NSInvalidValue=-0.66666666666666663}"
+    },
+    {
+      "key": "native_negative_two_thirds_failureReason",
+      "kind": "value",
+      "value": "The value -0.6666666666666666 is invalid."
+    },
+    {
+      "key": "boxed_negative_two_thirds_localized",
+      "kind": "value",
+      "value": "The value -0.6666666666666666 is invalid."
+    },
+    {
+      "key": "boxed_negative_two_thirds_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value -0.6666666666666666 is invalid.\" UserInfo={NSInvalidValue=-0.66666666666666663}"
+    },
+    {
+      "key": "boxed_negative_two_thirds_failureReason",
+      "kind": "value",
+      "value": "The value -0.6666666666666666 is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df8395f953885da71764b0c7b0a944e0fe9bf2cf16bca9d52b21874e21f8f627"
+}

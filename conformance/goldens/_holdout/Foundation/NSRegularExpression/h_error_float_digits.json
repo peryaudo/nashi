@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_error_float_digits",
+  "records": [
+    {
+      "key": "native_root3_1e12_localized",
+      "kind": "value",
+      "value": "The value 1.732051E+12 is invalid."
+    },
+    {
+      "key": "native_root3_1e12_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 1.732051E+12 is invalid.\" UserInfo={NSInvalidValue=1732050812928}"
+    },
+    {
+      "key": "native_root3_1e12_failureReason",
+      "kind": "value",
+      "value": "The value 1.732051E+12 is invalid."
+    },
+    {
+      "key": "boxed_root3_1e12_localized",
+      "kind": "value",
+      "value": "The value 1.732051E+12 is invalid."
+    },
+    {
+      "key": "boxed_root3_1e12_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 1.732051E+12 is invalid.\" UserInfo={NSInvalidValue=1732050812928}"
+    },
+    {
+      "key": "boxed_root3_1e12_failureReason",
+      "kind": "value",
+      "value": "The value 1.732051E+12 is invalid."
+    },
+    {
+      "key": "native_2p25_localized",
+      "kind": "value",
+      "value": "The value 3.355443E+07 is invalid."
+    },
+    {
+      "key": "native_2p25_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 3.355443E+07 is invalid.\" UserInfo={NSInvalidValue=33554432}"
+    },
+    {
+      "key": "native_2p25_failureReason",
+      "kind": "value",
+      "value": "The value 3.355443E+07 is invalid."
+    },
+    {
+      "key": "boxed_2p25_localized",
+      "kind": "value",
+      "value": "The value 3.355443E+07 is invalid."
+    },
+    {
+      "key": "boxed_2p25_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 3.355443E+07 is invalid.\" UserInfo={NSInvalidValue=33554432}"
+    },
+    {
+      "key": "boxed_2p25_failureReason",
+      "kind": "value",
+      "value": "The value 3.355443E+07 is invalid."
+    },
+    {
+      "key": "native_negative_7e18_localized",
+      "kind": "value",
+      "value": "The value -7E+18 is invalid."
+    },
+    {
+      "key": "native_negative_7e18_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value -7E+18 is invalid.\" UserInfo={NSInvalidValue=-7.0000000963056763e+18}"
+    },
+    {
+      "key": "native_negative_7e18_failureReason",
+      "kind": "value",
+      "value": "The value -7E+18 is invalid."
+    },
+    {
+      "key": "boxed_negative_7e18_localized",
+      "kind": "value",
+      "value": "The value -7E+18 is invalid."
+    },
+    {
+      "key": "boxed_negative_7e18_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value -7E+18 is invalid.\" UserInfo={NSInvalidValue=-7.0000000963056763e+18}"
+    },
+    {
+      "key": "boxed_negative_7e18_failureReason",
+      "kind": "value",
+      "value": "The value -7E+18 is invalid."
+    },
+    {
+      "key": "native_two_thirds_localized",
+      "kind": "value",
+      "value": "The value 0.6666667 is invalid."
+    },
+    {
+      "key": "native_two_thirds_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 0.6666667 is invalid.\" UserInfo={NSInvalidValue=0.66666668653488159}"
+    },
+    {
+      "key": "native_two_thirds_failureReason",
+      "kind": "value",
+      "value": "The value 0.6666667 is invalid."
+    },
+    {
+      "key": "boxed_two_thirds_localized",
+      "kind": "value",
+      "value": "The value 0.6666667 is invalid."
+    },
+    {
+      "key": "boxed_two_thirds_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 0.6666667 is invalid.\" UserInfo={NSInvalidValue=0.66666668653488159}"
+    },
+    {
+      "key": "boxed_two_thirds_failureReason",
+      "kind": "value",
+      "value": "The value 0.6666667 is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "549e6c44aa77498633e18b005688b69ec8afd5381a34ae2e221a5090b52775cd"
+}

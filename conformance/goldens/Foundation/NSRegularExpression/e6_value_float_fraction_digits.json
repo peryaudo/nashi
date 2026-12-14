@@ -1,0 +1,158 @@
+{
+  "probe": "Foundation/NSRegularExpression/e6_value_float_fraction_digits",
+  "records": [
+    {
+      "key": "native_third_localized",
+      "kind": "value",
+      "value": "The value 0.3333333 is invalid."
+    },
+    {
+      "key": "native_third_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 0.3333333 is invalid.\" UserInfo={NSInvalidValue=0.3333333432674408}"
+    },
+    {
+      "key": "native_third_failureReason",
+      "kind": "value",
+      "value": "The value 0.3333333 is invalid."
+    },
+    {
+      "key": "boxed_third_localized",
+      "kind": "value",
+      "value": "The value 0.3333333 is invalid."
+    },
+    {
+      "key": "boxed_third_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 0.3333333 is invalid.\" UserInfo={NSInvalidValue=0.3333333432674408}"
+    },
+    {
+      "key": "boxed_third_failureReason",
+      "kind": "value",
+      "value": "The value 0.3333333 is invalid."
+    },
+    {
+      "key": "native_one_up_localized",
+      "kind": "value",
+      "value": "The value 1 is invalid."
+    },
+    {
+      "key": "native_one_up_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 1 is invalid.\" UserInfo={NSInvalidValue=1.0000001192092896}"
+    },
+    {
+      "key": "native_one_up_failureReason",
+      "kind": "value",
+      "value": "The value 1 is invalid."
+    },
+    {
+      "key": "boxed_one_up_localized",
+      "kind": "value",
+      "value": "The value 1 is invalid."
+    },
+    {
+      "key": "boxed_one_up_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 1 is invalid.\" UserInfo={NSInvalidValue=1.0000001192092896}"
+    },
+    {
+      "key": "boxed_one_up_failureReason",
+      "kind": "value",
+      "value": "The value 1 is invalid."
+    },
+    {
+      "key": "native_root2_localized",
+      "kind": "value",
+      "value": "The value 1.414214 is invalid."
+    },
+    {
+      "key": "native_root2_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 1.414214 is invalid.\" UserInfo={NSInvalidValue=1.4142135381698608}"
+    },
+    {
+      "key": "native_root2_failureReason",
+      "kind": "value",
+      "value": "The value 1.414214 is invalid."
+    },
+    {
+      "key": "boxed_root2_localized",
+      "kind": "value",
+      "value": "The value 1.414214 is invalid."
+    },
+    {
+      "key": "boxed_root2_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 1.414214 is invalid.\" UserInfo={NSInvalidValue=1.4142135381698608}"
+    },
+    {
+      "key": "boxed_root2_failureReason",
+      "kind": "value",
+      "value": "The value 1.414214 is invalid."
+    },
+    {
+      "key": "native_thousand_up_localized",
+      "kind": "value",
+      "value": "The value 1000 is invalid."
+    },
+    {
+      "key": "native_thousand_up_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 1000 is invalid.\" UserInfo={NSInvalidValue=1000.0000610351562}"
+    },
+    {
+      "key": "native_thousand_up_failureReason",
+      "kind": "value",
+      "value": "The value 1000 is invalid."
+    },
+    {
+      "key": "boxed_thousand_up_localized",
+      "kind": "value",
+      "value": "The value 1000 is invalid."
+    },
+    {
+      "key": "boxed_thousand_up_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 1000 is invalid.\" UserInfo={NSInvalidValue=1000.0000610351562}"
+    },
+    {
+      "key": "boxed_thousand_up_failureReason",
+      "kind": "value",
+      "value": "The value 1000 is invalid."
+    },
+    {
+      "key": "native_negative_one_down_localized",
+      "kind": "value",
+      "value": "The value -0.9999999 is invalid."
+    },
+    {
+      "key": "native_negative_one_down_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value -0.9999999 is invalid.\" UserInfo={NSInvalidValue=-0.99999994039535522}"
+    },
+    {
+      "key": "native_negative_one_down_failureReason",
+      "kind": "value",
+      "value": "The value -0.9999999 is invalid."
+    },
+    {
+      "key": "boxed_negative_one_down_localized",
+      "kind": "value",
+      "value": "The value -0.9999999 is invalid."
+    },
+    {
+      "key": "boxed_negative_one_down_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value -0.9999999 is invalid.\" UserInfo={NSInvalidValue=-0.99999994039535522}"
+    },
+    {
+      "key": "boxed_negative_one_down_failureReason",
+      "kind": "value",
+      "value": "The value -0.9999999 is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b70781f155bcee25ae2886b7079fad988d24425eae84fd05433a46355a0c30b8"
+}
