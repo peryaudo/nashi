@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/resource_file_bundle_description",
+  "records": [
+    {
+      "key": "retainsURL",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4b8be159c888c0731c69cf50638ea6bd19540802511767b7ca62b44edc1c8b2"
+}

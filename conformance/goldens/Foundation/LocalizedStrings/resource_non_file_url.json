@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/resource_non_file_url",
+  "records": [
+    {
+      "key": "retainsURL",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "308dff2c110be093b5e256d687d9065bd886899d2328aa77155b7f22f445c67c"
+}
