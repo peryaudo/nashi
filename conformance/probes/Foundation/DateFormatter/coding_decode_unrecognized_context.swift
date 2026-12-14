@@ -3,7 +3,13 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_DateFormatter_coding_decode_unrecognized_context(_ r: Recorder) {
-    let inputs = [("standaloneControl", 260), ("unrecognized", 265), ("max", Int.max)]
+    let inputs = [
+        ("standaloneControl", 260),
+        ("unrecognized", 265),
+        ("max", Int.max),
+        ("aboveUInt16", 65_796),
+        ("aboveUInt32", 4_294_967_556),
+    ]
     for (label, context) in inputs {
         let attributes = NSMutableDictionary(dictionary: [
             "formatterBehavior": NSNumber(value: 1040),
