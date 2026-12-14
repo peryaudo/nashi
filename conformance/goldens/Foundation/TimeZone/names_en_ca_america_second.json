@@ -1,0 +1,353 @@
+{
+  "probe": "Foundation/TimeZone/names_en_ca_america_second",
+  "records": [
+    {
+      "key": "America/Maceio",
+      "kind": "value",
+      "value": ["Brasilia Standard Time", "GMT-3", "Brasilia Summer Time", "BRST", "Brasilia Standard Time", "BRT"]
+    },
+    {
+      "key": "America/Managua",
+      "kind": "value",
+      "value": ["Central Standard Time", "CST", "Central Daylight Saving Time", "CDT", "Central Standard Time", "CST"]
+    },
+    {
+      "key": "America/Manaus",
+      "kind": "value",
+      "value": ["Amazon Standard Time", "GMT-4", "Amazon Summer Time", "GMT-4", "Amazon Standard Time", "Manaus Time"]
+    },
+    {
+      "key": "America/Marigot",
+      "kind": "value",
+      "value": ["Atlantic Standard Time", "AST", "Atlantic Daylight Time", "ADT", "Atlantic Standard Time", "AST"]
+    },
+    {
+      "key": "America/Martinique",
+      "kind": "value",
+      "value": ["Atlantic Standard Time", "AST", "Atlantic Daylight Time", "ADT", "Atlantic Standard Time", "AST"]
+    },
+    {
+      "key": "America/Matamoros",
+      "kind": "value",
+      "value": ["Central Standard Time", "CST", "Central Daylight Saving Time", "CDT", "Central Time (Matamoros)", "CT (Matamoros)"]
+    },
+    {
+      "key": "America/Mazatlan",
+      "kind": "value",
+      "value": ["Mexican Pacific Standard Time", "GMT-7", "Mexican Pacific Daylight Time", "GMT-7", "Mexican Pacific Standard Time", "Mazatlan Time"]
+    },
+    {
+      "key": "America/Menominee",
+      "kind": "value",
+      "value": ["Central Standard Time", "CST", "Central Daylight Saving Time", "CDT", "Central Time (Menominee)", "CT (Menominee)"]
+    },
+    {
+      "key": "America/Merida",
+      "kind": "value",
+      "value": ["Central Standard Time", "CST", "Central Daylight Saving Time", "CDT", "Central Standard Time", "CST"]
+    },
+    {
+      "key": "America/Metlakatla",
+      "kind": "value",
+      "value": ["Alaska Standard Time", "AKST", "Alaska Daylight Saving Time", "AKDT", "Alaska Time", "AKT"]
+    },
+    {
+      "key": "America/Mexico_City",
+      "kind": "value",
+      "value": ["Central Standard Time", "CST", "Central Daylight Saving Time", "CDT", "Central Standard Time", "CST"]
+    },
+    {
+      "key": "America/Miquelon",
+      "kind": "value",
+      "value": ["Saint-Pierre-et-Miquelon Standard Time", "PMST", "Saint-Pierre-et-Miquelon Daylight Saving Time", "PMDT", "Saint-Pierre-et-Miquelon Time", "PMT"]
+    },
+    {
+      "key": "America/Moncton",
+      "kind": "value",
+      "value": ["Atlantic Standard Time", "AST", "Atlantic Daylight Time", "ADT", "Atlantic Time", "AT"]
+    },
+    {
+      "key": "America/Monterrey",
+      "kind": "value",
+      "value": ["Central Standard Time", "CST", "Central Daylight Saving Time", "CDT", "Central Standard Time", "CST"]
+    },
+    {
+      "key": "America/Montevideo",
+      "kind": "value",
+      "value": ["Uruguay Standard Time", "UYT", "Uruguay Summer Time", "UYST", "Uruguay Standard Time", "UYT"]
+    },
+    {
+      "key": "America/Montreal",
+      "kind": "value",
+      "value": ["Eastern Standard Time", "EST", "Eastern Daylight Saving Time", "EDT", "Eastern Time", "ET"]
+    },
+    {
+      "key": "America/Montserrat",
+      "kind": "value",
+      "value": ["Atlantic Standard Time", "AST", "Atlantic Daylight Time", "ADT", "Atlantic Standard Time", "AST"]
+    },
+    {
+      "key": "America/Nassau",
+      "kind": "value",
+      "value": ["Eastern Standard Time", "EST", "Eastern Daylight Saving Time", "EDT", "Eastern Time", "ET"]
+    },
+    {
+      "key": "America/New_York",
+      "kind": "value",
+      "value": ["Eastern Standard Time", "EST", "Eastern Daylight Saving Time", "EDT", "Eastern Time", "ET"]
+    },
+    {
+      "key": "America/Nipigon",
+      "kind": "value",
+      "value": ["Eastern Standard Time", "EST", "Eastern Daylight Saving Time", "EDT", "Eastern Time", "ET"]
+    },
+    {
+      "key": "America/Nome",
+      "kind": "value",
+      "value": ["Alaska Standard Time", "AKST", "Alaska Daylight Saving Time", "AKDT", "Alaska Time", "AKT"]
+    },
+    {
+      "key": "America/Noronha",
+      "kind": "value",
+      "value": ["Fernando de Noronha Standard Time", "GMT-2", "Fernando de Noronha Summer Time", "GMT-2", "Fernando de Noronha Standard Time", "FNT"]
+    },
+    {
+      "key": "America/North_Dakota/Beulah",
+      "kind": "value",
+      "value": ["Central Standard Time", "CST", "Central Daylight Saving Time", "CDT", "Central Time (Beulah, North Dakota)", "CT (Beulah, North Dakota)"]
+    },
+    {
+      "key": "America/North_Dakota/Center",
+      "kind": "value",
+      "value": ["Central Standard Time", "CST", "Central Daylight Saving Time", "CDT", "Central Time (Center, North Dakota)", "CT (Center, North Dakota)"]
+    },
+    {
+      "key": "America/North_Dakota/New_Salem",
+      "kind": "value",
+      "value": ["Central Standard Time", "CST", "Central Daylight Saving Time", "CDT", "Central Time (New Salem, North Dakota)", "CT (New Salem, North Dakota)"]
+    },
+    {
+      "key": "America/Nuuk",
+      "kind": "value",
+      "value": ["Greenland Standard Time", "GMT-2", "Greenland Summer Time", "GMT-1", "Greenland Time", "Nuuk Time"]
+    },
+    {
+      "key": "America/Ojinaga",
+      "kind": "value",
+      "value": ["Central Standard Time", "CST", "Central Daylight Saving Time", "CDT", "Central Time (Ojinaga)", "CT (Ojinaga)"]
+    },
+    {
+      "key": "America/Panama",
+      "kind": "value",
+      "value": ["Eastern Standard Time", "EST", "Eastern Daylight Saving Time", "EDT", "Eastern Standard Time", "EST"]
+    },
+    {
+      "key": "America/Pangnirtung",
+      "kind": "value",
+      "value": ["Eastern Standard Time", "EST", "Eastern Daylight Saving Time", "EDT", "Eastern Time", "ET"]
+    },
+    {
+      "key": "America/Paramaribo",
+      "kind": "value",
+      "value": ["Suriname Time", "GMT-3", "GMT-03:00", "GMT-3", "Suriname Time", "Suriname Time"]
+    },
+    {
+      "key": "America/Phoenix",
+      "kind": "value",
+      "value": ["Mountain Standard Time", "MST", "Mountain Daylight Time", "MDT", "Mountain Standard Time", "MST"]
+    },
+    {
+      "key": "America/Port-au-Prince",
+      "kind": "value",
+      "value": ["Eastern Standard Time", "EST", "Eastern Daylight Saving Time", "EDT", "Eastern Time", "ET"]
+    },
+    {
+      "key": "America/Port_of_Spain",
+      "kind": "value",
+      "value": ["Atlantic Standard Time", "AST", "Atlantic Daylight Time", "ADT", "Atlantic Standard Time", "AST"]
+    },
+    {
+      "key": "America/Porto_Velho",
+      "kind": "value",
+      "value": ["Amazon Standard Time", "GMT-4", "Amazon Summer Time", "GMT-4", "Amazon Standard Time", "Porto Velho Time"]
+    },
+    {
+      "key": "America/Puerto_Rico",
+      "kind": "value",
+      "value": ["Atlantic Standard Time", "AST", "Atlantic Daylight Time", "ADT", "Atlantic Standard Time", "AST"]
+    },
+    {
+      "key": "America/Punta_Arenas",
+      "kind": "value",
+      "value": ["Chile Standard Time", "GMT-4", "Chile Summer Time", "GMT-4", "Chile Time", "Punta Arenas Time"]
+    },
+    {
+      "key": "America/Rainy_River",
+      "kind": "value",
+      "value": ["Central Standard Time", "CST", "Central Daylight Saving Time", "CDT", "Central Time", "CT"]
+    },
+    {
+      "key": "America/Rankin_Inlet",
+      "kind": "value",
+      "value": ["Central Standard Time", "CST", "Central Daylight Saving Time", "CDT", "Central Time (Rankin Inlet)", "CT (Rankin Inlet)"]
+    },
+    {
+      "key": "America/Recife",
+      "kind": "value",
+      "value": ["Brasilia Standard Time", "GMT-3", "Brasilia Summer Time", "BRST", "Brasilia Standard Time", "BRT"]
+    },
+    {
+      "key": "America/Regina",
+      "kind": "value",
+      "value": ["Central Standard Time", "CST", "Central Daylight Saving Time", "CDT", "Central Standard Time", "CST"]
+    },
+    {
+      "key": "America/Resolute",
+      "kind": "value",
+      "value": ["Central Standard Time", "CST", "Central Daylight Saving Time", "CDT", "Central Time (Resolute)", "CT (Resolute)"]
+    },
+    {
+      "key": "America/Rio_Branco",
+      "kind": "value",
+      "value": ["Acre Standard Time", "GMT-5", "Acre Summer Time", "GMT-5", "Acre Standard Time", "Rio Branco Time"]
+    },
+    {
+      "key": "America/Santa_Isabel",
+      "kind": "value",
+      "value": ["Pacific Standard Time", "PST", "Pacific Daylight Time", "PDT", "Pacific Time (Mexico)", "PT (Mexico)"]
+    },
+    {
+      "key": "America/Santarem",
+      "kind": "value",
+      "value": ["Brasilia Standard Time", "GMT-3", "Brasilia Summer Time", "BRST", "Brasilia Standard Time", "BRT"]
+    },
+    {
+      "key": "America/Santiago",
+      "kind": "value",
+      "value": ["Chile Standard Time", "GMT-4", "Chile Summer Time", "GMT-3", "Chile Time", "Chile Time"]
+    },
+    {
+      "key": "America/Santo_Domingo",
+      "kind": "value",
+      "value": ["Atlantic Standard Time", "AST", "Atlantic Daylight Time", "ADT", "Atlantic Standard Time", "AST"]
+    },
+    {
+      "key": "America/Sao_Paulo",
+      "kind": "value",
+      "value": ["Brasilia Standard Time", "GMT-3", "Brasilia Summer Time", "BRST", "Brasilia Standard Time", "BRT"]
+    },
+    {
+      "key": "America/Scoresbysund",
+      "kind": "value",
+      "value": ["Greenland Standard Time", "GMT-2", "Greenland Summer Time", "GMT-1", "Greenland Time", "Ittoqqortoormiit Time"]
+    },
+    {
+      "key": "America/Shiprock",
+      "kind": "value",
+      "value": ["Mountain Standard Time", "MST", "Mountain Daylight Time", "MDT", "Mountain Time (United States)", "MT (United States)"]
+    },
+    {
+      "key": "America/Sitka",
+      "kind": "value",
+      "value": ["Alaska Standard Time", "AKST", "Alaska Daylight Saving Time", "AKDT", "Alaska Time", "AKT"]
+    },
+    {
+      "key": "America/St_Barthelemy",
+      "kind": "value",
+      "value": ["Atlantic Standard Time", "AST", "Atlantic Daylight Time", "ADT", "Atlantic Standard Time", "AST"]
+    },
+    {
+      "key": "America/St_Johns",
+      "kind": "value",
+      "value": ["Newfoundland Standard Time", "NST", "Newfoundland Daylight Time", "NDT", "Newfoundland Time", "NT"]
+    },
+    {
+      "key": "America/St_Kitts",
+      "kind": "value",
+      "value": ["Atlantic Standard Time", "AST", "Atlantic Daylight Time", "ADT", "Atlantic Standard Time", "AST"]
+    },
+    {
+      "key": "America/St_Lucia",
+      "kind": "value",
+      "value": ["Atlantic Standard Time", "AST", "Atlantic Daylight Time", "ADT", "Atlantic Standard Time", "AST"]
+    },
+    {
+      "key": "America/St_Thomas",
+      "kind": "value",
+      "value": ["Atlantic Standard Time", "AST", "Atlantic Daylight Time", "ADT", "Atlantic Standard Time", "AST"]
+    },
+    {
+      "key": "America/St_Vincent",
+      "kind": "value",
+      "value": ["Atlantic Standard Time", "AST", "Atlantic Daylight Time", "ADT", "Atlantic Standard Time", "AST"]
+    },
+    {
+      "key": "America/Swift_Current",
+      "kind": "value",
+      "value": ["Central Standard Time", "CST", "Central Daylight Saving Time", "CDT", "Central Standard Time", "CST"]
+    },
+    {
+      "key": "America/Tegucigalpa",
+      "kind": "value",
+      "value": ["Central Standard Time", "CST", "Central Daylight Saving Time", "CDT", "Central Standard Time", "CST"]
+    },
+    {
+      "key": "America/Thule",
+      "kind": "value",
+      "value": ["Atlantic Standard Time", "AST", "Atlantic Daylight Time", "ADT", "Atlantic Time", "AT"]
+    },
+    {
+      "key": "America/Thunder_Bay",
+      "kind": "value",
+      "value": ["Eastern Standard Time", "EST", "Eastern Daylight Saving Time", "EDT", "Eastern Time", "ET"]
+    },
+    {
+      "key": "America/Tijuana",
+      "kind": "value",
+      "value": ["Pacific Standard Time", "PST", "Pacific Daylight Time", "PDT", "Pacific Time (Mexico)", "PT (Mexico)"]
+    },
+    {
+      "key": "America/Toronto",
+      "kind": "value",
+      "value": ["Eastern Standard Time", "EST", "Eastern Daylight Saving Time", "EDT", "Eastern Time", "ET"]
+    },
+    {
+      "key": "America/Tortola",
+      "kind": "value",
+      "value": ["Atlantic Standard Time", "AST", "Atlantic Daylight Time", "ADT", "Atlantic Standard Time", "AST"]
+    },
+    {
+      "key": "America/Vancouver",
+      "kind": "value",
+      "value": ["Pacific Standard Time", "PST", "Pacific Daylight Time", "PDT", "Pacific Time", "PT"]
+    },
+    {
+      "key": "America/Whitehorse",
+      "kind": "value",
+      "value": ["Yukon Time", "GMT-7", "GMT-07:00", "GMT-7", "Yukon Time", "Whitehorse Time"]
+    },
+    {
+      "key": "America/Winnipeg",
+      "kind": "value",
+      "value": ["Central Standard Time", "CST", "Central Daylight Saving Time", "CDT", "Central Time", "CT"]
+    },
+    {
+      "key": "America/Yakutat",
+      "kind": "value",
+      "value": ["Alaska Standard Time", "AKST", "Alaska Daylight Saving Time", "AKDT", "Alaska Time", "AKT"]
+    },
+    {
+      "key": "America/Yellowknife",
+      "kind": "value",
+      "value": ["Mountain Standard Time", "MST", "Mountain Daylight Time", "MDT", "Mountain Time", "MT"]
+    },
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "599dd9f3f40954881573e2b504179505da3061d182c54bc41ffcc5057ded7d74"
+}

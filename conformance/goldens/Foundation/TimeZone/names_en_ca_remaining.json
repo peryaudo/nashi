@@ -1,0 +1,283 @@
+{
+  "probe": "Foundation/TimeZone/names_en_ca_remaining",
+  "records": [
+    {
+      "key": "GMT",
+      "kind": "value",
+      "value": ["Greenwich Mean Time", "GMT", "Greenwich Mean Time", "GMT", "Greenwich Mean Time", "GMT"]
+    },
+    {
+      "key": "Indian/Antananarivo",
+      "kind": "value",
+      "value": ["East Africa Time", "GMT+3", "GMT+03:00", "GMT+3", "East Africa Time", "Madagascar Time"]
+    },
+    {
+      "key": "Indian/Chagos",
+      "kind": "value",
+      "value": ["Indian Ocean Time", "GMT+6", "GMT+06:00", "GMT+6", "Indian Ocean Time", "Chagos Archipelago Time"]
+    },
+    {
+      "key": "Indian/Christmas",
+      "kind": "value",
+      "value": ["Christmas Island Time", "CXT", "GMT+07:00", "GMT+7", "Christmas Island Time", "CXT"]
+    },
+    {
+      "key": "Indian/Cocos",
+      "kind": "value",
+      "value": ["Cocos Islands Time", "CCT", "GMT+06:30", "GMT+6:30", "Cocos Islands Time", "CCT"]
+    },
+    {
+      "key": "Indian/Comoro",
+      "kind": "value",
+      "value": ["East Africa Time", "GMT+3", "GMT+03:00", "GMT+3", "East Africa Time", "Comoros Time"]
+    },
+    {
+      "key": "Indian/Kerguelen",
+      "kind": "value",
+      "value": ["French Southern and Antarctic Time", "GMT+5", "GMT+05:00", "GMT+5", "French Southern and Antarctic Time", "French Southern Territories Time"]
+    },
+    {
+      "key": "Indian/Mahe",
+      "kind": "value",
+      "value": ["Seychelles Time", "GMT+4", "GMT+04:00", "GMT+4", "Seychelles Time", "Seychelles Time"]
+    },
+    {
+      "key": "Indian/Maldives",
+      "kind": "value",
+      "value": ["Maldives Time", "MVT", "GMT+05:00", "GMT+5", "Maldives Time", "MVT"]
+    },
+    {
+      "key": "Indian/Mauritius",
+      "kind": "value",
+      "value": ["Mauritius Standard Time", "GMT+4", "Mauritius Summer Time", "GMT+4", "Mauritius Standard Time", "Mauritius Time"]
+    },
+    {
+      "key": "Indian/Mayotte",
+      "kind": "value",
+      "value": ["East Africa Time", "GMT+3", "GMT+03:00", "GMT+3", "East Africa Time", "Mayotte Time"]
+    },
+    {
+      "key": "Indian/Reunion",
+      "kind": "value",
+      "value": ["Réunion Time", "GMT+4", "GMT+04:00", "GMT+4", "Réunion Time", "Réunion Time"]
+    },
+    {
+      "key": "Pacific/Apia",
+      "kind": "value",
+      "value": ["Apia Standard Time", "GMT+13", "Apia Daylight Time", "GMT+13", "Apia Standard Time", "Samoa Time"]
+    },
+    {
+      "key": "Pacific/Auckland",
+      "kind": "value",
+      "value": ["New Zealand Standard Time", "GMT+12", "New Zealand Daylight Time", "GMT+13", "New Zealand Time", "New Zealand Time"]
+    },
+    {
+      "key": "Pacific/Bougainville",
+      "kind": "value",
+      "value": ["GMT+11:00", "GMT+11", "GMT+11:00", "GMT+11", "Bougainville Time", "Bougainville Time"]
+    },
+    {
+      "key": "Pacific/Chatham",
+      "kind": "value",
+      "value": ["Chatham Standard Time", "CHAST", "Chatham Daylight Time", "CHADT", "Chatham Time", "Chatham Time"]
+    },
+    {
+      "key": "Pacific/Chuuk",
+      "kind": "value",
+      "value": ["Chuuk Time", "GMT+10", "GMT+10:00", "GMT+10", "Chuuk Time", "Chuuk Time"]
+    },
+    {
+      "key": "Pacific/Easter",
+      "kind": "value",
+      "value": ["Easter Island Standard Time", "EAST", "Easter Island Summer Time", "EASST", "Easter Island Time", "Easter Time"]
+    },
+    {
+      "key": "Pacific/Efate",
+      "kind": "value",
+      "value": ["Vanuatu Standard Time", "GMT+11", "Vanuatu Summer Time", "GMT+11", "Vanuatu Standard Time", "Vanuatu Time"]
+    },
+    {
+      "key": "Pacific/Enderbury",
+      "kind": "value",
+      "value": ["Phoenix Islands Time", "GMT+13", "GMT+13:00", "GMT+13", "Phoenix Islands Time", "Enderbury Time"]
+    },
+    {
+      "key": "Pacific/Fakaofo",
+      "kind": "value",
+      "value": ["Tokelau Time", "GMT+13", "GMT+13:00", "GMT+13", "Tokelau Time", "Tokelau Time"]
+    },
+    {
+      "key": "Pacific/Fiji",
+      "kind": "value",
+      "value": ["Fiji Standard Time", "GMT+12", "Fiji Summer Time", "GMT+12", "Fiji Standard Time", "Fiji Time"]
+    },
+    {
+      "key": "Pacific/Funafuti",
+      "kind": "value",
+      "value": ["Tuvalu Time", "GMT+12", "GMT+12:00", "GMT+12", "Tuvalu Time", "Tuvalu Time"]
+    },
+    {
+      "key": "Pacific/Galapagos",
+      "kind": "value",
+      "value": ["Galapagos Time", "GALT", "GMT-06:00", "GMT-6", "Galapagos Time", "GALT"]
+    },
+    {
+      "key": "Pacific/Gambier",
+      "kind": "value",
+      "value": ["Gambier Time", "GMT-9", "GMT-09:00", "GMT-9", "Gambier Time", "Gambier Time"]
+    },
+    {
+      "key": "Pacific/Guadalcanal",
+      "kind": "value",
+      "value": ["Solomon Islands Time", "GMT+11", "GMT+11:00", "GMT+11", "Solomon Islands Time", "Solomon Islands Time"]
+    },
+    {
+      "key": "Pacific/Guam",
+      "kind": "value",
+      "value": ["Chamorro Standard Time", "GMT+10", "GMT+10:00", "GMT+10", "Chamorro Standard Time", "Guam Time"]
+    },
+    {
+      "key": "Pacific/Honolulu",
+      "kind": "value",
+      "value": ["GMT-10:00", "HST", "GMT-10:00", "HDT", "Honolulu Time", "HST"]
+    },
+    {
+      "key": "Pacific/Johnston",
+      "kind": "value",
+      "value": ["GMT-10:00", "HST", "GMT-10:00", "HDT", "Honolulu Time", "HST"]
+    },
+    {
+      "key": "Pacific/Kanton",
+      "kind": "value",
+      "value": ["Phoenix Islands Time", "GMT+13", "GMT+13:00", "GMT+13", "Phoenix Islands Time", "Enderbury Time"]
+    },
+    {
+      "key": "Pacific/Kiritimati",
+      "kind": "value",
+      "value": ["Line Islands Time", "GMT+14", "GMT+14:00", "GMT+14", "Line Islands Time", "Kiritimati Time"]
+    },
+    {
+      "key": "Pacific/Kosrae",
+      "kind": "value",
+      "value": ["Kosrae Time", "GMT+11", "GMT+11:00", "GMT+11", "Kosrae Time", "Kosrae Time"]
+    },
+    {
+      "key": "Pacific/Kwajalein",
+      "kind": "value",
+      "value": ["Marshall Islands Time", "GMT+12", "GMT+12:00", "GMT+12", "Marshall Islands Time", "Kwajalein Time"]
+    },
+    {
+      "key": "Pacific/Majuro",
+      "kind": "value",
+      "value": ["Marshall Islands Time", "GMT+12", "GMT+12:00", "GMT+12", "Marshall Islands Time", "Marshall Islands Time"]
+    },
+    {
+      "key": "Pacific/Marquesas",
+      "kind": "value",
+      "value": ["Marquesas Time", "GMT-9:30", "GMT-09:30", "GMT-9:30", "Marquesas Time", "Marquesas Time"]
+    },
+    {
+      "key": "Pacific/Midway",
+      "kind": "value",
+      "value": ["Samoa Standard Time", "GMT-11", "Samoan Time", "GMT-11", "Samoa Standard Time", "Midway Time"]
+    },
+    {
+      "key": "Pacific/Nauru",
+      "kind": "value",
+      "value": ["Nauru Time", "GMT+12", "GMT+12:00", "GMT+12", "Nauru Time", "Nauru Time"]
+    },
+    {
+      "key": "Pacific/Niue",
+      "kind": "value",
+      "value": ["Niue Time", "GMT-11", "GMT-11:00", "GMT-11", "Niue Time", "Niue Time"]
+    },
+    {
+      "key": "Pacific/Norfolk",
+      "kind": "value",
+      "value": ["Norfolk Island Standard Time", "GMT+11", "Norfolk Island Daylight Time", "GMT+12", "Norfolk Island Time", "Norfolk Island Time"]
+    },
+    {
+      "key": "Pacific/Noumea",
+      "kind": "value",
+      "value": ["New Caledonia Standard Time", "GMT+11", "New Caledonia Summer Time", "GMT+11", "New Caledonia Standard Time", "New Caledonia Time"]
+    },
+    {
+      "key": "Pacific/Pago_Pago",
+      "kind": "value",
+      "value": ["Samoa Standard Time", "GMT-11", "Samoan Time", "GMT-11", "Samoa Standard Time", "American Samoa Time"]
+    },
+    {
+      "key": "Pacific/Palau",
+      "kind": "value",
+      "value": ["Palau Time", "GMT+9", "GMT+09:00", "GMT+9", "Palau Time", "Palau Time"]
+    },
+    {
+      "key": "Pacific/Pitcairn",
+      "kind": "value",
+      "value": ["Pitcairn Time", "GMT-8", "GMT-08:00", "GMT-8", "Pitcairn Time", "Pitcairn Islands Time"]
+    },
+    {
+      "key": "Pacific/Pohnpei",
+      "kind": "value",
+      "value": ["Ponape Time", "GMT+11", "GMT+11:00", "GMT+11", "Ponape Time", "Pohnpei Time"]
+    },
+    {
+      "key": "Pacific/Ponape",
+      "kind": "value",
+      "value": ["Ponape Time", "GMT+11", "GMT+11:00", "GMT+11", "Ponape Time", "Pohnpei Time"]
+    },
+    {
+      "key": "Pacific/Port_Moresby",
+      "kind": "value",
+      "value": ["Papua New Guinea Time", "GMT+10", "GMT+10:00", "GMT+10", "Papua New Guinea Time", "Port Moresby Time"]
+    },
+    {
+      "key": "Pacific/Rarotonga",
+      "kind": "value",
+      "value": ["Cook Islands Standard Time", "GMT-10", "Cook Islands Half Summer Time", "GMT-10", "Cook Islands Standard Time", "Cook Islands Time"]
+    },
+    {
+      "key": "Pacific/Saipan",
+      "kind": "value",
+      "value": ["Chamorro Standard Time", "GMT+10", "GMT+10:00", "GMT+10", "Chamorro Standard Time", "Northern Mariana Islands Time"]
+    },
+    {
+      "key": "Pacific/Tahiti",
+      "kind": "value",
+      "value": ["Tahiti Time", "GMT-10", "GMT-10:00", "GMT-10", "Tahiti Time", "Tahiti Time"]
+    },
+    {
+      "key": "Pacific/Tarawa",
+      "kind": "value",
+      "value": ["Gilbert Islands Time", "GMT+12", "GMT+12:00", "GMT+12", "Gilbert Islands Time", "Tarawa Time"]
+    },
+    {
+      "key": "Pacific/Tongatapu",
+      "kind": "value",
+      "value": ["Tonga Standard Time", "GMT+13", "Tonga Summer Time", "GMT+13", "Tonga Standard Time", "Tonga Time"]
+    },
+    {
+      "key": "Pacific/Truk",
+      "kind": "value",
+      "value": ["Chuuk Time", "GMT+10", "GMT+10:00", "GMT+10", "Chuuk Time", "Chuuk Time"]
+    },
+    {
+      "key": "Pacific/Wake",
+      "kind": "value",
+      "value": ["Wake Island Time", "GMT+12", "GMT+12:00", "GMT+12", "Wake Island Time", "Wake Time"]
+    },
+    {
+      "key": "Pacific/Wallis",
+      "kind": "value",
+      "value": ["Wallis and Futuna Time", "GMT+12", "GMT+12:00", "GMT+12", "Wallis and Futuna Time", "Wallis and Futuna Time"]
+    },
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d32d852c0e8ac8a1a5c588b64d8669a89c7a7edec4ffeb0cc4efc608af35374"
+}

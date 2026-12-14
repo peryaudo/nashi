@@ -1,0 +1,273 @@
+{
+  "probe": "Foundation/TimeZone/names_en_ca_africa",
+  "records": [
+    {
+      "key": "Africa/Abidjan",
+      "kind": "value",
+      "value": ["Greenwich Mean Time", "GMT", "GMT", "GMT", "Greenwich Mean Time", "GMT"]
+    },
+    {
+      "key": "Africa/Accra",
+      "kind": "value",
+      "value": ["Greenwich Mean Time", "GMT", "GMT", "GMT", "Greenwich Mean Time", "GMT"]
+    },
+    {
+      "key": "Africa/Addis_Ababa",
+      "kind": "value",
+      "value": ["East Africa Time", "GMT+3", "GMT+03:00", "GMT+3", "East Africa Time", "Ethiopia Time"]
+    },
+    {
+      "key": "Africa/Algiers",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+1", "Central European Standard Time", "Algeria Time"]
+    },
+    {
+      "key": "Africa/Asmara",
+      "kind": "value",
+      "value": ["East Africa Time", "GMT+3", "GMT+03:00", "GMT+3", "East Africa Time", "Eritrea Time"]
+    },
+    {
+      "key": "Africa/Bamako",
+      "kind": "value",
+      "value": ["Greenwich Mean Time", "GMT", "GMT", "GMT", "Greenwich Mean Time", "GMT"]
+    },
+    {
+      "key": "Africa/Bangui",
+      "kind": "value",
+      "value": ["West Africa Standard Time", "GMT+1", "West Africa Summer Time", "GMT+1", "West Africa Standard Time", "Central African Republic Time"]
+    },
+    {
+      "key": "Africa/Banjul",
+      "kind": "value",
+      "value": ["Greenwich Mean Time", "GMT", "GMT", "GMT", "Greenwich Mean Time", "GMT"]
+    },
+    {
+      "key": "Africa/Bissau",
+      "kind": "value",
+      "value": ["Greenwich Mean Time", "GMT", "GMT", "GMT", "Greenwich Mean Time", "GMT"]
+    },
+    {
+      "key": "Africa/Blantyre",
+      "kind": "value",
+      "value": ["Central Africa Time", "GMT+2", "GMT+02:00", "GMT+2", "Central Africa Time", "Malawi Time"]
+    },
+    {
+      "key": "Africa/Brazzaville",
+      "kind": "value",
+      "value": ["West Africa Standard Time", "GMT+1", "West Africa Summer Time", "GMT+1", "West Africa Standard Time", "Congo - Brazzaville Time"]
+    },
+    {
+      "key": "Africa/Bujumbura",
+      "kind": "value",
+      "value": ["Central Africa Time", "GMT+2", "GMT+02:00", "GMT+2", "Central Africa Time", "Burundi Time"]
+    },
+    {
+      "key": "Africa/Cairo",
+      "kind": "value",
+      "value": ["Eastern European Standard Time", "GMT+2", "Eastern European Summer Time", "GMT+3", "Eastern European Time", "Egypt Time"]
+    },
+    {
+      "key": "Africa/Casablanca",
+      "kind": "value",
+      "value": ["Western European Standard Time", "GMT", "Western European Summer Time", "GMT+1", "Western European Time", "Morocco Time"]
+    },
+    {
+      "key": "Africa/Ceuta",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Ceuta Time"]
+    },
+    {
+      "key": "Africa/Conakry",
+      "kind": "value",
+      "value": ["Greenwich Mean Time", "GMT", "GMT", "GMT", "Greenwich Mean Time", "GMT"]
+    },
+    {
+      "key": "Africa/Dakar",
+      "kind": "value",
+      "value": ["Greenwich Mean Time", "GMT", "GMT", "GMT", "Greenwich Mean Time", "GMT"]
+    },
+    {
+      "key": "Africa/Dar_es_Salaam",
+      "kind": "value",
+      "value": ["East Africa Time", "GMT+3", "GMT+03:00", "GMT+3", "East Africa Time", "Tanzania Time"]
+    },
+    {
+      "key": "Africa/Djibouti",
+      "kind": "value",
+      "value": ["East Africa Time", "GMT+3", "GMT+03:00", "GMT+3", "East Africa Time", "Djibouti Time"]
+    },
+    {
+      "key": "Africa/Douala",
+      "kind": "value",
+      "value": ["West Africa Standard Time", "GMT+1", "West Africa Summer Time", "GMT+1", "West Africa Standard Time", "Cameroon Time"]
+    },
+    {
+      "key": "Africa/El_Aaiun",
+      "kind": "value",
+      "value": ["Western European Standard Time", "GMT", "Western European Summer Time", "GMT+1", "Western European Time", "Western Sahara Time"]
+    },
+    {
+      "key": "Africa/Freetown",
+      "kind": "value",
+      "value": ["Greenwich Mean Time", "GMT", "GMT", "GMT", "Greenwich Mean Time", "GMT"]
+    },
+    {
+      "key": "Africa/Gaborone",
+      "kind": "value",
+      "value": ["Central Africa Time", "GMT+2", "GMT+02:00", "GMT+2", "Central Africa Time", "Botswana Time"]
+    },
+    {
+      "key": "Africa/Harare",
+      "kind": "value",
+      "value": ["Central Africa Time", "GMT+2", "GMT+02:00", "GMT+2", "Central Africa Time", "Zimbabwe Time"]
+    },
+    {
+      "key": "Africa/Johannesburg",
+      "kind": "value",
+      "value": ["South Africa Standard Time", "GMT+2", "GMT+02:00", "GMT+2", "South Africa Standard Time", "South Africa Time"]
+    },
+    {
+      "key": "Africa/Juba",
+      "kind": "value",
+      "value": ["Central Africa Time", "GMT+2", "GMT+02:00", "GMT+2", "Central Africa Time", "South Sudan Time"]
+    },
+    {
+      "key": "Africa/Kampala",
+      "kind": "value",
+      "value": ["East Africa Time", "GMT+3", "GMT+03:00", "GMT+3", "East Africa Time", "Uganda Time"]
+    },
+    {
+      "key": "Africa/Khartoum",
+      "kind": "value",
+      "value": ["Central Africa Time", "GMT+2", "GMT+02:00", "GMT+2", "Central Africa Time", "Sudan Time"]
+    },
+    {
+      "key": "Africa/Kigali",
+      "kind": "value",
+      "value": ["Central Africa Time", "GMT+2", "GMT+02:00", "GMT+2", "Central Africa Time", "Rwanda Time"]
+    },
+    {
+      "key": "Africa/Kinshasa",
+      "kind": "value",
+      "value": ["West Africa Standard Time", "GMT+1", "West Africa Summer Time", "GMT+1", "West Africa Standard Time", "Kinshasa Time"]
+    },
+    {
+      "key": "Africa/Lagos",
+      "kind": "value",
+      "value": ["West Africa Standard Time", "GMT+1", "West Africa Summer Time", "GMT+1", "West Africa Standard Time", "Nigeria Time"]
+    },
+    {
+      "key": "Africa/Libreville",
+      "kind": "value",
+      "value": ["West Africa Standard Time", "GMT+1", "West Africa Summer Time", "GMT+1", "West Africa Standard Time", "Gabon Time"]
+    },
+    {
+      "key": "Africa/Lome",
+      "kind": "value",
+      "value": ["Greenwich Mean Time", "GMT", "GMT", "GMT", "Greenwich Mean Time", "GMT"]
+    },
+    {
+      "key": "Africa/Luanda",
+      "kind": "value",
+      "value": ["West Africa Standard Time", "GMT+1", "West Africa Summer Time", "GMT+1", "West Africa Standard Time", "Angola Time"]
+    },
+    {
+      "key": "Africa/Lubumbashi",
+      "kind": "value",
+      "value": ["Central Africa Time", "GMT+2", "GMT+02:00", "GMT+2", "Central Africa Time", "Lubumbashi Time"]
+    },
+    {
+      "key": "Africa/Lusaka",
+      "kind": "value",
+      "value": ["Central Africa Time", "GMT+2", "GMT+02:00", "GMT+2", "Central Africa Time", "Zambia Time"]
+    },
+    {
+      "key": "Africa/Malabo",
+      "kind": "value",
+      "value": ["West Africa Standard Time", "GMT+1", "West Africa Summer Time", "GMT+1", "West Africa Standard Time", "Equatorial Guinea Time"]
+    },
+    {
+      "key": "Africa/Maputo",
+      "kind": "value",
+      "value": ["Central Africa Time", "GMT+2", "GMT+02:00", "GMT+2", "Central Africa Time", "Mozambique Time"]
+    },
+    {
+      "key": "Africa/Maseru",
+      "kind": "value",
+      "value": ["South Africa Standard Time", "GMT+2", "GMT+02:00", "GMT+2", "South Africa Standard Time", "Lesotho Time"]
+    },
+    {
+      "key": "Africa/Mbabane",
+      "kind": "value",
+      "value": ["South Africa Standard Time", "GMT+2", "GMT+02:00", "GMT+2", "South Africa Standard Time", "Eswatini Time"]
+    },
+    {
+      "key": "Africa/Mogadishu",
+      "kind": "value",
+      "value": ["East Africa Time", "GMT+3", "GMT+03:00", "GMT+3", "East Africa Time", "Somalia Time"]
+    },
+    {
+      "key": "Africa/Monrovia",
+      "kind": "value",
+      "value": ["Greenwich Mean Time", "GMT", "GMT", "GMT", "Greenwich Mean Time", "GMT"]
+    },
+    {
+      "key": "Africa/Nairobi",
+      "kind": "value",
+      "value": ["East Africa Time", "GMT+3", "GMT+03:00", "GMT+3", "East Africa Time", "Kenya Time"]
+    },
+    {
+      "key": "Africa/Ndjamena",
+      "kind": "value",
+      "value": ["West Africa Standard Time", "GMT+1", "West Africa Summer Time", "GMT+1", "West Africa Standard Time", "Chad Time"]
+    },
+    {
+      "key": "Africa/Niamey",
+      "kind": "value",
+      "value": ["West Africa Standard Time", "GMT+1", "West Africa Summer Time", "GMT+1", "West Africa Standard Time", "Niger Time"]
+    },
+    {
+      "key": "Africa/Nouakchott",
+      "kind": "value",
+      "value": ["Greenwich Mean Time", "GMT", "GMT", "GMT", "Greenwich Mean Time", "GMT"]
+    },
+    {
+      "key": "Africa/Ouagadougou",
+      "kind": "value",
+      "value": ["Greenwich Mean Time", "GMT", "GMT", "GMT", "Greenwich Mean Time", "GMT"]
+    },
+    {
+      "key": "Africa/Porto-Novo",
+      "kind": "value",
+      "value": ["West Africa Standard Time", "GMT+1", "West Africa Summer Time", "GMT+1", "West Africa Standard Time", "Benin Time"]
+    },
+    {
+      "key": "Africa/Sao_Tome",
+      "kind": "value",
+      "value": ["Greenwich Mean Time", "GMT", "GMT", "GMT", "Greenwich Mean Time", "GMT"]
+    },
+    {
+      "key": "Africa/Tripoli",
+      "kind": "value",
+      "value": ["Eastern European Standard Time", "GMT+2", "Eastern European Summer Time", "GMT+2", "Eastern European Standard Time", "Libya Time"]
+    },
+    {
+      "key": "Africa/Tunis",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+1", "Central European Standard Time", "Tunisia Time"]
+    },
+    {
+      "key": "Africa/Windhoek",
+      "kind": "value",
+      "value": ["Central Africa Time", "GMT+2", "GMT+02:00", "GMT+2", "Central Africa Time", "Namibia Time"]
+    },
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12589fbc765655bc20ce23253fe143064ea8308674a5cd6bb48816ae590be062"
+}

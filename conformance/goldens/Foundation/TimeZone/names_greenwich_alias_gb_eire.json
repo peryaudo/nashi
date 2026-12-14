@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/TimeZone/names_greenwich_alias_gb_eire",
+  "records": [
+    {
+      "key": "GB-Eire.known",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "GB-Eire.en_GB",
+      "kind": "value",
+      "value": ["GMT", "GMT", "British Summer Time", "BST", "United Kingdom Time", "United Kingdom Time"]
+    },
+    {
+      "key": "GB-Eire.fr_FR",
+      "kind": "value",
+      "value": ["UTC", "UTC", "heure d’été britannique", "UTC+1", "heure : Royaume-Uni", "heure : Royaume-Uni"]
+    },
+    {
+      "key": "GB-Eire.ja_JP",
+      "kind": "value",
+      "value": ["GMT", "GMT", "英国夏時間", "GMT+1", "イギリス時間", "イギリス時間"]
+    },
+    {
+      "key": "GB-Eire.es_ES",
+      "kind": "value",
+      "value": ["GMT", "GMT", "hora de verano británica", "GMT+1", "hora de Reino Unido", "hora de Reino Unido"]
+    },
+    {
+      "key": "GB-Eire.de_DE",
+      "kind": "value",
+      "value": ["GMT", "GMT", "Britische Sommerzeit", "GMT+1", "Vereinigtes Königreich (Ortszeit)", "Vereinigtes Königreich (Ortszeit)"]
+    },
+    {
+      "key": "GB-Eire.ar_EG",
+      "kind": "value",
+      "value": ["غرينتش", "غرينتش", "توقيت بريطانيا الصيفي", "غرينتش+١", "توقيت المملكة المتحدة", "توقيت المملكة المتحدة"]
+    },
+    {
+      "key": "GB-Eire.en_US_POSIX",
+      "kind": "value",
+      "value": ["GMT", "GMT", "British Summer Time", "GMT+1", "United Kingdom Time", "United Kingdom Time"]
+    },
+    {
+      "key": "GB-Eire.nil",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT+01:00", "GMT+1", "GB", "GB"]
+    },
+    {
+      "key": "Europe/London.known",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Europe/London.en_GB",
+      "kind": "value",
+      "value": ["GMT", "GMT", "British Summer Time", "BST", "United Kingdom Time", "United Kingdom Time"]
+    },
+    {
+      "key": "Europe/London.fr_FR",
+      "kind": "value",
+      "value": ["UTC", "UTC", "heure d’été britannique", "UTC+1", "heure : Royaume-Uni", "heure : Royaume-Uni"]
+    },
+    {
+      "key": "Europe/London.ja_JP",
+      "kind": "value",
+      "value": ["GMT", "GMT", "英国夏時間", "GMT+1", "イギリス時間", "イギリス時間"]
+    },
+    {
+      "key": "Europe/London.es_ES",
+      "kind": "value",
+      "value": ["GMT", "GMT", "hora de verano británica", "GMT+1", "hora de Reino Unido", "hora de Reino Unido"]
+    },
+    {
+      "key": "Europe/London.de_DE",
+      "kind": "value",
+      "value": ["GMT", "GMT", "Britische Sommerzeit", "GMT+1", "Vereinigtes Königreich (Ortszeit)", "Vereinigtes Königreich (Ortszeit)"]
+    },
+    {
+      "key": "Europe/London.ar_EG",
+      "kind": "value",
+      "value": ["غرينتش", "غرينتش", "توقيت بريطانيا الصيفي", "غرينتش+١", "توقيت المملكة المتحدة", "توقيت المملكة المتحدة"]
+    },
+    {
+      "key": "Europe/London.en_US_POSIX",
+      "kind": "value",
+      "value": ["GMT", "GMT", "British Summer Time", "GMT+1", "United Kingdom Time", "United Kingdom Time"]
+    },
+    {
+      "key": "Europe/London.nil",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT+01:00", "GMT+1", "GB", "GB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "439e8536c3e00113401dbd6fbbdbc34710d31caa192b46914c4392cf0473ff11"
+}

@@ -1,0 +1,378 @@
+{
+  "probe": "Foundation/TimeZone/names_en_ca_australia_europe",
+  "records": [
+    {
+      "key": "Australia/Adelaide",
+      "kind": "value",
+      "value": ["Australian Central Standard Time", "GMT+9:30", "Australian Central Daylight Time", "GMT+10:30", "Central Australia Time", "Adelaide Time"]
+    },
+    {
+      "key": "Australia/Brisbane",
+      "kind": "value",
+      "value": ["Australian Eastern Standard Time", "AEST", "Australian Eastern Daylight Time", "AEDT", "Australian Eastern Standard Time", "AEST"]
+    },
+    {
+      "key": "Australia/Broken_Hill",
+      "kind": "value",
+      "value": ["Australian Central Standard Time", "GMT+9:30", "Australian Central Daylight Time", "GMT+10:30", "Central Australia Time", "Broken Hill Time"]
+    },
+    {
+      "key": "Australia/Currie",
+      "kind": "value",
+      "value": ["Australian Eastern Standard Time", "AEST", "Australian Eastern Daylight Time", "AEDT", "Eastern Australia Time", "AET"]
+    },
+    {
+      "key": "Australia/Darwin",
+      "kind": "value",
+      "value": ["Australian Central Standard Time", "GMT+9:30", "Australian Central Daylight Time", "GMT+9:30", "Australian Central Standard Time", "Darwin Time"]
+    },
+    {
+      "key": "Australia/Eucla",
+      "kind": "value",
+      "value": ["Australian Central Western Standard Time", "ACWST", "Australian Central Western Daylight Time", "ACWDT", "Australian Central Western Standard Time", "ACWST"]
+    },
+    {
+      "key": "Australia/Hobart",
+      "kind": "value",
+      "value": ["Australian Eastern Standard Time", "AEST", "Australian Eastern Daylight Time", "AEDT", "Eastern Australia Time", "AET"]
+    },
+    {
+      "key": "Australia/Lindeman",
+      "kind": "value",
+      "value": ["Australian Eastern Standard Time", "AEST", "Australian Eastern Daylight Time", "AEDT", "Australian Eastern Standard Time", "AEST"]
+    },
+    {
+      "key": "Australia/Lord_Howe",
+      "kind": "value",
+      "value": ["Lord Howe Standard Time", "GMT+10:30", "Lord Howe Daylight Time", "GMT+11", "Lord Howe Time", "Lord Howe Time"]
+    },
+    {
+      "key": "Australia/Melbourne",
+      "kind": "value",
+      "value": ["Australian Eastern Standard Time", "AEST", "Australian Eastern Daylight Time", "AEDT", "Eastern Australia Time", "AET"]
+    },
+    {
+      "key": "Australia/Perth",
+      "kind": "value",
+      "value": ["Australian Western Standard Time", "AWST", "Australian Western Daylight Time", "AWDT", "Australian Western Standard Time", "AWST"]
+    },
+    {
+      "key": "Australia/Sydney",
+      "kind": "value",
+      "value": ["Australian Eastern Standard Time", "AEST", "Australian Eastern Daylight Time", "AEDT", "Eastern Australia Time", "AET"]
+    },
+    {
+      "key": "Europe/Amsterdam",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Netherlands Time"]
+    },
+    {
+      "key": "Europe/Andorra",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Andorra Time"]
+    },
+    {
+      "key": "Europe/Astrakhan",
+      "kind": "value",
+      "value": ["Samara Standard Time", "GMT+4", "Samara Summer Time", "GMT+4", "Samara Standard Time", "Astrakhan Time"]
+    },
+    {
+      "key": "Europe/Athens",
+      "kind": "value",
+      "value": ["Eastern European Standard Time", "GMT+2", "Eastern European Summer Time", "GMT+3", "Eastern European Time", "Greece Time"]
+    },
+    {
+      "key": "Europe/Belgrade",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Serbia Time"]
+    },
+    {
+      "key": "Europe/Berlin",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Germany Time"]
+    },
+    {
+      "key": "Europe/Bratislava",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Slovakia Time"]
+    },
+    {
+      "key": "Europe/Brussels",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Belgium Time"]
+    },
+    {
+      "key": "Europe/Bucharest",
+      "kind": "value",
+      "value": ["Eastern European Standard Time", "GMT+2", "Eastern European Summer Time", "GMT+3", "Eastern European Time", "Romania Time"]
+    },
+    {
+      "key": "Europe/Budapest",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Hungary Time"]
+    },
+    {
+      "key": "Europe/Busingen",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Busingen Time"]
+    },
+    {
+      "key": "Europe/Chisinau",
+      "kind": "value",
+      "value": ["Eastern European Standard Time", "GMT+2", "Eastern European Summer Time", "GMT+3", "Eastern European Time", "Moldova Time"]
+    },
+    {
+      "key": "Europe/Copenhagen",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Denmark Time"]
+    },
+    {
+      "key": "Europe/Dublin",
+      "kind": "value",
+      "value": ["GMT", "GMT", "Irish Standard Time", "GMT+1", "Ireland Time", "Ireland Time"]
+    },
+    {
+      "key": "Europe/Gibraltar",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Gibraltar Time"]
+    },
+    {
+      "key": "Europe/Guernsey",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT+01:00", "GMT+1", "Guernsey Time", "Guernsey Time"]
+    },
+    {
+      "key": "Europe/Helsinki",
+      "kind": "value",
+      "value": ["Eastern European Standard Time", "GMT+2", "Eastern European Summer Time", "GMT+3", "Eastern European Time", "Finland Time"]
+    },
+    {
+      "key": "Europe/Isle_of_Man",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT+01:00", "GMT+1", "Isle of Man Time", "Isle of Man Time"]
+    },
+    {
+      "key": "Europe/Istanbul",
+      "kind": "value",
+      "value": ["GMT+03:00", "GMT+3", "GMT+03:00", "GMT+3", "Türkiye Time", "Türkiye Time"]
+    },
+    {
+      "key": "Europe/Jersey",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT+01:00", "GMT+1", "Jersey Time", "Jersey Time"]
+    },
+    {
+      "key": "Europe/Kaliningrad",
+      "kind": "value",
+      "value": ["Eastern European Standard Time", "GMT+2", "Eastern European Summer Time", "GMT+2", "Eastern European Standard Time", "Kaliningrad Time"]
+    },
+    {
+      "key": "Europe/Kiev",
+      "kind": "value",
+      "value": ["Eastern European Standard Time", "GMT+2", "Eastern European Summer Time", "GMT+3", "Eastern European Time", "Ukraine Time"]
+    },
+    {
+      "key": "Europe/Kirov",
+      "kind": "value",
+      "value": ["Moscow Standard Time", "GMT+3", "Moscow Summer Time", "GMT+3", "Moscow Standard Time", "Kirov Time"]
+    },
+    {
+      "key": "Europe/Kyiv",
+      "kind": "value",
+      "value": ["Eastern European Standard Time", "GMT+2", "Eastern European Summer Time", "GMT+3", "Eastern European Time", "Ukraine Time"]
+    },
+    {
+      "key": "Europe/Lisbon",
+      "kind": "value",
+      "value": ["Western European Standard Time", "GMT", "Western European Summer Time", "GMT+1", "Western European Time", "Portugal Time"]
+    },
+    {
+      "key": "Europe/Ljubljana",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Slovenia Time"]
+    },
+    {
+      "key": "Europe/London",
+      "kind": "value",
+      "value": ["GMT", "GMT", "British Summer Time", "GMT+1", "United Kingdom Time", "United Kingdom Time"]
+    },
+    {
+      "key": "Europe/Luxembourg",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Luxembourg Time"]
+    },
+    {
+      "key": "Europe/Madrid",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Spain Time"]
+    },
+    {
+      "key": "Europe/Malta",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Malta Time"]
+    },
+    {
+      "key": "Europe/Mariehamn",
+      "kind": "value",
+      "value": ["Eastern European Standard Time", "GMT+2", "Eastern European Summer Time", "GMT+3", "Eastern European Time", "Åland Islands Time"]
+    },
+    {
+      "key": "Europe/Minsk",
+      "kind": "value",
+      "value": ["Moscow Standard Time", "GMT+3", "Moscow Summer Time", "GMT+3", "Moscow Standard Time", "Belarus Time"]
+    },
+    {
+      "key": "Europe/Monaco",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Monaco Time"]
+    },
+    {
+      "key": "Europe/Moscow",
+      "kind": "value",
+      "value": ["Moscow Standard Time", "GMT+3", "Moscow Summer Time", "GMT+3", "Moscow Standard Time", "Moscow Time"]
+    },
+    {
+      "key": "Europe/Oslo",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Norway Time"]
+    },
+    {
+      "key": "Europe/Paris",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "France Time"]
+    },
+    {
+      "key": "Europe/Podgorica",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Montenegro Time"]
+    },
+    {
+      "key": "Europe/Prague",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Czechia Time"]
+    },
+    {
+      "key": "Europe/Riga",
+      "kind": "value",
+      "value": ["Eastern European Standard Time", "GMT+2", "Eastern European Summer Time", "GMT+3", "Eastern European Time", "Latvia Time"]
+    },
+    {
+      "key": "Europe/Rome",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Italy Time"]
+    },
+    {
+      "key": "Europe/Samara",
+      "kind": "value",
+      "value": ["Samara Standard Time", "GMT+4", "Samara Summer Time", "GMT+4", "Samara Standard Time", "Samara Time"]
+    },
+    {
+      "key": "Europe/San_Marino",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "San Marino Time"]
+    },
+    {
+      "key": "Europe/Sarajevo",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Bosnia and Herzegovina Time"]
+    },
+    {
+      "key": "Europe/Saratov",
+      "kind": "value",
+      "value": ["Samara Standard Time", "GMT+4", "Samara Summer Time", "GMT+4", "Samara Standard Time", "Saratov Time"]
+    },
+    {
+      "key": "Europe/Simferopol",
+      "kind": "value",
+      "value": ["Moscow Standard Time", "GMT+3", "Moscow Summer Time", "GMT+3", "Moscow Standard Time", "Simferopol Time"]
+    },
+    {
+      "key": "Europe/Skopje",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "North Macedonia Time"]
+    },
+    {
+      "key": "Europe/Sofia",
+      "kind": "value",
+      "value": ["Eastern European Standard Time", "GMT+2", "Eastern European Summer Time", "GMT+3", "Eastern European Time", "Bulgaria Time"]
+    },
+    {
+      "key": "Europe/Stockholm",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Sweden Time"]
+    },
+    {
+      "key": "Europe/Tallinn",
+      "kind": "value",
+      "value": ["Eastern European Standard Time", "GMT+2", "Eastern European Summer Time", "GMT+3", "Eastern European Time", "Estonia Time"]
+    },
+    {
+      "key": "Europe/Tirane",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Albania Time"]
+    },
+    {
+      "key": "Europe/Ulyanovsk",
+      "kind": "value",
+      "value": ["Samara Standard Time", "GMT+4", "Samara Summer Time", "GMT+4", "Samara Standard Time", "Ulyanovsk Time"]
+    },
+    {
+      "key": "Europe/Uzhgorod",
+      "kind": "value",
+      "value": ["Eastern European Standard Time", "GMT+2", "Eastern European Summer Time", "GMT+3", "Eastern European Time", "Ukraine Time"]
+    },
+    {
+      "key": "Europe/Vaduz",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Liechtenstein Time"]
+    },
+    {
+      "key": "Europe/Vatican",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Vatican City Time"]
+    },
+    {
+      "key": "Europe/Vienna",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Austria Time"]
+    },
+    {
+      "key": "Europe/Vilnius",
+      "kind": "value",
+      "value": ["Eastern European Standard Time", "GMT+2", "Eastern European Summer Time", "GMT+3", "Eastern European Time", "Lithuania Time"]
+    },
+    {
+      "key": "Europe/Volgograd",
+      "kind": "value",
+      "value": ["Moscow Standard Time", "GMT+3", "Moscow Summer Time", "GMT+3", "Moscow Standard Time", "Volgograd Time"]
+    },
+    {
+      "key": "Europe/Warsaw",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Poland Time"]
+    },
+    {
+      "key": "Europe/Zagreb",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Croatia Time"]
+    },
+    {
+      "key": "Europe/Zaporozhye",
+      "kind": "value",
+      "value": ["Eastern European Standard Time", "GMT+2", "Eastern European Summer Time", "GMT+3", "Eastern European Time", "Ukraine Time"]
+    },
+    {
+      "key": "Europe/Zurich",
+      "kind": "value",
+      "value": ["Central European Standard Time", "GMT+1", "Central European Summer Time", "GMT+2", "Central European Time", "Switzerland Time"]
+    },
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35b424074323ae9af2cb7b71e51c9e46fad521512af10da1caec0d4c575ce49c"
+}
