@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/y15_secure_decimal_number",
+  "records": [
+    {
+      "key": "wrote",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_decimal_number",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 123.45
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c317908bc9e3a1041fbfc1f527dc8cc3cb875dab1e60e316d3221ba097a712b7"
+}

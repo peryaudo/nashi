@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSCoding/o1_secure_shared_array",
+  "records": [
+    {
+      "key": "write_error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "first_error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "second_error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "first_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "second_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "same_instance",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8608a202f56d4559a691483ba2813c68f7748cdcb7915653a69a7e15eecadb36"
+}

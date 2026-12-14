@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/y15_secure_mutable_attributed_string",
+  "records": [
+    {
+      "key": "wrote",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_mutable_attributed_string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "plain"
+    },
+    {
+      "key": "numbers",
+      "kind": "value",
+      "value": [null, 7, 7, null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a60fcce8063e65a33dedca25b86bbe80e36375efbb2bb1003fadfc047050d58c"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/y15_secure_mutable_ordered_set",
+  "records": [
+    {
+      "key": "wrote",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_mutable_ordered_set",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["second", "first"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fc69517d91ad8ef3abc9e82c4eea591353441c7b3854a3eb77fbf34fedab1d3"
+}

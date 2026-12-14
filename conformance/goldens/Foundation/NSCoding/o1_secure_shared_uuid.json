@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSCoding/o1_secure_shared_uuid",
+  "records": [
+    {
+      "key": "write_error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "first_error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "second_error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "first_value",
+      "kind": "value",
+      "value": "00112233-4455-4677-8899-AABBCCDDEEFF"
+    },
+    {
+      "key": "second_value",
+      "kind": "value",
+      "value": "00112233-4455-4677-8899-AABBCCDDEEFF"
+    },
+    {
+      "key": "same_instance",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "757abb3c85ca4e5709a822a3b013215d95e9c4168cdeee509401bcc26e0a07ae"
+}
