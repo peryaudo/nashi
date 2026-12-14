@@ -688,13 +688,26 @@ check(Array("\u{9C7}\u{9BE}".precomposedStringWithCanonicalMapping.utf16) == [0x
 check("\u{308}n\u{303}\u{323}\u{1F600}".data(using: .ascii, allowLossyConversion: true) == Data([0xFF, 0x6E, 0xFF, 0xFF, 0xFF]),
       "lossy ASCII keeps the base and replaces each mark and supplementary scalar once")
 
-// The vendored single-byte paths reject unencodable scalars. Windows Latin 1
-// delegates its lossy conversion to ICU.
+// Each legacy encoder handles an unencodable mark and a decomposed sequence.
 for encoding: String.Encoding in [.isoLatin1, .windowsCP1252, .macOSRoman] {
     let text = "Xq\u{301}Z"
-    let substitution: [UInt8]? = encoding == .windowsCP1252 ? [0x58, 0x71, 0x1A, 0x5A] : nil
-    let mark: [UInt8]? = encoding == .windowsCP1252 ? [0x71, 0x1A] : nil
-    let decomposed: [UInt8]? = encoding == .windowsCP1252 ? [0x65, 0x1A] : nil
+    let substitution: [UInt8]?
+    let mark: [UInt8]?
+    let decomposed: [UInt8]?
+    switch encoding {
+    case .windowsCP1252:
+        substitution = [0x58, 0x71, 0x1A, 0x5A]
+        mark = [0x71, 0x1A]
+        decomposed = [0x65, 0x1A]
+    case .macOSRoman:
+        substitution = [0x58, 0x3F, 0x5A]
+        mark = [0x71, 0x3F]
+        decomposed = [0x8E]
+    default:
+        substitution = nil
+        mark = nil
+        decomposed = nil
+    }
     check(text.data(using: encoding) == nil, "strict conversion of unencodable text in \(encoding)")
     check(text.data(using: encoding, allowLossyConversion: true).map { Array($0) } == substitution, "lossy conversion in \(encoding)")
     check("q\u{323}".data(using: encoding, allowLossyConversion: true).map { Array($0) } == mark, "lossy conversion of a mark in \(encoding)")

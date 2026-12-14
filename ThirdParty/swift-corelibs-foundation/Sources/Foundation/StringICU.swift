@@ -315,6 +315,25 @@ enum ICU {
         } ?? source
     }
 
+    /// CFStringNormalize composes compatibility results within canonical segments.
+    /// Ask ICU for the canonical boundaries and use its NFKC mappings within each.
+    static func normalizeCompatibilitySegments(_ units: [UInt16]) -> [UInt16] {
+        guard let canonical = normalizer(.nfc) else { return normalize(units[...], .nfkc) }
+        var start = 0
+        var index = 0
+        var result: [UInt16] = []
+        while index < units.count {
+            let current = scalar(in: units, at: index)
+            if index > start, swift_unorm2_hasBoundaryBefore(canonical, UChar32(bitPattern: current.value)) != 0 {
+                result += normalize(units[start..<index], .nfkc)
+                start = index
+            }
+            index += current.count
+        }
+        result += normalize(units[start...], .nfkc)
+        return result
+    }
+
     /// The character that canonically composes of the two, or nil.
     static func composed(_ first: UInt32, _ second: UInt32) -> UInt32? {
         guard let normalizer = normalizer(.nfc) else {

@@ -199,23 +199,19 @@ extension NSString {
 
     @discardableResult
     public func trimmingCharacters(in set: CharacterSet) -> String {
-        trimmingCharacters(where: set.holdsForNSString)
-    }
-
-    func trimmingCharacters(where shouldTrim: (UInt32) -> Bool) -> String {
         let units = units
         var start = 0
         var end = units.count
         while start < end {
             let current = scalar(in: units, at: start)
-            guard shouldTrim(current.value) else {
+            guard set.holdsForNSString(current.value) else {
                 break
             }
             start += current.count
         }
         while end > start {
             let last = scalar(in: Array(units[start..<end]), before: end - start)
-            guard shouldTrim(last.value) else {
+            guard set.holdsForNSString(last.value) else {
                 break
             }
             end -= last.count

@@ -156,7 +156,9 @@ extension StringProtocol {
 
     public var decomposedStringWithCompatibilityMapping: String { normalized(.nfkd) }
 
-    public var precomposedStringWithCompatibilityMapping: String { normalized(.nfkc) }
+    public var precomposedStringWithCompatibilityMapping: String {
+        String(decoding: ICU.normalizeCompatibilitySegments(nashiUnits), as: UTF16.self)
+    }
 
     private func normalized(_ form: ICU.Form) -> String {
         String(decoding: ICU.normalize(nashiUnits[...], form), as: UTF16.self)

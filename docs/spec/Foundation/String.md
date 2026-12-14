@@ -1703,8 +1703,9 @@ release 5.4); `THIRD_PARTY_NOTICES.md` records the sources. The shared compariso
 The unlocalized comparison and percent-encoding files live under `ThirdParty/swift-foundation/Sources/Foundation/`.
 
 - The string class shares the engines for `components(separatedBy:)` with a set,
-  `trimmingCharacters(in:)` and `replacingCharacters(in:with:)`. The first two use the
-  Swift sets' Unicode categories for `StringProtocol`. `rangeOfCharacter` searches the
+  `trimmingCharacters(in:)` and `replacingCharacters(in:with:)`. Splitting uses the Swift
+  sets' categories, while trimming uses the string class's membership rules as recorded
+  by `trimming_unicode_spaces`. `rangeOfCharacter` searches the
   sliced Unicode scalar view as in swift-foundation's `StringProtocol+Essentials.swift`
   and `String+Comparison.swift`. The string class also supplies the engines for
   `caseInsensitiveCompare(_:)`, `commonPrefix(with:options:)` (composed character sequences, or
@@ -1721,7 +1722,9 @@ The unlocalized comparison and percent-encoding files live under `ThirdParty/swi
   raw value is its Core Foundation constant name and stands for the ICU identifier of
   `__CFStringTransformNameMap`), word and sentence pieces of `enumerateSubstrings`, the
   collator of a comparison with a locale (`__CompareTextDefault`), regex search and replacement,
-  and NFC, NFKC and NFKD over the entire string. Localized formatting uses the vendored
+  and NFC and NFKD over the entire string. NFKC uses ICU within canonical segments,
+  preserving the Core Foundation behavior recorded by `precomposedCompatibility_voiced_kana`
+  and `normalization_idempotent`. Localized formatting uses the vendored
   `CFStringLocalizedFormat.swift` and the ICU formatter's locale data.
 - Encodings: `lengthOfBytes`, `maximumLengthOfBytes` (the length in UTF-16 code units times 3
   for UTF-8, 2 for UTF-16, 4 for UTF-32, 6 for non-lossy ASCII, as
@@ -1733,9 +1736,10 @@ The unlocalized comparison and percent-encoding files live under `ThirdParty/swi
   recorded whole, E15, are no longer used). E13 to E15 record that the simulator's Japanese EUC
   writes ASCII, JIS X 0201 kana and JIS X 0208 and rejects 0x8F as a lead byte. Where ICU
   differs, the probe is a known gap. The ICU converters report maximum widths of two
-  and three bytes respectively. String uses swift-foundation's ISO Latin 1, Mac OS Roman,
-  ASCII and non-lossy ASCII paths. Windows Latin 1 and Japanese conversions use Nashi's
-  replacements for `_cfStringEncodingConvert` and `_cfMakeStringFromBytes`.
+  and three bytes respectively. String uses swift-foundation's ISO Latin 1, ASCII, and
+  non-lossy ASCII paths. Mac OS Roman uses the existing table from the NSString area.
+  These legacy encodings reach Nashi through replacements for `_cfStringEncodingConvert`
+  and `_cfMakeStringFromBytes`.
 - `String` conforms to `CVarArg` by the string object it bridges to, autoreleased.
 
 Answered by the oracle run (public goldens), as the implementation uses them:

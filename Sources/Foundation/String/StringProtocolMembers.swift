@@ -87,7 +87,7 @@ extension StringProtocol {
     }
 
     public func trimmingCharacters(in set: CharacterSet) -> String {
-        nashiObject.trimmingCharacters(where: set.holds)
+        nashiObject.trimmingCharacters(in: set)
     }
 
     public func replacingCharacters<T, R>(in range: R, with replacement: T) -> String

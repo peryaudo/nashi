@@ -245,6 +245,7 @@ extension String {
                     buffer.appendElement(valid)
                 }
             }
+#if !(os(iOS) && canImport(Glibc))
         case .macOSRoman:
             return try? Data(capacity: self.unicodeScalars.count) { buffer in
                 for scalar in self.unicodeScalars {
@@ -254,7 +255,6 @@ extension String {
                     buffer.appendElement(value)
                 }
             }
-#if !(os(iOS) && canImport(Glibc))
         case .japaneseEUC:
             // Here we catch encodings that are supported by Foundation Framework
             // but are not supported by corelibs-foundation.
