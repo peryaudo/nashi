@@ -497,8 +497,13 @@ and `NSLocale`, with every string written in ASCII escapes.
   the effective region before and after clearing a parsed override, distinguishing a fallback
   to the language region from retaining the override or losing the region.
   `components_region_clear_override_with_currency` records whether clearing the region
-  override also clears an explicit currency. The holdout checks that currency interaction
-  with different locale components.
+  override also clears an explicit currency.
+  `components_region_clear_override_measurement` distinguishes restoring the language region's
+  measurement system from retaining the override region's system.
+  `components_region_clear_override_explicit_measurement` uses an explicit metric system with
+  two non-metric regions to distinguish preserving the explicit system from falling back to
+  either region's default. The holdout checks the currency interaction and the regional
+  measurement fallback with different locale components.
 
 Domain sweeps. U39 to U43 record the alias and script-default domains whole instead of sampling
 them (R68). Most inputs come from a rule (every two- and three-letter language subtag, crossed
