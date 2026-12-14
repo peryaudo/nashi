@@ -364,7 +364,7 @@ to the comparator. The runner builds the named areas' public and holdout probes 
 them five times from the same compiled hosts. A scoped confirmation preserves the recorded
 counts and passing lines of other areas and leaves the full nightly's schedule and tag alone.
 
-The full nightly runs the areas outside `TARGET_AREAS.txt` twice more (ADR-0104). It reruns
+The full nightly runs the areas outside `TARGET_AREAS.txt` twice more. It reruns
 target areas with a listed failure or a varying probe once. All observations pin the hash seed
 and reuse no result session. The first observation supplies the ordinary report, exit code and
 `STATUS.json`, including the counts of varying probes.

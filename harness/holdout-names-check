@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""harness/holdout-names-check [--tree]: which files name a holdout probe (PROMPT.md §7.4, ADR-0097 (c)).
+"""harness/holdout-names-check [--tree]: which files name a holdout probe (PROMPT.md §7.4).
 
 A lint of `make check`: fails when a line the change adds to a file outside conformance/holdout/
 and conformance/goldens/_holdout/ names a holdout probe, by the definition of

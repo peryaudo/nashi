@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Tests of harness/holdout-names-check, run by `make check` (PROMPT.md §7.4, ADR-0097 (c)).
+"""Tests of harness/holdout-names-check, run by `make check` (PROMPT.md §7.4).
 
 The script runs on scratch repositories with a branch from main, a holdout probe, and the
 repository's own .gitignore. Every run's stdout and stderr are searched for the name of every

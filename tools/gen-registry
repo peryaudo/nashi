@@ -59,12 +59,13 @@ repository by a hidden file in it (`.gitkeep`), which is passed over.
 
 harness/oracle-request runs this same check before publishing a probe request. For ids equal
 ignoring case, --check reports the entire group together. If any member is held, only the
-areas and the path of the holdout tree identify the group (ADR-0117). On success the line
+areas and the path of the holdout tree identify the group. On success the line
 above is the entire output. A refusal prints one or more lines beginning with `gen-registry: `
 on standard error and nothing on standard output.
 
---check also checks top-level names across both sets in each area (ADR-0118). Swift's
--dump-parse JSON identifies declarations visible across files. Only repeated names involving
+--check also refuses conflicting top-level declarations across both probe sets in each
+area. Swift's -dump-parse JSON identifies declarations visible across files. Nested,
+private and fileprivate declarations are outside this check. Only repeated names involving
 functions require overload resolution, using the compiler's redeclaration and ambiguity
 diagnostics and their notes. For parameter types the Linux compiler cannot find, we repeat
 the signature check with a distinct nominal type per missing identifier. This cannot

@@ -870,7 +870,10 @@ def observed_probe(root, kind, probe_id, quarantine, results_dir):
 
 
 def rebaseline(root, listed, launch, requested=()):
-    """Record the first observation in STATUS.json and use all observations for list decisions."""
+    """Apply the Nightly record rules in tools/comparator/README.md.
+
+    Record the first observation in STATUS.json and use all observations for list decisions.
+    """
     sets = (PUBLIC, HOLDOUT)
     check_layout(root)
     probes = probe_sets(root)

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""ADR-0104 and tools/comparator/README.md, "Nightly record", version 1.
+"""tools/comparator/README.md, "Nightly record", version 1.
 Real comparator and nightly commands on temporary trees, with scripted probe runs."""
 import contextlib
 from datetime import datetime, timezone

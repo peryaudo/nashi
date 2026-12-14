@@ -164,6 +164,11 @@ class Item(ItemStart):
             self.stuck(f"tools/conform --goldens failed (exit {check['exit']}):\n{check['tail']}")
 
     def request_area(self, area, oracle):
+        """Send an exit 2 with a result path to a fresh probe author and retry the area.
+
+        If refusal persists through two consecutive repairs that leave both committed
+        probe trees of that area unchanged, stop. The second author receives a warning.
+        """
         previous, warned = None, False
         while True:
             if oracle is None:

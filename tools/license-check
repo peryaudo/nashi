@@ -82,12 +82,11 @@ reads like either form in any other way (indented, another bullet, other spacing
 that is not a row of kind adapted, an upstream path or a source given twice, and a file recorded
 twice for one row or as citing twice fail.
 
-A file under Sources/ must also have a line that it cites each upstream file its comments name,
-with or without its repository (ADR-0097 (a)): a name with a suffix of SOURCE_SUFFIXES that is no
-file of Nashi's own, which are those outside ThirdParty/, those inside it that are recorded as
-adapted or carry Nashi's SPDX line, and those of BUILT_HEADERS. A name without a directory is
-Nashi's own when one of those files has it; a path, when one of them is or ends with it. A header
-between angle brackets is an include, not an upstream file.
+A file under Sources/ needs a citation record for each upstream source file named in its comments,
+even when the comment omits the repository. The check looks for names with a SOURCE_SUFFIXES
+suffix and excludes names matching files outside ThirdParty/, files inside it recorded as adapted
+or carrying Nashi's SPDX line, and entries in BUILT_HEADERS. A bare name matches a basename.
+A path matches a full path or its suffix. The check treats angle-bracketed headers as includes.
 
 Where a sentence of a comment names an upstream file or a source (also as SOURCE_IN_WORDS has it)
 and says that the code is that file's (it takes it, ports or adapts it, has its body, or does as
@@ -128,7 +127,7 @@ text there fails. The same holds for LICENSE at the root (Apache-2.0) and for OF
 test fonts (OFL-1.1).
 
 A number of files that a text states for a directory of ThirdParty/ is compared with the record of
-it (ADR-0097 (b)). The texts are the rows and the prose of THIRD_PARTY_NOTICES.md, NOTICE, and the
+it. The texts are the rows and the prose of THIRD_PARTY_NOTICES.md, NOTICE, and the
 READMEs of the directory: the README.md at its top, and one below it that THIRD_PARTY_NOTICES.md or
 NOTICE names by its path from the root. Three numbers have a record:
 
@@ -212,7 +211,7 @@ COMMENT = re.compile(rb"(?<!:)//[^\n]*|/\*.*?(?:\*/|\Z)", re.S)
 COMMENT_TEXT = re.compile(COMMENT.pattern.decode(), re.S)
 # SOURCE_NAME without the database, which is no repository: its one group is the repository.
 SOURCE_TEXT = re.compile(r"(?:https?://github\.com/|(?<![A-Za-z0-9_./-]))" + SOURCE_REPOSITORY.replace("(swiftlang", "(?:swiftlang") + r"(?![A-Za-z0-9_-])")
-# ADR-0097 (a): what the comments of a file say of upstream files. The suffixes of a source file:
+# Source-file suffixes used to identify upstream references in comments.
 SOURCE_SUFFIXES = ("swift", "c", "cc", "cpp", "cxx", "h", "hh", "hpp", "hxx", "m", "mm", "s", "S", "inc", "def", "defs", "gyb", "tcc", "td",
                    "idl", "js", "py", "rb", "pl", "sh", "asm", "metal", "cmake")
 UPSTREAM_TOKEN = re.compile(r"(?:https?://github\.com/[^\s/]+/[^\s/]+/blob/[^\s/]+/|https?:|(?<![A-Za-z0-9_.+/*>-]))"
@@ -340,7 +339,7 @@ LINKED_LINE = re.compile(r"- linked library `([^`]+)`: (\S(?:.*\S)?)")
 LINKED_LIKE = re.compile(r"(?i)linked[\s_-]*librar")
 
 
-# The numbers of files a text states for a directory of ThirdParty/ (ADR-0097 (b)).
+# The numbers of files a text states for a directory of ThirdParty/.
 UNIT_WORDS = "zero one two three four five six seven eight nine".split()
 TEEN_WORDS = "ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 TENS_WORDS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
@@ -1163,8 +1162,8 @@ def readme_files(root, name, readme, text, listed, errors):
 
 
 def file_counts(root, rows, given, errors):
-    """Every number of files THIRD_PARTY_NOTICES.md, NOTICE and the READMEs of the directories of
-    ThirdParty/ state for such a directory, compared with what is recorded (ADR-0097 (b))."""
+    """Check file counts in THIRD_PARTY_NOTICES.md, NOTICE and ThirdParty READMEs against
+    the README file lists and license records for each directory."""
     listed = set(os.fsdecode(path) for path in listed_files(root))
     directories = sorted(set(path.split("/")[1] for path in listed if path.startswith("ThirdParty/") and path.count("/") > 1))
     texts = {}
@@ -2203,7 +2202,7 @@ class SelfTest(unittest.TestCase):
                 self.write("Sources/Other.swift", spdx + text)
                 self.assertEqual(self.errors(), expected)
 
-    # What a file says of upstream files (ADR-0097 (a)).
+    # Upstream filenames in comments require recorded citations.
 
     OTHER = "Sources/Other.swift"
     OVERLAY_ROW = ("ov", "swift-5.4-RELEASE", "Apache-2.0 WITH Swift-exception", "adapted", "https://github.com/swiftlang/swift", "bridging")
@@ -2280,7 +2279,7 @@ class SelfTest(unittest.TestCase):
         cites_formatter = "cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/CoreFoundation/CFDateFormatter.c`)"
         of_swift, of_corelibs = "// NSArray.swift, swiftlang/swift.\n", "// CFDateFormatter.c, swiftlang/swift-corelibs-foundation.\n"
         for text, named, cites, adapted in (
-                # The three wordings of ADR-0097 (a).
+                # Upstream filenames require citations across different comment wordings.
                 ("// The body is taken as the Foundation overlay of swiftlang/swift has\n// it.\n" + of_swift, "swift", cites_overlay, overlay),
                 ("// A text parses as CFDateFormatter.c of swift-corelibs-foundation\n// does, ports __CFDateFormatterHandleAmbiguousYear.\n" + of_corelibs,
                  "CFDateFormatter.c", cites_formatter, formatter),
@@ -2834,7 +2833,7 @@ class SelfTest(unittest.TestCase):
         self.write("copied.h", MARKED)
         self.assertEqual(self.run_main(["--root", self.root]), (1, "license-check: copied.h" + MARKED_ERROR + "\n"))
 
-    # The numbers of files stated for a directory of ThirdParty/ (ADR-0097 (b)).
+    # The numbers of files stated for a directory of ThirdParty/.
 
     COUNTED_README = ("# lib in Nashi\n\nWhat was taken.\n\n## What was changed\n\nEach change by its name.\n\n"
                       "### `one`\n\nWhy.\n\nFiles changed: `Sources/A.swift`,\n`Sources/B.swift`.\n\n"

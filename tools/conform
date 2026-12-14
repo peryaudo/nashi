@@ -11,7 +11,7 @@ Usage:
       Where git tracks any record file, including a varying list, the record is main's. A run there
       leaves them as they are and says so, unless it is given --record.
   tools/conform --record --rebaseline --holdout [--confirm <Module>/<Area>[,...]] [--json]
-      The nightly's full run (ADR-0104) or five observations of the named areas (ADR-0164). The JSON report includes the
+      The nightly's full run or five observations of the named areas (ADR-0164). The JSON report includes the
       nightly decision by area (tools/comparator/README.md, "Nightly record").
   tools/conform --ratchet
       The check of `make check` (§2.3.4): the comparator's own tests, which build and run no

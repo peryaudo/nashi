@@ -84,7 +84,7 @@ probe with a screenshot that could not be uploaded, so that asking again capture
 cached result is written into the worktree that asks exactly as a new one is.
 
 Only a `build_error` entry also stores `area_sha256`. Another file in the same module can cause
-the error (ADR-0118), so replay requires an exact match for every public and holdout probe in
+the error, so replay requires an exact match for every public and holdout probe in
 the same `<Module>/<Area>`, including probes omitted from the request or already cached.
 The daemon sorts the snapshot's pairs `[repository-relative source path, source SHA-256]` by
 path and hashes the UTF-8 bytes of Python's `json.dumps` of that list with SHA-256. Only the
@@ -163,9 +163,11 @@ If that check refuses the tree, the requester writes and prints a version 1 resu
 with status 2, empty `probes`, null `oracle_env_sha256` and the diagnostic in `error`.
 For probe ids equal ignoring case, the diagnostic names both public ids. If any member is
 held, it gives only the area and the holdout tree path. For conflicting top-level declarations
-in an area (ADR-0118), it names the two public ids and the declared name. If either probe is
+in an area, it names the two public ids and the declared name. If either probe is
 held, it gives only the area and the path of a fresh report under the worktree's holdout
 directory. A command-line error or an empty area still gives no result.
+The repair flow in `harness/flows/fix.py` uses the result path to route exit 2 to a probe
+author and retry the area after repair.
 
 ## Exit statuses
 
