@@ -284,7 +284,7 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
             def answer(self, role, prompt):
                 if role == "nashi-implementer" and self.reviews == 1:
                     return dict(summary="Committed", probeFindings=["Missing public coverage"])
-                if role == "nashi-probe-author" and "Earlier probe findings and your answers:" in prompt:
+                if role == "nashi-probe-author" and "Missing public coverage" in prompt:
                     return dict(summary="Same as finding 1", alreadyAnswered=[1],
                                 probeFindings=[FINDINGS[0]["problem"]])
                 return super().answer(role, prompt)
@@ -296,7 +296,10 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
         self.assertEqual(out["result"]["reason"], "the probe author's answer names a holdout probe")
         first_author, second_author = prompts(out, "nashi-probe-author")
         self.assertIn(FINDINGS[0]["problem"], first_author)
-        self.assertIn(FINDINGS[0]["problem"], second_author)
+        self.assertIn("Missing public coverage", second_author)
+        continued = [event for event in out["events"] if event["type"] == "nashi-probe-author"][1]
+        self.assertEqual(continued["mode"], "continued")
+        self.assertIn(FINDINGS[0]["problem"], continued["handoff"])
         self.assertEqual(len(prompts(out, "nashi-implementer")), 2)
         self.assert_no_leak(out)
 

@@ -297,11 +297,11 @@ class ItemStart:
 
         exchanges = [f"Probe finding {number}:\n{self.probe_answers[number]}"
                      for number in self.probe_answers if number in given]
-        delta = with_history(task, "New probe findings and answers:", exchanges[self.sent_exchanges:])
         if self.open_points and self.steps.names_holdout(self.wt, "\n".join(self.open_points)):
             self.stuck("an open goal point names a holdout probe")
         if self.args.get("baseline"):
             task += "\nThis is a baseline repair. Write nothing under Sources/."
+        delta = with_history(task, "New probe findings and answers:", exchanges[self.sent_exchanges:])
         done = self.steps.agent("nashi-implementer", delta, self.phase, f"implementer: {self.item}",
                                 HANDOFF_WORK, validate=validate,
                                 fresh_task=self.worker_handoff(task, exchanges, IMPLEMENTER_GOAL))

@@ -99,16 +99,19 @@ class History:
 
 
 class Item(ItemStart):
-    def author(self, task):
+    def author(self, task, *, oracle_repair=False):
         self.enter("Spec and probes")
+        if oracle_repair:
+            task += "\n" + QUARANTINED
 
         def validate(answer):
             return author_error(answer) or finding_number_error(answer, ALREADY_ANSWERED, self.probe_answers)
 
         exchanges = (f"Probe finding {number}:\n{exchange}" for number, exchange in self.probe_answers.items())
+        handoff_task = task if oracle_repair else f"{task}\n{QUARANTINED}"
         answer = self.steps.agent("nashi-probe-author", task, self.phase, f"probe-author: {self.item}",
                                   HANDOFF_WORK, validate=validate,
-                                  fresh_task=self.worker_handoff(f"{task}\n{QUARANTINED}", exchanges, AUTHOR_GOAL))
+                                  fresh_task=self.worker_handoff(handoff_task, exchanges, AUTHOR_GOAL))
         if unmet := answer.get("unmet"):
             self.stuck(unmet)
         self.open_points.extend(open_points("probe-author", answer))
@@ -157,7 +160,8 @@ class Item(ItemStart):
                 "Discard each quarantined probe from the request. For the others, repair in place any probe that did not build. "
                 "Repair or discard a probe that crashed or timed out under the conditions below.\n"
                 "Commit and return in areas every Module/Area needing an oracle request, including any still missing goldens.\n"
-                f"{warning}\n{source}\ntools/conform --goldens:\n{check.get('output') or check['tail']}")
+                f"{warning}\n{source}\ntools/conform --goldens:\n{check.get('output') or check['tail']}",
+                oracle_repair=True)
             self.request_goldens(repaired.get("areas", []))
             check = self.check_goldens()
         if not check:
@@ -196,7 +200,8 @@ class Item(ItemStart):
                 f"The oracle refused {area}. Read the full result from the repository root:\n{path}\n{PROBE_REPEAT if warned else ''}\n"
                 "If the error points to a declaration report, read it in the item worktree. Resolve conflicting top-level declarations without changing what the probes ask.\n"
                 "Repair the probe tree and commit. Never delete a probe by hand. For a case collision, preserve the question and use git mv to give the new probe "
-                f"without a golden or passing line a distinct name, updating its function name as needed. The flow will request {area} again.")
+                f"without a golden or passing line a distinct name, updating its function name as needed. The flow will request {area} again.",
+                oracle_repair=True)
             self.enter("Oracle")
             oracle = None
 
