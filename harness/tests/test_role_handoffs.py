@@ -145,3 +145,7 @@ class RoleHandoffs(unittest.TestCase):
                            "expected an array of available finding numbers in raisedAgain")
                 with self.assertRaisesRegex(AssertionError, message):
                     self.run_flow([work(probeFindings=[FINDING]), work(raisedAgain=numbers)], [work(REFUSAL)])
+
+
+if __name__ == "__main__":
+    unittest.main()
