@@ -115,6 +115,133 @@ Not in this area, and absent from `api-docs` until their own areas add them:
 - `CharacterSet`, `Data`, `Locale`, `ComparisonResult`, and `NSNumber` are inputs and outputs
   here and areas of their own; a difference in them shows up in these probes too.
 
+## Classification under ADR-0155
+
+PROMPT.md §3 (the text row), ADR-0155 and ADR-0156 end exact match for general text behavior.
+This section marks every rule of the memo as one of two kinds. Marking adds no observation. The
+goldens and the probe names below stay as they were recorded.
+
+- **[A] Apple-specific, sourced.** A documentation page states it, Apple's official OSS
+  (swift-foundation or swift-corelibs-foundation, which the target vendors) is the only source
+  for it, or a target app's source depends on it. Each row gives the URL or the app's file and
+  line, under `apps/<App>/src/` at the commit `apps/PINS.json` pins. Nashi's own code keeps
+  these rules, or the vendored sources where they already give them.
+- **[G] General text behavior.** Unicode properties, normalization, case mapping and folding,
+  segmentation, collation, regular expressions, transliteration, legacy encodings and
+  conversions, and a locale's number symbols. Nashi takes these from the toolchain's ICU and the
+  Swift standard library, by way of the vendored swift-foundation and swift-corelibs-foundation
+  where main already has them. No table recorded whole from the oracle goes into `Sources/`.
+  When a golden of a [G] rule differs from what ICU or the standard library gives, the probe is
+  named in `docs/known-gaps.md` under the area, with its member and the kind of difference,
+  and stays failing, unskipped and unedited.
+
+Any rule this section does not mark [A] is [G], or else it follows the vendored Apple OSS that
+main uses for the member.
+
+### Documented behavior
+
+| Rule | Kind | Source |
+|---|---|---|
+| Availability, `StringProtocol` members on `String` and `Substring`, ranges as `Range<String.Index>` | A | [SP], [S] |
+| What each option flag of [CmpOpt] means, which members accept it, and that `numeric` covers digit runs only | A | [CmpOpt]; `apps/nextcloud-ios/src/iOSClient/Utility/NCAppVersionManager.swift:52` (`numeric`) |
+| Whether two characters are equal under `caseInsensitive`, `diacriticInsensitive` or `widthInsensitive` | G | case folding and ICU collation |
+| `regularExpression` reads an ICU pattern and combines only with `caseInsensitive` and `anchored`; `$n` in a replacement template | A | [CmpOpt]; `apps/kickstarter-ios-oss/src/Library/Sources/Library/Library/Format.swift:317` |
+| What a pattern matches | G | ICU regular expressions |
+| `capitalized`: words split by spaces, tabs and line terminators; the result's length may change | A | [cap]; `apps/mastodon-ios/src/Mastodon/Extension/String.swift:12` |
+| `capitalized`: the case mapping of each character | G | standard library or ICU case mapping |
+| `components(separatedBy:)` with a string or a set: order, empty pieces, one piece without a separator | A | [compStr], [compSet]; `apps/damus/src/damus/Core/Nostr/RelayLog.swift:120`, `apps/damus/src/damus/Features/Onboarding/SuggestedUsersViewModel.swift:170` |
+| `trimmingCharacters(in:)` from both ends; an all-trimmed receiver gives `""` | A | [trim]; `apps/damus/src/damus/Core/Nostr/Nostr.swift:74` |
+| `replacingOccurrences`: every occurrence in the range, default options and range | A | [replOcc]; used by 15 of the 20 apps (`docs/api-usage.md`) |
+| `replacingCharacters(in:with:)` | A | [replChars]; `apps/mastodon-ios/src/MastodonSDK/Sources/MastodonUI/Extension/Meta+Accessibility.swift:34` |
+| `range(of:)`: the first occurrence or nil, an empty target never found, the result in the whole string's coordinates, `backwards` and `anchored` | A | [range]; `apps/NetNewsWire/src/Modules/RSCore/Sources/RSCore/String+RSCore.swift:232` |
+| `range(of:)`: canonical-equivalence matching and the locale's equality (Turkish I) | G | normalization, case folding, ICU collation |
+| `rangeOfCharacter(from:)`: the first character in the set, nil otherwise, `anchored`, `backwards`, no normalization | A | [rangeChar]; `apps/damus/src/damus/Features/Purple/Models/Video/PurpleVideoRoutes.swift:47` |
+| `padding(toLength:withPad:startingAt:)` | A | [pad]; `apps/damus/src/damus/Core/Storage/StorageStatsViewHelper.swift:98` |
+| `addingPercentEncoding`: UTF-8 escapes, non-ASCII members of the allowed set ignored, `%` escaped again | A | [addPct]; `apps/damus/src/damus/ContentView.swift:817` |
+| `removingPercentEncoding`: UTF-8, nil for an invalid sequence | A | [remPct]; `apps/damus/src/damus/Core/Nostr/NostrLink.swift:90` |
+| `data(using:)`: a byte order mark where one is needed, nil without lossy conversion when a character cannot be written | A | [data]; `apps/damus/src/damus/Core/NIPs/NIP44/NIP44.swift:100` |
+| `data(using:)`: which bytes a legacy encoding writes, and what a lossy conversion substitutes | G | ICU converters |
+| `caseInsensitiveCompare`, `compare`: the result's meaning, options and range | A | [ciCmp], [cmp]; `apps/damus/src/damus/Features/NIP05/Models/NIP05DomainEventsModel.swift:53` |
+| `compare`: the order of two texts, with or without a locale | G | ICU collation, standard-library comparison |
+| `commonPrefix(with:options:)`: made of the receiver's characters | A | [prefix] |
+| `folding(options:locale:)`: which distinctions each option removes | A | [fold]; `apps/damus/src/damus/Features/Search/Models/SearchContentMatcher.swift:77` |
+| `folding`: what each character folds to, Turkish I included | G | ICU case folding and transliteration |
+| `lengthOfBytes`: no byte order mark, no terminator, 0 when the receiver cannot be converted; `canBeConverted` agrees with `data(using:)`; `maximumLengthOfBytes` is a constant-time upper bound | A | [len], [canConv], [maxLen]; `apps/firefox-ios/src/firefox-ios/Client/TabManagement/Tab.swift:368` |
+| `appending(_:)` | A | [append] |
+| Line terminators of `enumerateLines`, `lineRange` and `paragraphRange`, and the terminators that end a paragraph | A | [lineStart], [lines]; `apps/NetNewsWire/src/Modules/RSDatabase/Sources/RSDatabase/DatabaseQueue.swift:83` |
+| The four normalization properties | G | ICU or standard-library normalization |
+| `enumerateSubstrings`: the closure's arguments, the stop flag, how enclosing ranges cover the range, `reverse`, `substringNotRequired` | A | [enumSub], [EnumOpt]; `apps/pocket-casts-ios/src/podcasts/Bookmarks/BookmarkTranscriptSnippetExtractor.swift:221` |
+| `enumerateSubstrings`: the boundaries of words, sentences and composed sequences | G | ICU segmentation, standard-library grapheme breaking; `apps/NetNewsWire/src/Modules/ArticlesDatabase/Sources/ArticlesDatabase/ArticlesTable.swift:781` uses `byWords` and needs no particular boundary |
+| `applyingTransform`: nil when the transform cannot be applied; any identifier string makes a value | A | [transform], [ST]; `apps/pocket-casts-ios/src/Pocket Casts Watch App/Extensions/String+prefixSourceUnicode.swift:19` |
+| `applyingTransform`: what each transform produces | G | ICU transliteration |
+| `init(data:encoding:)`, `init(bytes:encoding:)`: nil for invalid bytes, no stop at a zero byte | A | [initData], [initBytes]; `apps/BookPlayer/src/Shared/Services/AudioMetadataService.swift:919` |
+| Decoding of a legacy encoding (Mac OS Roman, ISO Latin, Windows code pages, Shift JIS, Japanese EUC) | G | ICU converters; `apps/NetNewsWire/src/Modules/RSParser/Sources/RSParser/XML/XMLEncoding.swift:92` and `:95` choose Shift JIS and Japanese EUC by name and need no particular byte mapping |
+| Format specifiers, length modifiers, `%@` and positional arguments | A | [fmt], [fmtSpec]; `apps/damus/src/damus/Models/VideoCache.swift:112` |
+| A format with a locale writes numbers and `%@` of a number by the locale | A | [fmtLoc]; `apps/damus/src/damus/Core/Nostr/Mentions.swift:311`, `apps/damus/src/damus/Features/NIP05/Views/NIP05DomainTimelineHeaderView.swift:108` |
+| The digits, grouping separator, grouping widths, decimal separator and exponent symbol of each locale | G | ICU locale data. No page lists them and no rule generates them, so their domain could only be recorded whole. Under ADR-0156 Nashi does not record it in `Sources/` |
+
+`CharacterSet`'s predefined sets that the public probes name are defined by their pages in
+Unicode terms (fetched 2026-12-13, one request a second). They are [A] as definitions, and the
+membership of each scalar is [G]: it follows the Unicode general categories of the standard
+library or ICU, at their Unicode version.
+
+- `letters`: categories L* and M*
+  (https://developer.apple.com/documentation/foundation/characterset/letters).
+- `alphanumerics`: L*, M* and N*
+  (https://developer.apple.com/documentation/foundation/characterset/alphanumerics).
+- `decimalDigits`: the decimal numbers. The page does not give the category code, so the
+  implementer reads it as Nd (https://developer.apple.com/documentation/foundation/characterset/decimaldigits).
+- `punctuationCharacters`: P*
+  (https://developer.apple.com/documentation/foundation/characterset/punctuationcharacters).
+- `whitespaces`: Zs and U+0009
+  (https://developer.apple.com/documentation/foundation/characterset/whitespaces).
+- `whitespacesAndNewlines`: Z*, U+000A to U+000D and U+0085
+  (https://developer.apple.com/documentation/foundation/characterset/whitespacesandnewlines).
+- `newlines`: U+000A to U+000D, U+0085, U+2028 and U+2029
+  (https://developer.apple.com/documentation/foundation/characterset/newlines).
+- The six URL sets: swift-foundation's masks ([A], E4 below; `apps/raivo-otp-ios-application/src/Raivo/Extensions/TokenExtension.swift:33`).
+
+Some goldens disagree with these definitions, and those probes become [G] known gaps. Y5
+records Todhri letters U+105C0 to U+105F3, which are Lo, as no members of `letters` or
+`alphanumerics`. That difference comes from the Unicode version, which is general text
+behavior.
+
+### Unspecified, oracle answers and the target's notes
+
+| Item | Kind | Source or reason |
+|---|---|---|
+| E1, Y1 `NSString.EnumerationOptions` raw values; `[]` is by lines | A | swift-corelibs-foundation `Sources/Foundation/NSString.swift` (Apple OSS, the only source) |
+| Y2 `StringTransform` raw values | A | Core Foundation `CFStringTransform.c` (Apple OSS, the only source) |
+| E2 enclosing ranges, the pieces taken from the range alone, `reverse` and `stop` | A | [enumSub]; `apps/pocket-casts-ios/src/podcasts/Bookmarks/BookmarkTranscriptSnippetExtractor.swift:271` |
+| E2 where a word or sentence ends, CR LF as two sequences, which punctuation a word encloses | G | ICU segmentation |
+| E3 `range(of:)` with `regularExpression` ignores `backwards`; empty matches; anchored replacement; an invalid pattern leaves the string unchanged; X15 and X24 template and option combinations | A | swift-corelibs-foundation `NSString.swift` and `NSRegularExpression.swift` (the vendored implementation); `apps/kickstarter-ios-oss/src/Library/Sources/Library/Library/Format.swift:317` |
+| E4, Y4 URL allowed sets, and the colon and bracket rules of the path and host sets | A | swift-foundation `URLEncoder.swift`, `URLParser.swift`; `apps/raivo-otp-ios-application/src/Raivo/Models/Password.swift:97`, `apps/dimeApp/src/app/dime/Models/SupportEmail.swift:26` |
+| E5, E16, "E16 follow-up": compatibility and canonical composition of half-width kana, starter pairs and Hangul LV plus a trailing jamo | G | normalization |
+| E6, E19, Y9, Y11, Y12, Y16, "Lossy `data(using:)` after a successful composition", "Conversion with a supplementary combining mark between two marks", "E6 and E19 follow-up": the bytes and substitutions of ISO Latin 1, Windows Latin 1, Mac OS Roman, ASCII and non-lossy ASCII | G | ICU converters. Main's Mac OS Roman table stays until `Foundation/NSStringTables` (ADR-0156 (3)) |
+| E7, E18, X8 (now E18), "Bounds, mark runs and dotted I ordering": Turkic folding and search by language code, Swedish and German order | G | ICU case folding and collation |
+| E8, X4, Y7, Y13, "Swiss French separators ...", "Format symbols of each locale identifier", "Locale spelling, explicit numbering and grouping widths": which symbols and widths each locale uses | G | ICU locale data. The separators table of the branch (`ThirdParty/swift-foundation/.../Locale_NumberSeparators.swift`) is removed under ADR-0156 |
+| E8 that a locale is applied, and that the argument-array and variadic forms agree | A | [fmtLoc], [fmtLocArgs]; `apps/damus/src/damus/Core/Nostr/Mentions.swift:311` |
+| E9 the output of each transform | G | ICU transliteration |
+| E10, X5, X14, X16, X23, Y14: which engine compares or searches, grapheme-partial matches, emoji modifiers, fold resumption, expansions | G | standard-library comparison and ICU collation, by way of the vendored swift-foundation `String+Comparison.swift` |
+| E11, X22 `%u`, `%hu` and `%hhu` with a locale (sign-extended to 64 bits) | A | Core Foundation `CFString.c` (vendored formatting) and the probe's golden; `apps/damus/src/damus/Features/NIP05/Views/NIP05DomainTimelineHeaderView.swift:108` formats an integer with a locale |
+| X17, X19, X20 `%C` of surrogate units, `%c` and `%s` fields, `%a` with a locale | A | [fmtSpec] |
+| E12, E14 the factor of `maximumLengthOfBytes` per encoding | G | an encoding's maximum bytes per UTF-16 unit, from the ICU converter; [maxLen] states only that it is an upper bound |
+| E13, E14, E15, X13, X21, "Shift JIS `data(using:)` of half-width katakana ...", "Shift JIS voicing marks", "Split bounds, Japanese marks ...", "Japanese voicing runs", "Japanese EUC slices": Shift JIS and Japanese EUC bytes in both directions, code sets 2 and 3, lossy substitutions | G | ICU converters (ADR-0134). `StringJapaneseTables.swift` is removed under ADR-0156; where ICU differs, the difference is a known gap |
+| E17 `forcedOrdering` with a locale | A as an option ([CmpOpt]); G for the order it gives | ICU collation |
+| X1 an out-of-range `padding` argument traps | A | [pad] names an exception |
+| X2 non-lossy ASCII escape widths | G | an encoding conversion |
+| X6 `localized` enumeration | A | [EnumOpt] |
+| X7, Y3 `newlines` | A | the `newlines` page above |
+| Y5, Y6 `alphanumerics`, `letters` and `punctuationCharacters` beyond their categories | G | Unicode version of the general categories |
+| X18 embedded U+0000 in a search | A | [range], [replOcc]: U+0000 is an ordinary character |
+| Y8, Y10, Y15, X5 follow-ups, "`rangeOfCharacter` on a slice with split bounds", "Trailing-surrogate lower bounds ...", "`rangeOfCharacter` from a trailing surrogate into a ZWJ grapheme": search bounds that split a surrogate pair or a grapheme | G | standard-library index rounding, by way of the vendored swift-foundation `StringProtocol+Essentials.swift` |
+| "`range(of:)` with `regularExpression` on a slice", "... bounds or context that split the text", "... patterns that are equal as strings", "Mixed sets, starter mark runs ...", "Set intersections with a supplementary lookahead ..." | G | ICU regular expressions over split UTF-16 bounds |
+| Y17 `init(data:encoding:)` and `init(bytes:encoding:)` on the sampled inputs | G | standard-library UTF-8 and UTF-16 validation and ICU converters |
+| Per-member items of "Unspecified" from `capitalized` to the format initializers (lines on case, folding, normalization, words, encodings and collation) | G | as the matching rows of "Documented behavior" |
+| The same items' points on ranges, nil, empty receivers, defaults and option handling | A | the page cited in the matching row of "Documented behavior" |
+
+No rule of this memo calls for a new probe. Questions it leaves open stay under "Not probed".
+
 ## Documented behavior
 
 All members are available from iOS 8.0 except `applyingTransform(_:reverse:)` (iOS 9.0);
@@ -1150,10 +1277,10 @@ Format symbols of each locale identifier
 - In the default list, `format_locale_symbols_domain_3` records U+202F
   grouping and a comma radix for `ff_Latn_BF`, and a comma and period for
   `ff_Latn_GH`. `format_locale_symbols_domain_4` records 3-then-2 grouping in
-  `kok_Deva_IN`. The target takes decimal and grouping symbols and the
-  grouping widths visible in the signed sample from the complete recorded
-  list. ICU still supplies symbols and patterns outside the recorded
-  domain and attributes the samples leave undecided.
+  `kok_Deva_IN`. Under ADR-0156 the target takes
+  every symbol and grouping width from the toolchain's ICU, not from the
+  recorded list. A golden that ICU does not reproduce is a known gap
+  ("Classification under ADR-0155").
 
 Locale spelling, explicit numbering and grouping widths
 - Both spellings in `format_locale_script_spellings_overrides` give identical
@@ -1307,12 +1434,11 @@ Mixed sets, starter mark runs, adjacent marks and width folding
 
 ## Ended the process
 
-The oracle ended the process with an `NSInternalInconsistencyException`
-("didn't convert all characters") in a probe of
+The oracle's process ended in a probe of
 `data(using: .isoLatin1, allowLossyConversion: true)`. The probe listed
 `q\u{301}`, `e\u{301}`, `e\u{323}\u{301}` and `z\u{30C}` in that order.
-The run gave no individual results. No receiver precondition for the
-exception is known. Nashi therefore keeps the conversion rule under
+The run gave no individual results. No precondition for the end is known.
+It is bounded by the shorter probes below, which completed. Nashi therefore keeps the conversion rule under
 “Not probed” (E6 and E19) without adding a trap.
 
 The shorter probes `data_latin1_lossy_precomposed` and
@@ -1602,8 +1728,10 @@ The unlocalized comparison and percent-encoding files live under `ThirdParty/swi
   EUC, where the simulator contradicts that function's default of 1 (E12, E14); 1 for the
   others, Windows Latin 1 among them),
   `canBeConverted`; Windows Latin 1 from the tables of `CFBuiltinConverters.c`; Shift JIS and
-  Japanese EUC by the tables the oracle recorded whole (E15), so Japanese EUC writes ASCII,
-  JIS X 0201 kana and JIS X 0208 (E13) and rejects 0x8F as a lead byte (E14, E15). The encodings
+  Japanese EUC by the toolchain's ICU converters under ADR-0156 (the tables the oracle
+  recorded whole, E15, are no longer used). E13 to E15 record that the simulator's Japanese EUC
+  writes ASCII, JIS X 0201 kana and JIS X 0208 and rejects 0x8F as a lead byte. Where ICU
+  differs, the probe is a known gap. The encodings
   of one byte per character compose a letter with its marks where that gives one character of
   the encoding. swift-foundation hands what it has no code for to
   `_cfStringEncodingConvert` and `_cfMakeStringFromBytes`, which Nashi's `Foundation` replaces
@@ -1774,9 +1902,9 @@ Answered by the oracle run (public goldens), as the implementation uses them:
     written (`shift_jis_encode_scalars_*`, `euc_jp_encode_scalars_*`). ICU's converters
     differ for Shift JIS bytes 0x1A, 0x1C and 0x7F, pairs with trail 0x7F, and lead 0x85.
     The two directions are not inverses. Shift JIS writes U+00A2 as 81 91, which reads as
-    U+FFE0. Japanese EUC reads 8E 80 as U+FF40 and writes U+FF40 as A1 AE. Nashi keeps
-    separate tables in `Sources/Foundation/String/StringJapaneseTables.swift` and expands
-    the repeated and consecutive EUC rows in `StringJapanese.swift`.
+    U+FFE0. Japanese EUC reads 8E 80 as U+FF40 and writes U+FF40 as A1 AE. Under ADR-0156 Nashi keeps
+    no table of these. It converts with the toolchain's ICU converters (ADR-0134), and each
+    golden that ICU does not reproduce is a known gap ("Classification under ADR-0155").
   - A lossy conversion writes one `?` for each UTF-16 code unit the table does not write,
     two for a character outside the BMP (`data_lossy_shift_jis`, `data_lossy_euc_jp` record
     78 3F 3F 79 for `x\u{1F600}y`). `init_data_shift_jis_extensions` records consecutive
@@ -1911,7 +2039,7 @@ Oracle results for the target:
 - Japanese EUC slices. `euc_jp_decode_slices_alternate_trails` records each
   nonempty slice of a byte sequence containing alternate trails and half-width
   kana. The first four bytes decode to U+FF71 and U+3042. Its first three bytes
-  give nil. Nashi reads pairs from the slice's start using the E15 tables.
+  give nil. Nashi decodes the slice's bytes from its start with ICU's converter (ADR-0156).
 - Mixed sets and supplementary graphemes.
   `rangeOfCharacter_surrogate_start_supplementary_grapheme_mixed_sets` splits
   the lower pair and ends within a supplementary-starting grapheme. Across
