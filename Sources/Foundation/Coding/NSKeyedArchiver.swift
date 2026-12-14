@@ -99,6 +99,7 @@ open class NSKeyedArchiver: NSCoder {
     private var identities: [ObjectIdentifier: KeyedArchiverUID] = [:]
     private var held: [AnyObject] = []
     private var rangeComponentNumbers: [UInt: NSNumber] = [:]
+    private var conditionalSlots: [ObjectIdentifier: Int] = [:]
     private var pending: [ObjectIdentifier: [(EncodingScope, NSString, KeyedArchiverUID)]] = [:]
     private var classReferences: [ObjectIdentifier: KeyedArchiverUID] = [:]
     private var sharedStrings: [Data: KeyedArchiverUID]?
@@ -237,6 +238,10 @@ open class NSKeyedArchiver: NSCoder {
         let id = ObjectIdentifier(object)
         if conditional && identities[id] == nil {
             held.append(object)
+            if conditionalSlots[id] == nil {
+                conditionalSlots[id] = objects.count
+                objects.append(objects[0])
+            }
             let placeholder = KeyedArchiverUID(0)
             pending[id, default: []].append((scope, field, placeholder))
             scope.fields.setObject(placeholder, forKey: field)
@@ -342,7 +347,9 @@ open class NSKeyedArchiver: NSCoder {
             stringBytes = nil
         }
         let match = stringBytes.flatMap { sharedStrings?[$0] }
-        let reference = match ?? KeyedArchiverUID(UInt32(objects.count))
+        let slot = conditionalSlots.removeValue(forKey: id) ?? objects.count
+        if match == nil && slot == objects.count { objects.append(objects[0]) }
+        let reference = match ?? KeyedArchiverUID(UInt32(slot))
         identities[id] = reference
         for (owner, key, placeholder) in pending.removeValue(forKey: id) ?? [] {
             if owner.fields.object(forKey: key) as AnyObject? === placeholder {
@@ -354,13 +361,13 @@ open class NSKeyedArchiver: NSCoder {
         if let stringBytes { sharedStrings?[stringBytes] = reference }
         if cls == NSString.self || cls == NSNumber.self || cls == NSData.self ||
             (cls == NSMutableString.self && object.copy() as AnyObject === object) {
-            objects.append(object)
+            objects[slot] = object
             return reference
         }
         let parent = scope
         scope = EncodingScope()
         let fields = scope.fields
-        objects.append(fields)
+        objects[slot] = fields
         defer { scope = parent }
         let encode = sel_registerName("encodeWithCoder:")
         if let method = class_getInstanceMethod(object_getClass(object), encode) {
