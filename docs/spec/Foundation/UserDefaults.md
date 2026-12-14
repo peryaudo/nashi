@@ -80,12 +80,8 @@ no deprecation version; their entries are not marked deprecated.
 `Sources/Foundation/UserDefaults/UserDefaults.swift` implements the open class with Objective-C
 name `NSUserDefaults`. The two members unavailable on iOS retain unimplemented bodies.
 
-The Nashi target build succeeded, and the public judge reported 139 passes, 11 compile
-failures, and one existing quarantine. The 11 compile failures need `Bundle.main` or
-`NSHomeDirectory()` from the Bundle and SandboxDirectories areas. A separate Nashi target
-smoke test read both binary preference files after synchronize and recovered both settings
-in a fresh process. It also exercised a home-relative file URL and app, suite, and
-registration precedence.
+Probes that locate the app's files read `Bundle.main.bundleIdentifier` and `NSHomeDirectory()`;
+on the target they depend on the Foundation/Bundle and Foundation/SandboxDirectories areas.
 
 ### Not in this area
 
@@ -369,6 +365,8 @@ Probe names below are relative to the public Foundation/UserDefaults area.
   at the expected path before and after synchronize, and its continued existence after removal.
   The suite plist contained the written value. The application plist read did not find it.
 - U23. `object_copy` records an immutable copy of the array and shared identity across reads.
+- D22 (replacement). `persistent_replacement` is quarantined: three oracle runs did not agree,
+  so no answer is recorded for replacing a suite's persistent domain; see "Not probed."
 - U24–U25. `key_spelling` stores empty, dotted and slash-containing keys. `reset_standard`
   preserves identity and written and registered settings.
 
@@ -412,3 +410,8 @@ suite preference files.
 - Persistence across relaunch and two processes sharing a suite. Nashi reads the app identifier
   from an Info.plist beside the executable when present and uses the executable name otherwise.
   It writes files atomically during mutation and retries failed writes on synchronize.
+- Replacing a persistent domain (D22): on a fresh suite object, `setPersistentDomain` with two keys,
+  then again with one of them changed and the other missing, recording `persistentDomain(forName:)`
+  and `integer(forKey:)` after each call and after `removePersistentDomain`. The quarantined probe
+  asks this; a stable answer needs runs that agree (for example, with a `synchronize()` between
+  steps or a fresh suite name per run).
