@@ -126,8 +126,8 @@ abandoned branch supplied the eight Root compile probes.
   and `load()` of `NSObject` at all? [Oload] says only that the runtime does not call a Swift
   class's own `load`. Neither page says whether a reference from Swift builds.
   `compile_NSObject_initialize` and `compile_NSObject_load` decide it: either the oracle's build
-  succeeds (the golden records `compiled` = `true`), or the build fails and the entry is treated
-  as in D1.
+  succeeds (the golden records `compiled` = `true`), or the build fails and the diagnostic guides
+  the correction to the probe and `api-docs`. D1 covers pages that lack a Swift declaration.
 - Unspecified: confirm with a probe (U3). Is the type name `IMP` visible after only
   `import Foundation`? The pages spell the result `IMP!` and do not name the module that declares
   `IMP`. `compile_NSObject_method_for` and `compile_NSObject_instanceMethod_for` decide it: they
@@ -141,7 +141,8 @@ including `NSObject.setValue(_:forKey:)`) names a probe in
 `conformance/probes/Foundation/NSObject/`. The 42 original NSObject probes have goldens [G].
 The 40 new KVC probes use the same typed references as the existing probes in
 `conformance/probes/Foundation/KVC/`, whose goldens [G] belong to those original probe IDs.
-The new IDs await recording by the item's oracle run.
+Those 40 IDs and the eight Root IDs await recording by the item's oracle run. The 42 existing
+NSObject goldens match the current probe sources, and all 42 IDs are in `conformance/PASSING.txt`.
 
 ## Documented behavior of the D2 members (own words)
 
