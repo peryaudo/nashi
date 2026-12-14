@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/binary_limit_larger_units",
+  "records": [
+    {
+      "key": "mega",
+      "kind": "value",
+      "value": ["8,796,093,022,207.0 MB", "8,796,093,022,207.5 MB", "8,796,093,022,207.9 MB", "8,796,093,022,208.0 MB", "8,796,093,022,208.0 MB", "8,796,093,022,208.0 MB"]
+    },
+    {
+      "key": "giga",
+      "kind": "value",
+      "value": ["8,589,934,591.00 GB", "8,589,934,591.99 GB", "8,589,934,592.00 GB", "8,589,934,592.00 GB", "8,589,934,592.00 GB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4131af5b92470ec4762d39e18608823552fa45730abe84c37050b18546426a86"
+}

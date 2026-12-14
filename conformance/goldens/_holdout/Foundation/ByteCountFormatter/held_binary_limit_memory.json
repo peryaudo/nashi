@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_binary_limit_memory",
+  "records": [
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": ["9,007,199,254,740,988 KB", "9,007,199,254,740,989 KB", "9,007,199,254,740,991 KB", "9,007,199,254,740,991 KB", "9,007,199,254,740,991 KB", "9,007,199,254,740,991 KB"]
+    },
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": ["9,007,199,254,740,992 KB", "9,007,199,254,740,992 KB", "9,007,199,254,740,992 KB", "9,007,199,254,740,992 KB", "9,007,199,254,740,994 KB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ed2b62ed24d1609e1df8db7fd589cb855332a7d713ae1373c882e3e41b6665e"
+}

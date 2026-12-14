@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_nonfinite_hidden",
+  "records": [
+    {
+      "key": "noUnit",
+      "kind": "value",
+      "value": ["NaN", "+∞", "-∞"]
+    },
+    {
+      "key": "noCount",
+      "kind": "value",
+      "value": ["bytes", "bytes", "bytes"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba9315714d4b4a78ce8ea19f114a1d264477fb9029c94c2c957e8b6659d9098f"
+}

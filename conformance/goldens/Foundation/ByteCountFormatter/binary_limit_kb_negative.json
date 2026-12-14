@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/binary_limit_kb_negative",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["9,007,199,254,740,992 KB", "9,007,199,254,740,992 KB", "9,007,199,254,740,992 KB", "9,007,199,254,740,992 KB", "9,007,199,254,740,992 KB", "9,007,199,254,740,992 KB", "9,007,199,254,740,992 KB", "9,007,199,254,740,992 KB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e0db9eb6c1f35e36f528ed0add4de5e41fd4f41fed15c9e67d4dd65d9a545e8"
+}

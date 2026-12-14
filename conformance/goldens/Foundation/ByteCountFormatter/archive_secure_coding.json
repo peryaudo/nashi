@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/archive_secure_coding",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "326f92c0103c6c196559309b3829065521a9af7729e7e3df25bf69557a45eebd"
+}

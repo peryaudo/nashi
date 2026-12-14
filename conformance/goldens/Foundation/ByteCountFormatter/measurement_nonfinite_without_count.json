@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/measurement_nonfinite_without_count",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["bytes", "bytes", "bytes"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa3f8be1f13a68e5e8eaa0d219063c8ab845678b11bad95a743f8b5ab082571d"
+}

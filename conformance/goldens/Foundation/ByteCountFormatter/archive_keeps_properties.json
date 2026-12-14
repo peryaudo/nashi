@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ByteCountFormatter/archive_keeps_properties",
+  "records": [
+    {
+      "key": "isFormatter",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "properties",
+      "kind": "value",
+      "value": ["2", "3", "false", "true", "false", "6", "false", "false", "true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e13dcdcf79e58a68896b4e8d39801130a69250b2670437f4c3cdb31cf9784be3"
+}
