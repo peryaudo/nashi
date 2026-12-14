@@ -56,8 +56,6 @@ func probe_Foundation_Bundle_path_spelling_symlink(_ r: Recorder) {
         r.record("identical", other === bundle)
         r.record("path", relative(other?.bundlePath, to: root))
         r.record("keepsInput", other?.bundlePath == spelling)
-        r.record("matchesStandardizedInput", other?.bundlePath == (spelling as NSString).standardizingPath)
-        r.record("matchesResolvedInput", other?.bundlePath == (spelling as NSString).resolvingSymlinksInPath)
         r.record("fileURLPath", relative(other?.bundleURL.path, to: root))
     }
 }

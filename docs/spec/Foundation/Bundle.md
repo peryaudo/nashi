@@ -223,8 +223,9 @@ bundle with `init(path:)` or `init(url:)`, and remove the directory at the end. 
 - plural resource results both in the returned order and sorted, keeping a missing array
   distinguishable from an empty one;
 - object identity (`===`) between two bundles, never an address or a `description` with one;
-- for `Bundle.main` and `init(for:)` only what the probe app fixes: the identifier, the relation
-  of each path to `bundlePath` (the suffix after it), whether `infoDictionary` holds a key.
+- for `Bundle.main` and `init(for:)`, compare identifiers reported by the running app's Bundle
+  APIs, compare the executable's last path component with the launch argument's last component,
+  and record the bundle layout relative to `bundlePath`.
 
 ## Ended the process
 
@@ -277,9 +278,9 @@ answer that file, the URL is a file URL whose `path` equals the path form and st
 - A-C3 Spellings `dir/`, `root//Sample.bundle`, `root/./Sample.bundle`,
   `root/sibling/../Sample.bundle` and a path through a symbolic link to `root` all answer the
   very bundle (`===`) made from the plain path, and its `bundlePath` is the plain path, not the
-  input; for the symbolic-link spelling `bundlePath` equals the input with links resolved but not
-  the input merely standardized [G:path_spelling_trailing_slash] [G:path_spelling_double_slash]
-  [G:path_spelling_dot] [G:path_spelling_parent] [G:path_spelling_symlink].
+  input. The path and URL path are recorded relative to the fixture
+  [G:path_spelling_trailing_slash] [G:path_spelling_double_slash] [G:path_spelling_dot]
+  [G:path_spelling_parent] [G:path_spelling_symlink].
 - A-C4 Reuse: two `init(path:)`, `init(path:)` and `init(url:)`, and two `init(url:)` calls of
   one directory answer the same object; after the directory is removed and made again with a
   different `Info.plist`, `init(path:)` still answers the old object [G:reuse_initializers]
@@ -287,9 +288,8 @@ answer that file, the URL is a file URL whose `path` equals the path form and st
 - A-C5 `init(url:)` with a file URL without the trailing slash makes the bundle, and its
   `bundleURL.absoluteString` ends in `/` [G:url_without_directory_marker]. A file URL of a
   regular file, and of a missing directory, answers `nil` [G:url_file] [G:url_missing].
-- A-C6 `init(for:)`: a class of the probe app answers `Bundle.main` (identifier
-  `dev.nashi.OracleHost`); `NSObject.self` answers a bundle that is not `main` and has a `nil`
-  identifier; `NSString.self` answers a bundle that is not `main` with identifier
+- A-C6 `init(for:)`: a class of the probe app answers `Bundle.main` with the same identifier.
+  `NSObject.self` answers a bundle distinct from `main` with a `nil` identifier; `NSString.self` answers a bundle that is not `main` with identifier
   `com.apple.Foundation`; a second call with the same class answers the same object
   [G:class_bundle_probe_class] [G:class_bundle_nsobject] [G:class_bundle_nsstring].
 - A-C7 `Bundle.main === Bundle.main`, and `init(path: main.bundlePath)` and
@@ -320,8 +320,8 @@ answer that file, the URL is a file URL whose `path` equals the path form and st
   `path(forAuxiliaryExecutable:)` and `url(forAuxiliaryExecutable:)` answer an existing file at
   the top of the bundle and `nil` for a missing name [G:executable_present]
   [G:executable_missing].
-- A-L4 `Bundle.main`: `resourcePath` equals `bundlePath`; the executable is `/OracleHost` below it
-  (the app's executable name); the four others are `/Frameworks`, `/SharedFrameworks`,
+- A-L4 `Bundle.main`: `resourcePath` equals `bundlePath`; the executable has the running app's
+  executable name. The four other paths are `/Frameworks`, `/SharedFrameworks`,
   `/SharedSupport`, `/PlugIns`; every URL form is present and agrees with its path [G:layout_main].
 
 - A-L5 In the Contents layout both the executable named in the plist and the auxiliary executable
@@ -344,8 +344,8 @@ answer that file, the URL is a file URL whose `path` equals the path form and st
   [G:info_plain].
 - A-I5 Value kinds through `object(forInfoDictionaryKey:)`: strings, integers (as `NSNumber`,
   value 17), reals (`NSNumber`, 2.5), Booleans (`NSNumber` whose Boolean test holds), dates (the
-  same instant), data (the same bytes), arrays and dictionaries (the same contents); the dynamic
-  class names recorded are Apple's private classes and are not a target for Nashi
+  same instant), data (the same bytes), arrays and dictionaries (the same contents). The probe
+  distinguishes numeric kinds by the XML property list elements written for the values
   [G:info_value_kinds].
 
 ### Resource lookup

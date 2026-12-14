@@ -1,16 +1,17 @@
 // SPDX-License-Identifier: Apache-2.0
 import Foundation
 import ProbeKit
-#if canImport(CoreFoundation)
-import CoreFoundation
-#endif
 
-private func isBoolean(_ number: NSNumber) -> Bool {
-    #if canImport(CoreFoundation)
-    return CFGetTypeID(number) == CFBooleanGetTypeID()
-    #else
-    return String(cString: number.objCType) == "B"
-    #endif
+// Property list serialization distinguishes Boolean, integer and real values
+// even when their NSNumber representations have the same Objective-C type encoding.
+private func numericKind(_ number: NSNumber) -> String? {
+    guard let data = try? PropertyListSerialization.data(
+        fromPropertyList: [number], format: .xml, options: 0),
+        let xml = String(data: data, encoding: .utf8) else { return nil }
+    if xml.contains("<true/>") || xml.contains("<false/>") { return "boolean" }
+    if xml.contains("<integer>") { return "integer" }
+    if xml.contains("<real>") { return "real" }
+    return nil
 }
 
 private func withFixture(_ body: (URL) -> Void) {
@@ -57,14 +58,18 @@ func probe_Foundation_Bundle_info_value_kinds(_ r: Recorder) {
                 r.record(key, nil)
                 continue
             }
-            r.record(key + "Type", String(describing: type(of: value)))
             if let number = value as? NSNumber {
-                if isBoolean(number) {
+                let kind = numericKind(number)
+                r.record(key + "Kind", kind)
+                switch kind {
+                case "boolean":
                     r.record(key, number.boolValue)
-                } else if ["f", "d"].contains(String(cString: number.objCType)) {
+                case "real":
                     r.record(key, number.doubleValue)
-                } else {
+                case "integer":
                     r.record(key, number.int64Value)
+                default:
+                    r.record(key, nil)
                 }
             } else if let date = value as? Date {
                 r.record(key, date.timeIntervalSinceReferenceDate)

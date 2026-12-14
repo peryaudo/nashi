@@ -16,7 +16,10 @@ func probe_Foundation_Bundle_layout_main(_ r: Recorder) {
     r.record("resource", suffix(bundle.resourcePath, in: base.path))
     r.record("resourceURLMatches", bundle.resourceURL?.path == bundle.resourcePath)
     r.record("resourceURLPresent", bundle.resourceURL != nil)
-    r.record("executable", suffix(bundle.executablePath, in: base.path))
+    let launchedName = CommandLine.arguments.first.map {
+        URL(fileURLWithPath: $0).lastPathComponent
+    }
+    r.record("executableMatchesLaunch", launchedName != nil && bundle.executableURL?.lastPathComponent == launchedName)
     r.record("executableURLMatches", bundle.executableURL?.path == bundle.executablePath)
     r.record("executableURLPresent", bundle.executableURL != nil)
     r.record("privateFrameworks", suffix(bundle.privateFrameworksPath, in: base.path))
