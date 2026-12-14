@@ -68,18 +68,17 @@ repeated under "Unspecified" for the oracle, and the simulator decides (PROMPT.m
 
 ## Scope
 
-249 entries of `api-docs/Foundation.json` carry `"area": "Foundation/URLResponse"`. Four of them
+246 entries of `api-docs/Foundation.json` carry `"area": "Foundation/URLResponse"`. Four of them
 were in `Foundation/TypeIndex` and moved here (ADR-0142): `URLResponse`, `HTTPURLResponse`,
-`URLError`, `URLError.NetworkUnavailableReason`; they keep their TypeIndex compile probes. The
-other 245 are new and name no compile probe; the probe author names them.
+`URLError`, `URLError.NetworkUnavailableReason`; they keep their TypeIndex compile probes.
 
-- `URLResponse` (23): the class; the 11 conformances [R] lists (`CVarArg`,
+- `URLResponse` (22): the class; the 11 conformances [R] lists (`CVarArg`,
   `CustomDebugStringConvertible`, `CustomStringConvertible`, `Equatable`, `Hashable`, `NSCoding`,
-  `NSCopying`, `NSObjectProtocol`, `NSSecureCoding`, `Sendable`, `SendableMetatype`); the three
-  initializers of [Rinit]; the five properties `url`, `mimeType`, `expectedContentLength`,
+  `NSCopying`, `NSObjectProtocol`, `NSSecureCoding`, `Sendable`, `SendableMetatype`); the current Swift
+  initializer and `init(coder:)` from [Rinit]; the five properties `url`, `mimeType`, `expectedContentLength`,
   `textEncodingName`, `suggestedFilename`; and the requirements `copy(with:)`, `encode(with:)`,
   `supportsSecureCoding` of the three protocols, recorded with `requirementOf`.
-- `HTTPURLResponse` (18): the class; the same 11 conformances [H]; the two initializers of [Hinit];
+- `HTTPURLResponse` (17): the class; the same 11 conformances [H]; the current Swift initializer from [Hinit];
   `statusCode`, `allHeaderFields`, `value(forHTTPHeaderField:)`, the class method
   `localizedString(forStatusCode:)`. Its `init(coder:)` is the inherited required initializer and
   has no entry of its own.
@@ -94,20 +93,24 @@ other 245 are new and name no compile probe; the probe author names them.
 - `URLError.BackgroundTaskCancelledReason` (11) and `URLError.NetworkUnavailableReason` (12): the
   enumeration, 5 conformances, `rawValue` and `init?(rawValue:)` as requirements, and the cases
   (three [Ebg]; four [Enet], of which `ultraConstrained` is available from iOS 26.1).
-- 59 global constants: `NSURLErrorDomain`; the six key constants of [Keys]
+- 58 global constants: `NSURLErrorDomain`; the five key constants of [Keys]
   (`NSURLErrorFailingURLErrorKey`, `NSURLErrorFailingURLStringErrorKey` (deprecated in iOS 18.4),
-  `NSErrorFailingURLStringKey` (deprecated in iOS 4.0), `NSURLErrorFailingURLPeerTrustErrorKey`,
+  `NSURLErrorFailingURLPeerTrustErrorKey`,
   `NSURLErrorBackgroundTaskCancelledReasonKey`, `NSURLErrorNetworkUnavailableReasonKey`), all
   `String`; the three `Int` reasons of [Why]; and 49 `Int` codes [Ncodes]. The pages give the
   string constants as `let` and the integer ones as read-only `var`.
 
 Deprecated entries: `URLError.failureURLString` and `NSURLErrorFailingURLStringErrorKey` (iOS
-18.4, macOS 15.4), `NSErrorFailingURLStringKey` (iOS 4.0; its page names no macOS).
+18.4, macOS 15.4).
 
 Left out, with the reason:
 
 - `NSURLResponseUnknownLength` [UL] and the enumeration `NSURLErrorNetworkUnavailableReason`
   [Keys] have only Objective-C declarations; Swift code has no such names.
+- The iOS 26.2 oracle compiler reports that the older initializer spellings listed in [Rinit]
+  and [Hinit] were obsoleted in Swift 3 and diagnoses their current spellings. It also reports
+  that `NSErrorFailingURLStringKey` is unavailable in iOS and points to
+  `NSURLErrorFailingURLErrorKey`. These three declarations are excluded from the Swift API index.
 - `CachedURLResponse` belongs to `Foundation/URLCache`; `URLSessionDownloadTaskResumeData`, the key
   `downloadTaskResumeData` reads, to the URLSession areas.
 - `URLError.failureURLPeerTrust` is in `api-docs` but not declared: its type `SecTrust` is from
@@ -141,7 +144,7 @@ except in a key path or an `inout` use, which no probe needs. `URLError.Code` st
   initializer and sets the four values from its arguments. The length argument is `-1` when the
   length is not known; the encoding name may be `nil`. The second spelling
   `init(URL:MIMEType:expectedContentLength:textEncodingName:)` has a page with the same
-  availability and no text (U2).
+  availability and no text (see the oracle compiler diagnostics in Scope).
 - D3 [Rlen]: `expectedContentLength` is an `Int64`; it is the unknown-length value
   (`NSURLResponseUnknownLength`, an Objective-C macro [UL] whose value no page gives) when the
   length cannot be told, which [UL] says happens for an HTTP response without `Content-Length`.
@@ -160,7 +163,7 @@ except in a key path or an `inout` use, which no probe needs. `URLError.Code` st
 - D8 [Hinit]: `init?(url:statusCode:httpVersion:headerFields:)` makes a response from a status
   code, an HTTP version string (typically `HTTP/1.1`) and the header fields; it returns `nil` if
   an error occurs, without saying which inputs are errors (U8). Available from iOS 5.0. The
-  second spelling `init?(URL:statusCode:HTTPVersion:headerFields:)` has a page and no text (U2).
+  second spelling `init?(URL:statusCode:HTTPVersion:headerFields:)` has a page and no text (see Scope).
 - D9 [Hst]: `statusCode` is the HTTP status code.
 - D10 [Hall]: `allHeaderFields` holds every header field of the response, keyed by the field name
   as received. The loading system puts some names into their canonical spelling (the page's
@@ -306,11 +309,7 @@ unless an item says otherwise.
 - U1 Objective-C names and class identity: record `NSStringFromClass` of both classes, and
   `type(of:)` of a value from each initializer (whether `HTTPURLResponse(url:…)` gives exactly
   `HTTPURLResponse` or a subclass).
-- U2 the second spellings `URLResponse(URL:MIMEType:expectedContentLength:textEncodingName:)` and
-  `HTTPURLResponse(URL:statusCode:HTTPVersion:headerFields:)`: a compile probe each. Answers:
-  compiles with no diagnostic / compiles with a deprecation or renaming warning (record the
-  diagnostic) / does not compile (record the error). If it compiles, record that its values equal
-  those of the first spelling for the same inputs.
+- U2 The oracle compiler settled the availability of both older spellings (see Scope).
 - U3 `URLResponse` init as given: for `(u, "text/plain", 12, "utf-8")`, `(u, nil, -1, nil)`,
   `(u, "TEXT/HTML", 0, "UTF-8")`, `(u, "", Int.max, "")`, `(u, "x", -5, "bogus")` record all five
   properties. Tells apart storing as given (S1) from lower-casing, from mapping an empty string
@@ -392,10 +391,10 @@ unless an item says otherwise.
   48 `URLError.<name>` statics (and that it equals the `Code` constant), and the value of each of
   the 49 `NSURLError…` globals and the three reason globals. Tells apart [Ovl] from [CLN] in the
   TLS range (S6) and gives `NSURLErrorFileOutsideSafeArea`.
-- U19 the string constants: record the value of `NSURLErrorDomain` and of the six key constants
-  (the two deprecated ones under the deprecation warning, which the compile probe records).
-  Tells apart S5 from other values, and whether `NSErrorFailingURLStringKey` equals
-  `NSURLErrorFailingURLStringErrorKey` (D20).
+- U19 the string constants: record `NSURLErrorDomain` and the five Swift-accessible key
+  constants, including the deprecated `NSURLErrorFailingURLStringErrorKey`. This distinguishes S5
+  from other values. The compiler diagnosed the older `NSErrorFailingURLStringKey` as unavailable,
+  so D20's equality claim cannot be tested by referencing both names in Swift on iOS.
 - U20 the reason enumerations: record `rawValue` of each case, `init(rawValue:)` for `-1` through
   `5`, and, for `ultraConstrained`, its raw value on the simulator (iOS 26.2 per the oracle's
   runtime). Tells apart [Ovl]'s numbering from 0 (S4) and where `ultraConstrained` falls.
@@ -641,13 +640,10 @@ Nothing recorded yet.
   belongs to `Foundation/URLProtocol` and the URLSession areas.
 - N3 `failureURLPeerTrust` needs `SecTrust`, which Nashi does not have.
 - N4 U23 requires the undocumented URL error code matcher. U24 and U25 use Swift's cast syntax.
-- N5 U2 has compile probes for both alternate spellings. Comparing their values requires
-  confirmation that the spellings compile on the oracle.
-- N6 no golden: the compile probes `compile_URLResponse_alternate_initializer`,
-  `compile_HTTPURLResponse_alternate_initializer` and `compile_NSErrorFailingURLStringKey`, and
-  the value probe `error_string_constants` (U19), have no golden, so U2, U19 and the deprecation
-  diagnostics stay open. A re-run of the oracle on these probes settles them; until then the
-  string values come only from O21 (the three key strings it shows) and S5.
+- N5 The compile probes rejected by the oracle now exercise direct call sites with the current
+  initializer spellings and the recommended URL key. A new oracle run is needed for their goldens.
+- N6 The repaired `error_string_constants` probe (U19) needs an oracle golden. O21 and S5
+  provide the existing evidence for the key strings.
 - N7 the status code reduction of O7: whether `statusCode` is the input modulo 1024 or another
   map that agrees on the recorded inputs. Inputs that tell them apart: `1023`, `1024`, `1025`,
   `2047`, `2048`, `-2`, `-1024`, `-1025`; record `statusCode` (modulo 1024 gives `1023`, `0`,

@@ -86521,24 +86521,6 @@
       "compileProbe": "Foundation/URLResponse/compile_URLResponse_init_labels_url_mimeType_expectedContentLength_textEncodingName"
     },
     {
-      "name": "URLResponse.init(URL:MIMEType:expectedContentLength:textEncodingName:)",
-      "kind": "init",
-      "declaration": "init(URL: URL, MIMEType: String?, expectedContentLength length: Int, textEncodingName name: String?)",
-      "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.2",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/urlresponse/init(url:mimetype:expectedcontentlength:textencodingname:)-3n1n4",
-      "area": "Foundation/URLResponse",
-      "compileProbe": "Foundation/URLResponse/compile_URLResponse_alternate_initializer"
-    },
-    {
       "name": "URLResponse.init(coder:)",
       "kind": "init",
       "declaration": "init?(coder: NSCoder)",
@@ -86918,24 +86900,6 @@
       "url": "https://developer.apple.com/documentation/foundation/httpurlresponse/init(url:statuscode:httpversion:headerfields:)-21j4x",
       "area": "Foundation/URLResponse",
       "compileProbe": "Foundation/URLResponse/compile_HTTPURLResponse_init_labels_url_statusCode_httpVersion_headerFields"
-    },
-    {
-      "name": "HTTPURLResponse.init(URL:statusCode:HTTPVersion:headerFields:)",
-      "kind": "init",
-      "declaration": "init?(URL url: URL, statusCode: Int, HTTPVersion: String?, headerFields: [String : String]?)",
-      "availability": {
-        "iOS": "5.0",
-        "iPadOS": "5.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.7",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/httpurlresponse/init(url:statuscode:httpversion:headerfields:)-3kiww",
-      "area": "Foundation/URLResponse",
-      "compileProbe": "Foundation/URLResponse/compile_HTTPURLResponse_alternate_initializer"
     },
     {
       "name": "HTTPURLResponse.statusCode",
@@ -89734,31 +89698,6 @@
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorfailingurlstringerrorkey",
       "area": "Foundation/URLResponse",
       "compileProbe": "Foundation/URLResponse/compile_NSURLErrorFailingURLStringErrorKey"
-    },
-    {
-      "name": "NSErrorFailingURLStringKey",
-      "kind": "property",
-      "declaration": "let NSErrorFailingURLStringKey: String",
-      "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "2.0",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": true,
-      "deprecatedAt": {
-        "iOS": "4.0",
-        "iPadOS": "4.0",
-        "macCatalyst": "4.0",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "url": "https://developer.apple.com/documentation/foundation/nserrorfailingurlstringkey",
-      "area": "Foundation/URLResponse",
-      "compileProbe": "Foundation/URLResponse/compile_NSErrorFailingURLStringKey"
     },
     {
       "name": "NSURLErrorFailingURLPeerTrustErrorKey",
