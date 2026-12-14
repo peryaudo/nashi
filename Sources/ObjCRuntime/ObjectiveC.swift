@@ -168,3 +168,10 @@ extension NSObjectProtocol where Self: NSObject {
         return String(_cocoaString: answer.takeUnretainedValue())
     }
 }
+
+@_cdecl("_NashiBundleMetadata_swiftObjectiveC")
+@usableFromInline
+func nashiObjectiveCBundleMetadata() -> UnsafePointer<UInt8> {
+    let metadata: StaticString = "ObjectiveC"
+    return metadata.utf8Start
+}

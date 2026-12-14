@@ -302,6 +302,12 @@ answer that file, the URL is a file URL whose `path` equals the path form and st
   The paths of the `NSObject` and `NSString` bundles are distinct and neither encloses the other
   [G:class_bundle_nsobject_path].
 
+  On the Nashi target, a flat Swift framework library exports
+  `_NashiBundleMetadata_<library>`, where `<library>` is the name between `lib` and `.so`.
+  The function returns a static, NUL-terminated UTF-8 framework name with an optional
+  identifier on the next line. A native library can instead install a framework directory
+  adjacent to its image under the image file name plus `.framework`, including as a symlink.
+
 ### Paths
 
 - A-L1 Flat layout (`Info.plist` at the top): `resourcePath` is `bundlePath` itself;
@@ -486,6 +492,9 @@ A-R8, A-R9, A-N1 and A-R15. Those goldens establish the observed orders for thei
 ## Not probed
 
 Every item is "Unspecified: confirm with a probe".
+
+- Class bundle metadata for UIKit. Observe `Bundle(for: UIView.self)`, its identifier, and
+  whether repeated calls reuse the same object.
 
 - Filename hash collisions and Unicode case folding in enumeration. Use two distinct names
   with a colliding directory key, and filenames with composed and decomposed accents, to

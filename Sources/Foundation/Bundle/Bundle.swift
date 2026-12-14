@@ -97,20 +97,27 @@ open class Bundle: NSObject {
             }
             directory.deleteLastPathComponent()
         }
-        // Nashi's framework libraries may be installed without enclosing bundles.
-        let framework: String
-        let identifier: String?
-        switch url.lastPathComponent {
-        case "libFoundation.so": (framework, identifier) = ("Foundation", "com.apple.Foundation")
-        case "libCombine.so": (framework, identifier) = ("Combine", "com.apple.combine")
-        case "libswiftObjectiveC.so", "libobjc.so":
-            (framework, identifier) = ("ObjectiveC", nil)
-        case let image where image.hasPrefix("libobjc.so."):
-            (framework, identifier) = ("ObjectiveC", nil)
-        default: return processBundle
+        let imageURL = url.resolvingSymlinksInPath()
+        let imageDirectory = imageURL.deletingLastPathComponent()
+        let imageName = imageURL.lastPathComponent
+        // A native image can install an adjacent symlink to its framework directory.
+        let adjacent = imageDirectory.appendingPathComponent(imageName + ".framework").resolvingSymlinksInPath()
+        if isDirectory(adjacent.path) {
+            return existingBundle(at: Location(root: adjacent.path, executable: imageURL.path))
         }
-        let root = url.deletingLastPathComponent().appendingPathComponent(framework + ".framework").path
-        return existingBundle(at: Location(root: root, executable: url.path), identifier: identifier)
+        // Swift frameworks carry metadata in the image so it follows the library when copied.
+        guard imageName.hasPrefix("lib"), imageName.hasSuffix(".so"), imageName.utf8.count > 6,
+              let handle = dlopen(imageURL.path, RTLD_LAZY | RTLD_NOLOAD) else { return processBundle }
+        defer { _ = dlclose(handle) }
+        let library = imageName.dropFirst(3).dropLast(3)
+        // Qualify the symbol by library name so a dependency cannot supply its metadata.
+        guard let symbol = dlsym(handle, "_NashiBundleMetadata_" + library) else { return processBundle }
+        let metadata = unsafeBitCast(symbol, to: (@convention(c) () -> UnsafePointer<UInt8>).self)
+        let fields = String(cString: metadata()).split(separator: "\n", maxSplits: 1)
+        guard let name = fields.first else { return processBundle }
+        let root = imageDirectory.appendingPathComponent(String(name) + ".framework").path
+        return existingBundle(at: Location(root: root, executable: imageURL.path),
+                              identifier: fields.dropFirst().first.map(String.init))
     }
 
     open var bundleIdentifier: String? { metadata["CFBundleIdentifier"] as? String }
@@ -446,3 +453,10 @@ open class Bundle: NSObject {
 }
 
 extension Bundle: @unchecked Sendable {}
+
+@_cdecl("_NashiBundleMetadata_Foundation")
+@usableFromInline
+func nashiFoundationBundleMetadata() -> UnsafePointer<UInt8> {
+    let metadata: StaticString = "Foundation\ncom.apple.Foundation"
+    return metadata.utf8Start
+}

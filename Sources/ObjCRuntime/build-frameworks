@@ -506,6 +506,14 @@ def build_objc4(out, clang, machine, threads, timeout):
     kept = os.path.join(os.path.dirname(os.path.dirname(clang)), "lib", "swift")
     local = os.path.join(out, "lib", "swift")
     libraries = ("libobjc.so", "libobjc.so.A")
+    runtime_lib = os.path.join(work, "lib")
+    framework = "ObjectiveC.framework"
+    os.mkdir(os.path.join(runtime_lib, framework))
+    for name in libraries:
+        image = os.path.realpath(os.path.join(runtime_lib, name))
+        adjacent = image + ".framework"
+        if not os.path.lexists(adjacent):
+            os.symlink(framework, adjacent)
     for subdir, child, runtime in (("", "nashi", ()), ("nashi", machine, libraries),
                                    (os.path.join("nashi", machine), None, libraries + ("objcrt.o",))):
         source = os.path.join(kept, subdir)
