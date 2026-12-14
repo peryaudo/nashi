@@ -175,21 +175,14 @@ internal struct DurationText {
 
     private func spellOutNumbers(in parts: inout [String], amounts: [DurationAmount]) {
         var settings = NumberSettings()
-        settings.locale = locale
-        settings.styleValue = NumberFormatter.Style.decimal.rawValue
-        settings.set(UNUM_MIN_INTEGER_DIGITS, 1)
-        settings.set(UNUM_GROUPING_USED, locale.identifier == "en_US_POSIX" ? 0 : 1)
-        let decimal = NumberFormat(settings)
-
         settings.styleValue = NumberFormatter.Style.spellOut.rawValue
-        // The Shilha inventory uses the root spell-out rules in both scripts.
-        if locale.language.languageCode?.identifier == "shi" {
-            settings.locale = Locale(identifier: localeIdentifier(withBase: "root"))
-        }
+        // Both Shilha scripts use English number words.
+        settings.locale = locale.language.languageCode?.identifier == "shi"
+            ? Locale(identifier: "en") : locale
         let spellOut = NumberFormat(settings)
         for index in parts.indices {
             let value = NSNumber(value: amounts[index].value)
-            if let digits = decimal.string(value), let range = parts[index].range(of: digits),
+            if let range = decimalRange(in: parts[index]),
                let words = spellOut.string(value) {
                 parts[index].replaceSubrange(range, with: words)
             }
