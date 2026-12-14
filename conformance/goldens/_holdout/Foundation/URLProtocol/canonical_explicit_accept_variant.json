@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/canonical_explicit_accept_variant",
+  "records": [
+    {
+      "key": "accept",
+      "kind": "value",
+      "value": "text/plain, text/html;q=0.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "747889f8b0fa74a5784eec86493cfc6df35b77b931748b7f88b80bcbe357b947"
+}

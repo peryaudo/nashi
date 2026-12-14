@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/compile_override_canInit_task_variant",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37a86a48af6d1903172c00ef1bdcbfedb697b5d6e448d07df3ffe735ee37c2db"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/equivalence_default_port",
+  "records": [
+    {
+      "key": "equivalent",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1558a89675979b85a4692552da06784b67c9a2bde168c4d7f585b84e8d6e05d1"
+}
