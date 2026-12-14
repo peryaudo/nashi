@@ -1,0 +1,1288 @@
+{
+  "probe": "Foundation/Locale/nslocale_measurement_system_measure_imperial_case",
+  "records": [
+    {
+      "key": "imperial",
+      "kind": "value",
+      "value": "U.K."
+    },
+    {
+      "key": "Imperial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMperial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMperial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPerial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPerial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPerial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPerial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "impErial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImpErial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMpErial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMpErial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPErial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPErial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPErial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPErial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "impeRial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImpeRial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMpeRial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMpeRial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPeRial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPeRial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPeRial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPeRial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "impERial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImpERial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMpERial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMpERial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPERial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPERial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPERial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPERial",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imperIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImperIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMperIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMperIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPerIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPerIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPerIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPerIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "impErIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImpErIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMpErIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMpErIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPErIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPErIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPErIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPErIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "impeRIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImpeRIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMpeRIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMpeRIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPeRIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPeRIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPeRIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPeRIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "impERIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImpERIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMpERIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMpERIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPERIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPERIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPERIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPERIal",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imperiAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImperiAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMperiAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMperiAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPeriAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPeriAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPeriAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPeriAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "impEriAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImpEriAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMpEriAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMpEriAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPEriAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPEriAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPEriAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPEriAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "impeRiAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImpeRiAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMpeRiAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMpeRiAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPeRiAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPeRiAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPeRiAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPeRiAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "impERiAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImpERiAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMpERiAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMpERiAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPERiAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPERiAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPERiAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPERiAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imperIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImperIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMperIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMperIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPerIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPerIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPerIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPerIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "impErIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImpErIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMpErIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMpErIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPErIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPErIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPErIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPErIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "impeRIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImpeRIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMpeRIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMpeRIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPeRIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPeRIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPeRIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPeRIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "impERIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImpERIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMpERIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMpERIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPERIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPERIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPERIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPERIAl",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imperiaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImperiaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMperiaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMperiaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPeriaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPeriaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPeriaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPeriaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "impEriaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImpEriaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMpEriaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMpEriaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPEriaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPEriaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPEriaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPEriaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "impeRiaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImpeRiaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMpeRiaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMpeRiaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPeRiaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPeRiaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPeRiaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPeRiaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "impERiaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImpERiaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMpERiaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMpERiaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPERiaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPERiaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPERiaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPERiaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imperIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImperIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMperIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMperIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPerIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPerIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPerIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPerIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "impErIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImpErIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMpErIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMpErIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPErIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPErIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPErIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPErIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "impeRIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImpeRIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMpeRIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMpeRIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPeRIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPeRIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPeRIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPeRIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "impERIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImpERIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMpERIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMpERIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPERIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPERIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPERIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPERIaL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imperiAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImperiAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMperiAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMperiAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPeriAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPeriAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPeriAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPeriAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "impEriAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImpEriAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMpEriAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMpEriAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPEriAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPEriAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPEriAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPEriAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "impeRiAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImpeRiAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMpeRiAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMpeRiAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPeRiAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPeRiAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPeRiAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPeRiAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "impERiAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImpERiAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMpERiAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMpERiAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPERiAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPERiAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPERiAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPERiAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imperIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImperIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMperIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMperIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPerIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPerIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPerIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPerIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "impErIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImpErIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMpErIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMpErIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPErIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPErIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPErIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPErIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "impeRIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImpeRIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMpeRIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMpeRIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPeRIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPeRIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPeRIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPeRIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "impERIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImpERIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMpERIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMpERIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "imPERIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "ImPERIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "iMPERIAL",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "IMPERIAL",
+      "kind": "value",
+      "value": "Metric"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b4c26f591515370627d2acce21ef584b62754941c6b20eda60479cea65cd28d"
+}

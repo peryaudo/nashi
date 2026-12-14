@@ -1,0 +1,183 @@
+{
+  "probe": "Foundation/Locale/nslocale_measurement_system_measure_nonprintable",
+  "records": [
+    {
+      "key": "scalar_1",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_2",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_3",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_4",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_5",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_6",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_7",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_8",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_9",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_10",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_11",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_12",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_13",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_14",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_15",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_16",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_17",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_18",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_19",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_20",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_21",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_22",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_23",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_24",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_25",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_26",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_27",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_28",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_29",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_30",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_31",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_127",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_233",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_12354",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "scalar_128512",
+      "kind": "value",
+      "value": "U.S."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92087c4293e2696fb2f40a3f982967988bc3d5735d0d2e1aa1fc2716a85f6511"
+}
