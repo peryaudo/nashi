@@ -2102,7 +2102,7 @@ Oracle results for the target:
 - X4. The locale formatting probes confirm the reading of `__CFStringFormatLocalizedNumber`.
   For `de_DE`, `%-6d` gives `[42    ]` inside brackets, `%05d` gives `00.042` and `%+d`
   gives `+42` (`format_locale_width_flags`). Integer precision also pads before grouping
-  (`%8.5d` gives `[  00.042]` in `format_locale_integer_precision`). Main's
+  (`%8.5d` gives `[  00.042]` in `format_locale_integer_precision_and_width`). Main's
   `format_locale_star_width` records left padding with a positive star width and
   no padding with a negative star width for grouped decimal integers in German
   and French. Nashi omits negative star widths in the localized numeric formatter.
