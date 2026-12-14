@@ -356,6 +356,9 @@ class Driver:
             if first is not None:
                 raise HarnessDefect(f"the {role} gave no answer twice (first: {first}, second: {reason})")
             first = reason
+            if fresh_task is not None:
+                (self.run_dir / f"{role}.session").unlink(missing_ok=True)
+
             def retry(prompt):
                 body, newline, item_line = prompt.rpartition("\n")
                 if item_line.startswith("ITEM: "):

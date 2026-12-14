@@ -1004,6 +1004,7 @@ echo '{"id":"job"}'
         write(root / ".claude/agents/nashi-implementer.md", "---\nmodel: demo\n---\nImplement.\n")
         write(root / "claude", """#!/usr/bin/env python3
 import json, sys
+assert "--resume" not in sys.argv
 with open(".git/tasks", "a+") as log:
     log.seek(0)
     index = len(log.readlines())
@@ -1011,7 +1012,6 @@ with open(".git/tasks", "a+") as log:
 if index in (0, 2):
     print(json.dumps({"is_error": True, "result": "usage limit" if index == 0 else "overloaded"}))
 else:
-    assert "--resume" not in sys.argv
     print(json.dumps({"session_id": "test-session",
                       "structured_output": {} if index == 1 else {"summary": "s", "areas": 7}}))
 """, 0o755)
@@ -1023,8 +1023,11 @@ else:
                           "second: expected an array of strings in areas)"))
         tasks = [json.loads(line) for line in (root / ".git/tasks").read_text().splitlines()]
         self.assertEqual(tasks, [tasks[0], tasks[0], tasks[2], tasks[2]])
-        self.assertEqual(tasks[2], "Do the item: implement it in the item worktree and commit.\n"
-                         "The previous session gave no valid answer (missing or invalid summary).")
+        suffix = f"\nITEM: {ITEM}"
+        self.assertTrue(tasks[0].endswith(suffix))
+        self.assertIn("Do the item: implement it in the item worktree and commit.", tasks[0])
+        self.assertEqual(tasks[2], tasks[0].removesuffix(suffix)
+                         + "\nThe previous session gave no valid answer (missing or invalid summary)." + suffix)
         log = (root / "harness/state/runs/Foundation_Demo/log").read_text()
         self.assertEqual(log.count(" waited on a limit\n"), 2)
 
