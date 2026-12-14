@@ -1367,9 +1367,10 @@ are those of the language the oracle's process ran in (N4).
   The quarantined probe was discarded. Its replacement for (b),
   `q5_description_two_entry_format`, records whether the entire description matches the
   observed format with either entry order. It checks the quoted debug value, both rendered
-  key-value pairs, and their punctuation together. The one-entry probe continues to record
-  the complete texts of (a), (c), and (d). The replacement awaits three matching oracle runs
-  under §7.2.
+  key-value pairs, and their punctuation together. The oracle golden records
+  `matches_either_entry_order` as `true` under §7.2. It does not establish which order the
+  simulator used in any run (N18). `q5_description_one_entry_text` continues to record the
+  complete texts of (a), (c), and (d).
 - Q3 (D21). `copy()` of a plain error is another object, an `NSError`, equal to the receiver,
   with the same domain, code, and keys.
 - Q4. Equal errors are one element of a `Set` and equal as `AnyHashable`; errors that differ in
