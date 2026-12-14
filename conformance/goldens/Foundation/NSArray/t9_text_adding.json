@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSArray/t9_text_adding",
+  "records": [
+    {
+      "key": "adding_to_empty",
+      "kind": "value",
+      "value": "<__NSArrayI_Transfer 0xADDR>(\na\n)\n"
+    },
+    {
+      "key": "adding_to_empty_reflecting_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "adding",
+      "kind": "value",
+      "value": "<__NSArrayI_Transfer 0xADDR>(\na,\nb,\nc\n)\n"
+    },
+    {
+      "key": "adding_reflecting_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "adding_from",
+      "kind": "value",
+      "value": "<__NSArrayI_Transfer 0xADDR>(\na,\nb\n)\n"
+    },
+    {
+      "key": "adding_from_reflecting_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80b4771e4028210dde11c9e0f016e6740cea18c9978c81ae1ca1c1230df525f8"
+}

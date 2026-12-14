@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSArray/t9_text_copy_of_mutable",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": "<__NSArray0 0xADDR>(\n\n)\n"
+    },
+    {
+      "key": "empty_reflecting_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "one",
+      "kind": "value",
+      "value": "<__NSSingleObjectArrayI 0xADDR>(\na\n)\n"
+    },
+    {
+      "key": "one_reflecting_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "three",
+      "kind": "value",
+      "value": "<__NSArrayI 0xADDR>(\na,\nb,\nc\n)\n"
+    },
+    {
+      "key": "three_reflecting_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c556d1bc84f9f5423fac1632b42ba9d219fc4030d4a90da7bd9c668044fccd12"
+}

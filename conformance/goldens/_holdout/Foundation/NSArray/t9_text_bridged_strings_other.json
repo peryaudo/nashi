@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSArray/t9_text_bridged_strings_other",
+  "records": [
+    {
+      "key": "one",
+      "kind": "value",
+      "value": "<__NSSingleObjectArrayI 0xADDR>(\na b\n)\n"
+    },
+    {
+      "key": "one_reflecting_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "three",
+      "kind": "value",
+      "value": "<__NSArrayI 0xADDR>(\nh,\n,\nj\n)\n"
+    },
+    {
+      "key": "three_reflecting_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8293c5451e7e6f5cecc4e279b70ded212a325a2a1b466372d6a62b6bdb88fbcf"
+}

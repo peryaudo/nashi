@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSArray/t9_text_literal",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": "<__NSArray0 0xADDR>(\n\n)\n"
+    },
+    {
+      "key": "empty_reflecting_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two",
+      "kind": "value",
+      "value": "<__NSArrayI 0xADDR>(\na,\nb\n)\n"
+    },
+    {
+      "key": "two_reflecting_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": "<__NSArrayM 0xADDR>(\na,\nb\n)\n"
+    },
+    {
+      "key": "mutable_reflecting_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "545f65f0fdcf8269e1a6b42d07357179adeb1d7a14153a90eb6453564e7d2ad0"
+}

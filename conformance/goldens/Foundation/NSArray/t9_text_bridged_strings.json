@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSArray/t9_text_bridged_strings",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": "<Swift.__EmptyArrayStorage 0xADDR>(\n\n)\n"
+    },
+    {
+      "key": "empty_reflecting_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "one",
+      "kind": "value",
+      "value": "<__NSSingleObjectArrayI 0xADDR>(\na\n)\n"
+    },
+    {
+      "key": "one_reflecting_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two",
+      "kind": "value",
+      "value": "<__NSArrayI 0xADDR>(\na,\nb c\n)\n"
+    },
+    {
+      "key": "two_reflecting_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4260dc6554e952421c36fda5d052fa568f31de040a1b6de0832ec3731caf5591"
+}

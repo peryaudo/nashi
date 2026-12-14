@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSArray/t9_text_single_other",
+  "records": [
+    {
+      "key": "object",
+      "kind": "value",
+      "value": "<__NSSingleObjectArrayI 0xADDR>(\n8\n)\n"
+    },
+    {
+      "key": "object_reflecting_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": "<__NSSingleObjectArrayI 0xADDR>(\nq r\n)\n"
+    },
+    {
+      "key": "array_reflecting_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": "<__NSArrayM 0xADDR>(\n<null>\n)\n"
+    },
+    {
+      "key": "mutable_reflecting_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "488ae179861e43dd593f07d1fddf4bcce04b35e762a450bdce6d85d2ae94735d"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSArray/t9_text_subclass_other",
+  "records": [
+    {
+      "key": "subclass",
+      "kind": "value",
+      "value": "<NashiT9ArrayOther 0xADDR>(\nd\n)\n"
+    },
+    {
+      "key": "subclass_reflecting_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": "<__NSArrayI 0xADDR>(\n<NashiT9ArrayOther 0xADDR>(\nd\n)\n,\nz\n)\n"
+    },
+    {
+      "key": "inside_reflecting_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9c807c74724a25d166a720b112c2339bcfff969519787e9462aaaedac8ab625"
+}

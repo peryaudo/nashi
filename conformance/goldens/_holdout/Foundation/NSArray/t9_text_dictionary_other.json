@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t9_text_dictionary_other",
+  "records": [
+    {
+      "key": "dictionaries",
+      "kind": "value",
+      "value": "<__NSArrayI 0xADDR>(\n{\n    \"key x\" = 5;\n},\ns\n)\n"
+    },
+    {
+      "key": "dictionaries_reflecting_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7290f09541000ae8ac3d29270ed147569b5b970e2b0e8291d483cc7e41e29321"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSArray/t9_text_empty_from_array",
+  "records": [
+    {
+      "key": "immutable",
+      "kind": "value",
+      "value": "<__NSArray0 0xADDR>(\n\n)\n"
+    },
+    {
+      "key": "immutable_reflecting_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": "<__NSArrayM 0xADDR>(\n\n)\n"
+    },
+    {
+      "key": "mutable_reflecting_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "capacity",
+      "kind": "value",
+      "value": "<__NSArrayM 0xADDR>(\n\n)\n"
+    },
+    {
+      "key": "capacity_reflecting_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92b8b4edc9a55c5824a08d3f32c6ff6d6c77e1ff824d0125f4611176686bcb6f"
+}

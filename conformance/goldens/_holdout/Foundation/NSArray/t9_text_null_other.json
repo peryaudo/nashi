@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t9_text_null_other",
+  "records": [
+    {
+      "key": "among",
+      "kind": "value",
+      "value": "<__NSArrayM 0xADDR>(\n<null>,\nz,\n<null>\n)\n"
+    },
+    {
+      "key": "among_reflecting_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2346c8a064bd1fcbf15866c6529e0c1ad9de43da4ee006e0c21ffa2fd7d45e6e"
+}

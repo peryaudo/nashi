@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t9_text_custom_element_other",
+  "records": [
+    {
+      "key": "custom",
+      "kind": "value",
+      "value": "<__NSArrayM 0xADDR>(\nlong (y)\n)\n"
+    },
+    {
+      "key": "custom_reflecting_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b279751d736e9b4437498370f2f13bef4218de242d25581815357d5e616b50c2"
+}

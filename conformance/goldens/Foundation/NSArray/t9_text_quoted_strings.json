@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t9_text_quoted_strings",
+  "records": [
+    {
+      "key": "quoted",
+      "kind": "value",
+      "value": "<__NSArrayI 0xADDR>(\na b,\n,\na\"b,\n1,\na-b,\nx\ny\n)\n"
+    },
+    {
+      "key": "quoted_reflecting_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b45c3086608637ec8fc532e7ee6dcbe85fdf12d54a0905a1a319d1668e7671cd"
+}

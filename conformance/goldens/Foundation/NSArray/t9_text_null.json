@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSArray/t9_text_null",
+  "records": [
+    {
+      "key": "one",
+      "kind": "value",
+      "value": "<__NSSingleObjectArrayI 0xADDR>(\n<null>\n)\n"
+    },
+    {
+      "key": "one_reflecting_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "among",
+      "kind": "value",
+      "value": "<__NSArrayI 0xADDR>(\na,\n<null>\n)\n"
+    },
+    {
+      "key": "among_reflecting_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7af83cf2c3e84ab4e5087f0f30e4a08f3786abce3ce2926fb7c705d434cc7dd1"
+}

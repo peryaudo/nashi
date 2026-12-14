@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSArray/t9_text_copy_of_mutable_other",
+  "records": [
+    {
+      "key": "two",
+      "kind": "value",
+      "value": "<__NSArrayI 0xADDR>(\nx,\ny\n)\n"
+    },
+    {
+      "key": "two_reflecting_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "emptied",
+      "kind": "value",
+      "value": "<__NSArray0 0xADDR>(\n\n)\n"
+    },
+    {
+      "key": "emptied_reflecting_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9eca8351fa634ee25781cfbe01a1281232ca8721b76e4973c2d5dec2f739cc1c"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t9_text_subclass",
+  "records": [
+    {
+      "key": "subclass",
+      "kind": "value",
+      "value": "<NashiT9Array 0xADDR>(\na,\nb c\n)\n"
+    },
+    {
+      "key": "subclass_reflecting_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07c71051648129547b62784811d4748f628434dcf3784c8cb46f52887beaab42"
+}

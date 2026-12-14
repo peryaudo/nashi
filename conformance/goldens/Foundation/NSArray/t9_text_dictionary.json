@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t9_text_dictionary",
+  "records": [
+    {
+      "key": "dictionaries",
+      "kind": "value",
+      "value": "<__NSArrayI 0xADDR>(\n{\n},\n{\n    k = \"v w\";\n}\n)\n"
+    },
+    {
+      "key": "dictionaries_reflecting_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70f36df2fb6027697bf94797acf06028720e7a266ce81c483d25b07edee7c529"
+}

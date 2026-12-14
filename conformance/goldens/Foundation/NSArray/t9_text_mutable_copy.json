@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSArray/t9_text_mutable_copy",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": "<__NSArrayM 0xADDR>(\n\n)\n"
+    },
+    {
+      "key": "empty_reflecting_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two",
+      "kind": "value",
+      "value": "<__NSArrayM 0xADDR>(\na,\nb\n)\n"
+    },
+    {
+      "key": "two_reflecting_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a85e3a42ed501295ce72168468ed2c195987e9e7af827e7959759484aa66d569"
+}

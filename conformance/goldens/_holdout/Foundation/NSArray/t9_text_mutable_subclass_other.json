@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t9_text_mutable_subclass_other",
+  "records": [
+    {
+      "key": "subclass",
+      "kind": "value",
+      "value": "<NashiT9MutableArrayOther 0xADDR>(\nn\n)\n"
+    },
+    {
+      "key": "subclass_reflecting_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54ac9851cbede89eef0e0f9d6988e9caca589875f36222769b8c77716dd78510"
+}

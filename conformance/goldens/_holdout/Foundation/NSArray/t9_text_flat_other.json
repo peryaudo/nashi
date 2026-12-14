@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSArray/t9_text_flat_other",
+  "records": [
+    {
+      "key": "immutable",
+      "kind": "value",
+      "value": "<__NSArrayI 0xADDR>(\np,\nq\n)\n"
+    },
+    {
+      "key": "immutable_reflecting_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": "<__NSArrayM 0xADDR>(\ns t,\nu,\nv,\nw\n)\n"
+    },
+    {
+      "key": "mutable_reflecting_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb094d24a319b6b139eba8865f8b726f916ea47d492e3eaad307204def61a10e"
+}

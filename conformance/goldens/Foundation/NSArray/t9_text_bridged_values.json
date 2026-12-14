@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSArray/t9_text_bridged_values",
+  "records": [
+    {
+      "key": "ints",
+      "kind": "value",
+      "value": "<__NSArrayI 0xADDR>(\n1,\n2\n)\n"
+    },
+    {
+      "key": "ints_reflecting_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nested",
+      "kind": "value",
+      "value": "<__NSArrayI 0xADDR>(\n<Swift.__SwiftDeferredNSArray 0xADDR>(\na\n)\n,\n<Swift.__EmptyArrayStorage 0xADDR>(\n\n)\n\n)\n"
+    },
+    {
+      "key": "nested_reflecting_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1f374e589eab6b9276e690d5e745b6c96a88f1fbdac4315edf73041fe2a8eb2"
+}

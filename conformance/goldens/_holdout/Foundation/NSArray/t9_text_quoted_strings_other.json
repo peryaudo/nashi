@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t9_text_quoted_strings_other",
+  "records": [
+    {
+      "key": "quoted",
+      "kind": "value",
+      "value": "<__NSArrayI 0xADDR>(\n,\ntwo  spaces,\n(p),\nc,d,\n\\,\nt\tu\n)\n"
+    },
+    {
+      "key": "quoted_reflecting_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ea7f725a7105edeaa3ae1d1bd2394e916cf12204cf040c83871e9b238e9028a"
+}

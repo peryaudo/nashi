@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSArray/t9_text_subarray",
+  "records": [
+    {
+      "key": "length0",
+      "kind": "value",
+      "value": "<__NSArray0 0xADDR>(\n\n)\n"
+    },
+    {
+      "key": "length0_reflecting_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "length1",
+      "kind": "value",
+      "value": "<__NSArrayI_Transfer 0xADDR>(\nb\n)\n"
+    },
+    {
+      "key": "length1_reflecting_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "length2",
+      "kind": "value",
+      "value": "<__NSArrayI_Transfer 0xADDR>(\nb,\nc\n)\n"
+    },
+    {
+      "key": "length2_reflecting_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd171c609d3fe133672bd2ac6ba54ef9fd6f998ec5396f23362da1bb7ee2db96"
+}

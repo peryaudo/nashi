@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t9_text_numbers_other",
+  "records": [
+    {
+      "key": "numbers",
+      "kind": "value",
+      "value": "<__NSArrayI 0xADDR>(\n-7,\n0,\n0.3333333333333333,\n1234567.5,\n100\n)\n"
+    },
+    {
+      "key": "numbers_reflecting_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59046fa5a0b17a7f69ac96282985bab6461e80bd1b2ec78eb15b03644ce34a4a"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSArray/t9_text_nested_other",
+  "records": [
+    {
+      "key": "immutable",
+      "kind": "value",
+      "value": "<__NSSingleObjectArrayI 0xADDR>(\n<__NSSingleObjectArrayI 0xADDR>(\n<__NSArrayI 0xADDR>(\nk,\nl\n)\n\n)\n\n)\n"
+    },
+    {
+      "key": "immutable_reflecting_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": "<__NSArrayM 0xADDR>(\nm,\n<__NSSingleObjectArrayI 0xADDR>(\nn\n)\n\n)\n"
+    },
+    {
+      "key": "mutable_reflecting_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "041a5aeef8adeff9fc165cba3654a20a1b6b0abe57053fa61f23034d54e9cf16"
+}
