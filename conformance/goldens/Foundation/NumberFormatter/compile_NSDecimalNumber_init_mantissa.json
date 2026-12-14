@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_NSDecimalNumber_init_mantissa",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0f1e5d43326d7f32d0b6e7055c7bc2aa6b3864c677c368e48f5731608b4f032"
+}
