@@ -32,9 +32,41 @@
           "user_info_is_nil": true
         }
       ]
+    },
+    {
+      "key": "worker_immediate",
+      "kind": "value",
+      "value": [
+        {
+          "object_is_shared": true,
+          "user_info_is_nil": true
+        },
+        {
+          "object_is_shared": true,
+          "user_info_is_nil": true
+        }
+      ]
+    },
+    {
+      "key": "worker_after_run_loop",
+      "kind": "value",
+      "value": [
+        {
+          "object_is_shared": true,
+          "user_info_is_nil": true
+        },
+        {
+          "object_is_shared": true,
+          "user_info_is_nil": true
+        },
+        {
+          "object_is_shared": true,
+          "user_info_is_nil": true
+        }
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b359baf75f6f5e1f943dc09b19ad658256755e0a466c5e2143c3fa5076b2eba9"
+  "source_sha256": "cfca556fc1d6fe1b8283ddacf68edd51ab474dd1cbae12e12f657fab754221dd"
 }

@@ -17,13 +17,18 @@
         "Domain": "String",
         "Name": "String",
         "Path": "String",
-        "Port": "__NSArrayM",
+        "Port": "[NSNumber]",
         "SameSite": "String",
         "Secure": "String",
         "SetInJavaScript": "String",
         "Value": "String",
         "Version": "String"
       }
+    },
+    {
+      "key": "port_elements",
+      "kind": "value",
+      "value": [443]
     },
     {
       "key": "can_replay_comment_url",
@@ -57,5 +62,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "5331db1162b60ce8da3e5f76c16d2ad86a1d854f57ab753ce1d668ae4dfc2d6e"
+  "source_sha256": "e943892b904cea6e5766f6cc2054e4880cd3ac2012c25cb38ad5e5f9f602fe26"
 }

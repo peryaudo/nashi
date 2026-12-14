@@ -22,6 +22,16 @@
       "value": false
     },
     {
+      "key": "future_shortened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "future_near_400_days_from_creation",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "past_created",
       "kind": "value",
       "value": true
@@ -40,6 +50,76 @@
       "key": "past_session",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "past_shortened",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "past_near_400_days_from_creation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "year_2030_created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "year_2030_has_expiry",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "year_2030_matches_fixed_date",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "year_2030_session",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "year_2030_shortened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "year_2030_near_400_days_from_creation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "year_2100_created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "year_2100_has_expiry",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "year_2100_matches_fixed_date",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "year_2100_session",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "year_2100_shortened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "year_2100_near_400_days_from_creation",
+      "kind": "value",
+      "value": true
     },
     {
       "key": "text_created",
@@ -100,9 +180,14 @@
       "key": "missing_session",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "far_future_dates_share_ceiling",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "fc9b54d7c97fca53dcd7d87247e6493ac8f878d80be563491cc840040ca2a8be"
+  "source_sha256": "da68be02ab3f622aae20b855999d12a94fb360b595234c473265b65bcf9b969f"
 }
