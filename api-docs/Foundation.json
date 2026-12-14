@@ -61275,9 +61275,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/httpcookie",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_HTTPCookie",
-      "membersTranscribed": false
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookie"
     },
     {
       "name": "HTTPCookieStorage",
@@ -61294,9 +61293,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/httpcookiestorage",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_HTTPCookieStorage",
-      "membersTranscribed": false
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookieStorage"
     },
     {
       "name": "URLError",
@@ -81198,6 +81196,1638 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/sort(using:)",
       "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "HTTPCookie.init(properties:)",
+      "kind": "init",
+      "declaration": "init?(properties: [HTTPCookiePropertyKey : Any])",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie/init(properties:)",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookie_init_properties"
+    },
+    {
+      "name": "HTTPCookie.cookies(withResponseHeaderFields:for:)",
+      "kind": "method",
+      "declaration": "class func cookies(withResponseHeaderFields headerFields: [String : String], for URL: URL) -> [HTTPCookie]",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie/cookies(withresponseheaderfields:for:)",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookie_cookies_withResponseHeaderFields_for"
+    },
+    {
+      "name": "HTTPCookie.requestHeaderFields(with:)",
+      "kind": "method",
+      "declaration": "class func requestHeaderFields(with cookies: [HTTPCookie]) -> [String : String]",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie/requestheaderfields(with:)",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookie_requestHeaderFields_with"
+    },
+    {
+      "name": "HTTPCookie.domain",
+      "kind": "property",
+      "declaration": "var domain: String { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie/domain",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookie_domain"
+    },
+    {
+      "name": "HTTPCookie.path",
+      "kind": "property",
+      "declaration": "var path: String { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie/path",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookie_path"
+    },
+    {
+      "name": "HTTPCookie.portList",
+      "kind": "property",
+      "declaration": "var portList: [NSNumber]? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie/portlist",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookie_portList"
+    },
+    {
+      "name": "HTTPCookie.name",
+      "kind": "property",
+      "declaration": "var name: String { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie/name",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookie_name"
+    },
+    {
+      "name": "HTTPCookie.value",
+      "kind": "property",
+      "declaration": "var value: String { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie/value",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookie_value"
+    },
+    {
+      "name": "HTTPCookie.version",
+      "kind": "property",
+      "declaration": "var version: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie/version",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookie_version"
+    },
+    {
+      "name": "HTTPCookie.expiresDate",
+      "kind": "property",
+      "declaration": "var expiresDate: Date? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie/expiresdate",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookie_expiresDate"
+    },
+    {
+      "name": "HTTPCookie.isSessionOnly",
+      "kind": "property",
+      "declaration": "var isSessionOnly: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie/issessiononly",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookie_isSessionOnly"
+    },
+    {
+      "name": "HTTPCookie.isHTTPOnly",
+      "kind": "property",
+      "declaration": "var isHTTPOnly: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie/ishttponly",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookie_isHTTPOnly"
+    },
+    {
+      "name": "HTTPCookie.isSecure",
+      "kind": "property",
+      "declaration": "var isSecure: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie/issecure",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookie_isSecure"
+    },
+    {
+      "name": "HTTPCookie.sameSitePolicy",
+      "kind": "property",
+      "declaration": "var sameSitePolicy: HTTPCookieStringPolicy? { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie/samesitepolicy",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookie_sameSitePolicy"
+    },
+    {
+      "name": "HTTPCookie.properties",
+      "kind": "property",
+      "declaration": "var properties: [HTTPCookiePropertyKey : Any]? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie/properties",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookie_properties"
+    },
+    {
+      "name": "HTTPCookie.comment",
+      "kind": "property",
+      "declaration": "var comment: String? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie/comment",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookie_comment"
+    },
+    {
+      "name": "HTTPCookie.commentURL",
+      "kind": "property",
+      "declaration": "var commentURL: URL? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie/commenturl",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookie_commentURL"
+    },
+    {
+      "name": "HTTPCookie:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookie : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_HTTPCookie_CVarArg"
+    },
+    {
+      "name": "HTTPCookie:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookie : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_HTTPCookie_CustomDebugStringConvertible"
+    },
+    {
+      "name": "HTTPCookie:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookie : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_HTTPCookie_CustomStringConvertible"
+    },
+    {
+      "name": "HTTPCookie:Equatable",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookie : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_HTTPCookie_Equatable"
+    },
+    {
+      "name": "HTTPCookie:Hashable",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookie : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_HTTPCookie_Hashable"
+    },
+    {
+      "name": "HTTPCookie:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookie : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_HTTPCookie_NSObjectProtocol"
+    },
+    {
+      "name": "HTTPCookie:Sendable",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookie : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_HTTPCookie_Sendable"
+    },
+    {
+      "name": "HTTPCookie:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookie : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_HTTPCookie_SendableMetatype"
+    },
+    {
+      "name": "HTTPCookie.AcceptPolicy",
+      "kind": "enum",
+      "declaration": "enum AcceptPolicy",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie/acceptpolicy",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_type_HTTPCookie_AcceptPolicy"
+    },
+    {
+      "name": "HTTPCookie.AcceptPolicy.always",
+      "kind": "case",
+      "declaration": "case always",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie/acceptpolicy/always",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_AcceptPolicy_always"
+    },
+    {
+      "name": "HTTPCookie.AcceptPolicy.never",
+      "kind": "case",
+      "declaration": "case never",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie/acceptpolicy/never",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_AcceptPolicy_never"
+    },
+    {
+      "name": "HTTPCookie.AcceptPolicy.onlyFromMainDocumentDomain",
+      "kind": "case",
+      "declaration": "case onlyFromMainDocumentDomain",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie/acceptpolicy/onlyfrommaindocumentdomain",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_AcceptPolicy_onlyFromMainDocumentDomain"
+    },
+    {
+      "name": "HTTPCookie.AcceptPolicy.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie/acceptpolicy/init(rawvalue:)",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_AcceptPolicy_init_rawValue"
+    },
+    {
+      "name": "HTTPCookie.AcceptPolicy.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_AcceptPolicy_rawValue"
+    },
+    {
+      "name": "HTTPCookie.AcceptPolicy:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookie.AcceptPolicy : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie/acceptpolicy",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_AcceptPolicy_BitwiseCopyable"
+    },
+    {
+      "name": "HTTPCookie.AcceptPolicy:Equatable",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookie.AcceptPolicy : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie/acceptpolicy",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_AcceptPolicy_Equatable"
+    },
+    {
+      "name": "HTTPCookie.AcceptPolicy:Hashable",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookie.AcceptPolicy : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie/acceptpolicy",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_AcceptPolicy_Hashable"
+    },
+    {
+      "name": "HTTPCookie.AcceptPolicy:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookie.AcceptPolicy : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie/acceptpolicy",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_AcceptPolicy_RawRepresentable"
+    },
+    {
+      "name": "HTTPCookie.AcceptPolicy:Sendable",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookie.AcceptPolicy : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie/acceptpolicy",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_AcceptPolicy_Sendable"
+    },
+    {
+      "name": "HTTPCookie.AcceptPolicy:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookie.AcceptPolicy : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookie/acceptpolicy",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_AcceptPolicy_SendableMetatype"
+    },
+    {
+      "name": "HTTPCookieStringPolicy",
+      "kind": "struct",
+      "declaration": "struct HTTPCookieStringPolicy",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiestringpolicy",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_type_HTTPCookieStringPolicy"
+    },
+    {
+      "name": "HTTPCookieStringPolicy.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiestringpolicy/init(rawvalue:)",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookieStringPolicy_init_rawValue"
+    },
+    {
+      "name": "HTTPCookieStringPolicy.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: String { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookieStringPolicy_rawValue"
+    },
+    {
+      "name": "HTTPCookieStringPolicy.sameSiteStrict",
+      "kind": "property",
+      "declaration": "static let sameSiteStrict: HTTPCookieStringPolicy",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiestringpolicy/samesitestrict",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookieStringPolicy_sameSiteStrict"
+    },
+    {
+      "name": "HTTPCookieStringPolicy.sameSiteLax",
+      "kind": "property",
+      "declaration": "static let sameSiteLax: HTTPCookieStringPolicy",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiestringpolicy/samesitelax",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookieStringPolicy_sameSiteLax"
+    },
+    {
+      "name": "HTTPCookieStringPolicy:Equatable",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookieStringPolicy : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiestringpolicy",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_HTTPCookieStringPolicy_Equatable"
+    },
+    {
+      "name": "HTTPCookieStringPolicy:Hashable",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookieStringPolicy : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiestringpolicy",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_HTTPCookieStringPolicy_Hashable"
+    },
+    {
+      "name": "HTTPCookieStringPolicy:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookieStringPolicy : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiestringpolicy",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_HTTPCookieStringPolicy_RawRepresentable"
+    },
+    {
+      "name": "HTTPCookieStringPolicy:Sendable",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookieStringPolicy : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiestringpolicy",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_HTTPCookieStringPolicy_Sendable"
+    },
+    {
+      "name": "HTTPCookieStringPolicy:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookieStringPolicy : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiestringpolicy",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_HTTPCookieStringPolicy_SendableMetatype"
+    },
+    {
+      "name": "HTTPCookiePropertyKey",
+      "kind": "struct",
+      "declaration": "struct HTTPCookiePropertyKey",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiepropertykey",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_type_HTTPCookiePropertyKey"
+    },
+    {
+      "name": "HTTPCookiePropertyKey.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ rawValue: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiepropertykey/init(_:)",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookiePropertyKey_init"
+    },
+    {
+      "name": "HTTPCookiePropertyKey.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiepropertykey/init(rawvalue:)",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookiePropertyKey_init_rawValue"
+    },
+    {
+      "name": "HTTPCookiePropertyKey.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: String { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookiePropertyKey_rawValue"
+    },
+    {
+      "name": "HTTPCookiePropertyKey.comment",
+      "kind": "property",
+      "declaration": "static let comment: HTTPCookiePropertyKey",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiepropertykey/comment",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookiePropertyKey_comment"
+    },
+    {
+      "name": "HTTPCookiePropertyKey.commentURL",
+      "kind": "property",
+      "declaration": "static let commentURL: HTTPCookiePropertyKey",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiepropertykey/commenturl",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookiePropertyKey_commentURL"
+    },
+    {
+      "name": "HTTPCookiePropertyKey.discard",
+      "kind": "property",
+      "declaration": "static let discard: HTTPCookiePropertyKey",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiepropertykey/discard",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookiePropertyKey_discard"
+    },
+    {
+      "name": "HTTPCookiePropertyKey.domain",
+      "kind": "property",
+      "declaration": "static let domain: HTTPCookiePropertyKey",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiepropertykey/domain",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookiePropertyKey_domain"
+    },
+    {
+      "name": "HTTPCookiePropertyKey.expires",
+      "kind": "property",
+      "declaration": "static let expires: HTTPCookiePropertyKey",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiepropertykey/expires",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookiePropertyKey_expires"
+    },
+    {
+      "name": "HTTPCookiePropertyKey.maximumAge",
+      "kind": "property",
+      "declaration": "static let maximumAge: HTTPCookiePropertyKey",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiepropertykey/maximumage",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookiePropertyKey_maximumAge"
+    },
+    {
+      "name": "HTTPCookiePropertyKey.name",
+      "kind": "property",
+      "declaration": "static let name: HTTPCookiePropertyKey",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiepropertykey/name",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookiePropertyKey_name"
+    },
+    {
+      "name": "HTTPCookiePropertyKey.originURL",
+      "kind": "property",
+      "declaration": "static let originURL: HTTPCookiePropertyKey",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiepropertykey/originurl",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookiePropertyKey_originURL"
+    },
+    {
+      "name": "HTTPCookiePropertyKey.path",
+      "kind": "property",
+      "declaration": "static let path: HTTPCookiePropertyKey",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiepropertykey/path",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookiePropertyKey_path"
+    },
+    {
+      "name": "HTTPCookiePropertyKey.port",
+      "kind": "property",
+      "declaration": "static let port: HTTPCookiePropertyKey",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiepropertykey/port",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookiePropertyKey_port"
+    },
+    {
+      "name": "HTTPCookiePropertyKey.sameSitePolicy",
+      "kind": "property",
+      "declaration": "static let sameSitePolicy: HTTPCookiePropertyKey",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiepropertykey/samesitepolicy",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookiePropertyKey_sameSitePolicy"
+    },
+    {
+      "name": "HTTPCookiePropertyKey.secure",
+      "kind": "property",
+      "declaration": "static let secure: HTTPCookiePropertyKey",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiepropertykey/secure",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookiePropertyKey_secure"
+    },
+    {
+      "name": "HTTPCookiePropertyKey.value",
+      "kind": "property",
+      "declaration": "static let value: HTTPCookiePropertyKey",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiepropertykey/value",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookiePropertyKey_value"
+    },
+    {
+      "name": "HTTPCookiePropertyKey.version",
+      "kind": "property",
+      "declaration": "static let version: HTTPCookiePropertyKey",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiepropertykey/version",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookiePropertyKey_version"
+    },
+    {
+      "name": "HTTPCookiePropertyKey.setByJavaScript",
+      "kind": "property",
+      "declaration": "static let setByJavaScript: HTTPCookiePropertyKey",
+      "availability": {
+        "iOS": "18.2",
+        "iPadOS": "18.2",
+        "macCatalyst": "18.2",
+        "macOS": "15.2",
+        "tvOS": "18.2",
+        "visionOS": "2.2",
+        "watchOS": "11.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiepropertykey/setbyjavascript",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookiePropertyKey_setByJavaScript"
+    },
+    {
+      "name": "HTTPCookiePropertyKey:Equatable",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookiePropertyKey : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiepropertykey",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_HTTPCookiePropertyKey_Equatable"
+    },
+    {
+      "name": "HTTPCookiePropertyKey:Hashable",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookiePropertyKey : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiepropertykey",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_HTTPCookiePropertyKey_Hashable"
+    },
+    {
+      "name": "HTTPCookiePropertyKey:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookiePropertyKey : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiepropertykey",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_HTTPCookiePropertyKey_RawRepresentable"
+    },
+    {
+      "name": "HTTPCookiePropertyKey:Sendable",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookiePropertyKey : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiepropertykey",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_HTTPCookiePropertyKey_Sendable"
+    },
+    {
+      "name": "HTTPCookiePropertyKey:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookiePropertyKey : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiepropertykey",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_HTTPCookiePropertyKey_SendableMetatype"
+    },
+    {
+      "name": "HTTPCookieStorage.shared",
+      "kind": "property",
+      "declaration": "class var shared: HTTPCookieStorage { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiestorage/shared",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookieStorage_shared"
+    },
+    {
+      "name": "HTTPCookieStorage.cookieAcceptPolicy",
+      "kind": "property",
+      "declaration": "var cookieAcceptPolicy: HTTPCookie.AcceptPolicy { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiestorage/cookieacceptpolicy",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookieStorage_cookieAcceptPolicy"
+    },
+    {
+      "name": "HTTPCookieStorage.setCookie(_:)",
+      "kind": "method",
+      "declaration": "func setCookie(_ cookie: HTTPCookie)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiestorage/setcookie(_:)",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookieStorage_setCookie"
+    },
+    {
+      "name": "HTTPCookieStorage.deleteCookie(_:)",
+      "kind": "method",
+      "declaration": "func deleteCookie(_ cookie: HTTPCookie)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiestorage/deletecookie(_:)",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookieStorage_deleteCookie"
+    },
+    {
+      "name": "HTTPCookieStorage.removeCookies(since:)",
+      "kind": "method",
+      "declaration": "func removeCookies(since date: Date)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiestorage/removecookies(since:)",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookieStorage_removeCookies_since"
+    },
+    {
+      "name": "HTTPCookieStorage.setCookies(_:for:mainDocumentURL:)",
+      "kind": "method",
+      "declaration": "func setCookies(_ cookies: [HTTPCookie], for URL: URL?, mainDocumentURL: URL?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiestorage/setcookies(_:for:maindocumenturl:)",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookieStorage_setCookies_for_mainDocumentURL"
+    },
+    {
+      "name": "HTTPCookieStorage.cookies",
+      "kind": "property",
+      "declaration": "var cookies: [HTTPCookie]? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiestorage/cookies",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookieStorage_cookies"
+    },
+    {
+      "name": "HTTPCookieStorage.cookies(for:)",
+      "kind": "method",
+      "declaration": "func cookies(for URL: URL) -> [HTTPCookie]?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiestorage/cookies(for:)",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookieStorage_cookies_for"
+    },
+    {
+      "name": "HTTPCookieStorage.sortedCookies(using:)",
+      "kind": "method",
+      "declaration": "func sortedCookies(using sortOrder: [NSSortDescriptor]) -> [HTTPCookie]",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiestorage/sortedcookies(using:)",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookieStorage_sortedCookies_using"
+    },
+    {
+      "name": "HTTPCookieStorage:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookieStorage : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiestorage",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_HTTPCookieStorage_CVarArg"
+    },
+    {
+      "name": "HTTPCookieStorage:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookieStorage : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiestorage",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_HTTPCookieStorage_CustomDebugStringConvertible"
+    },
+    {
+      "name": "HTTPCookieStorage:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookieStorage : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiestorage",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_HTTPCookieStorage_CustomStringConvertible"
+    },
+    {
+      "name": "HTTPCookieStorage:Equatable",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookieStorage : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiestorage",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_HTTPCookieStorage_Equatable"
+    },
+    {
+      "name": "HTTPCookieStorage:Hashable",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookieStorage : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiestorage",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_HTTPCookieStorage_Hashable"
+    },
+    {
+      "name": "HTTPCookieStorage:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookieStorage : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiestorage",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_HTTPCookieStorage_NSObjectProtocol"
+    },
+    {
+      "name": "HTTPCookieStorage:Sendable",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookieStorage : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiestorage",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_HTTPCookieStorage_Sendable"
+    },
+    {
+      "name": "HTTPCookieStorage:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension HTTPCookieStorage : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpcookiestorage",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_conforms_HTTPCookieStorage_SendableMetatype"
+    },
+    {
+      "name": "NSNotification.Name.NSHTTPCookieManagerCookiesChanged",
+      "kind": "property",
+      "declaration": "static let NSHTTPCookieManagerCookiesChanged: NSNotification.Name",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct/nshttpcookiemanagercookieschanged",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_Name_NSHTTPCookieManagerCookiesChanged"
+    },
+    {
+      "name": "NSNotification.Name.NSHTTPCookieManagerAcceptPolicyChanged",
+      "kind": "property",
+      "declaration": "static let NSHTTPCookieManagerAcceptPolicyChanged: NSNotification.Name",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct/nshttpcookiemanageracceptpolicychanged",
+      "area": "Foundation/HTTPCookie",
+      "compileProbe": "Foundation/HTTPCookie/compile_Name_NSHTTPCookieManagerAcceptPolicyChanged"
     }
   ]
 }
