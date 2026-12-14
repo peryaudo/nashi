@@ -247,7 +247,9 @@ The search paths
   with local plus system, user plus network, user plus system, network plus system,
   and the explicit union of the four public domain bits. These cases distinguish
   the system result lists selected with and without the local bit, and compare the
-  explicit four-bit union with the separate `allDomainsMask` case.
+  explicit four-bit union with the separate `allDomainsMask` case. The public paired-domain
+  probes add local plus network for every directory, and user plus system and user plus local
+  for the remaining directories.
 - U8. `NSSearchPathForDirectoriesInDomains` over the same table, with `expandTilde` true and
   false: the recorded strings. With false in the user domain, is the answer `"~/Documents"`, the
   expanded path, or something else? With true, does every answer equal the `path` of the
@@ -369,9 +371,9 @@ same domain. The public `url_property_caches` probe records the corresponding ge
 ## Probe coverage
 
 The public tables cover U7–U10. For partial masks, the public URL and string probes record
-ordered results for the five masks listed in U7. The holdout exercises the same
-search-path behavior with other directory and mask inputs, initializer parity with a non-nil reference for ordinary lookups,
-replacement-directory creation with a different reference parent, and unentitled app-group
+ordered results for the masks and directories listed in U7. The holdout exercises the same
+search-path behavior across directory and mask inputs, initializer parity with a non-nil
+reference for ordinary lookups, replacement-directory creation with a different reference parent, and unentitled app-group
 lookup with different identifiers. Oracle feedback for this area is under
 `conformance/goldens/_holdout/`.
 
@@ -398,12 +400,9 @@ leading tilde for U8 and replaces username components outside the home.
   on the target for every domain and either `create` value. U7 and U10 record
   the plain lookups. A probe using a reference inside the sandbox can record
   the returned URL, error or process exit for the separate trash route.
-- Partial masks are implemented for the five directories and exact masks in the
-  public partial-mask and system-combination goldens. Other directory and mask
-  combinations are unimplemented. To extend the table, probe each missing mask
-  directly, including user plus local plus system, and record the ordered URL and
-  both string lists. The empty mask, four single masks and `allDomainsMask`
-  continue to use the main table.
+- Partial masks outside the U7 table, such as user plus local plus system, have
+  no public oracle record. The new paired-domain cases in U7 await their first
+  oracle run.
 - For a supported partial mask, a single-result lookup selects the first
   enumerated path following D17. The partial-mask probes record enumeration.
   A single-result probe can compare the selected path and error with the
