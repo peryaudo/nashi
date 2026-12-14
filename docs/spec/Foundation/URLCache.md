@@ -273,15 +273,16 @@ in this area.
 - O13: `remove_all` and `remove_all_empty` record no hits and zero usage after clearing.
 - O14: The `remove_since_*` goldens preserve both entries and their usage even for dates
   before storage and for the tested HTTP Date header. This differs from D10 for those entries.
-  Nashi applies the date cutoff to its disk records and reports the sum of their sizes.
-  The O5 observation records zero disk usage after direct storage.
+  Nashi keeps direct stores in memory, so date-based removal leaves these entries in place
+  and disk usage stays zero, as observed in O5 and the date-removal probes.
 - O15: The `shrink_memory_*` goldens retain entries and usage after a reduction, including
   to zero, contrary to D12. The `shrink_disk_*` goldens start and finish with no hits or usage.
 - O16: `directory_reopen` records misses in all caches, including the original disk-only cache.
   `directory_reopen_after_hit` records a writer hit, a hit in a second cache created before the
   store, and a hit in a cache reopened after the writer is released. All three use the same
-  explicit directory in one process. These observations do not establish what makes the entry
-  visible. The oracle quarantine for `directory_visibility_first_lookup` says three runs did
+  explicit directory in one process. In `directory_visibility_after_run_loop`, the reader
+  retrieves the stored payload after a run-loop turn without a writer lookup. These
+  observations leave immediate visibility unsettled. The oracle quarantine for `directory_visibility_first_lookup` says three runs did
   not agree. That probe recorded immediate visibility and disk state together, so the
   disagreement does not identify which observation varied.
 - O17: The `response_*` constructor goldens preserve response identity and data, distinguish
@@ -298,10 +299,10 @@ in this area.
 - Compare consecutive inserts whose total size exceeds capacity, replacement with a larger
   response and lookups before subsequent inserts to determine eviction. The implementation
   rejects inserts that exceed the remaining budget.
-- `directory_visibility_after_run_loop` awaits an oracle result. It checks whether a second
-  cache can retrieve an allowed response after a bounded run-loop turn with the writer still
-  alive and without any lookup by the writer. It records only whether the reader gets the
-  stored payload.
+- The exact publication point remains unsettled. For an allowed response that fits in memory,
+  a second cache over the same explicit directory could record just the returned payload
+  immediately after the store, before either a writer lookup or a run-loop turn. Nashi
+  publishes eligible entries to its in-process directory table as part of the store.
 - Cross-process persistence remains open. The probe interface executes a recorder callback
   inside the iOS test app. Checking persistence requires the oracle runner to launch a second
   process with access to the first launch's cache directory and carry the result back.
