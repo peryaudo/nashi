@@ -253,7 +253,10 @@ Storage policy (D-policy and its case pages)
   `property_remove_absent` and `property_remove_present` preserve unrelated values.
   `property_copies` preserves properties through bridging and both kinds of copy.
   `property_equality` records unequal requests with equal object hashes when one request has an
-  extra property. `property_archive_secure_string` and `property_archive_nonsecure_string`
+  extra property. `property_equality_custom_payload` compares otherwise identical requests with
+  distinct NSObject values under the same property key. The values implement equality and
+  hashing by payload. The requests compare equal for matching payloads and unequal for
+  differing payloads. `property_archive_secure_string` and `property_archive_nonsecure_string`
   preserve the string. `property_archive_secure_object` and `property_archive_nonsecure_object`
   successfully round-trip the request and drop the non-coding object.
   `property_archive_secure_coding_value` drops the tested custom NSSecureCoding object
@@ -331,10 +334,3 @@ them, each by a session whose configuration's `protocolClasses` holds a probe su
   made, and `init(task:cachedResponse:client:)` (U9).
 - N11. Challenges (C7).
 - N12. The class and identity of the client object the session passes.
-
-## Direct-call question awaiting an oracle answer
-
-- U5. `property_equality_custom_payload` compares otherwise identical requests holding
-  distinct NSObject property values under the same key. The objects implement equality
-  and hashing by payload. The probe records request equality for matching and differing
-  payloads to distinguish identity comparison, value comparison and ignored properties.
