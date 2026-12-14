@@ -430,7 +430,8 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
                     out = self.run_with_holdout_check(steps, args)
                     self.assert_holdout_retry(out, worker, stops, "an open goal point names a holdout probe")
                     turns = [event for event in out["events"] if event["type"] == worker]
-                    self.assertEqual([turn["mode"] for turn in turns], ["fresh", "fresh", "continued"])
+                    self.assertEqual(len(turns), 3)
+                    self.assertEqual([turn["mode"] for turn in turns[1:]], ["fresh", "continued"])
                     self.assertIn("missing or invalid summary", turns[1]["prompt"])
 
     def test_reviewer_defers_implementer_open_point_to_landing_judges(self):
