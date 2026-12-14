@@ -44,12 +44,13 @@ A tick (every NASHI_DISPATCH_TICK_S seconds, default 20):
     Otherwise, every 24 hours (NASHI_DISPATCH_PLANNER_REVIEW_S), give it the daily review
     with all waiting results and stuck lines. The interval runs from the last review start,
     or the first planning tick. A failed review is due again when the planner hold ends.
-    When idle, give it all waiting results and stuck lines if results are waiting or BACKLOG.md
-    changed since its last backlog pass. Otherwise batch results with the stuck lines when the
-    oldest result has waited three hours (NASHI_DISPATCH_PLANNER_BATCH_S). A runnable item waiting
+    When starved (no runnable items outside permanent holds), give it all waiting results and
+    stuck lines if results are waiting or BACKLOG.md changed since its last backlog pass.
+    Otherwise batch results with the stuck lines when the oldest result has waited three
+    hours (NASHI_DISPATCH_PLANNER_BATCH_S). A runnable item waiting
     to retry still counts as work, a cancelled item does not. The failed planner hold still applies.
     The planner-started event records the cause (review for the daily review). Status shows the
-    result count, batch due time, last review start, next review due time and last review answer line.
+    starvation state, planner decision, result count, batch due time and daily review details.
 
 State, under harness/state/ (not in git): dispatch/{pid, control.json, memory.json, inbox.jsonl,
 events.jsonl, daemon.log} and runs/<slug>/ of each run (harness/run-flow), moved to history/ once
@@ -392,7 +393,7 @@ class Loop:
                     review.pop("retry_since", None)
                 else:
                     review["retry_since"] = meta["review_since"]
-                self.save()
+            self.save()
             event("planner-ended", ok=bool(ok), answer=answer_line[-600:])
             return True
         item = meta["id"]
@@ -517,21 +518,14 @@ class Loop:
             return
         with control_lock():
             inbox = self.inbox() or []
-        idle = not live and all(holds.get(item["id"], 0) >= FOREVER for item in work["runnable"])
+        starved = work_starved(work, holds)
         requests = [line for line in inbox if "request" in line]
         results = [line for line in inbox if "forPlanner" in line]
-        due = planner_batch_due(results)
-        if requests:
-            cause = "request"
-            results = []
-        elif now >= planner_review_due(self.memory):
-            cause = "review"
-        elif idle and (results or self.memory.get("planned_at") != work["backlog_hash"]):
-            cause = "idle"
-        elif due is not None and now >= due:
-            cause = "batch"
-        else:
+        cause = planner_decision(self.memory, work, starved, bool(requests), results, now)
+        if cause in ("waiting-for-batch", "nothing-new"):
             return
+        if cause == "request":
+            results = []
 
         parts = ["Decide what BACKLOG.md needs now, write it, and commit. "
                  "Keep bookkeeping out of goal text. A changed goal starts the flow from its first phase."]
@@ -552,8 +546,9 @@ class Loop:
                 parts.append("Results of runs that are yours to turn into work:\n" + "\n".join(json.dumps(line) for line in results))
             if work["stuck"]:
                 parts.append("Stuck items:\n" + "\n".join(work["stuck"]))
-            if idle:
-                parts.append("The backlog has no runnable item.")
+            if starved:
+                parts.append("Every runnable item is held until released." if work["runnable"]
+                             else "The backlog has no runnable item.")
         task = "\n\n".join(parts) + "\nITEM: backlog\n"
         command = 'harness/agent-run planner; echo $? > "$NASHI_RUN_DIR/exit"'
         meta = {"flow": PLANNER, "id": "backlog", "exit_file": True, "cause": cause,
@@ -565,7 +560,7 @@ class Loop:
             review["started"] = now
             review.pop("retry_since", None)
             self.save()
-        event("planner-started", pid=pid, cause=cause, requests=len(requests), results=len(results), idle=idle)
+        event("planner-started", pid=pid, cause=cause, requests=len(requests), results=len(results), starved=starved)
 
     def tick(self):
         os.makedirs(RUNS, exist_ok=True)
@@ -729,6 +724,24 @@ def update_control(change):
         control = read_json(path("control.json"), {})
         change(control)
         write_json(path("control.json"), control)
+
+
+def work_starved(work, holds):
+    return all(holds.get(item["id"], 0) >= FOREVER for item in work["runnable"])
+
+
+def planner_decision(memory, work, starved, requested, results, now):
+    if requested:
+        return "request"
+    review_due = planner_review_due(memory)
+    if review_due is not None and now >= review_due:
+        return "review"
+    if starved and (results or memory.get("planned_at") != work["backlog_hash"]):
+        return "starved"
+    due = planner_batch_due(results)
+    if due is not None:
+        return "batch" if now >= due else "waiting-for-batch"
+    return "nothing-new"
 
 
 def planner_batch_due(results):
@@ -1053,6 +1066,16 @@ def status(as_json):
     due = planner_batch_due(results)
     review = memory.get("planner_review", {})
     review_due = planner_review_due(memory)
+    holds = memory.get("hold", {})
+    starved = work_starved(work, holds)
+    if any(run["flow"] == PLANNER and run["alive"] for run in running):
+        decision = "running"
+    elif d["paused"]:
+        decision = "paused"
+    elif holds.get(PLANNER, 0) > now:
+        decision = "held"
+    else:
+        decision = planner_decision(memory, work, starved, any("request" in line for line in inbox), results, now)
     answer = {
         "dispatcher": d,
         "load": read_json_text(tool("tools/load").stdout),
@@ -1061,6 +1084,8 @@ def status(as_json):
         "held": {item: ("until released" if until >= FOREVER else time.strftime("%H:%M", time.localtime(until)))
                  for item, until in memory.get("hold", {}).items() if until > now},
         "stuck": [line[:240] for line in work["stuck"]],
+        "starved": starved,
+        "planner_decision": decision,
         "planner_inbox": len(inbox),
         "planner_results": len(results),
         "planner_batch_due": due,
@@ -1086,6 +1111,7 @@ def status(as_json):
     print("runnable: %s" % (", ".join(answer["runnable"]) or "none"))
     if answer["held"]:
         print("held: %s" % ", ".join("%s (%s)" % pair for pair in answer["held"].items()))
+    print("starved: %s   planner decision: %s" % ("yes" if starved else "no", decision))
     print("stuck: %d   planner inbox: %d" % (len(answer["stuck"]), answer["planner_inbox"]))
     due_text = "now" if due is not None and due <= now else status_time(due)
     print("planner results: %d   batch due: %s" % (len(results), due_text))

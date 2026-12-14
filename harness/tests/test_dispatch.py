@@ -199,11 +199,12 @@ elif role == "probe-author" and "--schema" in sys.argv:
         answer["alreadyAnswered"] = how["alreadyAnswered"]
     emit(answer)
 elif role == "planner":
-    if how.get("add"):
+    addition = how.get("addForRequest") if "The human asks:" in task.splitlines() else None
+    if addition:
         with open(os.path.join(root, "BACKLOG.md"), "a") as f:
-            f.write(how["add"] + "\n")
+            f.write(addition + "\n")
         subprocess.run([os.path.join(root, "harness", "commit-main"), "BACKLOG.md", "-m", "plan"], check=True)
-    print(json.dumps("added: " + (how.get("add") or "nothing")))
+    print(json.dumps("added: " + (addition or "nothing")))
 else:
     print(json.dumps("done"))
 '''
@@ -4604,6 +4605,7 @@ class CommittedBacklogTest(Scratch):
             "runs": [{"item": "A/Ended", "flow": "fix", "alive": False, "minutes": 0,
                       "phase": "Review", "last": "t done", "ended_unrecorded": True}],
             "runnable": [ITEM], "held": {ITEM: "until released"}, "stuck": [],
+            "starved": True, "planner_decision": "paused",
             "planner_inbox": 0, "planner_results": 0, "planner_batch_due": None,
             "planner_review_started": None, "planner_review_due": None, "planner_review_answer": None,
             "events": [], "flaky_tests": [], "flaky_probes": [],
@@ -4769,10 +4771,10 @@ class PlannerBatchTest(Scratch):
             self.dispatcher.add_inbox(entry)
         return self.loop.inbox()[-1]
 
-    def plan(self, idle=False, planner_running=False):
+    def plan(self, idle=False, planner_running=False, worker_running=True):
         d = self.dispatcher
         work = dict(self.work, runnable=[]) if idle else self.work
-        live = set() if idle else {"worker"}
+        live = {"worker"} if worker_running else set()
         if planner_running:
             live.add(d.PLANNER)
         with patch.object(d.time, "time", return_value=self.now), patch.object(d, "start", return_value=123) as start:
@@ -4919,7 +4921,48 @@ class PlannerBatchTest(Scratch):
     def test_idle_starts_with_all_results_even_if_the_backlog_hash_matches(self):
         first = self.queue({"from": "stuck", "forPlanner": {"status": "stuck"}})
         second = self.queue({"from": "nightly", "forPlanner": {"status": "failed"}})
-        self.assert_plan(self.plan(idle=True), "idle", results=[first, second])
+        self.assert_plan(self.plan(idle=True, worker_running=False), "starved", results=[first, second])
+
+    def test_starved_with_a_live_worker_starts_once_with_all_waiting_results(self):
+        first = self.queue({"from": "stuck", "forPlanner": {"status": "stuck"}})
+        second = self.queue({"from": "nightly", "forPlanner": {"status": "failed"}})
+        meta = self.assert_plan(self.plan(idle=True), "starved", results=[first, second])
+        self.assertTrue(self.events()[-1]["starved"])
+        self.plan(idle=True, planner_running=True).assert_not_called()
+        self.finish(meta, 0)
+        self.assertEqual(self.loop.inbox(), [])
+        self.loop = self.dispatcher.Loop()
+        self.plan(idle=True).assert_not_called()
+
+    def test_starved_with_a_live_worker_starts_for_a_changed_backlog_without_results(self):
+        self.plan(idle=True).assert_not_called()
+        Path(self.root, "BACKLOG.md").write_text(self.stuck + "\n")
+        self.commit_backlog()
+        self.work = self.dispatcher.next_work()
+        self.assert_plan(self.plan(idle=True), "starved")
+
+    def test_status_shows_starvation_and_planner_decisions_with_a_live_worker(self):
+        run = Path(self.dispatcher.RUNS, "worker")
+        write(run / "meta.json", json.dumps(dict(id="Foundation/Worker", flow="fix", pid=os.getpid())))
+        self.loop.save()
+        self.now = time.time()
+        self.queue({"from": "nightly", "forPlanner": {"status": "failed"}})
+
+        def assert_status(starved, decision):
+            status = self.dispatch("status", "--json")
+            self.assertEqual(status.returncode, 0, status.stderr)
+            snapshot = json.loads(status.stdout)
+            self.assertEqual([(run["item"], run["alive"]) for run in snapshot["runs"]],
+                             [("Foundation/Worker", True)])
+            self.assertEqual((snapshot["starved"], snapshot["planner_decision"]), (starved, decision))
+
+        assert_status(False, "waiting-for-batch")
+        Path(self.root, "BACKLOG.md").write_text(self.stuck + "\n")
+        self.commit_backlog()
+        self.work = self.dispatcher.next_work()
+        assert_status(True, "starved")
+        self.finish(self.assert_plan(self.plan(), "starved", results=self.loop.inbox()), 0)
+        assert_status(True, "nothing-new")
 
     def test_request_has_priority_over_due_results(self):
         result = self.queue({"from": "stuck", "forPlanner": {"status": "stuck"}}, self.batch_age)
@@ -5004,7 +5047,7 @@ class PlannerBatchTest(Scratch):
         write(target, "preserve")
         inbox.symlink_to(target.name)
         self.loop.memory.pop("planned_at")
-        meta = self.assert_plan(self.plan(idle=True), "idle")
+        meta = self.assert_plan(self.plan(idle=True, worker_running=False), "starved")
         self.finish(meta, 0)
 
         self.assertTrue(inbox.is_symlink())
@@ -5071,16 +5114,16 @@ class NightlyHoldTest(Scratch):
         if status is not None:
             write(run / "result.json", json.dumps({"item": item, "status": status, "reason": reason}))
 
-    def test_failed_run_is_held_an_hour_and_does_not_hide_idle_from_the_planner(self):
+    def test_failed_run_is_held_an_hour_and_does_not_hide_starvation_from_the_planner(self):
         self.ended("failed", "record refused")
         start = self.tick(["_planner"])
-        self.assertTrue(self.events()[-1]["idle"])
+        self.assertTrue(self.events()[-1]["starved"])
         entry, = self.dispatcher.Loop().inbox()
         self.assertEqual(entry["forPlanner"]["reason"], "record refused")
         self.assertIn(json.dumps(entry), start.call_args.kwargs["stdin"].splitlines())
         self.dispatcher.Loop().write_inbox([])
         self.tick(["_planner"], 3599)
-        self.tick(["nightly"], 1)
+        self.tick(["nightly", "_planner"], 1)
 
     def test_missing_result_also_holds_and_reports_a_reason(self):
         self.ended(None)
@@ -5088,13 +5131,13 @@ class NightlyHoldTest(Scratch):
         self.tick(["_planner"], 3599)
         entry, = self.dispatcher.Loop().inbox()
         self.assertEqual(entry["forPlanner"]["reason"], "the run ended without a result")
-        self.tick(["nightly"], 1)
+        self.tick(["nightly", "_planner"], 1)
 
     def three_failures(self):
         for day in (12, 13, 14):
             self.ended("failed", f"failure {day}", f"2026-12-{day}")
             self.tick(["_planner"])
-            self.tick(["_planner"] if day == 14 else ["nightly"], 3600)
+            self.tick(["_planner"] if day == 14 else ["nightly", "_planner"], 3600)
         self.tick(["_planner"], 86400)
         self.assertEqual([line["forPlanner"]["reason"] for line in self.dispatcher.Loop().inbox()],
                          ["failure 12", "failure 13", "failure 14"])
@@ -5116,9 +5159,9 @@ class NightlyHoldTest(Scratch):
         for reason in ("first", "second"):
             self.ended("failed", reason)
             self.tick(["_planner"])
-            self.tick(["nightly"], 3600)
+            self.tick(["nightly", "_planner"], 3600)
         self.ended(verdict)
-        self.tick(["nightly"])
+        self.tick(["nightly", "_planner"])
         self.ended("failed", "again")
         self.tick(["_planner"])
         self.tick(["nightly", "_planner"], 3600)
@@ -5502,6 +5545,10 @@ with open(".git/writers", "a") as log:
             self.assertTrue((run / "log").read_bytes())
             self.assertGreater(int((run / "pid").read_text()), 0)
             self.assertTrue(list(run.glob("*.out")))
+            dispatcher = self.load_script("tools/dispatch")
+            loop = dispatcher.Loop()
+            loop.memory["planned_at"] = dispatcher.next_work()["backlog_hash"]
+            loop.save()
             self.start()
             ended = self.wait_for(lambda e: e["event"] == "item-ended")
             self.assertEqual((ended["item"], ended["status"]), (ITEM, "landed"))
@@ -5619,7 +5666,7 @@ echo '%s' > "$NASHI_RUN_DIR/result.json"
     def test_a_request_of_the_human_reaches_the_planner_and_its_item_runs(self):
         write(os.path.join(self.root, "BACKLOG.md"), "# Backlog\n")
         git(self.root, "commit", "-q", "-am", "empty")
-        self.scenario({"planner": {"add": LINE}})
+        self.scenario({"planner": {"addForRequest": LINE}})
         self.assertEqual(self.dispatch("plan", "queue", "the", "demo").returncode, 0)
         self.start()
         ended = self.wait_for(lambda e: e["event"] == "item-ended")

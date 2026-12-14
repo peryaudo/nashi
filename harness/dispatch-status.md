@@ -25,6 +25,10 @@ without consulting the queue, processes or load itself.
   `planner_inbox` is the integer count of pending entries. `planner_results`
   counts the results in that inbox. `planner_batch_due` is the Unix timestamp
   at which the oldest result reaches the batch age, or null with no results.
+- `starved` is true when the runnable queue is empty or every runnable item
+  is held until released. `planner_decision` gives the current scheduling
+  reason. It is `running`, `paused`, `held`, `waiting-for-batch`,
+  `nothing-new`, or a start cause listed below.
 - `planner_review_started` is the Unix timestamp of the last daily review
   start, or null before the first review. `planner_review_due` is the Unix
   timestamp of the next review deadline, or null before the first planning
@@ -40,23 +44,26 @@ without consulting the queue, processes or load itself.
 
 Each inbox entry records its arrival time. On the next eligible tick a human
 request takes priority and the planner receives only requests. A successful
-request run removes only the requests it received. When idle, the dispatcher
+request run removes only the requests it received. When starved, the dispatcher
 starts the planner if results are waiting or the committed backlog changed since
-the last backlog pass. An idle run gets all waiting results and stuck lines.
-While busy, the dispatcher hands over all results and stuck lines together once
-the oldest result has waited three hours. Set `NASHI_DISPATCH_PLANNER_BATCH_S`
+the last backlog pass, even while other runs are active. A starvation run gets
+all waiting results and stuck lines. A temporary hold still counts as runnable
+work. While runnable work exists, the dispatcher hands over all results and
+stuck lines together once the oldest result has waited three hours.
+Set `NASHI_DISPATCH_PLANNER_BATCH_S`
 to override that age in seconds. Results queued before arrival times were
 recorded are due immediately. Stuck items stay parked with their `[!]` lines
 until the planner decides on them. The failed planner hold applies to every
-cause. After requests and before idle or batch work, the dispatcher starts a
+cause. After requests and before starvation or batch work, the dispatcher starts a
 daily review with every waiting result and the stuck lines. It is due 24 hours
 after the last review started, or 24 hours after the first planning tick if
 there has been no review. The times survive dispatcher restarts.
 `NASHI_DISPATCH_PLANNER_REVIEW_S` overrides the interval in seconds. A failed
 review retries the same period when the planner hold ends. The `planner-started`
-event records `cause` as `request`, `review`, `idle` or `batch`. Text status
-shows the waiting result count, batch due time, last review start, next review
-due time and last review answer line.
+event records `cause` as `request`, `review`, `starved` or `batch`, along with
+the `starved` flag. Text status shows the starvation state, planner decision,
+waiting result count, batch due time, last review start, next review due time
+and last review answer line.
 
 The profiler omits the cgroup, events and log lines and sends only the count of stuck
 items. Its timestamps record when each attempt finished.
