@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLCredential/a_restore_challenge_error_user_info_floating_point",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userInfoJSON",
+      "kind": "value",
+      "value": "{\"delay\":1.5}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2ea216bb2df4df30a8d4c9b80f027fba119d1499d5ef97f7ac5f73f13554a48"
+}

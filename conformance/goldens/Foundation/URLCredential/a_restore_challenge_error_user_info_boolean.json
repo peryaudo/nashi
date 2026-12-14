@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLCredential/a_restore_challenge_error_user_info_boolean",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userInfoJSON",
+      "kind": "value",
+      "value": "{\"retry\":true}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6d273309d10f49e7598ed64e75d2ca41f8a79a46444d661a64fe351039ffd16"
+}
