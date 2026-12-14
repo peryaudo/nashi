@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSAttributedString/w12_admission_scope_manual_root_array_other",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error_domain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error_code",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bddc24241b2a0adf26a878b5eb42f3dd03b335b17bef02fd93744986e3e10f46"
+}

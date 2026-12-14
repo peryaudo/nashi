@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSAttributedString/w12_admission_scope_counted_set_two_links",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": "error"
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 4864
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9a63e797c270aabb41f3c0f0370de736e797d3d658e427517b4935d9ec92630"
+}

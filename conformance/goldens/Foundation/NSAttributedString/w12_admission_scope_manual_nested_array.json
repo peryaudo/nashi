@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSAttributedString/w12_admission_scope_manual_nested_array",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error_domain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error_code",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "member_decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "member_mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "member_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41f1cfb706f0c6dd5742891060886e8b29fb3298d60596564a9277c0263beb2c"
+}
