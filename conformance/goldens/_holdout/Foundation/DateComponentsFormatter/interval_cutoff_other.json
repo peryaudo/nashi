@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/interval_cutoff_other",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["184,342,309d", "184,342,309d", "184,342,309d", "0h"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92b7e0105755527ab2c15068054f1b88b767df63cd184cec59dc98c03d630ef0"
+}

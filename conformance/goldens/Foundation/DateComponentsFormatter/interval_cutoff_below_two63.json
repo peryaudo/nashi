@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/interval_cutoff_below_two63",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["184,342,309d", "184,342,309d", "184,342,309d", "184,342,309d", "184,342,309d", "184,342,309d", "184,342,309d", "184,342,309d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed9e00c1b37bc73c7c708f36d39176d28a469ca073fcc10081b16d06c8e41750"
+}

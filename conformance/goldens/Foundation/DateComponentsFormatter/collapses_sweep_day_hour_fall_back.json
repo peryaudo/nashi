@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_sweep_day_hour_fall_back",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["20h", "21h", "22h", "23h", "24h", "25h", "26h", "27h", "1d 3h", "1d 4h", "1d 5h", "1d 6h", "1d 7h", "1d 8h", "1d 9h", "1d 10h", "1d 11h", "1d 12h", "1d 13h", "1d 14h", "1d 15h", "1d 16h", "1d 17h", "1d 18h", "1d 19h", "1d 20h", "1d 21h", "47h", "48h", "2d", "2d 1h", "2d 2h", "2d 3h", "2d 4h", "2d 5h"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b197ee6d487b03806d826441a63cdefa4c3d04665acee2092f232f34e34190f"
+}

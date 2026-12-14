@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/language_list_he_IL_abbreviated_pairs",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["3 י׳ ו4 שע׳", "שעתיים ו5 דק׳", "7 דק׳ ו9 שנ׳", "5 ש′ ו6 ח׳", "4 ח׳ ו3 י׳", "2 שבועות ו3 י׳", "3 י׳, 4 שע׳ ו5 דק׳"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20063d0a2107a0f4640c51458ca9ace5993cd3712dd20cdcbcbba4e52a3caad2"
+}

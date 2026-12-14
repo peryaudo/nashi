@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/interval_cutoff_from_two63",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["0h", "0h", "0h"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a91622163213c32ddb7da13471c086c2e9e41776e8ba87f4ae9f72fe2dd2f9b"
+}

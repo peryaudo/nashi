@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/interval_cutoff_negative",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["-2,451,910d 12h", "-2,451,910d 12h", "-2,451,910d 12h"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d49254e81866d20dc53c401e436b4db4a636e6f00a9459981a7b81a2df5493a"
+}

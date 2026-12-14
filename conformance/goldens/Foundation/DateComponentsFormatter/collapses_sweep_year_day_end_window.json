@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_sweep_year_day_end_window",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["1y 325d", "1y 326d", "1y 327d", "1y 328d", "1y 329d", "695d", "696d", "697d", "698d", "699d", "700d", "701d", "702d", "703d", "704d", "705d", "706d", "707d", "708d", "709d", "710d", "711d", "712d", "713d", "714d", "715d", "716d", "717d", "718d", "719d", "720d", "721d", "722d", "723d", "724d", "725d", "726d", "727d", "728d", "729d", "2y", "2y 1d", "2y 2d", "2y 3d", "2y 4d", "2y 5d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3604bd911a17ab9bec9d4dbf01eedee34b73206eed663563ad960fb6eb4fee21"
+}

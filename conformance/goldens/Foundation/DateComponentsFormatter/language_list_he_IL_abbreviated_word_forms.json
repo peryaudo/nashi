@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/language_list_he_IL_abbreviated_word_forms",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["שעה ו1 דק׳", "שעתיים ו2 דק׳", "5 שע׳ ו1 דק׳", "שעה ו5 דק׳", "יומיים ושעתיים", "1 דק׳ ו2 שנ׳", "י׳, שעה ו1 דק׳"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ac8b8fa500b03f26aeab65becdef14c5b540de2213dd5dc9668f134df4caf71"
+}

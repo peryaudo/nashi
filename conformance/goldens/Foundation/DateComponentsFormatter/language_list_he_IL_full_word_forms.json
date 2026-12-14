@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/language_list_he_IL_full_word_forms",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["1 שעה ו1 דקה", "שעתיים ושתי דקות", "5 שעות ו1 דקה", "1 שעה ו5 דקות", "יומיים ושעתיים", "1 דקה ושתי שניות", "יום, 1 שעה ו-1 דקה"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19cedc3d38fe667cc156a8254792fac6a031d817f4d2207ac3f7353006a54387"
+}

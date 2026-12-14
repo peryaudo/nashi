@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/interval_cutoff_reference_shift",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["0h", "0h", "0h"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6550119ed4bcd1b795efb5355e048a0736afe707164f263ea9497bb942830286"
+}

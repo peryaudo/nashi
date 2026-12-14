@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/language_list_he_IL_full_other",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["6 ימ׳ ו11 שעות", "שתי דקות ו1 שניה", "שנה וחודשיים", "8 שעות, 12 דקות ו-15 שניות"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "507cf68b771d6c13aa8a78fb41fc0d19462775315586d14855e24005329938c6"
+}

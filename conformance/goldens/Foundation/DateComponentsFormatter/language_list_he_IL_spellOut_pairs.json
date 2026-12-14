@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/language_list_he_IL_spellOut_pairs",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["שלוש ימ׳ וארבע שעות", "שעתיים וחמש דקות", "שבע דקות ותשע שניות", "חמש שנים ושש חודשים", "ארבע חודשים ושלוש ימ׳", "שבועיים ושלוש ימ׳", "שלוש ימ׳, ארבע שעות ו-חמש דקות"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e5eb952553c41369ce26b04bbd50f5471afe626a615a3352cdab98ad1cfe0e3"
+}
