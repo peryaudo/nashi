@@ -438,8 +438,8 @@ can acquire it first. The simulator golden records `returned` followed by
   reflected name (`String(describing: type(of:))`), which the simulator answers with the
   Objective-C names `NSURLCredential` and `NSURLProtectionSpace` and the target's Swift
   runtime with the Swift names `URLCredential` and `URLProtectionSpace`. Their identity,
-  equality and `NSStringFromClass` records match; separate probes of the same copies
-  record those without the reflected name.
+  equality and `NSStringFromClass` records match. The area judge passes
+  `e_copy_credential_class` and `e_copy_space_class`, which record those three values.
 - 2026-12-14 `Foundation/URLCredential`: `a_capture_xml_password`, `a_capture_xml_host`,
   `a_capture_xml_proxy`, and `a_capture_xml_challenge_nil_fields` fail the raw XML comparison.
   Nashi and the simulator use different keyed archive representations. The simulator payloads

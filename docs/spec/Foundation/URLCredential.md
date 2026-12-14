@@ -358,11 +358,12 @@ Probe IDs below are relative to `Foundation/URLCredential`.
 
 ## Follow-up oracle answers
 
-- Both `String(describing: type(of:))` and `NSStringFromClass` report the Objective-C
-  spelling on the simulator (`e_copy_credential`, `e_copy_space`). The target's Swift
-  runtime reflects the Swift class name instead, so these two probes stay failing on the
-  target (named in `docs/known-gaps.md`); identity, equality and `NSStringFromClass` of
-  the copies are to be recorded by probes that do not read the reflected name.
+- The original copy probes record the Objective-C spelling in Swift reflection on the
+  simulator (`e_copy_credential`, `e_copy_space`). The target's Swift runtime reflects
+  the Swift class name and the area judge reports these two failures. Independently,
+  `e_copy_credential_class` and `e_copy_space_class` record identity and equality as true
+  and `NSStringFromClass` as `NSURLCredential` and `NSURLProtectionSpace`, respectively.
+  The area judge passes both probes.
 - Absent, empty and nonempty proxy realms all read back as nil before archiving.
   All three pairs compare equal and have matching hashes (`s_proxy_realm_comparison`).
 - HTTP, nil, uppercase HTTP and an unknown host scheme all read back as `http`.
@@ -388,6 +389,16 @@ Probe IDs below are relative to `Foundation/URLCredential`.
   space schemes and authentication methods still need observations.
 
 ## Not probed
+
+- Cross-runtime decoding of the four captured keyed XML archives. For the password
+  credential, record user, password, password presence, and persistence. For the host
+  and proxy spaces, record host, port, protocol, proxy type, realm, authentication method,
+  proxy status, and credential security. For the challenge with absent optional fields,
+  record the nested space fields, failure count, and presence of the optional fields.
+- Archive field mappings. Record the decoded plist fields by key for each password
+  persistence case, every supported host and proxy scheme, and all eight authentication
+  methods. The captured XML includes dictionary ordering and object references, so the
+  area judge's raw string comparison does not isolate the archive field mappings.
 
 - Unknown methods on host spaces: read `authenticationMethod` and
   `receivesCredentialSecurely` for an unknown method with HTTP and HTTPS. The target
