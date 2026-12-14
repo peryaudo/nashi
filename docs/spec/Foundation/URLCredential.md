@@ -535,6 +535,11 @@ Probe IDs below are relative to `Foundation/URLCredential`.
   the same order as the outer error. The captured errors share their domain
   string, and both halves of the nested empty user info share their zero count
   (`a_capture_xml_challenge_error_single_underlying_error`).
+- Decoding those XML fixtures restores the URL value with absolute string
+  `https://archive.example/` and the underlying `NSError` with domain
+  `NSURLErrorDomain`, code -1001 and empty user info
+  (`a_decode_fixture_challenge_error_single_url`,
+  `a_decode_fixture_challenge_error_single_underlying_error`).
 
 - U-R1–U-R2. The four `a_record_root_calls_challenge_*` goldens record a
   single `encodeObject:forKey:` call under
@@ -572,7 +577,9 @@ no further probe or finding asks for them.
 
 ## Not probed
 
-- A nested error with nonempty user info still needs a full XML capture.
+- For a challenge whose underlying error has one string user-info entry,
+  record the archive XML if stable and the restored nested error's domain,
+  code and user info.
 - Whether `.permanent` or `.synchronizable` puts the credential in the keychain at creation:
   would need reading the keychain or `URLCredentialStorage`, which this area does not cover;
   settled by a probe of `URLCredentialStorage.shared.credentials(for:)` after making such a
@@ -610,7 +617,7 @@ simulator's XML captures directly. They record whether each user-info entry
 restores as the expected type, the URL's absolute string, and the nested
 error's domain, code and user info.
 
-The target area judge reported 280 of 288 public probes passing. The six
+The target area judge reported 282 of 290 public probes passing. The six
 Security-dependent probes failed to compile, and the two Swift reflected-name
 copy probes failed at runtime. The companion copy probes passed. See
 [known gaps](../../known-gaps.md) for the target exceptions.
