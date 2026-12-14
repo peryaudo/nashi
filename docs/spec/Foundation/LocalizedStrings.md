@@ -1,0 +1,254 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Foundation/LocalizedStrings
+
+Spec memo for looking up localized strings in the string tables of a bundle:
+`Bundle.localizedString(forKey:value:table:)`, the function `NSLocalizedString`, the `String`
+initializers `init(localized:table:bundle:locale:comment:)`,
+`init(localized:defaultValue:table:bundle:locale:comment:)` and `init(localized:)`, the value type
+`String.LocalizationValue`, the deferred reference `LocalizedStringResource` with its
+`BundleDescription`, and the protocol `CustomLocalizedStringResourceConvertible`. The tables are
+`.strings` files and `.stringsdict` files in the bundle's `.lproj` directories or at its resource
+root; the probes make such bundles below a temporary directory.
+
+Every statement under "Documented behavior" is an own-words summary of the cited page; nothing is
+quoted. "Unspecified: confirm with a probe" items name the inputs that make the possible answers
+differ and what a probe records to tell them apart. Oracle answers are stated only under "Oracle
+answers", each citing its golden `conformance/goldens/Foundation/LocalizedStrings/<name>.json` as
+`[G:<name>]`; what no golden records stays under "Not probed".
+
+## Sources
+
+Fetched 2026-12-14, one page at a time, more than one second apart, as the page data the
+documentation site renders (`https://developer.apple.com/tutorials/data/documentation/<path>.json`
+for the page `https://developer.apple.com/documentation/<path>`). The exact URL of each member's
+page is in `api-docs/Foundation.json` under `url`.
+
+| Tag | Source |
+|---|---|
+| [LS] | https://developer.apple.com/documentation/foundation/bundle/localizedstring(forkey:value:table:) |
+| [NSL] | https://developer.apple.com/documentation/foundation/nslocalizedstring(_:tablename:bundle:value:comment:) |
+| [SKV] | https://developer.apple.com/documentation/swift/string/init(localized:table:bundle:locale:comment:) |
+| [SDV] | https://developer.apple.com/documentation/swift/string/init(localized:defaultvalue:table:bundle:locale:comment:) |
+| [SR] | https://developer.apple.com/documentation/swift/string/init(localized:) |
+| [LV] | https://developer.apple.com/documentation/swift/string/localizationvalue and .../localizationvalue/init(_:) |
+| [LSR] | https://developer.apple.com/documentation/foundation/localizedstringresource |
+| [LSRi] | the four initializer pages under .../localizedstringresource: `init(_:table:locale:bundle:comment:)-69k32` and `-8o153`, `init(_:defaultvalue:table:locale:bundle:comment:)-1apqa` and `-8jyvr` |
+| [LSRl] | .../localizedstringresource/init(stringliteral:) and .../init(stringinterpolation:) |
+| [LSRp] | .../localizedstringresource/key, defaultvalue, table, bundle, locale, localizedstringresource |
+| [BD] | .../localizedstringresource/bundledescription and its cases `main`, `aturl(_:)`, `forclass(_:)` |
+| [CLSR] | https://developer.apple.com/documentation/foundation/customlocalizedstringresourceconvertible and its `localizedstringresource` requirement |
+| [SIP] | https://developer.apple.com/documentation/swift/stringinterpolationprotocol (requirements only) |
+| [RG] | Resource Programming Guide, "String Resources": https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/LoadingResources/Strings/Strings.html |
+| [PL] | "Localizing strings that contain plurals": https://developer.apple.com/documentation/xcode/localizing-strings-that-contain-plurals |
+| [BM] | This repository's memo `docs/spec/Foundation/Bundle.md` (how a bundle picks its localization; its oracle answers A-N1 to A-N4 hold for the same bundles) |
+
+(`...` stands for `https://developer.apple.com/documentation/foundation`.)
+
+Apple's official OSS: swift-foundation (vendored under `ThirdParty/swift-foundation`) declares
+none of the names of this area; its doc comments only mention `LocalizedStringResource` in
+attributed-string attributes. Its `OpenStepPlist.swift` parses the old-style (OpenStep) property
+list text that a `.strings` file is written in ([RG] calls a strings file a specially formatted
+property list); an implementation may use it as the generic parser, but this memo takes no fact
+about iOS lookups from it.
+
+## Scope
+
+### The declarations
+
+Entries of `api-docs/Foundation.json` with `"area": "Foundation/LocalizedStrings"`:
+
+- Moved from `Foundation/TypeIndex` (they keep their compile probes there):
+  `NSLocalizedString(_:tableName:bundle:value:comment:)`, `LocalizedStringResource` and
+  `CustomLocalizedStringResourceConvertible` (members now transcribed, so the
+  `membersTranscribed: false` marker is dropped).
+- `Bundle.localizedString(forKey:value:table:)` [LS].
+- `String.init(localized:table:bundle:locale:comment:)` [SKV],
+  `String.init(localized:defaultValue:table:bundle:locale:comment:)` [SDV],
+  `String.init(localized:)` [SR].
+- `String.LocalizationValue` [LV]: the structure, `init(_:)`, the requirement witnesses
+  `init(stringLiteral:)`, `init(stringInterpolation:)`, `init(from:)`, `encode(to:)`, `==`, and the
+  conformances [LV] lists (`Decodable`, `Encodable`, `Equatable`, the four
+  `ExpressibleBy…Literal`/`…Interpolation` protocols, `Sendable`, `SendableMetatype`;
+  `Copyable` and `Escapable` hold for every type and get no entry).
+- `String.LocalizationValue.StringInterpolation`: the type named in the declaration of
+  `LocalizedStringResource.init(stringInterpolation:)` [LSRl]; it has no page of its own, so its
+  entry points at the associated-type requirement of `ExpressibleByStringInterpolation` and lists
+  only the `StringInterpolationProtocol` requirements [SIP] (`init(literalCapacity:interpolationCount:)`,
+  `appendLiteral(_:)`). Its `appendInterpolation` overloads are undocumented: `docs/known-gaps.md`.
+- `LocalizedStringResource` [LSR]: the four initializers [LSRi], `init(stringLiteral:)`,
+  `init(stringInterpolation:)` [LSRl], `key`, `defaultValue`, `table`, `bundle`, `locale`,
+  `localizedStringResource` [LSRp], the witnesses `init(from:)`, `encode(to:)`, `==`, and the ten
+  conformances [LSR] lists.
+- `LocalizedStringResource.BundleDescription` [BD] with `main`, `atURL(_:)`, `forClass(_:)` and the
+  conformances `Sendable`, `SendableMetatype`.
+- `CustomLocalizedStringResourceConvertible.localizedStringResource` [CLSR].
+
+### What Nashi declares
+
+`Sources/Foundation/Localization/LocalizedStrings.swift` declares all of the above; every body is
+`nashiUnimplemented("<entry name>")`. Stored properties of `LocalizedStringResource` are declared as
+computed properties with trapping accessors until the implementation gives them storage.
+
+### Not in this area
+
+- `String.LocalizationOptions`, `String.LocalizationValue.Placeholder` and the `options:` forms
+  of `String.init(localized:…)` (replacement arrays for placeholders): a later area.
+- `AttributedString.init(localized:…)` and markdown in localized values: the AttributedString
+  areas.
+- `Bundle.localizedAttributedString(forKey:value:table:)` and string catalogs (`.xcstrings`, which Xcode compiles at build time; a bundle made at run time
+  holds no compiled catalog).
+- The `#bundle` macro (a macro, not a declaration of this area).
+- `String.localizedStringWithFormat(_:_:)`: Foundation/String; it is only used here as a means of
+  observation of `.stringsdict` results.
+
+## Documented behavior
+
+### `Bundle.localizedString(forKey:value:table:)` [LS]
+
+- Looks `key` up in the receiver's table `tableName`; a `nil` or empty table name means the table
+  `Localizable` (file `Localizable.strings`).
+- When the key is not found: if `value` is `nil` or empty the answer is `key`; otherwise it is
+  `value`. (The page also covers a `nil` key, which the Swift signature cannot pass.)
+- The user default `NSShowNonLocalizedStrings`, when true, makes a missed lookup log a message and
+  answer the key in upper case. Probes never set it.
+
+### `NSLocalizedString` [NSL]
+
+- Answers what `bundle.localizedString(forKey: key, value: value, table: tableName)` answers.
+  Defaults: `tableName` `nil`, `bundle` `Bundle.main`, `value` `""`. `comment` only serves
+  translators and tool extraction; it never affects the answer ([NSL], [RG]).
+
+### `String(localized:…)` [SKV] [SDV] [SR]
+
+- `init(localized:table:bundle:locale:comment:)`: the `LocalizationValue` is both the key and the
+  fallback answer when no localized string is found. `table` `nil` or empty means `Localizable`;
+  `bundle` `nil` means the main bundle. `locale` is used for formatting interpolated values only;
+  the page says it does not choose the language of the lookup. `comment` has no effect on the
+  answer.
+- `init(localized:defaultValue:table:bundle:locale:comment:)`: the key is a `StaticString`; the
+  `defaultValue` is the answer when the lookup fails. Other parameters as above.
+- `init(localized:)` takes a `LocalizedStringResource` and looks up the key, table and bundle it
+  holds. Its page shows that changing the resource's `locale` to `fr` gives the French
+  localization of the same entry — so for a resource, the locale does select the language, in
+  contrast to the `locale` parameter above (U-G).
+
+### `String.LocalizationValue` [LV]
+
+- A localizable string usable as key and development-language value, possibly made by string
+  interpolation; `init(_:)` makes one without interpolated values from a `String`, which serves as
+  key and default.
+
+### `LocalizedStringResource` [LSR] [LSRi] [LSRl] [LSRp] [BD]
+
+- Holds a key, a default value, an optional table, a locale and a bundle description, to look the
+  string up later, possibly in another process and locale.
+- The `keyAndValue` initializers make the key from the localization value; the `key:defaultValue:`
+  initializers take the key as a static string. Defaults: `table` `nil` (meaning `Localizable`),
+  `locale` `.current`, `bundle` `.main`, `comment` `nil`. Overloads take a `Bundle` instead of a
+  `BundleDescription`.
+- `init(stringLiteral:)` and `init(stringInterpolation:)` use the defaults of
+  `init(_:table:locale:bundle:comment:)`.
+- `key: String`, `defaultValue: String.LocalizationValue`, `table: String?` are read-only;
+  `bundle: BundleDescription` is get-only; `locale: Locale` is settable, and changing it before
+  resolving localizes in that locale.
+- `BundleDescription`: `main` (the app's main bundle), `atURL(URL)` (the bundle at a file URL),
+  `forClass(AnyClass)` (the bundle of a class).
+- `localizedStringResource` answers a resource describing the instance [CLSR]; for a
+  `LocalizedStringResource` itself, Unspecified (U-R).
+
+### The table files [RG] [PL]
+
+- A `.strings` table is a list of `"key" = "value";` pairs with optional C-style comments, saved as
+  UTF-8 (Xcode turns it into UTF-16 in the product; a bundle made at run time keeps what was
+  written). Keys are unique within a file. Values may hold format specifiers, positional `n$`
+  specifiers, and backslash escapes for `"`, `\`, newline and carriage return; `\U` followed by up
+  to four hexadecimal digits inserts a Unicode character.
+- Each localization has one table per name in its `.lproj` directory; the default table is
+  `Localizable.strings`. A table whose name ends in `.nocache` is not cached by the bundle.
+- Which localization is read follows the user's language preferences through the bundle's
+  localization support ([RG]; the selection itself is in [BM]).
+- A `.stringsdict` table is a property list mapping a format key to a dictionary with
+  `NSStringLocalizedFormatKey` (a format that names variables as `%#@name@`) and one dictionary per
+  variable with `NSStringFormatSpecTypeKey` = `NSStringPluralRuleType`,
+  `NSStringFormatValueTypeKey` (a format specifier such as `d`), and strings for the plural
+  categories `zero`, `one`, `two`, `few`, `many`, `other` (`other` required). Lookups through
+  `NSLocalizedString` and similar APIs pick the variant when the result is formatted [PL].
+  The categories and their numbers per language come from the CLDR plural rules [PL] — a domain
+  given by a rule table, implemented from ICU's plural rules, not recorded per number.
+
+## Unspecified: confirm with a probe
+
+Each item lists inputs and the answers that tell the possibilities apart. All fixtures are made
+by the probe (see "Means of observation"); the oracle's language is English.
+
+- U-K Fallback matrix of `localizedString(forKey:value:table:)` with `Localizable.strings` in
+  `en.lproj` holding `"k" = "v";`: keys `"k"`, `"missing"`, `""`; values `nil`, `""`, `"d"`.
+  Record each answer: is a present key answered `"v"` whatever `value` is; does a missing key with
+  `value` `""` answer the key; does key `""` answer `""`, `value`, or something else.
+- U-T Table names: `nil`, `""`, `"Localizable"` (expected equal), `"localizable"` (case: found or
+  not), `"Localizable.strings"` (extension given: found or not), `"Missing"` (no file: answer
+  `value`/key like a missing key, or other), a name with `/`.
+- U-L Localization selection and fallback, bundles with `CFBundleDevelopmentRegion` `en` unless
+  said: (a) table only in `fr.lproj` (not preferred): found or not; (b) key present in
+  `Base.lproj` but not in `en.lproj`'s table: does the lookup fall through to `Base`; (c) key in
+  the development region's table but not in the preferred one, development region `fr` with both
+  `en.lproj` and `fr.lproj`: fall through or not; (d) table at the bundle's resource root with no
+  `.lproj`; (e) root and `en.lproj` both holding the key with different values: which wins;
+  (f) `en-GB.lproj` alone, and `en.lproj` + `en-GB.lproj`; (g) no `Info.plist`.
+- U-F `.strings` syntax: escapes `\n`, `\t`, `\"`, `\\`, `\U00E9`, an unknown escape `\q`; `//` line
+  comments; a pair without a trailing `;`; unquoted alphanumeric key and value; `"k";` with no
+  value (answer the key itself or not found); duplicate key (first or last wins); a file in UTF-16
+  with a byte order mark and UTF-16 without one; a file that is an XML property list dictionary; a
+  binary property list; a syntax error after a valid pair (whole table lost, or pairs before the
+  error kept); an empty file. Record the answer for one probe key per case.
+- U-S `.stringsdict`: (a) a key only in `Localizable.stringsdict` (no `.strings`): record the raw
+  answer string and `String.localizedStringWithFormat(answer, n)` for n = 0, 1, 2, 5; (b) the same
+  key in both tables with different texts: which table wins in the raw answer and when formatted;
+  (c) missing `other`; (d) a `.stringsdict` that is not a property list; (e) `zero` present, n = 0
+  in English.
+- U-D Defaults of the `String` forms: `String(localized: "missing")` answers `"missing"`;
+  `String(localized: "missing", defaultValue: "D")` answers `"D"`; with an empty `defaultValue`
+  (answer `""` or the key); present keys ignore the default.
+- U-G Locale: bundle with `en.lproj` (`"k" = "en";`) and `fr.lproj` (`"k" = "fr";`):
+  `String(localized: "k", bundle: b, locale: Locale(identifier: "fr"))` answers `"en"` or `"fr"`;
+  a `LocalizedStringResource` of `"k"` at `.atURL(bundleURL)` with `locale` set to `fr`, `en`,
+  `de`, `fr-CA` resolved by `String(localized:)`: which value each gives.
+- U-B Bundle descriptions: `.atURL` of a file URL of the fixture bundle, of a missing directory
+  (answer the default or end the process), of a non-file URL (bound it before probing it, the
+  Bundle area ended the process on `Bundle(url:)` with one); `.forClass` of a probe class (the
+  main bundle's table); `bundle: nil` reads `Bundle.main`, whose tables the probe app does not
+  ship, so the answer is the default.
+- U-R Resource properties: for `LocalizedStringResource("abc")`, `LocalizedStringResource("k",
+  defaultValue: "D", table: "T")` and the string-literal form record `key`, `table`,
+  `String(localized: LocalizedStringResource(...))` with the key missing, `==` between two
+  resources made alike and between ones that differ only in `locale`, `String(describing:)` of
+  `defaultValue` and of `bundle`, and whether `localizedStringResource` of a resource equals it.
+- U-V `String.LocalizationValue`: `==` of `LocalizationValue("a")` and the literal `"a"`; JSON of
+  `JSONEncoder` with sorted keys for a value and a resource (keys and shape), and whether
+  decoding that JSON gives an equal value.
+- U-C Caching: look a key up, rewrite the table file with another value, look up again on the
+  same bundle object and on a new `Bundle(path:)` of the same directory (which Bundle answers the
+  same object, [BM]); repeat with a table named `T.nocache`.
+- U-P Values are not formatted by lookup: `"k" = "%@ and %d%%";` is answered unchanged by
+  `localizedString` and `NSLocalizedString`; record also `String(localized: "k", bundle: b)`.
+
+## Means of observation
+
+Probes make their bundles below a fresh directory of their own under
+`FileManager.default.temporaryDirectory` (a UUID name), write `Info.plist` as XML property-list
+text (with `CFBundleDevelopmentRegion` as each case needs), write `.strings` files as text in the
+encoding the case names and `.stringsdict` files as XML property lists, make the bundle with
+`Bundle(path:)`, look strings up, and remove the directory at the end. They record answer strings
+exactly, a missing optional distinguishable from an empty string, and never record the fixture
+directory's name. Lookups in `Bundle.main` only use keys no table of the probe app holds.
+
+## Oracle answers
+
+No golden exists yet for this area; nothing is stated here.
+
+## Not probed
+
+Everything under "Unspecified: confirm with a probe" (U-K, U-T, U-L, U-F, U-S, U-D, U-G, U-B, U-R,
+U-V, U-C, U-P) is not probed; the inputs that settle each are listed there. Also not probed:
+`NSShowNonLocalizedStrings`, lookups in a localization other than the user's preferred one through
+a changed system language, and comments (no observable effect expected).

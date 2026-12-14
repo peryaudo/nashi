@@ -57826,7 +57826,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nslocalizedstring(_:tablename:bundle:value:comment:)",
-      "area": "Foundation/TypeIndex",
+      "area": "Foundation/LocalizedStrings",
       "compileProbe": "Foundation/TypeIndex/compile_NSLocalizedString_tableName_bundle_value_comment"
     },
     {
@@ -57844,9 +57844,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizedstringresource",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_LocalizedStringResource",
-      "membersTranscribed": false
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/TypeIndex/compile_LocalizedStringResource"
     },
     {
       "name": "CustomLocalizedStringResourceConvertible",
@@ -57863,9 +57862,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/customlocalizedstringresourceconvertible",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_CustomLocalizedStringResourceConvertible",
-      "membersTranscribed": false
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/TypeIndex/compile_CustomLocalizedStringResourceConvertible"
     },
     {
       "name": "URLResource",
@@ -111918,6 +111916,969 @@
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/nocloudaccountnotification",
       "area": "Foundation/UserDefaults",
       "compileProbe": "Foundation/UserDefaults/compile_noCloudAccountNotification"
+    },
+    {
+      "name": "Bundle.localizedString(forKey:value:table:)",
+      "kind": "method",
+      "declaration": "func localizedString(forKey key: String, value: String?, table tableName: String?) -> String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/localizedstring(forkey:value:table:)",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "String.init(localized:table:bundle:locale:comment:)",
+      "kind": "init",
+      "declaration": "init(localized keyAndValue: String.LocalizationValue, table: String? = nil, bundle: Bundle? = nil, locale: Locale = .current, comment: StaticString? = nil)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/init(localized:table:bundle:locale:comment:)",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "String.init(localized:defaultValue:table:bundle:locale:comment:)",
+      "kind": "init",
+      "declaration": "init(localized key: StaticString, defaultValue: String.LocalizationValue, table: String? = nil, bundle: Bundle? = nil, locale: Locale = .current, comment: StaticString? = nil)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/init(localized:defaultvalue:table:bundle:locale:comment:)",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "String.init(localized:)",
+      "kind": "init",
+      "declaration": "init(localized resource: LocalizedStringResource)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/init(localized:)",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "String.LocalizationValue",
+      "kind": "struct",
+      "declaration": "struct LocalizationValue",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/localizationvalue",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "String.LocalizationValue.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ value: String)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/localizationvalue/init(_:)",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "String.LocalizationValue.init(stringLiteral:)",
+      "kind": "init",
+      "declaration": "init(stringLiteral value: String)",
+      "requirementOf": "ExpressibleByStringLiteral",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/expressiblebystringliteral/init(stringliteral:)",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "String.LocalizationValue.init(stringInterpolation:)",
+      "kind": "init",
+      "declaration": "init(stringInterpolation: String.LocalizationValue.StringInterpolation)",
+      "requirementOf": "ExpressibleByStringInterpolation",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/expressiblebystringinterpolation/init(stringinterpolation:)",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "String.LocalizationValue.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "String.LocalizationValue.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "String.LocalizationValue.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (a: String.LocalizationValue, b: String.LocalizationValue) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "String.LocalizationValue.StringInterpolation",
+      "kind": "struct",
+      "declaration": "struct StringInterpolation",
+      "requirementOf": "ExpressibleByStringInterpolation",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/expressiblebystringinterpolation/stringinterpolation",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "String.LocalizationValue.StringInterpolation.init(literalCapacity:interpolationCount:)",
+      "kind": "init",
+      "declaration": "init(literalCapacity: Int, interpolationCount: Int)",
+      "requirementOf": "StringInterpolationProtocol",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringinterpolationprotocol/init(literalcapacity:interpolationcount:)",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "String.LocalizationValue.StringInterpolation.appendLiteral(_:)",
+      "kind": "method",
+      "declaration": "mutating func appendLiteral(_ literal: String)",
+      "requirementOf": "StringInterpolationProtocol",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringinterpolationprotocol/appendliteral(_:)",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "String.LocalizationValue.StringInterpolation:StringInterpolationProtocol",
+      "kind": "conformance",
+      "declaration": "extension String.LocalizationValue.StringInterpolation : StringInterpolationProtocol",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringinterpolationprotocol",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "String.LocalizationValue:Decodable",
+      "kind": "conformance",
+      "declaration": "extension String.LocalizationValue : Decodable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/localizationvalue",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "String.LocalizationValue:Encodable",
+      "kind": "conformance",
+      "declaration": "extension String.LocalizationValue : Encodable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/localizationvalue",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "String.LocalizationValue:Equatable",
+      "kind": "conformance",
+      "declaration": "extension String.LocalizationValue : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/localizationvalue",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "String.LocalizationValue:ExpressibleByExtendedGraphemeClusterLiteral",
+      "kind": "conformance",
+      "declaration": "extension String.LocalizationValue : ExpressibleByExtendedGraphemeClusterLiteral",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/localizationvalue",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "String.LocalizationValue:ExpressibleByStringInterpolation",
+      "kind": "conformance",
+      "declaration": "extension String.LocalizationValue : ExpressibleByStringInterpolation",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/localizationvalue",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "String.LocalizationValue:ExpressibleByStringLiteral",
+      "kind": "conformance",
+      "declaration": "extension String.LocalizationValue : ExpressibleByStringLiteral",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/localizationvalue",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "String.LocalizationValue:ExpressibleByUnicodeScalarLiteral",
+      "kind": "conformance",
+      "declaration": "extension String.LocalizationValue : ExpressibleByUnicodeScalarLiteral",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/localizationvalue",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "String.LocalizationValue:Sendable",
+      "kind": "conformance",
+      "declaration": "extension String.LocalizationValue : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/localizationvalue",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "String.LocalizationValue:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension String.LocalizationValue : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/localizationvalue",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource.init(_:table:locale:bundle:comment:)",
+      "kind": "init",
+      "declaration": "init(_ keyAndValue: String.LocalizationValue, table: String? = nil, locale: Locale = .current, bundle: LocalizedStringResource.BundleDescription = .main, comment: StaticString? = nil)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/init(_:table:locale:bundle:comment:)-69k32",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource.init(_:table:locale:bundle:comment:)",
+      "kind": "init",
+      "declaration": "init(_ keyAndValue: String.LocalizationValue, table: String? = nil, locale: Locale = .current, bundle: Bundle, comment: StaticString? = nil)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/init(_:table:locale:bundle:comment:)-8o153",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource.init(_:defaultValue:table:locale:bundle:comment:)",
+      "kind": "init",
+      "declaration": "init(_ key: StaticString, defaultValue: String.LocalizationValue, table: String? = nil, locale: Locale = .current, bundle: LocalizedStringResource.BundleDescription = .main, comment: StaticString? = nil)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/init(_:defaultvalue:table:locale:bundle:comment:)-1apqa",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource.init(_:defaultValue:table:locale:bundle:comment:)",
+      "kind": "init",
+      "declaration": "init(_ key: StaticString, defaultValue: String.LocalizationValue, table: String? = nil, locale: Locale = .current, bundle: Bundle, comment: StaticString? = nil)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/init(_:defaultvalue:table:locale:bundle:comment:)-8jyvr",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource.init(stringLiteral:)",
+      "kind": "init",
+      "declaration": "init(stringLiteral value: String)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/init(stringliteral:)",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource.init(stringInterpolation:)",
+      "kind": "init",
+      "declaration": "init(stringInterpolation: String.LocalizationValue.StringInterpolation)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/init(stringinterpolation:)",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource.key",
+      "kind": "property",
+      "declaration": "let key: String",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/key",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource.defaultValue",
+      "kind": "property",
+      "declaration": "let defaultValue: String.LocalizationValue",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/defaultvalue",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource.table",
+      "kind": "property",
+      "declaration": "let table: String?",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/table",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource.bundle",
+      "kind": "property",
+      "declaration": "var bundle: LocalizedStringResource.BundleDescription { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/bundle",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource.locale",
+      "kind": "property",
+      "declaration": "var locale: Locale",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/locale",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource.localizedStringResource",
+      "kind": "property",
+      "declaration": "var localizedStringResource: LocalizedStringResource { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/localizedstringresource",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (a: LocalizedStringResource, b: LocalizedStringResource) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource:CustomLocalizedStringResourceConvertible",
+      "kind": "conformance",
+      "declaration": "extension LocalizedStringResource : CustomLocalizedStringResourceConvertible",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizedstringresource",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource:Decodable",
+      "kind": "conformance",
+      "declaration": "extension LocalizedStringResource : Decodable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizedstringresource",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource:Encodable",
+      "kind": "conformance",
+      "declaration": "extension LocalizedStringResource : Encodable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizedstringresource",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource:Equatable",
+      "kind": "conformance",
+      "declaration": "extension LocalizedStringResource : Equatable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizedstringresource",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource:ExpressibleByExtendedGraphemeClusterLiteral",
+      "kind": "conformance",
+      "declaration": "extension LocalizedStringResource : ExpressibleByExtendedGraphemeClusterLiteral",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizedstringresource",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource:ExpressibleByStringInterpolation",
+      "kind": "conformance",
+      "declaration": "extension LocalizedStringResource : ExpressibleByStringInterpolation",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizedstringresource",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource:ExpressibleByStringLiteral",
+      "kind": "conformance",
+      "declaration": "extension LocalizedStringResource : ExpressibleByStringLiteral",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizedstringresource",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource:ExpressibleByUnicodeScalarLiteral",
+      "kind": "conformance",
+      "declaration": "extension LocalizedStringResource : ExpressibleByUnicodeScalarLiteral",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizedstringresource",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource:Sendable",
+      "kind": "conformance",
+      "declaration": "extension LocalizedStringResource : Sendable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizedstringresource",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension LocalizedStringResource : SendableMetatype",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizedstringresource",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource.BundleDescription",
+      "kind": "enum",
+      "declaration": "enum BundleDescription",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/bundledescription",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource.BundleDescription.main",
+      "kind": "case",
+      "declaration": "case main",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/bundledescription/main",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource.BundleDescription.atURL(_:)",
+      "kind": "case",
+      "declaration": "case atURL(URL)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/bundledescription/aturl(_:)",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource.BundleDescription.forClass(_:)",
+      "kind": "case",
+      "declaration": "case forClass(AnyClass)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/bundledescription/forclass(_:)",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource.BundleDescription:Sendable",
+      "kind": "conformance",
+      "declaration": "extension LocalizedStringResource.BundleDescription : Sendable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/bundledescription",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "LocalizedStringResource.BundleDescription:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension LocalizedStringResource.BundleDescription : SendableMetatype",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/bundledescription",
+      "area": "Foundation/LocalizedStrings"
+    },
+    {
+      "name": "CustomLocalizedStringResourceConvertible.localizedStringResource",
+      "kind": "property",
+      "declaration": "var localizedStringResource: LocalizedStringResource { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/customlocalizedstringresourceconvertible/localizedstringresource",
+      "area": "Foundation/LocalizedStrings"
     }
   ]
 }
