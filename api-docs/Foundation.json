@@ -112951,7 +112951,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/string/localizedstringwithformat(_:_:)",
-      "area": "Foundation/String"
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_localizedStringWithFormat"
     }
   ]
 }

@@ -330,8 +330,14 @@ and a missing directory.
 - Look up a missing key with a nonempty fallback while NSShowNonLocalizedStrings is true.
 - Put the preferred .strings table in one localization and a conflicting .stringsdict in another.
 - Resolve a resource for fr-CA with distinct values in fr-CA and fr tables.
-- U-X: the plural route through `String(format:locale:_:)` and non-English plural rules.
 - Interpolated arguments remain outside the documented API surface. See docs/known-gaps.md.
+
+## New probes awaiting oracle answers
+
+- U-X: Public probes format an English table's plural entry with explicit English and
+  Russian locales, using counts that distinguish the two languages' plural categories.
+  A separate public probe formats a literal plural marker without table metadata.
+  The holdout also exercises explicit Russian locale formatting with different counts.
 
 ## Implementation status
 
