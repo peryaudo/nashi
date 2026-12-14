@@ -112,10 +112,10 @@ failure. Alarms make no changes to the backlog, run holds or pause state.
 The lookback is seven nightly periods, using the records still available in
 each source.
 
-- `repeated-item` names the landing events or committed backlog closures for
-  an item. It also fires for a queued line restored within one median interval
-  between preceding backlog changes. Evidence includes the two commits and
-  the measured interval used as the threshold.
+- `repeated-item` reports a closed item queued by a commit outside the
+  planner's `[M<n>][backlog]` convention or consecutive landings of an item
+  without a planner queue transition between them. Evidence includes the
+  landing events and the close and requeue commits when available.
 - `shared-reason` groups current stuck and blocked items by reason, ignoring
   case and repeated whitespace. It compares distinct items sharing a reason
   with 1.5 times the median size of groups for other recent reasons. A single item is
@@ -137,8 +137,10 @@ each source.
   `conformance/STATUS.json` commit on main. The dispatcher persists when it
   first observed the nightly due for that record. A new record or a
   `not due` verdict clears the timer.
-- `slow-Land` and `slow-failure-origin` compare completed or in-progress run
-  intervals with earlier complete intervals of the same kind. They use the
-  nearest recorded load, measured by other runs overlapping the start.
-  The threshold is three times the median for those samples. The evidence
-  identifies the run log, the interval and the samples used in the comparison.
+- `slow-Land` and `slow-failure-origin` compare completed intervals with
+  earlier completed intervals of the same kind and outcome. A Land with a
+  complete check timing record is compared with other Lands that reached
+  that point. Failure-origin calls are grouped by command exit status. At
+  least five samples must share the nearest peer count, measured by other
+  runs overlapping the start. The alarm fires at three times their median
+  duration. Evidence identifies the run log, interval and samples.

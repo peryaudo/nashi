@@ -4963,6 +4963,23 @@ class DispatcherWatchTest(Scratch):
         self.assertEqual([row["commit"][:9] for row in standing["backlog_closes"]],
                          ["ed02cb7fa", "6a9bf5356", "ea3a70d0a", "9a585ec1b"])
 
+    def test_three_planner_queues_and_landings_are_quiet(self):
+        changes = []
+        events = []
+        for attempt in range(3):
+            queued = int(self.now) + attempt * 60
+            patch_text = (f"\x1equeue{attempt} {queued} [M4][backlog] Queue demo\n+{LINE}\n"
+                          f"\x1eclose{attempt} {queued + 20} [M4][backlog] Close {ITEM}\n-{LINE}\n")
+            records, _, _ = self.read_recorded_git(patch_text)
+            changes.extend(records)
+            stamp = datetime.fromtimestamp(queued + 10, timezone.utc).isoformat()
+            events.append(self.row(stamp, "item-ended", item=ITEM, status="landed"))
+            self.assertEqual(self.collect(now=queued + 20, events=events, changes=changes), {})
+        self.assert_report(self.collect(now=queued + 20, events=events,
+                                        changes=[row for row in changes if row["commit"] != "queue2"]),
+                           "repeated-item:" + ITEM,
+                           {"landed": [row for _, row in events], "close_and_requeue": None})
+
     def test_december_14_nightly_replay(self):
         records, events = self.december_14_records()
         backlog, commits, new_status = self.read_recorded_git(
@@ -5101,24 +5118,57 @@ class DispatcherWatchTest(Scratch):
                            {"load": load, "results": [23], "starts": [start[1]]})
 
     def timings(self, kind, duration):
-        short = dict(kind=kind, run="history/older", attempt="older", start=0,
-                     end=4, done=True, seconds=4, peers=1)
-        busy = short | dict(run="history/busy", attempt="busy", end=15, seconds=15, peers=7)
+        outcome = "check-completed" if kind == "Land" else "0"
+        short = [dict(kind=kind, run=f"history/older{i}", attempt=f"older{i}", start=0,
+                      end=4, done=True, outcome=outcome, seconds=4, peers=1) for i in range(5)]
+        busy = [row | dict(run=f"history/busy{i}", attempt=f"busy{i}", end=15, seconds=15, peers=7)
+                for i, row in enumerate(short)]
         current = dict(kind=kind, run="runs/current", attempt="current", start=30,
-                       end=30 + duration, done=False, seconds=duration, peers=1)
-        return [short, busy, current]
+                       end=30 + duration, done=True, outcome=outcome, seconds=duration, peers=1)
+        return short, busy, current
 
-    def test_slow_land_uses_timings_at_comparable_load(self):
-        self.assertEqual(self.collect(timings=self.timings("Land", 12)), {})
-        short, busy, current = records = self.timings("Land", 13)
-        self.assert_report(self.collect(timings=records), "slow-Land:current",
-                           {"interval": current, "comparable": [short], "typical_seconds": 4})
+    def test_slow_land_uses_five_timings_at_nearest_load(self):
+        short, busy, current = self.timings("Land", 12)
+        self.assertEqual(self.collect(timings=short[1:] + busy + [current]), {})
+        self.assertEqual(self.collect(timings=short + busy + [current | dict(seconds=11, end=41)]), {})
+        self.assert_report(self.collect(timings=short + busy + [current]), "slow-Land:current",
+                           {"interval": current, "comparable": short, "typical_seconds": 4})
 
     def test_slow_failure_origin_uses_its_own_run_samples(self):
-        self.assertEqual(self.collect(timings=self.timings("Land", 4)), {})
-        short, busy, current = records = self.timings("failure-origin", 13)
-        self.assert_report(self.collect(timings=records + self.timings("Land", 4)), "slow-failure-origin:current",
-                           {"interval": current, "comparable": [short], "typical_seconds": 4})
+        short, busy, current = self.timings("failure-origin", 13)
+        lands, _, _ = self.timings("Land", 4)
+        self.assertEqual(self.collect(timings=lands + [current]), {})
+        self.assertEqual(self.collect(timings=[row | dict(outcome="1") for row in short] + [current]), {})
+        self.assert_report(self.collect(timings=short + busy + lands + [current]), "slow-failure-origin:current",
+                           {"interval": current, "comparable": short, "typical_seconds": 4})
+
+    def test_full_land_compares_with_full_lands_and_ignores_early_refusals(self):
+        history = Path(self.root, "harness/state/history")
+
+        def land(name, start, seconds, phases):
+            def stamp(offset):
+                return datetime.fromtimestamp(start + offset, timezone.utc).isoformat()
+
+            write(history / f"{name}.1" / "log",
+                  f"{stamp(0)} phase Land\n{stamp(seconds)} land {json.dumps(phases)}\n"
+                  f"{stamp(seconds)} result {{}}\n")
+
+        for index in range(5):
+            land(f"refused{index}", self.now - (5 - index) * 300, 40, {})
+        land("full", self.now, 240, {"total_s": 230})
+        timings = list(self.watch.timing_records(history, {}, self.now + 240, 0, {}))
+        self.assertCountEqual([(row["outcome"], row["peers"]) for row in timings],
+                              [("early", 0)] * 5 + [("check-completed", 0)])
+        self.assertEqual(self.collect(timings=timings), {})
+
+        for index in range(5):
+            land(f"normal{index}", self.now - (10 - index) * 300, 80, {"total_s": 70})
+        timings = list(self.watch.timing_records(history, {}, self.now + 240, 0, {}))
+        current, = [row for row in timings if row["attempt"].startswith("full@")]
+        normal = [row for row in timings if row["attempt"].startswith("normal")]
+        self.assertEqual(len(normal), 5)
+        self.assert_report(self.collect(timings=timings), "slow-Land:" + current["attempt"],
+                           {"interval": current, "comparable": normal, "typical_seconds": 80})
 
     def test_run_log_replay_tracks_the_live_attempt_through_retirement(self):
         state = Path(self.root, "harness/state")

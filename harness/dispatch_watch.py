@@ -15,11 +15,14 @@ import subprocess
 NIGHTLY_PERIOD = 24 * 3600
 LOOKBACK = 7 * NIGHTLY_PERIOD
 SLOW_RATIO = 3
+MIN_TIMING_SAMPLES = 5
 SHARED_RATIO = 1.5
 # harness/next-work.md, version 1.
 BACKLOG_LINE = re.compile(r"^- \[([ !x])\] (?:area|baseline|fix|fuzz|app) (\S+)(?: after=\S+)? -- .*")
+BACKLOG_SUBJECT = re.compile(r"^\[M\d+\]\[backlog\] (.*)$")
 NIGHTLY_SUBJECT = re.compile(r"^\[M\d+\]\[nightly\] Record the full run of (\d{4}-\d{2}-\d{2})$")
 ORIGIN = re.compile(r"\] (?:.* )?harness/failure-origin \S+$")
+SHELL_EXIT = re.compile(r"^shell end \S+s exit (-?\d+) \[")
 
 
 def epoch(stamp):
@@ -92,7 +95,8 @@ def backlog_changes(patch):
             continue
         header, _, diff = record.strip().partition("\n")
         sha, ts, subject = header.split(" ", 2)
-        closing = re.match(r"^\[M\d+\]\[backlog\] Close ", subject) is not None
+        backlog_subject = BACKLOG_SUBJECT.fullmatch(subject)
+        closing = backlog_subject is not None and backlog_subject[1].startswith("Close ")
         before, after = {}, {}
         for line in diff.splitlines():
             if line.startswith(("+", "-")) and (match := BACKLOG_LINE.fullmatch(line[1:])):
@@ -104,7 +108,7 @@ def backlog_changes(patch):
         closed = [item for item, state in before.items()
                   if state == " " and (after.get(item) == "x" or (closing and item not in after))]
         queued = [item for item, state in after.items() if state == " " and before.get(item) != " "]
-        yield dict(commit=sha, at=int(ts), closed=closed, queued=queued)
+        yield dict(commit=sha, at=int(ts), closed=closed, queued=queued, planner=backlog_subject is not None)
 
 
 def git_records(root, tip, since):
@@ -129,6 +133,7 @@ def read_timing(path, now, live):
     """Use run-flow timestamps only. Never copy arbitrary log lines into an alarm."""
     land = origin = first = last = None
     finished = []
+    checked = False
     try:
         with record_file(path) as file:
             for raw in file:
@@ -142,8 +147,14 @@ def read_timing(path, now, live):
                 last = at
                 if message.startswith("phase "):
                     if land is not None:
-                        finished.append(("Land", land, at, True))
+                        finished.append(("Land", land, at, "check-completed" if checked else "early"))
                     land = at if message == "phase Land" else None
+                    checked = False
+                elif land is not None and message.startswith("land "):
+                    phases = json.loads(message.removeprefix("land "), object_pairs_hook=unique)
+                    if not isinstance(phases, dict):
+                        raise ValueError(f"{path}: expected landing timings")
+                    checked |= "total_s" in phases
                 elif message.startswith("shell start ") and ORIGIN.search(message):
                     if origin is not None:
                         raise ValueError(f"{path}: overlapping failure-origin calls")
@@ -151,10 +162,13 @@ def read_timing(path, now, live):
                 elif message.startswith("shell end ") and ORIGIN.search(message):
                     if origin is None:
                         raise ValueError(f"{path}: failure-origin end without start")
-                    finished.append(("failure-origin", origin, at, True))
+                    exit_status = SHELL_EXIT.match(message)
+                    if exit_status is None:
+                        raise ValueError(f"{path}: invalid failure-origin exit status")
+                    finished.append(("failure-origin", origin, at, exit_status[1]))
                     origin = None
                 elif message.startswith("result ") and land is not None:
-                    finished.append(("Land", land, at, True))
+                    finished.append(("Land", land, at, "check-completed" if checked else "early"))
                     land = None
     except FileNotFoundError:
         # A flow can exit before run-flow opens its log.
@@ -165,7 +179,7 @@ def read_timing(path, now, live):
         raise ValueError(f"{path}: empty run log")
     for name, start in (("Land", land), ("failure-origin", origin)):
         if start is not None:
-            finished.append((name, start, now if live else last, False))
+            finished.append((name, start, now if live else last, None))
     return first, now if live else last, finished
 
 
@@ -205,13 +219,14 @@ def timing_records(history, runs, now, since, cache):
     cache.clear()
     cache.update(new_cache)
     for path, _, _, intervals in spans:
-        for name, start, end, done in intervals:
+        for name, start, end, outcome in intervals:
             if end >= since and end > start:
                 peers = sum(other != path and left <= start < right for other, left, right, _ in spans)
                 slug = path.parent.name
                 if path.parent.parent == history:
                     slug = slug.rsplit(".", 1)[0]
-                yield dict(kind=name, run=str(path.parent), attempt=f"{slug}@{start}", start=start, end=end, done=done,
+                yield dict(kind=name, run=str(path.parent), attempt=f"{slug}@{start}", start=start, end=end,
+                           done=outcome is not None, outcome=outcome,
                            seconds=round(end - start, 3), peers=peers)
 
 
@@ -240,6 +255,7 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
         alarms[f"{kind}:{key}"] = dict(kind=kind, subject=key, evidence=evidence)
 
     ends = defaultdict(list)
+    landing_times = defaultdict(list)
     item_starts = defaultdict(list)
     latest = {}
     past_reasons = defaultdict(set)
@@ -253,6 +269,7 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
             latest[item] = row
             if row.get("status") == "landed":
                 ends[item].append(row)
+                landing_times[item].append(timestamp)
             elif row.get("status") in ("stuck", "blocked"):
                 reason = normalized_reason(row)
                 if reason:
@@ -294,25 +311,24 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
 
     closes = defaultdict(list)
     requeues = {}
-    gaps = []
-    previous = None
+    planner_queues = defaultdict(list)
     for change in changes:
         for item in change["queued"]:
-            if closes[item] and gaps:
-                close = closes[item][-1]
-                cadence = median(gaps)
-                if 0 <= change["at"] - close["at"] <= cadence:
-                    requeues[item] = ([close, change], cadence)
-        if previous is not None and change["at"] > previous:
-            gaps.append(change["at"] - previous)
-        previous = change["at"]
+            if change["planner"]:
+                planner_queues[item].append(change["at"])
+            elif closes[item]:
+                requeues[item] = [closes[item][-1], change]
         for item in change["closed"]:
             closes[item].append(change)
-    for item in sorted(ends.keys() | closes.keys() | requeues.keys()):
-        if len(ends[item]) > 1 or len(closes[item]) > 1 or item in requeues:
-            pair, cadence = requeues.get(item, (None, None))
+    for item in sorted(ends.keys() | requeues.keys()):
+        times = landing_times[item]
+        repeated_landing = any(
+            not any(first <= queued <= second for queued in planner_queues[item])
+            for first, second in zip(times, times[1:])
+        )
+        if repeated_landing or item in requeues:
             alarm("repeated-item", item, landed=ends[item], started=item_starts[item], backlog_closes=closes[item],
-                  close_and_requeue=pair, backlog_median_gap=cadence)
+                  close_and_requeue=requeues.get(item))
 
     reasons = {item: row for item, row in latest.items()
                if row.get("status") == "blocked" and item in work["listed"]}
@@ -360,14 +376,17 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
                       stuck=work["stuck"], results=[row["n"] for row in results])
 
     completed = [row for row in timings if row["done"]]
-    for row in timings:
+    for row in completed:
         peers = [sample for sample in completed if sample["kind"] == row["kind"]
+                 and sample["outcome"] == row["outcome"]
                  and sample["run"] != row["run"] and sample["end"] <= row["start"]]
         if peers:
             distance = min(abs(sample["peers"] - row["peers"]) for sample in peers)
             baseline = [sample for sample in peers if abs(sample["peers"] - row["peers"]) == distance]
+            if len(baseline) < MIN_TIMING_SAMPLES:
+                continue
             typical = median(sample["seconds"] for sample in baseline)
-            if typical > 0 and row["seconds"] > SLOW_RATIO * typical:
+            if typical > 0 and row["seconds"] >= SLOW_RATIO * typical:
                 alarm("slow-" + row["kind"], row["attempt"], interval=row, comparable=baseline,
                       typical_seconds=typical, ratio=SLOW_RATIO)
     return alarms

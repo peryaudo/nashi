@@ -15,6 +15,7 @@ diagnostic if pushing failed. Exit status 0 only for merged.
 import fcntl
 import json
 import os
+from pathlib import Path
 import re
 import runpy
 import subprocess
@@ -290,11 +291,13 @@ def main():
         return end("judge-changed", paths=[path for path in changed if JUDGES.match(path)])
     output = os.path.join(wt, ".build", "check.out")
     os.makedirs(os.path.dirname(output), exist_ok=True)
+    phases = Path(wt, ".build", "check-phases.json")
+    phases.unlink(missing_ok=True)
     with open(output, "w") as out:
         status = subprocess.run(["make", "check"], cwd=wt, env=dict(checkout_env(wt), NASHI_LANDING_HOLDOUT_REPORT="1"),
                                 stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT).returncode
     try:
-        with open(os.path.join(wt, ".build", "check-phases.json")) as f:
+        with phases.open() as f:
             answer["phases"] = json.load(f)
     except (OSError, ValueError):
         pass
