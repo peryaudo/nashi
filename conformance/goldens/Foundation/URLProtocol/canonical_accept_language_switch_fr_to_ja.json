@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLProtocol/canonical_accept_language_switch_fr_to_ja",
+  "records": [
+    {
+      "key": "beforePreferredLanguages",
+      "kind": "value",
+      "value": ["fr-CA", "en-GB"]
+    },
+    {
+      "key": "beforeAcceptLanguage",
+      "kind": "value",
+      "value": "ja"
+    },
+    {
+      "key": "afterPreferredLanguages",
+      "kind": "value",
+      "value": ["ja-JP", "en-GB"]
+    },
+    {
+      "key": "afterAcceptLanguage",
+      "kind": "value",
+      "value": "ja"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f525fbdcadf25da0e0dbc4bff414087a5795a17cf973a2720a8c5351a62f50c1"
+}

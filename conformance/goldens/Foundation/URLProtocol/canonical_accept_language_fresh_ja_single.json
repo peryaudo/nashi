@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLProtocol/canonical_accept_language_fresh_ja_single",
+  "records": [
+    {
+      "key": "preferredLanguages",
+      "kind": "value",
+      "value": ["ja-JP"]
+    },
+    {
+      "key": "acceptLanguage",
+      "kind": "value",
+      "value": "ja"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be160d3c7c59234331bb70c07963ee9ed6cdc40c6dc802f27b68aa5aff655543"
+}
