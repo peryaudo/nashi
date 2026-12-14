@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/interval_negative_greatest_finite",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "-2,451,910d 12h"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bcc2a8c0a778cad41acf2615ce80be4963b1b4f7a9db499e3668e14d7a20aee"
+}

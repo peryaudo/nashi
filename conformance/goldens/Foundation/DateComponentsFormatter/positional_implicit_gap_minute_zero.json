@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/positional_implicit_gap_minute_zero",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1:00:05"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e0bde25deaf38b07eb313c174df8bd2a962e072ed14bd94496208150db3858a"
+}

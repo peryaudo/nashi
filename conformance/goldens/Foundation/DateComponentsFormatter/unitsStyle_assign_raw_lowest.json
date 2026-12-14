@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/unitsStyle_assign_raw_lowest",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1:02:05"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e56d76410b5babea895a3db2012f87b04290e18088ef5dabc6100ba2df5bb1b"
+}

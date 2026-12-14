@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/abbreviated_implicit_gap_components",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1h 5s"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b38b7e0d4270c05fdcb14876666644ad38b359cd623a5bf5a9b4352546a4fe95"
+}

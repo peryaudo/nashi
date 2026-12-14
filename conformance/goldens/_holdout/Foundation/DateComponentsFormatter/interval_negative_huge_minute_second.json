@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/interval_negative_huge_minute_second",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "-3,530,751,120m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3309224a4237fdedef82b23f0a6400e184797ba50c0d4573d1b9e5ed00f5b6ef"
+}

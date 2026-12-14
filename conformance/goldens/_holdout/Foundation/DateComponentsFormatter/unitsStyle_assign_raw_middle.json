@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/unitsStyle_assign_raw_middle",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2 hr, 3 min, 4 sec"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "080ee23f79adc350ddcba86d1ddf8ef6fc44f22a615418dc9a4bc12e70c672fe"
+}

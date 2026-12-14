@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/unitsStyle_assign_raw_highest",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1hr 2min 5sec"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "549b07f74a25c53e12135869cb3fda0b102a68f9c11c32bb9509cdef1ee3fc75"
+}
