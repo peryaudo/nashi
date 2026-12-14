@@ -91,6 +91,9 @@ transcription. The queued `Foundation/Bundle` area covers both `main` and
 `object(forInfoDictionaryKey:)`.
 The queued Bundle work must expose both members before the target can compile this
 probe and compare its result with the existing oracle golden.
+The probe stays as it is: the oracle built it and wrote its golden, so the build error is the
+target's alone and calls for no repair and no new oracle request. Reading the key some other way
+would fit the probe to the implementation, and a probe that has a golden cannot be discarded.
 
 ### Not in this area
 
