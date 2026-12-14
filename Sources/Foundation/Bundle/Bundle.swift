@@ -103,7 +103,9 @@ open class Bundle: NSObject {
         switch url.lastPathComponent {
         case "libFoundation.so": (framework, identifier) = ("Foundation", "com.apple.Foundation")
         case "libCombine.so": (framework, identifier) = ("Combine", "com.apple.combine")
-        case "libswiftObjectiveC.so", "libobjc.so", "libobjc.so.4":
+        case "libswiftObjectiveC.so", "libobjc.so":
+            (framework, identifier) = ("ObjectiveC", nil)
+        case let image where image.hasPrefix("libobjc.so."):
             (framework, identifier) = ("ObjectiveC", nil)
         default: return processBundle
         }
