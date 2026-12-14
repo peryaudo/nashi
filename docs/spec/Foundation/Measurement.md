@@ -1200,13 +1200,13 @@ centigrams and milliseconds. The tables and conversion probes record doubles as 
 
 ### Not probed (unit members)
 
-A process that ends gets no golden (PROMPT.md §7.2):
-- `Dimension.baseUnit()` called on `Dimension` itself, and the two methods of `UnitConverter`
-  called on an instance of `UnitConverter` itself. Preconditions: the receiver is the abstract
-  class. Bounding probes: `dimension_base_unit_identity` (a subclass returns) and
-  `converter_subclass_calls` (an overriding subclass is called). The implementation stops the
-  process there based on the override requirement in [Dim] and [UC]. The bounding goldens
-  record subclass calls only.
+The override requirement in [Dim] and [UC] is the basis for trapping when dispatch reaches
+the abstract implementation of `Dimension.baseUnit()` or either conversion method of
+`UnitConverter`. This includes direct calls on the abstract class and calls on a subclass
+that inherits the abstract method. There is no oracle result for those inputs. The public
+`dimension_base_unit_identity` golden records successful overrides on the four predefined
+classes. `dimension_base_unit_override` and `converter_subclass_calls` record successful
+dispatch to user-defined overrides.
 
 ### Unit archives without a string symbol
 
