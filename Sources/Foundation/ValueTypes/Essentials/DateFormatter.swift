@@ -14,6 +14,7 @@
 
 import ObjectiveC
 import _NashiFormatterTypes
+internal import _FoundationICU
 internal import Synchronization
 internal import NashiRuntime
 
@@ -294,6 +295,11 @@ private extension DateFormatter {
     enum Archive {
         static let key = "NS.attributes"
 
+        // The standalone context is stored as the ICU capitalization value (260).
+        private static let capitalizationContexts: [Context] = [
+            .standalone, .listItem, .beginningOfSentence, .middleOfSentence,
+        ]
+
         private static func key(for symbols: ICUDateFormatter.Symbols) -> String {
             symbols.rawValue.dropLast() + "Symbols"
         }
@@ -302,8 +308,8 @@ private extension DateFormatter {
             var attributes: [String: Any] = ["formatterBehavior": settings.formatterBehavior.rawValue]
             if settings.dateStyle != .none { attributes["dateStyle"] = settings.dateStyle.rawValue }
             if settings.timeStyle != .none { attributes["timeStyle"] = settings.timeStyle.rawValue }
-            if settings.formattingContext != .unknown {
-                attributes["formattingContext"] = settings.formattingContext.rawValue
+            if let context = settings.formattingContext.icuContext {
+                attributes["formattingContext"] = Int(context.rawValue)
             }
             if settings.doesRelativeDateFormatting { attributes["doesRelativeDateFormatting"] = true }
             if settings.generatesCalendarDates { attributes["generatesCalendarDates"] = true }
@@ -331,7 +337,8 @@ private extension DateFormatter {
             if let raw = attributes["timeStyle"] as? UInt, let style = Style(rawValue: raw) {
                 settings.timeStyle = style
             }
-            if let raw = attributes["formattingContext"] as? Int, let context = Context(rawValue: raw) {
+            if let raw = attributes["formattingContext"] as? Int,
+               let context = capitalizationContexts.first(where: { $0.icuContext.map { Int($0.rawValue) } == raw }) {
                 settings.formattingContext = context
             }
             if let raw = attributes["formatterBehavior"] as? UInt, let behavior = Behavior(rawValue: raw) {
