@@ -59201,9 +59201,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/comparisonresult",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_ComparisonResult",
-      "membersTranscribed": false
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/TypeIndex/compile_ComparisonResult"
     },
     {
       "name": "SortDescriptor",
@@ -59220,9 +59219,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_SortDescriptor",
-      "membersTranscribed": false
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/TypeIndex/compile_SortDescriptor"
     },
     {
       "name": "SortComparator",
@@ -59239,9 +59237,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortcomparator",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_SortComparator",
-      "membersTranscribed": false
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/TypeIndex/compile_SortComparator"
     },
     {
       "name": "ComparableComparator",
@@ -59258,9 +59255,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/comparablecomparator",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_ComparableComparator",
-      "membersTranscribed": false
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/TypeIndex/compile_ComparableComparator"
     },
     {
       "name": "KeyPathComparator",
@@ -59277,9 +59273,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/keypathcomparator",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_KeyPathComparator",
-      "membersTranscribed": false
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/TypeIndex/compile_KeyPathComparator"
     },
     {
       "name": "SortOrder",
@@ -59296,9 +59291,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortorder",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_SortOrder",
-      "membersTranscribed": false
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/TypeIndex/compile_SortOrder"
     },
     {
       "name": "UndoManager",
@@ -82830,6 +82824,2276 @@
       "url": "https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct/nshttpcookiemanageracceptpolicychanged",
       "area": "Foundation/HTTPCookie",
       "compileProbe": "Foundation/HTTPCookie/compile_Name_NSHTTPCookieManagerAcceptPolicyChanged"
+    },
+    {
+      "name": "SortDescriptor:Decodable",
+      "kind": "conformance",
+      "declaration": "extension SortDescriptor : Decodable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor:Encodable",
+      "kind": "conformance",
+      "declaration": "extension SortDescriptor : Encodable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor:Equatable",
+      "kind": "conformance",
+      "declaration": "extension SortDescriptor : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor:Hashable",
+      "kind": "conformance",
+      "declaration": "extension SortDescriptor : Hashable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor:Sendable",
+      "kind": "conformance",
+      "declaration": "extension SortDescriptor : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor:SortComparator",
+      "kind": "conformance",
+      "declaration": "extension SortDescriptor : SortComparator",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "KeyPathComparator:Equatable",
+      "kind": "conformance",
+      "declaration": "extension KeyPathComparator : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/keypathcomparator",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "KeyPathComparator:Hashable",
+      "kind": "conformance",
+      "declaration": "extension KeyPathComparator : Hashable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/keypathcomparator",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "KeyPathComparator:Sendable",
+      "kind": "conformance",
+      "declaration": "extension KeyPathComparator : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/keypathcomparator",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "KeyPathComparator:SortComparator",
+      "kind": "conformance",
+      "declaration": "extension KeyPathComparator : SortComparator",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/keypathcomparator",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortOrder:Decodable",
+      "kind": "conformance",
+      "declaration": "extension SortOrder : Decodable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortorder",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortOrder:Encodable",
+      "kind": "conformance",
+      "declaration": "extension SortOrder : Encodable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortorder",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortOrder:Equatable",
+      "kind": "conformance",
+      "declaration": "extension SortOrder : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortorder",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortOrder:Hashable",
+      "kind": "conformance",
+      "declaration": "extension SortOrder : Hashable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortorder",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortOrder:Sendable",
+      "kind": "conformance",
+      "declaration": "extension SortOrder : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortorder",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "ComparisonResult:Decodable",
+      "kind": "conformance",
+      "declaration": "extension ComparisonResult : Decodable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/comparisonresult",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "ComparisonResult:Encodable",
+      "kind": "conformance",
+      "declaration": "extension ComparisonResult : Encodable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/comparisonresult",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "ComparisonResult:Equatable",
+      "kind": "conformance",
+      "declaration": "extension ComparisonResult : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/comparisonresult",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "ComparisonResult:Hashable",
+      "kind": "conformance",
+      "declaration": "extension ComparisonResult : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/comparisonresult",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "ComparisonResult:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension ComparisonResult : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/comparisonresult",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "ComparisonResult:Sendable",
+      "kind": "conformance",
+      "declaration": "extension ComparisonResult : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/comparisonresult",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "ComparableComparator:Equatable",
+      "kind": "conformance",
+      "declaration": "extension ComparableComparator : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/comparablecomparator",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "ComparableComparator:Hashable",
+      "kind": "conformance",
+      "declaration": "extension ComparableComparator : Hashable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/comparablecomparator",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "ComparableComparator:Sendable",
+      "kind": "conformance",
+      "declaration": "extension ComparableComparator : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/comparablecomparator",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "ComparableComparator:SortComparator",
+      "kind": "conformance",
+      "declaration": "extension ComparableComparator : SortComparator",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/comparablecomparator",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "String.StandardComparator:Decodable",
+      "kind": "conformance",
+      "declaration": "extension String.StandardComparator : Decodable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/standardcomparator",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "String.StandardComparator:Encodable",
+      "kind": "conformance",
+      "declaration": "extension String.StandardComparator : Encodable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/standardcomparator",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "String.StandardComparator:Equatable",
+      "kind": "conformance",
+      "declaration": "extension String.StandardComparator : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/standardcomparator",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "String.StandardComparator:Hashable",
+      "kind": "conformance",
+      "declaration": "extension String.StandardComparator : Hashable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/standardcomparator",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "String.StandardComparator:Sendable",
+      "kind": "conformance",
+      "declaration": "extension String.StandardComparator : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/standardcomparator",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "String.StandardComparator:SortComparator",
+      "kind": "conformance",
+      "declaration": "extension String.StandardComparator : SortComparator",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/standardcomparator",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "String.Comparator:Decodable",
+      "kind": "conformance",
+      "declaration": "extension String.Comparator : Decodable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/comparator",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "String.Comparator:Encodable",
+      "kind": "conformance",
+      "declaration": "extension String.Comparator : Encodable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/comparator",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "String.Comparator:Equatable",
+      "kind": "conformance",
+      "declaration": "extension String.Comparator : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/comparator",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "String.Comparator:Hashable",
+      "kind": "conformance",
+      "declaration": "extension String.Comparator : Hashable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/comparator",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "String.Comparator:Sendable",
+      "kind": "conformance",
+      "declaration": "extension String.Comparator : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/comparator",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "String.Comparator:SortComparator",
+      "kind": "conformance",
+      "declaration": "extension String.Comparator : SortComparator",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/comparator",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:comparing:)",
+      "kind": "init",
+      "declaration": "init?(_ descriptor: NSSortDescriptor, comparing comparedType: Compared.Type)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:comparing:)",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.compare(_:_:)",
+      "kind": "method",
+      "declaration": "func compare(_ lhs: Compared, _ rhs: Compared) -> ComparisonResult",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/compare(_:_:)",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.order",
+      "kind": "property",
+      "declaration": "var order: SortOrder",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/order",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:comparator:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, String?> & Sendable, comparator: String.StandardComparator = .localizedStandard)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:comparator:)-16bsg",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:comparator:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, String> & Sendable, comparator: String.StandardComparator = .localizedStandard)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:comparator:)-1xorc",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:comparator:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, String> & Sendable, comparator: String.StandardComparator = .localizedStandard)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:comparator:)-7vg3x",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:comparator:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, String?> & Sendable, comparator: String.StandardComparator = .localizedStandard)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:comparator:)-9m8l9",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:comparator:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, String> & Sendable, comparator: String.StandardComparator = .localizedStandard, order: SortOrder)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:comparator:order:)-2ouai",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:comparator:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, String> & Sendable, comparator: String.StandardComparator = .localizedStandard, order: SortOrder)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:comparator:order:)-4qaip",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:comparator:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, String?> & Sendable, comparator: String.StandardComparator = .localizedStandard, order: SortOrder)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:comparator:order:)-76h8b",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:comparator:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, String?> & Sendable, comparator: String.StandardComparator = .localizedStandard, order: SortOrder)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:comparator:order:)-pz7l",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, Double> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-1t1a5",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, UInt?> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-29e6k",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, Float?> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-29pto",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, Int8> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-2u61k",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, Int32?> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-3fgjr",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, UUID?> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-3iwfh",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, UInt64?> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-3wlt2",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init<Value>(_ keyPath: any KeyPath<Compared, Value?> & Sendable, order: SortOrder = .forward)",
+      "where": "Value : Comparable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-3wozy",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, UInt16> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-49ozr",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, Int16> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-4b7jd",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init<Value>(_ keyPath: any KeyPath<Compared, Value> & Sendable, order: SortOrder = .forward)",
+      "where": "Value : Comparable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-4doe9",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, Double?> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-4uo4r",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, UUID> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-4z0c9",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, Int32> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-51msp",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, UInt64> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-52see",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, UInt32?> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-5lbot",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, Int> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-5myfn",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, Bool> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-5s8d4",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, Int64?> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-5y1wt",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, Date?> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-7rdjb",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, Bool?> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-86gfd",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, UInt32> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-8flg7",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, Float> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-8jc9k",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, UInt> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-8tm2c",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, UInt8> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-95o7r",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, Int16?> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-9noh7",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, Date> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-9xg3w",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, UInt16?> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-ks7r",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, UInt8?> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-kwgp",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, Int?> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-qlnj",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, Int64> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-rnot",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ keyPath: any KeyPath<Compared, Int8?> & Sendable, order: SortOrder = .forward)",
+      "where": "Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-z7th",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.keyPath",
+      "kind": "property",
+      "declaration": "var keyPath: PartialKeyPath<Compared>? { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/keypath",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.stringComparator",
+      "kind": "property",
+      "declaration": "var stringComparator: String.StandardComparator? { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/stringcomparator",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "KeyPathComparator.compare(_:_:)",
+      "kind": "method",
+      "declaration": "func compare(_ lhs: Compared, _ rhs: Compared) -> ComparisonResult",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/keypathcomparator/compare(_:_:)",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "KeyPathComparator.keyPath",
+      "kind": "property",
+      "declaration": "@preconcurrency let keyPath: any PartialKeyPath<Compared> & Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/keypathcomparator/keypath",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "KeyPathComparator.order",
+      "kind": "property",
+      "declaration": "var order: SortOrder { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/keypathcomparator/order",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "KeyPathComparator.init(_:comparator:)",
+      "kind": "init",
+      "declaration": "init<Value, Comparator>(_ keyPath: any KeyPath<Compared, Value> & Sendable, comparator: Comparator)",
+      "where": "Value == Comparator.Compared, Comparator : SortComparator",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/keypathcomparator/init(_:comparator:)-8b13q",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "KeyPathComparator.init(_:comparator:)",
+      "kind": "init",
+      "declaration": "init<Value, Comparator>(_ keyPath: any KeyPath<Compared, Value?> & Sendable, comparator: Comparator)",
+      "where": "Value == Comparator.Compared, Comparator : SortComparator",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/keypathcomparator/init(_:comparator:)-284rt",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "KeyPathComparator.init(_:comparator:order:)",
+      "kind": "init",
+      "declaration": "init<Value, Comparator>(_ keyPath: any KeyPath<Compared, Value> & Sendable, comparator: Comparator, order: SortOrder)",
+      "where": "Value == Comparator.Compared, Comparator : SortComparator",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/keypathcomparator/init(_:comparator:order:)-749jk",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "KeyPathComparator.init(_:comparator:order:)",
+      "kind": "init",
+      "declaration": "init<Value, Comparator>(_ keyPath: any KeyPath<Compared, Value?> & Sendable, comparator: Comparator, order: SortOrder)",
+      "where": "Value == Comparator.Compared, Comparator : SortComparator",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/keypathcomparator/init(_:comparator:order:)-3gjxd",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "KeyPathComparator.init(_:order:)",
+      "kind": "init",
+      "declaration": "init<Value>(_ keyPath: any KeyPath<Compared, Value> & Sendable, order: SortOrder = .forward)",
+      "where": "Value : Comparable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/keypathcomparator/init(_:order:)-6r8gw",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "KeyPathComparator.init(_:order:)",
+      "kind": "init",
+      "declaration": "init<Value>(_ keyPath: any KeyPath<Compared, Value?> & Sendable, order: SortOrder = .forward)",
+      "where": "Value : Comparable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/keypathcomparator/init(_:order:)-4hyoi",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortComparator.order",
+      "kind": "property",
+      "declaration": "var order: SortOrder { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortcomparator/order",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortComparator.localized",
+      "kind": "property",
+      "declaration": "static var localized: String.Comparator { get }",
+      "where": "Self == String.Comparator",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortcomparator/localized",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortComparator.localizedStandard",
+      "kind": "property",
+      "declaration": "static var localizedStandard: String.Comparator { get }",
+      "where": "Self == String.Comparator",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortcomparator/localizedstandard",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortComparator.compare(_:_:)",
+      "kind": "method",
+      "declaration": "func compare(_ lhs: Self.Compared, _ rhs: Self.Compared) -> ComparisonResult",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortcomparator/compare(_:_:)",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortComparator.Compared",
+      "kind": "associatedtype",
+      "declaration": "associatedtype Compared",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortcomparator/compared",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortOrder.forward",
+      "kind": "case",
+      "declaration": "case forward",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortorder/forward",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortOrder.reverse",
+      "kind": "case",
+      "declaration": "case reverse",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/sortorder/reverse",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "ComparisonResult.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/comparisonresult/init(rawvalue:)",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "ComparisonResult.orderedAscending",
+      "kind": "case",
+      "declaration": "case orderedAscending",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/comparisonresult/orderedascending",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "ComparisonResult.orderedSame",
+      "kind": "case",
+      "declaration": "case orderedSame",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/comparisonresult/orderedsame",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "ComparisonResult.orderedDescending",
+      "kind": "case",
+      "declaration": "case orderedDescending",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/comparisonresult/ordereddescending",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "ComparableComparator.compare(_:_:)",
+      "kind": "method",
+      "declaration": "func compare(_ lhs: Compared, _ rhs: Compared) -> ComparisonResult",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/comparablecomparator/compare(_:_:)",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "ComparableComparator.order",
+      "kind": "property",
+      "declaration": "var order: SortOrder",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/comparablecomparator/order",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "ComparableComparator.init(order:)",
+      "kind": "init",
+      "declaration": "init(order: SortOrder = .forward)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/comparablecomparator/init(order:)",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "Sequence.sorted(using:)",
+      "kind": "method",
+      "declaration": "func sorted<Comparator>(using comparator: Comparator) -> [Self.Element]",
+      "where": "Comparator : SortComparator, Self.Element == Comparator.Compared",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/sequence/sorted(using:)-95lls",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "Sequence.sorted(using:)",
+      "kind": "method",
+      "declaration": "func sorted<S, Comparator>(using comparators: S) -> [Self.Element]",
+      "where": "S : Sequence, Comparator : SortComparator, Comparator == S.Element, Self.Element == Comparator.Compared",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/sequence/sorted(using:)-69w5u",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "Sequence.compare(_:_:)",
+      "kind": "method",
+      "declaration": "func compare<Comparator>(_ lhs: Comparator.Compared, _ rhs: Comparator.Compared) -> ComparisonResult",
+      "where": "Comparator : SortComparator, Comparator == Self.Element",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/sequence/compare(_:_:)",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "MutableCollection.sort(using:)",
+      "kind": "method",
+      "declaration": "mutating func sort<Comparator>(using comparator: Comparator)",
+      "where": "Comparator : SortComparator, Self.Element == Comparator.Compared",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/mutablecollection/sort(using:)-694fo",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "MutableCollection.sort(using:)",
+      "kind": "method",
+      "declaration": "mutating func sort<S, Comparator>(using comparators: S)",
+      "where": "S : Sequence, Comparator : SortComparator, Comparator == S.Element, Self.Element == Comparator.Compared",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/mutablecollection/sort(using:)-9a05g",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "String.StandardComparator",
+      "kind": "struct",
+      "declaration": "struct StandardComparator",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/standardcomparator",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "String.StandardComparator.init(_:order:)",
+      "kind": "init",
+      "declaration": "init(_ base: String.StandardComparator, order: SortOrder = .forward)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/standardcomparator/init(_:order:)",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "String.StandardComparator.lexical",
+      "kind": "property",
+      "declaration": "static let lexical: String.StandardComparator",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/standardcomparator/lexical",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "String.StandardComparator.localized",
+      "kind": "property",
+      "declaration": "static let localized: String.StandardComparator",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/standardcomparator/localized",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "String.StandardComparator.localizedStandard",
+      "kind": "property",
+      "declaration": "static let localizedStandard: String.StandardComparator",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/standardcomparator/localizedstandard",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "String.Comparator",
+      "kind": "struct",
+      "declaration": "struct Comparator",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/comparator",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "String.Comparator.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ standardComparison: String.StandardComparator)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/comparator/init(_:)",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "String.Comparator.init(options:locale:order:)",
+      "kind": "init",
+      "declaration": "init(options: String.CompareOptions, locale: Locale? = Locale.current, order: SortOrder = .forward)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/comparator/init(options:locale:order:)",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "String.Comparator.locale",
+      "kind": "property",
+      "declaration": "let locale: Locale?",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/comparator/locale",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "String.Comparator.options",
+      "kind": "property",
+      "declaration": "let options: String.CompareOptions",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/comparator/options",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortDescriptor.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortOrder.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "SortOrder.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "ComparisonResult.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "ComparisonResult.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "String.StandardComparator.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "String.StandardComparator.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "String.Comparator.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
+      "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "String.Comparator.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
+      "area": "Foundation/SortDescriptor"
     }
   ]
 }

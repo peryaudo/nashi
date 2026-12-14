@@ -87,8 +87,8 @@ Nashi implements these declarations in `Sources/Foundation/SortDescriptor/NSSort
 ### Outside the area
 
 - The struct `SortDescriptor`, `KeyPathComparator`, `SortComparator` and `SortOrder`: area
-  `Foundation/TypeIndex` (they come from swift-foundation); only the two `init(_:)` that convert a
-  `SortDescriptor` belong here.
+  `Foundation/SortDescriptor` (they come from swift-foundation); only the two `init(_:)` that
+  convert a `SortDescriptor` belong here.
 - The type alias `Comparator` and the sorting members taking a selector, a function or a block:
   areas `Foundation/NSArray` and `Foundation/NSOrderedSet`.
 - Key-value coding itself (`value(forKey:)`, `value(forKeyPath:)`): area `Foundation/KVC`; this
