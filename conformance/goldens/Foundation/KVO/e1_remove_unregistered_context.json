@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/e1_remove_unregistered_context",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a1f08927b3460825712231194ee854822bfe8d110794c483f307cb6438af886"
+}

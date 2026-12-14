@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/e1_remove_unregistered",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["other same=true ctx=nil {kind=number:1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c6e084cb7814001ca7832c5c2bdea7ced1c55808ab1c7319d9af085d8aeccd7"
+}

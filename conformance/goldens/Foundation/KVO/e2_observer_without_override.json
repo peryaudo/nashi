@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/e2_observer_without_override",
+  "records": [
+    {
+      "key": "hasObservationInfo",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "660d8eebd423ae2faac70ca4a6347f296460acd5d9b7abbd8bce6a6ef71c7f5f"
+}
