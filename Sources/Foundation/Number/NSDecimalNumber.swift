@@ -32,6 +32,10 @@ open class NSDecimalNumber: NSNumber, @unchecked Sendable {
 
     open override var decimalValue: Decimal { decimal ?? super.decimalValue }
 
+    // Foundation/JSONSerialization U6. Preserve the decimal's integer conversion.
+    open override var int64Value: Int64 { decimal?._int64Value ?? super.int64Value }
+    open override var uint64Value: UInt64 { decimal?._uint64Value ?? super.uint64Value }
+
     // PropertyList.md S18. Printing the binary64 value loses significant digits.
     internal override func describe() -> String {
         decimal?.description ?? super.describe()

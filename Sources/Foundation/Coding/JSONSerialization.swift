@@ -4,7 +4,6 @@
 
 import ObjectiveC
 import FoundationEssentials
-internal import NashiRuntime
 
 @objc(NSJSONSerialization)
 open class JSONSerialization: NSObject {
@@ -16,15 +15,15 @@ open class JSONSerialization: NSObject {
         }
 
         public static var mutableContainers: JSONSerialization.ReadingOptions {
-            nashiUnimplemented("JSONSerialization.ReadingOptions.mutableContainers")
+            Self(rawValue: 1)
         }
 
         public static var mutableLeaves: JSONSerialization.ReadingOptions {
-            nashiUnimplemented("JSONSerialization.ReadingOptions.mutableLeaves")
+            Self(rawValue: 2)
         }
 
         public static var fragmentsAllowed: JSONSerialization.ReadingOptions {
-            nashiUnimplemented("JSONSerialization.ReadingOptions.fragmentsAllowed")
+            Self(rawValue: 4)
         }
 
         @available(iOS, deprecated: 27.3, renamed: "fragmentsAllowed")
@@ -34,17 +33,17 @@ open class JSONSerialization: NSObject {
         @available(visionOS, deprecated: 27.3, renamed: "fragmentsAllowed")
         @available(macCatalyst, deprecated: 27.3, renamed: "fragmentsAllowed")
         public static var allowFragments: JSONSerialization.ReadingOptions {
-            nashiUnimplemented("JSONSerialization.ReadingOptions.allowFragments")
+            Self(rawValue: 4)
         }
 
         @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
         public static var json5Allowed: JSONSerialization.ReadingOptions {
-            nashiUnimplemented("JSONSerialization.ReadingOptions.json5Allowed")
+            Self(rawValue: 8)
         }
 
         @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
         public static var topLevelDictionaryAssumed: JSONSerialization.ReadingOptions {
-            nashiUnimplemented("JSONSerialization.ReadingOptions.topLevelDictionaryAssumed")
+            Self(rawValue: 16)
         }
     }
 
@@ -56,179 +55,205 @@ open class JSONSerialization: NSObject {
         }
 
         public static var prettyPrinted: JSONSerialization.WritingOptions {
-            nashiUnimplemented("JSONSerialization.WritingOptions.prettyPrinted")
+            Self(rawValue: 1)
         }
 
         @available(iOS 11.0, macOS 10.13, tvOS 11.0, watchOS 4.0, *)
         public static var sortedKeys: JSONSerialization.WritingOptions {
-            nashiUnimplemented("JSONSerialization.WritingOptions.sortedKeys")
+            Self(rawValue: 2)
         }
 
         public static var fragmentsAllowed: JSONSerialization.WritingOptions {
-            nashiUnimplemented("JSONSerialization.WritingOptions.fragmentsAllowed")
+            Self(rawValue: 4)
         }
 
         @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
         public static var withoutEscapingSlashes: JSONSerialization.WritingOptions {
-            nashiUnimplemented("JSONSerialization.WritingOptions.withoutEscapingSlashes")
+            Self(rawValue: 8)
         }
     }
 
     open class func jsonObject(with data: Data, options opt: ReadingOptions = []) throws -> Any {
-        guard opt.isEmpty else {
-            nashiUnimplemented("JSONSerialization.jsonObject(with:options:)")
-        }
-        guard let value = try? JSONDecoder().decode(JSONCollectionValue.self, from: data), value.isCollection else {
-            nashiUnimplemented("JSONSerialization.jsonObject(with:options:)")
-        }
-        return value.object
+        var reader = try JSONSerializationReader(data, options: opt)
+        return try reader.read()
     }
 
     open class func jsonObject(with stream: InputStream, options opt: ReadingOptions = []) throws -> Any {
-        nashiUnimplemented("JSONSerialization.jsonObject(with:options:)")
+        precondition(stream.streamStatus != .notOpen, "JSON input stream must be open")
+        var data = Data()
+        var buffer = [UInt8](repeating: 0, count: 8192)
+        while true {
+            let count = stream.read(&buffer, maxLength: buffer.count)
+            guard (0...buffer.count).contains(count) else {
+                throw stream.streamError ?? CocoaError(.propertyListReadStream)
+            }
+            if count == 0 { return try jsonObject(with: data, options: opt) }
+            data.append(contentsOf: buffer.prefix(count))
+        }
     }
 
     open class func isValidJSONObject(_ obj: Any) -> Bool {
-        nashiUnimplemented("JSONSerialization.isValidJSONObject(_:)")
+        JSONSerializationValue.root(obj, fragments: false) != nil
     }
 
     open class func writeJSONObject(
         _ obj: Any, to stream: OutputStream, options opt: WritingOptions = [], error: NSErrorPointer
     ) -> Int {
-        nashiUnimplemented("JSONSerialization.writeJSONObject(_:to:options:error:)")
+        precondition(stream.streamStatus != .notOpen, "JSON output stream must be open")
+        do {
+            let data = try data(withJSONObject: obj, options: opt)
+            return try data.withUnsafeBytes { raw in
+                let buffer = raw.bindMemory(to: UInt8.self)
+                var offset = 0
+                while offset < buffer.count {
+                    let remaining = buffer.count - offset
+                    let count = stream.write(buffer.baseAddress! + offset, maxLength: remaining)
+                    guard (1...remaining).contains(count) else {
+                        throw CocoaError(.propertyListWriteInvalid)
+                    }
+                    offset += count
+                }
+                return offset
+            }
+        } catch let failure {
+            error?.pointee = failure as NSError
+            return 0
+        }
     }
 
     open class func data(withJSONObject obj: Any, options opt: WritingOptions = []) throws -> Data {
-        guard opt.isEmpty else {
-            nashiUnimplemented("JSONSerialization.data(withJSONObject:options:)")
+        guard let value = JSONSerializationValue.root(obj, fragments: opt.contains(.fragmentsAllowed)) else {
+            preconditionFailure("Invalid object for JSON serialization")
         }
-        let value = JSONCollectionValue(object: obj as AnyObject, depth: 0)
-        guard value.isCollection else {
-            nashiUnimplemented("JSONSerialization.data(withJSONObject:options:)")
-        }
-        return try value.encoded(using: JSONEncoder())
+        var writer = JSONSerializationWriter(options: opt)
+        writer.write(value, depth: 0)
+        return Data(writer.text.utf8)
     }
 }
 
-private enum JSONCollectionValue: Decodable {
-    case array([JSONCollectionValue])
-    case dictionary([(String, JSONCollectionValue)])
+private enum JSONSerializationValue {
+    case array([Self])
+    case object([(String, Self)])
     case string(String)
-    case boolean(Bool)
-    case integer(Int64)
-    case unsigned(UInt64)
-    case float(Float)
-    case double(Double)
+    case number(NSNumber)
     case null
 
-    var isCollection: Bool {
-        switch self {
-        case .array, .dictionary: true
-        default: false
-        }
+    static func root(_ value: Any, fragments: Bool) -> Self? {
+        let object = value as AnyObject
+        guard fragments || object is NSArray || object is NSDictionary else { return nil }
+        return Self(object, depth: 0)
     }
 
-    var object: AnyObject {
-        switch self {
-        case .array(let values): NSArray(array: values.map(\.object))
-        case .dictionary(let values): NSDictionary(objects: values.map { $0.1.object }, forKeys: values.map { $0.0 as NSString })
-        case .string(let value): value as NSString
-        case .boolean(let value): NSNumber(value: value)
-        case .integer(let value): NSNumber(value: value)
-        case .unsigned(let value): NSNumber(value: value)
-        case .float(let value): NSNumber(value: value)
-        case .double(let value): NSNumber(value: value)
-        case .null: NSNull()
-        }
-    }
-
-    init(from decoder: any Decoder) throws {
-        let container = try decoder.singleValueContainer()
-        if container.decodeNil() {
-            self = .null
-        } else if let value = try? container.decode([String: Self].self) {
-            self = .dictionary(Array(value))
-        } else if let value = try? container.decode([Self].self) {
-            self = .array(value)
-        } else if let value = try? container.decode(String.self) {
-            self = .string(value)
-        } else if let value = try? container.decode(Bool.self) {
-            self = .boolean(value)
-        } else if let value = try? container.decode(Int64.self) {
-            self = .integer(value)
-        } else if let value = try? container.decode(UInt64.self) {
-            self = .unsigned(value)
-        } else {
-            self = .double(try container.decode(Double.self))
-        }
-    }
-
-    init(object: AnyObject, depth: Int) {
-        guard depth < 512 else {
-            nashiUnimplemented("JSONSerialization.data(withJSONObject:options:)")
-        }
+    init?(_ object: AnyObject, depth: Int) {
         switch object {
-        case let array as NSArray:
-            self = .array((0..<array.count).map {
-                Self(object: array.object(at: $0) as AnyObject, depth: depth + 1)
-            })
-        case let dictionary as NSDictionary:
-            self = .dictionary(dictionary.allKeys.map { key in
-                guard let string = key as? String, let value = dictionary.object(forKey: key) else {
-                    nashiUnimplemented("JSONSerialization.data(withJSONObject:options:)")
-                }
-                return (string, Self(object: value as AnyObject, depth: depth + 1))
-            })
+        case let array as NSArray where depth < 512:
+            var values: [Self] = []
+            for index in 0..<array.count {
+                guard let value = Self(array.object(at: index) as AnyObject, depth: depth + 1) else { return nil }
+                values.append(value)
+            }
+            self = .array(values)
+        case let dictionary as NSDictionary where depth < 512:
+            var members: [(String, Self)] = []
+            for key in dictionary.allKeys {
+                guard let string = key as? String,
+                      let member = dictionary.object(forKey: key),
+                      let value = Self(member as AnyObject, depth: depth + 1) else { return nil }
+                members.append((string, value))
+            }
+            self = .object(members)
         case let string as NSString:
             self = .string(string as String)
-        case let number as NSNumber:
-            guard number.doubleValue.isFinite else {
-                nashiUnimplemented("JSONSerialization.data(withJSONObject:options:)")
-            }
-            if number.isBoolean {
-                self = .boolean(number.boolValue)
-            } else {
-                switch number.contents {
-                case .integer(let value): self = .integer(value)
-                case .unsigned(let value): self = .unsigned(value)
-                case .float(let value): self = .float(value)
-                case .double(let value): self = .double(value)
-                }
-            }
+        case let number as NSNumber where number.doubleValue.isFinite:
+            self = .number(number)
         case is NSNull:
             self = .null
         default:
-            nashiUnimplemented("JSONSerialization.data(withJSONObject:options:)")
+            return nil
+        }
+    }
+}
+
+private struct JSONSerializationWriter {
+    let options: JSONSerialization.WritingOptions
+    var text = ""
+
+    var pretty: Bool { options.contains(.prettyPrinted) }
+
+    mutating func write(_ value: JSONSerializationValue, depth: Int) {
+        switch value {
+        case .array(let values):
+            text += "["
+            for (index, member) in values.enumerated() {
+                separator(index, depth: depth + 1)
+                write(member, depth: depth + 1)
+            }
+            close("]", empty: values.isEmpty, depth: depth)
+        case .object(let members):
+            let ordered = options.contains(.sortedKeys) ? members.sorted {
+                String.StandardComparator.localizedStandard.compare($0.0, $1.0) == .orderedAscending
+            } : members
+            text += "{"
+            for (index, member) in ordered.enumerated() {
+                separator(index, depth: depth + 1)
+                quote(member.0)
+                text += pretty ? " : " : ":"
+                write(member.1, depth: depth + 1)
+            }
+            close("}", empty: members.isEmpty, depth: depth)
+        case .string(let string):
+            quote(string)
+        case .number(let number):
+            if number.isBoolean {
+                text += number.boolValue ? "true" : "false"
+            } else if number is NSDecimalNumber {
+                text += number.stringValue
+            } else {
+                switch number.contents {
+                case .float, .double: text += String(format: "%.17g", number.doubleValue)
+                default: text += number.stringValue
+                }
+            }
+        case .null:
+            text += "null"
         }
     }
 
-    func encoded(using encoder: JSONEncoder) throws -> Data {
-        switch self {
-        case .array(let values):
-            var data = Data("[".utf8)
-            for (index, value) in values.enumerated() {
-                if index > 0 { data.append(0x2C) }
-                data.append(try value.encoded(using: encoder))
-            }
-            data.append(0x5D)
-            return data
-        case .dictionary(let entries):
-            var data = Data("{".utf8)
-            for (index, entry) in entries.enumerated() {
-                if index > 0 { data.append(0x2C) }
-                data.append(try encoder.encode(entry.0))
-                data.append(0x3A)
-                data.append(try entry.1.encoded(using: encoder))
-            }
-            data.append(0x7D)
-            return data
-        case .string(let value): return try encoder.encode(value)
-        case .boolean(let value): return try encoder.encode(value)
-        case .integer(let value): return try encoder.encode(value)
-        case .unsigned(let value): return try encoder.encode(value)
-        case .float(let value): return try encoder.encode(value)
-        case .double(let value): return try encoder.encode(value)
-        case .null: return Data("null".utf8)
+    mutating func separator(_ index: Int, depth: Int) {
+        if index > 0 { text += "," }
+        if pretty { newline(depth) }
+    }
+
+    mutating func close(_ token: String, empty: Bool, depth: Int) {
+        if pretty {
+            if empty { text += "\n" }
+            newline(depth)
         }
+        text += token
+    }
+
+    mutating func newline(_ depth: Int) {
+        text += "\n" + String(repeating: "  ", count: depth)
+    }
+
+    mutating func quote(_ string: String) {
+        text += "\""
+        for scalar in string.unicodeScalars {
+            switch scalar.value {
+            case 0x22: text += "\\\""
+            case 0x5C: text += "\\\\"
+            case 0x2F where !options.contains(.withoutEscapingSlashes): text += "\\/"
+            case 8: text += "\\b"
+            case 9: text += "\\t"
+            case 10: text += "\\n"
+            case 12: text += "\\f"
+            case 13: text += "\\r"
+            case 0..<32:
+                let hex = String(scalar.value, radix: 16)
+                text += (hex.count == 1 ? "\\u000" : "\\u00") + hex
+            default: text.unicodeScalars.append(scalar)
+            }
+        }
+        text += "\""
     }
 }

@@ -106,121 +106,85 @@ Each item cites the public golden under `conformance/goldens/Foundation/JSONSeri
 - The round trip of JSON `null` inside an array is recorded by Z8 of `Foundation/NSSet`; the
   write gives `[null]`.
 
-## Unspecified: confirm with a probe
+## Oracle answers for U1–U32
 
-Each point names the inputs and the alternatives a probe must tell apart. Class questions are
-answered by membership in public classes (`is NSMutableArray`, `is NSMutableString`,
-`NSNumber.objCType`, identity with `NSNumber(value: true)`), never by private class names.
+The names below refer to public goldens in this area.
 
-### Option values
-
-- U1. The `rawValue` of each of the ten option constants, and of `allowFragments` compared with
-  `ReadingOptions.fragmentsAllowed` (equal or not). Distinct powers of two or not.
-- U2. Whether unknown bits in `init(rawValue:)` (for example 1 << 20) are ignored, make the call
-  throw, or end the process, for reading `[1]` and for writing `[1]`.
-
-### Reading: returned classes
-
-- U3. With empty options, for `[]`, `{}`, `["a"]`, `{"a":1}`: whether the returned container
-  `is NSMutableArray` / `is NSMutableDictionary`, and whether a nested container inside is.
-- U4. With `mutableContainers`: the same questions; whether appending to the returned array
-  through `NSMutableArray` works (only when the first answer is true).
-- U5. With empty options and with `mutableLeaves`: whether a string value (in an array and as a
-  dictionary value) `is NSMutableString`; whether dictionary keys are.
-- U6. Numbers: for `1`, `-1`, `0`, `1.5`, `1e2`, `-0`, `9223372036854775807`,
-  `9223372036854775808`, `18446744073709551615`, `18446744073709551616`,
-  `1.7976931348623157e309`, `0.1`: the `objCType`, whether the object `is NSDecimalNumber`, its
-  `doubleValue`, `int64Value`, `uint64Value` and `stringValue`. Whether an out-of-range number
-  throws.
-- U7. `true` and `false`: whether the result is identical to `NSNumber(value: true/false)`, its
-  `objCType`, and whether `is Bool` casts succeed for `1` versus `true`.
-- U8. `null`: whether it is `NSNull()` (identity with `NSNull()`).
-
-### Reading: syntax and errors
-
-The text of `NSDebugDescription` is one datum per kind of failure and no rule generates it: the
-domain must be recorded whole, one probe per kind of malformation the reader distinguishes
-(at least: empty input, end of input inside an array, a dictionary and a string, a missing
-colon, a missing comma, a non-string key, an unknown literal such as `nul`/`tru`, an invalid
-number such as `01` or `1.` or `-`, an invalid escape, an invalid `\u` escape, a lone surrogate,
-a raw control character in a string, garbage after the value, invalid UTF-8, a top-level
-scalar, a nesting too deep), recording domain, code, the full `userInfo` and the index.
-
-- U9. Whether a trailing comma inside a dictionary (`{"a":1,}`) is accepted like the array case
-  of R1; whether `[,]`, `[1,,2]` and `{,}` are.
-- U10. White space: whether leading/trailing spaces, tabs, CR, LF around `[1]` are accepted;
-  whether other characters (NBSP U+00A0, form feed) are.
-- U11. Duplicate keys `{"a":1,"a":2}`: accepted or not; which value the result holds.
-- U12. String escapes: the value read for `"\/"`, `"é"`, `"😀"`, a lone
-  `"\ud800"` (accepted, replaced, or error), `"\u0000"` (kept as U+0000 or rejected), and a raw
-  tab inside a string (accepted or error).
-- U13. Nesting depth: the smallest depth of `[` that fails, between 1 and 10000 by bisection
-  (bounded input through `harness/limited`), and its error.
-- U14. Encodings (D3): `[1]` in UTF-16LE, UTF-16BE, UTF-32LE, UTF-32BE, each with and without
-  BOM, and UTF-8 with BOM: read or error; invalid UTF-8 bytes inside a string: error or
-  replacement.
-- U15. `fragmentsAllowed` reading: for `1`, `"a"`, `null`, `true`, ` 1 ` and `1 2`: the result or
-  the error; `allowFragments` behaves the same or not.
-- U16. `json5Allowed`: for each feature of D9 one input (`['a']`, `{a:1}`, `[0x1F]`, `[.5]`,
-  `[5.]`, `[+1]`, `[Infinity]`, `[-Infinity]`, `[NaN]`, `[1 // c\n]`, `[/* c */1]`, a string
-  with an escaped line break), the value read; whether those inputs fail without the option
-  (expected per D9, with which error).
-- U17. `topLevelDictionaryAssumed`: `a:1` and `"a":1` with and without `json5Allowed`; `{"a":1}`;
-  the unmatched forms `{"a":1` and `"a":1}` (D10 says rejected: confirm the error); an empty
-  input; `[1]` (array at top level with the option).
-
-### Reading from a stream
-
-- U18. `InputStream(data:)` holding `[1]`, opened: the result equals the data form. Not opened:
-  throws (which error), returns, or ends the process.
-- U19. A stream holding `[1] [2]` or `[1]` followed by garbage: the error or the result, and how
-  many bytes remain readable afterwards (`hasBytesAvailable`).
-- U20. A stream holding malformed text: whether domain, code and `userInfo` match the data form.
-
-### Writing
-
-- U21. Strings: the bytes written inside `[...]` for `/`, `"`, `\`, U+0000…U+001F (each, the
-  domain is small and must be recorded whole: `\n`, `\t`, `\b`, `\f`, `\r` short forms or
-  `\u00XX`, and the case of the hex digits), U+007F, U+2028, `é`, an emoji (raw UTF-8 or `\u`
-  escape), and an unpaired surrogate in an `NSString`.
-- U22. Numbers: the text of `NSNumber(value: true)`, `false`, `Int8/16/32/64` min and max,
-  `UInt64.max`, `Double(0.1)`, `Float(0.1)`, `Double(1.0)`, `-0.0`, `1e20`, `1e21`, `1e-7`,
-  `Double.greatestFiniteMagnitude`, `Double.leastNonzeroMagnitude`, `NSDecimalNumber(string:
-  "12.340")`, and `NSNumber(value: 1)` versus `true` (written `1` or `true`).
-- U23. `prettyPrinted`: the full text for `[]`, `{}`, `[1,2]`, `{"a":1}`, `{"a":[1,{"b":2}]}`:
-  indent unit (two spaces, four, tab), the separator (`": "`, `" : "`), whether empty
-  containers stay on one line, whether the output ends with a newline.
-- U24. `sortedKeys`: the order for keys `b`, `a`, `B`, `10`, `9`, `é`, `e`, `ä`, `_`, `aa`, `a b`
-  (code point order, UTF-16 order, case-insensitive, numeric, or locale order), at the top level
-  and nested; combined with `prettyPrinted`.
-- U25. `fragmentsAllowed` writing: the text for top-level `"a"`, `1`, `true`, `NSNull()`;
-  without the option, whether these throw an error (which) or end the process (D5).
-- U26. `withoutEscapingSlashes`: `["a/b"]` with and without the option.
-- U27. Swift values: whether `[String: Any]`, `[Any]`, `String`, `Int`, `Double`, `Bool`, an
-  `Optional` holding nil inside `[Any?]`, and `[Int: Any]` (non-string keys) are written or
-  rejected; the text for those written.
-
-### Invalid objects
-
-- U28. For each invalid case — top-level scalar without the option, `Double.nan`,
-  `Double.infinity` inside an array, an `NSNumber` key, an `NSDate`, an `NSData`, a custom
-  `NSObject` — whether
-  `data(withJSONObject:)` throws a Swift error (domain, code, `userInfo`) or the process ends
-  (D5 says an exception). Where the process ends, record only that it ended, its precondition,
-  and the neighbouring valid inputs that bound it.
-- U29. `isValidJSONObject(_:)` for: `NSArray()`, `NSDictionary()`, `"a"`, `1`, `NSNull()`,
-  `[Double.nan]`, `[Double.infinity]`, `[1: 1] as NSDictionary`, `[NSDate()]`, `[NSData()]`,
-  `[NSObject()]`, Swift `[String: Any]` with valid values, and `[[1]]` nested.
-
-### Writing to a stream
-
-- U30. `writeJSONObject` to an opened `OutputStream(toMemory:)`: the return value equals the byte
-  count and the bytes (read through `property(forKey: .dataWrittenToMemoryStreamKey)`) equal
-  those of `data(withJSONObject:)` for the same object and options, for empty options and for
-  `prettyPrinted`.
-- U31. To a stream that was never opened: return value (0 or other), the error pointer's domain
-  and code (D6 names the property-list write-invalid code), or the process ends.
-- U32. An invalid object (as in U28): return 0 with an error, or the process ends.
+- U1–U2. The reading bits are 1, 2, 4, 4, 8, and 16 in declaration order.
+  The writing bits are 1, 2, 4, and 8. Both overload families ignore unknown
+  bits in the recorded cases (`option_bits_ReadingOptions`,
+  `option_bits_WritingOptions`, `unknown_read_option`, `unknown_write_option`).
+- U3–U5. Empty and nested containers are immutable by default and mutable
+  throughout with `mutableContainers`. The returned mutable array accepts an
+  append. The simulator contradicts D8 for `mutableLeaves`: the option leaves
+  array strings, dictionary keys and dictionary values immutable, including
+  strings in a mutable array (`immutable_nested_array`, `immutable_nested_dictionary`,
+  `mutable_nested_array`, `mutable_nested_dictionary`, `mutable_array_append`,
+  `mutable_leaves_array`, `mutable_leaves_dictionary`, `mutable_container_and_leaves`).
+- U6–U8. Signed integers, including negative zero, have type `q`.
+  Integers above the signed limit through the unsigned limit have type `Q`.
+  The next integer is an NSDecimalNumber. Fractions and exponent notation
+  produce doubles, and a finite token that overflows binary64 gives the
+  indexed “Number wound up as NaN” error. Booleans share NSNumber's Boolean
+  instances and have type `c`. Both true and the number one cast to Bool.
+  Null shares NSNull's instance (`number_negative_zero`, `number_int64_max`,
+  `number_above_int64`, `number_uint64_max`, `number_above_uint64`,
+  `number_decimal`, `number_exponent`, `number_double_overflow`,
+  `boolean_classes`, `null_identity`).
+- U9–U13. An object also accepts a trailing comma. A leading comma or a
+  doubled array comma gives an indexed error. Strict whitespace is space,
+  tab, CR and LF. Duplicate names preserve the first value. Strings decode
+  escaped slash, Unicode and escaped NUL, and reject a lone high surrogate
+  or raw tab. The first depth rejected is 513
+  (`object_trailing_comma`, `object_leading_comma`, `array_leading_comma`,
+  `array_double_comma`, `nbsp`, `form_feed`, `duplicate_key`,
+  `syntax_lone_surrogate`, `syntax_raw_tab`, `nesting_limit`).
+  The `syntax_*` goldens record the distinct diagnostic strings and index
+  positions. Empty data has no index.
+- U14. All recorded UTF encodings read successfully except UTF-32LE with
+  a BOM, which contradicts D3 and gives the top-level error at index zero.
+  Invalid UTF-8 inside a string gives a conversion error at the opening
+  quote (`encoding_utf_32_le_bom`, the other `encoding_*` goldens,
+  `invalid_utf8`).
+- U15–U17. Fragments accept strings, numbers, booleans and null, and a
+  second value is still garbage. The legacy option accepts the same string.
+  The `json5_*_enabled` goldens record single-quoted strings, unquoted keys,
+  hex, decimal variants, signed numbers, nonfinite numbers, comments,
+  and escaped line continuation. The latter retains the newline. The
+  corresponding `json5_*_strict` goldens report errors. The `assumed_*`
+  goldens record matching braces or no braces, an empty object from empty
+  input, errors for unmatched braces or an array, and unquoted names only
+  when JSON5 is enabled.
+- U18–U20. Reading an open stream gives the same value or indexed parse
+  error as data. Extra values or garbage are consumed and reported as
+  trailing garbage (`read_stream_open`, `read_stream_malformed`,
+  `read_stream_second_value`, `read_stream_garbage`). See the process exit below.
+- U21–U22. The writer uses short escapes when available and lowercase
+  hexadecimal for the remaining C0 controls. It writes DEL, a line
+  separator, an accent and an emoji verbatim. Booleans emit literals.
+  Integers emit exact decimal digits, while binary floats use 17 significant
+  digits, including the sign of negative zero. Decimal numbers use decimal
+  digits (`write_controls`, `write_string_escapes`, `write_bool_vs_one`,
+  `write_uint64_limit`, `write_floating_precision`, `write_floating_integer`,
+  `write_floating_exponents`, `write_floating_limits`, `write_decimal`).
+- U23–U27. Pretty output indents two spaces, separates keys and values with
+  spaces around the colon, includes a blank line inside empty containers,
+  and has no trailing newline. The sorted key observations distinguish
+  numeric collation and lowercase-before-uppercase ordering. Fragments
+  emit a single token. Slash escaping is enabled by default. Swift arrays
+  and string-key dictionaries write, and optional nil in an array emits
+  null (`pretty_empty_array`, `pretty_empty_dictionary`, `pretty_nested`,
+  `sorted_top`, `sorted_nested`, `sorted_pretty`, `write_fragment_string`,
+  `write_fragment_number`, `write_fragment_true`, `write_fragment_null`,
+  `write_slash_default`, `write_slash_unescaped`, `write_swift_array`,
+  `write_swift_dictionary`, `write_optional_nil`).
+- U28–U29. See the process exits below. The `validity_*` goldens accept
+  empty and nested containers and reject scalar roots, non-string keys,
+  nonfinite numbers, dates, data and arbitrary objects.
+- U30–U32. Open memory stream output matches data bytes for compact,
+  pretty, and fragment forms, and reports the byte count
+  (`write_stream_open`, `write_stream_pretty`, `write_stream_fragment`).
+  See the process exits below for unopened streams and invalid objects.
 
 ## Prior coverage
 
@@ -260,9 +224,26 @@ options, and nested arrays on either side of the supported depth limit.
 
 ## Not probed
 
-The U21 write case for an unpaired surrogate in an `NSString` has no stable recording.
-The iOS oracle result `001797237557518-f200aba7` reported disagreement across three runs.
-D2 (thread safety) has no probe because a single deterministic record cannot decide a race.
+- The U21 case of writing an unpaired surrogate in an NSString has no
+  stable recording. Oracle result `001797237557518-f200aba7` reported
+  disagreement across three runs. The writer uses the ordinary NSString-to-String
+  bridge for this case.
+- D2 thread safety has no probe because a single deterministic record
+  cannot decide a race.
+- I/O failure on an already opened stream is not recorded. A writable
+  fixed-size buffer smaller than the serialized data would distinguish
+  a Cocoa write error from a forwarded stream error.
+- Malformed input following CRLF or a multibyte character would distinguish
+  UTF-8 byte offsets from character counts in the line and column.
+- End of input in arrays with whitespace after a comma or with no comma
+  has no detailed recording. Inputs such as `[1, ` and `[1` would
+  distinguish the last consumed byte from the position after it.
+- Writing and validating containers at depths 512 and 513 would establish
+  whether the reader's observed limit also applies to these entry points.
+- Errors for malformed exponents, a standalone low surrogate, and a high
+  surrogate followed by a non-low escape need descriptions and index
+  records. Inputs such as `[1e+]`, `["\udc00"]`, and
+  `["\ud800\u0061"]` would settle those messages.
 
 ## Ended the process
 

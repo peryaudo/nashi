@@ -28,6 +28,7 @@ Foundation/Data
 Foundation/JSONEncoder
 Foundation/CGFloat
 Foundation/JSONDecoder
+Foundation/JSONSerialization
 Foundation/DateFormatter
 Foundation/NSOrderedSet
 Foundation/NSIndexSet
