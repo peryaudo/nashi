@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/HTTPCookie/compile_HTTPCookiePropertyKey_expires",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3939516b7dfc87b8f919204b96b9c78b91de499136034a5cf1768b35cbb79238"
+}

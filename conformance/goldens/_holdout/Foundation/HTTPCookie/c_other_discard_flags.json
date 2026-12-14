@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/HTTPCookie/c_other_discard_flags",
+  "records": [
+    {
+      "key": "true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absent",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4449e68f1b84fb77e2fd9eea70b4409edc11043f653a79200e963b3fe1af1a41"
+}

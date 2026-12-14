@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/HTTPCookie/s_set_case",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["1"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f22597920025024201f314b1d8d613f9c9d531cfd5c05cec77727c6e4ccaed0c"
+}

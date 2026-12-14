@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/HTTPCookie/c_version_int",
+  "records": [
+    {
+      "key": "result_created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result_version",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb149dd42722d238a4e55195d3de6b20a766ee3ebd593ed5f9bf4074e54b0078"
+}

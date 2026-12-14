@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/HTTPCookie/n_refused",
+  "records": [
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "after_run_loop",
+      "kind": "value",
+      "value": [
+        {
+          "object_is_shared": true,
+          "user_info_is_nil": true
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36b54663c6431326f21272543ece6a46ef7d818fad733f897f317e763ac6cacc"
+}

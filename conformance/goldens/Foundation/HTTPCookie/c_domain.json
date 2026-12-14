@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/HTTPCookie/c_domain",
+  "records": [
+    {
+      "key": "input0",
+      "kind": "value",
+      "value": "example.com"
+    },
+    {
+      "key": "input1",
+      "kind": "value",
+      "value": ".example.com"
+    },
+    {
+      "key": "input2",
+      "kind": "value",
+      "value": "example.com"
+    },
+    {
+      "key": "input3",
+      "kind": "value",
+      "value": "localhost"
+    },
+    {
+      "key": "input4",
+      "kind": "value",
+      "value": "192.0.2.1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96cf16b632a0b6b0723535b995f87a22c897fb4f73fe40a10e112931f233a114"
+}

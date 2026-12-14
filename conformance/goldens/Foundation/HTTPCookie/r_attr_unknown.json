@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/HTTPCookie/r_attr_unknown",
+  "records": [
+    {
+      "key": "input0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input0_kept",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "input1_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input1_kept",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6fd42eaddae600279afdaee5f19a7d75df0d244510de48621212710ed627cdc"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/HTTPCookie/r_attr_domain",
+  "records": [
+    {
+      "key": "input0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input0_domain",
+      "kind": "value",
+      "value": [".example.com"]
+    },
+    {
+      "key": "input1_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input1_domain",
+      "kind": "value",
+      "value": [".example.com"]
+    },
+    {
+      "key": "input2_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input2_domain",
+      "kind": "value",
+      "value": [".other.com"]
+    },
+    {
+      "key": "input3_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input3_domain",
+      "kind": "value",
+      "value": [".www.example.com"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3e70849afe8d5119886c558b9480da94eba3bf9623ee66418b1d3840b11c24c"
+}

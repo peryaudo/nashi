@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/HTTPCookie/c_other_same_site",
+  "records": [
+    {
+      "key": "input0",
+      "kind": "value",
+      "value": "strict"
+    },
+    {
+      "key": "input1",
+      "kind": "value",
+      "value": "lax"
+    },
+    {
+      "key": "input2",
+      "kind": "value",
+      "value": "strict"
+    },
+    {
+      "key": "input3",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "input4",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad40275e90872ced6bef90f08a1616b8c31b498feee79f263df05d50fb42e606"
+}

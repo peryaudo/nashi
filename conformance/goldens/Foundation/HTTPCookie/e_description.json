@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/HTTPCookie/e_description",
+  "records": [
+    {
+      "key": "description_created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "description_name",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "description_value",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2091880151fbdda1ec2494219c940568022c714c05631f6f4345c86cd2d12ff8"
+}

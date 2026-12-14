@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/HTTPCookie/c_ports_v1",
+  "records": [
+    {
+      "key": "input0",
+      "kind": "value",
+      "value": [80]
+    },
+    {
+      "key": "input1",
+      "kind": "value",
+      "value": [80]
+    },
+    {
+      "key": "input2",
+      "kind": "value",
+      "value": [80]
+    },
+    {
+      "key": "input3",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "input4",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "564ec8557eb384c07f14bc297e0b0889ac924664e8faa67cb7ffc67bb8bad66f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/HTTPCookie/compile_conforms_HTTPCookie_NSObjectProtocol",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05939db8255c245fb28697effd6101f9cf7890840a37a9c156efd50594df9c5a"
+}

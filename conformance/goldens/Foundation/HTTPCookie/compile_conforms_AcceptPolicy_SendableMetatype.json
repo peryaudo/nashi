@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/HTTPCookie/compile_conforms_AcceptPolicy_SendableMetatype",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdf787f2d40d2eb1c904ba8156bd20c9a2a0b75e70bd99351d74e6cc562e8a69"
+}

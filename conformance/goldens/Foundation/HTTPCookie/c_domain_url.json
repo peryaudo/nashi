@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/HTTPCookie/c_domain_url",
+  "records": [
+    {
+      "key": "result_created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "result_domain",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "188ca23b7083107d4dde7647f68cf8d334a69f499225fc60b118dc745f548f9d"
+}

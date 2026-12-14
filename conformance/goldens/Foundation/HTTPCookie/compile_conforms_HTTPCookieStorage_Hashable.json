@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/HTTPCookie/compile_conforms_HTTPCookieStorage_Hashable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2eaf34b634014a9f67ae79a0c589186c6ffc92b835ba5709a1bf8c4b9cd5ec6e"
+}

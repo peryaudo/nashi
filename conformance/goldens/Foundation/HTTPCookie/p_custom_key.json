@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/HTTPCookie/p_custom_key",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "X-Probe"
+    },
+    {
+      "key": "matches_labeled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matches_name",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "501f4208b286167e1e9be2f963348845dd8d0bd4eb1ee542c9827d6a1b947a06"
+}

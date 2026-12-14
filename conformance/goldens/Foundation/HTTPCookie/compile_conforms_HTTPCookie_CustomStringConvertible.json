@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/HTTPCookie/compile_conforms_HTTPCookie_CustomStringConvertible",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4b84c35de8deeda44f1f0c17bd602ed6d55e2f1a31c3f0b5631f4bba49f4095"
+}

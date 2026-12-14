@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/HTTPCookie/s_main_document",
+  "records": [
+    {
+      "key": "policy",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "subdomain",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "other",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "single",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79322b8bbbde35fad65667b231b574561b22cae4a55a91153f0950e8d11576e9"
+}

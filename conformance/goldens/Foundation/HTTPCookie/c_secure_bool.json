@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/HTTPCookie/c_secure_bool",
+  "records": [
+    {
+      "key": "result_created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result_secure",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ce1b5c66ad4854a40c42520f7e0fab07a19eb4ee914009fd3eb51081e70db80"
+}

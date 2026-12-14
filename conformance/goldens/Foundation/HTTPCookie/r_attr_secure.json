@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/HTTPCookie/r_attr_secure",
+  "records": [
+    {
+      "key": "input0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input0_secure",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "input1_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input1_secure",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abd9e74a2b44c1d77f75db861d8786a921d5c60e9c7fb65cff08c115a7fe87aa"
+}

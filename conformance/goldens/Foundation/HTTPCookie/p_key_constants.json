@@ -1,0 +1,83 @@
+{
+  "probe": "Foundation/HTTPCookie/p_key_constants",
+  "records": [
+    {
+      "key": "comment",
+      "kind": "value",
+      "value": "Comment"
+    },
+    {
+      "key": "commentURL",
+      "kind": "value",
+      "value": "CommentURL"
+    },
+    {
+      "key": "discard",
+      "kind": "value",
+      "value": "Discard"
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "Domain"
+    },
+    {
+      "key": "expires",
+      "kind": "value",
+      "value": "Expires"
+    },
+    {
+      "key": "maximumAge",
+      "kind": "value",
+      "value": "Max-Age"
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "Name"
+    },
+    {
+      "key": "originURL",
+      "kind": "value",
+      "value": "OriginURL"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "Path"
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": "Port"
+    },
+    {
+      "key": "sameSitePolicy",
+      "kind": "value",
+      "value": "SameSite"
+    },
+    {
+      "key": "secure",
+      "kind": "value",
+      "value": "Secure"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "Value"
+    },
+    {
+      "key": "version",
+      "kind": "value",
+      "value": "Version"
+    },
+    {
+      "key": "setByJavaScript",
+      "kind": "value",
+      "value": "SetInJavaScript"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c110924b73b3f06fc24b0f899ff6e6c57e46fb8253adf91901c021d1c77ed0e"
+}

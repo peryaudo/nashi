@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/HTTPCookie/compile_conforms_HTTPCookie_Equatable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecf239bb1971ba8fde10546cb76c91021c0c3099147a255f292cb5a35a6d8cb2"
+}

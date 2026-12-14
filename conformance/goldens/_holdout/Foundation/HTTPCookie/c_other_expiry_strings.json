@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/HTTPCookie/c_other_expiry_strings",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "invalid",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "absent",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0b04bfef2d487cb26e26c2c23449e698118163f53d78bc1caf15e088f4b38f3"
+}

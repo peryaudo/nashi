@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/HTTPCookie/s_set_other_replacement",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["one"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["two"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d73c4166ef7148004d8751abe08c28f0ba4739aac0bbadfd40af69c4b3c3253f"
+}

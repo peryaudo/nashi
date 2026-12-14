@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/HTTPCookie/compile_Name_NSHTTPCookieManagerCookiesChanged",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12db5b6294c003c9854ca18083f9e47d03ace1797cb3b6ffba5f87db6e3f89c9"
+}

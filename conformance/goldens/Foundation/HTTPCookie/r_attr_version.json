@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/HTTPCookie/r_attr_version",
+  "records": [
+    {
+      "key": "input0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input0_version",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "input1_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input1_version",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e35e33f8c3f291783fba3295560dc45b9c1034b5e1bc68cc5c4ee0a629c9b0c"
+}

@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/HTTPCookie/q_request_other",
+  "records": [
+    {
+      "key": "input_0",
+      "kind": "value",
+      "value": {
+        "Cookie": "a= "
+      }
+    },
+    {
+      "key": "input_1",
+      "kind": "value",
+      "value": {
+        "Cookie": "a=a b c"
+      }
+    },
+    {
+      "key": "input_2",
+      "kind": "value",
+      "value": {
+        "Cookie": "a=;"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a262cf0f2683f8ceb19c6d84c7cb086823bc1cd3c9e99098e07eb5e877e281c"
+}

@@ -1,0 +1,108 @@
+{
+  "probe": "Foundation/HTTPCookie/c_maximum_age",
+  "records": [
+    {
+      "key": "input0_created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "input0_has_expiry",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "input0_expires_in_hour",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "input0_session",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "input1_created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "input1_has_expiry",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "input1_expires_in_hour",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "input1_session",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "input2_created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "input2_has_expiry",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "input2_expires_in_hour",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "input2_session",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "input3_created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "input3_has_expiry",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "input3_expires_in_hour",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "input3_session",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "input4_created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "input4_has_expiry",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "input4_expires_in_hour",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "input4_session",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53ecdc0485f04163a9e34b4b7a0ce99687e03e7f86f31f2907c099d0d0299f68"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/HTTPCookie/c_other_port_lists",
+  "records": [
+    {
+      "key": "pair",
+      "kind": "value",
+      "value": [8080]
+    },
+    {
+      "key": "space",
+      "kind": "value",
+      "value": [8080]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d64a94cacf65434da29185493f5ddfcf8628f8e5d547c5be84156ac366707ef6"
+}

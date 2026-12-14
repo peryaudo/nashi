@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/HTTPCookie/s_matching",
+  "records": [
+    {
+      "key": "subpath",
+      "kind": "value",
+      "value": ["path", "subdomain", "secure"]
+    },
+    {
+      "key": "insecure",
+      "kind": "value",
+      "value": ["path", "subdomain"]
+    },
+    {
+      "key": "apex",
+      "kind": "value",
+      "value": ["subdomain", "host"]
+    },
+    {
+      "key": "sibling_path",
+      "kind": "value",
+      "value": ["subdomain", "secure"]
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": ["subdomain", "port", "secure"]
+    },
+    {
+      "key": "different_host",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "no_match_is_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5eb1ce493d171d7f3f3aef7d6f7b1bd7a8e886ae54ccff15742a8b876f6471f8"
+}

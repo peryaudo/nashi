@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/HTTPCookie/n_batch",
+  "records": [
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": [
+        {
+          "object_is_shared": true,
+          "user_info_is_nil": true
+        },
+        {
+          "object_is_shared": true,
+          "user_info_is_nil": true
+        }
+      ]
+    },
+    {
+      "key": "after_run_loop",
+      "kind": "value",
+      "value": [
+        {
+          "object_is_shared": true,
+          "user_info_is_nil": true
+        },
+        {
+          "object_is_shared": true,
+          "user_info_is_nil": true
+        },
+        {
+          "object_is_shared": true,
+          "user_info_is_nil": true
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b359baf75f6f5e1f943dc09b19ad658256755e0a466c5e2143c3fa5076b2eba9"
+}

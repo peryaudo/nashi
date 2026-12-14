@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/HTTPCookie/n_policy_changed",
+  "records": [
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "after_run_loop",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc1e86ecb2fc58233d546f7d111cb8fc5720c76bd5d0486cf6b3ac9984af3be5"
+}

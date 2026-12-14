@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/HTTPCookie/p_unknown_key",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unknown",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab769b8812891217a5dbc114e376c454f8bfa66964dfa80314b683ced636d147"
+}

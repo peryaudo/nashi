@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/HTTPCookie/s_session",
+  "records": [
+    {
+      "key": "session",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7a2ac46fd505810477736f239c8e4e1c3adbee2125fe68bbaea66691b83f730"
+}

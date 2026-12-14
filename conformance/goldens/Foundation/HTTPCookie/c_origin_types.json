@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/HTTPCookie/c_origin_types",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "example.com"
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "example.com"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f49b2d4f18bfb22dcaa4cb851dd4531a4755e3f74c10ce01b635e0b8f213139b"
+}

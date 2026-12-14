@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/HTTPCookie/compile_type_HTTPCookiePropertyKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d158a9a27a9124d8dc0178b36951fc7a05b3703fac29b1660e83166018b32da1"
+}

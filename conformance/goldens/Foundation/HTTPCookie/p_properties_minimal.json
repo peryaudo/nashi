@@ -1,0 +1,49 @@
+{
+  "probe": "Foundation/HTTPCookie/p_properties_minimal",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cookie",
+      "kind": "value",
+      "value": {
+        "Created": "NSNumber",
+        "Discard": "String",
+        "Domain": "String",
+        "Name": "String",
+        "Path": "String",
+        "Value": "String"
+      }
+    },
+    {
+      "key": "round_trip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matching_fields",
+      "kind": "value",
+      "value": {
+        "comment": true,
+        "comment_url": true,
+        "domain": true,
+        "expires": true,
+        "http_only": true,
+        "name": true,
+        "path": true,
+        "ports": true,
+        "same_site": true,
+        "secure": true,
+        "session": true,
+        "value": true,
+        "version": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa2d5c3440442804e10c9a8a16b45dfd577ab725d3025071d30f46878c89adcb"
+}

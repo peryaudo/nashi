@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/HTTPCookie/k_accept_policy",
+  "records": [
+    {
+      "key": "always",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "never",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "main_document",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "input_0",
+      "kind": "value",
+      "value": "always"
+    },
+    {
+      "key": "input_1",
+      "kind": "value",
+      "value": "never"
+    },
+    {
+      "key": "input_2",
+      "kind": "value",
+      "value": "main_document"
+    },
+    {
+      "key": "input_3",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "input_18446744073709551615",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb86b34439f9c7c06d86b841eb8bf9b1ad12adc70ab73ed53aa3d03eb45077b6"
+}

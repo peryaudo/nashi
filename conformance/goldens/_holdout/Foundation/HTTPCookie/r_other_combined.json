@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/HTTPCookie/r_other_combined",
+  "records": [
+    {
+      "key": "plain_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "plain_names",
+      "kind": "value",
+      "value": ["c", "d"]
+    },
+    {
+      "key": "expires_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "expires_names",
+      "kind": "value",
+      "value": ["c", "d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e605c53ed0d7eee637721107d565fd38246265920071d831b78c64d4d8b8d305"
+}

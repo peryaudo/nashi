@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/HTTPCookie/s_expired",
+  "records": [
+    {
+      "key": "session",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08bc38eee17487b8a79d270e14fb9991383c2407f65fa5315ffb9bdb88b6ea6c"
+}

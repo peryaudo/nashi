@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/HTTPCookie/r_attr_other_path",
+  "records": [
+    {
+      "key": "other_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "other_path",
+      "kind": "value",
+      "value": ["/assets"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca1e9585bcfa4ea7ebd5bafdaa985d9a12fd2543767c71817b79a52eb6beaa25"
+}

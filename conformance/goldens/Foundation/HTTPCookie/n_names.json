@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/HTTPCookie/n_names",
+  "records": [
+    {
+      "key": "cookies",
+      "kind": "value",
+      "value": "NSHTTPCookieManagerCookiesChangedNotification"
+    },
+    {
+      "key": "policy",
+      "kind": "value",
+      "value": "com.apple.Foundation.NSHTTPCookieManagerAcceptPolicyChanged"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7cfa6cf8a12f295286b94a345e5348864582b1c70a713c2567528ad901abd7d"
+}

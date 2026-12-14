@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/HTTPCookie/n_delete_absent",
+  "records": [
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "after_run_loop",
+      "kind": "value",
+      "value": [
+        {
+          "object_is_shared": true,
+          "user_info_is_nil": true
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61dc25cba0bf732c0be1f8c2e5251c5e737bd86049da14cdb036d8f72e1452db"
+}

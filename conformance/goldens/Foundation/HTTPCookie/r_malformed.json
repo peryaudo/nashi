@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/HTTPCookie/r_malformed",
+  "records": [
+    {
+      "key": "input0_count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "input0_names",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "input0_values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "input1_count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "input1_names",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "input1_values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "input2_count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "input2_names",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "input2_values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "input3_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input3_names",
+      "kind": "value",
+      "value": ["a"]
+    },
+    {
+      "key": "input3_values",
+      "kind": "value",
+      "value": [""]
+    },
+    {
+      "key": "input4_count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "input4_names",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "input4_values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "input5_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input5_names",
+      "kind": "value",
+      "value": ["a"]
+    },
+    {
+      "key": "input5_values",
+      "kind": "value",
+      "value": ["1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44cdbcf7067eaf8614e77214b00bba6f6ef21107334bca249a314496597f80ce"
+}

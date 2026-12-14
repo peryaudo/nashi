@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/HTTPCookie/s_other_matching",
+  "records": [
+    {
+      "key": "subpath",
+      "kind": "value",
+      "value": ["path", "subdomain", "secure"]
+    },
+    {
+      "key": "insecure",
+      "kind": "value",
+      "value": ["path", "subdomain"]
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": ["subdomain", "secure"]
+    },
+    {
+      "key": "different_host",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "no_match_is_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24379bfa7e79d6faa50a963b781a081c98daac2e3a6e625ac9305c131fc03e9e"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/HTTPCookie/c_other_required_keys",
+  "records": [
+    {
+      "key": "missing_name",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "missing_value",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "full",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8d3cf5065dd483c946948d432b7e2f17e2138ddfa968877fe2cafb0c22b404c"
+}

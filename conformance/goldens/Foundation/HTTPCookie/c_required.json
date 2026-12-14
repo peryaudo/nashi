@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/HTTPCookie/c_required",
+  "records": [
+    {
+      "key": "complete_created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "complete_domain",
+      "kind": "value",
+      "value": "example.com"
+    },
+    {
+      "key": "complete_path",
+      "kind": "value",
+      "value": "/"
+    },
+    {
+      "key": "no_name_created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "no_name_domain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "no_name_path",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "no_value_created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "no_value_domain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "no_value_path",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "no_path_created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "no_path_domain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "no_path_path",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "no_domain_created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "no_domain_domain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "no_domain_path",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "origin_created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "origin_domain",
+      "kind": "value",
+      "value": "example.com"
+    },
+    {
+      "key": "origin_path",
+      "kind": "value",
+      "value": "/"
+    },
+    {
+      "key": "origin_no_path_created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "origin_no_path_domain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "origin_no_path_path",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "both_created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "both_domain",
+      "kind": "value",
+      "value": "example.com"
+    },
+    {
+      "key": "both_path",
+      "kind": "value",
+      "value": "/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61c3299cae99d62c6e3547876fa737bd35b6555c212482ae89df1270981c860b"
+}

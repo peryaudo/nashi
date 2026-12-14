@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/HTTPCookie/compile_type_HTTPCookie_AcceptPolicy",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ab34745934c1e138fe5a2718fc6a8604f4e44eb14fc3422a2e93f386f39aaf3"
+}

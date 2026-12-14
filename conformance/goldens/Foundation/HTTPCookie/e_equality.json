@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/HTTPCookie/e_equality",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "equal_hash": true,
+        "is_equal": true
+      }
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "equal": false,
+        "equal_hash": false,
+        "is_equal": false
+      }
+    },
+    {
+      "key": "expires",
+      "kind": "value",
+      "value": {
+        "equal": false,
+        "equal_hash": true,
+        "is_equal": false
+      }
+    },
+    {
+      "key": "domain_case",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "equal_hash": true,
+        "is_equal": true
+      }
+    },
+    {
+      "key": "name_case",
+      "kind": "value",
+      "value": {
+        "equal": false,
+        "equal_hash": false,
+        "is_equal": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5595de9434e359cc3bf56d8cd622b1f8f9e91c2a6edc4f4611ba1c6d957644b"
+}

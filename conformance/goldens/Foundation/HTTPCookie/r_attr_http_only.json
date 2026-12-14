@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/HTTPCookie/r_attr_http_only",
+  "records": [
+    {
+      "key": "input0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input0_http_only",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "input1_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input1_http_only",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4aff3aa3d11385ce7cf191787c980e6224683605f9e9acc57c41ed6f051375ba"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/HTTPCookie/k_string_policy",
+  "records": [
+    {
+      "key": "raw_x",
+      "kind": "value",
+      "value": "x"
+    },
+    {
+      "key": "raw_",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "raw_Lax",
+      "kind": "value",
+      "value": "Lax"
+    },
+    {
+      "key": "lax",
+      "kind": "value",
+      "value": "lax"
+    },
+    {
+      "key": "strict",
+      "kind": "value",
+      "value": "strict"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a3df0c062f9d5fc00ca3dc44de554eb12e4236fe3a33cdc3f1e2dc5f7956aec"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/HTTPCookie/n_insert",
+  "records": [
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "after_run_loop",
+      "kind": "value",
+      "value": [
+        {
+          "object_is_shared": true,
+          "user_info_is_nil": true
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a2c96015fa902e6d0ae48999f8039a151d93856c6e086780f298dbe7a7ea7ff"
+}

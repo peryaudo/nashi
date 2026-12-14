@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/HTTPCookie/compile_conforms_AcceptPolicy_RawRepresentable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "961578cb50cb22f632abf0a33cd7663a0c7b81e7bd5ba01d2dd6132be7ef7dc9"
+}

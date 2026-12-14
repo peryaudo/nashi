@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/HTTPCookie/s_shared",
+  "records": [
+    {
+      "key": "same_instance",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "policy",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1022d38bb19082e736c89bad559e8b324c78f7e564c598744ff3d0a6c892be20"
+}

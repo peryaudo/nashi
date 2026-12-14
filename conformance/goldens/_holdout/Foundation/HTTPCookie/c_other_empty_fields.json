@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/HTTPCookie/c_other_empty_fields",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4945fb09f7a7ff4bb794850ec8a93d998bb5ed3efa1fcd69b7dc7b77c84b6d1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/HTTPCookie/s_order",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["b", "a", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62b9563f36b3ef2f7cf2b0aa59ad517ab005dfb482e36d7ec2b8de5222867a82"
+}

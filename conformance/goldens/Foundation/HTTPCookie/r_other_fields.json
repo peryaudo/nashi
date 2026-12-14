@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/HTTPCookie/r_other_fields",
+  "records": [
+    {
+      "key": "unrelated_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "unrelated_domains",
+      "kind": "value",
+      "value": ["www.example.com"]
+    },
+    {
+      "key": "unrelated_paths",
+      "kind": "value",
+      "value": ["/dir"]
+    },
+    {
+      "key": "no_path_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "no_path_domains",
+      "kind": "value",
+      "value": ["example.com"]
+    },
+    {
+      "key": "no_path_paths",
+      "kind": "value",
+      "value": ["/"]
+    },
+    {
+      "key": "file_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "file_domains",
+      "kind": "value",
+      "value": [".^filecookies^"]
+    },
+    {
+      "key": "file_paths",
+      "kind": "value",
+      "value": ["/tmp"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "256e343cfed5168fbf3dba357ecff13a4f16a806425e148f437b5fb5d203259b"
+}

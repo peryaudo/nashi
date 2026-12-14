@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/HTTPCookie/c_other_characters_name",
+  "records": [
+    {
+      "key": "input0",
+      "kind": "value",
+      "value": ";"
+    },
+    {
+      "key": "input1",
+      "kind": "value",
+      "value": "x="
+    },
+    {
+      "key": "input2",
+      "kind": "value",
+      "value": " y "
+    },
+    {
+      "key": "input3",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "input4",
+      "kind": "value",
+      "value": "茶"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7bfb4a75c088cb06a85eb31c9cb9683e52deb3222ed2163e3e811ba3e0d6f0c3"
+}

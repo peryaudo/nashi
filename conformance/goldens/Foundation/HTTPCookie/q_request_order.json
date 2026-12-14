@@ -1,0 +1,34 @@
+{
+  "probe": "Foundation/HTTPCookie/q_request_order",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "single",
+      "kind": "value",
+      "value": {
+        "Cookie": "a=1"
+      }
+    },
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": {
+        "Cookie": "a=1; b=2"
+      }
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": {
+        "Cookie": "b=2; a=1"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dbe3a8ed315062f9c9b5d9ba6043a1c58f558cb3570fbba18db28e142ccbfd9c"
+}

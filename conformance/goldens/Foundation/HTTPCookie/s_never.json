@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/HTTPCookie/s_never",
+  "records": [
+    {
+      "key": "policy",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "single",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "batch",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9360e3c76a3bc4ebca1f0e65b527a2879e7461cd788505d3560313c0f4ce422d"
+}

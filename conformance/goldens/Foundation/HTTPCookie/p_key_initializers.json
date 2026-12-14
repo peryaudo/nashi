@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/HTTPCookie/p_key_initializers",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "Name"
+    },
+    {
+      "key": "matches_labeled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matches_name",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccaa41d2dfb76cd44ac75eb48c324954fc59932b6746dbe1ab714b87cdba6964"
+}

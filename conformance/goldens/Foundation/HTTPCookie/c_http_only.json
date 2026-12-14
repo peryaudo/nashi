@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/HTTPCookie/c_http_only",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absent",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f707acda8ec9345af8b521707f8cfbaaf51191b63a0083c76b5536364bd08ce6"
+}

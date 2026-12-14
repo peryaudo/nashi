@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/HTTPCookie/c_secure",
+  "records": [
+    {
+      "key": "input0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "input1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "input2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absent",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02d00de0a7550bd2ae6f5906e714545a479b8cbcde2cf7becca436bdf104e17c"
+}

@@ -1,0 +1,108 @@
+{
+  "probe": "Foundation/HTTPCookie/c_empty",
+  "records": [
+    {
+      "key": "name_created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "name_name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "name_value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "name_path",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "name_domain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "value_created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value_name",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "value_value",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "value_path",
+      "kind": "value",
+      "value": "/"
+    },
+    {
+      "key": "value_domain",
+      "kind": "value",
+      "value": "example.com"
+    },
+    {
+      "key": "path_created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "path_name",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "path_value",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "path_path",
+      "kind": "value",
+      "value": "/"
+    },
+    {
+      "key": "path_domain",
+      "kind": "value",
+      "value": "example.com"
+    },
+    {
+      "key": "domain_created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain_name",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "domain_value",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "domain_path",
+      "kind": "value",
+      "value": "/"
+    },
+    {
+      "key": "domain_domain",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "641dbb431f861a5613c4473c20d6011c375cd43c83f803df74994264d6334e7d"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/HTTPCookie/s_remove_future",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["first", "second"]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": ["first", "second"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77f0032a07829e3f8efa618b037b9acd3011eb3021efa1d84cad80b6c24d3e60"
+}

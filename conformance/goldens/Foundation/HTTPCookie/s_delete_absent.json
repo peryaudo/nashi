@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/HTTPCookie/s_delete_absent",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47fb7b32cf0f797b5e1db21f5063f01b825a1728b0b47f7131abe03b83f22776"
+}

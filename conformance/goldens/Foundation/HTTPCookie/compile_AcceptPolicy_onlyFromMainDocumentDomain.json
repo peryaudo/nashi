@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/HTTPCookie/compile_AcceptPolicy_onlyFromMainDocumentDomain",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed8ad527cd50838b6c3294a0cf747b36bb5a51af76c7ee331e7d203ffc633cf8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/HTTPCookie/compile_HTTPCookieStringPolicy_sameSiteLax",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3ab9e60cc6b961bdd24f6a8d39007c4735d756eccdf98d3e28f56a8b2c3e66c"
+}

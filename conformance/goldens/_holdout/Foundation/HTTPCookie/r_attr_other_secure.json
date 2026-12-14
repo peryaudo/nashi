@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/HTTPCookie/r_attr_other_secure",
+  "records": [
+    {
+      "key": "other_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "other_secure",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2b6c80d5e4b385e5f046f32c55bbbc4722ad5c5112789484292e46a7ab3de41"
+}

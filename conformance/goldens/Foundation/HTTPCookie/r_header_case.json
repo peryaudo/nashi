@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/HTTPCookie/r_header_case",
+  "records": [
+    {
+      "key": "lower_count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "lower_names",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "upper_count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "upper_names",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca064c959e2f1585471cb79f0d4f317bc3db9707e1b80df729c17fb0bb2cc7c3"
+}

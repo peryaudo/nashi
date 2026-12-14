@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/HTTPCookie/s_sorted",
+  "records": [
+    {
+      "key": "name_ascending",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    },
+    {
+      "key": "name_descending",
+      "kind": "value",
+      "value": ["c", "b", "a"]
+    },
+    {
+      "key": "value_ascending",
+      "kind": "value",
+      "value": ["a", "c", "b"]
+    },
+    {
+      "key": "value_descending",
+      "kind": "value",
+      "value": ["b", "c", "a"]
+    },
+    {
+      "key": "no_descriptors",
+      "kind": "value",
+      "value": ["b", "a", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cab9c1fd67da776ef60ddceea3475b30986e3ac7419fd3b2442bab3733a96dd2"
+}
