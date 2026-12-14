@@ -65,7 +65,7 @@ class FuzzChecks(unittest.TestCase):
                     CHECK["fuzz_checks"](root, ["tools/conform"], False)
 
     def test_failure_replay_accepts_only_command_shape(self):
-        validate({TESTS: [], COMBINE: []}, CHECK)
+        validate({TESTS: [], COMBINE: [], CHECK["flaky_tests"].VALIDATE: []}, CHECK)
         with self.assertRaises(UnknownCommand):
             validate({COMBINE + " && false": []}, CHECK)
 
@@ -78,7 +78,7 @@ class FuzzChecks(unittest.TestCase):
 
         main = CHECK["main"]
         output = io.StringIO()
-        with patch.dict(main.__globals__, WT=self.root, git=git, phase=phase,
+        with patch.dict(main.__globals__, WT=self.root, git=git, phase=phase, flaky_entries=lambda: {},
                         HoldoutNames=lambda root: None, failed_output=lambda command, body, held: body), \
              patch("os.listdir", return_value=[]), patch.dict("os.environ", {"FULL": ""}), redirect_stdout(output):
             self.assertEqual(main(), 1)
