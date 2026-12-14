@@ -485,8 +485,8 @@ class Driver:
             futures = [pool.submit(task) for task in tasks]
             return [future.result() for future in futures]
 
-    def resolve_rebase(self, item):
-        self.rebase_owners.resolve(self, ROOT, item, Stuck)
+    def resolve_rebase(self, item, report):
+        return self.rebase_owners.resolve(self, ROOT, item, Stuck, report)
 
     def phase(self, title):
         if self.journal is not None:

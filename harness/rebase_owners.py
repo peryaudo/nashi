@@ -8,21 +8,50 @@ from flow_common import compact, parsed, work_error
 
 ROLES = ("spec-author", "probe-author", "implementer")
 MARKER = re.compile(rb"^(?P<run><+|\|+|=+|>+)(?:[ \t]|\r?$)")
+# Worker write restrictions enforced by .claude/hooks/pretool.py.
+HARNESS_PATH = re.compile(r"(^|/)(\.claude/|harness/|tools/|Makefile$|Package\.swift$)")
+IMAGE_PATH = re.compile(r"(^|/)(conformance/(?!fixtures/)|docs/)(.*/)?[^/]*"
+                        r"\.(png|jpe?g|gif|webp|heic|heif|tiff?|bmp|ico|icns)$", re.I)
 NOTICES = {"NOTICE", "THIRD_PARTY_NOTICES.md", "NOTES_FOR_HUMAN.md", "DECISIONS.md"}
 
 
-def owner(path, item, commit_role, worked):
-    if path.startswith(("docs/spec/", "api-docs/")):
-        return "spec-author"
-    if path.startswith(("conformance/probes/", "conformance/holdout/")):
-        return "probe-author"
-    if path.startswith("Sources/"):
-        return "spec-author" if commit_role == "spec-author" or (not commit_role and not worked) else "implementer"
-    if (path.startswith("ThirdParty/") or path in NOTICES
-            or (item.startswith("harness/") and
-                (path.startswith(("tools/", "harness/", ".claude/")) or path == "Makefile"))):
-        return "implementer"
+def judged(path):
+    return path.startswith("conformance/goldens/") or path in {
+        "conformance/PASSING.txt", "conformance/VARYING.txt", "conformance/STATUS.json",
+    }
+
+
+def protected_reason(path, item):
+    if re.search(r"(^|/)(CLAUDE\.md|PROMPT\.md)$", path):
+        return "only the supervisor may edit it"
+    if path == "BACKLOG.md":
+        return "reserved for backlog management"
+    if not item.startswith("harness/") and HARNESS_PATH.search(path):
+        return "workers may edit it only in a harness item"
+    if IMAGE_PATH.search(path):
+        return "image files are prohibited at this path"
+    if path == "conformance/quarantine.txt":
+        return "only conformance tools may edit it"
+    if path.startswith("oracle/queue/"):
+        return "reserved for the oracle"
+    if path.rsplit("/", 1)[-1] == "AGENTS.md":
+        return "workers may not write it"
     return None
+
+
+def owner(path, item, commit_role, worked, available):
+    if path.startswith(("docs/spec/", "api-docs/")):
+        role = "spec-author"
+    elif path.startswith(("conformance/probes/", "conformance/holdout/", "conformance/regressions/")):
+        role = "probe-author"
+    elif path.startswith("Sources/"):
+        role = "spec-author" if commit_role == "spec-author" or (not commit_role and not worked) else "implementer"
+    elif (path.startswith("ThirdParty/") or path in NOTICES
+          or (item.startswith("harness/") and HARNESS_PATH.search(path))):
+        role = "implementer"
+    else:
+        role = commit_role
+    return role if role in available else "implementer"
 
 
 def display(paths):
@@ -92,7 +121,7 @@ def has_marker(worktree, path, width):
     return False
 
 
-def resolve(driver, root, item, error):
+def resolve(driver, root, item, error, report):
     worktree = root / item.wt
 
     def git(*args, exits=(0,)):
@@ -114,6 +143,8 @@ def resolve(driver, root, item, error):
 
     counted = False
     worked = None
+    restored_judged = False
+    available = ROLES if item.kind in ("area", "baseline") else ROLES[1:]
     try:
         while True:
             paths = unmerged()
@@ -130,20 +161,29 @@ def resolve(driver, root, item, error):
             if trailers and (len(trailers) != 1 or trailers[0] not in ROLES):
                 raise error("invalid Nashi-Role trailer on the replayed commit")
             commit_role = trailers[0] if trailers else None
-            if not commit_role and worked is None and any(path.startswith("Sources/") for path in paths):
+            if ("spec-author" in available and not commit_role and worked is None
+                    and any(path.startswith("Sources/") for path in paths)):
                 worked = completed_work(driver, root, error)
 
             groups = {role: [] for role in ROLES}
+            mechanical = []
             for path in paths:
-                if role := owner(path, item.item, commit_role, worked):
-                    groups[role].append(path)
+                if judged(path):
+                    mechanical.append(path)
+                elif reason := protected_reason(path, item.item):
+                    item.stuck(f"cannot resolve {display([path])}: {reason}")
                 else:
-                    item.stuck("no rebase owner for " + display([path]))
-
-            available = ROLES if item.kind in ("area", "baseline") else ROLES[1:]
-            for role, owned in groups.items():
-                if owned and role not in available:
-                    item.stuck(f"no {role} in the {item.kind} flow for {display(owned)}")
+                    groups[owner(path, item.item, commit_role, worked, available)].append(path)
+            if mechanical:
+                entries = git("ls-tree", "-rz", "--full-tree", "--name-only", onto, "--", *mechanical)
+                present = set(entries.split("\0")[:-1])
+                keep = [path for path in mechanical if path in present]
+                remove = [path for path in mechanical if path not in present]
+                if keep:
+                    git("restore", f"--source={onto}", "--staged", "--worktree", "--", *keep)
+                if remove:
+                    git("rm", "--force", "--", *remove)
+                restored_judged = True
 
             resolved = [path for owned in groups.values() for path in owned]
             if resolved and not counted:
@@ -159,6 +199,13 @@ def resolve(driver, root, item, error):
                     size = int(value) if re.fullmatch(r"[0-9]{1,10}", value) else 0
                     widths[path] = size if 0 < size <= 2**31 - 1 else 7
 
+            diagnostics = report.get("diagnostics", {})
+            if not isinstance(diagnostics, dict) or any(
+                    path not in paths or not path.startswith("api-docs/") or not isinstance(messages, list)
+                    or not messages or any(not isinstance(message, str) or not message for message in messages)
+                    for path, messages in diagnostics.items()):
+                raise error("invalid merge driver diagnostics in the rebase report")
+
             index = git("ls-files", "--stage", "-z")
             for role, owned in groups.items():
                 if not owned:
@@ -171,6 +218,10 @@ def resolve(driver, root, item, error):
                         "Run no git rebase command yourself. Answer with a summary and an empty unmet if "
                         "resolved, or explain in unmet why you cannot resolve the paths.\n\n"
                         f"Changes on the main side for your paths:\n{change}")
+                messages = [message for path in owned for message in diagnostics.get(path, [])]
+                if messages:
+                    task += ("\nMerge driver diagnostics for your paths. Write a valid document "
+                             "with one entry per identity:\n" + "\n".join(messages))
                 retry = ""
                 for _ in range(2):
                     answer = driver.agent(f"nashi-{role}", task + retry + f"\nITEM: {item.item}",
@@ -204,12 +255,13 @@ def resolve(driver, root, item, error):
                 item.stuck("the shared rebase continuation gave no valid report")
             status, code = result.get("status"), ran["exit"]
             if status == "clean" and code == 0:
-                return
+                return restored_judged
             if status == "error" and code == 2 and isinstance(result.get("reason"), str):
                 item.landing_error("harness/preland-lints --continue-rebase", result)
             if (status != "conflict" or code != 1 or result.get("pending") is not True
                     or result.get("item") != item.item):
                 item.stuck("invalid report from the shared rebase continuation")
+            report = result
     except BaseException:
         abort()
         raise

@@ -13,3 +13,4 @@ api-docs/*.json merge=nashi-api-docs
 /THIRD_PARTY_NOTICES.md merge=nashi-appends
 /NOTICE merge=nashi-appends
 /ThirdParty/swift-foundation/README.md merge=nashi-appends
+/docs/known-gaps.md merge=nashi-appends

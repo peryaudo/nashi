@@ -49,7 +49,9 @@ Git takes every status of a driver from 1 to 128 for a conflict, and a higher on
 failed. The command --register defines therefore passes 0 and 1 on and answers every other status
 with 129: 2 and 3 above, and the shell's 126 and 127 when this file is missing or cannot be run. A
 caller then sees git fail (git merge-tree and git cherry-pick exit with 128), never a conflict that
-did not occur. Git has told the two apart since 2.42.
+did not occur. Git has told the two apart since 2.42. During a flow-owned rebase, the driver
+reports malformed documents as conflicts so the file's owner can repair the replayed commit.
+The shared rebase protocol is in harness/item-result.md.
 """
 import json
 import os
@@ -352,7 +354,14 @@ def main(argv):
     if len(argv) not in (3, 4) or any(arg.startswith("--") for arg in argv[:1]):
         print("usage: tools/api-docs-merge <base> <ours> <theirs> [<path>] | --register", file=sys.stderr)
         return 2
-    return drive(argv[0], argv[1], argv[2], argv[3] if len(argv) == 4 else None)
+    shown = argv[3] if len(argv) == 4 else None
+    try:
+        return drive(argv[0], argv[1], argv[2], shown)
+    except Malformed as error:
+        if os.environ.get("NASHI_REBASE_API_DOCS_REPAIR") != "1" or not shown:
+            raise
+        print("api-docs-merge: %s" % error, file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":

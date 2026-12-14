@@ -155,8 +155,10 @@ def rebase(root, wt, item, *, continuing=False):
     argv = ["git", "-C", wt, "-c", "rerere.enabled=false", "rebase", *options, command]
     with tempfile.TemporaryDirectory(prefix="nashi-rebase-") as temp:
         trace = os.path.join(temp, "trace")
+        owned = os.environ.get("NASHI_REBASE_OWNERS") == "1"
         done = subprocess.run(argv, capture_output=True,
-                              env=dict(os.environ, LC_ALL="C", GIT_TRACE2_EVENT=trace, GIT_EDITOR="true"))
+                              env=dict(os.environ, LC_ALL="C", GIT_TRACE2_EVENT=trace, GIT_EDITOR="true",
+                                       NASHI_REBASE_API_DOCS_REPAIR="1" if owned else "0"))
         if not done.returncode:
             return None
 
@@ -169,12 +171,19 @@ def rebase(root, wt, item, *, continuing=False):
         if not already_running:
             unmerged = git(wt, "diff", "--no-renames", "--name-only", "-z", "--diff-filter=U",
                            check=False, binary=True)
-        if (os.environ.get("NASHI_REBASE_OWNERS") == "1" and unmerged
+        if (owned and unmerged
                 and unmerged.returncode == 0 and unmerged.stdout and rebase_in_progress(wt)
                 and "error: failed to execute internal merge" not in stderr
                 and not any(LOCKED.fullmatch(line) for line in stderr)):
             # The driver reads the index directly. No private path enters the tool report.
-            return "conflict", dict(pending=True)
+            diagnostics = {}
+            for path in os.fsdecode(unmerged.stdout).split("\0")[:-1]:
+                if not re.fullmatch(r"api-docs/[A-Za-z0-9_+-]+\.json", path):
+                    continue
+                messages = [line for line in stderr if line.startswith(f"api-docs-merge: {path} (")]
+                if messages:
+                    diagnostics[path] = messages
+            return "conflict", dict(pending=True, **({"diagnostics": diagnostics} if diagnostics else {}))
         if not already_running and rebase_in_progress(wt):
             abort = git(wt, "rebase", "--abort", check=False, binary=True)
             if not abort.returncode and head.returncode == 0:

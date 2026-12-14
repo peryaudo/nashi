@@ -9,7 +9,7 @@ rebases the item branch onto main. The rebased worktree runs its own
 Start uses `harness/preland-lints --rebase-only <id>` from the root checkout for
 kept branches that lack main's tip, and for retries after repair. This mode
 uses the same worktree and rebase checks and returns before linting. See the
-[shared owner rules](item-result.md#rebase-owners-adr-0177) for conflict routing,
+[shared owner rules](item-result.md#rebase-owners-adr-0177-adr-0182) for conflict routing,
 retry timing and branch-tip records. When the owners resolve a conflict
 during pre-landing lints, the flow runs the applicable Codex session checks
 and Review before retrying the lints.
@@ -24,7 +24,7 @@ one JSON object on one line. The exit code and `status` must agree.
 | 0 | `clean` | Rebase-only or continuation mode completed. The flow can proceed. |
 | 0 | `passed` | `output` identifies the successful run. Proceed to `harness/land`. |
 | 1 | `failed` | At least one lint exited 1 and the rest exited 0 or 1, or the item’s `tools/check` failed to load. Apply the repeat rule below before sending `output` to a fresh implementer and reviewing the repair. |
-| 1 | `conflict` | The flow receives `item` and `pending: true` with Git paused. Standalone calls abort and report `item`, `paths` and `protected`. |
+| 1 | `conflict` | The flow receives `item` and `pending: true` with Git paused and any driver diagnostics from the [landing result](land-result.md). Standalone calls abort and report `item`, `paths` and `protected`. |
 | 1 | `dirty` | Tracked changes or untracked files stopped the command before rebase and linting. Handle `item`, `paths` and `protected` as in [landing result version 1](land-result.md). |
 | 2 | `error` | Report `reason` and, when available, `output`. A lint exit outside 0 and 1 takes precedence over any lint findings. |
 

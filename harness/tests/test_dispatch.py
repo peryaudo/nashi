@@ -1356,28 +1356,20 @@ class StartRebaseTest(Scratch):
 
     def protected_conflict(self, kind):
         prior, main = self.advance(conflict=self.protected)
-        self.scenario({"spec-author": {"turns": [{"resolve": "owned"}]}})
+        role = "implementer" if kind == "fix" else "spec-author"
+        self.scenario({role: {"turns": [{"resolve": "owned"}]}})
         result = self.run_kind(kind)
-        if kind == "fix":
-            self.assertEqual((result["status"], result["reason"]),
-                             ("stuck", f'no spec-author in the fix flow for ["{self.protected}"]'))
-            self.events_in_order(["rebase"])
-            self.assert_rebases((prior, prior))
-            self.assertEqual(self.calls(), [])
-            self.assertEqual(git(self.wt, "rev-parse", "HEAD").strip(), prior)
-            self.assertEqual(git(self.wt, "status", "--porcelain"), "")
-        else:
-            self.assertEqual(result["status"], "landed", result)
-            route = self.normal_route("area")
-            if kind == "baseline":
-                route.remove("implementer")
-            self.events_in_order(["rebase", "spec-author", "build"] + route)
-            tip = self.assert_build(main)
-            self.assert_rebases((prior, tip))
-            self.assertIn(f'Your paths are ["{self.protected}"]', self.calls()[0]["task"])
-            self.assertEqual(git(self.root, "show", f"{tip}:{self.protected}"), "both sides resolved\n")
+        self.assertEqual(result["status"], "landed", result)
+        route = self.normal_route("area" if kind == "baseline" else kind)
+        if kind == "baseline":
+            route.remove("implementer")
+        self.events_in_order(["rebase", role, "build"] + route)
+        tip = self.assert_build(main)
+        self.assert_rebases((prior, tip))
+        self.assertIn(f'Your paths are ["{self.protected}"]', self.calls()[0]["task"])
+        self.assertEqual(git(self.root, "show", f"{tip}:{self.protected}"), "both sides resolved\n")
 
-    def test_fix_stops_at_protected_conflict(self):
+    def test_fix_resolves_api_docs_conflict_before_build(self):
         self.protected_conflict("fix")
 
     def test_area_resolves_spec_conflict_before_oracle(self):
@@ -1508,7 +1500,8 @@ class StartRebaseTest(Scratch):
                                                             if call["task"].startswith("Resolve this rebase stop")],
                                                    strict=True):
             task = calls[index]["task"]
-            self.assertIn(f"commit {commit}. Your paths are {json.dumps(paths)}.", task)
+            names = json.dumps(paths, separators=(",", ":"))
+            self.assertIn(f"commit {commit}. Your paths are {names}.", task)
             self.assertIn("Changes on the main side for your paths:", task)
             for _, others, _, _ in routes:
                 for other in set(others) - set(paths):
@@ -1657,11 +1650,11 @@ class StartRebaseTest(Scratch):
             if index:
                 self.assertLess(continuations[index - 1], owner)
 
-    def assert_unowned_conflict_stops(self, path, *, delete_on_main=False):
-        result, events, commits, main = self.owner_fixture(
-            [([path], None)], landing=False, kind="fix", delete_on_main=delete_on_main)
+    def test_product_item_stops_on_protected_path(self):
+        path = "tools/protected"
+        result, events, commits, main = self.owner_fixture([([path], None)], landing=False, kind="fix")
         self.assertEqual((result["status"], result["reason"]),
-                         ("stuck", "no rebase owner for " + json.dumps([path])))
+                         ("stuck", f'cannot resolve ["{path}"]: workers may edit it only in a harness item'))
         self.assertEqual(events, [])
         self.assertEqual(self.calls(), [])
         self.assertEqual(git(self.root, "rev-parse", "main").strip(), main)
@@ -1669,14 +1662,121 @@ class StartRebaseTest(Scratch):
         self.assertEqual(git(self.wt, "symbolic-ref", "--short", "HEAD").strip(), self.branch)
         self.assertEqual(git(self.wt, "status", "--porcelain"), "")
 
-    def test_judged_conflict_stops_without_an_owner(self):
-        self.assert_unowned_conflict_stops("conformance/PASSING.txt")
+    def test_unlisted_path_uses_available_trailer_role(self):
+        self.owner_paths_case(["docs/unlisted.md"], "spec-author", landing=False, trailer="spec-author")
 
-    def test_golden_conflict_stops_without_an_owner(self):
-        self.assert_unowned_conflict_stops("conformance/goldens/Foundation/Demo/probe.json")
+    def test_unlisted_path_without_trailer_uses_implementer(self):
+        self.owner_paths_case(["docs/unlisted.md"], "implementer", landing=False)
 
-    def test_golden_deleted_on_main_stops_without_an_owner(self):
-        self.assert_unowned_conflict_stops("conformance/goldens/Foundation/Demo/probe.json", delete_on_main=True)
+    def test_unlisted_path_with_unavailable_trailer_uses_implementer(self):
+        self.owner_paths_case(["docs/unlisted.md"], "implementer", landing=False, kind="fix",
+                              trailer="spec-author")
+
+    def test_fix_routes_source_declarations_and_memo_to_implementer(self):
+        self.owner_paths_case([self.source, "docs/spec/Foundation/Demo.md"], "implementer",
+                              landing=False, kind="fix", trailer="spec-author")
+
+    def test_judged_conflicts_take_main_for_every_shape_before_oracle(self):
+        root = Path(self.root)
+        changed = "conformance/goldens/Foundation/Demo/changed.json"
+        added = "conformance/goldens/Foundation/Demo/added.json"
+        deleted_main = "conformance/goldens/Foundation/Demo/deleted-main.json"
+        deleted_item = "conformance/goldens/Foundation/Demo/deleted-item.json"
+        lists = ("conformance/PASSING.txt", "conformance/VARYING.txt", "conformance/STATUS.json")
+        oracle = "harness/oracle-request"
+        write(root / oracle, '#!/bin/sh\ngit rev-parse HEAD > "$NASHI_RUN_DIR/oracle-tip" || exit $?\n'
+              "echo '{\"id\":\"job\"}'\n", 0o755)
+        for path in (changed, deleted_main, deleted_item, *lists):
+            write(root / path, "base\n")
+        self.commit(root, "seed judged files", oracle, changed, deleted_main, deleted_item, *lists)
+        subprocess.run(["harness/item", "start", ITEM], cwd=root, check=True, capture_output=True)
+        for path in (changed, added, deleted_main, *lists):
+            write(self.wt / path, "item\n")
+        (self.wt / deleted_item).unlink()
+        prior = self.commit(self.wt, "item judged files", changed, added, deleted_main, deleted_item, *lists)
+        subprocess.run(["harness/item", "park", ITEM], cwd=root, check=True, capture_output=True)
+        for path in (changed, added, deleted_item, *lists):
+            write(root / path, "main\n")
+        (root / deleted_main).unlink()
+        write(root / "main-file", "from main\n")
+        main = self.commit(root, "main judged files", "main-file", changed, added, deleted_main, deleted_item, *lists)
+
+        result = self.run_kind("area")
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_rebases((prior, main))
+        self.assertEqual([call["role"] for call in self.calls()],
+                         ["spec-author", "probe-author", "implementer", "reviewer"])
+        self.assertEqual((self.run_dir / "oracle-tip").read_text().strip(), main)
+        for path in (changed, added, deleted_item, *lists):
+            self.assertEqual(git(root, "show", f"main:{path}"), "main\n")
+        self.assertEqual(git(root, "ls-tree", "main", "--", deleted_main), "")
+
+    def test_judged_conflict_during_landing_refreshes_the_area_oracle(self):
+        path = "conformance/goldens/Foundation/Demo/replay.json"
+        result, events, _, _ = self.owner_fixture([([path], None)], landing=True)
+        self.assertEqual(result["status"], "landed", result)
+        self.assertEqual(events, [])
+        self.assertEqual(git(self.root, "show", f"main:{path}"), "main 0\n")
+        log = (self.run_dir / "log").read_text().splitlines()
+        phases = [event for line in log if (event := line.partition(" ")[2]).startswith("phase ")]
+        self.assertEqual(phases, ["phase Start", "phase Spec and probes", "phase Oracle",
+                                  "phase Work", "phase Review", "phase Land", "phase Oracle",
+                                  "phase Review", "phase Land"])
+        requests = [event for line in log if (event := line.partition(" ")[2]).startswith("shell start ")
+                    and event.endswith(f"] harness/oracle-request --area {ITEM}")]
+        self.assertEqual(len(requests), 2)
+
+    def test_known_gaps_keeps_both_appended_entries(self):
+        root = Path(self.root)
+        path = "docs/known-gaps.md"
+        shutil.copy2(Path(ROOT, "tools/appends-merge"), root / "tools")
+        shutil.copy2(Path(ROOT, ".gitattributes"), root)
+        base = "# Known gaps\n\n- 2026-12-01 Existing entry\n  - Existing detail\n"
+        write(root / path, base)
+        self.commit(root, "seed known gaps", path, ".gitattributes", "tools/appends-merge")
+        subprocess.run(["tools/appends-merge", "--register"], cwd=root, check=True, capture_output=True)
+        main_entry = "- 2026-12-13 Main entry\n  - Main detail\n"
+        item_entry = "- 2026-12-14 Item entry\n  - Item detail\n"
+        prior, main = self.advance(conflict=path, contents=(base + item_entry, base + main_entry))
+        result = self.run_kind("fix")
+        self.assertEqual(result["status"], "landed", result)
+        self.assertEqual([call["role"] for call in self.calls()], ["implementer", "reviewer"])
+        self.assert_rebases((prior, self.assert_build(main)))
+        self.assertEqual(git(root, "show", f"main:{path}"), base + main_entry + item_entry)
+
+    def test_malformed_api_docs_replay_gives_owner_the_driver_diagnostic(self):
+        from test_api_docs_merge import entry, text
+
+        root = Path(self.root)
+        path = self.protected
+        shutil.copy2(Path(ROOT, "tools/api-docs-merge"), root / "tools")
+        write(root / ".gitattributes", "api-docs/*.json merge=nashi-api-docs\n")
+        demo = entry("demo")
+        write(root / path, text([demo]))
+        self.commit(root, "seed API docs", path, ".gitattributes", "tools/api-docs-merge")
+        subprocess.run(["tools/api-docs-merge", "--register"], cwd=root, check=True, capture_output=True)
+        from_main, from_item = entry("fromMain"), entry("fromItem")
+        prior, main = self.advance(conflict=path, contents=(
+            text([demo, from_item, dict(from_item, area="Foundation/Other")]),
+            text([demo, from_main]),
+        ))
+        subprocess.run(["harness/item", "start", ITEM], cwd=root, check=True, capture_output=True)
+        followup = "Sources/after-api-docs.txt"
+        write(self.wt / followup, "later commit\n")
+        old_tip = self.commit(self.wt, "commit after malformed documentation", followup)
+        subprocess.run(["harness/item", "park", ITEM], cwd=root, check=True, capture_output=True)
+        merged = text([demo, from_main, from_item])
+        self.scenario({"spec-author": {"turns": [{"resolve": "owned", "resolution": merged}]}})
+        result = self.run_kind("area")
+        self.assertEqual(result["status"], "landed", result)
+        owner = self.calls()[0]
+        self.assertEqual(owner["role"], "spec-author")
+        self.assertIn(f'commit {prior}. Your paths are ["{path}"]', owner["task"])
+        self.assertRegex(owner["task"], r'api-docs-merge: api-docs/Foundation\.json \(theirs, [^)]+\): '
+                         r'two entries of `symbols` have the identity \{"name": "fromItem",')
+        self.assert_rebases((old_tip, self.assert_build(main)))
+        self.assertEqual(git(root, "show", f"main:{path}"), merged)
+        self.assertEqual(git(root, "show", f"main:{followup}"), "later commit\n")
 
     def test_start_retries_markers_once_and_aborts(self):
         self.owner_stops_run(False, refuses=False)
@@ -1690,13 +1790,8 @@ class StartRebaseTest(Scratch):
     def test_land_preserves_owner_refusal(self):
         self.owner_stops_run(True, refuses=True)
 
-    def test_land_fix_with_spec_conflict_aborts_without_owner(self):
-        result, events, _, _ = self.owner_fixture([([self.protected], None)], landing=True, kind="fix")
-        self.assertEqual((result["status"], result["reason"]),
-                         ("stuck", f'no spec-author in the fix flow for ["{self.protected}"]'))
-        self.assertEqual(events, [])
-        self.assertEqual(git(self.wt, "symbolic-ref", "--short", "HEAD").strip(), self.branch)
-        self.assertEqual(git(self.wt, "status", "--porcelain"), "")
+    def test_land_fix_resolves_spec_conflict_with_implementer(self):
+        self.owner_paths_case([self.protected], "implementer", landing=True, kind="fix")
 
     def test_fix_repairs_dirty_worktree_before_retry_and_build(self):
         prior, main = self.advance()
@@ -3325,17 +3420,23 @@ exit 2
 
     def test_spec_conflict_routes_by_flow_after_implementer_resolutions(self):
         protected = {"moveMain": ["api-docs/Demo.json"]}
-        count = 3 if self.kind == "fix" else 2
+        count = 2
         result = self.run_item([self.conflict] * count + [protected])
-        route = self.clean + (self.owner_step + self.review + self.land) * count
-        if self.kind == "fix":
-            self.assertEqual((result["status"], result["reason"]),
-                             ("stuck", 'no spec-author in the fix flow for ["api-docs/Demo.json"]'))
-        else:
-            self.assertEqual(result["status"], "landed", result)
-            route += ["spec-author", "continue-rebase"] + self.review + self.land
-            self.assertIn('Your paths are ["api-docs/Demo.json"]', self.calls()[-2]["task"])
+        self.assertEqual(result["status"], "landed", result)
+        role = "implementer" if self.kind == "fix" else "spec-author"
+        route = (self.clean + (self.owner_step + self.review + self.land) * count
+                 + [role, "continue-rebase"] + self.review + self.land)
+        owner = self.calls()[-2]
+        self.assertEqual(owner["role"], role)
+        self.assertIn('Your paths are ["api-docs/Demo.json"]', owner["task"])
         self.assert_route(route)
+
+    def test_spec_conflict_counts_toward_the_four_rebase_limit(self):
+        protected = {"moveMain": ["api-docs/Demo.json"]}
+        result = self.run_item([self.conflict] * 3 + [protected])
+        self.assertEqual((result["status"], result["reason"]),
+                         ("conflict-limit", "four rebase conflicts in one run"))
+        self.assert_route(self.clean + (self.owner_step + self.review + self.land) * 3)
 
     # harness/land-result.md, version 1. Both item kinds run the real dirty check.
     def test_dirty_work_is_committed_and_reviewed_before_landing(self):

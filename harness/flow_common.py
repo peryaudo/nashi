@@ -409,7 +409,7 @@ class ItemStart:
                 _, land = self.preland(rebase_only=True)
                 if land["status"] == "conflict":
                     self.steps.repaired_start()
-                    self.owned_rebase()
+                    self.owned_rebase(land)
                     return
             finally:
                 self.steps.record_start_rebase(before, self.steps.branch_tip(self.wt))
@@ -458,8 +458,8 @@ class ItemStart:
             self.defect(f"invalid report from harness/preland-lints (exit {code})")
         return code, land
 
-    def owned_rebase(self):
-        self.steps.resolve_rebase(self)
+    def owned_rebase(self, report):
+        return self.steps.resolve_rebase(self, report)
 
     def count_conflict(self):
         self.conflicts += 1

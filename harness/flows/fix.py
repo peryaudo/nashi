@@ -477,7 +477,9 @@ class Item(ItemStart):
             if status == "conflict":
                 if code != 1 or land.get("item") != self.item or land.get("pending") is not True:
                     self.defect("invalid pending conflict report from harness/land")
-                self.owned_rebase()
+                if self.owned_rebase(land) and self.kind in ("area", "baseline"):
+                    self.request_goldens([self.item])
+                    self.require_goldens(self.check_goldens())
                 # The cycle checks Codex sessions and reviews the resolved tree.
                 return None, []
             if status == "dirty":

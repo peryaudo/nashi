@@ -59,18 +59,29 @@ Each attempt logs the branch tips and appends a `{before, after}` record to
 `start_rebases` in the run's `meta.json`, with the item ID, flow, and process ID.
 An aborted rebase keeps the original tip.
 
-## Rebase owners (ADR-0177)
+## Rebase owners (ADR-0177, ADR-0182)
 
 Start, pre-landing lints and landing use the same rebase procedure. A
 pending conflict leaves Git paused. The flow reads the unmerged paths from
-Git's index and asks their owners in this order, skipping empty groups.
+Git's index. It restores conflicted goldens and `conformance/PASSING.txt`,
+`conformance/VARYING.txt` and `conformance/STATUS.json` from the rebase
+target tree, including when the target has deleted the path. It asks the
+remaining owners in this order, skipping empty groups.
 
 1. The spec author owns `docs/spec/`, `api-docs/` and declarations from
    commits made by the spec author under `Sources/`.
-2. The probe author owns `conformance/probes/` and `conformance/holdout/`.
+2. The probe author owns `conformance/probes/`, `conformance/holdout/`
+   and `conformance/regressions/`.
 3. The implementer owns other `Sources/` changes, `ThirdParty/` and
    notices. In a `harness/` item the implementer also owns `harness/`,
-   `tools/`, `.claude/` and `Makefile`.
+   `tools/`, `.claude/`, `Makefile` and `Package.swift`.
+4. The replayed commit's role owns other paths if present in the flow.
+   The implementer handles commits without a role and unavailable roles,
+   including paths assigned to the spec author in a fix flow.
+
+The append merge driver handles `docs/known-gaps.md` before owner routing.
+A protected path such as `BACKLOG.md`, `PROMPT.md` or a tool in a product
+item ends the run with the path and the applicable restriction.
 
 The commit hook reserves `Nashi-Role` and writes it from the agent session's
 role. The flow uses Git's trailer parser on the replayed commit. For a legacy commit,
@@ -80,24 +91,25 @@ implementer answer in ordinary Work sets `workFinished: true` in run
 metadata. Successful Work steps in older run logs also count.
 
 The flow supplies each role with its own paths, the replayed commit and
-the main-side diff for those paths. The worker continues its session of
+the main-side diff for those paths. The API documentation driver reports
+malformed documents as conflicts during a flow-owned rebase. The owner
+receives its diagnostics and repairs the document using the existing
+entry identity rule. The worker continues its session of
 this run when available. The hook restricts writes to the assigned paths.
 The worker leaves the resolution unstaged and answers with a summary
 or `unmet`. If markers remain, the flow asks that owner once more. A
-second marker failure, an owner that cannot resolve, an unavailable
-owner (the fix flow has no spec author), or a path with no owner
+second marker failure, an owner that cannot resolve, or a protected path
 aborts the rebase and ends the run `stuck` for the planner. Reports name
 holdout areas down to the area directory.
 
 The flow checks for markers, stages the resolutions, verifies the index
 has no unmerged paths, and continues the rebase. Later stops repeat the
 same steps. A rebase requiring owners counts once toward ADR-0105
-regardless of the number of stops. Conflicts in `conformance/PASSING.txt`,
-`conformance/STATUS.json`, `conformance/quarantine.txt`,
-`conformance/VARYING.txt` and `conformance/goldens/` have no owner.
-After the owners resolve a rebase during pre-landing lints or landing,
-the flow runs the applicable Codex session checks and Review before
-retrying landing. Dirty and error reports retain their handling, and
+regardless of the number of stops. A Start conflict invalidates the
+resume checkpoint, so area and baseline flows run Oracle. If a rebase
+during pre-landing lints or landing restores judged files, those flows
+run Oracle again and check the goldens. After a landing conflict the flow
+runs the applicable Codex session checks and Review before retrying landing. Dirty and error reports retain their handling, and
 Start and landing share the dirty history and conflict count.
 
 ## Flaky test quarantine (ADR-0162 and ADR-0163)
