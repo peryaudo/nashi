@@ -266,7 +266,8 @@ substitution is taken here (`Foundation/NSCoding` leaves it to an area of its ow
 - Key-value coding beyond what `value(forKey:)` and `setValue(_:forKey:)` of these classes say
   (key paths, the collection operators): `Foundation/KVC`.
 - Subclassing `NSArray` or `NSMutableArray` ([NA], [NM] "Subclassing Notes"): what a subclass
-  must override is recorded as D4; no behavior of a subclass of the probe's own is specified.
+  must override is recorded as D4; of a subclass of the probe's own only its coding classes are
+  asked (F10).
 
 ## Documented behavior
 
@@ -1425,6 +1426,14 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   records `NSMutableArray`, each distinct from the receiver's dynamic class.
   `f10_class_for_coder_subclass` records the plain subclass itself.
   `f10_class_for_coder_override` records `NSString` for `classForKeyedArchiver`.
+  Unspecified: what an application's own `NSArray` subclass, with `count` and `object(at:)` only,
+  answers. Three probes ask: its inherited `classForCoder` (whether it is `NSArray`,
+  `NSMutableArray` or the subclass, `f10_class_for_coder_array_subclass`); its
+  `classForKeyedArchiver` with that inherited answer (`f10_keyed_class_array_subclass`); and its
+  `classForKeyedArchiver` when `classForCoder` is overridden to answer the subclass itself
+  (`f10_keyed_class_array_subclass_self`), which tells whether the override takes precedence over
+  the array cluster class. Each `classForKeyedArchiver` probe records whether it is `nil`,
+  `NSArray`, `NSMutableArray` or the subclass. The last case has a holdout twin.
 
 ### R: archiving
 
@@ -1599,7 +1608,7 @@ is not a symbol of this area's entries and is listed so that its cases are not l
 | `sort(_:context:)`, `sort(using:)` | S14 | S12 (empty) | K10 |
 | `sort(comparator:)`, `sort(options:usingComparator:)` | S12, S13 | S12 (empty, one) | X6 |
 | `NSBinarySearchingOptions`, `firstEqual`, `lastEqual`, `insertionIndex`, `init(rawValue:)`, the 8 conformances | O1 | O2 | I12, I13, I16 |
-| `NSObject.classForCoder` | F10 (arrays), F10 (plain subclass) | F10 (empty array) | F10 (`classForKeyedArchiver` with an override), F8 (strings of an array read from a file) |
+| `NSObject.classForCoder` | F10 (arrays), F10 (plain subclass) | F10 (empty array) | F10 (`classForKeyedArchiver` with an override; an `NSArray` subclass), F8 (strings of an array read from a file) |
 | the bridge between `Array` and `NSArray` (D68 to D71) | B1, B2, B3 | B2 (empty), B8, B10 | B4, B5, B6, B7, B9, B11, X8 |
 
 ## Not probed
@@ -1647,10 +1656,6 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   primitive methods (D4), and whether the other members then work through them. It would be
   settled by such a subclass counting the calls of `count` and `object(at:)` under
   `index(of:)`, `contains(_:)` and `for`-`in`.
-- Read both coding class properties on an application-defined `NSArray` subclass, first
-  inheriting `classForCoder` and then overriding it to return the subclass itself. This
-  would settle whether a self-class override takes precedence over the keyed archiver's
-  array cluster class.
 - N12. `description` of very large or very deeply nested arrays, and the locale's effect on
   element classes other than numbers (dates, for one): the areas of those classes.
 - N13. The class of the array that `adding(_:)`, `addingObjects(from:)`, `subarray(with:)`,
@@ -1742,12 +1747,12 @@ M25 at the count) did not end it and have goldens; M14 has no probe (K6).
 
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
-- Public probes are in `conformance/probes/Foundation/NSArray/`: the 134 compile probes the
-  `api-docs` entries name, and 641 probes of the items above. Each probe's name begins with the
+- Public probes are in `conformance/probes/Foundation/NSArray/`: the 135 compile probes the
+  `api-docs` entries name, and 644 probes of the items above. Each probe's name begins with the
   item it observes in lower case (`c1_`, `i13_`), and each case of an item that a section above
   lists has its own probe; every item of "Unspecified" has at least one public probe whose inputs
   make the answers it leaves open differ (`nashi-probe-author.md` R59): K (45), C (35), G (36), I
-  (95), E (42), Q (30), W (18), S (43), T (70), V (8), M (88), B (48), F (55), R (7), O (4) and X
+  (95), E (42), Q (30), W (18), S (43), T (70), V (8), M (88), B (48), F (58), R (7), O (4) and X
   (17), except the cases the oracle's first run answered without a golden: the spellings of K1, K2,
   K6 and K7 that did not build ("What the oracle's build refused"), with them M13 and M14, which
   call a member that does not build, and the calls of C11, I11, M5, M11, M19, M24, T12 and V2 that
@@ -1756,15 +1761,15 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   refused their first spelling. The spellings of
   K1, K2, K6 and K7 that build are each in a probe that holds nothing else, and the other calls
   marked "May end the process" are each alone in a public probe.
-- The holdout, in `conformance/holdout/Foundation/NSArray/`, holds 199 probes (20.4% of 974):
+- The holdout, in `conformance/holdout/Foundation/NSArray/`, holds 200 probes (20.4% of 979):
   34 compile probes that reach a declaration in another form than its public compile probe, and
-  165 probes of the groups K (8), C (7), G (8), I (18), E (11), Q (9), W (5), S (12), T (15),
-  V (3), M (22), B (19), F (13), R (2), O (1) and X (12). Each holdout probe has a public probe
+  166 probes of the groups K (8), C (7), G (8), I (18), E (11), Q (9), W (5), S (12), T (15),
+  V (3), M (22), B (19), F (14), R (2), O (1) and X (12). Each holdout probe has a public probe
   that observes the same case of the same item with other inputs (`nashi-probe-author.md` R60); no
   item and no case is observed by the holdout alone, and no call marked "May end the process" is in
   the holdout. The holdout has a probe in every group but not of every item: B6, B8, C1, C5, C7,
   C8, E4, E5, E9, F7, I3, I8, I11, I16, K2, K6, K7, K11, M7, M25, M27, O1, Q8, R3, R4, S5, S10,
-  T7, T12, V2, W4, W5, X2, X4 and X8 have public probes only, as has F10,, and of F8 the holdout holds the
+  T7, T12, V2, W4, W5, X2, X4 and X8 have public probes only, and of F8 the holdout holds the
   `isKind(of:)` and `copy()` readings and the string-level class reading, not the archive reading.
 
 ## For the implementer
