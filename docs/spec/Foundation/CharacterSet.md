@@ -265,28 +265,28 @@ entries, not as members.
 - Q19. `compile_openstep_unicode_reserved_base` imports the constant and records
   62464 after converting it to Int.
 
-## Not probed
+## Probes awaiting oracle observations
 
-- For `init(charactersIn:)` and string mutation, record both supplementary and
-  projected BMP membership, before and after range removal, on a supplementary singleton,
-  repeated singleton, two different supplementary scalars within one plane, and across
-  planes. For mixed strings, vary ordering and length, then record plane membership and
-  bytes after union with a supplementary range, bitmap and string set.
-- `init(bitmapRepresentation:)` with two complete blocks for the same supplementary
-  plane, and with different bits in the two blocks. Record membership from each block
-  and the serialized plane count. The implementation uses the last complete block.
-- `CharacterSet.description` for a non-BMP string, a range, and a mutated predefined
-  set. Record stable text for those constructions and their inverses.
-- `NSCharacterSet.encode(with:)` for a bitmap-backed set, the empty set, and a
-  mutated factory result. Record the keyed archive fields, numerical builtin/range
-  payloads, and round-trip membership. For archives with both `NSBuiltinID2` and a
-  bitmap, record how `NSIsInverted2` affects each component.
-- Bridge identity for an immutable value cast twice to `NSCharacterSet`, and for a
-  value copied from a mutable reference. Record reference identity and whether a
-  mutable bridged reference can change subsequent value membership. The implementation
-  returns independent references to preserve value semantics.
-- `NSOpenStepUnicodeReservedBase` has no public probe recording its inferred Swift
-  type. Record the type without an explicit Int conversion.
+- Supplementary string probes record membership at the supplementary points and
+  at their low-16-bit BMP projections after initialization, insertion, and string
+  removal. They use single, repeated, distinct, and mixed BMP/supplementary inputs
+  in both orders. Separate probes record the remaining members after range removal
+  and the membership and bitmap after union with a range, bitmap, or string set.
+- Bitmap probes supply duplicate planes with distinct bits and complete all-zero
+  blocks, alone or after a populated block for the same plane. They record membership,
+  serialized length, plane order, and offsets and values of nonzero bytes. These
+  records determine the complete output bitmap.
+- Archive probes record numeric builtin and range payloads, fields emitted for
+  bitmap, empty, and mutated factory sets, and round-trip membership. For a bitmap
+  archive with a secondary builtin ID, separate probes vary the inversion field
+  between absent, false, and true. Membership samples distinguish a bitmap member,
+  a letter absent from the bitmap, and points outside both sets.
+- Description probes cover a range, a supplementary string, and a mutated
+  predefined set, including their inverses. Bridge probes compare identity across
+  casts, attempt mutation when the returned reference supports it, and record
+  subsequent value and reference membership.
+- A separate public probe records the constant's inferred Swift type before
+  conversion and the converted value, retaining the original value probe.
 
 ## Probe coverage
 
@@ -315,7 +315,12 @@ also rejected using a `NSMutableCharacterSet` instance as `Sendable` because the
 `NSCharacterSet` conformance is unavailable, despite the conformance listed by [MCS].
 The compile probe now exercises the mutable class's metatype separately.
 The Nashi Swift 6 compiler diagnoses both the renamed initializer and the missing
-instance Sendable conformance.
+instance Sendable conformance. These diagnostics are the negative evidence for the
+two inventory entries, which are marked unavailable on iOS. The oracle and
+conformance harness treat compiler rejection as a build error and can record a
+golden only after the probe builds. A negative compiler golden for either entry
+therefore requires harness support for expected build failures. The successful
+mutable metatype probe checks only `SendableMetatype`.
 The Q19 visibility probe compiled and recorded `NSOpenStepUnicodeReservedBase` as 62464.
 
 ## Ended the process
