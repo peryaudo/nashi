@@ -8,8 +8,6 @@ from flow_common import compact, parsed, work_error
 
 ROLES = ("spec-author", "probe-author", "implementer")
 MARKER = re.compile(rb"^(?P<run><+|\|+|=+|>+)(?:[ \t]|\r?$)")
-JUDGED = {"conformance/PASSING.txt", "conformance/STATUS.json", "conformance/quarantine.txt",
-          "conformance/VARYING.txt"}
 NOTICES = {"NOTICE", "THIRD_PARTY_NOTICES.md", "NOTES_FOR_HUMAN.md", "DECISIONS.md"}
 
 
@@ -137,9 +135,7 @@ def resolve(driver, root, item, error):
 
             groups = {role: [] for role in ROLES}
             for path in paths:
-                if path in JUDGED or path.startswith("conformance/goldens/"):
-                    git("restore", "--source", onto, "--staged", "--worktree", "--", path)
-                elif role := owner(path, item.item, commit_role, worked):
+                if role := owner(path, item.item, commit_role, worked):
                     groups[role].append(path)
                 else:
                     item.stuck("no rebase owner for " + display([path]))

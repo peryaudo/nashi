@@ -26,8 +26,9 @@ With `NASHI_REBASE_OWNERS=1`, `conflict` carries `pending: true` and
 leaves the rebase paused. The flow reads the index and resolves the
 stop through the [shared owner rules](item-result.md#rebase-owners-adr-0177).
 This covers both the initial rebase and the rebase under the main lock.
-The command releases the lock before the flow calls any owner. The flow
-retries the landing checks after the rebase completes. Standalone calls
+The command releases the lock before the flow calls any owner. After the rebase completes,
+the flow runs the applicable Codex session checks and Review before
+retrying the landing checks. Standalone calls
 abort the rebase and report `paths` and `protected` with the same redaction
 as a dirty report.
 

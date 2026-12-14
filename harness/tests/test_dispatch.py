@@ -604,6 +604,12 @@ class RunFlowTest(Scratch):
         log = (run / "log").read_text()
         self.assertNotIn(f"shell start [.] harness/land {ITEM}\n", log)
         self.assertNotIn(f"harness/preland-lints --rebase-only {ITEM}\n", log)
+        review = "agent reviewer start"
+        lint = f"shell start [.] harness/preland-lints {ITEM}"
+        resume = f"shell start [.] harness/preland-lints --continue-rebase {ITEM}"
+        self.assertEqual([event for line in log.splitlines()
+                          if (event := line.partition(" ")[2]) in (review, lint, resume)],
+                         [review, lint] + [resume, review, lint] * 3)
 
     def test_what_the_judge_measured_is_in_the_log_of_the_run(self):
         self.flow("fix", ARGS)
@@ -1445,7 +1451,7 @@ class StartRebaseTest(Scratch):
         result = self.run_kind(kind)
         self.assertEqual((result["status"], result["reason"]),
                          ("conflict-limit", "four rebase conflicts in one run"))
-        round_events = ["implementer", "lints", "land"]
+        round_events = ["implementer", "reviewer", "lints", "land"]
         self.events_in_order(["rebase", "implementer", "build"] + self.normal_route(kind)
                              + round_events * 2)
         tip = self.assert_build(main)
@@ -1459,7 +1465,7 @@ class StartRebaseTest(Scratch):
     def test_area_counts_start_conflict_toward_landing_limit(self):
         self.fourth_conflict("area")
 
-    def owner_fixture(self, commits, *, landing, kind="area", turns=None):
+    def owner_fixture(self, commits, *, landing, kind="area", turns=None, delete_on_main=False):
         root = Path(self.root)
         paths = sorted({path for files, _ in commits for path in files})
         for index, path in enumerate(paths):
@@ -1487,7 +1493,10 @@ class StartRebaseTest(Scratch):
         subprocess.run(["harness/item", "park", ITEM], cwd=root, check=True, capture_output=True)
         if not landing:
             for path, content in edits:
-                write(root / path, content)
+                if delete_on_main:
+                    (root / path).unlink()
+                else:
+                    write(root / path, content)
             base = self.commit(root, "advance main", *paths)
         ordinary = ({"spec-author", "probe-author"} if kind in ("area", "baseline") else set())
         if kind != "baseline":
@@ -1667,15 +1676,26 @@ class StartRebaseTest(Scratch):
             if index:
                 self.assertLess(continuations[index - 1], owner)
 
-    def test_judged_conflict_uses_main_without_an_owner(self):
-        # A scratch judge file uses the shared rebase path without any worker touching it.
-        judged = "conformance/PASSING.txt"
-        result, events, _, base = self.owner_fixture([([judged], None)], landing=False, kind="fix")
-        self.assertEqual(result["status"], "landed", result)
+    def assert_unowned_conflict_stops(self, path, *, delete_on_main=False):
+        result, events, commits, main = self.owner_fixture(
+            [([path], None)], landing=False, kind="fix", delete_on_main=delete_on_main)
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", "no rebase owner for " + json.dumps([path])))
         self.assertEqual(events, [])
-        tip = self.assert_build(base)
-        self.assertEqual(git(self.root, "show", f"{tip}:{judged}"), "main 0\n")
-        self.assertEqual(self.calls()[0]["phase"], "Work")
+        self.assertEqual(self.calls(), [])
+        self.assertEqual(git(self.root, "rev-parse", "main").strip(), main)
+        self.assertEqual(git(self.wt, "rev-parse", "HEAD").strip(), commits[0])
+        self.assertEqual(git(self.wt, "symbolic-ref", "--short", "HEAD").strip(), self.branch)
+        self.assertEqual(git(self.wt, "status", "--porcelain"), "")
+
+    def test_judged_conflict_stops_without_an_owner(self):
+        self.assert_unowned_conflict_stops("conformance/PASSING.txt")
+
+    def test_golden_conflict_stops_without_an_owner(self):
+        self.assert_unowned_conflict_stops("conformance/goldens/Foundation/Demo/probe.json")
+
+    def test_golden_deleted_on_main_stops_without_an_owner(self):
+        self.assert_unowned_conflict_stops("conformance/goldens/Foundation/Demo/probe.json", delete_on_main=True)
 
     def test_start_retries_markers_once_and_aborts(self):
         self.owner_stops_run(False, refuses=False)
@@ -2992,7 +3012,7 @@ fi
     def test_conflict_returns_to_the_owner_and_rechecks_before_land(self):
         result = self.run_item([self.conflict])
         self.assertEqual(result["status"], "landed", result)
-        self.assert_route(self.clean + self.owner_step + self.land)
+        self.assert_route(self.clean + self.owner_step + self.review + self.land)
         initial, repair = [call["task"] for call in self.calls() if call["role"] == "implementer"]
         self.assertNotIn("Your paths are", initial)
         self.assertIn('Your paths are ["Sources/owned.txt"]', repair)
@@ -3145,7 +3165,7 @@ if [ "$lines" -le {failures} ]; then exit 1; fi
     def test_check_failure_returns_to_review_then_conflict_uses_owner_and_lands(self):
         result = self.run_item([self.check, self.conflict])
         self.assertEqual(result["status"], "landed", result)
-        self.assert_route(self.clean * 2 + self.owner_step + self.land)
+        self.assert_route(self.clean * 2 + self.owner_step + self.review + self.land)
         _, repair, resolve = [call["task"] for call in self.calls() if call["role"] == "implementer"]
         self.assertIn("Its output is failed-check.out;", repair)
         self.assertIn('Your paths are ["Sources/owned.txt"]', resolve)
@@ -3155,7 +3175,7 @@ if [ "$lines" -le {failures} ]; then exit 1; fi
     def test_fourth_conflict_parks_and_requeues_without_counting_a_missing_result(self):
         result = self.run_item([self.conflict] * 4)
         self.assertEqual(result["status"], "conflict-limit", result)
-        self.assert_route(self.clean + (self.owner_step + self.land) * 3)
+        self.assert_route(self.clean + (self.owner_step + self.review + self.land) * 3)
         tasks = [call["task"] for call in self.calls() if call["role"] == "implementer"]
         self.assertEqual([task.count("Run no git rebase command yourself.") for task in tasks], [0, 1, 1, 1])
         d = self.dispatcher
@@ -3279,21 +3299,21 @@ exit 2
     def test_resolving_conflicts_does_not_erase_the_first_failed_check(self):
         result = self.run_item([self.check] + [self.conflict] * 3 + [self.check] * 2)
         self.assertEqual((result["status"], result["reason"]), ("stuck", self.repeated_check))
-        self.assert_route(self.clean * 2 + (self.owner_step + self.land) * 3 + self.clean)
+        self.assert_route(self.clean * 2 + (self.owner_step + self.review + self.land) * 3 + self.clean)
         self.assertIn(self.repeat, self.calls()[-2]["task"])
 
     def test_spec_conflict_routes_by_flow_after_implementer_resolutions(self):
         protected = {"moveMain": ["api-docs/Demo.json"]}
         count = 3 if self.kind == "fix" else 2
         result = self.run_item([self.conflict] * count + [protected])
-        route = self.clean + (self.owner_step + self.land) * count
+        route = self.clean + (self.owner_step + self.review + self.land) * count
         if self.kind == "fix":
             self.assertEqual((result["status"], result["reason"]),
                              ("stuck", 'no spec-author in the fix flow for ["api-docs/Demo.json"]'))
         else:
             self.assertEqual(result["status"], "landed", result)
-            route += ["spec-author", "continue-rebase"] + self.land
-            self.assertIn('Your paths are ["api-docs/Demo.json"]', self.calls()[-1]["task"])
+            route += ["spec-author", "continue-rebase"] + self.review + self.land
+            self.assertIn('Your paths are ["api-docs/Demo.json"]', self.calls()[-2]["task"])
         self.assert_route(route)
 
     # harness/land-result.md, version 1. Both item kinds run the real dirty check.

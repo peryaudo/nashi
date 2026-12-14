@@ -10,7 +10,9 @@ Start uses `harness/preland-lints --rebase-only <id>` from the root checkout for
 kept branches that lack main's tip, and for retries after repair. This mode
 uses the same worktree and rebase checks and returns before linting. See the
 [shared owner rules](item-result.md#rebase-owners-adr-0177) for conflict routing,
-retry timing and branch-tip records.
+retry timing and branch-tip records. When the owners resolve a conflict
+during pre-landing lints, the flow runs the applicable Codex session checks
+and Review before retrying the lints.
 
 The flow sets `NASHI_REBASE_OWNERS=1` for the shared protocol. After
 resolving and staging a stop it runs `--continue-rebase <id>`, which uses

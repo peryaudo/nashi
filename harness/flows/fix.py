@@ -478,7 +478,8 @@ class Item(ItemStart):
                 if code != 1 or land.get("item") != self.item or land.get("pending") is not True:
                     self.defect("invalid pending conflict report from harness/land")
                 self.owned_rebase()
-                continue
+                # The cycle checks Codex sessions and reviews the resolved tree.
+                return None, []
             if status == "dirty":
                 if code != 1 or not valid_paths(land, self.item):
                     self.defect("invalid dirty report from harness/land")

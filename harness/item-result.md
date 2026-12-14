@@ -92,9 +92,13 @@ holdout areas down to the area directory.
 The flow checks for markers, stages the resolutions, verifies the index
 has no unmerged paths, and continues the rebase. Later stops repeat the
 same steps. A rebase requiring owners counts once toward ADR-0105
-regardless of the number of stops. Conflicting judged files take the main
-side without going to an owner. Dirty and error reports retain their
-handling, and Start and landing share the dirty history and conflict count.
+regardless of the number of stops. Conflicts in `conformance/PASSING.txt`,
+`conformance/STATUS.json`, `conformance/quarantine.txt`,
+`conformance/VARYING.txt` and `conformance/goldens/` have no owner.
+After the owners resolve a rebase during pre-landing lints or landing,
+the flow runs the applicable Codex session checks and Review before
+retrying landing. Dirty and error reports retain their handling, and
+Start and landing share the dirty history and conflict count.
 
 ## Flaky test quarantine (ADR-0162 and ADR-0163)
 
