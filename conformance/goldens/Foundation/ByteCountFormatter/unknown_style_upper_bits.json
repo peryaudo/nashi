@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/ByteCountFormatter/unknown_style_upper_bits",
+  "records": [
+    {
+      "key": "styleRaw0",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "readBack0",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "strings0",
+      "kind": "value",
+      "value": ["1,000 bytes", "1,023 bytes", "1 KB", "1 KB", "977 KB", "1 MB", "-1.4 GB"]
+    },
+    {
+      "key": "classMethod0",
+      "kind": "value",
+      "value": ["1,000 bytes", "1,023 bytes", "1 KB", "1 KB", "977 KB", "1 MB", "-1.4 GB"]
+    },
+    {
+      "key": "styleRaw1",
+      "kind": "value",
+      "value": 4294967297
+    },
+    {
+      "key": "readBack1",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "strings1",
+      "kind": "value",
+      "value": ["1,000 bytes", "1,023 bytes", "1 KB", "1 KB", "977 KB", "1 MB", "-1.4 GB"]
+    },
+    {
+      "key": "classMethod1",
+      "kind": "value",
+      "value": ["1 KB", "1 KB", "1 KB", "2 KB", "1 MB", "1 MB", "-1.5 GB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5e350ff1313ed339e5b5df073bb313cb571366335ecc9e90b6590c59ba32b4d"
+}

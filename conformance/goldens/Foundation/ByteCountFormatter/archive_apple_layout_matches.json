@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ByteCountFormatter/archive_apple_layout_matches",
+  "records": [
+    {
+      "key": "classes",
+      "kind": "value",
+      "value": ["NSByteCountFormatter", "NSFormatter", "NSObject"]
+    },
+    {
+      "key": "sameClasses",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameSettings",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01fd628146b9c5064eb97e17555901f020053525d2b59415d4d9dfcaad3bc5f6"
+}

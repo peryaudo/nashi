@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_style_upper_bits",
+  "records": [
+    {
+      "key": "styleRaw0",
+      "kind": "value",
+      "value": 30064771075
+    },
+    {
+      "key": "readBack0",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "strings0",
+      "kind": "value",
+      "value": ["1,001 bytes", "1,020 bytes", "977 KB", "4.66 GB"]
+    },
+    {
+      "key": "classMethod0",
+      "kind": "value",
+      "value": ["1 KB", "1 KB", "1 MB", "5 GB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d93b3d746b4b73028a9d972b9a3c2594484956ff4b939541838c82e9f1df247f"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_archive_layout_decodes",
+  "records": [
+    {
+      "key": "isFormatter",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "properties",
+      "kind": "value",
+      "value": ["4", "1", "false", "true", "true", "8", "true", "true", "false"]
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["0 GB (0 bytes)", "0.7 GB (750,000,000 bytes)", "3 GB (3,221,225,472 bytes)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6eee56619ab7572304a7fb33644dc12087670198eae72de788376c3d1128a86d"
+}
