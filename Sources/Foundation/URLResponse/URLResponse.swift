@@ -44,6 +44,7 @@ open class URLResponse: NSObject, NSSecureCoding, NSCopying, @unchecked Sendable
         super.init()
     }
 
+    // docs/spec/Foundation/URLResponse.md O6 (secure keyed archive round trips).
     open class var supportsSecureCoding: Bool { true }
 
     open func encode(with coder: NSCoder) {

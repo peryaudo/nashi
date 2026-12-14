@@ -491,14 +491,17 @@ public let NSURLErrorBackgroundTaskCancelledReasonKey = "NSURLErrorBackgroundTas
 
 public let NSURLErrorNetworkUnavailableReasonKey = "NSURLErrorNetworkUnavailableReasonKey"
 
+// docs/spec/Foundation/URLResponse.md O19 (error_other_integers).
 public var NSURLErrorCancelledReasonUserForceQuitApplication: Int {
     0
 }
 
+// docs/spec/Foundation/URLResponse.md O19 (error_other_integers).
 public var NSURLErrorCancelledReasonBackgroundUpdatesDisabled: Int {
     1
 }
 
+// docs/spec/Foundation/URLResponse.md O19 (error_other_integers).
 public var NSURLErrorCancelledReasonInsufficientSystemResources: Int {
     2
 }
@@ -619,6 +622,7 @@ public var NSURLErrorFileIsDirectory: Int {
     URLError.Code.fileIsDirectory.rawValue
 }
 
+// docs/spec/Foundation/URLResponse.md O19 (error_other_integers).
 public var NSURLErrorFileOutsideSafeArea: Int {
     -1104
 }
