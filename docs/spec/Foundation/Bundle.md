@@ -532,9 +532,10 @@ Every item is "Unspecified: confirm with a probe".
 - UIKit class bundle reuse. Compare the objects returned by two calls to
   `Bundle(for: UIView.self)` using identity.
 
-- Tie-breaking for equal directory keys when case or Unicode normalization makes the raw
-  filename order differ from the normalized order. Use such a pair and reverse its creation
-  order.
+- Tie-breaking for equal directory keys when the raw and normalized filename orders differ.
+  `resources_equal_key_case_order` creates a pair with the same case-folded key
+  (`0x0538ab`) in both orders. Raw UTF-8 puts the uppercase Z name first, while
+  normalized-name ordering puts the lowercase a name first. Oracle result pending.
 - Localized information and implicit resource and localization matching with French as the
   first user preference. The oracle configuration pins English.
 - Implicit plural lookup with a selected localization directory and a matching resource
