@@ -90,16 +90,24 @@ if [ -n "$nightly" ]; then
     { [ -n "$backlog" ] && [ -n "$regression" ]; } || { [ -z "$backlog" ] && [ -z "$regression" ]; } || {
         echo "commit-main: BACKLOG.md and --regression must be given together" >&2; exit 2;
     }
+    # Prepare the record and derived files before changing the root checkout.
+    prepared="$(mktemp -d "$root/.git/nightly-record.XXXXXXXX")"
+    trap 'rm -r -- "$prepared"' EXIT
     for path in "${records[@]}"; do
-        cp -- "$nightly/$path" "$path"
+        mkdir -p -- "$prepared/${path%/*}"
+        cp -- "$nightly/$path" "$prepared/$path"
     done
+    if [ -n "$backlog" ] || [ -n "$readme" ]; then
+        [ -f BACKLOG.md ] || { echo "commit-main: BACKLOG.md is not a regular file" >&2; exit 2; }
+        cp -- BACKLOG.md "$prepared/BACKLOG.md"
+    fi
     if [ -n "$backlog" ]; then
-        python3 - "$regression" <<'PY'
+        python3 - "$prepared/BACKLOG.md" "$regression" <<'PY'
 from pathlib import Path
 import sys
 
-path = Path("BACKLOG.md")
-line = sys.argv[1].encode("utf-8")
+path = Path(sys.argv[1])
+line = sys.argv[2].encode("utf-8")
 prefix = line.split(b" -- ", 1)[0] + b" -- "
 lines = [text for text in path.read_bytes().split(b"\n") if not text.startswith(prefix)]
 first = next((index for index, text in enumerate(lines) if text.startswith(b"- [")), len(lines))
@@ -108,8 +116,20 @@ path.write_bytes(b"\n".join(lines))
 PY
     fi
     if [ -n "$readme" ]; then
-        tools/readme-status
+        status_file=conformance/STATUS.json
+        if [ ! -e "$prepared/$status_file" ] && { [ -e "$status_file" ] || [ -L "$status_file" ]; }; then
+            [ -f "$status_file" ] || { echo "commit-main: $status_file is not a regular file" >&2; exit 2; }
+            mkdir -p -- "$prepared/conformance"
+            cp -- "$status_file" "$prepared/$status_file"
+        fi
+        mkdir -- "$prepared/tools"
+        cp -- README.md "$prepared/README.md"
+        cp -- tools/readme-status "$prepared/tools/readme-status"
+        "$prepared/tools/readme-status" >&2
     fi
+    for path in "${paths[@]}"; do
+        cp -- "$prepared/$path" "$path"
+    done
 fi
 other="$(GIT_OPTIONAL_LOCKS=0 git status --porcelain -- . "${paths[@]/#/:!}")"
 [ -z "$other" ] || { echo "commit-main: the root tree is dirty outside the given paths:" >&2; echo "$other" >&2; exit 1; }

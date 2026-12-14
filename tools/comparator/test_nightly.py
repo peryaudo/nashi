@@ -312,6 +312,9 @@ elif advance == "record":
     path = "conformance/VARYING.txt"
     (root / path).write_text("M/A/other 2 1\\n")
     commit(path)
+elif advance == "broken-readme":
+    (root / "README.md").write_text("# Readme without status markers\\n")
+    commit("README.md")
 elif advance == "ordinary":
     path = root / "BACKLOG.md"
     path.write_text("## Completed milestones: M3\\n- [ ] planner item\\n"
@@ -344,7 +347,8 @@ sys.exit(int(os.environ["CONFORM_STATUS"]))
             self.assertEqual(git("status", "--porcelain"), "")
             self.assertNotIn(SECRET, result.stdout + result.stderr)
             refusal = {"unrelated": "commit-main: the measured commit is not an ancestor of main",
-                       "record": "commit-main: conformance/VARYING.txt changed on main after the measured commit"}
+                       "record": "commit-main: conformance/VARYING.txt changed on main after the measured commit",
+                       "broken-readme": "readme-status: README.md has no status block markers"}
             if advance in refusal:
                 self.assertEqual(result.returncode, 1)
                 self.assertEqual(result.stdout, "")
@@ -405,6 +409,10 @@ sys.exit(int(os.environ["CONFORM_STATUS"]))
 
     def test_refuses_if_the_measured_commit_is_not_an_ancestor(self):
         self.run_nightly(advance="unrelated")
+
+    def test_readme_status_failure_leaves_main_clean(self):
+        self.probe("N/C/broken", "FFF", True)
+        self.run_nightly(advance="broken-readme")
 
     def test_nightly_commit_subject_fits_with_an_oversized_milestone(self):
         self.run_nightly(completed="9" * 80)
