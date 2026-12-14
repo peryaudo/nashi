@@ -59784,7 +59784,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider",
       "area": "Foundation/NSItemProvider",
-      "compileProbe": "Foundation/TypeIndex/compile_NSItemProvider"
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider"
     },
     {
       "name": "NSExtensionItem",
@@ -59802,7 +59802,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsextensionitem",
       "area": "Foundation/NSItemProvider",
-      "compileProbe": "Foundation/TypeIndex/compile_NSExtensionItem"
+      "compileProbe": "Foundation/NSItemProvider/compile_NSExtensionItem"
     },
     {
       "name": "NSAssertionHandler",
@@ -116548,7 +116548,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/init()",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_init"
     },
     {
       "name": "NSItemProvider.init(object:)",
@@ -116565,7 +116566,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/init(object:)",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_init_object"
     },
     {
       "name": "NSItemProvider.init(item:typeIdentifier:)",
@@ -116591,7 +116593,8 @@
         "watchOS": "27.0"
       },
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/init(item:typeidentifier:)",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_init_item_typeIdentifier"
     },
     {
       "name": "NSItemProvider.init(contentsOf:)",
@@ -116608,7 +116611,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/init(contentsof:)",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_init_contentsOf"
     },
     {
       "name": "NSItemProvider.suggestedName",
@@ -116623,7 +116627,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/suggestedname",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_suggestedName"
     },
     {
       "name": "NSItemProvider.registeredTypeIdentifiers",
@@ -116640,7 +116645,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/registeredtypeidentifiers",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_registeredTypeIdentifiers"
     },
     {
       "name": "NSItemProvider.registeredTypeIdentifiers(fileOptions:)",
@@ -116657,7 +116663,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/registeredtypeidentifiers(fileoptions:)",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_registeredTypeIdentifiers_fileOptions"
     },
     {
       "name": "NSItemProvider.hasItemConformingToTypeIdentifier(_:)",
@@ -116674,7 +116681,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/hasitemconformingtotypeidentifier(_:)",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_hasItemConformingToTypeIdentifier"
     },
     {
       "name": "NSItemProvider.hasRepresentationConforming(toTypeIdentifier:fileOptions:)",
@@ -116691,7 +116699,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/hasrepresentationconforming(totypeidentifier:fileoptions:)",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_hasRepresentationConforming_toTypeIdentifier_fileOptions"
     },
     {
       "name": "NSItemProvider.canLoadObject(ofClass:)",
@@ -116708,7 +116717,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/canloadobject(ofclass:)-3eig9",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_canLoadObject_ofClass"
     },
     {
       "name": "NSItemProvider.canLoadObject(ofClass:)",
@@ -116725,7 +116735,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/canloadobject(ofclass:)-40grc",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_canLoadObject_ofClass_2"
     },
     {
       "name": "NSItemProvider.registerDataRepresentation(forTypeIdentifier:visibility:loadHandler:)",
@@ -116742,7 +116753,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/registerdatarepresentation(fortypeidentifier:visibility:loadhandler:)",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_registerDataRepresentation_forTypeIdentifier_visibility_loadHandler"
     },
     {
       "name": "NSItemProvider.registerFileRepresentation(forTypeIdentifier:fileOptions:visibility:loadHandler:)",
@@ -116759,7 +116771,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/registerfilerepresentation(fortypeidentifier:fileoptions:visibility:loadhandler:)",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_registerFileRepresentation_forTypeIdentifier_fileOptions_visibility_loadHandler"
     },
     {
       "name": "NSItemProvider.registerObject(_:visibility:)",
@@ -116776,7 +116789,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/registerobject(_:visibility:)",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_registerObject_visibility"
     },
     {
       "name": "NSItemProvider.registerObject(ofClass:visibility:loadHandler:)",
@@ -116793,7 +116807,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/registerobject(ofclass:visibility:loadhandler:)-9sndn",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_registerObject_ofClass_visibility_loadHandler"
     },
     {
       "name": "NSItemProvider.registerObject(ofClass:visibility:loadHandler:)",
@@ -116810,7 +116825,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/registerobject(ofclass:visibility:loadhandler:)-133rx",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_registerObject_ofClass_visibility_loadHandler_2"
     },
     {
       "name": "NSItemProvider.registerItem(forTypeIdentifier:loadHandler:)",
@@ -116836,7 +116852,8 @@
         "watchOS": "27.0"
       },
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/registeritem(fortypeidentifier:loadhandler:)",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_registerItem_forTypeIdentifier_loadHandler"
     },
     {
       "name": "NSItemProvider.loadItem(forTypeIdentifier:options:completionHandler:)",
@@ -116862,7 +116879,8 @@
         "watchOS": "27.0"
       },
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/loaditem(fortypeidentifier:options:completionhandler:)",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_loadItem_forTypeIdentifier_options_completionHandler"
     },
     {
       "name": "NSItemProvider.loadDataRepresentation(forTypeIdentifier:completionHandler:)",
@@ -116879,7 +116897,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/loaddatarepresentation(fortypeidentifier:completionhandler:)",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_loadDataRepresentation_forTypeIdentifier_completionHandler"
     },
     {
       "name": "NSItemProvider.loadFileRepresentation(forTypeIdentifier:completionHandler:)",
@@ -116896,7 +116915,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/loadfilerepresentation(fortypeidentifier:completionhandler:)",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_loadFileRepresentation_forTypeIdentifier_completionHandler"
     },
     {
       "name": "NSItemProvider.loadInPlaceFileRepresentation(forTypeIdentifier:completionHandler:)",
@@ -116913,7 +116933,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/loadinplacefilerepresentation(fortypeidentifier:completionhandler:)",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_loadInPlaceFileRepresentation_forTypeIdentifier_completionHandler"
     },
     {
       "name": "NSItemProvider.loadObject(ofClass:completionHandler:)",
@@ -116930,7 +116951,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/loadobject(ofclass:completionhandler:)-8ak5d",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_loadObject_ofClass_completionHandler"
     },
     {
       "name": "NSItemProvider.loadObject(ofClass:completionHandler:)",
@@ -116947,7 +116969,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/loadobject(ofclass:completionhandler:)-6pysm",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_loadObject_ofClass_completionHandler_2"
     },
     {
       "name": "NSItemProvider.CompletionHandler",
@@ -116964,7 +116987,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/completionhandler",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_CompletionHandler"
     },
     {
       "name": "NSItemProvider.LoadHandler",
@@ -116981,7 +117005,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/loadhandler",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_LoadHandler"
     },
     {
       "name": "NSItemProvider.errorDomain",
@@ -116998,7 +117023,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/errordomain",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_errorDomain"
     },
     {
       "name": "NSItemProvider.ErrorCode",
@@ -117015,7 +117041,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/errorcode",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_ErrorCode"
     },
     {
       "name": "NSItemProvider.ErrorCode.unknownError",
@@ -117032,7 +117059,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/errorcode/unknownerror",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_ErrorCode_unknownError"
     },
     {
       "name": "NSItemProvider.ErrorCode.itemUnavailableError",
@@ -117049,7 +117077,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/errorcode/itemunavailableerror",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_ErrorCode_itemUnavailableError"
     },
     {
       "name": "NSItemProvider.ErrorCode.unexpectedValueClassError",
@@ -117066,7 +117095,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/errorcode/unexpectedvalueclasserror",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_ErrorCode_unexpectedValueClassError"
     },
     {
       "name": "NSItemProvider.ErrorCode.unavailableCoercionError",
@@ -117083,7 +117113,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/errorcode/unavailablecoercionerror",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_ErrorCode_unavailableCoercionError"
     },
     {
       "name": "NSItemProviderFileOptions",
@@ -117100,7 +117131,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemproviderfileoptions",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProviderFileOptions"
     },
     {
       "name": "NSItemProviderFileOptions.openInPlace",
@@ -117117,7 +117149,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemproviderfileoptions/openinplace",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProviderFileOptions_openInPlace"
     },
     {
       "name": "NSItemProviderRepresentationVisibility",
@@ -117134,7 +117167,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemproviderrepresentationvisibility",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProviderRepresentationVisibility"
     },
     {
       "name": "NSItemProviderRepresentationVisibility.all",
@@ -117151,7 +117185,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemproviderrepresentationvisibility/all",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProviderRepresentationVisibility_all"
     },
     {
       "name": "NSItemProviderRepresentationVisibility.team",
@@ -117167,7 +117202,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemproviderrepresentationvisibility/team",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProviderRepresentationVisibility_team"
     },
     {
       "name": "NSItemProviderRepresentationVisibility.group",
@@ -117195,7 +117231,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemproviderrepresentationvisibility/ownprocess",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProviderRepresentationVisibility_ownProcess"
     },
     {
       "name": "NSItemProviderWriting",
@@ -117212,7 +117249,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemproviderwriting",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProviderWriting"
     },
     {
       "name": "NSItemProviderWriting.writableTypeIdentifiersForItemProvider",
@@ -117229,7 +117267,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemproviderwriting/writabletypeidentifiersforitemprovider-swift.type.property",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProviderWriting_writableTypeIdentifiersForItemProvider"
     },
     {
       "name": "NSItemProviderWriting.writableTypeIdentifiersForItemProvider",
@@ -117246,7 +117285,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemproviderwriting/writabletypeidentifiersforitemprovider-swift.property",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProviderWriting_writableTypeIdentifiersForItemProvider_2"
     },
     {
       "name": "NSItemProviderWriting.itemProviderVisibilityForRepresentation(withTypeIdentifier:)",
@@ -117263,7 +117303,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemproviderwriting/itemprovidervisibilityforrepresentation(withtypeidentifier:)-swift.type.method",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProviderWriting_itemProviderVisibilityForRepresentation_withTypeIdentifier"
     },
     {
       "name": "NSItemProviderWriting.itemProviderVisibilityForRepresentation(withTypeIdentifier:)",
@@ -117280,7 +117321,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemproviderwriting/itemprovidervisibilityforrepresentation(withtypeidentifier:)-swift.method",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProviderWriting_itemProviderVisibilityForRepresentation_withTypeIdentifier_2"
     },
     {
       "name": "NSItemProviderWriting.loadData(withTypeIdentifier:forItemProviderCompletionHandler:)",
@@ -117297,7 +117339,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemproviderwriting/loaddata(withtypeidentifier:foritemprovidercompletionhandler:)",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProviderWriting_loadData_withTypeIdentifier_forItemProviderCompletionHandler"
     },
     {
       "name": "NSItemProviderReading",
@@ -117314,7 +117357,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemproviderreading",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProviderReading"
     },
     {
       "name": "NSItemProviderReading.readableTypeIdentifiersForItemProvider",
@@ -117331,7 +117375,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemproviderreading/readabletypeidentifiersforitemprovider",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProviderReading_readableTypeIdentifiersForItemProvider"
     },
     {
       "name": "NSItemProviderReading.object(withItemProviderData:typeIdentifier:)",
@@ -117348,7 +117393,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemproviderreading/object(withitemproviderdata:typeidentifier:)",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProviderReading_object_withItemProviderData_typeIdentifier"
     },
     {
       "name": "NSExtensionItem.init(coder:)",
@@ -117365,7 +117411,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsextensionitem/init(coder:)",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSExtensionItem_init_coder"
     },
     {
       "name": "NSExtensionItem.attributedTitle",
@@ -117382,7 +117429,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsextensionitem/attributedtitle",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSExtensionItem_attributedTitle"
     },
     {
       "name": "NSExtensionItem.attributedContentText",
@@ -117399,7 +117447,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsextensionitem/attributedcontenttext",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSExtensionItem_attributedContentText"
     },
     {
       "name": "NSExtensionItem.attachments",
@@ -117416,7 +117465,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsextensionitem/attachments",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSExtensionItem_attachments"
     },
     {
       "name": "NSExtensionItem.userInfo",
@@ -117433,7 +117483,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsextensionitem/userinfo",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSExtensionItem_userInfo"
     },
     {
       "name": "NSExtensionItemAttributedTitleKey",
@@ -117450,7 +117501,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsextensionitemattributedtitlekey",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSExtensionItemAttributedTitleKey"
     },
     {
       "name": "NSExtensionItemAttributedContentTextKey",
@@ -117467,7 +117519,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsextensionitemattributedcontenttextkey",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSExtensionItemAttributedContentTextKey"
     },
     {
       "name": "NSExtensionItemAttachmentsKey",
@@ -117484,7 +117537,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsextensionitemattachmentskey",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSExtensionItemAttachmentsKey"
     },
     {
       "name": "NSItemProvider:CVarArg",
@@ -117501,7 +117555,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_CVarArg"
     },
     {
       "name": "NSItemProvider:CustomDebugStringConvertible",
@@ -117518,7 +117573,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_CustomDebugStringConvertible"
     },
     {
       "name": "NSItemProvider:CustomStringConvertible",
@@ -117535,7 +117591,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_CustomStringConvertible"
     },
     {
       "name": "NSItemProvider:Equatable",
@@ -117552,7 +117609,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_Equatable"
     },
     {
       "name": "NSItemProvider:Hashable",
@@ -117569,7 +117627,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_Hashable"
     },
     {
       "name": "NSItemProvider:NSCopying",
@@ -117586,7 +117645,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_NSCopying"
     },
     {
       "name": "NSItemProvider:NSObjectProtocol",
@@ -117603,7 +117663,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_NSObjectProtocol"
     },
     {
       "name": "NSExtensionItem:CVarArg",
@@ -117620,7 +117681,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsextensionitem",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSExtensionItem_CVarArg"
     },
     {
       "name": "NSExtensionItem:CustomDebugStringConvertible",
@@ -117637,7 +117699,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsextensionitem",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSExtensionItem_CustomDebugStringConvertible"
     },
     {
       "name": "NSExtensionItem:CustomStringConvertible",
@@ -117654,7 +117717,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsextensionitem",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSExtensionItem_CustomStringConvertible"
     },
     {
       "name": "NSExtensionItem:Equatable",
@@ -117671,7 +117735,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsextensionitem",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSExtensionItem_Equatable"
     },
     {
       "name": "NSExtensionItem:Hashable",
@@ -117688,7 +117753,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsextensionitem",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSExtensionItem_Hashable"
     },
     {
       "name": "NSExtensionItem:NSCoding",
@@ -117705,7 +117771,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsextensionitem",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSExtensionItem_NSCoding"
     },
     {
       "name": "NSExtensionItem:NSCopying",
@@ -117722,7 +117789,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsextensionitem",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSExtensionItem_NSCopying"
     },
     {
       "name": "NSExtensionItem:NSObjectProtocol",
@@ -117739,7 +117807,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsextensionitem",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSExtensionItem_NSObjectProtocol"
     },
     {
       "name": "NSExtensionItem:NSSecureCoding",
@@ -117756,7 +117825,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsextensionitem",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSExtensionItem_NSSecureCoding"
     },
     {
       "name": "NSAttributedString:NSItemProviderWriting",
@@ -117773,7 +117843,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsattributedstring",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSAttributedString_NSItemProviderWriting"
     },
     {
       "name": "NSAttributedString:NSItemProviderReading",
@@ -117790,7 +117861,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsattributedstring",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSAttributedString_NSItemProviderReading"
     },
     {
       "name": "NSMutableString:NSItemProviderWriting",
@@ -117807,7 +117879,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmutablestring",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSMutableString_NSItemProviderWriting"
     },
     {
       "name": "NSMutableString:NSItemProviderReading",
@@ -117824,7 +117897,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmutablestring",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSMutableString_NSItemProviderReading"
     },
     {
       "name": "NSString:NSItemProviderWriting",
@@ -117841,7 +117915,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSString_NSItemProviderWriting"
     },
     {
       "name": "NSString:NSItemProviderReading",
@@ -117858,7 +117933,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSString_NSItemProviderReading"
     },
     {
       "name": "NSURL:NSItemProviderWriting",
@@ -117875,7 +117951,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurl",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSURL_NSItemProviderWriting"
     },
     {
       "name": "NSURL:NSItemProviderReading",
@@ -117892,7 +117969,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurl",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSURL_NSItemProviderReading"
     },
     {
       "name": "NSUserActivity:NSItemProviderWriting",
@@ -117909,7 +117987,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSUserActivity_NSItemProviderWriting"
     },
     {
       "name": "NSUserActivity:NSItemProviderReading",
@@ -117926,7 +118005,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSUserActivity_NSItemProviderReading"
     }
   ]
 }

@@ -80,8 +80,7 @@ answered 404); the conformances are documented only by the "Conforming Types" li
 `api-docs/Foundation.json` carries 83 entries with `"area": "Foundation/NSItemProvider"`:
 
 - the classes `NSItemProvider` and `NSExtensionItem`, moved here from `Foundation/TypeIndex` as
-  ADR-0131 Decision 1 asks (they keep TypeIndex's compile probes until the probe author names this
-  area's);
+  ADR-0131 Decision 1 asks, with compile probes in this area;
 - 31 entries of `NSItemProvider`'s members (four initializers, `suggestedName`, the two
   `registeredTypeIdentifiers`, the two conformance queries, the two `canLoadObject(ofClass:)`, five
   entries for the four data, file and object registrations (the class-based one has two forms),
@@ -383,4 +382,19 @@ None yet. Every item above stays open until a golden of this area records it.
 
 ## Not probed
 
-All U- items above are not yet probed; the inputs that settle each are stated with the item.
+The compile probes exercise the declarations available on iOS. The macOS-only `.group` case
+is outside the simulator compile set.
+
+The thread probes record whether a callback was observed inline on the main thread, its
+main-thread flag, and whether a bounded wait can receive it without driving the run loop.
+The inline observation is limited to main-thread callbacks so that it does not depend on
+whether a background callback races the return of the load method.
+
+Temporary-file probes record the extension, the match with the supplied name, the bytes,
+and removal. They do not compare a generated filename literally. Error descriptions are
+recorded for the oracle's configured locale.
+
+The holdout coverage in `conformance/holdout/` samples registration order and file options,
+type conformance, object identifiers and loads, data and file loads, protocol conversions,
+suggested names, and extension-item attachment identity, copied strings and keyed properties.
+Each behavior is also observed in the public set.
