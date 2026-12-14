@@ -29,7 +29,6 @@ open class UserDefaults: NSObject {
         }
         writeDomain = suitename ?? DefaultsStore.application
         super.init()
-        _ = Self.shared
     }
 
     @available(iOS, unavailable)
