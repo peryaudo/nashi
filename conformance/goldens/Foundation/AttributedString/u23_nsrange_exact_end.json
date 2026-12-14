@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u23_nsrange_exact_end",
+  "records": [
+    {
+      "key": "matched",
+      "kind": "value",
+      "value": "bc"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f6a274aeb9698d5aafbca1d06fd9b0d5db8bc1a978dda9cacf8eaceedbafcbc"
+}

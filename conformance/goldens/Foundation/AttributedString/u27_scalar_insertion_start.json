@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/u27_scalar_insertion_start",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["Xab", "cd"]
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en", "fr"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "771807e42f1d65bc3cfa78bb8b5c9a575af19201f64ff022abb5930f920699ad"
+}

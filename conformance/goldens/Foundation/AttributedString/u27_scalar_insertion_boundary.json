@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/u27_scalar_insertion_boundary",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["abX", "cd"]
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en", "fr"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40737cddd5678d62671a2eaecd2ccedd1312efc132714538bbbb5145cd79484c"
+}

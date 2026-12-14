@@ -1,1 +1,2 @@
 Foundation/UserDefaults/persistent_replacement_variant oracle: 3 runs did not agree
+Foundation/AttributedString/u1_string_description_alternate oracle: 3 runs did not agree

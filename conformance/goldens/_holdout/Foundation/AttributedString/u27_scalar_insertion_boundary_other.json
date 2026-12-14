@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/u27_scalar_insertion_boundary_other",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["λμν漢", "ξοπ"]
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en", "fr"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb48fee9132486512853da005a76e1a7f9207e492dc765214a02c984764f1107"
+}

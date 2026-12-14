@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/u27_scalar_insertion_end",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["ab", "cdX"]
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en", "fr"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "958dc3e6ab25b703fb694a9658ef44037b14fe526290f7db82b78ba0f5fc88bb"
+}

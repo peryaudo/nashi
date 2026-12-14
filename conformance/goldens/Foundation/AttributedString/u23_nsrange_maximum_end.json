@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u23_nsrange_maximum_end",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ba57224517cb98e91e2b299c666e68ee6fdb8c323c375072b41ccc54fc6f840"
+}
