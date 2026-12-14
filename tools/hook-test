@@ -360,7 +360,7 @@ CASES = [
     (ALLOW, "implementer", bash("make conform FILTER=Combine/Operators"), "implementer runs the public probes"),
     (ALLOW, "reviewer", tool("Read", file_path="conformance/holdout/Combine/Operators/map_x.swift"), "reviewer reads the holdout"),
     (ALLOW, "runner", bash("make conform HOLDOUT=1 FILTER=Combine/Operators"), "runner runs the holdout"),
-] + PLANNER_CASES + MONITOR_CASES + WAIT_CASES + FABLE_CASES + LOOP_CASES
+] + PLANNER_CASES + WAIT_CASES + FABLE_CASES + LOOP_CASES
 
 # The oracle daemon keeps the results and cache entries of holdout probes below holdout-named
 # directories under oracle/ (harness/oracle-daemon); a recursive search rooted at any ancestor of
@@ -712,6 +712,7 @@ def run_transcript_cases():
 def monitor_notes_cases(env):
     failures = ran = 0
     with tempfile.TemporaryDirectory(prefix="nashi-monitor-test-") as root:
+        os.mkdir(os.path.join(root, ".git"))
         notes = os.path.join(root, "NOTES_FOR_HUMAN.md")
         target = os.path.join(root, ".notes")
         with open(target, "w") as stream:
@@ -745,6 +746,17 @@ def run_cases():
     failures = ran = 0
     env = dict(os.environ, CLAUDE_PROJECT_DIR=ROOT)
     cases = [(case, env) for case in CASES] + [(case, dict(env, CLAUDE_PROJECT_DIR=REVIEW_ROOT)) for case in REVIEWER_CASES]
+    os.mkdir(os.path.join(REVIEW_ROOT, ".git"))
+    with open(os.path.join(REVIEW_ROOT, "NOTES_FOR_HUMAN.md"), "w"):
+        pass
+    for expected, role, event, name, *reason in MONITOR_CASES:
+        cwd = os.path.join(REVIEW_ROOT, os.path.relpath(event["cwd"], ROOT))
+        cases.append(((expected, role, at(event, cwd), name, *reason), dict(env, CLAUDE_PROJECT_DIR=REVIEW_ROOT)))
+    with open(os.path.join(REVIEW_ITEM, "NOTES_FOR_HUMAN.md"), "w"):
+        pass
+    cases.append(((DENY, MONITOR, at(bash(APPEND_NOTE), REVIEW_ITEM),
+                   "monitor appends when the worktree is its project root", MONITOR_DENY),
+                  dict(env, CLAUDE_PROJECT_DIR=REVIEW_ITEM)))
     for (expected, role, event, name, *reason), case_env in cases:
         # A role is a subagent type and arrives as agent_type; "" is the main session (the supervisor).
         # A subagent's own directory is its item worktree unless the case says otherwise.

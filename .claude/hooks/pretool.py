@@ -1170,7 +1170,7 @@ def check_monitor_bash(event):
     timeout = inp.get("timeout")
     if inp.get("run_in_background") or (isinstance(timeout, (int, float)) and timeout > MAX_TIMEOUT_MS):
         deny(MONITOR_MESSAGE)
-    if os.path.realpath(event.get("cwd") or ROOT) != ROOT:
+    if os.path.realpath(event.get("cwd") or ROOT) != ROOT or not os.path.isdir(os.path.join(ROOT, ".git")):
         deny(MONITOR_MESSAGE)
     raw = (inp.get("command") or "").strip()
     if raw in {"tools/dispatch status", "tools/dispatch status --json"}:
