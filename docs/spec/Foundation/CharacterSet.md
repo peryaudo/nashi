@@ -470,19 +470,24 @@ entries, not as members.
   U+20000 as a member but serialize plane two with bits for U+20000 and
   U+2FFFF cleared.
 
+  The two `inverted_cross_plane_insertion_*` probes extend this result to
+  the adjacent U+2FFFF and U+30000 pair. In both adjacent pairs, the lower
+  scalar is absent and the higher scalar and last scalar of the higher
+  plane are present. The serialized higher-plane block nevertheless clears
+  its first and last bits. For the gapped U+1FFFF and U+20001 pair, both input
+  scalars are absent and each block clears only its own input's bit.
+
 ## Not probed
 
-- For the cross-plane pair in Q29, record membership for U+2FFFF and the
-  neighbors of both plane edges along with both complete blocks. Compare
-  U+1FFFF followed by U+20001, and U+2FFFF followed by U+30000, using the
-  same inverted receiver. These inputs distinguish the bitmap effect of
-  an adjacent run crossing planes from ordinary multi-plane insertion.
+- After the adjacent cross-plane insertion in Q29, insert a BMP scalar that
+  was excluded by the original string, such as "a". Record membership and
+  the plane-two block to see whether the serialized exclusions persist
+  after the insertion updates the bitmap.
 
 ## Probe coverage
 
-`make conform FILTER=Foundation/CharacterSet` reported 552/554 public probes
-passing on the Nashi target. Both supplementary run probes still disagree
-with the plane-two bitmap in Q29. The related runs reported 2071/2071 for
+`make conform FILTER=Foundation/CharacterSet` reported 556/556 public probes
+passing on the Nashi target. The related runs reported 2071/2071 for
 Foundation/NSString, 464/464 for Foundation/Locale, and 1010/1132 for Foundation/String.
 None of the String failures appear in the recorded passing list.
 

@@ -54,6 +54,7 @@ public struct CharacterSet: Sendable {
     private var usesMutableReferenceClass = false
     var archivesEmptyAsBitmap: Bool { usesMutableReferenceClass }
     private var storedPlanes: UInt32 = 0
+    private var serializedExclusions: Set<Int> = []
 
     final class BridgeCache: Sendable {
         fileprivate let reference = Mutex<NSCharacterSet?>(nil)
@@ -164,28 +165,49 @@ public struct CharacterSet: Sendable {
     }
 
     private mutating func excludeFirstSupplementaryRun(in units: [UInt16]) {
-        var excluded: Set<UInt32> = []
-        var previous: UInt32?
-        var finishedRun = false
+        var visitedPlanes: UInt32 = 0
+        var excluded: Set<Int> = []
+        func record(_ run: Range<Int>) {
+            let firstPlane = run.lowerBound >> 16
+            let lastPlane = (run.upperBound - 1) >> 16
+            for plane in firstPlane...lastPlane {
+                let base = plane << 16
+                let segment = max(run.lowerBound, base)..<min(run.upperBound, base + 0x10000)
+                let mask = UInt32(1) << plane
+                if visitedPlanes & mask != 0 {
+                    excluded.subtract(segment)
+                    serializedExclusions.subtract(segment)
+                } else if plane == firstPlane {
+                    excluded.formUnion(segment)
+                } else {
+                    // A continuation plane carries the run's low bits in its bitmap (Q29).
+                    serializedExclusions.formUnion(segment)
+                    let firstOffset = run.lowerBound & 0xFFFF
+                    serializedExclusions.formUnion((base + firstOffset)..<(base + 0x10000))
+                }
+                visitedPlanes |= mask
+            }
+        }
+
+        var run: Range<Int>?
         var index = 0
         while index < units.count {
             let item = scalar(in: units, at: index)
             index += item.count
             guard item.value > 0xFFFF else { continue }
-            if finishedRun {
-                excluded.remove(item.value)
-            } else if previous.map({ item.value == $0 + 1 && item.value >> 16 == $0 >> 16 }) ?? true {
-                excluded.insert(item.value)
-                previous = item.value
-            } else if previous != nil {
-                finishedRun = true
-                excluded.remove(item.value)
+            let point = Int(item.value)
+            if let current = run, current.upperBound == point {
+                run = current.lowerBound..<(point + 1)
+            } else {
+                if let run { record(run) }
+                run = point..<(point + 1)
             }
         }
+        if let run { record(run) }
 
         var result = words
         for point in excluded {
-            result[Int(point) >> 6] &= ~(UInt64(1) << (point & 63))
+            result[point >> 6] &= ~(UInt64(1) << (point & 63))
         }
         membership = .bitmap(result)
     }
@@ -332,6 +354,7 @@ public struct CharacterSet: Sendable {
 
     public mutating func invert() {
         membership = .bitmap(words.map { ~$0 })
+        serializedExclusions.removeAll()
         bridgeCache = BridgeCache()
         isInverted.toggle()
     }
@@ -406,7 +429,10 @@ public struct CharacterSet: Sendable {
 
     public var bitmapRepresentation: Data {
         var data = Data()
-        let words = words
+        var words = words
+        for point in serializedExclusions {
+            words[point >> 6] &= ~(UInt64(1) << (point & 63))
+        }
         let emitsAllPlanes: Bool
         if case .predefined(.illegalCharacters) = representation {
             // The serialized builtin includes empty planes (memo Q6).
@@ -435,6 +461,7 @@ public struct CharacterSet: Sendable {
         let result = zip(left, right).map { operation($0, $1) }
         guard forcingBitmap || result != left else { return }
         membership = .bitmap(result)
+        serializedExclusions.removeAll()
         if usingMutableReference { usesMutableReferenceClass = true }
         bridgeCache = BridgeCache()
         representation = .bitmap
@@ -487,6 +514,7 @@ public struct CharacterSet: Sendable {
     }
 
     private mutating func mutatePoint(_ scalar: UInt32, inserting: Bool) {
+        serializedExclusions.remove(Int(scalar))
         bridgeCache = BridgeCache()
         switch membership {
         case .points(var points):
