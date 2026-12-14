@@ -67,6 +67,7 @@ class FlakySyncTest(dispatch_tests.Scratch):
         self.assertEqual(self.git("rev-parse", "HEAD").strip(), self.tip)
 
     def test_two_items_make_one_commit_and_one_repair(self):
+        dispatch_tests.write(self.path / ".git/hooks/pre-commit", "#!/bin/sh\necho checked\n", 0o755)
         self.two_items()
         test = dict(command=COMMAND, case=CASE)
         self.assertEqual(self.sync(), [dict(repair=REPAIR, tests=[test])])

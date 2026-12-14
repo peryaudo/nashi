@@ -156,7 +156,7 @@ def sync(tip, raw_list, entries, commands):
             (staged / "flaky-tests.txt").write_bytes(raw_list)
             (staged / BACKLOG).write_bytes(backlog)
             subprocess.run([str(ROOT / "harness/commit-main"), "--from-flaky", parent, tip,
-                            LIST, BACKLOG, "-m", MESSAGE], cwd=ROOT, check=True)
+                            LIST, BACKLOG, "-m", MESSAGE], cwd=ROOT, check=True, stdout=sys.stderr)
     return [dict(repair=repair, tests=tests) for repair, tests in sorted(added.items())]
 
 
