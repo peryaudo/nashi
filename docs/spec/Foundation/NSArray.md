@@ -1426,14 +1426,12 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   records `NSMutableArray`, each distinct from the receiver's dynamic class.
   `f10_class_for_coder_subclass` records the plain subclass itself.
   `f10_class_for_coder_override` records `NSString` for `classForKeyedArchiver`.
-  Unspecified: what an application's own `NSArray` subclass, with `count` and `object(at:)` only,
-  answers. Three probes ask: its inherited `classForCoder` (whether it is `NSArray`,
-  `NSMutableArray` or the subclass, `f10_class_for_coder_array_subclass`); its
-  `classForKeyedArchiver` with that inherited answer (`f10_keyed_class_array_subclass`); and its
-  `classForKeyedArchiver` when `classForCoder` is overridden to answer the subclass itself
-  (`f10_keyed_class_array_subclass_self`), which tells whether the override takes precedence over
-  the array cluster class. Each `classForKeyedArchiver` probe records whether it is `nil`,
-  `NSArray`, `NSMutableArray` or the subclass. The last case has a holdout twin.
+  For an application subclass with `count` and `object(at:)` only,
+  `f10_class_for_coder_array_subclass` and `f10_keyed_class_array_subclass` record
+  `NSArray` for the inherited `classForCoder` and `classForKeyedArchiver`, respectively.
+  When the subclass overrides `classForCoder` to return its own class,
+  `f10_keyed_class_array_subclass_self` records that class for `classForKeyedArchiver`.
+  The last case has a holdout twin.
 
 ### R: archiving
 
@@ -1692,6 +1690,11 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   application subclass, and the text of an element whose `description` and `debugDescription`
   return distinct strings. The target uses the runtime name for application subclasses and the
   element's ordinary description for non-array elements.
+
+- N16. Coding classes of an application `NSMutableArray` subclass. Repeat the three
+  F10 subclass checks with a mutable subclass implementing the array primitives and
+  holding two strings. The target uses `NSMutableArray` for the inherited coding class
+  and follows an override of `classForCoder` in `classForKeyedArchiver`.
 
 ## Ended the process
 

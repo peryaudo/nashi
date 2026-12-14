@@ -21,12 +21,13 @@ private final class EncodingScope {
 private func stringHasFrozenStorage(_ string: NSString) -> CInt
 
 extension NSObject {
-    // NSArray.md F8 and F10. Concrete cluster instances report their public class.
+    // NSArray.md F8 and F10. Arrays inherit their public coding class.
     @objc open var classForCoder: AnyClass {
+        if let array = self as? NSArray {
+            return array is NSMutableArray ? NSMutableArray.self : NSArray.self
+        }
         let dynamicClass: AnyClass = type(of: self)
         switch String(cString: class_getName(dynamicClass)) {
-        case "_NashiObjectArray": return NSArray.self
-        case "_NashiMutableObjectArray": return NSMutableArray.self
         case "_NashiUTF16String": return NSString.self
         default: break
         }
@@ -38,7 +39,7 @@ extension NSObject {
 
     @objc open var classForKeyedArchiver: AnyClass? {
         let codingClass: AnyClass = classForCoder
-        if codingClass != type(of: self) { return codingClass }
+        if self is NSArray || codingClass != type(of: self) { return codingClass }
         return NSKeyedArchiver.archiveClass(self)
     }
 }
