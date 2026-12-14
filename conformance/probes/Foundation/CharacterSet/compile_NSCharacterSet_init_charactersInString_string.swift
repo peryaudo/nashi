@@ -3,6 +3,6 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_CharacterSet_compile_NSCharacterSet_init_charactersInString_string(_ r: Recorder) {
-    let _: (String) -> NSCharacterSet = { value in NSCharacterSet(charactersInString: value) }
+    let _: (String) -> NSCharacterSet = { value in NSCharacterSet(charactersIn: value) }
     r.record("compiles", true)
 }

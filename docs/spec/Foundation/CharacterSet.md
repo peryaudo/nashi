@@ -14,8 +14,8 @@ This area owns the api-docs entries of the three types (`api-docs/Foundation.jso
 entries point to compile probes in `Foundation/CharacterSet`. The established NSString
 compile probes and Locale exemplar probe remain at their existing paths.
 
-No golden of this area exists yet: the oracle has not run. Everything below is the
-documentation, Apple's official OSS, or open (Q-items, to be settled by probes).
+The simulator observations below come from the first oracle run of Foundation/CharacterSet.
+The other behavior descriptions cite documentation or Apple's official OSS.
 
 ## Sources
 
@@ -129,16 +129,17 @@ entries, not as members.
   `CVarArg`, `Equatable`, `Hashable`, the two description protocols) [NCS]; a copy of either
   kind converts one to the other [NCS]. The primitive is `characterIsMember(_:)`; a subclass
   needs that and `mutableCopy(with:)`, and should override `bitmapRepresentation` [NCS].
-  `NSMutableCharacterSet` adds `Sendable` [MCS]. Both are toll-free bridged to the CF types
-  [NCS][MCS].
+  [MCS] lists `Sendable` for `NSMutableCharacterSet`. The simulator compiler rejects that
+  instance conformance, as recorded under Probe coverage. Both classes are toll-free
+  bridged to the CF types [NCS][MCS].
 - D16. Initializers [NCSm]: `init(charactersIn:)` (empty string → empty set),
   `init(range:)` (from `location` to `location + length - 1`; length 0 → empty set; example:
   `a` with length 26 is the lowercase English letters), `init(bitmapRepresentation:)`,
   `init?(contentsOfFile:)` (the page asks for a path ending in `.bitmap`, says the method does
   not de-duplicate sets by file name, and suggests reading the data and calling
-  `init(bitmapRepresentation:)` instead), `init(coder:)`, and `init(charactersInString:)`,
-  which has a declaration but no description. `NSMutableCharacterSet` has the first four again
-  [MCSm].
+  `init(bitmapRepresentation:)` instead), and `init(coder:)`. [NCSm] also lists
+  `init(charactersInString:)`; the simulator compiler diagnoses that spelling as obsolete
+  (Q16). `NSMutableCharacterSet` has the first four again [MCSm].
 - D17. Membership [NCSm]: `characterIsMember(_:)` takes a UTF-16 unit (`unichar`);
   `longCharacterIsMember(_:)` takes a 32-bit value (`UTF32Char`, which has no page and is
   declared as `UInt32`: `docs/known-gaps.md`); `hasMemberInPlane(_:)` as
@@ -148,7 +149,7 @@ entries, not as members.
   `formIntersection(with:)` with a `CharacterSet`; `invert()`. Mutable sets are slower;
   [MCS] recommends an immutable `copy`.
 - D19. `NSOpenStepUnicodeReservedBase` has a page [NCSm] that shows no Swift declaration and
-  no platforms; it is not declared (Q19).
+  no platforms. The simulator imported the constant into Swift (Q19).
 
 ### The bitmap
 
@@ -286,16 +287,32 @@ The protected coverage under `conformance/holdout/` samples predefined membershi
 initializers, mutation and algebra, inversion and planes, bitmap and file handling,
 equality, bridging, descriptions, coding, and string interactions with other inputs.
 
-Q16 is checked with a compile probe and membership observations. The Linux host Foundation
-does not expose the `charactersInString:` spelling. The simulator still needs to verify
-the spelling in [NCSm]. The Q19 visibility probe references the documented constant by
-name and records its value if Swift imports it. [NCSm] supplies no Swift declaration, so
-the constant has no api-docs entry pending that result.
+The simulator compiler diagnosed `NSCharacterSet.init(charactersInString:)` as obsoleted
+in Swift 3 and directed callers to `init(charactersIn:)` (Q16). The simulator compiler
+also rejected using a `NSMutableCharacterSet` instance as `Sendable` because the inherited
+`NSCharacterSet` conformance is unavailable, despite the conformance listed by [MCS].
+The compile probe now exercises the mutable class's metatype separately.
+The Q19 visibility probe compiled and recorded `NSOpenStepUnicodeReservedBase` as 62464.
 
 The Nashi target typecheck reported missing CharacterSet members and conformances,
 missing NSCharacterSet and NSMutableCharacterSet types, and missing
 `NSString.addingPercentEncoding(withAllowedCharacters:)`. These are subjects of the
-probes. No oracle golden for this area has been recorded yet.
+probes. The repaired probes need fresh simulator observations.
+
+## Ended the process
+
+- Q5. The simulator ended while calling `NSCharacterSet(range:)` before the
+  initializer returned an instance. The inputs were location `NSNotFound` with
+  length 1, and U+10FFFF with length 2. A nonempty range must lie entirely within
+  U+0000 through U+10FFFF. The repaired probes use an empty range at U+10FFFF and
+  a two-element range ending there. The existing last-point probe checks length 1.
+- Q7. The simulator ended while calling `CharacterSet(bitmapRepresentation:)`
+  before the initializer returned a value. The 16385-byte input had byte 12 set
+  to 2 and a supplementary block marked plane zero, with one bit set at the offset
+  corresponding to U+F600. Supplementary blocks must have plane numbers from 1
+  through 16 because the leading block already represents plane zero. The repaired
+  probe uses a plane-one block, and a separate probe inspects the malformed input
+  immediately before the initializer would be called.
 
 ## Declarations
 

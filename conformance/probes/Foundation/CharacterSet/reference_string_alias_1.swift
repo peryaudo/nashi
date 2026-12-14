@@ -3,6 +3,6 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_CharacterSet_reference_string_alias_1(_ r: Recorder) {
-    let set = NSCharacterSet(charactersInString: "")
+    let set = NSCharacterSet(charactersIn: "")
     r.record("membership", "abc".unicodeScalars.map { set.longCharacterIsMember($0.value) })
 }

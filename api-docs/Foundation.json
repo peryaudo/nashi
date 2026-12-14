@@ -129346,7 +129346,7 @@
       "kind": "init",
       "declaration": "init(charactersInString aString: String)",
       "availability": {
-        "iOS": "2.0",
+        "iOS": null,
         "iPadOS": "2.0",
         "macCatalyst": "13.0",
         "macOS": "10.0",
@@ -129357,7 +129357,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscharacterset/init(charactersinstring:)",
       "area": "Foundation/CharacterSet",
-      "compileProbe": "Foundation/CharacterSet/compile_NSCharacterSet_init_charactersInString_string"
+      "compileProbe": null
     },
     {
       "name": "NSCharacterSet.init(coder:)",
@@ -130684,7 +130684,7 @@
       "kind": "conformance",
       "declaration": "extension NSMutableCharacterSet : Sendable",
       "availability": {
-        "iOS": "2.0",
+        "iOS": null,
         "iPadOS": "2.0",
         "macCatalyst": "13.0",
         "macOS": "10.0",
@@ -130695,7 +130695,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset",
       "area": "Foundation/CharacterSet",
-      "compileProbe": "Foundation/CharacterSet/compile_NSMutableCharacterSet_conforms_Sendable"
+      "compileProbe": null
     }
   ]
 }
