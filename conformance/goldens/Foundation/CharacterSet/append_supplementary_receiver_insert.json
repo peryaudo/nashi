@@ -1,0 +1,1016 @@
+{
+  "probe": "Foundation/CharacterSet/append_supplementary_receiver_insert",
+  "records": [
+    {
+      "key": "mixed.shortBMP.inputLengths",
+      "kind": "value",
+      "value": [3, 1]
+    },
+    {
+      "key": "mixed.shortBMP.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0061 U+0062 U+F600)>"
+    },
+    {
+      "key": "mixed.shortBMP.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mixed.shortBMP.membership",
+      "kind": "value",
+      "value": [false, false, true, true, true, false, false, false, false, false]
+    },
+    {
+      "key": "mixed.shortBMP.referenceMembership",
+      "kind": "value",
+      "value": [false, false, true, true, true, false, false, false, false, false]
+    },
+    {
+      "key": "mixed.shortBMP.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "mixed.shortBMP.valueBitmapMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mixed.shortBMP.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mixed.shortBMP.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [12, 6],
+        [7872, 1]
+      ]
+    },
+    {
+      "key": "mixed.shortBMP.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "mixed.shortSupplementary.inputLengths",
+      "kind": "value",
+      "value": [3, 2]
+    },
+    {
+      "key": "mixed.shortSupplementary.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0061 U+F600 U+F601)>"
+    },
+    {
+      "key": "mixed.shortSupplementary.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mixed.shortSupplementary.membership",
+      "kind": "value",
+      "value": [false, false, true, false, true, true, false, false, false, false]
+    },
+    {
+      "key": "mixed.shortSupplementary.referenceMembership",
+      "kind": "value",
+      "value": [false, false, true, false, true, true, false, false, false, false]
+    },
+    {
+      "key": "mixed.shortSupplementary.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "mixed.shortSupplementary.valueBitmapMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mixed.shortSupplementary.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mixed.shortSupplementary.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [12, 2],
+        [7872, 3]
+      ]
+    },
+    {
+      "key": "mixed.shortSupplementary.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "mixed.bmpSuffix.63.inputLengths",
+      "kind": "value",
+      "value": [3, 60]
+    },
+    {
+      "key": "mixed.bmpSuffix.63.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0030 U+0031 U+0032 U+0033 U+0034 U+0035 U+0036 U+0037 U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C U+006D U+006E U+006F U+0070 U+0071 U+0072 U+0073 U+0074 U+0075 U+0076 U+0077 U+0078 U+0079 U+007A U+F600)>"
+    },
+    {
+      "key": "mixed.bmpSuffix.63.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mixed.bmpSuffix.63.membership",
+      "kind": "value",
+      "value": [false, false, true, true, true, false, false, false, false, false]
+    },
+    {
+      "key": "mixed.bmpSuffix.63.referenceMembership",
+      "kind": "value",
+      "value": [false, false, true, true, true, false, false, false, false, false]
+    },
+    {
+      "key": "mixed.bmpSuffix.63.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "mixed.bmpSuffix.63.valueBitmapMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mixed.bmpSuffix.63.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mixed.bmpSuffix.63.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [6, 255],
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 7],
+        [7872, 1]
+      ]
+    },
+    {
+      "key": "mixed.bmpSuffix.63.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "mixed.mixedSuffix.63.inputLengths",
+      "kind": "value",
+      "value": [3, 60]
+    },
+    {
+      "key": "mixed.mixedSuffix.63.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0030 U+0031 U+0032 U+0033 U+0034 U+0035 U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C U+006D U+006E U+006F U+0070 U+0071 U+0072 U+0073 U+0074 U+0075 U+0076 U+0077 U+0078 U+0079 U+007A U+F600 U+F601)>"
+    },
+    {
+      "key": "mixed.mixedSuffix.63.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mixed.mixedSuffix.63.membership",
+      "kind": "value",
+      "value": [false, false, true, true, true, true, false, false, false, false]
+    },
+    {
+      "key": "mixed.mixedSuffix.63.referenceMembership",
+      "kind": "value",
+      "value": [false, false, true, true, true, true, false, false, false, false]
+    },
+    {
+      "key": "mixed.mixedSuffix.63.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "mixed.mixedSuffix.63.valueBitmapMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mixed.mixedSuffix.63.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mixed.mixedSuffix.63.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [6, 63],
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 7],
+        [7872, 3]
+      ]
+    },
+    {
+      "key": "mixed.mixedSuffix.63.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "mixed.bmpSuffix.64.inputLengths",
+      "kind": "value",
+      "value": [3, 61]
+    },
+    {
+      "key": "mixed.bmpSuffix.64.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0030 U+0031 U+0032 U+0033 U+0034 U+0035 U+0036 U+0037 U+0038 U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C U+006D U+006E U+006F U+0070 U+0071 U+0072 U+0073 U+0074 U+0075 U+0076 U+0077 U+0078 U+0079 U+007A U+F600)>"
+    },
+    {
+      "key": "mixed.bmpSuffix.64.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mixed.bmpSuffix.64.membership",
+      "kind": "value",
+      "value": [false, false, true, true, true, false, false, false, false, false]
+    },
+    {
+      "key": "mixed.bmpSuffix.64.referenceMembership",
+      "kind": "value",
+      "value": [false, false, true, true, true, false, false, false, false, false]
+    },
+    {
+      "key": "mixed.bmpSuffix.64.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "mixed.bmpSuffix.64.valueBitmapMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mixed.bmpSuffix.64.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mixed.bmpSuffix.64.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [6, 255],
+        [7, 1],
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 7],
+        [7872, 1]
+      ]
+    },
+    {
+      "key": "mixed.bmpSuffix.64.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "mixed.mixedSuffix.64.inputLengths",
+      "kind": "value",
+      "value": [3, 61]
+    },
+    {
+      "key": "mixed.mixedSuffix.64.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Items(U+0030 U+0031 U+0032 U+0033 U+0034 U+0035 U+0036 U+0041 U+0042 U+0043 U+0044 U+0045 U+0046 U+0047 U+0048 U+0049 U+004A U+004B U+004C U+004D U+004E U+004F U+0050 U+0051 U+0052 U+0053 U+0054 U+0055 U+0056 U+0057 U+0058 U+0059 U+005A U+0061 U+0062 U+0063 U+0064 U+0065 U+0066 U+0067 U+0068 U+0069 U+006A U+006B U+006C U+006D U+006E U+006F U+0070 U+0071 U+0072 U+0073 U+0074 U+0075 U+0076 U+0077 U+0078 U+0079 U+007A U+F600 U+F601)>"
+    },
+    {
+      "key": "mixed.mixedSuffix.64.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mixed.mixedSuffix.64.membership",
+      "kind": "value",
+      "value": [false, false, true, true, true, true, false, false, false, false]
+    },
+    {
+      "key": "mixed.mixedSuffix.64.referenceMembership",
+      "kind": "value",
+      "value": [false, false, true, true, true, true, false, false, false, false]
+    },
+    {
+      "key": "mixed.mixedSuffix.64.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "mixed.mixedSuffix.64.valueBitmapMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mixed.mixedSuffix.64.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mixed.mixedSuffix.64.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [6, 127],
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 7],
+        [7872, 3]
+      ]
+    },
+    {
+      "key": "mixed.mixedSuffix.64.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSString"]
+      ]
+    },
+    {
+      "key": "mixed.bmpSuffix.65.inputLengths",
+      "kind": "value",
+      "value": [3, 62]
+    },
+    {
+      "key": "mixed.bmpSuffix.65.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "mixed.bmpSuffix.65.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mixed.bmpSuffix.65.membership",
+      "kind": "value",
+      "value": [false, false, true, true, true, false, false, false, false, false]
+    },
+    {
+      "key": "mixed.bmpSuffix.65.referenceMembership",
+      "kind": "value",
+      "value": [false, false, true, true, true, false, false, false, false, false]
+    },
+    {
+      "key": "mixed.bmpSuffix.65.bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "mixed.bmpSuffix.65.valueBitmapMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mixed.bmpSuffix.65.blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mixed.bmpSuffix.65.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [6, 255],
+        [7, 3],
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 7],
+        [7872, 1]
+      ]
+    },
+    {
+      "key": "mixed.bmpSuffix.65.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "mixed.mixedSuffix.65.inputLengths",
+      "kind": "value",
+      "value": [3, 62]
+    },
+    {
+      "key": "mixed.mixedSuffix.65.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "mixed.mixedSuffix.65.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mixed.mixedSuffix.65.membership",
+      "kind": "value",
+      "value": [false, false, true, true, true, false, false, false, true, false]
+    },
+    {
+      "key": "mixed.mixedSuffix.65.referenceMembership",
+      "kind": "value",
+      "value": [false, false, true, true, true, false, false, false, true, false]
+    },
+    {
+      "key": "mixed.mixedSuffix.65.bitmapSize",
+      "kind": "value",
+      "value": 16385
+    },
+    {
+      "key": "mixed.mixedSuffix.65.valueBitmapMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mixed.mixedSuffix.65.blockPlanes",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "mixed.mixedSuffix.65.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [6, 255],
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 7],
+        [7872, 1],
+        [8192, 1],
+        [16065, 2]
+      ]
+    },
+    {
+      "key": "mixed.mixedSuffix.65.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "supplementary.shortBMP.inputLengths",
+      "kind": "value",
+      "value": [4, 1]
+    },
+    {
+      "key": "supplementary.shortBMP.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "supplementary.shortBMP.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "supplementary.shortBMP.membership",
+      "kind": "value",
+      "value": [false, false, false, true, false, false, true, false, false, true]
+    },
+    {
+      "key": "supplementary.shortBMP.referenceMembership",
+      "kind": "value",
+      "value": [false, false, false, true, false, false, true, false, false, true]
+    },
+    {
+      "key": "supplementary.shortBMP.bitmapSize",
+      "kind": "value",
+      "value": 24578
+    },
+    {
+      "key": "supplementary.shortBMP.valueBitmapMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "supplementary.shortBMP.blockPlanes",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "supplementary.shortBMP.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [12, 4],
+        [8192, 1],
+        [8193, 1],
+        [16385, 2],
+        [16386, 2]
+      ]
+    },
+    {
+      "key": "supplementary.shortBMP.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "supplementary.shortSupplementary.inputLengths",
+      "kind": "value",
+      "value": [4, 2]
+    },
+    {
+      "key": "supplementary.shortSupplementary.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "supplementary.shortSupplementary.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "supplementary.shortSupplementary.membership",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, true, false, true, true]
+    },
+    {
+      "key": "supplementary.shortSupplementary.referenceMembership",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, true, false, true, true]
+    },
+    {
+      "key": "supplementary.shortSupplementary.bitmapSize",
+      "kind": "value",
+      "value": 24578
+    },
+    {
+      "key": "supplementary.shortSupplementary.valueBitmapMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "supplementary.shortSupplementary.blockPlanes",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "supplementary.shortSupplementary.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8192, 1],
+        [8193, 1],
+        [16065, 2],
+        [16385, 2],
+        [16386, 2]
+      ]
+    },
+    {
+      "key": "supplementary.shortSupplementary.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "supplementary.bmpSuffix.63.inputLengths",
+      "kind": "value",
+      "value": [4, 59]
+    },
+    {
+      "key": "supplementary.bmpSuffix.63.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "supplementary.bmpSuffix.63.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "supplementary.bmpSuffix.63.membership",
+      "kind": "value",
+      "value": [false, false, true, true, false, false, true, false, false, true]
+    },
+    {
+      "key": "supplementary.bmpSuffix.63.referenceMembership",
+      "kind": "value",
+      "value": [false, false, true, true, false, false, true, false, false, true]
+    },
+    {
+      "key": "supplementary.bmpSuffix.63.bitmapSize",
+      "kind": "value",
+      "value": 24578
+    },
+    {
+      "key": "supplementary.bmpSuffix.63.valueBitmapMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "supplementary.bmpSuffix.63.blockPlanes",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "supplementary.bmpSuffix.63.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [6, 127],
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 7],
+        [8192, 1],
+        [8193, 1],
+        [16385, 2],
+        [16386, 2]
+      ]
+    },
+    {
+      "key": "supplementary.bmpSuffix.63.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "supplementary.mixedSuffix.63.inputLengths",
+      "kind": "value",
+      "value": [4, 59]
+    },
+    {
+      "key": "supplementary.mixedSuffix.63.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "supplementary.mixedSuffix.63.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "supplementary.mixedSuffix.63.membership",
+      "kind": "value",
+      "value": [false, false, true, true, false, false, true, false, true, true]
+    },
+    {
+      "key": "supplementary.mixedSuffix.63.referenceMembership",
+      "kind": "value",
+      "value": [false, false, true, true, false, false, true, false, true, true]
+    },
+    {
+      "key": "supplementary.mixedSuffix.63.bitmapSize",
+      "kind": "value",
+      "value": 24578
+    },
+    {
+      "key": "supplementary.mixedSuffix.63.valueBitmapMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "supplementary.mixedSuffix.63.blockPlanes",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "supplementary.mixedSuffix.63.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [6, 31],
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 7],
+        [8192, 1],
+        [8193, 1],
+        [16065, 2],
+        [16385, 2],
+        [16386, 2]
+      ]
+    },
+    {
+      "key": "supplementary.mixedSuffix.63.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "supplementary.bmpSuffix.64.inputLengths",
+      "kind": "value",
+      "value": [4, 60]
+    },
+    {
+      "key": "supplementary.bmpSuffix.64.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "supplementary.bmpSuffix.64.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "supplementary.bmpSuffix.64.membership",
+      "kind": "value",
+      "value": [false, false, true, true, false, false, true, false, false, true]
+    },
+    {
+      "key": "supplementary.bmpSuffix.64.referenceMembership",
+      "kind": "value",
+      "value": [false, false, true, true, false, false, true, false, false, true]
+    },
+    {
+      "key": "supplementary.bmpSuffix.64.bitmapSize",
+      "kind": "value",
+      "value": 24578
+    },
+    {
+      "key": "supplementary.bmpSuffix.64.valueBitmapMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "supplementary.bmpSuffix.64.blockPlanes",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "supplementary.bmpSuffix.64.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [6, 255],
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 7],
+        [8192, 1],
+        [8193, 1],
+        [16385, 2],
+        [16386, 2]
+      ]
+    },
+    {
+      "key": "supplementary.bmpSuffix.64.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "supplementary.mixedSuffix.64.inputLengths",
+      "kind": "value",
+      "value": [4, 60]
+    },
+    {
+      "key": "supplementary.mixedSuffix.64.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "supplementary.mixedSuffix.64.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "supplementary.mixedSuffix.64.membership",
+      "kind": "value",
+      "value": [false, false, true, true, false, false, true, false, true, true]
+    },
+    {
+      "key": "supplementary.mixedSuffix.64.referenceMembership",
+      "kind": "value",
+      "value": [false, false, true, true, false, false, true, false, true, true]
+    },
+    {
+      "key": "supplementary.mixedSuffix.64.bitmapSize",
+      "kind": "value",
+      "value": 24578
+    },
+    {
+      "key": "supplementary.mixedSuffix.64.valueBitmapMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "supplementary.mixedSuffix.64.blockPlanes",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "supplementary.mixedSuffix.64.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [6, 63],
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 7],
+        [8192, 1],
+        [8193, 1],
+        [16065, 2],
+        [16385, 2],
+        [16386, 2]
+      ]
+    },
+    {
+      "key": "supplementary.mixedSuffix.64.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "supplementary.bmpSuffix.65.inputLengths",
+      "kind": "value",
+      "value": [4, 61]
+    },
+    {
+      "key": "supplementary.bmpSuffix.65.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "supplementary.bmpSuffix.65.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "supplementary.bmpSuffix.65.membership",
+      "kind": "value",
+      "value": [false, false, true, true, false, false, true, false, false, true]
+    },
+    {
+      "key": "supplementary.bmpSuffix.65.referenceMembership",
+      "kind": "value",
+      "value": [false, false, true, true, false, false, true, false, false, true]
+    },
+    {
+      "key": "supplementary.bmpSuffix.65.bitmapSize",
+      "kind": "value",
+      "value": 24578
+    },
+    {
+      "key": "supplementary.bmpSuffix.65.valueBitmapMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "supplementary.bmpSuffix.65.blockPlanes",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "supplementary.bmpSuffix.65.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [6, 255],
+        [7, 1],
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 7],
+        [8192, 1],
+        [8193, 1],
+        [16385, 2],
+        [16386, 2]
+      ]
+    },
+    {
+      "key": "supplementary.bmpSuffix.65.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "supplementary.mixedSuffix.65.inputLengths",
+      "kind": "value",
+      "value": [4, 61]
+    },
+    {
+      "key": "supplementary.mixedSuffix.65.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "supplementary.mixedSuffix.65.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "supplementary.mixedSuffix.65.membership",
+      "kind": "value",
+      "value": [false, false, true, true, false, false, true, false, true, true]
+    },
+    {
+      "key": "supplementary.mixedSuffix.65.referenceMembership",
+      "kind": "value",
+      "value": [false, false, true, true, false, false, true, false, true, true]
+    },
+    {
+      "key": "supplementary.mixedSuffix.65.bitmapSize",
+      "kind": "value",
+      "value": 24578
+    },
+    {
+      "key": "supplementary.mixedSuffix.65.valueBitmapMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "supplementary.mixedSuffix.65.blockPlanes",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "supplementary.mixedSuffix.65.nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [6, 127],
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 7],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 7],
+        [8192, 1],
+        [8193, 1],
+        [16065, 2],
+        [16385, 2],
+        [16386, 2]
+      ]
+    },
+    {
+      "key": "supplementary.mixedSuffix.65.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ca958f0c2537f40cf9f983678c71810241be42920b0517c5cff537af37538e7"
+}
