@@ -477,16 +477,13 @@ entries, not as members.
   its first and last bits. For the gapped U+1FFFF and U+20001 pair, both input
   scalars are absent and each block clears only its own input's bit.
 
-## Not probed
-
-- After the adjacent cross-plane insertion in Q29, insert a BMP scalar that
-  was excluded by the original string, such as "a". Record membership and
-  the plane-two block to see whether the serialized exclusions persist
-  after the insertion updates the bitmap.
+  `inverted_cross_plane_followup` records that inserting "a" afterward
+  makes it a member while preserving the plane-two bitmap and membership
+  of U+20000 and U+2FFFF.
 
 ## Probe coverage
 
-`make conform FILTER=Foundation/CharacterSet` reported 556/556 public probes
+`make conform FILTER=Foundation/CharacterSet` reported 557/557 public probes
 passing on the Nashi target. The related runs reported 2071/2071 for
 Foundation/NSString, 464/464 for Foundation/Locale, and 1010/1132 for Foundation/String.
 None of the String failures appear in the recorded passing list.

@@ -461,7 +461,11 @@ public struct CharacterSet: Sendable {
         let result = zip(left, right).map { operation($0, $1) }
         guard forcingBitmap || result != left else { return }
         membership = .bitmap(result)
-        serializedExclusions.removeAll()
+        serializedExclusions = serializedExclusions.filter { point in
+            let word = point >> 6
+            let bit = UInt64(1) << (point & 63)
+            return (left[word] ^ result[word]) & bit == 0
+        }
         if usingMutableReference { usesMutableReferenceClass = true }
         bridgeCache = BridgeCache()
         representation = .bitmap
