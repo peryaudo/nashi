@@ -342,6 +342,13 @@ ordered list of calls seen.
   save clears the later write too) or `true` (`g4_rewrite_*_settled`). The same write with no
   delegate, read after the spin (`g4_rewrite_no_delegate_settled`). Each immediate read is a
   probe apart from the reads after the spin.
+  With a delegate, `needsSave = false`, the first `becomeCurrent()`, `needsSave = true`, then
+  another activity becoming current before the first spin, so that the save queued with the flag
+  false has not run when the write is made: the immediate read is `true` (the write is kept) or
+  `false` (replacement clears it as after a default activation)
+  (`g4_rewrite_replace_clean_read`); after the spin there is no call, one or two, and the flag is
+  `false` (the queued save takes the later write) or `true`
+  (`g4_rewrite_replace_clean_settled`).
 
 ### S: description
 
@@ -466,17 +473,13 @@ observed.
   `g4_rewrite_resign_read`). Replacement, invalidation, and duplicate activation clear
   it immediately (`g4_rewrite_replace_read`, `g4_rewrite_invalidate_read`,
   `g4_rewrite_twice_read`). Each of these five sequences delivers one callback and
-  ends with the flag false (`g4_rewrite_*_settled` with a delegate). The flag also
+  ends with the flag false (the `_settled` probe of each of these five). The flag also
   clears by the end of the spin without a delegate (`g4_rewrite_no_delegate_settled`).
 - U-S1: The class name is `NSUserActivity`. The tested descriptions omit the
   activity type, title and user-info contents (`s1_*`). The instance reports the
   expected class membership and answers the tested selectors (`s2_object_protocol`).
 
 ## Not probed
-
-- Set `needsSave = false`, activate, then set it to true and replace the activity
-  before the spin. Read the flag immediately and after delivery to verify whether
-  the write joins a queued save that started with the flag false.
 
 - The immediate `needsSave` read after `invalidate()` follows an explicit pre-activation
   `needsSave = true`, and after two `becomeCurrent()` calls before the first save with an
