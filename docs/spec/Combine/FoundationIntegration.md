@@ -610,7 +610,12 @@ Probe names below are relative to `Combine/FoundationIntegration`.
   `dispatch_stride_negative_interval` stops at construction of the finite negative
   stride. A zero interval delivered twice in `dispatch_repeat_interval_zero`.
   The adjacent positive input is tested by `dispatch_repeat_interval_one_nanosecond`.
-  These observations do not establish a general precondition for repeating intervals.
+- D24. The simulator process also ended when the same serial queue and scheduling
+  options received an interval constructed by `.nanoseconds(-1)`. The adjacent
+  zero interval returned and delivered twice, and the one-nanosecond interval
+  has its own golden. `dispatch_stride_minus_one_nanosecond` records the stride's
+  magnitude before the scheduling call. These observations leave the general
+  precondition for repeating intervals unspecified.
 
 ## Not probed
 
