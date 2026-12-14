@@ -818,7 +818,8 @@ class Loop:
                 continue
             standing[key] = alarm
             kind = alarm["kind"]
-            if key in pending_keys or (key in delivered and at <= delivered[key]):
+            already_delivered = key in delivered and (kind.startswith("slow-") or at <= delivered[key])
+            if key in pending_keys or already_delivered:
                 continue
             if key in old and (kind != "repeated-stuck-item" or at <= latest_evidence(old[key])):
                 continue

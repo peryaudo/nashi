@@ -5533,6 +5533,26 @@ class DispatcherWatchTest(Scratch):
             self.assertEqual(loop.nightly_due_since(updated["at"], updated), (None, True))
         self.assertNotIn("nightly_due", loop.memory)
 
+    def test_watch_raises_stale_status_after_start_with_an_older_record(self):
+        period = self.watch.NIGHTLY_PERIOD
+        status = dict(at=self.now - 3 * period, commit="status-commit")
+        work = {"listed": [], "stuck": []}
+        dispatch = self.dispatcher
+        with patch.object(dispatch.time, "time", return_value=self.now):
+            dispatch.event("dispatcher-started")
+        with patch.object(self.watch, "git_records", return_value=([], [], status)), \
+                patch.object(dispatch.Loop, "check_nightly_due", return_value=True):
+            for elapsed in (0, period, period + 1, period + 2):
+                with patch.object(dispatch.time, "time", return_value=self.now + elapsed):
+                    loop = dispatch.Loop()
+                    loop.watch({}, work, False)
+                    self.assertEqual(loop.memory["alarm_starts"]["nightly-status-stale"], self.now)
+                    self.assertEqual(len(loop.inbox()), int(elapsed > period))
+        row, = [row for row in self.events() if row["event"] == "dispatcher-alarm"]
+        self.assertEqual(row["alarm"]["kind"], "nightly-status-stale")
+        self.assertEqual(row["alarm"]["evidence"]["record"], status)
+        self.assertEqual(list(self.watch.evidence_times(row["alarm"], {})), [self.now + period])
+
     def test_shared_reason_counts_distinct_stuck_and_blocked_items(self):
         line = "- [!] fix A/One -- repair -- stuck: checkout unavailable"
         row = self.row("2026-12-14T03:00:00-08:00", "item-ended", item="B/Two",
@@ -5677,13 +5697,34 @@ class DispatcherWatchTest(Scratch):
         self.assert_report(self.collect(timings=short + busy + [current]), "slow-Land:current",
                            {"interval": current, "comparable": short, "typical_seconds": 4})
 
+    def test_watch_raises_an_interval_that_becomes_slow_after_start(self):
+        short, _, interval = self.timings("Land", 12)
+        # The interval begins at 30 and reaches three times the usual four seconds at 42.
+        dispatch = self.dispatcher
+        work = {"listed": [], "stuck": []}
+        with patch.object(dispatch.time, "time", return_value=41):
+            dispatch.event("dispatcher-started")
+        with patch.object(self.watch, "git_records", return_value=([], [], None)):
+            for now in (41, 42, 43):
+                active = interval | dict(end=now, seconds=now - interval["start"])
+                with patch.object(dispatch.time, "time", return_value=now), \
+                        patch.object(self.watch, "timing_records", return_value=short + [active]):
+                    loop = dispatch.Loop()
+                    loop.watch({}, work, False)
+                    self.assertEqual(loop.memory["alarm_starts"]["slow-Land"], 41)
+                    self.assertEqual(len(loop.inbox()), int(now >= 42))
+        row, = [row for row in self.events() if row["event"] == "dispatcher-alarm"]
+        self.assertEqual(row["alarm"]["kind"], "slow-Land")
+        self.assertEqual(list(self.watch.evidence_times(row["alarm"], {})), [42])
+
     def test_slow_attempt_delivered_once_across_a_gap_and_completion(self):
         short, _, current = self.timings("Land", 12)
         key = "slow-Land:current"
         first = self.collect(timings=short + [current])
         quiet = self.collect(timings=short[1:] + [current])
         completed = current | dict(done=True, outcome="check-completed", end=60, seconds=30)
-        returned = self.collect(timings=short + [completed])
+        longer_baseline = [row | dict(end=5, seconds=5) for row in short]
+        returned = self.collect(timings=longer_baseline + [completed])
         self.assertEqual([list(alarms) for alarms in (first, quiet, returned)], [[key], [], [key]])
         for now, alarms in zip((42, 45, 60), (first, quiet, returned)):
             self.dispatcher.Loop().publish_alarms(alarms, [], now=now)

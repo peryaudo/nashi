@@ -455,8 +455,8 @@ def evidence_times(alarm, stuck_times):
     elif kind == "worker-hook-rejection-burst":
         yield from (epoch(row["t"]) for row in evidence["rejections"])
     elif kind.startswith("slow-"):
-        # The interval's start identifies it even when its duration or outcome changes.
-        yield evidence["interval"]["start"]
+        # The condition begins when the interval crosses the comparison threshold.
+        yield evidence["interval"]["start"] + evidence["ratio"] * evidence["typical_seconds"]
     elif kind in REPETITION_ALARMS:
         yield evidence["at"]
     elif kind == "live-run-prerequisite":
@@ -470,7 +470,7 @@ def evidence_times(alarm, stuck_times):
     elif kind == "nightly-uncommitted":
         yield from (epoch(attempt["end"]["t"]) for attempt in evidence["attempts"])
     elif kind == "nightly-status-stale":
-        yield evidence["record"]["at"]
+        yield evidence["due_since"] + evidence["period"]
     elif kind in ("shared-reason", "reason-phrase"):
         for row in evidence.get("items", []):
             if "t" in row:
