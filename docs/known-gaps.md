@@ -701,8 +701,12 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
   `comparison_case`, and `comparison_direct` report a nonnil `customSelector` for
   built-in comparisons. The public records omit its identity, and the documented
   nil behavior remains in use for comparisons created without a selector.
-  `parser_uti_conforms` parses and renders, while evaluation requires the system
-  UTI hierarchy. Its public record covers one positive relation.
+  `UTI-CONFORMS-TO` between two different identifiers needs the hierarchy of
+  uniform type identifiers, which this area does not carry (ADR-0211); it is
+  `nashiUnimplemented("NSPredicate.UTI-CONFORMS-TO")` until a UniformTypeIdentifiers
+  area supplies it. The public probes that evaluate such a pair stay failing,
+  unskipped and unedited: `parser_uti_conforms` and
+  `evaluate_uti_conformance_direction`.
   `format_block` is quarantined because three oracle runs disagreed.
   The raw-value types preserve unrecognized words with frozen Swift structs.
   Client switches over those types require a default branch.

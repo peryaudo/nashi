@@ -98,8 +98,18 @@ to this area).
 - `NSPredicate.allowEvaluation(validator:)` and the protocol `NSPredicateValidating`: the page
   gives iOS 26.4, above the pinned iOS 26.2. Not declared.
 - `NSPredicate.init(fromMetadataQueryString:)`: macOS only. Not declared.
-- Spotlight's `ANYKEY` parses and renders. Its evaluation and the system type hierarchy used
-  by `UTI-CONFORMS-TO` have incomplete coverage (Unspecified U9).
+- Spotlight's `ANYKEY` parses and renders; its in-memory evaluation ends the process (see
+  "Ended the process").
+- The hierarchy of uniform type identifiers (ADR-0211). `UTI-CONFORMS-TO` asks whether one
+  type conforms to another, and the answer for two different identifiers is data of the
+  UniformTypeIdentifiers framework (the system's declared types and their parents,
+  https://developer.apple.com/documentation/uniformtypeidentifiers/system-declared-uniform-type-identifiers),
+  not a rule of the predicate format. This area does not carry that table and asks for no
+  record of it. `UTI-EQUALS` and `UTI-CONFORMS-TO` are parsed and rendered here; an evaluation
+  is in scope only where the goldens answer it (U9). A conformance between two different
+  identifiers is left unimplemented (`nashiUnimplemented("NSPredicate.UTI-CONFORMS-TO")`)
+  until an area of a UniformTypeIdentifiers module supplies the hierarchy; its probes stay
+  failing and are named in `docs/known-gaps.md`.
 - Core Data's use of predicates (fetch requests, `FETCH`), Cocoa bindings, and the macOS
   predicate editor.
 
@@ -413,8 +423,18 @@ No rule generates the rendering; each construct below is its own datum, recorded
 ### U. Other
 
 - U9. `ANYKEY`, `UTI-CONFORMS-TO`, `UTI-EQUALS`: whether the format parses outside Spotlight and
-  what `evaluate(with:)` gives on a dictionary (`'public.png' UTI-CONFORMS-TO 'public.image'`).
-  Out of scope for the implementation until a probe shows an app-visible answer.
+  what `evaluate(with:)` gives. Only the pairs already probed are asked; no further pair of
+  declared types is to be recorded (ADR-0211). Unspecified: confirm with a probe, for the
+  inputs of `evaluate_uti_equality_identifiers` and `evaluate_uti_conformance_direction`:
+  - `UTI-EQUALS` of `public.png` against `PUBLIC.PNG`: (a) true, identifiers compare without
+    regard to case; (b) false, the comparison is of the exact strings.
+  - `UTI-EQUALS` of `public.png` against `public.image` and against an undeclared identifier:
+    false expected; a true would show a relation other than equality.
+  - `UTI-CONFORMS-TO` of an undeclared identifier against itself: (a) true, an identifier
+    conforms to itself whether declared or not; (b) false, conformance needs a declared type.
+  - `UTI-CONFORMS-TO` of `public.png` against `PUBLIC.IMAGE`: whether case is folded before the
+    hierarchy is consulted. This pair and the others of different identifiers are answered by
+    the hierarchy and are not implemented in this area.
 
 ## Answers of the oracle run
 
@@ -494,9 +514,11 @@ Records named below are public goldens under `conformance/goldens/Foundation/NSP
   results, and in-place mutation. `filter_array_bridged_types` records Swift strings and
   bridgeable numbers. `filter_set_bridged_types` records number objects in the
   `AnyHashable` bases. The bound-template records cover all three collection families.
-- U9. `parser_anykey` records parsing and rendering only. `parser_uti_equals` and
-  `parser_uti_conforms` record rendering and a positive evaluation for each operator.
-  The records do not settle the UTI conformance graph.
+- U9. `parser_anykey` records parsing and rendering only. `parser_uti_equals` records the
+  rendering of `UTI-EQUALS` and true for two identical identifiers (`public.png`).
+  `parser_uti_conforms` records the rendering of `UTI-CONFORMS-TO` and true for `public.png`
+  against `public.image`; that evaluation is a conformance between different identifiers and
+  stays unimplemented here (ADR-0211).
 
 The public compile goldens require `SendableMetatype` on both predicate subclasses and
 record the `NSExpression.init(block:arguments:)` initializer
@@ -581,16 +603,11 @@ from the crashing run. Recorder conversion errors are probe errors.
   selector from a named selector using a public API. The presence records do not settle
   what selector callers can use.
 - For arbitrary object selectors, record calls with zero through three object arguments and
-  observe nil returns. For UTI operations, use unequal names, case variants, unknown names
-  and a representative range of ancestors and descendants.
-- `UTI-CONFORMS-TO` gives one answer for each pair of type identifiers, and no documented rule
-  produces those answers. The system's set of declared types and their parents
-  (https://developer.apple.com/documentation/uniformtypeidentifiers/system-declared-uniform-type-identifiers)
-  is a table. So that domain must be recorded whole: for each system-declared identifier,
-  record its true and false results against each of its listed ancestors and against one
-  unrelated identifier. One positive pair cannot tell an implementation that consults a
-  hierarchy apart from one that answers by string equality or by prefix. Until the table is
-  recorded, only identical identifiers and the recorded pair have an oracle answer.
+  observe nil returns.
+- The UTI pairs of `evaluate_uti_equality_identifiers` and
+  `evaluate_uti_conformance_direction` have no golden yet; U9 lists the answers they settle.
+  No other pair of type identifiers is to be probed in this area: the hierarchy belongs to a
+  later UniformTypeIdentifiers area (ADR-0211).
 - Unspecified: confirm with a probe. For a comparison built without a selector, the
   `customSelector` value is one of these: (a) a selector named after the operator, such as
   `isEqual:` for `==`; (b) one shared placeholder selector for every operator; (c) a value
