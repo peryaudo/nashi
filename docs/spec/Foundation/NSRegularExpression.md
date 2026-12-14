@@ -657,6 +657,12 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   `9.2233720368547758e+18` in user info (`e6_value_double_int64_max`,
   `e6_value_double_int64_min`). Positive Float and Double zeros appear as
   `0` in localized text and `0.0` in user info (`e6_value_positive_zero`).
+  The next Double above `1e16` prints as `1E+16` in localized text and
+  `10000000000000002` in user info. At `2^54`, the respective spellings are
+  `1.801439850948198E+16` and `18014398509481984`. The same split between
+  scientific notation and exact integer digits holds for the sampled `5e16`,
+  the Double immediately below `1e17`, and the two sampled negative values,
+  for both native and boxed numbers (`e6_value_double_seventeen_digits`).
 - E7. Each tested key, code and domain renders the native and boxed values as
   `true`, `+infinity` and `0.10000000149011612` in the user-info portion of
   `description` (the `e7_other_key_`, `e7_other_code_` and `e7_custom_domain_`
@@ -732,6 +738,10 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
 
 ## Not probed
 
+- Localized precision for smaller fractional doubles with more than 16 significant
+  digits, and for large native and boxed Float values. Samples such as
+  `Double(1).nextUp` and `Float(2).squareRoot() * 1e17` would distinguish
+  shortest-round-trip formatting from a fixed significant-digit precision.
 - Floating-point formatting outside Cocoa code 2048 beyond the E7 samples: the integer
   limits and zeros at other codes and domains. Probing those values at code 2049 and in a
   custom domain would settle it.

@@ -212,7 +212,10 @@ internal enum SystemErrorDomains {
         if number.isNaN { return "NaN" }
         if number.isInfinite { return number.sign == .minus ? "-INF" : "INF" }
         if number.isZero { return number.sign == .minus ? "-0" : "0" }
-        // Keep integral values in fixed notation within the 17-digit decimal window.
+        // The localized value uses 16 significant digits above the fixed-notation boundary.
+        if let value = number as? Double, value.magnitude > 1e16 {
+            return String(format: "%.16G", value)
+        }
         if Double(number.magnitude) < 1e17, let integer = Int64(exactly: number) {
             return String(integer)
         }
