@@ -4,6 +4,7 @@ import FoundationEssentials
 
 // URLRequest.md U28-U30 describe the observed round trips.
 extension NSURLRequest: NSSecureCoding {
+    // docs/spec/Foundation/URLRequest.md C1 documents secure-coding support.
     @objc public class var supportsSecureCoding: Bool { true }
 
     @objc open func encode(with coder: NSCoder) {
