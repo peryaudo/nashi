@@ -6182,7 +6182,11 @@ class NightlyHoldTest(Scratch):
     def three_failures(self):
         for day in (12, 13, 14):
             self.ended("failed", f"failure {day}", f"2026-12-{day}")
-            self.tick(["_planner"])
+            if day == 14:
+                start = self.tick([self.dispatcher.MONITOR, "_planner"])
+                self.assertEqual(start.call_args_list[0].args[1]["monitor_start"]["cause"], "alarm")
+            else:
+                self.tick(["_planner"])
             self.tick(["_planner"] if day == 14 else ["nightly", "_planner"], 3600)
         self.tick(["_planner"], 86400)
         inbox = self.dispatcher.Loop().inbox()
@@ -6199,7 +6203,8 @@ class NightlyHoldTest(Scratch):
         self.assertEqual(self.dispatch("release", "nightly").returncode, 0)
         self.tick(["nightly", "_planner"])
         self.ended("failed", "again")
-        self.tick(["_planner"])
+        start = self.tick([self.dispatcher.MONITOR, "_planner"])
+        self.assertEqual(start.call_args_list[0].args[1]["monitor_start"]["cause"], "run-ended")
         self.tick(["nightly", "_planner"], 3600)
 
     def assert_resets_count(self, verdict):
