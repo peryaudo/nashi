@@ -177,25 +177,32 @@ print(json.dumps({"type": "thread.started", "thread_id": "test-session"}))
 """
 
 
-RELEASE_ON_REAP = r"""
+WORKER_ON_REAP = r"""
 import os
 from pathlib import Path
 import sys
+import time
 
 if Path(sys.argv[0]).name == "agent-run":
     waitpid = os.waitpid
 
-    def release_on_reap(pid, options):
+    def worker_on_reap(pid, options):
         result = waitpid(pid, options)
         if pid == -1 and options == os.WNOHANG and result == (0, 0):
-            # The reaper has seen a live descendant and will request a continuation.
             os.waitpid = waitpid
             repo = Path(os.environ["TEST_REPO"])
             (repo / "reaper-saw-live-worker").touch()
-            (repo / "release").write_text("finish\n")
+            if os.environ["TEST_CASE"] == "deadline":
+                # The session has exited and the worker is still blocked on the FIFO.
+                # Advance only the supervisor's clock past its step deadline.
+                monotonic = time.monotonic
+                cap = int(os.environ["NASHI_AGENT_STEP_CAP_S"])
+                time.monotonic = lambda: monotonic() + cap
+            else:
+                (repo / "release").write_text("finish\n")
         return result
 
-    os.waitpid = release_on_reap
+    os.waitpid = worker_on_reap
 """
 
 
@@ -576,9 +583,9 @@ class AgentLongRunTest(unittest.TestCase):
                        TEST_REPO=str(repo), NASHI_RUN_DIR=str(root), NASHI_LONG_RUN_LIMIT_S="3600",
                        TEST_WORKSPACE=str(workspace), TEST_START_CWD=str(start_cwd),
                        TEST_TOOL_CLEANUP="1" if tool_cleanup else "0",
-                       NASHI_AGENT_STEP_CAP_S="10" if case == "deadline" else "180")
-            if case == "early":
-                (root / "sitecustomize.py").write_text(RELEASE_ON_REAP)
+                       NASHI_AGENT_STEP_CAP_S="180")
+            if case in ("early", "deadline"):
+                (root / "sitecustomize.py").write_text(WORKER_ON_REAP)
                 env["PYTHONPATH"] = os.pathsep.join(filter(None, (str(root), env.get("PYTHONPATH"))))
             env.pop("NASHI_ITEM", None)
             if case == "subdirectory":
@@ -607,7 +614,8 @@ class AgentLongRunTest(unittest.TestCase):
             self.assertEqual(settled.returncode, 0, done.stderr + settled.stderr)
             if case == "deadline":
                 self.assertEqual((done.returncode, done.stdout), (1, ""), done.stderr)
-                self.assertIn("a descendant process ran past the 10-second step cap", done.stderr)
+                self.assertIn("a descendant process ran past the 180-second step cap", done.stderr)
+                self.assertTrue((repo / "reaper-saw-live-worker").is_file())
                 self.assertTrue(record["terminated_descendants"])
                 self.assertFalse(record.get("terminated_session", False))
                 self.assertEqual(settled.stdout, "state=exited\nexit=killed\n")
