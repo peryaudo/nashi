@@ -431,6 +431,13 @@ entries, not as members.
   orders. In each order the first scalar is absent and the second is
   present. The recorded plane-one bitmaps distinguish the two orders.
 
+- Inverted BMP, mixed, and supplementary-only string receivers are
+  sampled through value insertion and mutable reference addition. Inputs
+  include both orders of mixed scalars, a repeated first scalar, and a
+  first scalar excluded by the receiver. The probes record incoming scalar
+  and BMP projection membership before and after, plane-one bitmap bytes,
+  description, and keyed-archive keys.
+
 ## Probe coverage
 
 `make conform FILTER=Foundation/CharacterSet` reported 549/549 public probes
