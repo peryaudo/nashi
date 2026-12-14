@@ -572,10 +572,7 @@ no further probe or finding asks for them.
 
 ## Not probed
 
-- Decoding a challenge with a URL or underlying error in user info. Restore
-  the two captured archives and record the value type and absolute URL or
-  nested error domain, code and user info. A nested error with nonempty user
-  info also needs a full XML capture.
+- A nested error with nonempty user info still needs a full XML capture.
 - Whether `.permanent` or `.synchronizable` puts the credential in the keychain at creation:
   would need reading the keychain or `URLCredentialStorage`, which this area does not cover;
   settled by a probe of `URLCredentialStorage.shared.credentials(for:)` after making such a
@@ -607,6 +604,11 @@ read the supplied values directly and report paired slots.
 The secure round trips `a_restore_challenge_response_only`,
 `a_restore_challenge_all_members`, `a_restore_challenge_error_user_info_two_strings`
 and `a_restore_challenge_plain_response` check restoration independently.
+The `a_decode_fixture_challenge_error_single_url` and
+`a_decode_fixture_challenge_error_single_underlying_error` probes decode the
+simulator's XML captures directly. They record whether each user-info entry
+restores as the expected type, the URL's absolute string, and the nested
+error's domain, code and user info.
 
 The target area judge reported 280 of 288 public probes passing. The six
 Security-dependent probes failed to compile, and the two Swift reflected-name
