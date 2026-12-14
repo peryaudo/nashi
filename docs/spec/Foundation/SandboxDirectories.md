@@ -196,10 +196,9 @@ for the ASCII path characters. It escapes semicolon as documented in [OSS]
 `Sources/FoundationEssentials/URL/URLParser.swift`.
 The shape of `H` itself is recorded as its last four components with UUIDs replaced, and the count
 of components replaced; the probe also records whether `H` starts with `/` and ends with `/`.
-The comparison on the target is therefore of the container's shape, not of its location. The
-refreshed `url_home_parent` golden still retains the simulator host prefix above
-the app container. That probe needs an explicit device-root mask to compare
-the parent suffix across hosts.
+`url_home_parent` records the final three components of the parent with UUIDs masked.
+This compares the observed `Containers/Data/Application` suffix independent of the simulator's
+account and installation prefix.
 
 The oracle runs every probe three times in one container (`oracle/OracleHost/README.md`); the
 container keeps what an earlier run wrote. A probe that creates a directory therefore records
