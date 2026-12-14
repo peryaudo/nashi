@@ -45,7 +45,13 @@ private func predicateOrder(_ left: Any, _ right: Any, _ options: NSComparisonPr
     if let a = left as? String, let b = right as? String {
         return (a as NSString).compare(b, options: predicateStringOptions(options))
     }
-    if let a = left as? NSNumber, let b = right as? NSNumber { return a.compare(b) }
+    if let a = left as? NSNumber, let b = right as? NSNumber {
+        // Predicate ordering places NaN above negative infinity (memo E1).
+        let (lhs, rhs) = (a.doubleValue, b.doubleValue)
+        if lhs.isNaN && rhs == -.infinity { return .orderedDescending }
+        if lhs == -.infinity && rhs.isNaN { return .orderedAscending }
+        return a.compare(b)
+    }
     if let a = left as? Date, let b = right as? Date {
         return a < b ? .orderedAscending : a > b ? .orderedDescending : .orderedSame
     }

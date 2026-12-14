@@ -364,8 +364,9 @@ No rule generates the rendering; each construct below is its own datum, recorded
   only `2.0` satisfies `SELF == 2` among the six operands.
   `number_less_nonfinite_pairs`, `number_equal_nonfinite_pairs`, and
   `number_greater_nonfinite_pairs` each record nine Booleans for ordered pairs of boxed
-  NaN, negative infinity, and positive infinity. The results distinguish NaN self-equality
-  and its order relative to each infinity in both directions. Oracle results are pending.
+  NaN, negative infinity, and positive infinity. The oracle orders negative infinity below
+  NaN, and NaN below positive infinity, in both operand directions. Each of the three values
+  compares equal to itself only within this set.
 - E2. Strings: `==`, `<`, `>` between `"a"`, `"B"`, `"b"`, `"é"`, `"e"`, with and without `[c]`,
   `[d]`, `[cd]`; case folding of `"ß"`/`"SS"`, `"İ"`/`"i"`, `"Σ"`/`"ς"`; precomposed `"é"`
   against decomposed `"e\u{301}"` with no option, `[d]` and `[n]`; `[n]` with mixed case.
