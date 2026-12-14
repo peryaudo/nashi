@@ -229,18 +229,20 @@ The names below refer to public goldens in this area.
   `read_stream_negative_with_error` also records one read attempt and no
   debug description.
 
-## Not probed
+## Awaiting oracle observations
 
-- An open input stream that delivers a complete JSON value and then fails
-  with a stream error would establish whether that failure takes precedence
-  over the buffered value. The implementation reports the read failure.
-- A custom output stream returning zero twice before accepting bytes would
-  establish whether the writer retries past the first zero-byte retry.
-  The implementation allows one retry per offset.
-- An object key with retained unpaired UTF-16 and a validity check on an
-  array containing such a string would settle those cases. The writer
-  uses the same UTF-16 check on keys and values, and validity checks the
-  value type.
+- `read_stream_error_after_value` delivers a complete array and then offers
+  a failed read with a stream error. It records whether that read happened
+  and whether parsing returned the array or threw an error.
+- `write_stream_two_zero_writes` returns zero on its first two write calls.
+  It records whether the writer makes another attempt and delivers the bytes.
+- `write_key_with_unpaired_utf16` records the dictionary's stored key code
+  units and, if the unpaired surrogate survived key insertion, the resulting
+  bytes or error from writing the dictionary.
+- `validity_with_unpaired_utf16` checks the validity of an array containing an
+  NSString after confirming that the string retains the unpaired surrogate.
+
+## Not probed
 
 - Array EOF following an opening bracket and whitespace, and an exponent
   ending immediately after its marker, need diagnostics recorded separately.
