@@ -538,6 +538,15 @@ from the crashing run. Recorder conversion errors are probe errors.
   - `between_scalar` used `let predicate = NSPredicate(format: "SELF BETWEEN 2")`, `let objects: [Any?] = [1]`, `r.record("matches", objects.map { predicate.evaluate(with: $0) })`.
   - `quantifier_scalar` used `let predicate = NSPredicate(format: "ANY a > 2")`, `let objects: [Any?] = [["a": 3]]`, `r.record("matches", objects.map { predicate.evaluate(with: $0) })`.
 
+- Use the selector-taking initializer to construct an `NSComparisonPredicate` with a
+  custom operator. The oracle ended the process with “Unknown predicate type 11” while
+  constructing a new comparison through `init(leftExpression:rightExpression:modifier:type:options:)`
+  with an evaluated-object expression on the left, the constant `"x"` on the right,
+  modifier `.direct`, type `.customSelector`, and empty options.
+  `selector_name_explicit_operator` keeps those operands and supplies `hasPrefix:` through
+  the selector-taking initializer. `selector_names_constructed` covers built-in operator
+  types with the same operands through the operator-taking initializer.
+
 - Construct a NOT compound with a child predicate.
   - `compound_not_0` used `let children: [NSPredicate] = []`, `let predicate = NSCompoundPredicate(type: .not, subpredicates: children)`, `r.record("matches", predicate.evaluate(with: nil))`.
 
@@ -588,7 +597,7 @@ from the crashing run. Recorder conversion errors are probe errors.
 
 ## Not probed
 
-- `format_block` is quarantined after three disagreeing oracle runs.
+- The block format probe was discarded after three disagreeing oracle runs.
   [CL] supplies the block format spelling used here.
 - The repaired inputs record valid calls, while the original process-ending inputs remain
   documented above. The negative compile results for plain `Sendable` on the two predicate
