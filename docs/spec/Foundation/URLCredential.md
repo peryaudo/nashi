@@ -356,30 +356,41 @@ Probe IDs below are relative to `Foundation/URLCredential`.
   `a_challenge_with_response_error`). The ordinary keyed round trip also succeeds with
   a sender that does not conform to NSCoding (`a_challenge_nonsecure_sender`).
 
+## Follow-up oracle answers
+
+- Both `String(describing: type(of:))` and `NSStringFromClass` report the Objective-C
+  spelling on the simulator (`e_copy_credential`, `e_copy_space`). Nashi matches the
+  Objective-C name, copy identity and equality. Swift reflection reports the Swift name
+  of each Nashi class.
+- Absent, empty and nonempty proxy realms all read back as nil before archiving.
+  All three pairs compare equal and have matching hashes (`s_proxy_realm_comparison`).
+- HTTP, nil, uppercase HTTP and an unknown host scheme all read back as `http`.
+  All six pairs compare equal (`s_host_scheme_comparison`). The unknown proxy type
+  reads back as `http` and the unknown proxy authentication method reads back as
+  Default. All three tested combinations report insecure
+  (`s_unknown_proxy_type_and_method`).
+- The challenge keeps its sender alive after the caller releases its last strong
+  reference (`h_sender_lifetime`). Neither initializer calls the subclass
+  `copy(with:)` overrides. Each challenge exposes the original protection space,
+  proposed credential and response (`h_subclass_copy_callbacks`). This observed
+  behavior takes precedence over the copy annotations described under [ChProps].
+- The oracle supplied keyed XML captures for the password credential, host and proxy
+  spaces, and challenge with absent optional fields (`a_capture_xml_password`,
+  `a_capture_xml_host`, `a_capture_xml_proxy`, `a_capture_xml_challenge_nil_fields`).
+  These captures record encoding output. Fixed-input decode probes still need to
+  record which fields the simulator and target recover.
+  The captured root objects wrap dictionaries under
+  `__nsurlcredential_proto_plist`, `__nsurlprotectionspace_proto_plist`, and
+  `__nsurlauthenticationchallenge_proto_plist`, respectively. The password sample
+  archives persistence as 2 for the public `forSession` raw value 1. The samples
+  establish individual values, and the complete archive mappings for persistence,
+  space schemes and authentication methods still need observations.
+
 ## Not probed
 
-## Follow-up oracle questions
-
-- `e_copy_credential` and `e_copy_space` record both Swift reflection and
-  `NSStringFromClass` for the copied objects. Compare the two spellings before deciding
-  which observation to use for class naming.
-- `s_proxy_realm_comparison` records nil, empty and nonempty proxy realms before coding,
-  all pairwise equality results, and hash agreement for equal pairs.
-- `s_host_scheme_comparison` records the effective protocols and all pairwise equality
-  results for HTTP, nil, uppercase HTTP and an unknown scheme.
-  `s_unknown_proxy_type_and_method` varies proxy type and authentication method independently
-  and together, recording the returned type, method and security flag.
-- `h_sender_lifetime` drops the caller's last strong sender reference and reads the
-  challenge's sender. `h_subclass_copy_callbacks` observes subclass copy calls and object
-  identity after each initializer.
-- The `a_capture_xml_*` probes collect simulator-produced secure keyed XML archives for
-  a password credential, host and proxy protection spaces, and challenges with absent and
-  present optional fields. Once the oracle supplies these payloads, use its archive text as
-  fixed inputs to separate decode probes that record success and the decoded public fields.
-  The existing same-platform round trips cannot verify that interoperability.
-
-## Not probed
-
+- Unknown methods on host spaces: read `authenticationMethod` and
+  `receivesCredentialSecurely` for an unknown method with HTTP and HTTPS. The target
+  uses the same method normalization for host and proxy spaces.
 - Whether `.permanent` or `.synchronizable` puts the credential in the keychain at creation:
   would need reading the keychain or `URLCredentialStorage`, which this area does not cover;
   settled by a probe of `URLCredentialStorage.shared.credentials(for:)` after making such a

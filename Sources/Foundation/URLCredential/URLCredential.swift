@@ -118,17 +118,38 @@ open class URLProtectionSpace: NSObject, NSSecureCoding, NSCopying {
         }
     }
 
+    private static func method(_ method: String?) -> String {
+        switch method {
+        case NSURLAuthenticationMethodHTTPBasic:
+            return NSURLAuthenticationMethodHTTPBasic
+        case NSURLAuthenticationMethodHTTPDigest:
+            return NSURLAuthenticationMethodHTTPDigest
+        case NSURLAuthenticationMethodHTMLForm:
+            return NSURLAuthenticationMethodHTMLForm
+        case NSURLAuthenticationMethodNegotiate:
+            return NSURLAuthenticationMethodNegotiate
+        case NSURLAuthenticationMethodNTLM:
+            return NSURLAuthenticationMethodNTLM
+        case NSURLAuthenticationMethodClientCertificate:
+            return NSURLAuthenticationMethodClientCertificate
+        case NSURLAuthenticationMethodServerTrust:
+            return NSURLAuthenticationMethodServerTrust
+        default:
+            return NSURLAuthenticationMethodDefault
+        }
+    }
+
     @objc(initWithHost:port:protocol:realm:authenticationMethod:)
     public init(host: String, port: Int, protocol: String?, realm: String?, authenticationMethod: String?) {
         fields = Fields(host: host, port: port, scheme: Self.scheme(`protocol`, proxy: false),
-                        realm: realm, method: authenticationMethod ?? NSURLAuthenticationMethodDefault, proxy: false)
+                        realm: realm, method: Self.method(authenticationMethod), proxy: false)
         super.init()
     }
 
     @objc(initWithProxyHost:port:type:realm:authenticationMethod:)
     public init(proxyHost host: String, port: Int, type: String?, realm: String?, authenticationMethod: String?) {
         fields = Fields(host: host, port: port, scheme: Self.scheme(type, proxy: true),
-                        realm: nil, method: authenticationMethod ?? NSURLAuthenticationMethodDefault, proxy: true)
+                        realm: nil, method: Self.method(authenticationMethod), proxy: true)
         super.init()
     }
 
@@ -257,10 +278,10 @@ open class URLAuthenticationChallenge: NSObject, NSSecureCoding {
     public init(protectionSpace space: URLProtectionSpace, proposedCredential credential: URLCredential?,
                 previousFailureCount: Int, failureResponse response: URLResponse?, error: (any Error)?,
                 sender: any URLAuthenticationChallengeSender) {
-        self.space = space.copy(with: nil) as! URLProtectionSpace
-        self.credential = credential.map { $0.copy(with: nil) as! URLCredential }
+        self.space = space
+        self.credential = credential
         failureCount = previousFailureCount
-        self.response = response.map { $0.copy(with: nil) as! URLResponse }
+        self.response = response
         failure = error
         challengeSender = sender
         super.init()

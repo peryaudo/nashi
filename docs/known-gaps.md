@@ -434,8 +434,13 @@ can acquire it first. The simulator golden records `returned` followed by
   ID checks the current `init(trust:)` call. Certificate-backed credentials and issuer
   lists from real TLS challenges are also unavailable. See `docs/spec/Foundation/URLCredential.md`.
 - 2026-12-14 `Foundation/URLCredential`: `e_copy_credential` and `e_copy_space` pass
-  their identity and equality assertions. Their Swift reflection strings use the Swift
-  class names on Nashi and the Objective-C class names on the simulator.
+  their identity, equality and Objective-C class name assertions. Their Swift reflection
+  strings use the Swift class names on Nashi and the Objective-C class names on the simulator.
+- 2026-12-14 `Foundation/URLCredential`: `a_capture_xml_password`, `a_capture_xml_host`,
+  `a_capture_xml_proxy`, and `a_capture_xml_challenge_nil_fields` fail the raw XML comparison.
+  Nashi and the simulator use different keyed archive representations. The simulator payloads
+  were captured as fixtures for separate decoding probes. `a_capture_xml_challenge_with_fields`
+  is quarantined.
 
 ## ObjC runtime (`ThirdParty/objc4`, the ELF port)
 
