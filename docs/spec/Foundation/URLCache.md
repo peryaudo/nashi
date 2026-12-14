@@ -278,6 +278,9 @@ in this area.
 - O15: The `shrink_memory_*` goldens retain entries and usage after a reduction, including
   to zero, contrary to D12. The `shrink_disk_*` goldens start and finish with no hits or usage.
 - O16: `directory_reopen` records misses in all caches, including the original disk-only cache.
+  `directory_reopen_after_hit` checks whether a second cache over the same directory can find an
+  entry when the writer has enough memory to keep it, both while the writer lives and after
+  reopening the cache. This case awaits oracle observation.
 - O17: The `response_*` constructor goldens preserve response identity and data, distinguish
   nil from empty user info, and preserve the supplied policy and fields.
 - O18: The three `equality_*` goldens record unequal objects and hashes for distinct
