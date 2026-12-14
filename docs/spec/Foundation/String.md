@@ -99,6 +99,9 @@ in `api-docs/Foundation.json` because the module that declares them is Foundatio
   https://developer.apple.com/documentation/swift/string/init(utf16codeunits:count:)) and whose
   compile probe is that area's `compile_String_init_utf16CodeUnits_count`; api-docs files it
   under this area because it is an initializer of `String`. With them the area has 94 entries.
+- Added 2026-12-13: `CharacterSet.punctuationCharacters` ("Declarations", and its page under
+  "Classification under ADR-0155"), which the probes of Y6 pass. With it the area has 95
+  entries.
 
 Not in this area, and absent from `api-docs` until their own areas add them:
 
@@ -136,6 +139,9 @@ goldens and the probe names below stay as they were recorded.
 
 Any rule this section does not mark [A] is [G], or else it follows the vendored Apple OSS that
 main uses for the member.
+
+Every app file and line cited below was read again on 2026-12-13 at the pinned commits; each
+line calls the member its row names.
 
 ### Documented behavior
 
@@ -1643,7 +1649,7 @@ toolchain's Foundation. The target run under “Probes” includes all 26 cases 
 On the target, `Foundation` is Nashi's module, which exports swift-foundation (ADR-0041,
 `ThirdParty/swift-foundation`, tag swift-6.4.3-RELEASE, Apple's official OSS) built without
 `FOUNDATION_FRAMEWORK` and without `FOUNDATION_ICU_STRING_COMPARE`
-(`Sources/ObjCRuntime/build-frameworks`, the options it passes). What each of the 84 entries (and the 10 added later, above)
+(`Sources/ObjCRuntime/build-frameworks`, the options it passes). What each of the 84 entries (and the 11 added later, above)
 resolves to there:
 
 - From swift-foundation, read in its sources and not declared again (a second declaration would
