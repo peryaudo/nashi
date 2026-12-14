@@ -132,7 +132,7 @@ open class Dimension: Unit, @unchecked Sendable {
         super.init(symbol: symbol)
     }
 
-    fileprivate init(symbol: String, converter: UnitConverter, archiveSpecifier: Int) {
+    internal init(symbol: String, converter: UnitConverter, archiveSpecifier: Int) {
         storedConverter = converter
         self.archiveSpecifier = archiveSpecifier
         super.init(symbol: symbol)
