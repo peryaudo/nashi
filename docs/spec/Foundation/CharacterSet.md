@@ -320,8 +320,10 @@ entries, not as members.
   emptiness, equality, and the serialized block layout.
 - Strings longer than 64 UTF-16 units exercise value construction, value
   insertion, and reference construction with ASCII and mixed supplementary
-  input. The probes record the value description, reference class, bitmap,
-  sampled membership, and keyed-archive fields.
+  input. The probes record value descriptions, public mutable casts, copy
+  membership and bitmap agreement, and keyed-archive fields. Separate probes
+  sweep UTF-16 lengths through 66 using distinct and repeated BMP units and
+  mixed BMP and supplementary input to locate any storage transition.
 
 - Q21. The `long_input_*` probes record Bitmap descriptions and the NSBitmap
   archive key for their 66-unit ASCII and 70-unit mixed strings, across value

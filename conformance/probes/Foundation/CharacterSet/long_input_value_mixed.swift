@@ -8,12 +8,16 @@ func probe_Foundation_CharacterSet_long_input_value_mixed(_ r: Recorder) {
     let reference = set as NSCharacterSet
     r.record("utf16Count", text.utf16.count)
     r.record("description", set.description)
-    r.record("referenceClass", String(describing: type(of: reference)))
     r.record("referenceIsMutableClass", reference is NSMutableCharacterSet)
     let points: [UInt32] = [0x41, 0xF600, 0x1, 0x1F600, 0x20001]
     r.record("membership", points.map { set.contains(Unicode.Scalar($0)!) })
     r.record("referenceMembership", points.map { reference.longCharacterIsMember($0) })
     let bitmap = reference.bitmapRepresentation
+
+    let copy = reference.copy() as? NSCharacterSet
+    r.record("copyIsMutableClass", copy.map { $0 is NSMutableCharacterSet })
+    r.record("copyMembership", copy.map { copy in points.map { copy.longCharacterIsMember($0) } })
+    r.record("copyBitmapMatches", copy.map { $0.bitmapRepresentation == bitmap })
     r.record("bitmapSize", bitmap.count)
     r.record("nonzeroBytes", bitmap.enumerated().compactMap {
         $0.element == 0 ? nil : [$0.offset, Int($0.element)]
