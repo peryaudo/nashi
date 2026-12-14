@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Bundle/path_subclass_reuse",
+  "records": [
+    {
+      "key": "firstIsSubclass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondIsSubclass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3683831bd2f1a257d30ae39f022611bbd8a79b18462d1fbc45aaf066ecee894a"
+}
