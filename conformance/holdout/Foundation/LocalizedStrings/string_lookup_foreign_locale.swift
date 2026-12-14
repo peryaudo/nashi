@@ -18,7 +18,7 @@ private func withBundle(
         let data = try! PropertyListSerialization.data(fromPropertyList: info, format: .xml, options: 0)
         try! data.write(to: directory.appendingPathComponent("Info.plist"))
     }
-    for (path, data) in files {
+    for (path, data) in files.sorted(by: { $0.key < $1.key }) {
         let file = directory.appendingPathComponent(path)
         try! manager.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
         try! data.write(to: file)
