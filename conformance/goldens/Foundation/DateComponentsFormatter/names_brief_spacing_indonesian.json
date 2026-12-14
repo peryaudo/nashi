@@ -1,0 +1,288 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/names_brief_spacing_indonesian",
+  "records": [
+    {
+      "key": "brief_single_0",
+      "kind": "value",
+      "value": ["0 thn", "1 thn", "2 thn", "3 thn", "4 thn", "5 thn", "6 thn", "10 thn", "11 thn", "21 thn", "1.001 thn"]
+    },
+    {
+      "key": "brief_single_1",
+      "kind": "value",
+      "value": ["0 bln", "1 bln", "2 bln", "3 bln", "4 bln", "5 bln", "6 bln", "10 bln", "11 bln", "21 bln", "1.001 bln"]
+    },
+    {
+      "key": "brief_single_2",
+      "kind": "value",
+      "value": ["0 mgg", "1 mgg", "2 mgg", "3 mgg", "4 mgg", "5 mgg", "6 mgg", "10 mgg", "11 mgg", "21 mgg", "1.001 mgg"]
+    },
+    {
+      "key": "brief_single_3",
+      "kind": "value",
+      "value": ["0 hr", "1 hr", "2 hr", "3 hr", "4 hr", "5 hr", "6 hr", "10 hr", "11 hr", "21 hr", "1.001 hr"]
+    },
+    {
+      "key": "brief_single_4",
+      "kind": "value",
+      "value": ["0 j", "1 j", "2 j", "3 j", "4 j", "5 j", "6 j", "10 j", "11 j", "21 j", "1.001 j"]
+    },
+    {
+      "key": "brief_single_5",
+      "kind": "value",
+      "value": ["0mnt", "1mnt", "2mnt", "3mnt", "4mnt", "5mnt", "6mnt", "10mnt", "11mnt", "21mnt", "1.001mnt"]
+    },
+    {
+      "key": "brief_single_6",
+      "kind": "value",
+      "value": ["0 dtk", "1 dtk", "2 dtk", "3 dtk", "4 dtk", "5 dtk", "6 dtk", "10 dtk", "11 dtk", "21 dtk", "1.001 dtk"]
+    },
+    {
+      "key": "brief_list_2_0",
+      "kind": "value",
+      "value": ["1 thn 1 bln", "2 thn 2 bln", "3 thn 3 bln", "5 thn 5 bln", "6 thn 6 bln", "11 thn 11 bln"]
+    },
+    {
+      "key": "brief_list_2_1",
+      "kind": "value",
+      "value": ["1 bln 1 mgg", "2 bln 2 mgg", "3 bln 3 mgg", "6 bln", "7 bln 1 mgg", "13 bln 2 mgg"]
+    },
+    {
+      "key": "brief_list_2_2",
+      "kind": "value",
+      "value": ["1 mgg 1 hr", "2 mgg 2 hr", "3 mgg 3 hr", "5 mgg 5 hr", "6 mgg 6 hr", "12 mgg 4 hr"]
+    },
+    {
+      "key": "brief_list_2_3",
+      "kind": "value",
+      "value": ["1 hr 1 j", "2 hr 2 j", "3 hr 3 j", "5 hr 5 j", "6 hr 6 j", "11 hr 11 j"]
+    },
+    {
+      "key": "brief_list_2_4",
+      "kind": "value",
+      "value": ["1 j 1mnt", "2 j 2mnt", "3 j 3mnt", "5 j 5mnt", "6 j 6mnt", "11 j 11mnt"]
+    },
+    {
+      "key": "brief_list_2_5",
+      "kind": "value",
+      "value": ["1mnt 1 dtk", "2mnt 2 dtk", "3mnt 3 dtk", "5mnt 5 dtk", "6mnt 6 dtk", "11mnt 11 dtk"]
+    },
+    {
+      "key": "brief_list_3_0",
+      "kind": "value",
+      "value": ["1 thn 1 bln 1 mgg", "2 thn 2 bln 2 mgg", "3 thn 3 bln 3 mgg", "5 thn 6 bln", "6 thn 7 bln 1 mgg", "12 thn 1 bln 2 mgg"]
+    },
+    {
+      "key": "brief_list_3_1",
+      "kind": "value",
+      "value": ["1 bln 1 mgg 1 hr", "2 bln 2 mgg 2 hr", "3 bln 3 mgg 3 hr", "6 bln 1 mgg 3 hr", "7 bln 2 mgg 3 hr", "13 bln 3 mgg 5 hr"]
+    },
+    {
+      "key": "brief_list_3_2",
+      "kind": "value",
+      "value": ["1 mgg 1 hr 1 j", "2 mgg 2 hr 2 j", "3 mgg 3 hr 3 j", "5 mgg 5 hr 5 j", "6 mgg 6 hr 6 j", "12 mgg 4 hr 11 j"]
+    },
+    {
+      "key": "brief_list_3_3",
+      "kind": "value",
+      "value": ["1 hr 1 j 1mnt", "2 hr 2 j 2mnt", "3 hr 3 j 3mnt", "5 hr 5 j 5mnt", "6 hr 6 j 6mnt", "11 hr 11 j 11mnt"]
+    },
+    {
+      "key": "brief_list_3_4",
+      "kind": "value",
+      "value": ["1 j 1mnt 1 dtk", "2 j 2mnt 2 dtk", "3 j 3mnt 3 dtk", "5 j 5mnt 5 dtk", "6 j 6mnt 6 dtk", "11 j 11mnt 11 dtk"]
+    },
+    {
+      "key": "brief_list_4_0",
+      "kind": "value",
+      "value": ["1 thn 1 bln 1 mgg 1 hr", "2 thn 2 bln 2 mgg 2 hr", "3 thn 3 bln 3 mgg 3 hr", "5 thn 6 bln 1 mgg 3 hr", "6 thn 7 bln 2 mgg 3 hr", "12 thn 1 bln 3 mgg 5 hr"]
+    },
+    {
+      "key": "brief_list_4_1",
+      "kind": "value",
+      "value": ["1 bln 1 mgg 1 hr 1 j", "2 bln 2 mgg 2 hr 2 j", "3 bln 3 mgg 3 hr 3 j", "6 bln 1 mgg 3 hr 5 j", "7 bln 2 mgg 3 hr 6 j", "13 bln 3 mgg 5 hr 11 j"]
+    },
+    {
+      "key": "brief_list_4_2",
+      "kind": "value",
+      "value": ["1 mgg 1 hr 1 j 1mnt", "2 mgg 2 hr 2 j 2mnt", "3 mgg 3 hr 3 j 3mnt", "5 mgg 5 hr 5 j 5mnt", "6 mgg 6 hr 6 j 6mnt", "12 mgg 4 hr 11 j 11mnt"]
+    },
+    {
+      "key": "brief_list_4_3",
+      "kind": "value",
+      "value": ["1 hr 1 j 1mnt 1 dtk", "2 hr 2 j 2mnt 2 dtk", "3 hr 3 j 3mnt 3 dtk", "5 hr 5 j 5mnt 5 dtk", "6 hr 6 j 6mnt 6 dtk", "11 hr 11 j 11mnt 11 dtk"]
+    },
+    {
+      "key": "brief_list_5_0",
+      "kind": "value",
+      "value": ["1 thn 1 bln 1 mgg 1 hr 1 j", "2 thn 2 bln 2 mgg 2 hr 2 j", "3 thn 3 bln 3 mgg 3 hr 3 j", "5 thn 6 bln 1 mgg 3 hr 5 j", "6 thn 7 bln 2 mgg 3 hr 6 j", "12 thn 1 bln 3 mgg 5 hr 11 j"]
+    },
+    {
+      "key": "brief_list_5_1",
+      "kind": "value",
+      "value": ["1 bln 1 mgg 1 hr 1 j 1mnt", "2 bln 2 mgg 2 hr 2 j 2mnt", "3 bln 3 mgg 3 hr 3 j 3mnt", "6 bln 1 mgg 3 hr 5 j 5mnt", "7 bln 2 mgg 3 hr 6 j 6mnt", "13 bln 3 mgg 5 hr 11 j 11mnt"]
+    },
+    {
+      "key": "brief_list_5_2",
+      "kind": "value",
+      "value": ["1 mgg 1 hr 1 j 1mnt 1 dtk", "2 mgg 2 hr 2 j 2mnt 2 dtk", "3 mgg 3 hr 3 j 3mnt 3 dtk", "5 mgg 5 hr 5 j 5mnt 5 dtk", "6 mgg 6 hr 6 j 6mnt 6 dtk", "12 mgg 4 hr 11 j 11mnt 11 dtk"]
+    },
+    {
+      "key": "brief_list_6_0",
+      "kind": "value",
+      "value": ["1 thn 1 bln 1 mgg 1 hr 1 j 1mnt", "2 thn 2 bln 2 mgg 2 hr 2 j 2mnt", "3 thn 3 bln 3 mgg 3 hr 3 j 3mnt", "5 thn 6 bln 1 mgg 3 hr 5 j 5mnt", "6 thn 7 bln 2 mgg 3 hr 6 j 6mnt", "12 thn 1 bln 3 mgg 5 hr 11 j 11mnt"]
+    },
+    {
+      "key": "brief_list_6_1",
+      "kind": "value",
+      "value": ["1 bln 1 mgg 1 hr 1 j 1mnt 1 dtk", "2 bln 2 mgg 2 hr 2 j 2mnt 2 dtk", "3 bln 3 mgg 3 hr 3 j 3mnt 3 dtk", "6 bln 1 mgg 3 hr 5 j 5mnt 5 dtk", "7 bln 2 mgg 3 hr 6 j 6mnt 6 dtk", "13 bln 3 mgg 5 hr 11 j 11mnt 11 dtk"]
+    },
+    {
+      "key": "brief_list_7_0",
+      "kind": "value",
+      "value": ["1 thn 1 bln 1 mgg 1 hr 1 j 1mnt 1 dtk", "2 thn 2 bln 2 mgg 2 hr 2 j 2mnt 2 dtk", "3 thn 3 bln 3 mgg 3 hr 3 j 3mnt 3 dtk", "5 thn 6 bln 1 mgg 3 hr 5 j 5mnt 5 dtk", "6 thn 7 bln 2 mgg 3 hr 6 j 6mnt 6 dtk", "12 thn 1 bln 3 mgg 5 hr 11 j 11mnt 11 dtk"]
+    },
+    {
+      "key": "short_single_0",
+      "kind": "value",
+      "value": ["0 thn", "1 thn", "2 thn", "3 thn", "4 thn", "5 thn", "6 thn", "10 thn", "11 thn", "21 thn", "1.001 thn"]
+    },
+    {
+      "key": "short_single_1",
+      "kind": "value",
+      "value": ["0 bln", "1 bln", "2 bln", "3 bln", "4 bln", "5 bln", "6 bln", "10 bln", "11 bln", "21 bln", "1.001 bln"]
+    },
+    {
+      "key": "short_single_2",
+      "kind": "value",
+      "value": ["0 mgg", "1 mgg", "2 mgg", "3 mgg", "4 mgg", "5 mgg", "6 mgg", "10 mgg", "11 mgg", "21 mgg", "1.001 mgg"]
+    },
+    {
+      "key": "short_single_3",
+      "kind": "value",
+      "value": ["0 hr", "1 hr", "2 hr", "3 hr", "4 hr", "5 hr", "6 hr", "10 hr", "11 hr", "21 hr", "1.001 hr"]
+    },
+    {
+      "key": "short_single_4",
+      "kind": "value",
+      "value": ["0 j", "1 j", "2 j", "3 j", "4 j", "5 j", "6 j", "10 j", "11 j", "21 j", "1.001 j"]
+    },
+    {
+      "key": "short_single_5",
+      "kind": "value",
+      "value": ["0 mnt", "1 mnt", "2 mnt", "3 mnt", "4 mnt", "5 mnt", "6 mnt", "10 mnt", "11 mnt", "21 mnt", "1.001 mnt"]
+    },
+    {
+      "key": "short_single_6",
+      "kind": "value",
+      "value": ["0 dtk", "1 dtk", "2 dtk", "3 dtk", "4 dtk", "5 dtk", "6 dtk", "10 dtk", "11 dtk", "21 dtk", "1.001 dtk"]
+    },
+    {
+      "key": "short_list_2_0",
+      "kind": "value",
+      "value": ["1 thn, 1 bln", "2 thn, 2 bln", "3 thn, 3 bln", "5 thn, 5 bln", "6 thn, 6 bln", "11 thn, 11 bln"]
+    },
+    {
+      "key": "short_list_2_1",
+      "kind": "value",
+      "value": ["1 bln, 1 mgg", "2 bln, 2 mgg", "3 bln, 3 mgg", "6 bln", "7 bln, 1 mgg", "13 bln, 2 mgg"]
+    },
+    {
+      "key": "short_list_2_2",
+      "kind": "value",
+      "value": ["1 mgg, 1 hr", "2 mgg, 2 hr", "3 mgg, 3 hr", "5 mgg, 5 hr", "6 mgg, 6 hr", "12 mgg, 4 hr"]
+    },
+    {
+      "key": "short_list_2_3",
+      "kind": "value",
+      "value": ["1 hr, 1 j", "2 hr, 2 j", "3 hr, 3 j", "5 hr, 5 j", "6 hr, 6 j", "11 hr, 11 j"]
+    },
+    {
+      "key": "short_list_2_4",
+      "kind": "value",
+      "value": ["1 j, 1 mnt", "2 j, 2 mnt", "3 j, 3 mnt", "5 j, 5 mnt", "6 j, 6 mnt", "11 j, 11 mnt"]
+    },
+    {
+      "key": "short_list_2_5",
+      "kind": "value",
+      "value": ["1 mnt, 1 dtk", "2 mnt, 2 dtk", "3 mnt, 3 dtk", "5 mnt, 5 dtk", "6 mnt, 6 dtk", "11 mnt, 11 dtk"]
+    },
+    {
+      "key": "short_list_3_0",
+      "kind": "value",
+      "value": ["1 thn, 1 bln, 1 mgg", "2 thn, 2 bln, 2 mgg", "3 thn, 3 bln, 3 mgg", "5 thn, 6 bln", "6 thn, 7 bln, 1 mgg", "12 thn, 1 bln, 2 mgg"]
+    },
+    {
+      "key": "short_list_3_1",
+      "kind": "value",
+      "value": ["1 bln, 1 mgg, 1 hr", "2 bln, 2 mgg, 2 hr", "3 bln, 3 mgg, 3 hr", "6 bln, 1 mgg, 3 hr", "7 bln, 2 mgg, 3 hr", "13 bln, 3 mgg, 5 hr"]
+    },
+    {
+      "key": "short_list_3_2",
+      "kind": "value",
+      "value": ["1 mgg, 1 hr, 1 j", "2 mgg, 2 hr, 2 j", "3 mgg, 3 hr, 3 j", "5 mgg, 5 hr, 5 j", "6 mgg, 6 hr, 6 j", "12 mgg, 4 hr, 11 j"]
+    },
+    {
+      "key": "short_list_3_3",
+      "kind": "value",
+      "value": ["1 hr, 1 j, 1 mnt", "2 hr, 2 j, 2 mnt", "3 hr, 3 j, 3 mnt", "5 hr, 5 j, 5 mnt", "6 hr, 6 j, 6 mnt", "11 hr, 11 j, 11 mnt"]
+    },
+    {
+      "key": "short_list_3_4",
+      "kind": "value",
+      "value": ["1 j, 1 mnt, 1 dtk", "2 j, 2 mnt, 2 dtk", "3 j, 3 mnt, 3 dtk", "5 j, 5 mnt, 5 dtk", "6 j, 6 mnt, 6 dtk", "11 j, 11 mnt, 11 dtk"]
+    },
+    {
+      "key": "short_list_4_0",
+      "kind": "value",
+      "value": ["1 thn, 1 bln, 1 mgg, 1 hr", "2 thn, 2 bln, 2 mgg, 2 hr", "3 thn, 3 bln, 3 mgg, 3 hr", "5 thn, 6 bln, 1 mgg, 3 hr", "6 thn, 7 bln, 2 mgg, 3 hr", "12 thn, 1 bln, 3 mgg, 5 hr"]
+    },
+    {
+      "key": "short_list_4_1",
+      "kind": "value",
+      "value": ["1 bln, 1 mgg, 1 hr, 1 j", "2 bln, 2 mgg, 2 hr, 2 j", "3 bln, 3 mgg, 3 hr, 3 j", "6 bln, 1 mgg, 3 hr, 5 j", "7 bln, 2 mgg, 3 hr, 6 j", "13 bln, 3 mgg, 5 hr, 11 j"]
+    },
+    {
+      "key": "short_list_4_2",
+      "kind": "value",
+      "value": ["1 mgg, 1 hr, 1 j, 1 mnt", "2 mgg, 2 hr, 2 j, 2 mnt", "3 mgg, 3 hr, 3 j, 3 mnt", "5 mgg, 5 hr, 5 j, 5 mnt", "6 mgg, 6 hr, 6 j, 6 mnt", "12 mgg, 4 hr, 11 j, 11 mnt"]
+    },
+    {
+      "key": "short_list_4_3",
+      "kind": "value",
+      "value": ["1 hr, 1 j, 1 mnt, 1 dtk", "2 hr, 2 j, 2 mnt, 2 dtk", "3 hr, 3 j, 3 mnt, 3 dtk", "5 hr, 5 j, 5 mnt, 5 dtk", "6 hr, 6 j, 6 mnt, 6 dtk", "11 hr, 11 j, 11 mnt, 11 dtk"]
+    },
+    {
+      "key": "short_list_5_0",
+      "kind": "value",
+      "value": ["1 thn, 1 bln, 1 mgg, 1 hr, 1 j", "2 thn, 2 bln, 2 mgg, 2 hr, 2 j", "3 thn, 3 bln, 3 mgg, 3 hr, 3 j", "5 thn, 6 bln, 1 mgg, 3 hr, 5 j", "6 thn, 7 bln, 2 mgg, 3 hr, 6 j", "12 thn, 1 bln, 3 mgg, 5 hr, 11 j"]
+    },
+    {
+      "key": "short_list_5_1",
+      "kind": "value",
+      "value": ["1 bln, 1 mgg, 1 hr, 1 j, 1 mnt", "2 bln, 2 mgg, 2 hr, 2 j, 2 mnt", "3 bln, 3 mgg, 3 hr, 3 j, 3 mnt", "6 bln, 1 mgg, 3 hr, 5 j, 5 mnt", "7 bln, 2 mgg, 3 hr, 6 j, 6 mnt", "13 bln, 3 mgg, 5 hr, 11 j, 11 mnt"]
+    },
+    {
+      "key": "short_list_5_2",
+      "kind": "value",
+      "value": ["1 mgg, 1 hr, 1 j, 1 mnt, 1 dtk", "2 mgg, 2 hr, 2 j, 2 mnt, 2 dtk", "3 mgg, 3 hr, 3 j, 3 mnt, 3 dtk", "5 mgg, 5 hr, 5 j, 5 mnt, 5 dtk", "6 mgg, 6 hr, 6 j, 6 mnt, 6 dtk", "12 mgg, 4 hr, 11 j, 11 mnt, 11 dtk"]
+    },
+    {
+      "key": "short_list_6_0",
+      "kind": "value",
+      "value": ["1 thn, 1 bln, 1 mgg, 1 hr, 1 j, 1 mnt", "2 thn, 2 bln, 2 mgg, 2 hr, 2 j, 2 mnt", "3 thn, 3 bln, 3 mgg, 3 hr, 3 j, 3 mnt", "5 thn, 6 bln, 1 mgg, 3 hr, 5 j, 5 mnt", "6 thn, 7 bln, 2 mgg, 3 hr, 6 j, 6 mnt", "12 thn, 1 bln, 3 mgg, 5 hr, 11 j, 11 mnt"]
+    },
+    {
+      "key": "short_list_6_1",
+      "kind": "value",
+      "value": ["1 bln, 1 mgg, 1 hr, 1 j, 1 mnt, 1 dtk", "2 bln, 2 mgg, 2 hr, 2 j, 2 mnt, 2 dtk", "3 bln, 3 mgg, 3 hr, 3 j, 3 mnt, 3 dtk", "6 bln, 1 mgg, 3 hr, 5 j, 5 mnt, 5 dtk", "7 bln, 2 mgg, 3 hr, 6 j, 6 mnt, 6 dtk", "13 bln, 3 mgg, 5 hr, 11 j, 11 mnt, 11 dtk"]
+    },
+    {
+      "key": "short_list_7_0",
+      "kind": "value",
+      "value": ["1 thn, 1 bln, 1 mgg, 1 hr, 1 j, 1 mnt, 1 dtk", "2 thn, 2 bln, 2 mgg, 2 hr, 2 j, 2 mnt, 2 dtk", "3 thn, 3 bln, 3 mgg, 3 hr, 3 j, 3 mnt, 3 dtk", "5 thn, 6 bln, 1 mgg, 3 hr, 5 j, 5 mnt, 5 dtk", "6 thn, 7 bln, 2 mgg, 3 hr, 6 j, 6 mnt, 6 dtk", "12 thn, 1 bln, 3 mgg, 5 hr, 11 j, 11 mnt, 11 dtk"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed80efad0e86419ad758fa20126245ecdf4c34636bcb46b5a80b0166bb6cf9c7"
+}

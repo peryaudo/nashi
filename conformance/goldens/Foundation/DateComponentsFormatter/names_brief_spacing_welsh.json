@@ -1,0 +1,288 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/names_brief_spacing_welsh",
+  "records": [
+    {
+      "key": "brief_single_0",
+      "kind": "value",
+      "value": ["0bl", "1bl", "2bl", "3bl", "4bl", "5bl", "6bl", "10bl", "11bl", "21bl", "1,001bl"]
+    },
+    {
+      "key": "brief_single_1",
+      "kind": "value",
+      "value": ["0mis", "1mis", "2fis", "3mis", "4mis", "5mis", "6mis", "10mis", "11mis", "21mis", "1,001mis"]
+    },
+    {
+      "key": "brief_single_2",
+      "kind": "value",
+      "value": ["0ws", "1ws", "2ws", "3ws", "4ws", "5ws", "6ws", "10ws", "11ws", "21ws", "1,001ws"]
+    },
+    {
+      "key": "brief_single_3",
+      "kind": "value",
+      "value": ["0diwrnod", "1diwrnod", "2ddiwrnod", "3diwrnod", "4diwrnod", "5diwrnod", "6diwrnod", "10diwrnod", "11diwrnod", "21diwrnod", "1,001diwrnod"]
+    },
+    {
+      "key": "brief_single_4",
+      "kind": "value",
+      "value": ["0 awr", "1 awr", "2 awr", "3 awr", "4 awr", "5 awr", "6 awr", "10 awr", "11 awr", "21 awr", "1,001 awr"]
+    },
+    {
+      "key": "brief_single_5",
+      "kind": "value",
+      "value": ["0mun", "1mun", "2mun", "3mun", "4mun", "5mun", "6mun", "10mun", "11mun", "21mun", "1,001mun"]
+    },
+    {
+      "key": "brief_single_6",
+      "kind": "value",
+      "value": ["0 eil", "1 eil", "2 eil", "3 eil", "4 eil", "5 eil", "6 eil", "10 eil", "11 eil", "21 eil", "1,001 eil"]
+    },
+    {
+      "key": "brief_list_2_0",
+      "kind": "value",
+      "value": ["1bl, 1mis", "2bl, 2fis", "3bl, 3mis", "5bl, 5mis", "6bl, 6mis", "11bl, 11mis"]
+    },
+    {
+      "key": "brief_list_2_1",
+      "kind": "value",
+      "value": ["1mis, 1ws", "2fis, 2ws", "3mis, 3ws", "6mis", "7mis, 1ws", "13mis, 2ws"]
+    },
+    {
+      "key": "brief_list_2_2",
+      "kind": "value",
+      "value": ["1ws, 1diwrnod", "2ws, 2ddiwrnod", "3ws, 3diwrnod", "5ws, 5diwrnod", "6ws, 6diwrnod", "12ws, 4diwrnod"]
+    },
+    {
+      "key": "brief_list_2_3",
+      "kind": "value",
+      "value": ["1diwrnod, 1 awr", "2ddiwrnod, 2 awr", "3diwrnod, 3 awr", "5diwrnod, 5 awr", "6diwrnod, 6 awr", "11diwrnod, 11 awr"]
+    },
+    {
+      "key": "brief_list_2_4",
+      "kind": "value",
+      "value": ["1 awr, 1mun", "2 awr, 2mun", "3 awr, 3mun", "5 awr, 5mun", "6 awr, 6mun", "11 awr, 11mun"]
+    },
+    {
+      "key": "brief_list_2_5",
+      "kind": "value",
+      "value": ["1mun, 1 eil", "2mun, 2 eil", "3mun, 3 eil", "5mun, 5 eil", "6mun, 6 eil", "11mun, 11 eil"]
+    },
+    {
+      "key": "brief_list_3_0",
+      "kind": "value",
+      "value": ["1bl, 1mis, 1ws", "2bl, 2fis, 2ws", "3bl, 3mis, 3ws", "5bl, 6mis", "6bl, 7mis, 1ws", "12bl, 1mis, 2ws"]
+    },
+    {
+      "key": "brief_list_3_1",
+      "kind": "value",
+      "value": ["1mis, 1ws, 1diwrnod", "2fis, 2ws, 2ddiwrnod", "3mis, 3ws, 3diwrnod", "6mis, 1ws, 3diwrnod", "7mis, 2ws, 3diwrnod", "13mis, 3ws, 5diwrnod"]
+    },
+    {
+      "key": "brief_list_3_2",
+      "kind": "value",
+      "value": ["1ws, 1diwrnod, 1 awr", "2ws, 2ddiwrnod, 2 awr", "3ws, 3diwrnod, 3 awr", "5ws, 5diwrnod, 5 awr", "6ws, 6diwrnod, 6 awr", "12ws, 4diwrnod, 11 awr"]
+    },
+    {
+      "key": "brief_list_3_3",
+      "kind": "value",
+      "value": ["1diwrnod, 1 awr, 1mun", "2ddiwrnod, 2 awr, 2mun", "3diwrnod, 3 awr, 3mun", "5diwrnod, 5 awr, 5mun", "6diwrnod, 6 awr, 6mun", "11diwrnod, 11 awr, 11mun"]
+    },
+    {
+      "key": "brief_list_3_4",
+      "kind": "value",
+      "value": ["1 awr, 1mun, 1 eil", "2 awr, 2mun, 2 eil", "3 awr, 3mun, 3 eil", "5 awr, 5mun, 5 eil", "6 awr, 6mun, 6 eil", "11 awr, 11mun, 11 eil"]
+    },
+    {
+      "key": "brief_list_4_0",
+      "kind": "value",
+      "value": ["1bl, 1mis, 1ws, 1diwrnod", "2bl, 2fis, 2ws, 2ddiwrnod", "3bl, 3mis, 3ws, 3diwrnod", "5bl, 6mis, 1ws, 3diwrnod", "6bl, 7mis, 2ws, 3diwrnod", "12bl, 1mis, 3ws, 5diwrnod"]
+    },
+    {
+      "key": "brief_list_4_1",
+      "kind": "value",
+      "value": ["1mis, 1ws, 1diwrnod, 1 awr", "2fis, 2ws, 2ddiwrnod, 2 awr", "3mis, 3ws, 3diwrnod, 3 awr", "6mis, 1ws, 3diwrnod, 5 awr", "7mis, 2ws, 3diwrnod, 6 awr", "13mis, 3ws, 5diwrnod, 11 awr"]
+    },
+    {
+      "key": "brief_list_4_2",
+      "kind": "value",
+      "value": ["1ws, 1diwrnod, 1 awr, 1mun", "2ws, 2ddiwrnod, 2 awr, 2mun", "3ws, 3diwrnod, 3 awr, 3mun", "5ws, 5diwrnod, 5 awr, 5mun", "6ws, 6diwrnod, 6 awr, 6mun", "12ws, 4diwrnod, 11 awr, 11mun"]
+    },
+    {
+      "key": "brief_list_4_3",
+      "kind": "value",
+      "value": ["1diwrnod, 1 awr, 1mun, 1 eil", "2ddiwrnod, 2 awr, 2mun, 2 eil", "3diwrnod, 3 awr, 3mun, 3 eil", "5diwrnod, 5 awr, 5mun, 5 eil", "6diwrnod, 6 awr, 6mun, 6 eil", "11diwrnod, 11 awr, 11mun, 11 eil"]
+    },
+    {
+      "key": "brief_list_5_0",
+      "kind": "value",
+      "value": ["1bl, 1mis, 1ws, 1diwrnod, 1 awr", "2bl, 2fis, 2ws, 2ddiwrnod, 2 awr", "3bl, 3mis, 3ws, 3diwrnod, 3 awr", "5bl, 6mis, 1ws, 3diwrnod, 5 awr", "6bl, 7mis, 2ws, 3diwrnod, 6 awr", "12bl, 1mis, 3ws, 5diwrnod, 11 awr"]
+    },
+    {
+      "key": "brief_list_5_1",
+      "kind": "value",
+      "value": ["1mis, 1ws, 1diwrnod, 1 awr, 1mun", "2fis, 2ws, 2ddiwrnod, 2 awr, 2mun", "3mis, 3ws, 3diwrnod, 3 awr, 3mun", "6mis, 1ws, 3diwrnod, 5 awr, 5mun", "7mis, 2ws, 3diwrnod, 6 awr, 6mun", "13mis, 3ws, 5diwrnod, 11 awr, 11mun"]
+    },
+    {
+      "key": "brief_list_5_2",
+      "kind": "value",
+      "value": ["1ws, 1diwrnod, 1 awr, 1mun, 1 eil", "2ws, 2ddiwrnod, 2 awr, 2mun, 2 eil", "3ws, 3diwrnod, 3 awr, 3mun, 3 eil", "5ws, 5diwrnod, 5 awr, 5mun, 5 eil", "6ws, 6diwrnod, 6 awr, 6mun, 6 eil", "12ws, 4diwrnod, 11 awr, 11mun, 11 eil"]
+    },
+    {
+      "key": "brief_list_6_0",
+      "kind": "value",
+      "value": ["1bl, 1mis, 1ws, 1diwrnod, 1 awr, 1mun", "2bl, 2fis, 2ws, 2ddiwrnod, 2 awr, 2mun", "3bl, 3mis, 3ws, 3diwrnod, 3 awr, 3mun", "5bl, 6mis, 1ws, 3diwrnod, 5 awr, 5mun", "6bl, 7mis, 2ws, 3diwrnod, 6 awr, 6mun", "12bl, 1mis, 3ws, 5diwrnod, 11 awr, 11mun"]
+    },
+    {
+      "key": "brief_list_6_1",
+      "kind": "value",
+      "value": ["1mis, 1ws, 1diwrnod, 1 awr, 1mun, 1 eil", "2fis, 2ws, 2ddiwrnod, 2 awr, 2mun, 2 eil", "3mis, 3ws, 3diwrnod, 3 awr, 3mun, 3 eil", "6mis, 1ws, 3diwrnod, 5 awr, 5mun, 5 eil", "7mis, 2ws, 3diwrnod, 6 awr, 6mun, 6 eil", "13mis, 3ws, 5diwrnod, 11 awr, 11mun, 11 eil"]
+    },
+    {
+      "key": "brief_list_7_0",
+      "kind": "value",
+      "value": ["1bl, 1mis, 1ws, 1diwrnod, 1 awr, 1mun, 1 eil", "2bl, 2fis, 2ws, 2ddiwrnod, 2 awr, 2mun, 2 eil", "3bl, 3mis, 3ws, 3diwrnod, 3 awr, 3mun, 3 eil", "5bl, 6mis, 1ws, 3diwrnod, 5 awr, 5mun, 5 eil", "6bl, 7mis, 2ws, 3diwrnod, 6 awr, 6mun, 6 eil", "12bl, 1mis, 3ws, 5diwrnod, 11 awr, 11mun, 11 eil"]
+    },
+    {
+      "key": "short_single_0",
+      "kind": "value",
+      "value": ["0 bl", "1 bl", "2 bl", "3 bl", "4 bl", "5 bl", "6 bl", "10 bl", "11 bl", "21 bl", "1,001 bl"]
+    },
+    {
+      "key": "short_single_1",
+      "kind": "value",
+      "value": ["0 mis", "1 mis", "2 fis", "3 mis", "4 mis", "5 mis", "6 mis", "10 mis", "11 mis", "21 mis", "1,001 mis"]
+    },
+    {
+      "key": "short_single_2",
+      "kind": "value",
+      "value": ["0 ws", "1 ws", "2 ws", "3 ws", "4 ws", "5 ws", "6 ws", "10 ws", "11 ws", "21 ws", "1,001 ws"]
+    },
+    {
+      "key": "short_single_3",
+      "kind": "value",
+      "value": ["0 diwrnod", "1 diwrnod", "2 ddiwrnod", "3 diwrnod", "4 diwrnod", "5 diwrnod", "6 diwrnod", "10 diwrnod", "11 diwrnod", "21 diwrnod", "1,001 diwrnod"]
+    },
+    {
+      "key": "short_single_4",
+      "kind": "value",
+      "value": ["0 awr", "1 awr", "2 awr", "3 awr", "4 awr", "5 awr", "6 awr", "10 awr", "11 awr", "21 awr", "1,001 awr"]
+    },
+    {
+      "key": "short_single_5",
+      "kind": "value",
+      "value": ["0 mun", "1 mun", "2 mun", "3 mun", "4 mun", "5 mun", "6 mun", "10 mun", "11 mun", "21 mun", "1,001 mun"]
+    },
+    {
+      "key": "short_single_6",
+      "kind": "value",
+      "value": ["0 eil", "1 eil", "2 eil", "3 eil", "4 eil", "5 eil", "6 eil", "10 eil", "11 eil", "21 eil", "1,001 eil"]
+    },
+    {
+      "key": "short_list_2_0",
+      "kind": "value",
+      "value": ["1 bl, 1 mis", "2 bl, 2 fis", "3 bl, 3 mis", "5 bl, 5 mis", "6 bl, 6 mis", "11 bl, 11 mis"]
+    },
+    {
+      "key": "short_list_2_1",
+      "kind": "value",
+      "value": ["1 mis, 1 ws", "2 fis, 2 ws", "3 mis, 3 ws", "6 mis", "7 mis, 1 ws", "13 mis, 2 ws"]
+    },
+    {
+      "key": "short_list_2_2",
+      "kind": "value",
+      "value": ["1 ws, 1 diwrnod", "2 ws, 2 ddiwrnod", "3 ws, 3 diwrnod", "5 ws, 5 diwrnod", "6 ws, 6 diwrnod", "12 ws, 4 diwrnod"]
+    },
+    {
+      "key": "short_list_2_3",
+      "kind": "value",
+      "value": ["1 diwrnod, 1 awr", "2 ddiwrnod, 2 awr", "3 diwrnod, 3 awr", "5 diwrnod, 5 awr", "6 diwrnod, 6 awr", "11 diwrnod, 11 awr"]
+    },
+    {
+      "key": "short_list_2_4",
+      "kind": "value",
+      "value": ["1 awr, 1 mun", "2 awr, 2 mun", "3 awr, 3 mun", "5 awr, 5 mun", "6 awr, 6 mun", "11 awr, 11 mun"]
+    },
+    {
+      "key": "short_list_2_5",
+      "kind": "value",
+      "value": ["1 mun, 1 eil", "2 mun, 2 eil", "3 mun, 3 eil", "5 mun, 5 eil", "6 mun, 6 eil", "11 mun, 11 eil"]
+    },
+    {
+      "key": "short_list_3_0",
+      "kind": "value",
+      "value": ["1 bl, 1 mis, 1 ws", "2 bl, 2 fis, 2 ws", "3 bl, 3 mis, 3 ws", "5 bl, 6 mis", "6 bl, 7 mis, 1 ws", "12 bl, 1 mis, 2 ws"]
+    },
+    {
+      "key": "short_list_3_1",
+      "kind": "value",
+      "value": ["1 mis, 1 ws, 1 diwrnod", "2 fis, 2 ws, 2 ddiwrnod", "3 mis, 3 ws, 3 diwrnod", "6 mis, 1 ws, 3 diwrnod", "7 mis, 2 ws, 3 diwrnod", "13 mis, 3 ws, 5 diwrnod"]
+    },
+    {
+      "key": "short_list_3_2",
+      "kind": "value",
+      "value": ["1 ws, 1 diwrnod, 1 awr", "2 ws, 2 ddiwrnod, 2 awr", "3 ws, 3 diwrnod, 3 awr", "5 ws, 5 diwrnod, 5 awr", "6 ws, 6 diwrnod, 6 awr", "12 ws, 4 diwrnod, 11 awr"]
+    },
+    {
+      "key": "short_list_3_3",
+      "kind": "value",
+      "value": ["1 diwrnod, 1 awr, 1 mun", "2 ddiwrnod, 2 awr, 2 mun", "3 diwrnod, 3 awr, 3 mun", "5 diwrnod, 5 awr, 5 mun", "6 diwrnod, 6 awr, 6 mun", "11 diwrnod, 11 awr, 11 mun"]
+    },
+    {
+      "key": "short_list_3_4",
+      "kind": "value",
+      "value": ["1 awr, 1 mun, 1 eil", "2 awr, 2 mun, 2 eil", "3 awr, 3 mun, 3 eil", "5 awr, 5 mun, 5 eil", "6 awr, 6 mun, 6 eil", "11 awr, 11 mun, 11 eil"]
+    },
+    {
+      "key": "short_list_4_0",
+      "kind": "value",
+      "value": ["1 bl, 1 mis, 1 ws, 1 diwrnod", "2 bl, 2 fis, 2 ws, 2 ddiwrnod", "3 bl, 3 mis, 3 ws, 3 diwrnod", "5 bl, 6 mis, 1 ws, 3 diwrnod", "6 bl, 7 mis, 2 ws, 3 diwrnod", "12 bl, 1 mis, 3 ws, 5 diwrnod"]
+    },
+    {
+      "key": "short_list_4_1",
+      "kind": "value",
+      "value": ["1 mis, 1 ws, 1 diwrnod, 1 awr", "2 fis, 2 ws, 2 ddiwrnod, 2 awr", "3 mis, 3 ws, 3 diwrnod, 3 awr", "6 mis, 1 ws, 3 diwrnod, 5 awr", "7 mis, 2 ws, 3 diwrnod, 6 awr", "13 mis, 3 ws, 5 diwrnod, 11 awr"]
+    },
+    {
+      "key": "short_list_4_2",
+      "kind": "value",
+      "value": ["1 ws, 1 diwrnod, 1 awr, 1 mun", "2 ws, 2 ddiwrnod, 2 awr, 2 mun", "3 ws, 3 diwrnod, 3 awr, 3 mun", "5 ws, 5 diwrnod, 5 awr, 5 mun", "6 ws, 6 diwrnod, 6 awr, 6 mun", "12 ws, 4 diwrnod, 11 awr, 11 mun"]
+    },
+    {
+      "key": "short_list_4_3",
+      "kind": "value",
+      "value": ["1 diwrnod, 1 awr, 1 mun, 1 eil", "2 ddiwrnod, 2 awr, 2 mun, 2 eil", "3 diwrnod, 3 awr, 3 mun, 3 eil", "5 diwrnod, 5 awr, 5 mun, 5 eil", "6 diwrnod, 6 awr, 6 mun, 6 eil", "11 diwrnod, 11 awr, 11 mun, 11 eil"]
+    },
+    {
+      "key": "short_list_5_0",
+      "kind": "value",
+      "value": ["1 bl, 1 mis, 1 ws, 1 diwrnod, 1 awr", "2 bl, 2 fis, 2 ws, 2 ddiwrnod, 2 awr", "3 bl, 3 mis, 3 ws, 3 diwrnod, 3 awr", "5 bl, 6 mis, 1 ws, 3 diwrnod, 5 awr", "6 bl, 7 mis, 2 ws, 3 diwrnod, 6 awr", "12 bl, 1 mis, 3 ws, 5 diwrnod, 11 awr"]
+    },
+    {
+      "key": "short_list_5_1",
+      "kind": "value",
+      "value": ["1 mis, 1 ws, 1 diwrnod, 1 awr, 1 mun", "2 fis, 2 ws, 2 ddiwrnod, 2 awr, 2 mun", "3 mis, 3 ws, 3 diwrnod, 3 awr, 3 mun", "6 mis, 1 ws, 3 diwrnod, 5 awr, 5 mun", "7 mis, 2 ws, 3 diwrnod, 6 awr, 6 mun", "13 mis, 3 ws, 5 diwrnod, 11 awr, 11 mun"]
+    },
+    {
+      "key": "short_list_5_2",
+      "kind": "value",
+      "value": ["1 ws, 1 diwrnod, 1 awr, 1 mun, 1 eil", "2 ws, 2 ddiwrnod, 2 awr, 2 mun, 2 eil", "3 ws, 3 diwrnod, 3 awr, 3 mun, 3 eil", "5 ws, 5 diwrnod, 5 awr, 5 mun, 5 eil", "6 ws, 6 diwrnod, 6 awr, 6 mun, 6 eil", "12 ws, 4 diwrnod, 11 awr, 11 mun, 11 eil"]
+    },
+    {
+      "key": "short_list_6_0",
+      "kind": "value",
+      "value": ["1 bl, 1 mis, 1 ws, 1 diwrnod, 1 awr, 1 mun", "2 bl, 2 fis, 2 ws, 2 ddiwrnod, 2 awr, 2 mun", "3 bl, 3 mis, 3 ws, 3 diwrnod, 3 awr, 3 mun", "5 bl, 6 mis, 1 ws, 3 diwrnod, 5 awr, 5 mun", "6 bl, 7 mis, 2 ws, 3 diwrnod, 6 awr, 6 mun", "12 bl, 1 mis, 3 ws, 5 diwrnod, 11 awr, 11 mun"]
+    },
+    {
+      "key": "short_list_6_1",
+      "kind": "value",
+      "value": ["1 mis, 1 ws, 1 diwrnod, 1 awr, 1 mun, 1 eil", "2 fis, 2 ws, 2 ddiwrnod, 2 awr, 2 mun, 2 eil", "3 mis, 3 ws, 3 diwrnod, 3 awr, 3 mun, 3 eil", "6 mis, 1 ws, 3 diwrnod, 5 awr, 5 mun, 5 eil", "7 mis, 2 ws, 3 diwrnod, 6 awr, 6 mun, 6 eil", "13 mis, 3 ws, 5 diwrnod, 11 awr, 11 mun, 11 eil"]
+    },
+    {
+      "key": "short_list_7_0",
+      "kind": "value",
+      "value": ["1 bl, 1 mis, 1 ws, 1 diwrnod, 1 awr, 1 mun, 1 eil", "2 bl, 2 fis, 2 ws, 2 ddiwrnod, 2 awr, 2 mun, 2 eil", "3 bl, 3 mis, 3 ws, 3 diwrnod, 3 awr, 3 mun, 3 eil", "5 bl, 6 mis, 1 ws, 3 diwrnod, 5 awr, 5 mun, 5 eil", "6 bl, 7 mis, 2 ws, 3 diwrnod, 6 awr, 6 mun, 6 eil", "12 bl, 1 mis, 3 ws, 5 diwrnod, 11 awr, 11 mun, 11 eil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72eb91b1958d9496e90ed9bd4d8565bc11d1071cd0f05e71f0cec7400b68b313"
+}

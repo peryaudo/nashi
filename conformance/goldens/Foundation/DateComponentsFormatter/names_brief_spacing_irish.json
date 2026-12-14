@@ -1,0 +1,288 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/names_brief_spacing_irish",
+  "records": [
+    {
+      "key": "brief_single_0",
+      "kind": "value",
+      "value": ["0 bl", "1 bl", "2 bl", "3 bl", "4 bl", "5 bl", "6 bl", "10 bl", "11 bl", "21 bl", "1,001 bl"]
+    },
+    {
+      "key": "brief_single_1",
+      "kind": "value",
+      "value": ["0 m", "1 mí", "2 mí", "3 mí", "4 mí", "5 mí", "6 mí", "10 mí", "11 m", "21 m", "1,001 m"]
+    },
+    {
+      "key": "brief_single_2",
+      "kind": "value",
+      "value": ["0 scht", "1 scht", "2 scht", "3 scht", "4 scht", "5 scht", "6 scht", "10 scht", "11 scht", "21 scht", "1,001 scht"]
+    },
+    {
+      "key": "brief_single_3",
+      "kind": "value",
+      "value": ["0 lá", "1 lá", "2 lá", "3 lá", "4 lá", "5 lá", "6 lá", "10 lá", "11 lá", "21 lá", "1,001 lá"]
+    },
+    {
+      "key": "brief_single_4",
+      "kind": "value",
+      "value": ["0 u", "1 u", "2 u", "3 u", "4 u", "5 u", "6 u", "10 u", "11 u", "21 u", "1,001 u"]
+    },
+    {
+      "key": "brief_single_5",
+      "kind": "value",
+      "value": ["0 nóim", "1 nóim", "2 nóim", "3 nóim", "4 nóim", "5 nóim", "6 nóim", "10 nóim", "11 nóim", "21 nóim", "1,001 nóim"]
+    },
+    {
+      "key": "brief_single_6",
+      "kind": "value",
+      "value": ["0 soic", "1 soic", "2 soic", "3 soic", "4 soic", "5 soic", "6 soic", "10 soic", "11 soic", "21 soic", "1,001 soic"]
+    },
+    {
+      "key": "brief_list_2_0",
+      "kind": "value",
+      "value": ["1 bl 1 mí", "2 bl 2 mí", "3 bl 3 mí", "5 bl 5 mí", "6 bl 6 mí", "11 bl 11 m"]
+    },
+    {
+      "key": "brief_list_2_1",
+      "kind": "value",
+      "value": ["1 mí 1 scht", "2 mí 2 scht", "3 mí 3 scht", "6 mí", "7 mí 1 scht", "13 m 2 scht"]
+    },
+    {
+      "key": "brief_list_2_2",
+      "kind": "value",
+      "value": ["1 scht 1 lá", "2 scht 2 lá", "3 scht 3 lá", "5 scht 5 lá", "6 scht 6 lá", "12 scht 4 lá"]
+    },
+    {
+      "key": "brief_list_2_3",
+      "kind": "value",
+      "value": ["1 lá 1 u", "2 lá 2 u", "3 lá 3 u", "5 lá 5 u", "6 lá 6 u", "11 lá 11 u"]
+    },
+    {
+      "key": "brief_list_2_4",
+      "kind": "value",
+      "value": ["1 u 1 nóim", "2 u 2 nóim", "3 u 3 nóim", "5 u 5 nóim", "6 u 6 nóim", "11 u 11 nóim"]
+    },
+    {
+      "key": "brief_list_2_5",
+      "kind": "value",
+      "value": ["1 nóim 1 soic", "2 nóim 2 soic", "3 nóim 3 soic", "5 nóim 5 soic", "6 nóim 6 soic", "11 nóim 11 soic"]
+    },
+    {
+      "key": "brief_list_3_0",
+      "kind": "value",
+      "value": ["1 bl 1 mí 1 scht", "2 bl 2 mí 2 scht", "3 bl 3 mí 3 scht", "5 bl 6 mí", "6 bl 7 mí 1 scht", "12 bl 1 mí 2 scht"]
+    },
+    {
+      "key": "brief_list_3_1",
+      "kind": "value",
+      "value": ["1 mí 1 scht 1 lá", "2 mí 2 scht 2 lá", "3 mí 3 scht 3 lá", "6 mí 1 scht 3 lá", "7 mí 2 scht 3 lá", "13 m 3 scht 5 lá"]
+    },
+    {
+      "key": "brief_list_3_2",
+      "kind": "value",
+      "value": ["1 scht 1 lá 1 u", "2 scht 2 lá 2 u", "3 scht 3 lá 3 u", "5 scht 5 lá 5 u", "6 scht 6 lá 6 u", "12 scht 4 lá 11 u"]
+    },
+    {
+      "key": "brief_list_3_3",
+      "kind": "value",
+      "value": ["1 lá 1 u 1 nóim", "2 lá 2 u 2 nóim", "3 lá 3 u 3 nóim", "5 lá 5 u 5 nóim", "6 lá 6 u 6 nóim", "11 lá 11 u 11 nóim"]
+    },
+    {
+      "key": "brief_list_3_4",
+      "kind": "value",
+      "value": ["1 u 1 nóim 1 soic", "2 u 2 nóim 2 soic", "3 u 3 nóim 3 soic", "5 u 5 nóim 5 soic", "6 u 6 nóim 6 soic", "11 u 11 nóim 11 soic"]
+    },
+    {
+      "key": "brief_list_4_0",
+      "kind": "value",
+      "value": ["1 bl 1 mí 1 scht 1 lá", "2 bl 2 mí 2 scht 2 lá", "3 bl 3 mí 3 scht 3 lá", "5 bl 6 mí 1 scht 3 lá", "6 bl 7 mí 2 scht 3 lá", "12 bl 1 mí 3 scht 5 lá"]
+    },
+    {
+      "key": "brief_list_4_1",
+      "kind": "value",
+      "value": ["1 mí 1 scht 1 lá 1 u", "2 mí 2 scht 2 lá 2 u", "3 mí 3 scht 3 lá 3 u", "6 mí 1 scht 3 lá 5 u", "7 mí 2 scht 3 lá 6 u", "13 m 3 scht 5 lá 11 u"]
+    },
+    {
+      "key": "brief_list_4_2",
+      "kind": "value",
+      "value": ["1 scht 1 lá 1 u 1 nóim", "2 scht 2 lá 2 u 2 nóim", "3 scht 3 lá 3 u 3 nóim", "5 scht 5 lá 5 u 5 nóim", "6 scht 6 lá 6 u 6 nóim", "12 scht 4 lá 11 u 11 nóim"]
+    },
+    {
+      "key": "brief_list_4_3",
+      "kind": "value",
+      "value": ["1 lá 1 u 1 nóim 1 soic", "2 lá 2 u 2 nóim 2 soic", "3 lá 3 u 3 nóim 3 soic", "5 lá 5 u 5 nóim 5 soic", "6 lá 6 u 6 nóim 6 soic", "11 lá 11 u 11 nóim 11 soic"]
+    },
+    {
+      "key": "brief_list_5_0",
+      "kind": "value",
+      "value": ["1 bl 1 mí 1 scht 1 lá 1 u", "2 bl 2 mí 2 scht 2 lá 2 u", "3 bl 3 mí 3 scht 3 lá 3 u", "5 bl 6 mí 1 scht 3 lá 5 u", "6 bl 7 mí 2 scht 3 lá 6 u", "12 bl 1 mí 3 scht 5 lá 11 u"]
+    },
+    {
+      "key": "brief_list_5_1",
+      "kind": "value",
+      "value": ["1 mí 1 scht 1 lá 1 u 1 nóim", "2 mí 2 scht 2 lá 2 u 2 nóim", "3 mí 3 scht 3 lá 3 u 3 nóim", "6 mí 1 scht 3 lá 5 u 5 nóim", "7 mí 2 scht 3 lá 6 u 6 nóim", "13 m 3 scht 5 lá 11 u 11 nóim"]
+    },
+    {
+      "key": "brief_list_5_2",
+      "kind": "value",
+      "value": ["1 scht 1 lá 1 u 1 nóim 1 soic", "2 scht 2 lá 2 u 2 nóim 2 soic", "3 scht 3 lá 3 u 3 nóim 3 soic", "5 scht 5 lá 5 u 5 nóim 5 soic", "6 scht 6 lá 6 u 6 nóim 6 soic", "12 scht 4 lá 11 u 11 nóim 11 soic"]
+    },
+    {
+      "key": "brief_list_6_0",
+      "kind": "value",
+      "value": ["1 bl 1 mí 1 scht 1 lá 1 u 1 nóim", "2 bl 2 mí 2 scht 2 lá 2 u 2 nóim", "3 bl 3 mí 3 scht 3 lá 3 u 3 nóim", "5 bl 6 mí 1 scht 3 lá 5 u 5 nóim", "6 bl 7 mí 2 scht 3 lá 6 u 6 nóim", "12 bl 1 mí 3 scht 5 lá 11 u 11 nóim"]
+    },
+    {
+      "key": "brief_list_6_1",
+      "kind": "value",
+      "value": ["1 mí 1 scht 1 lá 1 u 1 nóim 1 soic", "2 mí 2 scht 2 lá 2 u 2 nóim 2 soic", "3 mí 3 scht 3 lá 3 u 3 nóim 3 soic", "6 mí 1 scht 3 lá 5 u 5 nóim 5 soic", "7 mí 2 scht 3 lá 6 u 6 nóim 6 soic", "13 m 3 scht 5 lá 11 u 11 nóim 11 soic"]
+    },
+    {
+      "key": "brief_list_7_0",
+      "kind": "value",
+      "value": ["1 bl 1 mí 1 scht 1 lá 1 u 1 nóim 1 soic", "2 bl 2 mí 2 scht 2 lá 2 u 2 nóim 2 soic", "3 bl 3 mí 3 scht 3 lá 3 u 3 nóim 3 soic", "5 bl 6 mí 1 scht 3 lá 5 u 5 nóim 5 soic", "6 bl 7 mí 2 scht 3 lá 6 u 6 nóim 6 soic", "12 bl 1 mí 3 scht 5 lá 11 u 11 nóim 11 soic"]
+    },
+    {
+      "key": "short_single_0",
+      "kind": "value",
+      "value": ["0 bl", "1 bl", "2 bl", "3 bl", "4 bl", "5 bl", "6 bl", "10 bl", "11 bl", "21 bl", "1,001 bl"]
+    },
+    {
+      "key": "short_single_1",
+      "kind": "value",
+      "value": ["0 m", "1 mí", "2 mí", "3 mí", "4 mí", "5 mí", "6 mí", "10 mí", "11 m", "21 m", "1,001 m"]
+    },
+    {
+      "key": "short_single_2",
+      "kind": "value",
+      "value": ["0 scht", "1 scht", "2 scht", "3 scht", "4 scht", "5 scht", "6 scht", "10 scht", "11 scht", "21 scht", "1,001 scht"]
+    },
+    {
+      "key": "short_single_3",
+      "kind": "value",
+      "value": ["0 lá", "1 lá", "2 lá", "3 lá", "4 lá", "5 lá", "6 lá", "10 lá", "11 lá", "21 lá", "1,001 lá"]
+    },
+    {
+      "key": "short_single_4",
+      "kind": "value",
+      "value": ["0 u", "1 u", "2 u", "3 u", "4 u", "5 u", "6 u", "10 u", "11 u", "21 u", "1,001 u"]
+    },
+    {
+      "key": "short_single_5",
+      "kind": "value",
+      "value": ["0 nóim", "1 nóim", "2 nóim", "3 nóim", "4 nóim", "5 nóim", "6 nóim", "10 nóim", "11 nóim", "21 nóim", "1,001 nóim"]
+    },
+    {
+      "key": "short_single_6",
+      "kind": "value",
+      "value": ["0 soic", "1 soic", "2 soic", "3 soic", "4 soic", "5 soic", "6 soic", "10 soic", "11 soic", "21 soic", "1,001 soic"]
+    },
+    {
+      "key": "short_list_2_0",
+      "kind": "value",
+      "value": ["1 bl, 1 mí", "2 bl, 2 mí", "3 bl, 3 mí", "5 bl, 5 mí", "6 bl, 6 mí", "11 bl, 11 m"]
+    },
+    {
+      "key": "short_list_2_1",
+      "kind": "value",
+      "value": ["1 mí, 1 scht", "2 mí, 2 scht", "3 mí, 3 scht", "6 mí", "7 mí, 1 scht", "13 m, 2 scht"]
+    },
+    {
+      "key": "short_list_2_2",
+      "kind": "value",
+      "value": ["1 scht, 1 lá", "2 scht, 2 lá", "3 scht, 3 lá", "5 scht, 5 lá", "6 scht, 6 lá", "12 scht, 4 lá"]
+    },
+    {
+      "key": "short_list_2_3",
+      "kind": "value",
+      "value": ["1 lá, 1 u", "2 lá, 2 u", "3 lá, 3 u", "5 lá, 5 u", "6 lá, 6 u", "11 lá, 11 u"]
+    },
+    {
+      "key": "short_list_2_4",
+      "kind": "value",
+      "value": ["1 u, 1 nóim", "2 u, 2 nóim", "3 u, 3 nóim", "5 u, 5 nóim", "6 u, 6 nóim", "11 u, 11 nóim"]
+    },
+    {
+      "key": "short_list_2_5",
+      "kind": "value",
+      "value": ["1 nóim, 1 soic", "2 nóim, 2 soic", "3 nóim, 3 soic", "5 nóim, 5 soic", "6 nóim, 6 soic", "11 nóim, 11 soic"]
+    },
+    {
+      "key": "short_list_3_0",
+      "kind": "value",
+      "value": ["1 bl, 1 mí, 1 scht", "2 bl, 2 mí, 2 scht", "3 bl, 3 mí, 3 scht", "5 bl, 6 mí", "6 bl, 7 mí, 1 scht", "12 bl, 1 mí, 2 scht"]
+    },
+    {
+      "key": "short_list_3_1",
+      "kind": "value",
+      "value": ["1 mí, 1 scht, 1 lá", "2 mí, 2 scht, 2 lá", "3 mí, 3 scht, 3 lá", "6 mí, 1 scht, 3 lá", "7 mí, 2 scht, 3 lá", "13 m, 3 scht, 5 lá"]
+    },
+    {
+      "key": "short_list_3_2",
+      "kind": "value",
+      "value": ["1 scht, 1 lá, 1 u", "2 scht, 2 lá, 2 u", "3 scht, 3 lá, 3 u", "5 scht, 5 lá, 5 u", "6 scht, 6 lá, 6 u", "12 scht, 4 lá, 11 u"]
+    },
+    {
+      "key": "short_list_3_3",
+      "kind": "value",
+      "value": ["1 lá, 1 u, 1 nóim", "2 lá, 2 u, 2 nóim", "3 lá, 3 u, 3 nóim", "5 lá, 5 u, 5 nóim", "6 lá, 6 u, 6 nóim", "11 lá, 11 u, 11 nóim"]
+    },
+    {
+      "key": "short_list_3_4",
+      "kind": "value",
+      "value": ["1 u, 1 nóim, 1 soic", "2 u, 2 nóim, 2 soic", "3 u, 3 nóim, 3 soic", "5 u, 5 nóim, 5 soic", "6 u, 6 nóim, 6 soic", "11 u, 11 nóim, 11 soic"]
+    },
+    {
+      "key": "short_list_4_0",
+      "kind": "value",
+      "value": ["1 bl, 1 mí, 1 scht, 1 lá", "2 bl, 2 mí, 2 scht, 2 lá", "3 bl, 3 mí, 3 scht, 3 lá", "5 bl, 6 mí, 1 scht, 3 lá", "6 bl, 7 mí, 2 scht, 3 lá", "12 bl, 1 mí, 3 scht, 5 lá"]
+    },
+    {
+      "key": "short_list_4_1",
+      "kind": "value",
+      "value": ["1 mí, 1 scht, 1 lá, 1 u", "2 mí, 2 scht, 2 lá, 2 u", "3 mí, 3 scht, 3 lá, 3 u", "6 mí, 1 scht, 3 lá, 5 u", "7 mí, 2 scht, 3 lá, 6 u", "13 m, 3 scht, 5 lá, 11 u"]
+    },
+    {
+      "key": "short_list_4_2",
+      "kind": "value",
+      "value": ["1 scht, 1 lá, 1 u, 1 nóim", "2 scht, 2 lá, 2 u, 2 nóim", "3 scht, 3 lá, 3 u, 3 nóim", "5 scht, 5 lá, 5 u, 5 nóim", "6 scht, 6 lá, 6 u, 6 nóim", "12 scht, 4 lá, 11 u, 11 nóim"]
+    },
+    {
+      "key": "short_list_4_3",
+      "kind": "value",
+      "value": ["1 lá, 1 u, 1 nóim, 1 soic", "2 lá, 2 u, 2 nóim, 2 soic", "3 lá, 3 u, 3 nóim, 3 soic", "5 lá, 5 u, 5 nóim, 5 soic", "6 lá, 6 u, 6 nóim, 6 soic", "11 lá, 11 u, 11 nóim, 11 soic"]
+    },
+    {
+      "key": "short_list_5_0",
+      "kind": "value",
+      "value": ["1 bl, 1 mí, 1 scht, 1 lá, 1 u", "2 bl, 2 mí, 2 scht, 2 lá, 2 u", "3 bl, 3 mí, 3 scht, 3 lá, 3 u", "5 bl, 6 mí, 1 scht, 3 lá, 5 u", "6 bl, 7 mí, 2 scht, 3 lá, 6 u", "12 bl, 1 mí, 3 scht, 5 lá, 11 u"]
+    },
+    {
+      "key": "short_list_5_1",
+      "kind": "value",
+      "value": ["1 mí, 1 scht, 1 lá, 1 u, 1 nóim", "2 mí, 2 scht, 2 lá, 2 u, 2 nóim", "3 mí, 3 scht, 3 lá, 3 u, 3 nóim", "6 mí, 1 scht, 3 lá, 5 u, 5 nóim", "7 mí, 2 scht, 3 lá, 6 u, 6 nóim", "13 m, 3 scht, 5 lá, 11 u, 11 nóim"]
+    },
+    {
+      "key": "short_list_5_2",
+      "kind": "value",
+      "value": ["1 scht, 1 lá, 1 u, 1 nóim, 1 soic", "2 scht, 2 lá, 2 u, 2 nóim, 2 soic", "3 scht, 3 lá, 3 u, 3 nóim, 3 soic", "5 scht, 5 lá, 5 u, 5 nóim, 5 soic", "6 scht, 6 lá, 6 u, 6 nóim, 6 soic", "12 scht, 4 lá, 11 u, 11 nóim, 11 soic"]
+    },
+    {
+      "key": "short_list_6_0",
+      "kind": "value",
+      "value": ["1 bl, 1 mí, 1 scht, 1 lá, 1 u, 1 nóim", "2 bl, 2 mí, 2 scht, 2 lá, 2 u, 2 nóim", "3 bl, 3 mí, 3 scht, 3 lá, 3 u, 3 nóim", "5 bl, 6 mí, 1 scht, 3 lá, 5 u, 5 nóim", "6 bl, 7 mí, 2 scht, 3 lá, 6 u, 6 nóim", "12 bl, 1 mí, 3 scht, 5 lá, 11 u, 11 nóim"]
+    },
+    {
+      "key": "short_list_6_1",
+      "kind": "value",
+      "value": ["1 mí, 1 scht, 1 lá, 1 u, 1 nóim, 1 soic", "2 mí, 2 scht, 2 lá, 2 u, 2 nóim, 2 soic", "3 mí, 3 scht, 3 lá, 3 u, 3 nóim, 3 soic", "6 mí, 1 scht, 3 lá, 5 u, 5 nóim, 5 soic", "7 mí, 2 scht, 3 lá, 6 u, 6 nóim, 6 soic", "13 m, 3 scht, 5 lá, 11 u, 11 nóim, 11 soic"]
+    },
+    {
+      "key": "short_list_7_0",
+      "kind": "value",
+      "value": ["1 bl, 1 mí, 1 scht, 1 lá, 1 u, 1 nóim, 1 soic", "2 bl, 2 mí, 2 scht, 2 lá, 2 u, 2 nóim, 2 soic", "3 bl, 3 mí, 3 scht, 3 lá, 3 u, 3 nóim, 3 soic", "5 bl, 6 mí, 1 scht, 3 lá, 5 u, 5 nóim, 5 soic", "6 bl, 7 mí, 2 scht, 3 lá, 6 u, 6 nóim, 6 soic", "12 bl, 1 mí, 3 scht, 5 lá, 11 u, 11 nóim, 11 soic"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f55194b90a86e417ad024299f96f1a8675c7b649d0aacd9c66a0ead1437a8edf"
+}

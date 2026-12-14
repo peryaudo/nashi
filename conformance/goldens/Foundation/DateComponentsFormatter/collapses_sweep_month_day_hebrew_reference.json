@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_sweep_month_day_hebrew_reference",
+  "records": [
+    {
+      "key": "1_1_monthLengths",
+      "kind": "value",
+      "value": [30, 29]
+    },
+    {
+      "key": "1_1_uncollapsed",
+      "kind": "value",
+      "value": ["25d", "26d", "27d", "28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "2mo", "2mo 1d", "2mo 2d", "2mo 3d", "2mo 4d", "2mo 5d", "2mo 6d"]
+    },
+    {
+      "key": "1_1_collapsed",
+      "kind": "value",
+      "value": ["25d", "26d", "27d", "28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "58d", "2mo", "2mo 1d", "2mo 2d", "2mo 3d", "2mo 4d", "2mo 5d", "2mo 6d"]
+    },
+    {
+      "key": "1_15_monthLengths",
+      "kind": "value",
+      "value": [30, 29]
+    },
+    {
+      "key": "1_15_uncollapsed",
+      "kind": "value",
+      "value": ["25d", "26d", "27d", "28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "2mo", "2mo 1d", "2mo 2d", "2mo 3d", "2mo 4d", "2mo 5d", "2mo 6d"]
+    },
+    {
+      "key": "1_15_collapsed",
+      "kind": "value",
+      "value": ["25d", "26d", "27d", "28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "58d", "2mo", "2mo 1d", "2mo 2d", "2mo 3d", "2mo 4d", "2mo 5d", "2mo 6d"]
+    },
+    {
+      "key": "2_1_monthLengths",
+      "kind": "value",
+      "value": [29, 29]
+    },
+    {
+      "key": "2_1_uncollapsed",
+      "kind": "value",
+      "value": ["25d", "26d", "27d", "28d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "2mo", "2mo 1d", "2mo 2d", "2mo 3d", "2mo 4d", "2mo 5d", "2mo 6d", "2mo 7d"]
+    },
+    {
+      "key": "2_1_collapsed",
+      "kind": "value",
+      "value": ["25d", "26d", "27d", "28d", "1mo", "30d", "31d", "32d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "57d", "2mo", "2mo 1d", "2mo 2d", "2mo 3d", "2mo 4d", "2mo 5d", "2mo 6d", "2mo 7d"]
+    },
+    {
+      "key": "2_15_monthLengths",
+      "kind": "value",
+      "value": [29, 29]
+    },
+    {
+      "key": "2_15_uncollapsed",
+      "kind": "value",
+      "value": ["25d", "26d", "27d", "28d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "2mo", "2mo 1d", "2mo 2d", "2mo 3d", "2mo 4d", "2mo 5d", "2mo 6d", "2mo 7d"]
+    },
+    {
+      "key": "2_15_collapsed",
+      "kind": "value",
+      "value": ["25d", "26d", "27d", "28d", "1mo", "30d", "31d", "32d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "57d", "2mo", "2mo 1d", "2mo 2d", "2mo 3d", "2mo 4d", "2mo 5d", "2mo 6d", "2mo 7d"]
+    },
+    {
+      "key": "4_1_monthLengths",
+      "kind": "value",
+      "value": [29, 30]
+    },
+    {
+      "key": "4_1_uncollapsed",
+      "kind": "value",
+      "value": ["25d", "26d", "27d", "28d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d", "2mo 2d", "2mo 3d", "2mo 4d", "2mo 5d", "2mo 6d"]
+    },
+    {
+      "key": "4_1_collapsed",
+      "kind": "value",
+      "value": ["25d", "26d", "27d", "28d", "1mo", "30d", "31d", "32d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "58d", "2mo", "2mo 1d", "2mo 2d", "2mo 3d", "2mo 4d", "2mo 5d", "2mo 6d"]
+    },
+    {
+      "key": "4_15_monthLengths",
+      "kind": "value",
+      "value": [29, 30]
+    },
+    {
+      "key": "4_15_uncollapsed",
+      "kind": "value",
+      "value": ["25d", "26d", "27d", "28d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d", "2mo 2d", "2mo 3d", "2mo 4d", "2mo 5d", "2mo 6d"]
+    },
+    {
+      "key": "4_15_collapsed",
+      "kind": "value",
+      "value": ["25d", "26d", "27d", "28d", "1mo", "30d", "31d", "32d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "58d", "2mo", "2mo 1d", "2mo 2d", "2mo 3d", "2mo 4d", "2mo 5d", "2mo 6d"]
+    },
+    {
+      "key": "5_1_monthLengths",
+      "kind": "value",
+      "value": [30, 30]
+    },
+    {
+      "key": "5_1_uncollapsed",
+      "kind": "value",
+      "value": ["25d", "26d", "27d", "28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d", "2mo 2d", "2mo 3d", "2mo 4d", "2mo 5d"]
+    },
+    {
+      "key": "5_1_collapsed",
+      "kind": "value",
+      "value": ["25d", "26d", "27d", "28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d", "2mo", "2mo 1d", "2mo 2d", "2mo 3d", "2mo 4d", "2mo 5d"]
+    },
+    {
+      "key": "5_15_monthLengths",
+      "kind": "value",
+      "value": [30, 30]
+    },
+    {
+      "key": "5_15_uncollapsed",
+      "kind": "value",
+      "value": ["25d", "26d", "27d", "28d", "29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d", "2mo 2d", "2mo 3d", "2mo 4d", "2mo 5d"]
+    },
+    {
+      "key": "5_15_collapsed",
+      "kind": "value",
+      "value": ["25d", "26d", "27d", "28d", "29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "58d", "59d", "2mo", "2mo 1d", "2mo 2d", "2mo 3d", "2mo 4d", "2mo 5d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a900b5a047246cb25f3d2a5599e848be138929ddff72e378eea0d1bfdf70014c"
+}

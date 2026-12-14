@@ -1,0 +1,288 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/names_brief_spacing_filipino",
+  "records": [
+    {
+      "key": "brief_single_0",
+      "kind": "value",
+      "value": ["0taon", "1taon", "2taon", "3taon", "4taon", "5taon", "6taon", "10taon", "11taon", "21taon", "1,001taon"]
+    },
+    {
+      "key": "brief_single_1",
+      "kind": "value",
+      "value": ["0 buwan", "1 buwan", "2 buwan", "3 buwan", "4 buwan", "5 buwan", "6 buwan", "10 buwan", "11 buwan", "21 buwan", "1,001 buwan"]
+    },
+    {
+      "key": "brief_single_2",
+      "kind": "value",
+      "value": ["0linggo", "1linggo", "2linggo", "3linggo", "4nalinggo", "5linggo", "6nalinggo", "10linggo", "11linggo", "21linggo", "1,001linggo"]
+    },
+    {
+      "key": "brief_single_3",
+      "kind": "value",
+      "value": ["0 araw", "1 araw", "2 araw", "3 araw", "4 araw", "5 araw", "6 araw", "10 araw", "11 araw", "21 araw", "1,001 araw"]
+    },
+    {
+      "key": "brief_single_4",
+      "kind": "value",
+      "value": ["0 oras", "1 oras", "2 oras", "3 oras", "4 na oras", "5 oras", "6 na oras", "10 oras", "11 oras", "21 oras", "1,001 oras"]
+    },
+    {
+      "key": "brief_single_5",
+      "kind": "value",
+      "value": ["0min.", "1min.", "2min.", "3min.", "4min.", "5min.", "6min.", "10min.", "11min.", "21min.", "1,001min."]
+    },
+    {
+      "key": "brief_single_6",
+      "kind": "value",
+      "value": ["0seg.", "1seg.", "2seg.", "3seg.", "4seg.", "5seg.", "6seg.", "10seg.", "11seg.", "21seg.", "1,001seg."]
+    },
+    {
+      "key": "brief_list_2_0",
+      "kind": "value",
+      "value": ["1taon 1 buwan", "2taon 2 buwan", "3taon 3 buwan", "5taon 5 buwan", "6taon 6 buwan", "11taon 11 buwan"]
+    },
+    {
+      "key": "brief_list_2_1",
+      "kind": "value",
+      "value": ["1 buwan 1linggo", "2 buwan 2linggo", "3 buwan 3linggo", "6 buwan", "7 buwan 1linggo", "13 buwan 2linggo"]
+    },
+    {
+      "key": "brief_list_2_2",
+      "kind": "value",
+      "value": ["1linggo 1 araw", "2linggo 2 araw", "3linggo 3 araw", "5linggo 5 araw", "6nalinggo 6 araw", "12linggo 4 araw"]
+    },
+    {
+      "key": "brief_list_2_3",
+      "kind": "value",
+      "value": ["1 araw 1 oras", "2 araw 2 oras", "3 araw 3 oras", "5 araw 5 oras", "6 araw 6 na oras", "11 araw 11 oras"]
+    },
+    {
+      "key": "brief_list_2_4",
+      "kind": "value",
+      "value": ["1 oras 1min.", "2 oras 2min.", "3 oras 3min.", "5 oras 5min.", "6 na oras 6min.", "11 oras 11min."]
+    },
+    {
+      "key": "brief_list_2_5",
+      "kind": "value",
+      "value": ["1min. 1seg.", "2min. 2seg.", "3min. 3seg.", "5min. 5seg.", "6min. 6seg.", "11min. 11seg."]
+    },
+    {
+      "key": "brief_list_3_0",
+      "kind": "value",
+      "value": ["1taon 1 buwan 1linggo", "2taon 2 buwan 2linggo", "3taon 3 buwan 3linggo", "5taon 6 buwan", "6taon 7 buwan 1linggo", "12taon 1 buwan 2linggo"]
+    },
+    {
+      "key": "brief_list_3_1",
+      "kind": "value",
+      "value": ["1 buwan 1linggo 1 araw", "2 buwan 2linggo 2 araw", "3 buwan 3linggo 3 araw", "6 buwan 1linggo 3 araw", "7 buwan 2linggo 3 araw", "13 buwan 3linggo 5 araw"]
+    },
+    {
+      "key": "brief_list_3_2",
+      "kind": "value",
+      "value": ["1linggo 1 araw 1 oras", "2linggo 2 araw 2 oras", "3linggo 3 araw 3 oras", "5linggo 5 araw 5 oras", "6nalinggo 6 araw 6 na oras", "12linggo 4 araw 11 oras"]
+    },
+    {
+      "key": "brief_list_3_3",
+      "kind": "value",
+      "value": ["1 araw 1 oras 1min.", "2 araw 2 oras 2min.", "3 araw 3 oras 3min.", "5 araw 5 oras 5min.", "6 araw 6 na oras 6min.", "11 araw 11 oras 11min."]
+    },
+    {
+      "key": "brief_list_3_4",
+      "kind": "value",
+      "value": ["1 oras 1min. 1seg.", "2 oras 2min. 2seg.", "3 oras 3min. 3seg.", "5 oras 5min. 5seg.", "6 na oras 6min. 6seg.", "11 oras 11min. 11seg."]
+    },
+    {
+      "key": "brief_list_4_0",
+      "kind": "value",
+      "value": ["1taon 1 buwan 1linggo 1 araw", "2taon 2 buwan 2linggo 2 araw", "3taon 3 buwan 3linggo 3 araw", "5taon 6 buwan 1linggo 3 araw", "6taon 7 buwan 2linggo 3 araw", "12taon 1 buwan 3linggo 5 araw"]
+    },
+    {
+      "key": "brief_list_4_1",
+      "kind": "value",
+      "value": ["1 buwan 1linggo 1 araw 1 oras", "2 buwan 2linggo 2 araw 2 oras", "3 buwan 3linggo 3 araw 3 oras", "6 buwan 1linggo 3 araw 5 oras", "7 buwan 2linggo 3 araw 6 na oras", "13 buwan 3linggo 5 araw 11 oras"]
+    },
+    {
+      "key": "brief_list_4_2",
+      "kind": "value",
+      "value": ["1linggo 1 araw 1 oras 1min.", "2linggo 2 araw 2 oras 2min.", "3linggo 3 araw 3 oras 3min.", "5linggo 5 araw 5 oras 5min.", "6nalinggo 6 araw 6 na oras 6min.", "12linggo 4 araw 11 oras 11min."]
+    },
+    {
+      "key": "brief_list_4_3",
+      "kind": "value",
+      "value": ["1 araw 1 oras 1min. 1seg.", "2 araw 2 oras 2min. 2seg.", "3 araw 3 oras 3min. 3seg.", "5 araw 5 oras 5min. 5seg.", "6 araw 6 na oras 6min. 6seg.", "11 araw 11 oras 11min. 11seg."]
+    },
+    {
+      "key": "brief_list_5_0",
+      "kind": "value",
+      "value": ["1taon 1 buwan 1linggo 1 araw 1 oras", "2taon 2 buwan 2linggo 2 araw 2 oras", "3taon 3 buwan 3linggo 3 araw 3 oras", "5taon 6 buwan 1linggo 3 araw 5 oras", "6taon 7 buwan 2linggo 3 araw 6 na oras", "12taon 1 buwan 3linggo 5 araw 11 oras"]
+    },
+    {
+      "key": "brief_list_5_1",
+      "kind": "value",
+      "value": ["1 buwan 1linggo 1 araw 1 oras 1min.", "2 buwan 2linggo 2 araw 2 oras 2min.", "3 buwan 3linggo 3 araw 3 oras 3min.", "6 buwan 1linggo 3 araw 5 oras 5min.", "7 buwan 2linggo 3 araw 6 na oras 6min.", "13 buwan 3linggo 5 araw 11 oras 11min."]
+    },
+    {
+      "key": "brief_list_5_2",
+      "kind": "value",
+      "value": ["1linggo 1 araw 1 oras 1min. 1seg.", "2linggo 2 araw 2 oras 2min. 2seg.", "3linggo 3 araw 3 oras 3min. 3seg.", "5linggo 5 araw 5 oras 5min. 5seg.", "6nalinggo 6 araw 6 na oras 6min. 6seg.", "12linggo 4 araw 11 oras 11min. 11seg."]
+    },
+    {
+      "key": "brief_list_6_0",
+      "kind": "value",
+      "value": ["1taon 1 buwan 1linggo 1 araw 1 oras 1min.", "2taon 2 buwan 2linggo 2 araw 2 oras 2min.", "3taon 3 buwan 3linggo 3 araw 3 oras 3min.", "5taon 6 buwan 1linggo 3 araw 5 oras 5min.", "6taon 7 buwan 2linggo 3 araw 6 na oras 6min.", "12taon 1 buwan 3linggo 5 araw 11 oras 11min."]
+    },
+    {
+      "key": "brief_list_6_1",
+      "kind": "value",
+      "value": ["1 buwan 1linggo 1 araw 1 oras 1min. 1seg.", "2 buwan 2linggo 2 araw 2 oras 2min. 2seg.", "3 buwan 3linggo 3 araw 3 oras 3min. 3seg.", "6 buwan 1linggo 3 araw 5 oras 5min. 5seg.", "7 buwan 2linggo 3 araw 6 na oras 6min. 6seg.", "13 buwan 3linggo 5 araw 11 oras 11min. 11seg."]
+    },
+    {
+      "key": "brief_list_7_0",
+      "kind": "value",
+      "value": ["1taon 1 buwan 1linggo 1 araw 1 oras 1min. 1seg.", "2taon 2 buwan 2linggo 2 araw 2 oras 2min. 2seg.", "3taon 3 buwan 3linggo 3 araw 3 oras 3min. 3seg.", "5taon 6 buwan 1linggo 3 araw 5 oras 5min. 5seg.", "6taon 7 buwan 2linggo 3 araw 6 na oras 6min. 6seg.", "12taon 1 buwan 3linggo 5 araw 11 oras 11min. 11seg."]
+    },
+    {
+      "key": "short_single_0",
+      "kind": "value",
+      "value": ["0 taon", "1 taon", "2 taon", "3 taon", "4 taon", "5 taon", "6 taon", "10 taon", "11 taon", "21 taon", "1,001 taon"]
+    },
+    {
+      "key": "short_single_1",
+      "kind": "value",
+      "value": ["0 buwan", "1 buwan", "2 buwan", "3 buwan", "4 buwan", "5 buwan", "6 buwan", "10 buwan", "11 buwan", "21 buwan", "1,001 buwan"]
+    },
+    {
+      "key": "short_single_2",
+      "kind": "value",
+      "value": ["0 linggo", "1 linggo", "2 linggo", "3 linggo", "4 na linggo", "5 linggo", "6 na linggo", "10 linggo", "11 linggo", "21 linggo", "1,001 linggo"]
+    },
+    {
+      "key": "short_single_3",
+      "kind": "value",
+      "value": ["0 araw", "1 araw", "2 araw", "3 araw", "4 araw", "5 araw", "6 araw", "10 araw", "11 araw", "21 araw", "1,001 araw"]
+    },
+    {
+      "key": "short_single_4",
+      "kind": "value",
+      "value": ["0 oras", "1 oras", "2 oras", "3 oras", "4 na oras", "5 oras", "6 na oras", "10 oras", "11 oras", "21 oras", "1,001 oras"]
+    },
+    {
+      "key": "short_single_5",
+      "kind": "value",
+      "value": ["0 min.", "1 min.", "2 min.", "3 min.", "4 min.", "5 min.", "6 min.", "10 min.", "11 min.", "21 min.", "1,001 min."]
+    },
+    {
+      "key": "short_single_6",
+      "kind": "value",
+      "value": ["0 seg.", "1 seg.", "2 seg.", "3 seg.", "4 seg.", "5 seg.", "6 seg.", "10 seg.", "11 seg.", "21 seg.", "1,001 seg."]
+    },
+    {
+      "key": "short_list_2_0",
+      "kind": "value",
+      "value": ["1 taon, 1 buwan", "2 taon, 2 buwan", "3 taon, 3 buwan", "5 taon, 5 buwan", "6 taon, 6 buwan", "11 taon, 11 buwan"]
+    },
+    {
+      "key": "short_list_2_1",
+      "kind": "value",
+      "value": ["1 buwan, 1 linggo", "2 buwan, 2 linggo", "3 buwan, 3 linggo", "6 buwan", "7 buwan, 1 linggo", "13 buwan, 2 linggo"]
+    },
+    {
+      "key": "short_list_2_2",
+      "kind": "value",
+      "value": ["1 linggo, 1 araw", "2 linggo, 2 araw", "3 linggo, 3 araw", "5 linggo, 5 araw", "6 na linggo, 6 araw", "12 linggo, 4 araw"]
+    },
+    {
+      "key": "short_list_2_3",
+      "kind": "value",
+      "value": ["1 araw, 1 oras", "2 araw, 2 oras", "3 araw, 3 oras", "5 araw, 5 oras", "6 araw, 6 na oras", "11 araw, 11 oras"]
+    },
+    {
+      "key": "short_list_2_4",
+      "kind": "value",
+      "value": ["1 oras, 1 min.", "2 oras, 2 min.", "3 oras, 3 min.", "5 oras, 5 min.", "6 na oras, 6 min.", "11 oras, 11 min."]
+    },
+    {
+      "key": "short_list_2_5",
+      "kind": "value",
+      "value": ["1 min., 1 seg.", "2 min., 2 seg.", "3 min., 3 seg.", "5 min., 5 seg.", "6 min., 6 seg.", "11 min., 11 seg."]
+    },
+    {
+      "key": "short_list_3_0",
+      "kind": "value",
+      "value": ["1 taon, 1 buwan, 1 linggo", "2 taon, 2 buwan, 2 linggo", "3 taon, 3 buwan, 3 linggo", "5 taon, 6 buwan", "6 taon, 7 buwan, 1 linggo", "12 taon, 1 buwan, 2 linggo"]
+    },
+    {
+      "key": "short_list_3_1",
+      "kind": "value",
+      "value": ["1 buwan, 1 linggo, 1 araw", "2 buwan, 2 linggo, 2 araw", "3 buwan, 3 linggo, 3 araw", "6 buwan, 1 linggo, 3 araw", "7 buwan, 2 linggo, 3 araw", "13 buwan, 3 linggo, 5 araw"]
+    },
+    {
+      "key": "short_list_3_2",
+      "kind": "value",
+      "value": ["1 linggo, 1 araw, 1 oras", "2 linggo, 2 araw, 2 oras", "3 linggo, 3 araw, 3 oras", "5 linggo, 5 araw, 5 oras", "6 na linggo, 6 araw, 6 na oras", "12 linggo, 4 araw, 11 oras"]
+    },
+    {
+      "key": "short_list_3_3",
+      "kind": "value",
+      "value": ["1 araw, 1 oras, 1 min.", "2 araw, 2 oras, 2 min.", "3 araw, 3 oras, 3 min.", "5 araw, 5 oras, 5 min.", "6 araw, 6 na oras, 6 min.", "11 araw, 11 oras, 11 min."]
+    },
+    {
+      "key": "short_list_3_4",
+      "kind": "value",
+      "value": ["1 oras, 1 min., 1 seg.", "2 oras, 2 min., 2 seg.", "3 oras, 3 min., 3 seg.", "5 oras, 5 min., 5 seg.", "6 na oras, 6 min., 6 seg.", "11 oras, 11 min., 11 seg."]
+    },
+    {
+      "key": "short_list_4_0",
+      "kind": "value",
+      "value": ["1 taon, 1 buwan, 1 linggo, 1 araw", "2 taon, 2 buwan, 2 linggo, 2 araw", "3 taon, 3 buwan, 3 linggo, 3 araw", "5 taon, 6 buwan, 1 linggo, 3 araw", "6 taon, 7 buwan, 2 linggo, 3 araw", "12 taon, 1 buwan, 3 linggo, 5 araw"]
+    },
+    {
+      "key": "short_list_4_1",
+      "kind": "value",
+      "value": ["1 buwan, 1 linggo, 1 araw, 1 oras", "2 buwan, 2 linggo, 2 araw, 2 oras", "3 buwan, 3 linggo, 3 araw, 3 oras", "6 buwan, 1 linggo, 3 araw, 5 oras", "7 buwan, 2 linggo, 3 araw, 6 na oras", "13 buwan, 3 linggo, 5 araw, 11 oras"]
+    },
+    {
+      "key": "short_list_4_2",
+      "kind": "value",
+      "value": ["1 linggo, 1 araw, 1 oras, 1 min.", "2 linggo, 2 araw, 2 oras, 2 min.", "3 linggo, 3 araw, 3 oras, 3 min.", "5 linggo, 5 araw, 5 oras, 5 min.", "6 na linggo, 6 araw, 6 na oras, 6 min.", "12 linggo, 4 araw, 11 oras, 11 min."]
+    },
+    {
+      "key": "short_list_4_3",
+      "kind": "value",
+      "value": ["1 araw, 1 oras, 1 min., 1 seg.", "2 araw, 2 oras, 2 min., 2 seg.", "3 araw, 3 oras, 3 min., 3 seg.", "5 araw, 5 oras, 5 min., 5 seg.", "6 araw, 6 na oras, 6 min., 6 seg.", "11 araw, 11 oras, 11 min., 11 seg."]
+    },
+    {
+      "key": "short_list_5_0",
+      "kind": "value",
+      "value": ["1 taon, 1 buwan, 1 linggo, 1 araw, 1 oras", "2 taon, 2 buwan, 2 linggo, 2 araw, 2 oras", "3 taon, 3 buwan, 3 linggo, 3 araw, 3 oras", "5 taon, 6 buwan, 1 linggo, 3 araw, 5 oras", "6 taon, 7 buwan, 2 linggo, 3 araw, 6 na oras", "12 taon, 1 buwan, 3 linggo, 5 araw, 11 oras"]
+    },
+    {
+      "key": "short_list_5_1",
+      "kind": "value",
+      "value": ["1 buwan, 1 linggo, 1 araw, 1 oras, 1 min.", "2 buwan, 2 linggo, 2 araw, 2 oras, 2 min.", "3 buwan, 3 linggo, 3 araw, 3 oras, 3 min.", "6 buwan, 1 linggo, 3 araw, 5 oras, 5 min.", "7 buwan, 2 linggo, 3 araw, 6 na oras, 6 min.", "13 buwan, 3 linggo, 5 araw, 11 oras, 11 min."]
+    },
+    {
+      "key": "short_list_5_2",
+      "kind": "value",
+      "value": ["1 linggo, 1 araw, 1 oras, 1 min., 1 seg.", "2 linggo, 2 araw, 2 oras, 2 min., 2 seg.", "3 linggo, 3 araw, 3 oras, 3 min., 3 seg.", "5 linggo, 5 araw, 5 oras, 5 min., 5 seg.", "6 na linggo, 6 araw, 6 na oras, 6 min., 6 seg.", "12 linggo, 4 araw, 11 oras, 11 min., 11 seg."]
+    },
+    {
+      "key": "short_list_6_0",
+      "kind": "value",
+      "value": ["1 taon, 1 buwan, 1 linggo, 1 araw, 1 oras, 1 min.", "2 taon, 2 buwan, 2 linggo, 2 araw, 2 oras, 2 min.", "3 taon, 3 buwan, 3 linggo, 3 araw, 3 oras, 3 min.", "5 taon, 6 buwan, 1 linggo, 3 araw, 5 oras, 5 min.", "6 taon, 7 buwan, 2 linggo, 3 araw, 6 na oras, 6 min.", "12 taon, 1 buwan, 3 linggo, 5 araw, 11 oras, 11 min."]
+    },
+    {
+      "key": "short_list_6_1",
+      "kind": "value",
+      "value": ["1 buwan, 1 linggo, 1 araw, 1 oras, 1 min., 1 seg.", "2 buwan, 2 linggo, 2 araw, 2 oras, 2 min., 2 seg.", "3 buwan, 3 linggo, 3 araw, 3 oras, 3 min., 3 seg.", "6 buwan, 1 linggo, 3 araw, 5 oras, 5 min., 5 seg.", "7 buwan, 2 linggo, 3 araw, 6 na oras, 6 min., 6 seg.", "13 buwan, 3 linggo, 5 araw, 11 oras, 11 min., 11 seg."]
+    },
+    {
+      "key": "short_list_7_0",
+      "kind": "value",
+      "value": ["1 taon, 1 buwan, 1 linggo, 1 araw, 1 oras, 1 min., 1 seg.", "2 taon, 2 buwan, 2 linggo, 2 araw, 2 oras, 2 min., 2 seg.", "3 taon, 3 buwan, 3 linggo, 3 araw, 3 oras, 3 min., 3 seg.", "5 taon, 6 buwan, 1 linggo, 3 araw, 5 oras, 5 min., 5 seg.", "6 taon, 7 buwan, 2 linggo, 3 araw, 6 na oras, 6 min., 6 seg.", "12 taon, 1 buwan, 3 linggo, 5 araw, 11 oras, 11 min., 11 seg."]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0cd0b1bc1cd7932beee7283bc4e2eef6c61a0765f089c254b522622f43c294ac"
+}

@@ -1,0 +1,288 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/names_brief_spacing_hausa",
+  "records": [
+    {
+      "key": "brief_single_0",
+      "kind": "value",
+      "value": ["shkru0", "shkr1", "shkru2", "shkru3", "shkru4", "shkru5", "shkru6", "shkru10", "shkru11", "shkru21", "shkru1,001"]
+    },
+    {
+      "key": "brief_single_1",
+      "kind": "value",
+      "value": ["wtnn0", "wat1", "wtnn2", "wtnn3", "wtnn4", "wtnn5", "wtnn6", "wtnn10", "wtnn11", "wtnn21", "wtnn1,001"]
+    },
+    {
+      "key": "brief_single_2",
+      "kind": "value",
+      "value": ["mkn0", "mk1", "mkn2", "mkn3", "mkn4", "mkn5", "mkn6", "mkn10", "mkn11", "mkn21", "mkn1,001"]
+    },
+    {
+      "key": "brief_single_3",
+      "kind": "value",
+      "value": ["Rnk.0", "rana1", "Rnk.2", "Rnk.3", "Rnk.4", "Rnk.5", "Rnk.6", "Rnk.10", "Rnk.11", "Rnk.21", "Rnk.1,001"]
+    },
+    {
+      "key": "brief_single_4",
+      "kind": "value",
+      "value": ["s0", "s1", "s2", "s3", "s4", "s5", "s6", "s10", "s11", "s21", "s1,001"]
+    },
+    {
+      "key": "brief_single_5",
+      "kind": "value",
+      "value": ["mnt 0", "mnt 1", "mnt 2", "mnt 3", "mnt 4", "mnt 5", "mnt 6", "mnt 10", "mnt 11", "mnt 21", "mnt 1,001"]
+    },
+    {
+      "key": "brief_single_6",
+      "kind": "value",
+      "value": ["d 0", "d 1", "d 2", "d 3", "d 4", "d 5", "d 6", "d 10", "d 11", "d 21", "d 1,001"]
+    },
+    {
+      "key": "brief_list_2_0",
+      "kind": "value",
+      "value": ["shkr1, wat1", "shkru2, wtnn2", "shkru3, wtnn3", "shkru5, wtnn5", "shkru6, wtnn6", "shkru11, wtnn11"]
+    },
+    {
+      "key": "brief_list_2_1",
+      "kind": "value",
+      "value": ["wat1, mk1", "wtnn2, mkn2", "wtnn3, mkn3", "wtnn6", "wtnn7, mk1", "wtnn13, mkn2"]
+    },
+    {
+      "key": "brief_list_2_2",
+      "kind": "value",
+      "value": ["mk1, rana1", "mkn2, Rnk.2", "mkn3, Rnk.3", "mkn5, Rnk.5", "mkn6, Rnk.6", "mkn12, Rnk.4"]
+    },
+    {
+      "key": "brief_list_2_3",
+      "kind": "value",
+      "value": ["rana1, s1", "Rnk.2, s2", "Rnk.3, s3", "Rnk.5, s5", "Rnk.6, s6", "Rnk.11, s11"]
+    },
+    {
+      "key": "brief_list_2_4",
+      "kind": "value",
+      "value": ["s1, mnt 1", "s2, mnt 2", "s3, mnt 3", "s5, mnt 5", "s6, mnt 6", "s11, mnt 11"]
+    },
+    {
+      "key": "brief_list_2_5",
+      "kind": "value",
+      "value": ["mnt 1, d 1", "mnt 2, d 2", "mnt 3, d 3", "mnt 5, d 5", "mnt 6, d 6", "mnt 11, d 11"]
+    },
+    {
+      "key": "brief_list_3_0",
+      "kind": "value",
+      "value": ["shkr1, wat1, mk1", "shkru2, wtnn2, mkn2", "shkru3, wtnn3, mkn3", "shkru5, wtnn6", "shkru6, wtnn7, mk1", "shkru12, wat1, mkn2"]
+    },
+    {
+      "key": "brief_list_3_1",
+      "kind": "value",
+      "value": ["wat1, mk1, rana1", "wtnn2, mkn2, Rnk.2", "wtnn3, mkn3, Rnk.3", "wtnn6, mk1, Rnk.3", "wtnn7, mkn2, Rnk.3", "wtnn13, mkn3, Rnk.5"]
+    },
+    {
+      "key": "brief_list_3_2",
+      "kind": "value",
+      "value": ["mk1, rana1, s1", "mkn2, Rnk.2, s2", "mkn3, Rnk.3, s3", "mkn5, Rnk.5, s5", "mkn6, Rnk.6, s6", "mkn12, Rnk.4, s11"]
+    },
+    {
+      "key": "brief_list_3_3",
+      "kind": "value",
+      "value": ["rana1, s1, mnt 1", "Rnk.2, s2, mnt 2", "Rnk.3, s3, mnt 3", "Rnk.5, s5, mnt 5", "Rnk.6, s6, mnt 6", "Rnk.11, s11, mnt 11"]
+    },
+    {
+      "key": "brief_list_3_4",
+      "kind": "value",
+      "value": ["s1, mnt 1, d 1", "s2, mnt 2, d 2", "s3, mnt 3, d 3", "s5, mnt 5, d 5", "s6, mnt 6, d 6", "s11, mnt 11, d 11"]
+    },
+    {
+      "key": "brief_list_4_0",
+      "kind": "value",
+      "value": ["shkr1, wat1, mk1, rana1", "shkru2, wtnn2, mkn2, Rnk.2", "shkru3, wtnn3, mkn3, Rnk.3", "shkru5, wtnn6, mk1, Rnk.3", "shkru6, wtnn7, mkn2, Rnk.3", "shkru12, wat1, mkn3, Rnk.5"]
+    },
+    {
+      "key": "brief_list_4_1",
+      "kind": "value",
+      "value": ["wat1, mk1, rana1, s1", "wtnn2, mkn2, Rnk.2, s2", "wtnn3, mkn3, Rnk.3, s3", "wtnn6, mk1, Rnk.3, s5", "wtnn7, mkn2, Rnk.3, s6", "wtnn13, mkn3, Rnk.5, s11"]
+    },
+    {
+      "key": "brief_list_4_2",
+      "kind": "value",
+      "value": ["mk1, rana1, s1, mnt 1", "mkn2, Rnk.2, s2, mnt 2", "mkn3, Rnk.3, s3, mnt 3", "mkn5, Rnk.5, s5, mnt 5", "mkn6, Rnk.6, s6, mnt 6", "mkn12, Rnk.4, s11, mnt 11"]
+    },
+    {
+      "key": "brief_list_4_3",
+      "kind": "value",
+      "value": ["rana1, s1, mnt 1, d 1", "Rnk.2, s2, mnt 2, d 2", "Rnk.3, s3, mnt 3, d 3", "Rnk.5, s5, mnt 5, d 5", "Rnk.6, s6, mnt 6, d 6", "Rnk.11, s11, mnt 11, d 11"]
+    },
+    {
+      "key": "brief_list_5_0",
+      "kind": "value",
+      "value": ["shkr1, wat1, mk1, rana1, s1", "shkru2, wtnn2, mkn2, Rnk.2, s2", "shkru3, wtnn3, mkn3, Rnk.3, s3", "shkru5, wtnn6, mk1, Rnk.3, s5", "shkru6, wtnn7, mkn2, Rnk.3, s6", "shkru12, wat1, mkn3, Rnk.5, s11"]
+    },
+    {
+      "key": "brief_list_5_1",
+      "kind": "value",
+      "value": ["wat1, mk1, rana1, s1, mnt 1", "wtnn2, mkn2, Rnk.2, s2, mnt 2", "wtnn3, mkn3, Rnk.3, s3, mnt 3", "wtnn6, mk1, Rnk.3, s5, mnt 5", "wtnn7, mkn2, Rnk.3, s6, mnt 6", "wtnn13, mkn3, Rnk.5, s11, mnt 11"]
+    },
+    {
+      "key": "brief_list_5_2",
+      "kind": "value",
+      "value": ["mk1, rana1, s1, mnt 1, d 1", "mkn2, Rnk.2, s2, mnt 2, d 2", "mkn3, Rnk.3, s3, mnt 3, d 3", "mkn5, Rnk.5, s5, mnt 5, d 5", "mkn6, Rnk.6, s6, mnt 6, d 6", "mkn12, Rnk.4, s11, mnt 11, d 11"]
+    },
+    {
+      "key": "brief_list_6_0",
+      "kind": "value",
+      "value": ["shkr1, wat1, mk1, rana1, s1, mnt 1", "shkru2, wtnn2, mkn2, Rnk.2, s2, mnt 2", "shkru3, wtnn3, mkn3, Rnk.3, s3, mnt 3", "shkru5, wtnn6, mk1, Rnk.3, s5, mnt 5", "shkru6, wtnn7, mkn2, Rnk.3, s6, mnt 6", "shkru12, wat1, mkn3, Rnk.5, s11, mnt 11"]
+    },
+    {
+      "key": "brief_list_6_1",
+      "kind": "value",
+      "value": ["wat1, mk1, rana1, s1, mnt 1, d 1", "wtnn2, mkn2, Rnk.2, s2, mnt 2, d 2", "wtnn3, mkn3, Rnk.3, s3, mnt 3, d 3", "wtnn6, mk1, Rnk.3, s5, mnt 5, d 5", "wtnn7, mkn2, Rnk.3, s6, mnt 6, d 6", "wtnn13, mkn3, Rnk.5, s11, mnt 11, d 11"]
+    },
+    {
+      "key": "brief_list_7_0",
+      "kind": "value",
+      "value": ["shkr1, wat1, mk1, rana1, s1, mnt 1, d 1", "shkru2, wtnn2, mkn2, Rnk.2, s2, mnt 2, d 2", "shkru3, wtnn3, mkn3, Rnk.3, s3, mnt 3, d 3", "shkru5, wtnn6, mk1, Rnk.3, s5, mnt 5, d 5", "shkru6, wtnn7, mkn2, Rnk.3, s6, mnt 6, d 6", "shkru12, wat1, mkn3, Rnk.5, s11, mnt 11, d 11"]
+    },
+    {
+      "key": "short_single_0",
+      "kind": "value",
+      "value": ["shkru 0", "shkr 1", "shkru 2", "shkru 3", "shkru 4", "shkru 5", "shkru 6", "shkru 10", "shkru 11", "shkru 21", "shkru 1,001"]
+    },
+    {
+      "key": "short_single_1",
+      "kind": "value",
+      "value": ["wtnn 0", "wat 1", "wtnn 2", "wtnn 3", "wtnn 4", "wtnn 5", "wtnn 6", "wtnn 10", "wtnn 11", "wtnn 21", "wtnn 1,001"]
+    },
+    {
+      "key": "short_single_2",
+      "kind": "value",
+      "value": ["mkn 0", "mk 1", "mkn 2", "mkn 3", "mkn 4", "mkn 5", "mkn 6", "mkn 10", "mkn 11", "mkn 21", "mkn 1,001"]
+    },
+    {
+      "key": "short_single_3",
+      "kind": "value",
+      "value": ["Rnk. 0", "rana 1", "Rnk. 2", "Rnk. 3", "Rnk. 4", "Rnk. 5", "Rnk. 6", "Rnk. 10", "Rnk. 11", "Rnk. 21", "Rnk. 1,001"]
+    },
+    {
+      "key": "short_single_4",
+      "kind": "value",
+      "value": ["s 0", "s 1", "s 2", "s 3", "s 4", "s 5", "s 6", "s 10", "s 11", "s 21", "s 1,001"]
+    },
+    {
+      "key": "short_single_5",
+      "kind": "value",
+      "value": ["mnt 0", "mnt 1", "mnt 2", "mnt 3", "mnt 4", "mnt 5", "mnt 6", "mnt 10", "mnt 11", "mnt 21", "mnt 1,001"]
+    },
+    {
+      "key": "short_single_6",
+      "kind": "value",
+      "value": ["d 0", "d 1", "d 2", "d 3", "d 4", "d 5", "d 6", "d 10", "d 11", "d 21", "d 1,001"]
+    },
+    {
+      "key": "short_list_2_0",
+      "kind": "value",
+      "value": ["shkr 1, wat 1", "shkru 2, wtnn 2", "shkru 3, wtnn 3", "shkru 5, wtnn 5", "shkru 6, wtnn 6", "shkru 11, wtnn 11"]
+    },
+    {
+      "key": "short_list_2_1",
+      "kind": "value",
+      "value": ["wat 1, mk 1", "wtnn 2, mkn 2", "wtnn 3, mkn 3", "wtnn 6", "wtnn 7, mk 1", "wtnn 13, mkn 2"]
+    },
+    {
+      "key": "short_list_2_2",
+      "kind": "value",
+      "value": ["mk 1, rana 1", "mkn 2, Rnk. 2", "mkn 3, Rnk. 3", "mkn 5, Rnk. 5", "mkn 6, Rnk. 6", "mkn 12, Rnk. 4"]
+    },
+    {
+      "key": "short_list_2_3",
+      "kind": "value",
+      "value": ["rana 1, s 1", "Rnk. 2, s 2", "Rnk. 3, s 3", "Rnk. 5, s 5", "Rnk. 6, s 6", "Rnk. 11, s 11"]
+    },
+    {
+      "key": "short_list_2_4",
+      "kind": "value",
+      "value": ["s 1, mnt 1", "s 2, mnt 2", "s 3, mnt 3", "s 5, mnt 5", "s 6, mnt 6", "s 11, mnt 11"]
+    },
+    {
+      "key": "short_list_2_5",
+      "kind": "value",
+      "value": ["mnt 1, d 1", "mnt 2, d 2", "mnt 3, d 3", "mnt 5, d 5", "mnt 6, d 6", "mnt 11, d 11"]
+    },
+    {
+      "key": "short_list_3_0",
+      "kind": "value",
+      "value": ["shkr 1, wat 1, mk 1", "shkru 2, wtnn 2, mkn 2", "shkru 3, wtnn 3, mkn 3", "shkru 5, wtnn 6", "shkru 6, wtnn 7, mk 1", "shkru 12, wat 1, mkn 2"]
+    },
+    {
+      "key": "short_list_3_1",
+      "kind": "value",
+      "value": ["wat 1, mk 1, rana 1", "wtnn 2, mkn 2, Rnk. 2", "wtnn 3, mkn 3, Rnk. 3", "wtnn 6, mk 1, Rnk. 3", "wtnn 7, mkn 2, Rnk. 3", "wtnn 13, mkn 3, Rnk. 5"]
+    },
+    {
+      "key": "short_list_3_2",
+      "kind": "value",
+      "value": ["mk 1, rana 1, s 1", "mkn 2, Rnk. 2, s 2", "mkn 3, Rnk. 3, s 3", "mkn 5, Rnk. 5, s 5", "mkn 6, Rnk. 6, s 6", "mkn 12, Rnk. 4, s 11"]
+    },
+    {
+      "key": "short_list_3_3",
+      "kind": "value",
+      "value": ["rana 1, s 1, mnt 1", "Rnk. 2, s 2, mnt 2", "Rnk. 3, s 3, mnt 3", "Rnk. 5, s 5, mnt 5", "Rnk. 6, s 6, mnt 6", "Rnk. 11, s 11, mnt 11"]
+    },
+    {
+      "key": "short_list_3_4",
+      "kind": "value",
+      "value": ["s 1, mnt 1, d 1", "s 2, mnt 2, d 2", "s 3, mnt 3, d 3", "s 5, mnt 5, d 5", "s 6, mnt 6, d 6", "s 11, mnt 11, d 11"]
+    },
+    {
+      "key": "short_list_4_0",
+      "kind": "value",
+      "value": ["shkr 1, wat 1, mk 1, rana 1", "shkru 2, wtnn 2, mkn 2, Rnk. 2", "shkru 3, wtnn 3, mkn 3, Rnk. 3", "shkru 5, wtnn 6, mk 1, Rnk. 3", "shkru 6, wtnn 7, mkn 2, Rnk. 3", "shkru 12, wat 1, mkn 3, Rnk. 5"]
+    },
+    {
+      "key": "short_list_4_1",
+      "kind": "value",
+      "value": ["wat 1, mk 1, rana 1, s 1", "wtnn 2, mkn 2, Rnk. 2, s 2", "wtnn 3, mkn 3, Rnk. 3, s 3", "wtnn 6, mk 1, Rnk. 3, s 5", "wtnn 7, mkn 2, Rnk. 3, s 6", "wtnn 13, mkn 3, Rnk. 5, s 11"]
+    },
+    {
+      "key": "short_list_4_2",
+      "kind": "value",
+      "value": ["mk 1, rana 1, s 1, mnt 1", "mkn 2, Rnk. 2, s 2, mnt 2", "mkn 3, Rnk. 3, s 3, mnt 3", "mkn 5, Rnk. 5, s 5, mnt 5", "mkn 6, Rnk. 6, s 6, mnt 6", "mkn 12, Rnk. 4, s 11, mnt 11"]
+    },
+    {
+      "key": "short_list_4_3",
+      "kind": "value",
+      "value": ["rana 1, s 1, mnt 1, d 1", "Rnk. 2, s 2, mnt 2, d 2", "Rnk. 3, s 3, mnt 3, d 3", "Rnk. 5, s 5, mnt 5, d 5", "Rnk. 6, s 6, mnt 6, d 6", "Rnk. 11, s 11, mnt 11, d 11"]
+    },
+    {
+      "key": "short_list_5_0",
+      "kind": "value",
+      "value": ["shkr 1, wat 1, mk 1, rana 1, s 1", "shkru 2, wtnn 2, mkn 2, Rnk. 2, s 2", "shkru 3, wtnn 3, mkn 3, Rnk. 3, s 3", "shkru 5, wtnn 6, mk 1, Rnk. 3, s 5", "shkru 6, wtnn 7, mkn 2, Rnk. 3, s 6", "shkru 12, wat 1, mkn 3, Rnk. 5, s 11"]
+    },
+    {
+      "key": "short_list_5_1",
+      "kind": "value",
+      "value": ["wat 1, mk 1, rana 1, s 1, mnt 1", "wtnn 2, mkn 2, Rnk. 2, s 2, mnt 2", "wtnn 3, mkn 3, Rnk. 3, s 3, mnt 3", "wtnn 6, mk 1, Rnk. 3, s 5, mnt 5", "wtnn 7, mkn 2, Rnk. 3, s 6, mnt 6", "wtnn 13, mkn 3, Rnk. 5, s 11, mnt 11"]
+    },
+    {
+      "key": "short_list_5_2",
+      "kind": "value",
+      "value": ["mk 1, rana 1, s 1, mnt 1, d 1", "mkn 2, Rnk. 2, s 2, mnt 2, d 2", "mkn 3, Rnk. 3, s 3, mnt 3, d 3", "mkn 5, Rnk. 5, s 5, mnt 5, d 5", "mkn 6, Rnk. 6, s 6, mnt 6, d 6", "mkn 12, Rnk. 4, s 11, mnt 11, d 11"]
+    },
+    {
+      "key": "short_list_6_0",
+      "kind": "value",
+      "value": ["shkr 1, wat 1, mk 1, rana 1, s 1, mnt 1", "shkru 2, wtnn 2, mkn 2, Rnk. 2, s 2, mnt 2", "shkru 3, wtnn 3, mkn 3, Rnk. 3, s 3, mnt 3", "shkru 5, wtnn 6, mk 1, Rnk. 3, s 5, mnt 5", "shkru 6, wtnn 7, mkn 2, Rnk. 3, s 6, mnt 6", "shkru 12, wat 1, mkn 3, Rnk. 5, s 11, mnt 11"]
+    },
+    {
+      "key": "short_list_6_1",
+      "kind": "value",
+      "value": ["wat 1, mk 1, rana 1, s 1, mnt 1, d 1", "wtnn 2, mkn 2, Rnk. 2, s 2, mnt 2, d 2", "wtnn 3, mkn 3, Rnk. 3, s 3, mnt 3, d 3", "wtnn 6, mk 1, Rnk. 3, s 5, mnt 5, d 5", "wtnn 7, mkn 2, Rnk. 3, s 6, mnt 6, d 6", "wtnn 13, mkn 3, Rnk. 5, s 11, mnt 11, d 11"]
+    },
+    {
+      "key": "short_list_7_0",
+      "kind": "value",
+      "value": ["shkr 1, wat 1, mk 1, rana 1, s 1, mnt 1, d 1", "shkru 2, wtnn 2, mkn 2, Rnk. 2, s 2, mnt 2, d 2", "shkru 3, wtnn 3, mkn 3, Rnk. 3, s 3, mnt 3, d 3", "shkru 5, wtnn 6, mk 1, Rnk. 3, s 5, mnt 5, d 5", "shkru 6, wtnn 7, mkn 2, Rnk. 3, s 6, mnt 6, d 6", "shkru 12, wat 1, mkn 3, Rnk. 5, s 11, mnt 11, d 11"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "899c9bbd78a503a48bd1e069587fdec9ea65b5e85d82eccc4477f278ad29cae3"
+}

@@ -1,0 +1,288 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/names_brief_spacing_italian",
+  "records": [
+    {
+      "key": "brief_single_0",
+      "kind": "value",
+      "value": ["0 anni", "1 anno", "2 anni", "3 anni", "4 anni", "5 anni", "6 anni", "10 anni", "11 anni", "21 anni", "1001 anni"]
+    },
+    {
+      "key": "brief_single_1",
+      "kind": "value",
+      "value": ["0 mesi", "1 mese", "2 mesi", "3 mesi", "4 mesi", "5 mesi", "6 mesi", "10 mesi", "11 mesi", "21 mesi", "1001 mesi"]
+    },
+    {
+      "key": "brief_single_2",
+      "kind": "value",
+      "value": ["0 sett.", "1 sett.", "2 sett.", "3 sett.", "4 sett.", "5 sett.", "6 sett.", "10 sett.", "11 sett.", "21 sett.", "1001 sett."]
+    },
+    {
+      "key": "brief_single_3",
+      "kind": "value",
+      "value": ["0 giorni", "1 giorno", "2 giorni", "3 giorni", "4 giorni", "5 giorni", "6 giorni", "10 giorni", "11 giorni", "21 giorni", "1001 giorni"]
+    },
+    {
+      "key": "brief_single_4",
+      "kind": "value",
+      "value": ["0 h", "1 h", "2 h", "3 h", "4 h", "5 h", "6 h", "10 h", "11 h", "21 h", "1001 h"]
+    },
+    {
+      "key": "brief_single_5",
+      "kind": "value",
+      "value": ["0 min", "1 min", "2 min", "3 min", "4 min", "5 min", "6 min", "10 min", "11 min", "21 min", "1001 min"]
+    },
+    {
+      "key": "brief_single_6",
+      "kind": "value",
+      "value": ["0 s", "1 s", "2 s", "3 s", "4 s", "5 s", "6 s", "10 s", "11 s", "21 s", "1001 s"]
+    },
+    {
+      "key": "brief_list_2_0",
+      "kind": "value",
+      "value": ["1 anno 1 mese", "2 anni 2 mesi", "3 anni 3 mesi", "5 anni 5 mesi", "6 anni 6 mesi", "11 anni 11 mesi"]
+    },
+    {
+      "key": "brief_list_2_1",
+      "kind": "value",
+      "value": ["1 mese 1 sett.", "2 mesi 2 sett.", "3 mesi 3 sett.", "6 mesi", "7 mesi 1 sett.", "13 mesi 2 sett."]
+    },
+    {
+      "key": "brief_list_2_2",
+      "kind": "value",
+      "value": ["1 sett. 1 giorno", "2 sett. 2 giorni", "3 sett. 3 giorni", "5 sett. 5 giorni", "6 sett. 6 giorni", "12 sett. 4 giorni"]
+    },
+    {
+      "key": "brief_list_2_3",
+      "kind": "value",
+      "value": ["1 giorno 1 h", "2 giorni 2 h", "3 giorni 3 h", "5 giorni 5 h", "6 giorni 6 h", "11 giorni 11 h"]
+    },
+    {
+      "key": "brief_list_2_4",
+      "kind": "value",
+      "value": ["1 h 1 min", "2 h 2 min", "3 h 3 min", "5 h 5 min", "6 h 6 min", "11 h 11 min"]
+    },
+    {
+      "key": "brief_list_2_5",
+      "kind": "value",
+      "value": ["1 min 1 s", "2 min 2 s", "3 min 3 s", "5 min 5 s", "6 min 6 s", "11 min 11 s"]
+    },
+    {
+      "key": "brief_list_3_0",
+      "kind": "value",
+      "value": ["1 anno 1 mese 1 sett.", "2 anni 2 mesi 2 sett.", "3 anni 3 mesi 3 sett.", "5 anni 6 mesi", "6 anni 7 mesi 1 sett.", "12 anni 1 mese 2 sett."]
+    },
+    {
+      "key": "brief_list_3_1",
+      "kind": "value",
+      "value": ["1 mese 1 sett. 1 giorno", "2 mesi 2 sett. 2 giorni", "3 mesi 3 sett. 3 giorni", "6 mesi 1 sett. 3 giorni", "7 mesi 2 sett. 3 giorni", "13 mesi 3 sett. 5 giorni"]
+    },
+    {
+      "key": "brief_list_3_2",
+      "kind": "value",
+      "value": ["1 sett. 1 giorno 1 h", "2 sett. 2 giorni 2 h", "3 sett. 3 giorni 3 h", "5 sett. 5 giorni 5 h", "6 sett. 6 giorni 6 h", "12 sett. 4 giorni 11 h"]
+    },
+    {
+      "key": "brief_list_3_3",
+      "kind": "value",
+      "value": ["1 giorno 1 h 1 min", "2 giorni 2 h 2 min", "3 giorni 3 h 3 min", "5 giorni 5 h 5 min", "6 giorni 6 h 6 min", "11 giorni 11 h 11 min"]
+    },
+    {
+      "key": "brief_list_3_4",
+      "kind": "value",
+      "value": ["1 h 1 min 1 s", "2 h 2 min 2 s", "3 h 3 min 3 s", "5 h 5 min 5 s", "6 h 6 min 6 s", "11 h 11 min 11 s"]
+    },
+    {
+      "key": "brief_list_4_0",
+      "kind": "value",
+      "value": ["1 anno 1 mese 1 sett. 1 giorno", "2 anni 2 mesi 2 sett. 2 giorni", "3 anni 3 mesi 3 sett. 3 giorni", "5 anni 6 mesi 1 sett. 3 giorni", "6 anni 7 mesi 2 sett. 3 giorni", "12 anni 1 mese 3 sett. 5 giorni"]
+    },
+    {
+      "key": "brief_list_4_1",
+      "kind": "value",
+      "value": ["1 mese 1 sett. 1 giorno 1 h", "2 mesi 2 sett. 2 giorni 2 h", "3 mesi 3 sett. 3 giorni 3 h", "6 mesi 1 sett. 3 giorni 5 h", "7 mesi 2 sett. 3 giorni 6 h", "13 mesi 3 sett. 5 giorni 11 h"]
+    },
+    {
+      "key": "brief_list_4_2",
+      "kind": "value",
+      "value": ["1 sett. 1 giorno 1 h 1 min", "2 sett. 2 giorni 2 h 2 min", "3 sett. 3 giorni 3 h 3 min", "5 sett. 5 giorni 5 h 5 min", "6 sett. 6 giorni 6 h 6 min", "12 sett. 4 giorni 11 h 11 min"]
+    },
+    {
+      "key": "brief_list_4_3",
+      "kind": "value",
+      "value": ["1 giorno 1 h 1 min 1 s", "2 giorni 2 h 2 min 2 s", "3 giorni 3 h 3 min 3 s", "5 giorni 5 h 5 min 5 s", "6 giorni 6 h 6 min 6 s", "11 giorni 11 h 11 min 11 s"]
+    },
+    {
+      "key": "brief_list_5_0",
+      "kind": "value",
+      "value": ["1 anno 1 mese 1 sett. 1 giorno 1 h", "2 anni 2 mesi 2 sett. 2 giorni 2 h", "3 anni 3 mesi 3 sett. 3 giorni 3 h", "5 anni 6 mesi 1 sett. 3 giorni 5 h", "6 anni 7 mesi 2 sett. 3 giorni 6 h", "12 anni 1 mese 3 sett. 5 giorni 11 h"]
+    },
+    {
+      "key": "brief_list_5_1",
+      "kind": "value",
+      "value": ["1 mese 1 sett. 1 giorno 1 h 1 min", "2 mesi 2 sett. 2 giorni 2 h 2 min", "3 mesi 3 sett. 3 giorni 3 h 3 min", "6 mesi 1 sett. 3 giorni 5 h 5 min", "7 mesi 2 sett. 3 giorni 6 h 6 min", "13 mesi 3 sett. 5 giorni 11 h 11 min"]
+    },
+    {
+      "key": "brief_list_5_2",
+      "kind": "value",
+      "value": ["1 sett. 1 giorno 1 h 1 min 1 s", "2 sett. 2 giorni 2 h 2 min 2 s", "3 sett. 3 giorni 3 h 3 min 3 s", "5 sett. 5 giorni 5 h 5 min 5 s", "6 sett. 6 giorni 6 h 6 min 6 s", "12 sett. 4 giorni 11 h 11 min 11 s"]
+    },
+    {
+      "key": "brief_list_6_0",
+      "kind": "value",
+      "value": ["1 anno 1 mese 1 sett. 1 giorno 1 h 1 min", "2 anni 2 mesi 2 sett. 2 giorni 2 h 2 min", "3 anni 3 mesi 3 sett. 3 giorni 3 h 3 min", "5 anni 6 mesi 1 sett. 3 giorni 5 h 5 min", "6 anni 7 mesi 2 sett. 3 giorni 6 h 6 min", "12 anni 1 mese 3 sett. 5 giorni 11 h 11 min"]
+    },
+    {
+      "key": "brief_list_6_1",
+      "kind": "value",
+      "value": ["1 mese 1 sett. 1 giorno 1 h 1 min 1 s", "2 mesi 2 sett. 2 giorni 2 h 2 min 2 s", "3 mesi 3 sett. 3 giorni 3 h 3 min 3 s", "6 mesi 1 sett. 3 giorni 5 h 5 min 5 s", "7 mesi 2 sett. 3 giorni 6 h 6 min 6 s", "13 mesi 3 sett. 5 giorni 11 h 11 min 11 s"]
+    },
+    {
+      "key": "brief_list_7_0",
+      "kind": "value",
+      "value": ["1 anno 1 mese 1 sett. 1 giorno 1 h 1 min 1 s", "2 anni 2 mesi 2 sett. 2 giorni 2 h 2 min 2 s", "3 anni 3 mesi 3 sett. 3 giorni 3 h 3 min 3 s", "5 anni 6 mesi 1 sett. 3 giorni 5 h 5 min 5 s", "6 anni 7 mesi 2 sett. 3 giorni 6 h 6 min 6 s", "12 anni 1 mese 3 sett. 5 giorni 11 h 11 min 11 s"]
+    },
+    {
+      "key": "short_single_0",
+      "kind": "value",
+      "value": ["0 anni", "1 anno", "2 anni", "3 anni", "4 anni", "5 anni", "6 anni", "10 anni", "11 anni", "21 anni", "1001 anni"]
+    },
+    {
+      "key": "short_single_1",
+      "kind": "value",
+      "value": ["0 mesi", "1 mese", "2 mesi", "3 mesi", "4 mesi", "5 mesi", "6 mesi", "10 mesi", "11 mesi", "21 mesi", "1001 mesi"]
+    },
+    {
+      "key": "short_single_2",
+      "kind": "value",
+      "value": ["0 sett.", "1 sett.", "2 sett.", "3 sett.", "4 sett.", "5 sett.", "6 sett.", "10 sett.", "11 sett.", "21 sett.", "1001 sett."]
+    },
+    {
+      "key": "short_single_3",
+      "kind": "value",
+      "value": ["0 giorni", "1 giorno", "2 giorni", "3 giorni", "4 giorni", "5 giorni", "6 giorni", "10 giorni", "11 giorni", "21 giorni", "1001 giorni"]
+    },
+    {
+      "key": "short_single_4",
+      "kind": "value",
+      "value": ["0 h", "1 h", "2 h", "3 h", "4 h", "5 h", "6 h", "10 h", "11 h", "21 h", "1001 h"]
+    },
+    {
+      "key": "short_single_5",
+      "kind": "value",
+      "value": ["0 min", "1 min", "2 min", "3 min", "4 min", "5 min", "6 min", "10 min", "11 min", "21 min", "1001 min"]
+    },
+    {
+      "key": "short_single_6",
+      "kind": "value",
+      "value": ["0 s", "1 s", "2 s", "3 s", "4 s", "5 s", "6 s", "10 s", "11 s", "21 s", "1001 s"]
+    },
+    {
+      "key": "short_list_2_0",
+      "kind": "value",
+      "value": ["1 anno e 1 mese", "2 anni e 2 mesi", "3 anni e 3 mesi", "5 anni e 5 mesi", "6 anni e 6 mesi", "11 anni e 11 mesi"]
+    },
+    {
+      "key": "short_list_2_1",
+      "kind": "value",
+      "value": ["1 mese e 1 sett.", "2 mesi e 2 sett.", "3 mesi e 3 sett.", "6 mesi", "7 mesi e 1 sett.", "13 mesi e 2 sett."]
+    },
+    {
+      "key": "short_list_2_2",
+      "kind": "value",
+      "value": ["1 sett. e 1 giorno", "2 sett. e 2 giorni", "3 sett. e 3 giorni", "5 sett. e 5 giorni", "6 sett. e 6 giorni", "12 sett. e 4 giorni"]
+    },
+    {
+      "key": "short_list_2_3",
+      "kind": "value",
+      "value": ["1 giorno e 1 h", "2 giorni e 2 h", "3 giorni e 3 h", "5 giorni e 5 h", "6 giorni e 6 h", "11 giorni e 11 h"]
+    },
+    {
+      "key": "short_list_2_4",
+      "kind": "value",
+      "value": ["1 h e 1 min", "2 h e 2 min", "3 h e 3 min", "5 h e 5 min", "6 h e 6 min", "11 h e 11 min"]
+    },
+    {
+      "key": "short_list_2_5",
+      "kind": "value",
+      "value": ["1 min e 1 s", "2 min e 2 s", "3 min e 3 s", "5 min e 5 s", "6 min e 6 s", "11 min e 11 s"]
+    },
+    {
+      "key": "short_list_3_0",
+      "kind": "value",
+      "value": ["1 anno, 1 mese e 1 sett.", "2 anni, 2 mesi e 2 sett.", "3 anni, 3 mesi e 3 sett.", "5 anni e 6 mesi", "6 anni, 7 mesi e 1 sett.", "12 anni, 1 mese e 2 sett."]
+    },
+    {
+      "key": "short_list_3_1",
+      "kind": "value",
+      "value": ["1 mese, 1 sett. e 1 giorno", "2 mesi, 2 sett. e 2 giorni", "3 mesi, 3 sett. e 3 giorni", "6 mesi, 1 sett. e 3 giorni", "7 mesi, 2 sett. e 3 giorni", "13 mesi, 3 sett. e 5 giorni"]
+    },
+    {
+      "key": "short_list_3_2",
+      "kind": "value",
+      "value": ["1 sett., 1 giorno e 1 h", "2 sett., 2 giorni e 2 h", "3 sett., 3 giorni e 3 h", "5 sett., 5 giorni e 5 h", "6 sett., 6 giorni e 6 h", "12 sett., 4 giorni e 11 h"]
+    },
+    {
+      "key": "short_list_3_3",
+      "kind": "value",
+      "value": ["1 giorno, 1 h e 1 min", "2 giorni, 2 h e 2 min", "3 giorni, 3 h e 3 min", "5 giorni, 5 h e 5 min", "6 giorni, 6 h e 6 min", "11 giorni, 11 h e 11 min"]
+    },
+    {
+      "key": "short_list_3_4",
+      "kind": "value",
+      "value": ["1 h, 1 min e 1 s", "2 h, 2 min e 2 s", "3 h, 3 min e 3 s", "5 h, 5 min e 5 s", "6 h, 6 min e 6 s", "11 h, 11 min e 11 s"]
+    },
+    {
+      "key": "short_list_4_0",
+      "kind": "value",
+      "value": ["1 anno, 1 mese, 1 sett. e 1 giorno", "2 anni, 2 mesi, 2 sett. e 2 giorni", "3 anni, 3 mesi, 3 sett. e 3 giorni", "5 anni, 6 mesi, 1 sett. e 3 giorni", "6 anni, 7 mesi, 2 sett. e 3 giorni", "12 anni, 1 mese, 3 sett. e 5 giorni"]
+    },
+    {
+      "key": "short_list_4_1",
+      "kind": "value",
+      "value": ["1 mese, 1 sett., 1 giorno e 1 h", "2 mesi, 2 sett., 2 giorni e 2 h", "3 mesi, 3 sett., 3 giorni e 3 h", "6 mesi, 1 sett., 3 giorni e 5 h", "7 mesi, 2 sett., 3 giorni e 6 h", "13 mesi, 3 sett., 5 giorni e 11 h"]
+    },
+    {
+      "key": "short_list_4_2",
+      "kind": "value",
+      "value": ["1 sett., 1 giorno, 1 h e 1 min", "2 sett., 2 giorni, 2 h e 2 min", "3 sett., 3 giorni, 3 h e 3 min", "5 sett., 5 giorni, 5 h e 5 min", "6 sett., 6 giorni, 6 h e 6 min", "12 sett., 4 giorni, 11 h e 11 min"]
+    },
+    {
+      "key": "short_list_4_3",
+      "kind": "value",
+      "value": ["1 giorno, 1 h, 1 min e 1 s", "2 giorni, 2 h, 2 min e 2 s", "3 giorni, 3 h, 3 min e 3 s", "5 giorni, 5 h, 5 min e 5 s", "6 giorni, 6 h, 6 min e 6 s", "11 giorni, 11 h, 11 min e 11 s"]
+    },
+    {
+      "key": "short_list_5_0",
+      "kind": "value",
+      "value": ["1 anno, 1 mese, 1 sett., 1 giorno e 1 h", "2 anni, 2 mesi, 2 sett., 2 giorni e 2 h", "3 anni, 3 mesi, 3 sett., 3 giorni e 3 h", "5 anni, 6 mesi, 1 sett., 3 giorni e 5 h", "6 anni, 7 mesi, 2 sett., 3 giorni e 6 h", "12 anni, 1 mese, 3 sett., 5 giorni e 11 h"]
+    },
+    {
+      "key": "short_list_5_1",
+      "kind": "value",
+      "value": ["1 mese, 1 sett., 1 giorno, 1 h e 1 min", "2 mesi, 2 sett., 2 giorni, 2 h e 2 min", "3 mesi, 3 sett., 3 giorni, 3 h e 3 min", "6 mesi, 1 sett., 3 giorni, 5 h e 5 min", "7 mesi, 2 sett., 3 giorni, 6 h e 6 min", "13 mesi, 3 sett., 5 giorni, 11 h e 11 min"]
+    },
+    {
+      "key": "short_list_5_2",
+      "kind": "value",
+      "value": ["1 sett., 1 giorno, 1 h, 1 min e 1 s", "2 sett., 2 giorni, 2 h, 2 min e 2 s", "3 sett., 3 giorni, 3 h, 3 min e 3 s", "5 sett., 5 giorni, 5 h, 5 min e 5 s", "6 sett., 6 giorni, 6 h, 6 min e 6 s", "12 sett., 4 giorni, 11 h, 11 min e 11 s"]
+    },
+    {
+      "key": "short_list_6_0",
+      "kind": "value",
+      "value": ["1 anno, 1 mese, 1 sett., 1 giorno, 1 h e 1 min", "2 anni, 2 mesi, 2 sett., 2 giorni, 2 h e 2 min", "3 anni, 3 mesi, 3 sett., 3 giorni, 3 h e 3 min", "5 anni, 6 mesi, 1 sett., 3 giorni, 5 h e 5 min", "6 anni, 7 mesi, 2 sett., 3 giorni, 6 h e 6 min", "12 anni, 1 mese, 3 sett., 5 giorni, 11 h e 11 min"]
+    },
+    {
+      "key": "short_list_6_1",
+      "kind": "value",
+      "value": ["1 mese, 1 sett., 1 giorno, 1 h, 1 min e 1 s", "2 mesi, 2 sett., 2 giorni, 2 h, 2 min e 2 s", "3 mesi, 3 sett., 3 giorni, 3 h, 3 min e 3 s", "6 mesi, 1 sett., 3 giorni, 5 h, 5 min e 5 s", "7 mesi, 2 sett., 3 giorni, 6 h, 6 min e 6 s", "13 mesi, 3 sett., 5 giorni, 11 h, 11 min e 11 s"]
+    },
+    {
+      "key": "short_list_7_0",
+      "kind": "value",
+      "value": ["1 anno, 1 mese, 1 sett., 1 giorno, 1 h, 1 min e 1 s", "2 anni, 2 mesi, 2 sett., 2 giorni, 2 h, 2 min e 2 s", "3 anni, 3 mesi, 3 sett., 3 giorni, 3 h, 3 min e 3 s", "5 anni, 6 mesi, 1 sett., 3 giorni, 5 h, 5 min e 5 s", "6 anni, 7 mesi, 2 sett., 3 giorni, 6 h, 6 min e 6 s", "12 anni, 1 mese, 3 sett., 5 giorni, 11 h, 11 min e 11 s"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "023687d36e381534495cc28fc45309d835d838d024d179e0da7d5a55b026a3c0"
+}
