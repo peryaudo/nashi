@@ -362,6 +362,10 @@ No rule generates the rendering; each construct below is its own datum, recorded
   infinities against a finite threshold, with finite controls below, at, and above it. The
   oracle records that negative infinity, NaN, and `1.0` satisfy `SELF < 2`, and that
   only `2.0` satisfies `SELF == 2` among the six operands.
+  `number_less_nonfinite_pairs`, `number_equal_nonfinite_pairs`, and
+  `number_greater_nonfinite_pairs` each record nine Booleans for ordered pairs of boxed
+  NaN, negative infinity, and positive infinity. The results distinguish NaN self-equality
+  and its order relative to each infinity in both directions. Oracle results are pending.
 - E2. Strings: `==`, `<`, `>` between `"a"`, `"B"`, `"b"`, `"é"`, `"e"`, with and without `[c]`,
   `[d]`, `[cd]`; case folding of `"ß"`/`"SS"`, `"İ"`/`"i"`, `"Σ"`/`"ς"`; precomposed `"é"`
   against decomposed `"e\u{301}"` with no option, `[d]` and `[n]`; `[n]` with mixed case.
@@ -624,9 +628,8 @@ from the crashing run. Recorder conversion errors are probe errors.
 - The repaired inputs record valid calls, while the original process-ending inputs remain
   documented above. The negative compile results for plain `Sendable` on the two predicate
   subclasses and for the `forBlock:` spelling still need compile-failure measurements.
-- For two nonfinite operands, record `<`, `==`, and `>` for each ordered pair of boxed NaN,
-  negative infinity, and positive infinity. Numeric overflow remains open. Record the results
-  of arithmetic, bitwise, and indexing expressions at their bounds.
+- Numeric overflow remains open. Record the results of arithmetic, bitwise, and indexing
+  expressions at their bounds.
 - `NSCoding` records establish round-trip behavior and the evaluation gate. Interoperability
   would require recording the archive keys and allowed classes for each expression kind and
   predicate class, including nested classes and absent bindings.
