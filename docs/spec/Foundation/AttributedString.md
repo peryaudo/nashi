@@ -270,6 +270,11 @@ Each item names the answers a probe tells apart.
 - U25 copy on write: mutating a copy leaves the original unchanged (expected; recorded).
 - U26 `AttributedStringKey.name` of each Foundation key type as the oracle prints it.
 
+- U27 (D-chars): inserting a plain scalar through `unicodeScalars` at the start, at a
+  boundary between runs with different languages, or at the end. Record the resulting
+  run texts and languages to distinguish inheritance from either neighboring run
+  and insertion with no attributes.
+
 ### Ends of the process
 
 The oracle process ended while evaluating `Range(invalidRange, in: value)` for the plain
