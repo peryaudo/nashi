@@ -456,6 +456,10 @@ to the host's tick unit and back is exact on every simulator host.
   `dispatch_repeat_interval_zero` and `dispatch_repeat_interval_one_nanosecond`
   reach the cap of two deliveries, and `dispatch_repeat_interval_positive_infinity`
   records one delivery. The other inputs ended the process as described below.
+- D25 The general precondition for negative repeating intervals remains unspecified.
+  `dispatch_repeat_interval_minus_two_nanoseconds` uses the D24 setup with
+  `.nanoseconds(-2)`. If scheduling returns, it records the return and whether
+  the action runs within 0.2 s. The oracle result is pending.
 
 ### Key-value observing publisher (K)
 
@@ -632,10 +636,6 @@ Probe names below are relative to `Combine/FoundationIntegration`.
 - Subscription mirror children, observable via `Mirror(reflecting: subscription)`.
 - RunLoop repeating delivery after missing several due dates. Block the run-loop thread for
   more than two intervals, then count deliveries before the next interval.
-- DispatchQueue's general precondition for negative repeating intervals. Schedule on a fresh
-  serial queue with an interval of `.nanoseconds(-2)`, a deadline 20 ms ahead, zero tolerance,
-  and nil options. Record whether scheduling returns and, if it does, whether the action runs
-  within a bounded wait. Compare with the adjacent inputs in D24.
 - URLSession.dataTaskPublisher is covered by the separate backlog item.
 
 ## Target results
