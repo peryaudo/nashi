@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_type_SearchPathDomainMask",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cec65c67c522c35ecfda4533c857a932219c14fa8a6fc5b72bf0b667a6531b1f"
+}

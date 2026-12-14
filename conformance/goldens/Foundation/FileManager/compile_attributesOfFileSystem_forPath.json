@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_attributesOfFileSystem_forPath",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2117620f42b6835fd2e1f0efde5ab33cb50f972c3eacb7afe328dbcfffccddd6"
+}

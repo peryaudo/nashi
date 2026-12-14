@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_setUbiquitous_itemAt_destinationURL",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8871fe92b73edd43953acac8c44cfa09e613b83a54e5c6acc181810a4e93f02"
+}

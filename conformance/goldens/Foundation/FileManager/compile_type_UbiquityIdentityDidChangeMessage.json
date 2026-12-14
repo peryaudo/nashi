@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_type_UbiquityIdentityDidChangeMessage",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f0551a11326f52327d879ab4fd430848ea218f8083ae087ebb98833c94e29b2"
+}

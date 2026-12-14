@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_type_VolumeEnumerationOptions",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88cd421724f97b8106f1091369e4cf1acc6c46afcf11e741643b782af089631a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_pauseSyncForUbiquitousItem_at_completionHandler",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f1b10be41c11b55f06093a343b7d86d657bdd0598d48901a357b7f7e6e15b3f"
+}

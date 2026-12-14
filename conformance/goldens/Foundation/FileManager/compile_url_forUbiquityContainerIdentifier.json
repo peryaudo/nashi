@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_url_forUbiquityContainerIdentifier",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cea6b75b1424c2763a2426d2f3e81bf3ff86e5d7477083022797c586000d21c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_displayName_atPath",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "064720609c442185ff031d4e8f74154cf968e5e8ef35bc4a1ee8544d3ec57360"
+}

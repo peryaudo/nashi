@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_temporaryDirectory",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad16a3e62754dda4d48d28ab3d37931b82c0d5ae3c7be8da8e01753aa0765778"
+}

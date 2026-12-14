@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_url_forPublishingUbiquitousItemAt_expiration",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d706dc49c257fdd12465770c5fc01d9bffb37fc0fbe7f787382f6a9f5b074f72"
+}

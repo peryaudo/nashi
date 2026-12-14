@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_getRelationship_ofDirectoryAt_toItemAt",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a35b55316acfe3fedb3123a402b2ca4d67a34681770b0dd447ac042ef2f3bef8"
+}

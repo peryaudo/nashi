@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_fetchLatestRemoteVersionOfItem_at_completionHandler",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b4186b9086ad87002f798f8774bf7d41e2d8c87be0f897dfdbc8905d5363e86"
+}

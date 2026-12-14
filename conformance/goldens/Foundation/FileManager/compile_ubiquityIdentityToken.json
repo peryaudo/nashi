@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_ubiquityIdentityToken",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6291f199419c4e18370c44e1ff153134b4745ebd1ec3ff7551eb91d672898f5b"
+}

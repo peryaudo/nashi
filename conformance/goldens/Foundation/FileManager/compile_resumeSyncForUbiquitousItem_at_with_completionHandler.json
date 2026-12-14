@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_resumeSyncForUbiquitousItem_at_with_completionHandler",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7608fe9a69dd1230067eb3ca4a432d397c88fbb4068d9b9edb54ac28269e631b"
+}

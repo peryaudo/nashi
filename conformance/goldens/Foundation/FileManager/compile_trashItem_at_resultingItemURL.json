@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_trashItem_at_resultingItemURL",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e609d3b2e8c78b53fab8c62b10596961cf20af3e0d9b2aff42d8aa36d64eed3"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_getFileProviderServicesForItem_at_completionHandler",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c77656bbd5ea39d909463ff0cee43f502364660c487664be08bf66082cff58c"
+}

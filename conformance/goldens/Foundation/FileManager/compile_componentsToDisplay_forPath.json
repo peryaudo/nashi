@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_componentsToDisplay_forPath",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1c9d36b891222a74599d62b2ab3b0abf4354568c17423499fa631a4c531b3ff"
+}

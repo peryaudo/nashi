@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_containerURL_forSecurityApplicationGroupIdentifier",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80f5f1046782539162ccdaaa37bea8b286696a7a050e0c61d8792258c236bb2e"
+}

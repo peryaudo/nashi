@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_mountedVolumeURLs_includingResourceValuesForKeys_options",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f5928305e879704dabe30e3b99102f1e29e4e9bab8b4df48e625ad3c8f98b02"
+}
