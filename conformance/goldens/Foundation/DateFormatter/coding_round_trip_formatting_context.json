@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/DateFormatter/coding_round_trip_formatting_context",
+  "records": [
+    {
+      "key": "unknown.attributesRead",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unknown.hasFormattingContext",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unknown.archivedInteger",
+      "kind": "value",
+      "value": 256
+    },
+    {
+      "key": "unknown.decodedRawValue",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "dynamic.attributesRead",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dynamic.hasFormattingContext",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dynamic.archivedInteger",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "dynamic.decodedRawValue",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "listItem.attributesRead",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "listItem.hasFormattingContext",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "listItem.archivedInteger",
+      "kind": "value",
+      "value": 259
+    },
+    {
+      "key": "listItem.decodedRawValue",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "beginningOfSentence.attributesRead",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beginningOfSentence.hasFormattingContext",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beginningOfSentence.archivedInteger",
+      "kind": "value",
+      "value": 258
+    },
+    {
+      "key": "beginningOfSentence.decodedRawValue",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "middleOfSentence.attributesRead",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "middleOfSentence.hasFormattingContext",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "middleOfSentence.archivedInteger",
+      "kind": "value",
+      "value": 257
+    },
+    {
+      "key": "middleOfSentence.decodedRawValue",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "raw6.attributesRead",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raw6.hasFormattingContext",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raw6.archivedInteger",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "raw6.decodedRawValue",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "883c7235d2ac6408299e0d68bed4ddec5cdf0988c5bd4593ac68b14dace824fa"
+}
