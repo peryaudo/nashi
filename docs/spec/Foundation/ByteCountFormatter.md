@@ -249,7 +249,7 @@ English (`environment_language`).
 - `archive_keeps_properties` shows that a nonsecure keyed archive decodes to a distinct
   formatter and retains all nine settings. `archive_formats_alike` shows the same output
   before and after decoding. `archive_secure_coding` shows that requiring secure coding
-  rejects the formatter. Nashi uses its own keyed representation for these settings.
+  rejects the formatter.
 - In `binary_limit_kb_positive`, all sampled results match truncation of the exact byte
   count divided by 1024. In `binary_limit_kb_negative`, all sampled counts near
   `Int64.min` produce the same positive “9,007,199,254,740,992 KB”. In
@@ -306,14 +306,14 @@ English (`environment_language`).
   shows that a coder holding none of them is asked for all nine and yields a formatter with
   the default settings. `archive_keys` shows the class name `NSByteCountFormatter` and only
   the changed settings' keys. These are the facts Apple-archive interoperability rests on;
-  decoding an archive produced by Apple Foundation is not probed. An unkeyed coder ends the
-  process ("Ended the process").
+  decoding an archive produced by Apple Foundation is not probed. Nashi also accepts the
+  earlier Nashi key layout when reading a keyed archive. An unkeyed coder ends the process
+  ("Ended the process").
 
-## Awaiting the oracle
-
-These public probes have no golden yet, so the behavior they observe is not established:
-`coder_unkeyed_before_encode`, `coder_unkeyed_before_decode` and
-`coder_encode_keyed_binary_mb`.
+- `coder_encode_keyed_binary_mb` records only `NSNoAdaptive` (true), `NSKBSize` (3),
+  and `NSUnits` (4). `coder_unkeyed_before_encode` and
+  `coder_unkeyed_before_decode` show that creating an unkeyed coder and formatting a
+  count make no coder requests. The results are “1.5 MB” and “1.6 MB”, respectively.
 
 ## Ended the process
 
@@ -333,6 +333,9 @@ probe was removed. Precondition for both: the coder's `allowsKeyedCoding` is tru
 
 ## Not probed
 
+- Count styles with upper bits that differ from the sign extension of the low 32 bits,
+  beyond the sampled `Int.max`. Compare the stored raw value and formatting for styles
+  constructed from 1 and 2³² + 1.
 - Number formatting and unit labels in other locales. The class page [C] lists no locale
   setting, and a probe may not depend on or change the host's defaults (R20), so output is
   observed only in the recorded English (`environment_language`).

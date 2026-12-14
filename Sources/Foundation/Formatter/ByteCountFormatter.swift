@@ -53,31 +53,50 @@ open class ByteCountFormatter: Formatter {
 
     @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
-        guard coder.allowsKeyedCoding else { return nil }
+        precondition(coder.allowsKeyedCoding, "ByteCountFormatter requires a keyed coder")
         super.init()
-        let context = coder.decodeInteger(forKey: "formattingContext")
-        formattingContext = Formatter.Context(rawValue: context) ?? .unknown
-        countStyle = CountStyle(rawValue: coder.decodeInteger(forKey: "countStyle"))!
-        allowedUnits = Units(rawValue: UInt(truncatingIfNeeded: coder.decodeInt64(forKey: "allowedUnits")))
-        allowsNonnumericFormatting = !coder.decodeBool(forKey: "numericOnly")
-        includesActualByteCount = coder.decodeBool(forKey: "includesActualByteCount")
-        isAdaptive = !coder.decodeBool(forKey: "nonadaptive")
-        includesCount = !coder.decodeBool(forKey: "excludesCount")
-        includesUnit = !coder.decodeBool(forKey: "excludesUnit")
-        zeroPadsFractionDigits = coder.decodeBool(forKey: "zeroPadsFractionDigits")
+        if let archive = coder as? NSKeyedUnarchiver, archive.containsValue(forKey: "formattingContext") {
+            // The earlier Nashi encoder always wrote all nine settings.
+            formattingContext = Formatter.Context(rawValue: archive.decodeInteger(forKey: "formattingContext")) ?? .unknown
+            countStyle = CountStyle(rawValue: archive.decodeInteger(forKey: "countStyle"))!
+            allowedUnits = Units(rawValue: UInt(truncatingIfNeeded: archive.decodeInt64(forKey: "allowedUnits")))
+            allowsNonnumericFormatting = !archive.decodeBool(forKey: "numericOnly")
+            includesActualByteCount = archive.decodeBool(forKey: "includesActualByteCount")
+            isAdaptive = !archive.decodeBool(forKey: "nonadaptive")
+            includesCount = !archive.decodeBool(forKey: "excludesCount")
+            includesUnit = !archive.decodeBool(forKey: "excludesUnit")
+            zeroPadsFractionDigits = archive.decodeBool(forKey: "zeroPadsFractionDigits")
+            return
+        }
+        includesActualByteCount = coder.decodeBool(forKey: "NSActual")
+        isAdaptive = !coder.decodeBool(forKey: "NSNoAdaptive")
+        includesCount = !coder.decodeBool(forKey: "NSNoCount")
+        allowsNonnumericFormatting = !coder.decodeBool(forKey: "NSNoNonnumeric")
+        includesUnit = !coder.decodeBool(forKey: "NSNoUnit")
+        zeroPadsFractionDigits = coder.decodeBool(forKey: "NSZeroPad")
+        formattingContext = Formatter.Context(rawValue: Int(coder.decodeInt32(forKey: "NSFormattingContext"))) ?? .unknown
+        countStyle = CountStyle(rawValue: Int(coder.decodeInt32(forKey: "NSKBSize")))!
+        allowedUnits = Units(rawValue: UInt(UInt32(bitPattern: coder.decodeInt32(forKey: "NSUnits"))))
     }
 
     @objc(encodeWithCoder:)
     open override func encode(with coder: NSCoder) {
-        coder.encode(formattingContext.rawValue, forKey: "formattingContext")
-        coder.encode(countStyle.rawValue, forKey: "countStyle")
-        coder.encode(Int64(truncatingIfNeeded: allowedUnits.rawValue), forKey: "allowedUnits")
-        coder.encode(!allowsNonnumericFormatting, forKey: "numericOnly")
-        coder.encode(includesActualByteCount, forKey: "includesActualByteCount")
-        coder.encode(!isAdaptive, forKey: "nonadaptive")
-        coder.encode(!includesCount, forKey: "excludesCount")
-        coder.encode(!includesUnit, forKey: "excludesUnit")
-        coder.encode(zeroPadsFractionDigits, forKey: "zeroPadsFractionDigits")
+        precondition(coder.allowsKeyedCoding, "ByteCountFormatter requires a keyed coder")
+        if includesActualByteCount { coder.encode(true, forKey: "NSActual") }
+        if !isAdaptive { coder.encode(true, forKey: "NSNoAdaptive") }
+        if !includesCount { coder.encode(true, forKey: "NSNoCount") }
+        if !allowsNonnumericFormatting { coder.encode(true, forKey: "NSNoNonnumeric") }
+        if !includesUnit { coder.encode(true, forKey: "NSNoUnit") }
+        if zeroPadsFractionDigits { coder.encode(true, forKey: "NSZeroPad") }
+        if formattingContext != .unknown {
+            coder.encode(Int32(formattingContext.rawValue), forKey: "NSFormattingContext")
+        }
+        if countStyle != .file {
+            coder.encode(Int32(truncatingIfNeeded: countStyle.rawValue), forKey: "NSKBSize")
+        }
+        if !allowedUnits.isEmpty {
+            coder.encode(Int32(truncatingIfNeeded: allowedUnits.rawValue), forKey: "NSUnits")
+        }
     }
 
     open class func string(fromByteCount byteCount: Int64, countStyle: CountStyle) -> String {
@@ -118,7 +137,10 @@ open class ByteCountFormatter: Formatter {
     }
 
     open var formattingContext: Formatter.Context = .unknown
-    open var countStyle: CountStyle = .file
+    open var countStyle: CountStyle {
+        get { storedStyle }
+        set { storedStyle = CountStyle(rawValue: Int(Int32(truncatingIfNeeded: newValue.rawValue)))! }
+    }
     open var allowsNonnumericFormatting = true
     open var includesActualByteCount = false
     open var isAdaptive = true
@@ -130,6 +152,7 @@ open class ByteCountFormatter: Formatter {
     open var includesUnit = true
     open var zeroPadsFractionDigits = false
 
+    private var storedStyle: CountStyle = .file
     private var storedUnits: Units = []
 
     @objc(copyWithZone:)
@@ -155,7 +178,13 @@ open class ByteCountFormatter: Formatter {
         if magnitude == 0 { return 2 }
         if magnitude >= 100 { return 0 }
         if magnitude >= 10 { return 1 }
-        return 2
+        var digits = 2
+        var powerOfTen = 1.0
+        while magnitude < 1 / powerOfTen {
+            digits += 1
+            powerOfTen *= 10
+        }
+        return digits
     }
 
     private func format(_ count: NSNumber) -> String {
