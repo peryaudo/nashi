@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Locale/nslocale_measurement_system_measure_nul",
+  "records": [
+    {
+      "key": "unknownPrefix",
+      "kind": "value",
+      "value": "Metric"
+    },
+    {
+      "key": "usPrefix",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "nulOnly",
+      "kind": "value",
+      "value": "U.S."
+    },
+    {
+      "key": "ukPrefix",
+      "kind": "value",
+      "value": "U.K."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4df24398f87218464c1817bf584b6161116eab9b4e8e04a177ee98294bd25912"
+}
